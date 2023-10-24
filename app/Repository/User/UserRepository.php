@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Repository\User;
+
+use App\Models\User;
+use App\Repository\BaseAbstract;
+use Illuminate\Database\Eloquent\Builder;
+use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
+/**
+ * Class UserRepository
+ *
+ * @package App\Repository\API
+ */
+class UserRepository extends BaseAbstract
+{
+    /**
+     * UserRepository constructor.
+     *
+     * @param null|User $user
+     */
+    public function __construct(User $user = null)
+    {
+        if (!$user) {
+            $user = new User();
+        }
+        parent::__construct($user);
+    }
+
+    /**
+     * Получение списка пользователей
+     *
+     * @param array $request
+     *
+     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     */
+    public function allByFilter(array $request)
+    {
+        $this->query->select('users.*');
+        $this->query->addSelect(DB::raw('array_to_json(roles.roles)'));
+        $this->query->leftJoin(DB::raw('(SELECT model_id as user_id, ARRAY_AGG(role_id) as roles FROM model_has_roles GROUP BY model_id) as roles'), 'roles.user_id', '=', 'users.id');
+        $this->query->whereNull('users.deleted_at');
+        if (!empty($request['filter']['roles']) && $request['filter']['roles']) {
+            $roles = $request['filter']['roles'];
+            $this->query->where(function (Builder $query) use ($roles) {
+                foreach ($roles as $role) {
+                    $query->orWhereRaw('\'' . $role . '\' in (select * from unnest(roles.roles))');
+                }
+            });
+
+            //$this->query->whereIn('roles');
+        }
+
+        if (!empty($request['filter']['hideBlock']) && $request['filter']['hideBlock'] == 'true') {
+            $this->query->where('users.is_blocked', false);
+        }
+        if (!empty($request['filter']['email'])) {
+            $this->query->where('users.email', 'ILIKE', '%' . $request['filter']['email'] . '%');
+        }
+        if (!empty($request['filter']['fio'])) {
+            $this->query->where('users.fio', 'ILIKE', '%' . $request['filter']['fio'] . '%');
+        }
+        if (!empty($request['filter']['types'])) {
+            $this->query->whereIn('users.type', $request['filter']['types']);
+        }
+        if (!\Auth::user()->hasRole('super-admin')) {
+            $this->query->where('users.email', '!=', 'super-admin@yofin.ru');
+        }
+
+        return $this->query->paginate($request['itemsPerPage'] ?? 20, ['*'], 'page', $request['page'] ?? 1);
+    }
+
+    /**
+     * @param int $userId
+     *
+     * @return array
+     */
+    public function getUserInfo(int $userId): array
+    {
+        /** @var User $user */
+        $user = User::query()->select(['fio', 'phone', 'email', 'type'])
+            ->where('id', $userId)
+            ->first();
+
+        return [
+            'fio' => $user->fio,
+            'phone' => $user->phone,
+            'email' => $user->email,
+        ];
+    }
+}

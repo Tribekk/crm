@@ -1,0 +1,97 @@
+import Server from '@app/util/Server';
+
+Server.Init();
+
+export default class ApiUserService {
+
+  static async getList(data) {
+    return await Server.getSerializer('/users', data)
+      .then((response) => {
+        return Promise.resolve(response.data.data);
+      })
+      .catch(() => {
+        return false;
+      })
+  }
+
+  static async getUser(id) {
+    return await Server.get('/users/' + id)
+      .then(response => {
+        return Promise.resolve(response.data.data);
+      })
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
+      })
+  }
+
+  static async delete(id) {
+    return await Server.delete('/users/' + id)
+      .then(response => {
+        return Promise.resolve(response.data.data);
+      })
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
+      })
+  }
+
+  static async getUserToken(id) {
+    return await Server.get(`/users/${id}/auth/token`)
+      .then(response => {
+        return Promise.resolve(response.data.data);
+      })
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
+      })
+  }
+
+  static async create(data) {
+    return await Server.post(`/users/create`, data)
+      .then((response) => {
+        return Promise.resolve(response.data.data);
+      })
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
+      })
+  }
+
+  static async update(id, data) {
+    return await Server.post(`/users/${id}`, data)
+      .then((response) => {
+        return Promise.resolve(response.data.data);
+      })
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
+      })
+  }
+
+  static async toggleBlocked(id) {
+    return await Server.post('/users/' + id + '/blocked')
+      .then((response) => {
+        return response.status === 200;
+      })
+      .catch(() => {
+        return false;
+      })
+  }
+
+  static async getUserAccess(id) {
+    return await Server.get('/users/' + id + '/access')
+      .then((response) => {
+        return response.status === 200;
+      })
+      .catch(() => {
+        return false;
+      })
+  }
+
+  static async updatePermissionUser(id) {
+    return await Server.post('/users/' + id + '/access/save')
+      .then((response) => {
+        return response.status === 200;
+      })
+      .catch(() => {
+        return false;
+      })
+  }
+
+}

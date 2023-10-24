@@ -1,0 +1,149 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Collection;
+use Ramsey\Uuid\Uuid;
+use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Notifications\Events\ResetPasswordNotification;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+
+/**
+ * @property int $id ID
+ * @property string $fio ФИО @deprecated
+ * @property string $last_name Фамилия
+ * @property string $first_name Имя
+ * @property string $middle_name Отчество
+ * @property string $gender Пол
+ * @property string $email Email
+ * @property string|null $phone Номер телефона
+ * @property string|null $type Тип пользователя
+ * @property string $password Пароль
+ * @property string $logo Логотип агента
+ * @property bool $is_blocked Пользователь заблокирован
+ * @property bool $receive_email Пользователь согласен получать email уведомления
+ * @property bool $receive_email_sub Пользователь согласен получать email уведомления суб-агентов
+ * @property bool $agree_stock Пользователь согласен участвовать в акции
+ * @property bool $user_for_sign Пользователь для подписания
+ * @property string|null $remember_token
+ * @property int|null $wallet_id
+ * @property string|null $utm UTM метка - откуда пришел
+ *           пользователь
+ * @property string|null $referrer
+ * @property object|array $notification_settings
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $email_verified_at
+ * @property string|null $invited_by_hash Реферальный хеш по которому регистрировался пользователь
+ * @property string $birth_date Дата рождения
+ * @property mixed $two_factor_type
+ * @property mixed $two_factor_secret
+ * @property mixed $two_factor_confirmed_at
+ * @property string $timezone Часовой пояс
+ *
+ * @property-read \App\Models\EntityUser|null $entityUser
+ * @property-read Collection|ModelNote[] $notes Заметки
+ */
+class User extends Authenticatable
+{
+    use HasUuids, HasApiTokens, HasRoles, HasFactory, Notifiable, SoftDeletes;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'fio',
+        'last_name',
+        'first_name',
+        'middle_name',
+        'gender',
+        'phone',
+        'birth_date',
+        'type',
+        'email',
+        'password',
+        'notification_settings',
+        'timezone',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'password' => 'hashed',
+        'receive_email' => 'boolean',
+        'receive_email_sub' => 'boolean',
+        'user_for_sign' => 'boolean',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'email_verified_at' => 'datetime',
+        'notification_settings' => 'array',
+    ];
+
+    /**
+     * @return string
+     */
+    public function getFio(): string
+    {
+        return $this->last_name . ' ' . $this->first_name . ' ' . $this->middle_name;
+    }
+
+    /**
+     * Выслать уведомление о сбросе пароля
+     *
+     * @param string $token
+     *
+     * @return void
+     */
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new ResetPasswordNotification($token));
+    }
+
+    /**
+     * Задать роль пользователю
+     *
+     * @param array|string $role
+     */
+    public function setRole(array|string $role): void
+    {
+        $this->syncRoles($role);
+    }
+
+    /**
+     * Generate a new UUID for the model.
+     */
+    public function newUniqueId(): string
+    {
+        return Uuid::uuid7()->toString();
+    }
+
+    /**
+     * Get the columns that should receive a unique identifier.
+     *
+     * @return array<int, string>
+     */
+    public function uniqueIds(): array
+    {
+        return ['id'];
+    }
+}

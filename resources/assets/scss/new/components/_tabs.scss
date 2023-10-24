@@ -1,0 +1,33 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #dee2e6;
+
+  .tab-item {
+    .tab-link {
+      margin-bottom: -1px;
+      background: 0 0;
+      border: 1px solid transparent;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+
+      &.active {
+        color: #495057;
+        background-color: rgb(var(--color-white));
+        border-color: #dee2e6 #dee2e6 #fff;
+      }
+    }
+  }
+}
+.tabs-content{
+  padding: 15px;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  border-left: 1px solid #dee2e6;
+  border-right: 1px solid #dee2e6;
+  border-bottom: 1px solid #dee2e6;
+}
+
+

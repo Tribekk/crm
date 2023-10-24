@@ -1,0 +1,90 @@
+.page {
+    display: flex;
+}
+
+.page-body {
+    display: flex;
+    align-items: stretch;
+}
+
+.page-content {
+    flex: 1;
+}
+
+.page-head-card {
+    padding-top: 32px;
+    margin-top: -32px;
+}
+
+
+@media (min-width: 1360px) {
+    .full-width__inner {
+        padding-left: calc(-272px + 50vw);
+        padding-right: calc(50vw - 656px);
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1359.98px) {
+    .full-width__inner {
+        padding-left: calc(-128px + 50vw);
+        padding-right: calc(50vw - 480px);
+    }
+}
+
+@media (min-width: 736px) and (max-width: 1359.98px) {
+    .full-width__inner {
+        padding-left: calc(50vw - 304px);
+        padding-right: calc(50vw - 304px);
+    }
+}
+
+
+@media (min-width: 1360px) {
+    .full-width__outer {
+        margin-left: calc(272px - 50vw);
+        margin-right: calc(-50vw + 656px);
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1359.98px) {
+    .full-width__outer {
+        margin-left: calc(128px - 50vw);
+        margin-right: calc(-50vw + 480px);
+    }
+}
+
+@media (min-width: 736px) and (max-width: 1359.98px) {
+
+    .full-width__outer {
+        margin-left: calc(-50vw + 304px);
+        margin-right: calc(-50vw + 304px);
+    }
+}
+
+@media (min-width: 736px) and (max-width: 1359.98px) {
+    .page-body {
+        max-width: 90%;
+        width: 90%;
+        /*width: 608px;
+        max-width: 608px;*/
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 1360px) {
+    .page-body {
+        max-width: 1312px;
+        width: 1312px;
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1359.98px) {
+    .page-body {
+        max-width: 90%;
+        width: 90%;
+        /*max-width: 960px;
+        width: 960px;*/
+        margin: 0 auto;
+    }
+}

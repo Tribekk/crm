@@ -1,0 +1,142 @@
+
+:root {
+  --color-primary: 255 207 17;
+  --color-primary-2: 242 175 41;
+  --color-background: 255 254 251;
+  --color-mint: 235 245 238;
+
+  --color-text-on-primary-bg: 7 7 10;
+  --color-white: 255 255 255;
+  --color-black: 7 7 10;
+
+  --color-secondary: 226 232 240;
+  --color-success: 132 204 22;
+  --color-info: 6 182 212;
+  --color-warning: 245 158 11;
+  --color-pending: 249 115 22;
+  --color-danger: 185 28 28;
+  --color-light: 241 245 249;
+  --color-dark: 30 41 59;
+  --color-orange: 255 165 0;
+
+  --color-gray-50: 249 250 251;
+  --color-gray-100: 243 244 246;
+  --color-gray-200: 229 231 235;
+  --color-gray-300: 209 213 219;
+  --color-gray-400: 156 163 175;
+  --color-gray-500: 107 114 128;
+  --color-gray-600: 75 85 99;
+  --color-gray-700: 55 65 81;
+  --color-gray-800: 31 41 55;
+  --color-gray-900: 17 24 39;
+
+  --color-green-50: 236 253 245;
+  --color-green-100: 209 250 229;
+  --color-green-200: 167 243 208;
+  --color-green-300: 110 231 183;
+  --color-green-400: 52 211 153;
+  --color-green-500: 16 185 129;
+  --color-green-600: 5 150 105;
+  --color-green-700: 4 120 87;
+  --color-green-800: 6 95 70;
+  --color-green-900: 6 78 59;
+
+  --color-red-50: 254 242 242;
+  --color-red-100: 254 226 226;
+  --color-red-200: 254 202 202;
+  --color-red-300: 252 165 165;
+  --color-red-400: 248 113 113;
+  --color-red-500: 239 68 68;
+  --color-red-600: 220 38 38;
+  --color-red-700: 185 28 28;
+  --color-red-800: 153 27 27;
+  --color-red-900: 127 29 29;
+
+  --color-yellow-50: 255 251 235;
+  --color-yellow-100: 254 243 199;
+  --color-yellow-200: 253 230 138;
+  --color-yellow-300: 252 211 77;
+  --color-yellow-400: 251 191 36;
+  --color-yellow-500: 245 158 11;
+  --color-yellow-600: 217 119 6;
+  --color-yellow-700: 180 83 9;
+  --color-yellow-800: 255 207 17;
+  --color-yellow-900: 255 207 17;
+
+  --color-blue-50: 239 246 255;
+  --color-blue-100: 219 234 254;
+  --color-blue-200: 191 219 254;
+  --color-blue-300: 147 197 253;
+  --color-blue-400: 96 165 250;
+  --color-blue-500: 59 130 246;
+  --color-blue-600: 37 99 235;
+  --color-blue-700: 29 78 216;
+  --color-blue-800: 30 64 175;
+  --color-blue-900: 30 58 138;
+
+
+  --color-slate-50: 255 255 255;
+  --color-slate-100: 241 245 249;
+  --color-slate-200: 226 232 240;
+  --color-slate-300: 203 213 225;
+  --color-slate-400: 148 163 184;
+  --color-slate-500: 100 116 139;
+  --color-slate-600: 71 85 105;
+  --color-slate-700: 51 65 85;
+  --color-slate-800: 30 41 59;
+  --color-slate-900: 15 23 42;
+}
+
+
+.dark {
+  --color-primary: 189 154 33;
+  --color-primary-2: 242 175 41;
+  --color-success: 102 158 16;
+  --color-info: 4 151 177;
+}
+
+.dark {
+  --color-darkmode-100: 234 234 234;
+  --color-darkmode-200: 181 180 180;
+  --color-darkmode-300: 157 156 156;
+  --color-darkmode-400: 130 129 129;
+  --color-darkmode-500: 123 122 122;
+  --color-darkmode-600: 89 88 88;
+  --color-darkmode-700: 53 52 52;
+  --color-darkmode-800: 37 35 36;
+  --color-darkmode-900: 30 28 29;
+}
+
+// Blue
+.theme-1 {
+  --color-primary: 0 119 204;
+  --color-primary-2: 0 100 189;
+  --color-text-on-primary-bg: 255 255 255
+}
+
+.dark.theme-1 {
+  --color-primary: 29 78 216;
+  --color-primary-2: 29 78 216;
+}
+
+// Green
+.theme-2 {
+  --color-primary: 12 122 94;
+  --color-secondary: 226 232 240;
+  --color-text-on-primary-bg: 255 255 255
+}
+
+.dark.theme-2 {
+  --color-primary: 29 78 216;
+  --color-primary-2: 29 78 216;
+}
+
+.theme-3 {
+  --color-primary: 66 62 166;
+  --color-secondary: 226 232 240;
+  --color-text-on-primary-bg: 255 255 255
+}
+
+.dark.theme-3 {
+  --color-primary: 67 56 202;
+}

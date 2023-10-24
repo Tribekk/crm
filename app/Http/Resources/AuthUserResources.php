@@ -1,0 +1,53 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Resources;
+
+use App\Http\Resources\Wallet\WalletResources;
+use App\Models\User;
+use App\Service\Broadcast\BroadcastCentrifugoService;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * Class UserResources
+ *
+ * Информация об авторизованном пользователе
+ *
+ * @mixin User
+ *
+ * @package App\Http\Resources
+ * @author  yzen.dev
+ */
+class AuthUserResources extends JsonResource
+{
+    /**
+     * @param Request $request
+     *
+     * @return array
+     */
+    public function toArray($request): array
+    {
+        $data = [
+            'id' => $this->id,
+            'fioStr' => $this->fio,
+            'lastName' => $this->last_name,
+            'firstName' => $this->first_name,
+            'middleName' => $this->middle_name,
+            'timezone' => $this->timezone,
+            'gender' => $this->gender,
+            'type' => $this->type,
+            'email' => $this->email,
+            'phone' => $this->phone,
+            'birthDate' => $this->birth_date,
+            'receiveEmail' => $this->receive_email,
+            'isBlocked' => $this->is_blocked,
+        ];
+
+        $data['role'] = $this->getRoleNames();
+        $data['permissions'] = $this->getAllPermissions()->pluck('name');
+
+        return $data;
+    }
+}

@@ -1,0 +1,4 @@
+.Vue-Toastification__container.top-right {
+  // Делаем на единицу больше чем z-index модальных окон
+  z-index: 70001;
+}

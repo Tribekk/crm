@@ -1,0 +1,127 @@
+
+select,.select {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-clip: border-box;
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  color-adjust: exact;
+
+  appearance: none;
+  border-color: #6b7280;
+  border-width: 1px;
+  border-radius: 0.375rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  background-color: #fff;
+  box-shadow: 0 3px 20px #0000000b;
+  line-height: 1.5rem;
+  height: 3rem;
+  --yo-shadow: 0 0 #0000;
+
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    --yo-ring-inset: var(--yo-empty, );
+    --yo-ring-offset-width: 0px;
+    --yo-ring-offset-color: #fff;
+    --yo-ring-color: #2563eb;
+    --yo-ring-offset-shadow: var(--yo-ring-inset) 0 0 0 var(--yo-ring-offset-width) var(--yo-ring-offset-color);
+    --yo-ring-shadow: var(--yo-ring-inset) 0 0 0 calc(1px + var(--yo-ring-offset-width)) var(--yo-ring-color);
+    box-shadow: var(--yo-ring-offset-shadow),var(--yo-ring-shadow),var(--yo-shadow);
+    border-color: #2563eb;
+  }
+
+  &:disabled {
+    background-color: rgb(var(--color-gray-200));
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  &._error {
+    border: 1px solid rgba(221, 34, 34, 0.67);
+  }
+
+  option {
+    &:checked{
+      background: rgb(var(--color-slate-800));
+    }
+    &:hover{
+      background: rgb(var(--color-slate-600));
+    }
+  }
+}
+
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset,0 3px 20px #0000000b !important;
+}
+
+
+.select_rounded,
+select._rounded {
+  border-radius: 25px;
+}
+
+.select_banks {
+  width: 200px;
+  padding: 0.375rem 1rem 0.375rem 50px;
+  background-image: url('@/images/icons/bank.png'),  url('@/images/icons/down-arrow.png');
+  background-size: 24px 24px, 16px 16px;
+  background-position: 15px, right 20px bottom 45%;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+}
+.vue-multi-select {
+  width: 100%;
+
+  .checkboxLayer{
+    max-width: 500px;
+    left: 0;
+    right: auto !important;
+    .selectList{
+
+      .selectItem,
+      .selectItemDeactive{
+        padding-left: 20px;
+        white-space: normal;
+        span{
+          margin: 0;
+        }
+      }
+    }
+
+  }
+
+  .btn-select.btn{
+    width: 100%;
+    padding: 0.375rem 1rem;
+    font-size: 1rem;
+    background-color: rgb(var(--color-gray-50));
+    color: rgb(var(--color-gray-700));
+    font-weight: 400;
+    text-transform: capitalize;
+
+    line-height: 1.5;
+    border: 1px solid #ced4da;
+    min-height: 38px !important;
+    text-align: left;
+
+    .caret {
+      position: absolute;
+      top: 50%;
+      margin: -2px 0 0;
+      right: 4px;
+    }
+  }
+}

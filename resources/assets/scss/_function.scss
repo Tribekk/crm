@@ -1,0 +1,7 @@
+@function rgbColor($color) {
+  @return rgb(var($color));
+}
+
+@function rgbaColor($color, $opacity) {
+  @return rgba(var($color), $opacity);
+}

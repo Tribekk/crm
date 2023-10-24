@@ -1,0 +1,29 @@
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  appearance: none;
+  border-radius: 0.25rem;
+  background-color: #fff;
+  color: rgb(var(--color-gray-700));
+  border-color: #6b7280;
+  border-width: 1px;
+  line-height: 1.5rem;
+  --tw-shadow: 0 0 #0000;
+
+  &:disabled {
+    background-color: rgb(var(--color-gray-100));
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+}
+textarea::placeholder {
+  opacity: 1;
+  color: #9ca3af;
+}
+.resize-none {
+  resize: none;
+}

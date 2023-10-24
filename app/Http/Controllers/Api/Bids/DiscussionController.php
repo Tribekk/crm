@@ -1,0 +1,160 @@
+<?php
+
+namespace App\Http\Controllers\Api\Bids;
+
+use App\Http\ApiResponse;
+use App\Http\Requests\Bid\Discussion\DeleteDiscussionSigningMessageRequest;
+use App\Http\Requests\Bid\Discussion\DownloadMessageFileRequest;
+use App\Http\Requests\Bid\Discussion\PostMessageRequest;
+use App\Http\Requests\Bid\Discussion\SaveDiscussionSignedDocumentsRequest;
+use App\Http\Resources\Bid\Discussion\DiscussionMessageResource;
+use App\Models\Bids\Bid;
+use App\Service\Bid\Chat\ChatService;
+use App\Service\Bid\Chat\DTO\CancelSigningDto;
+use App\Service\Bid\Chat\DTO\CreateMessageDto;
+use ClassTransformer\Exceptions\ClassNotFoundException;
+use ClassTransformer\Hydrator;
+use Illuminate\Http\JsonResponse;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+
+class DiscussionController extends Controller
+{
+    public function __construct(
+        private ChatService $chatService
+    )
+    {
+    }
+
+    /**
+     * @param Bid $bid
+     *
+     * @return JsonResponse
+     */
+    public function getDiscussion(Bid $bid): JsonResponse
+    {
+        $data = $this->chatService->getDiscussion($bid);
+
+        return ApiResponse::success(['discussion' => DiscussionMessageResource::collection($data)]);
+    }
+
+    /**
+     * @param Bid $bid
+     * @param PostMessageRequest $request
+     *
+     * @return JsonResponse
+     * @throws ClassNotFoundException
+     */
+    public function postMessage(Bid $bid, PostMessageRequest $request): JsonResponse
+    {
+        $data = (new Hydrator())->create(CreateMessageDto::class, [
+            'userId' => $request->user()->id,
+            'message' => $request->get('message'),
+            'withSign' => $request->get('withSign'),
+            'attachedFiles' => $request->get('attachedFiles'),
+            'date' => now(),
+        ]);
+        $message = $this->chatService->postMessage($bid, $data);
+
+        return ApiResponse::success(DiscussionMessageResource::make($message));
+    }
+
+    /**
+     * Скачать файл
+     *
+     * @param Bid $bid
+     * @param DownloadMessageFileRequest $request
+     *
+     * @return BinaryFileResponse
+     */
+    public function downloadFile(
+        Bid                        $bid,
+        DownloadMessageFileRequest $request
+    ): BinaryFileResponse
+    {
+        $content = $this->chatService->getDiscussionFileContent($bid->external_id, $request->storedName, $request->messageId);
+        $disk = Storage::disk('local');
+        $location = 'temp/' . $bid->id . '/' . $request->storedName;
+        $disk->put($location, $content);
+
+        return ApiResponse::download($disk->path($location), $request->originalName)->deleteFileAfterSend();
+    }
+
+    /**
+     * @param Bid $bid
+     *
+     * @return JsonResponse
+     */
+    public function getSigningInfo(Bid $bid): JsonResponse
+    {
+        $response = $this->chatService->getDiscussionSigningInfo($bid);
+
+        return ApiResponse::success($response);
+    }
+
+    /**
+     * @param \App\Models\Bid $bid
+     * @param \App\Source\PartnerIntegration\YoRobot\YoRobotBidService $service
+     *
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
+     */
+    public function getBase64Documents(Bid $bid): JsonResponse
+    {
+        $response = $this->chatService->getDiscussionBase64Documents($bid->external_id);
+
+        return ApiResponse::success($response);
+    }
+
+    /**
+     * @param \App\Models\Bid $bid
+     * @param \App\Http\Requests\Bid\SaveDiscussionSignedDocumentsRequest $request
+     * @param \App\Source\PartnerIntegration\YoRobot\YoRobotBidService $service
+     *
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
+     */
+    public function saveSignedDocuments(
+        Bid                                  $bid,
+        SaveDiscussionSignedDocumentsRequest $request,
+    ): JsonResponse
+    {
+        $this->chatService->saveDiscussionSignedDocuments($bid->external_id, $request->all());
+
+        return ApiResponse::success();
+    }
+
+    /**
+     * @param Bid $bid
+     * @param DeleteDiscussionSigningMessageRequest $request
+     * @return JsonResponse
+     * @throws \Exception
+     */
+    public function deleteSigningMessage(
+        Bid                                   $bid,
+        DeleteDiscussionSigningMessageRequest $request,
+    ): JsonResponse {
+        $dto = new CancelSigningDto();
+        $dto->messageId = $request->get('messageId');
+        $this->chatService->deleteDiscussionSigningMessage($bid, $dto);
+
+        return ApiResponse::success();
+    }
+
+    /**
+     * Сообщения в чате прочитаны
+     *
+     * @param \App\Models\Bids\Bid $bid
+     *
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \Exception
+     */
+    public function readChat(Bid $bid): JsonResponse
+    {
+        $bid->have_unread_messages = false;
+        $bid->save();
+
+        return ApiResponse::success();
+    }
+}

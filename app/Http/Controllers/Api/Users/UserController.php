@@ -1,0 +1,160 @@
+<?php
+namespace App\Http\Controllers\Api\Users;
+
+use App\ActivityEvents\UserEvent;
+use App\Http\ApiResponse;
+use App\Http\Requests\User\UpdateUserPermissionRequest;
+use App\Http\Requests\User\UpdateUserRequest;
+use App\Http\Resources\User\UserListResources;
+use App\Http\Resources\User\UserWithRoleResources;
+use App\Models\User;
+use App\Repository\User\UserRepository;
+use App\Service\Auth\AuthService;
+use App\Service\User\DTO\UpdateUser;
+use App\Service\User\UserService;
+use ClassTransformer\ClassTransformer;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+/**
+ * Class UserController
+ *
+ * @package App\Http\Controllers\Admin
+ */
+final class UserController
+{
+    /**
+     * UserController constructor.
+     *
+     * @param \App\Repository\User\UserRepository $userRepository
+     * @param \App\Service\User\UserService $userService
+     */
+    public function __construct(
+        private UserRepository $userRepository,
+        private UserService    $userService,
+    )
+    {
+    }
+
+    /**
+     * Получить список пользователей
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function index(Request $request)
+    {
+        $data = $this->userRepository->allByFilter($request->all());
+
+        return ApiResponse::success(new UserListResources($data));
+    }
+
+    /**
+     * Получить информацию об пользователе
+     *
+     * @param User $user
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function show(User $user): JsonResponse
+    {
+        return ApiResponse::success(UserWithRoleResources::make($user));
+    }
+
+    /**
+     * Получить токен для авторизации
+     *
+     * @param \App\Models\User $user
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function getAuthToken(User $user, AuthService $authService): JsonResponse
+    {
+        UserEvent::getAuthLinkEvent($user);
+
+        return ApiResponse::success(['hash' => $authService->getAuthHash($user)]);
+    }
+
+    /**
+     * Изменить информацию о пользователе
+     *
+     * @param \App\Models\User $user
+     * @param \App\Http\Requests\User\UpdateUserRequest $updateUserRequest
+     *
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws \ReflectionException
+     */
+    public function update(User $user, UpdateUserRequest $updateUserRequest): JsonResponse
+    {
+        $dto = ClassTransformer::transform(UpdateUser::class, $updateUserRequest->toArray());
+        $this->userService->update($user, $dto);
+
+        return ApiResponse::success(UserWithRoleResources::make($user));
+    }
+
+    /**
+     * Удалить пользователя
+     *
+     * @param \App\Models\User $user
+     *
+     *
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws \ReflectionException
+     */
+    public function delete(User $user): JsonResponse
+    {
+        $this->userService->delete($user);
+
+        return ApiResponse::success();
+    }
+
+    /**
+     * Заблокировать/разблокировать пользователя
+     *
+     * @param \App\Models\User $user
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function toggleBlock(User $user): JsonResponse
+    {
+        $this->userService->toggleBlock($user);
+        UserEvent::blockedEvent($user);
+
+        return ApiResponse::success();
+    }
+
+    /**
+     * Получить все права пользователя которые у него есть через роли, так и на прямую назначенные.
+     *
+     * @param User $user
+     *
+     * @return JsonResponse
+     */
+    public function getPermissionByUser(User $user): JsonResponse
+    {
+        $data['roles'] = $user->roles()->get()->pluck('name');
+
+        $data['permissions'] = $user->getAllPermissions()->pluck('name');
+        return ApiResponse::success($data);
+    }
+
+    /**
+     * Изменить права доступа у пользователя
+     *
+     * @param User $user
+     * @param UpdateUserPermissionRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function updatePermissionUser(User $user, UpdateUserPermissionRequest $request): JsonResponse
+    {
+        $user->syncRoles($request->roles);
+        $user->syncPermissions($request->permissions);
+
+        $data['roles'] = $user->roles()->get()->pluck('name');
+        $data['permissions'] = $user->getAllPermissions()->pluck('name');
+
+        return ApiResponse::success($data);
+    }
+}

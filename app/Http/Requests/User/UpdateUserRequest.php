@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Requests\User;
+
+use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Foundation\Http\FormRequest;
+
+/**
+ * Class UpdateUserRequest
+ *
+ * @property-read string $fio
+ * @property-read string $email
+ * @property-read string $phone
+ * @property-read string $password
+ * @property-read string $passwordConfirmation
+ * @package App\Http\Requests\User
+ */
+class UpdateUserRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+    
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules(): array
+    {
+        return [
+            'lastName' => 'sometimes|string|max:50',
+            'firstName' => 'sometimes|string|max:50',
+            'middleName' => 'sometimes|string|max:50',
+            'gender' => 'sometimes|string|max:50',
+            'email' => "sometimes|string|email|unique:users,email,$this->id,id",
+            'phone' => 'sometimes|string',
+            'timezone' => ['sometimes', 'timezone'],
+            'password' => ['sometimes', 'nullable', 'string', 'min:6'],
+            'passwordConfirmation' => ['required_with:password', 'nullable', 'string', 'min:6', 'same:password'],
+        ];
+    }
+}

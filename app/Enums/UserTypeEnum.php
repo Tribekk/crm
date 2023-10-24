@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Enums;
+
+use MyCLabs\Enum\Enum;
+
+/**
+ * Class UserTypeEnum
+ * Типы пользователя
+ *
+ * @method static UserTypeEnum TYPE_ENTITY() Принципал
+ * @method static UserTypeEnum TYPE_EMPLOYEE() Сотрудник
+ *
+ * @method static UserTypeEnum from($value)
+ *
+ * @package App\Enums
+ */
+class UserTypeEnum extends Enum
+{
+    /** Администратор */
+    public const TYPE_EMPLOYEE = 'employee';
+
+    /** Принципал */
+    public const TYPE_ENTITY = 'entity';
+
+    protected static array $titles = [
+        self::TYPE_EMPLOYEE => 'Сотрудник',
+        self::TYPE_ENTITY => 'Прямой клиент',
+    ];
+
+    /**
+     * @return null|string
+     */
+    public function getTitle(): ?string
+    {
+        return self::$titles[$this->getValue()] ?? null;
+    }
+}

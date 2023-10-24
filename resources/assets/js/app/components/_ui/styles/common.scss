@@ -1,0 +1,44 @@
+@mixin disabled-btn {
+  background-color: var(--color-gray-100);
+  border-color: var(--color-gray-100);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .yo-button._sm-12 {
+    width: 100%;
+  }
+}
+
+.yo-button {
+
+  &._disabled {
+    .btn {
+      @include disabled-btn;
+    }
+  }
+
+  &.btn {
+    &._disabled {
+      @include disabled-btn;
+    }
+  }
+
+
+  &._loading {
+
+    .btn {
+      position: relative;
+      @include disabled-btn;
+
+      .spinner-block {
+        border-radius: 8px;
+      }
+
+      &[disabled] {
+        opacity: 1;
+      }
+    }
+  }
+}

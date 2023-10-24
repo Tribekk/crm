@@ -1,0 +1,42 @@
+.yo-simple-dropdown {
+  .yo-simple-dropdown__arrow {
+    margin-left: .5em;
+  }
+
+}
+
+.yo-simple-dropdown__list-wrapper {
+  position: relative;
+
+  .yo-simple-dropdown__list {
+    position: absolute;
+    min-width: 140px;
+    border: 1px solid;
+    border-radius: 8px;
+    background: var(--color-gray-25);
+    border-color: var(--color-gray-50);
+    z-index: 4;
+    font-size: initial;
+
+    .yo-simple-dropdown__item {
+      padding: 10px;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--color-gray-50);
+      }
+    }
+  }
+
+  &._bottom-direction {
+    .yo-simple-dropdown__list {
+      top: 0;
+    }
+  }
+
+  &._top-direction {
+    .yo-simple-dropdown__list {
+      bottom: 0;
+    }
+  }
+}

@@ -1,0 +1,851 @@
+import Vue from "vue";
+import Router from "vue-router";
+import Store from "./store/store";
+
+Vue.use(Router);
+
+
+let Error403 = () => import("@app/modules/Base/Errors/Error403.vue");
+let Error404 = () => import("@app/modules/Base/Errors/Error404.vue");
+let ErrorSessionAlreadyExists = () => import("@app/modules/Base/Errors/ErrorSessionAlreadyExists.vue");
+
+let TelegramConnectIndex = () => import ('@app/modules/Base/TelegramConnect/Index.vue');
+let Notification = () => import ('@app/modules/Base/Notification/Index.vue');
+let SearchResultIndex = () => import ('@app/modules/Base/Search/ResultIndex.vue');
+let Contacts = () => import ('@app/modules/Base/Contacts/Index.vue');
+let NewsShow = () => import ('@app/modules/Base/News/Show/Index.vue');
+let IndexPage = () => import ('@app/Page/Index/Index.vue');
+
+let AnalyticsIndex = () => import ('@app/Page/Analytics/Client/Index.vue');
+let AdminAnalyticsIndex = () => import ('@app/Page/Analytics/Admin/Index.vue');
+let BidListIndex = () => import ('@app/Page/Bid/List/Index.vue');
+
+let SettingsIndex = () => import ('@app/Page/Settings/Index.vue');
+let SettingsProfile = () => import ('@app/Page/Settings/SubPage/Profile.vue');
+let SettingsNotifications = () => import ('@app/Page/Settings/SubPage/Notifications.vue');
+let SettingsDocuments = () => import ('@app/Page/Settings/SubPage/Documents.vue');
+let SettingsEntity = () => import ('@app/Page/Settings/SubPage/ClientEntity.vue');
+let SecurityPage = () => import ('@app/Page/Settings/SubPage/SecurityPage.vue');
+
+let GosWinnersList = () => import ('@app/Page/GosWinners/List/Index.vue');
+let NewsIndex = () => import ('@app/Page/News/Index.vue');
+let NewsCreate = () => import ('@app/Page/News/Create/Index.vue');
+let NewsUpdate = () => import ('@app/Page/News/Update/Index.vue');
+let UsersCreate = () => import ('@app/Page/Users/Create/Index.vue');
+let UsersList = () => import ('@app/Page/Users/List/Index.vue');
+let UsersShow = () => import ('@app/Page/Users/Show/Index.vue');
+let UsersShowProfile = () => import ('@app/Page/Users/Show/Pages/Profile/Profile.vue');
+let UsersShowPermission = () => import ('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
+let SelectNewProduct = () => import ('@app/Page/Bid/SelectProduct/SelectNewProduct.vue');
+let CreateBg = () => import ('@app/Page/Bid/Create/CreateBg/CreateBg.vue');
+let CreateBgClassic = () => import ('@app/Page/Bid/Create/CreateBg/Classic/CreateBg.vue');
+let CreateBgCommercial = () => import ('@app/Page/Bid/Create/CreateBg/Commercial/CreateBg.vue');
+let CreateBgCorp = () => import ('@app/Page/Bid/Create/CreateBg/Corp/CreateBg.vue');
+let CreateCredit = () => import ('@app/Page/Bid/Create/CreateCredit/CreateCredit.vue');
+let ContinueCreateIndex = () => import ('@app/modules/Client/Bid/ContinueCreate/Index.vue');
+let EntitiesIndex = () => import ('@app/modules/Base/Entities/Index.vue');
+let EntityDetails = () => import ('@app/modules/Base/Entities/EntityDashboard/Index.vue');
+
+let CalculatorIndex = () => import ('@app/Page/Calculator/Index.vue');
+let ProjectSettingsIndex = () => import ('@app/Page/ProjectSettings/Index.vue');
+let FeedbackSettingIndex = () => import ('@app/Page/ProjectSettings/Feedback/Index.vue');
+let FeedbackSettingJivoIndex = () => import ('@app/Page/ProjectSettings/Feedback/Jivosite/Index.vue');
+let CrmSettingIndex = () => import ('@app/Page/ProjectSettings/Crm/Index.vue');
+let MailingSettingIndex = () => import ('@app/Page/ProjectSettings/Mailing/Index.vue');
+let SourceSettingIndex = () => import ('@app/Page/ProjectSettings/Source/Index.vue');
+let MetrikaSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Index.vue');
+let MetrikaYandexSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Yandex/Index.vue');
+let MetrikaGoogleSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Google/Index.vue');
+
+let AgentsActShowActs = () => import("@app/modules/Client/AgentAct/Index.vue");
+
+const ClientBidIndex = () => import("@app/modules/Client/Bid/New/ClientBidIndex.vue");
+const ClientQuestionnaire = () => import("@app/modules/Client/Bid/New/Questionnaire/ClientQuestionnaire.vue");
+const BidCard = () => import("@app/modules/Client/Bid/New/Card/Card.vue");
+const ClientBalances = () => import("@app/modules/Client/Bid/New/Balances/ClientBalances.vue");
+const ClientDocuments = () => import("@app/modules/Client/Bid/New/Documents/ClientDocuments/ClientDocuments.vue");
+const ClientSigning = () => import("@app/modules/Client/Bid/New/ClientSigning/ClientSigning.vue");
+const ClientOffer = () => import("@app/modules/Client/Bid/New/Offer/Offer.vue");
+const ClientDiscussions = () => import('@app/modules/Client/Bid/New/Discussions/Discussions.vue');
+const ClientChanges = () => import('@app/modules/Client/Bid/New/Changes/ClientChanges.vue');
+const BidControlPanel = () => import('@app/modules/Client/Bid/New/ControlPanel/ControlPanel.vue');
+const ClientSigningPage = () => import('@app/modules/Client/Bid/New/ClientSigningPage/ClientSigningPage.vue');
+const RelatedBids = () => import("@app/modules/Client/Bid/New/RelatedBids/RelatedBids.vue");
+let BidComments = () => import ('@app/modules/Client/Bid/View/Comments/Index.vue');
+
+// MANAGER BID
+const ManagerBidIndex = () => import("@app/Page/Bid/Show/Manager/ManagerBidIndex.vue");
+const ManagerBidQuestionnaire = () => import("@app/Page/Bid/Show/Manager/Questionnaire/ClientQuestionnaire.vue");
+const ManagerBidCard = () => import("@app/Page/Bid/Show/Manager/Card/Card.vue");
+const ManagerBidBalances = () => import("@app/Page/Bid/Show/Manager/Balances/ClientBalances.vue");
+const ManagerBidDocuments = () => import("@app/Page/Bid/Show/Manager/Documents/ClientDocuments/ClientDocuments.vue");
+const ManagerBidOffer = () => import("@app/Page/Bid/Show/Manager/Offer/Offer.vue");
+const ManagerBidDiscussions = () => import('@app/Page/Bid/Show/Manager/Discussions/Discussions.vue');
+const ManagerBidControlPanel = () => import('@app/Page/Bid/Show/Manager/ControlPanel/ControlPanel.vue');
+const ManagerRelatedBids = () => import("@app/Page/Bid/Show/Manager/RelatedBids/RelatedBids.vue");
+const ManagerBidScoring = () => import("@app/Page/Bid/Show/Manager/Scoring/Index.vue");
+let ManagerBidComments = () => import ('@app/modules/Client/Bid/View/Comments/Index.vue');
+// END MANAGER BID
+
+
+const ArticleShow = () => import('@app/modules/Base/Article/Article.vue');
+const BanksDocuments = () => import('@app/modules/Base/BanksDocuments/Index.vue');
+const BanksConditions = () => import('@app/modules/Base/BanksConditions/Index.vue');
+const ClientSuccessSigning = () => import('@app/modules/Client/Bid/SinglePage/SuccessSigning.vue');
+
+const MyClientsIndex = () => import('@app/modules/Client/MyClients/Index.vue');
+const MyClientsForm = () => import('@app/modules/Client/MyClients/Form.vue');
+const ActivityUserIndex = () => import('@app/Page/History/Activity/User/Index.vue');
+
+
+const router = new Router({
+    mode: "history",
+    base: 'app',
+    routes: [
+      {
+        name: "client-success-signing",
+        path: "/client/success-signing",
+        component: ClientSuccessSigning,
+        meta: {
+          title: "Успешно подписано!"
+        }
+      },
+      {
+        name: "social-telegram-connect",
+        path: "/auth/social/telegram/connect",
+        component: TelegramConnectIndex,
+        meta: {
+          title: "Подключение Telegram Бота"
+        }
+      },
+      {
+        name: "analytics-index",
+        path: "/analytics",
+        component: AnalyticsIndex,
+      },
+      {
+        name: "admin-analytics-index",
+        path: "/analytics/app",
+        component: AdminAnalyticsIndex,
+        meta: {
+          auth: true,
+          title: "Аналитика",
+          userTypes: ["admin"]
+        }
+      },
+      {
+        // для мобилки
+        name: "news-view",
+        path: "/news/:id",
+        component: NewsShow,
+        props: true,
+      },
+      {
+        path: "/",
+        redirect: {name: "index"}
+      },
+      {
+        name: "index",
+        path: "/",
+        component: IndexPage,
+        meta: {
+          title: "Заявки"
+        }
+      },
+      {
+        name: "search-index",
+        path: "/search",
+        component: SearchResultIndex,
+        meta: {
+          title: "Результат поиска"
+        }
+      },
+      {
+        name: "notification-index",
+        path: "/notification",
+        component: Notification,
+        meta: {
+          title: "Уведомления"
+        }
+      },
+      {
+        name: "continue-create-bid",
+        path: "/bids/:id/continue",
+        alias: "/bids/:id/go-to-browser",
+        component: ContinueCreateIndex,
+        props: true,
+        meta: {
+          title: "Заявка"
+        }
+      },
+      {
+        path: "/sign-bid/:hash",
+        name: "sign-bid-by-hash",
+      },
+      {
+        path: "/sign-bid-new/:hash?",
+        name: "sign-bid-by-hash-new",
+        component: ClientSigningPage,
+      },
+      {
+        name: "bid-list",
+        path: "/bids",
+        component: BidListIndex,
+        meta: {
+          title: "Заявки"
+        }
+      },
+      {
+        name: "manager-bid-list",
+        path: "/manager/bids",
+        component: BidListIndex,
+        meta: {
+          title: "Заявки"
+        }
+      },
+
+      {
+        path: "/manager/bids/:id",
+        name: "manager-bid-index",
+        component: ManagerBidIndex,
+        meta: {
+          isManualRedirect: true,
+          isBidSubPage: true,
+        },
+        children: [
+          {
+            path: "card",
+            name: "manager-bid-card",
+            component: ManagerBidCard,
+            meta: {
+              title: 'Анкета',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "questionnaire",
+            name: "manager-bid",
+            component: ManagerBidQuestionnaire,
+            meta: {
+              title: 'Анкета',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "balances",
+            name: "manager-bid-balances",
+            component: ManagerBidBalances,
+            meta: {
+              title: 'Балансы',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "documents",
+            name: "manager-bid-documents",
+            component: ManagerBidDocuments,
+            meta: {
+              title: 'Документы',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "offer",
+            name: "manager-bid-offer",
+            component: ManagerBidOffer,
+            meta: {
+              title: 'Выпуск',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "discussions",
+            name: "manager-bid-discussions",
+            component: ManagerBidDiscussions,
+            meta: {
+              title: 'Чат',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "comment",
+            name: "bid-manager-comment",
+            component: ManagerBidComments,
+            meta: {
+              title: "Комментарий Заявки",
+              isBidSubPage: true,
+            }
+          },
+          {
+            path: "scoring",
+            name: "bid-manager-scoring",
+            component: ManagerBidScoring,
+            meta: {
+              title: "Комментарий Заявки",
+              isBidSubPage: true,
+            }
+          },
+          {
+            path: "control-panel",
+            name: "bid-control-panel",
+            component: ManagerBidControlPanel,
+            meta: {
+              userTypes: ["admin"],
+              title: "Панель управления",
+              isBidSubPage: true,
+            }
+          },
+          {
+            path: "related-bids",
+            name: "manager-bid-related-bids",
+            component: ManagerRelatedBids,
+            meta: {
+              title: 'Связанные заявки',
+              isBidSubPage: true,
+            },
+          }
+        ]
+      },
+
+      {
+        path: "/bids/:id",
+        name: "client-bid-index-new",
+        component: ClientBidIndex,
+        meta: {
+          isManualRedirect: true,
+          isBidSubPage: true,
+        },
+        children: [
+          {
+            path: "card",
+            name: "client-bid-card",
+            component: BidCard,
+            meta: {
+              title: 'Анкета',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "questionnaire",
+            name: "client-bid-new",
+            component: ClientQuestionnaire,
+            meta: {
+              title: 'Анкета',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "balances",
+            name: "client-bid-new-balances",
+            component: ClientBalances,
+            meta: {
+              title: 'Балансы',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "documents",
+            name: "client-bid-new-documents",
+            component: ClientDocuments,
+            meta: {
+              title: 'Документы',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "signing",
+            name: "client-bid-new-signing",
+            component: ClientSigning,
+            meta: {
+              title: 'Подписание',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "offer",
+            name: "client-bid-new-offer",
+            component: ClientOffer,
+            meta: {
+              title: 'Выпуск',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "discussions",
+            name: "client-bid-new-discussions",
+            component: ClientDiscussions,
+            meta: {
+              title: 'Чат',
+              isBidSubPage: true,
+            },
+          },
+          {
+            path: "changes",
+            name: "client-bid-new-changes",
+            component: ClientChanges,
+            meta: {
+              title: 'Изменения в гарантию'
+            },
+          },
+          {
+            path: "comment",
+            name: "bid-comment",
+            component: BidComments,
+            meta: {
+              title: "Комментарий Заявки",
+              isBidSubPage: true,
+            }
+          },
+          {
+            path: "control-panel",
+            name: "bid-control-panel",
+            component: BidControlPanel,
+            meta: {
+              userTypes: ["admin"],
+              title: "Панель управления",
+              isBidSubPage: true,
+            }
+          },
+          {
+            path: "related-bids",
+            name: "client-bid-related-bids",
+            component: RelatedBids,
+            meta: {
+              title: 'Связанные заявки',
+              isBidSubPage: true,
+            },
+          }
+        ]
+      },
+
+      {
+        name: "create-bid",
+        path: "/products/new",
+        component: SelectNewProduct,
+        meta: {
+          userTypes: ["entity", "agent", "sub_agent"],
+          middleware: () => {
+            if (Store.getters['user/isSubAgent']) {
+              return Store.getters['user/subAgent/hasCreateBid'];
+            }
+            return true;
+          },
+          title: "Выбор продукта"
+        }
+      },
+      {
+        name: "create-bid-bg",
+        path: "/products/new/bg",
+        component: CreateBg,
+        meta: {
+          middleware: () => {
+            return Store.getters['user/hasPermission']('bids.create');
+          },
+          title: "Создание заявки"
+        }
+      },
+      {
+        name: "create-bid-bg-classic",
+        path: "/products/new/bg/classic",
+        component: CreateBgClassic,
+        meta: {
+          middleware: () => {
+            return Store.getters['user/hasPermission']('bids.create');
+          },
+          title: "Создание заявки на БГ"
+        }
+      },
+      {
+        name: "create-bid-bg-commercial",
+        path: "/products/new/bg/commercial",
+        component: CreateBgCommercial,
+        meta: {
+          middleware: () => {
+            return Store.getters['user/hasPermission']('bids.create');
+          },
+          title: "Создание заявки на КБГ"
+        }
+      },
+      {
+        name: "create-bid-bg-corp",
+        path: "/products/new/bg/corp",
+        component: CreateBgCorp,
+        meta: {
+          middleware: () => {
+            return Store.getters['user/hasPermission']('bids.create');
+          },
+          title: "Создание заявки на КБГ"
+        }
+      },
+      {
+        name: "create-bid-credit",
+        path: "/products/new/credit",
+        component: CreateCredit,
+        meta: {
+          middleware: () => {
+            return Store.getters['user/hasPermission']('bids.create');
+          },
+          title: "Создание заявки"
+        }
+      },
+      {
+        name: "setting-index",
+        path: "/settings",
+        component: SettingsIndex,
+        redirect: {name: "settings-view-profile"},
+        meta: {
+          title: "Настройки"
+        },
+        children: [
+          {
+            path: "/",
+            redirect: {name: "settings-view-profile"}
+          },
+          {
+            path: "profile",
+            title: "Профиль",
+            name: "settings-view-profile",
+            component: SettingsProfile
+          },
+          {
+            path: "notifications",
+            title: "Уведомления",
+            name: "settings-view-notifications",
+            component: SettingsNotifications
+          },
+          {
+            path: "documents",
+            title: "Документы",
+            name: "settings-view-documents",
+            component: SettingsDocuments
+          },
+          {
+            path: "entity",
+            title: "Организация",
+            name: "settings-view-entity",
+            component: SettingsEntity
+          },
+          {
+            path: "security",
+            name: "settings-view-security",
+            title: "Безопасность",
+            component: SecurityPage
+          },
+        ]
+      },
+
+      {
+        path: "/acts",
+        name: "agent-act-index",
+        component: AgentsActShowActs,
+        meta: {
+          title: "Акты",
+          userTypes: ["agent"]
+        }
+      },
+      {
+        name: "entities",
+        path: "/entity",
+        component: EntitiesIndex,
+        meta: {
+          title: "Клиенты"
+        }
+      },
+      {
+        name: "entity",
+        path: "/entity/:id",
+        component: EntityDetails,
+        meta: {
+          title: "Клиенты"
+        },
+      },
+      {
+        name: "employees-index",
+        path: "/employees",
+        component: UsersList,
+        meta: {
+          title: "Сотрудники"
+        }
+      },
+      {
+        name: "employees-create",
+        path: "/employees/create",
+        component: UsersCreate,
+        meta: {
+          auth: true,
+          title: "Создание пользователя",
+          permissions: ["users.create"]
+        }
+      },
+      {
+        name: "employees-view",
+        path: "/employees/:id",
+        component: UsersShow,
+        meta: {
+          auth: true,
+          title: "Пользователь",
+          permissions: ["users.read"]
+        },
+        children: [
+          {
+            path: "/",
+            redirect: {name: "employees-view-profile"}
+          },
+          {
+            path: "profile",
+            name: "employees-view-profile",
+            component: UsersShowProfile
+          },
+          {
+            path: "permissions",
+            name: "employees-view-permissions",
+            component: UsersShowPermission
+          },
+        ]
+      },
+      {
+        name: "project-settings-index",
+        path: "/project/settings",
+        component: ProjectSettingsIndex,
+        meta: {
+          auth: true,
+          title: "Настройки",
+          permissions: ["project-setting.read"]
+        }
+      },
+      {
+        name: "project-feedback-setting-index",
+        path: "/project/settings/feedback",
+        component: FeedbackSettingIndex,
+        meta: {
+          auth: true,
+          title: "Настройки",
+          permissions: ["project-setting.read"]
+        }
+      },
+      {
+        name: "project-feedback-jivo-setting-index",
+        path: "/project/settings/feedback/jivo",
+        component: FeedbackSettingJivoIndex,
+        meta: {
+          auth: true,
+          title: "Настройки",
+          permissions: ["project-setting.read"]
+        }
+      },
+      {
+        name: "project-crm-setting-index",
+        path: "/project/settings/crm",
+        component: CrmSettingIndex,
+        meta: {
+          auth: true,
+          title: "Настройки",
+          permissions: ["project-setting.read"]
+        }
+      },
+      {
+        name: "project-mailing-setting-index",
+        path: "/project/settings/mailing",
+        component: MailingSettingIndex,
+        meta: {
+          auth: true,
+          title: "Настройки",
+          permissions: ["project-setting.read"]
+        }
+      },
+      {
+        name: "project-source-setting-index",
+        path: "/project/settings/source",
+        component: SourceSettingIndex,
+        meta: {
+          title: "Настройки",
+        }
+      },
+      {
+        name: "project-metrika-setting-index",
+        path: "/project/settings/metrika",
+        component: MetrikaSettingIndex,
+        meta: {
+          title: "Настройки",
+        }
+      },
+      {
+        name: "project-metrika-yandex-setting-index",
+        path: "/project/settings/metrika/yandex",
+        component: MetrikaYandexSettingIndex,
+        meta: {
+          auth: true,
+          title: "Настройки",
+          permissions: ["project-setting.read"]
+        }
+      },
+      {
+        name: "project-metrika-google-setting-index",
+        path: "/project/settings/metrika/google",
+        component: MetrikaGoogleSettingIndex,
+        meta: {
+          title: "Настройки",
+        }
+      },
+      {
+        name: "winners-index",
+        path: "/winners",
+        component: GosWinnersList,
+        meta: {
+          title: "База победителей"
+        }
+      },
+      {
+        name: 'news-index',
+        path: '/news',
+        component: NewsIndex,
+        meta: {
+          title: 'Новости',
+        },
+      },
+      {
+        name: 'news-create',
+        path: '/news/create',
+        component: NewsCreate,
+        meta: {
+          title: 'Создание новости',
+        },
+      },
+      {
+        name: 'news-update',
+        path: '/news/:id',
+        component: NewsUpdate,
+        meta: {
+          title: 'Редактирование новости',
+        },
+      },
+      {
+        name: "contacts",
+        path: "/contacts",
+        component: Contacts,
+        meta: {
+          title: "Контакты"
+        }
+      },
+      {
+        name: 'banks-documents',
+        path: '/banks/documents',
+        component: BanksDocuments,
+        meta: {
+          title: 'Документы банков',
+        },
+      },
+      {
+        name: 'banks-conditions',
+        path: '/banks/conditions',
+        component: BanksConditions,
+        meta: {
+          userTypes: ["entity", "agent", "admin"],
+          title: 'Условия банков',
+        },
+      },
+      {
+        name: 'calculator-index',
+        path: '/calculator',
+        component: CalculatorIndex,
+        meta: {
+          title: 'Калькулятор',
+          //permissions: ['calculator.news-read'],
+        },
+      },
+      {
+        path: "/articles/:id",
+        component: ArticleShow,
+        name: "articles-show",
+        meta: {
+          title: "Новость"
+        }
+      },
+      {
+        name: 'my-clients-index',
+        path: '/clients',
+        component: MyClientsIndex,
+        meta: {
+          title: 'Мои клиенты',
+        },
+      },
+      {
+        name: 'my-clients-create',
+        path: '/clients/create',
+        component: MyClientsForm,
+        meta: {
+          title: 'Мои клиенты - Добавить клиента',
+        },
+      },
+      {
+        name: "activity-user-index",
+        path: "/history/activity/user",
+        component: ActivityUserIndex,
+        meta: {
+          title: "Активность пользователей",
+          permissions: ["log-activity.read"]
+        }
+      },
+      {
+        name: 'my-clients-edit',
+        path: '/clients/edit',
+        component: MyClientsForm,
+        meta: {
+          title: 'Мои клиенты - Редактировать черновик',
+        },
+      },
+      {
+        path: "/error/session-already-exists",
+        component: ErrorSessionAlreadyExists,
+        name: "session-already-exists",
+        meta: {
+          title: "Вы уже авторизованы"
+        }
+      },
+      {
+        path: "/error/403",
+        component: Error403,
+        name: "error403",
+        meta: {
+          title: "Доступ запрещен"
+        }
+      },
+      {
+        path: "*",
+        component: Error404,
+        name: "error404",
+        meta: {
+          title: "Страница не найдена"
+        }
+      },
+    ]
+  })
+;
+
+const middlewareHandle = (to, from, next) => {
+  if (to.meta.middleware) {
+    if (to.meta.middleware()) {
+      next();
+    } else {
+      next({name: "index"});
+    }
+  }
+  next();
+}
+
+router.beforeEach(async (to, from, next) => {
+  if (!Store.getters["user/type"]) {
+    Store.watch(
+      state => state.user.type,
+      () => {
+        middlewareHandle(to, from, next);
+      }
+    );
+  } else {
+    middlewareHandle(to, from, next);
+  }
+
+});
+
+
+export default router;

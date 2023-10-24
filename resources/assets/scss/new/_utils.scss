@@ -1,0 +1,31 @@
+.focus\:ring-0:focus {
+  --yo-ring-offset-shadow: var(--yo-ring-inset) 0 0 0 var(--yo-ring-offset-width) var(--yo-ring-offset-color);
+  --yo-ring-shadow: var(--yo-ring-inset) 0 0 0 calc(0px + var(--yo-ring-offset-width)) var(--yo-ring-color);
+  box-shadow: var(--yo-ring-offset-shadow),var(--yo-ring-shadow),var(--yo-shadow, 0 0 #0000);
+}
+
+.focus\:border-transparent:focus {
+  border-color: transparent;
+}
+
+.shadow-none {
+  --yo-shadow: 0 0 #0000;
+  --yo-shadow-colored: 0 0 #0000;
+  box-shadow: var(--yo-ring-offset-shadow, 0 0 #0000),var(--yo-ring-shadow, 0 0 #0000),var(--yo-shadow);
+}
+
+.focus\:outline-none{
+  outline: none;
+}
+
+.opacity-0{
+  opacity: 0;
+}
+
+.overflow-hidden{
+  overflow: hidden;
+}
+
+.pointer {
+  cursor: pointer;
+}

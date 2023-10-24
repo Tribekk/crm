@@ -1,0 +1,266 @@
+//enlarge-table-1025
+//enlarge-table-768
+
+.table {
+  width: 100%;
+  text-align: left;
+}
+
+.table thead.table-dark {
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-slate-700) / var(--yo-bg-opacity));
+  --yo-text-opacity: 1;
+  color: rgb(255 255 255 / var(--yo-text-opacity));
+}
+
+.dark .table thead.table-dark {
+  background-color: rgb(0 0 0 / 0.3);
+}
+
+.table tr {
+  position: relative;
+}
+.table tr td{
+  &:before {
+    display: none;
+  }
+}
+
+.table thead tr th._sort {
+  svg{
+    margin-bottom: -7px;
+  }
+}
+.table thead.table-dark tr th {
+  border-bottom-width: 0px;
+}
+
+.table thead.table-light {
+  background-color: rgb(var(--color-slate-200) / 0.6);
+}
+
+.dark .table thead.table-light {
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-slate-200) / var(--yo-bg-opacity));
+}
+
+.table thead.table-light tr th {
+  border-bottom-width: 0px;
+  --yo-text-opacity: 1;
+  color: rgb(var(--color-slate-700) / var(--yo-text-opacity));
+}
+
+.table th {
+  border-bottom-width: 2px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  color:rgb(var(--color-gray-500));
+  font-weight: 400;
+  vertical-align: bottom;
+}
+
+.dark .table th {
+  --yo-border-opacity: 1;
+  border-color: rgb(var(--color-darkmode-300) / var(--yo-border-opacity));
+}
+
+.table td {
+  border-bottom-width: 1px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.dark .table td {
+  --yo-border-opacity: 1;
+  border-color: rgb(var(--color-darkmode-300) / var(--yo-border-opacity));
+}
+
+.table.table-dark {
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-slate-700) / var(--yo-bg-opacity));
+  --yo-text-opacity: 1;
+  color: rgb(255 255 255 / var(--yo-text-opacity));
+}
+
+.dark .table.table-dark {
+  background-color: rgb(0 0 0 / 0.3);
+}
+
+.table.table-dark th {
+  --yo-border-opacity: 1;
+  border-color: rgb(var(--color-slate-600) / var(--yo-border-opacity));
+}
+
+.dark .table.table-dark th {
+  --yo-border-opacity: 1;
+  border-color: rgb(var(--color-darkmode-300) / var(--yo-border-opacity));
+}
+
+.table.table-dark td {
+  --yo-border-opacity: 1;
+  border-color: rgb(var(--color-slate-600) / var(--yo-border-opacity));
+}
+
+.dark .table.table-dark td {
+  --yo-border-opacity: 1;
+  border-color: rgb(var(--color-darkmode-300) / var(--yo-border-opacity));
+}
+
+.table.table-bordered th, .table.table-bordered td {
+  border-left-width: 1px;
+  border-right-width: 1px;
+  border-top-width: 1px;
+}
+
+.table.table-hover tr:hover td {
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-slate-100) / var(--yo-bg-opacity));
+}
+
+.dark .table.table-hover tr:hover td {
+  background-color: rgb(var(--color-darkmode-300) / var(--yo-bg-opacity));
+  --yo-bg-opacity: 0.5;
+}
+
+.table.table-striped tr:nth-of-type(odd) td {
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-slate-100) / var(--yo-bg-opacity));
+}
+
+.dark .table.table-striped tr:nth-of-type(odd) td {
+  background-color: rgb(var(--color-darkmode-300) / var(--yo-bg-opacity));
+  --yo-bg-opacity: 0.5;
+}
+
+.table.table-sm th {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.table.table-sm td {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+
+.table-report:not(.table-report--bordered):not(.table-report--tabulator) {
+  border-spacing: 0 10px;
+  border-collapse: separate;
+}
+
+.table-report:not(.table-report--bordered):not(.table-report--tabulator) th {
+  border-bottom-width: 0px;
+}
+
+.table-report:not(.table-report--bordered):not(.table-report--tabulator) td {
+  border-bottom-width: 0px;
+  --yo-bg-opacity: 1;
+  //background-color: rgb(255 255 255 / var(--yo-bg-opacity));
+}
+
+
+.dark .table-report:not(.table-report--bordered):not(.table-report--tabulator) td {
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-darkmode-800) / var(--yo-bg-opacity));
+}
+
+.table-report:not(.table-report--bordered):not(.table-report--tabulator) tbody tr {
+  //border-radius: 0.375rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #F9F9FB;
+  outline: solid 1px #CDCDCD;
+  //border: 1px solid rgb(var(--color-slate-900));
+  box-shadow: 0px 1px 12px 7px #0000000b;
+}
+.dark .table-report:not(.table-report--bordered):not(.table-report--tabulator) tbody tr {
+  background-color: rgb(var(--color-darkmode-800) / var(--yo-bg-opacity));
+  outline: solid 1px rgb(var(--color-darkmode-700));
+}
+
+
+.table-report:not(.table-report--bordered):not(.table-report--tabulator) td:first-child {
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+}
+.table-report:not(.table-report--bordered):not(.table-report--tabulator) td:last-child {
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+.table-report:not(.table-report--bordered):not(.table-report--tabulator) td.table-report__action {
+  position: relative;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.table-report:not(.table-report--bordered):not(.table-report--tabulator) td.table-report__action::before {
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  left: 0px;
+  margin-top: auto;
+  margin-bottom: auto;
+  display: block;
+  height: 2rem;
+  width: 1px;
+  content: var(--yo-content);
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-slate-200) / var(--yo-bg-opacity));
+}
+
+.dark .table-report:not(.table-report--bordered):not(.table-report--tabulator) td.table-report__action::before {
+  content: var(--yo-content);
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-darkmode-400) / var(--yo-bg-opacity));
+}
+
+
+.table-report.table-report--tabulator .tabulator-header .tabulator-headers .tabulator-col:nth-child(3) .tabulator-col-content .tabulator-col-title, .table-report.table-report--tabulator
+.tabulator-header .tabulator-headers .tabulator-col:nth-child(4) .tabulator-col-content .tabulator-col-title, .table-report.table-report--tabulator
+.tabulator-header .tabulator-headers .tabulator-col:nth-child(5) .tabulator-col-content .tabulator-col-title, .table-report.table-report--tabulator
+.tabulator-header .tabulator-headers .tabulator-col:nth-child(6) .tabulator-col-content .tabulator-col-title {
+  text-align: center;
+}
+
+
+
+/*md - .md\:*/
+@media (max-width: 768px) {
+  .max-md\:table-adaptive{
+    &.table thead {
+      display: none;
+    }
+
+    &.table tr {
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #ddd;
+    }
+
+    &.table td {
+      display: block;
+    }
+
+    &.table td:before {
+      content: attr(data-label);
+      display: block;
+      text-transform: uppercase;
+      font-weight: bold;
+      font-size: .7rem;
+      line-height: 1rem;
+      color: rgb(var(--color-gray-600));
+      margin-bottom: 5px;
+    }
+  }
+}
+.dark .max-md\:table-adaptive.table td:before {
+    color: rgb(var(--color-darkmode-400));
+}

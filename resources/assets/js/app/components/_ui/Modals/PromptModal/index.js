@@ -1,5 +1,5 @@
 import Vue from 'vue';
-import PromptModal from './PromptModal';
+import PromptModal from './PromptModal.vue';
 
 export default {
 

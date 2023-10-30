@@ -47,10 +47,10 @@
 
 <script>
 import {mapGetters} from "vuex";
-import ChangeBlock from "@app/modules/Client/Bid/New/Changes/ChangeBlock/ChangeBlock";
+import ChangeBlock from "@app/modules/Client/Bid/New/Changes/ChangeBlock/ChangeBlock.vue";
 import _ from 'lodash';
 import ApiChangesService from "@/js/api/Bid/ChangesService";
-import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
 
 export default {

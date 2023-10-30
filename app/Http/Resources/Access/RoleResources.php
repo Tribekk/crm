@@ -30,7 +30,7 @@ class RoleResources extends JsonResource
             'name' => $this->name,
             'title' => trans('role.' . $this->name),
         ];
-    
+
     }
 
 }

@@ -88,7 +88,6 @@ class UserService
         $user->utm = $data->utm;
         $user->referrer = $data->referrer;
         $user->invited_by_hash = $data->ref;
-        $user->domain = $data->domain;
         //$user->phone_verify_at = $data->phone_verify_at ?? null;
         $user->phone_verify_at = null;
 

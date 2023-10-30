@@ -44,9 +44,6 @@
               :news="news"
               ref="showNewsModal"
             />
-            <router-link :to="{name:'wallet-index'}" class="partner-banner">
-              <img src="@/images/Онкологика.jpg">
-            </router-link>
           </div>
         </div>
       </div>

@@ -73,7 +73,7 @@
 
 <script>
 
-import SvgUserPlus from "@app/components/svg/SvgUserPlus";
+import SvgUserPlus from "@app/components/svg/SvgUserPlus.vue";
 import ApiMyClientsService from "@/js/api/MyClientsService";
 
 export default {

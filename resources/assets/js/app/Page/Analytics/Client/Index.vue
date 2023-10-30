@@ -45,8 +45,8 @@
 
 <script>
 
-import ClientAnalyticProfit from "@app/Page/Analytics/_components/Tabs/ClientAnalyticProfit.vue";
-import ClientAnalyticByBank from "@app/Page/Analytics/_components/Tabs/ClientAnalyticByBank.vue";
+import ClientAnalyticProfit from "./_components/Tabs/ClientAnalyticProfit.vue";
+import ClientAnalyticByBank from "./_components/Tabs/ClientAnalyticByBank.vue";
 
 export default {
   name: 'Index',

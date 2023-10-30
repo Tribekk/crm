@@ -325,7 +325,7 @@
 
 <script>
 import CreatedBidCountLine from "@app/components/Business/Statistic/CreatedBidCountLine.vue";
-import RatioIssuedBidPie from "@app/components/Business/Statistic/RatioIssuedBidPie";
+import RatioIssuedBidPie from "@app/components/Business/Statistic/RatioIssuedBidPie.vue";
 import ApiAdminStatisticsService from "@/js/api/Admin/StatisticsService";
 import { format, subMonths } from "date-fns";
 import { priceFilter, priceStringFilter } from "@app/util/filters";

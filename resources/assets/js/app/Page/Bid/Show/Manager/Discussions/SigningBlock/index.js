@@ -1,1 +1,1 @@
-export default () => import('./SigningBlock');
+export default () => import('./SigningBlock.vue');

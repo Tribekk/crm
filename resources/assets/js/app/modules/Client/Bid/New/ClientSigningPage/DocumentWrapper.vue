@@ -11,7 +11,7 @@
 </template>
 
 <script>
-import Document from "@app/components/Business/Bid/_components/Document";
+import Document from "@app/components/Business/Bid/_components/Document.vue";
 import ApiDocumentsService from "@/js/api/Bid/DocumentsService";
 import qs from 'qs';
 

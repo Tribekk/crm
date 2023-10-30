@@ -91,14 +91,14 @@
         </modal>
       </div>
     </div>
-    <template v-if="!$store.getters['user/isAdmin']">
+<!--    <template v-if="!$store.getters['user/isAdmin']">
       <h2 class="font-light text-xl mt-6 ml-5 mb-2">
         Telegram бот
       </h2>
       <div class="box p-5">
         <p class="font-light">
           Для оперативной работы с площадкой вы можете воспользоваться нашим Telegram ботом, с его помощью вы можете
-          получать всю актуальную информацию по продуктам, банкам, получать уведомления и многое другое. <!--Подробнее о
+          получать всю актуальную информацию по продуктам, банкам, получать уведомления и многое другое. &lt;!&ndash;Подробнее о
         возможностях бота можете
         <router-link
           :to="{name:'articles-show', params:{id:31188892}}"
@@ -106,7 +106,7 @@
           target="_blank"
         >
           прочитать в нашей статье
-        </router-link>-->
+        </router-link>&ndash;&gt;
         </p>
 
         <button
@@ -130,7 +130,7 @@
           Отключить
         </button>
       </div>
-    </template>
+    </template>-->
     <modal ref="modalConnectTelegram" :size="'sm'" :title="{align:'_center'}">
       <template v-slot:title>
         Подключение YoFin бота

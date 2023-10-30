@@ -13,7 +13,7 @@
 </template>
 
 <script>
-import Document from "@app/components/Business/Bid/_components/Document";
+import Document from "@app/components/Business/Bid/_components/Document.vue";
 import ApiChangesService from "@/js/api/Bid/ChangesService";
 
 export default {

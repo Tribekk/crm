@@ -69,28 +69,28 @@ export default class ApiUserService {
       .then((response) => {
         return response.status === 200;
       })
-      .catch(() => {
-        return false;
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
       })
   }
 
   static async getUserAccess(id) {
     return await Server.get('/users/' + id + '/access')
       .then((response) => {
-        return response.status === 200;
+        return Promise.resolve(response.data.data);
       })
-      .catch(() => {
-        return false;
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
       })
   }
 
-  static async updatePermissionUser(id) {
-    return await Server.post('/users/' + id + '/access/save')
+  static async updatePermissionUser(id, permissions) {
+    return await Server.post('/users/' + id + '/access/save', permissions)
       .then((response) => {
         return response.status === 200;
       })
-      .catch(() => {
-        return false;
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
       })
   }
 

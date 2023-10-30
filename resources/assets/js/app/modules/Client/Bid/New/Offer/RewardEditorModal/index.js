@@ -1,1 +1,1 @@
-export default () => import('./RewardEditorModal');
+export default () => import('./RewardEditorModal.vue');

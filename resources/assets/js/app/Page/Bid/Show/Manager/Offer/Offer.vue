@@ -238,7 +238,7 @@
 import Ecp from "@app/components/Business/Ecp";
 import { mapActions, mapGetters } from "vuex";
 import _ from "lodash";
-import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import { AnketaSourceEnum, BidStatusEnum, DiscountRequestStatusEnum } from "@/js/api/Enums/EnumList";
 import confirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
 import ApiEcpService from "@/js/api/Bid/EcpService";

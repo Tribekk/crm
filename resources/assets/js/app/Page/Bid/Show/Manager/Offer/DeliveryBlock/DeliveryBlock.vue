@@ -147,7 +147,7 @@
 <script>
 import { mapGetters } from "vuex";
 import { DeliveryStatusEnum, DeliveryTypeEnum } from "@/js/api/Enums/EnumList";
-import YoPhone from "@app/components/_ui/Specific/YoPhone";
+import YoPhone from "@app/components/_ui/Specific/YoPhone.vue";
 import { ContractTypesEnum } from "@/js/api/Enums/ContractTypesEnum";
 import { ValidationObserver } from "vee-validate";
 import YoValidation from "@app/components/_ui/YoValidation.vue";

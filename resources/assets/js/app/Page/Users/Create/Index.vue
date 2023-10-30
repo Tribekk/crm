@@ -1,14 +1,5 @@
 <template>
   <div class="content">
-    <top-bar>
-      <template v-slot:breadcrumbs>
-        <yo-breadcrumb>
-          <yo-breadcrumb-item :to="{name: 'index'}">Главная</yo-breadcrumb-item>
-          <yo-breadcrumb-item :to="{name: 'users-index'}">Пользователи</yo-breadcrumb-item>
-          <yo-breadcrumb-item :to="{name: 'users-create'}">Новый</yo-breadcrumb-item>
-        </yo-breadcrumb>
-      </template>
-    </top-bar>
     <div class="content-wrapper">
       <div class="content-head">
         <h2 class="content-head_title">Создание администратора</h2>
@@ -42,7 +33,7 @@
             <admin-info v-if="user" :user="user"/>
           </div>
         </div>
-        <div>
+        <div class="mt-3">
           <button @click="create" class="btn  _outline-secondary _sm-12">
             Создать
           </button>
@@ -53,8 +44,8 @@
 
 <script>
 import UserTypeEnum from '@/js/api/Enums/UserTypeEnum';
-import BasicInfo from "@/modules/Admin/Users/Create/BasicInfo";
-import AdminInfo from "@/modules/Admin/Users/Create/AdminInfo";
+import BasicInfo from "./BasicInfo.vue";
+import AdminInfo from "./AdminInfo.vue";
 import ApiUserService from "@/js/api/UserService";
 
 export default {
@@ -82,7 +73,7 @@ export default {
       if (data) {
         if (data.id) {
           this.$toast.success('Пользователь создан')
-          this.$router.push({name: 'users-view', params: {id: data.id}})
+          this.$router.push({name: 'employees-view', params: {id: data.id}})
         }
       }
     }

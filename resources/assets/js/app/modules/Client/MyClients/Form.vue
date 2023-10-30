@@ -119,16 +119,16 @@
 import { SectionsStateEnum } from "@/js/api/Enums/EnumList";
 import YoValidation from "@app/components/_ui/YoValidation.vue";
 import {extend, localize, ValidationObserver} from "vee-validate";
-import YoInn from "@app/components/_ui/Specific/YoInn";
+import YoInn from "@app/components/_ui/Specific/YoInn.vue";
 import {validInn } from "@app/util/validate/custom-rules";
 import ru_not from "@app/util/validate/messages-empty.json";
-import ApplicantInfo from "@app/modules/Client/MyClients/FormSections/ApplicantInfo";
-import ShareholdersInfo from "@app/modules/Client/MyClients/FormSections/ShareholdersInfo";
-import DirectorInfo from "@app/modules/Client/MyClients/FormSections/DirectorInfo";
-import BeneficiariesInfo from "@app/modules/Client/MyClients/FormSections/BeneficiariesInfo";
-import BasicInfo from "@app/modules/Client/MyClients/FormSections/BasicInfo";
-import Balances from "@app/modules/Client/MyClients/FormSections/Balances";
-import Documents from "@app/modules/Client/MyClients/FormSections/Documents";
+import ApplicantInfo from "@app/modules/Client/MyClients/FormSections/ApplicantInfo.vue";
+import ShareholdersInfo from "@app/modules/Client/MyClients/FormSections/ShareholdersInfo.vue";
+import DirectorInfo from "@app/modules/Client/MyClients/FormSections/DirectorInfo.vue";
+import BeneficiariesInfo from "@app/modules/Client/MyClients/FormSections/BeneficiariesInfo.vue";
+import BasicInfo from "@app/modules/Client/MyClients/FormSections/BasicInfo.vue";
+import Balances from "@app/modules/Client/MyClients/FormSections/Balances.vue";
+import Documents from "@app/modules/Client/MyClients/FormSections/Documents.vue";
 import ApiMyClientsService from "@/js/api/MyClientsService";
 
 extend("validInn", validInn);

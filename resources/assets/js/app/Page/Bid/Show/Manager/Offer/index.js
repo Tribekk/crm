@@ -1,2 +1,2 @@
-import Offer from './Offer';
+import Offer from './Offer.vue';
 export default Offer;

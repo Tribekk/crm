@@ -1,3 +1,3 @@
-import ControlPanel from './ControlPanel';
+import ControlPanel from './ControlPanel.vue';
 
 export default ControlPanel;

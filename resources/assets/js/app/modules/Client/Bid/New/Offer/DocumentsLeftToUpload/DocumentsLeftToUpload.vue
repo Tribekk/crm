@@ -20,7 +20,7 @@
 <script>
 import {mapGetters} from "vuex";
 import ApiDocumentsService from "@/js/api/Bid/DocumentsService";
-import DocumentWrapper from "@app/modules/Client/Bid/New/Documents/DocumentWrapper/DocumentWrapper";
+import DocumentWrapper from "@app/modules/Client/Bid/New/Documents/DocumentWrapper/DocumentWrapper.vue";
 
 export default {
   name: "DocumentsLeftToUpload",

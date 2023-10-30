@@ -18,9 +18,9 @@
 
 <script>
 
-import FilterInn from "@app/modules/Base/Entities/Filter/FilterInn";
-import FilterName from "@app/modules/Base/Entities/Filter/FilterName";
-import FilterAddress from "@app/modules/Base/Entities/Filter/FilterAddress";
+import FilterInn from "@app/modules/Base/Entities/Filter/FilterInn.vue";
+import FilterName from "@app/modules/Base/Entities/Filter/FilterName.vue";
+import FilterAddress from "@app/modules/Base/Entities/Filter/FilterAddress.vue";
 
 export default {
   name: "BidsFilterBlock",

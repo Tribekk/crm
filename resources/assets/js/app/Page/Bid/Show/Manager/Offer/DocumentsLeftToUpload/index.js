@@ -1,1 +1,1 @@
-export default () => import('./DocumentsLeftToUpload');
+export default () => import('./DocumentsLeftToUpload.vue');

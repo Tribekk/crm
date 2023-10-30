@@ -1,27 +1,27 @@
 <template>
   <div class="w-100">
     <ValidationObserver ref="editUserForm">
-      <div class="row">
+      <div class="grid grid-cols-12 gap-x-5">
 
-        <div class="col-12 col-md-6 form-col">
+        <div class="col-span-12 sm:col-span-6">
           <div class="form-group">
             <label for="shortName">ФИО</label>
             <input v-model="user.fio" type="text" class="form-control" id="shortName" autocomplete="off">
           </div>
         </div>
-        <div class="col-12 col-md-3">
+        <div class="col-span-12 sm:col-span-6">
           <div class="form-group">
             <label for="inn">Телефон</label>
             <input v-model="user.phone" type="text" class="form-control" id="inn" autocomplete="off">
           </div>
         </div>
-        <div class="col-12 col-md-3">
+        <div class="col-span-12 sm:col-span-6">
           <div class="form-group">
             <label for="kpp">Email</label>
             <input v-model="user.email" type="text" id="kpp" class="form-control" autocomplete="off">
           </div>
         </div>
-        <div class="col-12 col-md-6">
+        <div class="col-span-12 sm:col-span-6">
           <div class="form-group">
             <label>Пароль</label>
             <validation-provider name="password" rules="required" v-slot="v">
@@ -38,7 +38,7 @@
             </validation-provider>
           </div>
         </div>
-        <div class="col-12 col-md-6">
+        <div class="col-span-12 sm:col-span-6">
           <div class="form-group">
             <label>Подтверждение пароля</label>
             <validation-provider name="passwordConfirmation" rules="required" v-slot="v">

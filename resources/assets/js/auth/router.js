@@ -4,7 +4,6 @@ import Router from "vue-router";
 Vue.use(Router);
 
 let LoginIndex = () => import ('@auth/pages/Login/LoginPage.vue');
-let AuthByTokenPage = () => import ('@auth/pages/AuthByToken/AuthByToken.vue');
 let RegistrationIndex = () => import ('@auth/pages/Registration/RegistrationPage.vue');
 let ResetPasswordIndex = () => import ('@auth/pages/ResetPassword/Index.vue');
 let ResetPasswordRecovery = () => import ('@auth/pages/ResetPassword/Recovery.vue');

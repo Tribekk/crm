@@ -252,7 +252,7 @@
 
 <script>
 import {SectionsStateEnum} from "@/js/api/Enums/EnumList";
-import Accordion from "@app/components/Business/Bid/_components/Accordion";
+import Accordion from "@app/components/Business/Bid/_components/Accordion.vue";
 import YoValidation from "@app/components/_ui/YoValidation.vue";
 import YoInput from "@app/components/_ui/YoInput.vue";
 import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";

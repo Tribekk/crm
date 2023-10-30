@@ -11,7 +11,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::get('/', [UserController::class, 'index'])->middleware(['can:users.read']);
 
             // employee
-            Route::post('/create', [UserController::class, 'create'])->middleware(['can:users.create']);
+            Route::post('/create', [UserController::class, 'createAdmin'])->middleware(['can:users.create']);
 
             Route::prefix('{user}')
                 ->middleware(['can:users.read'])

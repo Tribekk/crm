@@ -150,7 +150,7 @@
 <script>
 import ApiClientSigningService from "@/js/api/Bid/ClientSigningService";
 import _ from "lodash";
-import DocumentWrapper from "@app/modules/Client/Bid/New/ClientSigningPage/DocumentWrapper";
+import DocumentWrapper from "@app/modules/Client/Bid/New/ClientSigningPage/DocumentWrapper.vue";
 import Ecp from '@app/components/Business/Ecp'
 import {CertificateDTO, CertificateService, SignerDTO} from '@app/components/Business/Ecp/CertificateService'
 import YoButton from "@app/components/_ui/YoButton.vue";

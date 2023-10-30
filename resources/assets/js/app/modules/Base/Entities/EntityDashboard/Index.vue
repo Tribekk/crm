@@ -49,8 +49,8 @@
 
 <script>
 
-const MainTab = () => import('./Tabs/MainTab');
-const ContactsTab = () => import('./Tabs/ContactsTab');
+const MainTab = () => import('./Tabs/MainTab.vue');
+const ContactsTab = () => import('./Tabs/ContactsTab.vue');
 
 export default {
   name: 'Index',

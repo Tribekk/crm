@@ -51,12 +51,21 @@ class PermissionsSeeder extends Seeder
         Permission::firstOrCreate(['name' => 'commission.update']);
 
 
-        $role = Role::firstOrCreate(['name' => 'employee']);
+        $role = Role::firstOrCreate(['name' => 'agent']);
+        $role->givePermissionTo(
+            [
+                'bids.read-all'
+            ]
+        );
+        $role = Role::firstOrCreate(['name' => 'manager']);
         $role->givePermissionTo(
             [
                 'bids.create', 'bids.read'
             ]
         );
+
+        $role = Role::firstOrCreate(['name' => 'admin']);
+        $role->givePermissionTo(Permission::all());
 
         $roleSuperAdmin = Role::firstOrCreate(['name' => 'super-admin']);
         $roleSuperAdmin->givePermissionTo(Permission::all());

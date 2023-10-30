@@ -22,7 +22,7 @@
       <div class="permission-list">
         <div v-for="permission in getPermission(activeGroup)" :key="permission.id" class="permission-item">
           <input
-            :checked="model.indexOf(permission.name) !== -1"
+            :checked="model && model.indexOf(permission.name) !== -1"
             @click="change(permission.name)"
             :id="'permission-'+permission.name"
             :value="permission.name"
@@ -72,6 +72,7 @@ export default {
         'tasks': 'Задачи',
         'bid-control-panel': 'Панель управления заявкой',
         'manager-bids': 'Рассмотрение заявок',
+        'log-activity': 'Активность пользователей',
       }
     }
   },

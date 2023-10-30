@@ -1,1 +1,1 @@
-export default () => import('./DeliveryBlock');
+export default () => import('./DeliveryBlock.vue');

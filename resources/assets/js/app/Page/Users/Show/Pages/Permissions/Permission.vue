@@ -7,7 +7,7 @@
     >
       <admin-info v-if="user" :user="user"/>
     </div>
-    <div
+<!--    <div
       v-if="
           ($store.getters['user/hasPermission']('users.permission-read') ||
           $store.getters['user/hasPermission']('users.role-read'))"
@@ -16,7 +16,7 @@
         v-if="user"
         :user="user"
       />
-    </div>
+    </div>-->
   </div>
 </template>
 

@@ -35,7 +35,6 @@ class UserAdminService
         $dto->type = UserTypeEnum::TYPE_EMPLOYEE;
         $user = $userService->create($dto);
 
-        AdminUser::firstOrCreate(['user_id' => $user->id]);
         $user->syncRoles($data->roles);
 
         return $user;

@@ -1,2 +1,2 @@
-import Discussions from './Discussions';
+import Discussions from './Discussions.vue';
 export default Discussions;

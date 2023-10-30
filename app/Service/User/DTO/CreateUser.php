@@ -14,7 +14,6 @@ class CreateUser
     public ?string $phone=null;
     public string $password;
     public ?string $utm = null;
-    public ?string $domain = null;
     public ?string $phone_verify_at = null;
     public ?string $ref = null;
     public ?string $referrer = null;

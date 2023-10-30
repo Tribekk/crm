@@ -37,7 +37,7 @@
 
 <script>
 
-import SvgArrowDown from "@/components/svg/SvgArrowDown";
+import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 
 export default {
   name: "FilterSumm",

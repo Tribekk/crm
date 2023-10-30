@@ -6,7 +6,7 @@
         <div class="content-head_actions">
           <router-link
             v-if=" $store.getters['user/hasPermission'](['users.create'])"
-            :to="{name:'users-create'}"
+            :to="{name:'employees-create'}"
             class="btn _outline-secondary _md_padding _hide_md_text"
           >
             <svg-user-plus class="_icon"/>

@@ -32,8 +32,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @property bool $user_for_sign Пользователь для подписания
  * @property string|null $remember_token
  * @property int|null $wallet_id
- * @property string|null $utm UTM метка - откуда пришел
- *           пользователь
  * @property string|null $referrer
  * @property object|array $notification_settings
  * @property \Illuminate\Support\Carbon|null $created_at

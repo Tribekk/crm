@@ -120,7 +120,7 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import SvgFilter from "@app/components/svg/SvgFilter.vue";
-import FilterBlock from "./EntityFilterBlock";
+import FilterBlock from "./EntityFilterBlock.vue";
 import { priceFilter } from "@app/util/filters";
 import { format, parseISO } from "date-fns";
 

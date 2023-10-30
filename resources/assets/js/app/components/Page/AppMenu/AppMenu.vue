@@ -70,7 +70,7 @@
           </div>
         </li>
 
-        <li class="navigation-list-item">
+<!--        <li class="navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link
               :to="{name:'calculator-index'}"
@@ -89,9 +89,9 @@
               </div>
             </router-link>
           </div>
-        </li>
+        </li>-->
 
-        <li class="navigation-list-item">
+<!--        <li class="navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link
               :to="{name:'winners-index'}"
@@ -110,9 +110,9 @@
               </div>
             </router-link>
           </div>
-        </li>
+        </li>-->
 
-        <li class="navigation-list-item">
+<!--        <li class="navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link
               :to="{name:'analytics-index'}"
@@ -131,9 +131,9 @@
               </div>
             </router-link>
           </div>
-        </li>
+        </li>-->
 
-        <li class="navigation-list-item">
+<!--        <li class="navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link
               :to="{name:'admin-analytics-index'}"
@@ -152,9 +152,9 @@
               </div>
             </router-link>
           </div>
-        </li>
+        </li>-->
 
-        <li class="navigation-list-item">
+<!--        <li class="navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link
               :to="{name:'agent-act-index'}"
@@ -173,7 +173,7 @@
               </div>
             </router-link>
           </div>
-        </li>
+        </li>-->
 
         <li class="navigation-list-item">
           <div class="navigation-list-item__block">
@@ -196,7 +196,7 @@
           </div>
         </li>
 
-        <li class="navigation-list-item">
+<!--        <li class="navigation-list-item">
           <div class="navigation-list-item__block">
             <button
               @click="openSubMenu('bankInfo')"
@@ -272,7 +272,7 @@
               </li>
             </ul>
           </div>
-        </li>
+        </li>-->
 
         <li class="navigation-list-item">
           <div class="navigation-list-item__block">
@@ -327,7 +327,7 @@
                   <hr class="sub-menu__item-hr">
               </li>
 
-              <li class="sub-menu__item">
+<!--              <li class="sub-menu__item">
                 <router-link
                   :to="{name:'news-index'}"
                   class="sub-menu-item__link"
@@ -346,7 +346,7 @@
                   </div>
                 </router-link>
                 <hr class="sub-menu__item-hr">
-              </li>
+              </li>-->
 
               <li class="sub-menu__item">
                 <router-link
@@ -369,7 +369,7 @@
                 <hr class="sub-menu__item-hr">
               </li>
 
-              <li class="sub-menu__item">
+<!--              <li class="sub-menu__item">
                 <router-link
                   :to="{name:'project-settings-index'}"
                   class="sub-menu-item__link"
@@ -387,7 +387,7 @@
                     </span>
                   </div>
                 </router-link>
-              </li>
+              </li>-->
 
             </ul>
           </div>

@@ -7,7 +7,7 @@
           <div
             class="logo logo_background"
           >
-            <img src="@/images/logo/yobox.png" alt="YoBox">
+            <img src="@/images/logo/prizma.png" alt="Финансовая группа «Призма»">
           </div>
         </div>
       </div>

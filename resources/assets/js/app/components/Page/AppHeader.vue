@@ -11,10 +11,10 @@
             </div>
           </div>
           <a title="YoFin, главная страница" class="app-header__logo" id="link-main" href="/app">
-            <img src="@/images/logo/yobox.png">
-            <div class="brand-name">
+            <img src="@/images/logo/prizma.png">
+<!--            <div class="brand-name">
               <span class="brand-name__first">Yo</span><span class="brand-name__second">Box</span>
-            </div>
+            </div>-->
           </a>
 
 

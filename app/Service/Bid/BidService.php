@@ -29,7 +29,7 @@ use ClassTransformer\ClassTransformer;
 use App\Service\Bid\DTO\Create\BidDTO;
 use Illuminate\Support\Facades\Storage;
 use App\Service\Entity\DTO\CreateEntity;
-use App\Service\Bid\DTO\Base\BidSmallDTO;
+use App\Service\Bid\Dto\Base\BidSmallDTO;
 use Modules\BidLogger\BidLog;
 
 /**

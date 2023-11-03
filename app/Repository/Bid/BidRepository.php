@@ -68,6 +68,7 @@ class BidRepository extends BaseAbstract
         $this->query->leftJoin('favorite_bids', function ($leftJoin) use ($user) {
             $leftJoin->on('bids.id', '=', 'favorite_bids.bid_id')->on('favorite_bids.user_id', '=', DB::raw('\''.$user->id.'\''));
         });
+
         $this->query->join('entities as principal', 'bids.principal_id', '=', 'principal.id');
         $this->query->join('extended_bids as extended', 'bids.id', '=', 'extended.bid_id');
         $this->query->join('commissions', 'bids.id', '=', 'commissions.bid_id');
@@ -80,8 +81,13 @@ class BidRepository extends BaseAbstract
         $this->applyFilter();
         $this->query->whereNotIn('bids.status', [BidStatusEnum::REMOVED()->getValue(), BidStatusEnum::VERIFY()->getValue()]);
 
-        if ($user->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue()) {
-            $this->query->where('bids.user_id', '=', $user->id);
+        if ($user->type === UserTypeEnum::TYPE_AGENT()->getValue()) {
+            $this->query->where(function (EloquentBuilder $query) use ($user) {
+                # Свои заявки
+                $query->where('bids.user_id', '=', $user->id);
+                # Реферальные заявки
+                $query->orWhere('agent_entities.agent_id', '=', $user->agent->id);
+            });
         } elseif ($user->type === UserTypeEnum::TYPE_ENTITY()->getValue()) {
             $this->query->where(function (EloquentBuilder $query) use ($user) {
                 $query->where('bids.user_id', '=', $user->id);

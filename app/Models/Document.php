@@ -6,6 +6,7 @@ use App\Helpers\MemoryDebug;
 use App\Models\Bids\Bid;
 use Carbon\Carbon;
 use App\Models\Traits\Taggable;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Ramsey\Uuid\Uuid;
 
 /**
  * @property int                          $id                      Служебное наименование документа
@@ -40,7 +42,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  */
 class Document extends Model
 {
-    use HasFactory, Taggable;
+    use HasUuids, HasFactory, Taggable;
 
     const CABINET_AGENT = 'AGENT';
 
@@ -376,5 +378,23 @@ class Document extends Model
             ->save();
 
         return $document;
+    }
+
+    /**
+     * Generate a new UUID for the model.
+     */
+    public function newUniqueId(): string
+    {
+        return Uuid::uuid7()->toString();
+    }
+
+    /**
+     * Get the columns that should receive a unique identifier.
+     *
+     * @return array<int, string>
+     */
+    public function uniqueIds(): array
+    {
+        return ['id'];
     }
 }

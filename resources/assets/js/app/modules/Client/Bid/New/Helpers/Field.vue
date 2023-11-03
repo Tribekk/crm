@@ -307,7 +307,8 @@ export default {
   },
   mounted() {
     //this.currentComponent = () => import('@app/components/_ui/' + this.field.component + '.vue');
-    this.currentComponent = () => import('./../../../../../components/_ui/' + this.field.component + '.vue');
+    //this.currentComponent = () => import('./../../../../../components/_ui/' + this.field.component + '.vue');
+    this.currentComponent = () => import('/build/assets/' + this.field.component + '.vue');
 
     const interval = setInterval(() => {
       if (!this.$refs.fieldComponent) {

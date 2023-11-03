@@ -318,7 +318,7 @@ class BidService
      * @param int $messageId
      * @return string
      */
-    public function getMessagesDirectory(int $bidId, int $messageId): string
+    public function getMessagesDirectory( $bidId, int $messageId): string
     {
         return "bids/{$bidId}/messages/{$messageId}";
     }
@@ -328,7 +328,7 @@ class BidService
      *
      * @return string
      */
-    public function getClientDocumentsDirectory(int $bidId): string
+    public function getClientDocumentsDirectory( $bidId): string
     {
         return "bids/{$bidId}/client";
     }

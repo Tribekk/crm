@@ -240,7 +240,7 @@
               class="nav-item"
             >
               <router-link
-                :to="{name:'client-bid-new-documents'}"
+                :to="{name:'manager-bid-documents'}"
                 class="nav-link py-4 cursor-pointer "
                 exact-active-class="active"
                 exact

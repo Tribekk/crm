@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\Bids\BidScoringController;
 use App\Http\Controllers\Api\Bids\BidStatusController;
 use App\Http\Controllers\Api\Bids\DiscussionController;
+use App\Http\Controllers\Api\Bids\DocumentController;
 use App\Http\Controllers\Api\Bids\DocumentsPackageController;
 use App\Http\Controllers\Api\Bids\ModelNotesController;
 use Illuminate\Support\Facades\Route;
@@ -55,6 +56,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                         ->group(function () {
                             Route::prefix('questionnaire')->name('questionnaire.')->group(function () {
                                 Route::get('package', [DocumentsPackageController::class, 'getQuestionnairePackage']);
+                                Route::post('upload', [DocumentController::class, 'uploadQuestionnaireDocument']);//->can('uploadQuestionnaireDocument,bid');
                             });
                         });
                     Route::prefix('discussion')->name('discussion.')->group(function () {

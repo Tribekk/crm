@@ -1,7 +1,7 @@
 <template>
   <div>
     <section class="messages box">
-      <div class="h-full flex flex-col">
+      <div class=" flex flex-col">
         <div class="flex items-center border-b  px-5 py-4">
           <div class="flex items-center ">
             <div class="flex image-fit items-center justify-center relative">

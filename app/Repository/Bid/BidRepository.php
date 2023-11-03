@@ -85,8 +85,6 @@ class BidRepository extends BaseAbstract
             $this->query->where(function (EloquentBuilder $query) use ($user) {
                 # Свои заявки
                 $query->where('bids.user_id', '=', $user->id);
-                # Реферальные заявки
-                $query->orWhere('agent_entities.agent_id', '=', $user->agent->id);
             });
         } elseif ($user->type === UserTypeEnum::TYPE_ENTITY()->getValue()) {
             $this->query->where(function (EloquentBuilder $query) use ($user) {

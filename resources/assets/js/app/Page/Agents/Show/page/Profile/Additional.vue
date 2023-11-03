@@ -227,7 +227,7 @@
 
 
 import ApiAgentService from "@/js/api/AgentService";
-import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "Additional",

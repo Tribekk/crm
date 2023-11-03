@@ -5,6 +5,8 @@
 .page-body {
     display: flex;
     align-items: stretch;
+    max-width: 100%;
+    padding: 0 10px;
 }
 
 .page-content {
@@ -16,7 +18,14 @@
     margin-top: -32px;
 }
 
-
+.full-width__inner {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.full-width__outer {
+    margin-left: -10px;
+    margin-right: -10px;
+}
 @media (min-width: 1360px) {
     .full-width__inner {
         padding-left: calc(-272px + 50vw);

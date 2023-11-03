@@ -56,8 +56,10 @@ class EgrulItSoftSource
                     'PreventChromeAutocomplete' => null,
                 ],
             ])->getBody()->getContents();
+            dd($response);
             $body = $response ? json_decode($response) : null;
         } catch (\Throwable $exception) {
+            dd($exception);
             throw new NotFoundHttpException();
         }
         if ($body === false) {
@@ -228,7 +230,7 @@ class EgrulItSoftSource
 
         $company->licenses = $this->getLicences($data->{'СвИП'});
         $company->msp = $this->getMsp($data);
-        
+
         return $company;
     }
 
@@ -447,7 +449,7 @@ class EgrulItSoftSource
         }
 
         if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}) && isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'})) {
-            $company->invalidAddress = new \stdClass(); 
+            $company->invalidAddress = new \stdClass();
             $company->invalidAddress->code = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'}->{'@attributes'}->{'ПризнНедАдресЮЛ'};
             $company->invalidAddress->text = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'}->{'@attributes'}->{'ТекстНедАдресЮЛ'};
             $company->invalidAddress->date = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'}->{'ГРНДата'}->{'@attributes'}->{'ДатаЗаписи'};

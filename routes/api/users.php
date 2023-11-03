@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Statistics\Admin\UserStatisticController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Users\UserController;
 
@@ -14,16 +15,41 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::post('/create', [UserController::class, 'createAdmin'])->middleware(['can:users.create']);
 
             Route::prefix('{user}')
-                ->middleware(['can:users.read'])
+                /*->middleware(['can:users.read'])*/
                 ->group(function () {
-                    Route::get('/', [UserController::class, 'show'])->middleware([]);
-                    Route::post('/', [UserController::class, 'update'])->middleware(['can:users.update']);
-                    Route::delete('/', [UserController::class, 'delete'])->middleware(['can:users.delete']);
-                    Route::post('/blocked', [UserController::class, 'toggleBlock'])->middleware(['can:users.update']);
-                    Route::get('/auth/token', [UserController::class, 'getAuthToken'])->middleware(['can:users.auth']);
+                    Route::get('/', [UserController::class, 'show']);//->middleware([]);
+                    Route::post('/', [UserController::class, 'update']);//->middleware(['can:users.update']);
+                    Route::delete('/', [UserController::class, 'delete']);//->middleware(['can:users.delete']);
+                    Route::post('/blocked', [UserController::class, 'toggleBlock']);//->middleware(['can:users.update']);
+                    Route::get('/auth/token', [UserController::class, 'getAuthToken']);//->middleware(['can:users.auth']);
 
-                    Route::get('/access', [UserController::class, 'getPermissionByUser'])->middleware(['can:users.role-read']);
-                    Route::post('/access/save', [UserController::class, 'updatePermissionUser'])->middleware(['can:users.role-update']);
+                    Route::get('/access', [UserController::class, 'getPermissionByUser']);//->middleware(['can:users.role-read']);
+                    Route::post('/access/save', [UserController::class, 'updatePermissionUser']);//->middleware(['can:users.role-update']);
+
+                    Route::prefix('statistic')
+                        ->group(function () {
+                            Route::prefix('bids')->group(function () {
+                                Route::get('/created', [UserStatisticController::class, 'getBidCreated']);
+                                Route::get('/released', [UserStatisticController::class, 'getBidReleased']);
+                                Route::get('/released-month', [UserStatisticController::class, 'releasedMonth']);
+                                Route::prefix('funnel')->group(function () {
+                                    Route::get('/created-count', [UserStatisticController::class, 'funnelCreatedCountBids']);
+                                    Route::get('/created-sum', [UserStatisticController::class, 'funnelCreatedSumBids']);
+                                });
+                            });
+
+                            Route::get('all/month', [UserStatisticController::class, 'monthStatistic']);
+                            Route::get('calendar', [UserStatisticController::class, 'calendarStatistic']);
+                            Route::get('bid-count', [UserStatisticController::class, 'getStatisticsBidCount']);
+                            Route::get('conversion', [UserStatisticController::class, 'getConversion']);
+
+                            Route::get('average-rate', [UserStatisticController::class, 'getAverageRate']);
+                            Route::get('amount-earned', [UserStatisticController::class, 'getAmountEarned']);
+
+                            Route::get('percentage-released', [UserStatisticController::class, 'getPercentageReleased']);
+                            Route::get('income', [UserStatisticController::class, 'income']);
+                            Route::get('main', [UserStatisticController::class, 'main']);
+                        });
                 });
         });
 });

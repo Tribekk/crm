@@ -282,7 +282,7 @@
 
 <!--        v-if="$store.getters['user/hasPermission']('admin.settings')"-->
         <li
-
+          v-if="$store.getters['user/isEmployee']"
           class="navigation-list-item"
         >
           <div class="navigation-list-item__block">

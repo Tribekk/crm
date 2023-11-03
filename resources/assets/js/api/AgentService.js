@@ -125,16 +125,6 @@ export default class ApiAgentService {
       })
   }
 
-  static async updateAgentPriorityStatus(id, status) {
-    return await Server.post(`/agents/${ id }/priority-status`, {
-      status: status
-    }).then(response => {
-      return response.status === 200;
-    }).catch((error) => {
-      return Promise.reject(error.response ?? null);
-    });
-  }
-
   static async updateAgentStatus(id, status) {
     return await Server.post(`/agents/${ id }/status`, {
       status: status

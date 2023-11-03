@@ -46,16 +46,17 @@
       background-color: rgb(var(--color-primary) / .8);
     }
   }
-  
+
   &_bg-danger {
     border: none;
     background-color: rgb(var(--color-danger) / var(--yo-bg-opacity));
+      color: white;
 
     &:hover {
       background-color: rgb(var(--color-primary) / .8);
     }
   }
-  
+
   &_bg-warning {
     border: none;
     background-color: rgb(var(--color-warning) / var(--yo-bg-opacity));

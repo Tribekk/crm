@@ -46,17 +46,6 @@
             </router-link>
 
           </div>
-          <div class="p-5 border-t  dark:border-darkmode-400">
-            <router-link
-              :to="{name:'agents-view-profile-feature'}"
-              :activeClass="'box-active-menu-item'"
-              class="flex items-center px-3 rounded-md dark:bg-darkmode-700 font-medium text-inherit"
-            >
-              <svg-security class="lucide w-4 h-4 mr-2"/>
-              Новый функционал
-            </router-link>
-
-          </div>
           <div class="p-5 border-t  flex">
             <div
               v-if="$store.getters['user/hasPermission']('users.delete')"
@@ -69,30 +58,6 @@
           </div>
         </div>
 
-        <div class="intro-y box p-5 mt-5 bg-primary-2">
-          <div class="flex items-center">
-            Привилегия
-          </div>
-          <div class="mt-4 text-slate-700 dark:text-gray-200">
-            <div class="input-group">
-              <select
-                v-model="agent.priorityStatus"
-                :disabled="!$store.getters['user/hasPermission'](['agents.change-status'])"
-                @change="updatePriorityStatus"
-                class="form-select"
-              >
-                <option
-                  v-for="status in getPriorityStatuses"
-                  :key="status.id"
-                  :value="status.id"
-                >
-                  {{ status.title }}
-                </option>
-              </select>
-              <loader v-if="updatingPriorityStatus" background="true" height="30" width="30"/>
-            </div>
-          </div>
-        </div>
         <div class="intro-y box p-5 mt-5 bg-primary-2">
           <div class="flex items-center">
             Статус агента
@@ -117,39 +82,7 @@
             </div>
           </div>
         </div>
-        <div class="intro-y box p-5 mt-5 bg-primary-2">
-          <div class="flex items-center">
-            Активность агента
-          </div>
-          <div class="mt-4 text-slate-700 dark:text-gray-200">
-            <div class="input-group">
-              <select
-                v-model="agent.activity"
 
-                @change="updateActivity"
-                class="form-select"
-              >
-                <option
-                  v-for="activity in getActivities"
-                  :key="activity.id"
-                  :value="activity.id"
-                >
-                  {{ activity.title }}
-                </option>
-              </select>
-              <loader v-if="updatingActivity" background="true" height="30" width="30"/>
-            </div>
-          </div>
-        </div>
-
-        <div class="intro-y box p-5 mt-5 bg-primary-2">
-          <div class="flex items-center">
-            Куратор
-          </div>
-          <div class="mt-4">
-            <curator :agent="agent"/>
-          </div>
-        </div>
       </div>
       <div class="col-span-12 lg:col-span-8 2xl:col-span-9">
         <router-view
@@ -164,19 +97,16 @@
 <script>
 import SvgFileText from "@app/components/svg/SvgFileText.vue";
 import SvgShortInfo from "@app/components/svg/SvgShortInfo.vue";
-import Curator from "@/modules/Admin/Agents/Show/Curator";
 import ApiAgentService from "@/js/api/AgentService";
-import AgentStatusesEnum from "@/api/Enums/AgentStatusesEnum";
+import AgentStatusesEnum from "@/js/api/Enums/AgentStatusesEnum";
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
-import ApiUserService from "@/api/UserService";
+import ApiUserService from "@/js/api/UserService";
 import SvgProfile from "@app/components/svg/SvgProfile.vue";
 import SvgSecurity from "@app/components/svg/SvgSecurity.vue";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
 import SvgCake from "@app/components/svg/SvgCake.vue";
 import { differenceInDays, format, parseISO } from "date-fns";
 import { ru } from "date-fns/locale";
-import AgentPriorityStatusesEnum from "@/api/Enums/AgentPriorityStatusesEnum";
-import AgentActivityEnum from "@/api/Enums/AgentActivityEnum";
 
 export default {
   name: "Profile",
@@ -186,7 +116,6 @@ export default {
     SvgSecurity,
     SvgProfile,
     Loader,
-    Curator,
     SvgShortInfo,
     SvgFileText
   },
@@ -205,19 +134,11 @@ export default {
     return {
       calendarStatistic: [],
       updatingStatus: false,
-      updatingActivity: false,
-      updatingPriorityStatus: false,
     };
   },
   computed: {
     getStatuses() {
       return Object.values(AgentStatusesEnum)
-    },
-    getActivities() {
-      return Object.values(AgentActivityEnum)
-    },
-    getPriorityStatuses() {
-      return Object.values(AgentPriorityStatusesEnum)
     },
     upcomingBirthday() {
       if (this.agent.birthDate) {
@@ -239,19 +160,6 @@ export default {
     }
   },
   methods: {
-    async updatePriorityStatus() {
-      this.updatingPriorityStatus = true;
-      ApiAgentService.updateAgentPriorityStatus(this.agent.id, this.agent.priorityStatus)
-        .then(() => {
-          this.$toast.success('Статус изменен');
-        })
-        .catch(() => {
-          this.$toast.error('Возникла ошибка');
-        })
-        .finally(() => {
-          this.updatingPriorityStatus = false;
-        })
-    },
 
     async updateStatus() {
       this.updatingStatus = true;
@@ -267,19 +175,6 @@ export default {
         })
     },
 
-    async updateActivity() {
-      this.updatingActivity = true;
-      ApiAgentService.updateAgentActivity(this.agent.id, this.agent.activity)
-        .then(() => {
-          this.$toast.success('Признак активности изменен');
-        })
-        .catch(() => {
-          this.$toast.error('Возникла ошибка');
-        })
-        .finally(() => {
-          this.updatingActivity = false;
-        })
-    },
 
     async deleteUser() {
       if (!confirm('Удалить ' + this.agent.user.fio + '?')) {

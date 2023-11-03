@@ -81,7 +81,7 @@
         </div>
 
         <div class="text-lg font-light mt-5 pt-5 border-t border-dashed">Популярный банк</div>
-        <div class="h-16 mt-2"> 
+        <div class="h-16 mt-2">
           <bank-full-logo
             :bank-slug="favoriteBank"
             :position="'left'"
@@ -192,7 +192,7 @@
       </div>
 
     </div>
-    
+
 
     <div class="grid grid-cols-12 gap-6">
       <div
@@ -244,21 +244,21 @@
 <script>
 
 
-import SvgRub from "@/components/svg/SvgRub";
-import ReleasedBidSumLine from "@/components/Business/Statistic/ReleasedBidSumLine";
-import CreatedBidSumLine from "@/components/Business/Statistic/CreatedBidSumLine";
-import FunnelCustom from "@/components/_ui/Charts/FunnelCustom";
-import RatioIssuedBidPie from "@/components/Business/Statistic/RatioIssuedBidPie";
-import ReleasedBidCountLine from "@/components/Business/Statistic/ReleasedBidCountLine";
-import CreatedBidCountLine from "@/components/Business/Statistic/CreatedBidCountLine";
-import DatePickerFacade from "@/components/_ui/YoDatePicker/DatePickerFacade";
-import BidSumPercentPie from "@/components/Business/Statistic/BidSumPercentPie";
-import ReleasedBidPercentPie from "@/components/Business/Statistic/ReleasedBidPercentPie";
-import { priceFilter, priceStringFilter } from "@/util/filters";
+import SvgRub from "@app/components/svg/SvgRub.vue";
+import ReleasedBidSumLine from "@app/components/Business/Statistic/ReleasedBidSumLine.vue";
+import CreatedBidSumLine from "@app/components/Business/Statistic/CreatedBidSumLine.vue";
+import FunnelCustom from "@app/components/_ui/Charts/FunnelCustom.vue";
+import RatioIssuedBidPie from "@app/components/Business/Statistic/RatioIssuedBidPie.vue";
+import ReleasedBidCountLine from "@app/components/Business/Statistic/ReleasedBidCountLine.vue";
+import CreatedBidCountLine from "@app/components/Business/Statistic/CreatedBidCountLine.vue";
+import DatePickerFacade from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
+import BidSumPercentPie from "@app/components/Business/Statistic/BidSumPercentPie.vue";
+import ReleasedBidPercentPie from "@app/components/Business/Statistic/ReleasedBidPercentPie.vue";
+import { priceFilter, priceStringFilter } from "@app/util/filters";
 import { format, subMonths } from "date-fns";
-import UserStatisticsService from "@/api/Admin/UserStatisticsService";
-import BankFullLogo from "@/components/svg/banks/BankFullLogo";
-import { getContractTypeName } from "@/api/Enums/ContractTypesEnum";
+import UserStatisticsService from "@/js/api/Admin/UserStatisticsService";
+import BankFullLogo from "@app/components/svg/banks/BankFullLogo.vue";
+import { getContractTypeName } from "@/js/api/Enums/ContractTypesEnum";
 
 export default {
   name: "AgentAnalyticProfit",
@@ -340,6 +340,8 @@ export default {
     }
   },
   async created() {
+    console.log('this.agent');
+    console.log(this.agent);
     this.loadStat();
   },
   computed: {

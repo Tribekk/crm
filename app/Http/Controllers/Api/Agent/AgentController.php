@@ -22,15 +22,10 @@ use App\Http\Resources\Agent\AgentRatesByBankCollection;
 use App\Http\Resources\Agent\AgentResources;
 use App\Models\AgentUser;
 use App\Models\User;
-use App\Notifications\Events\ChangeAgentStatusNotification;
-use App\Notifications\Events\NewAgentForCuratorNotification;
 use App\Repository\Agent\AgentUserRepository;
 use App\Repository\Agent\DTO\UpdateAgent;
 use App\Service\Agent\AgentService;
-use App\Service\Agent\UserRateService;
 use App\Service\Auth\AuthService;
-use App\Service\Curator\CuratorService;
-use App\Service\ExcelExports\AgentExport;
 use App\Service\User\UserService;
 use Carbon\Carbon;
 use ClassTransformer\ClassTransformer;
@@ -52,14 +47,12 @@ class AgentController extends Controller
     /**
      * AgentDocumentsController constructor.
      *
-     * @param \App\Repository\Agent\AgentUserRepository $agentRepository
-     * @param \App\Service\Agent\AgentService $agentService
-     * @param \App\Service\Agent\UserRateService $agentRateService
+     * @param AgentUserRepository $agentRepository
+     * @param AgentService $agentService
      */
     public function __construct(
         private AgentUserRepository $agentRepository,
         private AgentService        $agentService,
-        private UserRateService     $agentRateService,
     ) {
     }
 

@@ -3,16 +3,6 @@
 
     <div class="content-wrapper">
       <div class="intro-y box px-5 pt-5 mt-5">
-        <template v-if="agent?.priorityStatus === AgentPriorityStatusesEnum.PREMIUM.id">
-          <div v-tooltip="'Премиум агент'" class="agent-priority-status">
-            <svg-agent-premium width="30" height="30"/>
-          </div>
-        </template>
-        <template v-else-if="agent?.priorityStatus === AgentPriorityStatusesEnum.GOLD.id">
-          <div v-tooltip="'Агент GOLD'" class="agent-priority-status">
-            <svg-agent-gold width="30" height="30"/>
-          </div>
-        </template>
         <div class="flex">
           <div class="flex flex-1 flex-col lg:flex-row border-b  pb-5 -mx-5">
             <div class="flex flex-1 px-5 items-center justify-center lg:justify-start">
@@ -131,17 +121,6 @@
           </li>
 
           <li class="nav-item ">
-            <router-link
-              :to="{name:'agents-view-rate'}"
-              class="nav-link py-4 flex items-center cursor-pointer"
-              :activeClass="'active'"
-            >
-              <svg-dollar class="lucide w-4 h-4 mr-2"/>
-              Ставка
-            </router-link>
-          </li>
-
-          <li class="nav-item ">
             <router-link :to="{name:'agents-view-act'}" :activeClass="'active'"
                          class="nav-link py-4 flex items-center cursor-pointer">
               <svg-file-text class="lucide w-4 h-4 mr-2"/>
@@ -178,7 +157,6 @@ import { phoneFilter } from "@app/util/filters";
 import UserStatisticsService from "@/js/api/Admin/UserStatisticsService";
 import SvgAgentPremium from "@app/components/svg/SvgAgentPremium.vue";
 import SvgAgentGold from "@app/components/svg/SvgAgentGold.vue";
-import AgentPriorityStatusesEnum from "@/js/api/Enums/AgentPriorityStatusesEnum";
 import AgentStatusesEnum from "@/js/api/Enums/AgentStatusesEnum";
 
 export default {
@@ -194,9 +172,10 @@ export default {
   },
   data() {
     return {
-      agent: null,
+      agent: {
+        status:null
+      },
       showRateBlock: false,
-      AgentPriorityStatusesEnum,
       statisticsBidCount: {
         total: 0,
         released: 0,
@@ -228,6 +207,8 @@ export default {
       }
     },
     async loadStatBidsCount() {
+      console.log('asda dasda ');
+      console.log(this.agent.userId);
       UserStatisticsService.getStatisticsBidCount(this.agent.userId)
         .then(result => {
           this.statisticsBidCount = result

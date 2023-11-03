@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use App\Enums\BidTagsEnum;
 use App\Enums\AgentStatusEnum;
 use App\Enums\AgentPriorityStatusEnum;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Traits\ChangeModelTrait;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Collection;
+use Ramsey\Uuid\Uuid;
 
 /**
  * Агент
@@ -72,7 +74,7 @@ use Illuminate\Support\Collection;
 class AgentUser extends Model
 {
     use HasFactory, SoftDeletes;
-    use ChangeModelTrait;
+    use HasUuids,ChangeModelTrait;
 
     /** @var bool */
     public $timestamps = false;
@@ -163,5 +165,21 @@ class AgentUser extends Model
         return $this->hasMany(Bid::class, 'user_id', 'user_id');
     }
 
+    /**
+     * Generate a new UUID for the model.
+     */
+    public function newUniqueId(): string
+    {
+        return Uuid::uuid7()->toString();
+    }
 
+    /**
+     * Get the columns that should receive a unique identifier.
+     *
+     * @return array<int, string>
+     */
+    public function uniqueIds(): array
+    {
+        return ['id'];
+    }
 }

@@ -48,6 +48,12 @@ let EntityDetails = () => import ('@app/modules/Base/Entities/EntityDashboard/In
 
 let AgentsIndex = () => import ('@app/Page/Agents/List/Index.vue');
 let AgentsShow = () => import ('@app/Page/Agents/Show/Index.vue');
+let AgentsShowProfile = () => import ('@app/Page/Agents/Show/page/Profile/Index.vue');
+let AgentsShowProfileBasicInfo = () => import ('@app/Page/Agents/Show/page/Profile/BasicInfo.vue');
+let AgentsShowProfileDocuments = () => import ('@app/Page/Agents/Show/page/Profile/Documents.vue');
+let AgentsShowProfileAdditional = () => import ('@app/Page/Agents/Show/page/Profile/Additional.vue');
+let AgentsShowActsByAgent = () => import ('@app/Page/Agents/Show/page/Acts.vue');
+let AgentsShowAnalytics = () => import ('@app/Page/Agents/Show/page/Analytics/Index.vue');
 
 let CalculatorIndex = () => import ('@app/Page/Calculator/Index.vue');
 let ProjectSettingsIndex = () => import ('@app/Page/ProjectSettings/Index.vue');
@@ -590,7 +596,7 @@ const router = new Router({
             path: "/",
             redirect: {name: "agents-view-analytics"}
           },
-          /*{
+          {
             path: "profile",
             name: "agents-view-profile",
             component: AgentsShowProfile,
@@ -630,7 +636,7 @@ const router = new Router({
             path: "analytics",
             name: "agents-view-analytics",
             component: AgentsShowAnalytics
-          },*/
+          },
         ]
       },
       {

@@ -17,7 +17,7 @@ use Ramsey\Uuid\Uuid;
  * @property integer   $id                 ID
  * @property string    $subject_type       Тип внешней связи
  * @property string       $subject_id         ID внешней связи
- * @property int       $user_id            ID пользователя, оставившего комментарий
+ * @property string       $user_id            ID пользователя, оставившего комментарий
  * @property string    $note               Сообщение
  * @property string    $created_at         Дата создания
  *

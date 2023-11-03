@@ -13,23 +13,12 @@
           Заработок
         </button>
       </li>
-      <li class="nav-item" role="presentation">
-        <button
-          @click="section=1"
-          :class="{active:section===1}"
-          class="nav-link w-full py-2 cursor-pointer"
-          type="button"
-          role="tab"
-        >
-          Аналитика по банкам
-        </button>
-      </li>
     </ul>
 
     <div class="tab-content w-full border-l border-r border-b">
       <div class="tab-pane p-5 active" role="tabpanel">
         <agent-analytic-profit
-          v-if="section === 0"
+          v-if="section === 0 && agent.userId"
           :agent="agent"
         />
       </div>
@@ -38,13 +27,11 @@
 </template>
 
 <script>
-import mixin from "@/modules/Admin/Agents/Show/mixin";
-import AgentAnalyticProfit from "@/modules/Admin/Agents/Show/page/Analytics/_components/AgentAnalyticProfit";
+import AgentAnalyticProfit from "./_components/AgentAnalyticProfit.vue";
 
 export default {
   name: "Analytics",
   components: {AgentAnalyticProfit},
-  mixins: [mixin],
   props: {
     agent: {
       type: Object
@@ -58,7 +45,7 @@ export default {
     };
   },
   created() {
-    this.loadStat();
+    //this.loadStat();
   },
 
   methods: {},

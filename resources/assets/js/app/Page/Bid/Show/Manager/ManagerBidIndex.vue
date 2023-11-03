@@ -6,16 +6,24 @@
         <div class="create-bid-dashboard">
           <div class="create-bid-dashboard-content">
             <div class="create-bid-dashboard-card">
-              <div class="flex justify-space-between">
+              <div class="flex justify-space-between flex-col sm:flex-row items-baseline sm:items-center">
 
-                <h1 class="create-bid-dashboard-title">
+                <div class="create-bid-dashboard-title flex sm:block justify-space-between w-full">
                   Заявка № {{ bid.number_request }}
-                </h1>
+                  <div
+                    @click="mobileMenu = !mobileMenu"
+                    class="block sm:hidden right-0 right-4"
+                  >
+                    <svg-burger
+                      class="lucide w-8 h-8 text-slate-500 cursor-pointer"
+                    />
+                  </div>
+                </div>
                 <button
                   v-if="maybeNotActual"
                   @click="notActualConfirm"
                   title="Отказ от заявки"
-                  class=" cursor-pointer text-red-700"
+                  class=" cursor-pointer text-red-700 nowrap"
                 >
                   <svg-trash class="lucide w-4 h-4 mr-2"/>
                   Неактуальна
@@ -179,6 +187,7 @@
     <div class=" mt-32 md:mt-0">
       <div
         class="bid-menu intro-y"
+        :class="{'bid-menu_open':mobileMenu}"
       >
         <div class="bid-menu_wrapper">
 
@@ -546,6 +555,7 @@ export default {
       commentReason: '',
       isCommentRequired: false,
       isCommentReason: false,
+      mobileMenu: false,
     }
   },
   computed: {
@@ -912,7 +922,7 @@ export default {
 
       return ApiBidService.bankDecline(this.bidId, this.declineReason)
         .then(() => {
-          this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_BANK_DECLINED);
+          this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_BANK_DECLINED.getId());
           this.$store.commit('setBidBlockReason', this.declineReason);
           this.$toast.success('Заявка отправлена в "Отказ"');
         })

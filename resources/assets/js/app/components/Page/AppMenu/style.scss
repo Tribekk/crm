@@ -245,4 +245,20 @@
     .app-menu {
         display: none;
     }
+    .open-menu .app-menu {
+        display: block;
+        position: absolute;
+        background-color: white;
+        background-color: rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(5px);
+        top: 63px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 999;
+        .app-menu__navigation-block{
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+    }
 }

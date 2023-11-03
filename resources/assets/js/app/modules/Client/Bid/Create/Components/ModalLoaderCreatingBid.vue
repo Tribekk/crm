@@ -9,7 +9,7 @@
         <div class="loader-creating">
           <loader :background="false" :backgroundTheme="'_background_white'"/>
         </div>
-        <div class="creating-title">Ищем подходящие банки...</div>
+        <div class="creating-title">Обрабатываем вашу заявку...</div>
       </div>
     </template>
   </modal>

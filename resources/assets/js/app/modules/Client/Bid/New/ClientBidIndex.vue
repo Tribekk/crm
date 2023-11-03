@@ -288,20 +288,6 @@
                 ></svg-circle>
               </router-link>
             </li>
-            <li
-              class="nav-item"
-            >
-              <router-link
-                :to="{name:'bid-history-new'}"
-                class="nav-link py-4 cursor-pointer relative"
-                exact-active-class="active"
-                exact
-              >
-                <svg-history class="lucide w-4 h-4 mr-2"/>
-                История
-
-              </router-link>
-            </li>
 
             <li v-if="isMultiBankMasterBid" class="nav-item">
               <router-link

@@ -193,11 +193,13 @@ import SvgEdit from "@app/components/svg/SvgEdit.vue";
 import SvgDownload from "@app/components/svg/SvgDownload.vue";
 import SvgKey from "@app/components/svg/SvgKey.vue";
 import ApiAgentService from "@/js/api/AgentService";
+import EditActModal from "@app/components/Business/Agent/Act/EditActModal.vue";
 
 export default {
   name: "Acts",
   components: {
     SvgKey,
+    EditActModal,
     SvgDownload, SvgEdit, SvgRefresh, SvgMoreHorizontal, LineLoader, YoTableResultNotFound
   },
 

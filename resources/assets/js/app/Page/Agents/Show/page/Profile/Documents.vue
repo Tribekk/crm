@@ -12,7 +12,7 @@
             class="ml-4 text-green-700 flex items-center"
             :href="serverHost + `/api/v1/agents/${agent.id}/documents/download?document=${document.name}`"
           >
-            [ 
+            [
             <svg-download class="lucide w-4 h-4 mr-2"/>
             скачать
             ]
@@ -35,10 +35,10 @@
 </template>
 
 <script>
-import Ecp from "@/components/Business/Ecp";
-import ApiAgentDocumentService from "@/api/AgentDocumentService";
-import SvgDownload from "@/components/svg/SvgDownload";
-import SvgSign from "@/components/svg/SvgSign";
+import Ecp from "@app/components/Business/Ecp";
+import ApiAgentDocumentService from "@/js/api/AgentDocumentService";
+import SvgDownload from "@app/components/svg/SvgDownload.vue";
+import SvgSign from "@app/components/svg/SvgSign.vue";
 
 export default {
   name: 'Documents',

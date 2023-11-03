@@ -31,7 +31,7 @@ class BidStatisticRepository
      *
      * @return array|Collection
      */
-    public function calendarStatistic(int $userId): Collection|array
+    public function calendarStatistic(string $userId): Collection|array
     {
         return Bid::query()
             ->where('user_id', '=', $userId)
@@ -57,7 +57,7 @@ class BidStatisticRepository
      * @param array|null $filter
      * @return LengthAwarePaginator
      */
-    public function latestReleased(int $userId, ?array $filter = []): LengthAwarePaginator
+    public function latestReleased(string $userId, ?array $filter = []): LengthAwarePaginator
     {
         $query = Bid::query()
             ->where('user_id', '=', $userId)
@@ -113,7 +113,7 @@ class BidStatisticRepository
      *
      * @return int[]
      */
-    public function getStatsByPeriod(int $userId, string $from, string $to): array
+    public function getStatsByPeriod(string $userId, string $from, string $to): array
     {
         $result = Bid::query()
             ->selectRaw(
@@ -147,7 +147,7 @@ class BidStatisticRepository
      * @param User $targetUser - пользователь для которого формируем статистику
      * @return array
      */
-    public function getBidsByPeriod(int|string $userId, string $from, string $to, User $targetUser): array
+    public function getBidsByPeriod(string $userId, string $from, string $to, User $targetUser): array
     {
         $bids = Bid::query()
             ->selectRaw(
@@ -216,7 +216,7 @@ class BidStatisticRepository
      *
      * @return array
      */
-    public function getStatisticsBidCount(int|string $userId): array
+    public function getStatisticsBidCount(string $userId): array
     {
         $totalBids = Bid::query()
             ->where('bids.user_id', '=', $userId)
@@ -260,7 +260,7 @@ class BidStatisticRepository
      *
      * @return array
      */
-    public function getBidCreatedStatistic(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): array
+    public function getBidCreatedStatistic(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): array
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -275,7 +275,7 @@ class BidStatisticRepository
             select TO_CHAR(bids.created_at, ' . $dateFormat . ') AS date, count(bids.id), SUM(bids.exec_sum)
             from bids
             left join extended_bids on extended_bids.bid_id = bids.id
-            where bids.user_id=' . $userId . ' and ' .
+            where bids.user_id=\'' . $userId . '\' and ' .
             'created_at BETWEEN \'' . $start . '\' AND \'' . $end . '\' group by date) as stat on stat.date = TO_CHAR(i, ' . $dateFormat . ')'
         );
     }
@@ -289,7 +289,7 @@ class BidStatisticRepository
      *
      * @return array
      */
-    public function getBidReleasedStatistic(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): array
+    public function getBidReleasedStatistic(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): array
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -304,7 +304,7 @@ class BidStatisticRepository
             select TO_CHAR(extended_bids.release_date, ' . $dateFormat . ') AS date, count(bids.id), SUM(bids.exec_sum)
             from bids
             left join extended_bids on extended_bids.bid_id = bids.id
-            where bids.user_id=' . $userId . ' and ' .
+            where bids.user_id=\'' . $userId . '\' and ' .
             'release_date BETWEEN \'' . $start . '\' AND \'' . $end . '\' group by date) as stat on stat.date = TO_CHAR(i, ' . $dateFormat . ')'
         );
     }
@@ -318,7 +318,7 @@ class BidStatisticRepository
      *
      * @return array
      */
-    public function getStatusStatistic(Carbon|string $dateFrom, Carbon|string $dateTo, ?int $userId = null): array
+    public function getStatusStatistic(Carbon|string $dateFrom, Carbon|string $dateTo, ?string $userId = null): array
     {
         $data = Bid::query()
             ->whereDate('created_at', '>=', $dateFrom)
@@ -374,7 +374,7 @@ class BidStatisticRepository
      *
      * @return mixed
      */
-    public function averageRates(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): mixed
+    public function averageRates(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): mixed
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -405,7 +405,7 @@ class BidStatisticRepository
         ';
         return DB::select(
             $baseQuery .
-            'where bids.user_id=' . $userId . ' and ' .
+            'where bids.user_id=\'' . $userId . '\' and ' .
             'release_date BETWEEN \'' . $start . '\' AND \'' . $end . '\''
         )[0];
     }
@@ -417,7 +417,7 @@ class BidStatisticRepository
      *
      * @return array|int[]
      */
-    public function funnelCreatedCountBids(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): array
+    public function funnelCreatedCountBids(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): array
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -472,7 +472,7 @@ class BidStatisticRepository
      *
      * @return array|int[]
      */
-    public function funnelCreatedSumBids(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): array
+    public function funnelCreatedSumBids(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): array
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -527,7 +527,7 @@ class BidStatisticRepository
      *
      * @return array|int[]
      */
-    public function getPercentageReleased(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): array
+    public function getPercentageReleased(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): array
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -577,7 +577,7 @@ class BidStatisticRepository
      *
      * @return array
      */
-    public function getConversion(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): array
+    public function getConversion(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): array
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -622,7 +622,7 @@ class BidStatisticRepository
      *
      * @return array
      */
-    public function getConversionByBank(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): array
+    public function getConversionByBank(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): array
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -664,7 +664,7 @@ class BidStatisticRepository
      *
      * @return array|int[]
      */
-    public function getIncome(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): array
+    public function getIncome(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): array
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -683,7 +683,7 @@ class BidStatisticRepository
             })
             ->whereBetween('eb.release_date', [$start, $end])
             ->whereIn('bids.status', BidStatusEnum::releaseStatuses())
-            ->whereNotIn('bids.bank_slug', $this->getExcludedBankList())
+            //->whereNotIn('bids.bank_slug', $this->getExcludedBankList())
             ->get();
 
         if ($bids === null || $bids->count() === 0) {
@@ -714,7 +714,7 @@ class BidStatisticRepository
      *
      * @return null|string
      */
-    public function getFavoriteBank(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): ?string
+    public function getFavoriteBank(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): ?string
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -739,7 +739,7 @@ class BidStatisticRepository
      *
      * @return null|int
      */
-    public function getFavoriteProduct(Carbon|string $dateStart, Carbon|string $dateEnd, int $userId): ?int
+    public function getFavoriteProduct(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): ?int
     {
         $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
         $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
@@ -757,11 +757,4 @@ class BidStatisticRepository
         return null;
     }
 
-    /**
-     * @return array
-     */
-    private function getExcludedBankList(): array
-    {
-        return BankConfig::excludedFromAgentActs()->get()->pluck('bank_slug')->toArray();
-    }
 }

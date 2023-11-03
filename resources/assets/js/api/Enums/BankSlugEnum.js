@@ -159,10 +159,10 @@ export const BankSlugsEnum = {
     logoslug: 'peresvet',
     title: 'Пересвет',
   },
-  BANK_YOFIN: {
-    slug: 'yofin',
-    logoslug: 'yofin',
-    title: 'YoFin',
+  BANK_YOBOX: {
+    slug: 'YoBox',
+    logoslug: 'YoBox',
+    title: 'YoBox',
   },
   BANK_NOT_FOUND: {
     slug: 'not-found',
@@ -513,16 +513,16 @@ export const getBankName = (slug) => {
   if (bank) {
     return bank.title
   }
-  return 'YoFin'
+  return 'YoBox'
 }
 
 export const getBankNameForFilter = (slug) => {
-  if (!slug) return 'YoFin';
+  if (!slug) return 'YoBox';
   const bank = Object.values(BankSlugsForFilterEnum).find(item => item.slug === slug)
   if (bank) {
     return bank.title
   }
-  return 'YoFin'
+  return 'YoBox'
 }
 
 export const getBankBySlug = (slug) => {

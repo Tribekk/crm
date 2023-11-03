@@ -214,7 +214,6 @@ export default {
       required: true
     }
   },
-  mixins: [mixin],
   components: {
     YoBankAccountNumber,
     YoInn, YoDate, YoPhone, YoSelect, YoInput, YoBankBik, YoValidation, ValidationObserver},
@@ -227,9 +226,6 @@ export default {
     }
   },
   computed: {
-    isCurator() {
-      return true;
-    }
   },
   methods: {
     async saveMainInfo() {

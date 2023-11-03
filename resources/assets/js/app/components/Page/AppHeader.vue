@@ -98,6 +98,7 @@ export default {
   &__logo {
     display: flex;
     align-items: center;
+    margin-left: 20px;
 
     .brand-name {
       font-size: 30px;
@@ -120,6 +121,17 @@ export default {
       overflow: visible;
     }
   }
+}
+
+@media (min-width: 736px) {
+  .app-header {
+
+    &__logo {
+      display: flex;
+      align-items: center;
+      margin-left: 0px;
+    }
+    }
 }
 
 @media (min-width: 736px) and (max-width: 1359.98px) {

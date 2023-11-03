@@ -82,7 +82,6 @@
               <tr
                 v-for="agent in items"
                 :key="agent.id"
-                :class="[getClassByActivity(agent.activity)]"
               >
                 <td v-if="isShowColumn('agentId')" data-col-name="id">
                   <div class="flex flex-col items-center">
@@ -124,12 +123,6 @@
                     <template v-else>
                       -
                     </template>
-                  </div>
-                  <div
-                    v-if="agentCandidateForPremium(agent)"
-                    class="text-xs mt-2 bg-primary rounded p-2"
-                  >
-                    Кандидат в премиум
                   </div>
                 </td>
                 <td
@@ -176,8 +169,6 @@
                 </td>
                 <td v-if="isShowColumn('status')" data-col-name="status">
                   {{ statusesTitle(agent.status) }}
-                  <br>
-                  {{ activityTitle(agent.activity) }}
                 </td>
                 <td v-if="isShowColumn('active')" data-col-name="active">
                   {{ agent.active | dateFormat }}
@@ -462,10 +453,6 @@ export default {
     },
   },
   methods: {
-    getClassByActivity(activity) {
-      const item = _.find(AgentActivityEnum, ['id', +activity])
-      return `agent-activity-${ item?.colorName || 'none' }`
-    },
 
     /**
      * Отображать ли колонку
@@ -537,14 +524,6 @@ export default {
     statusesTitle(statusId) {
       const status = Object.values(AgentStatusesEnum).find(item => item.id === parseInt(statusId, 10));
       return status === undefined ? 'Не определен' : status.title;
-    },
-    activityTitle(id) {
-      const status = _.find(AgentActivityEnum, ['id', +id])
-      return status?.title || 'Не определен';
-    },
-
-    agentCandidateForPremium(agent) {
-      return agent.tags.includes(AgentTagsEnum.CANDIDATE_FOR_PREMIUM.id)
     },
 
     async toggleBlocked(agent) {

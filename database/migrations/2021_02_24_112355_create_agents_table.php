@@ -14,7 +14,7 @@ class CreateAgentsTable extends Migration
     public function up()
     {
         Schema::create('agent_users', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id');
 
             $table->smallInteger('status')->default(0)->comment('0 - Новый агент, 1 - Ожидает договор, 2 - Ожидает подписания, 3 - Договор подписан, 4 - Активен');
             $table->uuid('user_id')->unique();

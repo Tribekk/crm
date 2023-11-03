@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service\Bid\DTO\Create;
+namespace App\Service\Bid\Dto\Create;
 
 use App\Models\Bids\Bid;
 use App\Models\Entity;

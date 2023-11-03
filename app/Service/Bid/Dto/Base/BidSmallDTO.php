@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service\Bid\DTO\Base;
+namespace App\Service\Bid\Dto\Base;
 
 /**
  *
@@ -8,9 +8,9 @@ namespace App\Service\Bid\DTO\Base;
 class BidSmallDTO
 {
     public int $contractType;
-    
+
     public ?int $bidType = null;
-    
+
     /**
      * @param mixed $args
      *

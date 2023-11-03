@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service\Documents\Bids\Builders;
+namespace App\Service\Documents\Bid\Documents\Builders;
 
 use App\Service\Bid\PackageOfDocuments\DocumentsCollection;
 use App\Service\Bid\PackageOfDocuments\Adapters\Single\IAdapter;

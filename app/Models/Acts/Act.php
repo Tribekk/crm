@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Models;
+namespace App\Models\Acts;
 
 use Ramsey\Uuid\Uuid;
 use App\Models\Traits\Taggable;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Main;
+namespace App\Http\Controllers\Api\Agent;
 
 use App\Exceptions\DocumentNotDefined;
 use App\Http\ApiResponse;
@@ -85,7 +85,7 @@ class AgentDocumentController extends Controller
     {
         $signed = request()->signed !== null;
         $document = $this->agentDocumentService->getDocument($agent, request()->input('document'));
-        
+
         return Response::download($document->get(['signed' => $signed]), $document->getFileName());
     }
 }

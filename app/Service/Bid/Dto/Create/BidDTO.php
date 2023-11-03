@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Service\Bid\DTO\Create;
 
 use Carbon\Carbon;
-use App\Enums\ContractTypeEnum;
 use ClassTransformer\ClassTransformer;
 
 class BidDTO

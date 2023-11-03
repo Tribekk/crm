@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Main\Agent;
+namespace App\Http\Controllers\Api\Agent;
 
 use App\Http\ApiResponse;
 use App\Http\Requests\Client\UpdateClientRequest;

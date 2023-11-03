@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Main;
+namespace App\Http\Controllers\Api\Agent;
 
 use App\Http\ApiResponse;
 use App\Models\AgentAct;

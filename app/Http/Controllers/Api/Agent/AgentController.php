@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Main;
+namespace App\Http\Controllers\Api\Agent;
 
 use App\ActivityEvents\AgentUserEvent;
 use App\ActivityEvents\UserEvent;
@@ -299,7 +299,7 @@ class AgentController extends Controller
         $this->agentService->updateActivity($agent, AgentActivityEnum::from($request->activity));
         return ApiResponse::success();
     }
-    
+
     /**
      * Обновить статус привилегии агента
      *

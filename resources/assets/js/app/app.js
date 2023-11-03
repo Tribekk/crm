@@ -56,6 +56,7 @@ import YoDocumentSeries from "@app/components/_ui/Specific/YoDocumentSeries.vue"
 import YoDocumentNumber from "@app/components/_ui/Specific/YoDocumentNumber.vue";
 import YoBasisOfAuthoritySelect from "@app/components/_ui/Specific/YoBasisOfAuthoritySelect.vue";
 import YoDaDataFms from "@app/components/_ui/Specific/YoDaDataFms.vue";
+import YoBalanceInput from "@app/components/_ui/Specific/YoBalanceInput.vue";
 
 Vue.component('YoButtonSign', YoButtonSign);
 Vue.component('YoButton', YoButton);
@@ -89,6 +90,7 @@ Vue.component('YoDocumentSeries', YoDocumentSeries);
 Vue.component('YoDocumentNumber', YoDocumentNumber);
 Vue.component('YoBasisOfAuthoritySelect', YoBasisOfAuthoritySelect);
 Vue.component('YoDaDataFms', YoDaDataFms);
+Vue.component('YoBalanceInput', YoBalanceInput);
 
 const options = {
   position: "top-right",

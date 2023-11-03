@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Helpers\Service\Logging;
+namespace App\Helpers\Logging;
 
 use Carbon\Carbon;
 use Illuminate\Log\LogManager;

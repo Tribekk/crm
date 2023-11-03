@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service\Bid\DTO;
+namespace App\Service\Bid\Dto;
 
 use Carbon\Carbon;
 
@@ -72,7 +72,7 @@ class LicenseDto
      * @var null|string
      */
     public ?string $activity = null;
-    
+
     /**
      * @param null|string|\Carbon\Carbon $value
      *
@@ -86,7 +86,7 @@ class LicenseDto
         }
         $this->date = $value;
     }
-    
+
     /**
      * @param null|string|\Carbon\Carbon $value
      *
@@ -100,7 +100,7 @@ class LicenseDto
         }
         $this->date_end = $value;
     }
-    
+
     /**
      * @param null|string|\Carbon\Carbon $value
      *
@@ -114,7 +114,7 @@ class LicenseDto
         }
         $this->date_start = $value;
     }
-    
+
     /**
      * @return array
      */

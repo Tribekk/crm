@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Service\Bid\DTO;
+namespace App\Service\Bid\Dto;
 
 class BalanceDto
 {
     public int $year;
     public int $quarter;
-    
+
     public float $code_1110 = 0;
     public float $code_1120 = 0;
     public float $code_1130 = 0;
@@ -64,7 +64,7 @@ class BalanceDto
     public float $code_2450 = 0;
     public float $code_2460 = 0;
     public float $code_2400 = 0;
-    
+
     /**
      * @return array
      */

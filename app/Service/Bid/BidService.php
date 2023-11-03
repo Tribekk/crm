@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 use App\Service\Entity\EntityService;
 use ClassTransformer\ClassTransformer;
-use App\Service\Bid\DTO\Create\BidDTO;
+use App\Service\Bid\Dto\Create\BidDTO;
 use Illuminate\Support\Facades\Storage;
 use App\Service\Entity\DTO\CreateEntity;
 use App\Service\Bid\Dto\Base\BidSmallDTO;

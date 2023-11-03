@@ -7,7 +7,7 @@ class BalanceList extends AbstractFieldList {
         balances: {
             code_1110: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1110",
                     "name": "code_1110",
                     "description": "Нематериальные активы",
@@ -18,7 +18,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1120: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1120",
                     "name": "code_1120",
                     "description": "Результаты исследований и разработок",
@@ -29,7 +29,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1130: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1130",
                     "name": "code_1130",
                     "description": "Нематериальные поисковые активы",
@@ -40,7 +40,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1140: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1140",
                     "name": "code_1140",
                     "description": "Материальные поисковые активы",
@@ -51,7 +51,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1150: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1150",
                     "name": "code_1150",
                     "description": "Основные средства",
@@ -62,7 +62,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1160: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1160",
                     "name": "code_1160",
                     "description": "Доходные вложения в материальные ценности",
@@ -73,7 +73,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1170: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1170",
                     "name": "code_1170",
                     "description": "Финансовые вложения",
@@ -84,7 +84,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1180: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1180",
                     "name": "code_1180",
                     "description": "Отложенные налоговые активы",
@@ -95,7 +95,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1190: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1190",
                     "name": "code_1190",
                     "description": "Прочие внеоборотные активы",
@@ -106,7 +106,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1100: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1100",
                     "name": "code_1100",
                     "description": "ИТОГО по разделу I",
@@ -118,7 +118,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1210: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1210",
                     "name": "code_1210",
                     "description": "Запасы",
@@ -129,7 +129,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1220: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1220",
                     "name": "code_1220",
                     "description": "Налог на добавленную стоимость по приобретённым ценностям",
@@ -140,7 +140,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1230: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1230",
                     "name": "code_1230",
                     "description": "Дебиторская задолженность",
@@ -151,7 +151,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1240: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1240",
                     "name": "code_1240",
                     "description": "Финансовые вложения (за исключением денежных эквивалентов)",
@@ -162,7 +162,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1250: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1250",
                     "name": "code_1250",
                     "description": "Денежные средства и денежные эквиваленты",
@@ -173,7 +173,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1260: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1260",
                     "name": "code_1260",
                     "description": "Прочие оборотные активы",
@@ -184,7 +184,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1200: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1200",
                     "name": "code_1200",
                     "description": "ИТОГО по разделу II",
@@ -196,7 +196,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1600: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1600",
                     "name": "code_1600",
                     "description": "БАЛАНС",
@@ -215,7 +215,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1310: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1310",
                     "name": "code_1310",
                     "description": "Уставный капитал (складочный капитал, уставный фонд, вклады товарищей)",
@@ -226,7 +226,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1320: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1320",
                     "name": "code_1320",
                     "description": "Собственные акции, выкупленные у акционеров",
@@ -237,7 +237,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1340: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1340",
                     "name": "code_1340",
                     "description": "Переоценка внеоборотных активов",
@@ -248,7 +248,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1350: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1350",
                     "name": "code_1350",
                     "description": "Добавочный капитал (без переоценки)",
@@ -259,7 +259,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1360: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1360",
                     "name": "code_1360",
                     "description": "Резервный капитал",
@@ -270,7 +270,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1370: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1370",
                     "name": "code_1370",
                     "description": "Нераспределенная прибыль (непокрытый убыток)",
@@ -281,7 +281,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1300: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1300",
                     "name": "code_1300",
                     "description": "ИТОГО по разделу III",
@@ -295,7 +295,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1410: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1410",
                     "name": "code_1410",
                     "description": "Заемные средства",
@@ -306,7 +306,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1420: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1420",
                     "name": "code_1420",
                     "description": "Отложенные налоговые обязательства",
@@ -317,7 +317,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1430: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1430",
                     "name": "code_1430",
                     "description": "Оценочные обязательства",
@@ -328,7 +328,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1450: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1450",
                     "name": "code_1450",
                     "description": "Прочие обязательства",
@@ -339,7 +339,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1400: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1400",
                     "name": "code_1400",
                     "description": "ИТОГО по разделу IV",
@@ -351,7 +351,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1510: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1510",
                     "name": "code_1510",
                     "description": "Заемные средства",
@@ -362,7 +362,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1520: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1520",
                     "name": "code_1520",
                     "description": "Кредиторская задолженность",
@@ -373,7 +373,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1530: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1530",
                     "name": "code_1530",
                     "description": "Доходы будущих периодов",
@@ -384,7 +384,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1540: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1540",
                     "name": "code_1540",
                     "description": "Оценочные обязательства",
@@ -395,7 +395,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1550: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1550",
                     "name": "code_1550",
                     "description": "Прочие обязательства",
@@ -406,7 +406,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1500: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1500",
                     "name": "code_1500",
                     "description": "ИТОГО по разделу V",
@@ -418,7 +418,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_1700: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_1700",
                     "name": "code_1700",
                     "description": "БАЛАНС",
@@ -437,7 +437,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2110: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2110",
                     "name": "code_2110",
                     "description": "Выручка",
@@ -448,7 +448,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2120: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2120",
                     "name": "code_2120",
                     "description": "Себестоимость продаж",
@@ -459,7 +459,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2100: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2100",
                     "name": "code_2100",
                     "description": "Валовая прибыль (убыток)",
@@ -471,7 +471,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2210: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2210",
                     "name": "code_2210",
                     "description": "Коммерческие расходы",
@@ -482,7 +482,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2220: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2220",
                     "name": "code_2220",
                     "description": "Управленческие расходы",
@@ -493,7 +493,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2200: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2200",
                     "name": "code_2200",
                     "description": "Прибыль (убыток) от продаж",
@@ -505,7 +505,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2310: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2310",
                     "name": "code_2310",
                     "description": "Доходы от участия в других организациях",
@@ -516,7 +516,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2320: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2320",
                     "name": "code_2320",
                     "description": "Проценты к получению",
@@ -527,7 +527,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2330: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2330",
                     "name": "code_2330",
                     "description": "Проценты к уплате",
@@ -538,7 +538,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2340: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2340",
                     "name": "code_2340",
                     "description": "Прочие доходы",
@@ -549,7 +549,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2350: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2350",
                     "name": "code_2350",
                     "description": "Прочие расходы",
@@ -560,7 +560,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2300: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2300",
                     "name": "code_2300",
                     "description": "Прибыль (убыток) до налогообложения",
@@ -572,7 +572,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2410: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2410",
                     "name": "code_2410",
                     "description": "Налог на прибыль",
@@ -583,7 +583,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2411: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2411",
                     "name": "code_2411",
                     "description": "Текущий налог на прибыль",
@@ -594,7 +594,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2412: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2412",
                     "name": "code_2412",
                     "description": "Отложенный налог на прибыль",
@@ -605,7 +605,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2430: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2430",
                     "name": "code_2430",
                     "description": "Изменение отложенных налоговых обязательств",
@@ -616,7 +616,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2450: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2450",
                     "name": "code_2450",
                     "description": "Изменение отложенных налоговых активов",
@@ -627,7 +627,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2460: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2460",
                     "name": "code_2460",
                     "description": "Прочее",
@@ -638,7 +638,7 @@ class BalanceList extends AbstractFieldList {
             ),
             code_2400: new Field(
                 {
-                    "component": "Specific/YoBalanceInput",
+                    "component": "YoBalanceInput",
                     "model": "bid.principal.balances.*.code_2400",
                     "name": "code_2400",
                     "description": "Чистая прибыль (убыток)",

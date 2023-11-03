@@ -171,22 +171,21 @@
 </template>
 
 <script>
-import ApiAgentService from "@/api/AgentService";
-import mixin from "@/modules/Admin/Agents/Show/mixin";
+import ApiAgentService from "@/js/api/AgentService";
 import {localize} from 'vee-validate';
 import { format } from "date-fns";
 import { extend, ValidationObserver } from 'vee-validate';
-import YoValidation from "@/components/_ui/YoValidation.vue";
-import YoBankBik from "@/components/_ui/Specific/YoBankBik.vue";
-import {validBik, validInn, validPhone} from "@/util/validate/custom-rules";
-import ru_not from "@/util/validate/messages-empty.json";
+import YoValidation from "@app/components/_ui/YoValidation.vue";
+import YoBankBik from "@app/components/_ui/Specific/YoBankBik.vue";
+import {validBik, validInn, validPhone} from '@app/util/validate/custom-rules';
+import ru_not from "@app/util/validate/messages-empty.json";
 import {required, regex} from "vee-validate/dist/rules";
-import YoInput from "@/components/_ui/YoInput.vue";
-import YoSelect from "@/components/_ui/YoSelect.vue";
-import YoPhone from "@/components/_ui/Specific/YoPhone.vue";
-import YoDate from "@/components/_ui/YoDate.vue";
-import YoInn from "@/components/_ui/Specific/YoInn.vue";
-import YoBankAccountNumber from "@/components/_ui/Specific/YoBankAccountNumber.vue";
+import YoInput from "@app/components/_ui/YoInput.vue";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoPhone from "@app/components/_ui/Specific/YoPhone.vue";
+import YoDate from "@app/components/_ui/YoDate.vue";
+import YoInn from "@app/components/_ui/Specific/YoInn.vue";
+import YoBankAccountNumber from "@app/components/_ui/Specific/YoBankAccountNumber.vue";
 
 extend("validBik", validBik);
 extend("validInn", validInn);

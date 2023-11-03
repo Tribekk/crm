@@ -125,7 +125,7 @@
             <div class="input-group">
               <select
                 v-model="agent.activity"
-                
+
                 @change="updateActivity"
                 class="form-select"
               >
@@ -162,18 +162,17 @@
 </template>
 
 <script>
-import SvgFileText from "@/components/svg/SvgFileText";
-import SvgShortInfo from "@/components/svg/SvgShortInfo";
+import SvgFileText from "@app/components/svg/SvgFileText.vue";
+import SvgShortInfo from "@app/components/svg/SvgShortInfo.vue";
 import Curator from "@/modules/Admin/Agents/Show/Curator";
-import ApiAgentService from "@/api/AgentService";
-import mixin from "../../mixin";
+import ApiAgentService from "@/js/api/AgentService";
 import AgentStatusesEnum from "@/api/Enums/AgentStatusesEnum";
-import Loader from "@/components/_ui/Loaders/Loader/Loader";
+import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 import ApiUserService from "@/api/UserService";
-import SvgProfile from "@/components/svg/SvgProfile";
-import SvgSecurity from "@/components/svg/SvgSecurity";
-import SvgTrash from "@/components/svg/SvgTrash";
-import SvgCake from "@/components/svg/SvgCake";
+import SvgProfile from "@app/components/svg/SvgProfile.vue";
+import SvgSecurity from "@app/components/svg/SvgSecurity.vue";
+import SvgTrash from "@app/components/svg/SvgTrash.vue";
+import SvgCake from "@app/components/svg/SvgCake.vue";
 import { differenceInDays, format, parseISO } from "date-fns";
 import { ru } from "date-fns/locale";
 import AgentPriorityStatusesEnum from "@/api/Enums/AgentPriorityStatusesEnum";
@@ -181,7 +180,6 @@ import AgentActivityEnum from "@/api/Enums/AgentActivityEnum";
 
 export default {
   name: "Profile",
-  mixins: [mixin],
   components: {
     SvgCake,
     SvgTrash,
@@ -254,7 +252,7 @@ export default {
           this.updatingPriorityStatus = false;
         })
     },
-    
+
     async updateStatus() {
       this.updatingStatus = true;
       ApiAgentService.updateAgentStatus(this.agent.id, this.agent.status)
@@ -268,7 +266,7 @@ export default {
           this.updatingStatus = false;
         })
     },
-    
+
     async updateActivity() {
       this.updatingActivity = true;
       ApiAgentService.updateAgentActivity(this.agent.id, this.agent.activity)

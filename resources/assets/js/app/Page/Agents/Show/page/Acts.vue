@@ -180,25 +180,23 @@
 </template>
 
 <script>
-import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader";
-import YoTableResultNotFound from "@/components/_ui/YoTable/YoTableResultNotFound";
-import EcpMixin from "@/modules/Base/AgentActs/mixins/ecp";
-import { localeSum } from "@/util/helper";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
+import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
+import EcpMixin from "@app/modules/Base/AgentActs/mixins/ecp";
+import { localeSum } from "@app/util/helper";
 import { mapGetters } from "vuex";
-import { TAX_SYSTEMS } from "@/util/constants";
-import AgentActsService from "@/api/Admin/AgentActsService";
-import SvgMoreHorizontal from "@/components/svg/SvgMoreHorizontal";
-import SvgRefresh from "@/components/svg/SvgRefresh";
-import SvgEdit from "@/components/svg/SvgEdit";
-import SvgDownload from "@/components/svg/SvgDownload";
-import SvgKey from "@/components/svg/SvgKey";
-import EditActModal from "@/modules/Admin/AgentActs/List/EditActModal";
-import ApiAgentService from "@/api/AgentService";
+import { TAX_SYSTEMS } from "@app/util/constants";
+import AgentActsService from "@/js/api/AgentActsService";
+import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
+import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
+import SvgEdit from "@app/components/svg/SvgEdit.vue";
+import SvgDownload from "@app/components/svg/SvgDownload.vue";
+import SvgKey from "@app/components/svg/SvgKey.vue";
+import ApiAgentService from "@/js/api/AgentService";
 
 export default {
   name: "Acts",
   components: {
-    EditActModal,
     SvgKey,
     SvgDownload, SvgEdit, SvgRefresh, SvgMoreHorizontal, LineLoader, YoTableResultNotFound
   },

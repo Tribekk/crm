@@ -6,9 +6,9 @@
           <label>Банки, с которыми работаете</label>
           <input
             v-model="agent.banks"
-            :disabled="!isEditable"
+
             id="banks"
-            type="text" 
+            type="text"
             class="form-control"
             placeholder="Список банков через запятую"
           >
@@ -21,8 +21,8 @@
           <label>Продукты, с которыми работаете</label>
           <input
             v-model="agent.products"
-            :disabled="!isEditable"
-            type="text" 
+
+            type="text"
             id="products"
             class="form-control"
             placeholder="Список продуктов через запятую"
@@ -36,7 +36,7 @@
           <label>Средний объем выдач в месяц</label>
           <input
             v-model="agent.monthSum"
-            :disabled="!isEditable"
+
             id="summ"
             type="text"
             class="form-control"
@@ -51,7 +51,7 @@
           <label>Адрес сайта, соцсети</label>
           <input
             v-model="agent.site"
-            :disabled="!isEditable"
+
             id="social"
             type="text"
             class="form-control"
@@ -66,7 +66,7 @@
           <label>Дата регистрации/начала работы в данной сфере</label>
           <yo-date-picker
             v-model="agent.registrationDate"
-            :disabled="!isEditable"
+
             format="DD.MM.YYYY"
             name="registration_date"
             placeholder="дд.мм.гггг"
@@ -80,7 +80,7 @@
           <label for="comment">Комментарий</label>
           <input
             v-model="agent.comment"
-            :disabled="!isEditable"
+
             id="comment"
             type="text"
             class="form-control"
@@ -93,7 +93,7 @@
     <div class="card-content mt-3" v-if="!$store.getters['user/isAgent']">
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           name="active_out"
           id="active_out"
           type="checkbox"
@@ -105,7 +105,7 @@
       </div>
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           id="active_in"
           type="checkbox"
           value="active_in"
@@ -116,7 +116,7 @@
       </div>
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           id="big"
           type="checkbox"
           value="big"
@@ -127,7 +127,7 @@
       </div>
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           id="declined"
           type="checkbox"
           value="declined"
@@ -138,7 +138,7 @@
       </div>
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           id="small"
           type="checkbox"
           value="small"
@@ -149,7 +149,7 @@
       </div>
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           id="up"
           type="checkbox"
           value="up"
@@ -160,7 +160,7 @@
       </div>
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           id="sale"
           type="checkbox"
           value="sale"
@@ -171,7 +171,7 @@
       </div>
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           id="tariff"
           type="checkbox"
           value="tariff"
@@ -182,7 +182,7 @@
       </div>
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           id="agent"
           type="checkbox"
           value="top_agents"
@@ -193,7 +193,7 @@
       </div>
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           id="integrator"
           type="checkbox"
           value="integrator"
@@ -204,7 +204,7 @@
       </div>
       <div class="mt-3">
         <input
-          :disabled="!isEditable"
+
           id="mfo"
           type="checkbox"
           value="banks"
@@ -215,7 +215,6 @@
       </div>
     </div>
     <button
-      v-if="isEditable"
       @click="saveAgent"
       class="btn btn-primary mt-4"
     >
@@ -227,9 +226,8 @@
 <script>
 
 
-import ApiAgentService from "@/api/AgentService";
-import YoDatePicker from "@/components/_ui/YoDatePicker/YoDatePicker";
-import mixin from "@/modules/Admin/Agents/Show/mixin";
+import ApiAgentService from "@/js/api/AgentService";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker";
 
 export default {
   name: "Additional",

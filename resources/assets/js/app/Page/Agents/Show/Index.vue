@@ -1,14 +1,5 @@
 <template>
   <div class="content">
-    <top-bar>
-      <template v-slot:breadcrumbs>
-        <yo-breadcrumb>
-          <yo-breadcrumb-item :to="{name: 'index'}">Главная</yo-breadcrumb-item>
-          <yo-breadcrumb-item :to="{name: 'agents-index'}">Агенты</yo-breadcrumb-item>
-          <yo-breadcrumb-item :to="{name: 'agent-acts-index'}"> {{ agent?.fullName || 'Новый агент' }}</yo-breadcrumb-item>
-        </yo-breadcrumb>
-      </template>
-    </top-bar>
 
     <div class="content-wrapper">
       <div class="intro-y box px-5 pt-5 mt-5">
@@ -158,27 +149,6 @@
             </router-link>
           </li>
 
-          <li class="nav-item ">
-            <router-link :to="{name:'agents-view-domain'}" :activeClass="'active'"
-                         class="nav-link py-4 flex items-center cursor-pointer">
-              <svg-security class="lucide w-4 h-4 mr-2"/>
-              Домен
-            </router-link>
-          </li>
-
-          <li
-            v-if="$store.getters['user/hasPermission']('wallet.read')"
-            class="nav-item"
-          >
-            <router-link
-              :to="{name:'agents-view-wallet-dashboard'}"
-              class="nav-link py-4 flex items-center cursor-pointer"
-              :activeClass="'active'"
-            >
-              <svg-file-text class="lucide w-4 h-4 mr-2"/>
-              Кошелек
-            </router-link>
-          </li>
         </ul>
       </div>
     </div>
@@ -194,25 +164,22 @@
 
 <script>
 
-import ApiAgentService from "@/api/AgentService";
-import TopBar from "@/components/Business/Navigation/TopBar";
-import YoBreadcrumb from "@/components/_ui/YoBreadcrumb/YoBreadcrumb";
-import YoBreadcrumbItem from "@/components/_ui/YoBreadcrumb/YoBreadcrumbItem";
-import SvgPhone from "@/components/svg/SvgPhone";
-import SvgMail from "@/components/svg/SvgMail";
-import SvgProfile from "@/components/svg/SvgProfile";
-import SvgSecurity from "@/components/svg/SvgSecurity";
-import SvgFileText from "@/components/svg/SvgFileText";
-import SvgDollar from "@/components/svg/SvgDollar";
-import SvgMoreHorizontal from "@/components/svg/SvgMoreHorizontal";
-import SvgLink from "@/components/svg/SvgLink";
-import SvgUser from "@/components/svg/SvgUser";
-import { phoneFilter } from "@/util/filters";
-import UserStatisticsService from "@/api/Admin/UserStatisticsService";
-import SvgAgentPremium from "@/components/svg/SvgAgentPremium";
-import SvgAgentGold from "@/components/svg/SvgAgentGold";
-import AgentPriorityStatusesEnum from "@/api/Enums/AgentPriorityStatusesEnum";
-import AgentStatusesEnum from "@/api/Enums/AgentStatusesEnum";
+import ApiAgentService from "@/js/api/AgentService";
+import SvgPhone from "@app/components/svg/SvgPhone.vue";
+import SvgMail from "@app/components/svg/SvgMail.vue";
+import SvgProfile from "@app/components/svg/SvgProfile.vue";
+import SvgSecurity from "@app/components/svg/SvgSecurity.vue";
+import SvgFileText from "@app/components/svg/SvgFileText.vue";
+import SvgDollar from "@app/components/svg/SvgDollar.vue";
+import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
+import SvgLink from "@app/components/svg/SvgLink.vue";
+import SvgUser from "@app/components/svg/SvgUser.vue";
+import { phoneFilter } from "@app/util/filters";
+import UserStatisticsService from "@/js/api/Admin/UserStatisticsService";
+import SvgAgentPremium from "@app/components/svg/SvgAgentPremium.vue";
+import SvgAgentGold from "@app/components/svg/SvgAgentGold.vue";
+import AgentPriorityStatusesEnum from "@/js/api/Enums/AgentPriorityStatusesEnum";
+import AgentStatusesEnum from "@/js/api/Enums/AgentStatusesEnum";
 
 export default {
   name: "Index",
@@ -223,7 +190,7 @@ export default {
     SvgLink,
     SvgMoreHorizontal,
     SvgDollar,
-    SvgFileText, SvgSecurity, SvgProfile, SvgMail, SvgPhone, YoBreadcrumbItem, YoBreadcrumb, TopBar
+    SvgFileText, SvgSecurity, SvgProfile, SvgMail, SvgPhone
   },
   data() {
     return {

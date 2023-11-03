@@ -37,8 +37,6 @@ use App\Models\Casts\Commission\CastDesiredDiscountInfo;
  * @property  float $integration_final_reward Итоговое КВ агента от комиссии банка с вычетом интегратора @deprecated
  * @property  float $yocoin_used Количество использованных монет yocoin
  *
- * @property  ?float $yofin_profit                Доход YoFin
- * @property  ?float $yofin_discount                Скидка за счет YoFin
  *
  * Под удаление
  * @property float $basic_commission_and_reward      Итоговый тариф + КВ

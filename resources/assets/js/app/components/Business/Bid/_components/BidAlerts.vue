@@ -119,15 +119,9 @@ export default {
     }
   },
   created() {
-    this.checkDraftDuplicates();
+
   },
   methods: {
-    checkDraftDuplicates() {
-      return ApiBidService.checkDraftDuplicates(this.bid.id)
-        .then(hasDuplicates => {
-          this.hasDuplicates = hasDuplicates;
-        });
-    },
     editModeButtonClick() {
       if (!this.isEditable) {
         return this.confirmEditMode();

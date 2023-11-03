@@ -5,11 +5,11 @@ namespace App\Enums;
 use MyCLabs\Enum\Enum;
 
 /**
- * @method static SigningLinkDestinationEnum YOFIN()
+ * @method static signinglinkdestinationenum YOBOX()
  * @method static SigningLinkDestinationEnum EXTERNAL()
  */
 class SigningLinkDestinationEnum extends Enum
 {
-    public const YOFIN = 'YOFIN';
+    public const YOBOX = 'YOBOX';
     public const EXTERNAL = 'EXTERNAL';
 }

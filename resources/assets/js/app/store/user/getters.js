@@ -26,6 +26,7 @@ export default {
   userForSign: state => state.userForSign,
   birthDate: state => state.birthDate,
   isClient: state => state.type === UserTypeEnum.TYPE_ENTITY.key,
+  isAgent: state => state.type === UserTypeEnum.TYPE_AGENT.key,
   isEmployee: state => state.type === UserTypeEnum.TYPE_EMPLOYEE.key,
 
   todayBirthday: state => {

@@ -1,5 +1,6 @@
 <?php
 
+namespace App\Http\Controllers\Api\Statistics;
 
 use App\Http\ApiResponse;
 use Carbon\Carbon;

@@ -68,7 +68,7 @@ use Ramsey\Uuid\Uuid;
  * @property bool $is_accepted     Принято ли предложение клиентом (данные приходят с платформы банка) TODO: для банков
  *     не имеющих своей платформы yorobot, нужно реализовать заполнение
  * @property bool $is_synced_with_bank Данные заявки были синхронизированы с банком (т.е. пришли из банка после
- *     скоринга и были сохранены на yofin)
+ *     скоринга и были сохранены на yobox)
  * @property null|int $inherited_from_bid Номер заявки, от которой произвелось наследование данных
  * @property bool $urgency          Срочная заявка @deprecated
  * @property UrgencyLevelEnum $urgency_level    Уровень срочности заявки

@@ -97,7 +97,6 @@ class FillDefaultAnketaFieldSchema extends Seeder
                         ["name" => "documentCode"],
                         ["name" => "documentIssued"],
                         ["name" => "address"],
-                        ["name" => "snils"],
                         ["name" => "isSigner"],
                     ],
                     "signer" => [
@@ -119,7 +118,6 @@ class FillDefaultAnketaFieldSchema extends Seeder
                         ["name" => "documentCode"],
                         ["name" => "documentIssued"],
                         ["name" => "address"],
-                        ["name" => "snils"],
                         ["name" => "powerDocument.number"],
                         ["name" => "powerDocument.issue_date"],
                         ["name" => "powerDocument.end_date"],

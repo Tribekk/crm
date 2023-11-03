@@ -11,6 +11,7 @@ use MyCLabs\Enum\Enum;
  * @method static EntityTypeEnum TYPE_PRINCIPAL() Принципал - Клиент
  * @method static EntityTypeEnum TYPE_CUSTOMER() Бенефициар - Заказчик
  * @method static EntityTypeEnum TYPE_CLIENT() Клиент
+ * @method static EntityTypeEnum TYPE_AGENT() агент
  *
  * @method static EntityTypeEnum from($value)
  *
@@ -23,6 +24,7 @@ class EntityTypeEnum extends Enum
 
     /** Заказчик */
     public const TYPE_CUSTOMER = 'customer';
+    public const TYPE_AGENT = 'agent';
 
 
     /** Клиент */

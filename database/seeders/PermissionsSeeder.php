@@ -26,7 +26,6 @@ class PermissionsSeeder extends Seeder
 
         Permission::firstOrCreate(['name' => 'log-activity.read']);
 
-        Permission::firstOrCreate(['name' => 'bids.create']);
         Permission::firstOrCreate(['name' => 'bids.read']);
         Permission::firstOrCreate(['name' => 'bids.read-all']);
 
@@ -50,17 +49,14 @@ class PermissionsSeeder extends Seeder
         Permission::firstOrCreate(['name' => 'commission.read']);
         Permission::firstOrCreate(['name' => 'commission.update']);
 
+        Permission::firstOrCreate(['name' => 'admin.settings']);
 
-        $role = Role::firstOrCreate(['name' => 'agent']);
-        $role->givePermissionTo(
-            [
-                'bids.read-all'
-            ]
-        );
+
+
         $role = Role::firstOrCreate(['name' => 'manager']);
         $role->givePermissionTo(
             [
-                'bids.create', 'bids.read'
+                'bids.read', 'bids.read-all'
             ]
         );
 

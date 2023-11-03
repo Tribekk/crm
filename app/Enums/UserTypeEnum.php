@@ -19,12 +19,14 @@ class UserTypeEnum extends Enum
 {
     /** Администратор */
     public const TYPE_EMPLOYEE = 'employee';
+    public const TYPE_AGENT = 'agent';
 
     /** Принципал */
     public const TYPE_ENTITY = 'entity';
 
     protected static array $titles = [
         self::TYPE_EMPLOYEE => 'Сотрудник',
+        self::TYPE_AGENT => 'Агент',
         self::TYPE_ENTITY => 'Прямой клиент',
     ];
 

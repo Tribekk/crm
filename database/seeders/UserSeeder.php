@@ -26,7 +26,7 @@ class UserSeeder extends Seeder
                 'password' => '1123443255',
             ]
         );
-        $userAgent->assignRole('employee');
+        $userAgent->assignRole('manager');
 
         $superAdmin = User::create(
             [

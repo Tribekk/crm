@@ -3,7 +3,7 @@
     <div class="app-menu__wrapper">
 
       <div
-        v-if="$store.getters['user/hasPermission']('bids.create')"
+        v-if="$store.getters['user/isClient'] || $store.getters['user/isAgent']"
         v-tooltip="{content: 'Создать заявку', trigger: 'hover'}"
         class="app-menu__navigation-block"
       >
@@ -28,7 +28,10 @@
 
       <ul class="app-menu__navigation-list app-menu__navigation-block">
 
-        <li class="navigation-list-item">
+        <li
+          v-if="$store.getters['user/isClient'] || $store.getters['user/isAgent']"
+          class="navigation-list-item"
+        >
           <div class="navigation-list-item__block">
             <router-link
               :to="{name:'bid-list'}"
@@ -49,7 +52,10 @@
           </div>
         </li>
 
-        <li class="navigation-list-item">
+        <li
+          v-if="$store.getters['user/isEmployee']"
+          class="navigation-list-item"
+        >
           <div class="navigation-list-item__block">
             <router-link
               :to="{name:'manager-bid-list'}"
@@ -274,7 +280,11 @@
           </div>
         </li>-->
 
-        <li class="navigation-list-item">
+<!--        v-if="$store.getters['user/hasPermission']('admin.settings')"-->
+        <li
+
+          class="navigation-list-item"
+        >
           <div class="navigation-list-item__block">
             <button
               @click="openSubMenu('adminInfo')"
@@ -306,7 +316,10 @@
           </div>
           <div v-if="activeSubMenu === 'adminInfo'" class="navigation-list-item__menu">
             <ul class="sub-menu">
-              <li class="sub-menu__item">
+              <li
+                v-if="$store.getters['user/hasPermission']('users.read')"
+                class="sub-menu__item"
+              >
                   <router-link
                     :to="{name:'employees-index'}"
                     class="sub-menu-item__link"
@@ -348,7 +361,10 @@
                 <hr class="sub-menu__item-hr">
               </li>-->
 
-              <li class="sub-menu__item">
+              <li
+                v-if="$store.getters['user/hasPermission']('log-activity.read')"
+                class="sub-menu__item"
+              >
                 <router-link
                   :to="{name:'activity-user-index'}"
                   class="sub-menu-item__link"
@@ -363,6 +379,29 @@
 
                     <span class="sub-menu-item__title">
                       Активность
+                    </span>
+                  </div>
+                </router-link>
+                <hr class="sub-menu__item-hr">
+              </li>
+              <li
+
+                class="sub-menu__item"
+              >
+                <router-link
+                  :to="{name:'agents-index'}"
+                  class="sub-menu-item__link"
+                >
+                  <div class="sub-menu-item__link-wrapper">
+                      <span
+                        aria-hidden="true"
+                        class="sub-menu-item__icon"
+                      >
+                      <img src="@/images/illustrations/pie-chart-growth-report-financial-graph-icon-isolated.png">
+                    </span>
+
+                    <span class="sub-menu-item__title">
+                      Агенты
                     </span>
                   </div>
                 </router-link>

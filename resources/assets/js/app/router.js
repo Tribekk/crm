@@ -46,6 +46,9 @@ let ContinueCreateIndex = () => import ('@app/modules/Client/Bid/ContinueCreate/
 let EntitiesIndex = () => import ('@app/modules/Base/Entities/Index.vue');
 let EntityDetails = () => import ('@app/modules/Base/Entities/EntityDashboard/Index.vue');
 
+let AgentsIndex = () => import ('@app/Page/Agents/List/Index.vue');
+let AgentsShow = () => import ('@app/Page/Agents/Show/Index.vue');
+
 let CalculatorIndex = () => import ('@app/Page/Calculator/Index.vue');
 let ProjectSettingsIndex = () => import ('@app/Page/ProjectSettings/Index.vue');
 let FeedbackSettingIndex = () => import ('@app/Page/ProjectSettings/Feedback/Index.vue');
@@ -424,12 +427,12 @@ const router = new Router({
         component: SelectNewProduct,
         meta: {
           userTypes: ["entity", "agent", "sub_agent"],
-          middleware: () => {
+         /* middleware: () => {
             if (Store.getters['user/isSubAgent']) {
               return Store.getters['user/subAgent/hasCreateBid'];
             }
             return true;
-          },
+          },*/
           title: "Выбор продукта"
         }
       },
@@ -438,9 +441,9 @@ const router = new Router({
         path: "/products/new/bg",
         component: CreateBg,
         meta: {
-          middleware: () => {
+          /*middleware: () => {
             return Store.getters['user/hasPermission']('bids.create');
-          },
+          },*/
           title: "Создание заявки"
         }
       },
@@ -449,9 +452,9 @@ const router = new Router({
         path: "/products/new/bg/classic",
         component: CreateBgClassic,
         meta: {
-          middleware: () => {
+          /*middleware: () => {
             return Store.getters['user/hasPermission']('bids.create');
-          },
+          },*/
           title: "Создание заявки на БГ"
         }
       },
@@ -460,9 +463,9 @@ const router = new Router({
         path: "/products/new/bg/commercial",
         component: CreateBgCommercial,
         meta: {
-          middleware: () => {
+          /*middleware: () => {
             return Store.getters['user/hasPermission']('bids.create');
-          },
+          },*/
           title: "Создание заявки на КБГ"
         }
       },
@@ -471,9 +474,9 @@ const router = new Router({
         path: "/products/new/bg/corp",
         component: CreateBgCorp,
         meta: {
-          middleware: () => {
+          /*middleware: () => {
             return Store.getters['user/hasPermission']('bids.create');
-          },
+          },*/
           title: "Создание заявки на КБГ"
         }
       },
@@ -482,9 +485,9 @@ const router = new Router({
         path: "/products/new/credit",
         component: CreateCredit,
         meta: {
-          middleware: () => {
+          /*middleware: () => {
             return Store.getters['user/hasPermission']('bids.create');
-          },
+          },*/
           title: "Создание заявки"
         }
       },
@@ -558,6 +561,77 @@ const router = new Router({
         meta: {
           title: "Клиенты"
         },
+      },
+      {
+        name: "agents-index",
+        path: "/agents",
+        component: AgentsIndex,
+        meta: {
+          auth: true,
+          title: "Агенты",
+          permissions: ["agents.read"]
+        }
+      },
+      {
+        name: "agents-view",
+        path: "/agents/:id",
+        component: AgentsShow,
+        meta: {
+          auth: true,
+          title: "Агент",
+          permissions: ["agents.read"]
+        },
+        children: [
+          {
+            path: "",
+            redirect: {name: "agents-view-analytics"}
+          },
+          {
+            path: "/",
+            redirect: {name: "agents-view-analytics"}
+          },
+          /*{
+            path: "profile",
+            name: "agents-view-profile",
+            component: AgentsShowProfile,
+            children: [
+              {
+                path: "",
+                redirect: {name: "agents-view-profile-basic"}
+              },
+              {
+                path: "/",
+                redirect: {name: "agents-view-profile-basic"}
+              },
+              {
+                path: "basic",
+                name: "agents-view-profile-basic",
+                component: AgentsShowProfileBasicInfo,
+              },
+              {
+                path: "documents",
+                name: "agents-view-profile-documents",
+                component: AgentsShowProfileDocuments,
+              },
+              {
+                path: "additional",
+                name: "agents-view-profile-additional",
+                component: AgentsShowProfileAdditional,
+              },
+            ]
+          },
+          {
+            path: "acts",
+            name: "agents-view-act",
+            component: AgentsShowActsByAgent,
+            permissions: ["agent-acts.read"]
+          },
+          {
+            path: "analytics",
+            name: "agents-view-analytics",
+            component: AgentsShowAnalytics
+          },*/
+        ]
       },
       {
         name: "employees-index",

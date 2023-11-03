@@ -1,0 +1,197 @@
+.table-agents {
+  tbody {
+    tr {
+
+      td[data-col-name="id"]:before {
+        content: 'ID';
+      }
+
+      td[data-col-name="agent"]:before {
+        content: 'Агент';
+      }
+
+      td[data-col-name="contacts"]:before {
+        content: 'Контакты';
+      }
+
+      td[data-col-name="createdAt"]:before {
+        content: 'Зарегистрирован';
+      }
+
+      td[data-col-name="status"]:before {
+        content: 'Статус';
+      }
+
+      td[data-col-name="curator"]:before {
+        content: 'Куратор';
+      }
+
+      td[data-col-name="active"]:before {
+        content: 'Активность';
+      }
+
+      td[data-col-name="released"]:before {
+        content: 'Последняя выдача';
+      }
+    }
+  }
+  
+  .agent-page-link {
+    color: rgb(var(--color-black));
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+
+@media (max-width: 480px) {
+  .table-agents {
+    tbody {
+      tr {
+        td[data-col-name="id"] {
+          order: 1;
+          flex-basis: 20%;
+        }
+        td[data-col-name="agent"] {
+          order: 2;
+          flex-basis: 100%;
+        }
+        
+        td[data-col-name="contacts"] {
+          order: 5;
+          flex-basis: 100%;
+        }
+
+        td[data-col-name="createdAt"] {
+          order: 5;
+          flex-basis: 40%;
+        }
+
+        td[data-col-name="status"] {
+          order: 6;
+          flex-basis: 50%;
+        }
+
+        td[data-col-name="active"] {
+          order: 7;
+          flex-basis: 40%;
+        }
+
+        td[data-col-name="released"] {
+          order: 8;
+          flex-basis: 40%;
+        }
+        
+        td[data-col-name="actions"] {
+          position: absolute;
+          right: 0;
+          border-bottom-left-radius: 10px;
+
+          &:not(:empty) {
+            background: rgb(var(--color-gray-100));
+          }
+        }
+      }
+
+    }
+  }
+}
+
+@media (min-width: 480px) and (max-width: 1025px) {
+  .table-agents {
+    tbody {
+      tr {
+        td[data-col-name="id"] {
+          order: 1;
+          flex-basis: 20%;
+        }
+
+        td[data-col-name="shortName"] {
+          order: 2;
+          flex-basis: 40%;
+        }
+
+        td[data-col-name="curator"] {
+          order: 3;
+          flex-basis: 40%;
+        }
+
+        td[data-col-name="contacts"] {
+          order: 4;
+          flex-basis: 30%;
+        }
+
+        td[data-col-name="createdAt"] {
+          order: 5;
+          flex-basis: 30%;
+        }
+
+        td[data-col-name="status"] {
+          order: 6;
+          flex-basis: 40%;
+        }
+
+        td[data-col-name="active"] {
+          order: 7;
+          flex-basis: 50%;
+        }
+
+        td[data-col-name="released"] {
+          order: 8;
+          flex-basis: 50%;
+        }
+
+        td[data-col-name="actions"] {
+          order: 9;
+        }
+      }
+
+    }
+  }
+}
+
+
+@media (max-width: 480px) {
+  .agent-activity-green {
+    border-top: 4px solid;
+    border-top-color: rgb(var(--color-green-600));
+  }
+
+  .agent-activity-yellow {
+    border-top: 4px solid;
+    border-top-color: rgb(var(--color-yellow-600));
+  }
+
+  .agent-activity-orange {
+    border-top: 4px solid;
+    border-top-color: rgb(var(--color-orange));
+  }
+
+  .agent-activity-red {
+    border-top: 4px solid;
+    border-top-color: rgb(var(--color-red-600));
+  }
+}
+
+@media (min-width: 1025px) {
+  .agent-activity-green td:first-child {
+    border-left: 4px solid;
+    border-left-color: rgb(var(--color-green-600));
+  }
+
+  .agent-activity-yellow td:first-child {
+    border-left: 4px solid;
+    border-left-color: rgb(var(--color-yellow-600));
+  }
+
+  .agent-activity-orange td:first-child {
+    border-left: 4px solid;
+    border-left-color: rgb(var(--color-orange));
+  }
+
+  .agent-activity-red td:first-child {
+    border-left: 4px solid;
+    border-left-color: rgb(var(--color-red-600));
+  }
+}

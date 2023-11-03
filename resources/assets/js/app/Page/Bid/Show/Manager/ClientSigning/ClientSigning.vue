@@ -2,7 +2,7 @@
   <div>
     <accordion
       :is-expanded="true"
-      title="Ссылка на подписание на YoFin"
+      title="Ссылка на подписание на YoBox"
       state="ACCEPTED"
     >
       <template v-if="!isQuestionnaireSignable">

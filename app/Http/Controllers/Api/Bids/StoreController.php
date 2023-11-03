@@ -53,7 +53,7 @@ final class StoreController
         $user = Auth::user();
         $dto = (new Hydrator())->create(BidDTO::class, $request->all());
 
-        /** Создаем заявки сначала на YoFin */
+        /** Создаем заявки сначала на yobox */
         $bid = $this->bidService->create($dto, $user);
 
         $bpm = new BidBpmGateway(BidStateEnum::CREATED);

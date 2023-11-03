@@ -18,7 +18,7 @@ use Carbon\Carbon;
  * @property mixed                      $parameters    Вспомогательные данные для использования на странице подписания
  * @property int|null                   $duration      Срок жизни ссылки в минутах. Если значение null, то ссылка бессрочная
  * @property SigningLinkDestinationEnum $destination   Куда ведет ссылка на подписание
- * @property string|null                $hash          Хеш, на основе которого формируется ссылка. Обязателен, если destination = YOFIN
+ * @property string|null                $hash          Хеш, на основе которого формируется ссылка. Обязателен, если destination = yobox
  * @property boolean                    $disabled      Флаг, обозначающий, деактивирована ли ссылка
  * @property Carbon                     $created_at
  * @property Carbon                     $updated_at

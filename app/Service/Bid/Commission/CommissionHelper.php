@@ -50,12 +50,10 @@ class CommissionHelper
     {
         switch ($type) {
             case UserTypeEnum::TYPE_ENTITY:
-            case UserTypeEnum::TYPE_ADMIN:
+            case UserTypeEnum::TYPE_EMPLOYEE:
                 return $reward->main ?? $reward->agent ?? null;
             case UserTypeEnum::TYPE_AGENT:
                 return $reward->agent ?? null;
-            case UserTypeEnum::TYPE_SUB_AGENT:
-                return $reward->sub_agent ?? null;
             default:
                 return null;
         }

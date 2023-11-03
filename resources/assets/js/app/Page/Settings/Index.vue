@@ -68,7 +68,10 @@
           Анкета
         </router-link>
       </li>
-      <li class="nav-item">
+      <li
+        v-if="$store.getters['user/isClient'] || $store.getters['user/isAgent']"
+        class="nav-item"
+      >
         <router-link
           v-if="$store.getters['user/isAgent'] || $store.getters['user/isClient']"
           :to="{name:'settings-view-entity'}"
@@ -80,7 +83,10 @@
           Организация
         </router-link>
       </li>
-      <li class="nav-item">
+      <li
+        v-if="$store.getters['user/isClient'] || $store.getters['user/isAgent']"
+        class="nav-item"
+      >
         <router-link
           :to="{name:'settings-view-documents'}"
           class="nav-link py-4 cursor-pointer"

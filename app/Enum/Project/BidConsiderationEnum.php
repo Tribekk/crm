@@ -10,5 +10,5 @@ namespace App\Enum\Project;
 enum BidConsiderationEnum: string
 {
     case LOCAL = 'local';
-    case YOFIN = 'yofin';
+    case YOBOX = 'yobox';
 }

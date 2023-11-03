@@ -304,13 +304,6 @@ export default class ApiBidService {
       });
   }
 
-  static checkDraftDuplicates(id) {
-    return Server.get('/bids/' + id + '/check-draft-duplicates')
-      .then(response => {
-        return Promise.resolve(response.data.data.hasDuplicates);
-      });
-  }
-
   static changeActiveAt(id, data) {
     return Server.post('/bids/' + id + '/change-active', data)
       .then(response => {

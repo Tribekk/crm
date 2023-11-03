@@ -39,6 +39,14 @@ class RouteServiceProvider extends ServiceProvider
                 ->prefix('api')
                 ->group(base_path('routes/api/users.php'));
 
+            Route::middleware(['api'])
+                ->prefix('api')
+                ->group(base_path('routes/api/agents.php'));
+
+            Route::middleware(['api'])
+                ->prefix('api')
+                ->group(base_path('routes/api/guest.php'));
+
             Route::middleware('api')
                 ->prefix('api')
                 ->group(base_path('routes/api/api.php'));

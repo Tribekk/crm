@@ -379,7 +379,7 @@ export default {
       this.creating = false;
     },
     getBankName(slug) {
-      if (!slug) return 'YoFin';
+      if (!slug) return 'YoBox';
       return Object.values(BankSlugsEnum).find(item => item.slug === slug).title
     },
     getMessageFormat(messages) {

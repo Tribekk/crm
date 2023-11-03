@@ -185,14 +185,14 @@ class FreeScoring
                         'type' => $founder->type,
                         'fullName' => $founder->fullName,
                         'country' => $founder->country,
-                        'sharePercent' => $founder->sharePercent,
+                        'sharePercent' => $founder->sharePercent ?? null,
                     ];
                 } else {
                     $badFounders[] = [
                         'type' => $founder->type,
                         'fio' => $founder->fio,
                         'country' => $founder->country,
-                        'sharePercent' => $founder->sharePercent,
+                        'sharePercent' => $founder->sharePercent ?? null,
                     ];
                 }
 

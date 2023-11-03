@@ -29,7 +29,7 @@ class FieldList extends AbstractFieldList {
       "avans": new Field(
         {
           "title": "Предусмотрен ли в контракте аванс",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.extended.avans",
           "section": "bid",
           "rules": {"required": true}
@@ -58,7 +58,7 @@ class FieldList extends AbstractFieldList {
       "bg_type": new Field(
         {
           "title": "Тип заявки",
-          "component": "Specific/YoBidTypes",
+          "component": "YoBidTypes",
           "model": "bid.bg_type",
           "section": "bid",
           "rules": {"required": true},
@@ -197,7 +197,7 @@ class FieldList extends AbstractFieldList {
       "has_warranty_commitments": new Field(
         {
           "title": "Наличие гарантийных обязательств",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.extended.has_warranty_commitments",
           "section": "bid",
           "rules": {"required": true}
@@ -206,7 +206,7 @@ class FieldList extends AbstractFieldList {
       "is_beneficiary_form": new Field(
         {
           "title": "БГ по форме бенефициара",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.extended.is_beneficiary_form",
           "section": "bid",
           "rules": {"required": true}
@@ -215,7 +215,7 @@ class FieldList extends AbstractFieldList {
       "is_no_doubt_write_off": new Field(
         {
           "title": "Бесспорное списание",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.extended.is_no_doubt_write_off",
           "section": "bid",
           "rules": {"required": true}
@@ -307,7 +307,7 @@ class FieldList extends AbstractFieldList {
       "region_code": new Field(
         {
           "title": "Наименование субъекта РФ заказчика",
-          "component": "Specific/YoRegionSelect",
+          "component": "YoRegionSelect",
           "model": "bid.customer.region_code",
           "section": "bid",
           "rules": {"required": true}
@@ -325,7 +325,7 @@ class FieldList extends AbstractFieldList {
       "customer.inn": new Field(
         {
           "title": "ИНН заказчика",
-          "component": "Specific/YoInn",
+          "component": "YoInn",
           "model": "bid.customer.inn",
           "rules": {"required": true},
           "section": "bid",
@@ -378,7 +378,7 @@ class FieldList extends AbstractFieldList {
       "customer.legal_address": new Field(
         {
           "title": "Юридический адрес заказчика",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.customer.legal_address",
           "rules": {"required": true},
           "section": "bid",
@@ -388,7 +388,7 @@ class FieldList extends AbstractFieldList {
       "customer.real_address": new Field(
         {
           "title": "Фактический адрес заказчика",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.customer.real_address",
           "rules": {"required": true},
           "section": "bid",
@@ -415,7 +415,7 @@ class FieldList extends AbstractFieldList {
           "model": "bid.customer.contact_phone",
           "section": "bid",
           "misc": {"subSection": "customerInfo"},
-          "component": "Specific/YoPhone",
+          "component": "YoPhone",
           "rules": {"required": true, "phoneWithoutMultiRepetitions": true, "validPhone": true},
         }
       ),
@@ -452,7 +452,7 @@ class FieldList extends AbstractFieldList {
       "is_ready_to_pay_second_bill": new Field(
         {
           "title": 'Готовы оплатить "второй счет"',
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.extended.is_ready_to_pay_second_bill",
           "rules": {"required": true},
           "section": "bid",
@@ -493,7 +493,7 @@ class FieldList extends AbstractFieldList {
       "supreme_governing_body": new Field(
         {
           "title": "Высший орган управления",
-          "component": "Specific/YoSupremeGoverningBodySelect",
+          "component": "YoSupremeGoverningBodySelect",
           "model": "bid.principal.supreme_governing_body",
           "rules": {"required": true},
           "section": "principal",
@@ -502,7 +502,7 @@ class FieldList extends AbstractFieldList {
       "is_patent_used": new Field(
         {
           "title": "Применение патента",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_patent_used",
           "rules": {"required": true},
           "section": "principal",
@@ -511,7 +511,7 @@ class FieldList extends AbstractFieldList {
       "inn": new Field(
         {
           "title": "ИНН",
-          "component": "Specific/YoInn",
+          "component": "YoInn",
           "model": "bid.principal.inn",
           "rules": {required: true},
           "section": "principal",
@@ -593,7 +593,7 @@ class FieldList extends AbstractFieldList {
       "contact_phone": new Field(
         {
           "title": "Контактный телефон",
-          "component": "Specific/YoPhone",
+          "component": "YoPhone",
           "model": "bid.principal.contact_phone",
           "rules": {"required": true, "phoneWithoutMultiRepetitions": true, "validPhone": true},
           "section": "principal"
@@ -621,7 +621,7 @@ class FieldList extends AbstractFieldList {
       "has_site": new Field(
         {
           "title": "У организации есть веб-сайт",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": 'misc.bid.principal.has_site',
           "initialValue": () => this.conditionService.valueConditions.entityHasSite(),
           "section": "principal",
@@ -642,7 +642,7 @@ class FieldList extends AbstractFieldList {
       "legal_address": new Field(
         {
           "title": "Юридический адрес – адрес регистрации",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.legal_address",
           "section": "principal",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
@@ -652,7 +652,7 @@ class FieldList extends AbstractFieldList {
       "real_address": new Field(
         {
           "title": "Фактический адрес – адрес местонахождения",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.real_address",
           "section": "principal",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
@@ -675,7 +675,7 @@ class FieldList extends AbstractFieldList {
       "post_address": new Field(
         {
           "title": "Почтовый адрес",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.post_address",
           "section": "principal",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
@@ -704,7 +704,7 @@ class FieldList extends AbstractFieldList {
       "registration_authority_inn": new Field(
         {
           "title": "Регистрирующий орган (ИНН)",
-          "component": "Specific/YoInn",
+          "component": "YoInn",
           "model": "bid.principal.registration_authority_inn",
           "section": "principal",
           "rules": {"required": true},
@@ -713,7 +713,7 @@ class FieldList extends AbstractFieldList {
       "bank_account_number": new Field(
         {
           "title": "Номер р/с",
-          "component": "Specific/YoBankAccountNumber",
+          "component": "YoBankAccountNumber",
           "model": "bid.principal.bank_account_number",
           "rules": {"required": true, "validBankAccountNumber": true},
           "section": "principal",
@@ -723,7 +723,7 @@ class FieldList extends AbstractFieldList {
       "bank_bik": new Field(
         {
           "title": "БИК Банка",
-          "component": "Specific/YoBankBik",
+          "component": "YoBankBik",
           "model": "bid.principal.bank_bik",
           "rules": {"required": true, "validBik": true},
           "section": "principal",
@@ -760,7 +760,7 @@ class FieldList extends AbstractFieldList {
       "taxation_system": new Field(
         {
           "title": "Система налогообложения",
-          "component": "Specific/YoTaxationSystemSelect",
+          "component": "YoTaxationSystemSelect",
           "model": "bid.principal.taxation_system",
           "section": "principal",
           "rules": {"required": true},
@@ -770,7 +770,7 @@ class FieldList extends AbstractFieldList {
       "has_property_availability": new Field(
         {
           "title": "Наличие недвижимости в активах бизнеса",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.has_property_availability",
           "section": "principal",
           "rules": {"required": true},
@@ -781,7 +781,7 @@ class FieldList extends AbstractFieldList {
       "has_active_credits": new Field(
         {
           "title": "Наличие действующих кредитных продуктов (кредиты, овердрафты, банковские гарантии, непокрытые аккредитивы)",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.has_active_credits",
           "section": "principal",
           "rules": {"required": true},
@@ -791,7 +791,7 @@ class FieldList extends AbstractFieldList {
       "has_extra_pledge": new Field(
         {
           "title": "Наличие дополнительного залога",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.has_extra_pledge",
           "section": "principal",
           "rules": {"required": true},
@@ -801,7 +801,7 @@ class FieldList extends AbstractFieldList {
       "extra_pledge_type": new Field(
         {
           "title": "Вид залогового имущества",
-          "component": "Specific/YoPledgeTypeSelect",
+          "component": "YoPledgeTypeSelect",
           "model": "bid.principal.extra_pledge_type",
           "section": "principal",
           "rules": {"required": true},
@@ -812,7 +812,7 @@ class FieldList extends AbstractFieldList {
       "has_bank_file_cabinet_debt": new Field(
         {
           "title": "Имеет текущую картотеку неоплаченных расчетных документов к банковским счетам Клиента",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.has_bank_file_cabinet_debt",
           "section": "principal",
           "rules": {"required": true},
@@ -822,7 +822,7 @@ class FieldList extends AbstractFieldList {
       "has_less_hundred_employees": new Field(
         {
           "title": "Количество работников в штате Клиента <b>не</b> более 100 человек",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.has_less_hundred_employees",
           "section": "principal",
           "rules": {"required": true},
@@ -832,7 +832,7 @@ class FieldList extends AbstractFieldList {
       "number_employees": new Field(
         {
           "title": "Количество сотрудников (ед.)",
-          "component": "Specific/YoEmployeesAmount",
+          "component": "YoEmployeesAmount",
           "model": "bid.principal.number_employees",
           "section": "principal",
           "rules": {"required": true},
@@ -852,7 +852,7 @@ class FieldList extends AbstractFieldList {
       "share_largest_buyer": new Field(
         {
           "title": "Доля крупнейшего покупателя, %",
-          "component": "Specific/YoShareLargestBuyer",
+          "component": "YoShareLargestBuyer",
           "model": "bid.principal.share_largest_buyer",
           "section": "principal",
           "rules": {"required": true},
@@ -863,7 +863,7 @@ class FieldList extends AbstractFieldList {
       "term_work_with_bank": new Field(
         {
           "title": "Срок работы с банком, лет",
-          "component": "Specific/YoTermWorkWithBank",
+          "component": "YoTermWorkWithBank",
           "model": "bid.principal.term_work_with_bank",
           "section": "principal",
           "rules": {"required": true},
@@ -873,7 +873,7 @@ class FieldList extends AbstractFieldList {
       "accounting_type": new Field(
         {
           "title": "Сообщаем следующую информация о ведении бух. учете Принципала",
-          "component": "Specific/YoAccountingTypeSelect",
+          "component": "YoAccountingTypeSelect",
           "model": "bid.principal.accounting_type",
           "section": "principal",
           "rules": {"required": true},
@@ -883,7 +883,7 @@ class FieldList extends AbstractFieldList {
       "has_completed_similar_contracts": new Field(
         {
           "title": "Наличие исполненных сопоставимых коммерческих контрактов",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.has_completed_similar_contracts",
           "section": "principal",
           "rules": {"required": true},
@@ -893,7 +893,7 @@ class FieldList extends AbstractFieldList {
       "has_entity_surety": new Field(
         {
           "title": "Наличие поручительства ЮЛ",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.has_entity_surety",
           "section": "principal",
           "rules": {"required": true},
@@ -912,7 +912,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_debt_debit": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_debt_debit",
           "section": "principal",
           "rules": {"required": true},
@@ -922,7 +922,7 @@ class FieldList extends AbstractFieldList {
       "is_dept_budget_rf": new Field(
         {
           "title": "Клиент имеет задолженность перед федеральным бюджетом, бюджетами Российской Федерации, местными бюджетами и внебюджетными фондами",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_dept_budget_rf",
           "section": "principal",
           "rules": {"required": true},
@@ -932,7 +932,7 @@ class FieldList extends AbstractFieldList {
       "is_license_activity": new Field(
         {
           "title": "Наличие лицензий на право осуществления деятельности, подлежащей лицензированию",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_license_activity",
           "section": "principal",
           "misc": {"subSection": "otherInfo"},
@@ -941,7 +941,7 @@ class FieldList extends AbstractFieldList {
       "is_long_debt_workers": new Field(
         {
           "title": "Клиент имеет просроченную задолженность перед работниками по заработной плате срочностью более 30 календарных дней",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_long_debt_workers",
           "section": "principal",
           "rules": {"required": true},
@@ -951,7 +951,7 @@ class FieldList extends AbstractFieldList {
       "is_process_liquid": new Field(
         {
           "title": "Клиент находится в процессе ликвидации или процедуры банкротства",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_process_liquid",
           "section": "principal",
           "rules": {"required": true},
@@ -961,7 +961,7 @@ class FieldList extends AbstractFieldList {
       "is_strategy_fz_213": new Field(
         {
           "title": "Клиент входит в перечень стратегических предприятий в соответствии с 213-ФЗ",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           // Различие в написании is_strategy_fz213 и is_strategy_fz_213 - не ошибка
           "model": "bid.principal.is_strategy_fz_213",
           "section": "principal",
@@ -981,7 +981,7 @@ class FieldList extends AbstractFieldList {
       "has_board_of_directors": new Field(
         {
           "title": "Наличие Совета директоров в организации",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.has_board_of_directors",
           "section": "principal",
           "misc": {"subSection": "otherInfo"},
@@ -990,7 +990,7 @@ class FieldList extends AbstractFieldList {
       "has_other_employees": new Field(
         {
           "title": "В штате имеются работники помимо единого единоличного исполнительного органа и главного бухгалтера",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.has_other_employees",
           "section": "principal",
           "misc": {"subSection": "otherInfo"},
@@ -1008,7 +1008,7 @@ class FieldList extends AbstractFieldList {
       "has_claim_from_customer": new Field(
         {
           "title": "Бенефициар предъявлял требования в банки, по контрактам, исполнителем по которым выступала Компания, за последние 3 года до даты подачи Заявки",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.has_claim_from_customer",
           "section": "principal",
           "misc": {"subSection": "otherInfo"},
@@ -1016,7 +1016,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_debt_on_loans": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_debt_on_loans",
           "section": "principal",
           "rules": {"required": true},
@@ -1025,7 +1025,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_change_of_director": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_change_of_director",
           "section": "principal",
           "rules": {"required": true},
@@ -1034,7 +1034,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_loss_of_documents": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_loss_of_documents",
           "section": "principal",
           "rules": {"required": true},
@@ -1043,7 +1043,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_address_change": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_address_change",
           "section": "principal",
           "rules": {"required": true},
@@ -1052,7 +1052,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_no_living_wage": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_no_living_wage",
           "section": "principal",
           "rules": {"required": true},
@@ -1061,7 +1061,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_was_held_criminally": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_was_held_criminally",
           "section": "principal",
           "rules": {"required": true},
@@ -1070,7 +1070,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_impossibility_of_leadership": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_impossibility_of_leadership",
           "section": "principal",
           "rules": {"required": true},
@@ -1079,7 +1079,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_default_on_principal": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_default_on_principal",
           "section": "principal",
           "rules": {"required": true},
@@ -1088,7 +1088,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_regressive_delay": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_regressive_delay",
           "section": "principal",
           "rules": {"required": true},
@@ -1097,7 +1097,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_bank_payments": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_bank_payments",
           "section": "principal",
           "rules": {"required": true},
@@ -1106,7 +1106,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_loan_restructured": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_loan_restructured",
           "section": "principal",
           "rules": {"required": true},
@@ -1115,7 +1115,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_heterogeneous_loan": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_heterogeneous_loan",
           "section": "principal",
           "rules": {"required": true},
@@ -1124,7 +1124,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_no_located_address": new Field(
         {
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.is_no_located_address",
           "section": "principal",
           "rules": {"required": true},
@@ -1134,7 +1134,7 @@ class FieldList extends AbstractFieldList {
       "tax_declaration": new Field(
         {
           "title": "Клиент отчитывается путем сдачи налоговых деклараций и предоставит их по запросу",
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.tax_declaration",
           "section": "principal",
           "misc": {"subSection": "otherInfo"},
@@ -1144,7 +1144,7 @@ class FieldList extends AbstractFieldList {
       "book_of_accounts": new Field(
         {
           "title": "Клиент ведет книгу учета доходов и расходов и предоставит ее по запросу",
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.book_of_accounts",
           "section": "principal",
           "misc": {"subSection": "otherInfo"},
@@ -1154,7 +1154,7 @@ class FieldList extends AbstractFieldList {
       "bank_statement": new Field(
         {
           "title": "Клиент предоставит по запросу выписки по расчетному счету",
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.bank_statement",
           "section": "principal",
           "misc": {"subSection": "otherInfo"},
@@ -1210,7 +1210,7 @@ class FieldList extends AbstractFieldList {
       "inn": new Field(
         {
           "title": "ИНН",
-          "component": "Specific/YoInn",
+          "component": "YoInn",
           "model": "bid.principal.director.inn",
           "rules": {"required": true},
           "section": "director",
@@ -1222,7 +1222,7 @@ class FieldList extends AbstractFieldList {
       "snils": new Field(
         {
           "title": "СНИЛС",
-          "component": "Specific/YoSnils",
+          "component": "YoSnils",
           "model": "bid.principal.director.snils",
           "rules": {validSnils: true, required: true},
           "section": "director",
@@ -1246,7 +1246,7 @@ class FieldList extends AbstractFieldList {
       "gender": new Field(
         {
           "title": "Пол",
-          "component": "Specific/YoGenderSelect",
+          "component": "YoGenderSelect",
           "model": "bid.principal.director.gender",
           "section": "director",
           "rules": {"required": true},
@@ -1258,7 +1258,7 @@ class FieldList extends AbstractFieldList {
       "marital_status": new Field(
         {
           "title": "Семейное положение",
-          "component": "Specific/YoMaritalStatusSelect",
+          "component": "YoMaritalStatusSelect",
           "model": "bid.principal.director.marital_status",
           "section": "director",
           "rules": {"required": true},
@@ -1271,7 +1271,7 @@ class FieldList extends AbstractFieldList {
       "share": new Field(
         {
           "title": "Доля, %",
-          "component": "Specific/YoShare",
+          "component": "YoShare",
           "model": "bid.principal.director.share",
           "section": "director",
           "rules": {required: true, /*notEmptyShare: true*/},
@@ -1284,7 +1284,7 @@ class FieldList extends AbstractFieldList {
       "contact_phone_secondary": new Field(
         {
           "title": "Телефон (мобильный)",
-          "component": "Specific/YoPhone",
+          "component": "YoPhone",
           "model": "bid.principal.director.contact_phone_secondary",
           "section": "director",
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
@@ -1296,7 +1296,7 @@ class FieldList extends AbstractFieldList {
       "contact_phone": new Field(
         {
           "title": "Контактный телефон",
-          "component": "Specific/YoPhone",
+          "component": "YoPhone",
           "model": "bid.principal.director.contact_phone",
           "section": "director",
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
@@ -1356,7 +1356,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_public_person": new Field(
         {
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.director.is_public_person",
           "section": "director",
           "rules": {"required": true},
@@ -1368,7 +1368,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_relative_to_public_person": new Field(
         {
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.director.is_relative_to_public_person",
           "section": "director",
           "rules": {"required": true},
@@ -1406,7 +1406,7 @@ class FieldList extends AbstractFieldList {
       "citizenship": new Field(
         {
           "title": "Гражданство",
-          "component": "Specific/YoCountrySelect",
+          "component": "YoCountrySelect",
           "model": "bid.principal.director.citizenship",
           "section": "director",
           "rules": {"required": true},
@@ -1419,7 +1419,7 @@ class FieldList extends AbstractFieldList {
       "document_type": new Field(
         {
           "title": "Документ, подтверждающий право пребывания в РФ",
-          "component": "Specific/YoDocumentType",
+          "component": "YoDocumentType",
           "model": "bid.principal.director.document_type",
           "section": "director",
           "rules": {"required": true},
@@ -1432,7 +1432,7 @@ class FieldList extends AbstractFieldList {
       "document_series": new Field(
         {
           "title": "Серия",
-          "component": "Specific/YoDocumentSeries",
+          "component": "YoDocumentSeries",
           "model": "bid.principal.director.document_series",
           "rules": () => this.conditionService.rules.directorDocumentSeriesRule(),
           "section": "director",
@@ -1445,7 +1445,7 @@ class FieldList extends AbstractFieldList {
       "document_number": new Field(
         {
           "title": "Номер",
-          "component": "Specific/YoDocumentNumber",
+          "component": "YoDocumentNumber",
           "model": "bid.principal.director.document_number",
           "rules": () => this.conditionService.rules.directorDocumentNumberRule(),
           "section": "director",
@@ -1470,7 +1470,7 @@ class FieldList extends AbstractFieldList {
       "document_code": new Field(
         {
           "title": "Код подразделения",
-          "component": "Specific/YoDaDataFms",
+          "component": "YoDaDataFms",
           "model": "bid.principal.director.document_code",
           "section": "director",
           "rules": {"required": true},
@@ -1495,7 +1495,7 @@ class FieldList extends AbstractFieldList {
       "address": new Field(
         {
           "title": "Адрес места жительства (регистрации)",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.director.address",
           "section": "director",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
@@ -1508,7 +1508,7 @@ class FieldList extends AbstractFieldList {
       "real_address": new Field(
         {
           "title": "Фактический адрес – адрес местонахождения",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.director.real_address",
           "section": "director",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
@@ -1534,7 +1534,7 @@ class FieldList extends AbstractFieldList {
       ),
       "other_boards_of_directors": new Field(
         {
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.director.other_boards_of_directors",
           "section": "director",
           "initialValue": false,
@@ -1546,7 +1546,7 @@ class FieldList extends AbstractFieldList {
       "is_signer": new Field(
         {
           "title": "Является ли Исполнительный орган подписантом по договору гарантии?",
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.director.is_signer",
           "section": "director",
           "rules": {required: true},
@@ -1590,7 +1590,7 @@ class FieldList extends AbstractFieldList {
       "signer_marital_status": new Field(
         {
           "title": "Семейное положение",
-          "component": "Specific/YoMaritalStatusSelect",
+          "component": "YoMaritalStatusSelect",
           "model": "bid.principal.signer.marital_status",
           "section": "director",
           "rules": {"required": true},
@@ -1601,7 +1601,7 @@ class FieldList extends AbstractFieldList {
       "signer_inn": new Field(
         {
           "title": "ИНН",
-          "component": "Specific/YoInn",
+          "component": "YoInn",
           "model": "bid.principal.signer.inn",
           "rules": {"required": true},
           "section": "director",
@@ -1612,7 +1612,7 @@ class FieldList extends AbstractFieldList {
       "signer_snils": new Field(
         {
           "title": "СНИЛС",
-          "component": "Specific/YoSnils",
+          "component": "YoSnils",
           "model": "bid.principal.signer.snils",
           "rules": {validSnils: true, required: true},
           "section": "director",
@@ -1623,7 +1623,7 @@ class FieldList extends AbstractFieldList {
       "signer_share": new Field(
         {
           "title": "Доля, %",
-          "component": "Specific/YoShare",
+          "component": "YoShare",
           "model": "bid.principal.signer.share",
           "rules": {"required": true},
           "section": "director",
@@ -1646,7 +1646,7 @@ class FieldList extends AbstractFieldList {
       "signer_contact_phone_secondary": new Field(
         {
           "title": "Телефон (мобильный)",
-          "component": "Specific/YoPhone",
+          "component": "YoPhone",
           "model": "bid.principal.signer.contact_phone_secondary",
           "section": "director",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
@@ -1657,7 +1657,7 @@ class FieldList extends AbstractFieldList {
       "signer_contact_phone": new Field(
         {
           "title": "Контактный телефон",
-          "component": "Specific/YoPhone",
+          "component": "YoPhone",
           "model": "bid.principal.signer.contact_phone",
           "section": "director",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
@@ -1679,7 +1679,7 @@ class FieldList extends AbstractFieldList {
       "signer_basis_of_authority": new Field(
         {
           "title": "Основание полномочий",
-          "component": "Specific/YoBasisOfAuthoritySelect",
+          "component": "YoBasisOfAuthoritySelect",
           "model": "bid.principal.signer.basis_of_authority",
           "section": "director",
           "rules": {"required": true},
@@ -1689,7 +1689,7 @@ class FieldList extends AbstractFieldList {
       "signer_real_address": new Field(
         {
           "title": "Фактический адрес – адрес местонахождения",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.signer.real_address",
           "section": "director",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
@@ -1750,7 +1750,7 @@ class FieldList extends AbstractFieldList {
       "signer_citizenship": new Field(
         {
           "title": "Гражданство",
-          "component": "Specific/YoCountrySelect",
+          "component": "YoCountrySelect",
           "model": "bid.principal.signer.citizenship",
           "section": "director",
           "rules": {"required": true},
@@ -1786,7 +1786,7 @@ class FieldList extends AbstractFieldList {
       "signer_document_type": new Field(
         {
           "title": "Документ, подтверждающий право пребывания в РФ",
-          "component": "Specific/YoDocumentType",
+          "component": "YoDocumentType",
           "model": "bid.principal.signer.document_type",
           "section": "director",
           "rules": {"required": true},
@@ -1798,7 +1798,7 @@ class FieldList extends AbstractFieldList {
       "signer_document_series": new Field(
         {
           "title": "Серия",
-          "component": "Specific/YoDocumentSeries",
+          "component": "YoDocumentSeries",
           "model": "bid.principal.signer.document_series",
           "rules": () => this.conditionService.rules.signerDocumentSeriesRule(),
           "section": "director",
@@ -1810,7 +1810,7 @@ class FieldList extends AbstractFieldList {
       "signer_document_number": new Field(
         {
           "title": "Номер",
-          "component": "Specific/YoDocumentNumber",
+          "component": "YoDocumentNumber",
           "model": "bid.principal.signer.document_number",
           "rules": () => this.conditionService.rules.signerDocumentNumberRule(),
           "section": "director",
@@ -1833,7 +1833,7 @@ class FieldList extends AbstractFieldList {
       "signer_document_code": new Field(
         {
           "title": "Код подразделения",
-          "component": "Specific/YoDaDataFms",
+          "component": "YoDaDataFms",
           "model": "bid.principal.signer.document_code",
           "section": "director",
           "rules": {"required": true},
@@ -1856,7 +1856,7 @@ class FieldList extends AbstractFieldList {
       "signer_address": new Field(
         {
           "title": "Адрес места жительства (регистрации)",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.signer.address",
           "section": "director",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
@@ -1869,7 +1869,7 @@ class FieldList extends AbstractFieldList {
       "basis_of_authority": new Field(
         {
           "title": "Основание полномочий",
-          "component": "Specific/YoBasisOfAuthoritySelect",
+          "component": "YoBasisOfAuthoritySelect",
           "model": "bid.principal.director.basis_of_authority",
           "section": "director",
           "rules": {"required": true},
@@ -1898,7 +1898,7 @@ class FieldList extends AbstractFieldList {
     "beneficiaries": {
       "is_public_authority": new Field(
         {
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.is_public_authority",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -1908,7 +1908,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_international": new Field(
         {
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.is_international",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -1918,7 +1918,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_emitter": new Field(
         {
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.is_emitter",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -1928,7 +1928,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_foreign": new Field(
         {
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.is_foreign",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -1938,7 +1938,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_non_resident": new Field(
         {
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.is_non_resident",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -1948,7 +1948,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_foreign_structure": new Field(
         {
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.is_foreign_structure",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -1989,7 +1989,7 @@ class FieldList extends AbstractFieldList {
       "gender": new Field(
         {
           "title": "Пол",
-          "component": "Specific/YoGenderSelect",
+          "component": "YoGenderSelect",
           "model": "bid.principal.beneficiaries.*.gender",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -1999,7 +1999,7 @@ class FieldList extends AbstractFieldList {
       "marital_status": new Field(
         {
           "title": "Семейное положение",
-          "component": "Specific/YoMaritalStatusSelect",
+          "component": "YoMaritalStatusSelect",
           "model": "bid.principal.beneficiaries.*.marital_status",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -2010,7 +2010,7 @@ class FieldList extends AbstractFieldList {
       "inn": new Field(
         {
           "title": "ИНН",
-          "component": "Specific/YoInn",
+          "component": "YoInn",
           "model": "bid.principal.beneficiaries.*.inn",
           "rules": {"required": true},
           "watcher": index => this.conditionService.watcher.watchBeneficiaryInn(index),
@@ -2020,7 +2020,7 @@ class FieldList extends AbstractFieldList {
       "share": new Field(
         {
           "title": "Доля в бизнесе",
-          "component": "Specific/YoShare",
+          "component": "YoShare",
           "model": "bid.principal.beneficiaries.*.share",
           "rules": {"required": true},
           "section": "beneficiaries",
@@ -2041,7 +2041,7 @@ class FieldList extends AbstractFieldList {
       "snils": new Field(
         {
           "title": "СНИЛС",
-          "component": "Specific/YoSnils",
+          "component": "YoSnils",
           "model": "bid.principal.beneficiaries.*.snils",
           "rules": {validSnils: true, required: true},
           "section": "beneficiaries",
@@ -2051,7 +2051,7 @@ class FieldList extends AbstractFieldList {
       "contact_phone_secondary": new Field(
         {
           "title": "Телефон (мобильный)",
-          "component": "Specific/YoPhone",
+          "component": "YoPhone",
           "model": "bid.principal.beneficiaries.*.contact_phone_secondary",
           "section": "beneficiaries",
           "rules": {"phoneWithoutMultiRepetitions": true, "validPhone": true},
@@ -2061,7 +2061,7 @@ class FieldList extends AbstractFieldList {
       "citizenship": new Field(
         {
           "title": "Гражданство",
-          "component": "Specific/YoCountrySelect",
+          "component": "YoCountrySelect",
           "model": "bid.principal.beneficiaries.*.citizenship",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -2097,7 +2097,7 @@ class FieldList extends AbstractFieldList {
       "document_type": new Field(
         {
           "title": "Документ, подтверждающий право пребывания в РФ",
-          "component": "Specific/YoDocumentType",
+          "component": "YoDocumentType",
           "model": "bid.principal.beneficiaries.*.document_type",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -2133,7 +2133,7 @@ class FieldList extends AbstractFieldList {
       "document_series": new Field(
         {
           "title": "Серия",
-          "component": "Specific/YoDocumentSeries",
+          "component": "YoDocumentSeries",
           "model": "bid.principal.beneficiaries.*.document_series",
           "rules": index => this.conditionService.rules.beneficiaryDocumentSeriesRule(index),
           "section": "beneficiaries",
@@ -2145,7 +2145,7 @@ class FieldList extends AbstractFieldList {
       "document_number": new Field(
         {
           "title": "Номер",
-          "component": "Specific/YoDocumentNumber",
+          "component": "YoDocumentNumber",
           "model": "bid.principal.beneficiaries.*.document_number",
           "rules": index => this.conditionService.rules.beneficiaryDocumentNumberRule(index),
           "section": "beneficiaries",
@@ -2168,7 +2168,7 @@ class FieldList extends AbstractFieldList {
       "document_code": new Field(
         {
           "title": "Код подразделения",
-          "component": "Specific/YoDaDataFms",
+          "component": "YoDaDataFms",
           "model": "bid.principal.beneficiaries.*.document_code",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -2191,7 +2191,7 @@ class FieldList extends AbstractFieldList {
       "basis_of_authority": new Field(
         {
           "title": "Основание полномочий",
-          "component": "Specific/YoBasisOfAuthoritySelect",
+          "component": "YoBasisOfAuthoritySelect",
           "model": "bid.principal.beneficiaries.*.basis_of_authority",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -2201,7 +2201,7 @@ class FieldList extends AbstractFieldList {
       "address": new Field(
         {
           "title": "Адрес места жительства (регистрации)",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.beneficiaries.*.address",
           "section": "beneficiaries",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
@@ -2213,7 +2213,7 @@ class FieldList extends AbstractFieldList {
       "real_address": new Field(
         {
           "title": "Фактический адрес – адрес местонахождения",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.beneficiaries.*.real_address",
           "section": "beneficiaries",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
@@ -2238,7 +2238,7 @@ class FieldList extends AbstractFieldList {
       ),
       "is_public_person": new Field(
         {
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.beneficiaries.*.is_public_person",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -2249,7 +2249,7 @@ class FieldList extends AbstractFieldList {
       "is_guarantor": new Field(
         {
           "title": "Является поручителем",
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.beneficiaries.*.is_guarantor",
           "section": "beneficiaries",
           "rules": {"required": true},
@@ -2260,7 +2260,7 @@ class FieldList extends AbstractFieldList {
       "contact_phone": new Field(
         {
           "title": "Контактный телефон",
-          "component": "Specific/YoPhone",
+          "component": "YoPhone",
           "model": "bid.principal.beneficiaries.*.contact_phone",
           "section": "beneficiaries",
           "rules": {"required": true, "phoneWithoutMultiRepetitions": true, "validPhone": true},
@@ -2311,7 +2311,7 @@ class FieldList extends AbstractFieldList {
       "other_boards_of_directors": new Field(
         {
           "title": "Участие в Совете директоров в других организациях",
-          "component": "Specific/YoYesNoRadio",
+          "component": "YoYesNoRadio",
           "model": "bid.principal.beneficiaries.*.other_boards_of_directors",
           "section": "beneficiaries",
           "initialValue": false,
@@ -2332,7 +2332,7 @@ class FieldList extends AbstractFieldList {
       "inn": new Field(
         {
           "title": "ИНН",
-          "component": "Specific/YoInn",
+          "component": "YoInn",
           "model": "bid.principal.shareholders.*.inn",
           "rules": {"required": true, "validInn": true},
           "section": "shareholders",
@@ -2363,7 +2363,7 @@ class FieldList extends AbstractFieldList {
       "is_resident": new Field(
         {
           "title": "Резидент РФ",
-          "component": "Specific/YoYesNoSelect",
+          "component": "YoYesNoSelect",
           "model": "bid.principal.shareholders.*.is_resident",
           "section": "shareholders",
           "rules": {"required": true},
@@ -2373,7 +2373,7 @@ class FieldList extends AbstractFieldList {
       "address": new Field(
         {
           "title": "Адрес места жительства (регистрации)",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.shareholders.*.address",
           "section": "shareholders",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
@@ -2384,7 +2384,7 @@ class FieldList extends AbstractFieldList {
       "real_address": new Field(
         {
           "title": "Фактический адрес – адрес местонахождения",
-          "component": "Specific/YoDaData",
+          "component": "YoDaData",
           "model": "bid.principal.shareholders.*.real_address",
           "section": "shareholders",
           "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
@@ -2406,7 +2406,7 @@ class FieldList extends AbstractFieldList {
       "contact_phone": new Field(
         {
           "title": "Контактный телефон",
-          "component": "Specific/YoPhone",
+          "component": "YoPhone",
           "model": "bid.principal.shareholders.*.contact_phone",
           "rules": {"required": true, "phoneWithoutMultiRepetitions": true, "validPhone": true},
           "section": "shareholders",
@@ -2426,7 +2426,7 @@ class FieldList extends AbstractFieldList {
       "citizenship": new Field(
         {
           "title": "Гражданство",
-          "component": "Specific/YoCountrySelect",
+          "component": "YoCountrySelect",
           "model": "bid.principal.shareholders.*.citizenship",
           "section": "shareholders",
           "rules": {"required": true},
@@ -2458,7 +2458,7 @@ class FieldList extends AbstractFieldList {
       "document_series": new Field(
         {
           "title": "Серия",
-          "component": "Specific/YoDocumentSeries",
+          "component": "YoDocumentSeries",
           "model": "bid.principal.shareholders.*.document_series",
           "rules": {"required": true},
           "section": "shareholders",
@@ -2469,7 +2469,7 @@ class FieldList extends AbstractFieldList {
       "document_number": new Field(
         {
           "title": "Номер",
-          "component": "Specific/YoDocumentNumber",
+          "component": "YoDocumentNumber",
           "model": "bid.principal.shareholders.*.document_number",
           "rules": {"required": true},
           "section": "shareholders",
@@ -2490,7 +2490,7 @@ class FieldList extends AbstractFieldList {
       "document_code": new Field(
         {
           "title": "Код подразделения",
-          "component": "Specific/YoDaDataFms",
+          "component": "YoDaDataFms",
           "model": "bid.principal.shareholders.*.document_code",
           "section": "shareholders",
           "rules": {"required": true},
@@ -2510,7 +2510,7 @@ class FieldList extends AbstractFieldList {
       "share.percentagePlain": new Field(
         {
           "title": "Доля участия, %",
-          "component": "Specific/YoShare",
+          "component": "YoShare",
           "model": "bid.principal.shareholders.*.share.percentagePlain",
           "section": "shareholders",
           "rules": () => this.conditionService.rules.shareholderShareRules(),

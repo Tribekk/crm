@@ -41,7 +41,7 @@ class ComponentListener extends AbstractService {
       const listener = (payload) => {
         this.bid.principal.director.document_issued = payload.name || null;
       }
-      component.$on('update:fms', listener);
+      //component.$on('update:fms', listener);
     }
   }
 
@@ -63,7 +63,7 @@ class ComponentListener extends AbstractService {
       const listener = (payload) => {
         this.bid.principal.signer.document_issued = payload.name || null;
       }
-      component.$on('update:fms', listener);
+      //component.$on('update:fms', listener);
     }
   }
 
@@ -85,7 +85,7 @@ class ComponentListener extends AbstractService {
       const listener = (payload) => {
         this.bid.principal.beneficiaries[index].document_issued = payload.name || null;
       }
-      component.$on('update:fms', listener);
+      //component.$on('update:fms', listener);
     }
   }
 

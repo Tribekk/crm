@@ -186,7 +186,7 @@ import EcpMixin from "@app/modules/Base/AgentActs/mixins/ecp";
 import { localeSum } from "@app/util/helper";
 import { mapGetters } from "vuex";
 import { TAX_SYSTEMS } from "@app/util/constants";
-import AgentActsService from "@/js/api/AgentActsService";
+import ApiAgentActsService from "@/js/api/Admin/AgentActsService";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
 import SvgEdit from "@app/components/svg/SvgEdit.vue";
@@ -281,10 +281,9 @@ export default {
     },
 
     async loadActs() {
-      console.log('loadActs');
       this.loading = true;
 
-      await AgentActsService.getList({
+      await ApiAgentActsService.getList({
         filter: {agent_id: this.agent.id}
       })
         .then(result=>{
@@ -311,7 +310,7 @@ export default {
     async togglePaidStatus(act) {
       this.$loader.show();
       try {
-        await AgentActsService
+        await ApiAgentActsService
           .togglePaidStatus(act.id, {is_paid: act.is_paid})
         this.$toast.success('Статус оплаты изменен');
       } catch (e) {
@@ -340,7 +339,7 @@ export default {
       this.$loader.show();
 
       try {
-        await AgentActsService.refreshAct(actId);
+        await ApiAgentActsService.refreshAct(actId);
         this.$toast.success('Акт успешно обновлен');
         await this.loadItems();
       } catch (e) {

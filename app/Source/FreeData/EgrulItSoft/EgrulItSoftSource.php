@@ -56,10 +56,10 @@ class EgrulItSoftSource
                     'PreventChromeAutocomplete' => null,
                 ],
             ])->getBody()->getContents();
-            dd($response);
+
             $body = $response ? json_decode($response) : null;
         } catch (\Throwable $exception) {
-            dd($exception);
+
             throw new NotFoundHttpException();
         }
         if ($body === false) {
@@ -703,7 +703,7 @@ class EgrulItSoftSource
 
                     $founder->okms = $item->{'СвРегИн'}->{'@attributes'}->{'ОКСМ'};
                     $founder->country = $item->{'СвРегИн'}->{'@attributes'}->{'НаимСтран'};
-                    $founder->reg_number = $item->{'СвРегИн'}->{'@attributes'}->{'РегНомер'};
+                    $founder->reg_number = $item->{'СвРегИн'}->{'@attributes'}->{'РегНомер'} ?? null;
 
                     if (isset($item->{'ДоляУстКап'})) {
                         $founder->shareSum = (float)$item->{'ДоляУстКап'}->{'@attributes'}->{'НоминСтоим'};

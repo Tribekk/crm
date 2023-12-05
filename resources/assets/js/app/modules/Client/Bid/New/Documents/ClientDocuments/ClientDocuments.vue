@@ -38,17 +38,6 @@
         </div>
       </template>
 
-      <div v-if="showConsentPersonalDataAlert" class="alert alert-info mt-4">
-        <label>
-          <input v-model="bid.extended.consent_received" @change="consentReceivedOnChange"
-                 :disabled="disabledConsentPersonalData" type="checkbox" class="mb-1 mr-2">
-          <small>Выражаю свое согласие на осуществление YoFin и его партнерами, как Операторами персональных данных в
-            том числе с привлечением третьих лиц, обработки, извлечение, использование, передачу моих персональных
-            данных, также выражаю согласие на получение партнёрами YoFin кредитного отчёта из одного или нескольких бюро
-            кредитных историй</small>
-        </label>
-      </div>
-
       <dynamic-list
         v-if="shouldDynamicListBeDisplayed"
         class="mt-5"
@@ -215,20 +204,6 @@ export default {
         return false;
       }
       return this.isEditable;
-    },
-
-    /**
-     * Отображать ли согласие
-     * @returns {*}
-     */
-    showConsentPersonalDataAlert() {
-      if (!this.integrationSettings.documentsAdditional) {
-        return false
-      }
-
-      return (this.$store.getters['user/isAgent']
-        || this.$store.getters['user/isSubAgent']
-        || this.$store.getters['user/isClient']);
     },
 
     /**

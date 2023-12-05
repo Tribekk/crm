@@ -10,7 +10,20 @@ const store = {
     bid: {},
     originalBid: {},
     sectionsStates: {},
-    integrationSettings: {},
+    integrationSettings: {
+      questionnaire_signing: true,
+      urgency_level_update_enabled: true,
+      chat_enabled: false,
+      chat_files_enabled: false,
+      chat_files_signed_enabled: false,
+      change_commission: false,
+      accept_offer_without_sign: false,
+      delivery_on_proposal_sent: false,
+      auto_offer_availability_check: false,
+      return_to_proposal_sent: false,
+      return_to_bank: true,
+      proxy_signer_not_allowed: false,
+    },
     bankConfig: {},
 
     /**
@@ -40,7 +53,7 @@ const store = {
      /**
      * Дефолтное значение null используется для определения статуса загрузки данных для списка
      * Если null, то данные еще не загружены
-     * 
+     *
      * @param {FieldList} fieldList
      */
     fieldList: null,

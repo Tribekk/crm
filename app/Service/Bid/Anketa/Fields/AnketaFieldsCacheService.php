@@ -65,7 +65,7 @@ class AnketaFieldsCacheService
     }
 
     /**
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      * @param array           $fieldCollection
      * @param string          $collectionName
      *
@@ -80,7 +80,7 @@ class AnketaFieldsCacheService
     /**
      * Добавляем периоды к уже существующим
      *
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      * @param array           $periods - список периодов
      *
      * @return void
@@ -117,7 +117,7 @@ class AnketaFieldsCacheService
     /**
      * Полностью обновляем набор периодов
      *
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      * @param array           $periods
      *
      * @return void
@@ -125,7 +125,7 @@ class AnketaFieldsCacheService
     public function refreshBalances(Bid $bid, array $periods): void
     {
         DB::transaction(function () use ($bid, $periods) {
-            /** @var \App\Models\AnketaFieldsCache $cache */
+            /** @var AnketaFieldsCache $cache */
             $cache = $bid->anketaFieldsCache()->firstOrNew();
             $fields = $cache->fields;
             $fields['balances'] = [];
@@ -137,7 +137,7 @@ class AnketaFieldsCacheService
     }
 
     /**
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      *
      * @return void
      */

@@ -24,7 +24,7 @@ abstract class AbstractBuilder
     /**
      * Сформированная коллекция для отображения в ЛК агента/клиента
      *
-     * @var \Illuminate\Support\Collection
+     * @var Collection
      */
     protected Collection $agentCollection;
 
@@ -60,7 +60,7 @@ abstract class AbstractBuilder
     /**
      * Набор документов для отображения на странице агента
      *
-     * @return \Illuminate\Support\Collection<PackageDocument>
+     * @return Collection<PackageDocument>
      */
     public function getAgentCollection(): Collection
     {

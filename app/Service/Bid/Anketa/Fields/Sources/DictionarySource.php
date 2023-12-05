@@ -21,7 +21,7 @@ class DictionarySource extends AbstractSource
     private ?array $periods = null;
 
     /**
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function getData(): Collection
     {
@@ -97,7 +97,7 @@ class DictionarySource extends AbstractSource
     /**
      * @param array $balancePeriods
      *
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function prepareBalances(array $balancePeriods): Collection
     {
@@ -136,9 +136,9 @@ class DictionarySource extends AbstractSource
     }
 
     /**
-     * @param \Illuminate\Support\Collection $items
+     * @param Collection $items
      *
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     protected function prepareNested(Collection $items): Collection
     {

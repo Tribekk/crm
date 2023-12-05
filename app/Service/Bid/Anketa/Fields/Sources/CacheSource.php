@@ -2,12 +2,13 @@
 
 namespace App\Service\Bid\Anketa\Fields\Sources;
 
+use App\Models\Bids\AnketaFieldsCache;
 use Illuminate\Support\Collection;
 
 class CacheSource extends AbstractSource
 {
     /**
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function getData(): Collection
     {
@@ -30,7 +31,7 @@ class CacheSource extends AbstractSource
      */
     public function setData(array $fields): void
     {
-        /** @var \App\Models\Bids\Bids\AnketaFieldsCache $cache */
+        /** @var AnketaFieldsCache $cache */
         $cache = $this->bid->anketaFieldsCache()->firstOrNew();
 
         $cache->fields = $fields;
@@ -42,7 +43,7 @@ class CacheSource extends AbstractSource
      */
     public function clear(): void
     {
-        /** @var \App\Models\Bids\Bids\AnketaFieldsCache $cache */
+        /** @var AnketaFieldsCache $cache */
         $cache = $this->bid->anketaFieldsCache()->firstOrNew();
 
         if (!$cache->exists) {

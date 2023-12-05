@@ -10,6 +10,7 @@
 
                 <h1 class="create-bid-dashboard-title">
                   Заявка № {{ bid.number_request }}
+                  <bid-badges/>
                 </h1>
                 <button
                   v-if="maybeNotActual"
@@ -68,7 +69,7 @@
                     <button
                       @click.prevent
                       v-tooltip="'Срочная заявка будет отмечена для сотрудников банка, как приоритетная для рассмотрения'"
-                      class="btn btn-sm btn-outline-pending"
+                      class="btn btn-sm btn-outline-pending mf-2"
                     >
                       Ускорить рассмотрение
                     </button>
@@ -90,7 +91,7 @@
                   <button
                     v-if="canResetUrgencyLevel"
                     @click="resetUrgencyLevel"
-                    class="btn btn-sm btn-outline-pending"
+                    class="btn btn-sm btn-outline-pending ml-2"
                   >
                     Отменить срочность
                   </button>
@@ -137,8 +138,6 @@
                   </div>
                 </div>
               </div>
-
-              <bid-badges/>
 
             </div>
 

@@ -10,13 +10,12 @@
 
                 <div class="create-bid-dashboard-title flex sm:block justify-space-between w-full">
                   Заявка № {{ bid.number_request }}
+                  <bid-badges/>
                   <div
                       @click="mobileMenu = !mobileMenu"
                       class="block sm:hidden right-0 right-4"
                   >
-                    <svg-burger
-                        class="lucide w-8 h-8 text-slate-500 cursor-pointer"
-                    />
+                    <svg-burger class="lucide w-8 h-8 text-slate-500 cursor-pointer"/>
                   </div>
                 </div>
                 <button
@@ -80,7 +79,7 @@
                 <button
                     v-if="canResetUrgencyLevel"
                     @click="resetUrgencyLevel"
-                    class="btn btn-sm btn-outline-pending"
+                    class="btn btn-sm btn-outline-pending ml-2"
                 >
                   Отменить срочность
                 </button>
@@ -194,8 +193,6 @@
                   </div>
                 </div>
               </div>
-
-              <bid-badges/>
 
               <div class="my-4 flex gap-2">
                 <div v-if="bid.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id">

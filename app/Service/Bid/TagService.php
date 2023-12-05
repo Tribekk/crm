@@ -2,9 +2,9 @@
 
 namespace App\Service\Bid;
 
-use App\Models\Bid;
 use App\Enums\BidTagsEnum;
 use App\Enums\BidStatusEnum;
+use App\Models\Bids\Bid;
 use App\Service\Entity\EntityService;
 
 class TagService
@@ -12,8 +12,8 @@ class TagService
     /**
      * Применим ли указанный тэг к заявке
      *
-     * @param \App\Models\Bid        $bid
-     * @param \App\Enums\BidTagsEnum $tag
+     * @param Bid        $bid
+     * @param BidTagsEnum $tag
      *
      * @return bool
      */
@@ -22,14 +22,14 @@ class TagService
         if ($tag->equals(BidTagsEnum::DECLINED_OVER_10_MILLION())) {
             return $this->bidFitsDeclined10MlnTag($bid);
         }
-        
+
         if ($tag->equals(BidTagsEnum::INSURANCE_REQUIRED())) {
             return $this->bidFitsInsuranceRequiredTag($bid);
         }
-        
+
         return false;
     }
-    
+
     /**
      * @param \App\Models\Bid $bid
      *
@@ -40,7 +40,7 @@ class TagService
         return $bid->status === BidStatusEnum::BANK_DECLINED
             && $bid->exec_sum >= 10_000_000;
     }
-    
+
     /**
      * @param \App\Models\Bid $bid
      *
@@ -50,5 +50,5 @@ class TagService
     {
         return (new EntityService())->shouldHaveInsurance($bid->principal);
     }
-    
+
 }

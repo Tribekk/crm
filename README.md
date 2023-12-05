@@ -38,3 +38,4 @@ docker volume create --name=pgdata
 ## Настройка
 
 * необходимо указать KONTUR_API_KEY в .env
+* необходимо указать DADATA_TOKEN и DADATA_SECRET в .env

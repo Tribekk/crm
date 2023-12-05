@@ -8,6 +8,7 @@ use App\Service\Bid\PackageOfDocuments\DocumentsCollection;
 use App\Service\Bid\PackageOfDocuments\Document as PackageDocument;
 use App\Service\Bid\PackageOfDocuments\Questionnaire\QuestionnairePackage;
 use Illuminate\Support\Collection;
+use Kreait\Firebase\Exception\AuthException;
 
 /**
  * Билдер для формирования списка документов для отображения в Анкете, в разделе Документы
@@ -17,11 +18,12 @@ class QuestionnaireBuilder extends AbstractBuilder
 
     /**
      * @return QuestionnaireBuilder
-
+     * @throws AuthException
      */
     public function build(): self
     {
         $package = new QuestionnairePackage($this->bid);
+
         if ($this->bankSlugs !== null) {
             $package = $package->forBanks($this->bankSlugs);
         }

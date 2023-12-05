@@ -8,6 +8,7 @@ use App\Http\ApiResponse;
 use App\Service\Bid\Documents\Builders\QuestionnaireBuilder;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
+use Kreait\Firebase\Exception\AuthException;
 
 class DocumentsPackageController extends Controller
 {
@@ -15,6 +16,7 @@ class DocumentsPackageController extends Controller
      * @param Bid $bid
      *
      * @return JsonResponse
+     * @throws AuthException
      */
     public function getQuestionnairePackage(Bid $bid): JsonResponse
     {

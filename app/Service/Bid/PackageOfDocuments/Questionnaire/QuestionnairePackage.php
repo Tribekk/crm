@@ -10,6 +10,7 @@ use App\Service\Bid\PackageOfDocuments\Document;
 use App\Service\Bid\PackageOfDocuments\AbstractBidPackage;
 use App\Service\Bid\PackageOfDocuments\DocumentsCollection;
 use App\Service\Bid\PackageOfDocuments\Adapters\Single\BidDocumentAdapter;
+use Kreait\Firebase\Exception\AuthException;
 
 class QuestionnairePackage extends AbstractBidPackage
 {
@@ -33,7 +34,6 @@ class QuestionnairePackage extends AbstractBidPackage
 
     /**
      * @return DocumentsCollection<Document>
-     * @throws AuthException
      */
     public function getSingleCollection(): DocumentsCollection
     {
@@ -74,7 +74,6 @@ class QuestionnairePackage extends AbstractBidPackage
     /**
      * @param Collection $bids
      * @return DocumentsCollection<Document>
-     * @throws AuthException
      */
     public function getCollectionByBids(Collection $bids): DocumentsCollection
     {
@@ -92,8 +91,7 @@ class QuestionnairePackage extends AbstractBidPackage
      * Возвращает 'сырую' коллекцию документов
      * Если заявка мультибанк, то тут будут документы со всех смежных заявок
      *
-     * @return \Illuminate\Support\Collection<Document>
-     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
+     * @return Collection<Document>
      */
     protected function getRawCollection(): Collection
     {
@@ -132,8 +130,7 @@ class QuestionnairePackage extends AbstractBidPackage
     /**
      * @param string $documentName
      *
-     * @return null|\App\Service\Bid\PackageOfDocuments\Document
-     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
+     * @return null|Document
      */
     public function getDocumentByName(string $documentName): ?Document
     {

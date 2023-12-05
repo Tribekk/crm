@@ -2,8 +2,7 @@
 
 namespace App\Service\Documents\EcpSigning\Utils;
 
-use App\Service\EcpSigning\Enums\HashTypeEnum;
-use Illuminate\Support\Facades\Log;
+use App\Service\Documents\EcpSigning\Enums\HashTypeEnum;
 
 class OfferHash
 {

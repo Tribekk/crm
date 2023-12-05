@@ -37,8 +37,7 @@ class OfferBuilder extends AbstractBuilder
     }
 
     /**
-     * @return \App\Service\Bid\PackageOfDocuments\DocumentsCollection
-     * @throws AuthException
+     * @return DocumentsCollection
      */
     public function prepareSigningCollection(): DocumentsCollection
     {
@@ -66,7 +65,7 @@ class OfferBuilder extends AbstractBuilder
     }
 
     /**
-     * @return \App\Service\Bid\PackageOfDocuments\DocumentsCollection
+     * @return DocumentsCollection
      */
     public function getClientCollection(): DocumentsCollection
     {
@@ -74,9 +73,8 @@ class OfferBuilder extends AbstractBuilder
     }
 
     /**
-     * @param \App\Service\Bid\PackageOfDocuments\Document $document
-     *
-     * @return \App\Service\EcpSigning\Enums\HashTypeEnum
+     * @param PackageDocument $document
+     * @return HashTypeEnum
      */
     protected function getHashType(PackageDocument $document): HashTypeEnum
     {

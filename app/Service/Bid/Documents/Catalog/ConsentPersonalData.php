@@ -2,12 +2,10 @@
 
 namespace App\Service\Bid\Documents\Catalog;
 
+use App\Service\Bid\Documents\AbstractBidDocument;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
-use App\Service\Document\DocumentService;
 use App\Service\Documents\DocumentAbstract;
-use App\Service\Documents\Bids\AbstractBidDocument;
-use App\Service\Converters\MPDF\DocxToPdfConverter;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpWord\Exception\CopyFileException;
 use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
@@ -34,6 +32,10 @@ class ConsentPersonalData extends AbstractBidDocument
     protected function initTemplateProcessor(): self
     {
         $path = Storage::disk('templates')->path("bids_templates/{$this->document->name}.docx");
+        if (!Storage::disk('templates')->exists($path)) {
+            Log::warning("Не найден шаблон документа: {$path}");
+            return $this;
+        }
         $this->templateProcessor = new TemplateProcessor($path);
 
         return $this;

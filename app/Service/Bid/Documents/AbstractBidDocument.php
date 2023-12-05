@@ -4,6 +4,8 @@ namespace App\Service\Bid\Documents;
 
 use App\Models\Bids\Bid;
 use Illuminate\Support\Facades\Storage;
+use PhpOffice\PhpWord\Exception\CopyFileException;
+use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
 use PhpOffice\PhpWord\TemplateProcessor;
 use App\Service\Document\DocumentService;
 use App\Service\Documents\DocumentAbstract;
@@ -18,13 +20,13 @@ use App\Service\Document\Generate\Bid\BidWordDocumentGenerateServiceAbstract;
  */
 abstract class AbstractBidDocument extends DocumentAbstract
 {
-    /** @var \App\Models\Bids\Bid  */
+    /** @var Bid */
     protected Bid $bid;
 
-    /** @var \App\Service\Bid\PackageOfDocuments\Document */
+    /** @var Document */
     protected Document $document;
 
-    /** @var \PhpOffice\PhpWord\TemplateProcessor */
+    /** @var TemplateProcessor */
     protected TemplateProcessor $templateProcessor;
 
     /**
@@ -35,11 +37,11 @@ abstract class AbstractBidDocument extends DocumentAbstract
     /**
      * AbstractBidDocument constructor.
      *
-     * @param \App\Models\Bids\Bid                      $bid
-     * @param \App\Service\Bid\PackageOfDocuments\Document $document
+     * @param Bid $bid
+     * @param Document $document
      *
-     * @throws \PhpOffice\PhpWord\Exception\CopyFileException
-     * @throws \PhpOffice\PhpWord\Exception\CreateTemporaryFileException
+     * @throws CopyFileException
+     * @throws CreateTemporaryFileException
      */
     public function __construct(Bid $bid, Document $document)
     {
@@ -57,8 +59,8 @@ abstract class AbstractBidDocument extends DocumentAbstract
 
     /**
      * @return self
-     * @throws \PhpOffice\PhpWord\Exception\CopyFileException
-     * @throws \PhpOffice\PhpWord\Exception\CreateTemporaryFileException
+     * @throws CopyFileException
+     * @throws CreateTemporaryFileException
      */
     protected function initTemplateProcessor(): self
     {
@@ -132,7 +134,7 @@ abstract class AbstractBidDocument extends DocumentAbstract
      *
      * @return null|string
      */
-    public function get(?array $attr): ?string
+    public function get(?array $attr = null): ?string
     {
         return $this->getPath();
     }

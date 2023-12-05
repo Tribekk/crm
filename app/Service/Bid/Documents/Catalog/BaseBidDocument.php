@@ -2,8 +2,8 @@
 
 namespace App\Service\Bid\Documents\Catalog;
 
+use App\Service\Bid\Documents\AbstractBidDocument;
 use App\Service\Documents\DocumentAbstract;
-use App\Service\Documents\Bids\AbstractBidDocument;
 
 /**
  * Class BaseBidDocument

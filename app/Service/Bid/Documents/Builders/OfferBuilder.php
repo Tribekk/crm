@@ -9,7 +9,6 @@ use App\Service\Bid\PackageOfDocuments\Adapters\Single\BidDocumentAdapter;
 use App\Service\Bid\PackageOfDocuments\Document as PackageDocument;
 use App\Service\Bid\PackageOfDocuments\DocumentsCollection;
 use App\Service\Bid\PackageOfDocuments\Offer\OfferPackage;
-use App\Service\Bid\PackageOfDocuments\Questionnaire\Banks\BankQuestionnairePackage;
 use App\Service\Bid\PackageOfDocuments\Questionnaire\QuestionnairePackage;
 use App\Service\Bid\PackageOfDocuments\Services\PackageService;
 use App\Service\Documents\EcpSigning\Enums\HashTypeEnum;
@@ -21,7 +20,6 @@ class OfferBuilder extends AbstractBuilder
 
     /**
      * @return $this
-     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
      */
     public function build(): self
     {
@@ -39,17 +37,11 @@ class OfferBuilder extends AbstractBuilder
     }
 
     /**
-     * @return \App\Service\Bid\PackageOfDocuments\DocumentsCollection
-     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
+     * @return DocumentsCollection
      */
     public function prepareSigningCollection(): DocumentsCollection
     {
         $list = $this->getClientCollection();
-
-        # Дополнительные документы
-        if ($this->bid->extended->consent_received) {
-            $list = $list->merge((new BankQuestionnairePackage($this->bid))->getCollection()->generate()->checkLoad());
-        }
 
         # Докидываем анкеты со смежных заявок, если заявки с признаком Авто и на статусе Согласование
         /** @var Bid $bidItem */
@@ -73,7 +65,7 @@ class OfferBuilder extends AbstractBuilder
     }
 
     /**
-     * @return \App\Service\Bid\PackageOfDocuments\DocumentsCollection
+     * @return DocumentsCollection
      */
     public function getClientCollection(): DocumentsCollection
     {
@@ -81,9 +73,8 @@ class OfferBuilder extends AbstractBuilder
     }
 
     /**
-     * @param \App\Service\Bid\PackageOfDocuments\Document $document
-     *
-     * @return \App\Service\EcpSigning\Enums\HashTypeEnum
+     * @param PackageDocument $document
+     * @return HashTypeEnum
      */
     protected function getHashType(PackageDocument $document): HashTypeEnum
     {

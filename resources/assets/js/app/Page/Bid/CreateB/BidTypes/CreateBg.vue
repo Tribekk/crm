@@ -5,11 +5,11 @@
 
         <div class="create-bid-dashboard">
           <div class="create-bid-dashboard-content">
-            <a
+            <router-link
               tabindex="0"
               aria-label="В каталог"
               class="create-bid-dashboard-link"
-              href="/catalog"
+              :to="{name:'create-bid'}"
             >
               <span
                 aria-hidden="true"
@@ -21,7 +21,7 @@
                 </svg>
               </span>
               <span class="create-bid-dashboard-link__title">В каталог</span>
-            </a>
+            </router-link>
             <div class="create-bid-dashboard-card">
               <h1 class="create-bid-dashboard-title">
                 Подберите продукт

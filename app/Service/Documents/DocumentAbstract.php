@@ -47,7 +47,7 @@ abstract class DocumentAbstract
      * @var mixed Пользователь, вызвавший генерацию
      */
     public $user = null;
-    
+
     /**
      * Удалить старый файл перед сохранением нового
      * @var bool
@@ -73,20 +73,20 @@ abstract class DocumentAbstract
     /**
      * Получить документ
      *
-     * @param null $attr
+     * @param array|null $attr
      *
      * @return string
      */
-    abstract public function get($attr = null);
+    abstract public function get(?array $attr = null);
 
     /**
      * Сохранить документ
      *
      * @param bool $temp Сохранение документа во временную директорию
      *
-     * @return \App\Service\Documents\DocumentAbstract
+     * @return DocumentAbstract
      */
-    abstract public function save($temp = false): DocumentAbstract;
+    abstract public function save(bool $temp = false): DocumentAbstract;
 
     /**
      * @return string
@@ -177,7 +177,7 @@ abstract class DocumentAbstract
     {
         return $this->title . '.' . $this->format;
     }
-    
+
     /**
      * @return bool
      */
@@ -185,7 +185,7 @@ abstract class DocumentAbstract
     {
         return $this->disk->exists($this->getPath());
     }
-    
+
     /**
      * @return $this
      */
@@ -194,7 +194,7 @@ abstract class DocumentAbstract
         $this->disk->makeDirectory(File::dirname($this->getPath()));
         return $this;
     }
-    
+
     /**
      * Данные, участвующие при формировании документа
      *

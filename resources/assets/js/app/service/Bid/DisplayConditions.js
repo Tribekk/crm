@@ -182,7 +182,7 @@ class DisplayConditions extends AbstractService {
    * @returns {boolean}
    */
   displayPrincipalKpp() {
-    return !isIp(this.bid.principal.principal.inn);
+    return !isIp(this.bid.principal.inn);
   }
 
   /**

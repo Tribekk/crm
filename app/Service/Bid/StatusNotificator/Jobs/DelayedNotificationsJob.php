@@ -2,7 +2,7 @@
 
 namespace App\Service\Bid\StatusNotificator\Jobs;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Models\DelayedNotification;
 use App\Notifications\Events\DelayedChangeBidStatusNotification;
 use Carbon\Carbon;
@@ -20,7 +20,7 @@ class DelayedNotificationsJob implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     private Carbon $startedAt;
-    
+
     private bool $isDelayedNotificationEnabled = false;
 
     public function __construct()
@@ -37,7 +37,7 @@ class DelayedNotificationsJob implements ShouldQueue
         if (!$this->isDelayedNotificationEnabled) {
             return;
         }
-        
+
         $subQuery = DelayedNotification::query()
             ->selectRaw('distinct on (notifiable_id) id')
             ->where(function (Builder $query) {

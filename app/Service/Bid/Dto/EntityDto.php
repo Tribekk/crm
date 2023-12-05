@@ -222,7 +222,7 @@ class EntityDto
      *
      * @var null|bool
      */
-    public ?bool $is_long_debt_workers = null;
+    public ?bool $is_long_debt_workers = false;
     /**
      * Входит в перечень стратегических предприятий в соответствии с 213-ФЗ
      *

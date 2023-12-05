@@ -1,33 +1,33 @@
 <template>
   <yo-validation
-    v-if="shouldRenderField"
-    v-show="show"
-    v-slot="validation" :rules="rules" :name="name"
-    ref="validator"
+      v-if="shouldRenderField"
+      v-show="show"
+      v-slot="validation" :rules="rules" :name="name"
+      ref="validator"
   >
     <div class="form-group mt-3">
       <component
-        v-model="model"
-        v-on="$listeners"
-        v-bind="attributes"
-        @focus="onFocus"
-        @blur="onBlur"
-        :is="currentComponent"
-        :disabled="disabled"
-        :has-errors="validation.hasErrors"
-        ref="fieldComponent"
+          v-model="model"
+          v-on="$listeners"
+          v-bind="attributes"
+          @focus="onFocus"
+          @blur="onBlur"
+          :is="currentComponent"
+          :disabled="disabled"
+          :has-errors="validation.hasErrors"
+          ref="fieldComponent"
       >
         <slot></slot>
       </component>
     </div>
-<!--    <div
-      v-if="showMultiBankSubSection"
-      class="text-sm text-yellow-600 mt-2"
-    >
-      <template v-if="showBankSlugs">
-        Требуется только в {{ makeBankList() }}
-      </template>
-    </div>-->
+    <!--    <div
+          v-if="showMultiBankSubSection"
+          class="text-sm text-yellow-600 mt-2"
+        >
+          <template v-if="showBankSlugs">
+            Требуется только в {{ makeBankList() }}
+          </template>
+        </div>-->
   </yo-validation>
 </template>
 
@@ -84,9 +84,9 @@ export default {
     isEditable() {
       // На доработке запрещаем редактировать поля в разделах, которые банк перевел в статус 'Принято'
       if (
-        this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id
-        &&
-        this.sectionsStates[this.field.section]?.state === SectionsStateEnum.ACCEPTED.id
+          this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id
+          &&
+          this.sectionsStates[this.field.section]?.state === SectionsStateEnum.ACCEPTED.id
       ) {
         return false;
       }
@@ -259,7 +259,7 @@ export default {
 
     showMultiBankSubSection() {
       return this.isMultiBank && this.bankSlugs.length > 0 &&
-        this.field.section !== 'balances';
+          this.field.section !== 'balances';
     },
 
     isEmptyValue() {
@@ -297,8 +297,8 @@ export default {
     }
     if (this.field.getWatcher()) {
       this.$watch(
-        this.fieldPath, this.field.getWatcher()(this.index)(this),
-        {immediate: this.field.isImmediateWatcher}
+          this.fieldPath, this.field.getWatcher()(this.index)(this),
+          {immediate: this.field.isImmediateWatcher}
       );
     }
     if (this.model === null && this.defaultValue !== null) {
@@ -307,7 +307,8 @@ export default {
   },
   mounted() {
     //this.currentComponent = () => import('@app/components/_ui/' + this.field.component + '.vue');
-    this.currentComponent = () => import('./../../../../../components/_ui/' + this.field.component + '.vue');
+    //this.currentComponent = () => import('./../../../../../components/_ui/' + this.field.component + '.vue');
+    this.currentComponent = this.field.component;
 
     const interval = setInterval(() => {
       if (!this.$refs.fieldComponent) {

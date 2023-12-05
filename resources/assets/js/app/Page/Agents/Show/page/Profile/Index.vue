@@ -83,6 +83,15 @@
           </div>
         </div>
 
+        <div v-if="agent" class="intro-y box p-5 mt-5 bg-primary-2">
+          <div class="flex items-center">
+            Менеджер
+          </div>
+          <div class="mt-4">
+            <manager :agent="agent"/>
+          </div>
+        </div>
+
       </div>
       <div class="col-span-12 lg:col-span-8 2xl:col-span-9">
         <router-view
@@ -107,10 +116,12 @@ import SvgTrash from "@app/components/svg/SvgTrash.vue";
 import SvgCake from "@app/components/svg/SvgCake.vue";
 import { differenceInDays, format, parseISO } from "date-fns";
 import { ru } from "date-fns/locale";
+import Manager from "./Manager.vue";
 
 export default {
   name: "Profile",
   components: {
+    Manager,
     SvgCake,
     SvgTrash,
     SvgSecurity,

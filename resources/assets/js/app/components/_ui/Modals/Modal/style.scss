@@ -174,3 +174,21 @@
 .dark .modal .modal-wrapper .modal-content {
   background-color: rgb(var(--color-darkmode-900));
 }
+
+
+.modal {
+
+  .modal-wrapper.position-right {
+    position: relative;
+    width: auto;
+    margin: 0;
+    height: 100%;
+    margin-left: auto;
+
+    .modal-content{
+      border-radius: 0;
+      height: 100%;
+      max-height: 100%;
+    }
+  }
+}

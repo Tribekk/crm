@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AddressController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Bids\PurchaseController;
 use App\Http\Controllers\Api\News\NewsController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\Api\Entity\EntityController;
 Route::group(['middleware' => 'auth:sanctum'], static function () {
     Route::get('entity/load', [EntityController::class, 'getEntityShortInfo']);
     Route::get('purchase/load', [PurchaseController::class, 'getPurchase']);
+    Route::get('bik/load', [EntityController::class, 'getBankInformationByBik']);
 
     Route::prefix('access')->group(function () {
         Route::get('/roles', [PermissionController::class, 'roleList']);
@@ -45,4 +47,18 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::delete('/{news}', [NewsController::class, 'delete'])->whereNumber(['news']);
         });
     // endregion
+
+    Route::prefix('dadata')->group(function () {
+        Route::post('format-dadata-to-address', [AddressController::class, 'formatDaDataAddress']);
+
+        Route::prefix('clean')->group(function () {
+            Route::get('address', [AddressController::class, 'getCleanAddress']);
+        });
+
+        Route::prefix('suggest')
+            ->group(function () {
+                Route::get('address', [AddressController::class, 'getAddressSuggestions']);
+                Route::get('fms-unit', [AddressController::class, 'getFmsUnitSuggestions']);
+            });
+    });
 });

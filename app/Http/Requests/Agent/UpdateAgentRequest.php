@@ -32,7 +32,7 @@ class UpdateAgentRequest extends FormRequest
     {
         return true;
     }
-    
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -41,7 +41,6 @@ class UpdateAgentRequest extends FormRequest
     public function rules()
     {
         return [
-            'id' => 'required|int|exists:agent_users,id',
             'inn' => ['sometimes','string','regex:/^([\d]{10})$|^([\d]{12})$/i','max:12'],
             'kpp' => 'sometimes|nullable|string|max:30',
             'shortName' => 'sometimes|nullable|string|max:300',

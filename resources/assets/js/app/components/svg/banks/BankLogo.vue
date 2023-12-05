@@ -1,9 +1,9 @@
 <template>
   <img
-    v-if="bankSlug"
-    v-bind="attributes"
-    :src="'/img/banks/'+getPathByBankSlug+'.icon.svg'"
-    alt=""
+      v-if="bankSlug"
+      v-bind="attributes"
+      :src="'/img/banks/'+getPathByBankSlug+'.icon.svg'"
+      alt=""
   />
 
   <svg-info v-else/>

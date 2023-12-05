@@ -3,7 +3,7 @@
 namespace App\Service\Bid\Creating;
 
 use App\Enums\PersonTypeEnum;
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Models\EntityLicense;
 use App\Models\EntityPerson;
 use App\Models\FinancialData;

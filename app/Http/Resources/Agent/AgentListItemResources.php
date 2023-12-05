@@ -37,7 +37,7 @@ class AgentListItemResources extends JsonResource
             'activity' => $this->activity,
             'blocked' => $this->is_blocked,
             'createdAt' => $this->created_at,
-            'curatorId' => $this->curator_id,
+            'managerId' => $this->manager_id,
             'curatorFio' => $this->curator_fio,
             'birthDate' => $this->birth_date,
             'comment' => $this->comment,

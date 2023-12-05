@@ -4,7 +4,7 @@ namespace App\Repository\Agent;
 
 use DateTime;
 use DateTimeZone;
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Models\User;
 use App\Models\AgentUser;
 use App\Models\AgentSubUser;
@@ -24,7 +24,7 @@ class AgentRepository extends BaseAbstract
         }
         parent::__construct($agent);
     }
-    
+
     /**
      * @param int $userId
      *
@@ -39,7 +39,7 @@ class AgentRepository extends BaseAbstract
             ->select(['fio', 'email', 'type', 'timezone'])
             ->where('id', $userId)
             ->first();
-    
+
         # Если суб-агент ищем user_id агента, чтобы получить данные по куратору
         if ($user->type === 'sub_agent') {
             /** @var AgentSubUser $subUser */
@@ -49,8 +49,8 @@ class AgentRepository extends BaseAbstract
             /** @var AgentUser $agent */
             $agent = $this->query->where('user_id', $userId)->first();
         }
-        
-        
+
+
         return [
             'agent' => [
                 'fio' => !empty(trim($agent->fio ?? '')) ? $agent->fio : $user->fio,

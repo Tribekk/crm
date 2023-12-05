@@ -462,6 +462,7 @@ class KonturFillingSource implements FillingSourceInterface
         if ($this->companyData->individual->inn) {
             $director = $this->getDirector();
             $fullBidDto->director = $director;
+            $principal->contact_name = trim($director->last_name . ' ' . $director->first_name . ' ' . $director->middle_name);
         }
         $personShareholders = $this->getPersonsShareholders();
         $companiesShareholders = $this->getCompaniesShareholders();

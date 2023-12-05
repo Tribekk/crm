@@ -16,9 +16,9 @@
 
 <script>
 import {mapActions, mapGetters} from 'vuex';
-import ChatBlock from "@app/modules/Client/Bid/New/Discussions/ChatBlock/ChatBlock.vue";
+import ChatBlock from "@app/Page/Bid/Show/Manager/Discussions/ChatBlock/ChatBlock.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
-import SigningBlock from "@app/modules/Client/Bid/New/Discussions/SigningBlock/SigningBlock.vue";
+import SigningBlock from "@app/Page/Bid/Show/Manager/Discussions/SigningBlock/SigningBlock.vue";
 import ApiDiscussionService from "@/js/api/Bid/DiscussionService";
 
 export default {

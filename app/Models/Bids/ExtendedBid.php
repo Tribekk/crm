@@ -2,6 +2,9 @@
 
 namespace App\Models\Bids;
 
+use App\Models\Casts\Bid\ExtendedBid\CastReleaseDocumentsRepresentationType;
+use App\Models\Casts\Common\CastAddress;
+use App\Models\Casts\Entity\CastLegalRepresentativeType;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Support\Collection;
@@ -93,7 +96,10 @@ class ExtendedBid extends Model
         'desired_issue_date' => 'date',
         'avans_sum' => 'float',
         'consent_received' => 'boolean',
-        'bidding_date' => 'date'
+        'bidding_date' => 'date',
+        'release_documents_representation_type' => CastReleaseDocumentsRepresentationType::class,
+        'legal_representative_type' => CastLegalRepresentativeType::class,
+        'representative_employer_address' => CastAddress::class,
     ];
 
     public $timestamps = false;

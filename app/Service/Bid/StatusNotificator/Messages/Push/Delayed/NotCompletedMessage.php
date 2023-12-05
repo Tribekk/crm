@@ -2,7 +2,7 @@
 
 namespace App\Service\Bid\StatusNotificator\Messages\Push\Delayed;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Service\Bid\StatusNotificator\Messages\Push\BaseMessage;
 use App\Models\DelayedNotification;
 

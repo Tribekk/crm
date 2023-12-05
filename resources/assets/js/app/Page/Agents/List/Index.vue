@@ -1,17 +1,45 @@
 <template>
   <div class="content">
+    <div class="page-head-card full-width__outer bg-mint ">
+      <div class="full-width__inner">
+
+        <div class="profile-dashboard">
+          <div class="profile-dashboard-content">
+            <div class="profile-dashboard-card">
+              <h1 class="profile-dashboard-title">
+                Список агентов
+              </h1>
+            </div>
+          </div>
+          <div>
+            <router-link
+                v-if=" $store.getters['user/hasPermission'](['agents.create'])"
+                :to="{name:'agents-create'}"
+                class="btn _outline-secondary _md_padding _hide_md_text"
+            >
+              <svg-user-plus class="_icon mr-2"/>
+              Создать агента
+            </router-link>
+          </div>
+
+
+        </div>
+
+      </div>
+    </div>
     <div class="content-wrapper">
       <div class="grid grid-cols-12 gap-6">
         <div class="col-span-12">
-          <widgets
-            :statistics="statistics"
-            :pagination="pagination"
-          />
+
+<!--          <widgets
+              :statistics="statistics"
+              :pagination="pagination"
+          />-->
           <div class="flex mt-6 justify-end gap-2">
             <button
-              @click="$refs.settingColumns.show()"
-              v-tooltip="'Настроить список агентов'"
-              class="btn _outline-light _sm _hide_sm_text"
+                @click="$refs.settingColumns.show()"
+                v-tooltip="'Настроить список агентов'"
+                class="btn _outline-light _sm _hide_sm_text"
             >
               <svg-grid class="lucide w-4 h-4 mr-0 sm:mr-2"/>
               <span class="hidden sm:block">
@@ -19,22 +47,22 @@
               </span>
             </button>
             <div
-              @click="openFilter"
-              class=" btn _outline-light btn-sm filter-open-button ms-2"
-              :class="{'__open':showFilter}"
+                @click="openFilter"
+                class=" btn _outline-light btn-sm filter-open-button ms-2"
+                :class="{'__open':showFilter}"
             >
               <svg-filter/>
             </div>
           </div>
           <columns-settings
-            ref="settingColumns"
-            v-model="columns"
-            @change="changeColumnsSettingsModal"
+              ref="settingColumns"
+              v-model="columns"
+              @change="changeColumnsSettingsModal"
           />
 
           <div
-            :class="{__hide_filter:!showFilter}"
-            class="row filter-block"
+              :class="{__hide_filter:!showFilter}"
+              class="row filter-block"
           >
             <div class="col-12">
               <agent-filter-block :filter="filter"/>
@@ -44,15 +72,7 @@
             <table v-if="!loading" class="table table-report table-agents max-md:table-adaptive sm:mt-2">
               <thead>
               <tr>
-                <th v-if="isShowColumn('agentId')" @click="sortByKey('agent.id')">
-                  <div class="flex">
-                    ID
-                    <svg-sort
-                      :class="{_sort_not_active : sort.order_by !== 'agent.id'}"
-                      :sort="getSortDirection('agent.id')"
-                    />
-                  </div>
-                </th>
+
                 <th v-if="isShowColumn('shortName')">Агент</th>
                 <th v-if="isShowColumn('contacts')">Данные</th>
                 <th v-if="isShowColumn('createdAt')">Зарегистрирован</th>
@@ -61,8 +81,8 @@
                   <div class="flex">
                     Активность
                     <svg-sort
-                      :class="{_sort_not_active : sort.order_by !== 'agent.active'}"
-                      :sort="getSortDirection('agent.active')"
+                        :class="{_sort_not_active : sort.order_by !== 'agent.active'}"
+                        :sort="getSortDirection('agent.active')"
                     />
                   </div>
                 </th>
@@ -70,8 +90,8 @@
                   <div class="flex">
                     Выдача
                     <svg-sort
-                      :class="{_sort_not_active : sort.order_by !== 'agent.released'}"
-                      :sort="getSortDirection('agent.released')"
+                        :class="{_sort_not_active : sort.order_by !== 'agent.released'}"
+                        :sort="getSortDirection('agent.released')"
                     />
                   </div>
                 </th>
@@ -80,37 +100,33 @@
               </thead>
               <tbody>
               <tr
-                v-for="agent in items"
-                :key="agent.id"
+                  v-for="agent in items"
+                  :key="agent.id"
               >
-                <td v-if="isShowColumn('agentId')" data-col-name="id">
-                  <div class="flex flex-col items-center">
-                    {{ agent.id }}
-                  </div>
-                </td>
                 <td v-if="isShowColumn('shortName')" class="nowrap" data-col-name="agent">
                   <div class="truncate">
                     <router-link
-                      :to="getRouteNameForAgent(agent)"
-                      class="agent-page-link"
+                        :to="getRouteNameForAgent(agent)"
+                        class="agent-page-link"
                     >
-                      {{ agent.shortName || agent.fullName }}</router-link>
-                      <div v-if="agent.inn" class='nowrap flex md:inline-flex md:ml-2 items-center text-gray-500 text-sm'>
-                        ИНН {{ agent.inn }}
-                        <span @click.prevent class="text-gray-500 ml-2 hidden sm:block pt-1">
+                      {{ agent.shortName || agent.fullName }}
+                    </router-link>
+                    <div v-if="agent.inn" class='nowrap flex md:inline-flex md:ml-2 items-center text-gray-500 text-sm'>
+                      ИНН {{ agent.inn }}
+                      <span @click.prevent class="text-gray-500 ml-2 hidden sm:block pt-1">
                           <svg-clipboard
-                            v-tooltip="{content:'Скопировать ИНН'}"
-                            v-clipboard="() => agent.inn"
-                            v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
-                            height="20"
+                              v-tooltip="{content:'Скопировать ИНН'}"
+                              v-clipboard="() => agent.inn"
+                              v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+                              height="20"
                           />
                         </span>
-                      </div>
+                    </div>
                   </div>
                   <div class="text-slate-600 text-xs">
                     <router-link
-                      :to="getRouteNameForAgent(agent)"
-                      class="agent-page-link"
+                        :to="getRouteNameForAgent(agent)"
+                        class="agent-page-link"
                     >
                       {{ agent.fio | shortFioFormat }}
                     </router-link>
@@ -126,9 +142,9 @@
                   </div>
                 </td>
                 <td
-                  v-if="isShowColumn('contacts')"
-                  class="nowrap"
-                  data-col-name="contacts"
+                    v-if="isShowColumn('contacts')"
+                    class="nowrap"
+                    data-col-name="contacts"
                 >
                   <div class="flex items-center text-sm clipboard-block">
                     <svg-mail class="lucide w-4 h-4 mr-2"/>
@@ -136,11 +152,11 @@
                       {{ agent.email }}
                     </a>
                     <svg-clipboard
-                      v-if="agent.email"
-                      v-tooltip="{content:'Скопировать'}"
-                      v-clipboard="() => agent.email"
-                      v-clipboard:success="()=>{$toast.success('Email скопирован')}"
-                      class="lucide w-4 h-4 ml-2 clipboard-icon"
+                        v-if="agent.email"
+                        v-tooltip="{content:'Скопировать'}"
+                        v-clipboard="() => agent.email"
+                        v-clipboard:success="()=>{$toast.success('Email скопирован')}"
+                        class="lucide w-4 h-4 ml-2 clipboard-icon"
                     />
                   </div>
                   <div @click.prevent="" class="mt-2 flex items-center text-sm clipboard-block">
@@ -148,17 +164,17 @@
                       <svg-phone class="lucide w-4 h-4 mr-2"/>
                       {{ agent.phone | phoneFormat }}
                       <svg-clipboard
-                        v-if="agent.phone"
-                        v-tooltip="{content:'Скопировать'}"
-                        v-clipboard="() => agent.phone"
-                        v-clipboard:success="()=>{$toast.success('Номер телефона скопирован')}"
-                        class="lucide w-4 h-4 ml-2 clipboard-icon"
+                          v-if="agent.phone"
+                          v-tooltip="{content:'Скопировать'}"
+                          v-clipboard="() => agent.phone"
+                          v-clipboard:success="()=>{$toast.success('Номер телефона скопирован')}"
+                          class="lucide w-4 h-4 ml-2 clipboard-icon"
                       />
                     </a>
                   </div>
                   <div
-                    :class="{'bg-primary rounded p-2':upcomingBirthday(agent.birthDate)}"
-                    class="mt-2 flex items-center text-sm w-max"
+                      :class="{'bg-primary rounded p-2':upcomingBirthday(agent.birthDate)}"
+                      class="mt-2 flex items-center text-sm w-max"
                   >
                     <svg-cake class="lucide w-4 h-4 mr-2"/>
                     {{ agent.birthDate | dateFormat }}
@@ -177,8 +193,8 @@
                   {{ agent.released | dateFormat }}
                 </td>
                 <td
-                  @click.prevent=""
-                  data-col-name="actions"
+                    @click.prevent=""
+                    data-col-name="actions"
                 >
                   <v-dropdown>
                     <button class="btn btn-sm _outline-light p-2">
@@ -189,17 +205,17 @@
                         <div class="dropdown-content">
                           <template v-if="$store.getters['user/hasPermission'](['agents.update'])">
                             <div
-                              v-if="!agent.blocked"
-                              @click.prevent="toggleBlocked(agent)"
-                              class="dropdown-item"
+                                v-if="!agent.blocked"
+                                @click.prevent="toggleBlocked(agent)"
+                                class="dropdown-item"
                             >
                               <svg-user-x height="18" width="18" class="_icon mr-2"/>
                               Заблокировать
                             </div>
                             <div
-                              v-if="agent.blocked"
-                              @click.prevent="toggleBlocked(agent)"
-                              class="dropdown-item"
+                                v-if="agent.blocked"
+                                @click.prevent="toggleBlocked(agent)"
+                                class="dropdown-item"
                             >
                               <svg-user-plus height="18" width="18" class="_icon mr-2"/>
                               Разблокировать
@@ -207,18 +223,18 @@
                           </template>
 
                           <div
-                            v-if="$store.getters['user/hasPermission']('users.auth')"
-                            @click.prevent="getUserToken(agent)"
-                            class="dropdown-item"
+                              v-if="$store.getters['user/hasPermission']('users.auth')"
+                              @click.prevent="getUserToken(agent)"
+                              class="dropdown-item"
                           >
                             <svg-clipboard height="18" width="18" class="_icon mr-2"/>
                             Ссылка на вход
                           </div>
 
                           <div
-                            v-if="$store.getters['user/hasPermission']('agents.delete')"
-                            @click.prevent="deleteAgent(agent)"
-                            class="dropdown-item text-danger"
+                              v-if="$store.getters['user/hasPermission']('agents.delete')"
+                              @click.prevent="deleteAgent(agent)"
+                              class="dropdown-item text-danger"
                           >
                             <svg-x-circle height="18" width="18" class="_icon mr-2"/>
                             Удалить
@@ -237,30 +253,30 @@
               <yo-table-result-not-found/>
             </template>
             <div
-              v-if="items.length !== 0"
-              class="flex flex-col sm:flex-row justify-space-between "
+                v-if="items.length !== 0"
+                class="flex flex-col sm:flex-row justify-space-between "
             >
               <div
-                @click="lazyLoad"
-                class="btn another-load"
-                :disabled="page === pagination.lastPage"
+                  @click="lazyLoad"
+                  class="btn another-load"
+                  :disabled="page === pagination.lastPage"
               >
                 Показать еще
               </div>
               <yo-pagination
-                v-model="page"
-                :pageCount="pagination.lastPage"
+                  v-model="page"
+                  :pageCount="pagination.lastPage"
               />
               <a
-                v-if="$store.getters['user/hasPermission']('agents.export-list')"
-                :href="$server.downloadUrl('/agents/format/excel?'+ stringifyFilter)"
-                target="_blank"
-                class="text-inherit"
+                  v-if="$store.getters['user/hasPermission']('agents.export-list')"
+                  :href="$server.downloadUrl('/agents/format/excel?'+ stringifyFilter)"
+                  target="_blank"
+                  class="text-inherit"
               >
                 Выгрузить в Excel
               </a>
               <yo-number-items-per-page
-                v-model="itemsPerPage"
+                  v-model="itemsPerPage"
               />
             </div>
           </div>
@@ -447,7 +463,7 @@ export default {
     this.blockWatcher = false;
     this.filterConfiguration = false;
   },
-  computed:{
+  computed: {
     stringifyFilter() {
       return qs.stringify({filter: this.filter});
     },
@@ -551,10 +567,10 @@ export default {
 
     deleteAgent(agent) {
       ApiAgentService.delete(agent.id)
-        .then(() => {
-          this.$toast.warning(agent.shortName + ' удален');
-          this.loadItems();
-        })
+          .then(() => {
+            this.$toast.warning(agent.shortName + ' удален');
+            this.loadItems();
+          })
     },
 
     openFilter() {
@@ -640,4 +656,89 @@ export default {
 
 <style lang="scss" scoped>
 @import "style";
+
+.profile-dashboard {
+  position: relative;
+  padding-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.profile-dashboard-content {
+  position: relative;
+  z-index: 1;
+  width: 550px;
+}
+
+@media (min-width: 736px) and (max-width: 1359.98px) {
+  .profile-dashboard-content {
+    width: 415px;
+  }
+}
+
+.profile-dashboard-card {
+  margin-top: 4px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 735.98px) {
+  .profile-dashboard-content {
+    width: 100%;
+  }
+}
+
+.profile-dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0px;
+  cursor: pointer;
+  outline: none;
+  text-decoration: none;
+  color: rgb(38, 38, 38);
+  background-color: transparent;
+  max-width: 100%;
+  margin: 16px 16px 8px 0px;
+
+  &__title {
+    text-align: left;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.3px;
+    color: rgb(38, 38, 38);
+    margin: 0px;
+    padding: 0px;
+    color: rgb(38, 38, 38);
+  }
+
+  &__back {
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    box-sizing: content-box;
+    vertical-align: text-top;
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+  }
+}
+
+.profile-dashboard-title {
+  text-align: left;
+  margin: 0px;
+  padding: 0px;
+  font-weight: 600;
+  color: rgb(38, 38, 38);
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: -0.3px;
+}
+
+.profile-dashboard-description {
+  margin-top: 12px;
+}
 </style>

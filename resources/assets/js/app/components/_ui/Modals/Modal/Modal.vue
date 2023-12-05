@@ -1,7 +1,7 @@
 <template>
   <transition name="fade">
     <div v-if="showModal" class="modal" :class="{__blur: blur}">
-      <div class="modal-wrapper" :class="['modal-width-' + size]">
+      <div class="modal-wrapper" :class="['modal-width-' + size, 'position-' + position]">
         <div
           v-if="$slots['customBody']"
           v-click-outside="onClickOutsideModal"
@@ -82,6 +82,9 @@ export default {
     },
     size: {
       default: 'md'
+    },
+    position: {
+      default: 'center'
     }
   },
   data() {

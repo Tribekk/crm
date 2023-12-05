@@ -253,18 +253,6 @@ class Entity extends Model
     }
 
     /**
-     * Является ли принципал реферальным клиентом
-     *
-     * @return bool
-     */
-    public function isReferral(): bool
-    {
-        return AgentEntity::query()
-            ->where('entity_id', $this->id)
-            ->exists();
-    }
-
-    /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function licenseList(): HasMany

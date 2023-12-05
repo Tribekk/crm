@@ -138,7 +138,7 @@ new Vue({
   async created() {
     applyTheme();
     this.$store.commit('user/fillUser', window.user);
-    //this.$store.dispatch('user/loadNotifications')
+    this.$store.dispatch('user/loadNotifications')
     //this.$store.commit('setShowProject', true);
   },
   render: h => h(App),

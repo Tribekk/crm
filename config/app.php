@@ -171,6 +171,7 @@ return [
 
         App\Service\HttpUserAgent\ServiceProvider::class,
         Modules\BidLogger\ServiceProvider::class,
+        Modules\MailStat\ServiceProvider::class,
         App\Source\GIRBO\GIRBOServiceProvider::class,
     ])->toArray(),
 

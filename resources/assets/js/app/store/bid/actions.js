@@ -19,12 +19,15 @@ export default {
   loadBid({commit, dispatch}, id) {
     return ApiBidService.getBid(id)
       .then(response => {
+        console.log(response);
           commit('fillBid', response);
+        console.log('2');
           commit('fillOriginalBid', JSON.parse(JSON.stringify(response)));
 
           dispatch('loadSectionsStatesList', id);
+        console.log('3');
           try {
-            dispatch('loadSettings', id);
+            //dispatch('loadSettings', id);
           } catch (e) {
             console.error(e);
           }

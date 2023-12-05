@@ -2,6 +2,7 @@
 
 namespace App\Models\Bids;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Base\Address;
@@ -14,6 +15,7 @@ use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Delivery\CastState;
 use App\Models\Casts\Delivery\CastType;
 use App\Models\Casts\Delivery\CastUrgency;
+use Ramsey\Uuid\Uuid;
 
 /**
  * @property int                   $bid_id
@@ -34,7 +36,7 @@ use App\Models\Casts\Delivery\CastUrgency;
  */
 class Delivery extends Model
 {
-    use HasFactory;
+    use HasFactory, HasUuids;
 
     /**
      * @var array
@@ -68,5 +70,23 @@ class Delivery extends Model
     public function bid(): BelongsTo
     {
         return $this->belongsTo(Bid::class);
+    }
+
+    /**
+     * Generate a new UUID for the model.
+     */
+    public function newUniqueId(): string
+    {
+        return Uuid::uuid7()->toString();
+    }
+
+    /**
+     * Get the columns that should receive a unique identifier.
+     *
+     * @return array<int, string>
+     */
+    public function uniqueIds(): array
+    {
+        return ['id'];
     }
 }

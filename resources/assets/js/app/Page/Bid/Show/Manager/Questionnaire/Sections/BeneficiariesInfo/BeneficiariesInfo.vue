@@ -339,8 +339,8 @@
 </template>
 
 <script>
-import CommonMixin from '@app/modules/Client/Bid/New/Questionnaire/Sections/_mixins/common';
-import Field from "@app/modules/Client/Bid/New/Helpers/Field.vue";
+import CommonMixin from '@app/Page/Bid/Show/Manager/Questionnaire/Sections/_mixins/common';
+import Field from "@app/Page/Bid/Show/Manager/Helpers/Field.vue";
 import YoButton from "@app/components/_ui/YoButton.vue";
 import {DocumentTypeEnum} from "@/js/api/Enums/EnumList";
 import _ from "lodash";
@@ -350,7 +350,7 @@ import YoField from "@app/components/_ui/YoField.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
 import AnketaService from "@app/service/Bid/AnketaService";
 import FillingCheckService from '@app/service/Bid/FillingCheckService';
-import BirthDateMixin from '@app/modules/Client/Bid/New/Questionnaire/Sections/_mixins/birth-date';
+import BirthDateMixin from '@app/Page/Bid/Show/Manager/Questionnaire/Sections/_mixins/birth-date';
 import {isIp} from "@app/util/helper";
 
 export default {

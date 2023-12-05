@@ -742,6 +742,11 @@ export default {
               params: {id: result.bidId},
               query: {new: true}
             });
+          }else if (result.process === 'QUESTIONNAIRE') {
+            this.$router.push({
+              name: "client-bid-new",
+              params: {id: result.bidId}
+            });
           } else {
             this.$router.push({
               name: "continue-create-bid",

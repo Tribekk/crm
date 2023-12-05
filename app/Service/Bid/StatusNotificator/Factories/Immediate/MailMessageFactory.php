@@ -3,9 +3,8 @@
 namespace App\Service\Bid\StatusNotificator\Factories\Immediate;
 
 use App\Enums\BidStatusEnum;
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Notifications\Mail\BidMailMessage;
-use App\Notifications\Traits\MailConfigable;
 use App\Service\Bid\StatusNotificator\Messages\Mail\Immediate\BankDeclinedMessage;
 use App\Service\Bid\StatusNotificator\Messages\Mail\Immediate\PassedToBankMessage;
 use App\Service\Bid\StatusNotificator\Messages\Mail\Immediate\ProposalSentMessage;
@@ -16,7 +15,6 @@ use ClassTransformer\Exceptions\ClassNotFoundException;
 
 class MailMessageFactory
 {
-    use MailConfigable;
 
     public function __construct(
         protected Bid $bid,

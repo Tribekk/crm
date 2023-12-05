@@ -67,8 +67,8 @@ import {mapActions, mapGetters} from "vuex";
 import YoButton from "@app/components/_ui/YoButton.vue";
 import ApiBidService from "@/js/api/Bid/BidService";
 import {BidProcessingStatusEnum, BidStatusEnum} from "@/js/api/Enums/EnumList";
-import YofinBankBlock from "@app/modules/Client/Bid/New/ClientSigning/YofinBankBlock.vue";
-import ExternalBankBlock from "@app/modules/Client/Bid/New/ClientSigning/ExternalBankBlock.vue";
+import YofinBankBlock from "@app/Page/Bid/Show/Manager/ClientSigning/YofinBankBlock.vue";
+import ExternalBankBlock from "@app/Page/Bid/Show/Manager/ClientSigning/ExternalBankBlock.vue";
 
 export default {
   name: "ClientSigning",

@@ -1,0 +1,88 @@
+.table-acts {
+  thead {
+    th {
+      text-align: center;
+    }
+  }
+
+  tr {
+    td[data-col-name="date"]:before {
+      content: 'Дата акта';
+    }
+
+    td[data-col-name="stat"]:before {
+      content: 'Кол-во/Сумма БГ';
+    }
+
+    td[data-col-name="commission"]:before {
+      content: 'Сумма КВ';
+    }
+
+    td[data-col-name="download-act"]:before {
+      content: 'Акт';
+    }
+
+    td[data-col-name="download-payment-invoice"]:before {
+      content: 'Счет';
+    }
+
+    td[data-col-name="download-invoice"]:before {
+      content: 'Счет-фактура';
+    }
+
+    td[data-col-name="ecp"]:before {
+      content: 'ЭЦП';
+    }
+  }
+
+}
+
+
+@media (max-width: 1200px) {
+  tr {
+    td[data-col-name="date"] {
+      flex-basis: 20%;
+      order: 1;
+    }
+
+    td[data-col-name="stat"] {
+      flex-basis: 71%;
+      order: 2;
+    }
+
+    td[data-col-name="commission"] {
+      flex-basis: 100%;
+      order: 3;
+    }
+
+    td[data-col-name="paid"] {
+      flex-basis: 100%;
+      order: 4;
+    }
+
+    td[data-col-name="ecp"] {
+      flex-basis: 100%;
+      order: 5;
+    }
+
+    td[data-col-name="docs"] {
+      flex-basis: 100%;
+      order: 6;
+    }
+
+    td[data-col-name="download-act"] {
+      flex-basis: 50%;
+      order: 7;
+    }
+
+    td[data-col-name="download-payment-invoice"] {
+      flex-basis: 50%;
+      order: 8;
+    }
+
+    td[data-col-name="download-invoice"] {
+      flex-basis: 50%;
+      order: 9;
+    }
+  }
+}

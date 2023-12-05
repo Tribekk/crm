@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Source\DigitalFaceService;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Source\DigitalFace\Config\DigitalFaceAttribute;
 use Illuminate\Support\Facades\Log;
 use App\Source\DigitalFace\Response\DigitalFaceResponse;

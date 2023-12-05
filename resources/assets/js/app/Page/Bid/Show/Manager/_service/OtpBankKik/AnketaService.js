@@ -1,4 +1,4 @@
-import BaseAnketaService from '@app/modules/Client/Bid/New/_service/Base/AnketaService';
+import BaseAnketaService from '@app/Page/Bid/Show/Manager/_service/Base/AnketaService';
 
 class AnketaService extends BaseAnketaService {
   showConfidentialAlertBlock() {

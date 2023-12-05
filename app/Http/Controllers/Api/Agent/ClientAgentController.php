@@ -15,6 +15,7 @@ use App\Repository\Agent\DTO\UpdateAgent;
 use App\Http\Resources\Agent\AgentResources;
 use App\Http\Requests\Agent\UpdateAgentRequest;
 use App\Notifications\Events\ChangeAgentDataNotification;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class AgentController
@@ -57,8 +58,10 @@ class ClientAgentController extends Controller
      */
     public function update(UpdateAgentRequest $request): JsonResponse
     {
+        $agent = Auth::user()->agent;
+        //'id' => 'required|int|exists:agent_users,id',
         $dto = ClassTransformer::transform(UpdateAgent::class, $request->toArray());
-        $agent = $this->agentService->update($dto->id, $dto);
+        $agent = $this->agentService->update($agent->id, $dto);
         if (!empty($agent->curator)) {
             $agent->curator->notify(new  ChangeAgentDataNotification($agent));
         }

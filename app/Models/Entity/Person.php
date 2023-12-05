@@ -86,7 +86,7 @@ class Person extends Model
         'share' => 'float',
         'document_type' => CastDocumentType::class,
         'type' => CastPersonType::class,
-        'gender' => CastGender::class,
+        'gender' => GenderEnum::class,
         'birth_place' => CastAddress::class,
         'address' => CastAddress::class,
         'real_address' => CastAddress::class,

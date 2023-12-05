@@ -13,7 +13,7 @@ return [
         'notification_settings' => 'Настройки уведомлений',
     ],
     'App\Models\AgentUser' => [
-        'curator_id' => 'Куратор',
+        'manager_id' => 'Менеджер',
         'status' => 'Статус агента',
         'account_number' => 'Расчётный счёт',
         'bank_account_number' => 'Корреспондентский счёт',
@@ -33,7 +33,7 @@ return [
         'agent_authorized_position' => 'Должность подписанта по доверенности',
         'agent_authorized_based_on' => 'Документ, на основании которого действует подписант',
     ],
-    
+
     'App\Models\Bid' => [
         'external_id' => 'Внешний ID',
         'source' => 'Ресурс',

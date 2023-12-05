@@ -12,19 +12,20 @@
           </div>
           <a title="YoFin, главная страница" class="app-header__logo" id="link-main" href="/app">
             <img src="@/images/logo/prizma.png">
-<!--            <div class="brand-name">
-              <span class="brand-name__first">Yo</span><span class="brand-name__second">Box</span>
-            </div>-->
+            <!--            <div class="brand-name">
+                          <span class="brand-name__first">Yo</span><span class="brand-name__second">Box</span>
+                        </div>-->
           </a>
-
-
-          <div style="margin-left: auto">
+          <div style="margin-left: auto" class="ml-auto mr-3">
+            <user-notification/>
+          </div>
+          <div>
             Андрей
           </div>
           <button
-            class="cursor-pointer"
-            title="Выйти"
-            @click="logout()"
+              class="cursor-pointer"
+              title="Выйти"
+              @click="logout()"
           >
             <svg width="32" height="32" viewBox="0 0 32 32" fill="#000" xmlns="http://www.w3.org/2000/svg">
               <path fill-rule="evenodd" clip-rule="evenodd"
@@ -41,9 +42,11 @@
 <script>
 
 import AuthorizationService from "@/js/api/Base/AuthorizationService";
+import UserNotification from "@app/components/Business/Notification/UserNotification.vue";
 
 export default {
   name: "Header",
+  components: {UserNotification},
   data() {
     return {
       searchQuery: null
@@ -65,9 +68,9 @@ export default {
     },
     logout() {
       AuthorizationService.logout()
-        .then(() => {
-          window.location.href = '/'
-        })
+          .then(() => {
+            window.location.href = '/'
+          })
     }
 
   }
@@ -131,7 +134,7 @@ export default {
       align-items: center;
       margin-left: 0px;
     }
-    }
+  }
 }
 
 @media (min-width: 736px) and (max-width: 1359.98px) {

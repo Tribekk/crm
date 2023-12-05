@@ -2,7 +2,7 @@
 
 namespace App\Service\Bid\StatusNotificator\Messages\Push\Immediate;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Service\Bid\StatusNotificator\Messages\Push\BaseMessage;
 
 class ReviewMessage extends BaseMessage

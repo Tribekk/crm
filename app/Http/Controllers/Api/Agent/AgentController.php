@@ -6,6 +6,8 @@ use App\ActivityEvents\AgentUserEvent;
 use App\ActivityEvents\UserEvent;
 use App\Enums\AgentPriorityStatusEnum;
 use App\Enums\AgentActivityEnum;
+use App\Enums\UserTypeEnum;
+use App\Http\Requests\Agent\CreateAgentRequest;
 use App\Http\Requests\Agent\UpdateAgentActivity;
 use App\Enums\AgentStatusEnum;
 use App\Http\ApiResponse;
@@ -16,16 +18,19 @@ use App\Http\Requests\Agent\DeleteAgentRateRequest;
 use App\Http\Requests\Agent\SearchAgentByNameRequest;
 use App\Http\Requests\Agent\UpdateAgentStatus;
 use App\Http\Requests\Agent\UpdatePriorityAgentStatus;
+use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Http\Resources\Agent\AgentBirthDateResources;
 use App\Http\Resources\Agent\AgentListResources;
 use App\Http\Resources\Agent\AgentRatesByBankCollection;
 use App\Http\Resources\Agent\AgentResources;
 use App\Models\AgentUser;
 use App\Models\User;
+use App\Notifications\Events\NewAgentForManagerNotification;
 use App\Repository\Agent\AgentUserRepository;
 use App\Repository\Agent\DTO\UpdateAgent;
 use App\Service\Agent\AgentService;
 use App\Service\Auth\AuthService;
+use App\Service\Auth\DTO\RegisterDTO;
 use App\Service\User\UserService;
 use Carbon\Carbon;
 use ClassTransformer\ClassTransformer;
@@ -33,7 +38,9 @@ use ClassTransformer\Exceptions\ClassNotFoundException;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 use Maatwebsite\Excel\Facades\Excel;
+use ManagerService;
 use ReflectionException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
@@ -85,6 +92,19 @@ class AgentController extends Controller
         $data = $this->agentRepository->filterForAgentList($request)->paginate($request);
 
         return ApiResponse::success(new AgentListResources($data));
+    }
+
+    public function create(CreateAgentRequest $request): JsonResponse
+    {
+        $authService = new AuthService();
+        $clearPhone = preg_replace("/[^0-9]/", '', $request->phone);
+
+        $registerDTO = ClassTransformer::transform(RegisterDTO::class, $request->toArray());
+
+        $registerDTO->phone = $clearPhone;
+        $registerDTO->type = UserTypeEnum::TYPE_AGENT;
+        $user = $authService->register($registerDTO);
+        return ApiResponse::success($user->agent);
     }
 
     /**
@@ -226,12 +246,12 @@ class AgentController extends Controller
      *
      * @return JsonResponse
      */
-    public function changeCurator(AgentUser $agent, User $curator): JsonResponse
+    public function changeManager(AgentUser $agent, User $manager): JsonResponse
     {
-        $agent->addEventLogs('change-agent-curator');
-        $agent->curator()->associate($curator);
+        $agent->addEventLogs('change-agent-manager');
+        $agent->manager()->associate($manager);
         $agent->save();
-        $curator->notify(new NewAgentForCuratorNotification($agent));
+        $manager->notify(new NewAgentForManagerNotification($agent));
         return ApiResponse::success();
     }
 
@@ -328,7 +348,7 @@ class AgentController extends Controller
      *
      * @return JsonResponse
      */
-    public function searchByName(SearchAgentByNameRequest $request, CuratorService $service): JsonResponse
+    public function searchByName(SearchAgentByNameRequest $request, ManagerService $service): JsonResponse
     {
         $list = $service->searchForActiveAgentForUserByName($request->user, $request->string ?? '', 10)
             ->map(fn(AgentUser $agent) => ['id' => $agent->id, 'name' => sprintf('%s (%s)', $agent->entity->short_name, $agent->user->email)]);

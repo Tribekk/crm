@@ -59,6 +59,9 @@ final class StoreController
         $bpm = new BidBpmGateway(BidStateEnum::CREATED);
         $nextProcess = $bpm->next();
 
+        if ($nextProcess === BidStateEnum::QUESTIONNAIRE) {
+            $bid->updateStatus(BidStatusEnum::DRAFT);
+        }
         if ($nextProcess === BidStateEnum::CONSIDERATION) {
             $bid->updateStatus(BidStatusEnum::PASSED_TO_BANK);
         }

@@ -53,6 +53,7 @@ class BidFullResource extends JsonResource
         $result['attachedBids'] = $bid->getRelatedBids()->map(fn (Bid $bid) => ['id' => $bid->id, 'numberRequest' => $bid->number_request])->values();
 
         $result['extended'] = $bid->extended;
+        $result['user'] = $bid->user;
         $result['agreeStock'] = $bid->user->agree_stock;
         $result['principal'] = EntityFullResource::make($bid->principal);
         $result['customer'] = $bid->customer;

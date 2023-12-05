@@ -10,6 +10,7 @@ use MyCLabs\Enum\Enum;
  *
  * @method static UserTypeEnum TYPE_ENTITY() Принципал
  * @method static UserTypeEnum TYPE_EMPLOYEE() Сотрудник
+ * @method static UserTypeEnum TYPE_AGENT() Агент
  *
  * @method static UserTypeEnum from($value)
  *

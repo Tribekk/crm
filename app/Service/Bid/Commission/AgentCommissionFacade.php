@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\Bid\Commission;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Service\Bid\Commission\AgentCommission\AgentCalcDto;
 use App\Service\Bid\Commission\AgentCommission\AgentCalculator;
 use App\Service\Bid\Commission\AgentCommission\AgentCommissionResultDto;

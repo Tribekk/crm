@@ -925,7 +925,7 @@ export default {
       if (!this.isEditable) {
         return Promise.resolve();
       }
-      return this.loadPostScoringResult(this.bid.id);
+      //return this.loadPostScoringResult(this.bid.id);
     },
 
     shouldRenderBidLink(bid) {

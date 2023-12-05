@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Agent;
 
-use App\Service\Agent\UserRateService;
 use App\Http\Resources\User\UserResources;
+use App\Http\Resources\Manager\ManagerResources;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Http\Resources\Curator\CuratorResources;
-use App\Http\Resources\User\UserWithRoleResources;
 
 /**
  * Class AgentResources
@@ -61,7 +59,7 @@ class AgentResources extends JsonResource
             'tags' => $this->tags,
             'priorityStatus' => $this->priority_status,
             'user' => UserResources::make($this->user),
-            'curator' => CuratorResources::make($this->curator),
+            'manager' => ManagerResources::make($this->manager),
             'registrationDate' => $this->registration_date,
             'checkEcpWhenActSigning' => $this->check_ecp_when_act_signing,
         ];

@@ -2,7 +2,7 @@
 
 namespace App\Notifications\Events;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use Illuminate\Bus\Queueable;
 use App\Enums\BidStatusTitleEnum;
 use Illuminate\Support\HtmlString;
@@ -22,15 +22,15 @@ use App\Notifications\Events\Firebase\NewMessageInBidFirebaseNotification;
 class NewMessageInChatNotification extends Notification implements ShouldQueue, CanHaveMailConfig
 {
     use Queueable, MailConfigable;
-    
+
     /**
      * @var \App\Models\Bid
      */
     private Bid $bid;
-    
+
     /** @var string $message Текст сообщения */
     private string $message;
-    
+
     /**
      * ChangeStatusNotification constructor.
      *
@@ -42,7 +42,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
         $this->bid = $bid;
         $this->message = $message;
     }
-    
+
     /**
      * Get the notification's channels.
      *
@@ -62,7 +62,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
         }
         return $channel;
     }
-    
+
     /**
      * Build the mail representation of the notification.
      *
@@ -76,7 +76,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
     {
         if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
             $url = $this->getUrl();
-            
+
             $message = sprintf(
                 'Заявка %s, %s, ИНН %s, %s₽ - получено новое сообщение',
                 $this->bid->number_request,
@@ -84,7 +84,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
                 $this->bid->principal->inn,
                 number_format($this->bid->exec_sum, 2, ', ', ' '),
             );
-            
+
             return (new MailMessage())
                 ->subject($message)
                 ->line($message)
@@ -93,7 +93,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
         }
         return null;
     }
-    
+
     /**
      * Представление уведомления массивом для БД
      *
@@ -112,7 +112,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
             'type' => 'message',
         ];
     }
-    
+
     /**
      * @param mixed $notifiable
      *
@@ -136,7 +136,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
         }
         return null;
     }
-    
+
     /**
      *
      * @param mixed $notifiable
@@ -148,7 +148,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
     public function toTgBotAssistant(mixed $notifiable): array
     {
         $url = $this->getUrl();
-        
+
         return [
             'message' => 'По заявке *' . $this->bid->number_request . '* новое сообщение от банка: ' . PHP_EOL . PHP_EOL .
                 '_' . strip_tags($this->message) . '_',

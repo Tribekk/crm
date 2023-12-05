@@ -172,9 +172,7 @@ export default {
   },
   data() {
     return {
-      agent: {
-        status:null
-      },
+      agent: null,
       showRateBlock: false,
       statisticsBidCount: {
         total: 0,

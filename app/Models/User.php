@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\UserTypeEnum;
 use Illuminate\Database\Eloquent\Collection;
 use Ramsey\Uuid\Uuid;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasPermissions;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -49,7 +51,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  */
 class User extends Authenticatable
 {
-    use HasUuids, HasApiTokens, HasRoles, HasFactory, Notifiable, SoftDeletes;
+    use HasUuids, HasApiTokens, HasRoles, HasPermissions, HasFactory, Notifiable, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -96,6 +98,41 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'notification_settings' => 'array',
     ];
+
+    /**
+     * @return bool
+     */
+    public function isClient(): bool
+    {
+        return UserTypeEnum::from($this->type)->equals(UserTypeEnum::TYPE_ENTITY());
+    }
+
+    /**
+     * @return bool
+     */
+    public function isAgent(): bool
+    {
+        return UserTypeEnum::from($this->type)->equals(UserTypeEnum::TYPE_AGENT());
+    }
+
+    /**
+     * Получение информации о агенте
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function agent()
+    {
+        return $this->hasOne(AgentUser::class, 'user_id');
+    }
+
+    /**
+     * @return bool
+     */
+    public function isEmployee(): bool
+    {
+        return UserTypeEnum::from($this->type)
+            ->equals(UserTypeEnum::TYPE_EMPLOYEE());
+    }
 
     /**
      * @return string

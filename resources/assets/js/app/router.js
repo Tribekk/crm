@@ -19,12 +19,13 @@ let IndexPage = () => import ('@app/Page/Index/Index.vue');
 let AnalyticsIndex = () => import ('@app/Page/Analytics/Client/Index.vue');
 let AdminAnalyticsIndex = () => import ('@app/Page/Analytics/Admin/Index.vue');
 let BidListIndex = () => import ('@app/Page/Bid/List/Index.vue');
+let ManagerBidListIndex = () => import ('@app/Page/Bid/ManagerBidList/Index.vue');
 
 let SettingsIndex = () => import ('@app/Page/Settings/Index.vue');
 let SettingsProfile = () => import ('@app/Page/Settings/SubPage/Profile.vue');
 let SettingsNotifications = () => import ('@app/Page/Settings/SubPage/Notifications.vue');
 let SettingsDocuments = () => import ('@app/Page/Settings/SubPage/Documents.vue');
-let SettingsEntity = () => import ('@app/Page/Settings/SubPage/ClientEntity.vue');
+let EntitySettingsFactory = () => import ('@app/Page/Settings/SubPage/EntitySettingsFactory.vue');
 let SecurityPage = () => import ('@app/Page/Settings/SubPage/SecurityPage.vue');
 
 let GosWinnersList = () => import ('@app/Page/GosWinners/List/Index.vue');
@@ -47,6 +48,7 @@ let EntitiesIndex = () => import ('@app/modules/Base/Entities/Index.vue');
 let EntityDetails = () => import ('@app/modules/Base/Entities/EntityDashboard/Index.vue');
 
 let AgentsIndex = () => import ('@app/Page/Agents/List/Index.vue');
+let CreateAgentsIndex = () => import ('@app/Page/Agents/Create/Index.vue');
 let AgentsShow = () => import ('@app/Page/Agents/Show/Index.vue');
 let AgentsShowProfile = () => import ('@app/Page/Agents/Show/page/Profile/Index.vue');
 let AgentsShowProfileBasicInfo = () => import ('@app/Page/Agents/Show/page/Profile/BasicInfo.vue');
@@ -66,7 +68,8 @@ let MetrikaSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Index
 let MetrikaYandexSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Yandex/Index.vue');
 let MetrikaGoogleSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Google/Index.vue');
 
-let AgentsActShowActs = () => import("@app/modules/Client/AgentAct/Index.vue");
+let AgentsActShowActs = () => import("@app/Page/AgentAct/Index.vue");
+let AdminAgentsActShowActs = () => import("@app/Page/Admin/AgentActs/List/Index.vue");
 
 const ClientBidIndex = () => import("@app/modules/Client/Bid/New/ClientBidIndex.vue");
 const ClientQuestionnaire = () => import("@app/modules/Client/Bid/New/Questionnaire/ClientQuestionnaire.vue");
@@ -207,7 +210,7 @@ const router = new Router({
       {
         name: "manager-bid-list",
         path: "/manager/bids",
-        component: BidListIndex,
+        component: ManagerBidListIndex,
         meta: {
           title: "Заявки"
         }
@@ -532,7 +535,7 @@ const router = new Router({
             path: "entity",
             title: "Организация",
             name: "settings-view-entity",
-            component: SettingsEntity
+            component: EntitySettingsFactory
           },
           {
             path: "security",
@@ -547,6 +550,15 @@ const router = new Router({
         path: "/acts",
         name: "agent-act-index",
         component: AgentsActShowActs,
+        meta: {
+          title: "Акты",
+          userTypes: ["agent"]
+        }
+      },
+      {
+        path: "/agents/acts",
+        name: "admin-agent-act-index",
+        component: AdminAgentsActShowActs,
         meta: {
           title: "Акты",
           userTypes: ["agent"]
@@ -576,6 +588,16 @@ const router = new Router({
           auth: true,
           title: "Агенты",
           permissions: ["agents.read"]
+        }
+      },
+      {
+        name: "agents-create",
+        path: "/agents/create",
+        component: CreateAgentsIndex,
+        meta: {
+          auth: true,
+          title: "Создание агента",
+          permissions: ["agents.create"]
         }
       },
       {

@@ -10,7 +10,7 @@
           <a
             v-if="document.uploaded"
             class="ml-4 text-green-700 flex items-center"
-            :href="serverHost + `/api/v1/agents/${agent.id}/documents/download?document=${document.name}`"
+            :href=" `/api/agents/${agent.id}/documents/download?document=${document.name}`"
           >
             [
             <svg-download class="lucide w-4 h-4 mr-2"/>
@@ -52,7 +52,6 @@ export default {
     return {
       ecp: new Ecp(),
       documents: [],
-      serverHost: process.env.VUE_APP_API_HOST,
     }
   },
   created() {

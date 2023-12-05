@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Service\Agent\Acts\DTO;
+
+use App\Models\Base\Traits\ArrayableDTO;
+use Illuminate\Contracts\Support\Arrayable;
+
+class StatisticsDTO implements Arrayable
+{
+    use ArrayableDTO;
+    
+    public int $count = 0;
+    
+    public float $exec_sum = 0.0;
+    
+    public float $final_commission = 0.0;
+    
+    public float $total_final_reward = 0.0;
+}

@@ -7,8 +7,6 @@ use App\Service\Documents\EcpSigning\Enums\HashTypeEnum;
 use App\Service\Bid\PackageOfDocuments\DocumentsCollection;
 use App\Service\Bid\PackageOfDocuments\Document as PackageDocument;
 use App\Service\Bid\PackageOfDocuments\Questionnaire\QuestionnairePackage;
-use App\Service\Bid\PackageOfDocuments\Questionnaire\DynamicQuestionnairePackage;
-use App\Service\Bid\PackageOfDocuments\Questionnaire\Banks\BankQuestionnairePackage;
 use Illuminate\Support\Collection;
 
 /**
@@ -37,12 +35,6 @@ class QuestionnaireBuilder extends AbstractBuilder
             });
 
         $this->agentCollection = new Collection(['package' => $collection]);
-
-        $additionalCollection = (new BankQuestionnairePackage($this->bid))->getCollection()->generate()->checkLoad()->checkSign();
-        $this->agentCollection->put('additional', $additionalCollection);
-
-        $dynamicPackage = (new DynamicQuestionnairePackage($this->bid))->getSingleCollection()->checkLoad()->checkSign();
-        $this->agentCollection->put('additionalDynamicPackage', $dynamicPackage);
 
         return $this;
     }

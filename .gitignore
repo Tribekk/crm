@@ -19,3 +19,4 @@ yarn-error.log
 /.idea
 /.vscode
 /_docker/nginx/logs/*
+/database/redis/dump.rdb

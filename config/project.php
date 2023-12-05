@@ -14,7 +14,7 @@ return [
          */
         'consideration' => 'local',
 
-        'createMode' => 'lite',
+        //'createMode' => 'lite',
 
         /** Если consideration равен local, то менеджеру опционально доступен функционал подбора банков с YoFin */
         'bank-selection' => false,
@@ -96,9 +96,19 @@ return [
     ],
 
     'metric' => [
-        /** Включение модуля новостей */
-        'enabled' => false,
-        'type' => 'yandex-metric',
+        //https://metrika.yandex.ru/
+        'google' => [
+            'enabled' => true,
+            'id' => 'G-BB60PLV9T3',
+        ],
+        'yandex' => [
+            'enabled' => true,
+            'id' => '95640505',
+            'clickmap' => true,
+            'trackLinks' => true,
+            'accurateTrackBounce' => true,
+            'webvisor' => true,
+        ]
     ],
 
     'tilda' => [

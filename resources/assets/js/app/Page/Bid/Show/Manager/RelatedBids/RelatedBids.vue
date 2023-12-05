@@ -154,7 +154,7 @@ import SvgMoreVertical from "@app/components/svg/SvgMoreVertical.vue";
 import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
 import ApiBidService from "@/js/api/BidService";
 import { hideAllPoppers } from 'floating-vue'
-import BidNumber from "@app/modules/Client/Bid/New/RelatedBids/BidNumber/BidNumber.vue";
+import BidNumber from "@app/Page/Bid/Show/Manager/RelatedBids/BidNumber/BidNumber.vue";
 import SvgInfo from "@app/components/svg/SvgInfo.vue";
 
 export default {

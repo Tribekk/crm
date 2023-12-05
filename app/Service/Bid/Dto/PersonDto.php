@@ -266,19 +266,7 @@ class PersonDto
      */
     public ?MaritalStatusEnum $marital_status = null;
 
-    /**
-     * @param null|\App\Enums\GenderEnum $value
-     *
-     * @return void
-     */
-    public function setGenderAttribute(?GenderEnum $value): void
-    {
-        if (is_null($value) || is_null($value->value)) {
-            return;
-        }
 
-        $this->gender = $value;
-    }
 
     /**
      * @param \App\Enum\Bid\Documents\DocumentTypeEnum $value
@@ -287,7 +275,7 @@ class PersonDto
      */
     public function setDocumentTypeAttribute(DocumentTypeEnum $value): void
     {
-        if (is_null($value->getValue())) {
+        if (is_null($value->value)) {
             return;
         }
 

@@ -11,7 +11,7 @@ use App\Enums\MaritalStatusEnum;
 use App\Enums\PledgeTypeEnum;
 use App\Enums\TaxationSystemEnum;
 use App\Helpers\Helper;
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Service\Bid\BidService;
 use App\Service\Bid\DTO\FullBidDto;
 use App\Service\Bid\DTO\LicenseDto;

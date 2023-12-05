@@ -12,7 +12,7 @@ class AbstractCastEnum implements CastsAttributes
      * @var string
      */
     protected string $castClass;
-    
+
     /**
      * @param \Illuminate\Database\Eloquent\Model $model
      * @param string                              $key
@@ -29,7 +29,7 @@ class AbstractCastEnum implements CastsAttributes
         }
         return call_user_func($this->castClass . '::from', $value);
     }
-    
+
     /**
      * @param \Illuminate\Database\Eloquent\Model $model
      * @param string                              $key
@@ -41,8 +41,14 @@ class AbstractCastEnum implements CastsAttributes
     public function set($model, string $key, $value, array $attributes): mixed
     {
         if ($value instanceof $this->castClass) {
-            /** @var \MyCLabs\Enum\Enum $value */
-            return $value->getValue();
+            if (is_a($value,\MyCLabs\Enum\Enum::class)){
+                /** @var \MyCLabs\Enum\Enum $value */
+                return $value->getValue();
+            }
+            if (is_a($value,\BackedEnum::class)){
+                /** @var \BackedEnum $value */
+                return $value->value;
+            }
         }
         return $value;
     }

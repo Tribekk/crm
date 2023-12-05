@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Repository\Agent;
 
 use Carbon\Carbon;
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Models\User;
 use App\Models\AgentUser;
 use App\Enums\BidTagsEnum;
@@ -52,9 +52,9 @@ class AgentUserRepository extends BaseAbstract
     {
         $this->query = DB::table('agent_users AS agent');
         $this->query->join('users', 'users.id', '=', 'agent.user_id');
-        $this->query->leftJoin('users as curator', 'curator.id', '=', 'agent.curator_id');
+        $this->query->leftJoin('users as curator', 'curator.id', '=', 'agent.manager_id');
         $this->query->join('entities', 'entities.id', '=', 'agent.entity_id');
-        $this->query->where('agent.curator_id', '=', $curatorId);
+        $this->query->where('agent.manager_id', '=', $curatorId);
         $this->query->select(['agent.id', 'entities.short_name', 'entities.full_name', 'users.fio']);
         return $this->query->get();
     }
@@ -71,7 +71,7 @@ class AgentUserRepository extends BaseAbstract
 
         $this->query = DB::table('agent_users AS agent');
         $this->query->join('users', 'users.id', '=', 'agent.user_id');
-        $this->query->leftJoin('users as curator', 'curator.id', '=', 'agent.curator_id');
+        $this->query->leftJoin('users as curator', 'curator.id', '=', 'agent.manager_id');
         $this->query->join('entities', 'entities.id', '=', 'agent.entity_id');
 
         if (!empty($request['filter']['activeAgentDateStart']) || !empty($request['filter']['activeAgentDateEnd'])) {
@@ -114,7 +114,7 @@ class AgentUserRepository extends BaseAbstract
         }
 
         if ($request->boolean('filter.noCurator', false)) {
-            $this->query->whereNull('agent.curator_id');
+            $this->query->whereNull('agent.manager_id');
         }
 
         if ($request->has('filter.curator') && $request->filled('filter.curator')) {
@@ -177,7 +177,7 @@ class AgentUserRepository extends BaseAbstract
         }
 
         if ($request->boolean('filter.myAgents', false) && $user->hasRole('curator')) {
-            $this->query->where('agent.curator_id', '=', $user->id);
+            $this->query->where('agent.manager_id', '=', $user->id);
         }
 
         if (!empty($request['sort']['order_by'])) {
@@ -248,7 +248,7 @@ class AgentUserRepository extends BaseAbstract
             [
                 'agent.id', 'entities.inn',  'entities.short_name', 'entities.full_name', 'agent.status', 'agent.activity',
                 'users.fio', 'users.email', 'users.phone', 'users.created_at', 'users.is_blocked', 'users.birth_date',
-                'curator.id as curator_id', 'curator.fio as curator_fio',
+                'curator.id as manager_id', 'curator.fio as curator_fio',
                 'agent.banks', 'agent.products', 'agent.month_sum', 'agent.tags',
                 'agent.comment', 'agent.priority_status',
                 DB::raw('(SELECT bids.created_at as created FROM bids where user_id = agent.user_id Order by bids.id desc limit 1)'),
@@ -303,7 +303,7 @@ class AgentUserRepository extends BaseAbstract
                 'agent.id', 'entities.short_name', 'entities.full_name', 'agent.status', 'users.fio',
                 'users.email', 'users.phone', 'users.birth_date',
                 'users.created_at', 'users.is_blocked',
-                'curator.id as curator_id', 'curator.fio as curator_fio',
+                'curator.id as manager_id', 'curator.fio as curator_fio',
                 'agent.banks', 'agent.products', 'agent.month_sum', 'agent.tags',
                 DB::raw('(SELECT bids.created_at as created FROM bids where user_id = agent.user_id Order by bids.id desc limit 1)'),
                 DB::raw(

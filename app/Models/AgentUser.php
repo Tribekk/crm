@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\AgentActivityEnum;
 use App\Models\Bids\Bid;
 use App\Models\Entity\Entity;
+use App\Models\Traits\EventLogsTrait;
 use Carbon\Carbon;
 use App\Enums\BidTagsEnum;
 use App\Enums\AgentStatusEnum;
@@ -23,9 +24,9 @@ use Ramsey\Uuid\Uuid;
 /**
  * Агент
  *
- * @property integer                         $id                                        ID агента
+ * @property string                          $id                                        ID агента
  * @property integer                         $user_id                                   Пользователь
- * @property integer                         $curator_id                                ID куратора
+ * @property integer                         $manager_id                                ID куратора
  * @property integer|AgentStatusEnum         $status                                    Статус активности агента
  * @property integer|AgentActivityEnum       $activity                                  Признак активности агента
  * @property integer|AgentPriorityStatusEnum $priority_status                           Статус агента
@@ -64,8 +65,8 @@ use Ramsey\Uuid\Uuid;
  * @property bool                            $check_ecp_when_act_signing                Проверять ЭЦП при подписании актов
  *
  * @property-read \App\Models\User           $user
- * @property-read \App\Models\Entity\Entity         $entity
- * @property-read null|\App\Models\User      $curator
+ * @property-read \App\Models\Entity\Entity  $entity
+ * @property-read null|\App\Models\User      $manager
  * @property-read bool                       $registeredThisMonth
  * @property-read Collection<Bid>            $bids                                      Заявки агента
  *
@@ -74,7 +75,7 @@ use Ramsey\Uuid\Uuid;
 class AgentUser extends Model
 {
     use HasFactory, SoftDeletes;
-    use HasUuids,ChangeModelTrait;
+    use HasUuids,ChangeModelTrait, EventLogsTrait;
 
     /** @var bool */
     public $timestamps = false;
@@ -88,7 +89,6 @@ class AgentUser extends Model
         'sig_agent_certificate_info' => 'array',
         'sig_agent_confirmed_files' => 'array',
         'tags' => 'array',
-        'additional_curators' => 'array',
     ];
 
     public array $ignoreAcvity = [
@@ -120,9 +120,9 @@ class AgentUser extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function curator()
+    public function manager()
     {
-        return $this->belongsTo(User::class, 'curator_id');
+        return $this->belongsTo(User::class, 'manager_id');
     }
 
 

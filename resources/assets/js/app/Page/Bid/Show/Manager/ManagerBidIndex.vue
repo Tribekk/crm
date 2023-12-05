@@ -11,28 +11,28 @@
                 <div class="create-bid-dashboard-title flex sm:block justify-space-between w-full">
                   Заявка № {{ bid.number_request }}
                   <div
-                    @click="mobileMenu = !mobileMenu"
-                    class="block sm:hidden right-0 right-4"
+                      @click="mobileMenu = !mobileMenu"
+                      class="block sm:hidden right-0 right-4"
                   >
                     <svg-burger
-                      class="lucide w-8 h-8 text-slate-500 cursor-pointer"
+                        class="lucide w-8 h-8 text-slate-500 cursor-pointer"
                     />
                   </div>
                 </div>
                 <button
-                  v-if="maybeNotActual"
-                  @click="notActualConfirm"
-                  title="Отказ от заявки"
-                  class=" cursor-pointer text-red-700 nowrap"
+                    v-if="maybeNotActual"
+                    @click="notActualConfirm"
+                    title="Отказ от заявки"
+                    class=" cursor-pointer text-red-700 nowrap"
                 >
                   <svg-trash class="lucide w-4 h-4 mr-2"/>
                   Неактуальна
                 </button>
                 <button
-                  v-if="isRemovable"
-                  @click="removeBidConfirm"
-                  title="Удалить заявку"
-                  class=" cursor-pointer text-red-700"
+                    v-if="isRemovable"
+                    @click="removeBidConfirm"
+                    title="Удалить заявку"
+                    class=" cursor-pointer text-red-700"
                 >
                   <svg-trash class="lucide w-4 h-4 mr-2"/>
                   Удалить
@@ -50,6 +50,41 @@
                 </p>
               </div>
 
+              <div
+                  v-if="canChangeUrgencyLevel"
+                  class="flex urgency-controls mt-2"
+              >
+                <v-dropdown class="w-max">
+                  <button
+                      @click.prevent
+                      v-tooltip="'Срочная заявка будет отмечена для сотрудников банка, как приоритетная для рассмотрения'"
+                      class="btn btn-sm btn-outline-pending"
+                  >
+                    Ускорить рассмотрение
+                  </button>
+                  <template #popper>
+                    <div class="dropdown-menu">
+                      <div class="dropdown-content">
+                        <div
+                            v-for="level in urgencyLevelsList"
+                            @click="changeUrgencyLevel(level.id)"
+                            :key="level.id"
+                            class="dropdown-item"
+                        >
+                          {{ level.title }}
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                </v-dropdown>
+                <button
+                    v-if="canResetUrgencyLevel"
+                    @click="resetUrgencyLevel"
+                    class="btn btn-sm btn-outline-pending"
+                >
+                  Отменить срочность
+                </button>
+              </div>
               <div class="flex items-center mt-6">
                 <img src="@/images/emblem_gold.svg" height="24" class="mr-2">
                 <a :href="bid.extended.link" class="font-medium text-gray-700 text-xl" target="_blank">
@@ -59,8 +94,8 @@
               </div>
 
               <div
-                v-if="shouldDisplayRefusalReasons"
-                class="alert alert-danger mt-4"
+                  v-if="shouldDisplayRefusalReasons"
+                  class="alert alert-danger mt-4"
               >
                 {{ bid.reasons_refusal }}
               </div>
@@ -81,42 +116,42 @@
                     {{ entity.card.egrulStatusName }}
                   </h2>
                 </div>
+                <div>
+                  Агент
+                  <div class="font-medium text-xl sm:text-2xl">
+                    {{ bid.user.fio }}
+                  </div>
 
-                <div
-                  v-if="canChangeUrgencyLevel"
-                  class="flex urgency-controls mt-2"
-                >
-                  <v-dropdown class="w-max">
-                    <button
-                      @click.prevent
-                      v-tooltip="'Срочная заявка будет отмечена для сотрудников банка, как приоритетная для рассмотрения'"
-                      class="btn btn-sm btn-outline-pending"
-                    >
-                      Ускорить рассмотрение
-                    </button>
-                    <template #popper>
-                      <div class="dropdown-menu">
-                        <div class="dropdown-content">
-                          <div
-                            v-for="level in urgencyLevelsList"
-                            @click="changeUrgencyLevel(level.id)"
-                            :key="level.id"
-                            class="dropdown-item"
-                          >
-                            {{ level.title }}
-                          </div>
-                        </div>
-                      </div>
-                    </template>
-                  </v-dropdown>
-                  <button
-                    v-if="canResetUrgencyLevel"
-                    @click="resetUrgencyLevel"
-                    class="btn btn-sm btn-outline-pending"
-                  >
-                    Отменить срочность
-                  </button>
+                  <div class="flex items-center text-sm clipboard-block">
+                    <svg-mail class="lucide w-4 h-4 mr-2"/>
+                    <a :href="'mailto:'+bid.user.email" class="text-inherit">
+                      {{ bid.user.email }}
+                    </a>
+                    <svg-clipboard
+                        v-if="bid.user.email"
+                        v-tooltip="{content:'Скопировать'}"
+                        v-clipboard="() => bid.user.email"
+                        v-clipboard:success="()=>{$toast.success('Email скопирован')}"
+                        class="lucide w-4 h-4 ml-2 clipboard-icon"
+                    />
+                  </div>
+                  <div @click.prevent="" class="mt-2 flex items-center text-sm clipboard-block">
+                    <a :href="'tel:'+bid.user.phone" class="text-inherit">
+                      <svg-phone class="lucide w-4 h-4 mr-2"/>
+                      {{ bid.user.phone | phoneFilter }}
+                      <svg-clipboard
+                          v-if="bid.user.phone"
+                          v-tooltip="{content:'Скопировать'}"
+                          v-clipboard="() => bid.user.phone"
+                          v-clipboard:success="()=>{$toast.success('Номер телефона скопирован')}"
+                          class="lucide w-4 h-4 ml-2 clipboard-icon"
+                      />
+                    </a>
+                  </div>
+
+                  {{ bid.user.manager }}
                 </div>
+
               </div>
 
               <div class="box p-5 flex-1 mt-4">
@@ -162,16 +197,59 @@
 
               <bid-badges/>
 
-              <div class="my-4">
+              <div class="my-4 flex gap-2">
+                <div v-if="bid.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id">
+                  <button
+                      @click="goToReview"
+                      class="btn btn-primary"
+                  >
+                    Взять в рассмотрение
+                  </button>
+                </div>
+                <div v-if="isVerifyButtonEnabled">
+                  <button
+                      @click="$refs.declineBidModal.show()"
+                      class="btn btn-primary"
+                  >
+                    Верификация пройдена
+                  </button>
+                </div>
+                <div v-if="bid.status !== BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
+                  <button
+                      @click="$refs.declineBidModal.show()"
+                      class="btn btn-outline-warning"
+                  >
+                    На доработку
+                  </button>
+                </div>
+                <div v-if="bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
+                  <button
+                      @click="$refs.declineBidModal.show()"
+                      class="btn btn-outline-warning"
+                  >
+                    Вернуть с доработки
+                  </button>
+                </div>
                 <div
-                  v-tooltip="{ content: canDeclinedBid ? 'Сменить статус заявки на \'Отказ\'' : 'Не доступно в текущем статусе' }"
+                    v-tooltip="{ content: canDeclinedBid ? 'Сменить статус заявки на \'Отказ\'' : 'Не доступно в текущем статусе' }"
                 >
                   <button
-                    @click="$refs.declineBidModal.show()"
-                    :disabled="!canDeclinedBid"
-                    class="btn btn-outline-danger"
+                      @click="$refs.declineBidModal.show()"
+                      :disabled="!canDeclinedBid"
+                      class="btn btn-outline-danger"
                   >
                     Отказ
+                  </button>
+                </div>
+                <div
+                    v-tooltip="{ content: canDeclinedBid ? 'Сменить статус заявки на \'Отказ\'' : 'Не доступно в текущем статусе' }"
+                >
+                  <button
+                      @click="$refs.clientDeclineBidModal.show()"
+                      :disabled="!canDeclinedBid"
+                      class="btn btn-outline-danger"
+                  >
+                    Отказ клиента
                   </button>
                 </div>
               </div>
@@ -186,8 +264,8 @@
     </div>
     <div class=" mt-32 md:mt-0">
       <div
-        class="bid-menu intro-y"
-        :class="{'bid-menu_open':mobileMenu}"
+          class="bid-menu intro-y"
+          :class="{'bid-menu_open':mobileMenu}"
       >
         <div class="bid-menu_wrapper">
 
@@ -195,10 +273,10 @@
 
             <li class="nav-item">
               <router-link
-                :to="{name:'manager-bid-card'}"
-                class="nav-link py-4 cursor-pointer"
-                exact-active-class="active"
-                exact
+                  :to="{name:'manager-bid-card'}"
+                  class="nav-link py-4 cursor-pointer"
+                  exact-active-class="active"
+                  exact
               >
                 <svg-home class="lucide w-4 h-4 mr-2"/>
                 Карточка
@@ -207,10 +285,10 @@
 
             <li class="nav-item">
               <router-link
-                :to="{name:'manager-bid'}"
-                class="nav-link py-4 cursor-pointer"
-                exact-active-class="active"
-                exact
+                  :to="{name:'manager-bid'}"
+                  class="nav-link py-4 cursor-pointer"
+                  exact-active-class="active"
+                  exact
               >
                 <svg-edit class="lucide w-4 h-4 mr-2"/>
                 Анкета
@@ -218,16 +296,14 @@
             </li>
 
             <li
-              v-if="showBalancesLink"
-              v-tooltip="pageLinkTooltip('manager-bid-balances')"
-              :class="{disabled: isPageLinkDisabledByValidation('manager-bid-balances')}"
-              class="nav-item"
+                v-tooltip="pageLinkTooltip('manager-bid-balances')"
+                class="nav-item"
             >
               <router-link
-                :to="{name:'manager-bid-balances'}"
-                class="nav-link py-4 cursor-pointer "
-                exact-active-class="active"
-                exact
+                  :to="{name:'manager-bid-balances'}"
+                  class="nav-link py-4 cursor-pointer "
+                  exact-active-class="active"
+                  exact
               >
                 <svg-finance class="lucide w-4 h-4 mr-2"/>
                 Балансы
@@ -235,15 +311,15 @@
             </li>
 
             <li
-              v-tooltip="pageLinkTooltip('manager-bid-documents')"
-              :class="{disabled: isPageLinkDisabledByValidation('manager-bid-documents')}"
-              class="nav-item"
+                v-tooltip="pageLinkTooltip('manager-bid-documents')"
+                :class="{disabled: isPageLinkDisabledByValidation('manager-bid-documents')}"
+                class="nav-item"
             >
               <router-link
-                :to="{name:'manager-bid-documents'}"
-                class="nav-link py-4 cursor-pointer "
-                exact-active-class="active"
-                exact
+                  :to="{name:'manager-bid-documents'}"
+                  class="nav-link py-4 cursor-pointer "
+                  exact-active-class="active"
+                  exact
               >
                 <svg-file-text class="lucide w-4 h-4 mr-2"/>
                 Документы
@@ -251,14 +327,14 @@
             </li>
 
             <li
-              v-if="isOfferPageAvailable"
-              class="nav-item"
+                v-if="isOfferPageAvailable"
+                class="nav-item"
             >
               <router-link
-                :to="{name:'manager-bid-offer'}"
-                class="nav-link py-4 cursor-pointer "
-                exact-active-class="active"
-                exact
+                  :to="{name:'manager-bid-offer'}"
+                  class="nav-link py-4 cursor-pointer "
+                  exact-active-class="active"
+                  exact
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -271,30 +347,30 @@
             </li>
 
             <li
-              v-if="showChat"
-              class="nav-item"
+                v-if="showChat"
+                class="nav-item"
             >
               <router-link
-                :to="{name:'manager-bid-discussions'}"
-                class="nav-link py-4 cursor-pointer "
-                exact-active-class="active"
-                exact
+                  :to="{name:'manager-bid-discussions'}"
+                  class="nav-link py-4 cursor-pointer "
+                  exact-active-class="active"
+                  exact
               >
                 <svg-chat class="lucide w-4 h-4 mr-2"/>
                 Чат
                 <svg-circle
-                  v-if="bid.have_unread_messages"
+                    v-if="bid.have_unread_messages"
                 ></svg-circle>
               </router-link>
             </li>
             <li
-              class="nav-item"
+                class="nav-item"
             >
               <router-link
-                :to="{name:'manager-bid-history'}"
-                class="nav-link py-4 cursor-pointer relative"
-                exact-active-class="active"
-                exact
+                  :to="{name:'manager-bid-history'}"
+                  class="nav-link py-4 cursor-pointer relative"
+                  exact-active-class="active"
+                  exact
               >
                 <svg-history class="lucide w-4 h-4 mr-2"/>
                 История
@@ -304,40 +380,40 @@
 
             <li v-if="isMultiBankMasterBid" class="nav-item">
               <router-link
-                :to="{name:'manager-bid-related-bids'}"
-                class="nav-link py-4 cursor-pointer nowrap"
-                exact-active-class="active"
-                exact
+                  :to="{name:'manager-bid-related-bids'}"
+                  class="nav-link py-4 cursor-pointer nowrap"
+                  exact-active-class="active"
+                  exact
               >
                 <svg-link class="lucide w-4 h-4 mr-2"/>
                 Связанные заявки
                 <svg-circle
-                  v-if="bid.have_unread_messages"
+                    v-if="bid.have_unread_messages"
                 ></svg-circle>
               </router-link>
             </li>
 
             <li class="nav-item">
               <router-link
-                :to="{name:'bid-manager-comment'}"
-                class="nav-link py-4 cursor-pointer nowrap"
-                exact-active-class="active"
-                exact
+                  :to="{name:'bid-manager-comment'}"
+                  class="nav-link py-4 cursor-pointer nowrap"
+                  exact-active-class="active"
+                  exact
               >
                 <svg-link class="lucide w-4 h-4 mr-2"/>
                 Комментарии
                 <svg-circle
-                  v-if="bid.have_unread_messages"
+                    v-if="bid.have_unread_messages"
                 ></svg-circle>
               </router-link>
             </li>
 
             <li class="nav-item">
               <router-link
-                :to="{name:'bid-manager-scoring'}"
-                class="nav-link py-4 cursor-pointer nowrap"
-                exact-active-class="active"
-                exact
+                  :to="{name:'bid-manager-scoring'}"
+                  class="nav-link py-4 cursor-pointer nowrap"
+                  exact-active-class="active"
+                  exact
               >
                 <svg-link class="lucide w-4 h-4 mr-2"/>
                 Скоринг
@@ -380,30 +456,76 @@
             <option v-for="(type, key) in types" :value="type.title">{{ type.title }}</option>
           </select>
           <textarea
-            v-if="isCommentReason"
-            v-model="commentReason"
-            :required="isCommentRequired" type="text"
-            class="form-control mt-3"
-            rows="5"
-            placeholder="Введите текст комментария иной причины"
+              v-if="isCommentReason"
+              v-model="commentReason"
+              :required="isCommentRequired" type="text"
+              class="form-control mt-3"
+              rows="5"
+              placeholder="Введите текст комментария иной причины"
           />
         </div>
       </template>
       <template v-slot:footer>
         <div class="flex gap-2">
           <button
-            @click="declineBid(11)"
-            class="btn btn-danger"
-            :disabled="!declineReason"
+              @click="declineBid(11)"
+              class="btn btn-danger"
+              :disabled="!declineReason"
           >
             Отправить в отказ
           </button>
           <button
-            @click="
+              @click="
             $refs.declineBidModal.hide();
             commentReason = '';
           "
-            class="btn btn-default"
+              class="btn btn-default"
+          >
+            Отменить
+          </button>
+        </div>
+      </template>
+    </modal>
+    <modal ref="clientDeclineBidModal">
+      <template v-slot:title>
+        Отправка заявки в отказ
+      </template>
+      <template v-slot:body>
+        <p>Вы уверены, что хотите отправить заявку в "Отказ"? Если да, укажите причину отказа и нажмите кнопку
+          "Отправить в отказ"</p>
+        <div class="">
+          <label>Укажите причину отказа:</label>
+          <select @change="onChangeDeclineReason" v-model="declineReason">
+            <option disabled>
+              -
+            </option>
+            <option v-for="(type, key) in clientReasonsForFailures" :value="type.title">{{ type.title }}</option>
+          </select>
+          <textarea
+              v-if="isCommentReason"
+              v-model="commentReason"
+              :required="isCommentRequired" type="text"
+              class="form-control mt-3"
+              rows="5"
+              placeholder="Введите текст комментария иной причины"
+          />
+        </div>
+      </template>
+      <template v-slot:footer>
+        <div class="flex gap-2">
+          <button
+              @click="declineBid(11)"
+              class="btn btn-danger"
+              :disabled="!declineReason"
+          >
+            Отправить в отказ
+          </button>
+          <button
+              @click="
+            $refs.clientDeclineBidModal.hide();
+            commentReason = '';
+          "
+              class="btn btn-default"
           >
             Отменить
           </button>
@@ -468,7 +590,7 @@ import ApiBidService from "@/js/api/BidService";
 import ApiBidServiceV2 from "@/js/api/Bid/BidService";
 import SvgQuestionInCircle from "@app/components/svg/SvgQuestionInCircle.vue";
 import SvgHistory from "@app/components/svg/SvgHistory.vue";
-import { priceFilter } from "@app/util/filters";
+import { phoneFilter, priceFilter } from "@app/util/filters";
 import SvgEntity from "@app/components/svg/SvgEntity.vue";
 import vClickOutside from "v-click-outside";
 import SvgX from "@app/components/svg/SvgX.vue";
@@ -478,10 +600,13 @@ import SvgInfo from "@app/components/svg/SvgInfo.vue";
 import SvgLink from "@app/components/svg/SvgLink.vue";
 import _ from "lodash";
 import { message } from "@app/util/i18n/numeral-messages";
-import AttachedBidNumber from "@app/modules/Client/Bid/New/_components/AttachedBidNumber.vue";
+import AttachedBidNumber from "@app/Page/Bid/Show/Manager/_components/AttachedBidNumber.vue";
 import SvgHome from "@app/components/svg/SvgHome.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
+import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
+import SvgPhone from "@app/components/svg/SvgPhone.vue";
+import SvgMail from "@app/components/svg/SvgMail.vue";
 
 extend("required", required);
 extend("length", length);
@@ -516,6 +641,7 @@ localize("ru_not", ru_not);
 export default {
   name: "ManagerBidIndex",
   components: {
+    SvgMail, SvgPhone, SvgClipboard,
     SvgXCircle,
     Modal,
     SvgHome,
@@ -537,6 +663,7 @@ export default {
   mixins: [BidSaveMixin],
   filters: {
     priceFilter,
+    phoneFilter
   },
   directives: {
     clickOutside: vClickOutside.directive,
@@ -590,9 +717,9 @@ export default {
 
     isVisiblePopup() {
       return this.bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
-        && this.$store.getters['user/isAgent']
-        && !this.$isMobile
-        && !checkPromoPopupIngoreList(this.bid.principal.inn);
+          && this.$store.getters['user/isAgent']
+          && !this.$isMobile
+          && !checkPromoPopupIngoreList(this.bid.principal.inn);
     },
 
     externalIdExist() {
@@ -601,10 +728,6 @@ export default {
 
     isOfferPageAvailable() {
       return this.pageService.shouldDisplayPageLink('client-bid-new-offer');
-    },
-
-    showBalancesLink() {
-      return this.pageService.shouldDisplayPageLink('client-bid-new-balances');
     },
 
     isSigningLinkAvailable() {
@@ -641,17 +764,17 @@ export default {
      */
     maybeNotActual() {
       return (
-        this.bid.status !== BidStatusEnum.STATUS_CLIENT_DECLINED.id && // Если статус не Отказ клиента
-        this.bid.status !== BidStatusEnum.STATUS_BANK_DECLINED.id && // Если статус не Отказ банка
-        this.bid.status !== BidStatusEnum.STATUS_DRAFT.id && // Если статус не черновик
-        this.bid.status !== BidStatusEnum.STATUS_RELEASED.id && // Если статус не БГ выдана
-        this.bid.status !== BidStatusEnum.STATUS_CLOSED.id // Если статус не Закрыта
+          this.bid.status !== BidStatusEnum.STATUS_CLIENT_DECLINED.id && // Если статус не Отказ клиента
+          this.bid.status !== BidStatusEnum.STATUS_BANK_DECLINED.id && // Если статус не Отказ банка
+          this.bid.status !== BidStatusEnum.STATUS_DRAFT.id && // Если статус не черновик
+          this.bid.status !== BidStatusEnum.STATUS_RELEASED.id && // Если статус не БГ выдана
+          this.bid.status !== BidStatusEnum.STATUS_CLOSED.id // Если статус не Закрыта
       );
     },
 
     showMenu() {
       return (
-        this.isRemovable || this.maybeNotActual || this.canChangeUrgencyLevel
+          this.isRemovable || this.maybeNotActual || this.canChangeUrgencyLevel
       );
     },
 
@@ -660,13 +783,13 @@ export default {
         return false;
       }
       return BidStatusEnum.from(this.bid.status).in(
-        BidStatusEnum.STATUS_PASSED_TO_BANK,
-        BidStatusEnum.STATUS_REVIEW,
-        BidStatusEnum.STATUS_RETURNED_TO_REWORK,
-        BidStatusEnum.STATUS_PROPOSAL_PREPARATION,
-        BidStatusEnum.STATUS_PROPOSAL_SENT,
-        BidStatusEnum.STATUS_MATCHING,
-        BidStatusEnum.STATUS_PROPOSAL_ACCEPTED
+          BidStatusEnum.STATUS_PASSED_TO_BANK,
+          BidStatusEnum.STATUS_REVIEW,
+          BidStatusEnum.STATUS_RETURNED_TO_REWORK,
+          BidStatusEnum.STATUS_PROPOSAL_PREPARATION,
+          BidStatusEnum.STATUS_PROPOSAL_SENT,
+          BidStatusEnum.STATUS_MATCHING,
+          BidStatusEnum.STATUS_PROPOSAL_ACCEPTED
       );
     },
 
@@ -676,7 +799,7 @@ export default {
 
     urgencyLevelsList() {
       return UrgencyLevelEnum.array()
-        .filter(level => level.id !== UrgencyLevelEnum.DEFAULT.id);
+          .filter(level => level.id !== UrgencyLevelEnum.DEFAULT.id);
     },
 
     shouldDisplayRefusalReasons() {
@@ -684,7 +807,7 @@ export default {
         return false;
       }
       return BidStatusEnum.from(this.bid.status).in(
-        BidStatusEnum.STATUS_CLIENT_DECLINED,
+          BidStatusEnum.STATUS_CLIENT_DECLINED,
       );
     },
 
@@ -697,6 +820,15 @@ export default {
       return !this.isMultiBankMasterBid;
     },
 
+
+    /**
+     * Доступна ли кнопка "Верификация пройдена"
+     *
+     * @returns {boolean}
+     */
+    isVerifyButtonEnabled() {
+      return this.bid.status === this.BidStatusEnum.STATUS_REVIEW.id;
+    },
 
     /**
      * Типы отмены банком
@@ -730,6 +862,35 @@ export default {
         }
       ];
     },
+    clientReasonsForFailures() {
+      return [
+        {
+          "title": "Получено более дешевое предложение",
+          "is_comment": false,
+          "is_required_comment": false
+        },
+        {
+          "title": "Конкурс отменен/перенесен",
+          "is_comment": false,
+          "is_required_comment": false
+        },
+        {
+          "title": "Не согласована форма заказчика",
+          "is_comment": false,
+          "is_required_comment": false
+        },
+        {
+          "title": "Заявка подана другим агентом",
+          "is_comment": false,
+          "is_required_comment": false
+        },
+        {
+          "title": "Иной отказ",
+          "is_comment": true,
+          "is_required_comment": false
+        }
+      ];
+    },
 
   },
   created() {
@@ -749,18 +910,18 @@ export default {
     fillBid(bidId) {
       this.$loader.show();
       return this.$store.dispatch('bid/loadBid', bidId)
-        .then(async () => {
-          await Promise.all(
-            [
-              this.loadQuestionnaireFields(this.bid.id),
-              this.loadBalancesFields(this.bid.id),
-              this.loadQuestionnairePackage(this.bid.id),
-            ]
-          )
-          this.fieldsLoaded = true;
-        })
-        .then(() => this.bidLoaded = true)
-        .finally(() => this.$loader.hide())
+          .then(async () => {
+            await Promise.all(
+                [
+                  this.loadQuestionnaireFields(this.bid.id),
+                  this.loadBalancesFields(this.bid.id),
+                  this.loadQuestionnairePackage(this.bid.id),
+                ]
+            )
+            this.fieldsLoaded = true;
+          })
+          .then(() => this.bidLoaded = true)
+          .finally(() => this.$loader.hide())
     },
 
 
@@ -788,21 +949,21 @@ export default {
     },
     notActual(bidId, data) {
       return ApiBidService.notActual(bidId, data)
-        .then(() => {
-          this.$router.push({name: "manager-bid-list"});
-        })
-        .catch((error) => {
-          console.error(error);
-        });
+          .then(() => {
+            this.$router.push({name: "manager-bid-list"});
+          })
+          .catch((error) => {
+            console.error(error);
+          });
     },
     removeBid(bidId) {
       return ApiBidService.remove(bidId)
-        .then(() => {
-          this.$router.push({name: "manager-bid-list"});
-        })
-        .catch((error) => {
-          console.error(error);
-        });
+          .then(() => {
+            this.$router.push({name: "manager-bid-list"});
+          })
+          .catch((error) => {
+            console.error(error);
+          });
     },
 
     resetUrgencyLevel() {
@@ -817,16 +978,16 @@ export default {
       this.$loader.show();
 
       return ApiBidServiceV2.changeUrgencyLevel(this.bid.id, urgencyLevel)
-        .then(() => {
-          this.bid.urgency_level = urgencyLevel;
-        })
-        .catch(e => {
-          this.$toast.error("Произошла ошибка");
-          console.error(e);
-        })
-        .finally(() => {
-          this.$loader.hide();
-        });
+          .then(() => {
+            this.bid.urgency_level = urgencyLevel;
+          })
+          .catch(e => {
+            this.$toast.error("Произошла ошибка");
+            console.error(e);
+          })
+          .finally(() => {
+            this.$loader.hide();
+          });
     },
 
     isPageLinkDisabledByValidation(pageName) {
@@ -921,14 +1082,22 @@ export default {
       this.$refs.declineBidModal.hide();
 
       return ApiBidService.bankDecline(this.bidId, this.declineReason)
-        .then(() => {
-          this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_BANK_DECLINED.getId());
-          this.$store.commit('setBidBlockReason', this.declineReason);
-          this.$toast.success('Заявка отправлена в "Отказ"');
-        })
-        .finally(() => this.$loader.hide());
+          .then(() => {
+            this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_BANK_DECLINED.getId());
+            this.$store.commit('setBidBlockReason', this.declineReason);
+            this.$toast.success('Заявка отправлена в "Отказ"');
+          })
+          .finally(() => this.$loader.hide());
     },
 
+    goToReview(){
+      return ApiBidService.goToReview(this.bidId)
+          .then(() => {
+            this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_REVIEW.getId());
+            this.$toast.success('Заявка взята в рассмотрение');
+          })
+          .finally(() => this.$loader.hide());
+    }
   },
 
   async beforeRouteUpdate(to, from, next) {

@@ -2,43 +2,39 @@
 
 namespace App\Notifications\Events;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
-use App\Channels\Firebase\FirebaseMessage;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use App\Notifications\Traits\MailConfigable;
 use Illuminate\Notifications\Messages\MailMessage;
-use App\Notifications\Contracts\CanHaveMailConfig;
-use App\Notifications\Events\Firebase\BidReleasedFirebaseNotification;
 
 /**
  * Class BidReleasedNotification
  *
  * @package App\Notifications
  */
-class BidReleasedNotification extends Notification implements ShouldQueue, CanHaveMailConfig
+class BidReleasedNotification extends Notification implements ShouldQueue
 {
-    use Queueable, MailConfigable;
-    
+    use Queueable;
+
     /**
-     * @var \App\Models\Bid
+     * @var Bid
      */
     private Bid $bid;
-    
+
     /** @var string $message Текст сообщения */
     private string $message;
-    
+
     /**
      * ChangeStatusNotification constructor.
      *
-     * @param \App\Models\Bid $bid
+     * @param Bid $bid
      */
     public function __construct(Bid $bid)
     {
         $this->bid = $bid;
     }
-    
+
     /**
      * Get the notification's channels.
      *
@@ -48,17 +44,17 @@ class BidReleasedNotification extends Notification implements ShouldQueue, CanHa
      */
     public function via($notifiable)
     {
-        $telegram = $this->bid->user->botByType('telegram', 'client');
+        //$telegram = $this->bid->user->botByType('telegram', 'client');
         $channel = ['database', 'fcm'];
-        if ($telegram !== null) {
+        /*if ($telegram !== null) {
             $channel [] = 'toTgAssistant';
-        }
+        }*/
         if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
             $channel [] = 'mail';
         }
         return $channel;
     }
-    
+
     /**
      * Build the mail representation of the notification.
      *
@@ -71,16 +67,21 @@ class BidReleasedNotification extends Notification implements ShouldQueue, CanHa
     public function toMail(mixed $notifiable): ?MailMessage
     {
         if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
-            $url = $this->getUrl();
-            
+            $uuid = \Ramsey\Uuid\Uuid::uuid7();
+            $url = config('app.front_url') . '/bids/' . $this->bid->id . '?utm_source=e-mail&utm_medium=pochta&utm_campaign=site&utm_content=button&utm_term=bid.released&mailUUid=' . $uuid;
+
             return (new MailMessage())
                 ->subject('Заявка ' . $this->bid->number_request)
                 ->line('Поздравляем! Заявка ' . $this->bid->number_request . ' была выдана.')
-                ->action('Открыть заявку', $url);
+                ->with(['mailUUid' => $uuid])
+                ->action('Открыть заявку', $url)
+                ->metadata('X-MAILER-STATS-SUBJECT-ID', $this->bid->id)
+                ->metadata('X-MAILER-STATS-SUBJECT-CLASS', Bid::class)
+                ->metadata('X-MAILER-STATS-MAIL-CLASS', $this::class);
         }
         return null;
     }
-    
+
     /**
      * Представление уведомления массивом для БД
      *
@@ -93,7 +94,7 @@ class BidReleasedNotification extends Notification implements ShouldQueue, CanHa
     public function toArray(mixed $notifiable): array
     {
         $url = $this->getUrl();
-        
+
         return [
             'title' => 'Заявка ' . $this->bid->number_request,
             'message' => 'Поздравляем! Заявка ' . $this->bid->number_request . ' была выдана.',
@@ -102,7 +103,7 @@ class BidReleasedNotification extends Notification implements ShouldQueue, CanHa
             'type' => 'released',
         ];
     }
-    
+
     /**
      *
      * @param mixed $notifiable
@@ -114,7 +115,7 @@ class BidReleasedNotification extends Notification implements ShouldQueue, CanHa
     public function toTgBotAssistant(mixed $notifiable): array
     {
         $url = $this->getUrl();
-        
+
         return [
             'message' => 'Поздравляем!🎉' . PHP_EOL . 'Заявка *' . $this->bid->number_request . '* была выдана.',
             'action' => [
@@ -127,7 +128,7 @@ class BidReleasedNotification extends Notification implements ShouldQueue, CanHa
             ],
         ];
     }
-    
+
     /**
      * @param mixed $notifiable
      *
@@ -153,5 +154,5 @@ class BidReleasedNotification extends Notification implements ShouldQueue, CanHa
         }
         return null;
     }
-    
+
 }

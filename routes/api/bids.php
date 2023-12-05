@@ -23,6 +23,8 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                 //->middleware(['can:accessToBid,bid', 'bid-log', 'over-activity:20'])
                 ->group(function () {
                     Route::get('/', [BidController::class, 'show']);
+                    Route::post('/', [BidController::class, 'save']);//->can('update,bid');
+
                     Route::post('favorite', [BidController::class, 'turnFavorite']);
                     Route::get('scoring', [BidScoringController::class, 'score']);
 
@@ -35,8 +37,25 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                     Route::prefix('status')
                         ->group(function () {
                             Route::post('decline', [BidStatusController::class, 'decline']);
+                            Route::post('review', [BidStatusController::class, 'review']);
                             Route::post('not-actual', [BidStatusController::class, 'notActual']);
+
+                            Route::post('hit-the-road', [BidController::class, 'hitTheRoad']);//->can('passToBank,bid');
                         });
+
+                    /*Route::prefix('travel')->name('travel.')->group(function () {
+                        Route::post('pass-to-bank', [BidController::class, 'passToBank'])->name('pass-to-bank')->can('passToBank,bid');
+                        Route::post('return-from-rework', [BidController::class, 'returnFromRework'])->name('return-from-rework')->can('passToBank,bid');
+                        Route::post('return-to-draft', [BidController::class, 'returnToDraft'])->name('return-to-draft')->can('returnToDraft,bid');
+                        Route::post('return-for-approval', [BidController::class, 'returnForApproval'])->name('return-for-approval');
+                        Route::post('obtain-auto-offer', [BidController::class, 'obtainAutoOffer'])->name('obtain-auto-offer')->can('obtainAutoOffer,bid');
+                        Route::post('pass-to-bank-with-signature', [BidController::class, 'passToBankWithSignature']);//->can('passToBank,bid');
+                        Route::post('pass-to-review-from-rework', [BidController::class, 'passToReviewFromRework'])->can('passToReviewFromRework,bid');
+                        Route::post('accept-offer', [BidController::class, 'acceptOffer'])->name('accept-offer')->can('acceptOffer,bid');
+                        Route::post('accept-offer-with-signature', [BidController::class, 'acceptOfferWithSignature'])->can('acceptOffer,bid');
+                        Route::post('propose-project', [BidController::class, 'proposeProject'])->name('propose-project')->can('proposeProject,bid');
+
+                    });*/
 
                     Route::prefix('schema')
                         ->group(function () {

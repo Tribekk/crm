@@ -2,11 +2,14 @@
 
 namespace App\Service\Act;
 
+use App\Models\Acts\Act;
+use App\Service\Act\Documents\AgentInvoiceDocument;
+use App\Service\Act\Documents\AgentPaymentInvoiceDocument;
 use Carbon\Carbon;
-use App\Models\Act;
 use App\Models\AgentUser;
 use App\Enums\AgentStatusEnum;
 use App\Enums\AgentActTagsEnum;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use App\Service\Agent\Acts\Creator;
@@ -16,10 +19,10 @@ use App\Repository\Agent\DTO\CreateActDTO;
 use App\Service\Agent\Acts\AgentDataSource;
 use Illuminate\Support\Facades\Storage;
 use App\Service\Agent\Acts\DTO\StatisticsDTO;
-use App\Service\Documents\Agents\Catalog\AgentActDocument;
-use App\Service\Documents\Agents\Catalog\AgentInvoiceDocument;
-use App\Service\Documents\Agents\Catalog\AgentPaymentInvoiceDocument;
 
+use PhpOffice\PhpWord\Exception\CopyFileException;
+use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
+use PhpOffice\PhpWord\Exception\Exception;
 use function sprintf;
 
 /**
@@ -56,14 +59,14 @@ class ActService
     }
 
     /**
-     * @param \App\Models\Act $agentAct
-     * @param bool                 $withManual - обновить, если акт был загружен вручную
+     * @param Act $agentAct
+     * @param bool $withManual - обновить, если акт был загружен вручную
      *
-     * @return \App\Models\Act
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \PhpOffice\PhpWord\Exception\CopyFileException
-     * @throws \PhpOffice\PhpWord\Exception\CreateTemporaryFileException
-     * @throws \PhpOffice\PhpWord\Exception\Exception
+     * @return Act
+     * @throws ClassNotFoundException
+     * @throws CopyFileException
+     * @throws CreateTemporaryFileException
+     * @throws Exception
      */
     public function updateAct(Act $agentAct, bool $withManual = false): Act
     {
@@ -76,11 +79,9 @@ class ActService
     }
 
     /**
-     * @param \App\Models\Act $agentAct
+     * @param Act $agentAct
      *
-     * @return \App\Service\Documents\Agents\Catalog\AgentPaymentInvoiceDocument
-     * @throws \PhpOffice\PhpWord\Exception\CopyFileException
-     * @throws \PhpOffice\PhpWord\Exception\CreateTemporaryFileException
+     * @return AgentPaymentInvoiceDocument
      */
     public function updatePaymentInvoice(Act $agentAct): AgentPaymentInvoiceDocument
     {

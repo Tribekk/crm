@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api\Agent;
 
-use App\Exceptions\DocumentNotDefined;
 use App\Http\ApiResponse;
 use App\Models\AgentUser;
 use Illuminate\Http\JsonResponse;

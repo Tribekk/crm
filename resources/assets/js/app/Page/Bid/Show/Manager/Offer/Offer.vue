@@ -244,27 +244,27 @@ import confirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.v
 import ApiEcpService from "@/js/api/Bid/EcpService";
 import ApiBidService from "@/js/api/Bid/BidService";
 import YoButton from "@app/components/_ui/YoButton.vue";
-import ProposeProjectModal from "@app/modules/Client/Bid/New/Offer/ProposeProjectModal/ProposeProjectModal.vue";
+import ProposeProjectModal from "@app/Page/Bid/Show/Manager/Offer/ProposeProjectModal/ProposeProjectModal.vue";
 import ApiWalletService from "@/js/api/Bid/WalletService";
-import DocumentsLeftToUpload from "@app/modules/Client/Bid/New/Offer/DocumentsLeftToUpload/DocumentsLeftToUpload.vue";
+import DocumentsLeftToUpload from "@app/Page/Bid/Show/Manager/Offer/DocumentsLeftToUpload/DocumentsLeftToUpload.vue";
 import BidStatusesMixin from '@app/mixins/bid-statuses';
-import DocumentWrapper from "@app/modules/Client/Bid/New/Documents/DocumentWrapper/DocumentWrapper.vue";
+import DocumentWrapper from "@app/Page/Bid/Show/Manager/Documents/DocumentWrapper/DocumentWrapper.vue";
 import { safePropertyChange } from "@app/util/vue-helper";
 import SignerLinkBlock from "@app/components/Business/Bid/_components/SignerLinkBlock.vue";
 import ApiDocumentsService from "@/js/api/Bid/DocumentsService";
 import ApiCreditHistoryService from "@/js/api/Bid/CreditHistoryService";
 import ApiBidServiceV1 from "@/js/api/BidService";
-import RewardEditorModal from "@app/modules/Client/Bid/New/Offer/RewardEditorModal";
+import RewardEditorModal from "@app/Page/Bid/Show/Manager/Offer/RewardEditorModal";
 import {priceStringFilter} from "@app/util/filters";
 import PageService from "@app/service/Page/PageService";
 import { CONTRACT_TYPES_LIST } from "@app/util/constants";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
 import { BankSlugsEnum } from "@/js/api/Enums/BankSlugEnum";
 import SignServiceFactory from "./_service/_factories/SignServiceFactory";
-import DeliveryBlockFactory from "@app/modules/Client/Bid/New/Offer/DeliveryBlock/DeliveryBlockFactory.vue";
-import DesiredDiscountModal from "@app/modules/Client/Bid/New/Offer/DesiredDiscountModal/DesiredDiscountModal.vue";
+import DeliveryBlockFactory from "@app/Page/Bid/Show/Manager/Offer/DeliveryBlock/DeliveryBlockFactory.vue";
+import DesiredDiscountModal from "@app/Page/Bid/Show/Manager/Offer/DesiredDiscountModal/DesiredDiscountModal.vue";
 import {getBackendValidationErrorsPlain, handleRequestException} from "@app/util/helper";
-import AdminRewardEditorModal from "@app/modules/Client/Bid/New/Offer/RewardEditorModal/AdminRewardEditorModal.vue";
+import AdminRewardEditorModal from "@app/Page/Bid/Show/Manager/Offer/RewardEditorModal/AdminRewardEditorModal.vue";
 
 export default {
   name: "Offer",

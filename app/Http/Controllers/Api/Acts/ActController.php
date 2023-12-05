@@ -4,40 +4,35 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Acts;
 
-use App\Helpers\Helper;
-use App\Http\ApiResponse;
-use App\Models\Act;
 use App\Models\User;
-use ClassTransformer\Exceptions\ClassNotFoundException;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
+use App\Helpers\Helper;
+use App\Models\Acts\Act;
+use ReflectionException;
+use App\Http\ApiResponse;
 use Illuminate\Http\Request;
 use App\Enums\TaxSystemEnum;
 use App\Enums\AgentActTagsEnum;
+use App\Service\Act\ActService;
 use App\Enums\AgentActStatusEnum;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\File;
-use App\ActivityEvents\ActEvent;
-use App\Service\Act\ActService;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\Acts\ActListRequest;
 use App\Repository\Agent\AgentActRepository;
 use App\Http\Requests\Acts\CreateActRequest;
 use App\Http\Requests\Acts\ActGenerateRequest;
-use App\Http\Resources\Act\ActListResource;
-use App\Http\Resources\Act\AgentActResource;
 use PhpOffice\PhpSpreadsheet\Writer\Exception;
+use App\Http\Resources\AgentAct\ActListResource;
+use App\Http\Resources\AgentAct\AgentActResource;
 use PhpOffice\PhpWord\Exception\CopyFileException;
-use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
-use ReflectionException;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
-use App\Service\Documents\Agents\Catalog\AgentInvoiceDocument;
-use Modules\Telegram\Logger\Template\BusinessNotificationTemplate;
-use App\Service\Documents\Agents\Catalog\AgentPaymentInvoiceDocument;
-use function now;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
+use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
+
 use function auth;
 use function request;
-use function response;
 use function activity;
 
 /**
@@ -61,10 +56,10 @@ class ActController extends Controller
     /**
      * AgentActController constructor.
      *
-     * @param AgentActService $agentActService
+     * @param ActService $agentActService
      * @param AgentActRepository $agentActRepository
      */
-    public function __construct(AgentActService $agentActService, AgentActRepository $agentActRepository)
+    public function __construct(ActService $agentActService, AgentActRepository $agentActRepository)
     {
         $this->agentActService = $agentActService;
         $this->agentActRepository = $agentActRepository;
@@ -208,7 +203,7 @@ class ActController extends Controller
      * @param Act $agentAct
      *
      * @return JsonResponse
-     * @throws BankSignerNotFoundException
+
      * @throws Exception
      * @throws CopyFileException
      * @throws CreateTemporaryFileException

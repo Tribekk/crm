@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Api\Bids;
 
+use App\Http\Requests\Bid\BidSaveRequest;
 use App\Models\User;
 use App\Models\Bids\Bid;
 use App\Http\ApiResponse;
 use App\ActivityEvents\BidEvent;
 use App\Http\Resources\Bid\BidFullResource;
 use App\Service\Bid\Anketa\Fields\AnketaFieldsService;
+use App\Service\Bid\BidService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -81,6 +83,22 @@ final class BidController
         # TODO: END КОСТЫЛЬ
 
         return ApiResponse::success($data);
+    }
+
+    /**
+     * @param \App\Http\Requests\Bid\BidSaveRequest $request
+     * @param \App\Models\Bid                       $bid
+     * @param \App\Service\Bid\BidService           $service
+     *
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \Throwable
+     */
+    public function save(BidSaveRequest $request, Bid $bid, BidService $service): JsonResponse
+    {
+        BidEvent::saveBid($bid);
+        $service->updateFull($bid, $request->all());
+
+        return ApiResponse::success();
     }
 
 

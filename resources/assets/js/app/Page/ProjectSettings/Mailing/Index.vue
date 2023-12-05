@@ -48,6 +48,29 @@
     </div>
 
     <div class="grid grid-cols-12 gap-6 mt-5">
+
+      <router-link
+          :to="{name:'create-bid-bg-classic'}"
+          class="col-span-12 sm:col-span-6"
+      >
+        <div class="product-card">
+          <div class="product-card__content">
+            <h2 class="font-medium text-2xl">
+              Почтовый сервер
+            </h2>
+
+            <div class="product-card__description">
+              <p>
+                Базовый почтовый сервер системы
+              </p>
+            </div>
+            <p class="product-card__feature">
+              Подключен
+            </p>
+          </div>
+        </div>
+      </router-link>
+
       <router-link
         :to="{name:'create-bid-bg-classic'}"
         class="col-span-12 sm:col-span-6"
@@ -64,32 +87,7 @@
                 Сбор сообщений из разных каналов Битрикс24 и сохранение в CRM
               </p>
             </div>
-            <p class="product-card__feature">
-              Подключен
-            </p>
-          </div>
-        </div>
-      </router-link>
 
-      <router-link
-        :to="{name:'create-bid-bg-classic'}"
-        class="col-span-12 sm:col-span-6"
-      >
-        <div class="product-card">
-          <div class="product-card__content">
-            <img
-              src="@/images/partner/sendpulse-logo.png"
-              alt="sendpulse"
-              style="height:40px;"
-              role="presentation"
-            >
-
-            <div class="product-card__description">
-              <p>
-                Базовый почтовый сервер системы
-              </p>
-            </div>
-<!--            <p class="product-card__feature">от 2%</p>-->
           </div>
         </div>
       </router-link>

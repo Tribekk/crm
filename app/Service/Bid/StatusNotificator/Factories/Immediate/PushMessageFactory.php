@@ -3,7 +3,7 @@
 namespace App\Service\Bid\StatusNotificator\Factories\Immediate;
 
 use App\Enums\BidStatusEnum;
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Service\Bid\StatusNotificator\Messages\Push\BaseMessage;
 use App\Service\Bid\StatusNotificator\Messages\Push\Immediate\BankDeclinedMessage;
 use App\Service\Bid\StatusNotificator\Messages\Push\Immediate\PassedToBankMessage;
@@ -14,7 +14,7 @@ use App\Service\Bid\StatusNotificator\Messages\Push\Immediate\ReviewMessage;
 
 class PushMessageFactory
 {
-    
+
     public function __construct(
         protected Bid $bid,
     )

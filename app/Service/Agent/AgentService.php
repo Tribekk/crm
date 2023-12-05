@@ -30,7 +30,7 @@ class AgentService
     {
         return AgentUser::with('curator')->where('id', '=', $id)->first();
     }
-    
+
     /**
      * Создать агента
      *
@@ -50,23 +50,23 @@ class AgentService
             )
         );
     }
-    
+
     /**
      * @param int         $id
      * @param UpdateAgent $data
      *
      * @return AgentUser
      */
-    public function update(int $id, UpdateAgent $data)
+    public function update(string $id, UpdateAgent $data)
     {
         /** @var \App\Models\AgentUser $agent */
         $agent = AgentUser::find($id);
-        
+
         $tags = [
             'tags' => $data->tags,
         ];
         $agent->update($tags);
-        
+
         $newEntityData = [
             'inn' => $data->inn,
             'kpp' => $data->kpp,
@@ -75,7 +75,7 @@ class AgentService
             'address' => $data->address,
         ];
         $agent->entity->update(Helper::removeNullableValue($newEntityData));
-        
+
         $fio = $data->lastName . ' ' . $data->firstName . ' ' . $data->middleName;
         $newAgentData = [
             'status' => $data->status,
@@ -94,11 +94,10 @@ class AgentService
             'banks' => $data->banks,
             'products' => $data->products,
             'month_sum' => $data->monthSum,
-            'site' => $data->site,
             'registration_date' => empty($data->registrationDate) ? null : $data->registrationDate,
         ];
         $agent->update($newAgentData);
-        
+
         $newUserData = [
             'phone' => $data->phone,
             'birth_date' => $data->birthDate,
@@ -106,7 +105,7 @@ class AgentService
         $agent->user->update($newUserData);
         return $agent;
     }
-    
+
     /**
      * Заблокировать/разблокировать агента
      *
@@ -128,7 +127,7 @@ class AgentService
         $agent->check_ecp_when_act_signing = !$agent->check_ecp_when_act_signing;
         $agent->save();
     }
-    
+
     /**
      * Обновить статус агента
      *
@@ -140,7 +139,7 @@ class AgentService
         $agent->status = $status;
         $agent->save();
     }
-    
+
     /**
      * Обновить признак активности агента
      *
@@ -152,7 +151,7 @@ class AgentService
         $agent->activity = $activity;
         $agent->save();
     }
-    
+
     /**
      * Обновить статус агента
      *
@@ -164,7 +163,7 @@ class AgentService
         $agent->priority_status = $status;
         $agent->save();
     }
-    
+
     /**
      * Получаем признаки агента
      *
@@ -180,8 +179,8 @@ class AgentService
             ->first()
             ->toArray();
     }
-    
-    
+
+
     /**
      * Получить список заявок агента, в которых он является
      * - родительским агентом для суб, пользователя

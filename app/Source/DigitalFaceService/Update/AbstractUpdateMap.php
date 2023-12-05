@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Source\DigitalFaceService\Update;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use ReflectionException;
 use App\Models\Base\Address;
 use App\Source\DigitalFaceService\Update\UL\BaseULMap;

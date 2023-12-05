@@ -7,18 +7,18 @@
         <div class="create-bid-dashboard">
           <div class="create-bid-dashboard-content">
             <router-link
-              tabindex="0"
-              aria-label="В настройки"
-              class="create-bid-dashboard-link"
-              :to="{name:'project-settings-index'}"
+                tabindex="0"
+                aria-label="В настройки"
+                class="create-bid-dashboard-link"
+                :to="{name:'project-settings-index'}"
             >
               <span
-                aria-hidden="true"
-                class="create-bid-dashboard-link__back"
+                  aria-hidden="true"
+                  class="create-bid-dashboard-link__back"
               >
                 <svg focusable="false" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path
-                  fill-rule="evenodd" clip-rule="evenodd"
-                  d="M14.121 8.707a1 1 0 0 0-1.414-1.414L8 12l4.707 4.707a1 1 0 0 0 1.414-1.414L10.828 12l3.293-3.293Z"></path>
+                    fill-rule="evenodd" clip-rule="evenodd"
+                    d="M14.121 8.707a1 1 0 0 0-1.414-1.414L8 12l4.707 4.707a1 1 0 0 0 1.414-1.414L10.828 12l3.293-3.293Z"></path>
                 </svg>
               </span>
               <span class="create-bid-dashboard-link__title">В настройки</span>
@@ -26,20 +26,21 @@
 
             <div class="create-bid-dashboard-card">
               <h1 class="create-bid-dashboard-title">
-                CRM
+                Метрики Сайта
               </h1>
               <div class="create-bid-dashboard-description">
                 <p>
-                  Получение обратной связи пользователей по удобному вам каналу
+                  Оценки посещаемости веб-сайтов и анализа поведения пользователей с помощью Яндекс.Метрика, Google
+                  Analytics
                 </p>
               </div>
             </div>
           </div>
           <img
-            src="@/images/illustrations/bpm-crm.png"
-            alt=""
-            role="presentation"
-            class="create-bid-dashboard-image"
+              src="@/images/illustrations/chart-growth-report-financial.png"
+              alt=""
+              role="presentation"
+              class="create-bid-dashboard-image"
           >
 
         </div>
@@ -49,19 +50,52 @@
 
     <div class="grid grid-cols-12 gap-6 mt-5">
       <router-link
-        :to="{name:'project-metrika-yandex-setting-index'}"
-        class="col-span-12 sm:col-span-6"
+          :to="{name:'project-metrika-yandex-setting-index'}"
+          class="col-span-12 sm:col-span-6"
       >
         <div class="product-card">
           <div class="product-card__content">
-            <svg xmlns="http://www.w3.org/2000/svg" width="130" height="28" viewBox="0 0 130 28" fill="none"><mask id="a" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="1" width="26" height="27"><ellipse cx="13" cy="14.001" rx="13" ry="13" fill="#fff"/></mask><g mask="url(#a)"><path fill="url(#b)" d="M0 1.002h26v26H0z"/><path d="M0 17h8v10H0V17z" fill="url(#c)"/><path d="M8 13.8c0-1.68 0-2.52.327-3.162a3 3 0 0 1 1.311-1.311C10.28 9 11.12 9 12.8 9H18v18H8V13.8z" fill="url(#d)"/><path d="M18 1h8v26h-8V1z" fill="url(#e)"/></g><path d="M39.826 23.444h2.966l3.916-14.492v14.492h3.246V4H45.42l-3.944 14.576L37.504 4H33v19.444h2.91V8.951l3.916 14.492zm23.697-.952V19.78c-1.035.699-2.77 1.314-4.392 1.314-2.434 0-3.357-1.147-3.497-3.497h8.03v-1.762c0-4.896-2.155-6.742-5.484-6.742-4.056 0-5.987 3.105-5.987 7.357 0 4.896 2.406 7.274 6.659 7.274 2.126 0 3.692-.56 4.672-1.23zm-5.399-10.77c1.65 0 2.154 1.37 2.154 3.133v.28h-4.644c.084-2.239.895-3.414 2.49-3.414zm17.383.279v-2.63H64.344v2.63h3.917v11.443h3.33V12h3.916zm5.048-2.63h-3.077V27.5h3.329v-5.707c.84 1.259 2.07 1.93 3.497 1.93 3.245 0 5.483-2.602 5.483-7.33 0-4.7-2.182-7.301-5.315-7.301-1.567 0-2.854.727-3.749 2.098l-.168-1.819zm2.91 11.722c-1.763 0-2.658-1.426-2.658-4.672 0-3.273.951-4.7 2.825-4.7 1.819 0 2.714 1.427 2.714 4.672 0 3.274-.951 4.7-2.881 4.7zm8.547-11.722v14.072h2.966l5.091-8.7v8.7h3.218V9.372h-2.966l-5.091 8.701v-8.7h-3.218zm22.323 14.073h3.777l-5.343-7.47 4.7-6.603h-3.358l-4.7 6.603V9.37h-3.329v14.072h3.329v-6.798l4.924 6.799zm15.134-9.596c0-3.414-1.734-4.7-5.259-4.7-2.21 0-3.945.699-4.952 1.287v2.77c.895-.672 2.854-1.4 4.56-1.4 1.595 0 2.322.56 2.322 2.07v.784h-.531c-5.092 0-7.358 1.678-7.358 4.532s1.734 4.448 4.308 4.448c1.959 0 2.798-.643 3.441-1.315h.14c.028.364.14.84.252 1.12h3.245a35.39 35.39 0 0 1-.168-3.442v-6.154zm-3.329 6.238c-.42.616-1.203 1.12-2.378 1.12-1.399 0-2.098-.784-2.098-1.987 0-1.595 1.147-2.182 4.001-2.182h.475v3.05z" fill="#1B202B"/><defs><linearGradient id="b" x1="18.633" y1="19.851" x2="-2.817" y2="-10.049" gradientUnits="userSpaceOnUse"><stop stop-color="#4643B9"/><stop offset="1" stop-color="#1E8AFF"/></linearGradient><linearGradient id="c" x1="8.527" y1="23.54" x2="-15.121" y2="19.421" gradientUnits="userSpaceOnUse"><stop stop-color="#FF002E"/><stop offset="1" stop-color="#FFADA1"/></linearGradient><linearGradient id="d" x1="69.5" y1="66.5" x2="75.453" y2="17.813" gradientUnits="userSpaceOnUse"><stop stop-color="#3C3BA0"/><stop offset=".49" stop-color="#1E8AFF"/><stop offset="1" stop-color="#00B2FF"/></linearGradient><linearGradient id="e" x1="18" y1="2.337" x2="40.642" y2="14.037" gradientUnits="userSpaceOnUse"><stop stop-color="#FFEA1A"/><stop offset="1" stop-color="#FFB800"/></linearGradient></defs></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="130" height="28" viewBox="0 0 130 28" fill="none">
+              <mask id="a" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="1" width="26" height="27">
+                <ellipse cx="13" cy="14.001" rx="13" ry="13" fill="#fff"/>
+              </mask>
+              <g mask="url(#a)">
+                <path fill="url(#b)" d="M0 1.002h26v26H0z"/>
+                <path d="M0 17h8v10H0V17z" fill="url(#c)"/>
+                <path d="M8 13.8c0-1.68 0-2.52.327-3.162a3 3 0 0 1 1.311-1.311C10.28 9 11.12 9 12.8 9H18v18H8V13.8z"
+                      fill="url(#d)"/>
+                <path d="M18 1h8v26h-8V1z" fill="url(#e)"/>
+              </g>
+              <path
+                  d="M39.826 23.444h2.966l3.916-14.492v14.492h3.246V4H45.42l-3.944 14.576L37.504 4H33v19.444h2.91V8.951l3.916 14.492zm23.697-.952V19.78c-1.035.699-2.77 1.314-4.392 1.314-2.434 0-3.357-1.147-3.497-3.497h8.03v-1.762c0-4.896-2.155-6.742-5.484-6.742-4.056 0-5.987 3.105-5.987 7.357 0 4.896 2.406 7.274 6.659 7.274 2.126 0 3.692-.56 4.672-1.23zm-5.399-10.77c1.65 0 2.154 1.37 2.154 3.133v.28h-4.644c.084-2.239.895-3.414 2.49-3.414zm17.383.279v-2.63H64.344v2.63h3.917v11.443h3.33V12h3.916zm5.048-2.63h-3.077V27.5h3.329v-5.707c.84 1.259 2.07 1.93 3.497 1.93 3.245 0 5.483-2.602 5.483-7.33 0-4.7-2.182-7.301-5.315-7.301-1.567 0-2.854.727-3.749 2.098l-.168-1.819zm2.91 11.722c-1.763 0-2.658-1.426-2.658-4.672 0-3.273.951-4.7 2.825-4.7 1.819 0 2.714 1.427 2.714 4.672 0 3.274-.951 4.7-2.881 4.7zm8.547-11.722v14.072h2.966l5.091-8.7v8.7h3.218V9.372h-2.966l-5.091 8.701v-8.7h-3.218zm22.323 14.073h3.777l-5.343-7.47 4.7-6.603h-3.358l-4.7 6.603V9.37h-3.329v14.072h3.329v-6.798l4.924 6.799zm15.134-9.596c0-3.414-1.734-4.7-5.259-4.7-2.21 0-3.945.699-4.952 1.287v2.77c.895-.672 2.854-1.4 4.56-1.4 1.595 0 2.322.56 2.322 2.07v.784h-.531c-5.092 0-7.358 1.678-7.358 4.532s1.734 4.448 4.308 4.448c1.959 0 2.798-.643 3.441-1.315h.14c.028.364.14.84.252 1.12h3.245a35.39 35.39 0 0 1-.168-3.442v-6.154zm-3.329 6.238c-.42.616-1.203 1.12-2.378 1.12-1.399 0-2.098-.784-2.098-1.987 0-1.595 1.147-2.182 4.001-2.182h.475v3.05z"
+                  fill="#1B202B"/>
+              <defs>
+                <linearGradient id="b" x1="18.633" y1="19.851" x2="-2.817" y2="-10.049" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#4643B9"/>
+                  <stop offset="1" stop-color="#1E8AFF"/>
+                </linearGradient>
+                <linearGradient id="c" x1="8.527" y1="23.54" x2="-15.121" y2="19.421" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF002E"/>
+                  <stop offset="1" stop-color="#FFADA1"/>
+                </linearGradient>
+                <linearGradient id="d" x1="69.5" y1="66.5" x2="75.453" y2="17.813" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3C3BA0"/>
+                  <stop offset=".49" stop-color="#1E8AFF"/>
+                  <stop offset="1" stop-color="#00B2FF"/>
+                </linearGradient>
+                <linearGradient id="e" x1="18" y1="2.337" x2="40.642" y2="14.037" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFEA1A"/>
+                  <stop offset="1" stop-color="#FFB800"/>
+                </linearGradient>
+              </defs>
+            </svg>
 
             <div class="product-card__description">
               <p>
                 Оценка посещаемости веб-сайта и анализа поведения пользователей
               </p>
             </div>
-            <p class="product-card__feature">
+            <p v-if="metric.yandex.enabled" class="product-card__feature">
               Подключен
             </p>
           </div>
@@ -69,16 +103,16 @@
       </router-link>
 
       <router-link
-        :to="{name:'project-metrika-google-setting-index'}"
-        class="col-span-12 sm:col-span-6"
+          :to="{name:'project-metrika-google-setting-index'}"
+          class="col-span-12 sm:col-span-6"
       >
         <div class="product-card">
           <div class="product-card__content">
             <img
-              src="@/images/partner/Google-Analytics.png"
-              alt="amoCrm"
-              style="height:50px;"
-              role="presentation"
+                src="@/images/partner/Google-Analytics.png"
+                alt="amoCrm"
+                style="height:50px;"
+                role="presentation"
             >
 
             <div class="product-card__description">
@@ -86,7 +120,9 @@
                 Бесплатный сервис, предоставляемый Google для создания детальной статистики посетителей веб-сайтов
               </p>
             </div>
-<!--            <p class="product-card__feature">от 2%</p>-->
+            <p v-if="metric.google.enabled" class="product-card__feature">
+              Подключен
+            </p>
           </div>
         </div>
       </router-link>
@@ -99,6 +135,14 @@
 
 export default {
   name: 'Index',
+  data() {
+    return {
+      metric: {}
+    }
+  },
+  created() {
+    this.metric = window.projectConfig.metric
+  }
 };
 </script>
 
@@ -190,7 +234,7 @@ export default {
   position: absolute;
   bottom: 0px;
   right: 0px;
-  max-height: 280px;
+  max-height: 150px;
   height: 100%;
   transform: translateX(calc(60% - 150px));
 }

@@ -36,6 +36,11 @@ return [
             'throw' => false,
         ],
 
+        'templates' => [
+            'driver' => 'local',
+            'root' => __DIR__ . '/../storage-static/doc_templates',
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

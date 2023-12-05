@@ -3,7 +3,7 @@
 namespace App\Service\Bid\StatusNotificator\Messages\Push\Delayed;
 
 use App\Enums\DelayedNotificationThresholdEnum;
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Service\Bid\StatusNotificator\Messages\Push\BaseMessage;
 use App\Models\DelayedNotification;
 use RuntimeException;
@@ -11,7 +11,7 @@ use RuntimeException;
 class ReturnedToReworkMessage extends BaseMessage
 {
     private DelayedNotificationThresholdEnum $threshold;
-    
+
     public function __construct(
         private DelayedNotification $delayedNotification,
     )

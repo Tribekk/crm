@@ -1,4 +1,4 @@
-import BaseSignService from '@app/modules/Client/Bid/New/Offer/_service/Base/SignService'
+import BaseSignService from '@app/Page/Bid/Show/Manager/Offer/_service/Base/SignService'
 
 class SignService extends BaseSignService
 {

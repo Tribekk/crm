@@ -2,7 +2,7 @@
 
 namespace App\Service\Bid\StatusNotificator\Messages\Mail\Immediate;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Notifications\Mail\BidMailMessage;
 
 class PassedToBankMessage extends BidMailMessage

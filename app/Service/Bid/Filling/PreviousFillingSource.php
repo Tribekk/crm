@@ -254,9 +254,7 @@ class PreviousFillingSource implements FillingSourceInterface
 
         $data['number_employees'] = $data['number_employees_int'];
 
-        $principal = ClassTransformer::transform(PrincipalDto::class, $data);
-
-        return $principal;
+        return ClassTransformer::transform(PrincipalDto::class, $data);
     }
 
 
@@ -284,14 +282,13 @@ class PreviousFillingSource implements FillingSourceInterface
         $share->percentagePlain = $directorData['share'];
         $directorData['share'] = $share;
 
+
         $directorData['birth_date'] = $sourceDirector->birth_date ? Carbon::parse($directorData['birth_date']) : null;
         $directorData['document_date'] = $sourceDirector->document_date ? Carbon::parse($directorData['document_date']) : null;
         $directorData['document_expiration_date'] = $sourceDirector->document_expiration_date ? Carbon::parse($directorData['document_expiration_date']) : null;
         $directorData['eio_protocol_date'] = $sourceDirector->eio_protocol_date ? Carbon::parse($directorData['eio_protocol_date']) : null;
-
-        $director = ClassTransformer::transform(DirectorDto::class, $directorData);
-
-        return $director;
+//dd(ClassTransformer::transform(DirectorDto::class, $directorData));
+        return ClassTransformer::transform(DirectorDto::class, $directorData);
     }
 
     /**

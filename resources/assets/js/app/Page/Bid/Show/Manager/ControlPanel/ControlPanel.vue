@@ -243,7 +243,7 @@ import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import ApiBidService from "@/js/api/Bid/BidService";
 import YoInput from "@app/components/_ui/YoInput.vue";
 import Accordion from "@app/components/Business/Bid/_components/Accordion.vue";
-import DocumentsSection from "@app/modules/Client/Bid/New/ControlPanel/DocumentsSection/DocumentsSection.vue";
+import DocumentsSection from "@app/Page/Bid/Show/Manager/ControlPanel/DocumentsSection/DocumentsSection.vue";
 import {handleRequestException} from "@app/util/helper";
 import {parseISO, differenceInMinutes} from "date-fns";
 

@@ -4,26 +4,26 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Agent;
 
+use App\Http\Resources\AgentAct\ActListResource;
+use App\Http\Resources\AgentAct\AgentActResource;
+use App\Models\Acts\Act;
 use App\Http\ApiResponse;
-use App\Models\AgentAct;
 use App\Enums\AgentActStatusEnum;
-use ClassTransformer\Exceptions\ClassNotFoundException;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
+use App\Service\Act\ActService;
+use App\Service\Act\Documents\AgentPaymentInvoiceDocument;
+use App\Service\Agent\PackageOfDocuments\Documents\Catalog\AgentInvoiceDocument;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\File;
-use App\Service\Agent\AgentActService;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\Acts\ActListRequest;
-use App\Repository\Agent\AgentActRepository;
-use App\Http\Resources\AgentAct\ActListResource;
-use App\Http\Resources\AgentAct\AgentActResource;
-use PhpOffice\PhpWord\Exception\CopyFileException;
-use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
 use PhpOffice\PhpWord\Exception\Exception;
+use App\Repository\Agent\AgentActRepository;
+use PhpOffice\PhpWord\Exception\CopyFileException;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
-use App\Service\Documents\Agents\Catalog\AgentInvoiceDocument;
-use App\Service\Documents\Agents\Catalog\AgentPaymentInvoiceDocument;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
+use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
 
 use function request;
 use function response;
@@ -36,9 +36,9 @@ use function response;
 class AgentActController extends Controller
 {
     /**
-     * @var \App\Service\Agent\AgentActService
+     * @var ActService
      */
-    protected AgentActService $agentActService;
+    protected ActService $agentActService;
 
     /**
      * @var \App\Repository\Agent\AgentActRepository
@@ -49,10 +49,10 @@ class AgentActController extends Controller
     /**
      * AgentActController constructor.
      *
-     * @param \App\Service\Agent\AgentActService $agentActService
-     * @param \App\Repository\Agent\AgentActRepository $agentActRepository
+     * @param ActService $agentActService
+     * @param AgentActRepository $agentActRepository
      */
-    public function __construct(AgentActService $agentActService, AgentActRepository $agentActRepository)
+    public function __construct(ActService $agentActService, AgentActRepository $agentActRepository)
     {
         $this->agentActService = $agentActService;
         $this->agentActRepository = $agentActRepository;
@@ -73,7 +73,7 @@ class AgentActController extends Controller
     }
 
     /**
-     * @param AgentAct $agentAct
+     * @param Act $agentAct
      *
      * @return BinaryFileResponse
      * @throws ClassNotFoundException
@@ -82,7 +82,7 @@ class AgentActController extends Controller
      * @throws Exception
      * @throws \ReflectionException
      */
-    public function download(AgentAct $agentAct): BinaryFileResponse
+    public function download(Act $agentAct): BinaryFileResponse
     {
         $path = $this->agentActService->get($agentAct);
         return ApiResponse::download(Storage::disk('local')->path($path), File::basename($path));
@@ -92,11 +92,11 @@ class AgentActController extends Controller
      *
      * Скачать подписанный акт
      *
-     * @param AgentAct $agentAct
+     * @param Act $agentAct
      *
      * @return BinaryFileResponse
      */
-    public function downloadSig(AgentAct $agentAct): BinaryFileResponse
+    public function downloadSig(Act $agentAct): BinaryFileResponse
     {
         return ApiResponse::download(Storage::disk('local')->path($agentAct->sig_path));
     }
@@ -105,12 +105,12 @@ class AgentActController extends Controller
      *
      * Акт в Base64
      *
-     * @param AgentAct $agentAct
+     * @param Act $agentAct
      *
      * @return JsonResponse
      * @throws FileNotFoundException
      */
-    public function getBase64(AgentAct $agentAct): JsonResponse
+    public function getBase64(Act $agentAct): JsonResponse
     {
         if ($agentAct->notSigned() && $agentAct->fileExists()) {
             return ApiResponse::success([
@@ -134,11 +134,11 @@ class AgentActController extends Controller
     /**
      * Сохранить подписанный акт
      *
-     * @param AgentAct $agentAct
+     * @param Act $agentAct
      *
      * @return JsonResponse
      */
-    public function saveSigned(AgentAct $agentAct)
+    public function saveSigned(Act $agentAct)
     {
         $this->agentActService->saveSignature($agentAct, base64_decode(request()->signature));
         $agentAct->sig_path = $agentAct->path . '.sig';
@@ -181,13 +181,13 @@ class AgentActController extends Controller
     /**
      * Сформировать и скачать счет
      *
-     * @param AgentAct $agentAct
+     * @param Act $agentAct
      *
      * @return BinaryFileResponse
      * @throws CopyFileException
      * @throws CreateTemporaryFileException
      */
-    public function downloadPaymentInvoice(AgentAct $agentAct): BinaryFileResponse
+    public function downloadPaymentInvoice(Act $agentAct): BinaryFileResponse
     {
         $paymentInvoice = new AgentPaymentInvoiceDocument($agentAct);
         if (!$paymentInvoice->exists()) {
@@ -199,12 +199,12 @@ class AgentActController extends Controller
     /**
      * Сформировать и скачать счет-фактуру
      *
-     * @param AgentAct $agentAct
+     * @param Act $agentAct
      *
      * @return BinaryFileResponse
      * @throws \PhpOffice\PhpSpreadsheet\Writer\Exception
      */
-    public function downloadInvoice(AgentAct $agentAct): BinaryFileResponse
+    public function downloadInvoice(Act $agentAct): BinaryFileResponse
     {
         $invoice = new AgentInvoiceDocument($agentAct);
         if (!$invoice->exists()) {

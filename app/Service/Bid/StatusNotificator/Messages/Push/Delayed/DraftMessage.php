@@ -2,7 +2,7 @@
 
 namespace App\Service\Bid\StatusNotificator\Messages\Push\Delayed;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Service\Bid\StatusNotificator\Messages\Push\BaseMessage;
 use App\Models\DelayedNotification;
 
@@ -14,7 +14,7 @@ class DraftMessage extends BaseMessage
     {
         /** @var Bid $bid */
         $bid = $this->delayedNotification->notifiable;
-        
+
         parent::__construct($bid);
 
         $this->title = sprintf('Заявка %s', $this->bid->number_request);

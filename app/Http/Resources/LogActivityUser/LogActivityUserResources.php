@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\LogActivityUser;
 
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Enums\BankSlugEnum;
 use App\Enums\BidStatusTitleEnum;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -74,7 +74,7 @@ class LogActivityUserResources extends JsonResource
             'subjectTypeTitle' => $subjectTypeTitle,
         ];
     }
-    
+
     /**
      * Получить нормализованное значение
      *
@@ -94,7 +94,7 @@ class LogActivityUserResources extends JsonResource
                 return BankSlugEnum::from($value)->getTitle() ?? '-';
             }
         }
-        
+
         if (is_bool($value)) {
             return $value ? 'Да' : 'Нет';
         }
@@ -106,5 +106,5 @@ class LogActivityUserResources extends JsonResource
         }
         return (string)$value;
     }
-    
+
 }

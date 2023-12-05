@@ -3,7 +3,7 @@
 namespace App\Service\Bid\StatusNotificator;
 
 use App\Enums\DelayedNotificationChannelEnum;
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Models\DelayedNotification;
 use App\Notifications\Events\ChangeBidStatusNotification;
 use App\Service\Bid\StatusNotificator\DTO\NotificationDTO;

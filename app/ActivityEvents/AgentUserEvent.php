@@ -26,7 +26,7 @@ class AgentUserEvent
             ->event('users-auth-link')
             ->log('Получение ссылки на авторизацию');
     }
-    
+
     /**
      * @param \App\Models\AgentUser $agent
      */
@@ -38,4 +38,5 @@ class AgentUserEvent
             ->event('agent-show')
             ->log('Просмотр профиля агента');
     }
+
 }

@@ -68,7 +68,7 @@ class BidCreatedStatisticRepository extends BaseAbstract
             left join agent_users on agent_users.user_id = bids.user_id
             where hide=false AND multi_bank_parent_id is null AND '.
                 'users.email != \'test@yofin.ru\' AND '.
-                'agent_users.curator_id=' . $curatorId . ' and ' .
+                'agent_users.manager_id=' . $curatorId . ' and ' .
                 $whereBank .
                 $whereSum .
                 'bids.created_at BETWEEN \'' . $start . '\' AND \'' . $end . '\' group by date) as stat on stat.date = TO_CHAR(i, ' . $dateFormat . ')'

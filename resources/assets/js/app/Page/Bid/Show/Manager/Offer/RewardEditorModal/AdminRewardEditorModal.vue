@@ -149,16 +149,16 @@
 <script>
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import CommissionBlock
-  from "@app/modules/Client/Bid/New/Offer/RewardEditorModal/_components/CommissionBlock.vue";
-import YoCoinBlock from "@app/modules/Client/Bid/New/Offer/RewardEditorModal/_components/YoCoinBlock.vue";
+  from "@app/Page/Bid/Show/Manager/Offer/RewardEditorModal/_components/CommissionBlock.vue";
+import YoCoinBlock from "@app/Page/Bid/Show/Manager/Offer/RewardEditorModal/_components/YoCoinBlock.vue";
 import _ from 'lodash';
 import { BankSlugsEnum } from "@/js/api/Enums/BankSlugEnum";
 import AdminCommissionBlock
-  from "@app/modules/Client/Bid/New/Offer/RewardEditorModal/_components/AdminCommissionBlock.vue";
+  from "@app/Page/Bid/Show/Manager/Offer/RewardEditorModal/_components/AdminCommissionBlock.vue";
 import { daysFilter, priceFilter } from "@app/util/filters";
 import SvgRub from "@app/components/svg/SvgRub.vue";
 import SvgCalendar from "@app/components/svg/SvgCalendar.vue";
-const ChangeAgentRateModal = () => import('@app/modules/Client/Bid/New/Offer/RewardEditorModal/ChangeAgentRateModal.vue');
+const ChangeAgentRateModal = () => import('@app/Page/Bid/Show/Manager/Offer/RewardEditorModal/ChangeAgentRateModal.vue');
 
 export default {
   name: "AdminRewardEditorModal",

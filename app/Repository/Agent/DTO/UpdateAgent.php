@@ -6,7 +6,7 @@ namespace App\Repository\Agent\DTO;
 
 class UpdateAgent
 {
-    public ?int $id = null;
+    public ?string $id = null;
     public ?string $inn = null;
     public ?string $kpp = null;
     public ?int $status = null;
@@ -28,9 +28,8 @@ class UpdateAgent
     public ?string $comment = null;
     public ?string $banks = null;
     public ?string $products = null;
-    public ?string $site = null;
     public ?string $monthSum = null;
     public ?array $tags = null;
     public ?string $registrationDate = null;
-    
+
 }

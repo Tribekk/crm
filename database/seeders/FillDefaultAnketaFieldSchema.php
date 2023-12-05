@@ -143,7 +143,6 @@ class FillDefaultAnketaFieldSchema extends Seeder
                         ["name" => "documentCode"],
                         ["name" => "documentIssued"],
                         ["name" => "address"],
-                        ["name" => "snils"],
                     ],
                 ],
                 'documents' => [

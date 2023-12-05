@@ -1,11 +1,11 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Agent\AgentController;
-use App\Http\Controllers\Api\Agent\AgentDocumentController;
 use App\Http\Controllers\Api\Agent\ClientAgentController;
+use App\Http\Controllers\Api\Agent\AgentDocumentController;
 use App\Http\Controllers\Api\Agent\ClientAgentDocumentController;
 use App\Http\Controllers\Api\Statistics\AgentStatisticController;
-use Illuminate\Support\Facades\Route;
 
 \Illuminate\Support\Facades\Auth::user();
 Route::prefix('auth/agent')
@@ -29,6 +29,7 @@ Route::prefix('agents')
     /*->middleware(['user_type:admin'])*/
     ->group(static function () {
         Route::get('/', [AgentController::class, 'index']);//->middleware(['can:agents.read']);
+        Route::post('/', [AgentController::class, 'create']);//->middleware(['can:agents.read']);
         Route::get('/upcoming-birthdays', [AgentController::class, 'getUpcomingBirthdays']);
         Route::get('/group-by-status', [AgentController::class, 'groupByStatus']);//->middleware(['can:agents.read']);
         Route::prefix('search')->group(function () {
@@ -54,7 +55,7 @@ Route::prefix('agents')
                 Route::post('/activity', [AgentController::class, 'updateActivity']);//->middleware(['can:update,agent', 'can:agents.change-status']);
                 Route::post('/priority-status', [AgentController::class, 'updateAgentPriorityStatus']);//->middleware(['can:update,agent', 'can:agents.change-status']);
                 Route::get('/auth/token', [AgentController::class, 'getAuthToken']);//->middleware(['can:view,agent', 'can:users.auth']);
-                Route::post('/curator/{curator}', [AgentController::class, 'changeCurator']);//->middleware(['can:agents.update', 'can:agents.change-curator']);
+                Route::post('/manager/{manager}', [AgentController::class, 'changeManager']);//->middleware(['can:agents.update', 'can:agents.change-curator']);
 
                 Route::get('/documents', [AgentDocumentController::class, 'index']);
                 Route::get('/documents/generate', [AgentDocumentController::class, 'generate']);

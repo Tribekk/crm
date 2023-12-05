@@ -77,8 +77,8 @@
 </template>
 
 <script>
-import CommonMixin from '@app/modules/Client/Bid/New/Questionnaire/Sections/_mixins/common';
-import Field from "@app/modules/Client/Bid/New/Helpers/Field.vue";
+import CommonMixin from '@app/Page/Bid/Show/Manager/Questionnaire/Sections/_mixins/common';
+import Field from "@app/Page/Bid/Show/Manager/Helpers/Field.vue";
 import Accordion from "@app/components/Business/Bid/_components/Accordion.vue";
 import _ from "lodash";
 

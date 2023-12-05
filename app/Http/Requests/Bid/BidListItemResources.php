@@ -49,6 +49,7 @@ class BidListItemResources extends JsonResource
             'releaseDate' => $this->release_date,
             'purchase' => $this->purchase,
             'biddingDate' => $this->bidding_date,
+            'favorite' => $this->favorite,
             'principal' =>
                 [
                     'id' => $this->principal_id,

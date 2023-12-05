@@ -34,21 +34,21 @@
 
 <script>
 
-import ApplicantInfo from "@app/modules/Client/Bid/New/Questionnaire/Sections/ApplicantInfo/ApplicantInfo.vue";
-import BidInfo from "@app/modules/Client/Bid/New/Questionnaire/Sections/BidInfo/BidInfo.vue";
-import ShareholdersInfo from "@app/modules/Client/Bid/New/Questionnaire/Sections/ShareholdersInfo/ShareholdersInfo.vue";
-import DirectorInfo from "@app/modules/Client/Bid/New/Questionnaire/Sections/DirectorInfo/DirectorInfo.vue";
-import BeneficiariesInfo from "@app/modules/Client/Bid/New/Questionnaire/Sections/BeneficiariesInfo/BeneficiariesInfo.vue";
+import ApplicantInfo from "@app/Page/Bid/Show/Manager/Questionnaire/Sections/ApplicantInfo/ApplicantInfo.vue";
+import BidInfo from "@app/Page/Bid/Show/Manager/Questionnaire/Sections/BidInfo/BidInfo.vue";
+import ShareholdersInfo from "@app/Page/Bid/Show/Manager/Questionnaire/Sections/ShareholdersInfo/ShareholdersInfo.vue";
+import DirectorInfo from "@app/Page/Bid/Show/Manager/Questionnaire/Sections/DirectorInfo/DirectorInfo.vue";
+import BeneficiariesInfo from "@app/Page/Bid/Show/Manager/Questionnaire/Sections/BeneficiariesInfo/BeneficiariesInfo.vue";
 import PrincipalService from "@app/service/Bid/PrincipalService";
-import BasicInfo from "@app/modules/Client/Bid/New/Questionnaire/Sections/BasicInfo";
+import BasicInfo from "@app/Page/Bid/Show/Manager/Questionnaire/Sections/BasicInfo";
 import {mapGetters} from "vuex";
 import {ValidationObserver} from "vee-validate";
 import _ from 'lodash';
-import Licenses from "@app/modules/Client/Bid/New/Questionnaire/Sections/Licenses/Licenses.vue";
+import Licenses from "@app/Page/Bid/Show/Manager/Questionnaire/Sections/Licenses/Licenses.vue";
 import ValidationService from "@app/service/Bid/Validation/ValidationService";
 import { isMobile } from "mobile-device-detect";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
-import SaveButton from "@app/modules/Client/Bid/New/_components/Controls.vue";
+import SaveButton from "@app/Page/Bid/Show/Manager/_components/Controls.vue";
 
 export default {
   name: "ClientQuestionnaire",

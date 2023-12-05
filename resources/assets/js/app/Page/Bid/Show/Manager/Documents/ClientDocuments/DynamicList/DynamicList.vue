@@ -33,7 +33,7 @@
 
 <script>
 import {mapActions, mapGetters} from "vuex";
-import DocumentWrapper from "@app/modules/Client/Bid/New/Documents/DocumentWrapper/DocumentWrapper.vue";
+import DocumentWrapper from "@app/Page/Bid/Show/Manager/Documents/DocumentWrapper/DocumentWrapper.vue";
 import YoFile from "@app/components/_ui/YoFile.vue";
 import ApiDocumentsService from "@/js/api/Bid/DocumentsService";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";

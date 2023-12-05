@@ -2,14 +2,13 @@
 
 namespace App\Service\Act\Documents;
 
-use App\Enums\TaxSystemEnum;
+use App\Helpers\WordFormatters;
 use Carbon\Carbon;
 use App\Helpers\Helper;
-use App\Models\AgentAct;
-use App\Helpers\WordFormatters;
+use App\Models\Acts\Act;
+use App\Enums\TaxSystemEnum;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpWord\TemplateProcessor;
-use App\Service\Documents\Agents\AbstractAgentDocument;
 
 /**
  * Class AgentScoreReport
@@ -32,7 +31,7 @@ class AgentPaymentInvoiceDocument extends AbstractAgentDocument
     protected $agent;
 
     /**
-     * @var \App\Models\AgentAct
+     * @var \App\Models\Acts\Act
      */
     protected $agentAct;
 
@@ -47,7 +46,7 @@ class AgentPaymentInvoiceDocument extends AbstractAgentDocument
     protected ?Carbon $documentDate;
 
     /**
-     * @var \App\Models\Entity
+     * @var \App\Models\Entity\Entity
      */
     protected $agentEntity;
 
@@ -59,9 +58,9 @@ class AgentPaymentInvoiceDocument extends AbstractAgentDocument
     /**
      * AgentPaymentInvoice constructor.
      *
-     * @param \App\Models\AgentAct $agentAct
+     * @param Act $agentAct
      */
-    public function __construct(AgentAct $agentAct)
+    public function __construct(Act $agentAct)
     {
         $this->agentAct = $agentAct;
         $this->agent = $agentAct->agent;

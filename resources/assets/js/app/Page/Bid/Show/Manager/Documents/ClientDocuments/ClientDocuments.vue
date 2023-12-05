@@ -105,7 +105,7 @@ import ApiBidService from "@/js/api/Bid/BidService";
 import ApiBidServiceV1 from "@/js/api/BidService";
 import ValidationService from "@app/service/Bid/Validation/ValidationService";
 import BidSaveMixin from '@app/modules/Client/Bid/mixins/bid-save';
-import DocumentWrapper from "@app/modules/Client/Bid/New/Documents/DocumentWrapper/DocumentWrapper.vue";
+import DocumentWrapper from "@app/Page/Bid/Show/Manager/Documents/DocumentWrapper/DocumentWrapper.vue";
 import PageService from "@app/service/Page/PageService";
 import {AnketaSourceEnum, BidStatusEnum} from "@/js/api/Enums/EnumList";
 import YoButton from "@app/components/_ui/YoButton.vue";
@@ -113,11 +113,11 @@ import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.v
 import { isMobile } from "mobile-device-detect";
 import {BankSlugsEnum, getBankName} from "@/js/api/Enums/BankSlugEnum";
 import {handleRequestException} from "@app/util/helper";
-import DynamicList from "@app/modules/Client/Bid/New/Documents/ClientDocuments/DynamicList/DynamicList.vue";
+import DynamicList from "@app/Page/Bid/Show/Manager/Documents/ClientDocuments/DynamicList/DynamicList.vue";
 import {CertificateService} from "@app/service/Bid/CertificateService";
 //import {logout} from "@app/util/AuthProvider";
-import ScoringErrors from "@app/modules/Client/Bid/New/Documents/ClientDocuments/ScoringErrors/ScoringErrors.vue";
-import SaveButton from "@app/modules/Client/Bid/New/_components/Controls.vue";
+import ScoringErrors from "@app/Page/Bid/Show/Manager/Documents/ClientDocuments/ScoringErrors/ScoringErrors.vue";
+import SaveButton from "@app/Page/Bid/Show/Manager/_components/Controls.vue";
 
 export default {
   name: "ClientDocuments",

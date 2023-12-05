@@ -6,8 +6,15 @@ namespace App\Service\Bid;
 
 use App\Enums\BidProcessingStatusEnum;
 use App\Events\BidCreateEvent;
+use App\Models\AgentUser;
 use App\Models\Bids\BidMeta;
 use App\Models\Bids\Bid;
+use App\Service\Bid\DataSpread\DataSpreader;
+use App\Service\Bid\PackageOfDocuments\Questionnaire\QuestionnairePackage;
+use App\Service\Bid\PackageOfDocuments\Services\PackageService;
+use App\Service\Bid\Updating\QuestionnaireBidUpdater;
+use App\Service\User\DTO\CreateUser;
+use App\Service\User\UserService;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Helpers\Helper;
@@ -383,7 +390,7 @@ class BidService
 
         $contractType = ContractTypeEnum::from($bid->contract_type);
 
-        if ($bid->canHaveCustomer()) {
+        if ((new BidService())->bidCanHaveCustomer($bid->contract_type, $bid->bg_type)) {
             $query->join('entities as customers', 'customers.id', '=', 'bids.customer_id');
             $query->where('customers.inn', '=', $customer->inn);
             if ($contractType->equals(ContractTypeEnum::CONTRACT_TYPE_KG())) {
@@ -495,36 +502,6 @@ class BidService
     }
 
     /**
-     *
-     * @return bool
-     */
-    public function isReferral(Bid $bid): bool
-    {
-        return EntityUser::query()
-            ->join('agent_entities', 'agent_entities.entity_id', '=', 'entity_users.entity_id')
-            ->where('entity_users.user_id', '=', $bid->user_id)
-            ->exists();
-    }
-
-    /**
-     * @param \App\Models\Bids\Bid $bid
-     *
-     * @return null|\App\Models\AgentUser
-     */
-    public function getReferralAgent(Bid $bid): ?AgentUser
-    {
-        /** @var AgentUser $agentUser */
-        $agentUser = AgentUser::query()
-            ->select(['agent_users.*'])
-            ->join('agent_entities', 'agent_entities.agent_id', '=', 'agent_users.id')
-            ->join('entity_users', 'entity_users.entity_id', '=', 'agent_entities.entity_id')
-            ->where('entity_users.user_id', '=', $bid->user_id)
-            ->first();
-
-        return $agentUser;
-    }
-
-    /**
      * Поиск агента заявки.
      * Если заявка от суб-агента, то вернется родительский агент
      * Если заявка от прямого клиента, то вернется null
@@ -543,7 +520,7 @@ class BidService
             return $user->subAgent->parentAgent;
         }
 
-        return $bid->user->agent ?? $this->getReferralAgent($bid) ?? null;
+        return $bid->user->agent ?? null;
     }
 
     /**
@@ -571,22 +548,6 @@ class BidService
             $bid->applyTag(BidTagsEnum::INSURANCE_REQUIRED())->save();
         } else {
             $bid->removeTag(BidTagsEnum::INSURANCE_REQUIRED())->save();
-        }
-    }
-
-    /**
-     * @param \App\Models\Bids\Bid $bid
-     *
-     * @return void
-     */
-    public function handleDeclined10MlnTag(Bid $bid): void
-    {
-        $tagService = new TagService();
-
-        if ($tagService->bidFitsForTag($bid, BidTagsEnum::DECLINED_OVER_10_MILLION())) {
-            $bid->applyTag(BidTagsEnum::DECLINED_OVER_10_MILLION());
-        } else {
-            $bid->removeTag(BidTagsEnum::DECLINED_OVER_10_MILLION());
         }
     }
 
@@ -624,32 +585,6 @@ class BidService
         $status = BidStatusEnum::from($bid->status);
 
         return $status->in([BidStatusEnum::DRAFT(), BidStatusEnum::RETURNED_TO_REWORK()]);
-    }
-
-    /**
-     * Зафиксировать попытку изменить frame
-     *
-     * @param \App\Models\Bids\Bid $bid
-     * @param string          $attribute
-     * @param string          $value
-     *
-     * @return void
-     */
-    public function frameUpdate(Bid $bid, string $attribute, string $value)
-    {
-        $information = [
-            'id' => $bid->id,
-            'external_id' => $bid->external_id,
-            'attribute' => $attribute,
-            'value' => $value,
-            'user_id' => Auth::user()->id,
-            'user_email' => Auth::user()->email,
-            'user_fio' => Auth::user()->fio,
-            'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
-            'http_ip' => $_SERVER['HTTP_CLIENT_IP'] ?? '',
-            'httpx_ip' => $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '',
-        ];
-        Log::critical('Попытка изменить атрибут iframe', $information);
     }
 
     /**
@@ -771,10 +706,8 @@ class BidService
      */
     public function getDomainForBid(Bid $bid): string
     {
-        $agent = $this->getReferralAgent($bid);
 
-        return $agent->personalDomain->url
-            ?? parse_url(config('app.url'), PHP_URL_HOST);
+        return parse_url(config('app.url'), PHP_URL_HOST);
     }
 
     public function applyPostScoringStartStamp(Bid $bid): void

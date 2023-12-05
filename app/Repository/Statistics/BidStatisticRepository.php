@@ -94,7 +94,7 @@ class BidStatisticRepository
 
         foreach ($bids->items() as &$bid) {
             $mode = 'agent';
-            if (Auth::user()->type === UserTypeEnum::TYPE_ADMIN()->getValue()) {
+            if (Auth::user()->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue()) {
                 $mode = 'main';
             }
 

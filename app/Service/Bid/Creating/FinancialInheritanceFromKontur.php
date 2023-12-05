@@ -8,7 +8,7 @@ use App\Enums\AnketaSourceEnum;
 use App\Enums\LegalFormEnum;
 use App\Helpers\Periods\Period;
 use App\Helpers\QuarterPeriod;
-use App\Models\Bid;
+use App\Models\Bids\Bid;
 use App\Models\FinancialData;
 use App\Source\Kontur\KonturSource;
 use App\Source\PartnerIntegration\Qiwi\Helpers\PeriodHelper;
@@ -81,7 +81,7 @@ class FinancialInheritanceFromKontur
             $financialData->save();
         });
     }
-    
+
     /**
      * @param string $inn
      * @param array  $quarters
@@ -91,11 +91,11 @@ class FinancialInheritanceFromKontur
     public function getFinancialData(string $inn, array $quarters): Collection
     {
         $konturData = KonturSource::getBuh($inn);
-        
+
         if (empty($konturData->buh->buhForms)) {
             return Collection::make();
         }
-        
+
         return collect($konturData->buh->buhForms)->whereIn('year', array_map(fn(array $quarter) => $quarter['year'], $quarters));
     }
 }

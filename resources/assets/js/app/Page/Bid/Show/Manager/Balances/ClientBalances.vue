@@ -148,7 +148,7 @@
 
 <script>
 import {mapGetters} from "vuex";
-import Field from "@app/modules/Client/Bid/New/Helpers/Field.vue";
+import Field from "@app/Page/Bid/Show/Manager/Helpers/Field.vue";
 import SubSectionsEnum from "@app/service/Bid/Balances/SubSectionsEnum";
 import BalancesCalculator from "@app/service/Bid/Balances/BalancesCalculator";
 import { getBankName } from "@/js/api/Enums/BankSlugEnum";
@@ -159,7 +159,7 @@ import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import ApiBidServiceV2 from "@/js/api/Bid/BidService";
 import {ValidationObserver} from "vee-validate";
 import SvgInfo from "@app/components/svg/SvgInfo.vue";
-import SaveButton from "@app/modules/Client/Bid/New/_components/Controls.vue";
+import SaveButton from "@app/Page/Bid/Show/Manager/_components/Controls.vue";
 
 export default {
   name: "ClientBalances",

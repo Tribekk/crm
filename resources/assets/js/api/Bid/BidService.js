@@ -302,7 +302,7 @@ export default class ApiBidService {
    * @returns {*}
    */
   static hitTheRoad(bidId, selectedBanks = []) {
-    return Server.post(`/bids/${bidId}/travel/hit-the-road`, {selectedBanks})
+    return Server.post(`/bids/${bidId}/status/hit-the-road`, {selectedBanks})
       .then(response => {
         return response.data.data;
       })

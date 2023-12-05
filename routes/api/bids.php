@@ -40,7 +40,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                             Route::post('review', [BidStatusController::class, 'review']);
                             Route::post('not-actual', [BidStatusController::class, 'notActual']);
 
-                            Route::post('hit-the-road', [BidController::class, 'hitTheRoad']);//->can('passToBank,bid');
+                            Route::post('hit-the-road', [BidStatusController::class, 'hitTheRoad']);//->can('passToBank,bid');
                         });
 
                     /*Route::prefix('travel')->name('travel.')->group(function () {

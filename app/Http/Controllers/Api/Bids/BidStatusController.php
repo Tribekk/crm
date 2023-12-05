@@ -62,26 +62,21 @@ class BidStatusController extends Controller
         $bid->status = BidStatusEnum::CLIENT_DECLINED;
         $bid->reasons_refusal = $reason;
         $bid->save();
-        //SourceFacadeFactory::get($bid->bank_slug)->bidNotActual($bid->external_id, $reason);
 
         return ApiResponse::success();
     }
 
     /**
-     * @param \App\Models\Bid $bid
-     * @param HitTheRoadRequest $request
+     * Направить заявку по её персональному пути
      *
+     * @param Bid $bid
+     * @param HitTheRoadRequest $request
+     * @param BidService $bidService
      * @return JsonResponse
      */
     public function hitTheRoad(Bid $bid, HitTheRoadRequest $request, BidService $bidService): JsonResponse
     {
         $bids = new EloquentCollection([$bid]);
-
-        // обновляем анкету в цифровом профиле
-        if (config('services.work_df')) {
-            UpdateQuestionnaireJob::dispatch($bid->id, DigitalFaceAttribute::WEIGHT_LOW);
-            UpdateDocumentsJob::dispatch($bid->id, DigitalFaceAttribute::WEIGHT_LOW);
-        }
 
         /** @var User $user */
         $user = auth()->user();
@@ -103,35 +98,11 @@ class BidStatusController extends Controller
                 $bidItem->save();
                 continue;
             }
-
-            # TODO: YF-401. Вынести в сервис либо фасад
-            if (!$user->can('invokePostScore', $bidItem)) {
-                throw new \RuntimeException(
-                    sprintf(
-                        'Заявка %d. Попытка вызвать постскоринг в статусе %d, субстатусе %s',
-                        $bidItem->id, $bidItem->status, $bidItem->processing_status
-                    )
-                );
-            }
-
-            if ($bidItem->postScoringResult()->exists()) {
-                $bidItem->postScoringResult->reset()->save();
-            }
-
-            $bidItem->processing_status = BidProcessingStatusEnum::WAITING_FOR_BANK();
-            $bidItem->save();
-
-            $bidService->applyPostScoringStartStamp($bidItem);
-
-            PostScoringJob::dispatch($bidItem->id, $bid->id, $user->id);
         }
 
         $resourceBids = $bids;
-        if ($bid->isChildMultiBankBid()) {
-            $resourceBids = $bid->attachedMultiBankBids;
-        }
 
-        $resourceBids->load('postScoringResult', 'bankSource', 'commission', 'lastSigningLink');
+        $resourceBids->load('postScoringResult', 'commission', 'lastSigningLink');
 
         return ApiResponse::success(
             [
@@ -139,6 +110,6 @@ class BidStatusController extends Controller
                 'attachedBankSlugs' => new AttachedMultiBankBidResourceCollection($resourceBids, $bid),
             ]
         );
-    }
 
+    }
 }

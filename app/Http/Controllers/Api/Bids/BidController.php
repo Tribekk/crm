@@ -2,23 +2,22 @@
 
 namespace App\Http\Controllers\Api\Bids;
 
+use App\Enums\BidProcessingStatusEnum;
 use App\Http\Requests\Bid\BidSaveRequest;
-use App\Models\User;
+use App\Http\Requests\Bid\HitTheRoadRequest;
 use App\Models\Bids\Bid;
 use App\Http\ApiResponse;
 use App\ActivityEvents\BidEvent;
 use App\Http\Resources\Bid\BidFullResource;
+use App\Models\User;
 use App\Service\Bid\Anketa\Fields\AnketaFieldsService;
 use App\Service\Bid\BidService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use App\Repository\Bid\BidRepository;
-use Illuminate\Support\Facades\Storage;
-use App\Http\Resources\Bid\BidResources;
 use App\Http\Requests\Bid\BidListRequest;
 use App\Http\Resources\Bid\BidListResources;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 
 /**
  * Class BidController

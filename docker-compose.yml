@@ -31,7 +31,7 @@ services:
             - ./:/var/www
 
     db:
-        image: postgres
+        image: postgres:13
         container_name: yofin-box-db
         restart: unless-stopped
         environment:
@@ -43,7 +43,7 @@ services:
         ports:
             - ${DOCKER_DB_PORT}:5432
         volumes:
-            - './database/pg:/var/lib/postgresql/data'
+            - 'pgdata:/var/lib/postgresql/data'
             - './temp:/temp'
         networks:
             - yofin-box
@@ -71,3 +71,7 @@ services:
             - './database/redis:/data'
         networks:
             - yofin-box
+
+volumes:
+    pgdata:
+        external: true

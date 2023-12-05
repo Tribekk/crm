@@ -132,7 +132,7 @@ class DisplayConditions extends AbstractService {
    * @returns {boolean}
    */
   displayBeneficiaryPosition(index) {
-    return ! isIp(this.bid.principal.beneficiaries[index]?.inn);
+    return !isIp(this.bid.principal.beneficiaries[index]?.inn);
   }
 
   displayBeneficiaryIsRealAddressEqualsAddress() {
@@ -166,10 +166,7 @@ class DisplayConditions extends AbstractService {
    * @returns {boolean}
    */
   displayRevokedLicenseBankName() {
-    if (this.bid.extended.oversupply_reason === 'revoke') {
-      return true;
-    }
-    return false;
+    return this.bid.extended.oversupply_reason === 'revoke';
   }
 
   /**
@@ -179,6 +176,13 @@ class DisplayConditions extends AbstractService {
    */
   displayPledgeTypeSelect() {
     return this.bid.principal.has_extra_pledge === true;
+  }
+
+  /**
+   * @returns {boolean}
+   */
+  displayPrincipalKpp() {
+    return !isIp(this.bid.principal.principal.inn);
   }
 
   /**
@@ -199,12 +203,12 @@ class DisplayConditions extends AbstractService {
    * @returns {boolean}
    */
   displayPrincipalContactPosition() {
-    return ! isIp(this.bid.principal.inn);
+    return !isIp(this.bid.principal.inn);
   }
 
   displayCustomerInn() {
-   return _.isNil(this.originalBid.customer.inn)
-     || String(this.originalBid.customer.inn).trim() === '';
+    return _.isNil(this.originalBid.customer.inn)
+      || String(this.originalBid.customer.inn).trim() === '';
   }
 
   displayCustomerKpp() {

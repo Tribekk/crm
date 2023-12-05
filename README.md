@@ -35,4 +35,6 @@ cp docker-compose.yml.example-win docker-compose.yml
 docker volume create --name=pgdata
 ```
 
-Go to http://localhost:1000/login
+## Настройка
+
+* необходимо указать KONTUR_API_KEY в .env

@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\Bids\DiscussionController;
 use App\Http\Controllers\Api\Bids\DocumentController;
 use App\Http\Controllers\Api\Bids\DocumentsPackageController;
 use App\Http\Controllers\Api\Bids\ModelNotesController;
+use App\Http\Controllers\Api\Bids\UrgencyController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Bids\BidController;
 use App\Http\Controllers\Api\Bids\StoreController;
@@ -17,16 +18,17 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
     Route::prefix('bids')
         ->group(static function () {
             Route::post('/', [BidController::class, 'index']);
-            Route::post('/create', [StoreController::class, 'store']);//->middleware(['can:create-bid']);
+            Route::post('/create', [StoreController::class, 'store']);
 
             Route::prefix('{bid}')
-                //->middleware(['can:accessToBid,bid', 'bid-log', 'over-activity:20'])
                 ->group(function () {
                     Route::get('/', [BidController::class, 'show']);
                     Route::post('/', [BidController::class, 'save']);//->can('update,bid');
 
                     Route::post('favorite', [BidController::class, 'turnFavorite']);
                     Route::get('scoring', [BidScoringController::class, 'score']);
+
+                    Route::post('urgency-level', [UrgencyController::class, 'update']);
 
                     Route::prefix('sections')
                         ->group(function () {

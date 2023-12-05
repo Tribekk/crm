@@ -1,9 +1,20 @@
+## Стандартная установка
+
+
+```shell
+cp .env.example .env
+```
+
+```shell
+cp docker-compose.yml.example docker-compose.yml
+```
+
 ```shell
 docker-compose build
 ```
 
 ```shell
-docker compose up -d
+docker-compose up -d
 ```
 
 ```shell
@@ -12,6 +23,16 @@ docker-compose exec app composer update
 
 ```shell
 docker-compose exec app php artisan migrate --seed
+```
+
+## Для Windows
+
+```shell
+cp docker-compose.yml.example-win docker-compose.yml
+```
+
+```shell
+docker volume create --name=pgdata
 ```
 
 Go to http://localhost:1000/login

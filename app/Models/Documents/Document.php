@@ -2,7 +2,9 @@
 
 namespace App\Models\Documents;
 
+use App\Models\Bids\Bid;
 use App\Models\Traits\Taggable;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -38,7 +40,7 @@ use Illuminate\Support\Collection;
  */
 class Document extends Model
 {
-    use HasFactory, Taggable;
+    use HasUuids, HasFactory, Taggable;
 
     const CABINET_AGENT = 'AGENT';
 
@@ -332,9 +334,9 @@ class Document extends Model
     }
 
     /**
-     * @param \App\Models\Bid $bid
+     * @param Bid $bid
      *
-     * @return \App\Models\Document
+     * @return Document
      */
     public function copyToBid(Bid $bid): Document
     {

@@ -140,24 +140,6 @@
           :reload="loadOfferPackage"
         />
 
-        <div v-if="showConsentPersonalDataAlert" class="row">
-          <div class="col-12">
-            <div class="alert alert-info mt-4">
-              <label>
-                <input v-model="bid.extended.consent_received" @change="consentReceivedOnChange"
-                       :disabled="disabledConsentPersonalData" type="checkbox" class="mb-1 mr-2">
-                <small>Выражаю свое согласие на осуществление YoFin и его партнерами, как Операторами персональных
-                  данных
-                  в том числе с привлечением третьих лиц, обработки, извлечение, использование, передачу моих
-                  персональных
-                  данных, также выражаю согласие на получение партнёрами YoFin кредитного отчёта из одного или
-                  нескольких
-                  бюро кредитных историй</small>
-              </label>
-            </div>
-          </div>
-        </div>
-
         <delivery-block-factory
           v-if="showDeliveryBlock"
           :bank-slug="bid.bank_slug"
@@ -436,20 +418,6 @@ export default {
       return this.consentPersonalDataDocuments.filter((document) => {
         return document.signed === false && document.needToSign === true;
       }).length === 0;
-    },
-
-    /**
-     * Отображать ли согласие ПДн
-     * @returns {*}
-     */
-    showConsentPersonalDataAlert() {
-      if (!this.integrationSettings.documentsAdditional) {
-        return false
-      }
-      return this.bid.auto_offer
-        && (this.$store.getters['user/isAgent']
-          || this.$store.getters['user/isSubAgent']
-          || this.$store.getters['user/isClient']);
     },
 
     /**

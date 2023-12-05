@@ -5,14 +5,10 @@ namespace App\Http\Controllers\Api\Bids;
 use App\Enums\BidProcessingStatusEnum;
 use App\Http\Requests\Bid\HitTheRoadRequest;
 use App\Http\Resources\Bid\AttachedMultiBankBidResourceCollection;
-use App\Jobs\DigitalFace\UpdateDocumentsJob;
-use App\Jobs\DigitalFace\UpdateQuestionnaireJob;
-use App\Jobs\MultiBank\PostScoringJob;
 use App\Models\Bids\Bid;
 use App\Http\ApiResponse;
 use App\Models\User;
 use App\Service\Bid\BidService;
-use App\Service\DigitalFace\Config\DigitalFaceAttribute;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\Request;
 use App\Enums\BidStatusEnum;
@@ -93,10 +89,12 @@ class BidStatusController extends Controller
         }
 
         foreach ($bids as $bidItem) {
-            if (!in_array($bidItem->bank_slug, $request->selectedBanks)) {
+            if (
+                !in_array($bidItem->bank_slug, $request->selectedBanks)
+                && !$bidItem->is_detached_from_multi_bank
+            ) {
                 $bidItem->is_detached_from_multi_bank = true;
                 $bidItem->save();
-                continue;
             }
         }
 

@@ -6,6 +6,7 @@ namespace App\Service\Bid;
 
 use App\Enums\BidProcessingStatusEnum;
 use App\Events\BidCreateEvent;
+use App\Helpers\Logging\LogService;
 use App\Models\AgentUser;
 use App\Models\Bids\BidMeta;
 use App\Models\Bids\Bid;
@@ -142,7 +143,7 @@ class BidService
 
         $date_issue = Carbon::now();
         $bid->bg_days = $date_issue->startOfDay()->diffInDays($bidDTO->dateFinish) + 1;
-        //$bid->multibank_group = $bidDTO->multiBankGroup;
+        // $bid->multibank_group = $bidDTO->multiBankGroup;
         $bid->multi_bank_parent_id = $bidDTO->multiBankParentId;
         $bid->processing_status = BidProcessingStatusEnum::FILLING();
 
@@ -311,10 +312,6 @@ class BidService
             return false;
         }
 
-        if ($contractType->equals(ContractTypeEnum::CONTRACT_TYPE_CORPORATE_CREDIT())) {
-            return BidTypeEnum::from($dto->bidType)->equals(BidTypeEnum::CREDIT_FOR_CONTRACT());
-        }
-
         return true;
     }
 
@@ -438,10 +435,10 @@ class BidService
     }
 
     /**
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      * @param object          $bidDTO
      *
-     * @return \App\Models\Bids\Bid
+     * @return Bid
      * @throws \ClassTransformer\Exceptions\ClassNotFoundException
      * @throws \ReflectionException
      */
@@ -473,7 +470,7 @@ class BidService
     }
 
     /**
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      * @param string          $documentName
      * @param string          $baseName
      * @param null|string     $content
@@ -508,7 +505,7 @@ class BidService
      * Если заявка от реферального клиента, то вернется агент, пригласивший клиента
      * В остальных случаях вернятся агент, который создал заявку
      *
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      *
      * @return null|\App\Models\AgentUser
      */
@@ -524,7 +521,7 @@ class BidService
     }
 
     /**
-     * @param \App\Models\Bids\Bid       $bid
+     * @param Bid $bid
      * @param \App\Models\AgentUser $agent
      *
      * @return void
@@ -536,7 +533,7 @@ class BidService
     }
 
     /**
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      *
      * @return void
      */
@@ -552,10 +549,9 @@ class BidService
     }
 
     /**
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      *
      * @return bool
-     * @throws AuthException
      */
     public function canRefreshAnketa(Bid $bid): bool
     {
@@ -575,10 +571,9 @@ class BidService
     /**
      * Можно ли обновить с домена банка генерируемые документы анкеты
      *
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      *
      * @return bool
-     * @throws AuthException
      */
     public function canRefreshGeneratableDocuments(Bid $bid): bool
     {
@@ -588,76 +583,32 @@ class BidService
     }
 
     /**
-     * @param \App\Models\Bids\Bid $bid
-     *
-     * @return \App\Models\User
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
-     * @throws \Throwable
-     */
-    public function createUserForBidPrincipal(Bid $bid): User
-    {
-        if ($bid->principal->user !== null) {
-            return $bid->principal->user;
-        }
-
-        try {
-            DB::beginTransaction();
-            $data = [
-                'fio' => $bid->principal->contact_name ?? $bid->principal->short_name ?? '',
-                'type' => UserTypeEnum::TYPE_ENTITY(),
-                'user_for_sign' => true,
-                'email' => 'client_' . $bid->principal->id . '@nodomain.com',
-                'password' => Helper::generateHash(time()),
-            ];
-
-            $userService = new UserService();
-            $dto = ClassTransformer::transform(CreateUser::class, $data);
-            $user = $userService->create($dto);
-
-            EntityUser::query()
-                ->firstOrCreate(['user_id' => $user->id, 'entity_id' => $bid->principal->id]);
-            DB::commit();
-        } catch (\Throwable $e) {
-            DB::rollBack();
-            throw $e;
-        }
-
-        return $user;
-    }
-
-    /**
-     * @param \App\Models\Bids\Bid                       $bid
-     * @param \App\Source\PartnerIntegration\YoRobot\YoRobotBidService $yorobotService
-     * @param \App\Service\Bid\BidService           $bidService
-     *
+     * @param Bid $bid
      * @return void
-     * @throws AuthException
      */
     public function refreshAnketaGeneratableDocuments(Bid $bid): void
     {
         $bidService = new BidService();
 
-        $yorobotService = new YoRobotBidService();
-        $yorobotService->setHost($bid->source);
-        $documents = $yorobotService->downloadAnketaGeneratableDocuments((int)$bid->external_id);
-
-        (new LogService())->logBigObject(
-            sprintf('Заявка %d. Получаем сгенерированные документы с банка', $bid->id) . PHP_EOL,
-            $documents
-        );
-
-        foreach ($documents as $document) {
-            $content = base64_decode($document->base64);
-            $bidService->refreshDocument($bid, $document->name, $document->baseName, $content);
-        }
+//        $yorobotService = new YoRobotBidService();
+//        $yorobotService->setHost($bid->source);
+//        $documents = $yorobotService->downloadAnketaGeneratableDocuments((int)$bid->external_id);
+//
+//        (new LogService())->logBigObject(
+//            sprintf('Заявка %d. Получаем сгенерированные документы с банка', $bid->id) . PHP_EOL,
+//            $documents
+//        );
+//
+//        foreach ($documents as $document) {
+//            $content = base64_decode($document->base64);
+//            $bidService->refreshDocument($bid, $document->name, $document->baseName, $content);
+//        }
 
     }
 
     /**
      * @param Bid $bid
      * @return void
-     * @throws AuthException
      */
     public function refreshAnketaGeneratableDocumentsForGroup(Bid $bid): void
     {
@@ -677,39 +628,6 @@ class BidService
         }
     }
 
-    /**
-     * @param Bid $bid
-     * @return void
-     */
-    public function sendDataAndDocumentsForGroup(Bid $bid): void
-    {
-        /** @var Bid $bidItem */
-        foreach ($bid->list as $bidItem) {
-            if (!$bid->user->can('canSendFullBidToYorobot', $bidItem)) {
-                Log::warning(
-                    sprintf(
-                        'Не можем отправить данные по заявке %d со статусом %d, на домен банка, тк заявка не соответствует требуемым условиям',
-                        $bidItem->id,
-                        $bidItem->status
-                    )
-                );
-                continue;
-            }
-            SendFullBidToYorobotJob::dispatchSync($bidItem);
-        }
-    }
-
-    /**
-     * @param \App\Models\Bids\Bid $bid
-     *
-     * @return string
-     */
-    public function getDomainForBid(Bid $bid): string
-    {
-
-        return parse_url(config('app.url'), PHP_URL_HOST);
-    }
-
     public function applyPostScoringStartStamp(Bid $bid): void
     {
         /** @var BidMeta $meta */
@@ -717,23 +635,6 @@ class BidService
         $meta->resetPostScoringInfo()
             ->setPostscoringStartStamp(now())
             ->save();
-    }
-
-    public function applyPostScoringFinishStamp(Bid $bid): void
-    {
-        /** @var BidMeta $meta */
-        $meta = $bid->meta()->firstOrCreate();
-        $meta->setPostscoringFinishStamp(now())
-            ->save();
-    }
-
-    public function resetPostScoringInfo(Bid $bid): void
-    {
-        if ($bid->meta === null) {
-            return;
-        }
-
-        $bid->meta->resetPostScoringInfo()->save();
     }
 
 }

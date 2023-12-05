@@ -140,7 +140,6 @@ export default {
       this.$loader.show();
       return this.save()
         .then(() => {
-          console.log('asas');
           return ApiBidService.hitTheRoad(this.bid.id, this.bid.selected_banks)
             .then(({processingStatus, attachedBankSlugs}) => {
               this.$store.commit('bid/setBidProcessingStatus', processingStatus);

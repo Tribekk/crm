@@ -18,11 +18,14 @@
                 <label for="statusAll">Выбрать все</label>
               </div>
             </div>
-            <div v-for="status in statusList" :key="'status'+status.id" class="form-group mt-2">
+            <div v-for="status in statusList" v-if="statusCount(status.id) > 0" :key="'status'+status.id" class="form-group mt-2">
               <input v-model="propModel" :id="'status'+status.id" type="checkbox" :value="status.id">
-              <label :for="'status'+status.id">{{
-                  status.title
-                }}({{ isNaN(statusCount(status.id)) ? 0 : statusCount(status.id) }})</label>
+              <<label :for="'status'+status.id">
+              {{
+                status.title
+              }}
+              ({{ statusCount(status.id) }})
+            </label>
             </div>
           </div>
         </div>
@@ -73,7 +76,7 @@ export default {
   },
   methods: {
     statusCount(id) {
-      return parseInt(this.statusAmount.map(item => {
+      const count = parseInt(this.statusAmount.map(item => {
         if (item.status === id && item.count) {
           return item.count
         }
@@ -83,6 +86,7 @@ export default {
         return 0;
 
       }).filter(Boolean));
+      return isNaN(count) ? 0 : count;
     },
 
     selectAllStatus() {

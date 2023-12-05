@@ -38,8 +38,6 @@ final class BidController
     {
     }
 
-
-
     /**
      * Получение списка заявок
      *
@@ -58,14 +56,13 @@ final class BidController
         // получаем список статусов без учёта фильтра по ним
         $status = $this->bidRepository->newInstance()->filter($filter)->getGroupStatusesCount();
 
-        return ApiResponse::success( (new BidListResources($data))->status($status));
+        return ApiResponse::success((new BidListResources($data))->status($status));
     }
-
 
     /**
      * @param Bid $bid
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @param Request $request
+     * @return JsonResponse
      */
     public function show(Bid $bid, Request $request): JsonResponse
     {
@@ -86,12 +83,11 @@ final class BidController
     }
 
     /**
-     * @param \App\Http\Requests\Bid\BidSaveRequest $request
-     * @param \App\Models\Bid                       $bid
-     * @param \App\Service\Bid\BidService           $service
+     * @param BidSaveRequest $request
+     * @param Bid $bid
+     * @param BidService $service
      *
-     * @return \Illuminate\Http\JsonResponse
-     * @throws \Throwable
+     * @return JsonResponse
      */
     public function save(BidSaveRequest $request, Bid $bid, BidService $service): JsonResponse
     {
@@ -103,7 +99,6 @@ final class BidController
 
 
     /**
-     * @throws \ReflectionException
      * @throws \Exception
      */
     public function delete(Bid $bid): JsonResponse
@@ -118,85 +113,11 @@ final class BidController
      *
      * @param Bid $bid
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function turnFavorite(Bid $bid): JsonResponse
     {
         $bid->turnFavorite();
         return ApiResponse::success();
-    }
-
-
-    /**
-     * Назначить менеджера на заявку
-     *
-     * @param \App\Models\Bid $bid
-     * @param \App\Service\Bid\BankSelectionService $bankSelectionService
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function managerMe(Bid $bid): JsonResponse
-    {
-        $user = Auth::user();
-        $bid->manager_id = $user->id;
-        $bid->save();
-        return ApiResponse::success(['managerFio' => $user->fio]);
-    }
-
-    /**
-     * Снять менеджера с заявки
-     *
-     * @param \App\Models\Bid $bid
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function removeManager(Bid $bid): JsonResponse
-    {
-        $bid->manager_id = null;
-        $bid->save();
-        return ApiResponse::success();
-    }
-
-    /**
-     * Назначить менеджера на заявку
-     *
-     * @param \App\Models\Bid $bid
-     * @param \App\Service\Bid\BankSelectionService $bankSelectionService
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function curatorMe(Bid $bid): JsonResponse
-    {
-        $user = Auth::user();
-        $bid->curator_id = $user->id;
-        $bid->save();
-        return ApiResponse::success(['bidCuratorFio' => $user->fio]);
-    }
-
-    /**
-     * Снять менеджера с заявки
-     *
-     * @param \App\Models\Bid $bid
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function removeCurator(Bid $bid): JsonResponse
-    {
-        $bid->curator_id = null;
-        $bid->save();
-        return ApiResponse::success();
-    }
-
-    /**
-     * @param Bid $bid
-     * @param User $employee
-     * @return JsonResponse|BinaryFileResponse
-     */
-    public function downloadLog(Bid $bid)
-    {
-        if (Storage::disk('local')->exists('bids/' . $bid->id . '/history.log')){
-            return ApiResponse::download(Storage::disk('local')->path('bids/' . $bid->id . '/history.log'), 'Лог заявки ' . $bid->id . '.log');
-        }
-        return ApiResponse::notFound();
     }
 }

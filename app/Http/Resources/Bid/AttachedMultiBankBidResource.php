@@ -46,10 +46,10 @@ class AttachedMultiBankBidResource extends JsonResource
             'processingStatus' => $bid->processing_status,
             'finalCommission' => $bid->commission->final_commission,
             'scoringErrors' => $bid->postScoringResult->scoring_errors ?? [],
-            /*'bankConfig' => [
-                'isQuestionnaireSignable' => $bid->bankSource->integration_settings->questionnaire_signing,
-                'isAbandoned' => $bid->bankSource->abandoned,
-            ],*/
+            'bankConfig' => [
+                'isQuestionnaireSignable' => false,
+                'isAbandoned' => false,
+            ],
             'signingInfo' => [
                 'link' => $bid->lastSigningLink->link ?? null,
                 'destination' => $bid->lastSigningLink->destination ?? null,

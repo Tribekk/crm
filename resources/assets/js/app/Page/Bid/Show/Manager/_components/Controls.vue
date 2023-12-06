@@ -11,14 +11,14 @@
       />
     </div>
     <div
-      v-if="shouldDisplayHitTheRoadButton"
-      v-tooltip="{content: hitTheRoadRestriction.join('<br>'), html: true}"
+      v-if="shouldDisplayPassToBankButton"
+      v-tooltip="{content: passToBankRestriction.join('<br>'), html: true}"
       class="inline"
     >
       <yo-button
-        @click="hitTheRoad"
-        :disabled="isHitTheRoadButtonDisabled"
-        :label="hitTheRoadButtonLabel"
+        @click="passToBank"
+        :disabled="isPassToBankButtonDisabled"
+        :label="passToBankButtonLabel"
         class-list="btn-primary w-100 sm:w-auto"
       />
     </div>
@@ -42,7 +42,7 @@ import YoButton from "@app/components/_ui/YoButton.vue";
 import {mapGetters} from "vuex";
 import PageService from "@app/service/Page/PageService";
 import ApiBidService from "@/js/api/Bid/BidService";
-import {BidProcessingStatusEnum} from "@/js/api/Enums/EnumList";
+import {BidProcessingStatusEnum, BidStatusEnum} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "Controls",
@@ -56,16 +56,14 @@ export default {
     hasNextPage() {
       return this.pageService.getNextPage(this.$route.name) !== null;
     },
-    shouldDisplayHitTheRoadButton() {
+    shouldDisplayPassToBankButton() {
       const allowedStatuses = [
-        BidProcessingStatusEnum.FILLING,
-        BidProcessingStatusEnum.REFILLING,
+        BidStatusEnum.STATUS_DRAFT,
+        BidStatusEnum.STATUS_RETURNED_TO_REWORK,
       ];
-
-      if (!BidProcessingStatusEnum.from(this.bid.processing_status).in(...allowedStatuses)) {
+      if (!BidStatusEnum.from(this.bid.status).in(...allowedStatuses)) {
         return false;
       }
-
       return this.$route.name === 'client-bid-new-documents' || !this.hasNextPage;
     },
     shouldDisplayNextButton() {
@@ -85,7 +83,7 @@ export default {
       }
       return errors;
     },
-    hitTheRoadRestriction() {
+    passToBankRestriction() {
       return this.jumpNextRestrictions;
     },
     isCurrentPageValidationPassed() {
@@ -97,10 +95,10 @@ export default {
       }
       return this.jumpNextRestrictions.length > 0;
     },
-    isHitTheRoadButtonDisabled() {
+    isPassToBankButtonDisabled() {
       return this.isJumpNextButtonDisabled;
     },
-    hitTheRoadButtonLabel() {
+    passToBankButtonLabel() {
       if (this.hasNextPage) {
         return 'Далее';
       }
@@ -136,15 +134,13 @@ export default {
         })
         .finally(() => this.$loader.hide());
     },
-    hitTheRoad() {
+    passToBank() {
       this.$loader.show();
       return this.save()
         .then(() => {
-          return ApiBidService.hitTheRoad(this.bid.id, this.bid.selected_banks)
-            .then(({processingStatus, attachedBankSlugs}) => {
-              this.$store.commit('bid/setBidProcessingStatus', processingStatus);
-              this.$store.commit('bid/setAttachedBankSlugs', attachedBankSlugs);
-
+          return ApiBidService.passToBank(this.bid)
+            .then((status) => {
+              this.$store.commit('bid/setBidStatus', status);
               if (this.hasNextPage) {
                 this.goToNextPage();
               }

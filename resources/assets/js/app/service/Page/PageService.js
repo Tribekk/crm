@@ -24,18 +24,18 @@ class PageService {
     'client-bid-new',
     'client-bid-new-balances',
     'client-bid-new-documents',
-    'client-bid-new-signing',
-    'client-bid-new-offer',
-    'client-bid-new-discussions',
+    // 'client-bid-new-signing',
+    // 'client-bid-new-offer',
+    // 'client-bid-new-discussions',
   ];
 
   static adminPageSequence = [
     'manager-bid',
-    'client-bid-new-balances',
-    'client-bid-new-documents',
-    'client-bid-new-signing',
-    'client-bid-new-offer',
-    'client-bid-new-discussions',
+    'manager-bid-balances',
+    'manager-bid-documents',
+    // 'client-bid-new-signing',
+    // 'client-bid-new-offer',
+    // 'client-bid-new-discussions',
   ];
 
   /**

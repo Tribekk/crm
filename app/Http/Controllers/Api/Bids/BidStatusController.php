@@ -74,9 +74,6 @@ class BidStatusController extends Controller
     {
         $bids = new EloquentCollection([$bid]);
 
-        /** @var User $user */
-        $user = auth()->user();
-
         if ($bid->is_multi_bank_master_bid) {
             $bid->processing_status = BidProcessingStatusEnum::WAITING_FOR_BANK();
             $bid->selected_banks = $request->selectedBanks;
@@ -109,5 +106,16 @@ class BidStatusController extends Controller
             ]
         );
 
+    }
+
+    /**
+     * @param Bid $bid
+     *
+     * @return JsonResponse
+     */
+    public function passToBank(Bid $bid): JsonResponse
+    {
+        $bid->updateStatus(BidStatusEnum::PASSED_TO_BANK);
+        return ApiResponse::success(['status' => $bid->fresh()->status]);
     }
 }

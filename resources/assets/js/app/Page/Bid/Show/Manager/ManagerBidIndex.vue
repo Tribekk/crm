@@ -422,13 +422,8 @@
       </div>
       <div class="mobile-wraper"/>
       <div v-if="fieldsLoaded">
-
         <bid-alerts/>
-
-
         <router-view/>
-
-
       </div>
 
     </div>

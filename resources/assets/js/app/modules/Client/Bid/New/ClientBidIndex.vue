@@ -51,6 +51,13 @@
                 <span class="ml-2">({{ bid.bidding_law }})</span>
               </div>
 
+              <div
+                v-if="shouldDisplayRefusalReasons"
+                class="alert alert-danger mt-4"
+              >
+                {{ bid.reasons_refusal }}
+              </div>
+
               <div class="box p-5 flex justify-space-between mt-8">
                 <div>
                   <div class="font-medium text-xl sm:text-2xl">
@@ -287,7 +294,6 @@
                 ></svg-circle>
               </router-link>
             </li>
-
             <li v-if="isMultiBankMasterBid" class="nav-item">
               <router-link
                 :to="{name:'client-bid-related-bids'}"
@@ -302,21 +308,12 @@
                 ></svg-circle>
               </router-link>
             </li>
-
           </ul>
         </div>
       </div>
       <div class="mobile-wraper"/>
       <div v-if="fieldsLoaded">
-        <div
-          v-if="shouldDisplayRefusalReasons"
-          class="refusal-reason-block"
-        >
-          ({{ bid.reasons_refusal }})
-        </div>
-
         <bid-alerts/>
-
         <div class="grid grid-cols-12 gap-6 mt-8">
           <div
             :class="[showAttachedBankSlugs ? 'lg:col-span-8 2xl:col-span-9' : '']"
@@ -433,7 +430,6 @@
             </div>
           </div>
         </div>
-
       </div>
 
     </div>

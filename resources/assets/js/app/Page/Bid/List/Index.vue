@@ -121,14 +121,6 @@
           >
             <div class="flex flex-wrap">
               <div class="flex items-center">
-
-                <!--                <div class="bank-logo mr-2">
-                                  <bank-logo
-                                    :bank-slug="bid.bankSlug"
-                                    height="40"
-                                    width="40"
-                                  />
-                                </div>-->
                 <div class="flex flex-wrap flex-col ml-3">
                   <div class="nowrap flex items-center">
                     <router-link

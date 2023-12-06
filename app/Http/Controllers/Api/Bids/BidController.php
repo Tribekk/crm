@@ -12,6 +12,7 @@ use App\Http\Resources\Bid\BidFullResource;
 use App\Models\User;
 use App\Service\Bid\Anketa\Fields\AnketaFieldsService;
 use App\Service\Bid\BidService;
+use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Repository\Bid\BidRepository;
@@ -29,7 +30,7 @@ final class BidController
     /**
      * BidController constructor.
      *
-     * @param \App\Repository\Bid\BidRepository $bidRepository
+     * @param BidRepository $bidRepository
      */
     public function __construct(
         private BidRepository $bidRepository,
@@ -65,7 +66,7 @@ final class BidController
      */
     public function show(Bid $bid, Request $request): JsonResponse
     {
-        //(new AnketaFieldsService())->refreshBidFields($bid);
+        // (new AnketaFieldsService())->refreshBidFields($bid);
         BidEvent::openBid($bid);
         $data = new BidFullResource($bid);
 
@@ -98,7 +99,7 @@ final class BidController
 
 
     /**
-     * @throws \Exception
+     * @throws Exception
      */
     public function delete(Bid $bid): JsonResponse
     {

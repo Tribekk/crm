@@ -11,7 +11,7 @@ const store = {
     originalBid: {},
     sectionsStates: {},
     integrationSettings: {
-      questionnaire_signing: true,
+      questionnaire_signing: false,
       urgency_level_update_enabled: true,
       chat_enabled: false,
       chat_files_enabled: false,

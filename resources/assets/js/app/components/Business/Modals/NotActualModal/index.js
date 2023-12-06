@@ -1,5 +1,5 @@
 import Vue from 'vue';
-import NotActualModal from "@app/components/Business/Modals/NotActualModal/NotActualModal";
+import NotActualModal from "@app/components/Business/Modals/NotActualModal/NotActualModal.vue";
 
 export default {
 

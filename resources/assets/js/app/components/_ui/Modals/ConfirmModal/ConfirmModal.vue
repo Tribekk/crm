@@ -8,7 +8,7 @@
       <button
         @click="confirmClick"
         type="button"
-        class="btn btn-primary _sm "
+        class="btn btn-primary _sm mr-2"
       >
         {{ confirmText }}
       </button>

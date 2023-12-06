@@ -19,7 +19,7 @@
                   class="icon-button cursor-pointer text-red-700"
                 >
                   <svg-trash class="icon lucide w-4 h-4 mr-2"/>
-                  <label>Неактуальна</label>
+                  <label class="cursor-pointer">Неактуальна</label>
                 </button>
                 <button
                   v-if="isRemovable"
@@ -490,8 +490,8 @@ import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import SvgCircle from "@app/components/svg/SvgCircle.vue";
 import SvgBurger from "@app/components/svg/SvgBurger.vue";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
-import NotActualModal from "@app/components/Business/Modals/NotActualModal/NotActualModal.vue";
-import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
+import NotActualModal from "@app/components/Business/Modals/NotActualModal";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ApiBidService from "@/js/api/BidService";
 import ApiBidServiceV2 from "@/js/api/Bid/BidService";
 import SvgQuestionInCircle from "@app/components/svg/SvgQuestionInCircle.vue";
@@ -557,6 +557,7 @@ export default {
     BankLogo,
     SvgEdit,
     SvgFinance, SvgChat, SvgFileText, BidAlerts, BidBadges,
+    NotActualModal,
   },
   mixins: [BidSaveMixin],
   filters: {
@@ -801,15 +802,14 @@ export default {
       }
       return Promise.resolve();
     },
-
     notActualConfirm() {
-      return NotActualModal.show({
+      return this.$refs.notActualModal.show({
         title: "Отправка заявки в отказ",
         confirmText: "Отправить в отказ",
         declineText: "Отменить",
         bidId: this.bid.id,
         confirmHandler: (data) => {
-          NotActualModal.hide();
+          this.$refs.notActualModal.hide();
           this.notActual(this.bid.id, data);
         },
       });

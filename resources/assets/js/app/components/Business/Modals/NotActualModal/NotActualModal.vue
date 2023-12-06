@@ -5,7 +5,7 @@
     </template>
     <template v-slot:body>
       <p>Вы уверены, что хотите отправить заявку в "Отказ"? Если да, укажите причину отказа и нажмите кнопку {{ confirmText }}</p>
-      <div class="form-group">
+      <div class="form-group mt-2">
         <label>Укажите причину отказа:</label>
         <select @change="onChangeDeclineReasonClient" v-model="declineReason" class="form-select">
           <option disabled>
@@ -25,7 +25,7 @@
         :disabled="!maybeSend()"
         @click="confirmClick"
         type="button"
-        class="btn btn-primary _sm"
+        class="btn btn-primary _sm mr-2"
       >
         {{ confirmText }}
       </button>

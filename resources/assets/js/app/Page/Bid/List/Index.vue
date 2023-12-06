@@ -122,18 +122,18 @@
             <div class="flex flex-wrap">
               <div class="flex items-center">
 
-<!--                <div class="bank-logo mr-2">
-                  <bank-logo
-                    :bank-slug="bid.bankSlug"
-                    height="40"
-                    width="40"
-                  />
-                </div>-->
+                <!--                <div class="bank-logo mr-2">
+                                  <bank-logo
+                                    :bank-slug="bid.bankSlug"
+                                    height="40"
+                                    width="40"
+                                  />
+                                </div>-->
                 <div class="flex flex-wrap flex-col ml-3">
                   <div class="nowrap flex items-center">
                     <router-link
                       class="bid-number text-lg text-inherit"
-                      :to="{name :'manager-bid-index', params:{id:bid.id}}"
+                      :to="{name :'client-bid-new', params:{id:bid.id}}"
                     >
                       {{ bid.number }}
                     </router-link>
@@ -225,8 +225,6 @@
                 <div class="tag tag-sm bg-primary">
                   {{ bgTypeName(bid.bgType) }}
                 </div>
-
-
 
 
                 <router-link
@@ -548,13 +546,13 @@ import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
 import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
 import SvgSlider from "@app/components/svg/SvgSlider.vue";
-import { isMobile } from "mobile-device-detect";
+import {isMobile} from "mobile-device-detect";
 import SvgShare from "@app/components/svg/SvgShare.vue";
 import ApiBidService from "@/js/api/BidService";
 import _ from "lodash";
 import AddCommentModal from "./AddCommentModal.vue";
 import SvgMail from "@app/components/svg/SvgMail.vue";
-import { message } from "@app/util/i18n/numeral-messages";
+import {message} from "@app/util/i18n/numeral-messages";
 import ApiSubAgentService from "@/js/api/SubAgentService";
 import EmployeeList from "@app/components/Business/EmployeeList/EmployeeList.vue";
 import SvgLineSort from "@app/components/svg/SvgLineSort.vue";
@@ -565,7 +563,7 @@ import {BidStatusesEnum, getBidStatusesTitle} from "@/js/api/Enums/BidStatusesEn
 import {BgTypesEnum} from "@/js/api/Enums/BgTypesEnum";
 import tableFilterMixin from "@app/mixins/table-filter";
 import BankService from "@app/service/Bank/BankService";
-import { getContractTypeName } from "@/js/api/Enums/ContractTypesEnum";
+import {getContractTypeName} from "@/js/api/Enums/ContractTypesEnum";
 import SvgCalendarCheckOutline from "@app/components/svg/SvgCalendarCheckOutline.vue";
 import SvgComment from "@app/components/svg/SvgComment.vue";
 import SvgUser from "@app/components/svg/SvgUser.vue";
@@ -883,7 +881,7 @@ export default {
 
     openBidInNewWindow(bid) {
       if (bid.status === BidStatusesEnum.NOT_COMPLETED.id) {
-        window.open(`/bids/${ bid.id }/continue`, '_blank');
+        window.open(`/bids/${bid.id}/continue`, '_blank');
       } else {
         window.open(this.bankService.getAnketaEntryUrl(bid.bankSlug, bid.id), '_blank');
       }
@@ -1077,7 +1075,7 @@ export default {
     },
     multiBankSubText(bid) {
       const amount = bid.multiBankChildrenAmount;
-      return `Подано <b>${ amount }</b> ${ message('to_partner', amount) }`;
+      return `Подано <b>${amount}</b> ${message('to_partner', amount)}`;
     },
     multiBankTooltipText(bid) {
       return bid.multiBankChildBankSlugs.join('<br>');

@@ -5,16 +5,16 @@
       <div class="content-head">
         <div class="content-head_actions flex gap-2">
           <button
-              @click="toggleFilter"
-              class=" btn _outline-light _sm filter-open-button ms-2"
-              :class="{'__open':showFilter, 'notification-bullet':!isCleanFilters}"
+            @click="toggleFilter"
+            class=" btn _outline-light _sm filter-open-button ms-2"
+            :class="{'__open':showFilter, 'notification-bullet':!isCleanFilters}"
           >
             <svg-filter class="lucide w-4 h-4 mr-0"/>
           </button>
 
           <v-dropdown>
             <button
-                class=" btn _outline-light _sm ms-2 block sm:hidden"
+              class=" btn _outline-light _sm ms-2 block sm:hidden"
             >
               <svg-line-sort class="lucide w-4 h-4 mr-0"/>
             </button>
@@ -24,65 +24,65 @@
                 <div class="dropdown-content">
                   <div class="form-group">
                     <button
-                        @click="sortByKey('external_id')"
-                        :class="{'btn-primary' : sort.order_by === 'external_id', 'btn-outline-primary': sort.order_by !== 'external_id'}"
-                        class="btn w-full mb-3"
+                      @click="sortByKey('external_id')"
+                      :class="{'btn-primary' : sort.order_by === 'external_id', 'btn-outline-primary': sort.order_by !== 'external_id'}"
+                      class="btn w-full mb-3"
                     >
                       <svg-sort
-                          :sort="getSortDirection('external_id')"
-                          class="mr-2"
+                        :sort="getSortDirection('external_id')"
+                        class="mr-2"
                       />
                       По номеру заявки
                     </button>
                   </div>
                   <div class="form-group">
                     <button
-                        @click="sortByKey('created_at')"
-                        :class="{'btn-primary' : sort.order_by === 'created_at', 'btn-outline-primary': sort.order_by !== 'created_at'}"
-                        class="btn w-full mb-3"
+                      @click="sortByKey('created_at')"
+                      :class="{'btn-primary' : sort.order_by === 'created_at', 'btn-outline-primary': sort.order_by !== 'created_at'}"
+                      class="btn w-full mb-3"
                     >
                       <svg-sort
-                          :sort="getSortDirection('created_at')"
-                          class="mr-2"
+                        :sort="getSortDirection('created_at')"
+                        class="mr-2"
                       />
                       Дата создания
                     </button>
                   </div>
                   <div class="form-group">
                     <button
-                        @click="sortByKey('release_date')"
-                        :class="{'btn-primary' : sort.order_by === 'release_date', 'btn-outline-primary': sort.order_by !== 'release_date'}"
-                        class="btn w-full mb-3"
+                      @click="sortByKey('release_date')"
+                      :class="{'btn-primary' : sort.order_by === 'release_date', 'btn-outline-primary': sort.order_by !== 'release_date'}"
+                      class="btn w-full mb-3"
                     >
                       <svg-sort
-                          :sort="getSortDirection('release_date')"
-                          class="mr-2"
+                        :sort="getSortDirection('release_date')"
+                        class="mr-2"
                       />
                       Дата выдачи
                     </button>
                   </div>
                   <div class="form-group">
                     <button
-                        @click="sortByKey('exec_sum')"
-                        :class="{'btn-primary' : sort.order_by === 'exec_sum', 'btn-outline-primary': sort.order_by !== 'exec_sum'}"
-                        class="btn w-full mb-3"
+                      @click="sortByKey('exec_sum')"
+                      :class="{'btn-primary' : sort.order_by === 'exec_sum', 'btn-outline-primary': sort.order_by !== 'exec_sum'}"
+                      class="btn w-full mb-3"
                     >
                       <svg-sort
-                          :sort="getSortDirection('exec_sum')"
-                          class="mr-2"
+                        :sort="getSortDirection('exec_sum')"
+                        class="mr-2"
                       />
                       По сумме заявки
                     </button>
                   </div>
                   <div class="form-group">
                     <button
-                        @click="sortByKey('bg_days')"
-                        :class="{'btn-primary' : sort.order_by === 'bg_days', 'btn-outline-primary': sort.order_by !== 'bg_days'}"
-                        class="btn w-full mb-3"
+                      @click="sortByKey('bg_days')"
+                      :class="{'btn-primary' : sort.order_by === 'bg_days', 'btn-outline-primary': sort.order_by !== 'bg_days'}"
+                      class="btn w-full mb-3"
                     >
                       <svg-sort
-                          :sort="getSortDirection('bg_days')"
-                          class="mr-2"
+                        :sort="getSortDirection('bg_days')"
+                        class="mr-2"
                       />
                       По сроку заявки
                     </button>
@@ -95,18 +95,18 @@
       </div>
 
       <div
-          :class="{__hide_filter:!showFilter}"
-          class="filter-block"
+        :class="{__hide_filter:!showFilter}"
+        class="filter-block"
       >
         <div class="box p-5 px-3 intro-y">
           <filter-block
-              :filter="filter"
-              :statusAmount="statusAmount"
-              :resetSort="resetSort"
-              :resetFilter="resetFilter"
-              :isCleanSort="isCleanSort"
-              :isCleanFilters="isCleanFilters"
-              @applyFilter="resetPageAndLoadItems"
+            :filter="filter"
+            :statusAmount="statusAmount"
+            :resetSort="resetSort"
+            :resetFilter="resetFilter"
+            :isCleanSort="isCleanSort"
+            :isCleanFilters="isCleanFilters"
+            @applyFilter="resetPageAndLoadItems"
           />
         </div>
       </div>
@@ -114,10 +114,10 @@
       <div class="overflow-x-auto -mx-2 px-3 mt-6">
         <div v-if="lazyLoading || !loading">
           <div
-              v-for="(bid, index) in items"
-              :key="bid.id"
-              :class="[getClassByStatus(bid.status)]"
-              class="box p-5 mb-6 relative"
+            v-for="(bid, index) in items"
+            :key="bid.id"
+            :class="[getClassByStatus(bid.status)]"
+            class="box p-5 mb-6 relative"
           >
             <div class="flex flex-wrap">
               <div class="flex items-center">
@@ -132,19 +132,19 @@
                 <div class="flex flex-wrap flex-col ml-3">
                   <div class="nowrap flex items-center">
                     <router-link
-                        class="bid-number text-lg text-inherit"
-                        :to="{name :'manager-bid-index', params:{id:bid.id}}"
+                      class="bid-number text-lg text-inherit"
+                      :to="{name :'manager-bid', params:{id:bid.id}}"
                     >
                       {{ bid.number }}
                     </router-link>
                     <svg-clipboard
-                        @click.prevent
-                        v-tooltip="{content:'Скопировать'}"
-                        v-clipboard="() => bid.number"
-                        v-clipboard:success="()=>{$toast.success('Номер заявки скопирован')}"
-                        height="14"
-                        width="14"
-                        class="ml-2 hidden sm:block cursor-pointer"
+                      @click.prevent
+                      v-tooltip="{content:'Скопировать'}"
+                      v-clipboard="() => bid.number"
+                      v-clipboard:success="()=>{$toast.success('Номер заявки скопирован')}"
+                      height="14"
+                      width="14"
+                      class="ml-2 hidden sm:block cursor-pointer"
                     />
                   </div>
                   <div>
@@ -157,13 +157,13 @@
                         </span>
 
                       <svg-clipboard
-                          @click.prevent
-                          v-tooltip="{content:'Скопировать'}"
-                          v-clipboard="() => bid.principal.shortName + '(ИНН ' + bid.principal.inn + ')'"
-                          v-clipboard:success="()=>{$toast.success('Клиент скопирован')}"
-                          height="14"
-                          width="14"
-                          class="text-gray-500 ml-2 hidden sm:block cursor-pointer"
+                        @click.prevent
+                        v-tooltip="{content:'Скопировать'}"
+                        v-clipboard="() => bid.principal.shortName + '(ИНН ' + bid.principal.inn + ')'"
+                        v-clipboard:success="()=>{$toast.success('Клиент скопирован')}"
+                        height="14"
+                        width="14"
+                        class="text-gray-500 ml-2 hidden sm:block cursor-pointer"
                       />
 
                     </div>
@@ -214,8 +214,8 @@
             <div class="flex flex-wrap gap-2 mt-4">
               <template v-if="!isMultiBank(bid)">
                 <div
-                    :class="getClassStatus(bid.status)"
-                    class="tag tag-sm"
+                  :class="getClassStatus(bid.status)"
+                  class="tag tag-sm"
                 >
                   {{ getBidStatusesTitle(bid.status) }}
                 </div>
@@ -228,31 +228,31 @@
 
 
                 <router-link
-                    v-if="bid.multibidGroup"
-                    :to="{name:'bid-list',query:{multibidGroup:bid.multibidGroup}}"
-                    v-tooltip="{content: 'Перейти к группе №' + bid.multibidGroup, trigger:'hover'}"
-                    class="multibid-group"
-                    target="_blank"
+                  v-if="bid.multibidGroup"
+                  :to="{name:'bid-list',query:{multibidGroup:bid.multibidGroup}}"
+                  v-tooltip="{content: 'Перейти к группе №' + bid.multibidGroup, trigger:'hover'}"
+                  class="multibid-group"
+                  target="_blank"
                 >
                   Группа №{{ bid.multibidGroup }}
                 </router-link>
 
 
                 <div
-                    v-if="bid.purchase"
-                    @click.prevent="blankPurchase(bid.purchase )"
-                    class="nowrap flex items-center cursor-pointer"
+                  v-if="bid.purchase"
+                  @click.prevent="blankPurchase(bid.purchase )"
+                  class="nowrap flex items-center cursor-pointer"
                 >
                   <img src="@/images/emblem_gold.svg" height="24" class="mr-2">
                   {{ bid.purchase }}
 
                   <svg-clipboard
-                      @click.prevent
-                      v-tooltip="{content:'Скопировать номер закупки'}"
-                      v-clipboard="() => bid.purchase"
-                      v-clipboard:success="()=>{$toast.success('Номер закупки скопирован')}"
-                      height="16"
-                      class="text-gray-500 ml-2 hidden sm:inline-block cursor-pointer"
+                    @click.prevent
+                    v-tooltip="{content:'Скопировать номер закупки'}"
+                    v-clipboard="() => bid.purchase"
+                    v-clipboard:success="()=>{$toast.success('Номер закупки скопирован')}"
+                    height="16"
+                    class="text-gray-500 ml-2 hidden sm:inline-block cursor-pointer"
                   />
 
                 </div>
@@ -265,30 +265,30 @@
 
             <div class="flex flex-wrap gap-2 mt-3">
               <sup
-                  v-if="bid.autoOffer"
-                  v-tooltip="{content: 'Автопредложение', trigger:'hover'}"
-                  class="badge"
+                v-if="bid.autoOffer"
+                v-tooltip="{content: 'Автопредложение', trigger:'hover'}"
+                class="badge"
               >
                 A
               </sup>
               <sup
-                  v-if="bid.verificationPassed"
-                  v-tooltip="{content: 'Верификация пройдена', trigger:'hover'}"
-                  class="badge"
+                v-if="bid.verificationPassed"
+                v-tooltip="{content: 'Верификация пройдена', trigger:'hover'}"
+                class="badge"
               >
                 В
               </sup>
               <sup
-                  v-if="bid.profSigned"
-                  v-tooltip="{content: 'Профсуждение подписано', trigger:'hover'}"
-                  class="badge"
+                v-if="bid.profSigned"
+                v-tooltip="{content: 'Профсуждение подписано', trigger:'hover'}"
+                class="badge"
               >
                 П
               </sup>
               <sup
-                  v-if="bid.paymentReceived"
-                  v-tooltip="{content: 'Комиссия оплачена', trigger:'hover'}"
-                  class="badge"
+                v-if="bid.paymentReceived"
+                v-tooltip="{content: 'Комиссия оплачена', trigger:'hover'}"
+                class="badge"
               >
                 ₽
               </sup>
@@ -311,10 +311,10 @@
                 </label>
                 <div class="text-sm text-center">
                   <release-date
-                      v-if="$store.getters['user/hasPermission'](['bids.update-release-date'])"
-                      :bid="bid"
-                      class="nowrap"
-                      @applyUpdateField="changeReleaseDate($event, bid)"
+                    v-if="$store.getters['user/hasPermission'](['bids.update-release-date'])"
+                    :bid="bid"
+                    class="nowrap"
+                    @applyUpdateField="changeReleaseDate($event, bid)"
                   >
                     <template v-slot:fieldTitle>
                       {{ bid.releaseDate | dateFormatNotTime }}
@@ -327,16 +327,16 @@
               </div>
 
               <div
-                  v-if="showBidTaskButton(bid)"
-                  @click.prevent.stop="$refs.bidTaskModal.show(bid)"
+                v-if="showBidTaskButton(bid)"
+                @click.prevent.stop="$refs.bidTaskModal.show(bid)"
               >
                 <svg-calendar-check-outline/>
               </div>
               <div
-                  @click.prevent="showAddCommentModal(bid)"
+                @click.prevent="showAddCommentModal(bid)"
               >
                 <svg-comment
-                    v-tooltip="getLastComment(bid)"
+                  v-tooltip="getLastComment(bid)"
                 />
               </div>
 
@@ -353,20 +353,20 @@
                     {{ bid.managerFio }}
 
                     <span
-                        v-if="$store.getters['user/hasPermission']('bids.remove-manager')"
-                        @click.prevent="removeManager(bid, index)"
+                      v-if="$store.getters['user/hasPermission']('bids.remove-manager')"
+                      @click.prevent="removeManager(bid, index)"
                     >
                       <svg-x
-                          v-tooltip="{content: 'Снять менеджера', trigger:'hover'}"
+                        v-tooltip="{content: 'Снять менеджера', trigger:'hover'}"
                       ></svg-x>
                     </span>
                   </div>
                 </template>
                 <template v-else-if="$store.getters['user/hasRole']('manager')">
                   <button
-                      @click.prevent="managerMe(bid, index)"
-                      class="btn btn-sm nowrap _outline-light w-100"
-                      :disabled="bid.managerLoading"
+                    @click.prevent="managerMe(bid, index)"
+                    class="btn btn-sm nowrap _outline-light w-100"
+                    :disabled="bid.managerLoading"
                   >
                     <template v-if="!bid.managerLoading">
                       Сделать меня
@@ -389,20 +389,20 @@
                   <div class="flex">
                     {{ bid.bidCuratorFio }}
                     <span
-                        v-if="$store.getters['user/hasPermission']('bids.remove-curator')"
-                        @click.prevent="removeCurator(bid, index)"
+                      v-if="$store.getters['user/hasPermission']('bids.remove-curator')"
+                      @click.prevent="removeCurator(bid, index)"
                     >
                       <svg-x
-                          v-tooltip="{content: 'Снять куратора', trigger:'hover'}"
+                        v-tooltip="{content: 'Снять куратора', trigger:'hover'}"
                       ></svg-x>
                     </span>
                   </div>
                 </template>
                 <template v-else-if="$store.getters['user/hasRole']('bid-curator')">
                   <button
-                      @click.prevent="curatorMe(bid, index)"
-                      class="btn btn-sm nowrap _outline-light w-100"
-                      :disabled="bid.curatorLoading"
+                    @click.prevent="curatorMe(bid, index)"
+                    class="btn btn-sm nowrap _outline-light w-100"
+                    :disabled="bid.curatorLoading"
                   >
                     <template v-if="!bid.curatorLoading">
                       Сделать меня
@@ -431,25 +431,25 @@
             <div class="absolute top-3 right-12">
               <div @click.prevent="turnFavorite(bid)">
                 <svg-bookmark
-                    v-tooltip="{content: 'Добавить в избранное', trigger:'hover'}"
-                    :class="{'__active':bid.favorite}"
-                    class="favorite"
+                  v-tooltip="{content: 'Добавить в избранное', trigger:'hover'}"
+                  :class="{'__active':bid.favorite}"
+                  class="favorite"
                 />
               </div>
             </div>
             <div
-                v-if="canShare"
-                @click.prevent="share(bid)"
-                class="absolute bottom-3 right-3 cursor-pointer"
+              v-if="canShare"
+              @click.prevent="share(bid)"
+              class="absolute bottom-3 right-3 cursor-pointer"
             >
               <svg-share
-                  class="lucide w-6 h-6 mt-4"
+                class="lucide w-6 h-6 mt-4"
               />
             </div>
 
             <div
-                @click.prevent=""
-                class="absolute top-3 right-3"
+              @click.prevent=""
+              class="absolute top-3 right-3"
             >
               <v-dropdown ref="bidSync" popover-class="popover-list" :blur="false">
                 <svg-more-vertical class="_icon cursor-pointer"/>
@@ -458,9 +458,9 @@
                     <ul class="dropdown-content">
                       <li v-if="!isMultiBank(bid)">
                         <router-link
-                            v-if="$store.getters['user/hasPermission'](['log-filing.read'])"
-                            :to="{name:'history-bid-filing-view', params:{id:bid.id}}"
-                            class="dropdown-item cursor-pointer"
+                          v-if="$store.getters['user/hasPermission'](['log-filing.read'])"
+                          :to="{name:'history-bid-filing-view', params:{id:bid.id}}"
+                          class="dropdown-item cursor-pointer"
                         >
                           <svg-calendar class="lucide w-4 h-4 mr-2"/>
                           История подачи
@@ -468,9 +468,9 @@
                       </li>
                       <li>
                         <router-link
-                            v-if="$store.getters['user/hasPermission']('agents.read') && bid.agentId"
-                            :to="{name:'agents-view-profile', params:{id:bid.agentId}}"
-                            class="dropdown-item cursor-pointer"
+                          v-if="$store.getters['user/hasPermission']('agents.read') && bid.agentId"
+                          :to="{name:'agents-view-profile', params:{id:bid.agentId}}"
+                          class="dropdown-item cursor-pointer"
                         >
                           <svg-user class="lucide w-4 h-4 mr-2"/>
                           Перейти к агенту
@@ -478,9 +478,9 @@
                       </li>
                       <li>
                         <router-link
-                            v-if="$store.getters['user/hasPermission']('users.read') && bid.subAgentId"
-                            :to="{name:'users-view-profile', params:{id:bid.subAgentId}}"
-                            class="dropdown-item cursor-pointer"
+                          v-if="$store.getters['user/hasPermission']('users.read') && bid.subAgentId"
+                          :to="{name:'users-view-profile', params:{id:bid.subAgentId}}"
+                          class="dropdown-item cursor-pointer"
                         >
                           <svg-user class="lucide w-4 h-4 mr-2"/>
                           Перейти к Сотруднику
@@ -501,23 +501,23 @@
           <yo-table-result-not-found/>
         </template>
         <div
-            v-if="items.length !== 0"
-            class="flex flex-col sm:flex-row justify-space-between "
+          v-if="items.length !== 0"
+          class="flex flex-col sm:flex-row justify-space-between "
         >
           <div
-              @click="lazyLoad"
-              class="btn  another-load"
-              :disabled="page === pagination.lastPage"
+            @click="lazyLoad"
+            class="btn  another-load"
+            :disabled="page === pagination.lastPage"
           >
             Показать еще
           </div>
 
           <yo-pagination
-              v-model="page"
-              :pageCount="pagination.lastPage"
+            v-model="page"
+            :pageCount="pagination.lastPage"
           />
           <yo-number-items-per-page
-              v-model="itemsPerPage"
+            v-model="itemsPerPage"
           />
         </div>
       </div>
@@ -525,13 +525,13 @@
 
 
     <modal-manager-bid-filter
-        :filter="filter"
-        ref="modalFilter"
+      :filter="filter"
+      ref="modalFilter"
     />
     <modal-change-bank
-        ref="modalChangeBank"
-        @changeBank="loadItems"
-        :bidId="changeBankBid"
+      ref="modalChangeBank"
+      @changeBank="loadItems"
+      :bidId="changeBankBid"
     />
     <add-comment-modal ref="addCommentModal"/>
 
@@ -553,24 +553,24 @@ import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
 import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
 import SvgSlider from "@app/components/svg/SvgSlider.vue";
-import { isMobile } from "mobile-device-detect";
+import {isMobile} from "mobile-device-detect";
 import SvgShare from "@app/components/svg/SvgShare.vue";
 import ApiBidService from "@/js/api/BidService";
 import _ from "lodash";
 import AddCommentModal from "./AddCommentModal.vue";
 import SvgMail from "@app/components/svg/SvgMail.vue";
-import { message } from "@app/util/i18n/numeral-messages";
+import {message} from "@app/util/i18n/numeral-messages";
 import ApiSubAgentService from "@/js/api/SubAgentService";
 import EmployeeList from "@app/components/Business/EmployeeList/EmployeeList.vue";
 import SvgLineSort from "@app/components/svg/SvgLineSort.vue";
-import { daysFilter, priceFilter, shortFio } from "@app/util/filters";
-import { format, parseISO } from "date-fns";
-import { getBankName } from "@/js/api/Enums/BankSlugEnum";
-import { BidStatusesEnum, getBidStatusesTitle } from "@/js/api/Enums/BidStatusesEnum";
-import { BgTypesEnum } from "@/js/api/Enums/BgTypesEnum";
+import {daysFilter, priceFilter, shortFio} from "@app/util/filters";
+import {format, parseISO} from "date-fns";
+import {getBankName} from "@/js/api/Enums/BankSlugEnum";
+import {BidStatusesEnum, getBidStatusesTitle} from "@/js/api/Enums/BidStatusesEnum";
+import {BgTypesEnum} from "@/js/api/Enums/BgTypesEnum";
 import tableFilterMixin from "@app/mixins/table-filter";
 import BankService from "@app/service/Bank/BankService";
-import { getContractTypeName } from "@/js/api/Enums/ContractTypesEnum";
+import {getContractTypeName} from "@/js/api/Enums/ContractTypesEnum";
 import SvgCalendarCheckOutline from "@app/components/svg/SvgCalendarCheckOutline.vue";
 import SvgComment from "@app/components/svg/SvgComment.vue";
 import SvgUser from "@app/components/svg/SvgUser.vue";
@@ -796,12 +796,12 @@ export default {
       localStorage.setItem(this.cacheName + '.itemsPerPage', this.itemsPerPage);
       this.loading = true;
       const result = await ApiBidService.all(
-          {
-            page: this.page,
-            itemsPerPage: this.itemsPerPage,
-            filter: this.filter,
-            sort: this.sort,
-          }
+        {
+          page: this.page,
+          itemsPerPage: this.itemsPerPage,
+          filter: this.filter,
+          sort: this.sort,
+        }
       );
 
       if (result) {
@@ -829,15 +829,15 @@ export default {
       localStorage.setItem(this.cacheName + '.filter', JSON.stringify(this.filter));
       localStorage.setItem(this.cacheName + '.itemsPerPage', this.itemsPerPage);
       const result = await ApiBidService.getAgents(
-          {
-            filter: this.filter,
-          }
+        {
+          filter: this.filter,
+        }
       );
 
       if (result) {
         !this.lazyLoading
-            ? this.agentsAmount = result
-            : this.agentsAmount.push(...result)
+          ? this.agentsAmount = result
+          : this.agentsAmount.push(...result)
       }
     },
 
@@ -851,8 +851,8 @@ export default {
 
     getClassByStatus(statusId) {
       if (
-          statusId === BidStatusesEnum.STATUS_PRESCORE_DECLINED.id ||
-          statusId === BidStatusesEnum.NOT_COMPLETED.id
+        statusId === BidStatusesEnum.STATUS_PRESCORE_DECLINED.id ||
+        statusId === BidStatusesEnum.NOT_COMPLETED.id
       ) {
         return 'error-row'
       }
@@ -860,9 +860,9 @@ export default {
 
     turnFavorite(bid) {
       ApiBidService.turnFavorite(bid.id)
-          .then(() => {
-            bid.favorite = !bid.favorite;
-          });
+        .then(() => {
+          bid.favorite = !bid.favorite;
+        });
     },
     /**
      * обновить поле
@@ -875,9 +875,9 @@ export default {
         bidId: id
       };
       ApiBidService.updateFieldBid(data)
-          .then(() => {
-            this.$toast.success(`Поле успешно обновлено для заявки ${ id }.`);
-          });
+        .then(() => {
+          this.$toast.success(`Поле успешно обновлено для заявки ${id}.`);
+        });
     },
     /**
      * Синхронизация фильтра с параметрами запроса
@@ -890,7 +890,7 @@ export default {
 
     openBidInNewWindow(bid) {
       if (bid.status === BidStatusesEnum.NOT_COMPLETED.id) {
-        window.open(`/bids/${ bid.id }/continue`, '_blank');
+        window.open(`/bids/${bid.id}/continue`, '_blank');
       } else {
         window.open(this.bankService.getAnketaEntryUrl(bid.bankSlug, bid.id), '_blank');
       }
@@ -929,18 +929,18 @@ export default {
     managerMe(bid, index) {
       this.$set(this.items[index], 'managerLoading', true)
       ApiBidService.managerMe(bid.id)
-          .then(response => {
-            console.log(response);
-            this.$set(this.items[index], 'managerFio', response.managerFio)
-          });
+        .then(response => {
+          console.log(response);
+          this.$set(this.items[index], 'managerFio', response.managerFio)
+        });
     },
     curatorMe(bid, index) {
       this.$set(this.items[index], 'curatorLoading', true)
       ApiBidService.curatorMe(bid.id)
-          .then(response => {
-            console.log(response);
-            this.$set(this.items[index], 'bidCuratorFio', response.bidCuratorFio)
-          });
+        .then(response => {
+          console.log(response);
+          this.$set(this.items[index], 'bidCuratorFio', response.bidCuratorFio)
+        });
     },
     /**
      * Снять менеджера с заявки
@@ -952,14 +952,14 @@ export default {
         confirmHandler: () => {
           ConfirmModal.hide();
           ApiBidService.removeManager(bid.id)
-              .then(response => {
-                console.log(response);
-                this.$set(this.items[index], 'managerFio', null)
-                this.$set(this.items[index], 'managerLoading', false)
-              })
-              .catch(() => {
-                this.$toast.error(`Произошла ошибка`);
-              });
+            .then(response => {
+              console.log(response);
+              this.$set(this.items[index], 'managerFio', null)
+              this.$set(this.items[index], 'managerLoading', false)
+            })
+            .catch(() => {
+              this.$toast.error(`Произошла ошибка`);
+            });
         },
         confirmText: 'Снять',
         declineText: 'Отмена',
@@ -972,14 +972,14 @@ export default {
         confirmHandler: () => {
           ConfirmModal.hide();
           ApiBidService.removeCurator(bid.id)
-              .then(response => {
-                console.log(response);
-                this.$set(this.items[index], 'bidCuratorFio', null)
-                this.$set(this.items[index], 'curatorLoading', false)
-              })
-              .catch(() => {
-                this.$toast.error(`Произошла ошибка`);
-              });
+            .then(response => {
+              console.log(response);
+              this.$set(this.items[index], 'bidCuratorFio', null)
+              this.$set(this.items[index], 'curatorLoading', false)
+            })
+            .catch(() => {
+              this.$toast.error(`Произошла ошибка`);
+            });
         },
         confirmText: 'Снять',
         declineText: 'Отмена',
@@ -1008,9 +1008,9 @@ export default {
         text: 'Заявка ' + bid.number + ' - ' + this.bgTypeName(bid.bgType) + '; Клиент ' + bid.principal.shortName + ' (' + bid.principal.inn + '). ',
         url: this.getLink(bid.id),
       })
-          .catch(error => {
-            console.log(error);
-          });
+        .catch(error => {
+          console.log(error);
+        });
     },
     showBidTaskButton(bid) {
       if (!bid.agentId) {
@@ -1025,16 +1025,16 @@ export default {
       let comment = () => {
         return new Promise(resolve => {
           ApiBidService.getLastBidComment(bid.id)
-              .then(result => {
-                if (_.isEmpty(result)) {
-                  return resolve('Нет комментариев');
-                }
-                return resolve('Последний комментарий оставлен ' + result.createdAt + ': ' + '<br>' + result.note)
-              })
-              .catch(e => {
-                console.error(e);
-                resolve('Не удалось получить данные');
-              });
+            .then(result => {
+              if (_.isEmpty(result)) {
+                return resolve('Нет комментариев');
+              }
+              return resolve('Последний комментарий оставлен ' + result.createdAt + ': ' + '<br>' + result.note)
+            })
+            .catch(e => {
+              console.error(e);
+              resolve('Не удалось получить данные');
+            });
         });
       }
 
@@ -1056,10 +1056,10 @@ export default {
       console.log(bid);
       console.log(bid.subAgentId);
       await ApiSubAgentService.changeEmployeeBid(bid.id, bid.subAgentId)
-          .then(response => {
-            bid.subAgentId = response.subAgentId;
-            bid.subAgentFio = response.subAgentFio;
-          });
+        .then(response => {
+          bid.subAgentId = response.subAgentId;
+          bid.subAgentFio = response.subAgentFio;
+        });
     },
 
     getClassStatus(status) {
@@ -1084,7 +1084,7 @@ export default {
     },
     multiBankSubText(bid) {
       const amount = bid.multiBankChildrenAmount;
-      return `Подано <b>${ amount }</b> ${ message('to_partner', amount) }`;
+      return `Подано <b>${amount}</b> ${message('to_partner', amount)}`;
     },
     multiBankTooltipText(bid) {
       return bid.multiBankChildBankSlugs.join('<br>');

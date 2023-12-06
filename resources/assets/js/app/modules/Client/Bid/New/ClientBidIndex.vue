@@ -16,10 +16,10 @@
                   v-if="maybeNotActual"
                   @click="notActualConfirm"
                   title="Отказ от заявки"
-                  class=" cursor-pointer text-red-700"
+                  class="icon-button cursor-pointer text-red-700"
                 >
-                  <svg-trash class="lucide w-4 h-4 mr-2"/>
-                  Неактуальна
+                  <svg-trash class="icon lucide w-4 h-4 mr-2"/>
+                  <label class="cursor-pointer">Неактуальна</label>
                 </button>
                 <button
                   v-if="isRemovable"
@@ -49,6 +49,13 @@
                   {{ bid.extended.purchase }}
                 </a>
                 <span class="ml-2">({{ bid.bidding_law }})</span>
+              </div>
+
+              <div
+                v-if="shouldDisplayRefusalReasons"
+                class="alert alert-danger mt-4"
+              >
+                {{ bid.reasons_refusal }}
               </div>
 
               <div class="box p-5 flex justify-space-between mt-8">
@@ -287,7 +294,6 @@
                 ></svg-circle>
               </router-link>
             </li>
-
             <li v-if="isMultiBankMasterBid" class="nav-item">
               <router-link
                 :to="{name:'client-bid-related-bids'}"
@@ -302,21 +308,12 @@
                 ></svg-circle>
               </router-link>
             </li>
-
           </ul>
         </div>
       </div>
       <div class="mobile-wraper"/>
       <div v-if="fieldsLoaded">
-        <div
-          v-if="shouldDisplayRefusalReasons"
-          class="refusal-reason-block"
-        >
-          ({{ bid.reasons_refusal }})
-        </div>
-
         <bid-alerts/>
-
         <div class="grid grid-cols-12 gap-6 mt-8">
           <div
             :class="[showAttachedBankSlugs ? 'lg:col-span-8 2xl:col-span-9' : '']"
@@ -433,7 +430,6 @@
             </div>
           </div>
         </div>
-
       </div>
 
     </div>
@@ -490,8 +486,8 @@ import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import SvgCircle from "@app/components/svg/SvgCircle.vue";
 import SvgBurger from "@app/components/svg/SvgBurger.vue";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
-import NotActualModal from "@app/components/Business/Modals/NotActualModal/NotActualModal.vue";
-import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
+import NotActualModal from "@app/components/Business/Modals/NotActualModal";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ApiBidService from "@/js/api/BidService";
 import ApiBidServiceV2 from "@/js/api/Bid/BidService";
 import SvgQuestionInCircle from "@app/components/svg/SvgQuestionInCircle.vue";
@@ -557,6 +553,7 @@ export default {
     BankLogo,
     SvgEdit,
     SvgFinance, SvgChat, SvgFileText, BidAlerts, BidBadges,
+    NotActualModal,
   },
   mixins: [BidSaveMixin],
   filters: {
@@ -801,15 +798,14 @@ export default {
       }
       return Promise.resolve();
     },
-
     notActualConfirm() {
-      return NotActualModal.show({
+      return this.$refs.notActualModal.show({
         title: "Отправка заявки в отказ",
         confirmText: "Отправить в отказ",
         declineText: "Отменить",
         bidId: this.bid.id,
         confirmHandler: (data) => {
-          NotActualModal.hide();
+          this.$refs.notActualModal.hide();
           this.notActual(this.bid.id, data);
         },
       });

@@ -29,6 +29,15 @@ class PageService {
     'client-bid-new-discussions',
   ];
 
+  static adminPageSequence = [
+    'manager-bid',
+    'client-bid-new-balances',
+    'client-bid-new-documents',
+    'client-bid-new-signing',
+    'client-bid-new-offer',
+    'client-bid-new-discussions',
+  ];
+
   /**
    * Страницы анкеты, которые нужно валидировать
    * Требуется располоагать последовательно в том же порядке, в котором по ним будет идти клиент
@@ -56,6 +65,15 @@ class PageService {
     this.signingPageRules = new SigningPageRules(this.store);
   }
 
+  /**
+   * Список страниц в зависимости от роли
+   * @returns {string[]}
+   */
+  getPageSequence() {
+    return this.store.getters['user/hasRole'](['super-admin'])
+      ? PageService.adminPageSequence
+      : PageService.pageSequence;
+  }
 
   /**
    * @returns {object}
@@ -166,7 +184,7 @@ class PageService {
   }
 
   async gotoLastAllowedPage(router) {
-    const list = PageService.pageSequence.reverse();
+    const list = this.getPageSequence().reverse();
     for(const page of list) {
       if (this.canViewPage(page)) {
         await router.push({name: page})
@@ -176,12 +194,12 @@ class PageService {
   }
 
   getNextPage(currentPage) {
-    const currentPageIndex = PageService.pageSequence.indexOf(currentPage);
+    const currentPageIndex = this.getPageSequence().indexOf(currentPage);
     if (currentPageIndex === -1) {
       return null;
     }
 
-    const nextPage = PageService.pageSequence[currentPageIndex + 1];
+    const nextPage = this.getPageSequence()[currentPageIndex + 1];
     if (!nextPage) {
       return null;
     }

@@ -22,10 +22,10 @@
                     v-if="maybeNotActual"
                     @click="notActualConfirm"
                     title="Отказ от заявки"
-                    class=" cursor-pointer text-red-700 nowrap"
+                    class="icon-button cursor-pointer text-red-700 nowrap"
                 >
-                  <svg-trash class="lucide w-4 h-4 mr-2"/>
-                  Неактуальна
+                  <svg-trash class="icon lucide w-4 h-4 mr-2"/>
+                  <label class="cursor-pointer">Неактуальна</label>
                 </button>
                 <button
                     v-if="isRemovable"
@@ -422,13 +422,8 @@
       </div>
       <div class="mobile-wraper"/>
       <div v-if="fieldsLoaded">
-
         <bid-alerts/>
-
-
         <router-view/>
-
-
       </div>
 
     </div>
@@ -581,8 +576,8 @@ import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import SvgCircle from "@app/components/svg/SvgCircle.vue";
 import SvgBurger from "@app/components/svg/SvgBurger.vue";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
-import NotActualModal from "@app/components/Business/Modals/NotActualModal/NotActualModal.vue";
-import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
+import NotActualModal from "@app/components/Business/Modals/NotActualModal";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ApiBidService from "@/js/api/BidService";
 import ApiBidServiceV2 from "@/js/api/Bid/BidService";
 import SvgQuestionInCircle from "@app/components/svg/SvgQuestionInCircle.vue";
@@ -920,8 +915,6 @@ export default {
           .then(() => this.bidLoaded = true)
           .finally(() => this.$loader.hide())
     },
-
-
     notActualConfirm() {
       return NotActualModal.show({
         title: "Отправка заявки в отказ",

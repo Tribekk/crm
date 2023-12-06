@@ -1,5 +1,5 @@
 import Vue from 'vue';
-import ConfirmModal from './ConfirmModal';
+import ConfirmModal from './ConfirmModal.vue';
 
 export default {
 

@@ -1,5 +1,5 @@
 <template>
-  <span>
+  <span class="bid-badges">
     <span v-if="bid.auto_offer" v-tooltip="'Автопредложение'" class="badge">A</span>
     <span v-if="isMultiBid" v-tooltip="'Групповая заявка'" class="badge">ГР</span>
     <span v-if="showUrgencyLevelBadge" v-tooltip="urgencyLevelTooltip" :class="urgencyLevelBadgeClass" class="badge urgency-badge">СР</span>
@@ -39,3 +39,9 @@ export default {
   }
 }
 </script>
+
+<style scoped lang="scss">
+.bid-badges {
+  vertical-align: text-top;
+}
+</style>

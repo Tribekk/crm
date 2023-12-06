@@ -16,10 +16,10 @@
                   v-if="maybeNotActual"
                   @click="notActualConfirm"
                   title="Отказ от заявки"
-                  class=" cursor-pointer text-red-700"
+                  class="icon-button cursor-pointer text-red-700"
                 >
-                  <svg-trash class="lucide w-4 h-4 mr-2"/>
-                  Неактуальна
+                  <svg-trash class="icon lucide w-4 h-4 mr-2"/>
+                  <label>Неактуальна</label>
                 </button>
                 <button
                   v-if="isRemovable"

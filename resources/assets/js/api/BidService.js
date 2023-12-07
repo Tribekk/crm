@@ -262,6 +262,16 @@ export default class ApiBidService {
       })
   }
 
+  static verificationPassed(bidId) {
+    return Server.get(`/bids/${bidId}/verify`)
+      .then(response => {
+        return Promise.resolve(response.data.data);
+      })
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
+      })
+  }
+
   static async managerMe(id) {
     return await Server.post('/bids/' + id + '/manager/me')
       .then(response => {

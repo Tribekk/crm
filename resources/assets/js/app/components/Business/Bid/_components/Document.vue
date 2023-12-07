@@ -12,9 +12,6 @@
           <div v-if="document.comment" v-tooltip="document.comment" class="comment-info">
             <svg-chat class="text-warning mr-2"/>
           </div>
-          <div v-if="shouldBeResigned" v-tooltip="'Необходимо подписать документ'" class="comment-info">
-            <svg-info class="text-danger mr-2"/>
-          </div>
           <div v-html="documentTitle" class="text-sm sm:text-base"></div>
         </div>
         <div

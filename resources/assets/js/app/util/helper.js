@@ -1,5 +1,3 @@
-import { PROMO_POPUP_SHOWN } from "./constants";
-
 export const localeMonthList = () => {
 
   const result = [];
@@ -31,10 +29,6 @@ export const isIp = (inn) => {
 
 export const isUl = (inn) => {
   return String(inn).trim().length === 10;
-}
-
-export const randomId = () => {
-  return String(Date.now()).substr(-8) + Math.floor(Math.random() * 10000);
 }
 
 export const uuidv4 = () => {

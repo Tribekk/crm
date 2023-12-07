@@ -3,13 +3,13 @@
     <div v-if="isStatusReview" class="success-create text-center">
       <img src="@/images/illustrations/success-3d.png" class="success-image">
       <h2 class="font-medium text-2xl mt-6">
-        Заявка отправлена на рассмотрение
+        Заявка находится на рассмотрении
       </h2>
     </div>
     <div v-else-if="isStatusDraft" class="success-create text-center">
       <img src="@/images/illustrations/bids.png" class="success-image">
       <h2 class="font-medium text-2xl mt-6">
-        Заявка успешно создана! Заполните анкету, загрузите необходимые документы и отправьте её на рассмотрение
+        Заявка успешно создана! Скоро она будет направлена на рассмотрение
       </h2>
     </div>
     <div v-else class="success-create text-center">

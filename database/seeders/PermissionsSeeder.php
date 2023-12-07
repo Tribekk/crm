@@ -29,6 +29,7 @@ class PermissionsSeeder extends Seeder
         Permission::firstOrCreate(['name' => 'agents.update']);
         Permission::firstOrCreate(['name' => 'agents.block']);
         Permission::firstOrCreate(['name' => 'agents.change-manager']);
+        Permission::firstOrCreate(['name' => 'agents.change-status']);
 
         Permission::firstOrCreate(['name' => 'log-activity.read']);
 

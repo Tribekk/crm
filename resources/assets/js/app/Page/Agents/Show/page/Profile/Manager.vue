@@ -18,21 +18,26 @@
       </div>
     </div>
 
-    <div
-      v-if="$store.getters['user/hasPermission'](['agents.change-manager']) && managers.length > 0"
-      class="mt-3"
-    >
-      <select v-model="manager" @change="updateManager" class="form-select">
-        <option disabled>Выбрать</option>
-        <option
-          v-for="item in managers"
-          :key="item.id"
-          :value="item.id"
-        >
-          {{ item.fio }}
-        </option>
-      </select>
-    </div>
+    <template v-if="$store.getters['user/hasPermission'](['agents.change-manager'])">
+      <div
+        v-if="managers.length > 0"
+        class="mt-3"
+      >
+        <select v-model="manager" @change="updateManager" class="form-select">
+          <option disabled>Выбрать</option>
+          <option
+            v-for="item in managers"
+            :key="item.id"
+            :value="item.id"
+          >
+            {{ item.fio }}
+          </option>
+        </select>
+      </div>
+    </template>
+    <template v-else>
+      Не назначен
+    </template>
   </div>
 </template>
 

@@ -213,7 +213,7 @@
                 </div>
                 <div v-if="bid.status !== BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
                   <button
-                    @click="$refs.declineBidModal.show()"
+                    @click="returnedToReworkConfirm"
                     class="btn btn-outline-warning"
                   >
                     На доработку
@@ -221,7 +221,7 @@
                 </div>
                 <div v-if="bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
                   <button
-                    @click="$refs.declineBidModal.show()"
+                    @click="goToReviewConfirm"
                     class="btn btn-outline-warning"
                   >
                     Вернуть с доработки
@@ -599,6 +599,7 @@ import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
 import SvgPhone from "@app/components/svg/SvgPhone.vue";
 import SvgMail from "@app/components/svg/SvgMail.vue";
+import ReturnedToReworkModal from "@app/components/Business/Modals/ReturnedToReworkModal";
 
 extend("required", required);
 extend("length", length);
@@ -928,6 +929,15 @@ export default {
         },
       });
     },
+    notActual(bidId, data) {
+      return ApiBidService.notActual(bidId, data)
+        .then(() => {
+          this.$router.push({name: "manager-bid-list"});
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+    },
     removeBidConfirm() {
       return ConfirmModal.show({
         title: "Удаление заявки",
@@ -938,15 +948,6 @@ export default {
         },
       });
     },
-    notActual(bidId, data) {
-      return ApiBidService.notActual(bidId, data)
-        .then(() => {
-          this.$router.push({name: "manager-bid-list"});
-        })
-        .catch((error) => {
-          console.error(error);
-        });
-    },
     removeBid(bidId) {
       return ApiBidService.remove(bidId)
         .then(() => {
@@ -955,6 +956,38 @@ export default {
         .catch((error) => {
           console.error(error);
         });
+    },
+    returnedToReworkConfirm() {
+      return ReturnedToReworkModal.show({
+          title: "Отправка заявки на доработку",
+          confirmText: "Отправить на доработку",
+          declineText: "Отменить",
+          bidId: this.bid.id,
+          confirmHandler: (data) => {
+            ReturnedToReworkModal.hide();
+            this.returnedToRework(this.bid.id, data);
+          },
+      });
+    },
+    returnedToRework(bidId, comment) {
+      return ApiBidService.returnedToRework(bidId, comment)
+        .then(() => {
+          this.$router.push({name: "manager-bid-list"});
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+    },
+    goToReviewConfirm() {
+      return ConfirmModal.show({
+        title: "Возврат с доработки",
+        message: "Вы уверены, что хотите вернуть заявку с доработки?",
+        confirmText: "Да, вернуть на рассмотрение",
+        confirmHandler: () => {
+          ConfirmModal.hide();
+          this.goToReview(this.bid.id);
+        },
+      });
     },
     resetUrgencyLevel() {
       this.changeUrgencyLevel(UrgencyLevelEnum.DEFAULT.id);

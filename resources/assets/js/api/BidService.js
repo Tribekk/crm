@@ -93,6 +93,16 @@ export default class ApiBidService {
       })
   }
 
+  static returnedToRework(id, comment) {
+    return Server.post(`/bids/${ id }/status/return-to-rework`, { comment })
+      .then(response => {
+        return Promise.resolve(response.data.data);
+      })
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
+      })
+  }
+
   static notActual(id, data) {
     return Server.post(`/bids/${ id }/status/not-actual`, data)
       .then(response => {
@@ -112,8 +122,8 @@ export default class ApiBidService {
         return Promise.reject(error.response ?? null);
       })
   }
-  static goToReview(id, comment) {
-    return Server.post(`/bids/${ id }/status/review`, {comment})
+  static goToReview(id) {
+    return Server.post(`/bids/${ id }/status/review`)
       .then(response => {
         return Promise.resolve(response.data.data);
       })
@@ -121,7 +131,6 @@ export default class ApiBidService {
         return Promise.reject(error.response ?? null);
       })
   }
-
   static async selectOffer(bidId, data) {
     return await Server.post(`/bids/${ bidId }/bank/select`, data)
       .then(response => {

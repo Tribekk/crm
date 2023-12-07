@@ -343,11 +343,12 @@ class QuestionnaireBidUpdater
 
             $idsToKeep = [];
             foreach ($data as $beneficiaryData) {
-                /** @var null|Person $beneficiary */
-                $beneficiary = Person::query()->find($beneficiaryData['id']);
 
-                if ($beneficiary === null) {
+                if (empty($beneficiaryData['id'])) {
                     $beneficiary = new Person(['type' => PersonTypeEnum::BENEFICIARY]);
+                } else {
+                    /** @var null|Person $beneficiary */
+                    $beneficiary = Person::query()->find($beneficiaryData['id']);
                 }
 
                 $beneficiary->last_name = $beneficiaryData['last_name'] ?? null;
@@ -405,8 +406,8 @@ class QuestionnaireBidUpdater
     }
 
     /**
-     * @param \App\Models\Bid $bid
-     * @param array           $data
+     * @param Bid $bid
+     * @param array $data
      *
      * @return void
      * @throws \Throwable
@@ -425,11 +426,14 @@ class QuestionnaireBidUpdater
                 if (Helper::isUL($shareholderData['inn'])) {
                     $holderType = Entity::class;
                 }
-                $shareholder = Shareholder::query()->find($shareholderData['id']);
-                // если у существующей записи учредителя меняют ИНН(с ЮЛ на ИП или наоборот)
-                // если существующая запись содержит ИНН, в котором не 10 или 12 символов
-                // то происходит удаление записи учредителя и создание новой в соответствии с типом лица(ИНН)
-                if ($shareholder) {
+
+                if (empty($shareholderData['id'])) {
+                    $shareholder = new Shareholder(['entity_id' => $bid->principal_id, 'shareholder_type' => $holderType]);
+                } else {
+                    $shareholder = Shareholder::query()->find($shareholderData['id']);
+                    // если у существующей записи учредителя меняют ИНН(с ЮЛ на ИП или наоборот)
+                    // если существующая запись содержит ИНН, в котором не 10 или 12 символов,
+                    // то происходит удаление записи учредителя и создание новой в соответствии с типом лица(ИНН)
                     if (
                         (Helper::isIP($shareholder->unit->inn) && Helper::isUL($shareholderData['inn']))
                         || (Helper::isUL($shareholder->unit->inn) && Helper::isIP($shareholderData['inn']))
@@ -440,9 +444,7 @@ class QuestionnaireBidUpdater
                         $shareholder = null;
                     }
                 }
-                if ($shareholder === null) {
-                    $shareholder = new Shareholder(['entity_id' => $bid->principal_id, 'shareholder_type' => $holderType]);
-                }
+
                 $share = new Share($shareholderData['share']);
                 $shareholder->is_resident = $shareholderData['is_resident'] ?? true;
                 $shareholder->share = $share;
@@ -507,12 +509,12 @@ class QuestionnaireBidUpdater
     }
 
     /**
-     * @param \App\Models\Bid $bid
-     * @param array           $data
+     * @param Bid $bid
+     * @param array $data
      *
      * @return void
      */
-    public function updateFinancialData(Bid $bid, array $data)
+    public function updateFinancialData(Bid $bid, array $data): void
     {
         foreach ($data as $quarterKey => $finDataSource) {
             $year = $finDataSource['year'] ?? null;

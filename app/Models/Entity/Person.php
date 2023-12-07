@@ -22,7 +22,7 @@ use Ramsey\Uuid\Uuid;
 
 /**
  *
- * @property int                   $id
+ * @property string                $id
  * @property string|null           $first_name                        Имя
  * @property string|null           $last_name                         Фамилия
  * @property string|null           $middle_name                       Отчество

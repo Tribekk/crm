@@ -1,5 +1,4 @@
 import _ from 'lodash';
-import {randomId} from "@app/util/helper";
 
 class AnketaService {
 
@@ -11,7 +10,7 @@ class AnketaService {
       AnketaService.syncBeneficiaryAndDirector(bid);
     }
     if (bid.principal.beneficiaries.length === 0) {
-      bid.principal.beneficiaries.push({id: -randomId()});
+      bid.principal.beneficiaries.push({id: null});
     }
   }
 
@@ -29,7 +28,7 @@ class AnketaService {
     delete directorClone.updated_at;
 
     if (beneficiaryIndex === -1) {
-      directorClone.id = -randomId();
+      directorClone.id = null;
       bid.principal.beneficiaries.push(directorClone);
     } else {
       directorClone.id = bid.principal.beneficiaries[beneficiaryIndex].id;

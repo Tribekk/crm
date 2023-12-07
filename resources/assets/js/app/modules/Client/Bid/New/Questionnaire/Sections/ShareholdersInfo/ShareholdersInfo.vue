@@ -260,8 +260,7 @@ export default {
       revalidateQuestionnaire: 'bid/revalidateQuestionnaire',
     }),
     add() {
-      const id = -Date.now();
-      this.bid.principal.shareholders.push({id});
+      this.bid.principal.shareholders.push({id: null});
     },
     confirmRemove(index) {
       return ConfirmModal.show({

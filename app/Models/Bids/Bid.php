@@ -298,7 +298,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     * @return HasMany
      */
     public function logs(): HasMany
     {
@@ -348,7 +348,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     * @return HasMany
      */
     public function multiBankChildBids(): HasMany
     {

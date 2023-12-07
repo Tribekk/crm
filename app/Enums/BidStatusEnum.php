@@ -35,26 +35,61 @@ use App\Enums\Traits\ExtendedEnum;
 class BidStatusEnum extends Enum implements HasTitle
 {
     use ExtendedEnum, WithTitle;
-    
+
+    /** @var int Не допущена */
     public const NOT_ADMITTED = 0;
+
+    /** @var int Подача не завершена */
     public const NOT_COMPLETED = 1;
+
+    /** @var int Черновик */
     public const DRAFT = 2;
+
+    /** @var int Направлена */
     public const PASSED_TO_BANK = 3;
+
+    /** @var int Подготовка */
     public const PROPOSAL_PREPARATION = 4;
+
+    /** @var int Одобрено */
     public const PROPOSAL_SENT = 5;
+
+    /** @var int Принята */
     public const PROPOSAL_ACCEPTED = 6;
+
+    /** @var int Выдана */
     public const RELEASED = 7;
+
+    /** @var int Неактуальна */
     public const CLIENT_DECLINED = 10;
+
+    /** @var int Отказ */
     public const BANK_DECLINED = 11;
+
+    /** @var int Не допущена */
     public const PRESCORE_DECLINED = 12;
+
+    /** @var int Доработка */
     public const RETURNED_TO_REWORK = 13;
+
+    /** @var int Ожидает подписания */
     public const WAITING_SIGNING = 15;
+
+    /** @var int Истекла */
     public const CLOSED = 16;
+
+    /** @var int Проверка корректности */
     public const VERIFY = 17;
+
+    /** @var int Удалена */
     public const REMOVED = 18;
+
+    /** @var int Предложен проект */
     public const MATCHING = 19;
+
+    /** @var int Рассмотрение */
     public const REVIEW = 20;
-    
+
     /**
      * @var array|string[]
      */
@@ -78,7 +113,7 @@ class BidStatusEnum extends Enum implements HasTitle
         self::MATCHING => 'Предложен проект',
         self::REVIEW => 'Рассмотрение',
     ];
-    
+
     /**
      * @return array
      */
@@ -89,7 +124,7 @@ class BidStatusEnum extends Enum implements HasTitle
             self::CLOSED()->getValue(),
         ];
     }
-    
+
     /**
      * Определяем, относится ли статус в 'Выданным'
      *
@@ -99,7 +134,7 @@ class BidStatusEnum extends Enum implements HasTitle
     {
         return in_array($this->getValue(), self::releaseStatuses());
     }
-    
+
     /**
      * @param mixed $value
      *
@@ -112,7 +147,7 @@ class BidStatusEnum extends Enum implements HasTitle
         }
         return parent::from($value);
     }
-    
+
     /**
      * @return array
      */
@@ -122,7 +157,7 @@ class BidStatusEnum extends Enum implements HasTitle
             self::PROPOSAL_ACCEPTED()->getValue(),
         ];
     }
-    
+
     /**
      * @return array
      */
@@ -135,7 +170,7 @@ class BidStatusEnum extends Enum implements HasTitle
             self::REMOVED()->getValue(),
         ];
     }
-    
+
     public static function statisticStatus(): array
     {
         return  [

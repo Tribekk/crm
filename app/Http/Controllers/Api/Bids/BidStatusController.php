@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Bids;
 
 use App\Enums\BidProcessingStatusEnum;
 use App\Http\Requests\Bid\HitTheRoadRequest;
+use App\Http\Requests\Bid\Status\ReturnToReworkRequest;
 use App\Http\Resources\Bid\AttachedMultiBankBidResourceCollection;
 use App\Models\Bids\Bid;
 use App\Http\ApiResponse;
@@ -21,8 +22,7 @@ class BidStatusController extends Controller
 {
     /**
      * @param Bid $bid
-     * @param AnketaFieldsService $service
-     *
+     * @param Request $request
      * @return JsonResponse
      */
     public function decline(Bid $bid, Request $request): JsonResponse
@@ -36,6 +36,11 @@ class BidStatusController extends Controller
         return ApiResponse::success();
     }
 
+    /**
+     * @param Bid $bid
+     * @param Request $request
+     * @return JsonResponse
+     */
     public function review(Bid $bid, Request $request): JsonResponse
     {
         BidEvent::changeStatus($bid, BidStatusEnum::REVIEW);
@@ -47,8 +52,7 @@ class BidStatusController extends Controller
 
     /**
      * @param Bid $bid
-     * @param AnketaFieldsService $service
-     *
+     * @param Request $request
      * @return JsonResponse
      */
     public function notActual(Bid $bid, Request $request): JsonResponse
@@ -60,6 +64,32 @@ class BidStatusController extends Controller
         $bid->save();
 
         return ApiResponse::success();
+    }
+
+    /**
+     * @param Bid $bid
+     *
+     * @return JsonResponse
+     */
+    public function passToBank(Bid $bid): JsonResponse
+    {
+        $bid->updateStatus(BidStatusEnum::PASSED_TO_BANK);
+        return ApiResponse::success(['status' => $bid->fresh()->status]);
+    }
+
+    /**
+     * Вернуть заявку на доработку
+     *
+     * @param Bid $bid
+     * @param ReturnToReworkRequest $request
+     * @return JsonResponse
+     */
+    public function returnToRework(Bid $bid, ReturnToReworkRequest $request): JsonResponse
+    {
+        $bid->updateStatus(BidStatusEnum::RETURNED_TO_REWORK);
+        $bid->extended->bank_comment = $request->comment;
+        $bid->extended->save();
+        return ApiResponse::success(['status' => $bid->fresh()->status]);
     }
 
     /**
@@ -106,16 +136,5 @@ class BidStatusController extends Controller
             ]
         );
 
-    }
-
-    /**
-     * @param Bid $bid
-     *
-     * @return JsonResponse
-     */
-    public function passToBank(Bid $bid): JsonResponse
-    {
-        $bid->updateStatus(BidStatusEnum::PASSED_TO_BANK);
-        return ApiResponse::success(['status' => $bid->fresh()->status]);
     }
 }

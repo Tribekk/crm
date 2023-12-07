@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Bids\BidExtendedController;
 use App\Http\Controllers\Api\Bids\BidScoringController;
 use App\Http\Controllers\Api\Bids\BidStatusController;
 use App\Http\Controllers\Api\Bids\DiscussionController;
@@ -27,6 +28,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
                     Route::post('favorite', [BidController::class, 'turnFavorite']);
                     Route::get('scoring', [BidScoringController::class, 'score']);
+                    Route::get('verify', [BidExtendedController::class, 'verificationPassed']);
 
                     Route::post('urgency-level', [UrgencyController::class, 'update']);
 

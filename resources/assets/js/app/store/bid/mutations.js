@@ -24,6 +24,10 @@ export default {
     state.bid.status = status;
   },
 
+  bidVerificationPassed(state) {
+    state.bid.extended.verification_passed = true;
+  },
+
   setBidProcessingStatus(state, processingStatus) {
     state.bid.processing_status = processingStatus;
   },

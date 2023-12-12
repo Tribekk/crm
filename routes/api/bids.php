@@ -21,10 +21,9 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::post('/', [BidController::class, 'index']);
             Route::post('/create', [StoreController::class, 'store']);
 
-            /** Комментарии к заявкам */
-            Route::prefix('comments')->group(function () {
-                Route::post('/', [ModelNotesController::class, 'getByBids']);
-            });
+            /** Запросы для списка заявок */
+            Route::post('/comments', [ModelNotesController::class, 'getByBids']);
+            Route::post('/discussion', [DiscussionController::class, 'getByBids']);
 
             Route::prefix('{bid}')
                 ->group(function () {

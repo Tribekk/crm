@@ -26,13 +26,11 @@
 
 <script>
 
-import tableFilterMixin from "@app/mixins/table-filter";
 import SvgComment from "@app/components/svg/SvgComment.vue";
 import moment from "moment";
 
 export default {
   name: 'BidComments',
-  mixins: [tableFilterMixin],
   props: {
     value: {
       type: [Object, null],

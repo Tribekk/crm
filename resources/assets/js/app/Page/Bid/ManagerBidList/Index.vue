@@ -323,6 +323,11 @@
                 <bid-comments :value="itemsComments[bid.id]" />
               </div>
 
+              <!-- Сообщения чата -->
+              <div @click="showAddCommentModal(bid)">
+                <bid-chat :value="itemsMessages[bid.id]" />
+              </div>
+
               <div
                 v-if="showBidTaskButton(bid)"
                 @click.prevent.stop="$refs.bidTaskModal.show(bid)"
@@ -571,11 +576,13 @@ import SvgX from "@app/components/svg/SvgX.vue";
 import ModalManagerBidFilter from "@app/Page/Bid/ManagerBidList/ModalManagerBidFilter.vue";
 import moment from "moment/moment";
 import BidComments from "@app/Page/Bid/_components/BidComments.vue";
+import BidChat from "@app/Page/Bid/_components/BidChat.vue";
 
 export default {
   name: 'Index',
   mixins: [tableFilterMixin],
   components: {
+    BidChat,
     BidComments,
     ModalManagerBidFilter,
     SvgX,
@@ -707,6 +714,7 @@ export default {
       cacheName: 'bid-list',
       BidStatusesEnum,
       itemsComments: {},
+      itemsMessages: {},
     };
   },
   filters: {
@@ -816,6 +824,7 @@ export default {
 
       // Загрузка дополнительной информации по заявкам
       this.loadComments();
+      this.loadMessages();
     },
 
     /**
@@ -825,6 +834,17 @@ export default {
      */
     async loadComments() {
       this.itemsComments = await ApiBidService.getBidsComments(
+        this.items.map((item) => item.id)
+      );
+    },
+
+    /**
+     * Загрузка комментариев к списку заявок
+     *
+     * @returns {Promise<void>}
+     */
+    async loadMessages() {
+      this.itemsMessages = await ApiBidService.getBidsMessages(
         this.items.map((item) => item.id)
       );
     },

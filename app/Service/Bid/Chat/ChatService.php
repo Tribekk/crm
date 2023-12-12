@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Service\Bid\Chat;
 
+use App\Enums\UserTypeEnum;
 use App\Helpers\Helper;
+use App\Models\User;
 use App\Service\Bid\Chat\DTO\CancelSigningDto;
 use Exception;
 use App\Models\Bids\Bid;
@@ -179,7 +181,7 @@ class ChatService
      */
     public function getDiscussionFileContent(string $bidId, string $identifier, ?string $messageId = null): string
     {
-        /** @var \App\Models\Bids\BidMessage $message */
+        /** @var BidMessage $message */
         $message = BidMessage::query()->findOrFail($messageId);
 
         $needSigFile = Str::endsWith($identifier, '.sig');
@@ -207,23 +209,49 @@ class ChatService
      */
     public function getDiscussionBase64Documents(int $externalId): array
     {
-
+        return [];
     }
 
     /**
-     * @param \App\Models\Bid $bid
+     * @param Bid $bid
      * @param CancelSigningDto $dto
      *
      * @return void
      */
     public function deleteDiscussionSigningMessage(Bid $bid, CancelSigningDto $dto): void
     {
-        /** @var \App\Models\Bids\BidMessage $message */
+        /** @var BidMessage $message */
         $message = BidMessage::query()->find($dto->messageId);
         $filesPaths = collect($message->files_attached)->map(fn(array $file) => $file['path'])->toArray();
         DB::transaction(function () use ($message, $filesPaths) {
             $message->delete();
             Storage::delete($filesPaths);
         });
+    }
+
+    /**
+     * @param array $bidIds
+     * @param User $user
+     * @return Collection<DiscussionMessageDto>
+     */
+    public function getDiscussionsByBids(array $bidIds, User $user): Collection
+    {
+        return BidMessage::query()
+            ->select('bid_messages.created_at', 'bid_messages.bid_id', 'bid_messages.message_text', 'bid_messages.viewed_users')
+            ->join('users', 'users.id', '=', 'bid_messages.user_id')
+            ->where('users.type', '!=', $user->type)
+            ->whereIn('bid_id', $bidIds)
+            ->orderByDesc('bid_messages.created_at')
+            ->get()
+            ->filter(function (BidMessage $message) use ($user) {
+                return !in_array($user->id, $message->viewed_users ?? []);
+            })
+            ->groupBy('bid_id')
+            ->map(function ($messages) {
+                return [
+                    'last' => collect($messages)->first(),
+                    'count' => count($messages),
+                ];
+            });
     }
 }

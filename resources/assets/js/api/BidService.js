@@ -244,6 +244,18 @@ export default class ApiBidService {
       })
   }
 
+  static async getBidsMessages(ids) {
+    return await Server.post('/bids/discussion', {
+      bidIds: ids,
+    })
+      .then(response => {
+        return Promise.resolve(response.data.data);
+      })
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
+      })
+  }
+
   static async getBidComments(id) {
     return await Server.get('/bids/' + id + '/comments', {
       params: {

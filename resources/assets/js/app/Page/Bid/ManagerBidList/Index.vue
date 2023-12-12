@@ -318,31 +318,9 @@
                 </div>
               </div>
 
-              <div>
-                <div class="text-sm text-center mt-4">
-                  <div
-                    @click.prevent="showAddCommentModal(bid)"
-                    class="cursor-pointer"
-                  >
-                    <div
-                      v-if="itemsComments[bid.id]"
-                      class="badge-count-container"
-                      v-tooltip="getLastComment(itemsComments[bid.id])"
-                    >
-                      <svg-comment
-                        class="text-gray-600"
-                      />
-                      <span v-if="itemsComments[bid.id]" class="badge-count">
-                        {{ itemsComments[bid.id].count }}
-                      </span>
-                    </div>
-                    <svg-comment
-                      v-else
-                      v-tooltip="'Нет комментариев'"
-                      class="text-gray-200"
-                    />
-                  </div>
-                </div>
+              <!-- Комментарии в заявке -->
+              <div @click="showAddCommentModal(bid)">
+                <bid-comments :value="itemsComments[bid.id]" />
               </div>
 
               <div
@@ -592,11 +570,13 @@ import ReleaseDate from "@app/components/Business/Filters/ReleaseDate/ReleaseDat
 import SvgX from "@app/components/svg/SvgX.vue";
 import ModalManagerBidFilter from "@app/Page/Bid/ManagerBidList/ModalManagerBidFilter.vue";
 import moment from "moment/moment";
+import BidComments from "@app/Page/Bid/_components/BidComments.vue";
 
 export default {
   name: 'Index',
   mixins: [tableFilterMixin],
   components: {
+    BidComments,
     ModalManagerBidFilter,
     SvgX,
     ReleaseDate,
@@ -1048,14 +1028,6 @@ export default {
     },
     showAddCommentModal(bid) {
       this.$refs.addCommentModal.show(bid);
-    },
-    getLastComment(itemComments) {
-      return {
-        content: 'Последний комментарий оставлен '
-          + moment(itemComments.last.createdAt).format('DD.MM.YYYY H:m:s')
-          + '<br>' + itemComments.last.note,
-        html: true,
-      }
     },
 
     async loadEmployees() {

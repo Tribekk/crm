@@ -24,7 +24,7 @@
       <button
         @click="apply"
         :disabled="!comment"
-        class="btn _sm btn-primary">
+        class="btn _sm btn-primary ml-2">
         Отправить
       </button>
     </template>

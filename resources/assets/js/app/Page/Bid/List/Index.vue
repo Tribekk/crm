@@ -318,18 +318,27 @@
                 </div>
               </div>
 
+              <div>
+                <label class="text-gray-500">
+                  Комментарии
+                </label>
+                <div class="text-sm text-center">
+                  <div
+                    @click.prevent="showAddCommentModal(bid)"
+                  >
+                    <svg-comment
+                      v-tooltip="getLastComment(bid)"
+                      class="text-gray-400"
+                    />
+                  </div>
+                </div>
+              </div>
+
               <div
                 v-if="showBidTaskButton(bid)"
                 @click.prevent.stop="$refs.bidTaskModal.show(bid)"
               >
                 <svg-calendar-check-outline/>
-              </div>
-              <div
-                @click.prevent="showAddCommentModal(bid)"
-              >
-                <svg-comment
-                  v-tooltip="getLastComment(bid)"
-                />
               </div>
 
             </div>
@@ -563,6 +572,7 @@ import SvgCalendar from "@app/components/svg/SvgCalendar.vue";
 import SvgMoreVertical from "@app/components/svg/SvgMoreVertical.vue";
 import ReleaseDate from "@app/components/Business/Filters/ReleaseDate/ReleaseDate.vue";
 import SvgX from "@app/components/svg/SvgX.vue";
+import moment from "moment";
 
 export default {
   name: 'Index',
@@ -1012,7 +1022,11 @@ export default {
               if (_.isEmpty(result)) {
                 return resolve('Нет комментариев');
               }
-              return resolve('Последний комментарий оставлен ' + result.createdAt + ': ' + '<br>' + result.note)
+              return resolve(
+                'Последний комментарий оставлен '
+                + moment(result.createdAt).format('DD.MM.YYYY H:m:s')
+                + '<br>' + result.note
+              );
             })
             .catch(e => {
               console.error(e);

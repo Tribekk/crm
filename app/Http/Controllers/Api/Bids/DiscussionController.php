@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers\Api\Bids;
 
+use App\Enums\UserTypeEnum;
 use App\Http\ApiResponse;
 use App\Http\Requests\Bid\Discussion\DeleteDiscussionSigningMessageRequest;
 use App\Http\Requests\Bid\Discussion\DownloadMessageFileRequest;
+use App\Http\Requests\Bid\Discussion\GetByBidsRequest;
 use App\Http\Requests\Bid\Discussion\PostMessageRequest;
 use App\Http\Requests\Bid\Discussion\SaveDiscussionSignedDocumentsRequest;
 use App\Http\Resources\Bid\Discussion\DiscussionMessageResource;
 use App\Models\Bids\Bid;
+use App\Models\User;
 use App\Service\Bid\Chat\ChatService;
 use App\Service\Bid\Chat\DTO\CancelSigningDto;
 use App\Service\Bid\Chat\DTO\CreateMessageDto;
@@ -94,11 +97,8 @@ class DiscussionController extends Controller
     }
 
     /**
-     * @param \App\Models\Bid $bid
-     * @param \App\Source\PartnerIntegration\YoRobot\YoRobotBidService $service
-     *
-     * @return \Illuminate\Http\JsonResponse
-     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
+     * @param Bid $bid
+     * @return JsonResponse
      */
     public function getBase64Documents(Bid $bid): JsonResponse
     {
@@ -108,12 +108,9 @@ class DiscussionController extends Controller
     }
 
     /**
-     * @param \App\Models\Bid $bid
-     * @param \App\Http\Requests\Bid\SaveDiscussionSignedDocumentsRequest $request
-     * @param \App\Source\PartnerIntegration\YoRobot\YoRobotBidService $service
-     *
-     * @return \Illuminate\Http\JsonResponse
-     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
+     * @param Bid $bid
+     * @param SaveDiscussionSignedDocumentsRequest $request
+     * @return JsonResponse
      */
     public function saveSignedDocuments(
         Bid                                  $bid,
@@ -156,5 +153,24 @@ class DiscussionController extends Controller
         $bid->save();
 
         return ApiResponse::success();
+    }
+
+    /**
+     * Получить информацию о чатах к списку заявок
+     * - последнее новое сообщение
+     * - количество новых сообщений
+     *
+     * @param GetByBidsRequest $request
+     * @return JsonResponse
+     */
+    public function getByBids(GetByBidsRequest $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $messages = $this->chatService->getDiscussionsByBids(
+            $request->input('bidIds'),
+            $user
+        );
+        return ApiResponse::success($messages);
     }
 }

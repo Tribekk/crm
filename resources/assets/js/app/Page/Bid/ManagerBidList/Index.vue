@@ -318,18 +318,21 @@
                 </div>
               </div>
 
+              <!-- Комментарии в заявке -->
+              <div @click="showAddCommentModal(bid)">
+                <bid-comments :value="itemsComments[bid.id]" />
+              </div>
+
+              <!-- Сообщения чата -->
+              <div @click="showAddCommentModal(bid)">
+                <bid-chat :value="itemsMessages[bid.id]" />
+              </div>
+
               <div
                 v-if="showBidTaskButton(bid)"
                 @click.prevent.stop="$refs.bidTaskModal.show(bid)"
               >
                 <svg-calendar-check-outline/>
-              </div>
-              <div
-                @click.prevent="showAddCommentModal(bid)"
-              >
-                <svg-comment
-                  v-tooltip="getLastComment(bid)"
-                />
               </div>
 
             </div>
@@ -571,11 +574,16 @@ import SvgMoreVertical from "@app/components/svg/SvgMoreVertical.vue";
 import ReleaseDate from "@app/components/Business/Filters/ReleaseDate/ReleaseDate.vue";
 import SvgX from "@app/components/svg/SvgX.vue";
 import ModalManagerBidFilter from "@app/Page/Bid/ManagerBidList/ModalManagerBidFilter.vue";
+import moment from "moment/moment";
+import BidComments from "@app/Page/Bid/_components/BidComments.vue";
+import BidChat from "@app/Page/Bid/_components/BidChat.vue";
 
 export default {
   name: 'Index',
   mixins: [tableFilterMixin],
   components: {
+    BidChat,
+    BidComments,
     ModalManagerBidFilter,
     SvgX,
     ReleaseDate,
@@ -705,6 +713,8 @@ export default {
       },
       cacheName: 'bid-list',
       BidStatusesEnum,
+      itemsComments: {},
+      itemsMessages: {},
     };
   },
   filters: {
@@ -811,6 +821,32 @@ export default {
       }
       this.loading = false;
       this.lazyLoading = false;
+
+      // Загрузка дополнительной информации по заявкам
+      this.loadComments();
+      this.loadMessages();
+    },
+
+    /**
+     * Загрузка комментариев к списку заявок
+     *
+     * @returns {Promise<void>}
+     */
+    async loadComments() {
+      this.itemsComments = await ApiBidService.getBidsComments(
+        this.items.map((item) => item.id)
+      );
+    },
+
+    /**
+     * Загрузка комментариев к списку заявок
+     *
+     * @returns {Promise<void>}
+     */
+    async loadMessages() {
+      this.itemsMessages = await ApiBidService.getBidsMessages(
+        this.items.map((item) => item.id)
+      );
     },
 
     /**
@@ -1012,29 +1048,6 @@ export default {
     },
     showAddCommentModal(bid) {
       this.$refs.addCommentModal.show(bid);
-    },
-    getLastComment(bid) {
-      let comment = () => {
-        return new Promise(resolve => {
-          ApiBidService.getLastBidComment(bid.id)
-            .then(result => {
-              if (_.isEmpty(result)) {
-                return resolve('Нет комментариев');
-              }
-              return resolve('Последний комментарий оставлен ' + result.createdAt + ': ' + '<br>' + result.note)
-            })
-            .catch(e => {
-              console.error(e);
-              resolve('Не удалось получить данные');
-            });
-        });
-      }
-
-      return {
-        content: comment,
-        html: true,
-        loadingContent: 'Загрузка...',
-      }
     },
 
     async loadEmployees() {

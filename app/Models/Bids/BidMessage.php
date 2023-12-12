@@ -24,7 +24,7 @@ use Ramsey\Uuid\Uuid;
  * @property integer $type Composer\Autoload\ClassLoader        Тип сообщения
  * @property boolean $viewed_by_client Просмотрено клиентом (агентом)
  * @property boolean $viewed_by_bank Просмотрено банком
- * @property boolean $viewed_users
+ * @property array $viewed_users
  *
  * @property-read User $user Автор сообщения
  * @property-read Bid $bid Заявка
@@ -37,12 +37,13 @@ class BidMessage extends Model
 
     protected $casts = [
         'files_attached' => 'array',
+        'viewed_users' => 'array',
     ];
 
     /**
      * Автор сообщения
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function user(): BelongsTo
     {
@@ -50,7 +51,7 @@ class BidMessage extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function getOriginalFileNames(): Collection
     {
@@ -62,7 +63,7 @@ class BidMessage extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function bid(): BelongsTo
     {

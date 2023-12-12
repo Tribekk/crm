@@ -41,7 +41,7 @@
       />
       <button
         @click="send"
-        class="btn btn-primary _sm-12 my-2"
+        class="btn btn-primary _sm-12 my-2 ml-2"
       >
         Отправить
       </button>

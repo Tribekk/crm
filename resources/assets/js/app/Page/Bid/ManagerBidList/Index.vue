@@ -318,18 +318,38 @@
                 </div>
               </div>
 
+              <div>
+                <div class="text-sm text-center mt-4">
+                  <div
+                    @click.prevent="showAddCommentModal(bid)"
+                    class="cursor-pointer"
+                  >
+                    <div
+                      v-if="itemsComments[bid.id]"
+                      class="badge-count-container"
+                      v-tooltip="getLastComment(itemsComments[bid.id])"
+                    >
+                      <svg-comment
+                        class="text-gray-600"
+                      />
+                      <span v-if="itemsComments[bid.id]" class="badge-count">
+                        {{ itemsComments[bid.id].count }}
+                      </span>
+                    </div>
+                    <svg-comment
+                      v-else
+                      v-tooltip="'Нет комментариев'"
+                      class="text-gray-200"
+                    />
+                  </div>
+                </div>
+              </div>
+
               <div
                 v-if="showBidTaskButton(bid)"
                 @click.prevent.stop="$refs.bidTaskModal.show(bid)"
               >
                 <svg-calendar-check-outline/>
-              </div>
-              <div
-                @click.prevent="showAddCommentModal(bid)"
-              >
-                <svg-comment
-                  v-tooltip="getLastComment(bid)"
-                />
               </div>
 
             </div>
@@ -706,6 +726,7 @@ export default {
       },
       cacheName: 'bid-list',
       BidStatusesEnum,
+      itemsComments: {},
     };
   },
   filters: {
@@ -812,6 +833,20 @@ export default {
       }
       this.loading = false;
       this.lazyLoading = false;
+
+      // Загрузка дополнительной информации по заявкам
+      this.loadComments();
+    },
+
+    /**
+     * Загрузка комментариев к списку заявок
+     *
+     * @returns {Promise<void>}
+     */
+    async loadComments() {
+      this.itemsComments = await ApiBidService.getBidsComments(
+        this.items.map((item) => item.id)
+      );
     },
 
     /**
@@ -1014,31 +1049,12 @@ export default {
     showAddCommentModal(bid) {
       this.$refs.addCommentModal.show(bid);
     },
-    getLastComment(bid) {
-      let comment = () => {
-        return new Promise(resolve => {
-          ApiBidService.getLastBidComment(bid.id)
-            .then(result => {
-              if (_.isEmpty(result)) {
-                return resolve('Нет комментариев');
-              }
-              return resolve(
-                'Последний комментарий оставлен '
-                + moment(result.createdAt).format('DD.MM.YYYY H:m:s')
-                + '<br>' + result.note
-              );
-            })
-            .catch(e => {
-              console.error(e);
-              resolve('Не удалось получить данные');
-            });
-        });
-      }
-
+    getLastComment(itemComments) {
       return {
-        content: comment,
+        content: 'Последний комментарий оставлен '
+          + moment(itemComments.last.createdAt).format('DD.MM.YYYY H:m:s')
+          + '<br>' + itemComments.last.note,
         html: true,
-        loadingContent: 'Загрузка...',
       }
     },
 

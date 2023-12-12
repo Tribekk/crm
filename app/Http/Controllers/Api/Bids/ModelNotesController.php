@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Bids;
 
 use App\Http\ApiResponse;
 use App\Http\Requests\Bid\Note\CreateNoteRequest;
+use App\Http\Requests\Bid\Note\GetByBidsRequest;
 use App\Http\Resources\Note\NoteResource;
 use App\Models\Bids\Bid;
 use App\Models\User;
@@ -115,5 +116,24 @@ class ModelNotesController extends Controller
         }
 
         return ApiResponse::success(new NoteResource($note));
+    }
+
+    /**
+     * Получить информацию о комментариях к списку заявок
+     * - последний комментарий
+     * - количество комментариев
+     *
+     * @param GetByBidsRequest $request
+     * @param NoteService $noteService
+     *
+     * @return JsonResponse
+     */
+    public function getByBids(GetByBidsRequest $request, NoteService $noteService): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $type = ModelNote::NOTE_TYPES[$request->input('subjectType')];
+        $comments = $noteService->getNotesByBids($user, $type, $request->input('subjectIds'));
+        return ApiResponse::success($comments);
     }
 }

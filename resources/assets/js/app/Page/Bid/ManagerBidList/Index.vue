@@ -297,7 +297,7 @@
                 </div>
               </div>
 
-              <div>
+              <div v-if="bid.releaseDate">
                 <label class="text-gray-500">
                   Выдана
                 </label>
@@ -313,7 +313,7 @@
                     </template>
                   </release-date>
                   <span v-else>
-                  {{ bid.releaseDate | dateFormatNotTime }}
+                    {{ bid.releaseDate | dateFormatNotTime }}
                   </span>
                 </div>
               </div>

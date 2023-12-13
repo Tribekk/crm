@@ -41,7 +41,7 @@
           <yo-input
             v-model="fields.contact_phone"
             :has-errors="validation.hasErrors"
-            label="Контактный телефон2"
+            label="Контактный телефон"
           />
         </yo-validation>
       </div>

@@ -73,7 +73,6 @@ use Ramsey\Uuid\Uuid;
  * @property bool                                $urgency                     Срочная заявка @deprecated
  * @property UrgencyLevelEnum                    $urgency_level               Уровень срочности заявки
  * @property string                              $reasons_refusal             Причина отказа
- * @property string                              $have_unread_messages        Есть непрочитанные сообщения в чате
  * @property Misc                                $misc                        Различные данные по заявке
  * @property Settings                            $settings                    Персональные настройки по заявке
  * @property int|null                            $multi_bank_parent_id        ID мастер-заявки для заявок мультибанк заявок

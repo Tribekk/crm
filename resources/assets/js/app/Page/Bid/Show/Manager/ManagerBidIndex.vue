@@ -354,10 +354,12 @@
                 exact
               >
                 <svg-chat class="lucide w-4 h-4 mr-2"/>
-                Чат
-                <svg-circle
-                  v-if="bid.have_unread_messages"
-                ></svg-circle>
+                <span class="badge-count-container pr-4">
+                  Чат
+                  <span v-if="chatMessageCount" class="badge-count">
+                    {{ chatMessageCount }}
+                  </span>
+                </span>
               </router-link>
             </li>
             <li
@@ -384,9 +386,6 @@
               >
                 <svg-link class="lucide w-4 h-4 mr-2"/>
                 Связанные заявки
-                <svg-circle
-                  v-if="bid.have_unread_messages"
-                ></svg-circle>
               </router-link>
             </li>
 
@@ -399,9 +398,6 @@
               >
                 <svg-link class="lucide w-4 h-4 mr-2"/>
                 Комментарии
-                <svg-circle
-                  v-if="bid.have_unread_messages"
-                ></svg-circle>
               </router-link>
             </li>
 
@@ -741,6 +737,9 @@ export default {
       return !this.bid.is_multi_bank_master_bid;
     },
 
+    chatMessageCount() {
+      return this.bid.chatMessages.filter(message => !message.is_viewed).length;
+    },
 
     /**
      * Доступно ли удаление заявки

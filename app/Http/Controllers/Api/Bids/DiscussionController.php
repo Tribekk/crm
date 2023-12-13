@@ -10,6 +10,7 @@ use App\Http\Requests\Bid\Discussion\GetByBidsRequest;
 use App\Http\Requests\Bid\Discussion\PostMessageRequest;
 use App\Http\Requests\Bid\Discussion\SaveDiscussionSignedDocumentsRequest;
 use App\Http\Resources\Bid\Discussion\DiscussionMessageResource;
+use App\Http\Resources\ChatMessages\ChatMessagesResourceCollection;
 use App\Models\Bids\Bid;
 use App\Models\User;
 use App\Service\Bid\Chat\ChatService;
@@ -17,6 +18,7 @@ use App\Service\Bid\Chat\DTO\CancelSigningDto;
 use App\Service\Bid\Chat\DTO\CreateMessageDto;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use ClassTransformer\Hydrator;
+use Exception;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Storage;
@@ -43,7 +45,7 @@ class DiscussionController extends Controller
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid                $bid
      * @param PostMessageRequest $request
      *
      * @return JsonResponse
@@ -66,7 +68,7 @@ class DiscussionController extends Controller
     /**
      * Скачать файл
      *
-     * @param Bid $bid
+     * @param Bid                        $bid
      * @param DownloadMessageFileRequest $request
      *
      * @return BinaryFileResponse
@@ -98,6 +100,7 @@ class DiscussionController extends Controller
 
     /**
      * @param Bid $bid
+     *
      * @return JsonResponse
      */
     public function getBase64Documents(Bid $bid): JsonResponse
@@ -108,8 +111,9 @@ class DiscussionController extends Controller
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid                                  $bid
      * @param SaveDiscussionSignedDocumentsRequest $request
+     *
      * @return JsonResponse
      */
     public function saveSignedDocuments(
@@ -123,15 +127,17 @@ class DiscussionController extends Controller
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid                                   $bid
      * @param DeleteDiscussionSigningMessageRequest $request
+     *
      * @return JsonResponse
-     * @throws \Exception
+     * @throws Exception
      */
     public function deleteSigningMessage(
         Bid                                   $bid,
         DeleteDiscussionSigningMessageRequest $request,
-    ): JsonResponse {
+    ): JsonResponse
+    {
         $dto = new CancelSigningDto();
         $dto->messageId = $request->get('messageId');
         $this->chatService->deleteDiscussionSigningMessage($bid, $dto);
@@ -142,17 +148,19 @@ class DiscussionController extends Controller
     /**
      * Сообщения в чате прочитаны
      *
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      *
-     * @return \Illuminate\Http\JsonResponse
-     * @throws \Exception
+     * @return JsonResponse
+     * @throws Exception
      */
     public function readChat(Bid $bid): JsonResponse
     {
-        $bid->have_unread_messages = false;
-        $bid->save();
-
-        return ApiResponse::success();
+        /** @var User $user */
+        $user = auth()->user();
+        $this->chatService->readChat($bid, $user);
+        return ApiResponse::success(
+            new ChatMessagesResourceCollection($bid->chatMessages)
+        );
     }
 
     /**
@@ -161,6 +169,7 @@ class DiscussionController extends Controller
      * - количество новых сообщений
      *
      * @param GetByBidsRequest $request
+     *
      * @return JsonResponse
      */
     public function getByBids(GetByBidsRequest $request): JsonResponse

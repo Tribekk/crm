@@ -305,9 +305,6 @@
               >
                 <svg-link class="lucide w-4 h-4 mr-2"/>
                 Связанные заявки
-                <svg-circle
-                  v-if="bid.have_unread_messages"
-                ></svg-circle>
               </router-link>
             </li>
           </ul>

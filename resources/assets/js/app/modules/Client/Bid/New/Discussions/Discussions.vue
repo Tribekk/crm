@@ -40,7 +40,10 @@ export default {
       }
 
       return !this.isSigning;
-    }
+    },
+    chatMessageCount() {
+      return this.bid.chatMessages.filter(message => !message.is_viewed).length;
+    },
   },
   data() {
     return {
@@ -55,11 +58,10 @@ export default {
       ]
     ).then(() => this.dataLoaded = true);
 
-    if (this.bid.have_unread_messages) {
-      ApiDiscussionService.readChat(this.bid.id)
-        .then(() => {
-          this.bid.have_unread_messages = false
-        })
+    if (this.chatMessageCount > 0) {
+      ApiDiscussionService.readChat(this.bid.id).then((chatMessages) => {
+        this.$store.commit('bid/setBidChatMessages', chatMessages);
+      });
     }
   },
   methods: {

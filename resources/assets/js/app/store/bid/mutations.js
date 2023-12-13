@@ -24,6 +24,10 @@ export default {
     state.bid.status = status;
   },
 
+  setBidChatMessages(state, chatMessages) {
+    state.bid.chatMessages = chatMessages;
+  },
+
   bidVerificationPassed(state) {
     state.bid.extended.verification_passed = true;
   },

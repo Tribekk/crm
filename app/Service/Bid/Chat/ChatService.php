@@ -147,6 +147,26 @@ class ChatService
     }
 
     /**
+     * Прочитать чат
+     *
+     * @param Bid  $bid
+     * @param User $user
+     *
+     * @return void
+     */
+    public function readChat(Bid $bid, User $user): void
+    {
+        $bid->chatMessages->each(function (BidMessage $message) use ($user) {
+            $users = $message->viewed_users ?? [];
+            if (!in_array($user->id, $users)) {
+                $users[] = $user->id;
+                $message->viewed_users = $users;
+                $message->save();
+            }
+        });
+    }
+
+    /**
      * @param Bid $bid
      * @param array $data
      * @return void

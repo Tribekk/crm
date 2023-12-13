@@ -20,7 +20,7 @@ use Modules\BidLogger\BidLog;
 class FillingSourceService
 {
     /**
-     * при изменении приоритета получения нужно изменить очерёдность
+     * При изменении приоритета получения нужно изменить очерёдность
      */
     private const SOURCES = [
         DigitalFaceFillingSource::class,

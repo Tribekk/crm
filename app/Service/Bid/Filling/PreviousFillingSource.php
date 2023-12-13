@@ -12,6 +12,7 @@ use App\Models\Entity\Shareholder;
 use App\Service\Bid\DTO\SignerDto;
 use App\Service\Bid\DTO\FullBidDto;
 use App\Models\Entity\EntityLicense;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Support\Facades\Log;
 use App\Service\Bid\DTO\LicenseDto;
@@ -221,7 +222,7 @@ class PreviousFillingSource implements FillingSourceInterface
      * Получить балансы
      *
      * @return array
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      */
     public function getBalances(): array
     {
@@ -262,7 +263,7 @@ class PreviousFillingSource implements FillingSourceInterface
      * Получить директора
      *
      * @return null|\App\Service\Bid\DTO\DirectorDto
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      */
     private function getDirector(): ?DirectorDto
     {
@@ -295,7 +296,7 @@ class PreviousFillingSource implements FillingSourceInterface
      * Получить подписанта
      *
      * @return null|\App\Service\Bid\DTO\SignerDto
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      */
     private function getSigner(): ?SignerDto
     {
@@ -328,7 +329,7 @@ class PreviousFillingSource implements FillingSourceInterface
      * Получить бенефициаров
      *
      * @return array
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      */
     public function getBeneficiaries(): array
     {
@@ -371,7 +372,7 @@ class PreviousFillingSource implements FillingSourceInterface
      * Получаем учредителей физиков
      *
      * @return array
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      */
     public function getPersonsShareholders(): array
     {
@@ -421,7 +422,7 @@ class PreviousFillingSource implements FillingSourceInterface
      * Получаем учредителей юридических лиц
      *
      * @return array
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      */
     public function getCompaniesShareholders(): array
     {
@@ -464,7 +465,7 @@ class PreviousFillingSource implements FillingSourceInterface
      * Получаем лицензии
      *
      * @return array
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      */
     public function fillPrincipalLicenses(): array
     {
@@ -487,8 +488,8 @@ class PreviousFillingSource implements FillingSourceInterface
     }
 
     /**
-     * @return null|\App\Service\Bid\DTO\FullBidDto
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @return null|FullBidDto
+     * @throws ClassNotFoundException
      */
     public function get(): ?FullBidDto
     {

@@ -11,6 +11,7 @@ use App\Service\Bid\DTO\PersonShareholderDto;
 use App\Service\Bid\DTO\CompanyShareholderDto;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
+use Illuminate\Support\Facades\Log;
 
 class BaseFillingSource implements FillingSourceInterface
 {
@@ -31,10 +32,10 @@ class BaseFillingSource implements FillingSourceInterface
     }
 
     /**
-     * @param \App\Service\Bid\DTO\FullBidDto $konturDto
-     * @param \App\Service\Bid\DTO\FullBidDto $previousDto
+     * @param FullBidDto $konturDto
+     * @param FullBidDto $previousDto
      *
-     * @return \App\Service\Bid\DTO\FullBidDto
+     * @return FullBidDto
      */
     private function merge(FullBidDto $konturDto, FullBidDto $previousDto): FullBidDto
     {
@@ -112,17 +113,25 @@ class BaseFillingSource implements FillingSourceInterface
 
         $result->balances = array_merge($previousDto->balances, $newKonturBalances->toArray());
 
+        Log::debug('Наследование', [
+            'principal' => $result->principal,
+        ]);
+
         return $result;
     }
 
     /**
-     * @return \App\Service\Bid\DTO\FullBidDto
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @return FullBidDto
+     * @throws ClassNotFoundException
      */
     public function get(): FullBidDto
     {
         $konturDto = $this->konturFillingSource->get();
         $previousDto = $this->previousFillingSource->get();
+
+        Log::debug('Данные КОНТУРа', [
+            'data' => $konturDto,
+        ]);
 
         if ($previousDto) {
             $result = $this->merge($konturDto, $previousDto);

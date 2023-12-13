@@ -91,9 +91,9 @@ class BidService
     /**
      * Создание заявки
      *
-     * @param BidDTO $bidDTO
-     * @param User $user
-     * @param null|int $multiBidGroupId
+     * @param BidDTO   $bidDTO
+     * @param User     $user
+     * @param int|null $groupId
      *
      * @return Bid
      * @throws ClassNotFoundException

@@ -35,7 +35,14 @@ class BidLog
         }
     }
 
-    public static function log($bidId, $title = '', $data = [])
+    /**
+     * @param string $bidId             ID Заявки
+     * @param string $title             Наименование события
+     * @param array  $data              Данные
+     *
+     * @return void
+     */
+    public static function log($bidId, $title = '', $data = []): void
     {
         $request = \request();
         $info = [
@@ -76,7 +83,7 @@ class BidLog
         if (isset($data['data']['file'])) {
             $data['data']['file'] = $convertFile($data['data']['file']);
         }
-        
+
         if (isset($data['data']['attachedFiles'])) {
             foreach ($data['data']['attachedFiles'] as $key => $file) {
                 $data['data']['attachedFiles'][$key] = $convertFile($file);

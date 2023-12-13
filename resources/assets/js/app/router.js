@@ -108,6 +108,7 @@ const ClientSuccessSigning = () => import('@app/modules/Client/Bid/SinglePage/Su
 const MyClientsIndex = () => import('@app/modules/Client/MyClients/Index.vue');
 const MyClientsForm = () => import('@app/modules/Client/MyClients/Form.vue');
 const ActivityUserIndex = () => import('@app/Page/History/Activity/User/Index.vue');
+const ClientHistoryBid = () => import('@app/modules/Client/Bid/New/History/Index.vue');
 
 
 const router = new Router({
@@ -226,6 +227,16 @@ const router = new Router({
         },
         children: [
           {
+            path: "history",
+            name: "manager-bid-history",
+            component: ClientHistoryBid,
+            meta: {
+              auth: true,
+              title: "История заявки",
+              isBidSubPage: true,
+            }
+          },
+          {
             path: "card",
             name: "manager-bid-card",
             component: ManagerBidCard,
@@ -328,6 +339,16 @@ const router = new Router({
           isBidSubPage: true,
         },
         children: [
+          {
+            path: "history",
+            name: "bid-history-new",
+            component: ClientHistoryBid,
+            meta: {
+              auth: true,
+              title: "История заявки",
+              isBidSubPage: true,
+            }
+          },
           {
             path: "card",
             name: "client-bid-card",

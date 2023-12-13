@@ -6,7 +6,6 @@ namespace App\Service\Bid;
 
 use App\Enums\BidProcessingStatusEnum;
 use App\Events\BidCreateEvent;
-use App\Helpers\Logging\LogService;
 use App\Models\AgentUser;
 use App\Models\Bids\BidMeta;
 use App\Models\Bids\Bid;
@@ -14,31 +13,25 @@ use App\Service\Bid\DataSpread\DataSpreader;
 use App\Service\Bid\PackageOfDocuments\Questionnaire\QuestionnairePackage;
 use App\Service\Bid\PackageOfDocuments\Services\PackageService;
 use App\Service\Bid\Updating\QuestionnaireBidUpdater;
-use App\Service\User\DTO\CreateUser;
-use App\Service\User\UserService;
 use Carbon\Carbon;
 use App\Models\User;
-use App\Helpers\Helper;
 use App\Models\Bids\Commission;
-use App\Models\Entity\EntityUser;
 use App\Models\Bids\ExtendedBid;
 use App\Enums\BidTagsEnum;
-use App\Enums\BidTypeEnum;
-use App\Enums\UserTypeEnum;
 use App\Enums\BidStatusEnum;
 use App\Enums\EntityTypeEnum;
 use App\Enums\ContractTypeEnum;
 use ClassTransformer\Exceptions\ClassNotFoundException;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Auth;
 use App\Service\Entity\EntityService;
 use ClassTransformer\ClassTransformer;
 use App\Service\Bid\Dto\Create\BidDTO;
-use Illuminate\Support\Facades\Storage;
 use App\Service\Entity\DTO\CreateEntity;
 use App\Service\Bid\Dto\Base\BidSmallDTO;
 use Modules\BidLogger\BidLog;
+use App\Models\Bids\BidLog as BidHistory;
 
 /**
  * Class BidService
@@ -50,12 +43,11 @@ class BidService
     /**
      * Создание заявки на основе входных данных
      *
-     * @param BidDTO           $dto
-     * @param \App\Models\User $user
+     * @param BidDTO $dto
+     * @param User   $user
      *
-     * @return Bid>
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @return Bid
+     * @throws ClassNotFoundException
      */
     public function create(BidDTO $dto, User $user): Bid
     {
@@ -70,10 +62,10 @@ class BidService
      * Создание групповой заявки
      *
      * @param \App\Service\Bid\DTO\Create\BidDTO $dto
-     * @param \App\Models\User                   $user
+     * @param User                               $user
      *
      * @return array<Bid>
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      */
     public function createMultiBids(BidDTO $dto, User $user): array
     {
@@ -164,7 +156,6 @@ class BidService
         $bid->number_request = $bidDTO->guaranteeNum ?? NumberRequest::forId($bid->number)->toDefault();
 
         $bid->save();
-
 
         event(new BidCreateEvent($bid));
 
@@ -367,7 +358,7 @@ class BidService
 
     /**
      * @throws \ReflectionException
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      */
     public function hasDraftDuplicates(Bid $bid): bool
     {
@@ -439,7 +430,7 @@ class BidService
      * @param object          $bidDTO
      *
      * @return Bid
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      * @throws \ReflectionException
      */
     public function updateShort(Bid $bid, object $bidDTO): Bid

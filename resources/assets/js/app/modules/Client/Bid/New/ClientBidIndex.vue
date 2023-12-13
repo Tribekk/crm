@@ -296,6 +296,22 @@
                 </span>
               </router-link>
             </li>
+
+            <li
+              v-if="showHistory"
+              class="nav-item"
+            >
+              <router-link
+                :to="{name: 'bid-history-new'}"
+                class="nav-link py-4 cursor-pointer"
+                exact-active-class="active"
+                exact
+              >
+                <svg-history class="lucide w-4 h-4 mr-2"/>
+                История
+              </router-link>
+            </li>
+
             <li v-if="isMultiBankMasterBid" class="nav-item">
               <router-link
                 :to="{name:'client-bid-related-bids'}"
@@ -307,6 +323,7 @@
                 Связанные заявки
               </router-link>
             </li>
+
           </ul>
         </div>
       </div>
@@ -638,6 +655,10 @@ export default {
 
     chatMessageCount() {
       return this.bid.chatMessages.filter(message => !message.is_viewed).length;
+    },
+
+    showHistory() {
+      return this.$store.getters['user/isAgent'] || this.$store.getters['user/hasPermission'](['bids.history'])
     },
 
     showAttachedBankSlugs() {

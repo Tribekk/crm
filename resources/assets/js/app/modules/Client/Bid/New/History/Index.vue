@@ -1,94 +1,94 @@
 <template>
   <div>
 
-    <div class="bid-timeline">
-      <ul
-        v-if="history"
-        class="bid-timeline_list"
-      >
-        <li
-          v-for="item in getHistory"
-          :key="'item'+item.id"
-          class="rb-item"
-          :class="{'status-skipping' :  item.event === 'skipping-status'}"
-        >
-          <div v-if="item.created_at" class="timestamp">
-            {{ item.created_at | dateFormat }}
-          </div>
-          <div class="item-title">
-            {{ item.description }}
-          </div>
-          <div
-            v-if="item.event === 'change-bid-status' || item.event === 'skipping-status' || item.event === 'change-status-via-cp'"
-            class="item-description"
-          >
-            Переход из
-            <span class="item-description_bold">{{ getBidStatusesTitle(item.properties.old.status) }}</span>
-            в
-            <span class="item-description_bold">{{ getBidStatusesTitle(item.properties.attributes.status) }}</span>
-          </div>
-          <div
-            v-if="item.event === 'bid-user-change'"
-            class="item-description"
-          >
-            С
-            <span class="item-description_bold">{{ item.properties.old.user_id }}</span>
-            на
-            <span class="item-description_bold">{{ item.properties.attributes.user_id }}</span>
-          </div>
-          <div
-            v-if="item.event === 'change-contract-type-via-cp'"
-            class="item-description"
-          >
-            Переход из
-            <span
-              class="item-description_bold">{{ ContractTypeEnum.from(item.properties.old.contract_type).getTitle() }}</span>
-            в
-            <span class="item-description_bold">{{ ContractTypeEnum.from(item.properties.attributes.contract_type).getTitle() }}</span>
-          </div>
-          <div
-            v-if="item.event === 'change-bid-type-via-cp'"
-            class="item-description"
-          >
-            Переход из
-            <span
-              class="item-description_bold">{{ BidTypeEnum.from(item.properties.old.bg_type).getTitle() }}</span>
-            в
-            <span class="item-description_bold">{{ BidTypeEnum.from(item.properties.attributes.bg_type).getTitle() }}</span>
-          </div>
-          <div
-            v-if="item.event === 'change-bank-bid-after-decline'"
-            class="item-description"
-          >
-            Заявка
-            <span
-              class="item-description_bold">
-              {{ getBankBySlug(item.properties.old.bank_slug).title }}({{ item.properties.old.external_id }})
-            </span>
-            была переведена в
-            <span class="item-description_bold">
-              {{ getBankBySlug(item.properties.attributes.bank_slug).title }}({{ item.properties.attributes.external_id }})
-            </span>
-          </div>
-          <div
-            v-if="item.event === 'change-bidding-law-via-cp'"
-            class="item-description"
-          >
-            Переход из
-            <span
-              class="item-description_bold">{{ item.properties.old.bidding_law }}</span>
-            в
-            <span class="item-description_bold">{{ item.properties.attributes.bidding_law }}</span>
-          </div>
-          <div v-if="item.properties?.attributes?.comment">
-            Комментарий
-            <span class="item-description_bold">{{ item.properties.attributes.comment }}</span>
-          </div>
+<!--    <div class="bid-timeline">-->
+<!--      <ul-->
+<!--        v-if="history"-->
+<!--        class="bid-timeline_list"-->
+<!--      >-->
+<!--        <li-->
+<!--          v-for="item in getHistory"-->
+<!--          :key="'item'+item.id"-->
+<!--          class="rb-item"-->
+<!--          :class="{'status-skipping' :  item.event === 'skipping-status'}"-->
+<!--        >-->
+<!--          <div v-if="item.created_at" class="timestamp">-->
+<!--            {{ item.created_at | dateFormat }}-->
+<!--          </div>-->
+<!--          <div class="item-title">-->
+<!--            {{ item.description }}-->
+<!--          </div>-->
+<!--          <div-->
+<!--            v-if="item.event === 'change-bid-status' || item.event === 'skipping-status' || item.event === 'change-status-via-cp'"-->
+<!--            class="item-description"-->
+<!--          >-->
+<!--            Переход из-->
+<!--            <span class="item-description_bold">{{ getBidStatusesTitle(item.properties.old.status) }}</span>-->
+<!--            в-->
+<!--            <span class="item-description_bold">{{ getBidStatusesTitle(item.properties.attributes.status) }}</span>-->
+<!--          </div>-->
+<!--          <div-->
+<!--            v-if="item.event === 'bid-user-change'"-->
+<!--            class="item-description"-->
+<!--          >-->
+<!--            С-->
+<!--            <span class="item-description_bold">{{ item.properties.old.user_id }}</span>-->
+<!--            на-->
+<!--            <span class="item-description_bold">{{ item.properties.attributes.user_id }}</span>-->
+<!--          </div>-->
+<!--          <div-->
+<!--            v-if="item.event === 'change-contract-type-via-cp'"-->
+<!--            class="item-description"-->
+<!--          >-->
+<!--            Переход из-->
+<!--            <span-->
+<!--              class="item-description_bold">{{ ContractTypeEnum.from(item.properties.old.contract_type).getTitle() }}</span>-->
+<!--            в-->
+<!--            <span class="item-description_bold">{{ ContractTypeEnum.from(item.properties.attributes.contract_type).getTitle() }}</span>-->
+<!--          </div>-->
+<!--          <div-->
+<!--            v-if="item.event === 'change-bid-type-via-cp'"-->
+<!--            class="item-description"-->
+<!--          >-->
+<!--            Переход из-->
+<!--            <span-->
+<!--              class="item-description_bold">{{ BidTypeEnum.from(item.properties.old.bg_type).getTitle() }}</span>-->
+<!--            в-->
+<!--            <span class="item-description_bold">{{ BidTypeEnum.from(item.properties.attributes.bg_type).getTitle() }}</span>-->
+<!--          </div>-->
+<!--          <div-->
+<!--            v-if="item.event === 'change-bank-bid-after-decline'"-->
+<!--            class="item-description"-->
+<!--          >-->
+<!--            Заявка-->
+<!--            <span-->
+<!--              class="item-description_bold">-->
+<!--              {{ getBankBySlug(item.properties.old.bank_slug).title }}({{ item.properties.old.external_id }})-->
+<!--            </span>-->
+<!--            была переведена в-->
+<!--            <span class="item-description_bold">-->
+<!--              {{ getBankBySlug(item.properties.attributes.bank_slug).title }}({{ item.properties.attributes.external_id }})-->
+<!--            </span>-->
+<!--          </div>-->
+<!--          <div-->
+<!--            v-if="item.event === 'change-bidding-law-via-cp'"-->
+<!--            class="item-description"-->
+<!--          >-->
+<!--            Переход из-->
+<!--            <span-->
+<!--              class="item-description_bold">{{ item.properties.old.bidding_law }}</span>-->
+<!--            в-->
+<!--            <span class="item-description_bold">{{ item.properties.attributes.bidding_law }}</span>-->
+<!--          </div>-->
+<!--          <div v-if="item.properties?.attributes?.comment">-->
+<!--            Комментарий-->
+<!--            <span class="item-description_bold">{{ item.properties.attributes.comment }}</span>-->
+<!--          </div>-->
 
-        </li>
+<!--        </li>-->
 
-      </ul>
-    </div>
+<!--      </ul>-->
+<!--    </div>-->
   </div>
 </template>
 
@@ -105,58 +105,58 @@ export default {
   data() {
     return {
       history: null,
-      ContractTypeEnum,
-      BidTypeEnum,
-      getBankBySlug,
+      // ContractTypeEnum,
+      // BidTypeEnum,
+      // getBankBySlug,
     }
   },
   filters: {
-    dateFormat(v) {
-      if (!v) return '-';
-      return format(parseISO(v), 'dd.MM.yyyy HH:mm');
-    },
+    // dateFormat(v) {
+    //   if (!v) return '-';
+    //   return format(parseISO(v), 'dd.MM.yyyy HH:mm');
+    // },
   },
   computed: {
     ...mapGetters({
       bid: 'bid/bid',
     }),
-    getHistory() {
-      let result = []
-      let prevStatus = null;
-      this.history.forEach((item, key) => {
-        console.log(item, key);
-
-        if (item.event !== 'change-bid-status') {
-          result.push(item)
-          return;
-        }
-        if (!prevStatus) {
-          prevStatus = item
-          result.push(item)
-          return;
-        }
-        if (prevStatus.properties.attributes.status !== item.properties.old.status) {
-          result.push({
-            description: 'Пропущен переход',
-            event: 'skipping-status',
-            properties: {
-              old: {status: prevStatus.properties.attributes.status},
-              attributes: {status: item.properties.old.status}
-            }
-          })
-        }
-        prevStatus = item
-        result.push(item)
-      })
-      return result
-    }
+  //   getHistory() {
+  //     let result = []
+  //     let prevStatus = null;
+  //     this.history.forEach((item, key) => {
+  //       console.log(item, key);
+  //
+  //       if (item.event !== 'change-bid-status') {
+  //         result.push(item)
+  //         return;
+  //       }
+  //       if (!prevStatus) {
+  //         prevStatus = item
+  //         result.push(item)
+  //         return;
+  //       }
+  //       if (prevStatus.properties.attributes.status !== item.properties.old.status) {
+  //         result.push({
+  //           description: 'Пропущен переход',
+  //           event: 'skipping-status',
+  //           properties: {
+  //             old: {status: prevStatus.properties.attributes.status},
+  //             attributes: {status: item.properties.old.status}
+  //           }
+  //         })
+  //       }
+  //       prevStatus = item
+  //       result.push(item)
+  //     })
+  //     return result
+  //   }
   },
   async created() {
     this.history = await ApiHistoryService.getHistory(this.bid.id);
   },
-  methods: {
-    getBidStatusesTitle,
-  }
+  // methods: {
+  //   getBidStatusesTitle,
+  // }
 }
 </script>
 

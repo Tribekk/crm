@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Bids\BidExtendedController;
+use App\Http\Controllers\Api\Bids\BidHistoryController;
 use App\Http\Controllers\Api\Bids\BidScoringController;
 use App\Http\Controllers\Api\Bids\BidStatusController;
 use App\Http\Controllers\Api\Bids\DiscussionController;
@@ -33,6 +34,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                     Route::post('favorite', [BidController::class, 'turnFavorite']);
                     Route::get('scoring', [BidScoringController::class, 'score']);
                     Route::get('verify', [BidExtendedController::class, 'verificationPassed']);
+                    Route::get('history', [BidHistoryController::class, 'getBidHistory']);
 
                     Route::post('urgency-level', [UrgencyController::class, 'update']);
 
@@ -86,6 +88,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                                 Route::post('upload', [DocumentController::class, 'uploadQuestionnaireDocument']);//->can('uploadQuestionnaireDocument,bid');
                             });
                         });
+
                     Route::prefix('discussion')->name('discussion.')->group(function () {
                         Route::get('/', [DiscussionController::class, 'getDiscussion'])->name('get-discussion');
                         Route::get('/file', [DiscussionController::class, 'downloadFile'])->name('download-file');

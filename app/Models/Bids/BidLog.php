@@ -2,32 +2,35 @@
 
 namespace App\Models\Bids;
 
-use DateTimeInterface;
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
 
 /**
  * App\Models\BidLog
  *
- * @property int                                 $id
- * @property string                              $event
- * @property string                              $description
- * @property int|null                            $bid_id
- * @property int|null                            $user_id
- * @property \Illuminate\Support\Collection|null $properties
- * @property \Carbon\Carbon|null                 $created_at
- * @property \Carbon\Carbon|null                 $updated_at
+ * @property string          $id
+ * @property string          $event
+ * @property string          $description
+ * @property string          $bid_id
+ * @property string|null     $user_id
+ * @property Collection|null $properties
+ * @property Carbon|null     $created_at
+ * @property Carbon|null     $updated_at
  */
 class BidLog extends Model
 {
-    public $guarded = [];
+    use HasUuids;
+
+    protected $guarded = ['id'];
 
     protected $casts = [
         'properties' => 'collection',
     ];
 
-    public static function create($bidId, $event, $description, $properties = [])
+    public static function create($bidId, $event, $description, $properties = []): void
     {
         $model = new self();
         $model->user_id = Auth::id() ?? null;
@@ -35,20 +38,6 @@ class BidLog extends Model
         $model->event = $event;
         $model->properties = $properties;
         $model->description = $description;
-        $model->save();
-    }
-
-    public static function changeStatus($bidId, $beforeStatus, $afterStatus)
-    {
-        $model = new self();
-        $model->user_id = Auth::id() ?? null;
-        $model->bid_id = $bidId;
-        $model->event = 'change-bid-status';
-        $model->properties = [
-            'old' => ['status' => $beforeStatus],
-            'attributes' => ['status' => $afterStatus],
-        ];
-        $model->description = 'Смена статуса';
         $model->save();
     }
 }

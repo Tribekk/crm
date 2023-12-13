@@ -14,20 +14,21 @@ use Ramsey\Uuid\Uuid;
 /**
  * Сообщение в чате заявки
  *
- * @property integer $id ИД
- * @property integer $bid_id ИД заявки
- * @property integer $user_id ИД пользователя - автора сообщения
- * @property string $message_text Текст сообщения
- * @property array $files_attached Прикрепленные файлы
- * @property Carbon $created_at Дата создания
- * @property Carbon $updated_at Дата изменения
- * @property integer $type Composer\Autoload\ClassLoader        Тип сообщения
- * @property boolean $viewed_by_client Просмотрено клиентом (агентом)
- * @property boolean $viewed_by_bank Просмотрено банком
- * @property array $viewed_users
+ * @property string    $id               ИД
+ * @property string    $bid_id           ИД заявки
+ * @property string    $user_id          ИД пользователя - автора сообщения
+ * @property string    $message_text     Текст сообщения
+ * @property bool      $is_signing       Признак: сообщение подписано
+ * @property array     $files_attached   Прикрепленные файлы
+ * @property Carbon    $created_at       Дата создания
+ * @property Carbon    $updated_at       Дата изменения
+ * @property integer   $type             Composer\Autoload\ClassLoader        Тип сообщения
+ * @property boolean   $viewed_by_client Просмотрено клиентом (агентом)
+ * @property boolean   $viewed_by_bank   Просмотрено банком
+ * @property array     $viewed_users
  *
- * @property-read User $user Автор сообщения
- * @property-read Bid $bid Заявка
+ * @property-read User $user             Автор сообщения
+ * @property-read Bid  $bid              Заявка
  */
 class BidMessage extends Model
 {

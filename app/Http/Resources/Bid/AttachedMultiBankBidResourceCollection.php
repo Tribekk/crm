@@ -7,7 +7,6 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class AttachedMultiBankBidResourceCollection extends ResourceCollection
 {
-
     public function __construct(
         mixed        $resource,
         private ?Bid $bid = null,

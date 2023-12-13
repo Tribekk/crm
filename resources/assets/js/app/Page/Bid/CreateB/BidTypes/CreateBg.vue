@@ -416,7 +416,7 @@
         <div class="row mt-3">
           <div class="col-12">
             <button @click="createBid" class="btn  btn-primary w-100 sm:w-auto">
-              Получить предложение
+              Создать заявку
             </button>
           </div>
         </div>

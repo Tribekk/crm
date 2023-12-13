@@ -561,7 +561,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.okato",
           "section": "principal",
-          "rules": {"required": true, "okato": true}
+          // "rules": {"required": true, "okato": true}
         }
       ),
       "okopf": new Field(
@@ -570,7 +570,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.okopf",
           "section": "principal",
-          "rules": {"required": true}
+          // "rules": {"required": true}
         }
       ),
       "oktmo": new Field(
@@ -579,7 +579,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.oktmo",
           "section": "principal",
-          "rules": {"required": true}
+          // "rules": {"required": true}
         }
       ),
       "contact_name": new Field(
@@ -605,7 +605,7 @@ class FieldList extends AbstractFieldList {
           "title": "Контактный email",
           "component": "YoInput",
           "model": "bid.principal.contact_email",
-          "rules": {"required": true, "email": true},
+          // "rules": {"required": true, "email": true},
           "section": "principal"
         }
       ),
@@ -614,7 +614,7 @@ class FieldList extends AbstractFieldList {
           "title": "Должность контактного лица",
           "component": "YoInput",
           "model": "bid.principal.contact_position",
-          "rules": {"required": true, "onlyCyrillic": true,},
+          // "rules": {"required": true, "onlyCyrillic": true,},
           "section": "principal",
         }
       ),
@@ -645,7 +645,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.legal_address",
           "section": "principal",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
           "watcher": () => this.conditionService.watcher.watchEntityLegalAddress(),
         }
       ),
@@ -655,7 +655,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.real_address",
           "section": "principal",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
           "disabled": () => this.conditionService.disableConditions.realAddressDisabled(),
           "watcher": () => this.conditionService.watcher.watchEntityRealAddress(),
         }
@@ -666,7 +666,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoCheckbox",
           "model": "bid.principal.is_real_address_equals_legal",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
           "watcher": () => this.conditionService.watcher.watchEntityRealAddressEqualCheckbox(),
           "isImmediateWatcher": true,
           "boundModel": "bid.principal.real_address",
@@ -678,7 +678,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.post_address",
           "section": "principal",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
           "disabled": () => this.conditionService.disableConditions.postAddressDisabled(),
         }
       ),
@@ -688,7 +688,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoCheckbox",
           "model": "bid.principal.is_post_address_equals_real",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
           "watcher": () => this.conditionService.watcher.watchEntityIsPostAddressEqualsReal(),
         }
       ),
@@ -698,7 +698,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.registration_address",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
         }
       ),
       "registration_authority_inn": new Field(
@@ -707,7 +707,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInn",
           "model": "bid.principal.registration_authority_inn",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
         }
       ),
       "bank_account_number": new Field(
@@ -715,7 +715,7 @@ class FieldList extends AbstractFieldList {
           "title": "Номер р/с",
           "component": "YoBankAccountNumber",
           "model": "bid.principal.bank_account_number",
-          "rules": {"required": true, "validBankAccountNumber": true},
+          // "rules": {"required": true, "validBankAccountNumber": true},
           "section": "principal",
           "misc": {"subSection": "bankInfo"},
         }
@@ -725,7 +725,7 @@ class FieldList extends AbstractFieldList {
           "title": "БИК Банка",
           "component": "YoBankBik",
           "model": "bid.principal.bank_bik",
-          "rules": {"required": true, "validBik": true},
+          // "rules": {"required": true, "validBik": true},
           "section": "principal",
           "listener": () => this.conditionService.componentListener.listenEntityBankBik(),
           "misc": {"subSection": "bankInfo"},
@@ -736,7 +736,7 @@ class FieldList extends AbstractFieldList {
           "title": "Наименование Банка",
           "component": "YoInput",
           "model": "bid.principal.bank_name",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "principal",
           "disabled": true,
           "misc": {"subSection": "bankInfo"},
@@ -749,7 +749,7 @@ class FieldList extends AbstractFieldList {
           "title": "Кор. счет Банка",
           "component": "YoInput",
           "model": "bid.principal.bank_correspondent_account",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "principal",
           "disabled": true,
           "misc": {"subSection": "bankInfo"},
@@ -763,7 +763,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoTaxationSystemSelect",
           "model": "bid.principal.taxation_system",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
           "misc": {"subSection": "otherInfo"},
         }
       ),
@@ -773,7 +773,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoSelect",
           "model": "bid.principal.has_property_availability",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": false,
           "misc": {"subSection": "otherInfo"},
         }
@@ -784,7 +784,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoSelect",
           "model": "bid.principal.has_active_credits",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
           "misc": {"subSection": "otherInfo"},
         }
       ),
@@ -794,7 +794,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoSelect",
           "model": "bid.principal.has_extra_pledge",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
           "misc": {"subSection": "otherInfo"},
         }
       ),
@@ -804,7 +804,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoPledgeTypeSelect",
           "model": "bid.principal.extra_pledge_type",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
           "misc": {"subSection": "otherInfo"},
           "hidden": () => !this.conditionService.displayConditions.displayPledgeTypeSelect(),
         }
@@ -815,7 +815,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoSelect",
           "model": "bid.principal.has_bank_file_cabinet_debt",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
           "misc": {"subSection": "otherInfo"},
         }
       ),
@@ -825,7 +825,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoSelect",
           "model": "bid.principal.has_less_hundred_employees",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
           "misc": {"subSection": "otherInfo"},
         }
       ),
@@ -835,7 +835,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoEmployeesAmount",
           "model": "bid.principal.number_employees",
           "section": "principal",
-          "rules": {required: true},
+          // "rules": {required: true},
           "misc": {"subSection": "otherInfo"},
         }
       ),
@@ -845,8 +845,8 @@ class FieldList extends AbstractFieldList {
           "component": "YoInputNumeric",
           "model": "bid.principal.number_employees_int",
           "section": "principal",
-          "rules": {required: true},
-          "misc": {"subSection": "otherInfo"},
+          // "rules": {required: true},
+            "misc": {"subSection": "otherInfo"},
         }
       ),
       "share_largest_buyer": new Field(
@@ -1383,7 +1383,7 @@ class FieldList extends AbstractFieldList {
           "title": "Дата рождения",
           "component": "YoDate",
           "model": "bid.principal.director.birth_date",
-          "rules": {"required": true, "adult": true, "notTooOld": true},
+          // "rules": {"required": true, "adult": true, "notTooOld": true},
           "section": "director",
           "placeholder": "Введите дату",
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
@@ -1397,7 +1397,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.director.birth_place",
           "section": "director",
-          "rules": {"required": true, "notEmptyAddress": true, "onlyCyrillic": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "onlyCyrillic": true},
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
           "watcher": () => this.conditionService.watcher.watchDirectorInput(),
           "misc": {"subSection": "director", "subSubSection": "director-document-info"},
@@ -1409,7 +1409,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoCountrySelect",
           "model": "bid.principal.director.citizenship",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": CountriesEnum.COUNTRY_RU.getTitle(),
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
           "watcher": () => this.conditionService.watcher.watchDirectorCitizenship(),
@@ -1422,7 +1422,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDocumentType",
           "model": "bid.principal.director.document_type",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": () => !this.conditionService.displayConditions.displayDirectorDocumentTypeSelect(),
           "watcher": () => this.conditionService.watcher.watchDirectorInput(),
           "initialValue": DocumentTypeEnum.PASSPORT.getId(),
@@ -1434,7 +1434,7 @@ class FieldList extends AbstractFieldList {
           "title": "Серия",
           "component": "YoDocumentSeries",
           "model": "bid.principal.director.document_series",
-          "rules": () => this.conditionService.rules.directorDocumentSeriesRule(),
+          // "rules": () => this.conditionService.rules.directorDocumentSeriesRule(),
           "section": "director",
           "placeholder": "Введите серию",
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
@@ -1447,7 +1447,7 @@ class FieldList extends AbstractFieldList {
           "title": "Номер",
           "component": "YoDocumentNumber",
           "model": "bid.principal.director.document_number",
-          "rules": () => this.conditionService.rules.directorDocumentNumberRule(),
+          // "rules": () => this.conditionService.rules.directorDocumentNumberRule(),
           "section": "director",
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
           "watcher": () => this.conditionService.watcher.watchDirectorInput(),
@@ -1459,7 +1459,7 @@ class FieldList extends AbstractFieldList {
           "title": "Дата выдачи",
           "component": "YoDate",
           "model": "bid.principal.director.document_date",
-          "rules": {"required": true, "notFuture": true, "notTooOld": true},
+          // "rules": {"required": true, "notFuture": true, "notTooOld": true},
           "section": "director",
           "placeholder": "Введите дату",
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
@@ -1473,7 +1473,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaDataFms",
           "model": "bid.principal.director.document_code",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
           "listener": () => this.conditionService.componentListener.listenDirectorDocumentCode(),
           "watcher": () => this.conditionService.watcher.watchDirectorInput(),
@@ -1486,7 +1486,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.director.document_issued",
           "section": "director",
-          "rules": {"required": true, "onlyCyrillic": true},
+          // "rules": {"required": true, "onlyCyrillic": true},
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
           "watcher": () => this.conditionService.watcher.watchDirectorInput(),
           "misc": {"subSection": "director", "subSubSection": "director-document-info"},
@@ -1498,7 +1498,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.director.address",
           "section": "director",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
           "initialValue": {},
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
           "watcher": () => this.conditionService.watcher.watchDirectorAddress(),
@@ -1511,7 +1511,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.director.real_address",
           "section": "director",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
           "watcher": () => this.conditionService.watcher.watchDirectorInput(),
           "disabled": () => this.conditionService.disableConditions.directorRealAddressDisabled(),
@@ -1549,7 +1549,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoRadio",
           "model": "bid.principal.director.is_signer",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": () => !this.conditionService.displayConditions.displayDirectorInput(),
           "initialValue": true,
         }
@@ -1593,7 +1593,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoMaritalStatusSelect",
           "model": "bid.principal.signer.marital_status",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "misc": {"subSection": "director"},
         }
@@ -1614,7 +1614,7 @@ class FieldList extends AbstractFieldList {
           "title": "СНИЛС",
           "component": "YoSnils",
           "model": "bid.principal.signer.snils",
-          "rules": {validSnils: true, required: true},
+          // "rules": {validSnils: true, required: true},
           "section": "director",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "misc": {"subSection": "signer"},
@@ -1625,7 +1625,7 @@ class FieldList extends AbstractFieldList {
           "title": "Доля, %",
           "component": "YoShare",
           "model": "bid.principal.signer.share",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "director",
           "placeholder": "Введите долю",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
@@ -1638,7 +1638,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.signer.position",
           "section": "director",
-          "rules": {"required": true, "onlyCyrillic": true,},
+          // "rules": {"required": true, "onlyCyrillic": true,},
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "misc": {"subSection": "signer"},
         }
@@ -1651,7 +1651,7 @@ class FieldList extends AbstractFieldList {
           "section": "director",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "misc": {"subSection": "signer"},
-          "rules": {"phoneWithoutMultiRepetitions": true, "validPhone": true},
+          // "rules": {"phoneWithoutMultiRepetitions": true, "validPhone": true},
         }
       ),
       "signer_contact_phone": new Field(
@@ -1661,7 +1661,7 @@ class FieldList extends AbstractFieldList {
           "model": "bid.principal.signer.contact_phone",
           "section": "director",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
-          "rules": {"required": true, "phoneWithoutMultiRepetitions": true, "validPhone": true},
+          // "rules": {"required": true, "phoneWithoutMultiRepetitions": true, "validPhone": true},
           "misc": {"subSection": "signer"},
         }
       ),
@@ -1670,7 +1670,7 @@ class FieldList extends AbstractFieldList {
           "title": "Контактный email",
           "component": "YoInput",
           "model": "bid.principal.signer.contact_email",
-          "rules": {"required": true, "email": true},
+          // "rules": {"required": true, "email": true},
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "section": "director",
           "misc": {"subSection": "signer"},
@@ -1682,7 +1682,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoBasisOfAuthoritySelect",
           "model": "bid.principal.signer.basis_of_authority",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
         }
       ),
@@ -1692,7 +1692,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.signer.real_address",
           "section": "director",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
           "misc": {"subSection": "signer"},
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "disabled": () => this.conditionService.disableConditions.signerRealAddressDisabled(),
@@ -1719,7 +1719,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.signer.power_document.number",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "misc": {"subSection": "signer"},
         }
@@ -1729,7 +1729,7 @@ class FieldList extends AbstractFieldList {
           "title": "Дата выдачи доверенности",
           "component": "YoDate",
           "model": "bid.principal.signer.power_document.issue_date",
-          "rules": {"required": true, "notFuture": true, "notTooOld": true},
+          // "rules": {"required": true, "notFuture": true, "notTooOld": true},
           "section": "director",
           "placeholder": "Введите дату",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
@@ -1741,7 +1741,7 @@ class FieldList extends AbstractFieldList {
           "title": "Срок действия доверенности",
           "component": "YoDate",
           "model": "bid.principal.signer.power_document.end_date",
-          "rules": {"required": true, "notTooOld": true},
+          // "rules": {"required": true, "notTooOld": true},
           "section": "director",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "misc": {"subSection": "signer"},
@@ -1753,7 +1753,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoCountrySelect",
           "model": "bid.principal.signer.citizenship",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": CountriesEnum.COUNTRY_RU.getTitle(),
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "watcher": () => this.conditionService.watcher.watchSignerCitizenship(),
@@ -1765,7 +1765,7 @@ class FieldList extends AbstractFieldList {
           "title": "Дата рождения",
           "component": "YoDate",
           "model": "bid.principal.signer.birth_date",
-          "rules": {"required": true, "adult": true, "notTooOld": true},
+          // "rules": {"required": true, "adult": true, "notTooOld": true},
           "section": "director",
           "placeholder": "Введите дату",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
@@ -1778,7 +1778,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.signer.birth_place",
           "section": "director",
-          "rules": {"required": true, "notEmptyAddress": true, "onlyCyrillic": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "onlyCyrillic": true},
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "misc": {"subSection": "signer", "subSubSection": "signer-document-info"},
         }
@@ -1789,7 +1789,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDocumentType",
           "model": "bid.principal.signer.document_type",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": () => !this.conditionService.displayConditions.displaySignerDocumentTypeSelect(),
           "misc": {"subSection": "signer", "subSubSection": "signer-document-info"},
           "initialValue": DocumentTypeEnum.PASSPORT.getId(),
@@ -1800,7 +1800,7 @@ class FieldList extends AbstractFieldList {
           "title": "Серия",
           "component": "YoDocumentSeries",
           "model": "bid.principal.signer.document_series",
-          "rules": () => this.conditionService.rules.signerDocumentSeriesRule(),
+          // "rules": () => this.conditionService.rules.signerDocumentSeriesRule(),
           "section": "director",
           "placeholder": "Введите серию",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
@@ -1812,7 +1812,7 @@ class FieldList extends AbstractFieldList {
           "title": "Номер",
           "component": "YoDocumentNumber",
           "model": "bid.principal.signer.document_number",
-          "rules": () => this.conditionService.rules.signerDocumentNumberRule(),
+          // "rules": () => this.conditionService.rules.signerDocumentNumberRule(),
           "section": "director",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "misc": {"subSection": "signer", "subSubSection": "signer-document-info"},
@@ -1823,7 +1823,7 @@ class FieldList extends AbstractFieldList {
           "title": "Дата выдачи",
           "component": "YoDate",
           "model": "bid.principal.signer.document_date",
-          "rules": {"required": true, "notFuture": true, "notTooOld": true},
+          // "rules": {"required": true, "notFuture": true, "notTooOld": true},
           "section": "director",
           "placeholder": "Введите дату",
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
@@ -1836,7 +1836,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaDataFms",
           "model": "bid.principal.signer.document_code",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
           "listener": () => this.conditionService.componentListener.listenSignerDocumentCode(),
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "misc": {"subSection": "signer", "subSubSection": "signer-document-info"},
@@ -1848,7 +1848,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.signer.document_issued",
           "section": "director",
-          "rules": {"required": true, "onlyCyrillic": true},
+          // "rules": {"required": true, "onlyCyrillic": true},
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "misc": {"subSection": "signer", "subSubSection": "signer-document-info"},
         }
@@ -1859,7 +1859,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.signer.address",
           "section": "director",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
           "initialValue": {},
           "hidden": () => !this.conditionService.displayConditions.displaySignerInput(),
           "watcher": () => this.conditionService.watcher.watchSignerAddress(),
@@ -1872,7 +1872,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoBasisOfAuthoritySelect",
           "model": "bid.principal.director.basis_of_authority",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
         }
       ),
       "eio_protocol_date": new Field(
@@ -1882,7 +1882,7 @@ class FieldList extends AbstractFieldList {
           "model": "bid.principal.director.eio_protocol_date",
           "section": "director",
           // "initialValue": false,
-          "rules": {required: true},
+          // "rules": {required: true},
         }
       ),
       "eio_protocol_number": new Field(
@@ -1891,7 +1891,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInputNumeric",
           "model": "bid.principal.director.eio_protocol_number",
           "section": "director",
-          "rules": {required: true},
+          // "rules": {required: true},
         }
       ),
     },
@@ -1901,7 +1901,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoRadio",
           "model": "bid.principal.is_public_authority",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": false,
           "misc": {"subSection": "additionalEntityInfo"},
         }
@@ -1911,7 +1911,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoRadio",
           "model": "bid.principal.is_international",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": false,
           "misc": {"subSection": "additionalEntityInfo"},
         }
@@ -1921,7 +1921,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoRadio",
           "model": "bid.principal.is_emitter",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": false,
           "misc": {"subSection": "additionalEntityInfo"},
         }
@@ -1931,7 +1931,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoRadio",
           "model": "bid.principal.is_foreign",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": false,
           "misc": {"subSection": "additionalEntityInfo"},
         }
@@ -1941,7 +1941,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoRadio",
           "model": "bid.principal.is_non_resident",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": false,
           "misc": {"subSection": "additionalEntityInfo"},
         }
@@ -1951,7 +1951,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoRadio",
           "model": "bid.principal.is_foreign_structure",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": false,
           "misc": {"subSection": "additionalEntityInfo"},
         }
@@ -1992,7 +1992,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoGenderSelect",
           "model": "bid.principal.beneficiaries.*.gender",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
         }
       ),
@@ -2002,7 +2002,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoMaritalStatusSelect",
           "model": "bid.principal.beneficiaries.*.marital_status",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
           "defaultValue": MaritalStatusEnum.UNMARRIED.getId(),
         }
@@ -2022,7 +2022,7 @@ class FieldList extends AbstractFieldList {
           "title": "Доля в бизнесе",
           "component": "YoShare",
           "model": "bid.principal.beneficiaries.*.share",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "beneficiaries",
           "placeholder": "Введите долю",
           "disabled": index => this.conditionService.disableConditions.beneficiaryShareInputDisabled(index),
@@ -2034,7 +2034,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.beneficiaries.*.position",
           "section": "beneficiaries",
-          "rules": {"required": true, "onlyCyrillic": true,},
+          // "rules": {"required": true, "onlyCyrillic": true,},
           "hidden": index => !this.conditionService.displayConditions.displayBeneficiaryPosition(index),
         }
       ),
@@ -2043,7 +2043,7 @@ class FieldList extends AbstractFieldList {
           "title": "СНИЛС",
           "component": "YoSnils",
           "model": "bid.principal.beneficiaries.*.snils",
-          "rules": {validSnils: true, required: true},
+          // "rules": {validSnils: true, required: true},
           "section": "beneficiaries",
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
         }
@@ -2054,7 +2054,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoPhone",
           "model": "bid.principal.beneficiaries.*.contact_phone_secondary",
           "section": "beneficiaries",
-          "rules": {"phoneWithoutMultiRepetitions": true, "validPhone": true},
+          // "rules": {"phoneWithoutMultiRepetitions": true, "validPhone": true},
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
         }
       ),
@@ -2064,7 +2064,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoCountrySelect",
           "model": "bid.principal.beneficiaries.*.citizenship",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": CountriesEnum.COUNTRY_RU.getTitle(),
           "defaultValue": CountriesEnum.COUNTRY_RU.getTitle(),
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
@@ -2077,7 +2077,7 @@ class FieldList extends AbstractFieldList {
           "title": "Дата предоставления полномочий",
           "component": "YoDate",
           "model": "bid.principal.beneficiaries.*.power_document.issue_date",
-          "rules": {"required": true, "notFuture": true, "notTooOld": true},
+          // "rules": {"required": true, "notFuture": true, "notTooOld": true},
           "section": "beneficiaries",
           "placeholder": "Введите дату",
           "hidden": index => !this.conditionService.displayConditions.displayBeneficiaryPowerDocument(index),
@@ -2088,7 +2088,7 @@ class FieldList extends AbstractFieldList {
           "title": "Срок действия полномочий",
           "component": "YoDate",
           "model": "bid.principal.beneficiaries.*.power_document.end_date",
-          "rules": {"required": true, "notTooOld": true},
+          // "rules": {"required": true, "notTooOld": true},
           "section": "beneficiaries",
           "hidden": index => !this.conditionService.displayConditions.displayBeneficiaryPowerDocument(index),
           "misc": {"subSection": "document-info"},
@@ -2100,7 +2100,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDocumentType",
           "model": "bid.principal.beneficiaries.*.document_type",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": index => !this.conditionService.displayConditions.displayBeneficiaryDocumentTypeSelect(index),
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
           "initialValue": DocumentTypeEnum.PASSPORT.getId(),
@@ -2112,7 +2112,7 @@ class FieldList extends AbstractFieldList {
           "title": "Дата рождения",
           "component": "YoDate",
           "model": "bid.principal.beneficiaries.*.birth_date",
-          "rules": {"required": true, "adult": true, "notTooOld": true},
+          // "rules": {"required": true, "adult": true, "notTooOld": true},
           "section": "beneficiaries",
           "placeholder": "Введите дату",
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
@@ -2125,7 +2125,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.beneficiaries.*.birth_place",
           "section": "beneficiaries",
-          "rules": {"required": true, "notEmptyAddress": true, "onlyCyrillic": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "onlyCyrillic": true},
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
           "misc": {"subSection": "document-info"},
         }
@@ -2135,7 +2135,7 @@ class FieldList extends AbstractFieldList {
           "title": "Серия",
           "component": "YoDocumentSeries",
           "model": "bid.principal.beneficiaries.*.document_series",
-          "rules": index => this.conditionService.rules.beneficiaryDocumentSeriesRule(index),
+          // "rules": index => this.conditionService.rules.beneficiaryDocumentSeriesRule(index),
           "section": "beneficiaries",
           "placeholder": "Введите серию",
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
@@ -2147,7 +2147,7 @@ class FieldList extends AbstractFieldList {
           "title": "Номер",
           "component": "YoDocumentNumber",
           "model": "bid.principal.beneficiaries.*.document_number",
-          "rules": index => this.conditionService.rules.beneficiaryDocumentNumberRule(index),
+          // "rules": index => this.conditionService.rules.beneficiaryDocumentNumberRule(index),
           "section": "beneficiaries",
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
           "misc": {"subSection": "document-info"},
@@ -2158,7 +2158,7 @@ class FieldList extends AbstractFieldList {
           "title": "Дата выдачи",
           "component": "YoDate",
           "model": "bid.principal.beneficiaries.*.document_date",
-          "rules": {"required": true, "notFuture": true, "notTooOld": true},
+          // "rules": {"required": true, "notFuture": true, "notTooOld": true},
           "section": "beneficiaries",
           "placeholder": "Введите дату",
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
@@ -2171,7 +2171,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaDataFms",
           "model": "bid.principal.beneficiaries.*.document_code",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "listener": index => this.conditionService.componentListener.listenBeneficiaryDocumentCode(index),
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
           "misc": {"subSection": "document-info"},
@@ -2183,7 +2183,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.beneficiaries.*.document_issued",
           "section": "beneficiaries",
-          "rules": {"required": true, "onlyCyrillic": true},
+          // "rules": {"required": true, "onlyCyrillic": true},
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
           "misc": {"subSection": "document-info"},
         }
@@ -2194,7 +2194,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoBasisOfAuthoritySelect",
           "model": "bid.principal.beneficiaries.*.basis_of_authority",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
         }
       ),
@@ -2204,7 +2204,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.beneficiaries.*.address",
           "section": "beneficiaries",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
           "initialValue": {},
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
           "watcher": index => this.conditionService.watcher.watchBeneficiaryAddressInput(index),
@@ -2216,7 +2216,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.beneficiaries.*.real_address",
           "section": "beneficiaries",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
           "disabled": index => this.conditionService.disableConditions.beneficiaryRealAddressDisabled(index),
           "watcher": index => this.conditionService.watcher.watchBeneficiaryRealAddressInput(index),
         }
@@ -2241,7 +2241,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoRadio",
           "model": "bid.principal.beneficiaries.*.is_public_person",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": false,
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
         }
@@ -2252,7 +2252,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoRadio",
           "model": "bid.principal.beneficiaries.*.is_guarantor",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": false,
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
         }
@@ -2263,7 +2263,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoPhone",
           "model": "bid.principal.beneficiaries.*.contact_phone",
           "section": "beneficiaries",
-          "rules": {"required": true, "phoneWithoutMultiRepetitions": true, "validPhone": true},
+          // "rules": {"required": true, "phoneWithoutMultiRepetitions": true, "validPhone": true},
         }
       ),
       "contact_email": new Field(
@@ -2271,7 +2271,7 @@ class FieldList extends AbstractFieldList {
           "title": "Контактный email",
           "component": "YoInput",
           "model": "bid.principal.beneficiaries.*.contact_email",
-          "rules": {"required": true, "email": true},
+          // "rules": {"required": true, "email": true},
           "section": "beneficiaries",
         }
       ),
@@ -2281,7 +2281,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.beneficiaries.*.executive.fio",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": index => !this.conditionService.displayConditions.displayBeneficiaryPublicRelativeInputs(index),
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
         }
@@ -2292,7 +2292,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.beneficiaries.*.executive.position",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": index => !this.conditionService.displayConditions.displayBeneficiaryPublicRelativeInputs(index),
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
         }
@@ -2303,7 +2303,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.beneficiaries.*.executive.relationship",
           "section": "beneficiaries",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": index => !this.conditionService.displayConditions.displayBeneficiaryPublicRelativeInputs(index),
           "disabled": index => this.conditionService.disableConditions.beneficiaryInputDisabled(index),
         }
@@ -2326,7 +2326,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.shareholders.*.full_name",
           "section": "shareholders",
-          "rules": {"required": true}
+          // "rules": {"required": true}
         }
       ),
       "inn": new Field(
@@ -2334,7 +2334,7 @@ class FieldList extends AbstractFieldList {
           "title": "ИНН",
           "component": "YoInn",
           "model": "bid.principal.shareholders.*.inn",
-          "rules": {"required": true, "validInn": true},
+          // "rules": {"required": true, "validInn": true},
           "section": "shareholders",
           "disabled": index => this.conditionService.disableConditions.shareholderInnDisabled(index),
           "watcher": index => this.conditionService.watcher.watchShareholderInn(index),
@@ -2345,7 +2345,7 @@ class FieldList extends AbstractFieldList {
           "title": "КПП",
           "component": "YoInput",
           "model": "bid.principal.shareholders.*.kpp",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "shareholders",
           "hidden": index => !this.conditionService.displayConditions.displayShareholderKpp(index),
         }
@@ -2355,7 +2355,7 @@ class FieldList extends AbstractFieldList {
           "title": "ОГРН учредителя",
           "component": "YoInput",
           "model": "bid.principal.shareholders.*.ogrn",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "shareholders",
           "hidden": index => !this.conditionService.displayConditions.displayShareholderOgrn(index),
         }
@@ -2366,7 +2366,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoYesNoSelect",
           "model": "bid.principal.shareholders.*.is_resident",
           "section": "shareholders",
-          "rules": {required: true},
+          // "rules": {required: true},
           "defaultValue": true,
         }
       ),
@@ -2376,7 +2376,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.shareholders.*.address",
           "section": "shareholders",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true,},
           "hidden": index => !this.conditionService.displayConditions.displayShareholderAddress(index),
           "watcher": index => this.conditionService.watcher.watchShareholderAddressInput(index),
         }
@@ -2387,7 +2387,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaData",
           "model": "bid.principal.shareholders.*.real_address",
           "section": "shareholders",
-          "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "isVerifiedAddress": true},
           "hidden": index => !this.conditionService.displayConditions.displayShareholderRealAddress(index),
           "disabled": index => this.conditionService.disableConditions.shareholderRealAddressDisabled(index),
         }
@@ -2408,7 +2408,7 @@ class FieldList extends AbstractFieldList {
           "title": "Контактный телефон",
           "component": "YoPhone",
           "model": "bid.principal.shareholders.*.contact_phone",
-          "rules": {"required": true, "phoneWithoutMultiRepetitions": true, "validPhone": true},
+          // "rules": {"required": true, "phoneWithoutMultiRepetitions": true, "validPhone": true},
           "section": "shareholders",
           "hidden": index => !this.conditionService.displayConditions.displayShareholderContactPhone(index),
         }
@@ -2418,7 +2418,7 @@ class FieldList extends AbstractFieldList {
           "title": "Контактный email",
           "component": "YoInput",
           "model": "bid.principal.shareholders.*.contact_email",
-          "rules": {"required": true, "email": true},
+          // "rules": {"required": true, "email": true},
           "section": "shareholders",
           "hidden": index => !this.conditionService.displayConditions.displayShareholderContactEmail(index),
         }
@@ -2429,7 +2429,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoCountrySelect",
           "model": "bid.principal.shareholders.*.citizenship",
           "section": "shareholders",
-          "rules": {required: true},
+          // "rules": {required: true},
           "initialValue": CountriesEnum.COUNTRY_RU.getTitle(),
           "hidden": index => this.conditionService.displayConditions.displayShareholderOgrn(index),
         }
@@ -2439,7 +2439,7 @@ class FieldList extends AbstractFieldList {
           "title": "Дата рождения",
           "component": "YoDate",
           "model": "bid.principal.shareholders.*.birth_date",
-          "rules": {"required": true, "adult": true, "notTooOld": true},
+          // "rules": {"required": true, "adult": true, "notTooOld": true},
           "section": "shareholders",
           "placeholder": "Введите дату",
           "hidden": index => !this.conditionService.displayConditions.displayShareholderBirthDate(index),
@@ -2451,7 +2451,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.shareholders.*.birth_place",
           "section": "shareholders",
-          "rules": {"required": true, "notEmptyAddress": true, "onlyCyrillic": true},
+          // "rules": {"required": true, "notEmptyAddress": true, "onlyCyrillic": true},
           "hidden": index => !this.conditionService.displayConditions.displayShareholderBirthPlace(index),
         }
       ),
@@ -2460,7 +2460,7 @@ class FieldList extends AbstractFieldList {
           "title": "Серия",
           "component": "YoDocumentSeries",
           "model": "bid.principal.shareholders.*.document_series",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "shareholders",
           "placeholder": "Введите серию",
           "hidden": index => !this.conditionService.displayConditions.displayShareholderDocumentSeries(index),
@@ -2471,7 +2471,7 @@ class FieldList extends AbstractFieldList {
           "title": "Номер",
           "component": "YoDocumentNumber",
           "model": "bid.principal.shareholders.*.document_number",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "shareholders",
           "hidden": index => !this.conditionService.displayConditions.displayShareholderDocumentNumber(index),
         }
@@ -2481,7 +2481,7 @@ class FieldList extends AbstractFieldList {
           "title": "Дата выдачи",
           "component": "YoDate",
           "model": "bid.principal.shareholders.*.document_date",
-          "rules": {"required": true, "notFuture": true, "notTooOld": true},
+          // "rules": {"required": true, "notFuture": true, "notTooOld": true},
           "section": "shareholders",
           "placeholder": "Введите дату",
           "hidden": index => !this.conditionService.displayConditions.displayShareholderDocumentDate(index),
@@ -2493,7 +2493,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDaDataFms",
           "model": "bid.principal.shareholders.*.document_code",
           "section": "shareholders",
-          "rules": {required: true},
+          // "rules": {required: true},
           "hidden": index => !this.conditionService.displayConditions.displayShareholderDocumentCode(index),
         }
       ),
@@ -2503,7 +2503,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.principal.shareholders.*.document_issued",
           "section": "shareholders",
-          "rules": {"required": true, "onlyCyrillic": true},
+          // "rules": {"required": true, "onlyCyrillic": true},
           "hidden": index => !this.conditionService.displayConditions.displayShareholderDocumentIssued(index),
         }
       ),
@@ -2513,12 +2513,12 @@ class FieldList extends AbstractFieldList {
           "component": "YoShare",
           "model": "bid.principal.shareholders.*.share.percentagePlain",
           "section": "shareholders",
-          "rules": () => this.conditionService.rules.shareholderShareRules(),
+          // "rules": () => this.conditionService.rules.shareholderShareRules(),
           "placeholder": "Введите долю",
           "watcher": index => this.conditionService.watcher.watchShareholderShare(index),
         }
       ),
-    },
+      },
   }
 
 

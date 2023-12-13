@@ -204,12 +204,6 @@ class BalanceList extends AbstractFieldList {
                     "misc": {"subSection": "section_2"},
                     "section": "balances",
                     "isInputNameById": false,
-                    "rules": quarter => ({
-                        "validAssetsAndObligations": {
-                            "targetValue": `@bid.principal.balances.${quarter}.code_1700`,
-                        },
-                        "greaterThanZero": true,
-                    }),
                     "defaultValue": 0,
                 }
             ),
@@ -426,12 +420,6 @@ class BalanceList extends AbstractFieldList {
                     "misc": {"subSection": "section_5"},
                     "section": "balances",
                     "isInputNameById": false,
-                    "rules": quarter => ({
-                        "validAssetsAndObligations": {
-                            "targetValue": `@bid.principal.balances.${quarter}.code_1600`,
-                        },
-                        "greaterThanZero": true,
-                    }),
                     "defaultValue": 0,
                 }
             ),

@@ -136,7 +136,7 @@ class ValidationService {
           }
 
           if (section !== 'balances' && _.isEmpty(models) && field.isIncluded() && !field.isForceIncluded()) {
-            errors[section] = {sectionScopeErrors: ['Раздел не заполнен']};
+            // errors[section] = {sectionScopeErrors: ['Раздел не заполнен']};
           }
 
           for (const index in models) {

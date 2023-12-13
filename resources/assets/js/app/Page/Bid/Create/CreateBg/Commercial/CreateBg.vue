@@ -304,7 +304,7 @@
 
     </ValidationObserver>
     <button @click="createBid" class="btn btn-primary mt-4 btn-lg">
-      Получить предложение
+      Создать заявку
     </button>
 
     <modal-loader-creating-bid ref="modalLoaderCreatingBid"/>

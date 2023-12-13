@@ -178,7 +178,7 @@
             @click="add"
             :disabled="addShareholderButtonDisabled"
             class-list="_sm btn-primary"
-            label="Добавить участника(акционера)"
+            label="Добавить участника (акционера)"
           />
         </yo-field>
       </div>
@@ -194,7 +194,7 @@ import YoButton from "@app/components/_ui/YoButton.vue";
 import Accordion from "@app/components/Business/Bid/_components/Accordion.vue";
 import YoField from "@app/components/_ui/YoField.vue";
 import {mapActions, mapGetters} from "vuex";
-import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import FillingCheckService from '@app/service/Bid/FillingCheckService';
 
 export default {

@@ -118,10 +118,10 @@ class DocumentController extends Controller
     }
 
     /**
-     * @param Bid $bid
-     * @param \App\Http\Requests\Documents\DownloadDocumentRequest $request
+     * @param Bid                     $bid
+     * @param DownloadDocumentRequest $request
      *
-     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
+     * @return BinaryFileResponse
      */
     public function downloadDocument(Bid $bid, DownloadDocumentRequest $request): BinaryFileResponse
     {
@@ -139,7 +139,7 @@ class DocumentController extends Controller
      * @param Bid $bid
      * @param \App\Service\Bid\BidService $bidService
      *
-     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
+     * @return BinaryFileResponse
      */
     public function downloadFreshAnketa(Bid $bid, BidService $bidService): BinaryFileResponse
     {

@@ -124,16 +124,16 @@ export default class ApiDocumentsService {
   }
 
   static makeDownloadUrl(bidId, documentName) {
-    const url = `/bids/${bidId}/documents/download?name=${documentName}&t=${Date.now()}`
+    const url = `/api/bids/${bidId}/documents/download?name=${documentName}&t=${Date.now()}`
     return Server.downloadUrl(url);
   }
 
   static makeAnketaDownloadUrl(bidId) {
-    return Server.downloadUrl(`/bids/${bidId}/documents/download/fresh/doc_anketa`);
+    return Server.downloadUrl(`/api/bids/${bidId}/documents/download/fresh/doc_anketa`);
   }
 
   static makeTemplateDownloadUrl(bidId, documentName) {
-    return Server.downloadUrl(`/bids/${bidId}/documents/download/template?template_name=${documentName}&t=${Date.now()}`);
+    return Server.downloadUrl(`/api/bids/${bidId}/documents/download/template?template_name=${documentName}&t=${Date.now()}`);
   }
 
   static reloadOffersDocumentsFromBank(bidId) {

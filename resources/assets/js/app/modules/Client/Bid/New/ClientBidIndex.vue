@@ -283,15 +283,17 @@
             >
               <router-link
                 :to="{name:'client-bid-new-discussions'}"
-                class="nav-link py-4 cursor-pointer "
+                class="nav-link py-4 cursor-pointer"
                 exact-active-class="active"
                 exact
               >
                 <svg-chat class="lucide w-4 h-4 mr-2"/>
-                Чат
-                <svg-circle
-                  v-if="bid.have_unread_messages"
-                ></svg-circle>
+                <span class="badge-count-container pr-4">
+                  Чат
+                  <span v-if="chatMessageCount" class="badge-count">
+                    {{ chatMessageCount }}
+                  </span>
+                </span>
               </router-link>
             </li>
             <li v-if="isMultiBankMasterBid" class="nav-item">
@@ -303,9 +305,6 @@
               >
                 <svg-link class="lucide w-4 h-4 mr-2"/>
                 Связанные заявки
-                <svg-circle
-                  v-if="bid.have_unread_messages"
-                ></svg-circle>
               </router-link>
             </li>
           </ul>
@@ -635,6 +634,10 @@ export default {
         return false
       }
       return !this.bid.is_multi_bank_master_bid;
+    },
+
+    chatMessageCount() {
+      return this.bid.chatMessages.filter(message => !message.is_viewed).length;
     },
 
     showAttachedBankSlugs() {

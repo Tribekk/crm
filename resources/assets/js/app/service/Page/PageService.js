@@ -115,7 +115,12 @@ class PageService {
     const balances = this.getBalances();
     const settings = this.getSettings();
 
-    if (page === 'client-bid-card' || page === 'client-bid-new' || page === 'client-bid-new-documents') {
+    if (
+      page === 'client-bid-card'
+      || page === 'client-bid-new'
+      || page === 'client-bid-new-documents'
+      || page === 'client-bid-new-discussions'
+    ) {
       return true;
     }
     // Перевыпуск на еще не реализован
@@ -133,7 +138,6 @@ class PageService {
     if (page === 'client-bid-new-signing') {
       return this.signingPageRules.canViewPage();
     }
-
     if (PageService.pageStatuses[page] === null) {
       return true;
     }

@@ -297,7 +297,7 @@
                 </div>
               </div>
 
-              <div>
+              <div v-if="bid.releaseDate">
                 <label class="text-gray-500">
                   Выдана
                 </label>
@@ -313,7 +313,7 @@
                     </template>
                   </release-date>
                   <span v-else>
-                  {{ bid.releaseDate | dateFormatNotTime }}
+                    {{ bid.releaseDate | dateFormatNotTime }}
                   </span>
                 </div>
               </div>
@@ -324,9 +324,13 @@
               </div>
 
               <!-- Сообщения чата -->
-              <div @click="showAddCommentModal(bid)">
+              <router-link
+                :to="{name:'client-bid-new-discussions', params:{ id: bid.id }}"
+                exact-active-class="active"
+                exact
+              >
                 <bid-chat :value="itemsMessages[bid.id]" />
-              </div>
+              </router-link>
 
               <div
                 v-if="showBidTaskButton(bid)"

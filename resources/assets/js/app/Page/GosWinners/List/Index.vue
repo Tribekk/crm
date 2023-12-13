@@ -34,7 +34,7 @@
                 <svg-clipboard
                   @click.prevent
                   v-tooltip="{content:'Скопировать'}"
-                  v-clipboard="() => winner.winner_name + '(ИНН ' + winner.winner_inn + ')'"
+                  v-clipboard="() => winner.winner_inn"
                   v-clipboard:success="()=>{$toast.success('Клиент скопирован')}"
                   height="14"
                   width="14"
@@ -124,7 +124,7 @@
                 <svg-clipboard
                   @click.prevent
                   v-tooltip="{content:'Скопировать'}"
-                  v-clipboard="() => winner.winner_name + '(ИНН ' + winner.winner_inn + ')'"
+                  v-clipboard="() => winner.winner_inn"
                   v-clipboard:success="()=>{$toast.success('Клиент скопирован')}"
                   height="14"
                   width="14"

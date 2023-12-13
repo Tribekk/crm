@@ -151,7 +151,7 @@
                       <svg-clipboard
                         @click.prevent
                         v-tooltip="{content:'Скопировать'}"
-                        v-clipboard="() => bid.principal.shortName + '(ИНН ' + bid.principal.inn + ')'"
+                        v-clipboard="() => bid.principal.inn"
                         v-clipboard:success="()=>{$toast.success('Клиент скопирован')}"
                         height="14"
                         width="14"

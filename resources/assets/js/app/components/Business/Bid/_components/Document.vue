@@ -46,9 +46,8 @@
           :class-list="bankEcpButtonClasses"
           label="ЭЦП Банка"
         />
-<!--        v-if="canUploadDocument"-->
         <yo-file
-
+          v-if="canUploadDocument"
           @input="input"
           :class-list="uploadButtonClasses"
           :loading="loading"

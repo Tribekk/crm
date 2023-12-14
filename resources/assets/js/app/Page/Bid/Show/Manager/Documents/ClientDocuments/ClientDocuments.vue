@@ -51,13 +51,6 @@
             label="Добавить комментарий"
             class-list="btn-primary w-100 sm:w-auto"
           />
-          <template v-if="showReturnFromReworkButton">
-            <yo-button
-              @click="confirmReturnFromRework"
-              label="Вернуть в банк"
-              class-list="btn-success w-100 sm:w-auto"
-            />
-          </template>
           <template v-if="showSendDocumentsButton">
             <yo-button
               @click="sendDocuments"
@@ -221,13 +214,6 @@ export default {
      */
     showConsentPersonalDataDocuments() {
       return this.$store.getters['user/isAdmin'];
-    },
-
-    /**
-     * Отображать ли кнопку "Вернуть в банк"
-     */
-    showReturnFromReworkButton() {
-      return this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id && this.integrationSettings.return_to_bank;
     },
 
     /**

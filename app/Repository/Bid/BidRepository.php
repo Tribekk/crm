@@ -148,10 +148,15 @@ class BidRepository extends BaseAbstract
             $cacheSort[$sortKey] ??= 0;
             $cacheSort[$sortKey]++;
             Cache::put('bids.sort-by', $cacheSort);
-
             # Если дефолтная сортировка по уровню срочности
             if ($this->filler['sort']['order_by'] === 'urgency_level') {
                 $this->query->orderByRaw('bids.urgency_level DESC, id DESC');
+            } elseif ($this->filler['sort']['order_by'] === 'id') {
+                # Заявки, отправленные на доработку
+                if ($user->type === UserTypeEnum::TYPE_AGENT()->getValue() || $user->type === UserTypeEnum::TYPE_ENTITY()->getValue()) {
+                    $this->query->orderByRaw('CASE WHEN bids.status = 13 THEN 0 ELSE 1 END ASC');
+                }
+                $this->query->orderBy($this->filler['sort']['order_by'], $this->filler['sort']['direction']);
             } else {
                 $this->query->orderBy($this->filler['sort']['order_by'], $this->filler['sort']['direction']);
             }

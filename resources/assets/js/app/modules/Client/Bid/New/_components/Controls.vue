@@ -102,6 +102,12 @@ export default {
       if (this.hasNextPage) {
         return 'Далее';
       }
+      if (
+        this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id
+        && this.$store.getters['bid/integrationSettings'].return_to_bank
+      ) {
+        return 'Вернуть в банк';
+      }
       return 'Отправить на рассмотрение';
     }
   },

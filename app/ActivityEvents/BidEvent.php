@@ -32,6 +32,7 @@ class BidEvent
 
     /**
      * @param Bid $bid
+     * @param     $newStatus
      */
     public static function changeStatus(Bid $bid, $newStatus): void
     {
@@ -106,7 +107,7 @@ class BidEvent
     }
 
     /**
-     * @param \App\Models\Bid $bid
+     * @param Bid $bid
      */
     public static function saveBid(Bid $bid): void
     {
@@ -133,9 +134,11 @@ class BidEvent
     }
 
     /**
-     * @param \App\Models\Bid $bid
+     * @param Bid    $bid
+     * @param string $description
+     * @param string $event
      */
-    public static function anyAction(Bid $bid, $description = 'Редактирование заявки', $event = 'any-action-bid'): void
+    public static function anyAction(Bid $bid, string $description = 'Редактирование заявки', string $event = 'any-action-bid'): void
     {
         BidLog::log($bid->id, $description);
         activity()

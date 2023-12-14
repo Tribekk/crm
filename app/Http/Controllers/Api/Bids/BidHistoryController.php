@@ -2,15 +2,19 @@
 
 namespace App\Http\Controllers\Api\Bids;
 
-use App\Http\Resources\Bid\BidHistoryResource;
 use App\Models\Bids\Bid;
 use App\Http\ApiResponse;
-use App\Models\Bids\BidLog;
+use App\Service\Bid\BidHistoryService;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
 
 class BidHistoryController extends Controller
 {
+    public function __construct(
+        private BidHistoryService $service
+    )
+    { }
+
     /**
      * @param Bid $bid
      *
@@ -18,10 +22,6 @@ class BidHistoryController extends Controller
      */
     public function getBidHistory(Bid $bid): JsonResponse
     {
-        $history = BidLog::query()
-            ->where('bid_id', $bid->id)
-            ->orderBy('id')
-            ->get();
-        return ApiResponse::success(BidHistoryResource::collection($history));
+        return ApiResponse::success($this->service->getBidHistory($bid));
     }
 }

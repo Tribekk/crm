@@ -578,7 +578,6 @@ import SvgMoreVertical from "@app/components/svg/SvgMoreVertical.vue";
 import ReleaseDate from "@app/components/Business/Filters/ReleaseDate/ReleaseDate.vue";
 import SvgX from "@app/components/svg/SvgX.vue";
 import ModalManagerBidFilter from "@app/Page/Bid/ManagerBidList/ModalManagerBidFilter.vue";
-import moment from "moment/moment";
 import BidComments from "@app/Page/Bid/_components/BidComments.vue";
 import BidChat from "@app/Page/Bid/_components/BidChat.vue";
 

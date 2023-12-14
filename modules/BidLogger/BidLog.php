@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use stdClass;
 use const \PROCESS_UUID;
 
 /**
@@ -15,46 +16,49 @@ use const \PROCESS_UUID;
  */
 class BidLog
 {
-    public static function logGroup($bidIdList, $title = '', $data = [])
+    /**
+     * Отдать содержимое лог-файла
+     *
+     * @param string $bidId
+     *
+     * @return string|null
+     */
+    public static function getLog(string $bidId): ?string
     {
-        $request = \request();
-        $info = [
-            'userId' => Auth::id() ?? null,
-            'ip' => $request->ip() ?? null,
-            'user-agent' => $request->userAgent() ?? null,
-        ];
-        if (defined('CLIENT_PROCESS_UUID')) {
-            $info['client_process_uuid'] = CLIENT_PROCESS_UUID;
+        if (!Storage::disk('local')->exists("bids/{$bidId}/history.log")) {
+            return null;
         }
+        return Storage::disk('local')->get("bids/{$bidId}/history.log");
+    }
 
+    /**
+     * Запись в лог для группы заявок
+     *
+     * @param                $bidIdList
+     * @param string         $title
+     * @param array|stdClass $data
+     *
+     * @return void
+     */
+    public static function logGroup($bidIdList, string $title = '', array|stdClass $data = []): void
+    {
         foreach ($bidIdList as $bidId) {
-            self::append(
-                $bidId,
-                '[' . Carbon::now()->format('Y-m-d H:i:s.u') . '] |' . PROCESS_UUID . '|: ' . $title . ': info: ' . json_encode($info, JSON_UNESCAPED_UNICODE) . ' data: ' . json_encode($data, JSON_UNESCAPED_UNICODE)
-            );
+            self::append($bidId, $title, $data);
         }
     }
 
     /**
-     * @param string $bidId             ID Заявки
-     * @param string $title             Наименование события
-     * @param array  $data              Данные
+     * Зафиксировать событие в лог
+     *
+     * @param string         $bidId ID Заявки
+     * @param string         $title Наименование события
+     * @param array|stdClass $data  Данные
      *
      * @return void
      */
-    public static function log($bidId, $title = '', $data = []): void
+    public static function log(string $bidId, string $title = '', array|stdClass $data = []): void
     {
-        $request = \request();
-        $info = [
-            'userId' => Auth::id() ?? null,
-            'ip' => $request->ip() ?? null,
-            'user-agent' => $request->userAgent() ?? null,
-        ];
-
-        self::append(
-            $bidId,
-            '[' . Carbon::now()->format('Y-m-d H:i:s.u') . '] |' . PROCESS_UUID . '|: ' . $title . ': info: ' . json_encode($info, JSON_UNESCAPED_UNICODE) . ' data: ' . json_encode($data, JSON_UNESCAPED_UNICODE)
-        );
+        self::append($bidId, $title, $data);
     }
 
     public static function logRequest($bidId, Request $request)
@@ -85,23 +89,31 @@ class BidLog
         }
 
         if (isset($data['data']['attachedFiles'])) {
-            foreach ($data['data']['attachedFiles'] as $key => $file) {
-                $data['data']['attachedFiles'][$key] = $convertFile($file);
+            $i = 0;
+            foreach ($data['data']['attachedFiles'] as $file) {
+                $data['data']['attachedFiles'][$i] = $convertFile($file);
+                $i++;
             }
         }
 
         if (isset($data['data']['files'])) {
-            foreach ($data['data']['files'] as $key => $file) {
-                $data['data']['files'][$key] = $convertFile($file);
+            $i = 0;
+            foreach ($data['data']['files'] as $file) {
+                $data['data']['files'][$i] = $convertFile($file);
+                $i++;
             }
         }
 
-        self::append(
-            $bidId,
-            '[' . Carbon::now()->format('Y-m-d H:i:s.u') . '] |' . PROCESS_UUID . '|: request: ' . $request->method() . ' ' . json_encode($data, JSON_UNESCAPED_UNICODE)
-        );
+        self::append($bidId, 'request: ' . $request->method(), $data);
     }
 
+    /**
+     * @param $bidId
+     * @param $title
+     * @param $data
+     *
+     * @return void
+     */
     public static function logData($bidId, $title = '', $data = [])
     {
         self::append(
@@ -113,11 +125,32 @@ class BidLog
         );
     }
 
-    private static function append($bidId, $content)
+    /**
+     * Записать лог-файл
+     *
+     * @param string         $bidId ID заявки
+     * @param string         $title Наименование события
+     * @param array|stdClass $data  Данные
+     *
+     * @return void
+     */
+    private static function append(string $bidId, string $title, array|stdClass $data = []): void
     {
         Storage::disk('local')->makeDirectory('bids/' . $bidId);
-
         $file = Storage::disk('local')->path('bids/' . $bidId . '/history.log');
-        file_put_contents($file, $content . PHP_EOL . PHP_EOL, FILE_APPEND | LOCK_EX);
+
+        $log = [
+            Carbon::now()->format('Y-m-d H:i:s.u'),
+            PROCESS_UUID,
+            $title,
+            json_encode($data, JSON_UNESCAPED_UNICODE),
+            json_encode([
+                'userId' => Auth::id() ?? null,
+                'ip' => \request()->ip() ?? null,
+                'user-agent' => \request()->userAgent() ?? null,
+            ], JSON_UNESCAPED_UNICODE),
+        ];
+
+        file_put_contents($file, implode(' | ', $log) . PHP_EOL . PHP_EOL, FILE_APPEND | LOCK_EX);
     }
 }

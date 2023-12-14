@@ -11,6 +11,7 @@ use App\Models\Entity\Entity;
 use App\Models\ModelNote;
 use App\Models\User;
 use App\Models\Traits\Taggable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Collection;
@@ -35,8 +36,8 @@ use Ramsey\Uuid\Uuid;
 /**
  * Class Bid
  *
- * @property int                                 $id
- * @property int                                 $external_id                 Внешний номер заявки в банке
+ * @property string                              $id
+ * @property string                              $external_id                 Внешний номер заявки в банке
  * @property int                                 $number
  * @property string                              $number_request              Строковый номер заявки в банке
  * @property int                                 $user_id
@@ -139,9 +140,9 @@ class Bid extends Model
      *
      * @param string $number
      *
-     * @return null|Bid
+     * @return Builder|Model
      */
-    public static function findByNumber(string $number): ?Bid
+    public static function findByNumber(string $number): Builder|Model
     {
         return self::query()->firstWhere('number_request', '=', $number);
     }

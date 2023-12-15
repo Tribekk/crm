@@ -450,7 +450,7 @@ class KonturFillingSource implements FillingSourceInterface
     /**
      * Сформировать данные для заполнения
      *
-     * @return \App\Service\Bid\DTO\FullBidDto
+     * @return FullBidDto
      * @throws \Exception
      */
     public function get(): FullBidDto
@@ -458,11 +458,15 @@ class KonturFillingSource implements FillingSourceInterface
         $fullBidDto = new FullBidDto();
 
         $principal = $this->getPrincipal();
-        // если у директора нет инн, то игнорируем
+
+        // Если у директора нет ИНН, то игнорируем
         if ($this->companyData->individual->inn) {
             $director = $this->getDirector();
             $fullBidDto->director = $director;
-            $principal->contact_name = trim($director->last_name . ' ' . $director->first_name . ' ' . $director->middle_name);
+            $principal->contact_name = trim($director->last_name
+                . ' ' . $director->first_name
+                . ' ' . $director->middle_name
+            );
         }
         $personShareholders = $this->getPersonsShareholders();
         $companiesShareholders = $this->getCompaniesShareholders();
@@ -481,7 +485,7 @@ class KonturFillingSource implements FillingSourceInterface
     }
 
     /**
-     * должен возвращать список документов в любом формате(для логов)
+     * Должен возвращать список документов в любом формате (для логов)
      *
      * @param array|null $list
      *

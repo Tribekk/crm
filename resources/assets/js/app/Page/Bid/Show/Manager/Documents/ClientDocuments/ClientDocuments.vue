@@ -47,7 +47,6 @@ import confirmModal from '@app/components/_ui/Modals/ConfirmModal/ConfirmModal.v
 import promptModal from '@app/components/_ui/Modals/PromptModal/PromptModal.vue';
 import ApiDocumentsService from "@/js/api/Bid/DocumentsService";
 import ApiBidService from "@/js/api/Bid/BidService";
-import ApiBidServiceV1 from "@/js/api/BidService";
 import ValidationService from "@app/service/Bid/Validation/ValidationService";
 import BidSaveMixin from '@app/modules/Client/Bid/mixins/bid-save';
 import DocumentWrapper from "@app/Page/Bid/Show/Manager/Documents/DocumentWrapper/DocumentWrapper.vue";

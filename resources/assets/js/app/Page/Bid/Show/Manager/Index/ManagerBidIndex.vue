@@ -18,15 +18,7 @@
                     <svg-burger class="lucide w-8 h-8 text-slate-500 cursor-pointer"/>
                   </div>
                 </div>
-                <button
-                  v-if="maybeNotActual"
-                  @click="notActualConfirm"
-                  title="Отказ от заявки"
-                  class="icon-button cursor-pointer text-red-700 nowrap"
-                >
-                  <svg-trash class="icon lucide w-4 h-4 mr-2"/>
-                  <label class="cursor-pointer">Неактуальна</label>
-                </button>
+
                 <button
                   v-if="isRemovable"
                   @click="removeBidConfirm"
@@ -85,7 +77,7 @@
                 </button>
               </div>
               <div class="flex items-center mt-6">
-                <img src="@/images/emblem_gold.svg" height="24" class="mr-2">
+                <img alt="" src="../../../../../../../images/emblem_gold.svg" height="24" class="mr-2">
                 <a :href="bid.extended.link" class="font-medium text-gray-700 text-xl" target="_blank">
                   {{ bid.extended.purchase }}
                 </a>
@@ -194,62 +186,7 @@
                 </div>
               </div>
 
-              <div class="my-4 flex gap-2">
-                <div v-if="bid.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id">
-                  <button
-                    @click="goToReview"
-                    class="btn btn-primary"
-                  >
-                    Взять в рассмотрение
-                  </button>
-                </div>
-                <div v-if="isVerifyButtonEnabled">
-                  <button
-                    @click="verificationPassed"
-                    class="btn btn-primary"
-                  >
-                    Верификация пройдена
-                  </button>
-                </div>
-                <div v-if="bid.status !== BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
-                  <button
-                    @click="returnedToReworkConfirm"
-                    class="btn btn-outline-warning"
-                  >
-                    На доработку
-                  </button>
-                </div>
-                <div v-if="bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
-                  <button
-                    @click="goToReviewConfirm"
-                    class="btn btn-outline-warning"
-                  >
-                    Вернуть с доработки
-                  </button>
-                </div>
-                <div
-                  v-tooltip="{ content: canDeclinedBid ? 'Сменить статус заявки на \'Отказ\'' : 'Не доступно в текущем статусе' }"
-                >
-                  <button
-                    @click="$refs.declineBidModal.show()"
-                    :disabled="!canDeclinedBid"
-                    class="btn btn-outline-danger"
-                  >
-                    Отказ
-                  </button>
-                </div>
-                <div
-                  v-tooltip="{ content: canDeclinedBid ? 'Сменить статус заявки на \'Отказ\'' : 'Не доступно в текущем статусе' }"
-                >
-                  <button
-                    @click="$refs.clientDeclineBidModal.show()"
-                    :disabled="!canDeclinedBid"
-                    class="btn btn-outline-danger"
-                  >
-                    Отказ клиента
-                  </button>
-                </div>
-              </div>
+              <manager-bid-status-actions class="my-4 flex gap-2"/>
 
             </div>
 
@@ -421,107 +358,7 @@
         <bid-alerts/>
         <router-view/>
       </div>
-
     </div>
-
-
-    <!-- region Модальные окна-->
-
-    <!-- Модальное окно - отправить заявку в отказ банка -->
-    <modal ref="declineBidModal">
-      <template v-slot:title>
-        Отправка заявки в отказ
-      </template>
-      <template v-slot:body>
-        <p>Вы уверены, что хотите отправить заявку в "Отказ"? Если да, укажите причину отказа и нажмите кнопку
-          "Отправить в отказ"</p>
-        <div class="">
-          <label>Укажите причину отказа:</label>
-          <select @change="onChangeDeclineReason" v-model="declineReason">
-            <option disabled>
-              -
-            </option>
-            <option v-for="(type, key) in types" :value="type.title">{{ type.title }}</option>
-          </select>
-          <textarea
-            v-if="isCommentReason"
-            v-model="commentReason"
-            :required="isCommentRequired" type="text"
-            class="form-control mt-3"
-            rows="5"
-            placeholder="Введите текст комментария иной причины"
-          />
-        </div>
-      </template>
-      <template v-slot:footer>
-        <div class="flex gap-2">
-          <button
-            @click="declineBid(11)"
-            class="btn btn-danger"
-            :disabled="!declineReason"
-          >
-            Отправить в отказ
-          </button>
-          <button
-            @click="
-            $refs.declineBidModal.hide();
-            commentReason = '';
-          "
-            class="btn btn-default"
-          >
-            Отменить
-          </button>
-        </div>
-      </template>
-    </modal>
-    <modal ref="clientDeclineBidModal">
-      <template v-slot:title>
-        Отправка заявки в отказ
-      </template>
-      <template v-slot:body>
-        <p>Вы уверены, что хотите отправить заявку в "Отказ"? Если да, укажите причину отказа и нажмите кнопку
-          "Отправить в отказ"</p>
-        <div class="">
-          <label>Укажите причину отказа:</label>
-          <select @change="onChangeDeclineReason" v-model="declineReason">
-            <option disabled>
-              -
-            </option>
-            <option v-for="(type, key) in clientReasonsForFailures" :value="type.title">{{ type.title }}</option>
-          </select>
-          <textarea
-            v-if="isCommentReason"
-            v-model="commentReason"
-            :required="isCommentRequired" type="text"
-            class="form-control mt-3"
-            rows="5"
-            placeholder="Введите текст комментария иной причины"
-          />
-        </div>
-      </template>
-      <template v-slot:footer>
-        <div class="flex gap-2">
-          <button
-            @click="declineBid(11)"
-            class="btn btn-danger"
-            :disabled="!declineReason"
-          >
-            Отправить в отказ
-          </button>
-          <button
-            @click="
-            $refs.clientDeclineBidModal.hide();
-            commentReason = '';
-          "
-            class="btn btn-default"
-          >
-            Отменить
-          </button>
-        </div>
-      </template>
-    </modal>
-
-    <!-- endregion-->
   </div>
   <div v-else></div>
 </template>
@@ -572,7 +409,6 @@ import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import SvgCircle from "@app/components/svg/SvgCircle.vue";
 import SvgBurger from "@app/components/svg/SvgBurger.vue";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
-import NotActualModal from "@app/components/Business/Modals/NotActualModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ApiBidService from "@/js/api/BidService";
 import ApiBidServiceV2 from "@/js/api/Bid/BidService";
@@ -583,11 +419,8 @@ import SvgEntity from "@app/components/svg/SvgEntity.vue";
 import vClickOutside from "v-click-outside";
 import SvgX from "@app/components/svg/SvgX.vue";
 import SvgKey from "@app/components/svg/SvgKey.vue";
-import {is} from "date-fns/locale";
 import SvgInfo from "@app/components/svg/SvgInfo.vue";
 import SvgLink from "@app/components/svg/SvgLink.vue";
-import _ from "lodash";
-import {message} from "@app/util/i18n/numeral-messages";
 import AttachedBidNumber from "@app/Page/Bid/Show/Manager/_components/AttachedBidNumber.vue";
 import SvgHome from "@app/components/svg/SvgHome.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
@@ -595,7 +428,7 @@ import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
 import SvgPhone from "@app/components/svg/SvgPhone.vue";
 import SvgMail from "@app/components/svg/SvgMail.vue";
-import ReturnedToReworkModal from "@app/components/Business/Modals/ReturnedToReworkModal";
+import ManagerBidStatusActions from "@app/Page/Bid/Show/Manager/Index/ManagerBidStatusActions.vue";
 
 extend("required", required);
 extend("length", length);
@@ -630,6 +463,7 @@ localize("ru_not", ru_not);
 export default {
   name: "ManagerBidIndex",
   components: {
+    ManagerBidStatusActions,
     SvgMail, SvgPhone, SvgClipboard,
     SvgXCircle,
     Modal,
@@ -667,27 +501,10 @@ export default {
       ContractTypeEnum,
       BidTypeEnum,
       pageService: new PageService(this.$store),
-      declineReason: '',
-      commentReason: '',
-      isCommentRequired: false,
-      isCommentReason: false,
       mobileMenu: false,
     }
   },
   computed: {
-    /**
-     * Можно ли сменит статус заявки на "Отказ"
-     */
-    canDeclinedBid() {
-      return ![
-        this.BidStatusEnum.STATUS_DRAFT.id,
-        this.BidStatusEnum.STATUS_RELEASED.id,
-        this.BidStatusEnum.STATUS_CLIENT_DECLINED.id,
-        this.BidStatusEnum.STATUS_BANK_DECLINED.id,
-        this.BidStatusEnum.STATUS_PRESCORE_DECLINED.id,
-        this.BidStatusEnum.STATUS_CLOSED.id,
-      ].includes(this.bid.status);
-    },
     ...mapGetters({
       bid: 'bid/bid',
       fieldList: 'bid/fieldList',
@@ -750,26 +567,6 @@ export default {
       return this.bid.id != null && this.bid.status === BidStatusEnum.STATUS_DRAFT.id && !this.$store.getters['user/userForSign'];
     },
 
-    /**
-     * Можно ли перевести заявку в статус "Неактуальна"
-     * @returns {boolean}
-     */
-    maybeNotActual() {
-      return (
-        this.bid.status !== BidStatusEnum.STATUS_CLIENT_DECLINED.id && // Если статус не Отказ клиента
-        this.bid.status !== BidStatusEnum.STATUS_BANK_DECLINED.id && // Если статус не Отказ банка
-        this.bid.status !== BidStatusEnum.STATUS_DRAFT.id && // Если статус не черновик
-        this.bid.status !== BidStatusEnum.STATUS_RELEASED.id && // Если статус не БГ выдана
-        this.bid.status !== BidStatusEnum.STATUS_CLOSED.id // Если статус не Закрыта
-      );
-    },
-
-    showMenu() {
-      return (
-        this.isRemovable || this.maybeNotActual || this.canChangeUrgencyLevel
-      );
-    },
-
     canChangeUrgencyLevel() {
       if (!this.integrationSettings.urgency_level_update_enabled) {
         return false;
@@ -812,49 +609,6 @@ export default {
       return !this.isMultiBankMasterBid;
     },
 
-
-    /**
-     * Доступна ли кнопка "Верификация пройдена"
-     *
-     * @returns {boolean}
-     */
-    isVerifyButtonEnabled() {
-      return this.bid.status === this.BidStatusEnum.STATUS_REVIEW.id
-        && !this.bid.extended.verification_passed;
-    },
-
-    /**
-     * Типы отмены банком
-     */
-    types() {
-      return [
-        {
-          "title": "Отказ по финансовому состоянию",
-          "is_comment": false,
-          "is_required_comment": false
-        },
-        {
-          "title": "Недостаточно опыта исполнения контрактов",
-          "is_comment": false,
-          "is_required_comment": false
-        },
-        {
-          "title": "Отрицательная кредитная история",
-          "is_comment": false,
-          "is_required_comment": false
-        },
-        {
-          "title": "Не соответствует паспорту продукта",
-          "is_comment": false,
-          "is_required_comment": false
-        },
-        {
-          "title": "Иной отказ",
-          "is_comment": true,
-          "is_required_comment": false
-        }
-      ];
-    },
     clientReasonsForFailures() {
       return [
         {
@@ -916,27 +670,6 @@ export default {
         .then(() => this.bidLoaded = true)
         .finally(() => this.$loader.hide())
     },
-    notActualConfirm() {
-      return NotActualModal.show({
-        title: "Отправка заявки в отказ",
-        confirmText: "Отправить в отказ",
-        declineText: "Отменить",
-        bidId: this.bid.id,
-        confirmHandler: (data) => {
-          NotActualModal.hide();
-          this.notActual(this.bid.id, data);
-        },
-      });
-    },
-    notActual(bidId, data) {
-      return ApiBidService.notActual(bidId, data)
-        .then(() => {
-          this.$router.push({name: "manager-bid-list"});
-        })
-        .catch((error) => {
-          console.error(error);
-        });
-    },
     removeBidConfirm() {
       return ConfirmModal.show({
         title: "Удаление заявки",
@@ -956,38 +689,8 @@ export default {
           console.error(error);
         });
     },
-    returnedToReworkConfirm() {
-      return ReturnedToReworkModal.show({
-          title: "Отправка заявки на доработку",
-          confirmText: "Отправить на доработку",
-          declineText: "Отменить",
-          bidId: this.bid.id,
-          confirmHandler: (data) => {
-            ReturnedToReworkModal.hide();
-            this.returnedToRework(this.bid.id, data);
-          },
-      });
-    },
-    returnedToRework(bidId, comment) {
-      return ApiBidService.returnedToRework(bidId, comment)
-        .then(() => {
-          this.$router.push({name: "manager-bid-list"});
-        })
-        .catch((error) => {
-          console.error(error);
-        });
-    },
-    goToReviewConfirm() {
-      return ConfirmModal.show({
-        title: "Возврат с доработки",
-        message: "Вы уверены, что хотите вернуть заявку с доработки?",
-        confirmText: "Да, вернуть на рассмотрение",
-        confirmHandler: () => {
-          ConfirmModal.hide();
-          this.goToReview(this.bid.id);
-        },
-      });
-    },
+
+
     resetUrgencyLevel() {
       this.changeUrgencyLevel(UrgencyLevelEnum.DEFAULT.id);
     },
@@ -1063,71 +766,6 @@ export default {
       }
       return !BidProcessingStatusEnum.from(bid.processingStatus).in(BidProcessingStatusEnum.FILLING, BidProcessingStatusEnum.READY_FOR_SIGN);
     },
-
-    onChangeDeclineReason() {
-      let declineReason = this.declineReason;
-      if (declineReason === 'comment') {
-        this.isCommentReason = true;
-      } else {
-        let type = {};
-        for (var i = 0; i < this.types.length; i++) {
-          if (this.types[i].title === this.declineReason) {
-            type = this.types[i];
-          }
-        }
-        if (type.is_comment) {
-          this.isCommentReason = true;
-          this.isCommentRequired = type.is_required_comment;
-        } else {
-          this.isCommentReason = false;
-          this.isCommentRequired = false;
-        }
-      }
-    },
-
-    /**
-     * Отправить заявку в отказ
-     */
-    declineBid(typeDecline) {
-      if (this.declineReason === 'comment') {
-        this.declineReason = this.commentReason;
-      }
-      if (this.isCommentRequired && this.commentReason.trim() == '') {
-        this.$toast.error('Введите комментарий');
-        return false;
-      }
-      if (this.isCommentReason && this.declineReason != 'comment') {
-        this.declineReason = this.declineReason + '. ' + this.commentReason;
-      }
-      this.$loader.show();
-      this.$refs.declineBidModal.hide();
-
-      return ApiBidService.bankDecline(this.bidId, this.declineReason)
-        .then(() => {
-          this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_BANK_DECLINED.getId());
-          this.$store.commit('setBidBlockReason', this.declineReason);
-          this.$toast.success('Заявка отправлена в "Отказ"');
-        })
-        .finally(() => this.$loader.hide());
-    },
-
-    goToReview() {
-      return ApiBidService.goToReview(this.bidId)
-        .then(() => {
-          this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_REVIEW.getId());
-          this.$toast.success('Заявка взята в рассмотрение');
-        })
-        .finally(() => this.$loader.hide());
-    },
-
-    verificationPassed() {
-      return ApiBidService.verificationPassed(this.bidId)
-        .then(() => {
-          this.$store.commit('bid/bidVerificationPassed');
-          this.$toast.success('Верификация пройдена');
-        })
-        .finally(() => this.$loader.hide());
-    }
   },
 
   async beforeRouteUpdate(to, from, next) {
@@ -1153,7 +791,7 @@ export default {
 }
 
 .bid-menu {
-  box-shadow: 0px 0px 10px 4px rgb(0 0 0 / 4%);
+  box-shadow: 0 0 10px 4px rgb(0 0 0 / 4%);
   margin-bottom: 1.25rem;
   transition: height .3s;
   transition-duration: .3s;
@@ -1233,7 +871,7 @@ export default {
 
 @media (max-width: 768px) {
   .bid-bank-list_button {
-    box-shadow: 0px 0px 4px 0 rgb(94 115 120);
+    box-shadow: 0 0 4px 0 rgb(94 115 120);
     position: fixed;
     right: 10px;
     bottom: 120px;
@@ -1249,9 +887,9 @@ export default {
   .bid-bank-list {
     display: none;
     position: fixed;
-    bottom: 0px;
-    right: 0px;
-    left: 0px;
+    bottom: 0;
+    right: 0;
+    left: 0;
     height: 100%;
     z-index: 110;
     transition: top 0.4s ease-in-out;
@@ -1370,14 +1008,14 @@ export default {
 .create-bid-dashboard-link {
   display: inline-flex;
   align-items: center;
-  padding: 0px;
+  padding: 0;
   cursor: pointer;
   outline: none;
   text-decoration: none;
   color: rgb(38, 38, 38);
   background-color: transparent;
   max-width: 100%;
-  margin: 16px 16px 8px 0px;
+  margin: 16px 16px 8px 0;
 
   &__title {
     text-align: left;
@@ -1385,9 +1023,8 @@ export default {
     font-size: 15px;
     line-height: 20px;
     letter-spacing: -0.3px;
-    color: rgb(38, 38, 38);
-    margin: 0px;
-    padding: 0px;
+    margin: 0;
+    padding: 0;
     color: rgb(38, 38, 38);
   }
 
@@ -1407,8 +1044,8 @@ export default {
 
 .create-bid-dashboard-title {
   text-align: left;
-  margin: 0px;
-  padding: 0px;
+  margin: 0;
+  padding: 0;
   font-weight: 600;
   color: rgb(38, 38, 38);
   font-size: 26px;

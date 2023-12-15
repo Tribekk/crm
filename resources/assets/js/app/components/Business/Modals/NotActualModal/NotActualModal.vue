@@ -4,10 +4,10 @@
       {{ title }}
     </template>
     <template v-slot:body>
-      <p>Вы уверены, что хотите отправить заявку в "Отказ"? Если да, укажите причину отказа и нажмите кнопку {{ confirmText }}</p>
+      <p>Вы уверены, что хотите отправить заявку в "Неактуально"? Если да, укажите причину отказа и нажмите кнопку {{ confirmText }}</p>
       <div class="form-group mt-2">
         <label>Укажите причину отказа:</label>
-        <select @change="onChangeDeclineReasonClient" v-model="declineReason" class="form-select">
+        <select @change="onChangeDeclineReasonClient" v-model="declineReason" class="mt-4 form-select">
           <option disabled>
             -
           </option>
@@ -17,7 +17,12 @@
             :value="type.title"
           >{{ type.title }}</option>
         </select>
-        <textarea v-if="isCommentReason" v-model="commentReason" type="text" class="mt-4" placeholder="Введите текст комментария иной причины" />
+        <textarea v-if="isCommentReason"
+                  v-model="commentReason"
+                  type="text"
+                  class="mt-4"
+                  placeholder="Введите причину отказа"
+        />
       </div>
     </template>
     <template v-slot:footer>

@@ -86,7 +86,7 @@ const RelatedBids = () => import("@app/modules/Client/Bid/New/RelatedBids/Relate
 let BidComments = () => import ('@app/modules/Client/Bid/View/Comments/Index.vue');
 
 // MANAGER BID
-const ManagerBidIndex = () => import("@app/Page/Bid/Show/Manager/ManagerBidIndex.vue");
+const ManagerBidIndex = () => import("@app/Page/Bid/Show/Manager/Index/ManagerBidIndex.vue");
 const ManagerBidQuestionnaire = () => import("@app/Page/Bid/Show/Manager/Questionnaire/ClientQuestionnaire.vue");
 const ManagerBidCard = () => import("@app/Page/Bid/Show/Manager/Card/Card.vue");
 const ManagerBidBalances = () => import("@app/Page/Bid/Show/Manager/Balances/ClientBalances.vue");

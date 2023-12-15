@@ -283,7 +283,7 @@ class BalanceList extends AbstractFieldList {
                     "misc": {"subSection": "section_3"},
                     "section": "balances",
                     "isInputNameById": false,
-                    "rules": {"is_not": 0},
+                    // "rules": {"is_not": 0},
                     "defaultValue": 0,
                 }
             ),

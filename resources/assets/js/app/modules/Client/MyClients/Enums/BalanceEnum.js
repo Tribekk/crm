@@ -104,7 +104,7 @@ export default [
     description: "ИТОГО по разделу III",
     disabled: true,
     subSection: "section_3",
-    rules: {is_not: 0},
+    // rules: {is_not: 0},
     defaultValue: 0,
   }, {
     code: 1410,

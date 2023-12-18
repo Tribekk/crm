@@ -22,22 +22,6 @@
         </div>
       </div>
 
-      <template v-if="showConsentPersonalDataDocuments">
-        <div v-for="document in consentPersonalDataDocuments" :key="document.name" class="row">
-          <div class="col-12">
-            <document-wrapper
-              @input="files => upload(document, files[0])"
-              @generate="generateDocument"
-              :bid-id="bid.id"
-              :document="document"
-              :loading="document.loading"
-              :is-editable="canEditDocument(document)"
-              :has-errors="documentHasErrors(document)"
-            />
-          </div>
-        </div>
-      </template>
-
       <dynamic-list
         v-if="shouldDynamicListBeDisplayed"
         class="mt-5"
@@ -206,14 +190,6 @@ export default {
       return this.consentPersonalDataDocumentsIsSigned
         || !(this.isEditable
           || (this.bid.auto_offer && this.bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id));
-    },
-
-    /**
-     * Отображать ли документы согласия на обработку ПДн
-     * @returns {*}
-     */
-    showConsentPersonalDataDocuments() {
-      return this.$store.getters['user/isAdmin'];
     },
 
     /**

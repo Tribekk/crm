@@ -242,7 +242,7 @@ import PageService from "@app/service/Page/PageService";
 import { CONTRACT_TYPES_LIST } from "@app/util/constants";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
 import { BankSlugsEnum } from "@/js/api/Enums/BankSlugEnum";
-import SignServiceFactory from "./_service/_factories/SignServiceFactory";
+// import SignServiceFactory from "./_service/_factories/SignServiceFactory";
 import DeliveryBlockFactory from "@app/Page/Bid/Show/Manager/Offer/DeliveryBlock/DeliveryBlockFactory.vue";
 import DesiredDiscountModal from "@app/Page/Bid/Show/Manager/Offer/DesiredDiscountModal/DesiredDiscountModal.vue";
 import {getBackendValidationErrorsPlain, handleRequestException} from "@app/util/helper";
@@ -472,7 +472,7 @@ export default {
     }
   },
   created() {
-    this.signService = SignServiceFactory(this.$store, this.ecp);
+    // this.signService = SignServiceFactory(this.$store, this.ecp);
 
     const promises = [
       this.loadQuestionnairePackage(),
@@ -623,22 +623,22 @@ export default {
     },
     async signDocuments() {
 
-      if (this.shouldRefreshAnketa && this.$store.getters['bid/bankConfig'].anketaSource === AnketaSourceEnum.YOROBOT.getId()) {
-        await ApiDocumentsService.refreshAnketa(this.bid.id);
-      }
-
-      const certificate = this.ecp.getSelectedCertificate();
-
-      const documents = [];
-
-      const offerDocuments = await ApiEcpService.getOfferDocumentsForSigning(this.bid.id);
-
-      for (const document of offerDocuments) {
-        document.signature = await this.signService.signOfferDocument(certificate.thumbprint, document.ecpHash);
-        documents.push(document);
-      }
-
-      return {certificate, documents: documents};
+      // if (this.shouldRefreshAnketa && this.$store.getters['bid/bankConfig'].anketaSource === AnketaSourceEnum.YOROBOT.getId()) {
+      //   await ApiDocumentsService.refreshAnketa(this.bid.id);
+      // }
+      //
+      // const certificate = this.ecp.getSelectedCertificate();
+      //
+      // const documents = [];
+      //
+      // const offerDocuments = await ApiEcpService.getOfferDocumentsForSigning(this.bid.id);
+      //
+      // for (const document of offerDocuments) {
+      //   document.signature = await this.signService.signOfferDocument(certificate.thumbprint, document.ecpHash);
+      //   documents.push(document);
+      // }
+      //
+      // return {certificate, documents: documents};
     },
 
     async acceptOffer(documents) {

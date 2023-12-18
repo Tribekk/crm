@@ -146,6 +146,8 @@
                 </div>
               </div>
 
+              <client-bid-status-actions class="my-4 flex gap-2"/>
+
             </div>
 
           </div>
@@ -520,6 +522,8 @@ import _ from "lodash";
 import { message } from "@app/util/i18n/numeral-messages";
 import AttachedBidNumber from "@app/modules/Client/Bid/New/_components/AttachedBidNumber.vue";
 import SvgHome from "@app/components/svg/SvgHome.vue";
+import ClientBidStatusActions from "@app/modules/Client/Bid/New/ClientBidStatusActions.vue";
+import ManagerBidStatusActions from "@app/Page/Bid/Show/Manager/Index/ManagerBidStatusActions.vue";
 
 extend("required", required);
 extend("length", length);
@@ -554,6 +558,8 @@ localize("ru_not", ru_not);
 export default {
   name: "ClientBidIndex",
   components: {
+    ManagerBidStatusActions,
+    ClientBidStatusActions,
     SvgHome,
     AttachedBidNumber,
     SvgInfo,

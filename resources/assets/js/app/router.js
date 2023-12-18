@@ -273,15 +273,6 @@ const router = new Router({
             },
           },
           {
-            path: "offer",
-            name: "manager-bid-offer",
-            component: ManagerBidOffer,
-            meta: {
-              title: 'Выпуск',
-              isBidSubPage: true,
-            },
-          },
-          {
             path: "discussions",
             name: "manager-bid-discussions",
             component: ManagerBidDiscussions,

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <template v-if="bid.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id">
+    <template v-if="canReview">
       <button
         @click="goToReview"
         class="btn btn-primary"
@@ -49,22 +49,22 @@
       </button>
     </template>
     <template
+      v-if="canDeclinedBid"
       v-tooltip="{ content: canDeclinedBid ? 'Отправить в отказ' : 'Недоступно в текущем статусе' }"
     >
       <button
         @click="declineConfirm"
-        :disabled="!canDeclinedBid"
         class="btn btn-outline-danger"
       >
         Отказ
       </button>
     </template>
     <template
+      v-if="canDeclinedBid"
       v-tooltip="{ content: canDeclinedBid ? 'Заявка неактуальна' : 'Недоступно в текущем статусе' }"
     >
       <button
         @click="notActualConfirm"
-        :disabled="!canDeclinedBid"
         class="btn btn-outline-danger"
       >
         Отказ клиента
@@ -115,6 +115,16 @@ export default {
     isVerifyButtonEnabled() {
       return this.bid.status === this.BidStatusEnum.STATUS_REVIEW.id
         && !this.bid.extended.verification_passed;
+    },
+    /**
+     * Доступность "В рассмотрение"
+     */
+    canReview() {
+      return [
+        this.BidStatusEnum.STATUS_PASSED_TO_BANK.id,
+        this.BidStatusEnum.STATUS_CLIENT_DECLINED.id,
+        this.BidStatusEnum.STATUS_BANK_DECLINED.id,
+      ].includes(this.bid.status);
     },
     /**
      * Доступность "Отказ"

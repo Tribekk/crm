@@ -64,7 +64,7 @@ import ValidationService from "@app/service/Bid/Validation/ValidationService";
 import BidSaveMixin from '@app/modules/Client/Bid/mixins/bid-save';
 import DocumentWrapper from "@app/Page/Bid/Show/Manager/Documents/DocumentWrapper/DocumentWrapper.vue";
 import PageService from "@app/service/Page/PageService";
-import {AnketaSourceEnum, BidStatusEnum} from "@/js/api/Enums/EnumList";
+import {BidStatusEnum} from "@/js/api/Enums/EnumList";
 import YoButton from "@app/components/_ui/YoButton.vue";
 import {isMobile} from "mobile-device-detect";
 import {handleRequestException} from "@app/util/helper";

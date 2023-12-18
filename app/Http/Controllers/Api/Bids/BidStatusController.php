@@ -38,13 +38,25 @@ class BidStatusController extends Controller
 
     /**
      * @param Bid $bid
-     * @param Request $request
      * @return JsonResponse
      */
-    public function review(Bid $bid, Request $request): JsonResponse
+    public function review(Bid $bid): JsonResponse
     {
         BidEvent::changeStatus($bid, BidStatusEnum::REVIEW);
         $bid->status = BidStatusEnum::REVIEW;
+        $bid->save();
+
+        return ApiResponse::success();
+    }
+
+    /**
+     * @param Bid $bid
+     * @return JsonResponse
+     */
+    public function proposalPreparation(Bid $bid): JsonResponse
+    {
+        BidEvent::changeStatus($bid, BidStatusEnum::PROPOSAL_PREPARATION);
+        $bid->status = BidStatusEnum::PROPOSAL_PREPARATION;
         $bid->save();
 
         return ApiResponse::success();

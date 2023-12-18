@@ -24,6 +24,14 @@
         Одобрить заявку
       </button>
     </template>
+    <template v-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_ACCEPTED.id">
+      <button
+        @click="goReleased"
+        class="btn btn-primary"
+      >
+        Выдана
+      </button>
+    </template>
     <template v-if="bid.status !== BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
       <button
         @click="returnedToReworkConfirm"
@@ -157,6 +165,17 @@ export default {
       return ApiBidService.goProposalSent(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_SENT.getId());
         this.$toast.success('Заявка одобрена');
+      }).finally(() => this.$loader.hide());
+    },
+    /**
+     * Выдана
+     *
+     * @returns {*}
+     */
+    goReleased() {
+      return ApiBidService.goReleased(this.bid.id).then(() => {
+        this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_RELEASED.getId());
+        this.$toast.success('Выдана');
       }).finally(() => this.$loader.hide());
     },
     /**

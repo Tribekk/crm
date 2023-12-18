@@ -90,6 +90,19 @@ class BidStatusController extends Controller
 
     /**
      * @param Bid $bid
+     * @return JsonResponse
+     */
+    public function released(Bid $bid): JsonResponse
+    {
+        BidEvent::changeStatus($bid, BidStatusEnum::RELEASED);
+        $bid->status = BidStatusEnum::RELEASED;
+        $bid->save();
+
+        return ApiResponse::success();
+    }
+
+    /**
+     * @param Bid $bid
      * @param Request $request
      * @return JsonResponse
      */

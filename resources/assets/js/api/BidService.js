@@ -158,6 +158,15 @@ export default class ApiBidService {
         return Promise.reject(error.response ?? null);
       })
   }
+  static goReleased(id) {
+    return Server.post(`/bids/${ id }/status/released`)
+      .then(response => {
+        return Promise.resolve(response.data.data);
+      })
+      .catch((error) => {
+        return Promise.reject(error.response ?? null);
+      })
+  }
   static async selectOffer(bidId, data) {
     return await Server.post(`/bids/${ bidId }/bank/select`, data)
       .then(response => {

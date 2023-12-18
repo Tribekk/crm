@@ -14,18 +14,18 @@ export default class ApiDocumentsService {
       })
   }
 
-  static async uploadQuestionnaireDocument(bidId, document, file) {
+  static async uploadDocument(bidId, document, file) {
     const form = new FormData();
     form.set('name', document.name);
     form.set('title', document.title);
     form.set('file', file);
-    return await Server.post('/bids/' + bidId + '/documents/questionnaire/upload', form)
-      .then(() => {
-        return Promise.resolve();
+    return await Server.post('/bids/' + bidId + '/documents/upload', form)
+      .then(response => {
+        return Promise.resolve(response.data.data);
       })
       .catch((error) => {
         return Promise.reject(error);
-      })
+      });
   }
 
   /**

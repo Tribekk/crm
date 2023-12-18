@@ -138,74 +138,73 @@ final class DigitalFaceFillingSource implements FillingSourceInterface
         return $dto;
     }
 
-
-    /**
-     * Загрузить документы из ЦП
-     *
-     * @param string[]|null $list - список имен документов
-     * если оставить null, то скачаются все доступные документы
-     * @return array
-     */
-    public function fillDocuments(?array $list = null): array
-    {
-        $result = collect($this->digitalFaceService->getFullData($this->bid->principal->inn));
-
-        // если нет документов, то дальше можно не идти
-        if (!$result->get('doc')) {
-            return [];
-        }
-
-        $principal = $result->get('principal');
-        $director = $result->get('director')[0] ?? null;
-        $shareholders = $result->get('shareholders');
-        $beneficiaries = $result->get('beneficiary');
-
-        $docs = collect($result->get('doc'));
-
-        // оставляем только запрошенные документы
-        if ($list) {
-            $docs = $docs->whereIn('name', $list);
-        }
-
-        if ($principal) {
-            $docs->where('inn', $principal['inn'])->each(function (array $doc) {
-                $this->downloadAndSaveDocument($doc);
-            });
-        }
-
-        if ($director) {
-            $docs->where('inn', $director['inn'])->each(function (array $doc) {
-                $this->downloadAndSaveDocument($doc);
-            });
-        }
-
-        if ($shareholders) {
-            if (isset($shareholders['UL'])) {
-                foreach ($shareholders['UL'] as $ulShareholder) {
-                    $docs->where('inn', $ulShareholder['inn'])->each(function (array $doc) {
-                        $this->downloadAndSaveDocument($doc);
-                    });
-                }
-            }
-            if (isset($shareholders['FL'])) {
-                foreach ($shareholders['FL'] as $flShareholder) {
-                    $docs->where('inn', $flShareholder['inn'])->each(function (array $doc) {
-                        $this->downloadAndSaveDocument($doc);
-                    });
-                }
-            }
-        }
-
-        if ($beneficiaries) {
-            foreach ($beneficiaries as $beneficiary) {
-                $docs->where('inn', $beneficiary['inn'])->each(function (array $doc) {
-                    $this->downloadAndSaveDocument($doc);
-                });
-            }
-        }
-
-        return $result->get('doc');
-    }
+//    /**
+//     * Загрузить документы из ЦП
+//     *
+//     * @param string[]|null $list - список имен документов
+//     * если оставить null, то скачаются все доступные документы
+//     * @return array
+//     */
+//    public function fillDocuments(?array $list = null): array
+//    {
+//        $result = collect($this->digitalFaceService->getFullData($this->bid->principal->inn));
+//
+//        // если нет документов, то дальше можно не идти
+//        if (!$result->get('doc')) {
+//            return [];
+//        }
+//
+//        $principal = $result->get('principal');
+//        $director = $result->get('director')[0] ?? null;
+//        $shareholders = $result->get('shareholders');
+//        $beneficiaries = $result->get('beneficiary');
+//
+//        $docs = collect($result->get('doc'));
+//
+//        // оставляем только запрошенные документы
+//        if ($list) {
+//            $docs = $docs->whereIn('name', $list);
+//        }
+//
+//        if ($principal) {
+//            $docs->where('inn', $principal['inn'])->each(function (array $doc) {
+//                $this->downloadAndSaveDocument($doc);
+//            });
+//        }
+//
+//        if ($director) {
+//            $docs->where('inn', $director['inn'])->each(function (array $doc) {
+//                $this->downloadAndSaveDocument($doc);
+//            });
+//        }
+//
+//        if ($shareholders) {
+//            if (isset($shareholders['UL'])) {
+//                foreach ($shareholders['UL'] as $ulShareholder) {
+//                    $docs->where('inn', $ulShareholder['inn'])->each(function (array $doc) {
+//                        $this->downloadAndSaveDocument($doc);
+//                    });
+//                }
+//            }
+//            if (isset($shareholders['FL'])) {
+//                foreach ($shareholders['FL'] as $flShareholder) {
+//                    $docs->where('inn', $flShareholder['inn'])->each(function (array $doc) {
+//                        $this->downloadAndSaveDocument($doc);
+//                    });
+//                }
+//            }
+//        }
+//
+//        if ($beneficiaries) {
+//            foreach ($beneficiaries as $beneficiary) {
+//                $docs->where('inn', $beneficiary['inn'])->each(function (array $doc) {
+//                    $this->downloadAndSaveDocument($doc);
+//                });
+//            }
+//        }
+//
+//        return $result->get('doc');
+//    }
 
     /**
      * Скачать и сохранить документ
@@ -229,7 +228,7 @@ final class DigitalFaceFillingSource implements FillingSourceInterface
         }
 
         $bidService = new BidService();
-        $directory = $bidService->getClientDocumentsDirectory($this->bid->id);
+        $directory = $bidService->getDocumentDirectory($this->bid->id);
 
         $document = $this->bid->document($doc['name']);
         $document->put($directory . '/' . $doc['name'] . '.' . $doc['ext'], $content->getBody(), $doc['title']);

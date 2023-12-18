@@ -4,7 +4,7 @@ namespace App\Service\Bid\DataSpread;
 
 use App\Enums\BidStatusEnum;
 use App\Models\Bids\Bid;
-use App\Models\Document;
+use App\Models\Documents\Document;
 use App\Enums\PersonTypeEnum;
 use Illuminate\Support\Collection;
 use App\Models\JSONStructures\Shareholder\Share;
@@ -346,25 +346,13 @@ class DataSpreader
     }
 
     /**
-     * @return $this
-     */
-    public function spreadClientDocuments(): DataSpreader
-    {
-        /** @var Document $document */
-        foreach ($this->bid->clientDocuments as $document) {
-            $this->spreadDocument($document);
-        }
-        return $this;
-    }
-
-    /**
-     * @param \App\Models\Document $sourceDocument
+     * @param Document $sourceDocument
      *
      * @return $this
      */
     public function spreadDocument(Document $sourceDocument): DataSpreader
     {
-        /** @var \App\Models\Bid $bid */
+        /** @var Bid $bid */
         foreach ($this->filteredBids as $bid) {
             $sourceDocument->copyToBid($bid);
         }

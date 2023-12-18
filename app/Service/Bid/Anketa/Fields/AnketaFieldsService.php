@@ -119,20 +119,6 @@ class AnketaFieldsService
     /**
      * @param Bid $bid
      *
-     * @return void
-     */
-    public function refreshQuestionnaireDocumentList(Bid $bid): void
-    {
-        $fields = $this->getBidFieldsRaw($bid)->filter(function (array $collection, string $collectionName) {
-            return $collectionName === 'anketaDocuments';
-        });
-
-        $this->cachedFieldsService->updateCachedCollections($bid, $fields->toArray());
-    }
-
-    /**
-     * @param Bid $bid
-     *
      * @return Collection
      */
     public function getOfferDocumentList(Bid $bid): Collection

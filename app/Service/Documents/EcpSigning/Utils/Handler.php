@@ -25,20 +25,8 @@ class Handler
     public function store(string $signature): self
     {
         $disk = Storage::disk('local');
-
-        if ($this->document->cabinet === Document::CABINET_BANK) {
-            /** @var OfferHash $offerHash */
-            $offerHash = resolve(OfferHash::class, $this->bid->toArray());
-            $disk->put($this->getSigLocation(), $offerHash->decode($signature));
-
-            if ($offerHash->getType()->equals(HashTypeEnum::HASH_ECP())) {
-                $disk->put($this->getSgnLocation(), $offerHash->decode($signature));
-            }
-        } else {
-            $disk->put($this->getSigLocation(), $signature);
-            $disk->put($this->getSgnLocation(), $signature);
-        }
-
+        $disk->put($this->getSigLocation(), $signature);
+        $disk->put($this->getSgnLocation(), $signature);
         return $this;
     }
 
@@ -47,15 +35,8 @@ class Handler
      */
     public function getSigLocation(): string
     {
-        $folderName = $this->document->cabinet === Document::CABINET_BANK
-            ? 'bank' : 'client';
-
         $sigBaseName = $this->document->basename() . '.sig';
-        if ($this->document->cabinet === Document::CABINET_BANK) {
-            $sigBaseName = 'client_' . $sigBaseName;
-        }
-
-        return sprintf('bids/%d/%s/%s', $this->document->documentable_id, $folderName, $sigBaseName);
+        return sprintf('bids/%d/documents/%s/%s', $this->document->documentable_id, $this->document->type, $sigBaseName);
     }
 
     /**

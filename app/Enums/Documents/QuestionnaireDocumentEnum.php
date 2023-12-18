@@ -912,10 +912,11 @@ class QuestionnaireDocumentEnum extends Enum
     /**
      * Получить документ
      *
-     * @param $options
+     * @param array $options
+     *
      * @return array
      */
-    public function get($options): array
+    public function get(array $options = []): array
     {
         return array_merge(
             self::DOCUMENTS_OPTION[$this->getValue()],

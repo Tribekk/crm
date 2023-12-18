@@ -2,9 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Enums\BidTypeEnum;
 use Illuminate\Database\Seeder;
-use App\Enums\ContractTypeEnum;
 use App\Models\Bids\AnketaFieldsSchema;
 
 class FillDefaultAnketaFieldSchema extends Seeder

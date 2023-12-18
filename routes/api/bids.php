@@ -83,9 +83,12 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                     Route::prefix('documents')
                         ->group(function () {
                             Route::get('download', [DocumentController::class, 'downloadDocument']);
+                            Route::post('upload', [DocumentController::class, 'upload']);
                             Route::prefix('questionnaire')->name('questionnaire.')->group(function () {
                                 Route::get('package', [DocumentsPackageController::class, 'getQuestionnairePackage']);
-                                Route::post('upload', [DocumentController::class, 'uploadQuestionnaireDocument']);//->can('uploadQuestionnaireDocument,bid');
+                            });
+                            Route::prefix('offer')->name('offer.')->group(function () {
+                                Route::get('package', [DocumentsPackageController::class, 'getOfferPackage']);
                             });
                         });
 

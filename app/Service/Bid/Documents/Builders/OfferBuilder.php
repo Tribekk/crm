@@ -15,23 +15,21 @@ use App\Service\Documents\EcpSigning\Enums\HashTypeEnum;
 use App\Service\Documents\EcpSigning\Utils\OfferHash;
 use Illuminate\Support\Collection;
 
+/**
+ * Формирование списка документов предложения
+ */
 class OfferBuilder extends AbstractBuilder
 {
-
     /**
      * @return $this
      */
     public function build(): self
     {
-        $this->agentCollection = new Collection();
-
-        $packageService = new PackageService();
+        $this->documents = new Collection();
 
         $package = (new OfferPackage($this->bid))->getSingleCollection()->checkLoad()->checkSign();
-        $remainingList = $packageService->getQuestionnaireRemainingDocuments($this->bid);
 
-        $this->agentCollection->put('package', $package);
-        $this->agentCollection->put('remainingList', $remainingList);
+        $this->documents->put('package', $package);
 
         return $this;
     }
@@ -41,49 +39,16 @@ class OfferBuilder extends AbstractBuilder
      */
     public function prepareSigningCollection(): DocumentsCollection
     {
-        $list = $this->getClientCollection();
-
-        # Докидываем анкеты со смежных заявок, если заявки с признаком Авто и на статусе Согласование
-        /** @var Bid $bidItem */
-        foreach ($this->bid->adjacentBids as $bidItem) {
-            if ($bidItem->status !== BidStatusEnum::PROPOSAL_SENT) {
-                continue;
-            }
-            $document = (new QuestionnairePackage($bidItem))
-                ->getDocumentByName('doc_anketa')
-                ->setAdapter(new BidDocumentAdapter($bidItem))
-                ->checkLoad();
-
-            if ($document->hasComment() || $bidItem->auto_offer) {
-                $list->push($document);
-            }
-
-            $list = $list->merge((new OfferPackage($bidItem))->getSingleCollection()->checkLoad()->checkSign());
-        }
-
-        return $list;
-    }
-
-    /**
-     * @return DocumentsCollection
-     */
-    public function getClientCollection(): DocumentsCollection
-    {
-        return new DocumentsCollection($this->agentCollection->flatten(1));
+        return new DocumentsCollection($this->documents->flatten(1));
     }
 
     /**
      * @param PackageDocument $document
+     *
      * @return HashTypeEnum
      */
     protected function getHashType(PackageDocument $document): HashTypeEnum
     {
-        if ($document->cabinet === Document::CABINET_AGENT) {
-            return HashTypeEnum::HASH_ECP();
-        }
-        /** @var OfferHash $offerHash */
-        $offerHash = resolve(OfferHash::class, $this->bid->toArray());
-        return $offerHash->getType();
+        return HashTypeEnum::HASH_ECP();
     }
-
 }

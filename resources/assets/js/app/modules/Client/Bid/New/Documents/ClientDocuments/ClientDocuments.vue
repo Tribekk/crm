@@ -285,7 +285,7 @@ export default {
       this.$loader.show();
       document.loading = true;
       try {
-        await ApiDocumentsService.uploadQuestionnaireDocument(this.bid.id, document, file);
+        await ApiDocumentsService.uploadDocument(this.bid.id, document, file);
         await this.loadPackage(this.bid.id);
 
         this.$store.commit('bid/resetBackendValidationErrorFor', {sectionName: 'anketa_documents', fieldName: document.name});

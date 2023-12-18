@@ -250,7 +250,7 @@ class InheritanceFromPrevious
 
             $this->fillEntity();
             $this->fillDirector();
-            $this->fillDocuments();
+            // $this->fillDocuments();
             $this->fillFinancialData();
             # Важно чтобы заполнение бенефициаров всегда следовало после заполнения директора.
             # Тк ФИО бенефициара будет копироваться из директора, если их ИНН равны
@@ -579,68 +579,68 @@ class InheritanceFromPrevious
         );
     }
 
-    /**
-     * Создаем у текущей заявки данные из RequestData последней заявки.
-     *
-     * @return array
-     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
-     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
-     */
-    public function fillDocuments(): array
-    {
-        if ($this->sourceBid === null) {
-            return [];
-        }
-        $sourcePackage = (new QuestionnairePackage($this->sourceBid))->getSingleCollection()->checkLoad();
-        $currentPackage = (new QuestionnairePackage($this->bid))->getSingleCollection();
-
-        Log::debug(
-            sprintf('Заявка %d. Наследование документов из заявки %d', $this->bid->id, $this->sourceBid->id) . PHP_EOL,
-            ['source' => $sourcePackage->toArray(), 'current' => $currentPackage->toArray()]
-        );
-
-        $targetFolder = 'bids/' . $this->bid->id . '/client';
-        $disk = Storage::disk('local');
-        $disk->makeDirectory($targetFolder);
-
-        $inheritedList = new Collection();
-
-        /** @var \App\Service\PackageOfDocuments\Document $packageDocument */
-        foreach ($sourcePackage as $packageDocument) {
-            if (!$this->shouldInheritDocument($packageDocument)) {
-                continue;
-            }
-            if (!$packageDocument->uploaded) {
-                continue;
-            }
-            if (!$currentPackage->hasDocument($packageDocument->name)) {
-                continue;
-            }
-
-            $targetPath = $targetFolder . '/' . $packageDocument->fileName . '.' . $packageDocument->extension;
-            $disk->put($targetPath, $disk->get($packageDocument->path));
-
-            $this->bid->document($packageDocument->name)
-                ->fill(
-                    [
-                        'name' => $packageDocument->name,
-                        'path' => $targetPath,
-                        'hash' => md5($disk->get($packageDocument->path)),
-                        'title' => $packageDocument->title,
-                    ]
-                )
-                ->save();
-
-            $inheritedList->push($packageDocument);
-        }
-
-        Log::debug(
-            'Наследование в заявку ' . $this->bid->id . '. Список унаследованных документов с заявки: ' . $this->sourceBid->id,
-            $inheritedList->toArray()
-        );
-
-        return $inheritedList->toArray();
-    }
+//    /**
+//     * Создаем у текущей заявки данные из RequestData последней заявки.
+//     *
+//     * @return array
+//     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
+//     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
+//     */
+//    public function fillDocuments(): array
+//    {
+//        if ($this->sourceBid === null) {
+//            return [];
+//        }
+//        $sourcePackage = (new QuestionnairePackage($this->sourceBid))->getSingleCollection()->checkLoad();
+//        $currentPackage = (new QuestionnairePackage($this->bid))->getSingleCollection();
+//
+//        Log::debug(
+//            sprintf('Заявка %d. Наследование документов из заявки %d', $this->bid->id, $this->sourceBid->id) . PHP_EOL,
+//            ['source' => $sourcePackage->toArray(), 'current' => $currentPackage->toArray()]
+//        );
+//
+//        $targetFolder = 'bids/' . $this->bid->id . '/client';
+//        $disk = Storage::disk('local');
+//        $disk->makeDirectory($targetFolder);
+//
+//        $inheritedList = new Collection();
+//
+//        /** @var \App\Service\PackageOfDocuments\Document $packageDocument */
+//        foreach ($sourcePackage as $packageDocument) {
+//            if (!$this->shouldInheritDocument($packageDocument)) {
+//                continue;
+//            }
+//            if (!$packageDocument->uploaded) {
+//                continue;
+//            }
+//            if (!$currentPackage->hasDocument($packageDocument->name)) {
+//                continue;
+//            }
+//
+//            $targetPath = $targetFolder . '/' . $packageDocument->fileName . '.' . $packageDocument->extension;
+//            $disk->put($targetPath, $disk->get($packageDocument->path));
+//
+//            $this->bid->document($packageDocument->name)
+//                ->fill(
+//                    [
+//                        'name' => $packageDocument->name,
+//                        'path' => $targetPath,
+//                        'hash' => md5($disk->get($packageDocument->path)),
+//                        'title' => $packageDocument->title,
+//                    ]
+//                )
+//                ->save();
+//
+//            $inheritedList->push($packageDocument);
+//        }
+//
+//        Log::debug(
+//            'Наследование в заявку ' . $this->bid->id . '. Список унаследованных документов с заявки: ' . $this->sourceBid->id,
+//            $inheritedList->toArray()
+//        );
+//
+//        return $inheritedList->toArray();
+//    }
 
     /**
      * @return void

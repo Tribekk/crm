@@ -24,11 +24,46 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 class DocumentController extends Controller
 {
     /**
+     * Загрузить документ
+     *
+     * @param Bid                   $bid
+     * @param UploadDocumentRequest $request
+     * @param BidService            $bidService
+     *
+     * @return JsonResponse
+     * @throws FileNotFoundException
+     */
+    public function upload(Bid $bid, UploadDocumentRequest $request, BidService $bidService)
+    {
+        $document = $bid->document($request->name);
+        $document->remove()
+            ->setTitle($request->title)
+            ->unsign();
+
+        $directory = "bids/{$bid->id}/documents";
+
+        $fileName = FileHelper::generateBasenameWithStamp("{$document->name}.{$request->file->getClientOriginalExtension()}");
+
+        $document
+            ->applyTag(DocumentTagEnum::IS_ORIGINAL())
+            ->putUploadedFile($directory . "/" . $fileName, $request->file)
+            ->save();
+
+        if ($bid->is_multi_bank_master_bid) {
+            (new DataSpreader($bid, $bid->multiBankChildBids))->spreadDocument($document);
+        } elseif ($bid->isMultiBid()) {
+            (new DataSpreader($bid, $bid->adjacentBids))->spreadDocument($document);
+        }
+
+        return ApiResponse::success($document);
+    }
+
+    /**
      * TODO: добавить метод uploadDocument, не привязанный к пакету, и вынести туда общий код
      *
-     * @param Bid $bid
+     * @param Bid                                                $bid
      * @param \App\Http\Requests\Documents\UploadDocumentRequest $request
-     * @param \App\Service\Bid\BidService $bidService
+     * @param \App\Service\Bid\BidService                        $bidService
      *
      * @return JsonResponse
      * @throws FileNotFoundException
@@ -44,7 +79,7 @@ class DocumentController extends Controller
             ->setTitle($request->title)
             ->unsign();
 
-        $directory = $bidService->getClientDocumentsDirectory($bid->id);
+        $directory = $bidService->getDocumentDirectory($bid->id);
         $fileName = FileHelper::generateBasenameWithStamp("{$document->name}.{$request->file->getClientOriginalExtension()}");
 
         $document
@@ -62,9 +97,9 @@ class DocumentController extends Controller
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid               $bid
      * @param UploadFileRequest $request
-     * @param DocumentService $service
+     * @param DocumentService   $service
      *
      * @return JsonResponse
      * @throws FileNotFoundException
@@ -81,7 +116,7 @@ class DocumentController extends Controller
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid    $bid
      * @param string $documentName
      *
      * @return JsonResponse
@@ -97,7 +132,7 @@ class DocumentController extends Controller
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid    $bid
      * @param string $documentName
      *
      * @return JsonResponse
@@ -136,7 +171,7 @@ class DocumentController extends Controller
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid                         $bid
      * @param \App\Service\Bid\BidService $bidService
      *
      * @return BinaryFileResponse
@@ -150,8 +185,8 @@ class DocumentController extends Controller
     }
 
     /**
-     * @param Bid $bid
-     * @param YoRobotBidService $yorobotService
+     * @param Bid                         $bid
+     * @param YoRobotBidService           $yorobotService
      * @param \App\Service\Bid\BidService $bidService
      *
      * @return JsonResponse
@@ -165,7 +200,7 @@ class DocumentController extends Controller
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid                         $bid
      * @param \App\Service\Bid\BidService $bidService
      *
      * @return JsonResponse
@@ -179,8 +214,8 @@ class DocumentController extends Controller
     }
 
     /**
-     * @param Bid $bid
-     * @param YoRobotBidService $service
+     * @param Bid                                            $bid
+     * @param YoRobotBidService                              $service
      * @param \App\Http\Requests\Bid\DownloadTemplateRequest $request
      *
      * @return \Illuminate\Http\Response
@@ -201,7 +236,7 @@ class DocumentController extends Controller
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid                                   $bid
      * @param \App\Service\Yorobot\DocumentsService $service
      *
      * @return JsonResponse

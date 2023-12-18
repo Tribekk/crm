@@ -239,31 +239,31 @@ class FillingSourceService
         }
     }
 
-    /**
-     * Наполнить документы из источника
-     *
-     * @return void
-     */
-    public function fillDocuments(): void
-    {
-        foreach (self::SOURCES as $source) {
-            // TODO при переходе на работу с ЦП убрать
-            if ($source === DigitalFaceFillingSource::class && !config('services.work_df')) {
-                continue;
-            }
-
-            try {
-                // получаем список документов из схемы
-                $docList = $this->anketaFieldsService->getQuestionnaireDocumentList($this->bid)->pluck('name');
-
-                $result = (new $source($this->bid))->fillDocuments($docList->toArray());
-                BidLog::log($this->bid->id, 'Скачены документы по заявке ' . $source, $result);
-                break;
-            } catch (\Throwable $exception) {
-                Log::error('Ошибка при получении документов из источника ' . $source . ' по заявке ' . $this->bid->number_request . PHP_EOL, [$exception]);
-            }
-        }
-    }
+//    /**
+//     * Наполнить документы из источника
+//     *
+//     * @return void
+//     */
+//    public function fillDocuments(): void
+//    {
+//        foreach (self::SOURCES as $source) {
+//            // TODO при переходе на работу с ЦП убрать
+//            if ($source === DigitalFaceFillingSource::class && !config('services.work_df')) {
+//                continue;
+//            }
+//
+//            try {
+//                // получаем список документов из схемы
+//                $docList = $this->anketaFieldsService->getQuestionnaireDocumentList($this->bid)->pluck('name');
+//
+//                $result = (new $source($this->bid))->fillDocuments($docList->toArray());
+//                BidLog::log($this->bid->id, 'Скачены документы по заявке ' . $source, $result);
+//                break;
+//            } catch (\Throwable $exception) {
+//                Log::error('Ошибка при получении документов из источника ' . $source . ' по заявке ' . $this->bid->number_request . PHP_EOL, [$exception]);
+//            }
+//        }
+//    }
 
     /**
      * Заполнить все данные по заявке
@@ -279,7 +279,7 @@ class FillingSourceService
         $this->fillQuestionnaire();
         $this->fillExtended();
         $this->fillCustomer();
-        $this->fillDocuments();
+        // $this->fillDocuments();
     }
 
     /**

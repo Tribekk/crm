@@ -11,11 +11,10 @@ use Illuminate\Support\Collection;
 use Kreait\Firebase\Exception\AuthException;
 
 /**
- * Билдер для формирования списка документов для отображения в Анкете, в разделе Документы
+ * Формирование списка документов для отображения в Анкете, в разделе Документы
  */
 class QuestionnaireBuilder extends AbstractBuilder
 {
-
     /**
      * @return QuestionnaireBuilder
      * @throws AuthException
@@ -36,25 +35,17 @@ class QuestionnaireBuilder extends AbstractBuilder
                 return $document->section !== 'optional' || !!$document->comment;
             });
 
-        $this->agentCollection = new Collection(['package' => $collection]);
+        $this->documents = new Collection(['package' => $collection]);
 
         return $this;
     }
 
     /**
-     * @return \App\Service\Bid\PackageOfDocuments\DocumentsCollection
-     */
-    public function getClientCollection(): DocumentsCollection
-    {
-        return new DocumentsCollection($this->agentCollection->flatten(1));
-    }
-
-    /**
-     * @return \App\Service\Bid\PackageOfDocuments\DocumentsCollection
+     * @return DocumentsCollection
      */
     public function prepareSigningCollection(): DocumentsCollection
     {
-        return $this->getClientCollection();
+        return new DocumentsCollection($this->documents->flatten(1));
     }
 
     /**

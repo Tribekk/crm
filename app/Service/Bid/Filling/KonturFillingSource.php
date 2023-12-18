@@ -484,17 +484,17 @@ class KonturFillingSource implements FillingSourceInterface
         return $fullBidDto;
     }
 
-    /**
-     * Должен возвращать список документов в любом формате (для логов)
-     *
-     * @param array|null $list
-     *
-     * @return array
-     */
-    public function fillDocuments(?array $list = null): array
-    {
-        return [];
-    }
+//    /**
+//     * Должен возвращать список документов в любом формате (для логов)
+//     *
+//     * @param array|null $list
+//     *
+//     * @return array
+//     */
+//    public function fillDocuments(?array $list = null): array
+//    {
+//        return [];
+//    }
 
     /**
      * Заполнить поля группы "Капитал и резервы"

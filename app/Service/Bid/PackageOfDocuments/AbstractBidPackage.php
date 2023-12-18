@@ -13,8 +13,8 @@ abstract class AbstractBidPackage  extends AbstractPackage
     protected AnketaFieldsService $service;
 
     /**
-     * @param \App\Models\Bids\Bid $bid
-     * @param null|array      $bankSlugs
+     * @param Bid        $bid
+     * @param null|array $bankSlugs
      */
     public function __construct(
         protected Bid        $bid,

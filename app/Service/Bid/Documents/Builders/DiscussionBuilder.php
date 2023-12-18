@@ -25,15 +25,6 @@ class DiscussionBuilder extends AbstractBuilder
      * @return \App\Service\Bid\PackageOfDocuments\DocumentsCollection
      * @throws \Exception
      */
-    public function getClientCollection(): DocumentsCollection
-    {
-        return (new DiscussionSigningPackage($this->bid))->getSingleCollection();
-    }
-
-    /**
-     * @return \App\Service\Bid\PackageOfDocuments\DocumentsCollection
-     * @throws \Exception
-     */
     public function getSigningCollection(): DocumentsCollection
     {
         return $this->prepareSigningCollection();
@@ -45,7 +36,7 @@ class DiscussionBuilder extends AbstractBuilder
      */
     public function build(): AbstractBuilder
     {
-        $this->agentCollection = (new DiscussionPackage($this->bid))->getSingleCollection();
+        $this->documents = (new DiscussionPackage($this->bid))->getSingleCollection();
 
         return $this;
     }

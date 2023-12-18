@@ -94,8 +94,6 @@ use Ramsey\Uuid\Uuid;
  * @property-read ExtendedBid                    $extended                    Расширенная информация по заявке
  * @property-read null|Bid                       $linkedBid                   Привязанная заявка в рамках мультипродукта
  * @property-read EloquentCollection             $documents                   Все документы по заявке
- * @property-read EloquentCollection             $clientDocuments             Документы клиента
- * @property-read EloquentCollection             $bankDocuments               Документы банка
  * @property-read Collection<ModelNote>          $notes                       Статусы разделов заявки
  * @property-read Delivery                       $delivery                    Данные по доставке
  * @property-read Collection<BidLog>             $logs

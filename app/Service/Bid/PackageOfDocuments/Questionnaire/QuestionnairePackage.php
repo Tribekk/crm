@@ -2,6 +2,7 @@
 
 namespace App\Service\Bid\PackageOfDocuments\Questionnaire;
 
+use App\Enums\Documents\DocumentTypeEnum;
 use Illuminate\Support\Str;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Builder;
@@ -98,31 +99,24 @@ class QuestionnairePackage extends AbstractBidPackage
         $list = $this->service->getQuestionnaireDocumentList($this->bid);
 
         return $list
-            ->filter(fn ($yorobotDocument) => $yorobotDocument->show_to_agent === true)
-            ->map(function (DocumentDTO $yorobotDocument) {
+            ->filter(fn ($documentDTO) => $documentDTO->show_to_agent === true)
+            ->map(function (DocumentDTO $documentDTO) {
 
                 $document = new Document([]);
 
-                $document->name = $yorobotDocument->name;
-                $document->title = $yorobotDocument->title;
-                $document->isRequired = $yorobotDocument->is_required;
-                $document->needToSign = $yorobotDocument->need_to_sign;
-                $document->needToSignBank = $yorobotDocument->need_to_sign_bank;
-                $document->comment = $yorobotDocument->comment;
-                $document->canBeUploaded = $yorobotDocument->can_be_uploaded;
-                $document->canBeGenerated = $yorobotDocument->can_be_generated;
-                $document->showToAgent = $yorobotDocument->show_to_agent ?? true;
-                $document->section = $yorobotDocument->section;
-                $document->hasFrontendCondition = $yorobotDocument->has_frontend_condition;
+                $document->name = $documentDTO->name;
+                $document->title = $documentDTO->title;
+                $document->isRequired = $documentDTO->is_required;
+                $document->needToSign = $documentDTO->need_to_sign;
+                $document->needToSignBank = $documentDTO->need_to_sign_bank;
+                $document->comment = $documentDTO->comment;
+                $document->canBeUploaded = $documentDTO->can_be_uploaded;
+                $document->canBeGenerated = $documentDTO->can_be_generated;
+                $document->showToAgent = $documentDTO->show_to_agent ?? true;
+                $document->section = $documentDTO->section;
+                $document->hasFrontendCondition = $documentDTO->has_frontend_condition;
                 $document->bankSlugs = [$this->bid->bank_slug];
-
-                # Если в description есть url на шаблон
-                if ($this->descriptionHasTemplateUrl($yorobotDocument->description)) {
-                    $document->hasTemplate = true;
-                } else {
-                    $document->description = $yorobotDocument->description;
-                }
-
+                $document->type = DocumentTypeEnum::QUESTIONNAIRE();
                 return $document;
             });
     }

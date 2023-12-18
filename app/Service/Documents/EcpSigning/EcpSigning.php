@@ -80,14 +80,10 @@ class EcpSigning
                     continue;
                 }
 
-                /** @var \App\Models\Document $document */
+                /** @var Document $document */
                 $document = $documents->get($signedDocument->name);
 
                 if ($document === null) {
-                    continue;
-                }
-
-                if ($document->isBankDocument() && $signedDocument->bidId !== $bid->id) {
                     continue;
                 }
 

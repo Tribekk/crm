@@ -2,8 +2,8 @@
 
 namespace App\Service\Bid\PackageOfDocuments;
 
+use App\Enums\Documents\DocumentTypeEnum;
 use App\Models\DocumentSignature;
-use App\Models\Documents\Document as DocumentModel;
 use App\Service\Bid\PackageOfDocuments\Adapters\Single\IAdapter;
 
 /**
@@ -14,7 +14,7 @@ use App\Service\Bid\PackageOfDocuments\Adapters\Single\IAdapter;
  */
 class Document
 {
-    /** @var null|int Для групповых заявок, для определения принадлежности документа к нужной заявке */
+    /** @var string|null Для групповых заявок, для определения принадлежности документа к нужной заявке */
     public ?string $bidId = null;
     /** @var null|string Для групповых заявок, для определения принадлежности документа к нужной заявке */
     public ?string $bidNumberRequest = null;
@@ -32,9 +32,8 @@ class Document
     public bool $canBeGenerated;
     public bool $isRequired;
     public ?string $ecpHash = null;
-    public ?int $hashType = null; // @see \App\Service\Documents\EcpSigning\Enums\HashTypeEnum
+    public ?int $hashType = null;
     public ?string $comment = null;
-    public string $cabinet = DocumentModel::CABINET_AGENT;
     public ?string $section = null;
     public bool $hasTemplate = false;
     public bool $showToAgent = true;
@@ -99,6 +98,9 @@ class Document
      */
     protected ?IAdapter $adapter = null;
 
+    /** @var DocumentTypeEnum Тип документа */
+    public DocumentTypeEnum $type;
+
     /**
      * Document constructor.
      *
@@ -132,6 +134,9 @@ class Document
         $this->bankSlugs = $attributes['bankSlugs'] ?? [];
         $this->originalBankSlug = $attributes['originalBankSlug'] ?? null;
         $this->hasFrontendCondition = $attributes['hasFrontendCondition'] ?? false;
+        $this->type = (!empty($attributes['type']) && DocumentTypeEnum::isValid($attributes['type']))
+            ? DocumentTypeEnum::from($attributes['type'])
+            : DocumentTypeEnum::QUESTIONNAIRE();
     }
 
     /**
@@ -165,7 +170,7 @@ class Document
     }
 
     /**
-     * @return \App\Service\Bid\PackageOfDocuments\Document
+     * @return Document
      */
     public function fillContent(): Document
     {
@@ -176,7 +181,7 @@ class Document
     }
 
     /**
-     * @return \App\Service\Bid\PackageOfDocuments\Document
+     * @return Document
      */
     public function generate(): Document
     {

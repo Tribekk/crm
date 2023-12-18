@@ -12,8 +12,6 @@ use App\Service\Bid\PackageOfDocuments\Document as PackageDocument;
 
 abstract class AbstractBuilder
 {
-
-
     /**
      * Если не null, то в коллекции после вызова build будут оставлены документы, принадлежащие указанным банкам
      *
@@ -26,7 +24,7 @@ abstract class AbstractBuilder
      *
      * @var Collection
      */
-    protected Collection $agentCollection;
+    protected Collection $documents;
 
     public function __construct(
         protected Bid $bid
@@ -45,36 +43,13 @@ abstract class AbstractBuilder
     }
 
     /**
-     * @param string $bankSlug
-     *
-     * @return bool
-     */
-    public function isBankIncluded(string $bankSlug): bool
-    {
-        if ($this->bankSlugs === null) {
-            return true;
-        }
-        return in_array($bankSlug, $this->bankSlugs);
-    }
-
-    /**
      * Набор документов для отображения на странице агента
      *
      * @return Collection<PackageDocument>
      */
-    public function getAgentCollection(): Collection
+    public function getDocuments(): Collection
     {
-        return $this->agentCollection;
-    }
-
-    /**
-     * Плоская коллекция документов для отображения на странице подписания клиентом без разбивки по категориям
-     *
-     * @return DocumentsCollection<PackageDocument>
-     */
-    public function getClientCollection(): DocumentsCollection
-    {
-        return new DocumentsCollection($this->agentCollection);
+        return $this->documents;
     }
 
     /**

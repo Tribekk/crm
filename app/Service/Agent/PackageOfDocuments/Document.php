@@ -34,7 +34,6 @@ class Document
     public ?string $ecpHash = null;
     public ?int $hashType = null; // @see \App\Service\Documents\EcpSigning\Enums\HashTypeEnum
     public ?string $comment = null;
-    public string $cabinet = DocumentModel::CABINET_AGENT;
     public ?string $section = null;
     public bool $hasTemplate = false;
     public bool $showToAgent = true;

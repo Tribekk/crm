@@ -51,7 +51,7 @@ export default {
     async upload(document, file) {
       this.$loader.show();
       try {
-        await ApiDocumentsService.uploadQuestionnaireDocument(this.bid.id, document, file);
+        await ApiDocumentsService.uploadDocument(this.bid.id, document, file);
         await this.reload();
         this.$toast.success('Успешно');
       } catch (e) {

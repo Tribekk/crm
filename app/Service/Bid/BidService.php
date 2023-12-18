@@ -288,7 +288,8 @@ class BidService
     /**
      * Может ли быть у заявки Заказчик (в зависимости от типа контракта и типа заявки)
      *
-     * @param \App\Service\Bid\DTO\Base\BidSmallDTO $dto
+     * @param int      $contractType
+     * @param int|null $bidType
      *
      * @return bool
      */
@@ -309,40 +310,31 @@ class BidService
     /**
      * Путь до файлов сообщений
      *
-     * @param int $bidId
+     * @param string $bidId
      * @param int $messageId
      * @return string
      */
-    public function getMessagesDirectory( $bidId, int $messageId): string
+    public function getMessagesDirectory(string $bidId, int $messageId): string
     {
         return "bids/{$bidId}/messages/{$messageId}";
     }
 
     /**
-     * @param int $bidId
+     * @param string $bidId
      *
      * @return string
      */
-    public function getClientDocumentsDirectory( $bidId): string
+    public function getDocumentDirectory(string $bidId): string
     {
-        return "bids/{$bidId}/client";
+        return "bids/{$bidId}/documents";
     }
 
     /**
-     * @param int $bidId
-     *
-     * @return string
-     */
-    public function getBankDocumentsDirectory(int $bidId): string
-    {
-        return "bids/{$bidId}/bank";
-    }
-
-    /**
-     * @param Bid $bid
+     * @param Bid   $bid
      * @param array $data
      *
      * @return void
+     * @throws \Throwable
      */
     public function updateFull(Bid $bid, array $data): void
     {
@@ -472,7 +464,7 @@ class BidService
     {
         $packageService = new PackageService();
 
-        $directory = $this->getClientDocumentsDirectory($bid->id);
+        $directory = $this->getDocumentDirectory($bid->id);
         $location = $directory . '/' . $baseName;
 
         $document = $bid->document($documentName);

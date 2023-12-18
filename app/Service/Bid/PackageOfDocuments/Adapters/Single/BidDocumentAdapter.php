@@ -19,9 +19,9 @@ class BidDocumentAdapter implements IAdapter
     }
 
     /**
-     * @param \App\Service\Bid\PackageOfDocuments\Document $packageDocument
+     * @param Document $packageDocument
      *
-     * @return \App\Service\Bid\PackageOfDocuments\Document
+     * @return Document
      */
     public function checkLoad(Document $packageDocument): Document
     {
@@ -41,38 +41,25 @@ class BidDocumentAdapter implements IAdapter
         $packageDocument->path = $bidDocument->path;
         $packageDocument->extension = $bidDocument->extension();
         $packageDocument->uploaded = $disk->exists($bidDocument->path);
-        $packageDocument->cabinet = $bidDocument->cabinet;
         $packageDocument->fileName = File::name($bidDocument->path);
 
         return $packageDocument;
     }
 
     /**
-     * @param \App\Service\Bid\PackageOfDocuments\Document $packageDocument
+     * @param Document $packageDocument
      *
-     * @return \App\Service\Bid\PackageOfDocuments\Document
+     * @return Document
      */
     public function checkSign(Document $packageDocument): Document
     {
-        $bidDocument = $this->bid->document($packageDocument->name);
-
-        if ($bidDocument->signedByClient()) {
-            $packageDocument->clientSignature = $bidDocument->getLastClientSignature();
-            $packageDocument->signed = $packageDocument->clientSignature !== null;
-        }
-
-        if ($bidDocument->signedByBank()) {
-            $packageDocument->bankSignature = $bidDocument->getLastBankSignature();
-            $packageDocument->signedByBank = $packageDocument->bankSignature !== null;
-        }
-
         return $packageDocument;
     }
 
     /**
-     * @param \App\Service\Bid\PackageOfDocuments\Document $packageDocument
+     * @param Document $packageDocument
      *
-     * @return \App\Service\Bid\PackageOfDocuments\Document
+     * @return Document
      */
     public function fillContent(Document $packageDocument): Document
     {
@@ -95,9 +82,9 @@ class BidDocumentAdapter implements IAdapter
     }
 
     /**
-     * @param \App\Service\Bid\PackageOfDocuments\Document $packageDocument
+     * @param Document $packageDocument
      *
-     * @return \App\Service\Bid\PackageOfDocuments\Document
+     * @return Document
      */
     public function generate(Document $packageDocument): Document
     {

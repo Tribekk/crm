@@ -1,14 +1,27 @@
 <template>
   <div>
     <template v-if="hasDocuments">
-      <div v-for="document in packages.questionnaire" :key="`${document.name}.${document.bidId}`" class="row">
+      <div v-for="(document, i) in packages.questionnaire" :key="`${document.name}.${document.bidId}`" class="row">
         <div class="col-12">
           <document-wrapper
-            @input="files => upload(document, files[0])"
+            @input="files => questionnaireUpload(i, files[0])"
             @generate="generateDocument"
             :bid-id="bid.id"
             :document="document"
-            :is-editable="canEditDocument(document)"
+            :is-editable="canEditDocuments"
+            :has-errors="documentHasErrors(document)"
+          >
+          </document-wrapper>
+        </div>
+      </div>
+      <div v-for="(document, i) in packages.offer" :key="`${document.name}.${document.bidId}`" class="row">
+        <div class="col-12">
+          <document-wrapper
+            @input="files => offerUpload(i, files[0])"
+            @generate="generateDocument"
+            :bid-id="bid.id"
+            :document="document"
+            :is-editable="canEditOfferDocuments"
             :has-errors="documentHasErrors(document)"
           >
           </document-wrapper>
@@ -105,6 +118,13 @@ export default {
     hasScoringErrors() {
       return this.scoringErrors.length > 0;
     },
+    canEditOfferDocuments() {
+      return BidStatusEnum.from(this.bid.status).in(
+        BidStatusEnum.STATUS_PASSED_TO_BANK,
+        BidStatusEnum.STATUS_REVIEW,
+        BidStatusEnum.STATUS_PROPOSAL_PREPARATION,
+      );
+    },
   },
   data() {
     return {
@@ -120,30 +140,47 @@ export default {
   methods: {
     ...mapActions({
       loadBalancesFields: 'bid/loadBalancesFields',
-      loadPackage: 'bid/loadQuestionnairePackage',
+      loadQuestionnairePackage: 'bid/loadQuestionnairePackage',
       loadBid: 'bid/loadBid',
       loadQuestionnaireFields: 'bid/loadQuestionnaireFields',
       revalidateQuestionnaire: 'bid/revalidateQuestionnaire',
     }),
 
-    async upload(document, file) {
+    async questionnaireUpload(i, file) {
+      let document = this.packages.questionnaire[i];
       this.$loader.show();
       document.loading = true;
+      this.packages.questionnaire.splice(i, 1, document);
       try {
-        await ApiDocumentsService.uploadQuestionnaireDocument(this.bid.id, document, file);
-        await this.loadPackage(this.bid.id);
-
+        const result = await ApiDocumentsService.uploadDocument(this.bid.id, document, file);
         this.$store.commit('bid/resetBackendValidationErrorFor', {
           sectionName: 'anketa_documents',
           fieldName: document.name
         });
         await this.revalidateQuestionnaire(this.currentBankSlugs, this.$route.name, 0);
         this.$toast.success('Успешно');
-        document.loading = false;
+        document = {...document, ...result};
       } catch (e) {
         handleRequestException(e, this.$toast);
       }
       document.loading = false;
+      this.packages.questionnaire.splice(i, 1, document);
+      this.$loader.hide();
+    },
+
+    async offerUpload(i, file) {
+      let document = this.packages.offer[i];
+      document.loading = true;
+      this.packages.questionnaire.splice(i, 1, document);
+      try {
+        const result = await ApiDocumentsService.uploadDocument(this.bid.id, document, file);
+        this.$toast.success('Успешно');
+        document = {...document, ...result};
+      } catch (e) {
+        handleRequestException(e, this.$toast);
+      }
+      document.loading = false;
+      this.packages.offer.splice(i, 1, document);
       this.$loader.hide();
     },
 
@@ -183,7 +220,7 @@ export default {
       try {
         const bidId = document.bidId || this.bid.id;
         await ApiDocumentsService.generateDocument(bidId, document.name);
-        await this.loadPackage(this.bid.id);
+        await this.loadQuestionnairePackage(this.bid.id);
         this.$toast.success('Документ сгенерирован');
       } catch (e) {
         console.error(e);
@@ -191,18 +228,6 @@ export default {
       }
       this.$loader.hide();
     },
-
-    canEditDocument(document) {
-      // для банков робота нельзя обновлять принятые файлы на Доработке и Согласовании
-      if (this.$store.getters['bid/bankConfig'].anketaSource === AnketaSourceEnum.YOROBOT.getId()) {
-        if (!document.comment && document.uploaded && BidStatusEnum.from(this.bid.status).in(BidStatusEnum.STATUS_RETURNED_TO_REWORK, BidStatusEnum.STATUS_PROPOSAL_SENT)) {
-          return false;
-        }
-      }
-      return this.canEditDocuments
-    },
   }
 }
 </script>
-<style>
-</style>

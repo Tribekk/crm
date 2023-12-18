@@ -28,29 +28,29 @@ use Illuminate\Support\Str;
 class DocumentSignature extends Model
 {
     use HasFactory;
-    
+
     protected $guarded = ['id'];
-    
+
     protected $casts = [
         'certificate' => CastInfo::class,
     ];
-    
+
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
-    
+
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function document(): BelongsTo
     {
         return $this->belongsTo(Document::class);
     }
-    
+
     /**
      * @return bool
      */
@@ -58,7 +58,7 @@ class DocumentSignature extends Model
     {
         return Storage::disk('local')->exists($this->path);
     }
-    
+
     /**
      * @return ?string
      */
@@ -66,7 +66,7 @@ class DocumentSignature extends Model
     {
         return File::basename($this->path) ? : null;
     }
-    
+
     /**
      * @return null|string
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
@@ -78,7 +78,7 @@ class DocumentSignature extends Model
         }
         return base64_encode(Storage::disk('local')->get($this->path));
     }
-    
+
     /**
      * Удалить запись о подписании, и удалить подписанный файл с диска
      *
@@ -99,5 +99,5 @@ class DocumentSignature extends Model
         $this->delete();
         return $this;
     }
-    
+
 }

@@ -61,24 +61,12 @@ class ChangesBuilder extends AbstractBuilder
     }
 
     /**
-     * @return \App\Service\Bid\PackageOfDocuments\DocumentsCollection
-     */
-    public function getClientCollection(): DocumentsCollection
-    {
-        $collection = $this->agentCollection->filter(function (Document $document) {
-            return in_array($document->name, $this->documentsToSignByClient);
-        });
-
-        return new DocumentsCollection($collection);
-    }
-
-    /**
      * @return \App\Service\Documents\Bids\Builders\AbstractBuilder
      * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
      */
     public function build(): AbstractBuilder
     {
-        $this->agentCollection = (new ChangePackage($this->bid, $this->changeNumber))
+        $this->documents = (new ChangePackage($this->bid, $this->changeNumber))
             ->getSingleCollection()
             ->filter(function (Document $document) {
                 if ($document->name === 'doc_scan_change' && !$document->uploaded) {

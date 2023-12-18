@@ -4,6 +4,7 @@ namespace App\Models\Documents;
 
 use App\Models\Bids\Bid;
 use App\Models\Traits\Taggable;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
@@ -21,9 +22,8 @@ use Illuminate\Support\Collection;
  * @property ?string                      $path                    Расположение файла относительно local storage
  * @property string                       $original_file_name      Название файла документа с которым его загрузил пользователь
  * @property string                       $title                   Полное текстовое наименование документа
- * @property string                       $type                    Тип документа отосящийся к одному и тому же наименованию(name) документа
+ * @property string                       $type                    Тип документа
  * @property string                       $formed_at               Дата формирования документа
- * @property string                       $cabinet                 К какому кабинету относится документ (AGENT, BANK)
  * @property string                       $foreign_identifier      Внешний идентификатор документа
  * @property int                          $documentable_id         id записи таблицы связанной через полиморфную связь
  * @property string                       $documentable_type       Полиморфная модель с которой связан документ
@@ -41,10 +41,6 @@ use Illuminate\Support\Collection;
 class Document extends Model
 {
     use HasUuids, HasFactory, Taggable;
-
-    const CABINET_AGENT = 'AGENT';
-
-    const CABINET_BANK = 'BANK';
 
     protected $casts = [
         'formed_at' => 'date',
@@ -78,56 +74,6 @@ class Document extends Model
     }
 
     /**
-     * @return HasMany
-     */
-    public function clientSignatures(): HasMany
-    {
-        return $this->signatures()->where('user_type', 'entity')->latest('id');
-    }
-
-    /**
-     * @return HasMany
-     */
-    public function bankSignatures(): HasMany
-    {
-        return $this->signatures()->where('user_type', 'bank')->latest('id');
-    }
-
-    /**
-     * @return null|\App\Models\DocumentSignature
-     */
-    public function getLastClientSignature(): ?DocumentSignature
-    {
-        # В clientSignatures сортировка: order by id desc, поэтому берем первый элемент
-        return $this->clientSignatures->first();
-    }
-
-    /**
-     * @return null|\App\Models\DocumentSignature
-     */
-    public function getLastBankSignature(): ?DocumentSignature
-    {
-        # В clientSignatures сортировка: order by id desc, поэтому берем первый элемент
-        return $this->bankSignatures->first();
-    }
-
-    /**
-     * @return bool
-     */
-    public function signedByClient(): bool
-    {
-        return $this->clientSignatures->count() > 0;
-    }
-
-    /**
-     * @return bool
-     */
-    public function signedByBank(): bool
-    {
-        return $this->bankSignatures->count() > 0;
-    }
-
-    /**
      * @param string      $path
      * @param string      $content
      * @param null|string $originalName
@@ -150,11 +96,11 @@ class Document extends Model
     }
 
     /**
-     * @param string                        $path
-     * @param \Illuminate\Http\UploadedFile $file
+     * @param string       $path
+     * @param UploadedFile $file
      *
      * @return $this
-     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
+     * @throws FileNotFoundException
      */
     public function putUploadedFile(string $path, UploadedFile $file): Document
     {
@@ -188,7 +134,7 @@ class Document extends Model
 
     /**
      * @return null|string
-     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
+     * @throws FileNotFoundException
      */
     public function base64(): ?string
     {
@@ -201,7 +147,7 @@ class Document extends Model
     /**
      * Удалить файл с диска
      *
-     * @return \App\Models\Document
+     * @return Document
      */
     public function remove(): Document
     {
@@ -211,22 +157,6 @@ class Document extends Model
         }
 
         return $this;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isBankDocument(): bool
-    {
-        return $this->cabinet === self::CABINET_BANK;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isClientDocument(): bool
-    {
-        return $this->cabinet === self::CABINET_AGENT;
     }
 
     /**
@@ -248,17 +178,6 @@ class Document extends Model
     public function setPath(string $path): Document
     {
         $this->path = $path;
-        return $this;
-    }
-
-    /**
-     * @param string $cabinet
-     *
-     * @return $this
-     */
-    public function setCabinet(string $cabinet): Document
-    {
-        $this->cabinet = $cabinet;
         return $this;
     }
 
@@ -285,9 +204,9 @@ class Document extends Model
     }
 
     /**
-     * @param null|\Carbon\Carbon $date
+     * @param null|Carbon $date
      *
-     * @return \App\Models\Document
+     * @return Document
      */
     public function refreshFormDate(?Carbon $date = null): Document
     {
@@ -298,7 +217,7 @@ class Document extends Model
     /**
      * Удалить сертификаты и подписи по документу
      *
-     * @return \App\Models\Document
+     * @return Document
      */
     public function unsign(): Document
     {
@@ -308,10 +227,11 @@ class Document extends Model
     /**
      * Удалить подписи и сертификаты клиента по документу
      *
-     * @return \App\Models\Document
+     * @return Document
      */
     public function unsignClient(): Document
     {
+        return $this;
         /** @var \App\Models\DocumentSignature $signature */
         foreach ($this->clientSignatures as $signature) {
             $signature->remove();
@@ -322,50 +242,15 @@ class Document extends Model
     /**
      * Удалить подписи и сертификаты банка по документу
      *
-     * @return \App\Models\Document
+     * @return Document
      */
     public function unsignBank(): Document
     {
+        return $this;
         /** @var \App\Models\DocumentSignature $signature */
         foreach ($this->bankSignatures as $signature) {
             $signature->remove();
         }
         return $this;
-    }
-
-    /**
-     * @param Bid $bid
-     *
-     * @return Document
-     */
-    public function copyToBid(Bid $bid): Document
-    {
-        $disk = Storage::disk('local');
-
-        $document = $bid->document($this->name, ['cabinet' => $this->cabinet]);
-        $locationFormat = 'bids/%bid_id/%side/%base_name';
-        $location = strtr(
-            $locationFormat,
-            [
-                '%bid_id' => $bid->id,
-                '%side' => $this->isClientDocument() ? 'client' : 'bank',
-                '%base_name' => $this->basename(),
-            ]
-        );
-
-        $document->remove();
-        $disk->delete($location);
-        $disk->copy($this->path, $location);
-
-        $document
-            ->setPath($location)
-            ->setTitle($this->title)
-            ->setOriginalFileName($this->original_file_name)
-            ->setHash($this->hash)
-            ->refreshFormDate()
-            ->unsign()
-            ->save();
-
-        return $document;
     }
 }

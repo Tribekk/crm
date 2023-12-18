@@ -11,11 +11,11 @@ interface FillingSourceInterface
      */
     public function get(): ?FullBidDto;
 
-    /**
-     * должен возвращать список документов в любом формате(для логов)
-     *
-     * @param string[]|null $list - список имен документов
-     * @return array
-     */
-    public function fillDocuments(?array $list = null): array;
+//    /**
+//     * должен возвращать список документов в любом формате(для логов)
+//     *
+//     * @param string[]|null $list - список имен документов
+//     * @return array
+//     */
+//    public function fillDocuments(?array $list = null): array;
 }

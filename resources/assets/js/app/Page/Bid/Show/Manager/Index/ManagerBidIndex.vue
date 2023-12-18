@@ -628,6 +628,7 @@ export default {
       loadBalancesFields: 'bid/loadBalancesFields',
       loadQuestionnairePackage: 'bid/loadQuestionnairePackage',
       loadOfferPackage: 'bid/loadOfferPackage',
+      loadIssuePackage: 'bid/loadIssuePackage',
       loadPostScoringResult: 'bid/loadPostScoringResult',
       revalidateQuestionnaire: 'bid/revalidateQuestionnaire',
     }),
@@ -641,6 +642,7 @@ export default {
               this.loadBalancesFields(this.bid.id),
               this.loadQuestionnairePackage(this.bid.id),
               this.loadOfferPackage(this.bid.id),
+              this.loadIssuePackage(this.bid.id),
             ]
           )
           this.fieldsLoaded = true;

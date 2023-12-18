@@ -22,7 +22,18 @@
             :bid-id="bid.id"
             :document="document"
             :is-editable="canEditOfferDocuments"
-            :has-errors="documentHasErrors(document)"
+          >
+          </document-wrapper>
+        </div>
+      </div>
+      <div v-for="(document, i) in packages.issue" :key="`${document.name}.${document.bidId}`" class="row">
+        <div class="col-12">
+          <document-wrapper
+            @input="files => issueUpload(i, files[0])"
+            @generate="generateDocument"
+            :bid-id="bid.id"
+            :document="document"
+            :is-editable="canEditIssueDocuments"
           >
           </document-wrapper>
         </div>
@@ -125,6 +136,12 @@ export default {
         BidStatusEnum.STATUS_PROPOSAL_PREPARATION,
       );
     },
+    canEditIssueDocuments() {
+      return BidStatusEnum.from(this.bid.status).in(
+        BidStatusEnum.STATUS_PROPOSAL_ACCEPTED,
+        BidStatusEnum.STATUS_RELEASED,
+      );
+    },
   },
   data() {
     return {
@@ -171,7 +188,7 @@ export default {
     async offerUpload(i, file) {
       let document = this.packages.offer[i];
       document.loading = true;
-      this.packages.questionnaire.splice(i, 1, document);
+      this.packages.offer.splice(i, 1, document);
       try {
         const result = await ApiDocumentsService.uploadDocument(this.bid.id, document, file);
         this.$toast.success('Успешно');
@@ -181,6 +198,22 @@ export default {
       }
       document.loading = false;
       this.packages.offer.splice(i, 1, document);
+      this.$loader.hide();
+    },
+
+    async issueUpload(i, file) {
+      let document = this.packages.issue[i];
+      document.loading = true;
+      this.packages.issue.splice(i, 1, document);
+      try {
+        const result = await ApiDocumentsService.uploadDocument(this.bid.id, document, file);
+        this.$toast.success('Успешно');
+        document = {...document, ...result};
+      } catch (e) {
+        handleRequestException(e, this.$toast);
+      }
+      document.loading = false;
+      this.packages.issue.splice(i, 1, document);
       this.$loader.hide();
     },
 

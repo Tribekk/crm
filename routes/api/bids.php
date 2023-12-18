@@ -94,6 +94,9 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                             Route::prefix('offer')->name('offer.')->group(function () {
                                 Route::get('package', [DocumentsPackageController::class, 'getOfferPackage']);
                             });
+                            Route::prefix('issue')->name('issue.')->group(function () {
+                                Route::get('package', [DocumentsPackageController::class, 'getIssuePackage']);
+                            });
                         });
 
                     Route::prefix('discussion')->name('discussion.')->group(function () {

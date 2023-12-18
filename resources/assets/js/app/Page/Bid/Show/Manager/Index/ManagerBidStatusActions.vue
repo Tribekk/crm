@@ -16,6 +16,14 @@
         Подготовка
       </button>
     </template>
+    <template v-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id">
+      <button
+        @click="goProposalSent"
+        class="btn btn-primary"
+      >
+        Одобрить заявку
+      </button>
+    </template>
     <template v-if="bid.status !== BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
       <button
         @click="returnedToReworkConfirm"
@@ -138,6 +146,17 @@ export default {
       return ApiBidService.goToProposalPreparation(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_PREPARATION.getId());
         this.$toast.success('Подготовка заявки');
+      }).finally(() => this.$loader.hide());
+    },
+    /**
+     * Одобрено (согласование)
+     *
+     * @returns {*}
+     */
+    goProposalSent() {
+      return ApiBidService.goProposalSent(this.bid.id).then(() => {
+        this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_SENT.getId());
+        this.$toast.success('Заявка одобрена');
       }).finally(() => this.$loader.hide());
     },
     /**

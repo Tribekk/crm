@@ -49,6 +49,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                             Route::post('decline', [BidStatusController::class, 'decline']);
                             Route::post('review', [BidStatusController::class, 'review']);
                             Route::post('proposal-preparation', [BidStatusController::class, 'proposalPreparation']);
+                            Route::post('proposal-sent', [BidStatusController::class, 'proposalSent']);
                             Route::post('return-to-rework', [BidStatusController::class, 'returnToRework']);
                             Route::post('not-actual', [BidStatusController::class, 'notActual']);
                             // Route::post('hit-the-road', [BidStatusController::class, 'hitTheRoad']); //->can('passToBank,bid');

@@ -29,6 +29,7 @@ class FillDefaultAnketaFieldSchema extends Seeder
                         ["name" => "dateIssue"],
                         ["name" => "dateFinish"],
                         ["name" => "bgType"],
+                        ["name" => "bgType"],
                     ],
                     "extendedBid" => [
                         ["name" => "purchase"],
@@ -38,6 +39,9 @@ class FillDefaultAnketaFieldSchema extends Seeder
                         ["name" => "avansSum"],
                         ["name" => "contractLocation"],
                         ["name" => "agentComment"],
+                        ["name" => "previousBanks"],
+                        ["name" => "previousRejectReasons"],
+                        ["name" => "deadlineDate"],
                     ],
                     "customer" => [
                         ["name" => "regionCode"],

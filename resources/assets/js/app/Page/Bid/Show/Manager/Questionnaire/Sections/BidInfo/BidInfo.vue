@@ -53,6 +53,7 @@
       <field :field="fields.bid.previous_banks" key="bid.bid.previous_banks" class="col-sm-4"/>
       <field :field="fields.bid.previous_reject_reasons" key="bid.bid.previous_reject_reasons" class="col-sm-4"/>
       <field :field="fields.bid.is_ready_to_pay_second_bill" key="bid.bid.is_ready_to_pay_second_bill" class="col-sm-4"/>
+      <field :field="fields.bid.deadline_date" key="bid.bid.deadline_date" class="col-sm-4"/>
     </div>
     <div class="row fields-row">
       <field :field="fields.bid.p_505" key="bid.bid.p_505" class="col-sm-3"/>

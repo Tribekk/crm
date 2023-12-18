@@ -5,6 +5,7 @@ namespace App\Models\Bids;
 use App\Models\Casts\Bid\ExtendedBid\CastReleaseDocumentsRepresentationType;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Entity\CastLegalRepresentativeType;
+use App\Models\ModelNote;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Support\Collection;
@@ -67,6 +68,7 @@ use Ramsey\Uuid\Uuid;
  * @property bool        $is_ready_to_pay_second_bill Готовы оплатить "второй счет"
  * @property bool        $consent_received            Клиентом дано согласие на обработку ПДн
  * @property string|null $platform_name               Название площадки, на которой проводилась закупка
+ * @property string|null $deadline_date               Дедлайн
  * @property-read Collection|ModelNote[]   $notes     Заметки
  *
  * @property-read Bid    $bid
@@ -100,6 +102,7 @@ class ExtendedBid extends Model
         'release_documents_representation_type' => CastReleaseDocumentsRepresentationType::class,
         'legal_representative_type' => CastLegalRepresentativeType::class,
         'representative_employer_address' => CastAddress::class,
+        'deadline_date' => 'date',
     ];
 
     public $timestamps = false;

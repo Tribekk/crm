@@ -434,7 +434,7 @@ class FieldList extends AbstractFieldList {
           "title": "Банки, в которых ранее рассматривалась заявка",
           "component": "YoInput",
           "model": "bid.extended.previous_banks",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "bid",
           "misc": {"subSection": "rejectedInfo"},
         }
@@ -444,9 +444,19 @@ class FieldList extends AbstractFieldList {
           "title": "Причины отказов",
           "component": "YoInput",
           "model": "bid.extended.previous_reject_reasons",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "bid",
           "misc": {"subSection": "rejectedInfo"},
+        }
+      ),
+      "deadline_date": new Field(
+        {
+          "title": "Дедлайн",
+          "component": "YoDate",
+          "model": "bid.extended.deadline_date",
+          "section": "bid",
+          // "rules": {required: true},
+          "disabled": false,
         }
       ),
       "is_ready_to_pay_second_bill": new Field(

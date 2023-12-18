@@ -89,6 +89,7 @@ class QuestionnaireBidUpdater
         $bid->extended->contract_date = $data['contract_date'] ?? null;
         $bid->extended->previous_banks = $data['previous_banks'] ?? null;
         $bid->extended->previous_reject_reasons = $data['previous_reject_reasons'] ?? null;
+        $bid->extended->deadline_date = $data['deadline_date'] ?? null;
         $bid->extended->is_ready_to_pay_second_bill = $data['is_ready_to_pay_second_bill'] ?? null;
         $bid->extended->contract_reg_num = $data['contract_reg_num'] ?? null;
         $bid->extended->leasing_object = $data['leasing_object'] ?? null;

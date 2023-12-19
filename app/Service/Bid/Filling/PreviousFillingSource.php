@@ -288,7 +288,6 @@ class PreviousFillingSource implements FillingSourceInterface
         $directorData['document_date'] = $sourceDirector->document_date ? Carbon::parse($directorData['document_date']) : null;
         $directorData['document_expiration_date'] = $sourceDirector->document_expiration_date ? Carbon::parse($directorData['document_expiration_date']) : null;
         $directorData['eio_protocol_date'] = $sourceDirector->eio_protocol_date ? Carbon::parse($directorData['eio_protocol_date']) : null;
-//dd(ClassTransformer::transform(DirectorDto::class, $directorData));
         return ClassTransformer::transform(DirectorDto::class, $directorData);
     }
 

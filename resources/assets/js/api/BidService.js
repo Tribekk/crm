@@ -362,20 +362,6 @@ export default class ApiBidService {
       })
   }
 
-  static async removeManager(id) {
-    return await Server.post('/bids/' + id + '/manager/remove')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-  }
-
-  static async removeCurator(id) {
-    return await Server.post('/bids/' + id + '/curator/remove')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-  }
-
   static async getBidHistoryYoRobot(id) {
     return await Server.get('/bids/' + id + '/history/yoRobot')
       .then(response => {

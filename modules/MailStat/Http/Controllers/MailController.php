@@ -21,12 +21,11 @@ class MailController extends Controller
         try {
             $bid = \App\Models\Bid::find(220715);
             Mail::to('yzen.dev@gmail.com')->send(new SignLinkSend($bid, 'https://lk.yofin.ru/'));
-            
+
             $bid->notify(new  NewMessageInChatNotification($bid, 'test message'));
             $bid->notify(new ChangeBidStatusNotification($bid));
-            dd('sent');
         } catch (\Throwable $e) {
-            dd($e);
+
         }
     }
 
@@ -48,7 +47,7 @@ class MailController extends Controller
 
         $mail->last_opened_at = Carbon::now();
         $mail->save();
-        
+
 
         return response(file_get_contents(__DIR__ . '/../../assets/pixel.gif'))
             ->header('content-type', 'image/gif');

@@ -5,7 +5,7 @@ import _ from 'lodash';
 export default {
 
   fillBid(state, payload) {
-    state.bid = payload;
+    state.bid = { ...payload };
   },
 
   fillOriginalBid(state, payload) {

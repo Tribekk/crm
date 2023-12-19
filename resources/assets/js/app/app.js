@@ -14,12 +14,12 @@ import Server from '@app/util/Server';
 import {applyTheme} from '@app/util/ThemeProvider';
 import Support from './components/Business/Support';
 import store from '@app/store/store';
-import { VTooltip } from 'floating-vue'
+import {VTooltip} from 'floating-vue'
 import GlobalBrandLoaderCircle from '@app/components/_ui/Loaders/GlobalBrandLoaderCircle/index'
 import Toast from "vue-toastification";
 import VueCurrencyInput from 'vue-currency-input'
 import Clipboard from 'v-clipboard';
-import { isMobile } from 'mobile-device-detect';
+import {isMobile} from 'mobile-device-detect';
 
 import DropdownFloating from '@app/components/_ui/DropdownFloating/Dropdown.vue'
 import YoBreadcrumb from "@app/components/_ui/YoBreadcrumb/YoBreadcrumb.vue";
@@ -138,8 +138,10 @@ new Vue({
   async created() {
     applyTheme();
     this.$store.commit('user/fillUser', window.user);
-    this.$store.dispatch('user/loadNotifications')
-    //this.$store.commit('setShowProject', true);
+    this.$store.dispatch('user/loadNotifications');
+    if (this.$store.getters['user/id']) {
+      this.$store.dispatch('loadDirectories');
+    }
   },
   render: h => h(App),
 });

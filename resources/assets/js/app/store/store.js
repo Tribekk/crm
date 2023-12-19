@@ -9,29 +9,24 @@ import { getStore as continueCreateModule, STORE_NAME as continueCreateModuleSto
 
 Vue.use(Vuex);
 
-
 const store = new Vuex.Store({
   state: {
-    showProject: false,
     mobileMode: false,
-    learningMode: false,
-    finiteUrl: null,
     showMenu: true,
-
     purchaseData: {},
-    countComment: null,
-    // Последняя страница из списка заявок, на которой находился пользователь
-    bidListLastPage: null,
     banksConfigs: {},
+    directories: {
+      managers: [],
+      agents: [],
+    },
   },
   actions,
   getters,
   mutations,
   modules: {
     user,
-  }
+  },
 });
 
 store.registerModule(continueCreateModuleStoreName, continueCreateModule());
-
 export default store

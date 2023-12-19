@@ -84,8 +84,6 @@ export default {
       await ApiBidService.setBidComment(this.$route.params.id, formData);
       await this.getComments();
 
-      this.$store.commit('setCountComment', this.comments.length)
-
       this.reset()
     },
     async getComments() {
@@ -99,9 +97,7 @@ export default {
     }
   },
   created() {
-    this.getComments().then(() => {
-      this.$store.commit('setCountComment', this.comments.length)
-    });
+    this.getComments();
   }
 }
 </script>

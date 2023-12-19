@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api\Bids;
 
 use App\Enums\BidProcessingStatusEnum;
+use App\Http\Requests\Bid\BidChangeAgentRequest;
+use App\Http\Requests\Bid\BidChangeManagerRequest;
 use App\Http\Requests\Bid\BidSaveRequest;
 use App\Http\Requests\Bid\HitTheRoadRequest;
 use App\Models\Bids\Bid;
@@ -118,6 +120,36 @@ final class BidController
     public function turnFavorite(Bid $bid): JsonResponse
     {
         $bid->turnFavorite();
+        return ApiResponse::success();
+    }
+
+    /**
+     * Изменение менеджера по заявке
+     *
+     * @param Bid                     $bid
+     * @param BidChangeManagerRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function changeManager(Bid $bid, BidChangeManagerRequest $request): JsonResponse
+    {
+        $bid->manager_id = $request->manager_id;
+        $bid->save();
+        return ApiResponse::success();
+    }
+
+    /**
+     * Изменение агента по заявке
+     *
+     * @param Bid                   $bid
+     * @param BidChangeAgentRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function changeAgent(Bid $bid, BidChangeAgentRequest $request): JsonResponse
+    {
+        $bid->user_id = $request->agent_id;
+        $bid->save();
         return ApiResponse::success();
     }
 }

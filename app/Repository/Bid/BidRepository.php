@@ -93,38 +93,11 @@ class BidRepository extends BaseAbstract
             });
         }
 
-        /*if (
-            $user->type === UserTypeEnum::TYPE_ADMIN()->getValue() &&
-            !$user->hasPermissionTo('bids.read-all')
-        ) {
-            if (!$user->hasPermissionTo('bids.read')) {
-                $this->query->where('bids.id', '=', -1);
-            } else {
-                if ($user->hasRole('curator')) {
-                    $this->query->where(function (EloquentBuilder $query) use ($user) {
-                        $query->where('agent_users.curator_id', '=', $user->id);
-                        $query->orWhereRaw('agent_users.additional_curators::jsonb @> \'' . $user->id . '\'');
-                        $query->orWhere('referral_curators.id', '=', $user->id);
-                    });
-                }
-                # Страховщик
-                if ($user->hasRole('insurer')) {
-                    # Отображаем только заявки c тэгом 'Требуется страховка'
-                    $this->query->whereRaw('bids.tags::jsonb @> \'"' . BidTagsEnum::INSURANCE_REQUIRED . '"\'');
-                }
-                # Менеджер отказных заявок
-                if ($user->hasRole('declined-bids-manager')) {
-                    # Отображаем только заявки c тэгом 'Отказ банка для заявки с суммой заявки >= 10 млн'
-                    $this->query->whereRaw('bids.tags::jsonb @> \'"' . BidTagsEnum::DECLINED_OVER_10_MILLION . '"\'');
-                }
-            }
-        }*/
-
         $this->query->select(
             [
                 'bids.id', 'bids.external_id', 'bids.number_request', 'bids.status', 'bids.bg_type', 'bids.contract_type', 'bids.bidding_law',  'bids.tags',
                 'bids.created_at', 'bids.updated_at', 'bids.auto_offer', 'bids.group_id',
-                'manager.fio as managerFio', 'bid_curator.fio as bidCuratorFio', 'users.type', 'bids.urgency_level',
+                'bids.manager_id', 'manager.fio as managerFio', 'bids.user_id', 'bid_curator.fio as bidCuratorFio', 'users.fio as userFio', 'users.type', 'bids.urgency_level',
                 'bids.bg_days', 'bids.source', 'bids.bank_slug', 'bids.date_finish', 'bids.status', 'bids.active_at', 'bids.urgency',
                 'bids.agent_activity', 'bids.reasons_refusal',
                 DB::raw('CASE WHEN favorite_bids.bid_id is null THEN null ELSE true END as favorite'),

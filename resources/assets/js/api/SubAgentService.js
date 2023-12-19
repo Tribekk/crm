@@ -23,16 +23,6 @@ export default class ApiSubAgentService {
       })
   }
 
-  static async subAgentAll() {
-    return await Server.get('/auth/agent/employees/list')
-      .then((response) => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
   static async changeEmployeeBid(bidId, employeeId) {
     return await Server.post('bids/' + bidId + '/employee/' + employeeId + '/change')
       .then((response) => {

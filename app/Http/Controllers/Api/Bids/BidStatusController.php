@@ -42,8 +42,12 @@ class BidStatusController extends Controller
      */
     public function review(Bid $bid): JsonResponse
     {
+        /** @var User $manager */
+        $manager = auth()->user();
+
         BidEvent::changeStatus($bid, BidStatusEnum::REVIEW);
         $bid->status = BidStatusEnum::REVIEW;
+        $bid->manager_id = $manager->id;
         $bid->save();
 
         return ApiResponse::success();

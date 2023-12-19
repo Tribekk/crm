@@ -332,7 +332,6 @@ import { priceFilter, priceStringFilter } from "@app/util/filters";
 import CreatedBidSumLine from "@app/components/Business/Statistic/CreatedBidSumLine.vue";
 import ReleasedBidCountLine from "@app/components/Business/Statistic/ReleasedBidCountLine.vue";
 import ReleasedBidSumLine from "@app/components/Business/Statistic/ReleasedBidSumLine.vue";
-
 import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import { BankSlugsForFilterEnum } from "@/js/api/Enums/BankSlugEnum";
 import FunnelCustom from "@app/components/_ui/Charts/FunnelCustom.vue";

@@ -33,16 +33,6 @@ class ParserPlanningPurchaseService
             return null;
         }
 
-        /*$listInfo = $domPurchase->find('div.cardMainInfo__section');
-
-        foreach ($listInfo as $item) {
-            if ($title === 'Заказчик') {
-                $customerLink = self::HOST . $valueBlock->find('a')[0]->getAttribute('href');
-                dd($customerLink);
-                $lot->nameObjectPurchase = $value;
-            }
-        }*/
-
         $listInfo = $domPurchase->find('section.blockInfo__section');
         foreach ($listInfo as $item) {
 

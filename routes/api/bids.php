@@ -29,7 +29,9 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::prefix('{bid}')
                 ->group(function () {
                     Route::get('/', [BidController::class, 'show']);
-                    Route::post('/', [BidController::class, 'save']);//->can('update,bid');
+                    Route::post('/', [BidController::class, 'save']);
+                    Route::post('manager', [BidController::class, 'changeManager']);
+                    Route::post('agent', [BidController::class, 'changeAgent']);
 
                     Route::post('favorite', [BidController::class, 'turnFavorite']);
                     Route::get('scoring', [BidScoringController::class, 'score']);

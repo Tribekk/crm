@@ -342,88 +342,15 @@
             </div>
 
             <div class="border-t-2 flex gap-4 mt-4 pt-4">
-
               <div>
                 <label class="text-gray-500">
                   Менеджер
                 </label>
-                <template v-if="bid.managerFio">
+                <template>
                   <div class="flex">
-                    {{ bid.managerFio }}
-
-                    <span
-                      v-if="$store.getters['user/hasPermission']('bids.remove-manager')"
-                      @click.prevent="removeManager(bid, index)"
-                    >
-                      <svg-x
-                        v-tooltip="{content: 'Снять менеджера', trigger:'hover'}"
-                      ></svg-x>
-                    </span>
+                    {{ bid.managerFio ?? 'Отсутствует' }}
                   </div>
                 </template>
-                <template v-else-if="$store.getters['user/hasRole']('manager')">
-                  <button
-                    @click.prevent="managerMe(bid, index)"
-                    class="btn btn-sm nowrap _outline-light w-100"
-                    :disabled="bid.managerLoading"
-                  >
-                    <template v-if="!bid.managerLoading">
-                      Сделать меня
-                    </template>
-                    <template v-else>
-                      ...
-                    </template>
-                  </button>
-                </template>
-                <template v-else>
-                  Отсутствует
-                </template>
-              </div>
-
-              <div>
-                <label class="text-gray-500">
-                  Куратор
-                </label>
-                <template v-if="bid.bidCuratorFio">
-                  <div class="flex">
-                    {{ bid.bidCuratorFio }}
-                    <span
-                      v-if="$store.getters['user/hasPermission']('bids.remove-curator')"
-                      @click.prevent="removeCurator(bid, index)"
-                    >
-                      <svg-x
-                        v-tooltip="{content: 'Снять куратора', trigger:'hover'}"
-                      ></svg-x>
-                    </span>
-                  </div>
-                </template>
-                <template v-else-if="$store.getters['user/hasRole']('bid-curator')">
-                  <button
-                    @click.prevent="curatorMe(bid, index)"
-                    class="btn btn-sm nowrap _outline-light w-100"
-                    :disabled="bid.curatorLoading"
-                  >
-                    <template v-if="!bid.curatorLoading">
-                      Сделать меня
-                    </template>
-                    <template v-else>
-                      ...
-                    </template>
-                  </button>
-                </template>
-                <template v-else>
-                  Отсутствует
-                </template>
-              </div>
-
-              <div>
-                <template v-if="bid.subAgentFio">
-                  <div class="nowrap">
-                    <small>Сотрудник</small> <br>
-                    {{ bid.subAgentFio | shortFioFormat }}
-                  </div>
-                </template>
-
               </div>
             </div>
 
@@ -552,7 +479,6 @@ import AddCommentModal from "./AddCommentModal.vue";
 import SvgMail from "@app/components/svg/SvgMail.vue";
 import {message} from "@app/util/i18n/numeral-messages";
 import ApiSubAgentService from "@/js/api/SubAgentService";
-import EmployeeList from "@app/components/Business/EmployeeList/EmployeeList.vue";
 import SvgLineSort from "@app/components/svg/SvgLineSort.vue";
 import {daysFilter, priceFilter, shortFio} from "@app/util/filters";
 import {format, parseISO} from "date-fns";
@@ -586,7 +512,6 @@ export default {
     SvgComment,
     SvgCalendarCheckOutline,
     SvgLineSort,
-    EmployeeList,
     AddCommentModal,
     SvgShare,
     SvgSlider,
@@ -737,7 +662,6 @@ export default {
     },
   },
   async created() {
-    this.loadEmployees();
     this.$set(this, 'columns', this.defaultColumns);
     if (localStorage.getItem('BidList.columns')) {
       const columns = JSON.parse(localStorage.getItem('BidList.columns'));
@@ -963,49 +887,6 @@ export default {
           this.$set(this.items[index], 'bidCuratorFio', response.bidCuratorFio)
         });
     },
-    /**
-     * Снять менеджера с заявки
-     */
-    removeManager(bid, index) {
-      return ConfirmModal.show({
-        title: 'Снять менеджера с заявки?',
-        message: null,
-        confirmHandler: () => {
-          ConfirmModal.hide();
-          ApiBidService.removeManager(bid.id)
-            .then(response => {
-              console.log(response);
-              this.$set(this.items[index], 'managerFio', null)
-              this.$set(this.items[index], 'managerLoading', false)
-            })
-            .catch(() => {
-              this.$toast.error(`Произошла ошибка`);
-            });
-        },
-        confirmText: 'Снять',
-        declineText: 'Отмена',
-      });
-    },
-    removeCurator(bid, index) {
-      return ConfirmModal.show({
-        title: 'Снять менеджера с заявки?',
-        message: null,
-        confirmHandler: () => {
-          ConfirmModal.hide();
-          ApiBidService.removeCurator(bid.id)
-            .then(response => {
-              console.log(response);
-              this.$set(this.items[index], 'bidCuratorFio', null)
-              this.$set(this.items[index], 'curatorLoading', false)
-            })
-            .catch(() => {
-              this.$toast.error(`Произошла ошибка`);
-            });
-        },
-        confirmText: 'Снять',
-        declineText: 'Отмена',
-      });
-    },
     getRouteNameForBid(bid) {
       if (bid.status === BidStatusesEnum.NOT_COMPLETED.id) {
         return {name: 'continue-create-bid', params: {id: bid.id}};
@@ -1041,13 +922,6 @@ export default {
     },
     showAddCommentModal(bid) {
       this.$refs.addCommentModal.show(bid);
-    },
-
-    async loadEmployees() {
-      const result = await ApiSubAgentService.subAgentAll()
-      if (result) {
-        this.employees = result;
-      }
     },
 
     async changeEmployee(bid) {

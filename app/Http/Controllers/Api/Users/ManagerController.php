@@ -28,18 +28,18 @@ class ManagerController extends Controller
     }
 
     /**
-     * Получить список кураторов
+     * Получить список менеджеров
      *
      * @return JsonResponse
      */
-    public function index()
+    public function index(): JsonResponse
     {
         $data = User::role('manager')->get();
         return ApiResponse::success(ManagerResources::collection($data));
     }
 
     /**
-     * Получить список кураторов
+     * Получить список агентов
      *
      * @return JsonResponse
      */

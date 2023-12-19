@@ -15,7 +15,7 @@ use Modules\Secure\Analyze\Scanners\ProjectRouteScanner;
  */
 class Reporter extends AbstractReport
 {
-    
+
     /**
      * @param ScannedRouteCollection $routeCollection
      *
@@ -27,7 +27,7 @@ class Reporter extends AbstractReport
         $this->makeResources();
         $this->generateAllRoutes($routeCollection);
     }
-    
+
     /**
      * @return void
      */
@@ -39,12 +39,12 @@ class Reporter extends AbstractReport
         if (!file_exists($this->basePath . '/public/secure/js')) {
             mkdir($this->basePath . '/public/secure/js', 0755);
         }
-        
+
         copy(__DIR__ . '/template/css/main.css', $this->basePath . '/public/secure/css/main.css');
         copy(__DIR__ . '/template/css/bootstrap.min.css', $this->basePath . '/public/secure/css/bootstrap.min.css');
         copy(__DIR__ . '/template/js/code-formated.js', $this->basePath . '/public/secure/js/code-formated.js');
     }
-    
+
     /**
      * @param ProjectRouteScanner $routeCollection
      *
@@ -57,7 +57,7 @@ class Reporter extends AbstractReport
         $content .= '<link href="css/bootstrap.min.css" rel="stylesheet">';
         $content .= '<link rel="stylesheet" href="css/main.css">';
         $content .= '<link rel="stylesheet" href="css/dark.min.css">';
-        
+
         $content .= '<script src="js/highlight.min.js"></script>';
         $content .= '<body>';
         $content .= '<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
@@ -65,26 +65,26 @@ class Reporter extends AbstractReport
     <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z"></path>
   </symbol>
 </svg>';
-        
+
         $content .= $this->getNavbar();
         $content .= '<div class="container-fluid"><div class="row">';
         $content .= '<main class="col-12 ms-sm-auto px-md-4 mt-4">';
         $content .= '<h3>Всего роутов: ' . $routeCollection->count() . ' </h3>';
         $content .= '<h5>Покрыто тестами: ' . $routeCollection->getTestedRoutes()->count() . ' </h5>';
         $content .= '<h5>Доступно гостям: ' . $routeCollection->getGuestRoutes()->count() . ' </h5>';
-        
+
         /** @var \Modules\Secure\Analyze\ScannedRoute $route */
         foreach ($routeCollection as $route) {
             $content .= $this->getRouteCard($route);
         }
-        
+
         $content .= '</div></main></div></div>';
         $content .= '<script src="js/code-formated.js" ></script>';
         $content .= '</body></html>';
-        
+
         $this->saveFile('routes.html', $content);
     }
-    
+
     /**
      * @return string
      */
@@ -93,7 +93,7 @@ class Reporter extends AbstractReport
         $content = '';
         $hash = Str::uuid();
         $middleware = collect($route->middlewares)->implode("<br>");
-        
+
         $method = collect($route->methods)
             ->filter(fn($method) => $method !== 'HEAD')
             ->map(
@@ -114,18 +114,18 @@ class Reporter extends AbstractReport
                     if ($method === 'DELETE') {
                         $style = 'background:#f93e3e';
                     }
-                    
+
                     return '<span class="btn btn-primary btn-sm h-100" style="' . $style . '">' . $method . '</span>';
                 },
             )->implode(' ');
-        
+
         $border = '';
         $anonymousArgs = '';
         if (count($route->anonymousArgs) > 0) {
             $border = 'border-danger';
             $anonymousArgs = '<span data-tooltip="Имеется использование анонимных аргументов!" class="custom-tooltip btn btn-primary btn-sm btn-danger fs-4" style="line-height: inherit;color: yellow;">⚠️</span>';
         }
-        
+
         $content .= '<div class="card mt-4 ' . $border . '">';
         $content .= '<div class="card-header d-flex justify-content-between">';
         $content .= '<div>';
@@ -134,16 +134,16 @@ class Reporter extends AbstractReport
         $content .= '</div>';
         $content .= $method;
         $content .= '</div>';
-        
+
         $content .= '<div class="card-body">';
-        
-        
+
+
         $content .= '<div class="alert alert-info" role="alert">';
         $content .= '<div class="font-monospace">';
         $content .= $route->action->description ?? 'Описание отсутствует';
         $content .= '</div>';
         $content .= '</div>';
-        
+
         if (!empty($route->action->roles)) {
             $content .= '<label class="card-text">Доступен для:</label>';
             $content .= '<div>';
@@ -152,7 +152,7 @@ class Reporter extends AbstractReport
             }
             $content .= '</div>';
         }
-        
+
         if (!empty($route->action->permissions)) {
             $content .= '<label class="card-text">Права доступа(для банковских сотрудников):</label>';
             $content .= '<div>';
@@ -161,7 +161,7 @@ class Reporter extends AbstractReport
             }
             $content .= '</div>';
         }
-        
+
         $content .= '<table class="table table-striped">';
         $content .= '<thead>';
         $content .= '<tr>';
@@ -172,27 +172,27 @@ class Reporter extends AbstractReport
         }
         $content .= '</tr>';
         $content .= '</thead>';
-        
+
         $content .= '<tbody>';
         $content .= '<tr>';
         $content .= '<th scope="row">Valid</th>';
         $content .= '<td>' . $this->getStatusBadge($route->validGuestRequest->status ?? null) . '</td>';
-        
+
         foreach ($route->requests as $slug => $request) {
             $content .= '<th scope="col">' . $this->getStatusBadge($request->status ?? null) . '</th>';
         }
         $content .= '</tr>';
-        
+
         $content .= '</tbody>';
-        
+
         $content .= '</table>';
-        
+
         $content .= '<button class="btn btn-primary btn-sm" type="button" data-button-toggle="collapse" data-collapse-target="collapse' . $hash . '" aria-expanded="false">Open</button>';
-        
+
         $content .= '</div>';
-        
+
         $content .= '<div  id="collapse' . $hash . '" class="card-footer bg-transparent collapse  ' . $border . '">';
-        
+
         if ($route->withHttp) {
             $content .= '<div class="alert alert-primary" role="alert">';
             $content .= '<h6>URL:' . $route->finalUri . '</h6>';
@@ -204,12 +204,12 @@ class Reporter extends AbstractReport
                 '</pre></div>';
             $content .= '</div>';
         }
-        
+
         $content .= '<div class="card-title font-monospace font-weight-bold">';
         $content .= '<h5>Middlewares</h5>';
         $content .= $middleware;
         $content .= '</div>';
-        
+
         if (isset($route->action->throws)) {
             $throws = collect($route->action->throws)->implode("<br>");
             $content .= '<div class="card-title font-monospace font-weight-bold">';
@@ -217,10 +217,10 @@ class Reporter extends AbstractReport
             $content .= $throws;
             $content .= '</div>';
         }
-        
-        
+
+
         $content .= '<h5>Responses</h5>';
-        
+
         $hashNoAuth = Str::uuid();
         $hashBadPractice = Str::uuid();
         $testedHash = Str::uuid();
@@ -228,7 +228,7 @@ class Reporter extends AbstractReport
         $hashList = [];
         $content .= '<nav>';
         $content .= '<div class="nav nav-tabs" id="nav-tab" role="tablist">';
-        
+
         $activeTab = 'active';
         if (count($route->action->badPractice) > 0) {
             $content .= '<button class="nav-link ' . $activeTab . '" data-button-tab="tab" data-tab-target="tabpanel' . $hashBadPractice . '" data-route-tab="' . $hash . '">' .
@@ -240,7 +240,7 @@ class Reporter extends AbstractReport
             $content .= '<button class="nav-link ' . $activeTab . '" data-button-tab="tab" data-tab-target="tabpanel' . $hashNoAuth . '" data-route-tab="' . $hash . '">No Auth</button>';
             $activeTab = '';
         }
-        
+
         foreach ($route->requests as $slug => $user) {
             $uuid = Str::uuid();
             $content .= '<button class="nav-link ' . $activeTab . '" data-button-tab="tab" data-tab-target="tabpanel' . $uuid . '" data-route-tab="' . $hash . '">' .
@@ -256,7 +256,7 @@ class Reporter extends AbstractReport
         }
         $content .= '</div>';
         $content .= '</nav>';
-        
+
         $content .= '<div class="tab-content" id="nav-tabContent">';
         $activeTabContent = 'active';
         if (count($route->action->badPractice) > 0) {
@@ -280,13 +280,13 @@ class Reporter extends AbstractReport
             $content .= '</div>';
             $content .= '</div>';
         }
-        
+
         if (isset($route->requestArguments) || isset($route->anonymousArgs) || isset($route->methodArguments)) {
             $content .= '<div id="tabpanel' . $argumentsHash . '" class="tab-pane fade show ' . $activeTabContent . '" data-route-tab-content="' . $hash . '">';
-            
+
             if (count($route->anonymousArgs) > 0) {
                 $content .= '<h5>Anonymous Args:</h5>';
-                
+
                 $content .= '<table class="table table-striped">';
                 $content .= '<thead>';
                 $content .= '<tr>';
@@ -296,21 +296,21 @@ class Reporter extends AbstractReport
                 $content .= '<th class="col-status-width" scope="col">Ex class</th>';
                 $content .= '</tr>';
                 $content .= '</thead>';
-                
+
                 $content .= '<tbody>';
-                
+
                 /** @var \Modules\Secure\Analyze\ScannedArg $anonymousArg */
                 foreach ($route->anonymousArgs as $anonymousArg) {
                     $content .= $this->renderArg($anonymousArg);
                 }
-                
+
                 $content .= '</tbody>';
                 $content .= '</table>';
             }
-            
+
             if (count($route->requestArguments) > 0) {
                 $content .= '<h5>Request Args:</h5>';
-                
+
                 $content .= '<table class="table table-striped">';
                 $content .= '<thead>';
                 $content .= '<tr>';
@@ -320,20 +320,20 @@ class Reporter extends AbstractReport
                 $content .= '<th class="col-status-width" scope="col">Ex class</th>';
                 $content .= '</tr>';
                 $content .= '</thead>';
-                
+
                 $content .= '<tbody>';
-                
+
                 foreach ($route->requestArguments as $arg) {
                     $content .= $this->renderArg($arg);
                 }
-                
+
                 $content .= '</tbody>';
                 $content .= '</table>';
             }
-    
+
             if (count($route->methodArguments) > 0) {
                 $content .= '<h5>Method Args:</h5>';
-        
+
                 $content .= '<table class="table table-striped">';
                 $content .= '<thead>';
                 $content .= '<tr>';
@@ -343,20 +343,20 @@ class Reporter extends AbstractReport
                 $content .= '<th class="col-status-width" scope="col">Ex class</th>';
                 $content .= '</tr>';
                 $content .= '</thead>';
-        
+
                 $content .= '<tbody>';
-        
+
                 foreach ($route->methodArguments as $arg) {
                     $content .= $this->renderArg($arg);
                 }
-        
+
                 $content .= '</tbody>';
                 $content .= '</table>';
             }
             $activeTabContent = '';
             $content .= '</div>';
         }
-        
+
         if (isset($route->validGuestRequest)) {
             $content .= '<div id="tabpanel' . $hashNoAuth . '" class="tab-pane fade show ' . $activeTabContent . '" data-route-tab-content="' . $hash . '">';
             $activeTabContent = '';
@@ -368,7 +368,7 @@ class Reporter extends AbstractReport
                 '</pre>';
             $content .= '</div>';
         }
-        
+
         $index = 0;
         foreach ($route->requests as $key => $user) {
             $content .= '<div id="tabpanel' . $hashList[$index++] . '" class="tab-pane fade show" data-route-tab-content="' . $hash . '">';
@@ -380,7 +380,7 @@ class Reporter extends AbstractReport
                 '</pre>';
             $content .= '</div>';
         }
-        
+
         if (isset($route->test)) {
             $content .= '<div id="tabpanel' . $testedHash . '" class="tab-pane fade show" data-route-tab-content="' . $hash . '">';
             $content .= '<pre id="fixCode" style="padding: 20px 0; background: white">' .
@@ -391,20 +391,20 @@ class Reporter extends AbstractReport
                 '</pre>';
             $content .= '</div>';
         }
-        
+
         $content .= '</div>';
-        
-        
+
+
         $content .= '</div>';
-        
+
         $content .= '</div>';
-        
+
         return $content;
     }
-    
+
     private function renderArg($arg, $childrenCount = 0)
     {
-        
+
         $space = str_repeat('&nbsp', $childrenCount);
         $space .= str_repeat('|-', $childrenCount);
         $content = '';
@@ -418,7 +418,7 @@ class Reporter extends AbstractReport
                 $content .= '<td>' . ($arg->class ?? '-') . '</td>';
                 $content .= '</tr>';
             } catch (\Throwable) {
-                dd($arg->rules);
+
             }
         }
         /** @var \Modules\Secure\Analyze\ScannedArgObject $anonymousArg */
@@ -449,7 +449,7 @@ class Reporter extends AbstractReport
         }
         return $content;
     }
-    
+
     private function getStatusBadge($statusCode)
     {
         $status = '-';
@@ -468,7 +468,7 @@ class Reporter extends AbstractReport
         }
         return $status;
     }
-    
+
     /**
      * @return string
      */

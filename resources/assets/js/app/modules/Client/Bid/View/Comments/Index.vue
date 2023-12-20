@@ -1,6 +1,6 @@
 <template>
   <div class="content">
-    <div class="">
+    <div>
       <div class="content-head">
         <h2 class="content-head_title">
           {{ $store.getters['user/isEmployee'] ? 'Внутренние комментарии' : 'Внутренние заметки' }}

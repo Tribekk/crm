@@ -56,7 +56,7 @@ export default {
 <style lang="scss" scoped>
 .birthday-modal {
   padding: 20px 40px;
-  box-shadow: 0px 5px 20px rgba(51, 51, 51, 0.05);
+  box-shadow: 0 5px 20px rgba(51, 51, 51, 0.05);
   border-radius: 16px;
   display: flex;
   align-items: center;

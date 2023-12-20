@@ -1,49 +1,9 @@
 <template>
-  <div class="content ">
-    <div class="page-head-card full-width__outer bg-mint ">
-      <div class="full-width__inner">
-
-        <div class="create-bid-dashboard">
-          <div class="create-bid-dashboard-content">
-            <router-link
-              tabindex="0"
-              aria-label="В каталог"
-              class="create-bid-dashboard-link"
-              :to="{name:'create-bid'}"
-            >
-              <span
-                aria-hidden="true"
-                class="create-bid-dashboard-link__back"
-              >
-                <svg focusable="false" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path
-                  fill-rule="evenodd" clip-rule="evenodd"
-                  d="M14.121 8.707a1 1 0 0 0-1.414-1.414L8 12l4.707 4.707a1 1 0 0 0 1.414-1.414L10.828 12l3.293-3.293Z"></path>
-                </svg>
-              </span>
-              <span class="create-bid-dashboard-link__title">В каталог</span>
-            </router-link>
-            <div class="create-bid-dashboard-card">
-              <h1 class="create-bid-dashboard-title">
-                Корпоративная банковская гарантия
-              </h1>
-              <div class="create-bid-dashboard-description">
-                <p>
-                  Лучшие условия для участников закупок
-                </p>
-              </div>
-            </div>
-          </div>
-          <img
-            src="@/images/illustrations/big-product.png"
-            alt=""
-            role="presentation"
-            class="create-bid-dashboard-image"
-          >
-
-        </div>
-
-      </div>
-    </div>
+  <div class="content">
+    <create-product-header title="Корпоративная банковская гарантия"
+                           description="Лучшие условия для участников закупок"
+                           image="big-product"
+    />
 
     <ValidationObserver ref="createBidForm">
 
@@ -443,6 +403,8 @@ import {ContractTypesEnum} from "@/js/api/Enums/ContractTypesEnum";
 import {format} from "date-fns";
 import ModalLoaderCreatingBid from "@app/modules/Client/Bid/Create/Components/ModalLoaderCreatingBid.vue";
 import ApiBidService from "@/js/api/BidService";
+import ReturnRoute from "@app/Page/Bid/Create/_components/ReturnRoute.vue";
+import CreateProductHeader from "@app/Page/Bid/Create/_components/CreateProductHeader.vue";
 
 localize("ru_not", ru_not);
 extend("required", required);
@@ -479,6 +441,8 @@ extend("inn_valid", {
 export default {
   name: "CreateBg",
   components: {
+    CreateProductHeader,
+    ReturnRoute,
     ModalLoaderCreatingBid,
     SvgAccept, YoCheckbox, YoDatePicker,
     SvgSuccess,
@@ -504,7 +468,7 @@ export default {
       auctionNotHeld: false,
       minDate: null,
       bid: {
-        contractType: 17,
+        contractType: ContractTypesEnum.CORPORATE.id,
         execSum: null,
         purchase: null,
         biddingLaw: null,
@@ -518,7 +482,7 @@ export default {
         customer: {
           inn: null
         }
-      }
+      },
     }
   },
   created() {
@@ -553,15 +517,6 @@ export default {
     /** Данные заказчика получены */
     hasCustomerData() {
       return this.bid.customer.fullName;
-    },
-
-    /**
-     * Есть ли у выбранного типа контракта закупка
-     *
-     * @returns {boolean}
-     */
-    shouldHavePurchase() {
-      return this.bid.contractType === ContractTypesEnum.KG.id;
     },
   },
   methods: {
@@ -726,11 +681,6 @@ export default {
         return;
       }
 
-      if (!this.customerLoaded && this.shouldHavePurchase) {
-        this.$toast.error("Не удалось получить данные по заказчику! Попробуйте ввести ИНН заново");
-        return;
-      }
-
       this.$refs.modalLoaderCreatingBid.show();
 
       ApiBidService.create(this.bid)
@@ -759,113 +709,6 @@ export default {
 
 <style lang="scss" scoped>
 
-.create-bid-dashboard {
-  position: relative;
-  padding-bottom: 32px;
-}
-
-.create-bid-dashboard-content {
-  position: relative;
-  z-index: 1;
-  width: 550px;
-}
-
-@media (min-width: 736px) and (max-width: 1359.98px) {
-  .create-bid-dashboard-content {
-    width: 415px;
-  }
-}
-
-.create-bid-dashboard-card {
-  margin-top: 4px;
-  margin-bottom: 24px;
-  display: flex;
-  flex-direction: column;
-}
-
-@media (max-width: 735.98px) {
-  .create-bid-dashboard-content {
-    width: 100%;
-  }
-}
-
-.create-bid-dashboard-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 0px;
-  cursor: pointer;
-  outline: none;
-  text-decoration: none;
-  color: rgb(38, 38, 38);
-  background-color: transparent;
-  max-width: 100%;
-  margin: 16px 16px 8px 0px;
-
-  &__title {
-    text-align: left;
-    font-weight: 400;
-    font-size: 15px;
-    line-height: 20px;
-    letter-spacing: -0.3px;
-    color: rgb(38, 38, 38);
-    margin: 0px;
-    padding: 0px;
-    color: rgb(38, 38, 38);
-  }
-
-  &__back {
-    text-decoration: none;
-    display: inline-block;
-    position: relative;
-    overflow: hidden;
-    box-sizing: content-box;
-    vertical-align: text-top;
-    flex: 0 0 auto;
-    width: 20px;
-    height: 20px;
-    margin-right: 8px;
-  }
-}
-
-.create-bid-dashboard-title {
-  text-align: left;
-  margin: 0px;
-  padding: 0px;
-  font-weight: 600;
-  color: rgb(38, 38, 38);
-  font-size: 34px;
-  line-height: 40px;
-  letter-spacing: -0.3px;
-}
-
-.create-bid-dashboard-description {
-  margin-top: 12px;
-}
-
-.create-bid-dashboard-image {
-  position: absolute;
-  bottom: 0px;
-  right: 0px;
-  max-height: 280px;
-  height: 100%;
-  transform: translateX(calc(60% - 150px));
-}
-
-@media (max-width: 735.98px) {
-  .create-bid-dashboard-image {
-    display: none;
-  }
-}
-
-
-@media (min-width: 736px) and (max-width: 1359.98px) {
-
-  .create-bid-dashboard-image {
-    height: 95%;
-    transform: translateX(50%);
-  }
-}
-
 .product-card {
   padding: 20px;
   height: 100%;
@@ -875,7 +718,7 @@ export default {
   border: 1px solid rgba(38, 38, 38, 0.08);
   background: rgb(255, 255, 255);
   border-radius: 12px;
-  box-shadow: rgba(38, 38, 38, 0.04) 0px 1px 2px, rgba(38, 38, 38, 0.16) 0px 2px 4px;
+  box-shadow: rgba(38, 38, 38, 0.04) 0 1px 2px, rgba(38, 38, 38, 0.16) 0 2px 4px;
 
   &__title {
     font-size: 19px;
@@ -883,15 +726,15 @@ export default {
     line-height: 24px;
     letter-spacing: -0.3px;
     text-align: left;
-    margin: 0px;
-    padding: 0px;
+    margin: 0;
+    padding: 0;
     font-weight: 600;
     color: rgb(38, 38, 38);
   }
 
   &__description {
-    padding: 0px;
-    margin: 12px 0px;
+    padding: 0;
+    margin: 12px 0;
     color: rgba(38, 38, 38, 0.7);
     font-family: SBSans, Arial, Helvetica, sans-serif;
     text-align: left;
@@ -921,7 +764,7 @@ export default {
     line-height: 16px;
     letter-spacing: -0.3px;
     color: rgb(255, 255, 255);
-    margin: 0px;
+    margin: 0;
     padding: 4px 8px;
     background-color: rgb(var(--color-primary));
     border-radius: 10px;

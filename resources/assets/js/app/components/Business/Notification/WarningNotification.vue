@@ -1,6 +1,6 @@
 <template>
   <div v-if="hideNotificationWarning() && show" class="warning-notification">
-    <div class="">
+    <div>
       Важные изменения о временном изменении в процессе выдачи гарантий <b>ОТП-Банка</b> -
       <b class="cursor-pointer" @click="$refs.modalWarning.show()">Подробнее</b>
     </div>

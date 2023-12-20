@@ -1,0 +1,410 @@
+<template>
+  <div class="content">
+    <create-product-header title="Корпоративный кредит"
+                           description="Решение в течении дня"
+                           image="big-product"
+    />
+
+    <ValidationObserver ref="createBidForm">
+
+      <div class="box p-5 mt-6">
+        <div class="grid grid-cols-12 gap-6">
+          <div class="col-span-12 md:col-span-3">
+            <div class="form-group">
+              <label for="entityInn">ИНН Клиента</label>
+              <validation-provider
+                v-slot="v"
+                :rules="{required: true, is_inn: true, inn_valid: true}"
+                ref="validationProvider"
+                name="entity.inn"
+              >
+                <div class="input-group">
+                  <input
+                    v-model="bid.entity.inn"
+                    @change="entityInnChange"
+                    :disabled="isDataLoading"
+                    :class="{ _error: v.failed }"
+                    id="entityInn"
+                    name="inn"
+                    pattern="\d*"
+                    type="text"
+                    class="_hide_arrow form-control"
+                    placeholder="ИНН"
+                    v-mask="'############'"
+                    autocomplete="off"
+                  />
+                  <loader
+                    v-if="isDataLoading"
+                    :background="true"
+                    height="30"
+                    width="30"
+                  />
+                  <svg-success
+                    v-if="isDataLoaded && !v.errors[0]"
+                    v-tooltip="{ content: tooltip, html: true }"
+                    class="text-gray-400 input-group_icon text-success"
+                  />
+                </div>
+                <span v-if="v.errors[0]" class="error_text">{{ v.errors[0] }}</span>
+              </validation-provider>
+            </div>
+          </div>
+          <div class="col-span-12 md:col-span-3">
+            <div class="form-group">
+              <label>Тип банковской гарантии</label>
+              <validation-provider name="bgType" rules="required" v-slot="v">
+                <select
+                  v-model="bid.bgType"
+                  :class="{_error:v.failed}"
+                  id="bgType"
+                  class="form-select"
+                >
+                  <option disabled>Выбрать пункт</option>
+                  <option
+                    v-for="type in bgTypeListForContractType"
+                    :key="type.id"
+                    :value="type.id"
+                  >
+                    {{ type.name }}
+                  </option>
+                </select>
+                <span class="error_text">{{ v.errors[0] }}</span>
+              </validation-provider>
+            </div>
+          </div>
+          <div class="col-span-12 md:col-span-3">
+            <div class="form-group">
+              <label>Требуемая сумма, ₽</label>
+              <validation-provider
+                name="execSum"
+                :rules="{required: true, min_value:10}"
+                v-slot="v"
+              >
+                <currency-input
+                  v-model="bid.execSum"
+                  :class="{_error:v.failed}"
+                  pattern="\d*"
+                  type="text"
+                  class="form-control"
+                />
+                <span v-if="v.errors[0]" class="error_text">{{ v.errors[0] }}</span>
+              </validation-provider>
+            </div>
+          </div>
+          <div class="col-span-12 md:col-span-3">
+            <div class="form-group">
+              <label>Дата окончания</label>
+              <validation-provider name="dateFinish" rules="required" v-slot="v">
+                <yo-date-picker
+                  v-model="bid.dateFinish"
+                  format="DD.MM.YYYY"
+                  name="dateFinish"
+                  placeholder="дд.мм.гггг"
+                  :minDate="minDate"
+                  :customClass="{_error:v.failed}"
+                />
+                <span class="error_text">{{ v.errors[0] }}</span>
+              </validation-provider>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <template v-if="isDataLoaded">
+        <h2 class="font-medium text-2xl mt-6">
+          Клиент
+        </h2>
+        <div class="box p-5 mt-6">
+          <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 md:col-span-6 xl:col-span-5">
+              <div class="form-group">
+                <label for="entityInn">Наименование</label>
+                <div class="text-xl">
+                  {{ bid.entity.shortName }}
+                </div>
+                <div
+                  v-if="bid.entity.status.dissolved"
+                  v-tooltip="{ content: bid.entity.status.statusString}"
+                  class="text-danger flex items-center my-2"
+                >
+                  <svg-info class="mr-2"/>
+                  Организация ликвидирована
+                </div>
+                <div
+                  v-if="bid.entity.status.dissolving || bid.entity.status.bankrupting || bid.entity.status.reorganizing"
+                  class="text-warning flex items-center my-2"
+                >
+                  <svg-info class="mr-2"/>
+                  {{ bid.entity.status.statusString }}
+                </div>
+              </div>
+            </div>
+            <div class="col-span-12 md:col-span-6 xl:col-span-5">
+              <div class="form-group">
+                <label for="entityInn">ИНН / КПП</label>
+                <div class="text-base">
+                  {{ bid.entity.inn }} / {{ bid.entity.kpp }}
+                </div>
+              </div>
+              <div class="form-group mt-2">
+                <label for="entityInn">Руководитель</label>
+                <div class="text-base">
+                  {{ bid.entity.headFio }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </ValidationObserver>
+    <button @click="createBid" class="btn btn-primary mt-4 btn-lg">
+      Создать заявку
+    </button>
+
+    <modal-loader-creating-bid ref="modalLoaderCreatingBid"/>
+  </div>
+</template>
+
+<script>
+import _ from 'lodash';
+import {ValidationProvider, ValidationObserver} from "vee-validate";
+import {required, min_value} from "vee-validate/dist/rules";
+import {isUl, isIp} from "@app/util/helper";
+import ru_not from "@app/util/validate/messages-empty.json";
+import {extend, localize} from "vee-validate";
+import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
+import SvgInfo from "@app/components/svg/SvgInfo.vue";
+import {mask} from "vue-the-mask";
+import {BgTypesEnum} from "@/js/api/Enums/BgTypesEnum";
+import ApiEntityService from "@/js/api/EntityService";
+import SvgSuccess from "@app/components/svg/SvgSuccess.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
+import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
+import SvgAccept from "@app/components/svg/SvgAccept.vue";
+import {ContractTypesEnum} from "@/js/api/Enums/ContractTypesEnum";
+import {format} from "date-fns";
+import ModalLoaderCreatingBid from "@app/modules/Client/Bid/Create/Components/ModalLoaderCreatingBid.vue";
+import ApiBidService from "@/js/api/BidService";
+import ReturnRoute from "@app/Page/Bid/Create/_components/ReturnRoute.vue";
+import CreateProductHeader from "@app/Page/Bid/Create/_components/CreateProductHeader.vue";
+
+localize("ru_not", ru_not);
+extend("required", required);
+extend('min_value', min_value);
+extend("is_inn", {
+  validate: (value) => {
+    return value.length === 10 || value.length === 12
+  },
+  message: 'ИНН должен содержать 10 или 12 символов'
+});
+extend('exec_sum_max_value', {
+  validate: (value, finalPrice) => {
+    return value <= finalPrice
+  },
+  message: 'Требуемая сумма не может быть больше цены контракта'
+});
+extend("is_not", (value, args) => {
+  if (args[0] === "undefined") {
+    return true;
+  }
+  return args[0] === value ? "ИНН не должен совпадать с бенифициаром" : true;
+});
+
+extend("inn_valid", {
+  validate: async (value, args) => {
+    const promise = args[0];
+    if (promise) {
+      return await promise;
+    }
+    return true;
+  },
+  message: 'Не удалось получить данные',
+});
+export default {
+  name: "CreateCredit",
+  components: {
+    CreateProductHeader,
+    ReturnRoute,
+    ModalLoaderCreatingBid,
+    SvgAccept, YoCheckbox, YoDatePicker,
+    SvgSuccess,
+    ValidationProvider,
+    ValidationObserver,
+    SvgInfo,
+    Loader
+  },
+  directives: {
+    mask,
+  },
+  data() {
+    return {
+      isDataLoaded: false,
+      isDataLoading: false,
+      minDate: null,
+      bid: {
+        contractType: ContractTypesEnum.CORPORATE_CREDIT.id,
+        execSum: null,
+        bgType: BgTypesEnum.CREDIT_ONCE.id,
+        entity: {
+          inn: null
+        },
+      }
+    }
+  },
+  created() {
+    this.minDate = format(new Date(), "yyyy-MM-dd");
+  },
+  computed: {
+    tooltip() {
+      if (this.bid.entity.inn.toString().length === 12) {
+        return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${this.bid.entity.shortName}</div>` : '')
+          + (this.bid.entity.ogrn ? `<div><b>ОГРНИП:</b> ${this.bid.entity.ogrn}</div>` : '');
+      }
+      return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${this.bid.entity.shortName}</div>` : '')
+        + (this.bid.entity.ogrn ? `<div><b>ОГРН:</b> ${this.bid.entity.ogrn}</div>` : '')
+        + (this.bid.entity.kpp ? `<div><b>КПП:</b> ${this.bid.entity.kpp}</div>` : '');
+    },
+    /** Получить список типов БГ для текущего типа контракта */
+    bgTypeListForContractType() {
+      return Object.values(BgTypesEnum).filter(type => {
+        return (
+          type.contract_types.indexOf(parseInt(this.bid.contractType)) !== -1
+        );
+      });
+    },
+  },
+  methods: {
+    /**
+     * Загрузка данные заявителя по ИНН
+     */
+    async entityInnChange() {
+      this.isDataLoaded = false;
+      if (!(isUl(this.bid.entity.inn) || isIp(this.bid.entity.inn))) {
+        return;
+      }
+
+      this.isDataLoading = true;
+
+      this.promise = ApiEntityService.getEntityShortInfo(this.bid.entity.inn).then(result => {
+        this.bid.entity = result;
+        this.isDataLoaded = true;
+        this.entityLoaded = true;
+        return true;
+      }).catch(() => {
+        return false;
+      }).finally(() => {
+        this.isDataLoading = false;
+      });
+
+      return this.promise;
+    },
+
+    /**
+     * Создание заявки
+     */
+    async createBid() {
+      const success = await this.$refs.createBidForm.validate();
+
+      if (!success) {
+        return;
+      }
+
+      if (!this.entityLoaded && !this.$store.getters["user/isClient"]) {
+        this.$toast.error("Не удалось получить данные по клиенту! Попробуйте ввести ИНН заново");
+        return;
+      }
+
+      this.$refs.modalLoaderCreatingBid.show();
+
+      ApiBidService.create(this.bid).then(result => {
+        this.$refs.modalLoaderCreatingBid.hide();
+        this.$router.push({
+          name: "client-bid-card",
+          params: {id: result.bidId},
+          query: {new: true}
+        });
+      }).catch(result => {
+        this.$refs.modalLoaderCreatingBid.hide();
+      }).finally(() => {
+        this.$loader.hide();
+      });
+    },
+
+    goToBidList() {
+      this.$router.push({name: 'bid-list'});
+    },
+  }
+};
+</script>
+
+<style lang="scss" scoped>
+
+.product-card {
+  padding: 20px;
+  height: 100%;
+  min-height: 164px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(38, 38, 38, 0.08);
+  background: rgb(255, 255, 255);
+  border-radius: 12px;
+  box-shadow: rgba(38, 38, 38, 0.04) 0 1px 2px, rgba(38, 38, 38, 0.16) 0 2px 4px;
+
+  &__title {
+    font-size: 19px;
+    font-family: SBSansDisplay, SBSans, Arial, Helvetica, sans-serif;
+    line-height: 24px;
+    letter-spacing: -0.3px;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+    font-weight: 600;
+    color: rgb(38, 38, 38);
+  }
+
+  &__description {
+    padding: 0;
+    margin: 12px 0;
+    color: rgba(38, 38, 38, 0.7);
+    font-family: SBSans, Arial, Helvetica, sans-serif;
+    text-align: left;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.3px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 194px;
+  }
+
+  &__image {
+    position: absolute;
+    top: 30px;
+    right: 32px;
+    height: 110px;
+  }
+
+  &__feature {
+    text-align: left;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: -0.3px;
+    color: rgb(255, 255, 255);
+    margin: 0;
+    padding: 4px 8px;
+    background-color: rgb(var(--color-primary));
+    border-radius: 10px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .product-card__title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+}
+</style>

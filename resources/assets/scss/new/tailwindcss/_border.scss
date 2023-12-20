@@ -1,5 +1,5 @@
 .rounded-none {
-  border-radius: 0px;
+  border-radius: 0;
 }
 
 .rounded-sm {
@@ -35,8 +35,8 @@
 }
 
 .rounded-t-none {
-  border-top-left-radius: 0px;
-  border-top-right-radius: 0px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 .rounded-t-sm {
@@ -80,8 +80,8 @@
 }
 
 .rounded-r-none {
-  border-top-right-radius: 0px;
-  border-bottom-right-radius: 0px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .rounded-r-sm {
@@ -125,8 +125,8 @@
 }
 
 .rounded-b-none {
-  border-bottom-right-radius: 0px;
-  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
 }
 
 .rounded-b-sm {
@@ -170,8 +170,8 @@
 }
 
 .rounded-l-none {
-  border-top-left-radius: 0px;
-  border-bottom-left-radius: 0px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
 }
 
 .rounded-l-sm {
@@ -215,7 +215,7 @@
 }
 
 .rounded-tl-none {
-  border-top-left-radius: 0px;
+  border-top-left-radius: 0;
 }
 
 .rounded-tl-sm {
@@ -251,7 +251,7 @@
 }
 
 .rounded-tr-none {
-  border-top-right-radius: 0px;
+  border-top-right-radius: 0;
 }
 
 .rounded-tr-sm {
@@ -287,7 +287,7 @@
 }
 
 .rounded-br-none {
-  border-bottom-right-radius: 0px;
+  border-bottom-right-radius: 0;
 }
 
 .rounded-br-sm {
@@ -323,7 +323,7 @@
 }
 
 .rounded-bl-none {
-  border-bottom-left-radius: 0px;
+  border-bottom-left-radius: 0;
 }
 
 .rounded-bl-sm {
@@ -359,7 +359,7 @@
 }
 
 .border-0 {
-  border-width: 0px;
+  border-width: 0;
 }
 
 .border-2 {
@@ -379,7 +379,7 @@
 }
 
 .border-t-0 {
-  border-top-width: 0px;
+  border-top-width: 0;
 }
 
 .border-t-2 {
@@ -399,7 +399,7 @@
 }
 
 .border-r-0 {
-  border-right-width: 0px;
+  border-right-width: 0;
 }
 
 .border-r-2 {
@@ -419,7 +419,7 @@
 }
 
 .border-b-0 {
-  border-bottom-width: 0px;
+  border-bottom-width: 0;
 }
 
 .border-b-1 {
@@ -447,7 +447,7 @@
 }
 
 .border-l-0 {
-  border-left-width: 0px;
+  border-left-width: 0;
 }
 
 .border-l-2 {
@@ -644,7 +644,7 @@
 /*sm - .sm\: */
 @media (min-width: 640px) {
   .sm\:rounded-none {
-    border-radius: 0px;
+    border-radius: 0;
   }
 
   .sm\:rounded-sm {
@@ -680,8 +680,8 @@
   }
 
   .sm\:rounded-t-none {
-    border-top-left-radius: 0px;
-    border-top-right-radius: 0px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 
   .sm\:rounded-t-sm {
@@ -725,8 +725,8 @@
   }
 
   .sm\:rounded-r-none {
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
   .sm\:rounded-r-sm {
@@ -770,8 +770,8 @@
   }
 
   .sm\:rounded-b-none {
-    border-bottom-right-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .sm\:rounded-b-sm {
@@ -815,8 +815,8 @@
   }
 
   .sm\:rounded-l-none {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .sm\:rounded-l-sm {
@@ -860,7 +860,7 @@
   }
 
   .sm\:rounded-tl-none {
-    border-top-left-radius: 0px;
+    border-top-left-radius: 0;
   }
 
   .sm\:rounded-tl-sm {
@@ -896,7 +896,7 @@
   }
 
   .sm\:rounded-tr-none {
-    border-top-right-radius: 0px;
+    border-top-right-radius: 0;
   }
 
   .sm\:rounded-tr-sm {
@@ -932,7 +932,7 @@
   }
 
   .sm\:rounded-br-none {
-    border-bottom-right-radius: 0px;
+    border-bottom-right-radius: 0;
   }
 
   .sm\:rounded-br-sm {
@@ -968,7 +968,7 @@
   }
 
   .sm\:rounded-bl-none {
-    border-bottom-left-radius: 0px;
+    border-bottom-left-radius: 0;
   }
 
   .sm\:rounded-bl-sm {
@@ -1004,7 +1004,7 @@
   }
 
   .sm\:border-0 {
-    border-width: 0px;
+    border-width: 0;
   }
 
   .sm\:border-2 {
@@ -1024,7 +1024,7 @@
   }
 
   .sm\:border-t-0 {
-    border-top-width: 0px;
+    border-top-width: 0;
   }
 
   .sm\:border-t-2 {
@@ -1044,7 +1044,7 @@
   }
 
   .sm\:border-r-0 {
-    border-right-width: 0px;
+    border-right-width: 0;
   }
 
   .sm\:border-r-2 {
@@ -1064,7 +1064,7 @@
   }
 
   .sm\:border-b-0 {
-    border-bottom-width: 0px;
+    border-bottom-width: 0;
   }
 
   .sm\:border-b-2 {
@@ -1084,7 +1084,7 @@
   }
 
   .sm\:border-l-0 {
-    border-left-width: 0px;
+    border-left-width: 0;
   }
 
   .sm\:border-l-2 {
@@ -1195,7 +1195,7 @@
 /*md - .md\:*/
 @media (min-width: 768px) {
   .md\:rounded-none {
-    border-radius: 0px;
+    border-radius: 0;
   }
 
   .md\:rounded-sm {
@@ -1231,8 +1231,8 @@
   }
 
   .md\:rounded-t-none {
-    border-top-left-radius: 0px;
-    border-top-right-radius: 0px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 
   .md\:rounded-t-sm {
@@ -1276,8 +1276,8 @@
   }
 
   .md\:rounded-r-none {
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
   .md\:rounded-r-sm {
@@ -1321,8 +1321,8 @@
   }
 
   .md\:rounded-b-none {
-    border-bottom-right-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .md\:rounded-b-sm {
@@ -1366,8 +1366,8 @@
   }
 
   .md\:rounded-l-none {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .md\:rounded-l-sm {
@@ -1411,7 +1411,7 @@
   }
 
   .md\:rounded-tl-none {
-    border-top-left-radius: 0px;
+    border-top-left-radius: 0;
   }
 
   .md\:rounded-tl-sm {
@@ -1447,7 +1447,7 @@
   }
 
   .md\:rounded-tr-none {
-    border-top-right-radius: 0px;
+    border-top-right-radius: 0;
   }
 
   .md\:rounded-tr-sm {
@@ -1483,7 +1483,7 @@
   }
 
   .md\:rounded-br-none {
-    border-bottom-right-radius: 0px;
+    border-bottom-right-radius: 0;
   }
 
   .md\:rounded-br-sm {
@@ -1519,7 +1519,7 @@
   }
 
   .md\:rounded-bl-none {
-    border-bottom-left-radius: 0px;
+    border-bottom-left-radius: 0;
   }
 
   .md\:rounded-bl-sm {
@@ -1555,7 +1555,7 @@
   }
 
   .md\:border-0 {
-    border-width: 0px;
+    border-width: 0;
   }
 
   .md\:border-2 {
@@ -1575,7 +1575,7 @@
   }
 
   .md\:border-t-0 {
-    border-top-width: 0px;
+    border-top-width: 0;
   }
 
   .md\:border-t-2 {
@@ -1595,7 +1595,7 @@
   }
 
   .md\:border-r-0 {
-    border-right-width: 0px;
+    border-right-width: 0;
   }
 
   .md\:border-r-2 {
@@ -1615,7 +1615,7 @@
   }
 
   .md\:border-b-0 {
-    border-bottom-width: 0px;
+    border-bottom-width: 0;
   }
 
   .md\:border-b-2 {
@@ -1635,7 +1635,7 @@
   }
 
   .md\:border-l-0 {
-    border-left-width: 0px;
+    border-left-width: 0;
   }
 
   .md\:border-l-2 {
@@ -1746,7 +1746,7 @@
 /*lg - .lg\:*/
 @media (min-width: 1024px) {
   .lg\:rounded-none {
-    border-radius: 0px;
+    border-radius: 0;
   }
 
   .lg\:rounded-sm {
@@ -1782,8 +1782,8 @@
   }
 
   .lg\:rounded-t-none {
-    border-top-left-radius: 0px;
-    border-top-right-radius: 0px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 
   .lg\:rounded-t-sm {
@@ -1827,8 +1827,8 @@
   }
 
   .lg\:rounded-r-none {
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
   .lg\:rounded-r-sm {
@@ -1872,8 +1872,8 @@
   }
 
   .lg\:rounded-b-none {
-    border-bottom-right-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .lg\:rounded-b-sm {
@@ -1917,8 +1917,8 @@
   }
 
   .lg\:rounded-l-none {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .lg\:rounded-l-sm {
@@ -1962,7 +1962,7 @@
   }
 
   .lg\:rounded-tl-none {
-    border-top-left-radius: 0px;
+    border-top-left-radius: 0;
   }
 
   .lg\:rounded-tl-sm {
@@ -1998,7 +1998,7 @@
   }
 
   .lg\:rounded-tr-none {
-    border-top-right-radius: 0px;
+    border-top-right-radius: 0;
   }
 
   .lg\:rounded-tr-sm {
@@ -2034,7 +2034,7 @@
   }
 
   .lg\:rounded-br-none {
-    border-bottom-right-radius: 0px;
+    border-bottom-right-radius: 0;
   }
 
   .lg\:rounded-br-sm {
@@ -2070,7 +2070,7 @@
   }
 
   .lg\:rounded-bl-none {
-    border-bottom-left-radius: 0px;
+    border-bottom-left-radius: 0;
   }
 
   .lg\:rounded-bl-sm {
@@ -2106,7 +2106,7 @@
   }
 
   .lg\:border-0 {
-    border-width: 0px;
+    border-width: 0;
   }
 
   .lg\:border-2 {
@@ -2126,7 +2126,7 @@
   }
 
   .lg\:border-t-0 {
-    border-top-width: 0px;
+    border-top-width: 0;
   }
 
   .lg\:border-t-2 {
@@ -2146,7 +2146,7 @@
   }
 
   .lg\:border-r-0 {
-    border-right-width: 0px;
+    border-right-width: 0;
   }
 
   .lg\:border-r-2 {
@@ -2166,7 +2166,7 @@
   }
 
   .lg\:border-b-0 {
-    border-bottom-width: 0px;
+    border-bottom-width: 0;
   }
 
   .lg\:border-b-2 {
@@ -2186,7 +2186,7 @@
   }
 
   .lg\:border-l-0 {
-    border-left-width: 0px;
+    border-left-width: 0;
   }
 
   .lg\:border-l-2 {
@@ -2297,7 +2297,7 @@
 /*xl - .xl\:*/
 @media (min-width: 1280px) {
   .xl\:rounded-none {
-    border-radius: 0px;
+    border-radius: 0;
   }
 
   .xl\:rounded-sm {
@@ -2333,8 +2333,8 @@
   }
 
   .xl\:rounded-t-none {
-    border-top-left-radius: 0px;
-    border-top-right-radius: 0px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 
   .xl\:rounded-t-sm {
@@ -2378,8 +2378,8 @@
   }
 
   .xl\:rounded-r-none {
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
   .xl\:rounded-r-sm {
@@ -2423,8 +2423,8 @@
   }
 
   .xl\:rounded-b-none {
-    border-bottom-right-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .xl\:rounded-b-sm {
@@ -2468,8 +2468,8 @@
   }
 
   .xl\:rounded-l-none {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .xl\:rounded-l-sm {
@@ -2513,7 +2513,7 @@
   }
 
   .xl\:rounded-tl-none {
-    border-top-left-radius: 0px;
+    border-top-left-radius: 0;
   }
 
   .xl\:rounded-tl-sm {
@@ -2549,7 +2549,7 @@
   }
 
   .xl\:rounded-tr-none {
-    border-top-right-radius: 0px;
+    border-top-right-radius: 0;
   }
 
   .xl\:rounded-tr-sm {
@@ -2585,7 +2585,7 @@
   }
 
   .xl\:rounded-br-none {
-    border-bottom-right-radius: 0px;
+    border-bottom-right-radius: 0;
   }
 
   .xl\:rounded-br-sm {
@@ -2621,7 +2621,7 @@
   }
 
   .xl\:rounded-bl-none {
-    border-bottom-left-radius: 0px;
+    border-bottom-left-radius: 0;
   }
 
   .xl\:rounded-bl-sm {
@@ -2657,7 +2657,7 @@
   }
 
   .xl\:border-0 {
-    border-width: 0px;
+    border-width: 0;
   }
 
   .xl\:border-2 {
@@ -2677,7 +2677,7 @@
   }
 
   .xl\:border-t-0 {
-    border-top-width: 0px;
+    border-top-width: 0;
   }
 
   .xl\:border-t-2 {
@@ -2697,7 +2697,7 @@
   }
 
   .xl\:border-r-0 {
-    border-right-width: 0px;
+    border-right-width: 0;
   }
 
   .xl\:border-r-2 {
@@ -2717,7 +2717,7 @@
   }
 
   .xl\:border-b-0 {
-    border-bottom-width: 0px;
+    border-bottom-width: 0;
   }
 
   .xl\:border-b-2 {
@@ -2737,7 +2737,7 @@
   }
 
   .xl\:border-l-0 {
-    border-left-width: 0px;
+    border-left-width: 0;
   }
 
   .xl\:border-l-2 {
@@ -2849,7 +2849,7 @@
 /*2xl - .\32xl\:*/
 @media (min-width: 1536px) {
   .\32xl\:rounded-none {
-    border-radius: 0px;
+    border-radius: 0;
   }
 
   .\32xl\:rounded-sm {
@@ -2885,8 +2885,8 @@
   }
 
   .\32xl\:rounded-t-none {
-    border-top-left-radius: 0px;
-    border-top-right-radius: 0px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 
   .\32xl\:rounded-t-sm {
@@ -2930,8 +2930,8 @@
   }
 
   .\32xl\:rounded-r-none {
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
   .\32xl\:rounded-r-sm {
@@ -2975,8 +2975,8 @@
   }
 
   .\32xl\:rounded-b-none {
-    border-bottom-right-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .\32xl\:rounded-b-sm {
@@ -3020,8 +3020,8 @@
   }
 
   .\32xl\:rounded-l-none {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .\32xl\:rounded-l-sm {
@@ -3065,7 +3065,7 @@
   }
 
   .\32xl\:rounded-tl-none {
-    border-top-left-radius: 0px;
+    border-top-left-radius: 0;
   }
 
   .\32xl\:rounded-tl-sm {
@@ -3101,7 +3101,7 @@
   }
 
   .\32xl\:rounded-tr-none {
-    border-top-right-radius: 0px;
+    border-top-right-radius: 0;
   }
 
   .\32xl\:rounded-tr-sm {
@@ -3137,7 +3137,7 @@
   }
 
   .\32xl\:rounded-br-none {
-    border-bottom-right-radius: 0px;
+    border-bottom-right-radius: 0;
   }
 
   .\32xl\:rounded-br-sm {
@@ -3173,7 +3173,7 @@
   }
 
   .\32xl\:rounded-bl-none {
-    border-bottom-left-radius: 0px;
+    border-bottom-left-radius: 0;
   }
 
   .\32xl\:rounded-bl-sm {
@@ -3209,7 +3209,7 @@
   }
 
   .\32xl\:border-0 {
-    border-width: 0px;
+    border-width: 0;
   }
 
   .\32xl\:border-2 {
@@ -3229,7 +3229,7 @@
   }
 
   .\32xl\:border-t-0 {
-    border-top-width: 0px;
+    border-top-width: 0;
   }
 
   .\32xl\:border-t-2 {
@@ -3249,7 +3249,7 @@
   }
 
   .\32xl\:border-r-0 {
-    border-right-width: 0px;
+    border-right-width: 0;
   }
 
   .\32xl\:border-r-2 {
@@ -3269,7 +3269,7 @@
   }
 
   .\32xl\:border-b-0 {
-    border-bottom-width: 0px;
+    border-bottom-width: 0;
   }
 
   .\32xl\:border-b-2 {
@@ -3289,7 +3289,7 @@
   }
 
   .\32xl\:border-l-0 {
-    border-left-width: 0px;
+    border-left-width: 0;
   }
 
   .\32xl\:border-l-2 {

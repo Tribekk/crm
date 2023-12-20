@@ -7,7 +7,7 @@
       <loader v-if="loading" :background="true" background-theme="_background_white"/>
       <ValidationObserver ref="resetPasswordForm">
         <div class="intro-x mt-8">
-          <div class="">
+          <div>
             <label for="email">Введите email</label>
             <validation-provider name="email" rules="required" v-slot="v">
               <input

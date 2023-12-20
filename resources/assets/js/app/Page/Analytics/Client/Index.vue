@@ -1,6 +1,6 @@
 <template>
   <div class="content">
-    <div class="">
+    <div>
       <div class="page-body-wrapper">
         <ul class="nav nav-tabs" role="tablist">
           <li class="nav-item" role="presentation">

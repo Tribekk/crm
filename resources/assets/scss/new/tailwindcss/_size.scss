@@ -3,7 +3,7 @@
 }
 
 .h-0 {
-  height: 0px;
+  height: 0;
 }
 
 .h-1 {
@@ -215,7 +215,7 @@
 }
 
 .max-h-0 {
-  max-height: 0px;
+  max-height: 0;
 }
 
 .max-h-1 {
@@ -363,7 +363,7 @@
 }
 
 .min-h-0 {
-  min-height: 0px;
+  min-height: 0;
 }
 
 .min-h-full {
@@ -375,7 +375,7 @@
 }
 
 .w-0 {
-  width: 0px;
+  width: 0;
 }
 
 .w-1 {
@@ -639,7 +639,7 @@
 }
 
 .min-w-0 {
-  min-width: 0px;
+  min-width: 0;
 }
 
 .min-w-full {
@@ -745,7 +745,7 @@
 /*sm - .sm\: */
 @media (min-width: 640px) {
   .sm\:h-0 {
-    height: 0px;
+    height: 0;
   }
 
   .sm\:h-1 {
@@ -957,7 +957,7 @@
   }
 
   .sm\:max-h-0 {
-    max-height: 0px;
+    max-height: 0;
   }
 
   .sm\:max-h-1 {
@@ -1105,7 +1105,7 @@
   }
 
   .sm\:min-h-0 {
-    min-height: 0px;
+    min-height: 0;
   }
 
   .sm\:min-h-full {
@@ -1117,7 +1117,7 @@
   }
 
   .sm\:w-0 {
-    width: 0px;
+    width: 0;
   }
 
   .sm\:w-1 {
@@ -1381,7 +1381,7 @@
   }
 
   .sm\:min-w-0 {
-    min-width: 0px;
+    min-width: 0;
   }
 
   .sm\:min-w-full {
@@ -1488,7 +1488,7 @@
 /*md - .md\:*/
 @media (min-width: 768px) {
   .md\:h-0 {
-    height: 0px;
+    height: 0;
   }
 
   .md\:h-1 {
@@ -1700,7 +1700,7 @@
   }
 
   .md\:max-h-0 {
-    max-height: 0px;
+    max-height: 0;
   }
 
   .md\:max-h-1 {
@@ -1848,7 +1848,7 @@
   }
 
   .md\:min-h-0 {
-    min-height: 0px;
+    min-height: 0;
   }
 
   .md\:min-h-full {
@@ -1860,7 +1860,7 @@
   }
 
   .md\:w-0 {
-    width: 0px;
+    width: 0;
   }
 
   .md\:w-1 {
@@ -2124,7 +2124,7 @@
   }
 
   .md\:min-w-0 {
-    min-width: 0px;
+    min-width: 0;
   }
 
   .md\:min-w-full {
@@ -2232,7 +2232,7 @@
 /*lg - .lg\:*/
 @media (min-width: 1024px) {
   .lg\:h-0 {
-    height: 0px;
+    height: 0;
   }
 
   .lg\:h-1 {
@@ -2444,7 +2444,7 @@
   }
 
   .lg\:max-h-0 {
-    max-height: 0px;
+    max-height: 0;
   }
 
   .lg\:max-h-1 {
@@ -2592,7 +2592,7 @@
   }
 
   .lg\:min-h-0 {
-    min-height: 0px;
+    min-height: 0;
   }
 
   .lg\:min-h-full {
@@ -2604,7 +2604,7 @@
   }
 
   .lg\:w-0 {
-    width: 0px;
+    width: 0;
   }
 
   .lg\:w-1 {
@@ -2868,7 +2868,7 @@
   }
 
   .lg\:min-w-0 {
-    min-width: 0px;
+    min-width: 0;
   }
 
   .lg\:min-w-full {
@@ -2975,7 +2975,7 @@
 /*xl - .xl\:*/
 @media (min-width: 1280px) {
   .xl\:h-0 {
-    height: 0px;
+    height: 0;
   }
 
   .xl\:h-1 {
@@ -3187,7 +3187,7 @@
   }
 
   .xl\:max-h-0 {
-    max-height: 0px;
+    max-height: 0;
   }
 
   .xl\:max-h-1 {
@@ -3335,7 +3335,7 @@
   }
 
   .xl\:min-h-0 {
-    min-height: 0px;
+    min-height: 0;
   }
 
   .xl\:min-h-full {
@@ -3347,7 +3347,7 @@
   }
 
   .xl\:w-0 {
-    width: 0px;
+    width: 0;
   }
 
   .xl\:w-1 {
@@ -3611,7 +3611,7 @@
   }
 
   .xl\:min-w-0 {
-    min-width: 0px;
+    min-width: 0;
   }
 
   .xl\:min-w-full {
@@ -3718,7 +3718,7 @@
 /*2xl - .\32xl\:*/
 @media (min-width: 1536px) {
   .\32xl\:h-0 {
-    height: 0px;
+    height: 0;
   }
 
   .\32xl\:h-1 {
@@ -3930,7 +3930,7 @@
   }
 
   .\32xl\:max-h-0 {
-    max-height: 0px;
+    max-height: 0;
   }
 
   .\32xl\:max-h-1 {
@@ -4078,7 +4078,7 @@
   }
 
   .\32xl\:min-h-0 {
-    min-height: 0px;
+    min-height: 0;
   }
 
   .\32xl\:min-h-full {
@@ -4090,7 +4090,7 @@
   }
 
   .\32xl\:w-0 {
-    width: 0px;
+    width: 0;
   }
 
   .\32xl\:w-1 {
@@ -4354,7 +4354,7 @@
   }
 
   .\32xl\:min-w-0 {
-    min-width: 0px;
+    min-width: 0;
   }
 
   .\32xl\:min-w-full {

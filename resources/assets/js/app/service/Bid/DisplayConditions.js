@@ -206,32 +206,54 @@ class DisplayConditions extends AbstractService {
     return !isIp(this.bid.principal.inn);
   }
 
+  hasCustomer() {
+    return !_.isNil(this.originalBid.customer);
+  }
+
   displayCustomerInn() {
+    if (!this.hasCustomer()) {
+      return false;
+    }
     return _.isNil(this.originalBid.customer.inn)
       || String(this.originalBid.customer.inn).trim() === '';
   }
 
   displayCustomerKpp() {
+    if (!this.hasCustomer()) {
+      return false;
+    }
     return _.isNil(this.originalBid.customer.kpp)
       || String(this.originalBid.customer.kpp).trim() === '';
   }
 
   displayCustomerOgrn() {
+    if (!this.hasCustomer()) {
+      return false;
+    }
     return _.isNil(this.originalBid.customer.ogrn)
       || String(this.originalBid.customer.ogrn).trim() === '';
   }
 
   displayCustomerOktmo() {
+    if (!this.hasCustomer()) {
+      return false;
+    }
     return _.isNil(this.originalBid.customer.oktmo)
       || String(this.originalBid.customer.oktmo).trim() === '';
   }
 
   displayCustomerFullName() {
+    if (!this.hasCustomer()) {
+      return false;
+    }
     return _.isNil(this.originalBid.customer.full_name)
       || String(this.originalBid.customer.full_name).trim() === '';
   }
 
   displayCustomerLegalAddress() {
+    if (!this.hasCustomer()) {
+      return false;
+    }
     const address = this.originalBid.customer.legal_address?.strOrigin
       || this.originalBid.customer.legal_address?.str;
 
@@ -239,6 +261,9 @@ class DisplayConditions extends AbstractService {
   }
 
   displayCustomerRealAddress() {
+    if (!this.hasCustomer()) {
+      return false;
+    }
     const address = this.originalBid.customer.real_address?.strOrigin
       || this.originalBid.customer.real_address?.str;
 

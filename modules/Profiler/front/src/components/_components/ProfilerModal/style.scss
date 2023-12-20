@@ -48,7 +48,7 @@
       display: flex;
       flex-direction: column;
       width: 100%;
-      box-shadow: 0px 0px 20px 8px hsl(0deg 0% 100% / 10%);
+      box-shadow: 0 0 20px 8px hsl(0deg 0% 100% / 10%);
       border: 1px solid gray;
       background-clip: padding-box;
       background-color: #292a31;
@@ -132,7 +132,7 @@
         border: 0;
         border-radius: 0;
         min-height: 100vh;
-        box-shadow: -10px 0px 15px 0 var(--color-fix-black);
+        box-shadow: -10px 0 15px 0 var(--color-fix-black);
       }
 
     }

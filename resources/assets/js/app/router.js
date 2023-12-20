@@ -43,6 +43,11 @@ let CreateBgClassic = () => import ('@app/Page/Bid/Create/CreateBg/Classic/Creat
 let CreateBgCommercial = () => import ('@app/Page/Bid/Create/CreateBg/Commercial/CreateBg.vue');
 let CreateBgCorp = () => import ('@app/Page/Bid/Create/CreateBg/Corp/CreateBg.vue');
 let CreateCredit = () => import ('@app/Page/Bid/Create/CreateCredit/CreateCredit.vue');
+let CreateCreditBank = () => import ('@app/Page/Bid/Create/CreateCredit/CreditBank/CreateCredit.vue');
+let CreateCreditForFundsRefill = () => import ('@app/Page/Bid/Create/CreateCredit/CreditForFundsRefill/CreateCredit.vue');
+let CreateCorporateCredit = () => import ('@app/Page/Bid/Create/CreateCredit/CorporateCredit/CreateCredit.vue');
+let CreateLeasing = () => import ('@app/Page/Bid/Create/CreateCredit/Leasing/CreateCredit.vue');
+let CreateCraudCredit = () => import ('@app/Page/Bid/Create/CreateCredit/CraudCredit/CreateCredit.vue');
 let EntitiesIndex = () => import ('@app/modules/Base/Entities/Index.vue');
 let EntityDetails = () => import ('@app/modules/Base/Entities/EntityDashboard/Index.vue');
 
@@ -436,12 +441,6 @@ const router = new Router({
         component: SelectNewProduct,
         meta: {
           userTypes: ["entity", "agent", "sub_agent"],
-         /* middleware: () => {
-            if (Store.getters['user/isSubAgent']) {
-              return Store.getters['user/subAgent/hasCreateBid'];
-            }
-            return true;
-          },*/
           title: "Выбор продукта"
         }
       },
@@ -450,9 +449,6 @@ const router = new Router({
         path: "/products/new/bg",
         component: CreateBg,
         meta: {
-          /*middleware: () => {
-            return Store.getters['user/hasPermission']('bids.create');
-          },*/
           title: "Создание заявки"
         }
       },
@@ -461,9 +457,6 @@ const router = new Router({
         path: "/products/new/bg/classic",
         component: CreateBgClassic,
         meta: {
-          /*middleware: () => {
-            return Store.getters['user/hasPermission']('bids.create');
-          },*/
           title: "Создание заявки на БГ"
         }
       },
@@ -472,9 +465,6 @@ const router = new Router({
         path: "/products/new/bg/commercial",
         component: CreateBgCommercial,
         meta: {
-          /*middleware: () => {
-            return Store.getters['user/hasPermission']('bids.create');
-          },*/
           title: "Создание заявки на КБГ"
         }
       },
@@ -483,9 +473,6 @@ const router = new Router({
         path: "/products/new/bg/corp",
         component: CreateBgCorp,
         meta: {
-          /*middleware: () => {
-            return Store.getters['user/hasPermission']('bids.create');
-          },*/
           title: "Создание заявки на КБГ"
         }
       },
@@ -494,10 +481,47 @@ const router = new Router({
         path: "/products/new/credit",
         component: CreateCredit,
         meta: {
-          /*middleware: () => {
-            return Store.getters['user/hasPermission']('bids.create');
-          },*/
           title: "Создание заявки"
+        }
+      },
+      {
+        name: "create-credit-bank",
+        path: "/products/new/credit/bank",
+        component: CreateCreditBank,
+        meta: {
+          title: "Создание заявки на КИК"
+        }
+      },
+      {
+        name: "create-credit-for-funds-refill",
+        path: "/products/new/credit/funds-refill",
+        component: CreateCreditForFundsRefill,
+        meta: {
+          title: "Создание заявки на КОС"
+        }
+      },
+      {
+        name: "create-corporate-credit",
+        path: "/products/new/credit/corporate",
+        component: CreateCorporateCredit,
+        meta: {
+          title: "Создание заявки на корпоративный кредит"
+        }
+      },
+      {
+        name: "create-leasing",
+        path: "/products/new/credit/leasing",
+        component: CreateLeasing,
+        meta: {
+          title: "Создание заявки на лизинг"
+        }
+      },
+      {
+        name: "create-craud-credit",
+        path: "/products/new/credit/craud",
+        component: CreateCraudCredit,
+        meta: {
+          title: "Создание заявки на КраудКредит"
         }
       },
       {

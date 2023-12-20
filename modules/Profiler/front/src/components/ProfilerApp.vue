@@ -11,7 +11,7 @@
     >
       <profiler-body/>
     </div>
-  
+
   </div>
 </template>
 
@@ -29,7 +29,7 @@ export default {
   },
   mounted() {
   },
-  
+
   methods: {
   },
 }
@@ -62,7 +62,7 @@ export default {
   overflow: auto;
   transition: height .3s;
   background-color: #1c1e23;
-  
+
   &_hide {
     height: 0 !important;
   }
@@ -76,7 +76,7 @@ export default {
   background: none;
   cursor: ns-resize;
   border-top: none;
-  border-bottom: 0px;
+  border-bottom: 0;
   background-color: #fa5661;
 }
 

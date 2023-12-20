@@ -132,7 +132,7 @@ export default {
     &__logo {
       display: flex;
       align-items: center;
-      margin-left: 0px;
+      margin-left: 0;
     }
   }
 }

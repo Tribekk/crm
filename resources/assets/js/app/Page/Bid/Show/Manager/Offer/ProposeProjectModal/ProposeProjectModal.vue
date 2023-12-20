@@ -5,7 +5,7 @@
     </template>
     <template v-slot:body>
       <div >
-        <div class="">
+        <div>
           <div class="text-base">
             Загрузить файл:
           </div>

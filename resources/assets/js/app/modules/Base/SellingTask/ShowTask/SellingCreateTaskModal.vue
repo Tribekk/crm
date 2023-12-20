@@ -42,7 +42,7 @@
                     <div class="mr-auto text-base font-light">
                       Крайний срок
                     </div>
-                    <div class="">
+                    <div>
                       <yo-validation v-slot="validation" :rules="{required: true}" name="task-date">
                         <yo-input
                           v-model="currentTask.dateTime"
@@ -69,7 +69,7 @@
               class="task-body col-span-12 md:col-span-8 lg:col-span-9 p-5"
             >
               <div class="flex flex-col justify-space-between h-full mr-8">
-                <div class="">
+                <div>
                   <div class="form-group mr-2 mb-4">
                     <validation-provider
                       v-slot="validation"

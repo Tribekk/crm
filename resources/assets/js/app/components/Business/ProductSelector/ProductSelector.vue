@@ -1,5 +1,5 @@
 <template>
-  <div class="">
+  <div>
     <div class="contract-type-list">
       <div class="contract-type-wrapper">
         <div
@@ -10,7 +10,7 @@
           <div class="contract-type_icon">
             <svg-state/>
           </div>
-          <div class="">
+          <div>
             Банковская гарантия
           </div>
         </div>
@@ -22,7 +22,7 @@
           <div class="contract-type_icon">
             <svg-credit/>
           </div>
-          <div class="">
+          <div>
             Кредит на исполнение контракта
           </div>
         </div>
@@ -34,7 +34,7 @@
           <div class="contract-type_icon">
             <svg-credit/>
           </div>
-          <div class="">
+          <div>
             Кредит на пополнение оборотных средств
           </div>
         </div>
@@ -46,7 +46,7 @@
           <div class="contract-type_icon">
             <svg-dollar/>
           </div>
-          <div class="">
+          <div>
             Коммерческая гарантия
           </div>
         </div>
@@ -59,7 +59,7 @@
           <div class="contract-type_icon">
             <svg-credit/>
           </div>
-          <div class="">
+          <div>
             Корпоративная банковская гарантия
           </div>
         </div>
@@ -72,7 +72,7 @@
           <div class="contract-type_icon">
             <svg-credit/>
           </div>
-          <div class="">
+          <div>
             Корпоративный кредит
           </div>
         </div>
@@ -85,7 +85,7 @@
           <div class="contract-type_icon">
             <svg-credit/>
           </div>
-          <div class="">
+          <div>
             Лизинг
           </div>
         </div>
@@ -97,7 +97,7 @@
           <div class="contract-type_icon">
             <svg-credit/>
           </div>
-          <div class="">
+          <div>
             КраудКредит
           </div>
         </div>

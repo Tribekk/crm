@@ -138,7 +138,7 @@ export default {
       height: 700px;
       border-radius: 5px;
       background-color: rgb(var(--color-gray-100));
-      box-shadow: -10px 0px 15px 0 rgb(var(--color-black));
+      box-shadow: -10px 0 15px 0 rgb(var(--color-black));
 
       .news-content {
         position: relative;

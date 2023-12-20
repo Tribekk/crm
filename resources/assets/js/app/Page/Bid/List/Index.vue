@@ -1,7 +1,7 @@
 <template>
   <div class="content">
 
-    <div class="">
+    <div>
       <div class="content-head">
         <div class="content-head_actions flex gap-2">
           <button

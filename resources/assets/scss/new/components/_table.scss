@@ -32,7 +32,7 @@
   }
 }
 .table thead.table-dark tr th {
-  border-bottom-width: 0px;
+  border-bottom-width: 0;
 }
 
 .table thead.table-light {
@@ -45,7 +45,7 @@
 }
 
 .table thead.table-light tr th {
-  border-bottom-width: 0px;
+  border-bottom-width: 0;
   --yo-text-opacity: 1;
   color: rgb(var(--color-slate-700) / var(--yo-text-opacity));
 }
@@ -155,11 +155,11 @@
 }
 
 .table-report:not(.table-report--bordered):not(.table-report--tabulator) th {
-  border-bottom-width: 0px;
+  border-bottom-width: 0;
 }
 
 .table-report:not(.table-report--bordered):not(.table-report--tabulator) td {
-  border-bottom-width: 0px;
+  border-bottom-width: 0;
   --yo-bg-opacity: 1;
   //background-color: rgb(255 255 255 / var(--yo-bg-opacity));
 }
@@ -177,7 +177,7 @@
   background-color: #F9F9FB;
   outline: solid 1px #CDCDCD;
   //border: 1px solid rgb(var(--color-slate-900));
-  box-shadow: 0px 1px 12px 7px #0000000b;
+  box-shadow: 0 1px 12px 7px #0000000b;
 }
 .dark .table-report:not(.table-report--bordered):not(.table-report--tabulator) tbody tr {
   background-color: rgb(var(--color-darkmode-800) / var(--yo-bg-opacity));
@@ -196,15 +196,15 @@
 
 .table-report:not(.table-report--bordered):not(.table-report--tabulator) td.table-report__action {
   position: relative;
-  padding-top: 0px;
-  padding-bottom: 0px;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .table-report:not(.table-report--bordered):not(.table-report--tabulator) td.table-report__action::before {
   position: absolute;
-  top: 0px;
-  bottom: 0px;
-  left: 0px;
+  top: 0;
+  bottom: 0;
+  left: 0;
   margin-top: auto;
   margin-bottom: auto;
   display: block;

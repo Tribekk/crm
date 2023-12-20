@@ -293,13 +293,15 @@ class BidService
      *
      * @return bool
      */
-    public function bidCanHaveCustomer(int $contractType, int $bidType = null): bool
+    public function bidCanHaveCustomer(int $contractType): bool
     {
         $contractType = ContractTypeEnum::from($contractType);
 
         if (
             $contractType->equals(ContractTypeEnum::CONTRACT_TYPE_CREDIT_FOR_FUNDS_REFILL())
             || $contractType->equals(ContractTypeEnum::CONTRACT_TYPE_LEASING())
+            || $contractType->equals(ContractTypeEnum::CONTRACT_TYPE_CORPORATE_CREDIT())
+            || $contractType->equals(ContractTypeEnum::CONTRACT_TYPE_CRAUD_CREDIT())
         ) {
             return false;
         }

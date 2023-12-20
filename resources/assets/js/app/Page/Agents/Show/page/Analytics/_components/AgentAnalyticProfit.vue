@@ -38,7 +38,7 @@
 
         <div class="box p-5 zoom-in">
           <div class="flex items-center">
-            <div class="">
+            <div>
               <div class="text-lg font-medium truncate">Процент выдач</div>
               <div class="text-slate-500 ml-4 text-danger">
                 {{ getPercentReleased }}%

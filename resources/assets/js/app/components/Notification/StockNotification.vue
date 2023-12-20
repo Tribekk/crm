@@ -1,6 +1,6 @@
 <template>
   <div class="new-agent">
-    <div class="">
+    <div>
       Получите <b>100%</b> вознаграждения за сделки! Узнать подробности
       <a href="https://t.me/yofinru" class="text-inherit">
         <b>в телеграмме</b>

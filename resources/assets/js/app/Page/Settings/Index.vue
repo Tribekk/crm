@@ -228,14 +228,14 @@ export default {
 .profile-dashboard-link {
   display: inline-flex;
   align-items: center;
-  padding: 0px;
+  padding: 0;
   cursor: pointer;
   outline: none;
   text-decoration: none;
   color: rgb(38, 38, 38);
   background-color: transparent;
   max-width: 100%;
-  margin: 16px 16px 8px 0px;
+  margin: 16px 16px 8px 0;
 
   &__title {
     text-align: left;
@@ -244,8 +244,8 @@ export default {
     line-height: 20px;
     letter-spacing: -0.3px;
     color: rgb(38, 38, 38);
-    margin: 0px;
-    padding: 0px;
+    margin: 0;
+    padding: 0;
     color: rgb(38, 38, 38);
   }
 
@@ -265,8 +265,8 @@ export default {
 
 .profile-dashboard-title {
   text-align: left;
-  margin: 0px;
-  padding: 0px;
+  margin: 0;
+  padding: 0;
   font-weight: 600;
   color: rgb(38, 38, 38);
   font-size: 34px;

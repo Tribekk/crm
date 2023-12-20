@@ -1077,7 +1077,7 @@ export default {
 }
 
 .bid-menu {
-  box-shadow: 0px 0px 10px 4px rgb(0 0 0 / 4%);
+  box-shadow: 0 0 10px 4px rgb(0 0 0 / 4%);
   margin-bottom: 1.25rem;
   transition: height .3s;
   transition-duration: .3s;
@@ -1157,7 +1157,7 @@ export default {
 
 @media (max-width: 768px) {
   .bid-bank-list_button {
-    box-shadow: 0px 0px 4px 0 rgb(94 115 120);
+    box-shadow: 0 0 4px 0 rgb(94 115 120);
     position: fixed;
     right: 10px;
     bottom: 120px;
@@ -1173,9 +1173,9 @@ export default {
   .bid-bank-list {
     display: none;
     position: fixed;
-    bottom: 0px;
-    right: 0px;
-    left: 0px;
+    bottom: 0;
+    right: 0;
+    left: 0;
     height: 100%;
     z-index: 110;
     transition: top 0.4s ease-in-out;
@@ -1294,14 +1294,14 @@ export default {
 .create-bid-dashboard-link {
   display: inline-flex;
   align-items: center;
-  padding: 0px;
+  padding: 0;
   cursor: pointer;
   outline: none;
   text-decoration: none;
   color: rgb(38, 38, 38);
   background-color: transparent;
   max-width: 100%;
-  margin: 16px 16px 8px 0px;
+  margin: 16px 16px 8px 0;
 
   &__title {
     text-align: left;
@@ -1310,8 +1310,8 @@ export default {
     line-height: 20px;
     letter-spacing: -0.3px;
     color: rgb(38, 38, 38);
-    margin: 0px;
-    padding: 0px;
+    margin: 0;
+    padding: 0;
     color: rgb(38, 38, 38);
   }
 
@@ -1331,8 +1331,8 @@ export default {
 
 .create-bid-dashboard-title {
   text-align: left;
-  margin: 0px;
-  padding: 0px;
+  margin: 0;
+  padding: 0;
   font-weight: 600;
   color: rgb(38, 38, 38);
   font-size: 26px;

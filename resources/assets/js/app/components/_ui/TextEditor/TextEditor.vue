@@ -221,7 +221,7 @@ export default {
       outline: 2px solid transparent;
       outline-offset: 2px;
       --yo-ring-inset: var(--yo-empty,);
-      --yo-ring-offset-width: 0px;
+      --yo-ring-offset-width: 0;
       --yo-ring-offset-color: #ff0000;
       --yo-ring-color: #ff0000;
       --yo-ring-offset-shadow: var(--yo-ring-inset) 0 0 0 var(--yo-ring-offset-width) var(--yo-ring-offset-color);

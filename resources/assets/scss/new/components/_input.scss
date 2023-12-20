@@ -23,7 +23,7 @@
     outline: 2px solid transparent;
     outline-offset: 2px;
     --yo-ring-inset: var(--yo-empty,);
-    --yo-ring-offset-width: 0px;
+    --yo-ring-offset-width: 0;
     --yo-ring-offset-color: #fff;
     --yo-ring-color: #2563eb;
     --yo-ring-offset-shadow: var(--yo-ring-inset) 0 0 0 var(--yo-ring-offset-width) var(--yo-ring-offset-color);
@@ -98,7 +98,7 @@
   input:-internal-autofill-selected {
     -webkit-box-shadow: 0 0 0 30px rgb(var(--color-darkmode-600)) inset, 0 3px 20px rgb(var(--color-darkmode-600)) !important;
     -webkit-text-fill-color: rgb(var(--color-gray-700));
-    box-shadow: 0 0 0 30px rgb(var(--color-darkmode-600)) inset, 0 3px 0px rgb(var(--color-darkmode-600)) !important;
+    box-shadow: 0 0 0 30px rgb(var(--color-darkmode-600)) inset, 0 3px 0 rgb(var(--color-darkmode-600)) !important;
     border-color: rgb(var(--color-darkmode-600));
     color: inherit !important;
   }
@@ -108,7 +108,7 @@
   input:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 30px rgb(var(--color-darkmode-600)) inset, 0 3px 20px rgb(var(--color-darkmode-600)) !important;
     -webkit-text-fill-color: rgb(var(--color-gray-700));
-    box-shadow: 0 0 0 30px rgb(var(--color-darkmode-600)) inset, 0 3px 0px rgb(var(--color-darkmode-600)) !important;
+    box-shadow: 0 0 0 30px rgb(var(--color-darkmode-600)) inset, 0 3px 0 rgb(var(--color-darkmode-600)) !important;
     border-color: rgb(var(--color-darkmode-600));
     color: inherit !important;
   }

@@ -204,7 +204,7 @@ export default {
 
 @media (max-width: 480px) {
   .task-page {
-    border-radius: 0px;
+    border-radius: 0;
     border: 0;
   }
 }

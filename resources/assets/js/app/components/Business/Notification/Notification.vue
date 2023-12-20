@@ -1,6 +1,6 @@
 <template>
   <div class="new-agent">
-    <div class="">
+    <div>
       Для работы в системе необходимо заполнить профиль, загрузить и подписать
       документы в разделе "Настройки" -
       <router-link :to="{ name: 'setting-index' }" class="text-inherit">

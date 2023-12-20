@@ -85,7 +85,7 @@ export default {
   bottom: 60px;*/
   position: relative;
   border-radius: 16px;
-  box-shadow: rgb(0 0 0 / 10%) 0px 1px 17px 1px, rgb(0 0 0 / 16%) 0px 0px 4px;
+  box-shadow: rgb(0 0 0 / 10%) 0 1px 17px 1px, rgb(0 0 0 / 16%) 0 0 4px;
   width: 280px;
   margin-bottom: 10px;
   background-color: rgb(var(--color-white));
@@ -151,7 +151,7 @@ export default {
 
   .support-menu{
     background-color: rgb(var(--color-darkmode-700));
-    box-shadow: rgb(255 255 255 / 10%) 0px 1px 17px 1px, rgb(255 255 255 / 16%) 0px 0px 4px;
+    box-shadow: rgb(255 255 255 / 10%) 0 1px 17px 1px, rgb(255 255 255 / 16%) 0 0 4px;
 
     .support-menu_item{
       &:hover {

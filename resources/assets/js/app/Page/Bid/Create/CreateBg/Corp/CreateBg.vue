@@ -6,18 +6,18 @@
         <div class="create-bid-dashboard">
           <div class="create-bid-dashboard-content">
             <router-link
-                tabindex="0"
-                aria-label="В каталог"
-                class="create-bid-dashboard-link"
-                :to="{name:'create-bid'}"
+              tabindex="0"
+              aria-label="В каталог"
+              class="create-bid-dashboard-link"
+              :to="{name:'create-bid'}"
             >
               <span
-                  aria-hidden="true"
-                  class="create-bid-dashboard-link__back"
+                aria-hidden="true"
+                class="create-bid-dashboard-link__back"
               >
                 <svg focusable="false" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path
-                    fill-rule="evenodd" clip-rule="evenodd"
-                    d="M14.121 8.707a1 1 0 0 0-1.414-1.414L8 12l4.707 4.707a1 1 0 0 0 1.414-1.414L10.828 12l3.293-3.293Z"></path>
+                  fill-rule="evenodd" clip-rule="evenodd"
+                  d="M14.121 8.707a1 1 0 0 0-1.414-1.414L8 12l4.707 4.707a1 1 0 0 0 1.414-1.414L10.828 12l3.293-3.293Z"></path>
                 </svg>
               </span>
               <span class="create-bid-dashboard-link__title">В каталог</span>
@@ -34,10 +34,10 @@
             </div>
           </div>
           <img
-              src="@/images/illustrations/big-product.png"
-              alt=""
-              role="presentation"
-              class="create-bid-dashboard-image"
+            src="@/images/illustrations/big-product.png"
+            alt=""
+            role="presentation"
+            class="create-bid-dashboard-image"
           >
 
         </div>
@@ -50,41 +50,41 @@
       <div class="box p-5 mt-6">
         <div class="grid grid-cols-12 gap-6">
           <div
-              class="col-span-12 md:col-span-4 xl:col-span-3"
+            class="col-span-12 md:col-span-4 xl:col-span-3"
           >
             <div class="form-group">
               <label for="entityInn">ИНН Клиента</label>
               <validation-provider
-                  v-slot="v"
-                  :rules="{required: true, is_inn: true, inn_valid: true, is_not: [bid.customer.inn]}"
-                  ref="validationProvider"
-                  name="entity.inn"
+                v-slot="v"
+                :rules="{required: true, is_inn: true, inn_valid: true, is_not: [bid.customer.inn]}"
+                ref="validationProvider"
+                name="entity.inn"
               >
                 <div class="input-group">
                   <input
-                      v-model="bid.entity.inn"
-                      @change="entityInnChange"
-                      :disabled="isDataLoading"
-                      :class="{ _error: v.failed }"
-                      id="entityInn"
-                      name="inn"
-                      pattern="\d*"
-                      type="text"
-                      class="_hide_arrow form-control"
-                      placeholder="ИНН"
-                      v-mask="'############'"
-                      autocomplete="off"
+                    v-model="bid.entity.inn"
+                    @change="entityInnChange"
+                    :disabled="isDataLoading"
+                    :class="{ _error: v.failed }"
+                    id="entityInn"
+                    name="inn"
+                    pattern="\d*"
+                    type="text"
+                    class="_hide_arrow form-control"
+                    placeholder="ИНН"
+                    v-mask="'############'"
+                    autocomplete="off"
                   />
                   <loader
-                      v-if="isDataLoading"
-                      :background="true"
-                      height="30"
-                      width="30"
+                    v-if="isDataLoading"
+                    :background="true"
+                    height="30"
+                    width="30"
                   />
                   <svg-success
-                      v-if="isDataLoaded && !v.errors[0]"
-                      v-tooltip="{ content: tooltip, html: true }"
-                      class="text-gray-400 input-group_icon text-success"
+                    v-if="isDataLoaded && !v.errors[0]"
+                    v-tooltip="{ content: tooltip, html: true }"
+                    class="text-gray-400 input-group_icon text-success"
                   />
                 </div>
                 <span v-if="v.errors[0]" class="error_text">{{ v.errors[0] }}</span>
@@ -96,33 +96,33 @@
             <div class="form-group">
               <label for="purchaseNumber">№ закупки</label>
               <validation-provider
-                  name="purchase"
-                  rules="required"
-                  v-slot="v"
+                name="purchase"
+                rules="required"
+                v-slot="v"
               >
                 <div class="input-group">
                   <input
-                      v-model="bid.purchase"
-                      @change="purchaseChange"
-                      :disabled="purchaseLoading"
-                      :class="{ _error: v.failed }"
-                      name="purchase"
-                      pattern="\d*"
-                      type="number"
-                      class="_hide_arrow form-control"
-                      id="purchaseNumber"
-                      placeholder="Номер закупки"
+                    v-model="bid.purchase"
+                    @change="purchaseChange"
+                    :disabled="purchaseLoading"
+                    :class="{ _error: v.failed }"
+                    name="purchase"
+                    pattern="\d*"
+                    type="number"
+                    class="_hide_arrow form-control"
+                    id="purchaseNumber"
+                    placeholder="Номер закупки"
                   />
                   <loader
-                      v-if="purchaseLoading"
-                      background="true"
-                      height="30"
-                      width="30"
+                    v-if="purchaseLoading"
+                    background="true"
+                    height="30"
+                    width="30"
                   />
                   <svg-success
-                      v-if="purchaseLoaded"
-                      v-tooltip="{ content: tooltip, html: true }"
-                      class="text-gray-400 input-group_icon text-success"
+                    v-if="purchaseLoaded"
+                    v-tooltip="{ content: tooltip, html: true }"
+                    class="text-gray-400 input-group_icon text-success"
                   />
                 </div>
                 <span class="error_text">{{ v.errors[0] }}</span>
@@ -138,16 +138,16 @@
               <label>Тип банковской гарантии</label>
               <validation-provider name="bgType" rules="required" v-slot="v">
                 <select
-                    v-model="bid.bgType"
-                    :class="{_error:v.failed}"
-                    id="bgType"
-                    class="form-select"
+                  v-model="bid.bgType"
+                  :class="{_error:v.failed}"
+                  id="bgType"
+                  class="form-select"
                 >
                   <option disabled>Выбрать пункт</option>
                   <option
-                      v-for="type in bgTypeListForContractType"
-                      :key="type.id"
-                      :value="type.id"
+                    v-for="type in bgTypeListForContractType"
+                    :key="type.id"
+                    :value="type.id"
                   >
                     {{ type.name }}
                   </option>
@@ -174,16 +174,16 @@
                   {{ bid.entity.shortName }}
                 </div>
                 <div
-                    v-if="bid.entity.status.dissolved"
-                    v-tooltip="{ content: bid.entity.status.statusString}"
-                    class="text-danger flex items-center my-2"
+                  v-if="bid.entity.status.dissolved"
+                  v-tooltip="{ content: bid.entity.status.statusString}"
+                  class="text-danger flex items-center my-2"
                 >
                   <svg-info class="mr-2"/>
                   Организация ликвидирована
                 </div>
                 <div
-                    v-if="bid.entity.status.dissolving || bid.entity.status.bankrupting || bid.entity.status.reorganizing"
-                    class="text-warning flex items-center my-2"
+                  v-if="bid.entity.status.dissolving || bid.entity.status.bankrupting || bid.entity.status.reorganizing"
+                  class="text-warning flex items-center my-2"
                 >
                   <svg-info class="mr-2"/>
                   {{ bid.entity.status.statusString }}
@@ -233,19 +233,19 @@
             </div>
 
             <div
-                v-if="bid.bgType !== bgTypes.TENDER.id"
-                class="col-span-12 md:col-span-4"
+              v-if="bid.bgType !== bgTypes.TENDER.id"
+              class="col-span-12 md:col-span-4"
             >
               <div class="form-group">
                 <label>Предложенная цена контракта, ₽</label>
                 <validation-provider name="customer.finalPrice" rules="required|min_value:1" v-slot="v">
                   <currency-input
-                      v-model="bid.customer.finalPrice"
-                      :class="{_error:v.failed}"
-                      pattern="\d*"
-                      type="text"
-                      :disabled="finalPriceInputDisabled"
-                      class="form-control"
+                    v-model="bid.customer.finalPrice"
+                    :class="{_error:v.failed}"
+                    pattern="\d*"
+                    type="text"
+                    :disabled="finalPriceInputDisabled"
+                    class="form-control"
                   />
                   <span class="error_text">{{ v.errors[0] }}</span>
                 </validation-provider>
@@ -255,16 +255,16 @@
               <div class="form-group">
                 <label>Требуемая сумма, ₽</label>
                 <validation-provider
-                    name="execSum"
-                    :rules="{required: true, min_value:10, exec_sum_max_value: bid.bgType !== bgTypes.TENDER.id ? bid.customer.finalPrice : false}"
-                    v-slot="v"
+                  name="execSum"
+                  :rules="{required: true, min_value:10, exec_sum_max_value: bid.bgType !== bgTypes.TENDER.id ? bid.customer.finalPrice : false}"
+                  v-slot="v"
                 >
                   <currency-input
-                      v-model="bid.customer.execSum"
-                      :class="{_error:v.failed}"
-                      pattern="\d*"
-                      type="text"
-                      class="form-control"
+                    v-model="bid.customer.execSum"
+                    :class="{_error:v.failed}"
+                    pattern="\d*"
+                    type="text"
+                    class="form-control"
                   />
                   <span class="error_text">{{ v.errors[0] }}</span>
                 </validation-provider>
@@ -275,12 +275,12 @@
                 <label>Дата окончания</label>
                 <validation-provider name="dateFinish" rules="required" v-slot="v">
                   <yo-date-picker
-                      v-model="bid.dateFinish"
-                      format="DD.MM.YYYY"
-                      name="dateFinish"
-                      placeholder="дд.мм.гггг"
-                      :minDate="minDate"
-                      :customClass="{_error:v.failed}"
+                    v-model="bid.dateFinish"
+                    format="DD.MM.YYYY"
+                    name="dateFinish"
+                    placeholder="дд.мм.гггг"
+                    :minDate="minDate"
+                    :customClass="{_error:v.failed}"
                   />
                   <span class="error_text">{{ v.errors[0] }}</span>
                 </validation-provider>
@@ -297,8 +297,8 @@
         <div class="box p-5 mt-6">
           <div class="grid grid-cols-12 gap-x-5 gap-3">
             <div
-                v-if="bid.customer.shortName || bid.customer.fullName "
-                class="col-span-12 mb-3 form-group"
+              v-if="bid.customer.shortName || bid.customer.fullName "
+              class="col-span-12 mb-3 form-group"
             >
               <label>
                 Наименование
@@ -314,16 +314,16 @@
                 <validation-provider name="customer.inn" rules="required" v-slot="v">
                   <div class="input-group">
                     <input
-                        v-model="bid.customer.inn"
-                        @change="customerInnChange"
-                        :disabled="customerLoading"
-                        name="inn"
-                        pattern="\d*"
-                        type="number"
-                        class="form-control"
-                        id="customerInn"
-                        placeholder="ИНН заказчика"
-                        :class="{_error:v.failed}"
+                      v-model="bid.customer.inn"
+                      @change="customerInnChange"
+                      :disabled="customerLoading"
+                      name="inn"
+                      pattern="\d*"
+                      type="number"
+                      class="form-control"
+                      id="customerInn"
+                      placeholder="ИНН заказчика"
+                      :class="{_error:v.failed}"
                     >
                     <loader v-if="customerLoading" background="true" height="30" width="30"/>
                     <svg-accept v-if="customerLoaded" class="success_text input-group_icon"/>
@@ -337,30 +337,30 @@
                 <label>Начальная цена контракта, ₽</label>
                 <validation-provider name="customer.startPrice" rules="required" v-slot="v">
                   <currency-input
-                      v-model="bid.customer.startPrice"
-                      :class="{_error:v.failed}"
-                      pattern="\d*"
-                      type="text"
-                      class="form-control"
+                    v-model="bid.customer.startPrice"
+                    :class="{_error:v.failed}"
+                    pattern="\d*"
+                    type="text"
+                    class="form-control"
                   />
                   <span class="error_text">{{ v.errors[0] }}</span>
                 </validation-provider>
               </div>
             </div>
             <div
-                v-if="bid.bgType !== bgTypes.TENDER.id"
-                class="col-span-12 md:col-span-4"
+              v-if="bid.bgType !== bgTypes.TENDER.id"
+              class="col-span-12 md:col-span-4"
             >
               <div class="form-group">
                 <label>Предложенная цена контракта, ₽</label>
                 <validation-provider name="customer.finalPrice" rules="required|min_value:1" v-slot="v">
                   <currency-input
-                      v-model="bid.customer.finalPrice"
-                      :class="{_error:v.failed}"
-                      pattern="\d*"
-                      type="text"
-                      :disabled="finalPriceInputDisabled"
-                      class="form-control"
+                    v-model="bid.customer.finalPrice"
+                    :class="{_error:v.failed}"
+                    pattern="\d*"
+                    type="text"
+                    :disabled="finalPriceInputDisabled"
+                    class="form-control"
                   />
                   <span class="error_text">{{ v.errors[0] }}</span>
                 </validation-provider>
@@ -370,16 +370,16 @@
               <div class="form-group">
                 <label>Требуемая сумма, ₽</label>
                 <validation-provider
-                    name="execSum"
-                    :rules="{required: true, min_value:10, exec_sum_max_value: bid.bgType !== bgTypes.TENDER.id ? bid.customer.finalPrice : false}"
-                    v-slot="v"
+                  name="execSum"
+                  :rules="{required: true, min_value:10, exec_sum_max_value: bid.bgType !== bgTypes.TENDER.id ? bid.customer.finalPrice : false}"
+                  v-slot="v"
                 >
                   <currency-input
-                      v-model="bid.customer.execSum"
-                      :class="{_error:v.failed}"
-                      pattern="\d*"
-                      type="text"
-                      class="form-control"
+                    v-model="bid.customer.execSum"
+                    :class="{_error:v.failed}"
+                    pattern="\d*"
+                    type="text"
+                    class="form-control"
                   />
                   <span class="error_text">{{ v.errors[0] }}</span>
                 </validation-provider>
@@ -390,12 +390,12 @@
                 <label>Дата окончания</label>
                 <validation-provider name="dateFinish" rules="required" v-slot="v">
                   <yo-date-picker
-                      v-model="bid.dateFinish"
-                      format="DD.MM.YYYY"
-                      name="dateFinish"
-                      placeholder="дд.мм.гггг"
-                      :minDate="minDate"
-                      :customClass="{_error:v.failed}"
+                    v-model="bid.dateFinish"
+                    format="DD.MM.YYYY"
+                    name="dateFinish"
+                    placeholder="дд.мм.гггг"
+                    :minDate="minDate"
+                    :customClass="{_error:v.failed}"
                   />
                   <span class="error_text">{{ v.errors[0] }}</span>
                 </validation-provider>
@@ -403,11 +403,11 @@
             </div>
             <div class="col-span-12">
               <yo-checkbox
-                  v-if="purchaseNotFound"
-                  v-model="auctionNotHeld"
-                  @input="auctionHoldStateChange"
-                  class="auction-not-held-control"
-                  label="Торги еще не проведены"
+                v-if="purchaseNotFound"
+                v-model="auctionNotHeld"
+                @input="auctionHoldStateChange"
+                class="auction-not-held-control"
+                label="Торги еще не проведены"
               />
             </div>
           </div>
@@ -424,23 +424,23 @@
 
 <script>
 import _ from 'lodash';
-import { ValidationProvider, ValidationObserver } from "vee-validate";
-import { required, min_value } from "vee-validate/dist/rules";
-import { isUl, isIp } from "@app/util/helper";
+import {ValidationProvider, ValidationObserver} from "vee-validate";
+import {required, min_value} from "vee-validate/dist/rules";
+import {isUl, isIp} from "@app/util/helper";
 import ru_not from "@app/util/validate/messages-empty.json";
-import { extend, localize } from "vee-validate";
+import {extend, localize} from "vee-validate";
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 import SvgInfo from "@app/components/svg/SvgInfo.vue";
-import { mask } from "vue-the-mask";
-import { BgTypesEnum } from "@/js/api/Enums/BgTypesEnum";
+import {mask} from "vue-the-mask";
+import {BgTypesEnum} from "@/js/api/Enums/BgTypesEnum";
 import ApiEntityService from "@/js/api/EntityService";
 import SvgSuccess from "@app/components/svg/SvgSuccess.vue";
 import ApiPurchaseService from "@/js/api/Purchase/PurchaseService";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
 import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
 import SvgAccept from "@app/components/svg/SvgAccept.vue";
-import { ContractTypesEnum } from "@/js/api/Enums/ContractTypesEnum";
-import { format } from "date-fns";
+import {ContractTypesEnum} from "@/js/api/Enums/ContractTypesEnum";
+import {format} from "date-fns";
 import ModalLoaderCreatingBid from "@app/modules/Client/Bid/Create/Components/ModalLoaderCreatingBid.vue";
 import ApiBidService from "@/js/api/BidService";
 
@@ -533,19 +533,19 @@ export default {
     },
     tooltip() {
       if (this.bid.entity.inn.toString().length === 12) {
-        return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${ this.bid.entity.shortName }</div>` : '')
-            + (this.bid.entity.ogrn ? `<div><b>ОГРНИП:</b> ${ this.bid.entity.ogrn }</div>` : '');
+        return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${this.bid.entity.shortName}</div>` : '')
+          + (this.bid.entity.ogrn ? `<div><b>ОГРНИП:</b> ${this.bid.entity.ogrn}</div>` : '');
       }
-      return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${ this.bid.entity.shortName }</div>` : '')
-          + (this.bid.entity.ogrn ? `<div><b>ОГРН:</b> ${ this.bid.entity.ogrn }</div>` : '')
-          + (this.bid.entity.kpp ? `<div><b>КПП:</b> ${ this.bid.entity.kpp }</div>` : '');
+      return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${this.bid.entity.shortName}</div>` : '')
+        + (this.bid.entity.ogrn ? `<div><b>ОГРН:</b> ${this.bid.entity.ogrn}</div>` : '')
+        + (this.bid.entity.kpp ? `<div><b>КПП:</b> ${this.bid.entity.kpp}</div>` : '');
     },
 
     /** Получить список типов БГ для текущего типа контракта */
     bgTypeListForContractType() {
       return Object.values(BgTypesEnum).filter(type => {
         return (
-            type.contract_types.indexOf(parseInt(this.bid.contractType)) !== -1
+          type.contract_types.indexOf(parseInt(this.bid.contractType)) !== -1
         );
       });
     },
@@ -577,18 +577,18 @@ export default {
       this.isDataLoading = true;
 
       this.promise = ApiEntityService.getEntityShortInfo(this.bid.entity.inn)
-          .then(result => {
-            this.bid.entity = result;
-            this.isDataLoaded = true;
-            this.entityLoaded = true;
-            return true;
-          })
-          .catch(() => {
-            return false;
-          })
-          .finally(() => {
-            this.isDataLoading = false;
-          });
+        .then(result => {
+          this.bid.entity = result;
+          this.isDataLoaded = true;
+          this.entityLoaded = true;
+          return true;
+        })
+        .catch(() => {
+          return false;
+        })
+        .finally(() => {
+          this.isDataLoading = false;
+        });
 
       return this.promise;
     },
@@ -642,11 +642,11 @@ export default {
 
             // для бг при возврате аванса не ставить переобеспечение
             if (
-                (
-                    this.bid.contractType === ContractTypesEnum.PUBLIC.id
-                    || this.bid.contractType === ContractTypesEnum.CORPORATE.id
-                )
-                && this.bid.bgType === BgTypesEnum.AVANS.id
+              (
+                this.bid.contractType === ContractTypesEnum.PUBLIC.id
+                || this.bid.contractType === ContractTypesEnum.CORPORATE.id
+              )
+              && this.bid.bgType === BgTypesEnum.AVANS.id
             ) {
               this.bid.is_oversupply = false
               this.isOversupplyDisabled = false;
@@ -681,7 +681,7 @@ export default {
         return true;
       }
       this.$toast.error(
-          'Вы вносите ссылку не являющуюся гос.закупокой, внесите номер закупки с портала <a href="http://zakupki.gov.ru" target="__blank">zakupki.gov.ru</a>'
+        'Вы вносите ссылку не являющуюся гос.закупокой, внесите номер закупки с портала <a href="http://zakupki.gov.ru" target="__blank">zakupki.gov.ru</a>'
       );
       return false;
     },
@@ -693,16 +693,16 @@ export default {
       this.customerLoaded = false;
       this.customerLoading = true;
       ApiEntityService.getEntityShortInfo(this.bid.customer.inn)
-          .then(result => {
-            this.bid.customer = result
-            this.customerLoaded = true;
-          })
-          .catch(() => {
-            this.customerLoaded = false;
-          })
-          .finally(() => {
-            this.customerLoading = false;
-          })
+        .then(result => {
+          this.bid.customer = result
+          this.customerLoaded = true;
+        })
+        .catch(() => {
+          this.customerLoaded = false;
+        })
+        .finally(() => {
+          this.customerLoading = false;
+        })
     },
 
     auctionHoldStateChange(auctionNotHeld) {
@@ -734,43 +734,20 @@ export default {
       this.$refs.modalLoaderCreatingBid.show();
 
       ApiBidService.create(this.bid)
-          .then(result => {
-            this.$refs.modalLoaderCreatingBid.hide();
-            if (result.process === 'CONSIDERATION') {
-              this.$router.push({
-                name: "client-bid-card",
-                params: {id: result.bidId},
-                query: {new: true}
-              });
-            } else {
-              this.$router.push({
-                name: "continue-create-bid",
-                params: {id: result.bidId, createdBids: result}
-              });
-            }
-          })
-          .catch(result => {
-            this.$refs.modalLoaderCreatingBid.hide();
-            /*if (result.status === 500) {
-              this.$toast.error("Возникла непредвиденная ошибка");
-              this.$loader.hide();
-              return;
-            }
-            if (result.status === 403) {
-              this.$toast.warning("Вы не можете создавать заявки");
-              this.$loader.hide();
-              this.$router.push({name: "bid-list"});
-              return;
-            }
-            if (result.status === 400) {
-              this.$refs.createBidForm.setErrors(result.data.errors);
-              this.$loader.hide();
-              return;
-            }*/
-          })
-          .finally(() => {
-            this.$loader.hide();
+        .then(result => {
+          this.$refs.modalLoaderCreatingBid.hide();
+          this.$router.push({
+            name: "client-bid-card",
+            params: {id: result.bidId},
+            query: {new: true}
           });
+        })
+        .catch(result => {
+          this.$refs.modalLoaderCreatingBid.hide();
+        })
+        .finally(() => {
+          this.$loader.hide();
+        });
     },
 
     goToBidList() {

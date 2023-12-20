@@ -5,8 +5,6 @@ import actions from './actions';
 import getters from './getters';
 import mutations from './mutations';
 
-import { getStore as continueCreateModule, STORE_NAME as continueCreateModuleStoreName } from '../modules/Client/Bid/ContinueCreate/store';
-
 Vue.use(Vuex);
 
 const store = new Vuex.Store({
@@ -28,5 +26,4 @@ const store = new Vuex.Store({
   },
 });
 
-store.registerModule(continueCreateModuleStoreName, continueCreateModule());
 export default store

@@ -864,11 +864,10 @@ export default {
         .then(result => {
           this.$refs.modalLoaderCreatingBid.hide();
           this.$router.push({
-            name: "continue-create-bid",
-            params: {id: result.bidId, createdBids: result}
+            name: "client-bid-card",
+            params: {id: result.bidId},
+            query: {new: true}
           });
-
-          //this.$refs.modalMultiBidCreationSuccessResult.show();s
         })
         .catch(result => {
           this.$refs.modalLoaderCreatingBid.hide();

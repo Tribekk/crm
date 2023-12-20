@@ -888,9 +888,6 @@ export default {
         });
     },
     getRouteNameForBid(bid) {
-      if (bid.status === BidStatusesEnum.NOT_COMPLETED.id) {
-        return {name: 'continue-create-bid', params: {id: bid.id}};
-      }
       if (bid.isMultiBankMasterBid) {
         return {name: 'client-bid-related-bids', params: {id: bid.id}}
       }

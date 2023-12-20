@@ -12,31 +12,31 @@ class ShareholderDTO
 {
     /** @var string Тип (FL, UL) */
     public string $type = '';
-    
+
     /** @var string Полное наименование или ФИО */
     public string $fullName = '';
-    
+
     /** @var string Пол */
     public string $gender = 'Мужской';
-    
+
     /** @var string ИНН */
     public string $inn = '';
-    
+
     /** @var null|string ОГРН */
     public ?string $ogrn = null;
-    
+
     /** @var null|string Адрес */
     public ?string $address = null;
-    
+
     /** @var \App\Source\Kontur\DTO\CompanyEGRDetails\ShareDTO  Доля в уставном капитале */
     public ShareDTO $share;
-    
+
     /** @var null|\DateTime */
     public ?\DateTime $date;
-    
+
     /** @var null|\DateTime */
     public ?\DateTime $firstDate;
-    
+
     /**
      * Привести к классу ShareholderDTO
      *
@@ -62,7 +62,7 @@ class ShareholderDTO
         $this->date = isset($args->date) ? Carbon::createFromFormat('Y-m-d', $args->date) : null;
         $this->firstDate = isset($args->firstDate) ? Carbon::createFromFormat('Y-m-d', $args->firstDate) : null;
     }
-    
+
     /**
      * @return float
      */
@@ -74,7 +74,7 @@ class ShareholderDTO
         if (!empty($this->share->percentageNominator) && !empty($this->share->percentageDenominator)) {
             return $this->share->percentageNominator / $this->share->percentageDenominator;
         }
-        
+
         return 0;
     }
 
@@ -88,16 +88,13 @@ class ShareholderDTO
         if ($this->type !== 'FL') {
             return 'Мужской';
         }
-        
         $gender = Helper::getGenderFromName($this->fullName);
-        
-        if ($gender->equals(GenderEnum::UNKNOWN())) {
+        if ($gender === GenderEnum::UNKNOWN) {
             return 'Мужской';
         }
-        
-        return $gender->getText();
+        return $gender->title();
     }
-    
+
     /**
      * Привести к классу ShareholderDTO из FounderDTO
      *
@@ -115,7 +112,7 @@ class ShareholderDTO
         $this->date = $founderDTO->date;
         $this->firstDate = $founderDTO->firstDate;
     }
-    
+
     /*
      * Доля акционера
      */
@@ -128,7 +125,7 @@ class ShareholderDTO
         $shareDTO->percentagePlain = $args->capitalSharesPercent;
         return $shareDTO;
     }
-    
+
     /**
      * Является ли физическим лицом
      *
@@ -138,7 +135,7 @@ class ShareholderDTO
     {
         return $this->type === 'FL';
     }
-    
+
     /**
      * Является ли юридическим лицом
      *
@@ -148,7 +145,7 @@ class ShareholderDTO
     {
         return $this->type === 'UL';
     }
-    
+
     /**
      * @return array
      */
@@ -156,5 +153,5 @@ class ShareholderDTO
     {
         return (array)$this;
     }
-    
+
 }

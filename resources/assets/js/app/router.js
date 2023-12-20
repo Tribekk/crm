@@ -43,7 +43,6 @@ let CreateBgClassic = () => import ('@app/Page/Bid/Create/CreateBg/Classic/Creat
 let CreateBgCommercial = () => import ('@app/Page/Bid/Create/CreateBg/Commercial/CreateBg.vue');
 let CreateBgCorp = () => import ('@app/Page/Bid/Create/CreateBg/Corp/CreateBg.vue');
 let CreateCredit = () => import ('@app/Page/Bid/Create/CreateCredit/CreateCredit.vue');
-let ContinueCreateIndex = () => import ('@app/modules/Client/Bid/ContinueCreate/Index.vue');
 let EntitiesIndex = () => import ('@app/modules/Base/Entities/Index.vue');
 let EntityDetails = () => import ('@app/modules/Base/Entities/EntityDashboard/Index.vue');
 
@@ -91,7 +90,6 @@ const ManagerBidQuestionnaire = () => import("@app/Page/Bid/Show/Manager/Questio
 const ManagerBidCard = () => import("@app/Page/Bid/Show/Manager/Card/Card.vue");
 const ManagerBidBalances = () => import("@app/Page/Bid/Show/Manager/Balances/ClientBalances.vue");
 const ManagerBidDocuments = () => import("@app/Page/Bid/Show/Manager/Documents/ClientDocuments/ClientDocuments.vue");
-const ManagerBidOffer = () => import("@app/Page/Bid/Show/Manager/Offer/Offer.vue");
 const ManagerBidDiscussions = () => import('@app/Page/Bid/Show/Manager/Discussions/Discussions.vue');
 const ManagerBidControlPanel = () => import('@app/Page/Bid/Show/Manager/ControlPanel/ControlPanel.vue');
 const ManagerRelatedBids = () => import("@app/Page/Bid/Show/Manager/RelatedBids/RelatedBids.vue");
@@ -179,16 +177,6 @@ const router = new Router({
         component: Notification,
         meta: {
           title: "Уведомления"
-        }
-      },
-      {
-        name: "continue-create-bid",
-        path: "/bids/:id/continue",
-        alias: "/bids/:id/go-to-browser",
-        component: ContinueCreateIndex,
-        props: true,
-        meta: {
-          title: "Заявка"
         }
       },
       {

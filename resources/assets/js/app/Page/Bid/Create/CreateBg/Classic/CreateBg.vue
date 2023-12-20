@@ -424,23 +424,23 @@
 
 <script>
 import _ from 'lodash';
-import { ValidationProvider, ValidationObserver } from "vee-validate";
-import { required, min_value } from "vee-validate/dist/rules";
-import { isUl, isIp } from "@app/util/helper";
+import {ValidationProvider, ValidationObserver} from "vee-validate";
+import {required, min_value} from "vee-validate/dist/rules";
+import {isUl, isIp} from "@app/util/helper";
 import ru_not from "@app/util/validate/messages-empty.json";
-import { extend, localize } from "vee-validate";
+import {extend, localize} from "vee-validate";
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 import SvgInfo from "@app/components/svg/SvgInfo.vue";
-import { mask } from "vue-the-mask";
-import { BgTypesEnum } from "@/js/api/Enums/BgTypesEnum";
+import {mask} from "vue-the-mask";
+import {BgTypesEnum} from "@/js/api/Enums/BgTypesEnum";
 import ApiEntityService from "@/js/api/EntityService";
 import SvgSuccess from "@app/components/svg/SvgSuccess.vue";
 import ApiPurchaseService from "@/js/api/Purchase/PurchaseService";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
 import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
 import SvgAccept from "@app/components/svg/SvgAccept.vue";
-import { ContractTypesEnum } from "@/js/api/Enums/ContractTypesEnum";
-import { format } from "date-fns";
+import {ContractTypesEnum} from "@/js/api/Enums/ContractTypesEnum";
+import {format} from "date-fns";
 import ModalLoaderCreatingBid from "@app/modules/Client/Bid/Create/Components/ModalLoaderCreatingBid.vue";
 import ApiBidService from "@/js/api/BidService";
 
@@ -533,12 +533,12 @@ export default {
     },
     tooltip() {
       if (this.bid.entity.inn.toString().length === 12) {
-        return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${ this.bid.entity.shortName }</div>` : '')
-          + (this.bid.entity.ogrn ? `<div><b>ОГРНИП:</b> ${ this.bid.entity.ogrn }</div>` : '');
+        return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${this.bid.entity.shortName}</div>` : '')
+          + (this.bid.entity.ogrn ? `<div><b>ОГРНИП:</b> ${this.bid.entity.ogrn}</div>` : '');
       }
-      return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${ this.bid.entity.shortName }</div>` : '')
-        + (this.bid.entity.ogrn ? `<div><b>ОГРН:</b> ${ this.bid.entity.ogrn }</div>` : '')
-        + (this.bid.entity.kpp ? `<div><b>КПП:</b> ${ this.bid.entity.kpp }</div>` : '');
+      return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${this.bid.entity.shortName}</div>` : '')
+        + (this.bid.entity.ogrn ? `<div><b>ОГРН:</b> ${this.bid.entity.ogrn}</div>` : '')
+        + (this.bid.entity.kpp ? `<div><b>КПП:</b> ${this.bid.entity.kpp}</div>` : '');
     },
 
     /** Получить список типов БГ для текущего типа контракта */
@@ -736,42 +736,14 @@ export default {
       ApiBidService.create(this.bid)
         .then(result => {
           this.$refs.modalLoaderCreatingBid.hide();
-          if (result.process === 'CONSIDERATION') {
-            this.$router.push({
-              name: "client-bid-card",
-              params: {id: result.bidId},
-              query: {new: true}
-            });
-          }else if (result.process === 'QUESTIONNAIRE') {
-            this.$router.push({
-              name: "client-bid-new",
-              params: {id: result.bidId}
-            });
-          } else {
-            this.$router.push({
-              name: "continue-create-bid",
-              params: {id: result.bidId, createdBids: result}
-            });
-          }
+          this.$router.push({
+            name: "client-bid-card",
+            params: {id: result.bidId},
+            query: {new: true}
+          });
         })
         .catch(result => {
           this.$refs.modalLoaderCreatingBid.hide();
-          /*if (result.status === 500) {
-            this.$toast.error("Возникла непредвиденная ошибка");
-            this.$loader.hide();
-            return;
-          }
-          if (result.status === 403) {
-            this.$toast.warning("Вы не можете создавать заявки");
-            this.$loader.hide();
-            this.$router.push({name: "bid-list"});
-            return;
-          }
-          if (result.status === 400) {
-            this.$refs.createBidForm.setErrors(result.data.errors);
-            this.$loader.hide();
-            return;
-          }*/
         })
         .finally(() => {
           this.$loader.hide();

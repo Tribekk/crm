@@ -12,20 +12,17 @@
           </div>
           <a title="YoFin, главная страница" class="app-header__logo" id="link-main" href="/app">
             <img src="@/images/logo/prizma.png">
-            <!--            <div class="brand-name">
-                          <span class="brand-name__first">Yo</span><span class="brand-name__second">Box</span>
-                        </div>-->
           </a>
           <div style="margin-left: auto" class="ml-auto mr-3">
             <user-notification/>
           </div>
           <div>
-            Андрей
+            {{ userFIO }}
           </div>
           <button
-              class="cursor-pointer"
-              title="Выйти"
-              @click="logout()"
+            class="ml-2 cursor-pointer"
+            title="Выйти"
+            @click="logout()"
           >
             <svg width="32" height="32" viewBox="0 0 32 32" fill="#000" xmlns="http://www.w3.org/2000/svg">
               <path fill-rule="evenodd" clip-rule="evenodd"
@@ -52,6 +49,11 @@ export default {
       searchQuery: null
     }
   },
+  computed: {
+    userFIO() {
+      return this.$store.getters["user/fioStr"] ?? '';
+    },
+  },
   methods: {
     openMenu() {
       document.body.classList.add('open-menu');
@@ -67,12 +69,10 @@ export default {
       this.openMenu();
     },
     logout() {
-      AuthorizationService.logout()
-          .then(() => {
-            window.location.href = '/'
-          })
-    }
-
+      AuthorizationService.logout().then(() => {
+        window.location.href = '/'
+      });
+    },
   }
 }
 </script>

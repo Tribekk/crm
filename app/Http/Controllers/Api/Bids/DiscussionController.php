@@ -72,13 +72,14 @@ class DiscussionController extends Controller
      * @param DownloadMessageFileRequest $request
      *
      * @return BinaryFileResponse
+     * @throws Exception
      */
     public function downloadFile(
         Bid                        $bid,
         DownloadMessageFileRequest $request
     ): BinaryFileResponse
     {
-        $content = $this->chatService->getDiscussionFileContent($bid->external_id, $request->storedName, $request->messageId);
+        $content = $this->chatService->getDiscussionFileContent($request->storedName, $request->messageId);
         $disk = Storage::disk('local');
         $location = 'temp/' . $bid->id . '/' . $request->storedName;
         $disk->put($location, $content);

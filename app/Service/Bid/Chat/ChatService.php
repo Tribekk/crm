@@ -193,13 +193,12 @@ class ChatService
     }
 
     /**
-     * @param string $bidId
      * @param string $identifier
      * @param string|null $messageId
      * @return string
      * @throws Exception
      */
-    public function getDiscussionFileContent(string $bidId, string $identifier, ?string $messageId = null): string
+    public function getDiscussionFileContent(string $identifier, ?string $messageId = null): string
     {
         /** @var BidMessage $message */
         $message = BidMessage::query()->findOrFail($messageId);
@@ -219,7 +218,6 @@ class ChatService
             throw new Exception('File not found');
         }
         return Storage::get($filePath);
-        //return $this->service->getDiscussionFileContent($bidId, $identifier);
     }
 
     /**

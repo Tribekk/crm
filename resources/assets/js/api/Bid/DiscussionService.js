@@ -60,7 +60,7 @@ export default class ApiDiscussionService {
   }
 
   static makeDownloadUrl(bidId, {storedName, originalName, messageId}) {
-    const url = `/bids/${bidId}/discussion/file?storedName=${storedName}&originalName=${originalName}&t=${Date.now()}&messageId=${messageId}`
+    const url = `/api/bids/${bidId}/discussion/file?storedName=${storedName}&originalName=${originalName}&t=${Date.now()}&messageId=${messageId}`
     return Server.downloadUrl(url);
   }
 

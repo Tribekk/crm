@@ -39,7 +39,7 @@ class BidDiscussionAdapter implements IAdapter
     public function fillContent(Document $packageDocument): Document
     {
         $content = SourceFacadeFactory::get($this->bid->bank_slug)
-            ->getDiscussionFileContent($this->bid->external_id, $packageDocument->fileName, $this->messageId);
+            ->getDiscussionFileContent($packageDocument->fileName, $this->messageId);
         $packageDocument->content = base64_encode($content);
         return $packageDocument;
     }

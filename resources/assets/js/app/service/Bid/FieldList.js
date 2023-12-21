@@ -236,7 +236,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.extended.purchase",
           "section": "bid",
-          "rules": {required: true},
+          // "rules": {required: true},
           "disabled": () => this.conditionService.disableConditions.purchaseDisabled(),
         }
       ),
@@ -318,7 +318,7 @@ class FieldList extends AbstractFieldList {
           "title": "Начальная максимальная цена контракта (НМЦК), ₽",
           "component": "YoCurrencyInput",
           "model": "bid.extended.start_price",
-          "rules": {"required": true, "min_value": 10},
+          // "rules": {"required": true, "min_value": 10},
           "section": "bid"
         }
       ),

@@ -119,7 +119,7 @@ class ChatService
         $bidMessage = $bid->chatMessages()->create($data);
 
         if (!empty($message->attachedFiles)) {
-            $directory = $this->bidService->getMessagesDirectory($bid->id, $bidMessage->id);
+            $directory = "bids/{$bid->id}/messages/{$bidMessage->id}";
 
             $attachments = collect($message->attachedFiles)->map(function (UploadedFile $file) use ($directory) {
                 $hashName = $file->hashName();

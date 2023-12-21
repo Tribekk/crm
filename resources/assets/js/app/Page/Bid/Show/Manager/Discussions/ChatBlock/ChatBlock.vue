@@ -4,14 +4,11 @@
       <div class=" flex flex-col">
         <div class="flex items-center border-b  px-5 py-4">
           <div class="flex items-center ">
-            <div class="flex image-fit items-center justify-center relative">
-              <bank-logo :bank-slug="bid.bank_slug"/>
-            </div>
             <div class="ml-3 mr-auto">
               <div class="font-medium text-base">
                 {{ getBankName(bid.bank_slug) }}
               </div>
-              <div class="text-slate-500 text-xs sm:text-sm"> Чат с банком по заявке <span class="mx-1">•</span>
+              <div class="text-slate-500 text-xs sm:text-sm"> Чат с агентом по заявке
               </div>
             </div>
           </div>
@@ -59,25 +56,6 @@
                       {{ file.originalName }}
                     </a>
                   </div>
-
-                  <template v-if="hasSignedFiles(message.files)">
-                    <div class="message-docs_header pt-2">
-                      Подписанные файлы:
-                    </div>
-                    <div class="message-docs_list">
-                      <div v-for="(file, index) in message.files" :key="index">
-                        <a
-                          v-if="file.isSigned"
-                          v-tooltip="'Скачать'"
-                          :href="makeDownloadUrl(`${file.storedName}.sig`, `${file.originalName}.sig`, file.messageId)"
-                          class="message-docs_list_item"
-                          target="_blank"
-                        >
-                          {{ file.originalName }}.sig
-                        </a>
-                      </div>
-                    </div>
-                  </template>
                 </div>
               </div>
             </div>
@@ -97,12 +75,12 @@
         <textarea
           v-model="messageText"
           class="form-control border-none dark:bg-darkmode-600 h-16 resize-none border-transparent px-5 py-3 shadow-none focus:border-transparent focus:ring-0 outline-none"
-          rows="1" placeholder="Введите сообщение..."></textarea>
+          rows="1" placeholder="Введите сообщение...">
+        </textarea>
 
         <div
           class="flex relative sm:static left-0 bottom-0 ml-5 sm:ml-0"
-          v-if="showFileUploader"
-        >
+          >
           <div class="w-4 h-4 sm:w-6 sm:h-6 relative text-slate-500 mr-3 sm:mr-5">
             <svg-clip class="lucide w-full h-full"/>
 
@@ -175,9 +153,6 @@ export default {
     questionnaireShouldBeSigned() {
       return this.integrationSettings.questionnaire_signing;
     },
-    showFileUploader() {
-      return this.integrationSettings.chat_files_enabled
-    },
     currentBankSlugs() {
       if (this.isMultiBank) {
         return this.bid.selected_banks;
@@ -216,9 +191,6 @@ export default {
         return 'message__bank';
       }
       return 'message__client';
-    },
-    hasSignedFiles(files) {
-      return files.some(item => item.isSigned);
     },
     fileInput(e) {
       let {files} = e.target;

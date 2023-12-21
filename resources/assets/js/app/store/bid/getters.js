@@ -94,17 +94,6 @@ export default {
   // Является ли заявка дочерней, для какой-либо мастер заявки
   isMultiBankChildBid: state => state.bid.multi_bank_parent_id !== null,
 
-  // С заявкой можно работать только через мастер заявку
-  isAccessibleOnlyInMultiBankMasterBid: (state, getters) => {
-    const status = BidStatusEnum.from(state.bid.status);
-
-     if (getters.isMultiBankChildBid && status.in(BidStatusEnum.STATUS_DRAFT, BidStatusEnum.STATUS_RETURNED_TO_REWORK)) {
-       return !state.bid.is_detached_from_multi_bank;
-     }
-
-     return false;
-  },
-
   // Требуется ли делать запросы на бэк, для полученя статусов дочерних заявок мастер группы
   shouldCheckForPostScoreResults: state => {
     const statuses = [

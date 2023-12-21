@@ -41,12 +41,6 @@
 
       <div class="flex mt-4 flex-col sm:flex-row">
         <div class="flex mt-4 flex-col sm:flex-row gap-2">
-          <yo-button
-            v-if="shouldShowCommentButton"
-            @click="showAddCommentModal"
-            label="Добавить комментарий"
-            class-list="btn-primary w-100 sm:w-auto"
-          />
         </div>
         <scoring-errors
           v-if="hasScoringErrors"
@@ -116,12 +110,6 @@ export default {
     },
     hasErrors() {
       return !_.isEmpty(this.validationErrors);
-    },
-    shouldShowCommentButton() {
-      if (!this.$store.getters['user/isAgent']) {
-        return false;
-      }
-      return this.isEditable;
     },
     currentBankSlugs() {
       return this.bid.selected_banks;
@@ -215,33 +203,6 @@ export default {
       document.loading = false;
       this.packages.issue.splice(i, 1, document);
       this.$loader.hide();
-    },
-
-    showAddCommentModal() {
-      return promptModal.show({
-        title: 'Добавить комментарий',
-        placeholder: 'Введите текст комментария',
-        confirmText: 'Отправить',
-        initialText: this.bid.extended.agent_comment,
-        confirmHandler: async comment => {
-          await this.addComment(comment);
-          promptModal.hide();
-        },
-      });
-    },
-
-    addComment(comment) {
-      this.$loader.show();
-      return ApiBidService.addAgentComment(this.bid.id, {comment})
-        .then(() => {
-          this.$store.commit('bid/fillValueByPath', {path: 'bid.extended.agent_comment', value: comment});
-          this.$toast.success('Успешно');
-        })
-        .catch(e => {
-          console.error(e);
-          this.$toast.errors('Произошла ошибка');
-        })
-        .finally(() => this.$loader.hide())
     },
 
     documentHasErrors(document) {

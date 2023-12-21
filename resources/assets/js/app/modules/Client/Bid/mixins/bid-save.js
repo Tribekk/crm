@@ -24,7 +24,7 @@ export default {
       this.$loader.show();
       return this.save(dispatch)
         .catch(e => {
-          this.$toast.error('Призошла ошибка сохранения заявки');
+          this.$toast.error('Произошла ошибка сохранения заявки');
           throw e;
         })
         .finally(() => this.$loader.hide());
@@ -34,7 +34,7 @@ export default {
       return this.save()
         .catch(e => {
           console.error(e);
-          this.$toast.error('Призошла ошибка сохранения заявки');
+          this.$toast.error('Произошла ошибка сохранения заявки');
         })
     },
 

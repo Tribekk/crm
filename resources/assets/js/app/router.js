@@ -80,10 +80,8 @@ const ClientQuestionnaire = () => import("@app/modules/Client/Bid/New/Questionna
 const BidCard = () => import("@app/modules/Client/Bid/New/Card/Card.vue");
 const ClientBalances = () => import("@app/modules/Client/Bid/New/Balances/ClientBalances.vue");
 const ClientDocuments = () => import("@app/modules/Client/Bid/New/Documents/ClientDocuments/ClientDocuments.vue");
-const ClientSigning = () => import("@app/modules/Client/Bid/New/ClientSigning/ClientSigning.vue");
 const ClientOffer = () => import("@app/modules/Client/Bid/New/Offer/Offer.vue");
 const ClientDiscussions = () => import('@app/modules/Client/Bid/New/Discussions/Discussions.vue');
-const ClientChanges = () => import('@app/modules/Client/Bid/New/Changes/ClientChanges.vue');
 const BidControlPanel = () => import('@app/modules/Client/Bid/New/ControlPanel/ControlPanel.vue');
 const ClientSigningPage = () => import('@app/modules/Client/Bid/New/ClientSigningPage/ClientSigningPage.vue');
 const RelatedBids = () => import("@app/modules/Client/Bid/New/RelatedBids/RelatedBids.vue");
@@ -370,15 +368,6 @@ const router = new Router({
             },
           },
           {
-            path: "signing",
-            name: "client-bid-new-signing",
-            component: ClientSigning,
-            meta: {
-              title: 'Подписание',
-              isBidSubPage: true,
-            },
-          },
-          {
             path: "offer",
             name: "client-bid-new-offer",
             component: ClientOffer,
@@ -394,14 +383,6 @@ const router = new Router({
             meta: {
               title: 'Чат',
               isBidSubPage: true,
-            },
-          },
-          {
-            path: "changes",
-            name: "client-bid-new-changes",
-            component: ClientChanges,
-            meta: {
-              title: 'Изменения в гарантию'
             },
           },
           {

@@ -13,20 +13,8 @@ export default class BasicRules {
     return this.store.getters['bid/bid'];
   }
 
-  canViewPage() {
-    return true;
-  }
-
-  shouldDisplayPageLink() {
-    return this.canViewPage();
-  }
-
   isMultiBankMasterBid() {
     return this.store.getters['bid/isMultiBankMasterBid'];
-  }
-
-  isMultiBanChildBid() {
-    return this.store.getters['bid/isMultiBankChildBid'];
   }
 
 }

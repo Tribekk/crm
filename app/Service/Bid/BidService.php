@@ -310,28 +310,6 @@ class BidService
     }
 
     /**
-     * Путь до файлов сообщений
-     *
-     * @param string $bidId
-     * @param int $messageId
-     * @return string
-     */
-    public function getMessagesDirectory(string $bidId, int $messageId): string
-    {
-        return "bids/{$bidId}/messages/{$messageId}";
-    }
-
-    /**
-     * @param string $bidId
-     *
-     * @return string
-     */
-    public function getDocumentDirectory(string $bidId): string
-    {
-        return "bids/{$bidId}/documents";
-    }
-
-    /**
      * @param Bid   $bid
      * @param array $data
      *
@@ -452,35 +430,6 @@ class BidService
         $bid->extended->save();
 
         return $bid;
-    }
-
-    /**
-     * @param Bid $bid
-     * @param string          $documentName
-     * @param string          $baseName
-     * @param null|string     $content
-     *
-     * @return string
-     */
-    public function refreshDocument(Bid $bid, string $documentName, string $baseName, ?string $content = null): string
-    {
-        $packageService = new PackageService();
-
-        $directory = $this->getDocumentDirectory($bid->id);
-        $location = $directory . '/' . $baseName;
-
-        $document = $bid->document($documentName);
-
-        $document->remove();
-        $document->put($location, $content, $baseName);
-
-        $document->title = $document->title ? : $packageService->findDocumentByName($bid, $documentName)->title ?? $documentName;
-        $document->hash = md5($content);
-        $document->original_file_name = $baseName;
-        $document->path = $location;
-        $document->unsign()->save();
-
-        return $location;
     }
 
     /**

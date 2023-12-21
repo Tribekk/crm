@@ -46,6 +46,16 @@ export default class ApiBidService {
       })
   }
 
+  static goProposalAccepted(id) {
+    return Server.post(`/bids/${ id }/status/proposal-accepted`)
+    .then(response => {
+      return Promise.resolve(response.data.data);
+    })
+    .catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
   /**
    * Возврат с Доработки
    *

@@ -247,7 +247,7 @@ class FieldList extends AbstractFieldList {
           "model": "bid.extended.purchase_code",
           "section": "bid",
           "disabled": false,
-          "rules": {"required": true, length: 36, numeric: true},
+          // "rules": {"required": true, length: 36, numeric: true},
           "hidden": () => !this.conditionService.displayConditions.displayPurchaseCodeInput(),
         }
       ),
@@ -258,7 +258,7 @@ class FieldList extends AbstractFieldList {
           "model": "bid.extended.is_private_auction",
           "section": "bid",
           "disabled": false,
-          "rules": {required: true},
+          // "rules": {required: true},
           "defaultValue": false,
         }
       ),
@@ -268,7 +268,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoDate",
           "model": "bid.extended.approved_winner_document_date",
           "section": "bid",
-          "rules": {required: true},
+          // "rules": {required: true},
           "disabled": false,
         }
       ),
@@ -278,7 +278,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoInput",
           "model": "bid.extended.approved_winner_document_number",
           "section": "bid",
-          "rules": {required: true},
+          // "rules": {required: true},
           "disabled": false,
         }
       ),
@@ -289,7 +289,7 @@ class FieldList extends AbstractFieldList {
           "model": "bid.extended.p_505",
           "section": "bid",
           "disabled": false,
-          "rules": {required: true},
+          // "rules": {required: true},
           "defaultValue": false,
         }
       ),
@@ -300,7 +300,7 @@ class FieldList extends AbstractFieldList {
           "model": "bid.extended.warranty_extension",
           "section": "bid",
           "disabled": false,
-          "rules": {required: true},
+          // "rules": {required: true},
           "defaultValue": false,
         }
       ),
@@ -310,7 +310,7 @@ class FieldList extends AbstractFieldList {
           "component": "YoRegionSelect",
           "model": "bid.customer.region_code",
           "section": "bid",
-          "rules": {"required": true}
+          // "rules": {"required": true}
         }
       ),
       "start_price": new Field(
@@ -327,7 +327,7 @@ class FieldList extends AbstractFieldList {
           "title": "ИНН заказчика",
           "component": "YoInn",
           "model": "bid.customer.inn",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "bid",
           "misc": {"subSection": "customerInfo"},
         }
@@ -337,7 +337,7 @@ class FieldList extends AbstractFieldList {
           "title": "КПП заказчика",
           "component": "YoInput",
           "model": "bid.customer.kpp",
-          "rules": {required: true},
+          // "rules": {required: true},
           "section": "bid",
           "misc": {"subSection": "customerInfo"},
         }

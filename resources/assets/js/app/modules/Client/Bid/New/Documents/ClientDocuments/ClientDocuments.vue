@@ -29,12 +29,6 @@
 
       <div class="flex mt-4 flex-col sm:flex-row">
         <div class="flex mt-4 flex-col sm:flex-row gap-2">
-          <yo-button
-            v-if="shouldShowCommentButton"
-            @click="showAddCommentModal"
-            label="Добавить комментарий"
-            class-list="btn-primary w-100 sm:w-auto"
-          />
           <template v-if="showSendDocumentsButton">
             <yo-button
               @click="sendDocuments"
@@ -174,13 +168,6 @@ export default {
     showSignButton() {
       return this.$store.getters['user/isClient']
         && this.questionnaireShouldBeSigned;
-    },
-
-    shouldShowCommentButton() {
-      if (!this.$store.getters['user/isAgent']) {
-        return false;
-      }
-      return this.isEditable;
     },
 
     /**
@@ -433,19 +420,6 @@ export default {
         this.$toast.error('Произошла ошибка');
       }
       this.$loader.hide();
-    },
-
-    showAddCommentModal() {
-      return promptModal.show({
-        title: 'Добавить комментарий',
-        placeholder: 'Введите текст комментария',
-        confirmText: 'Отправить',
-        initialText: this.bid.extended.agent_comment,
-        confirmHandler: async comment => {
-          await this.addComment(comment);
-          promptModal.hide();
-        },
-      });
     },
 
     addComment(comment) {

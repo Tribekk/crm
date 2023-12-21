@@ -41,42 +41,9 @@
                 </p>
               </div>
 
-              <div
-                v-if="canChangeUrgencyLevel"
-                class="flex urgency-controls mt-2"
-              >
-                <v-dropdown class="w-max">
-                  <button
-                    @click.prevent
-                    v-tooltip="'Срочная заявка будет отмечена для сотрудников банка, как приоритетная для рассмотрения'"
-                    class="btn btn-sm btn-outline-pending"
-                  >
-                    Ускорить рассмотрение
-                  </button>
-                  <template #popper>
-                    <div class="dropdown-menu">
-                      <div class="dropdown-content">
-                        <div
-                          v-for="level in urgencyLevelsList"
-                          @click="changeUrgencyLevel(level.id)"
-                          :key="level.id"
-                          class="dropdown-item"
-                        >
-                          {{ level.title }}
-                        </div>
-                      </div>
-                    </div>
-                  </template>
-                </v-dropdown>
-                <button
-                  v-if="canResetUrgencyLevel"
-                  @click="resetUrgencyLevel"
-                  class="btn btn-sm btn-outline-pending ml-2"
-                >
-                  Отменить срочность
-                </button>
-              </div>
-              <div class="flex items-center mt-6">
+              <urgency-level v-if="showUrgencyLevel" />
+
+              <div v-if="bid.extended.purchase" class="flex items-center mt-6">
                 <img alt="" src="../../../../../../../images/emblem_gold.svg" height="24" class="mr-2">
                 <a :href="bid.extended.link" class="font-medium text-gray-700 text-xl" target="_blank">
                   {{ bid.extended.purchase }}
@@ -230,7 +197,7 @@
             </li>
 
             <li
-              v-tooltip="pageLinkTooltip('manager-bid-balances')"
+              v-tooltip="'Балансы'"
               class="nav-item"
             >
               <router-link
@@ -245,8 +212,7 @@
             </li>
 
             <li
-              v-tooltip="pageLinkTooltip('manager-bid-documents')"
-              :class="{disabled: isPageLinkDisabledByValidation('manager-bid-documents')}"
+              v-tooltip="'Документы'"
               class="nav-item"
             >
               <router-link
@@ -351,7 +317,6 @@ import ru_not from "@app/util/validate/messages-empty.json";
 import {mapActions, mapGetters} from "vuex";
 import {
   BidStatusEnum,
-  UrgencyLevelEnum,
   ContractTypeEnum,
   BidTypeEnum,
   BidProcessingStatusEnum
@@ -409,6 +374,7 @@ import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
 import SvgPhone from "@app/components/svg/SvgPhone.vue";
 import SvgMail from "@app/components/svg/SvgMail.vue";
 import ManagerBidStatusActions from "@app/Page/Bid/Show/Manager/Index/ManagerBidStatusActions.vue";
+import UrgencyLevel from "@app/Page/Bid/_components/UrgencyLevel.vue";
 
 extend("required", required);
 extend("length", length);
@@ -443,6 +409,7 @@ localize("ru_not", ru_not);
 export default {
   name: "ManagerBidIndex",
   components: {
+    UrgencyLevel,
     ManagerBidStatusActions,
     SvgMail, SvgPhone, SvgClipboard,
     SvgXCircle,
@@ -477,7 +444,6 @@ export default {
       BidProcessingStatusEnum,
       bidLoaded: false,
       fieldsLoaded: false,
-      urgencyLevelArray: UrgencyLevelEnum.array(),
       ContractTypeEnum,
       BidTypeEnum,
       pageService: new PageService(this.$store),
@@ -499,21 +465,6 @@ export default {
     ...mapGetters('user', ['isAgent', 'isClient']),
     bidId() {
       return this.$route.params.id;
-    },
-
-    isVisiblePopup() {
-      return this.bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
-        && this.$store.getters['user/isAgent']
-        && !this.$isMobile
-        && !checkPromoPopupIngoreList(this.bid.principal.inn);
-    },
-
-    externalIdExist() {
-      return !(this.bid.external_id === '0' || this.bid.external_id === null);
-    },
-
-    isSigningLinkAvailable() {
-      return this.pageService.shouldDisplayPageLink('client-bid-new-signing');
     },
 
     showChat() {
@@ -543,10 +494,7 @@ export default {
       return this.bid.id != null && this.bid.status === BidStatusEnum.STATUS_DRAFT.id && !this.$store.getters['user/userForSign'];
     },
 
-    canChangeUrgencyLevel() {
-      if (!this.integrationSettings.urgency_level_update_enabled) {
-        return false;
-      }
+    showUrgencyLevel() {
       return BidStatusEnum.from(this.bid.status).in(
         BidStatusEnum.STATUS_PASSED_TO_BANK,
         BidStatusEnum.STATUS_REVIEW,
@@ -556,15 +504,6 @@ export default {
         BidStatusEnum.STATUS_MATCHING,
         BidStatusEnum.STATUS_PROPOSAL_ACCEPTED
       );
-    },
-
-    canResetUrgencyLevel() {
-      return this.bid.urgency_level !== UrgencyLevelEnum.DEFAULT.id;
-    },
-
-    urgencyLevelsList() {
-      return UrgencyLevelEnum.array()
-        .filter(level => level.id !== UrgencyLevelEnum.DEFAULT.id);
     },
 
     shouldDisplayRefusalReasons() {
@@ -670,42 +609,6 @@ export default {
         });
     },
 
-
-    resetUrgencyLevel() {
-      this.changeUrgencyLevel(UrgencyLevelEnum.DEFAULT.id);
-    },
-
-    /**
-     * @param {string} urgencyLevel @see UrgencyLevelEnum.getId()
-     * @returns {*}
-     */
-    changeUrgencyLevel(urgencyLevel) {
-      this.$loader.show();
-
-      return ApiBidServiceV2.changeUrgencyLevel(this.bid.id, urgencyLevel)
-        .then(() => {
-          this.bid.urgency_level = urgencyLevel;
-        })
-        .catch(e => {
-          this.$toast.error("Произошла ошибка");
-          console.error(e);
-        })
-        .finally(() => {
-          this.$loader.hide();
-        });
-    },
-
-    isPageLinkDisabledByValidation(pageName) {
-      return !this.pageService.isPageAvailableByValidation(pageName);
-    },
-
-    pageLinkTooltip(pageName) {
-      if (this.isPageLinkDisabledByValidation(pageName)) {
-        return 'Заполните предыдущие разделы';
-      }
-      return '';
-    },
-
     shouldDisplayProcessingStatus(bid) {
       if (!this.isMultiBankMasterBid && bid.id !== this.bid.id) {
         return false;
@@ -799,12 +702,6 @@ export default {
 .dark .bid-menu {
   border-color: transparent;
   background-color: rgb(var(--color-darkmode-800));
-}
-
-.urgency-controls {
-  & * {
-    margin-right: 0;
-  }
 }
 
 .bid-bank-list {

@@ -12,9 +12,7 @@ const store = {
     sectionsStates: {},
     integrationSettings: {
       questionnaire_signing: false,
-      urgency_level_update_enabled: true,
       chat_enabled: false,
-      chat_files_enabled: false,
       chat_files_signed_enabled: false,
       change_commission: false,
       accept_offer_without_sign: false,

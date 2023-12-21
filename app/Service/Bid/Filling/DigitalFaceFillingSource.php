@@ -228,7 +228,7 @@ final class DigitalFaceFillingSource implements FillingSourceInterface
         }
 
         $bidService = new BidService();
-        $directory = $bidService->getDocumentDirectory($this->bid->id);
+        $directory = "bids/{$this->bid->id}/documents";
 
         $document = $this->bid->document($doc['name']);
         $document->put($directory . '/' . $doc['name'] . '.' . $doc['ext'], $content->getBody(), $doc['title']);

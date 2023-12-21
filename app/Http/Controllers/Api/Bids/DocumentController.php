@@ -79,7 +79,7 @@ class DocumentController extends Controller
             ->setTitle($request->title)
             ->unsign();
 
-        $directory = $bidService->getDocumentDirectory($bid->id);
+        $directory = "bids/{$bid->id}/documents";
         $fileName = FileHelper::generateBasenameWithStamp("{$document->name}.{$request->file->getClientOriginalExtension()}");
 
         $document

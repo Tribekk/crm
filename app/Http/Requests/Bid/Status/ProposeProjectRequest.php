@@ -3,11 +3,14 @@
 namespace App\Http\Requests\Bid\Status;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\UploadedFile;
 
 /**
- * Class BidListRequest
+ * Class ProposeProjectRequest
  *
- * @property-read string $comment   Комментарий банка
+ * @property-read string       $comment   Комментарий банка
+ * @property-read string       $name      Наименование документа
+ * @property-read UploadedFile $file      Файл документа
  */
 class ProposeProjectRequest extends FormRequest
 {

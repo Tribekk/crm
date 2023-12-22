@@ -37,7 +37,7 @@ export default class ApiBidService {
    * @returns {Promise<*>}
    */
   static async passToBank(bid) {
-    return await Server.post('/bids/' + bid.id + '/travel/pass-to-bank')
+    return await Server.post('/bids/' + bid.id + '/status/pass-to-bank')
       .then(response => {
         return Promise.resolve(response.data.data.status);
       })
@@ -57,33 +57,6 @@ export default class ApiBidService {
   }
 
   /**
-   * Возврат с Доработки
-   *
-   * @param {Object} bid
-   *
-   * @returns {Promise<*>}
-   */
-  static async returnFromRework(bid) {
-    return await Server.post('/bids/' + bid.id + '/travel/return-from-rework')
-      .then(response => {
-        return Promise.resolve(response.data.data.status);
-      })
-      .catch(error => {
-        return Promise.reject(error);
-      })
-  }
-
-  static async returnToDraft(bid) {
-    return await Server.post('/bids/' + bid.id + '/travel/return-to-draft')
-      .then(response => {
-        return Promise.resolve(response.data.data.status);
-      })
-      .catch(error => {
-        return Promise.reject(error);
-      })
-  }
-
-  /**
    * Отправить документы в банк
    * больше никаких действий не совершается
    * @param bid
@@ -99,70 +72,13 @@ export default class ApiBidService {
       })
   }
 
-  static async returnForApproval(bid) {
-    return await Server.post('/bids/' + bid.id + '/travel/return-for-approval')
-      .then(response => {
-        return Promise.resolve(response.data.data.status);
-      })
-      .catch(error => {
-        return Promise.reject(error);
-      })
-  }
-
-  static async passToBankWithSignature(bid, data) {
-    return await Server.post('/bids/' + bid.id + '/travel/pass-to-bank-with-signature', data)
-      .then(response => {
-        return Promise.resolve(response.data.data.status);
-      })
-      .catch(error => {
-        return Promise.reject(error);
-      })
-  }
-
-  static async passToReviewFromRework(bidId) {
-    return await Server.post('/bids/' + bidId + '/travel/pass-to-review-from-rework')
-      .then(response => {
-        return Promise.resolve(response.data.data.status);
-      });
-  }
-
-  static async obtainAutoOffer(bidId) {
-    return await Server.post('/bids/' + bidId + '/travel/obtain-auto-offer')
-      .then(response => {
-        return Promise.resolve(response.data.data.status);
-      })
-      .catch(error => {
-        return Promise.reject(error);
-      })
-  }
-
-  static async acceptOffer(bidId) {
-    return await Server.post('/bids/' + bidId + '/travel/accept-offer')
-      .then(response => {
-        return Promise.resolve(response.data.data.status);
-      })
-      .catch(error => {
-        return Promise.reject(error);
-      })
-  }
-
-  static async acceptOfferWithSignature(bidId, data) {
-    return await Server.post('/bids/' + bidId + '/travel/accept-offer-with-signature', data)
-      .then(response => {
-        return Promise.resolve(response.data.data.status);
-      })
-      .catch(error => {
-        return Promise.reject(error);
-      })
-  }
-
   static async proposeProject(bidId, data) {
     const formData = new FormData();
     formData.set('file', data.file);
     formData.set('comment', data.comment);
     formData.set('name', data.name);
 
-    return await Server.post('/bids/' + bidId + '/travel/propose-project', formData)
+    return await Server.post('/bids/' + bidId + '/status/matching', formData)
       .then(response => {
         return Promise.resolve(response.data.data.status);
       })
@@ -170,8 +86,6 @@ export default class ApiBidService {
         return Promise.reject(error);
       })
   }
-
-
 
   /**
    * Получить данные по комиссии с домена банка

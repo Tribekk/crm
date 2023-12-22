@@ -8,7 +8,6 @@ class FillingCheckService {
    */
   constructor(bidStore) {
     this.bidStore = bidStore;
-    // debugger // eslint-disable-line
     this.fields = this.bidStore.getters.fieldList.fields;
     this.bid = this.bidStore.getters.bid;
     this.renderedQuestionnaireFields = this.bidStore.getters.renderedQuestionnaireFields;

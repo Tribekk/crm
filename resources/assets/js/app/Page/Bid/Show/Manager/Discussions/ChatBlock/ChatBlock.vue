@@ -93,7 +93,7 @@
         </div>
         <button
           v-tooltip="{ content: 'Отправить' }"
-          @click="handleSending"
+          @click="sendMessage"
           :disabled="sendButtonDisabled"
           class="w-8 h-8 sm:w-10 sm:h-10 block bg-primary text-white rounded-full flex-none flex items-center justify-center mr-5"
         >
@@ -206,88 +206,6 @@ export default {
     },
     detachFile(index) {
       this.attachedFiles.splice(index, 1);
-    },
-    handleSending() {
-      // включена настройка что документы чата можно подписывать и есть загруженные документы
-      if (this.hasAttachedFiles && this.integrationSettings.chat_files_signed_enabled) {
-        return confirmModal.show({
-          title: 'Отправка файла',
-          message: 'Вы хотите отправить файлы с подписанием ЭЦП?',
-          confirmText: 'Отправить с подписанием',
-          declineText: 'Отправить без подписания',
-          confirmHandler: () => {
-            confirmModal.hide();
-            this.sendMessage({withSigning: true}).then(() => {
-              if (this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id) {
-                this.showReturnFromReworkModal()
-              }
-            });
-          },
-          declineHandler: () => {
-            confirmModal.hide();
-            this.sendMessage({withSigning: false}).then(() => {
-              if (this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id) {
-                this.showReturnFromReworkModal()
-              }
-            });
-          }
-        });
-      }
-      // после отправки сообщения выводим модалку о возврате заявки в банк
-      this.sendMessage().then(() => {
-        if (this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id) {
-          this.showReturnFromReworkModal()
-        }
-      });
-    },
-    showReturnFromReworkModal() {
-      confirmModal.show({
-        title: 'Вернуть заявку в банк?',
-        message: null,
-        confirmText: 'Вернуть',
-        declineText: 'Отменить',
-        confirmHandler: async () => {
-          ConfirmModal.hide();
-          const validationPassed = await this.handleFrontEndValidation(this.currentBankSlugs);
-          if (validationPassed) {
-            await this.returnFromRework();
-          }
-        },
-        declineHandler: () => {
-          confirmModal.hide();
-        }
-      });
-    },
-    async handleFrontEndValidation() {
-      await (new ValidationService(this.$store)).validate()
-        .then(errors => {
-          this.$store.commit('bid/fillValidationErrors', errors)
-        });
-
-      if (this.hasErrors) {
-        this.redirectModalShow(this.validationErrors);
-        return false;
-      }
-
-      return true;
-    },
-    /**
-     * Возврат заявки в банк со статуса Доработка (без подписания)
-     */
-    async returnFromRework() {
-      this.$loader.show();
-      try {
-        const status = await ApiBidService.returnFromRework(this.bid);
-        this.$store.commit('bid/setBidStatus', status);
-        this.$toast.success('Успешно');
-      } catch (e) {
-        console.error(e);
-        this.$toast.error('Произошла ошибка');
-      }
-
-      await this.loadPackage(this.bid.id);
-
-      this.$loader.hide();
     },
     async sendMessage(params = {withSigning: false}) {
       const formData = new FormData();

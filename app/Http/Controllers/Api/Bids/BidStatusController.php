@@ -4,11 +4,14 @@ namespace App\Http\Controllers\Api\Bids;
 
 use App\Enums\DocumentTagEnum;
 use App\Helpers\FileHelper;
+use App\Http\Requests\Bid\Status\ClientDeclineRequest;
+use App\Http\Requests\Bid\Status\DeclineRequest;
 use App\Http\Requests\Bid\Status\ProposeProjectRequest;
 use App\Http\Requests\Bid\Status\ReturnToReworkRequest;
 use App\Models\Bids\Bid;
 use App\Http\ApiResponse;
 use App\Models\User;
+use App\Service\Bid\BidStatus\BidStatusService;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\Request;
 use App\Enums\BidStatusEnum;
@@ -19,23 +22,29 @@ use App\Http\Controllers\Controller;
 class BidStatusController extends Controller
 {
     /**
-     * @param Bid     $bid
-     * @param Request $request
-     *
-     * @return JsonResponse
+     * @param BidStatusService $service
      */
-    public function decline(Bid $bid, Request $request): JsonResponse
-    {
-        BidEvent::changeStatus($bid, BidStatusEnum::BANK_DECLINED);
-        $reason = $request->input('comment');
-        $bid->status = BidStatusEnum::BANK_DECLINED;
-        $bid->reasons_refusal = $reason;
-        $bid->save();
+    public function __construct(
+        private readonly BidStatusService $service
+    ) {
 
-        return ApiResponse::success();
     }
 
     /**
+     * Направлена
+     *
+     * @param Bid $bid
+     *
+     * @return JsonResponse
+     */
+    public function passedToBank(Bid $bid): JsonResponse
+    {
+        return ApiResponse::success($this->service->passedToBank($bid));
+    }
+
+    /**
+     * Рассмотрение
+     *
      * @param Bid $bid
      *
      * @return JsonResponse
@@ -44,102 +53,59 @@ class BidStatusController extends Controller
     {
         /** @var User $manager */
         $manager = auth()->user();
-
-        BidEvent::changeStatus($bid, BidStatusEnum::REVIEW);
-        $bid->status = BidStatusEnum::REVIEW;
-        $bid->manager_id = $manager->id;
-        $bid->save();
-
-        return ApiResponse::success();
+        return ApiResponse::success($this->service->review($bid, $manager));
     }
 
     /**
+     * Подготовка
+     *
      * @param Bid $bid
      *
      * @return JsonResponse
      */
     public function proposalPreparation(Bid $bid): JsonResponse
     {
-        BidEvent::changeStatus($bid, BidStatusEnum::PROPOSAL_PREPARATION);
-        $bid->status = BidStatusEnum::PROPOSAL_PREPARATION;
-        $bid->save();
-
-        return ApiResponse::success();
+        return ApiResponse::success($this->service->proposalPreparation($bid));
     }
 
     /**
+     * Одобрено
+     *
      * @param Bid $bid
      *
      * @return JsonResponse
      */
     public function proposalSent(Bid $bid): JsonResponse
     {
-        BidEvent::changeStatus($bid, BidStatusEnum::PROPOSAL_SENT);
-        $bid->status = BidStatusEnum::PROPOSAL_SENT;
-        $bid->save();
-
-        return ApiResponse::success();
+        return ApiResponse::success($this->service->proposalSent($bid));
     }
 
     /**
+     * Принята
+     *
      * @param Bid $bid
      *
      * @return JsonResponse
      */
     public function proposalAccepted(Bid $bid): JsonResponse
     {
-        BidEvent::changeStatus($bid, BidStatusEnum::PROPOSAL_ACCEPTED);
-        $bid->status = BidStatusEnum::PROPOSAL_ACCEPTED;
-        $bid->save();
-
-        return ApiResponse::success();
+        return ApiResponse::success($this->service->proposalAccepted($bid));
     }
 
     /**
+     * Выдана
+     *
      * @param Bid $bid
      *
      * @return JsonResponse
      */
     public function released(Bid $bid): JsonResponse
     {
-        BidEvent::changeStatus($bid, BidStatusEnum::RELEASED);
-        $bid->status = BidStatusEnum::RELEASED;
-        $bid->save();
-
-        return ApiResponse::success();
+        return ApiResponse::success($this->service->released($bid));
     }
 
     /**
-     * @param Bid     $bid
-     * @param Request $request
-     *
-     * @return JsonResponse
-     */
-    public function notActual(Bid $bid, Request $request): JsonResponse
-    {
-        BidEvent::changeStatus($bid, BidStatusEnum::CLIENT_DECLINED);
-        $reason = $request->input('reason');
-        $bid->status = BidStatusEnum::CLIENT_DECLINED;
-        $bid->reasons_refusal = $reason;
-        $bid->save();
-
-        return ApiResponse::success();
-    }
-
-    /**
-     * @param Bid $bid
-     *
-     * @return JsonResponse
-     */
-    public function passToBank(Bid $bid): JsonResponse
-    {
-        BidEvent::changeStatus($bid, BidStatusEnum::PASSED_TO_BANK);
-        $bid->updateStatus(BidStatusEnum::PASSED_TO_BANK);
-        return ApiResponse::success(['status' => $bid->fresh()->status]);
-    }
-
-    /**
-     * Вернуть заявку на доработку
+     * Доработка
      *
      * @param Bid                   $bid
      * @param ReturnToReworkRequest $request
@@ -148,15 +114,11 @@ class BidStatusController extends Controller
      */
     public function returnToRework(Bid $bid, ReturnToReworkRequest $request): JsonResponse
     {
-        BidEvent::changeStatus($bid, BidStatusEnum::RETURNED_TO_REWORK);
-        $bid->updateStatus(BidStatusEnum::RETURNED_TO_REWORK);
-        $bid->extended->bank_comment = $request->comment;
-        $bid->extended->save();
-        return ApiResponse::success(['status' => $bid->fresh()->status]);
+        return ApiResponse::success($this->service->returnToRework($bid, $request->comment));
     }
 
     /**
-     * Предложить проект
+     * Предложен проект
      *
      * @param Bid                   $bid
      * @param ProposeProjectRequest $request
@@ -164,26 +126,39 @@ class BidStatusController extends Controller
      * @return JsonResponse
      * @throws FileNotFoundException
      */
-    public function proposeProject(Bid $bid, ProposeProjectRequest $request): JsonResponse
+    public function matching(Bid $bid, ProposeProjectRequest $request): JsonResponse
     {
-        BidEvent::changeStatus($bid, BidStatusEnum::MATCHING);
-        $bid->updateStatus(BidStatusEnum::MATCHING);
+        return ApiResponse::success($this->service->matching(
+            $bid,
+            $request->comment,
+            $request->name,
+            $request->file,
+        ));
+    }
 
-        $document = $bid->document($request->name);
-        $document->remove()
-            ->setTitle($document->title)
-            ->unsign();
+    /**
+     * Отказ банка
+     *
+     * @param Bid            $bid
+     * @param DeclineRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function decline(Bid $bid, DeclineRequest $request): JsonResponse
+    {
+        return ApiResponse::success($this->service->decline($bid, $request->reason));
+    }
 
-        $directory = "bids/{$bid->id}/documents";
-
-        $fileName = FileHelper::generateBasenameWithStamp("{$document->name}.{$request->file->getClientOriginalExtension()}");
-
-        $document
-            ->applyTag(DocumentTagEnum::IS_ORIGINAL())
-            ->putUploadedFile($directory . "/" . $fileName, $request->file)
-            ->setComment($request->comment ?? null)
-            ->save();
-
-        return ApiResponse::success(['status' => $bid->fresh()->status]);
+    /**
+     * Неактуальна (отказ клиента)
+     *
+     * @param Bid                  $bid
+     * @param ClientDeclineRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function clientDecline(Bid $bid, ClientDeclineRequest $request): JsonResponse
+    {
+        return ApiResponse::success($this->service->clientDecline($bid, $request->reason));
     }
 }

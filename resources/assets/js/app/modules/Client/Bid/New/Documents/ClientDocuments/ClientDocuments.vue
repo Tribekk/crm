@@ -228,7 +228,6 @@ export default {
     if (!this.bid.settings.disable_certificate_validation) {
       this.ecp.setSigner(CertificateService.prepareClientValidationDTO(this.bid))
     }
-    this.prepareEcpEvents();
   },
   mounted() {
     this.revalidateQuestionnaire(this.currentBankSlugs);
@@ -260,10 +259,6 @@ export default {
       }
       document.loading = false;
       this.$loader.hide();
-    },
-
-    prepareEcpEvents() {
-      this.ecp.getEcpListComponent().$on('sign', this.signAndPassToBank);
     },
 
     handleSigning() {
@@ -339,29 +334,6 @@ export default {
       return {certificate, documents};
     },
 
-    async passToBankWithSignature(data) {
-      return await ApiBidService.passToBankWithSignature(this.bid, data);
-    },
-
-    confirmReturnFromRework() {
-      let message = 'Вернуть заявку в банк?';
-      if (this.isMultiBid) {
-        message = 'Вернуть все заявки группы, находящиеся на Доработке в банк?';
-      }
-      return ConfirmModal.show({
-        title: 'Возврат заявки в банк',
-        message,
-        confirmText: 'Да',
-        confirmHandler: async () => {
-          ConfirmModal.hide();
-          const validationPassed = await this.handleFrontEndValidation();
-          if (validationPassed) {
-            this.returnFromRework();
-          }
-        }
-      });
-    },
-
     /**
      * отправляет документ в банк без каких-либо других действий
      * todo пока применяется только для Киви, если появится надобность для какого-то другого банка, то по хорошему надо вынести на уровень настройки банка
@@ -384,56 +356,6 @@ export default {
             })
         }
       });
-    },
-
-    /**
-     * Возврат заявки в банк со статуса Доработка (без подписания)
-     */
-    async returnFromRework() {
-
-      this.$loader.show();
-      try {
-        const status = await ApiBidService.returnFromRework(this.bid);
-        this.$store.commit('bid/setBidStatus', status);
-        this.$toast.success('Успешно');
-      } catch (e) {
-        console.error(e);
-        this.$toast.error('Произошла ошибка');
-      }
-
-      await this.loadPackage(this.bid.id);
-
-      this.$loader.hide();
-    },
-
-    async signAndPassToBank() {
-      this.$loader.show();
-      try {
-        const data = await this.signDocuments();
-        data.bankSlugs = this.currentBankSlugs;
-
-        await this.passToBankWithSignature(data);
-        this.handleSuccessClientSigning();
-
-      } catch (e) {
-        console.error(e);
-        this.$toast.error('Произошла ошибка');
-      }
-      this.$loader.hide();
-    },
-
-    addComment(comment) {
-      this.$loader.show();
-      return ApiBidService.addAgentComment(this.bid.id, {comment})
-        .then(() => {
-          this.$store.commit('bid/fillValueByPath', {path: 'bid.extended.agent_comment', value: comment});
-          this.$toast.success('Успешно');
-        })
-        .catch(e => {
-          console.error(e);
-          this.$toast.errors('Произошла ошибка');
-        })
-        .finally(() => this.$loader.hide())
     },
 
     documentHasErrors(document) {

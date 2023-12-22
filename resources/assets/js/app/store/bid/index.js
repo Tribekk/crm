@@ -13,7 +13,6 @@ const store = {
     integrationSettings: {
       questionnaire_signing: false,
       chat_enabled: false,
-      chat_files_signed_enabled: false,
       change_commission: false,
       accept_offer_without_sign: false,
       delivery_on_proposal_sent: false,

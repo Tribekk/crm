@@ -113,8 +113,8 @@ export default class ApiBidService {
       })
   }
 
-  static bankDecline(id, comment) {
-    return Server.post(`/bids/${ id }/status/decline`, {comment})
+  static bankDecline(id, reason) {
+    return Server.post(`/bids/${ id }/status/decline`, { reason })
       .then(response => {
         return Promise.resolve(response.data.data);
       })

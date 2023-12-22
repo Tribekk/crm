@@ -94,7 +94,7 @@ export default {
         this.$store.commit('bid/setBidStatus', status);
         this.$toast.success('Проект успешно направлен');
         this.$refs.proposeProjectModal.hide();
-        this.loadOfferPackage();
+        this.loadOfferPackage(this.bid.id);
       } catch (e) {
         this.$toast.error('Произошла ошибка');
       }

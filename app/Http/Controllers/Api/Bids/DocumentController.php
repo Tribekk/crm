@@ -28,12 +28,11 @@ class DocumentController extends Controller
      *
      * @param Bid                   $bid
      * @param UploadDocumentRequest $request
-     * @param BidService            $bidService
      *
      * @return JsonResponse
      * @throws FileNotFoundException
      */
-    public function upload(Bid $bid, UploadDocumentRequest $request, BidService $bidService)
+    public function upload(Bid $bid, UploadDocumentRequest $request): JsonResponse
     {
         $document = $bid->document($request->name);
         $document->remove()
@@ -47,6 +46,7 @@ class DocumentController extends Controller
         $document
             ->applyTag(DocumentTagEnum::IS_ORIGINAL())
             ->putUploadedFile($directory . "/" . $fileName, $request->file)
+            ->setComment()
             ->save();
 
         if ($bid->is_multi_bank_master_bid) {

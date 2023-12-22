@@ -8,12 +8,20 @@
         Направить на рассмотрение
       </button>
     </template>
+    <template v-if="bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
+      <button
+        @click="passToBank"
+        class="btn btn-primary"
+      >
+        Вернуть в банк
+      </button>
+    </template>
     <template v-else-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id">
       <button
         @click="goProposalAccepted"
         class="btn btn-primary"
       >
-        Предложение принято
+        Принять предложение
       </button>
     </template>
   </div>

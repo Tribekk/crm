@@ -1,91 +1,5 @@
 <template>
   <div>
-
-    <template v-if="commissionLoaded">
-      <div v-if="showBidConfirmMessage" class="alert alert-success">
-        Поздравляем! Ваша заявка одобрена. Ниже вы можете ознакомиться с документами
-      </div>
-
-      <div v-if="showPaymentWaitingMessage" class="alert alert-success">
-        Поздравляем! Заявка успешно подписана и ожидает оплаты. После поступления денежных средств заявка будет выдана
-      </div>
-
-      <div v-if="showBidReleaseMessage" class="alert alert-success">
-        Поздравляем! Выша заявка выдана. Можете ознакомится с документами
-      </div>
-
-      <div
-        v-if="showRewardNotification"
-        class="alert alert-info"
-      >
-        <div class="reward-notification">
-            <span>
-              Внимание!
-              <template v-if="isDiscountApproved">
-                Банк согласовал скидку в размере <b>{{
-                  commission.desiredDiscountInfo.desiredDiscount | priceStringFilter
-                }} ₽</b>.
-              </template>
-              <template v-if="isDiscountDeclined">
-                Банк не согласовал запрошенную скидку.
-              </template>
-              Окончательная комиссия для клиента {{ bid.principal.short_name }}:
-              <b>{{ commission.agent.finalCommission | priceStringFilter }} ₽</b>.
-              Ваше КВ составит: <b>{{ commission.agent.reward.finalReward | priceStringFilter }} ₽</b>
-              <template v-if="isDiscountRequested">
-                . <i>(Запрошена скидка {{ commission.desiredDiscountInfo.desiredDiscount | priceStringFilter }} ₽)</i>
-              </template>
-            </span>
-          <div class="flex gap-2">
-            <button
-              v-if="showDiscountRequestModalButton"
-              @click="showDesiredDiscountModal" class="btn btn-secondary"
-            >
-              Запросить скидку
-            </button>
-            <button
-              v-if="integrationSettings.change_commission"
-              @click="showRewardModal"
-              class="btn btn-secondary"
-            >
-              Изменить комиссию
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <admin-reward-editor-modal
-        v-if="isAdmin"
-        @apply="applyCommissionChange"
-        @reset="resetToBase"
-        @spendYoCoins="spendYoCoins"
-        @refundYoCoins="refundYoCoins"
-        :is-editable="isEditableReward"
-        :bid="bid"
-        :commission="commission"
-        :wallet="wallet"
-        ref="adminRewardEditorModal"
-      />
-      <reward-editor-modal
-        v-else
-        @apply="applyCommissionChange"
-        @reset="resetToBase"
-        @spendYoCoins="spendYoCoins"
-        @refundYoCoins="refundYoCoins"
-        :is-editable="isEditableReward"
-        :bid="bid"
-        :commission="commission"
-        :wallet="wallet"
-        ref="rewardEditorModal"
-      />
-
-      <desired-discount-modal
-        ref="desiredDiscountModal"
-      />
-    </template>
-    <template v-else>
-      <line-loader/>
-    </template>
     <template v-if="documentLoaded">
       <template v-if="hasDocuments">
         <div v-for="document in offerDocumentList" :key="document.name" class="row">
@@ -95,17 +9,9 @@
               :document="document"
               :is-editable="false"
             >
-              <template v-if="showProposeProjectButton(document)" v-slot:buttons>
-                <yo-button
-                  @click="showProposeProjectModal"
-                  class="btn-primary"
-                  label="Направить"
-                />
-              </template>
             </document-wrapper>
           </div>
         </div>
-
         <template v-if="showIssueDocumentList">
           <div v-for="document in issueDocumentList" :key="document.name" class="row">
             <div class="col-12">
@@ -117,21 +23,6 @@
             </div>
           </div>
         </template>
-
-        <div
-          v-if="canReturnToDraft"
-          class="alert alert-info mt-5"
-        >
-          <div class="draft-notification">
-            <span>
-              Для внесения изменений в проект, верните заявку в статус "Черновик", внесите изменения и подайте повторно
-            </span>
-            <button @click="showReturnToDraftModal" class="btn btn-secondary">
-              Вернуть в черновик
-            </button>
-          </div>
-        </div>
-
         <!-- Клиентские документы анкетты, необходисмые для загрузки в связи с наличием комментариев банка -->
         <documents-left-to-upload
           v-if="showRemainingDocuments"
@@ -139,12 +30,6 @@
           :documents="remainingList"
           :reload="loadOfferPackage"
         />
-
-        <propose-project-modal
-          @apply="proposeProject"
-          ref="proposeProjectModal"
-        />
-
       </template>
       <template v-else>
         Не удалось получить список документов от банка
@@ -197,7 +82,6 @@ export default {
   },
   data() {
     return {
-      commissionLoaded: false,
       documentLoaded: false,
       ecp: new Ecp(),
       pageService: new PageService(this.$store),
@@ -262,27 +146,6 @@ export default {
       return BidStatusEnum.from(this.bid.status).equals(BidStatusEnum.STATUS_PROPOSAL_SENT)
         && this.hasRemainingDocuments;
     },
-    showRewardNotification() {
-      if (!BidStatusEnum.from(this.bid.status).equals(BidStatusEnum.STATUS_PROPOSAL_SENT)) {
-        return false;
-      }
-      if (this.$store.getters['bid/bankConfig'].abandoned ?? false) {
-        return false;
-      }
-      return this.$store.getters['user/isAgent']
-        || (this.$store.getters['user/isSubAgent'] && this.$store.getters["user/subAgent/hasRewardEdit"])
-        || this.$store.getters['user/hasPermission']('bids.read-all')
-    },
-    shouldRefreshAnketa() {
-      const filter = document => document.name === 'doc_anketa' && !!document.comment;
-      return this.packages.questionnaire.some(filter);
-    },
-    shouldCheckCreditHistory() {
-      return this.integrationSettings.auto_offer_availability_check
-        && this.bid.auto_offer
-        && !this.bid.is_accepted;
-    },
-
     /**
      * Документы в разделе "Согласия"
      */
@@ -293,32 +156,6 @@ export default {
     isEditableReward() {
       return BidStatusEnum.from(this.bid.status)
         .equals(BidStatusEnum.STATUS_PROPOSAL_SENT);
-    },
-    canReturnToDraft() {
-      // TODO: вынести в сервис
-      if (this.bid.bank_slug !== BankSlugsEnum.BANK_KUBAN_CREDIT.slug) {
-        return false;
-      }
-      if (!this.bid.auto_offer) {
-        return false;
-      }
-      return this.bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id;
-    },
-    showDiscountRequestModalButton() {
-      const enabled = this.$store.getters['bid/bankConfig'].discountRequestEnabled ?? false;
-      if (!enabled) {
-        return false;
-      }
-      return !_.isEmpty(this.commission) && _.isEmpty(this.commission.desiredDiscountInfo);
-    },
-    isDiscountRequested() {
-      return this.commission?.desiredDiscountInfo?.status === DiscountRequestStatusEnum.REQUESTED.getId();
-    },
-    isDiscountApproved() {
-      return this.commission?.desiredDiscountInfo?.status === DiscountRequestStatusEnum.APPROVED.getId();
-    },
-    isDiscountDeclined() {
-      return this.commission?.desiredDiscountInfo?.status === DiscountRequestStatusEnum.DECLINED.getId();
     },
   },
   created() {
@@ -335,15 +172,6 @@ export default {
         promises.push(this.loadDeliveryTypes().then(this.loadDeliveryInfo));
       }
     }
-
-    this.$store.dispatch('bid/loadCommission', this.bid.id)
-      .then(() => {
-        this.commissionLoaded = true;
-      })
-    this.$store.dispatch('bid/loadWallet', this.bid.id)
-      .then(() => {
-        this.documentLoaded = true;
-      })
   },
   methods: {
     ...mapActions({
@@ -364,29 +192,6 @@ export default {
     },
     loadDeliveryInfo() {
       return this.$store.dispatch('bid/loadDeliveryInfo', this.bid.id);
-    },
-    showProposeProjectButton(document) {
-      if (!BidStatusEnum.from(this.bid.status).equals(BidStatusEnum.STATUS_PROPOSAL_SENT)) {
-        return false;
-      }
-      return document.name === 'doc_bg_project';
-    },
-    showProposeProjectModal() {
-      this.$refs.proposeProjectModal.show();
-    },
-    async proposeProject({file, comment}) {
-      this.$loader.show();
-      try {
-        const status = await ApiBidService.proposeProject(this.bid.id, {file, comment});
-        this.$store.commit('bid/setBidStatus', status);
-        this.$toast.success('Проект успешно направлен');
-        this.$refs.proposeProjectModal.hide();
-
-        this.loadOfferPackage()
-      } catch (e) {
-        this.$toast.error('Произошла ошибка');
-      }
-      this.$loader.hide();
     },
     async applyCommissionChange() {
       this.$loader.show();
@@ -481,36 +286,6 @@ export default {
         this.$toast.error('Произошла ошибка');
       }
       this.$loader.hide();
-    },
-    showRewardModal() {
-      if (this.isAdmin) {
-        this.$refs.adminRewardEditorModal.show();
-      } else {
-        this.$refs.rewardEditorModal.show();
-      }
-    },
-    showDesiredDiscountModal() {
-      this.$refs.desiredDiscountModal.show();
-    },
-    showReturnToDraftModal() {
-      return ConfirmModal.show({
-        title: 'Смена статуса заявки',
-        message: 'Вы уверены, что хотите изменить статус заявки на "Черновик"?',
-        confirmText: 'Да, сменить статус',
-        declineText: 'Нет',
-        confirmHandler: () => {
-          ConfirmModal.hide();
-          this.$loader.show();
-          ApiBidService.returnToDraft(this.bid)
-            .then((status) => {
-              this.$store.commit('bid/setBidStatus', status);
-              this.$toast.success('Успешно');
-            })
-            .finally(() => {
-              this.$loader.hide();
-            });
-        }
-      });
     },
     async loadWallet() {
       await this.$store.dispatch('bid/loadWallet', this.bid.id);

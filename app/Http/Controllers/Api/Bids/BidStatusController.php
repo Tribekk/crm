@@ -2,27 +2,26 @@
 
 namespace App\Http\Controllers\Api\Bids;
 
-use App\Enums\BidProcessingStatusEnum;
-use App\Http\Requests\Bid\HitTheRoadRequest;
+use App\Enums\DocumentTagEnum;
+use App\Helpers\FileHelper;
+use App\Http\Requests\Bid\Status\ProposeProjectRequest;
 use App\Http\Requests\Bid\Status\ReturnToReworkRequest;
-use App\Http\Resources\Bid\AttachedMultiBankBidResourceCollection;
 use App\Models\Bids\Bid;
 use App\Http\ApiResponse;
 use App\Models\User;
-use App\Service\Bid\BidService;
-use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\Request;
 use App\Enums\BidStatusEnum;
 use App\ActivityEvents\BidEvent;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
-use App\Service\Bid\Anketa\Fields\AnketaFieldsService;
 
 class BidStatusController extends Controller
 {
     /**
-     * @param Bid $bid
+     * @param Bid     $bid
      * @param Request $request
+     *
      * @return JsonResponse
      */
     public function decline(Bid $bid, Request $request): JsonResponse
@@ -38,6 +37,7 @@ class BidStatusController extends Controller
 
     /**
      * @param Bid $bid
+     *
      * @return JsonResponse
      */
     public function review(Bid $bid): JsonResponse
@@ -55,6 +55,7 @@ class BidStatusController extends Controller
 
     /**
      * @param Bid $bid
+     *
      * @return JsonResponse
      */
     public function proposalPreparation(Bid $bid): JsonResponse
@@ -68,6 +69,7 @@ class BidStatusController extends Controller
 
     /**
      * @param Bid $bid
+     *
      * @return JsonResponse
      */
     public function proposalSent(Bid $bid): JsonResponse
@@ -81,6 +83,7 @@ class BidStatusController extends Controller
 
     /**
      * @param Bid $bid
+     *
      * @return JsonResponse
      */
     public function proposalAccepted(Bid $bid): JsonResponse
@@ -94,6 +97,7 @@ class BidStatusController extends Controller
 
     /**
      * @param Bid $bid
+     *
      * @return JsonResponse
      */
     public function released(Bid $bid): JsonResponse
@@ -106,8 +110,9 @@ class BidStatusController extends Controller
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid     $bid
      * @param Request $request
+     *
      * @return JsonResponse
      */
     public function notActual(Bid $bid, Request $request): JsonResponse
@@ -128,6 +133,7 @@ class BidStatusController extends Controller
      */
     public function passToBank(Bid $bid): JsonResponse
     {
+        BidEvent::changeStatus($bid, BidStatusEnum::PASSED_TO_BANK);
         $bid->updateStatus(BidStatusEnum::PASSED_TO_BANK);
         return ApiResponse::success(['status' => $bid->fresh()->status]);
     }
@@ -135,12 +141,14 @@ class BidStatusController extends Controller
     /**
      * Вернуть заявку на доработку
      *
-     * @param Bid $bid
+     * @param Bid                   $bid
      * @param ReturnToReworkRequest $request
+     *
      * @return JsonResponse
      */
     public function returnToRework(Bid $bid, ReturnToReworkRequest $request): JsonResponse
     {
+        BidEvent::changeStatus($bid, BidStatusEnum::RETURNED_TO_REWORK);
         $bid->updateStatus(BidStatusEnum::RETURNED_TO_REWORK);
         $bid->extended->bank_comment = $request->comment;
         $bid->extended->save();
@@ -148,48 +156,34 @@ class BidStatusController extends Controller
     }
 
     /**
-     * Направить заявку по её персональному пути
+     * Предложить проект
      *
-     * @param Bid $bid
-     * @param HitTheRoadRequest $request
-     * @param BidService $bidService
+     * @param Bid                   $bid
+     * @param ProposeProjectRequest $request
+     *
      * @return JsonResponse
+     * @throws FileNotFoundException
      */
-    public function hitTheRoad(Bid $bid, HitTheRoadRequest $request, BidService $bidService): JsonResponse
+    public function proposeProject(Bid $bid, ProposeProjectRequest $request): JsonResponse
     {
-        $bids = new EloquentCollection([$bid]);
+        BidEvent::changeStatus($bid, BidStatusEnum::MATCHING);
+        $bid->updateStatus(BidStatusEnum::MATCHING);
 
-        if ($bid->is_multi_bank_master_bid) {
-            $bid->processing_status = BidProcessingStatusEnum::WAITING_FOR_BANK();
-            $bid->selected_banks = $request->selectedBanks;
-            $bid->save();
-            $bidService->applyPostScoringStartStamp($bid);
-        }
+        $document = $bid->document($request->name);
+        $document->remove()
+            ->setTitle($document->title)
+            ->unsign();
 
-        if ($bid->is_multi_bank_master_bid) {
-            $bids = $bid->multiBankChildBids;
-        }
+        $directory = "bids/{$bid->id}/documents";
 
-        foreach ($bids as $bidItem) {
-            if (
-                !in_array($bidItem->bank_slug, $request->selectedBanks)
-                && !$bidItem->is_detached_from_multi_bank
-            ) {
-                $bidItem->is_detached_from_multi_bank = true;
-                $bidItem->save();
-            }
-        }
+        $fileName = FileHelper::generateBasenameWithStamp("{$document->name}.{$request->file->getClientOriginalExtension()}");
 
-        $resourceBids = $bids;
+        $document
+            ->applyTag(DocumentTagEnum::IS_ORIGINAL())
+            ->putUploadedFile($directory . "/" . $fileName, $request->file)
+            ->setComment($request->comment ?? null)
+            ->save();
 
-        $resourceBids->load('postScoringResult', 'commission', 'lastSigningLink');
-
-        return ApiResponse::success(
-            [
-                'processingStatus' => $bid->processing_status,
-                'attachedBankSlugs' => new AttachedMultiBankBidResourceCollection($resourceBids, $bid),
-            ]
-        );
-
+        return ApiResponse::success(['status' => $bid->fresh()->status]);
     }
 }

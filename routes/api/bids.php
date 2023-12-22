@@ -56,11 +56,11 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                             Route::post('released', [BidStatusController::class, 'released']);
                             Route::post('return-to-rework', [BidStatusController::class, 'returnToRework']);
                             Route::post('not-actual', [BidStatusController::class, 'notActual']);
-                            // Route::post('hit-the-road', [BidStatusController::class, 'hitTheRoad']); //->can('passToBank,bid');
                         });
 
                     Route::prefix('travel')->name('travel.')->group(function () {
-                        Route::post('pass-to-bank', [BidStatusController::class, 'passToBank'])->name('pass-to-bank'); //->can('passToBank,bid');
+                        Route::post('pass-to-bank', [BidStatusController::class, 'passToBank'])->name('pass-to-bank');
+                        Route::post('propose-project', [BidStatusController::class, 'proposeProject'])->name('propose-project');
 //                        Route::post('return-from-rework', [BidController::class, 'returnFromRework'])->name('return-from-rework')->can('passToBank,bid');
 //                        Route::post('return-to-draft', [BidController::class, 'returnToDraft'])->name('return-to-draft')->can('returnToDraft,bid');
 //                        Route::post('return-for-approval', [BidController::class, 'returnForApproval'])->name('return-for-approval');
@@ -69,7 +69,6 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 //                        Route::post('pass-to-review-from-rework', [BidController::class, 'passToReviewFromRework'])->can('passToReviewFromRework,bid');
 //                        Route::post('accept-offer', [BidController::class, 'acceptOffer'])->name('accept-offer')->can('acceptOffer,bid');
 //                        Route::post('accept-offer-with-signature', [BidController::class, 'acceptOfferWithSignature'])->can('acceptOffer,bid');
-//                        Route::post('propose-project', [BidController::class, 'proposeProject'])->name('propose-project')->can('proposeProject,bid');
                     });
 
                     Route::prefix('schema')

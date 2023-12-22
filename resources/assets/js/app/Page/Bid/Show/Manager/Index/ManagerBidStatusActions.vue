@@ -8,7 +8,7 @@
         Взять в рассмотрение
       </button>
     </template>
-    <template v-if="bid.status === BidStatusEnum.STATUS_REVIEW.id">
+    <template v-if="bid.status === BidStatusEnum.STATUS_REVIEW.id || bid.status === BidStatusEnum.STATUS_MATCHING.id">
       <button
         @click="goToProposalPreparation"
         class="btn btn-primary"
@@ -16,7 +16,7 @@
         Подготовка
       </button>
     </template>
-    <template v-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id">
+    <template v-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id || bid.status === BidStatusEnum.STATUS_MATCHING.id">
       <button
         @click="goProposalSent"
         class="btn btn-primary"

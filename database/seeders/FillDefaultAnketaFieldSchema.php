@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Documents\OfferDocumentEnum;
+use App\Enums\Documents\QuestionnaireDocumentEnum;
 use Illuminate\Database\Seeder;
 use App\Models\Bids\AnketaFieldsSchema;
 
@@ -22,13 +24,16 @@ class FillDefaultAnketaFieldSchema extends Seeder
                 'bidding_law' => 'All',
             ],
             [
+                'bank_slug' => 'DEFAULT',
+                'contract_type' => 'All',
+                'bg_type' => 'All',
+                'bidding_law' => 'All',
                 'fields' => [
                     "bid" => [
                         ["name" => "numberRequest"],
                         ["name" => "execSum"],
                         ["name" => "dateIssue"],
                         ["name" => "dateFinish"],
-                        ["name" => "bgType"],
                         ["name" => "bgType"],
                     ],
                     "extendedBid" => [
@@ -149,144 +154,22 @@ class FillDefaultAnketaFieldSchema extends Seeder
                 ],
                 'documents' => [
                     "anketaDocuments" => [
-                        [
-                            "name" => "doc_anketa",
-                            "title" => "Анкета",
-                            "description" => "",
-                            "is_required" => true,
-                            "can_comment" => true,
-                            "section" => "",
-                            "need_to_sign" => true,
-                            "need_to_sign_bank" => false,
-                            "comment" => "Анкета требует переподписания",
-                            "can_be_uploaded" => false,
-                            "can_be_generated" => false,
-                        ],
-                        [
-                            "name" => "doc_credit_history_consent",
-                            "title" =>
-                                "Согласие на получение информации, содержащейся в Бюро кредитных историй",
-                            "description" => "",
-                            "is_required" => true,
-                            "can_comment" => true,
-                            "section" => "required",
-                            "need_to_sign" => true,
-                            "need_to_sign_bank" => false,
-                            "comment" => "",
-                            "can_be_uploaded" => false,
-                            "can_be_generated" => true,
-                        ],
-                        [
-                            "name" => "doc_individual_passport",
-                            "title" =>
-                                "Документ, удостоверяющий личность единоличного исполнительного органа",
-                            "description" =>
-                                "Для паспорта гражданина РФ - развороты, содержащие ФИО и адрес регистрации",
-                            "is_required" => true,
-                            "can_comment" => true,
-                            "section" => "required",
-                            "need_to_sign" => true,
-                            "need_to_sign_bank" => false,
-                            "comment" => "",
-                            "can_be_uploaded" => true,
-                            "can_be_generated" => false,
-                        ],
-                        [
-                            "name" => "doc_client_buh_report",
-                            "title" => "Бухгалтерская отчетность за завершенный квартал",
-                            "description" => "",
-                            "is_required" => true,
-                            "can_comment" => true,
-                            "section" => "required",
-                            "need_to_sign" => true,
-                            "need_to_sign_bank" => false,
-                            "comment" => "",
-                            "can_be_uploaded" => true,
-                            "can_be_generated" => false,
-                        ],
-                        [
-                            "name" => "doc_balance",
-                            "title" =>
-                                "Бухгалтерская (финансовая) отчетность за последний отчетный год с NALOG.RU",
-                            "description" => "",
-                            "is_required" => false,
-                            "can_comment" => false,
-                            "section" => "",
-                            "need_to_sign" => false,
-                            "need_to_sign_bank" => false,
-                            "comment" => "",
-                            "can_be_uploaded" => false,
-                            "can_be_generated" => false,
-                        ],
-                        [
-                            "name" => "doc_client_locate_fact",
-                            "title" =>
-                                "Документы, подтверждающие фактическое нахождение клиента",
-                            "description" =>
-                                "- Договор аренды/субаренды (в случае, если Принципал является арендатором помещения)<br>- Свидетельство (выписка из ЕГРН) о праве собственности на помещение (в случае, если Принципал является собственником помещения)<br>В случае если адрес регистрации относится к массовым, требуется предоставление дополнительных документов",
-                            "is_required" => false,
-                            "can_comment" => true,
-                            "section" => "optional",
-                            "need_to_sign" => true,
-                            "need_to_sign_bank" => false,
-                            "comment" => "",
-                            "can_be_uploaded" => true,
-                            "can_be_generated" => false,
-                        ],
-                        [
-                            "name" => "doc_other",
-                            "title" => "Иной документ",
-                            "description" => "",
-                            "is_required" => false,
-                            "can_comment" => true,
-                            "section" => "optional",
-                            "need_to_sign" => true,
-                            "need_to_sign_bank" => false,
-                            "comment" => "",
-                            "can_be_uploaded" => false,
-                            "can_be_generated" => false,
-                        ],
+                        QuestionnaireDocumentEnum::BUG_YEAR_REPORT()->get([
+                            'title' => 'Бухгалтерская отчетность по Ф1 и Ф2 за прошедший календарный год',
+                            'description' => 'С квитанцией ИФНС о приеме',
+                        ]),
+                        QuestionnaireDocumentEnum::CLIENT_BUH_REPORT()->get([
+                            'title' => 'Бухгалтерская отчетность по Ф1 и Ф2 за последний завершенный квартал текущего года',
+                            'description' => 'Заверенная печатью и подписью руководителя',
+                        ]),
+                        QuestionnaireDocumentEnum::REGISTER_EXISTING_CONTRACTS()->get([
+                            'title' => 'Реестр Контрактов за последние 3 завершенных календарных года',
+                            'description' => 'Исполненных и на исполнении',
+                        ]),
                     ],
                     "offerDocuments" => [
-                        [
-                            "name" => "doc_bg_contract",
-                            "title" => "Договор",
-                            "description" => "",
-                            "is_required" => true,
-                            "can_comment" => true,
-                            "section" => "",
-                            "need_to_sign" => true,
-                            "need_to_sign_bank" => true,
-                            "comment" => "",
-                            "can_be_uploaded" => true,
-                            "can_be_generated" => true,
-                        ],
-                        [
-                            "name" => "doc_bg_notification",
-                            "title" => "Счет",
-                            "description" => "",
-                            "is_required" => true,
-                            "can_comment" => true,
-                            "section" => "",
-                            "need_to_sign" => true,
-                            "need_to_sign_bank" => true,
-                            "comment" => "",
-                            "can_be_uploaded" => true,
-                            "can_be_generated" => true,
-                        ],
-                        [
-                            "name" => "doc_bg_project",
-                            "title" => "Проект",
-                            "description" => "",
-                            "is_required" => true,
-                            "can_comment" => true,
-                            "section" => "",
-                            "need_to_sign" => true,
-                            "need_to_sign_bank" => true,
-                            "comment" => "",
-                            "can_be_uploaded" => true,
-                            "can_be_generated" => true,
-                        ],
+                        OfferDocumentEnum::NOTIFICATION()->get(),
+                        OfferDocumentEnum::PROJECT()->get(),
                     ],
                     "issueDocuments" => [
                         [
@@ -317,7 +200,6 @@ class FillDefaultAnketaFieldSchema extends Seeder
                         ],
                     ],
                 ],
-                /** @see \App\Enums\BalancePeriodsEnum */
                 'balance_periods' => ["LAST_QUARTER", "LAST_YEAR"],
             ]
         );

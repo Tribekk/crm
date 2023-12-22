@@ -18,7 +18,7 @@
             />
           </div>
         </div>
-        <div class="flex mt-4 box p-2 text-base">
+        <div v-if="fileName" class="flex mt-4 box p-2 text-base">
           <div class="file mr-5">
             <a class="w-7 file__icon file__icon--directory"></a>
           </div>
@@ -47,7 +47,7 @@
       <yo-button
         @click="apply"
         label="Направить проект на согласование"
-        class-list="_sm btn-primary"
+        class-list="_sm btn-primary mr-2"
       />
       <yo-button
         class="ms-2"

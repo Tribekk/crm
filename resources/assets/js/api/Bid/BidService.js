@@ -160,6 +160,7 @@ export default class ApiBidService {
     const formData = new FormData();
     formData.set('file', data.file);
     formData.set('comment', data.comment);
+    formData.set('name', data.name);
 
     return await Server.post('/bids/' + bidId + '/travel/propose-project', formData)
       .then(response => {
@@ -301,20 +302,6 @@ export default class ApiBidService {
     return Server.get(`/bids/${bidId}/attached-bids`)
       .then(response => {
         return Promise.resolve(response.data.data);
-      })
-  }
-
-  /**
-   * Отправить заявку по ее персональному маршруту
-   *
-   * @param {integer} bidId
-   * @param {array} selectedBanks
-   * @returns {*}
-   */
-  static hitTheRoad(bidId, selectedBanks = []) {
-    return Server.post(`/bids/${bidId}/status/hit-the-road`, {selectedBanks})
-      .then(response => {
-        return response.data.data;
       })
   }
 

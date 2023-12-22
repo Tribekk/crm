@@ -39,6 +39,7 @@ class BidDocumentAdapter implements IAdapter
         }
 
         $packageDocument->path = $bidDocument->path;
+        $packageDocument->comment = $bidDocument->comment;
         $packageDocument->extension = $bidDocument->extension();
         $packageDocument->uploaded = $disk->exists($bidDocument->path);
         $packageDocument->fileName = File::name($bidDocument->path);

@@ -29,6 +29,7 @@ use Illuminate\Support\Collection;
  * @property string                       $documentable_type       Полиморфная модель с которой связан документ
  * @property array                        $tags                    Тэги для документа
  * @property array                        $files                   Список файлов (если документ содержит несколько файлов)
+ * @property string|null                  $comment                 Комментарий к документу
  * @property Carbon                       $created_at
  * @property Carbon                       $updated_at
  *
@@ -105,6 +106,17 @@ class Document extends Model
     public function putUploadedFile(string $path, UploadedFile $file): Document
     {
         $this->put($path, $file->get(), $file->getClientOriginalName());
+        return $this;
+    }
+
+    /**
+     * @param string|null $comment
+     *
+     * @return $this
+     */
+    public function setComment(?string $comment = null): Document
+    {
+        $this->comment = $comment;
         return $this;
     }
 

@@ -4,9 +4,7 @@
 
       <div class="login_main flex-grow-1 hidden xl:flex flex-col min-h-screen">
         <div class="my-auto">
-          <div
-            class="logo logo_background"
-          >
+          <div class="logo logo_background">
             <img src="@/images/logo/prizma.png" alt="Финансовая группа «Призма»">
           </div>
         </div>

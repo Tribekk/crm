@@ -151,7 +151,7 @@ class BidStatusService
 
         $document = $bid->document($name);
         $document->remove()
-            ->setTitle($document->title)
+            ->setTitle($document->title ?? '')
             ->unsign();
 
         $directory = "bids/{$bid->id}/documents";

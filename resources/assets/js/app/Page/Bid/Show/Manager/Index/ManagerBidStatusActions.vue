@@ -32,7 +32,7 @@
         Выдана
       </button>
     </template>
-    <template v-if="bid.status !== BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
+    <template v-if="showReturnedToReworkConfirm">
       <button
         @click="returnedToReworkConfirm"
         class="btn btn-outline-warning"
@@ -40,7 +40,7 @@
         На доработку
       </button>
     </template>
-    <template v-if="bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
+    <template v-if="showReviewConfirm">
       <button
         @click="goToReviewConfirm"
         class="btn btn-outline-warning"
@@ -49,8 +49,8 @@
       </button>
     </template>
     <template
-      v-if="canDeclinedBid"
-      v-tooltip="{ content: canDeclinedBid ? 'Отправить в отказ' : 'Недоступно в текущем статусе' }"
+      v-if="showDeclinedBid"
+      v-tooltip="{ content: showDeclinedBid ? 'Отправить в отказ' : 'Недоступно в текущем статусе' }"
     >
       <button
         @click="declineConfirm"
@@ -60,8 +60,8 @@
       </button>
     </template>
     <template
-      v-if="canDeclinedBid"
-      v-tooltip="{ content: canDeclinedBid ? 'Заявка неактуальна' : 'Недоступно в текущем статусе' }"
+      v-if="showDeclinedBid"
+      v-tooltip="{ content: showDeclinedBid ? 'Заявка неактуальна' : 'Недоступно в текущем статусе' }"
     >
       <button
         @click="notActualConfirm"
@@ -107,6 +107,22 @@ export default {
     ...mapGetters({
       bid: 'bid/bid',
     }),
+    showReturnedToReworkConfirm() {
+      return this.bid.status === this.BidStatusEnum.STATUS_REVIEW.id
+        || this.bid.status === this.BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
+        || this.bid.status === this.BidStatusEnum.STATUS_MATCHING.id;
+    },
+    showReviewConfirm() {
+      return this.bid.status === this.BidStatusEnum.STATUS_RETURNED_TO_REWORK.id;
+    },
+    /**
+     * Доступность "Отказ"
+     */
+    showDeclinedBid() {
+      return this.bid.status === this.BidStatusEnum.STATUS_REVIEW.id
+        || this.bid.status === this.BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
+        || this.bid.status === this.BidStatusEnum.STATUS_PROPOSAL_ACCEPTED.id;
+    },
     /**
      * Видимость "Верификация пройдена"
      *
@@ -124,19 +140,6 @@ export default {
         this.BidStatusEnum.STATUS_PASSED_TO_BANK.id,
         this.BidStatusEnum.STATUS_CLIENT_DECLINED.id,
         this.BidStatusEnum.STATUS_BANK_DECLINED.id,
-      ].includes(this.bid.status);
-    },
-    /**
-     * Доступность "Отказ"
-     */
-    canDeclinedBid() {
-      return ![
-        this.BidStatusEnum.STATUS_DRAFT.id,
-        this.BidStatusEnum.STATUS_RELEASED.id,
-        this.BidStatusEnum.STATUS_CLIENT_DECLINED.id,
-        this.BidStatusEnum.STATUS_BANK_DECLINED.id,
-        this.BidStatusEnum.STATUS_PRESCORE_DECLINED.id,
-        this.BidStatusEnum.STATUS_CLOSED.id,
       ].includes(this.bid.status);
     },
   },

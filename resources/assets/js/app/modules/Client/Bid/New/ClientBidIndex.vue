@@ -477,11 +477,12 @@ export default {
      */
     maybeNotActual() {
       return (
-        this.bid.status !== BidStatusEnum.STATUS_CLIENT_DECLINED.id && // Если статус не Отказ клиента
-        this.bid.status !== BidStatusEnum.STATUS_BANK_DECLINED.id && // Если статус не Отказ банка
-        this.bid.status !== BidStatusEnum.STATUS_DRAFT.id && // Если статус не черновик
-        this.bid.status !== BidStatusEnum.STATUS_RELEASED.id && // Если статус не БГ выдана
-        this.bid.status !== BidStatusEnum.STATUS_CLOSED.id // Если статус не Закрыта
+        this.bid.status === BidStatusEnum.STATUS_DRAFT.id
+        || this.bid.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id
+        || this.bid.status === BidStatusEnum.STATUS_REVIEW.id
+        || this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id
+        || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
+        || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id
       );
     },
 

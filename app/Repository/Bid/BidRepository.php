@@ -157,22 +157,6 @@ class BidRepository extends BaseAbstract
     }
 
     /**
-     * Группировка по агентам
-     *
-     * @return array
-     */
-    public function getGroupAgents(): array
-    {
-        return $this->additionalQuery
-            ->select(['agent_users.fio', 'agent_users.user_id', DB::raw('count(*)')])
-            ->where('agent_users.user_id', '!=', null)
-            ->reorder('agent_users.fio')
-            ->groupBy('agent_users.user_id', 'agent_users.fio')
-            ->get()
-            ->toArray();
-    }
-
-    /**
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator|\Illuminate\Pagination\LengthAwarePaginator
      */
     public function getPaginate(): \Illuminate\Contracts\Pagination\LengthAwarePaginator|LengthAwarePaginator
@@ -186,57 +170,6 @@ class BidRepository extends BaseAbstract
     public function getAll(): Collection|array
     {
         return $this->query->get();
-    }
-
-    /**
-     * @param null|int $limit
-     *
-     * @return \Illuminate\Support\Collection|array
-     */
-    public function getAllForExcel(int $limit = null): Collection|array
-    {
-        $subQuery = ModelNote::query()
-            ->selectRaw("MAX(id) as id")
-            ->where('subject_type', 'App\Models\Bid')
-            ->groupBy(['subject_type', 'subject_id']);
-
-        $joinQuery = ModelNote::query()
-            ->select('model_notes.*')
-            ->joinSub($subQuery, 'sub', 'sub.id', '=', 'model_notes.id');
-
-        $query = clone $this->query;
-        $query->leftJoinSub($joinQuery, 'mn', 'mn.subject_id', '=', 'bids.id');
-        $query->addSelect(['mn.note as last_comment']);
-        if ($limit !== null) {
-            $query->limit($limit);
-        }
-
-        return $query->get();
-    }
-
-    /**
-     * Для суб агентов отдаем заявки в зависимости от их доступа
-     */
-    public function checkSubAgentAccess(): void
-    {
-        /** @var \App\Models\AgentSubUser $subAgent */
-        /*$subAgent = Auth::user()->subAgent;
-
-        if ($subAgent->access_type === AgentSubUserAccessTypeEnum::ACCESS_ALL()->getValue()) {
-            $this->query->where('bids.user_id', '=', $subAgent->parentAgent->user->id);
-        }
-        if ($subAgent->access_type === AgentSubUserAccessTypeEnum::ACCESS_FREE()->getValue()) {
-            $this->query->where(
-                function ($query) use ($subAgent) {
-                    $this->query->where('bids.user_id', '=', $subAgent->parentAgent->user->id);
-                    $query->whereNull('bid_sub_user.sub_user_id');
-                    $query->orWhere('bid_sub_user.sub_user_id', $subAgent->id);
-                }
-            );
-        }
-        if ($subAgent->access_type === AgentSubUserAccessTypeEnum::ACCESS_OWN()->getValue()) {
-            $this->query->where('bid_sub_user.sub_user_id', '=', $subAgent->id);
-        }*/
     }
 
     /**
@@ -428,8 +361,5 @@ class BidRepository extends BaseAbstract
         if (!empty($this->filler['filter']['urgencyLevels'])) {
             $this->query->whereIn('bids.urgency_level', $this->filler['filter']['urgencyLevels']);
         }
-
     }
-
-
 }

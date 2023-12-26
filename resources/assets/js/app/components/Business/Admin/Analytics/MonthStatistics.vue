@@ -40,7 +40,7 @@
 </template>
 
 <script>
-import StatusPieGraphic from "@app/Page/Index/StatusPieGraphic";
+import StatusPieGraphic from "@app/Page/Index/StatusPieGraphic.vue";
 import ApiAdminStatisticsService from "@/js/api/StatisticsService";
 import { BidStatusesEnum } from "@/js/api/Enums/BidStatusesEnum";
 

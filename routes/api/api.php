@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AddressController;
+use App\Http\Controllers\Api\Bids\BidStatisticController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Bids\PurchaseController;
 use App\Http\Controllers\Api\News\NewsController;
@@ -19,6 +20,17 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         Route::get('/permissions', [PermissionController::class, 'permissionList']);
         Route::get('/feature', [PermissionController::class, 'featureList']);
     });
+
+    Route::prefix('statistic')
+        ->group(static function () {
+            Route::prefix('bids')->group(function () {
+                Route::post('last-released', [BidStatisticController::class, 'lastReleasedBids']);
+//            Route::get('daily-status', [BidStatisticController::class, 'dailyStatistic']);
+//            Route::get('created', [BidStatisticController::class, 'createdBids']);
+//            Route::get('created/conversion', [BidStatisticController::class, 'getConversion']);
+//            Route::get('rates/average', [BidStatisticController::class, 'averageRates']);
+            });
+        });
 
     // region Работа с логами активности
     Route::prefix('logs')

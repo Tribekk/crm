@@ -4,6 +4,20 @@ Server.Init();
 
 export default class ApiStatisticsService {
 
+  /**
+   * Список выпущенных заявок
+   *
+   * @param filter
+   * @returns {Promise<*>}
+   */
+  static async getLastReleasedBids(filter) {
+    return await Server.post('/statistic/bids/last-released', {filter}).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    });
+  }
+
   static async bidsReleasedMonth() {
     return await Server.get('/statistic/released/month')
       .then(response => {
@@ -53,16 +67,6 @@ export default class ApiStatisticsService {
       .catch((e) => {
         return e.response ?? false;
       });
-  }
-
-  static async getLatestReleasedBids(filter) {
-    return await Server.getSerializer('/statistic/latest-released', {filter})
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
   }
 
   static async bidsReleased(filter = {}) {

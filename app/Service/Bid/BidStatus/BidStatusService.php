@@ -11,6 +11,7 @@ use App\Helpers\FileHelper;
 use App\Http\ApiResponse;
 use App\Models\Bids\Bid;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\UploadedFile;
@@ -111,6 +112,8 @@ class BidStatusService
         BidEvent::changeStatus($bid, BidStatusEnum::RELEASED);
         $bid->status = BidStatusEnum::RELEASED;
         $bid->save();
+        $bid->extended->release_date = Carbon::now();
+        $bid->extended->save();
         return $bid->status;
     }
 

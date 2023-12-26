@@ -13,7 +13,6 @@
           <div
             class="index-right-column"
           >
-            <analytic v-if="!isClient"/>
             <div v-if="news.length > 0" class="news_block">
               <div class="news-show">
                 <div
@@ -57,7 +56,6 @@ import { BidStatusesEnum } from "@/js/api/Enums/BidStatusesEnum";
 import ApiNewsService from "@/js/api/NewsService";
 import ActiveBids from "@app/Page/Index/components/ActiveBids.vue";
 import AgentBids from "@app/Page/Index/components/AgentBids.vue";
-import Analytic from "@app/Page/Index/components/Analystic.vue";
 import ShowNewsModal from "@app/modules/Base/News/Show/Modal.vue";
 import {mapGetters} from "vuex";
 
@@ -65,7 +63,6 @@ export default {
   name: 'Index',
   components: {
     ShowNewsModal,
-    Analytic,
     ActiveBids,
     AgentBids
   },

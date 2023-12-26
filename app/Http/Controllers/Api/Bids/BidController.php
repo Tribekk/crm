@@ -17,7 +17,6 @@ use Illuminate\Http\Request;
 use App\Repository\Bid\BidRepository;
 use App\Http\Requests\Bid\BidListRequest;
 use App\Http\Resources\Bid\BidListResources;
-use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 
 /**
  * Class BidController

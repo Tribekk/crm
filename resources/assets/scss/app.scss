@@ -89,6 +89,7 @@ html.dark, .dark body {
 
 .badge-count-container {
     position: relative;
+
     .badge-count {
         background-color: rgb(var(--color-gray-600));
         color: #fff;
@@ -164,6 +165,11 @@ html.dark, .dark body {
     .navigation-left-menu {
         right: 0;
     }
+}
+
+.hide-link {
+    color: initial;
+    text-decoration: none;
 }
 
 //region help

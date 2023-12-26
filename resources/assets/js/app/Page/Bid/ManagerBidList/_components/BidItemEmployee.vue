@@ -34,7 +34,7 @@ import ListModal from "@app/components/_ui/Modals/ListModal";
 import ApiManagerService from "@/js/api/Admin/ManagerService";
 
 export default {
-  name: 'BidEmployee',
+  name: 'BidItemEmployee',
   props: {
     bid: {
       type: Object,

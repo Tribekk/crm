@@ -114,299 +114,20 @@
       <div class="overflow-x-auto -mx-2 px-3 mt-6">
         <div v-if="lazyLoading || !loading">
           <div
-            v-for="(bid, index) in items"
+            v-for="(bid) in items"
             :key="bid.id"
-            :class="[getClassByStatus(bid.status)]"
             class="box p-5 mb-6 relative"
           >
-            <div class="flex flex-wrap">
-              <div class="flex items-center">
-                <div class="flex flex-wrap flex-col ml-3">
-                  <div class="nowrap flex items-center">
-                    <router-link
-                      class="bid-number text-lg text-inherit"
-                      :to="{name :'manager-bid', params:{id:bid.id}}"
-                    >
-                      {{ bid.number }}
-                    </router-link>
-                    <svg-clipboard
-                      @click.prevent
-                      v-tooltip="{content:'Скопировать'}"
-                      v-clipboard="() => bid.number"
-                      v-clipboard:success="()=>{$toast.success('Номер заявки скопирован')}"
-                      height="14"
-                      width="14"
-                      class="ml-2 hidden sm:block cursor-pointer"
-                    />
-                  </div>
-                  <div>
-                    <div class="nowrap flex items-center">
-                        <span class="truncate principal-name text-sm">
-                          {{ bid.principal.shortName }}
-                        </span>
-                      <span class="nowrap flex items-center text-xs text-gray-500 ml-2">
-                          (ИНН {{ bid.principal.inn }})
-                        </span>
-
-                      <svg-clipboard
-                        @click.prevent
-                        v-tooltip="{content:'Скопировать'}"
-                        v-clipboard="() => bid.principal.inn"
-                        v-clipboard:success="()=>{$toast.success('Клиент скопирован')}"
-                        height="14"
-                        width="14"
-                        class="text-gray-500 ml-2 hidden sm:block cursor-pointer"
-                      />
-
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap mt-3 md:mt-0 gap-4 md:gap-10 md:ml-20">
-                <div>
-                  <label class="text-gray-500">
-                    Сумма
-                  </label>
-                  <div class=" text-lg">
-                    {{ bid.execSum | priceFormat }}
-                  </div>
-                </div>
-
-                <div>
-                  <label class="text-gray-500">
-                    Срок
-                  </label>
-                  <div class=" text-lg">
-                    {{ bid.bgDays | daysFormat }}
-                  </div>
-                </div>
-
-                <div>
-                  <label class="text-gray-500">
-                    Комиссия
-                  </label>
-                  <div class=" text-lg">
-                    {{ bid.desiredCommission | priceFormat(true) }}
-                  </div>
-                </div>
-                <div>
-                  <label class="text-gray-500">
-                    КВ
-                  </label>
-                  <div class=" text-lg">
-                    {{ bid.rewardValue | priceFormat(true) }}
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-
-            <div class="flex flex-wrap gap-2 mt-4">
-              <template v-if="!isMultiBank(bid)">
-                <div
-                  :class="getClassStatus(bid.status)"
-                  class="tag tag-sm"
-                >
-                  {{ getBidStatusesTitle(bid.status) }}
-                </div>
-                <div class="tag tag-sm bg-primary">
-                  {{ getContractTypeName(bid.contractType) }}
-                </div>
-                <div class="tag tag-sm bg-primary">
-                  {{ bgTypeName(bid.bgType) }}
-                </div>
-
-
-                <router-link
-                  v-if="bid.multibidGroup"
-                  :to="{name:'bid-list',query:{multibidGroup:bid.multibidGroup}}"
-                  v-tooltip="{content: 'Перейти к группе №' + bid.multibidGroup, trigger:'hover'}"
-                  class="multibid-group"
-                  target="_blank"
-                >
-                  Группа №{{ bid.multibidGroup }}
-                </router-link>
-
-
-                <div
-                  v-if="bid.purchase"
-                  @click.prevent="blankPurchase(bid.purchase )"
-                  class="nowrap flex items-center cursor-pointer"
-                >
-                  <img src="@/images/emblem_gold.svg" height="24" class="mr-2">
-                  {{ bid.purchase }}
-
-                  <svg-clipboard
-                    @click.prevent
-                    v-tooltip="{content:'Скопировать номер закупки'}"
-                    v-clipboard="() => bid.purchase"
-                    v-clipboard:success="()=>{$toast.success('Номер закупки скопирован')}"
-                    height="16"
-                    class="text-gray-500 ml-2 hidden sm:inline-block cursor-pointer"
-                  />
-
-                </div>
-
-              </template>
-              <div v-if="isMultiBank(bid)">
-                <div v-html="multiBankSubText(bid)"></div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2 mt-3">
-              <sup
-                v-if="bid.autoOffer"
-                v-tooltip="{content: 'Автопредложение', trigger:'hover'}"
-                class="badge"
-              >
-                A
-              </sup>
-              <sup
-                v-if="bid.verificationPassed"
-                v-tooltip="{content: 'Верификация пройдена', trigger:'hover'}"
-                class="badge"
-              >
-                В
-              </sup>
-              <sup
-                v-if="bid.profSigned"
-                v-tooltip="{content: 'Профсуждение подписано', trigger:'hover'}"
-                class="badge"
-              >
-                П
-              </sup>
-              <sup
-                v-if="bid.paymentReceived"
-                v-tooltip="{content: 'Комиссия оплачена', trigger:'hover'}"
-                class="badge"
-              >
-                ₽
-              </sup>
-
-            </div>
-
-            <div class="flex flex-wrap gap-6 mt-4">
-              <div>
-                <label class="text-gray-500">
-                  Создана
-                </label>
-                <div class="text-sm">
-                  {{ bid.createdAt | dateFormat }}
-                </div>
-              </div>
-
-              <div v-if="bid.releaseDate">
-                <label class="text-gray-500">
-                  Выдана
-                </label>
-                <div class="text-sm text-center">
-                  <release-date
-                    v-if="$store.getters['user/hasPermission'](['bids.update-release-date'])"
-                    :bid="bid"
-                    class="nowrap"
-                    @applyUpdateField="changeReleaseDate($event, bid)"
-                  >
-                    <template v-slot:fieldTitle>
-                      {{ bid.releaseDate | dateFormatNotTime }}
-                    </template>
-                  </release-date>
-                  <span v-else>
-                    {{ bid.releaseDate | dateFormatNotTime }}
-                  </span>
-                </div>
-              </div>
-
-              <!-- Комментарии в заявке -->
-              <div @click="showAddCommentModal(bid)">
-                <bid-comments :value="itemsComments[bid.id]" />
-              </div>
-
-              <!-- Сообщения чата -->
-              <router-link
-                :to="{name:'manager-bid-discussions', params:{ id: bid.id }}"
-                exact-active-class="active"
-                exact
-              >
-                <bid-chat :value="itemsMessages[bid.id]" />
-              </router-link>
-
-              <div
-                v-if="showBidTaskButton(bid)"
-                @click.prevent.stop="$refs.bidTaskModal.show(bid)"
-              >
-                <svg-calendar-check-outline/>
-              </div>
-
-            </div>
-
+            <!-- Данные заявки -->
+            <bid-item-content :bid="bid"
+                              :commentCount="itemsComments[bid.id]"
+                              :messageCount="itemsMessages[bid.id]"
+                              @onComment="$refs.addCommentModal.show(bid)"
+            />
             <!-- Сотрудники заявки -->
-            <bid-employee :bid="bid" />
-
-            <div class="absolute top-3 right-12">
-              <div @click.prevent="turnFavorite(bid)">
-                <svg-bookmark
-                  v-tooltip="{content: 'Добавить в избранное', trigger:'hover'}"
-                  :class="{'__active':bid.favorite}"
-                  class="favorite"
-                />
-              </div>
-            </div>
-            <div
-              v-if="canShare"
-              @click.prevent="share(bid)"
-              class="absolute bottom-3 right-3 cursor-pointer"
-            >
-              <svg-share
-                class="lucide w-6 h-6 mt-4"
-              />
-            </div>
-
-            <div
-              @click.prevent=""
-              class="absolute top-3 right-3"
-            >
-              <v-dropdown ref="bidSync" popover-class="popover-list" :blur="false">
-                <svg-more-vertical class="_icon cursor-pointer"/>
-                <template #popper>
-                  <div class="dropdown-menu">
-                    <ul class="dropdown-content">
-                      <li v-if="!isMultiBank(bid)">
-                        <router-link
-                          v-if="$store.getters['user/hasPermission'](['log-filing.read'])"
-                          :to="{name:'history-bid-filing-view', params:{id:bid.id}}"
-                          class="dropdown-item cursor-pointer"
-                        >
-                          <svg-calendar class="lucide w-4 h-4 mr-2"/>
-                          История подачи
-                        </router-link>
-                      </li>
-                      <li>
-                        <router-link
-                          v-if="$store.getters['user/hasPermission']('agents.read') && bid.agentId"
-                          :to="{name:'agents-view-profile', params:{id:bid.agentId}}"
-                          class="dropdown-item cursor-pointer"
-                        >
-                          <svg-user class="lucide w-4 h-4 mr-2"/>
-                          Перейти к агенту
-                        </router-link>
-                      </li>
-                      <li>
-                        <router-link
-                          v-if="$store.getters['user/hasPermission']('users.read') && bid.subAgentId"
-                          :to="{name:'users-view-profile', params:{id:bid.subAgentId}}"
-                          class="dropdown-item cursor-pointer"
-                        >
-                          <svg-user class="lucide w-4 h-4 mr-2"/>
-                          Перейти к Сотруднику
-                        </router-link>
-                      </li>
-                    </ul>
-                  </div>
-                </template>
-              </v-dropdown>
-            </div>
+            <bid-item-employee :bid="bid"/>
+            <!-- Дополнительные действия с заявкой -->
+            <bid-item-actions :bid="bid"/>
           </div>
         </div>
       </div>
@@ -439,16 +160,7 @@
       </div>
     </div>
 
-
-    <modal-manager-bid-filter
-      :filter="filter"
-      ref="modalFilter"
-    />
-    <modal-change-bank
-      ref="modalChangeBank"
-      @changeBank="loadItems"
-      :bidId="changeBankBid"
-    />
+    <!-- Добавить комментарий к заявке -->
     <add-comment-modal ref="addCommentModal"/>
 
   </div>
@@ -462,73 +174,43 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
 import SvgSort from "@app/components/svg/SvgSort.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
-import ModalChangeBank from "@app/components/Business/Modals/ModalChangeBank.vue";
-import SvgBookmark from "@app/components/svg/SvgBookmark.vue";
 import SvgFilter from "@app/components/svg/SvgFilter.vue";
 import BankLogo from "@app/components/svg/banks/BankLogo.vue";
-import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
-import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
-import SvgSlider from "@app/components/svg/SvgSlider.vue";
 import {isMobile} from "mobile-device-detect";
-import SvgShare from "@app/components/svg/SvgShare.vue";
 import ApiBidService from "@/js/api/BidService";
 import AddCommentModal from "./AddCommentModal.vue";
-import SvgMail from "@app/components/svg/SvgMail.vue";
 import {message} from "@app/util/i18n/numeral-messages";
-import ApiSubAgentService from "@/js/api/SubAgentService";
 import SvgLineSort from "@app/components/svg/SvgLineSort.vue";
-import {daysFilter, priceFilter, shortFio} from "@app/util/filters";
-import {format, parseISO} from "date-fns";
+import {shortFio} from "@app/util/filters";
 import {getBankName} from "@/js/api/Enums/BankSlugEnum";
-import {BidStatusesEnum, getBidStatusesTitle} from "@/js/api/Enums/BidStatusesEnum";
-import {BgTypesEnum} from "@/js/api/Enums/BgTypesEnum";
+import {BidStatusesEnum} from "@/js/api/Enums/BidStatusesEnum";
 import tableFilterMixin from "@app/mixins/table-filter";
 import BankService from "@app/service/Bank/BankService";
-import {getContractTypeName} from "@/js/api/Enums/ContractTypesEnum";
-import SvgCalendarCheckOutline from "@app/components/svg/SvgCalendarCheckOutline.vue";
-import SvgComment from "@app/components/svg/SvgComment.vue";
-import SvgUser from "@app/components/svg/SvgUser.vue";
-import SvgCalendar from "@app/components/svg/SvgCalendar.vue";
-import SvgMoreVertical from "@app/components/svg/SvgMoreVertical.vue";
 import ReleaseDate from "@app/components/Business/Filters/ReleaseDate/ReleaseDate.vue";
-import SvgX from "@app/components/svg/SvgX.vue";
 import ModalManagerBidFilter from "@app/Page/Bid/ManagerBidList/ModalManagerBidFilter.vue";
-import BidComments from "@app/Page/Bid/_components/BidComments.vue";
-import BidChat from "@app/Page/Bid/_components/BidChat.vue";
-import BidEmployee from "@app/Page/Bid/ManagerBidList/_components/BidEmployee.vue";
+import BidItemEmployee from "@app/Page/Bid/ManagerBidList/_components/BidItemEmployee.vue";
+import BidItemContent from "@app/Page/Bid/ManagerBidList/_components/BidItemContent.vue";
+import BidItemActions from "@app/Page/Bid/ManagerBidList/_components/BidItemActions.vue";
 
 export default {
   name: 'Index',
   mixins: [tableFilterMixin],
   components: {
-    BidEmployee,
-    BidChat,
-    BidComments,
+    BidItemActions,
+    BidItemContent,
+    BidItemEmployee,
     ModalManagerBidFilter,
-    SvgX,
     ReleaseDate,
-    SvgMoreVertical,
-    SvgCalendar,
-    SvgUser,
-    SvgComment,
-    SvgCalendarCheckOutline,
     SvgLineSort,
     AddCommentModal,
-    SvgShare,
-    SvgSlider,
-    SvgClipboard,
-    SvgRefresh,
     BankLogo,
     SvgFilter,
-    SvgBookmark,
-    ModalChangeBank,
     YoNumberItemsPerPage,
     SvgSort,
     YoTableResultNotFound,
     YoPagination,
     LineLoader,
     FilterBlock,
-    SvgMail,
   },
   data() {
     return {
@@ -572,7 +254,6 @@ export default {
         allegedDateIssueEnd: null,
         allegedDateIssueStart: null,
       },
-      changeBankBid: null,
       defaultColumns: {
         external_id: {
           show: true,
@@ -632,27 +313,6 @@ export default {
       itemsMessages: {},
     };
   },
-  filters: {
-    shortFioFormat(v) {
-      return shortFio(v)
-    },
-    priceFormat(v, replaceNull = false) {
-      if (!v && replaceNull) return '-'
-      return priceFilter(v)
-    },
-    daysFormat(v) {
-      if (!v) return '-'
-      return daysFilter(v)
-    },
-    dateFormat(v) {
-      if (!v) return '-'
-      return format(parseISO(v), 'dd.MM.yy HH:mm');
-    },
-    dateFormatNotTime(v) {
-      if (!v) return '-'
-      return format(parseISO(v), 'dd.MM.yy');
-    },
-  },
   computed: {
     isMobile() {
       return isMobile;
@@ -705,8 +365,6 @@ export default {
   methods: {
     message,
     getBankName,
-    getContractTypeName,
-    getBidStatusesTitle,
     async loadItems() {
       localStorage.setItem(this.cacheName + '.filter', JSON.stringify(this.filter));
       localStorage.setItem(this.cacheName + '.itemsPerPage', this.itemsPerPage);
@@ -784,44 +442,6 @@ export default {
     },
 
     /**
-     * Вывести наименование продукта
-     */
-    bgTypeName(type) {
-      const bgType = Object.values(BgTypesEnum).find(item => item.id === parseInt(type, 10));
-      return bgType === undefined ? 'Не определен' : bgType.name;
-    },
-
-    getClassByStatus(statusId) {
-      if (
-        statusId === BidStatusesEnum.STATUS_PRESCORE_DECLINED.id ||
-        statusId === BidStatusesEnum.NOT_COMPLETED.id
-      ) {
-        return 'error-row'
-      }
-    },
-
-    turnFavorite(bid) {
-      ApiBidService.turnFavorite(bid.id)
-        .then(() => {
-          bid.favorite = !bid.favorite;
-        });
-    },
-    /**
-     * обновить поле
-     * @param {*} bid
-     */
-    applyUpdateField(id, fieldName, fieldValue) {
-      const data = {
-        field: fieldName,
-        fieldValue: fieldValue,
-        bidId: id
-      };
-      ApiBidService.updateFieldBid(data)
-        .then(() => {
-          this.$toast.success(`Поле успешно обновлено для заявки ${id}.`);
-        });
-    },
-    /**
      * Синхронизация фильтра с параметрами запроса
      */
     synchronizeQueryFilter() {
@@ -830,131 +450,12 @@ export default {
       this.filter.multibidGroup = this.$route.query.multibidGroup || this.filter.multibidGroup;
     },
 
-    openBidInNewWindow(bid) {
-      if (bid.status === BidStatusesEnum.NOT_COMPLETED.id) {
-        window.open(`/bids/${bid.id}/continue`, '_blank');
-      } else {
-        window.open(this.bankService.getAnketaEntryUrl(bid.bankSlug, bid.id), '_blank');
-      }
-    },
     resetPageAndLoadItems() {
       this.page = 1;
       this.loadItems();
       this.loadAgents()
     },
-    changeBank(id) {
-      this.changeBankBid = id;
-      this.$refs.modalChangeBank.show()
-    },
-    /**
-     * Обновить данные
-     */
-    changeColumnsSettingsModal() {
-      localStorage.setItem('BidList.columns', JSON.stringify(this.columns));
-    },
-    /**
-     * Отображать ли колонку
-     *
-     * @param name
-     */
-    isShowColumn(name) {
-      if (this.columns[name] === undefined) {
-        this.columns[name] = {
-          title: this.defaultColumns[name],
-          show: false,
-        };
-        localStorage.setItem('BidList.columns', JSON.stringify(this.columns));
-        return false;
-      }
-      return this.columns[name].show === true;
-    },
-    managerMe(bid, index) {
-      this.$set(this.items[index], 'managerLoading', true)
-      ApiBidService.managerMe(bid.id)
-        .then(response => {
-          console.log(response);
-          this.$set(this.items[index], 'managerFio', response.managerFio)
-        });
-    },
-    curatorMe(bid, index) {
-      this.$set(this.items[index], 'curatorLoading', true)
-      ApiBidService.curatorMe(bid.id)
-        .then(response => {
-          console.log(response);
-          this.$set(this.items[index], 'bidCuratorFio', response.bidCuratorFio)
-        });
-    },
-    getRouteNameForBid(bid) {
-      if (bid.isMultiBankMasterBid) {
-        return {name: 'client-bid-related-bids', params: {id: bid.id}}
-      }
-      const desiredIndexPage = this.bankService.getAnketaEntryPage(bid.bankSlug);
-      return {name: desiredIndexPage, params: {id: bid.id}};
-    },
-    canShare() {
-      return window.navigator.canShare
-    },
-    getLink(bidId) {
-      const location = window.location
-      return location.protocol + '//' + location.host + '/bids/' + bidId;
-    },
-    share(bid) {
-      navigator.share({
-        title: 'Заявка ' + bid.number,
-        text: 'Заявка ' + bid.number + ' - ' + this.bgTypeName(bid.bgType) + '; Клиент ' + bid.principal.shortName + ' (' + bid.principal.inn + '). ',
-        url: this.getLink(bid.id),
-      })
-        .catch(error => {
-          console.log(error);
-        });
-    },
-    showBidTaskButton(bid) {
-      if (!bid.agentId) {
-        return false;
-      }
-      return this.$store.getters['user/hasPermission']('tasks.assign');
-    },
-    showAddCommentModal(bid) {
-      this.$refs.addCommentModal.show(bid);
-    },
-    getClassStatus(status) {
-      if (status === 2 || status === 3 || status === 20) {
-        return 'tag_bg-info'
-      }
-      if (status === 13 || status === 3) {
-        return 'tag_bg-warning'
-      }
-      if (status === 4 || status === 5 || status === 6 || status === 15 || status === 7) {
-        return 'tag_bg-success'
-      }
-      if (status === 11 || status === 18 || status === 12) {
-        return 'tag_bg-danger'
-      }
-      return 'tag_default'
-    },
 
-
-    isMultiBank(bid) {
-      return bid.isMultiBankMasterBid;
-    },
-    multiBankSubText(bid) {
-      const amount = bid.multiBankChildrenAmount;
-      return `Подано <b>${amount}</b> ${message('to_partner', amount)}`;
-    },
-    multiBankTooltipText(bid) {
-      return bid.multiBankChildBankSlugs.join('<br>');
-    },
-    /**
-     * Название банка(-ов) для тултипа лого
-     * @param bid
-     * @returns {string|*}
-     */
-    logoTooltipText(bid) {
-      if (this.isMultiBank(bid)) {
-        return this.multiBankTooltipText(bid)
-      }
-      return bid.humanityBankName;
-    },
   },
   watch: {
     page(newPage) {

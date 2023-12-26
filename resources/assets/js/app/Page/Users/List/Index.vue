@@ -102,43 +102,6 @@
                 >
                   Открыть
                 </router-link>
-
-                <div
-                  @click.prevent=""
-                  class="ml-4"
-                >
-                  <v-dropdown ref="bidSync" popover-class="popover-list" :blur="false">
-                    <svg-more-vertical class="_icon cursor-pointer"/>
-                    <template #popper>
-                      <div class="dropdown-menu">
-                        <ul class="dropdown-content">
-
-                          <li>
-                            <template v-if=" $store.getters['user/hasPermission'](['users.update'])">
-                              <button
-                                v-if="!user.blocked"
-                                @click.prevent="toggleBlocked(user)"
-                                class="btn btn-outline-danger  w-full  btn-sm"
-                              >
-                                <svg-user-x class="lucide w-4 h-4 mr-2"/>
-                                Заблокировать
-                              </button>
-                              <button
-                                v-if="user.blocked"
-                                @click.prevent="toggleBlocked(user)"
-                                class="btn btn-outline-primary w-full btn-sm"
-                              >
-                                <svg-user-plus class="lucide w-4 h-4 mr-2"/>
-                                Разблокировать
-                              </button>
-                            </template>
-                          </li>
-                        </ul>
-                      </div>
-                    </template>
-                  </v-dropdown>
-                </div>
-
               </div>
 
             </td>

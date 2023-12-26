@@ -112,29 +112,6 @@
               </router-link>
             </div>
           </div>
-          <div
-            v-if="!isAgent"
-            class="flex items-center"
-          >
-            <v-dropdown :ref="`bid-sync-${attachedBid.id}`" popover-class="popover-list" :blur="false">
-              <svg-more-vertical class="_icon pointer"/>
-              <template #popper>
-                <div class="dropdown-menu">
-                  <ul class="dropdown-content">
-                    <li class="pointer">
-                      <div
-                        @click.prevent="() => {syncFromBank(attachedBid); hideAllPoppers()}"
-                        class="dropdown-item cursor-pointer"
-                      >
-                        <svg-refresh class="lucide w-4 h-4 mr-2"/>
-                        Обновить данные
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-              </template>
-            </v-dropdown>
-          </div>
         </div>
       </div>
     </div>

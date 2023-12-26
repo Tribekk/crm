@@ -189,28 +189,32 @@
   }
 }
 
+.share {
+    color: rgb(var(--color-gray-400));
+}
+
 .agent-activity-marker {
   display: none;
   margin: 4px;
   width: 12px;
   height: 12px;
   border-radius: 6px;
-  
+
   &.agent-activity-green {
     display: block;
     background-color: rgb(var(--color-green-600));
   }
-  
+
   &.agent-activity-yellow {
     display: block;
     background-color: rgb(var(--color-yellow-600));
   }
-  
+
   &.agent-activity-orange {
     display: block;
     background-color: rgb(var(--color-orange));
   }
-  
+
   &.agent-activity-red {
     display: block;
     background-color: rgb(var(--color-red-600));
@@ -223,7 +227,7 @@
     border-bottom-left-radius: 14px;
     border-left: 4px solid;
   }
-  
+
   &.agent-activity-line-green {
     & > td:first-child {
       border-color: rgb(var(--color-green-600));

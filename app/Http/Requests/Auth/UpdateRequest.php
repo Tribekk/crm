@@ -20,7 +20,7 @@ use Illuminate\Foundation\Http\FormRequest;
  * @package App\Http\Requests\Auth
  *
  */
-class ChangeInfoRequest extends FormRequest
+class UpdateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -31,7 +31,7 @@ class ChangeInfoRequest extends FormRequest
     {
         return true;
     }
-    
+
     /**
      * Get the validation rules that apply to the request.
      *

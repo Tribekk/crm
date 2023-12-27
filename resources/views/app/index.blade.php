@@ -1,3 +1,4 @@
+@php use App\Http\Resources\AuthUserResources; @endphp
 @extends('layout.layout')
 @vite(['resources/assets/scss/app.scss', 'resources/assets/js/app/app.js'])
 
@@ -7,7 +8,7 @@
 
 @push('scripts')
     <script>
-        window.user = @json(\App\Http\Resources\AuthUserResources::make(Auth::user()), JSON_THROW_ON_ERROR);
+        window.user = @json(AuthUserResources::make(Auth::user()), JSON_THROW_ON_ERROR);
         window.projectConfig = @json(config('project'), JSON_THROW_ON_ERROR)
     </script>
 
@@ -16,7 +17,11 @@
         <script async src="https://www.googletagmanager.com/gtag/js?id={{config('project.metric.yandex.id')}}"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
+
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+
             gtag('js', new Date());
 
             gtag('config', {{config('project.metric.yandex.id')}});

@@ -15,10 +15,13 @@ Route::prefix('auth')->group(function () {
         Route::post('/change', [AuthUserController::class, 'changePassword']);
         Route::post('/confirm', [AuthUserController::class, 'confirmPassword']);
     });
-    Route::post('info/change', [AuthUserController::class, 'changeInfo']);
-
     Route::post('email/receive', [AuthUserController::class, 'changeReceive']);
 
+    Route::prefix('profile')->group(function () {
+        Route::post('update', [AuthUserController::class, 'update']);
+        Route::post('image', [AuthUserController::class, 'upload']);
+        Route::delete('image', [AuthUserController::class, 'removeImage']);
+    });
 });
 
 Route::prefix('settings')->group(function () {

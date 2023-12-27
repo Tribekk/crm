@@ -11,13 +11,21 @@
             </div>
           </div>
           <a title="YoFin, главная страница" class="app-header__logo" id="link-main" href="/app">
-            <img src="@/images/logo/prizma.png">
+            <img src="@/images/logo/prizma.png" alt=""/>
           </a>
-          <div style="margin-left: auto" class="ml-auto mr-3">
-            <user-notification/>
+          <div style="margin-left: auto"  class="ml-auto user-logo mr-2 ml-4 pointer">
+            <router-link :to="{ name: 'setting-index' }">
+              <img v-if="logo" :src="logo" alt=""/>
+              <img v-else src="@/images/agent/default.png" alt=""/>
+            </router-link>
           </div>
-          <div>
-            {{ userFIO }}
+          <div class="pointer">
+            <router-link :to="{ name: 'setting-index' }" class="text-black">
+              {{ userFIO }}
+            </router-link>
+          </div>
+          <div class="ml-2">
+            <user-notification/>
           </div>
           <button
             class="ml-2 cursor-pointer"
@@ -46,8 +54,12 @@ export default {
   components: {UserNotification},
   data() {
     return {
-      searchQuery: null
+      searchQuery: null,
+      logo: null,
     }
+  },
+  created() {
+    this.logo = this.$store.getters["user/logo"] ?? null;
   },
   computed: {
     userFIO() {
@@ -79,8 +91,6 @@ export default {
 
 <style scoped lang="scss">
 .app-header {
-
-
   &-wrapper {
     margin-bottom: 96px;
   }
@@ -122,6 +132,16 @@ export default {
       width: auto;
       height: 50px;
       overflow: visible;
+    }
+  }
+
+  .user-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    img {
+      width: 100%;
     }
   }
 }

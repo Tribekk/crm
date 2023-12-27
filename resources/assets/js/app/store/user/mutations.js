@@ -63,9 +63,7 @@ export default {
   setNotifications(state, notifications) {
     state.notifications = notifications;
   },
-
   fillUser(state, user) {
-
     state.id =  user.id;
     state.lastName =  user.lastName;
     state.firstName =  user.firstName;
@@ -81,6 +79,6 @@ export default {
     state.permissions =  user.permissions;
     state.receiveEmail =  user.receiveEmail;
     state.isBlocked =  user.isBlocked;
-
+    state.logo = user.logo;
   },
 }

@@ -61,7 +61,7 @@
                 v-model="user.gender"
                 :class="{_error:v.failed}"
                 id="gender"
-                />
+              />
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
 
@@ -110,9 +110,9 @@
           </div>
 
         </div>
-        <div class="mt-3">
-          <div class="flex gap-2">
-            <button @click="saveField" class="btn btn-primary">Изменить</button>
+        <div class="grid grid-cols-12 mt-3">
+          <div class="col-span-12 text-right">
+            <button @click="saveField" class="btn btn-primary mr-2">Сохранить</button>
             <button @click="$emit('cancel')" class="btn _light">Отмена</button>
           </div>
         </div>
@@ -136,11 +136,11 @@
 
 <script>
 
-import { retrieveTheme, THEME_DARK, turnTheme } from "@app/util/ThemeProvider";
-import { ValidationObserver, ValidationProvider } from "vee-validate";
+import {retrieveTheme, THEME_DARK, turnTheme} from "@app/util/ThemeProvider";
+import {ValidationObserver, ValidationProvider} from "vee-validate";
 import AuthUserService from "@/js/api/Base/AuthUserService";
-import { extend, localize } from 'vee-validate';
-import { required } from 'vee-validate/dist/rules';
+import {extend, localize} from 'vee-validate';
+import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";
 
@@ -193,9 +193,7 @@ export default {
       return Intl.DateTimeFormat('ru', {
         timeZoneName: "short",
         timeZone: timezone,
-      })
-        .formatToParts()
-        .find((i) => i.type === "timeZoneName").value;
+      }).formatToParts().find((i) => i.type === "timeZoneName").value;
     },
     changeTheme() {
       turnTheme();
@@ -205,7 +203,7 @@ export default {
       if (!success) {
         return;
       }
-      const result = await AuthUserService.changeInfo({...this.user})
+      const result = await AuthUserService.update({...this.user})
 
       if (result.status === 400) {
         this.$refs.changefioForm.setErrors(result.data.errors);

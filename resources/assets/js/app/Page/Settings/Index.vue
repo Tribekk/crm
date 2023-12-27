@@ -23,41 +23,39 @@
               v-if="avatar.blob"
               :src="avatar.blob"
               class="upload-image-preview"
-            />
+              alt=""/>
             <img
               v-else
               src="@/images/agent/default.png"
               class="upload-image-preview"
+              alt=""
             />
             <div>
               <input
                 type="file"
                 class="file-input"
                 ref="imageUpload"
-                @change="onAvatarChange"
+                @change="upload"
                 accept="jpg,jpeg,png"
               />
               <div class="upload-image-preview-form">
-                <button
-                  @click="$refs.imageUpload.click()"
-                  class="btn btn-primary"
-                >
+                <button @click="$refs.imageUpload.click()" class="btn btn-primary">
                   <svg-refresh/>
+                </button>
+              </div>
+              <div class="remove-image-preview-form absolute top-1 right-1" v-tooltip="{content:'Удалить изображение'}">
+                <button @click="remove()" class="btn btn-primary btn-sm">
+                  <svg-trash class="w-4 h-4"/>
                 </button>
               </div>
             </div>
           </div>
-
-
         </div>
-
       </div>
     </div>
 
     <ul class="nav nav-link-tabs flex-col sm:flex-row lg:justify-start text-center sm:px-5">
-
       <li class="nav-item">
-
         <router-link
           :to="{name:'settings-view-profile'}"
           class="nav-link py-4 cursor-pointer"
@@ -146,10 +144,13 @@ import SvgFinance from "@app/components/svg/SvgFinance.vue";
 import SvgKey from "@app/components/svg/SvgKey.vue";
 import SvgEdit from "@app/components/svg/SvgEdit.vue";
 import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
+import AuthUserService from "@/js/api/Base/AuthUserService";
+import SvgTrash from "@app/components/svg/SvgTrash.vue";
 
 export default {
   name: 'Index',
   components: {
+    SvgTrash,
     SvgRefresh,
     SvgEdit, SvgKey, SvgFinance, SvgChat, SvgHistory, SvgCircle,
     SvgLock,
@@ -162,19 +163,19 @@ export default {
   },
   data() {
     return {
-      avatar:{
+      avatar: {
         blob: null
       }
     };
   },
   created() {
+    this.avatar.blob = this.$store.getters["user/logo"] ?? null;
   },
   methods: {
     getUserTypeName(slug) {
-      return Object.values(UserTypeEnum).find(item => item.key === slug).title
+      return Object.values(UserTypeEnum).find(item => item.key === slug).title;
     },
-
-    onAvatarChange(e) {;
+    upload(e) {
       const file = e.target.files[0];
       let image = URL.createObjectURL(file);
       this.avatar = {
@@ -182,6 +183,13 @@ export default {
         file: file,
         filename: file.name,
       };
+      AuthUserService.upload({file: file});
+    },
+    remove() {
+      this.avatar = {
+        blob: null,
+      };
+      AuthUserService.removeImage();
     },
   },
 };
@@ -246,7 +254,6 @@ export default {
     color: rgb(38, 38, 38);
     margin: 0;
     padding: 0;
-    color: rgb(38, 38, 38);
   }
 
   &__back {
@@ -280,7 +287,7 @@ export default {
 
 
 .upload-image-block {
-  border-radius:20px;
+  border-radius: 20px;
   width: 150px;
   height: 150px;
   background-color: rgb(var(--color-gray-50));
@@ -322,6 +329,17 @@ export default {
     height: 100%;
     object-fit: cover;
     border-radius: 7px;
+  }
+
+  .remove-image-preview-form {
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out, opacity 0.2s ease-in-out;
+  }
+
+  &:hover {
+    .remove-image-preview-form {
+      opacity: 1;
+    }
   }
 }
 

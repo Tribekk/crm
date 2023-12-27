@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\FileHelper;
+use App\Http\Requests\Auth\UploadRequest;
 use App\Models\User;
 use App\Models\Utm;
 use App\Http\ApiResponse;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Service\Utm\UtmService;
@@ -17,7 +21,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Auth\Events\PasswordReset;
-use App\Http\Requests\Auth\ChangeInfoRequest;
+use App\Http\Requests\Auth\UpdateRequest;
 use App\Http\Resources\Auth\AuthUserResources;
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Http\Requests\Auth\ChangePasswordRequest;
@@ -35,17 +39,16 @@ use function event;
  */
 class AuthUserController extends Controller
 {
-
     /**
      * Смена пароля
      *
-     * @param \App\Http\Requests\Auth\ChangePasswordRequest $request
+     * @param ChangePasswordRequest $request
      *
      * @return JsonResponse
      */
     public function changePassword(ChangePasswordRequest $request): JsonResponse
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         $user->password = Hash::make($request->input('newPassword'));
@@ -56,8 +59,6 @@ class AuthUserController extends Controller
 
     /**
      * Подтверждение введенного пароля
-     *
-     * @param \App\Http\Requests\Auth\ChangePasswordRequest $request
      *
      * @return JsonResponse
      */
@@ -72,13 +73,13 @@ class AuthUserController extends Controller
     /**
      * Смена данных пользователя
      *
-     * @param \App\Http\Requests\Auth\ChangeInfoRequest $request
+     * @param UpdateRequest $request
      *
      * @return JsonResponse
      */
-    public function changeInfo(ChangeInfoRequest $request): JsonResponse
+    public function update(UpdateRequest $request): JsonResponse
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         $user->last_name = $request->lastName;
@@ -93,17 +94,62 @@ class AuthUserController extends Controller
         return ApiResponse::success();
     }
 
+    /**
+     * Загрузить аватар пользователя
+     *
+     * @param UploadRequest $request
+     *
+     * @return JsonResponse
+     * @throws FileNotFoundException
+     */
+    public function upload(UploadRequest $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        $file = $request->file;
+        $path = "users/{$user->id}/" . FileHelper::generateBasenameWithStamp($user->id . '.' . $file->extension());
+
+        Storage::disk('local')->put($path, $file->get());
+
+        $user->logo = $path;
+        $user->save();
+
+        return ApiResponse::success();
+    }
+
+    /**
+     * Удалить аватар пользователя
+     *
+     * @param UploadRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function removeImage(Request $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        if (Storage::disk('local')->exists($user->logo)) {
+            Storage::disk('local')->delete($user->logo);
+        }
+
+        $user->logo = null;
+        $user->save();
+
+        return ApiResponse::success();
+    }
 
     /**
      * Смена Email'а
      *
-     * @param \App\Http\Requests\Auth\ChangeReceiveEmailRequest $request
+     * @param ChangeReceiveEmailRequest $request
      *
      * @return JsonResponse
      */
     public function changeReceive(ChangeReceiveEmailRequest $request): JsonResponse
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         $user->receive_email = $request->input('receiveEmail');
@@ -115,7 +161,7 @@ class AuthUserController extends Controller
     /**
      * Отправить ссылку для сброса пароля
      *
-     * @param \App\Http\Requests\Auth\ForgotPasswordRequest $request
+     * @param ForgotPasswordRequest $request
      *
      * @return JsonResponse
      */
@@ -135,7 +181,7 @@ class AuthUserController extends Controller
     /**
      * Сохранение нового пароля
      *
-     * @param \App\Http\Requests\Auth\ResetPasswordRequest $request
+     * @param ResetPasswordRequest $request
      *
      * @return JsonResponse
      */
@@ -169,16 +215,13 @@ class AuthUserController extends Controller
     }
 
     /**
-     * добавить UTM переход
-     *
-     * @param Request $request
+     * Добавить UTM переход
      *
      * @return JsonResponse
      */
     public function setUtm(): JsonResponse
     {
         UtmService::setUtm();
-
         return ApiResponse::noContent();
     }
 
@@ -195,7 +238,6 @@ class AuthUserController extends Controller
         $inc ??= 0;
         $inc++;
         Cache::put($request->type, $inc);
-
         return ApiResponse::success(['c' => $inc]);
     }
 
@@ -203,7 +245,6 @@ class AuthUserController extends Controller
     {
         DiagnosticsNotificationTemplate::handle();
         DiagnosticsNotificationTemplate::sendJsonFile($request->log);
-
         return ApiResponse::success();
     }
 

@@ -2,7 +2,7 @@ import getters from './getters'
 import mutations from './mutations'
 import actions from './actions'
 
-export const user = {
+export let user = {
   namespaced: true,
   state: {
     id: '',

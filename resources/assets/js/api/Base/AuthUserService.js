@@ -3,14 +3,28 @@ import Server from '@app/util/Server';
 Server.Init();
 
 export default class AuthUserService {
-  static async changeInfo(data) {
-    return await Server.post('/auth/info/change', data)
-      .then(response => {
-        return response.status === 200
-      })
-      .catch((error) => {
-        return error.response ?? null;
-      })
+  static async update(data) {
+    return await Server.post('/auth/profile/update', data).then(response => {
+      return response.status === 200;
+    }).catch((error) => {
+      return error.response ?? null;
+    });
+  }
+  static async upload(data) {
+    const formData = new FormData();
+    formData.set('file', data.file);
+    return await Server.post('/auth/profile/image', formData).then(response => {
+      return response.status === 200;
+    }).catch((error) => {
+      return error.response ?? null;
+    });
+  }
+  static async removeImage() {
+    return await Server.delete('/auth/profile/image').then(response => {
+      return response.status === 200;
+    }).catch((error) => {
+      return error.response ?? null;
+    });
   }
 
   static async changeReceive(receiveEmail) {

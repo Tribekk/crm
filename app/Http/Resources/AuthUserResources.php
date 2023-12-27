@@ -9,6 +9,8 @@ use App\Models\User;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Class UserResources
@@ -47,6 +49,13 @@ class AuthUserResources extends JsonResource
 
         $data['role'] = $this->getRoleNames();
         $data['permissions'] = $this->getAllPermissions()->pluck('name');
+
+        if ($this->logo) {
+            $data['logo'] = 'data:image/'
+                . File::extension(Storage::disk('local')->path($this->logo))
+                . ';base64,'
+                . base64_encode(Storage::disk('local')->get($this->logo));
+        }
 
         return $data;
     }

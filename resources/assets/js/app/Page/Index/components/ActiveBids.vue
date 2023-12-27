@@ -8,7 +8,7 @@
     <div v-if="lazyLoading || !loading">
       <table class="table table-report max-md:table-adaptive">
         <tbody>
-          <tr v-for="bid in items" :key="bid.id">
+          <tr v-for="bid in items" :key="bid.id" class="zoom-in">
             <td>
               <active-bid-item
                 :bid="bid"
@@ -48,7 +48,7 @@ export default {
   mixins: [tableFilterMixin],
   data() {
     return {
-      itemsPerPage: 6
+      itemsPerPage: 6,
     };
   },
   async created() {

@@ -38,7 +38,6 @@ export default {
       lazyLoading: true,
     };
   },
-
   computed: {
     /**
      * Установлена ли сортировка
@@ -74,7 +73,6 @@ export default {
       this.lazyLoading = true;
       this.page++;
     },
-
     async delayedSearchResult() {
       if (!this.blockWatcher && !this.filterConfiguration) {
         clearTimeout(this.searchTimer);

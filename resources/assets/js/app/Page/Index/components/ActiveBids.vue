@@ -37,7 +37,6 @@
 
 <script>
 import ApiStatisticsService from "@/js/api/StatisticsService";
-import {priceFilter} from "@app/util/filters";
 import ActiveBidItem from "@app/Page/Index/components/ActiveBidItem.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import tableFilterMixin from "@app/mixins/table-filter";
@@ -50,7 +49,7 @@ export default {
   data() {
     return {
       itemsPerPage: 6
-    }
+    };
   },
   async created() {
     await this.loadItems()

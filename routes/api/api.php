@@ -25,6 +25,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         ->group(static function () {
             Route::prefix('bids')->group(function () {
                 Route::post('last-released', [BidStatisticController::class, 'lastReleasedBids']);
+                Route::post('statuses-count', [BidStatisticController::class, 'statusesCount']);
 //            Route::get('daily-status', [BidStatisticController::class, 'dailyStatistic']);
 //            Route::get('created', [BidStatisticController::class, 'createdBids']);
 //            Route::get('created/conversion', [BidStatisticController::class, 'getConversion']);

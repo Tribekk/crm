@@ -18,55 +18,17 @@ export default class ApiStatisticsService {
     });
   }
 
-  static async bidsReleasedMonth() {
-    return await Server.get('/statistic/released/month')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async getStatistics(month, year) {
-    let data = {
-      'month': month,
-      'year': year,
-    }
-    return await Server.getSerializer('/statistic/all/statistic', data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async bidsStatusesStatistic(month, year) {
-    let data = {
-      'month': month,
-      'year': year,
-    }
-    return await Server.getSerializer('/statistic/statuses', data)
-      .then(response => {
-        return response.data.data;
-      })
-      .catch((e) => {
-        return e.response ?? false;
-      })
-  }
-
-  static async getAnalyticsSomeMonths() {
-    let data = {
-      type: 'some'
-    }
-    return await Server.getSerializer('/statistic/all/statistic', data)
-      .then(responce => {
-        return responce.data.data;
-      })
-      .catch((e) => {
-        return e.response ?? false;
-      });
+  /**
+   * Количество заявок, сгруппированные по статусам
+   *
+   * @returns {Promise<*>}
+   */
+  static async bidsStatusesCount() {
+    return await Server.post('/statistic/bids/statuses-count').then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    });
   }
 
   static async bidsReleased(filter = {}) {
@@ -111,16 +73,6 @@ export default class ApiStatisticsService {
 
   static async getConversion( filter = {}) {
     return await Server.getSerializer(`/statistic/conversion`, {...filter})
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async getIncome( filter = {}) {
-    return await Server.getSerializer(`/statistic/income`, {...filter})
       .then(response => {
         return Promise.resolve(response.data.data);
       })

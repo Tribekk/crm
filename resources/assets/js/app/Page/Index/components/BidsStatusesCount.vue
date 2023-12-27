@@ -7,10 +7,10 @@
             <svg-check-decagram class="lucide report-box__icon text-success"/>
           </div>
           <div class="text-3xl font-medium leading-8 mt-6">
-            {{ getStatusAmount(5) }}
+            {{ getStatusAmount(BidStatusEnum.STATUS_PROPOSAL_SENT.id) }}
           </div>
           <div class="text-base text-slate-500 mt-1">
-            Согласование
+            {{ getBidStatusesTitle(BidStatusEnum.STATUS_PROPOSAL_SENT.id) }}
           </div>
         </div>
       </div>
@@ -22,10 +22,10 @@
             <svg-refresh class="lucide report-box__icon text-pending"/>
           </div>
           <div class="text-3xl font-medium leading-8 mt-6">
-            {{ getStatusAmount(13) }}
+            {{ getStatusAmount(BidStatusEnum.STATUS_RETURNED_TO_REWORK.id) }}
           </div>
           <div class="text-base text-slate-500 mt-1">
-            Доработка
+            {{ getBidStatusesTitle(BidStatusEnum.STATUS_RETURNED_TO_REWORK.id) }}
           </div>
         </div>
       </div>
@@ -37,10 +37,10 @@
             <svg-email-fast class="lucide report-box__icon text-warning"/>
           </div>
           <div class="text-3xl font-medium leading-8 mt-6">
-            {{ getStatusAmount(3) }}
+            {{ getStatusAmount(BidStatusEnum.STATUS_PASSED_TO_BANK.id) }}
           </div>
           <div class="text-base text-slate-500 mt-1">
-            Направлена
+            {{ getBidStatusesTitle(BidStatusEnum.STATUS_PASSED_TO_BANK.id) }}
           </div>
         </div>
       </div>
@@ -52,10 +52,10 @@
             <svg-text-box-search class="lucide report-box__icon text-primary"/>
           </div>
           <div class="text-3xl font-medium leading-8 mt-6">
-            {{ getStatusAmount(20) }}
+            {{ getStatusAmount(BidStatusEnum.STATUS_REVIEW.id) }}
           </div>
           <div class="text-base text-slate-500 mt-1">
-            Рассмотрение
+            {{ getBidStatusesTitle(BidStatusEnum.STATUS_REVIEW.id) }}
           </div>
         </div>
       </div>
@@ -64,47 +64,41 @@
 </template>
 
 <script>
-import ApiBidService from "@/js/api/BidService";
 import SvgCheckDecagram from "@app/components/svg/SvgCheckDecagram.vue";
 import SvgEmailFast from "@app/components/svg/SvgEmailFast.vue";
 import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
 import SvgTextBoxSearch from "@app/components/svg/SvgTextBoxSearch.vue";
+import {BidStatusEnum} from "@/js/api/Enums/EnumList";
+import ApiStatisticsService from "@/js/api/StatisticsService";
+import {getBidStatusesTitle} from "@/js/api/Enums/BidStatusesEnum";
 
 export default {
-  name: "AgentBids",
+  name: "BidStatusesCount",
+  computed: {
+    BidStatusEnum() {
+      return BidStatusEnum;
+    },
+  },
   components: {SvgTextBoxSearch, SvgRefresh, SvgEmailFast, SvgCheckDecagram},
   data() {
     return {
-      activeBids: {},
-      currentBidStatuses: [],
-    }
+      statusAmount: [],
+    };
+  },
+  async created() {
+    await this.loadItems()
   },
   methods: {
+    getBidStatusesTitle,
     async loadItems() {
-      ApiBidService.currentBidStatuses()
-        .then(result => {
-          this.currentBidStatuses = result;
-        });
+      await ApiStatisticsService.bidsStatusesCount().then(result => {
+        this.statusAmount = result;
+      });
     },
     getStatusAmount(status) {
-      if (!this.currentBidStatuses || this.currentBidStatuses.length === 0) {
-        return 0;
-      }
-
-      let currentStatus = this.currentBidStatuses.filter(item => item.status === status)[0];
-      if (!currentStatus) {
-        return 0;
-      }
-      return currentStatus.amount;
-    }
+      const currentStatus = this.statusAmount.find(item => item.status === status);
+      return currentStatus ? currentStatus.amount : 0;
+    },
   },
-  created() {
-    this.loadItems();
-  }
-
 }
 </script>
-
-<style scoped>
-
-</style>

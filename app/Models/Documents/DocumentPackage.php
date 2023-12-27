@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models\Documents;
+
+use App\Models\Casts\Document\CastDocumentConditions;
+use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
+
+/**
+ * @property int     $id                                  ID
+ * @property int     $contract_type                       Тип продукта
+ * @property string  $type                                Тип пакета документа
+ * @property string  $title                               Наименование документа
+ * @property string  $description                         Описание документа
+ * @property boolean $is_required                         Признак: документ обязателен
+ * @property string  $section                             Раздел для документа внутри пакета
+ * @property string  $template                            Шаблон для генерации документа
+ * @property object  $conditions_read                     Правила для разрешения видеть документ
+ * @property object  $conditions_write                    Правила для разрешения изменять документ
+ * @property object  $conditions_sign                     Правила для разрешения подписывать документ
+ * @property int     $sort                                Сортировка
+ * @property Carbon  $created_at
+ * @property Carbon  $updated_at
+ */
+class DocumentPackage extends Model
+{
+    protected $casts = [
+        'contract_type' => 'integer',
+        'is_required' => 'bool',
+        'conditions_read' => CastDocumentConditions::class,
+        'conditions_write' => CastDocumentConditions::class,
+        'conditions_sign' => CastDocumentConditions::class,
+        'sort' => 'integer',
+    ];
+}

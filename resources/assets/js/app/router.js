@@ -83,7 +83,6 @@ const ClientDocuments = () => import("@app/modules/Client/Bid/New/Documents/Clie
 const ClientOffer = () => import("@app/modules/Client/Bid/New/Offer/Offer.vue");
 const ClientDiscussions = () => import('@app/modules/Client/Bid/New/Discussions/Discussions.vue');
 const BidControlPanel = () => import('@app/modules/Client/Bid/New/ControlPanel/ControlPanel.vue');
-const ClientSigningPage = () => import('@app/modules/Client/Bid/New/ClientSigningPage/ClientSigningPage.vue');
 const RelatedBids = () => import("@app/modules/Client/Bid/New/RelatedBids/RelatedBids.vue");
 let BidComments = () => import ('@app/modules/Client/Bid/View/Comments/Index.vue');
 
@@ -185,11 +184,6 @@ const router = new Router({
       {
         path: "/sign-bid/:hash",
         name: "sign-bid-by-hash",
-      },
-      {
-        path: "/sign-bid-new/:hash?",
-        name: "sign-bid-by-hash-new",
-        component: ClientSigningPage,
       },
       {
         name: "bid-list",

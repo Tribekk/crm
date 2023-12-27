@@ -385,7 +385,6 @@ export default {
 
     ...mapActions({
       loadBid: 'bid/loadBid',
-      loadQuestionnaireFields: 'bid/loadQuestionnaireFields',
       loadBalancesFields: 'bid/loadBalancesFields',
     }),
 
@@ -393,7 +392,6 @@ export default {
       this.$loader.show();
 
       await this.loadBid(this.bid.id);
-      await this.loadQuestionnaireFields(this.bid.id);
       await this.loadBalancesFields(this.bid.id);
 
       this.fillBidData();

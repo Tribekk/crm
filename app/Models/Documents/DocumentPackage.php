@@ -3,6 +3,7 @@
 namespace App\Models\Documents;
 
 use App\Models\Casts\Document\CastDocumentConditions;
+use App\Models\Casts\Document\CastDocumentPackageType;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 
@@ -26,6 +27,7 @@ class DocumentPackage extends Model
 {
     protected $casts = [
         'contract_type' => 'integer',
+        'type' => CastDocumentPackageType::class,
         'is_required' => 'bool',
         'conditions_read' => CastDocumentConditions::class,
         'conditions_write' => CastDocumentConditions::class,

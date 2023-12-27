@@ -181,7 +181,6 @@ export default {
       {
         loadDiscussion: 'bid/loadDiscussion',
         loadDiscussionSigningInfo: 'bid/loadDiscussionSigningInfo',
-        loadPackage: 'bid/loadQuestionnairePackage',
       }
     ),
     getBankName,

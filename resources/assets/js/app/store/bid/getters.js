@@ -32,9 +32,6 @@ export default {
     }
     return processingStatus.in(BidProcessingStatusEnum.REFILLING,  BidProcessingStatusEnum.FILLING);
   },
-  canEditDocuments: (state, getters) => {
-    return getters.isEditable;
-  },
   fieldList: state => state.fieldList || {},
   isFieldListLoading: state => state.fieldList === null,
   balancesFieldList: state => state.balancesFieldList || {},

@@ -8,6 +8,11 @@ export default {
     state.bid = { ...payload };
   },
 
+  fillDocuments(state, payload) {
+    debugger;
+    state.packages = { ...payload };
+  },
+
   fillOriginalBid(state, payload) {
     state.originalBid = payload;
   },
@@ -38,30 +43,6 @@ export default {
 
   setAttachedBankSlugs(state, list) {
     state.bid.attachedBankSlugs = list;
-  },
-
-  fillQuestionnairePackage(state, payload) {
-    state.packages.questionnaire = payload;
-  },
-
-  fillQuestionnaireRemainingList(state, payload) {
-    state.packages.questionnaireRemainingList = payload;
-  },
-
-  fillAdditionalQuestionnairePackage(state, payload) {
-    state.packages.additionalQuestionnaire = payload;
-  },
-
-  fillDynamicAdditionalQuestionnairePackage(state, payload) {
-    state.packages.dynamicAdditionalQuestionnaire = payload;
-  },
-
-  fillOfferPackage(state, payload) {
-    state.packages.offer = payload;
-  },
-
-  fillIssuePackage(state, payload) {
-    state.packages.issue = payload;
   },
 
   fillDeliveryTypes(state, list) {

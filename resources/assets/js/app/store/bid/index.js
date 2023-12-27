@@ -38,10 +38,6 @@ const store = {
      */
     packages: {
       questionnaire: [],
-      // Список оставшихся документов анкеты, который предлагается для дозагрузки на этапе Согласования
-      questionnaireRemainingList: [],
-      additionalQuestionnaire: [],
-      dynamicAdditionalQuestionnaire: [],
       offer: [],
       issue: [],
     },

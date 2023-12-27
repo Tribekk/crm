@@ -536,8 +536,6 @@ export default {
       loadBid: 'bid/loadBid',
       loadQuestionnaireFields: 'bid/loadQuestionnaireFields',
       loadBalancesFields: 'bid/loadBalancesFields',
-      loadQuestionnairePackage: 'bid/loadQuestionnairePackage',
-      loadOfferPackage: 'bid/loadOfferPackage',
       loadPostScoringResult: 'bid/loadPostScoringResult',
       revalidateQuestionnaire: 'bid/revalidateQuestionnaire',
     }),
@@ -550,8 +548,6 @@ export default {
           [
             this.loadQuestionnaireFields(this.bid.id),
             this.loadBalancesFields(this.bid.id),
-            this.loadQuestionnairePackage(this.bid.id),
-            this.loadOfferPackage(this.bid.id),
           ]
         ).then(async () => {
           await this.revalidateQuestionnaire(this.currentBankSlugs);

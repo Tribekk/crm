@@ -563,11 +563,9 @@ export default {
   methods: {
     ...mapActions({
       loadBid: 'bid/loadBid',
+      loadDocuments: 'bid/loadDocuments',
       loadQuestionnaireFields: 'bid/loadQuestionnaireFields',
       loadBalancesFields: 'bid/loadBalancesFields',
-      loadQuestionnairePackage: 'bid/loadQuestionnairePackage',
-      loadOfferPackage: 'bid/loadOfferPackage',
-      loadIssuePackage: 'bid/loadIssuePackage',
       loadPostScoringResult: 'bid/loadPostScoringResult',
       revalidateQuestionnaire: 'bid/revalidateQuestionnaire',
     }),
@@ -579,9 +577,7 @@ export default {
             [
               this.loadQuestionnaireFields(this.bid.id),
               this.loadBalancesFields(this.bid.id),
-              this.loadQuestionnairePackage(this.bid.id),
-              this.loadOfferPackage(this.bid.id),
-              this.loadIssuePackage(this.bid.id),
+              this.loadDocuments(this.bid.id),
             ]
           )
           this.fieldsLoaded = true;

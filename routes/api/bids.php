@@ -6,7 +6,6 @@ use App\Http\Controllers\Api\Bids\BidScoringController;
 use App\Http\Controllers\Api\Bids\BidStatusController;
 use App\Http\Controllers\Api\Bids\DiscussionController;
 use App\Http\Controllers\Api\Bids\DocumentController;
-use App\Http\Controllers\Api\Bids\DocumentsPackageController;
 use App\Http\Controllers\Api\Bids\ModelNotesController;
 use App\Http\Controllers\Api\Bids\UrgencyController;
 use Illuminate\Support\Facades\Route;
@@ -76,17 +75,18 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
                     Route::prefix('documents')
                         ->group(function () {
+                            Route::get('/', [DocumentController::class, 'index']);
                             Route::get('download', [DocumentController::class, 'downloadDocument']);
                             Route::post('upload', [DocumentController::class, 'upload']);
-                            Route::prefix('questionnaire')->name('questionnaire.')->group(function () {
-                                Route::get('package', [DocumentsPackageController::class, 'getQuestionnairePackage']);
-                            });
-                            Route::prefix('offer')->name('offer.')->group(function () {
-                                Route::get('package', [DocumentsPackageController::class, 'getOfferPackage']);
-                            });
-                            Route::prefix('issue')->name('issue.')->group(function () {
-                                Route::get('package', [DocumentsPackageController::class, 'getIssuePackage']);
-                            });
+//                            Route::prefix('questionnaire')->name('questionnaire.')->group(function () {
+//                                Route::get('package', [DocumentsPackageController::class, 'getQuestionnairePackage']);
+//                            });
+//                            Route::prefix('offer')->name('offer.')->group(function () {
+//                                Route::get('package', [DocumentsPackageController::class, 'getOfferPackage']);
+//                            });
+//                            Route::prefix('issue')->name('issue.')->group(function () {
+//                                Route::get('package', [DocumentsPackageController::class, 'getIssuePackage']);
+//                            });
                         });
 
                     Route::prefix('discussion')->name('discussion.')->group(function () {

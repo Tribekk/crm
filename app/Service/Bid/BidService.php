@@ -10,6 +10,7 @@ use App\Models\AgentUser;
 use App\Models\Bids\BidMeta;
 use App\Models\Bids\Bid;
 use App\Service\Bid\DataSpread\DataSpreader;
+use App\Service\Bid\Documents\BidDocumentService;
 use App\Service\Bid\PackageOfDocuments\Questionnaire\QuestionnairePackage;
 use App\Service\Bid\PackageOfDocuments\Services\PackageService;
 use App\Service\Bid\Updating\QuestionnaireBidUpdater;
@@ -135,7 +136,6 @@ class BidService
 
         $date_issue = Carbon::now();
         $bid->bg_days = $date_issue->startOfDay()->diffInDays($bidDTO->dateFinish) + 1;
-        // $bid->multibank_group = $bidDTO->multiBankGroup;
         $bid->multi_bank_parent_id = $bidDTO->multiBankParentId;
         $bid->processing_status = BidProcessingStatusEnum::FILLING();
 
@@ -158,6 +158,9 @@ class BidService
         $bid->save();
 
         event(new BidCreateEvent($bid));
+
+        // Создаем документы для заявки
+        (new BidDocumentService($bid))->createDocuments();
 
         return $bid;
     }

@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Http\ApiResponse;
 use App\Service\Bid\Anketa\Fields\AnketaFieldsService;
 use App\Service\Bid\Filling\FillingSourceService;
+use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Http\Request;
 use App\Enum\Bid\BidStateEnum;
 use ClassTransformer\Hydrator;
@@ -36,15 +37,15 @@ final class StoreController
     ) {
     }
 
-
     /**
-     * Подача заявки.
+     * Подача заявки
      *
      * @param BidStoreRequest $request
-     * @param BidBpmGateway $bpm
      *
      * @return JsonResponse
      * @throws ClassNotFoundException
+     * @throws GuzzleException
+     * @throws \JsonException
      * @throws \ReflectionException
      */
     public function store(Request $request): JsonResponse

@@ -59,33 +59,22 @@ final class BidController
 
     /**
      * @param Bid $bid
-     * @param Request $request
+     *
      * @return JsonResponse
      */
-    public function show(Bid $bid, Request $request): JsonResponse
+    public function show(Bid $bid): JsonResponse
     {
-        // (new AnketaFieldsService())->refreshBidFields($bid);
         BidEvent::openBid($bid);
-        $data = new BidFullResource($bid);
-
-        # TODO: YF-401. Хак. Нужен для того чтобы после релиза в мастер заявках появились поля в анкете
-        # TODO: YF-401. Нужно дропнуть этот блок после прогона миграции заполнения кеша мастер заявок
-        # TODO: START КОСТЫЛЬ
-        $service = new AnketaFieldsService();
-        if ($bid->is_multi_bank_master_bid && !$service->isCacheCompleteForDisplayingBid($bid)) {
-            $service->populateMasterBidCache($bid);
-        }
-        # TODO: END КОСТЫЛЬ
-
-        return ApiResponse::success($data);
+        return ApiResponse::success(new BidFullResource($bid));
     }
 
     /**
      * @param BidSaveRequest $request
-     * @param Bid $bid
-     * @param BidService $service
+     * @param Bid            $bid
+     * @param BidService     $service
      *
      * @return JsonResponse
+     * @throws \Throwable
      */
     public function save(BidSaveRequest $request, Bid $bid, BidService $service): JsonResponse
     {

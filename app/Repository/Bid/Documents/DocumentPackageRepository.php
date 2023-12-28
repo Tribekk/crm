@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * Class DocumentPackagesRepository
  */
-class DocumentPackagesRepository
+class DocumentPackageRepository
 {
     /**
      * Получить документы-шаблоны для заявки

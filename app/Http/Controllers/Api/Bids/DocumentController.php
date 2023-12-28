@@ -9,11 +9,14 @@ use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Documents\DownloadDocumentRequest;
 use App\Http\Requests\Documents\UploadDocumentRequest;
+use App\Http\Resources\Document\BidDocumentResourceCollection;
 use App\Models\Bids\Bid;
-use App\Repository\Bid\Documents\DocumentsRepository;
+use App\Models\User;
+use App\Repository\Bid\Documents\BidDocumentRepository;
 use App\Service\Bid\DataSpread\DataSpreader;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -22,11 +25,16 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 class DocumentController extends Controller
 {
     /**
+     * @param Bid $bid
+     *
      * @return JsonResponse
      */
-    public function index(DocumentsRepository $repository): JsonResponse
+    public function index(Bid $bid): JsonResponse
     {
-        return ApiResponse::success([]);
+        /** @var User $user */
+        $user = Auth::user();
+        $documents = (new BidDocumentRepository($bid, $user))->get();
+        return ApiResponse::success(new BidDocumentResourceCollection($documents));
     }
 
     /**

@@ -4,7 +4,7 @@ use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
 use App\Models\Documents\Document;
 use App\Models\Documents\DocumentFile;
-use App\Repository\Bid\Documents\DocumentPackagesRepository;
+use App\Repository\Bid\Documents\DocumentPackageRepository;
 use Illuminate\Database\Migrations\Migration;
 
 return new class extends Migration
@@ -15,7 +15,7 @@ return new class extends Migration
     public function up(): void
     {
         $bids = Bid::get();
-        $repository = new DocumentPackagesRepository();
+        $repository = new DocumentPackageRepository();
         foreach ($bids as $bid) {
             $documentPackages = $repository->get($bid);
             foreach ($documentPackages as $documentPackage) {

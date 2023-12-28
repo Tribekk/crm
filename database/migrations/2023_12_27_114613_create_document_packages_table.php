@@ -12,9 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('document_packages', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-            $table->integer('contract_type')->comment('Продукт');
+            $table->uuid('id')->primary();
+            $table->integer('contract_type')->nullable()->comment('Продукт');
             $table->string('type')->comment('Тип пакета');
             $table->string('name')->comment('Техническое наименование документа');
             $table->string('title')->comment('Наименование документа');
@@ -26,6 +25,7 @@ return new class extends Migration
             $table->json('conditions_write')->nullable()->comment('Правила для разрешения изменять документ');
             $table->json('conditions_sign')->nullable()->comment('Правила для разрешения подписывать документ');
             $table->integer('sort')->default(0)->comment('Сортировка');
+            $table->timestamps();
         });
     }
 

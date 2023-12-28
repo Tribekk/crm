@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api\Bids;
 
 use App\ActivityEvents\BidEvent;
-use App\Enum\Document\DocumentPackageTypeEnum;
 use App\Enums\DocumentTagEnum;
 use App\Helpers\FileHelper;
 use App\Http\ApiResponse;
@@ -11,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Documents\DownloadDocumentRequest;
 use App\Http\Requests\Documents\UploadDocumentRequest;
 use App\Models\Bids\Bid;
+use App\Repository\Bid\Documents\DocumentsRepository;
 use App\Service\Bid\DataSpread\DataSpreader;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
@@ -24,7 +24,7 @@ class DocumentController extends Controller
     /**
      * @return JsonResponse
      */
-    public function index(): JsonResponse
+    public function index(DocumentsRepository $repository): JsonResponse
     {
         return ApiResponse::success([]);
     }

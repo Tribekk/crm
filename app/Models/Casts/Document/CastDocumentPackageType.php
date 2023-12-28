@@ -35,7 +35,7 @@ class CastDocumentPackageType implements CastsAttributes
         if (empty($value)) {
             return DocumentPackageTypeEnum::QUESTIONNAIRE->value;
         }
-        if ($value instanceof  DocumentPackageTypeEnum::class) {
+        if ($value instanceof  DocumentPackageTypeEnum) {
             return $value->value;
         }
         $value = DocumentPackageTypeEnum::tryFrom($value) ?? DocumentPackageTypeEnum::QUESTIONNAIRE;

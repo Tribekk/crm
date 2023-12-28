@@ -6,6 +6,7 @@ use App\Models\Bids\Bid;
 use App\Models\Traits\Taggable;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -30,6 +31,7 @@ use Illuminate\Support\Collection;
  * @property array                        $tags                    Тэги для документа
  * @property array                        $files                   Список файлов (если документ содержит несколько файлов)
  * @property string|null                  $comment                 Комментарий к документу
+ * @property int|null                     $document_package_id     ИД документа-шаблона из пакета
  * @property Carbon                       $created_at
  * @property Carbon                       $updated_at
  *
@@ -37,6 +39,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<DocumentSignature> $signatures
  * @property-read Collection<DocumentSignature> $clientSignatures
  * @property-read Collection<DocumentSignature> $bankSignatures
+ * @property-read DocumentPackage           $documentPackage
  *
  */
 class Document extends Model
@@ -54,6 +57,16 @@ class Document extends Model
     protected $appends = [
         'uploaded',
     ];
+
+    /**
+     * Документ-шаблон из пакета
+     *
+     * @return HasOne
+     */
+    public function documentPackage(): HasOne
+    {
+        return $this->hasOne(DocumentPackage::class, 'document_package_id');
+    }
 
     /**
      * @return bool

@@ -4,27 +4,45 @@ namespace App\Models\Documents;
 
 use App\Models\Casts\Document\CastDocumentConditions;
 use App\Models\Casts\Document\CastDocumentPackageType;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 
 /**
- * @property int     $id                                  ID
- * @property int     $contract_type                       Тип продукта
- * @property string  $type                                Тип пакета документа
- * @property string  $title                               Наименование документа
- * @property string  $description                         Описание документа
- * @property boolean $is_required                         Признак: документ обязателен
- * @property string  $section                             Раздел для документа внутри пакета
- * @property string  $template                            Шаблон для генерации документа
- * @property object  $conditions_read                     Правила для разрешения видеть документ
- * @property object  $conditions_write                    Правила для разрешения изменять документ
- * @property object  $conditions_sign                     Правила для разрешения подписывать документ
- * @property int     $sort                                Сортировка
- * @property Carbon  $created_at
- * @property Carbon  $updated_at
+ * @property string   $id                                  ID
+ * @property int|null $contract_type                       Тип продукта
+ * @property string   $type                                Тип пакета документа
+ * @property string   $name                                Наименование документа (техническое)
+ * @property string   $title                               Наименование документа
+ * @property string   $description                         Описание документа
+ * @property boolean  $is_required                         Признак: документ обязателен
+ * @property string   $section                             Раздел для документа внутри пакета
+ * @property string   $template                            Шаблон для генерации документа
+ * @property object   $conditions_read                     Правила для разрешения видеть документ
+ * @property object   $conditions_write                    Правила для разрешения изменять документ
+ * @property object   $conditions_sign                     Правила для разрешения подписывать документ
+ * @property int      $sort                                Сортировка
  */
 class DocumentPackage extends Model
 {
+    use HasUuids;
+
+    /** @var string[] */
+    protected $fillable = [
+        'contract_type',
+        'type',
+        'name',
+        'title',
+        'description',
+        'is_required',
+        'section',
+        'template',
+        'conditions_read',
+        'conditions_write',
+        'conditions_sign',
+        'sort',
+    ];
+
     protected $casts = [
         'contract_type' => 'integer',
         'type' => CastDocumentPackageType::class,

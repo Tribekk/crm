@@ -4,20 +4,6 @@ Server.Init();
 
 export default class ApiDocumentsService {
 
-  /**
-   * Получить документы заявки
-   *
-   * @param bidId
-   * @returns {Promise<*>}
-   */
-  static async getDocuments(bidId) {
-    return await Server.get('/bids/' + bidId + '/documents').then(response => {
-      return Promise.resolve(response.data.data);
-    }).catch((error) => {
-      return Promise.reject(error);
-    });
-  }
-
   static async uploadDocument(bidId, document, file) {
     const form = new FormData();
     form.set('name', document.name);
@@ -51,13 +37,4 @@ export default class ApiDocumentsService {
         return Promise.resolve(response.data.data);
       });
   }
-
-  /**
-   * @param {string} endpoint
-   * @returns {string}
-   */
-  static makeDownloadUrlFromEndpoint(endpoint) {
-    return Server.downloadUrl(endpoint);
-  }
-
 }

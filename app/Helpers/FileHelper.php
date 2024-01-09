@@ -15,16 +15,16 @@ class FileHelper
      */
     public static function generateBasenameWithStamp(string $originalBasename, string $desiredFileName = null): string
     {
-        $format = '%file_name(%stamp).%ext';
-        
+        $format = '%file_name (%stamp).%ext';
+
         $ext = File::extension($originalBasename);
         $originalExt = null;
         if ($ext === 'sig') {
             $originalExt = File::extension(Str::beforeLast($originalBasename, '.'));
         }
-        
+
         $stamp = now()->format('d_m_Y_H-i-s');
-        
+
         return strtr(
             $format,
             [
@@ -34,5 +34,5 @@ class FileHelper
             ]
         );
     }
-    
+
 }

@@ -3,20 +3,18 @@
 namespace App\Http\Controllers\Api\Bids;
 
 use App\ActivityEvents\BidEvent;
-use App\Enums\DocumentTagEnum;
-use App\Helpers\FileHelper;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Documents\DownloadDocumentRequest;
 use App\Http\Requests\Documents\UploadDocumentRequest;
-use App\Http\Resources\Document\BidDocumentResourceCollection;
+use App\Http\Resources\Document\DownloadDocumentFileResource;
 use App\Models\Bids\Bid;
-use App\Models\User;
-use App\Repository\Bid\Documents\BidDocumentRepository;
-use App\Service\Bid\DataSpread\DataSpreader;
+use App\Models\Documents\BidDocument;
+use App\Service\Bid\Documents\BidDocumentService;
+use App\Service\Bid\Documents\FileDocumentService;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -31,62 +29,41 @@ class DocumentController extends Controller
      */
     public function index(Bid $bid): JsonResponse
     {
-        /** @var User $user */
-        $user = Auth::user();
-        $documents = (new BidDocumentRepository($bid, $user))->get();
-        return ApiResponse::success(new BidDocumentResourceCollection($documents));
+        $service = new BidDocumentService($bid);
+        return ApiResponse::success($service->getDocuments());
     }
 
     /**
      * Загрузить документ
      *
-     * @param Bid                   $bid
+     * @param BidDocument           $document
      * @param UploadDocumentRequest $request
      *
      * @return JsonResponse
      * @throws FileNotFoundException
      */
-    public function upload(Bid $bid, UploadDocumentRequest $request): JsonResponse
+    public function upload(BidDocument $document, UploadDocumentRequest $request): JsonResponse
     {
-        $document = $bid->document($request->name);
-        $document->remove()
-            ->setTitle($request->title)
-            ->unsign();
-
-        $directory = "bids/{$bid->id}/documents";
-
-        $fileName = FileHelper::generateBasenameWithStamp("{$document->name}.{$request->file->getClientOriginalExtension()}");
-
-        $document
-            ->applyTag(DocumentTagEnum::IS_ORIGINAL())
-            ->putUploadedFile($directory . "/" . $fileName, $request->file)
-            ->setComment()
-            ->save();
-
-        if ($bid->is_multi_bank_master_bid) {
-            (new DataSpreader($bid, $bid->multiBankChildBids))->spreadDocument($document);
-        } elseif ($bid->isMultiBid()) {
-            (new DataSpreader($bid, $bid->adjacentBids))->spreadDocument($document);
-        }
-
-        return ApiResponse::success($document);
+        return ApiResponse::success(BidDocumentService::uploadFiles($document, $request->files));
     }
 
     /**
-     * @param Bid                     $bid
-     * @param DownloadDocumentRequest $request
+     * @param BidDocument $document
      *
-     * @return BinaryFileResponse
+     * @return JsonResponse|BinaryFileResponse
      */
-    public function downloadDocument(Bid $bid, DownloadDocumentRequest $request): BinaryFileResponse
+    public function download(BidDocument $document): JsonResponse|BinaryFileResponse
     {
-        BidEvent::downloadDocument($bid, $request->name);
-        $document = $bid->document($request->name);
-        $fileName = Str::of(($document->title ?: $request->name) . '.' . $document->extension())->replace('/', '-');
+        $file = BidDocumentService::getDocumentFile($document);
+        if (empty($file)) {
+            return ApiResponse::notFound('Файл не найден');
+        }
+        $downloadDocumentFile = (new DownloadDocumentFileResource($file))->toArray(new Request());
 
-        $filePath = Storage::disk('local')->path($document->path);
-        $mime = File::mimeType($filePath);
-
-        return ApiResponse::download($filePath, $fileName, ['Content-Type' => $mime]);
+        return ApiResponse::download(
+            $downloadDocumentFile['path'],
+            $downloadDocumentFile['title'],
+            ['Content-Type' => $downloadDocumentFile['mime']]
+        );
     }
 }

@@ -4,9 +4,16 @@ declare(strict_types=1);
 
 namespace App\Service\Bid\Documents;
 
+use App\Http\Resources\Document\BidDocumentResource;
+use App\Http\Resources\Document\BidDocumentResourceCollection;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
+use App\Models\Documents\DocumentFile;
+use App\Repository\Bid\Documents\BidDocumentRepository;
 use App\Repository\Bid\Documents\DocumentPackageRepository;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
+use Illuminate\Http\UploadedFile;
+use Symfony\Component\HttpFoundation\FileBag;
 
 class BidDocumentService
 {
@@ -33,5 +40,48 @@ class BidDocumentService
                 'bid_id' => $this->bid->id,
             ]);
         }
+    }
+
+    /**
+     * Получить список документов для заявки
+     *
+     * @return BidDocumentResourceCollection
+     */
+    public function getDocuments(): BidDocumentResourceCollection
+    {
+        $documents = (new BidDocumentRepository())->getByBid($this->bid->id);
+        return new BidDocumentResourceCollection($documents);
+    }
+
+    /**
+     * Загрузить файлы для документа
+     *
+     * @param BidDocument $bidDocument
+     * @param FileBag     $files
+     *
+     * @return BidDocumentResource
+     * @throws FileNotFoundException
+     */
+    public static function uploadFiles(BidDocument $bidDocument, FileBag $files): BidDocumentResource
+    {
+        $bidDocument->files()->delete();
+        /** @var UploadedFile $file */
+        foreach ($files->get('files') as $i => $file) {
+            FileDocumentService::saveFile($bidDocument, $file, $i);
+        }
+        return new BidDocumentResource((new BidDocumentRepository())->get($bidDocument->id));
+    }
+
+    /**
+     * Расположение файла документа
+     *
+     * @param BidDocument $bidDocument
+     *
+     * @return DocumentFile|null
+     */
+    public static function getDocumentFile(BidDocument $bidDocument): ?DocumentFile
+    {
+        $files = $bidDocument->files;
+        return $files->isEmpty() ? null : $files->first();
     }
 }

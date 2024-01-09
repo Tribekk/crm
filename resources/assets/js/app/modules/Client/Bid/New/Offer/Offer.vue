@@ -49,13 +49,11 @@ import BidStatusesMixin from '@app/mixins/bid-statuses';
 import DocumentWrapper from "@app/modules/Client/Bid/New/Documents/DocumentWrapper/DocumentWrapper.vue";
 import {BidStatusEnum} from "@/js/api/Enums/EnumList";
 import ProposeProjectModal from "@app/Page/Bid/Show/Manager/Offer/ProposeProjectModal/ProposeProjectModal.vue";
-import DocumentsLeftToUpload from "@app/Page/Bid/Show/Manager/Offer/DocumentsLeftToUpload/DocumentsLeftToUpload.vue";
 import ApiBidService from "@/js/api/Bid/BidService";
 
 export default {
   name: "Offer",
   components: {
-    DocumentsLeftToUpload,
     ProposeProjectModal,
     DocumentWrapper,
   },

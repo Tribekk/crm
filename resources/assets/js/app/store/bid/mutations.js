@@ -9,7 +9,6 @@ export default {
   },
 
   fillDocuments(state, payload) {
-    debugger;
     state.packages = { ...payload };
   },
 

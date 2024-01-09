@@ -1,6 +1,5 @@
 <template>
   <document
-    v-if="showDocument"
     @input="input"
     @generate="generate"
     @delete="deleteDocument"
@@ -117,9 +116,6 @@ export default {
 
       return attachedBid.isDetachedFromMultiBank
         || !BidStatusEnum.from(attachedBid.status).in(BidStatusEnum.STATUS_DRAFT, BidStatusEnum.STATUS_RETURNED_TO_REWORK)
-    },
-    showDocument() {
-      return this.document.showToAgent;
     },
     downloadUrl() {
       return ApiDocumentsService.makeDownloadUrl(this.documentBidId, this.document.name);

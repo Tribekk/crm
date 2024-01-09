@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AddressController;
 use App\Http\Controllers\Api\Bids\BidStatisticController;
+use App\Http\Controllers\Api\Bids\DocumentController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Bids\PurchaseController;
 use App\Http\Controllers\Api\News\NewsController;
@@ -20,6 +21,13 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         Route::get('/permissions', [PermissionController::class, 'permissionList']);
         Route::get('/feature', [PermissionController::class, 'featureList']);
     });
+
+    Route::prefix('documents')
+        ->group(function () {
+            Route::get('/{bid}', [DocumentController::class, 'index']);
+            Route::post('/{document}/upload', [DocumentController::class, 'upload']);
+            Route::get('/{document}/download', [DocumentController::class, 'download']);
+        });
 
     Route::prefix('statistic')
         ->group(static function () {

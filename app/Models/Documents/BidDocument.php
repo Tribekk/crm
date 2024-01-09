@@ -2,9 +2,11 @@
 
 namespace App\Models\Documents;
 
+use App\Models\Bids\Bid;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
@@ -17,6 +19,8 @@ use Illuminate\Support\Collection;
  * @property Carbon                        $updated_at
  *
  * @property-read Collection<DocumentFile> $files                                 Файлы документа
+ * @property-read Bid                      $bid                                   Заявка
+ * @property-read DocumentPackage          $documentPackage                       Документ-шаблон из пакета документов
  */
 class BidDocument extends Model
 {
@@ -28,6 +32,22 @@ class BidDocument extends Model
         'bid_id',
         'comment',
     ];
+
+    /**
+     * @return BelongsTo
+     */
+    public function bid(): BelongsTo
+    {
+        return $this->belongsTo(Bid::class);
+    }
+
+    /**
+     * @return BelongsTo
+     */
+    public function documentPackage(): BelongsTo
+    {
+        return $this->belongsTo(DocumentPackage::class);
+    }
 
     /**
      * @return MorphMany

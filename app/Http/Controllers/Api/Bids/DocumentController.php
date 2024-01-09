@@ -66,4 +66,18 @@ class DocumentController extends Controller
             ['Content-Type' => $downloadDocumentFile['mime']]
         );
     }
+
+    /**
+     * Удалить документ (файлы документа)
+     *
+     * @param BidDocument $document
+     *
+     * @return JsonResponse
+     */
+    public function remove(BidDocument $document): JsonResponse
+    {
+        return ApiResponse::success(
+            BidDocumentService::remove($document),
+        );
+    }
 }

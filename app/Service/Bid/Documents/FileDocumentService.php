@@ -18,9 +18,9 @@ class FileDocumentService
      *
      * @param BidDocument  $bidDocument
      * @param UploadedFile $file
+     * @param int          $index
      *
      * @return void
-     * @throws FileNotFoundException
      */
     public static function saveFile(BidDocument $bidDocument, UploadedFile $file, int $index = 0): void
     {
@@ -34,6 +34,22 @@ class FileDocumentService
             'name' => $file->getClientOriginalName(),
             'title' => ($bidDocument->documentPackage->title ?? null) . (!empty($index) ? "_{$index}" : ''),
         ]);
+    }
+
+    /**
+     * Удалить все файлы документа
+     *
+     * @param BidDocument $bidDocument
+     *
+     * @return void
+     */
+    public static function removeFiles(BidDocument $bidDocument): void
+    {
+        $files = $bidDocument->files;
+        $files->each(function (DocumentFile $file) {
+            Storage::disk('local')->delete($file->path);
+        });
+        $bidDocument->files()->delete();
     }
 
     /**

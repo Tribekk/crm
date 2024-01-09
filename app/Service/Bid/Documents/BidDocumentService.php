@@ -60,11 +60,10 @@ class BidDocumentService
      * @param FileBag     $files
      *
      * @return BidDocumentResource
-     * @throws FileNotFoundException
      */
     public static function uploadFiles(BidDocument $bidDocument, FileBag $files): BidDocumentResource
     {
-        $bidDocument->files()->delete();
+        FileDocumentService::removeFiles($bidDocument);
         /** @var UploadedFile $file */
         foreach ($files->get('files') as $i => $file) {
             FileDocumentService::saveFile($bidDocument, $file, $i);
@@ -83,5 +82,18 @@ class BidDocumentService
     {
         $files = $bidDocument->files;
         return $files->isEmpty() ? null : $files->first();
+    }
+
+    /**
+     * Удалить файлы документа
+     *
+     * @param BidDocument $bidDocument
+     *
+     * @return BidDocumentResource
+     */
+    public static function remove(BidDocument $bidDocument): BidDocumentResource
+    {
+        FileDocumentService::removeFiles($bidDocument);
+        return new BidDocumentResource((new BidDocumentRepository())->get($bidDocument->id));
     }
 }

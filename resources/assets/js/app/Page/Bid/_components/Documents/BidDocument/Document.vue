@@ -41,7 +41,7 @@
         </yo-button>
         <yo-button
           v-if="document.uploaded && isEditable && document.canDelete"
-          @click="remove"
+          @click="removeConfirm"
           label="Удалить"
           class-list="btn-outline-primary ml-2"
         />
@@ -57,6 +57,7 @@ import SvgChat from "@app/components/svg/SvgChat.vue";
 import SvgDownload from "@app/components/svg/SvgDownload.vue";
 import ApiBidDocumentService from "@/js/api/Document/BidDocumentService";
 import {handleRequestException} from "@app/util/helper";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 
 export default {
   name: "Document",
@@ -88,8 +89,32 @@ export default {
     generate() {
       this.$emit('generate', this.document);
     },
-    remove() {
-      this.$emit('remove', this.document);
+    async removeConfirm() {
+      const isMultiple = (this.document.files.length > 1);
+      ConfirmModal.show({
+        title: isMultiple ? 'Удаление файлов'
+          : 'Удаление файла',
+        message: isMultiple ? 'Вы уверены, что хотите удалить все прикрепленные файлы?'
+          : 'Вы уверены, что хотите удалить файл документа?',
+        confirmText: 'Да',
+        confirmHandler: () => {
+          this.remove(isMultiple);
+          ConfirmModal.hide();
+        }
+      });
+    },
+    async remove(isMultiple) {
+      this.$loader.show();
+      try {
+        const result = await ApiBidDocumentService.remove(this.document.id);
+        this.$toast.success(isMultiple ? 'Файлы документа успешно удалены'
+          : 'Файл документа успешно удален');
+        this.document = {...this.document, ...result};
+        this.$emit('remove', this.document);
+      } catch (e) {
+        handleRequestException(e, this.$toast);
+      }
+      this.$loader.hide();
     },
   }
 }

@@ -27,6 +27,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::get('/{bid}', [DocumentController::class, 'index']);
             Route::post('/{document}/upload', [DocumentController::class, 'upload']);
             Route::get('/{document}/download', [DocumentController::class, 'download']);
+            Route::delete('/{document}', [DocumentController::class, 'remove']);
         });
 
     Route::prefix('statistic')

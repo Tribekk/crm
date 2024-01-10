@@ -13,7 +13,7 @@ class BidDocumentResource extends JsonResource
      */
     public function toArray($request): array
     {
-        return [
+        $bidDocument = [
             'id' => $this->resource->id,
             'comment' => $this->resource->comment,
             'type' => $this->resource->type,
@@ -23,9 +23,16 @@ class BidDocumentResource extends JsonResource
             'isRequired' => $this->resource->is_required,
             'files' => new DocumentFileResourceCollection($this->resource->files),
             'uploaded' => !$this->resource->files->isEmpty(),
-            'canUpload' => $this->resource->can_upload ?? true,
-            'canGenerate' => $this->resource->can_upload ?? true,
-            'canDelete' => $this->resource->can_upload ?? true,
         ];
+        if (!is_null($this->resource->can_upload)) {
+            $bidDocument['canUpload'] = $this->resource->can_upload;
+        }
+        if (!is_null($this->resource->can_generate)) {
+            $bidDocument['canGenerate'] = $this->resource->can_generate;
+        }
+        if (!is_null($this->resource->can_delete)) {
+            $bidDocument['canDelete'] = $this->resource->can_delete;
+        }
+        return $bidDocument;
     }
 }

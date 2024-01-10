@@ -20,10 +20,13 @@ use Illuminate\Support\Collection;
  * @property Carbon                        $created_at
  * @property Carbon                        $updated_at
  *
+ * @property-read String|null              $template                              Шаблон документа
  * @property-read Collection|null          $conditions_read                       Правила для разрешения видеть документ
  * @property-read Collection|null          $conditions_write                      Правила для разрешения изменять документ
  * @property-read Collection|null          $conditions_sign                       Правила для разрешения подписывать документ
  * @property boolean|null                  $can_upload                            Можно ли загружать документ
+ * @property boolean|null                  $can_delete                            Можно ли удалять документ
+ * @property boolean|null                  $can_generate                          Можно ли генерировать документ
  *
  * @property-read Collection<DocumentFile> $files                                 Файлы документа
  * @property-read Bid                      $bid                                   Заявка

@@ -73,6 +73,8 @@ class BidDocumentRepository
             )->map(function (BidDocument $document) use ($calculateService) {
                 $document->can_upload = empty($document->conditions_write)
                     || $calculateService->calculate($document->conditions_write);
+                $document->can_delete = $document->can_upload;
+                $document->can_generate = $document->can_upload && $document->template;
                 return $document;
             });
     }

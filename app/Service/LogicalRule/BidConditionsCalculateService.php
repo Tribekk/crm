@@ -37,7 +37,7 @@ class BidConditionsCalculateService
             $rule->result = $this->singleCalculate($rule);
             return $rule;
         });
-        while ($rules->filter(fn(LogicalRuleDTO $rule) => $rule->operator->value == LogicalOperatorEnum::AND)->count() !== 0) {
+        while ($rules->filter(fn(LogicalRuleDTO $rule) => $rule->operator == LogicalOperatorEnum::AND)->count() !== 0) {
             $rules = $this->conjunction($rules);
         }
         return !$rules->filter(fn(LogicalRuleDTO $rule) => $rule->result)->isEmpty();
@@ -53,7 +53,7 @@ class BidConditionsCalculateService
     private function conjunction(Collection $rules): Collection
     {
         /** @var LogicalRuleDTO $last */
-        $last = $rules->last(fn(LogicalRuleDTO $rule) => $rule->operator->value == LogicalOperatorEnum::AND);
+        $last = $rules->last(fn(LogicalRuleDTO $rule) => $rule->operator == LogicalOperatorEnum::AND);
         $previous = $this->previous($rules, $last);
         $rules = $rules->map(function (LogicalRuleDTO $rule) use ($previous, $last) {
             if ($previous->order === $rule->order) {

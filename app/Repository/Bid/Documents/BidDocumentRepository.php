@@ -68,9 +68,10 @@ class BidDocumentRepository
         $documents = collect($this->query->get());
 
         return $documents
-            ->filter(fn (BidDocument $document) => empty($document->conditions_read)
-                || $calculateService->calculate($document->conditions_read)
-            )->map(function (BidDocument $document) use ($calculateService) {
+//            ->filter(fn (BidDocument $document) => empty($document->conditions_read)
+//                || $calculateService->calculate($document->conditions_read)
+//            )
+            ->map(function (BidDocument $document) use ($calculateService) {
                 $document->can_upload = empty($document->conditions_write)
                     || $calculateService->calculate($document->conditions_write);
                 $document->can_delete = $document->can_upload;

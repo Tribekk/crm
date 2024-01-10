@@ -29,12 +29,9 @@
 <script>
 import {mapGetters} from "vuex";
 import _ from 'lodash';
-import ApiBidDocumentService from "@/js/api/Document/BidDocumentService";
 import BidSaveMixin from '@app/modules/Client/Bid/mixins/bid-save';
-import DocumentWrapper from "@app/Page/Bid/_components/Documents/DocumentWrapper/DocumentWrapper.vue";
 import Document from "@app/Page/Bid/_components/Documents/BidDocument";
 import YoButton from "@app/components/_ui/YoButton.vue";
-import {handleRequestException} from "@app/util/helper";
 import {CertificateService} from "@app/service/Bid/CertificateService";
 import SaveButton from "@app/Page/Bid/Show/Manager/_components/Controls.vue";
 
@@ -43,7 +40,6 @@ export default {
   components: {
     SaveButton,
     YoButton,
-    DocumentWrapper,
     Document,
   },
   mixins: [BidSaveMixin],
@@ -60,7 +56,5 @@ export default {
         || !_.isEmpty(this.packages.issue);
     },
   },
-  methods: {
-  }
 }
 </script>

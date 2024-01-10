@@ -5,7 +5,7 @@ import ConditionService from "@app/service/Bid/ConditionService";
 import ApiBidService from "@/js/api/Bid/BidService";
 import BalanceList from "@app/service/Bid/Balances/BalanceList";
 import BalancesConditionService from '@app/service/Bid/Balances/CondisionService';
-import ApiBidDocumentService from "@/js/api/Document/BidDocumentService";
+import BidDocumentService from "@/js/api/Document/BidDocumentService";
 import ApiWalletService from "@/js/api/Bid/WalletService";
 import ApiDeliveryService from "@/js/api/Bid/DeliveryService";
 import ApiDiscussionService from "@/js/api/Bid/DiscussionService";
@@ -23,7 +23,7 @@ export default {
     });
   },
   loadDocuments({commit, dispatch}, id) {
-    return ApiBidDocumentService.getDocuments(id).then(response => {
+    return BidDocumentService.getDocuments(id).then(response => {
       commit('fillDocuments', response);
     });
   },

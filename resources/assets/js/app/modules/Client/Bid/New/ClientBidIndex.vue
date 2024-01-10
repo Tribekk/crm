@@ -534,6 +534,7 @@ export default {
   methods: {
     ...mapActions({
       loadBid: 'bid/loadBid',
+      loadDocuments: 'bid/loadDocuments',
       loadQuestionnaireFields: 'bid/loadQuestionnaireFields',
       loadBalancesFields: 'bid/loadBalancesFields',
       loadPostScoringResult: 'bid/loadPostScoringResult',
@@ -548,6 +549,7 @@ export default {
           [
             this.loadQuestionnaireFields(this.bid.id),
             this.loadBalancesFields(this.bid.id),
+            this.loadDocuments(this.bid.id),
           ]
         ).then(async () => {
           await this.revalidateQuestionnaire(this.currentBankSlugs);

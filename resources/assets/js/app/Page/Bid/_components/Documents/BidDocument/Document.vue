@@ -1,18 +1,23 @@
 <template>
-  <div class="box mt-4 p-4">
+  <div class="box mt-4 p-4" :class="boxClass">
     <div class="flex justify-space-between flex-col sm:flex-row">
       <div>
         <div class="flex items-center">
           <div v-if="document.comment" v-tooltip="document.comment" class="comment-info">
             <svg-chat class="text-warning mr-2"/>
           </div>
-          <div v-html="document.title" class="text-sm sm:text-base"></div>
-          <span v-if="document.isRequired" class="ml-1" v-tooltip="'Документ обязателен к загрузке'">*</span>
+          <div v-html="title"
+               class="text-sm sm:text-base"
+               :class="titleClass"
+               v-tooltip="titleTooltip"
+          >
+          </div>
         </div>
         <div
           v-if="document.description"
           v-html="document.description"
           class="text-sm text-gray-700 mt-2"
+          :class="titleClass"
         >
         </div>
       </div>
@@ -22,6 +27,7 @@
           @input="input"
           label="Загрузить"
           :multiple="false"
+          :classList="uploadButtonClass"
         />
         <yo-button
           v-if="isEditable && document.canGenerate"
@@ -56,7 +62,7 @@ import YoFile from "@app/components/_ui/YoFile.vue";
 import YoButton from "@app/components/_ui/YoButton.vue";
 import SvgChat from "@app/components/svg/SvgChat.vue";
 import SvgDownload from "@app/components/svg/SvgDownload.vue";
-import ApiBidDocumentService from "@/js/api/Document/BidDocumentService";
+import BidDocumentService from "@/js/api/Document/BidDocumentService";
 import {handleRequestException} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 
@@ -73,12 +79,52 @@ export default {
       default: true,
     },
   },
+  computed: {
+    isDanger() {
+      return !this.document.uploaded
+        && this.document.isRequired
+        && this.document.canUpload;
+    },
+    title() {
+      if (!this.document.isRequired) {
+        return this.document.title;
+      }
+      return this.document.title + (this.document.uploaded ? ' *' : ' <b>*</b>');
+    },
+    boxClass() {
+      return {
+        'box-danger': this.isDanger
+      };
+    },
+    titleClass() {
+      return {
+        'text-danger': this.isDanger
+      };
+    },
+    titleTooltip() {
+      if (this.isDanger) {
+        return {
+          content: 'Документ обязателен к загрузке'
+        };
+      }
+      return {
+        content: this.document.title,
+        html: true
+      };
+    },
+    uploadButtonClass() {
+      if (this.isDanger) {
+        return 'btn btn-primary';
+      }
+      return '';
+    },
+  },
   methods: {
     async input(files) {
       files = !files.length ? [files] : files;
       this.$loader.show();
       try {
-        const result = await ApiBidDocumentService.upload(this.document.id, files);
+        const result = await BidDocumentService.upload(this.document.id, files);
         this.$toast.success('Файл загружен');
         this.document = {...this.document, ...result};
         this.$emit('upload', this.document);
@@ -107,7 +153,7 @@ export default {
     async remove(isMultiple) {
       this.$loader.show();
       try {
-        const result = await ApiBidDocumentService.remove(this.document.id);
+        const result = await BidDocumentService.remove(this.document.id);
         this.$toast.success(isMultiple ? 'Файлы документа успешно удалены'
           : 'Файл документа успешно удален');
         this.document = {...this.document, ...result};

@@ -24,7 +24,7 @@
           </div>
           {{ fileName }}
         </div>
-        <div v-if="showCommentBlock">
+        <div>
           <div class="form-group mt-4">
             <label>
               Комментарий:
@@ -33,11 +33,6 @@
           </div>
           <i class="sub-text font-light">
             * Для согласования проекта загрузите свой вариант и направьте его на согласование
-          </i>
-        </div>
-        <div v-else>
-          <i class="sub-text-red font-light mt-4">
-            * Для согласования проекта потребуется переподписание заявки!
           </i>
         </div>
 
@@ -79,10 +74,6 @@ export default {
     ...mapGetters({
       bid: 'bid/bid',
     }),
-    showCommentBlock() {
-      // для модуль банка направить проект можно только с подписью и вместе с остальными документами
-      return this.bid.bank_slug !== BankSlugsEnum.BANK_MODULE.slug
-    }
   },
   methods: {
     show() {

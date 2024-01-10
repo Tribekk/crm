@@ -1,2 +1,2 @@
-import ProposeProjectModal from './ProposeProjectModal';
+import ProposeProjectModal from './ProposeProjectModal.vue';
 export default ProposeProjectModal;

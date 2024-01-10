@@ -1,7 +1,7 @@
 import Server from '@app/util/ServerV2';
 
 Server.Init();
-export default class ApiBidDocumentService {
+export default class BidDocumentService {
   /**
    * Получить документы заявки
    *

@@ -256,7 +256,6 @@
               >
                 <svg-history class="lucide w-4 h-4 mr-2"/>
                 История
-
               </router-link>
             </li>
 
@@ -522,36 +521,6 @@ export default {
 
     shouldDisplayBidStatus() {
       return !this.isMultiBankMasterBid;
-    },
-
-    clientReasonsForFailures() {
-      return [
-        {
-          "title": "Получено более дешевое предложение",
-          "is_comment": false,
-          "is_required_comment": false
-        },
-        {
-          "title": "Конкурс отменен/перенесен",
-          "is_comment": false,
-          "is_required_comment": false
-        },
-        {
-          "title": "Не согласована форма заказчика",
-          "is_comment": false,
-          "is_required_comment": false
-        },
-        {
-          "title": "Заявка подана другим агентом",
-          "is_comment": false,
-          "is_required_comment": false
-        },
-        {
-          "title": "Иной отказ",
-          "is_comment": true,
-          "is_required_comment": false
-        }
-      ];
     },
 
   },

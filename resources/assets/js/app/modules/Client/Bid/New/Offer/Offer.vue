@@ -1,44 +1,27 @@
 <template>
   <div>
     <template v-if="hasOfferDocuments">
-
       <div v-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.getId()" class="alert alert-success">
         Поздравляем! Ваша заявка одобрена. Ниже вы можете ознакомиться с документами
       </div>
-
       <div v-else-if="bid.status === BidStatusEnum.STATUS_RELEASED.getId()" class="alert alert-success">
         Поздравляем! Выша заявка выдана. Можете ознакомится с документами
       </div>
-
-      <div v-for="(document, i) in packages.offer" :key="`${document.name}.${document.bidId}`" class="row">
+      <div v-for="(document, i) in packages.offer" :key="`${document.id}`" class="row">
         <div class="col-12">
-          <document-wrapper
-            :bid-id="bid.id"
-            :document="document"
-            :is-editable="false"
-          >
-            <template v-if="showProposeProjectButton(document)" v-slot:buttons>
-              <yo-button
-                @click="showProposeProjectModal"
-                class="btn-primary"
-                label="Направить"
-              />
-            </template>
-          </document-wrapper>
+          <document :document="document"/>
         </div>
       </div>
     </template>
     <template v-else>
       <div class="alert alert-warning">
-        Не удалось получить документы предложения
+        Не удалось получить список документов
       </div>
     </template>
-
     <propose-project-modal
       @apply="proposeProject"
       ref="proposeProjectModal"
     />
-
   </div>
 </template>
 
@@ -46,21 +29,18 @@
 import {mapActions, mapGetters} from "vuex";
 import _ from "lodash";
 import BidStatusesMixin from '@app/mixins/bid-statuses';
-import DocumentWrapper from "@app/modules/Client/Bid/New/Documents/DocumentWrapper/DocumentWrapper.vue";
+import Document from "@app/Page/Bid/_components/Documents/BidDocument";
 import {BidStatusEnum} from "@/js/api/Enums/EnumList";
-import ProposeProjectModal from "@app/Page/Bid/Show/Manager/Offer/ProposeProjectModal/ProposeProjectModal.vue";
+import ProposeProjectModal from "@app/modules/Client/Bid/New/Offer/ProposeProjectModal";
 import ApiBidService from "@/js/api/Bid/BidService";
 
 export default {
   name: "Offer",
   components: {
     ProposeProjectModal,
-    DocumentWrapper,
+    Document,
   },
   mixins: [BidStatusesMixin],
-  data() {
-    return {}
-  },
   computed: {
     ...mapGetters({
       bid: 'bid/bid',
@@ -78,13 +58,6 @@ export default {
       loadOfferPackage: 'bid/loadOfferPackage',
       loadBid: 'bid/loadBid',
     }),
-    showProposeProjectButton(document) {
-      return BidStatusEnum.from(this.bid.status).equals(BidStatusEnum.STATUS_PROPOSAL_SENT)
-        && document.name === 'doc_bg_project';
-    },
-    showProposeProjectModal() {
-      this.$refs.proposeProjectModal.show();
-    },
     async proposeProject({file, comment}) {
       this.$loader.show();
       try {

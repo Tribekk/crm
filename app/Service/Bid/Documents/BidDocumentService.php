@@ -11,7 +11,6 @@ use App\Models\Documents\BidDocument;
 use App\Models\Documents\DocumentFile;
 use App\Repository\Bid\Documents\BidDocumentRepository;
 use App\Repository\Bid\Documents\DocumentPackageRepository;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\UploadedFile;
 use Symfony\Component\HttpFoundation\FileBag;
 
@@ -49,7 +48,7 @@ class BidDocumentService
      */
     public function getDocuments(): BidDocumentResourceCollection
     {
-        $documents = (new BidDocumentRepository())->getByBid($this->bid->id);
+        $documents = (new BidDocumentRepository())->getByBid($this->bid);
         return new BidDocumentResourceCollection($documents);
     }
 

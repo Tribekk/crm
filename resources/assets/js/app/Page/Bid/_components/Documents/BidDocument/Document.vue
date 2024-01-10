@@ -7,6 +7,7 @@
             <svg-chat class="text-warning mr-2"/>
           </div>
           <div v-html="document.title" class="text-sm sm:text-base"></div>
+          <span v-if="document.isRequired" class="ml-1" v-tooltip="'Документ обязателен к загрузке'">*</span>
         </div>
         <div
           v-if="document.description"

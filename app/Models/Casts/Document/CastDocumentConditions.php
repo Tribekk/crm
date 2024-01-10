@@ -3,6 +3,7 @@
 namespace App\Models\Casts\Document;
 
 use App\Models\DTO\LogicalRuleDTO;
+use App\Source\Kontur\DTO\CompanyAnalyticsDTO;
 use ClassTransformer\Hydrator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -25,7 +26,7 @@ class CastDocumentConditions implements CastsAttributes
             return collect();
         }
         return collect(json_decode($value))->map(function ($item) {
-            return (new Hydrator())->create(LogicalRuleDTO::class, $item);
+            return LogicalRuleDTO::transform($item);
         });
     }
 

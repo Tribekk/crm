@@ -3,6 +3,8 @@
 namespace App\Models\Documents;
 
 use App\Models\Bids\Bid;
+use App\Models\Casts\Document\CastDocumentConditions;
+use App\Models\Casts\Document\CastDocumentPackageType;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
@@ -18,6 +20,11 @@ use Illuminate\Support\Collection;
  * @property Carbon                        $created_at
  * @property Carbon                        $updated_at
  *
+ * @property-read Collection|null          $conditions_read                       Правила для разрешения видеть документ
+ * @property-read Collection|null          $conditions_write                      Правила для разрешения изменять документ
+ * @property-read Collection|null          $conditions_sign                       Правила для разрешения подписывать документ
+ * @property boolean|null                  $can_upload                            Можно ли загружать документ
+ *
  * @property-read Collection<DocumentFile> $files                                 Файлы документа
  * @property-read Bid                      $bid                                   Заявка
  * @property-read DocumentPackage          $documentPackage                       Документ-шаблон из пакета документов
@@ -31,6 +38,12 @@ class BidDocument extends Model
         'document_package_id',
         'bid_id',
         'comment',
+    ];
+
+    protected $casts = [
+        'conditions_read' => CastDocumentConditions::class,
+        'conditions_write' => CastDocumentConditions::class,
+        'conditions_sign' => CastDocumentConditions::class,
     ];
 
     /**

@@ -20,12 +20,12 @@ class BidDocumentResource extends JsonResource
             'name' => $this->resource->name,
             'title' => $this->resource->title,
             'description' => $this->resource->description,
-            'is_required' => $this->resource->is_required,
+            'isRequired' => $this->resource->is_required,
             'files' => new DocumentFileResourceCollection($this->resource->files),
             'uploaded' => !$this->resource->files->isEmpty(),
-            'canUpload' => true,
-            'canGenerate' => false,
-            'canDelete' => true,
+            'canUpload' => $this->resource->can_upload ?? true,
+            'canGenerate' => $this->resource->can_upload ?? true,
+            'canDelete' => $this->resource->can_upload ?? true,
         ];
     }
 }

@@ -4,6 +4,7 @@ namespace App\Models\Entity;
 
 use App\Helpers\Helper;
 use App\Enums\PersonTypeEnum;
+use App\Models\Bids\Bid;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -14,7 +15,6 @@ use App\Enums\TaxationSystemEnum;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Base\Address;
 use Illuminate\Database\Eloquent\Collection;
@@ -260,24 +260,6 @@ class Entity extends Model
     }
 
     /**
-     * Есть ли карточка клиента по данному принципалу
-     *
-     * @return bool
-     */
-    public function hasEntityCard(): bool
-    {
-        return $this->entityCard !== null;
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
-     */
-    public function entityCard(): HasOne
-    {
-        return $this->hasOne(EntityCard::class, 'inn', 'inn');
-    }
-
-    /**
      * Это ИП
      *
      * @return bool
@@ -298,7 +280,24 @@ class Entity extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     * Это акционерное общество
+     *
+     * @return bool
+     */
+    public function isSharerLegalForm(): bool
+    {
+        $list = [
+            'АО', 'НАО', 'ПАО', 'ЗАО',
+            'Акционерные общества',
+            'Непубличные акционерные общества',
+            'Публичные акционерные общества',
+            'Закрытые акционерные общества'
+        ];
+        return in_array($this->legal_form, $list);
+    }
+
+    /**
+     * @return HasOne
      */
     public function bid(): HasOne
     {

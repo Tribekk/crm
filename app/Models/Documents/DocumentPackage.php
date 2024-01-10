@@ -7,21 +7,22 @@ use App\Models\Casts\Document\CastDocumentPackageType;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
 /**
- * @property string   $id                                  ID
- * @property int|null $contract_type                       Тип продукта
- * @property string   $type                                Тип пакета документа
- * @property string   $name                                Наименование документа (техническое)
- * @property string   $title                               Наименование документа
- * @property string   $description                         Описание документа
- * @property boolean  $is_required                         Признак: документ обязателен
- * @property string   $section                             Раздел для документа внутри пакета
- * @property string   $template                            Шаблон для генерации документа
- * @property object   $conditions_read                     Правила для разрешения видеть документ
- * @property object   $conditions_write                    Правила для разрешения изменять документ
- * @property object   $conditions_sign                     Правила для разрешения подписывать документ
- * @property int      $sort                                Сортировка
+ * @property string     $id                                  ID
+ * @property int|null   $contract_type                       Тип продукта
+ * @property string     $type                                Тип пакета документа
+ * @property string     $name                                Наименование документа (техническое)
+ * @property string     $title                               Наименование документа
+ * @property string     $description                         Описание документа
+ * @property boolean    $is_required                         Признак: документ обязателен
+ * @property string     $section                             Раздел для документа внутри пакета
+ * @property string     $template                            Шаблон для генерации документа
+ * @property Collection $conditions_read                     Правила для разрешения видеть документ
+ * @property Collection $conditions_write                    Правила для разрешения изменять документ
+ * @property Collection $conditions_sign                     Правила для разрешения подписывать документ
+ * @property int        $sort                                Сортировка
  */
 class DocumentPackage extends Model
 {

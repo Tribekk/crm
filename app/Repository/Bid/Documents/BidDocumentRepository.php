@@ -6,12 +6,11 @@ namespace App\Repository\Bid\Documents;
 
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
-use App\Models\User;
+use App\Service\LogicalRule\BidConditionsCalculateService;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 
 /**
  * Class DocumentsRepository
@@ -32,11 +31,11 @@ class BidDocumentRepository
     /**
      * Получить документы для заявки
      *
-     * @param string $bidId
+     * @param Bid $bid
      *
      * @return Collection
      */
-    public function getByBid(string $bidId): Collection
+    public function getByBid(Bid $bid): Collection
     {
         $this->query->join('bids', 'bids.id', '=', 'bid_documents.bid_id');
         $this->query->join('document_packages', 'document_packages.id', '=', 'bid_documents.document_package_id');
@@ -47,11 +46,35 @@ class BidDocumentRepository
                 'document_packages.type',  'document_packages.name',
                 'document_packages.title',  'document_packages.description',
                 'document_packages.is_required',  'document_packages.description',
+                'document_packages.conditions_read',  'document_packages.conditions_write',
             ]
         );
 
-        $this->query->where('bids.id', $bidId);
-        return collect($this->query->get());
+        $this->query->where('bids.id', $bid->id);
+        return $this->getAvailable($bid);
+    }
+
+    /**
+     * Получить только доступные документы
+     *
+     * @param Bid $bid
+     *
+     * @return Collection
+     */
+    private function getAvailable(Bid $bid): Collection
+    {
+        $calculateService = new BidConditionsCalculateService($bid);
+
+        $documents = collect($this->query->get());
+
+        return $documents
+            ->filter(fn (BidDocument $document) => empty($document->conditions_read)
+                || $calculateService->calculate($document->conditions_read)
+            )->map(function (BidDocument $document) use ($calculateService) {
+                $document->can_upload = empty($document->conditions_write)
+                    || $calculateService->calculate($document->conditions_write);
+                return $document;
+            });
     }
 
     /**

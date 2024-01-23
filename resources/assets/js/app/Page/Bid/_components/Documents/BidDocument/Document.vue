@@ -21,7 +21,7 @@
         >
         </div>
       </div>
-      <div class="flex mt-4 sm:mt-0">
+      <div class="flex mr-2 mt-4 sm:mt-0">
         <yo-file
           v-if="isEditable && document.canUpload"
           @input="input"

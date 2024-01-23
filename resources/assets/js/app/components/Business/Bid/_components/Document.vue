@@ -33,7 +33,7 @@
         </div>
         <slot name="additional-description"></slot>
       </div>
-      <div class="flex mt-4 sm:mt-0">
+      <div class="flex mr-2 mt-4 sm:mt-0">
         <yo-button
           v-if="shouldShowEcp"
           @click="showClientCertificateInfo"

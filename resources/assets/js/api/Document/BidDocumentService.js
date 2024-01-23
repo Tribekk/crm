@@ -36,6 +36,20 @@ export default class BidDocumentService {
   }
 
   /**
+   * Генерировать документ
+   *
+   * @param documentId
+   * @returns {Promise<*>}
+   */
+  static async generate(documentId) {
+    return await Server.get(`/documents/${documentId}/generate`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error);
+    });
+  }
+
+  /**
    * Удалить документ (удалить файлы документа)
    *
    * @param documentId

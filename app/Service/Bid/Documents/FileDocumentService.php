@@ -8,6 +8,7 @@ use App\Helpers\FileHelper;
 use App\Models\Documents\BidDocument;
 use App\Models\Documents\DocumentFile;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
@@ -26,12 +27,24 @@ class FileDocumentService
     {
         $path = self::getFilePath($bidDocument, $file);
         Storage::disk('local')->put($path, $file->getContent());
+        self::create($bidDocument, $path);
+    }
+
+    /**
+     * Сохранить в базу
+     * @param BidDocument $bidDocument
+     * @param String      $path
+     *
+     * @return void
+     */
+    public static function create(BidDocument $bidDocument, String $path): void
+    {
         DocumentFile::create([
             'fileable_type' => BidDocument::class,
             'fileable_id' => $bidDocument->id,
-            'hash' => self::getFileHash($file),
+            'hash' => md5(Storage::disk('local')->get($path)),
             'path' => $path,
-            'name' => $file->getClientOriginalName(),
+            'name' => File::basename(Storage::disk('local')->path($path)),
             'title' => ($bidDocument->documentPackage->title ?? null) . (!empty($index) ? "_{$index}" : ''),
         ]);
     }
@@ -65,18 +78,6 @@ class FileDocumentService
         $filename = FileHelper::generateBasenameWithStamp(
             "{$bidDocument->documentPackage->name}.{$file->getClientOriginalExtension()}"
         );
-        return "bids/{$bidDocument->bid->id}/documents/{$filename}";
-    }
-
-    /**
-     * Получить хеш содержимого файла
-     *
-     * @param UploadedFile $file
-     *
-     * @return string
-     */
-    private static function getFileHash(UploadedFile $file): string
-    {
-        return md5($file->getContent());
+        return BidDocumentHelper::getPathByFilename($bidDocument, $filename);
     }
 }

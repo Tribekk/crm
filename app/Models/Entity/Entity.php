@@ -252,7 +252,7 @@ class Entity extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     * @return HasMany
      */
     public function licenseList(): HasMany
     {

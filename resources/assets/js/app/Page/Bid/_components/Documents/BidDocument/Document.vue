@@ -133,7 +133,10 @@ export default {
       }
       this.$loader.hide();
     },
-    generate() {
+    async generate() {
+      const result = await BidDocumentService.generate(this.document.id);
+      this.$toast.success('Документ успешно сгенерирован');
+      this.document = {...this.document, ...result};
       this.$emit('generate', this.document);
     },
     async removeConfirm() {

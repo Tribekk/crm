@@ -2,22 +2,16 @@
 
 namespace App\Http\Controllers\Api\Bids;
 
-use App\ActivityEvents\BidEvent;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Documents\DownloadDocumentRequest;
 use App\Http\Requests\Documents\UploadDocumentRequest;
 use App\Http\Resources\Document\DownloadDocumentFileResource;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
 use App\Service\Bid\Documents\BidDocumentService;
-use App\Service\Bid\Documents\FileDocumentService;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class DocumentController extends Controller
@@ -40,11 +34,22 @@ class DocumentController extends Controller
      * @param UploadDocumentRequest $request
      *
      * @return JsonResponse
-     * @throws FileNotFoundException
      */
     public function upload(BidDocument $document, UploadDocumentRequest $request): JsonResponse
     {
         return ApiResponse::success(BidDocumentService::uploadFiles($document, $request->files));
+    }
+
+    /**
+     * Генерировать документ
+     *
+     * @param BidDocument $document
+     *
+     * @return JsonResponse
+     */
+    public function generate(BidDocument $document): JsonResponse
+    {
+        return ApiResponse::success(BidDocumentService::generate($document));
     }
 
     /**

@@ -25,7 +25,10 @@ return new class extends Migration
                     ->where('documentable_id', $bid->id)
                     ->where('name', $documentPackage->name)
                     ->first();
-                $bidDocument = BidDocument::create([
+                $bidDocument = BidDocument::updateOrCreate([
+                    'document_package_id' => $documentPackage->id,
+                    'bid_id' => $bid->id,
+                ], [
                     'document_package_id' => $documentPackage->id,
                     'bid_id' => $bid->id,
                     'comment' => $document ? $document->comment : null,
@@ -36,7 +39,7 @@ return new class extends Migration
                         'fileable_id' => $bidDocument->id,
                         'hash' => $document->hash,
                         'path' => $document->path,
-                        'name' => $document->original_file_name ?? File::basename(Storage::disk('local')->path($document->path)),
+                        'name' => $document->original_file_name ??  File::basename(Storage::disk('local')->path($document->path)),
                     ]);
                     $document->delete();
                 }

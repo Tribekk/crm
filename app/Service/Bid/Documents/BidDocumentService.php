@@ -11,6 +11,7 @@ use App\Models\Documents\BidDocument;
 use App\Models\Documents\DocumentFile;
 use App\Repository\Bid\Documents\BidDocumentRepository;
 use App\Repository\Bid\Documents\DocumentPackageRepository;
+use App\Service\Bid\Documents\Generator\DocumentGeneratorService;
 use Illuminate\Http\UploadedFile;
 use Symfony\Component\HttpFoundation\FileBag;
 
@@ -34,7 +35,10 @@ class BidDocumentService
     {
         $documents = $this->repository->get($this->bid);
         foreach ($documents as $document) {
-            BidDocument::create([
+            BidDocument::updateOrCreate([
+                'document_package_id' => $document->id,
+                'bid_id' => $this->bid->id,
+            ], [
                 'document_package_id' => $document->id,
                 'bid_id' => $this->bid->id,
             ]);
@@ -67,6 +71,20 @@ class BidDocumentService
         foreach ($files->get('files') as $i => $file) {
             FileDocumentService::saveFile($bidDocument, $file, $i);
         }
+        return new BidDocumentResource((new BidDocumentRepository())->get($bidDocument->id));
+    }
+
+    /**
+     * Генерировать документ
+     *
+     * @param BidDocument $bidDocument
+     *
+     * @return BidDocumentResource
+     */
+    public static function generate(BidDocument $bidDocument): BidDocumentResource
+    {
+        $service = new DocumentGeneratorService($bidDocument);
+        $service->generate()->save();
         return new BidDocumentResource((new BidDocumentRepository())->get($bidDocument->id));
     }
 

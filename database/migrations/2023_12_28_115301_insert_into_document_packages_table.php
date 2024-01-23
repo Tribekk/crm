@@ -56,7 +56,10 @@ return new class extends Migration
                     ->where('documentable_id', $bid->id)
                     ->where('name', $documentPackage->name)
                     ->first();
-                $bidDocument = BidDocument::create([
+                $bidDocument = BidDocument::updateOrCreate([
+                    'document_package_id' => $documentPackage->id,
+                    'bid_id' => $bid->id,
+                ], [
                     'document_package_id' => $documentPackage->id,
                     'bid_id' => $bid->id,
                     'comment' => $document ? $document->comment : null,

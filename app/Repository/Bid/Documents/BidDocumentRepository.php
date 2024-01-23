@@ -47,6 +47,7 @@ class BidDocumentRepository
                 'document_packages.title',  'document_packages.description',
                 'document_packages.is_required',  'document_packages.description',
                 'document_packages.conditions_read',  'document_packages.conditions_write',
+                'document_packages.template'
             ]
         );
 
@@ -68,9 +69,9 @@ class BidDocumentRepository
         $documents = collect($this->query->get());
 
         return $documents
-//            ->filter(fn (BidDocument $document) => empty($document->conditions_read)
-//                || $calculateService->calculate($document->conditions_read)
-//            )
+            ->filter(fn (BidDocument $document) => empty($document->conditions_read)
+                || $calculateService->calculate($document->conditions_read)
+            )
             ->map(function (BidDocument $document) use ($calculateService) {
                 $document->can_upload = empty($document->conditions_write)
                     || $calculateService->calculate($document->conditions_write);

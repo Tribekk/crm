@@ -13,7 +13,16 @@ class UserSeeder extends Seeder
 {
     public function run()
     {
-        $userAgent = User::create(
+        $this->createAgent();
+        $this->createAdmin();
+    }
+
+    private function createAgent()
+    {
+        $userAgent = User::updateOrCreate(
+            [
+                'email' => 'test-employee@yofin.ru',
+            ],
             [
                 'fio' => 'Яценко Андрей Владимирович',
                 'last_name' => 'Яценко',
@@ -27,8 +36,14 @@ class UserSeeder extends Seeder
             ]
         );
         $userAgent->assignRole('manager');
+    }
 
-        $superAdmin = User::create(
+    private function createAdmin()
+    {
+        $superAdmin = User::updateOrCreate(
+            [
+                'email' => 'admin@yofin.ru',
+            ],
             [
                 'fio' => 'Яценко Андрей Владимирович',
                 'last_name' => 'Яценко',
@@ -41,7 +56,6 @@ class UserSeeder extends Seeder
                 'password' => '1123443255',
             ]
         );
-
         $superAdmin->assignRole('super-admin');
     }
 }

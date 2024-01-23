@@ -6,6 +6,8 @@ use App\Models\Documents\Document;
 use App\Models\Documents\DocumentFile;
 use App\Repository\Bid\Documents\DocumentPackageRepository;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 return new class extends Migration
 {
@@ -34,7 +36,7 @@ return new class extends Migration
                         'fileable_id' => $bidDocument->id,
                         'hash' => $document->hash,
                         'path' => $document->path,
-                        'name' => $document->original_file_name,
+                        'name' => $document->original_file_name ?? File::basename(Storage::disk('local')->path($document->path)),
                     ]);
                     $document->delete();
                 }

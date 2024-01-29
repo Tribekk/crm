@@ -56,7 +56,7 @@ class BidConditionsCalculateService
         $last = $rules->last(fn(LogicalRuleDTO $rule) => $rule->operator == LogicalOperatorEnum::AND);
         $previous = $this->previous($rules, $last);
         $rules = $rules->map(function (LogicalRuleDTO $rule) use ($previous, $last) {
-            if ($previous->order === $rule->order) {
+            if (($previous->order ?? 0) === ($rule->order ?? 0)) {
                 $rule->result = $last->result && $previous->result;
             }
             return $rule;

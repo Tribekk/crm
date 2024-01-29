@@ -33,10 +33,10 @@ class LogicalRuleDTO
     public static function transform($args): LogicalRuleDTO
     {
         $logicalRuleDTO = new LogicalRuleDTO();
-        $logicalRuleDTO->rule = LogicalRuleEnum::tryFrom($args->rule) ?? LogicalRuleEnum::DEFAULT;
+        $logicalRuleDTO->rule = LogicalRuleEnum::tryFrom($args->rule ?? '') ?? LogicalRuleEnum::DEFAULT;
         $logicalRuleDTO->value = $args->value ?? 0;
         $logicalRuleDTO->order = $args->order ?? 0;
-        $logicalRuleDTO->operator = LogicalOperatorEnum::tryFrom($args->operator) ?? LogicalOperatorEnum::OR;
+        $logicalRuleDTO->operator = LogicalOperatorEnum::tryFrom($args->operator ?? '') ?? LogicalOperatorEnum::OR;
         return $logicalRuleDTO;
     }
 

@@ -36,7 +36,7 @@ class LogicalRuleDTO
         $logicalRuleDTO->rule = LogicalRuleEnum::tryFrom($args->rule ?? '') ?? LogicalRuleEnum::DEFAULT;
         $logicalRuleDTO->value = $args->value ?? 0;
         $logicalRuleDTO->order = $args->order ?? 0;
-        $logicalRuleDTO->operator = LogicalOperatorEnum::tryFrom($args->operator ?? '') ?? LogicalOperatorEnum::OR;
+        $logicalRuleDTO->operator = LogicalOperatorEnum::tryFrom($args->operator ?? 0) ?? LogicalOperatorEnum::OR;
         return $logicalRuleDTO;
     }
 

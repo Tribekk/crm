@@ -5,7 +5,6 @@ namespace App\Notifications\Events;
 use App\Models\AgentUser;
 use Illuminate\Bus\Queueable;
 use App\Enums\AgentStatusEnum;
-use App\Enums\BidStatusTitleEnum;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -18,20 +17,20 @@ use Illuminate\Notifications\Notification;
 class ChangeAgentStatusNotification extends Notification implements ShouldQueue
 {
     use Queueable;
-    
-    /** @var \App\Models\AgentUser */
+
+    /** @var AgentUser */
     private AgentUser $agent;
-    
+
     /**
      * ChangeStatusNotification constructor.
      *
-     * @param \App\Models\AgentUser $agentUser
+     * @param AgentUser $agentUser
      */
     public function __construct(AgentUser $agentUser)
     {
         $this->agent = $agentUser;
     }
-    
+
     /**
      * Get the notification's channels.
      *
@@ -39,17 +38,17 @@ class ChangeAgentStatusNotification extends Notification implements ShouldQueue
      *
      * @return array|string
      */
-    public function via($notifiable)
+    public function via($notifiable): array|string
     {
         return ['mail'];
     }
-    
+
     /**
      * Build the mail representation of the notification.
      *
      * @param mixed $notifiable
      *
-     * @return \Illuminate\Notifications\Messages\MailMessage
+     * @return MailMessage
      */
     public function toMail(mixed $notifiable): MailMessage
     {
@@ -62,7 +61,7 @@ class ChangeAgentStatusNotification extends Notification implements ShouldQueue
             $notify->line('Вы успешно прошли проверку и теперь можете создавать заявки в личном кабинете');
             $notify->action('На портал', config('app.front_url'));
         }
-        
+
         return $notify;
     }
 }

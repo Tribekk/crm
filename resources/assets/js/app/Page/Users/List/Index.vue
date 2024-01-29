@@ -9,7 +9,7 @@
             :to="{name:'employees-create'}"
             class="btn _outline-secondary _md_padding _hide_md_text"
           >
-            <svg-user-plus class="_icon"/>
+            <svg-user-plus class="_icon mr-2"/>
             Администратор
           </router-link>
         </div>
@@ -47,14 +47,14 @@
               <div>
                 {{ user.fio }}
               </div>
-              <div class="tag tag-sm bg-primary">
+              <div class="tag tag-sm bg-primary mt-1">
                 {{ getUserTypeName(user.type) }}
               </div>
             </td>
             <td v-if="$store.getters['user/hasPermission']('users.role-read')" data-col-name="role">
               <template v-if="user.roles">
                 <div v-if="user.roles.length > 0" class="tag-list">
-                  <div v-for="role in user.roles" :key="'user-'+user.id +'-' + role.id" class="tag tag-sm bg-primary">
+                  <div v-for="role in user.roles" :key="'user-'+user.id +'-' + role.id" class="tag tag-sm bg-primary mt-1">
                     {{ getRoleTitle(role.id) }}
                   </div>
                 </div>

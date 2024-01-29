@@ -25,6 +25,7 @@ use App\Http\Resources\Agent\AgentRatesByBankCollection;
 use App\Http\Resources\Agent\AgentResources;
 use App\Models\AgentUser;
 use App\Models\User;
+use App\Notifications\Events\ChangeAgentStatusNotification;
 use App\Notifications\Events\NewAgentForManagerNotification;
 use App\Repository\Agent\AgentUserRepository;
 use App\Repository\Agent\DTO\UpdateAgent;
@@ -242,7 +243,7 @@ class AgentController extends Controller
      * Изменить куратора агента
      *
      * @param AgentUser $agent
-     * @param User $curator
+     * @param User      $manager
      *
      * @return JsonResponse
      */

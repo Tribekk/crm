@@ -58,9 +58,9 @@
 <script>
 import Loader from '@app/components/_ui/Loaders/Loader/Loader.vue';
 import AuthorizationService from "@/js/api/Base/AuthorizationService";
-import { extend, localize } from 'vee-validate';
-import { ValidationProvider, ValidationObserver } from 'vee-validate';
-import { required } from 'vee-validate/dist/rules';
+import {extend, localize} from 'vee-validate';
+import {ValidationProvider, ValidationObserver} from 'vee-validate';
+import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 import Cookies from "js-cookie";
 
@@ -89,28 +89,19 @@ export default {
   methods: {
     async login() {
       this.loading = true;
-      AuthorizationService.loginUser(this.client.email, this.client.password)
-        .then(result => {
-          window.location.href = '/'
-        })
-        .catch(error => {
-          console.log(error);
-          if (error.status === 400) {
-            if (error.data.errors) {
-              this.$refs.loginForm.setErrors(error.data.errors);
-            } else {
-              this.$refs.loginForm.setErrors(
-                {
-                  'email': ' ',
-                  'password': error.data.data.message
-                }
-              )
-            }
-          }
-        })
-        .finally(() => {
-          this.loading = false;
-        });
+      AuthorizationService.loginUser(this.client.email, this.client.password).then((result) => {
+        window.location.href = '/'
+      }).catch(error => {
+        console.log(error);
+        if (error.status === 400) {
+          const message = error.data?.errors?.message
+            ?? error.data?.data?.message
+            ?? 'Неверно указан логин или пароль';
+          this.$refs.loginForm.setErrors({'email': ' ', 'password': message});
+        }
+      }).finally(() => {
+        this.loading = false;
+      });
 
     },
   }

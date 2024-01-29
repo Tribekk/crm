@@ -19,13 +19,13 @@ class NewAgentForManagerNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    /** @var \App\Models\AgentUser */
+    /** @var AgentUser */
     private AgentUser $agent;
 
     /**
      * ChangeStatusNotification constructor.
      *
-     * @param \App\Models\AgentUser $agentUser
+     * @param AgentUser $agentUser
      */
     public function __construct(AgentUser $agentUser)
     {

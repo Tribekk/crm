@@ -55,7 +55,7 @@ final class AuthController
         }
 
         return ApiResponse::badRequest([
-            'message' => 'Не верный логин или пароль',
+            'message' => 'Неверно указан логин или пароль',
         ]);
     }
 

@@ -73,6 +73,14 @@ html.dark, .dark body {
         margin-left: 5px;
     }
 
+    &.badge-secondary {
+        background-color: rgb(var(--color-gray-400));
+    }
+
+    &.badge-success {
+        background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
+    }
+
     &.badge-count {
         background-color: rgb(var(--color-gray-600));
         color: #fff;

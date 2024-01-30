@@ -26,11 +26,10 @@ class BidHistoryService
 
     /**
      * @param Bid        $bid       Заявка
-     * @param array|null $actions   Действия, которые необходимо получить
      *
      * @return AnonymousResourceCollection
      */
-    public function getBidHistory(Bid $bid, ?array $actions = null): AnonymousResourceCollection
+    public function getBidHistory(Bid $bid): AnonymousResourceCollection
     {
         $content = BidLog::getLog($bid->id) ?? '';
         $logItems = explode(PHP_EOL . PHP_EOL, $content);
@@ -43,7 +42,8 @@ class BidHistoryService
             }
         }
 
-        $history = $history->filter(fn($item) => in_array($item[2], self::ACTIONS));
+        $history = $history
+            ->filter(fn($item) => in_array($item[2], self::ACTIONS));
         return BidHistoryResource::collection($history);
     }
 }

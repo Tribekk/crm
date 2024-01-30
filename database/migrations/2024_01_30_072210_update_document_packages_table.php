@@ -15,6 +15,15 @@ return new class extends Migration
         $documentPackages = [
             [
                 'type' => 'questionnaire',
+                'name' => 'doc_bug_year_report',
+                'title' => 'Бухгалтерская отчетность по Ф1 и Ф2 за прошедший календарный год',
+                'description' => 'С квитанцией ИФНС о приеме',
+                'is_required' => true,
+                'conditions_write' => json_decode('[{"rule":"users","value":["agent"],"order":0,"operator":1},{"rule":"status","value":[2,13],"order":1,"operator":0}]'),
+                'sort' => 0,
+            ],
+            [
+                'type' => 'questionnaire',
                 'name' => 'doc_client_buh_report',
                 'title' => 'Бухгалтерская отчетность по Ф1 и Ф2 за последний завершенный квартал текущего года',
                 'description' => 'Заверенная печатью и подписью руководителя',
@@ -29,15 +38,6 @@ return new class extends Migration
                 'is_required' => true,
                 'conditions_write' => json_decode('[{"rule":"users","value":["employee"],"order":0,"operator":1},{"rule":"status","value":[4,20],"order":1,"operator":0}]'),
                 'sort' => 5,
-            ],
-            [
-                'type' => 'questionnaire',
-                'name' => 'doc_client_buh_report',
-                'title' => 'Бухгалтерская отчетность по Ф1 и Ф2 за прошедший календарный год',
-                'description' => 'С квитанцией ИФНС о приеме',
-                'is_required' => true,
-                'conditions_write' => json_decode('[{"rule":"users","value":["agent"],"order":0,"operator":1},{"rule":"status","value":[2,13],"order":1,"operator":0}]'),
-                'sort' => 0,
             ],
             [
                 'type' => 'questionnaire',

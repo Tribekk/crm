@@ -88,65 +88,6 @@ class DiscussionController extends Controller
     }
 
     /**
-     * @param Bid $bid
-     *
-     * @return JsonResponse
-     */
-    public function getSigningInfo(Bid $bid): JsonResponse
-    {
-        $response = $this->chatService->getDiscussionSigningInfo($bid);
-
-        return ApiResponse::success($response);
-    }
-
-    /**
-     * @param Bid $bid
-     *
-     * @return JsonResponse
-     */
-    public function getBase64Documents(Bid $bid): JsonResponse
-    {
-        $response = $this->chatService->getDiscussionBase64Documents($bid->external_id);
-
-        return ApiResponse::success($response);
-    }
-
-    /**
-     * @param Bid                                  $bid
-     * @param SaveDiscussionSignedDocumentsRequest $request
-     *
-     * @return JsonResponse
-     */
-    public function saveSignedDocuments(
-        Bid                                  $bid,
-        SaveDiscussionSignedDocumentsRequest $request,
-    ): JsonResponse
-    {
-        $this->chatService->saveDiscussionSignedDocuments($bid->external_id, $request->all());
-
-        return ApiResponse::success();
-    }
-
-    /**
-     * @param Bid                                   $bid
-     * @param DeleteDiscussionSigningMessageRequest $request
-     *
-     * @return JsonResponse
-     * @throws Exception
-     */
-    public function deleteSigningMessage(
-        Bid                                   $bid,
-        DeleteDiscussionSigningMessageRequest $request,
-    ): JsonResponse
-    {
-        $dto = new CancelSigningDto();
-        $dto->messageId = $request->get('messageId');
-        $this->chatService->deleteDiscussionSigningMessage($bid, $dto);
-
-        return ApiResponse::success();
-    }
-
-    /**
      * Сообщения в чате прочитаны
      *
      * @param Bid $bid

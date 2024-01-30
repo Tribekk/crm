@@ -131,17 +131,6 @@ export default class ApiBidService {
       });
   }
 
-  static getClientSigningHash(bidId, params = null) {
-    let query = '';
-    if (params) {
-      query = '?' + qs.stringify(params);
-    }
-    return Server.get('/bids/' + bidId + '/client-signing-hash' + query)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      });
-  }
-
   static linkPreCheck(bidId) {
     return Server.post('/bids/' + bidId + '/link-pre-check')
       .then(response => {

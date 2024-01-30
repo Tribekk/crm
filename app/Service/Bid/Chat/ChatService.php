@@ -4,23 +4,17 @@ declare(strict_types=1);
 
 namespace App\Service\Bid\Chat;
 
-use App\Enums\UserTypeEnum;
-use App\Helpers\Helper;
 use App\Models\User;
-use App\Service\Bid\Chat\DTO\CancelSigningDto;
 use Exception;
 use App\Models\Bids\Bid;
 use App\Models\Bids\BidMessage;
 use App\Service\Bid\Chat\DTO\CreateMessageDto;
 use App\Service\Bid\Chat\DTO\DiscussionMessageDto;
-use App\Service\Bid\Chat\DTO\SigningDocumentDto;
-use App\Service\Bid\Chat\DTO\SigningInfoDto;
 use Carbon\Carbon;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use ClassTransformer\Hydrator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -63,39 +57,6 @@ class ChatService
                 'files' => $attachments,
             ]);
         });
-    }
-
-    /**
-     * @param Bid $bid
-     *
-     * @return SigningInfoDto
-     */
-    public function getDiscussionSigningInfo(Bid $bid): SigningInfoDto
-    {
-        $dto = new SigningInfoDto();
-        /** @var BidMessage $signingMessage */
-        $signingMessage = $bid
-            ->chatMessages()
-            ->where('is_signing', true)
-            ->orderByDesc('created_at')
-            ->first();
-
-        if ($signingMessage) {
-            $dto->isSigning = true;
-            $dto->messageId = $signingMessage->id;
-
-            $filesForSigning = [];
-            foreach ($signingMessage->files_attached as $file) {
-                $signingDocDto = new SigningDocumentDto();
-                $signingDocDto->isSigned = false;
-                $signingDocDto->storedName = $file['stored_name'];
-                $signingDocDto->originalName = $file['original_name'];
-                $filesForSigning[] = $signingDocDto;
-            }
-            $dto->documents = $filesForSigning;
-        }
-
-        return $dto;
     }
 
     /**
@@ -167,32 +128,6 @@ class ChatService
     }
 
     /**
-     * @param Bid $bid
-     * @param array $data
-     * @return void
-     */
-    public function saveDiscussionSignedDocuments(Bid $bid, array $data): void
-    {
-        /** @var BidMessage $bidMessage */
-        $bidMessage = $bid
-            ->chatMessages()
-            ->where('id', $data['messageId'])
-            ->firstOrFail();
-        $files = collect($bidMessage->files_attached)->map(function (array $file) use ($data) {
-            $signedFile = collect($data['list'])->firstWhere('name', $file['stored_name']);
-            if ($signedFile) {
-                $file['certificate'] = $data['certificateInfo'];
-                Storage::put($file['path'] . '.sig', base64_decode($signedFile['base64']));
-            }
-            return $file;
-        })->toArray();
-
-        $bidMessage->files_attached = $files;
-        $bidMessage->is_signing = false;
-        $bidMessage->save();
-    }
-
-    /**
      * @param string $identifier
      * @param string|null $messageId
      * @return string
@@ -218,33 +153,6 @@ class ChatService
             throw new Exception('File not found');
         }
         return Storage::get($filePath);
-    }
-
-    /**
-     * @param int $externalId
-     *
-     * @return array
-     */
-    public function getDiscussionBase64Documents(int $externalId): array
-    {
-        return [];
-    }
-
-    /**
-     * @param Bid $bid
-     * @param CancelSigningDto $dto
-     *
-     * @return void
-     */
-    public function deleteDiscussionSigningMessage(Bid $bid, CancelSigningDto $dto): void
-    {
-        /** @var BidMessage $message */
-        $message = BidMessage::query()->find($dto->messageId);
-        $filesPaths = collect($message->files_attached)->map(fn(array $file) => $file['path'])->toArray();
-        DB::transaction(function () use ($message, $filesPaths) {
-            $message->delete();
-            Storage::delete($filesPaths);
-        });
     }
 
     /**

@@ -77,13 +77,6 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                         Route::get('/file', [DiscussionController::class, 'downloadFile'])->name('download-file');
                         Route::post('/', [DiscussionController::class, 'postMessage'])->name('post-message');
                         Route::post('/read', [DiscussionController::class, 'readChat'])->name('read-chat');
-
-                        Route::prefix('ecp')->name('ecp.')->group(function () {
-                            Route::get('/signing-info', [DiscussionController::class, 'getSigningInfo'])->name('get-is-signing-flag');
-                            Route::get('/base64-documents', [DiscussionController::class, 'getBase64Documents'])->name('get-base64-documents');
-                            Route::post('/save-signed-documents', [DiscussionController::class, 'saveSignedDocuments'])->name('save-signed-documents');
-                            Route::delete('/signing-message', [DiscussionController::class, 'deleteSigningMessage'])->name('delete-signing-message');
-                        });
                     });
                 });
         });

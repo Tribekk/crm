@@ -30,35 +30,6 @@ export default class ApiDiscussionService {
       });
   }
 
-  static getSigningInfo(bidId) {
-    return Server.get('/bids/' + bidId + '/discussion/ecp/signing-info')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      });
-  }
-
-  static getBase64Documents(bidId) {
-    return Server.get('/bids/' + bidId + '/discussion/ecp/base64-documents')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      });
-  }
-
-  static saveSignedDocuments(bidId, data) {
-    return Server.post('/bids/' + bidId + '/discussion/ecp/save-signed-documents', data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      });
-  }
-
-  static deleteSigningMessage(bidId, data) {
-    const query = new URLSearchParams(data).toString()
-    return Server.delete('/bids/' + bidId + '/discussion/ecp/signing-message?' + query)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      });
-  }
-
   static makeDownloadUrl(bidId, {storedName, originalName, messageId}) {
     const url = `/api/bids/${bidId}/discussion/file?storedName=${storedName}&originalName=${originalName}&t=${Date.now()}&messageId=${messageId}`
     return Server.downloadUrl(url);

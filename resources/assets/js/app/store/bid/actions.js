@@ -75,11 +75,6 @@ export default {
       store.commit('fillDiscussion', payload);
     })
   },
-  loadDiscussionSigningInfo(store, bidId) {
-    return ApiDiscussionService.getSigningInfo(bidId).then(payload => {
-      store.commit('fillDiscussionSigningInfo', payload);
-    })
-  },
   loadSectionsStatesList(store, bidId) {
     return ApiSectionsService.getStatesList(bidId).then(payload => {
       store.commit('fillSectionsStates', payload);

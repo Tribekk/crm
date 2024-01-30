@@ -5,17 +5,15 @@
         <div class="flex items-center border-b  px-5 py-4">
           <div class="flex items-center ">
             <div class="ml-3 mr-auto">
-              <div class="font-medium text-base">
-                {{ getBankName(bid.bank_slug) }}
-              </div>
-              <div class="text-slate-500 text-xs sm:text-sm"> Чат с агентом по заявке
+              <div class="text-slate-500 text-xs sm:text-sm">
+                Чат с агентом по заявке
               </div>
             </div>
           </div>
           <div
-            @click="refresh"
-            label="Обновить"
-            class="w-5 h-5 text-slate-500 ml-auto"
+              @click="refresh"
+              label="Обновить"
+              class="w-5 h-5 text-slate-500 ml-auto"
           >
             <svg-refresh class="lucide w-5 h-5"/>
           </div>
@@ -45,13 +43,13 @@
                   </div>
                   <div class="message-docs_list">
                     <a
-                      v-for="(file, index) in message.files"
-                      v-tooltip="'Скачать'"
-                      :href="makeDownloadUrl(file.storedName, file.originalName, file.messageId)"
-                      :title="file.originalName"
-                      :key="index"
-                      class="message-docs_list_item"
-                      target="_blank"
+                        v-for="(file, index) in message.files"
+                        v-tooltip="'Скачать'"
+                        :href="makeDownloadUrl(file.storedName, file.originalName, file.messageId)"
+                        :title="file.originalName"
+                        :key="index"
+                        class="message-docs_list_item"
+                        target="_blank"
                     >
                       {{ file.originalName }}
                     </a>
@@ -73,29 +71,29 @@
       </div>
       <div class="pt-4 py-2 sm:py-4 flex items-center border-t  dark:border-darkmode-400">
         <textarea
-          v-model="messageText"
-          class="form-control border-none dark:bg-darkmode-600 h-16 resize-none border-transparent px-5 py-3 shadow-none focus:border-transparent focus:ring-0 outline-none"
-          rows="1" placeholder="Введите сообщение...">
+            v-model="messageText"
+            class="form-control border-none dark:bg-darkmode-600 h-16 resize-none border-transparent px-5 py-3 shadow-none focus:border-transparent focus:ring-0 outline-none"
+            rows="1" placeholder="Введите сообщение...">
         </textarea>
 
         <div
-          class="flex relative sm:static left-0 bottom-0 ml-5 sm:ml-0"
-          >
+            class="flex relative sm:static left-0 bottom-0 ml-5 sm:ml-0"
+        >
           <div class="w-4 h-4 sm:w-6 sm:h-6 relative text-slate-500 mr-3 sm:mr-5">
             <svg-clip class="lucide w-full h-full"/>
 
             <input
-              @change="fileInput"
-              id="messageFileInput"
-              :multiple="true"
-              type="file" class="w-full h-full top-0 left-0 absolute opacity-0">
+                @change="fileInput"
+                id="messageFileInput"
+                :multiple="true"
+                type="file" class="w-full h-full top-0 left-0 absolute opacity-0">
           </div>
         </div>
         <button
-          v-tooltip="{ content: 'Отправить' }"
-          @click="sendMessage"
-          :disabled="sendButtonDisabled"
-          class="w-8 h-8 sm:w-10 sm:h-10 block bg-primary text-white rounded-full flex-none flex items-center justify-center mr-5"
+            v-tooltip="{ content: 'Отправить' }"
+            @click="sendMessage"
+            :disabled="sendButtonDisabled"
+            class="w-8 h-8 sm:w-10 sm:h-10 block bg-primary text-white rounded-full flex-none flex items-center justify-center mr-5"
         >
           <svg-send class="lucide w-4 h-4"/>
         </button>
@@ -106,20 +104,14 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex";
+import {mapActions, mapGetters} from "vuex";
 import format from 'date-fns/format';
 import SvgSend from "@app/components/svg/SvgSend.vue";
 import SvgClip from "@app/components/svg/SvgClip.vue";
 import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import ApiDiscussionService from "@/js/api/Bid/DiscussionService";
-import confirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
 import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
 import BankLogo from "@app/components/svg/banks/BankLogo.vue";
-import { getBankName } from "@/js/api/Enums/BankSlugEnum";
-import ApiBidService from "@/js/api/Bid/BidService";
-import { BidStatusEnum } from "@/js/api/Enums/EnumList";
-import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal/ConfirmModal.vue";
-import ValidationService from "@app/service/Bid/Validation/ValidationService";
 
 export default {
   name: "ChatBlock",
@@ -150,9 +142,6 @@ export default {
     hasAttachedFiles() {
       return this.attachedFiles.length > 0;
     },
-    questionnaireShouldBeSigned() {
-      return this.integrationSettings.questionnaire_signing;
-    },
     currentBankSlugs() {
       if (this.isMultiBank) {
         return this.bid.selected_banks;
@@ -177,13 +166,7 @@ export default {
     }
   },
   methods: {
-    ...mapActions(
-      {
-        loadDiscussion: 'bid/loadDiscussion',
-        loadDiscussionSigningInfo: 'bid/loadDiscussionSigningInfo',
-      }
-    ),
-    getBankName,
+    ...mapActions({loadDiscussion: 'bid/loadDiscussion'}),
 
     getMessageItemClass(message) {
       if (message.userId !== this.$store.getters['user/id']) {
@@ -196,7 +179,7 @@ export default {
       if (files.length > 0) {
         files = Array.from(files);
         files.forEach((file, index) => {
-          file.id = `${ Date.now() }-${ (index + 1) }`;
+          file.id = `${Date.now()}-${(index + 1)}`;
         });
 
         this.attachedFiles = this.attachedFiles.concat(Array.from(files));
@@ -216,13 +199,7 @@ export default {
       this.$loader.show();
       try {
         await ApiDiscussionService.postMessage(this.bid.id, formData);
-        await this.loadDiscussionSigningInfo(this.bid.id);
         await this.loadDiscussion(this.bid.id);
-
-        if (!params.withSigning) {
-          await this.handleBidStatus();
-        }
-
         this.scrollBottom();
         this.resetForm();
       } catch (e) {
@@ -267,30 +244,7 @@ export default {
       }
       this.$loader.hide();
     },
-    async handleBidStatus() {
-      if (this.bid.status !== BidStatusEnum.STATUS_RETURNED_TO_REWORK.id) {
-        return;
-      }
-
-      if (this.questionnaireShouldBeSigned && this.isEditable) {
-        return this.$toast.error('Анкета находится в режиме редактирования. Смена статуса невозможна');
-      }
-
-      // todo: base-4323, было приказано убрать отправку на Рассмотрение, но уверенности нет
-      // try {
-      //   const status = await ApiBidService.passToReviewFromRework(this.bid.id);
-      //   this.$store.commit('bid/setBidStatus', status);
-      // } catch (e) {
-      //   let message = 'Ошибка при передаче заявки на Рассмотрение';
-      //   if (e.response?.data?.data?.message) {
-      //     message += ': ' + e.response.data.data.message;
-      //   }
-      //   this.$toast.error(message);
-      //   console.error(e);
-      // }
-    }
   }
-
 }
 </script>
 

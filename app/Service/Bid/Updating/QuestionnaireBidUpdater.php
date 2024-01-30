@@ -84,6 +84,7 @@ class QuestionnaireBidUpdater
         $bid->extended->purchase_code = $data['purchase_code'] ?? null;
         $bid->extended->purchase_lot = $data['purchase_lot'] ?? null;
         $bid->extended->start_price = $data['start_price'] ?? null;
+        $bid->extended->final_price = $data['final_price'] ?? null;
         $bid->extended->avans_sum = $data['avans_sum'] ?? null;
         $bid->extended->proposed_price = $data['proposed_price'] ?? null;
         $bid->extended->contract_date = $data['contract_date'] ?? null;

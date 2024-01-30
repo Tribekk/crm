@@ -322,6 +322,15 @@ class FieldList extends AbstractFieldList {
           "section": "bid"
         }
       ),
+      "final_price": new Field(
+        {
+          "title": "Предложенная цена контракта, ₽",
+          "component": "YoCurrencyInput",
+          "model": "bid.extended.final_price",
+          // "rules": {"required": true, "min_value": 10},
+          "section": "bid"
+        }
+      ),
       "customer.inn": new Field(
         {
           "title": "ИНН заказчика",

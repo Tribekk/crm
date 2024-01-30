@@ -21,6 +21,7 @@
       <field :field="fields.bid.purchase" key="bid.bid.purchase" class="col-sm-4"/>
       <field :field="fields.bid.purchase_code" key="bid.bid.purchase_code" class="col-sm-4"/>
       <field :field="fields.bid.start_price" key="bid.bid.start_price" class="col-sm-4"/>
+      <field :field="fields.bid.final_price" key="bid.bid.final_price" class="col-sm-4"/>
       <field :field="fields.bid.avans" key="bid.bid.avans" class="col-sm-4"/>
       <field :field="fields.bid.avans_sum" key="bid.bid.avans_sum" class="col-sm-4"/>
       <field :field="fields.bid.purchase_date_publish" key="bid.bid.purchase_date_publish" class="col-sm-4"/>

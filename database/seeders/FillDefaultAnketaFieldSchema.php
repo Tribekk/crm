@@ -39,6 +39,7 @@ class FillDefaultAnketaFieldSchema extends Seeder
                     "extendedBid" => [
                         ["name" => "purchase"],
                         ["name" => "startPrice"],
+                        ["name" => "finalPrice"],
                         ["name" => "avans"],
                         ["name" => "object"],
                         ["name" => "avansSum"],

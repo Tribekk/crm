@@ -55,38 +55,10 @@
           </validation-provider>
         </div>
       </div>
-      <div
-        v-if="bid.bgType !== bgTypes.TENDER.id"
-        class="col-span-12 md:col-span-4 xl:col-span-3 mt-2"
-      >
-        <div class="form-group">
-          <label>Предложенная цена контракта, ₽</label>
-          <validation-provider name="customer.finalPrice" rules="required|min_value:1" v-slot="v">
-            <currency-input
-              v-model="bid.customer.finalPrice"
-              :class="{_error:v.failed}"
-              pattern="\d*"
-              type="text"
-              :disabled="finalPriceInputDisabled"
-              class="form-control"
-            />
-            <span class="error_text">{{ v.errors[0] }}</span>
-          </validation-provider>
-          <yo-checkbox
-            v-if="purchaseNotFound"
-            v-model="auctionNotHeld"
-            @input="auctionHoldStateChange"
-            class="auction-not-held-control"
-            label="Торги еще не проведены"
-          />
-        </div>
-      </div>
       <div class="col-span-12 md:col-span-4 xl:col-span-3 mt-2">
         <div class="form-group">
           <label>Требуемая сумма, ₽</label>
-          <validation-provider name="execSum"
-                               :rules="{required: true, min_value:10, exec_sum_max_value: bid.bgType !== bgTypes.TENDER.id ? bid.customer.finalPrice : false}"
-                               v-slot="v">
+          <validation-provider name="execSum" :rules="{required: true, min_value: 10}" v-slot="v">
             <currency-input
               v-model="bid.customer.execSum"
               :class="{_error:v.failed}"

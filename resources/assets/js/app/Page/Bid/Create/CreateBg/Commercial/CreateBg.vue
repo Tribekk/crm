@@ -250,15 +250,6 @@
               </validation-provider>
             </div>
           </div>
-          <div class="col-span-12">
-            <yo-checkbox
-              v-if="purchaseNotFound"
-              v-model="auctionNotHeld"
-              @input="auctionHoldStateChange"
-              class="auction-not-held-control"
-              label="Торги еще не проведены"
-            />
-          </div>
         </div>
       </div>
 
@@ -354,7 +345,6 @@ export default {
       purchaseLoading: false,
       customerLoaded: false,
       customerLoading: false,
-      auctionNotHeld: false,
       minDate: null,
       bid: {
         contractType: ContractTypesEnum.KG.id,
@@ -378,11 +368,8 @@ export default {
     this.minDate = format(new Date(), "yyyy-MM-dd");
   },
   computed: {
-    finalPriceInputDisabled() {
-      return this.auctionNotHeld;
-    },
     bgTypes() {
-      return BgTypesEnum
+      return BgTypesEnum;
     },
     tooltip() {
       if (this.bid.entity.inn.toString().length === 12) {
@@ -420,19 +407,16 @@ export default {
 
       this.isDataLoading = true;
 
-      this.promise = ApiEntityService.getEntityShortInfo(this.bid.entity.inn)
-        .then(result => {
-          this.bid.entity = result;
-          this.isDataLoaded = true;
-          this.entityLoaded = true;
-          return true;
-        })
-        .catch(() => {
-          return false;
-        })
-        .finally(() => {
-          this.isDataLoading = false;
-        });
+      this.promise = ApiEntityService.getEntityShortInfo(this.bid.entity.inn).then(result => {
+        this.bid.entity = result;
+        this.isDataLoaded = true;
+        this.entityLoaded = true;
+        return true;
+      }).catch(() => {
+        return false;
+      }).finally(() => {
+        this.isDataLoading = false;
+      });
 
       return this.promise;
     },
@@ -536,23 +520,14 @@ export default {
     async customerInnChange() {
       this.customerLoaded = false;
       this.customerLoading = true;
-      ApiEntityService.getEntityShortInfo(this.bid.customer.inn)
-        .then(result => {
-          this.bid.customer = result
-          this.customerLoaded = true;
-        })
-        .catch(() => {
-          this.customerLoaded = false;
-        })
-        .finally(() => {
-          this.customerLoading = false;
-        })
-    },
-
-    auctionHoldStateChange(auctionNotHeld) {
-      if (auctionNotHeld) {
-        this.bid.customer.finalPrice = parseFloat(this.bid.customer.startPrice);
-      }
+      ApiEntityService.getEntityShortInfo(this.bid.customer.inn).then(result => {
+        this.bid.customer = result
+        this.customerLoaded = true;
+      }).catch(() => {
+        this.customerLoaded = false;
+      }).finally(() => {
+        this.customerLoading = false;
+      })
     },
 
     /**
@@ -577,21 +552,18 @@ export default {
 
       this.$refs.modalLoaderCreatingBid.show();
 
-      ApiBidService.create(this.bid)
-        .then(result => {
-          this.$refs.modalLoaderCreatingBid.hide();
-          this.$router.push({
-            name: 'client-bid-new',
-            params: {id: result.bidId},
-            query: {new: true}
-          });
-        })
-        .catch(result => {
-          this.$refs.modalLoaderCreatingBid.hide();
-        })
-        .finally(() => {
-          this.$loader.hide();
+      ApiBidService.create(this.bid).then(result => {
+        this.$refs.modalLoaderCreatingBid.hide();
+        this.$router.push({
+          name: 'client-bid-new',
+          params: {id: result.bidId},
+          query: {new: true}
         });
+      }).catch(result => {
+        this.$refs.modalLoaderCreatingBid.hide();
+      }).finally(() => {
+        this.$loader.hide();
+      });
     },
 
     goToBidList() {

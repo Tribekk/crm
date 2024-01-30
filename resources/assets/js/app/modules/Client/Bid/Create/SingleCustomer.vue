@@ -132,24 +132,17 @@ export default {
       minDate: null,
       customerLoading: false,
       customerLoaded: false,
-      auctionNotHeld: false, //  Торги еще не были проведены
     };
   },
   created() {
     this.minDate = format(new Date(), 'yyyy-MM-dd');
-    this.$set(this.bid.customer, 'finalPrice', this.bid.customer.finalPrice || 0);
     this.$set(this.bid.customer, 'startPrice', this.bid.customer.startPrice || 0);
   },
   computed: {
     ...mapState(['purchaseData']),
-
-    finalPriceInputDisabled() {
-      return this.auctionNotHeld;
-    },
-
     textOrNumber,
     bgTypes() {
-      return BgTypesEnum
+      return BgTypesEnum;
     },
   },
 
@@ -173,26 +166,7 @@ export default {
           this.customerLoading = false;
         })
     },
-
-    auctionHoldStateChange(auctionNotHeld) {
-      if (auctionNotHeld) {
-        this.bid.customer.finalPrice = parseFloat(this.bid.customer.startPrice);
-      }
-    },
-
   },
-
-  watch: {
-    'bid.customer.startPrice': {
-      handler(value) {
-        if (this.auctionNotHeld) {
-          this.bid.customer.finalPrice = value;
-        }
-      },
-      immediate: true
-    },
-  },
-
 };
 </script>
 <style lang="scss" scoped>

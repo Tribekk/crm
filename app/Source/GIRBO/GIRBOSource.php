@@ -12,28 +12,28 @@ use GuzzleHttp\Exception\BadResponseException;
 class GIRBOSource
 {
     private const NALOG_RU = 'https://bo.nalog.ru';
-    
+
     /** @var string URL сервиса */
     private string $url;
-    
+
     /** @var string Логин для доступа к сервису */
     private string $login;
-    
+
     /** @var string Пароль для доступа к сервису */
     private string $password;
-    
+
     /** @var int Таймаут */
     private int $timeout;
-    
+
     /** @var string  */
     private string $accessToken = '';
-    
+
     /** @var string  */
     private string $tokenType = '';
-    
+
     /** @var string */
     private string $inn;
-    
+
     /**
      * Инициализазация
      *
@@ -47,7 +47,7 @@ class GIRBOSource
         $this->login = config('nalog-ru.login');
         $this->password = config('nalog-ru.password');
         $this->timeout = config('nalog-ru.timeout');
-        
+
         if (empty($this->url) || empty($this->login) || empty($this->password)) {
             Log::warning('NALOG.RU: Необходимо настроить доступ к сервису в .env (GIR_BO_URL, GIR_BO_LOGIN, GIR_BO_PASSWORD)');
         }
@@ -57,13 +57,13 @@ class GIRBOSource
         }
         return $this;
     }
-    
+
     /**
      * Получить баланс организации за указанный период
      *
      * @param string $period
      *
-     * @return null|\App\Service\FinancialData\DTO\BalanceDTO
+     * @return null|BalanceDTO
      */
     public function search(): ?BalanceDTO
     {
@@ -84,13 +84,13 @@ class GIRBOSource
         }
         return PrepareDTO::prepareBalance($fileContent);
     }
-    
+
     /**
      * Получить баланс организации за указанный период
      *
      * @param string $period
      *
-     * @return null|\App\Service\FinancialData\DTO\BalanceDTO
+     * @return null|BalanceDTO
      */
     public function getBalance(string $period): ?BalanceDTO
     {
@@ -111,11 +111,11 @@ class GIRBOSource
         }
         return PrepareDTO::prepareBalance($fileContent);
     }
-    
+
     /**
      * Получить баланс организации за последний период
      *
-     * @return null|\App\Service\FinancialData\DTO\BalanceDTO
+     * @return null|BalanceDTO
      */
     public function getLastBalance(): ?BalanceDTO
     {
@@ -126,7 +126,7 @@ class GIRBOSource
         $period = max($years);
         return $this->getBalance($period);
     }
-    
+
     /**
      * Сохранить за последний период в формате PDF
      *
@@ -139,7 +139,7 @@ class GIRBOSource
     {
         return $this->download($year, $path);
     }
-    
+
     /**
      * Аутентификация
      *
@@ -157,7 +157,7 @@ class GIRBOSource
                 'grant_type' => 'password',
             ],
         ]);
-        
+
         if (!$response) {
             Log::warning("Неудачная аутентификация на NALOG.RU\n{$this->login}:{$this->password}", [$response]);
             return false;
@@ -165,10 +165,10 @@ class GIRBOSource
         $response = json_decode($response);
         $this->accessToken = $response->access_token;
         $this->tokenType = $response->token_type;
-        
+
         return true;
     }
-    
+
     /**
      * Список файлов за период
      *
@@ -190,7 +190,7 @@ class GIRBOSource
         );
         return $response ? json_decode($response) : null;
     }
-    
+
     /**
      * Получить содержимое файла по его ключу
      *
@@ -208,7 +208,7 @@ class GIRBOSource
         ]);
         return $response ? simplexml_load_string($response) : null;
     }
-    
+
     /**
      * Получить список доступных периодов
      *
@@ -223,7 +223,7 @@ class GIRBOSource
         ]);
         return $response ? json_decode($response) : null;
     }
-    
+
     /**
      * Получить список типов отчетности
      *
@@ -238,7 +238,7 @@ class GIRBOSource
         ]);
         return $response ? json_decode($response) : null;
     }
-    
+
     /**
      * Получить список типов файлов
      *
@@ -253,7 +253,7 @@ class GIRBOSource
         ]);
         return $response ? json_decode($response) : null;
     }
-    
+
     /**
      * @param string $url
      * @param string $method
@@ -288,7 +288,7 @@ class GIRBOSource
         }
         return null;
     }
-    
+
     /**
      * Скачать отчетность за период в формате PDF
      *
@@ -301,7 +301,7 @@ class GIRBOSource
     {
         $guzzleClient = new HttpClient(['verify' => false]);
         $url = self::NALOG_RU;
-        
+
         try {
             // На сайте ищем ИД организации по ИНН
             $searchContent = $guzzleClient->request('GET', "{$url}/nbo/organizations/search?query={$this->inn}")->getBody()->getContents();

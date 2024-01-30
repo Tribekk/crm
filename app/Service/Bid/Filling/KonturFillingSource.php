@@ -2,15 +2,13 @@
 
 namespace App\Service\Bid\Filling;
 
-use App\Enums\AnketaSourceEnum;
 use App\Models\Entity\FinancialData;
 use App\Service\Bid\Periods\QuarterPeriod;
-use App\Service\Entity\FinancialData\BalanceService;
+use App\Service\FinancialData\BalanceService;
 use Carbon\Carbon;
 use App\Models\Bids\Bid;
 use App\Helpers\Helper;
 use App\Enums\GenderEnum;
-use App\Enums\LegalFormEnum;
 use App\Enums\PersonPositionEnum;
 use App\Enums\TaxationSystemEnum;
 use App\Service\Bid\DTO\AffiliateDto;
@@ -426,19 +424,24 @@ class KonturFillingSource implements FillingSourceInterface
     private function getBalances(): array
     {
         $quarters = QuarterPeriod::getQuarters(Carbon::parse($this->bid->created_at)->format('Y-m-d'));
-
-        Log::debug('$quarters', [$quarters]);
         $balances = [];
         try {
             foreach ($quarters as $quarter) {
-                Log::debug('get $quarter', [$quarter]);
-                $girboBalance = BalanceService::getBalance($this->bid->principal->inn, $quarter['year']);
-                if ($girboBalance !== null) {
-                    $balance = $girboBalance->toArray();
-                    $balance['year'] = $quarter['year'];
-                    $balance['quarter'] = $quarter['quarter'];
-                    $balances [] = (new Hydrator())->create(BalanceDto::class, $balance);
+                if ($quarter['quarter'] !== 4) {
+                    continue;
                 }
+                $balance = BalanceService::getBalance($this->bid->principal->inn, $quarter['year']);
+                if (empty($balance)) {
+                    continue;
+                }
+                $balances[] = (new Hydrator())->create(BalanceDto::class, array_merge(
+                    $balance->toArray(),
+                    $quarter
+                ));
+                Log::debug('Получены балансы с ГИРБО', array_merge(
+                    $balance->toArray(),
+                    $quarter
+                ));
             }
         } catch (\Throwable $exception) {
             Log::error('Ошибка получения балансов: ' . $exception->getMessage(), [$exception]);

@@ -141,18 +141,4 @@ class BaseFillingSource implements FillingSourceInterface
 
         return $result;
     }
-
-//    /**
-//     * Загрузить документы из предыдущей заявки
-//     *
-//     * @param string[]|null $list - список имен документов
-//     * @return array
-//     * @throws AuthException
-//     * @throws FileNotFoundException
-//     */
-//    public function fillDocuments(?array $list = null): array
-//    {
-//        // загрузить документы из предыдущей заявки
-//        return $this->previousFillingSource->fillDocuments($list);
-//    }
 }

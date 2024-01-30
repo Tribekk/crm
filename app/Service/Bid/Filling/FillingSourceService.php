@@ -77,7 +77,7 @@ class FillingSourceService
                 $contractRegionCode = $this->addressHelperService->getRegionCodeFromAddressString($contractLocation);
             }
         } catch (\Throwable $e) {
-            Log::warning("Не удалось получить код региона из адреса '{$contractLocation}'" . PHP_EOL . $e);
+            Log::warning("Не удалось получить код региона из адреса '{$contractLocation}'" . PHP_EOL . $e->getMessage());
         }
 
 
@@ -219,11 +219,10 @@ class FillingSourceService
             if ($source === DigitalFaceFillingSource::class && !config('services.work_df')) {
                 continue;
             }
-
             try {
                 /** @var FullBidDto $result */
                 $result = (new $source($this->bid))->get();
-                BidLog::log($this->bid->id, 'Получение данных по заявке ' . $source, $result);
+                BidLog::log($this->bid->id, 'Получение данных по заявке ' . $source, ['data' => $result]);
                 if ($result) {
                     break;
                 }
@@ -238,32 +237,6 @@ class FillingSourceService
             Log::error('Не удалось унаследовать данные не из одного источника ' . $this->bid->number_request);
         }
     }
-
-//    /**
-//     * Наполнить документы из источника
-//     *
-//     * @return void
-//     */
-//    public function fillDocuments(): void
-//    {
-//        foreach (self::SOURCES as $source) {
-//            // TODO при переходе на работу с ЦП убрать
-//            if ($source === DigitalFaceFillingSource::class && !config('services.work_df')) {
-//                continue;
-//            }
-//
-//            try {
-//                // получаем список документов из схемы
-//                $docList = $this->anketaFieldsService->getQuestionnaireDocumentList($this->bid)->pluck('name');
-//
-//                $result = (new $source($this->bid))->fillDocuments($docList->toArray());
-//                BidLog::log($this->bid->id, 'Скачены документы по заявке ' . $source, $result);
-//                break;
-//            } catch (\Throwable $exception) {
-//                Log::error('Ошибка при получении документов из источника ' . $source . ' по заявке ' . $this->bid->number_request . PHP_EOL, [$exception]);
-//            }
-//        }
-//    }
 
     /**
      * Заполнить все данные по заявке

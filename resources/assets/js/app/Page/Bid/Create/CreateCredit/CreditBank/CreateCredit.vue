@@ -299,15 +299,6 @@
                 </validation-provider>
               </div>
             </div>
-            <div class="col-span-12">
-              <yo-checkbox
-                v-if="purchaseNotFound"
-                v-model="auctionNotHeld"
-                @input="auctionHoldStateChange"
-                class="auction-not-held-control"
-                label="Торги еще не проведены"
-              />
-            </div>
           </div>
         </div>
       </template>
@@ -403,7 +394,6 @@ export default {
       purchaseLoading: false,
       customerLoaded: false,
       customerLoading: false,
-      auctionNotHeld: false,
       minDate: null,
       bid: {
         contractType: ContractTypesEnum.CREDIT_BANK.id,
@@ -427,9 +417,6 @@ export default {
     this.minDate = format(new Date(), "yyyy-MM-dd");
   },
   computed: {
-    finalPriceInputDisabled() {
-      return this.auctionNotHeld;
-    },
     tooltip() {
       if (this.bid.entity.inn.toString().length === 12) {
         return (this.bid.entity.shortName ? `<div><b>Краткое наименование:</b> ${this.bid.entity.shortName}</div>` : '')
@@ -568,13 +555,6 @@ export default {
         this.customerLoading = false;
       })
     },
-
-    auctionHoldStateChange(auctionNotHeld) {
-      if (auctionNotHeld) {
-        this.bid.customer.finalPrice = parseFloat(this.bid.customer.startPrice);
-      }
-    },
-
     /**
      * Создание заявки
      */

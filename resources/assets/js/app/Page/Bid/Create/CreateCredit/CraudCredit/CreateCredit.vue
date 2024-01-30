@@ -289,7 +289,7 @@ export default {
       ApiBidService.create(this.bid).then(result => {
         this.$refs.modalLoaderCreatingBid.hide();
         this.$router.push({
-          name: "client-bid-card",
+          name: 'client-bid-new',
           params: {id: result.bidId},
           query: {new: true}
         });

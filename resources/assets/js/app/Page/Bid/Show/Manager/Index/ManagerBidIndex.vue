@@ -174,18 +174,6 @@
 
             <li class="nav-item">
               <router-link
-                :to="{name:'manager-bid-card'}"
-                class="nav-link py-4 cursor-pointer"
-                exact-active-class="active"
-                exact
-              >
-                <svg-home class="lucide w-4 h-4 mr-2"/>
-                Карточка
-              </router-link>
-            </li>
-
-            <li class="nav-item">
-              <router-link
                 :to="{name:'manager-bid'}"
                 class="nav-link py-4 cursor-pointer"
                 exact-active-class="active"

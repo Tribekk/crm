@@ -77,7 +77,6 @@ let AdminAgentsActShowActs = () => import("@app/Page/Admin/AgentActs/List/Index.
 
 const ClientBidIndex = () => import("@app/modules/Client/Bid/New/ClientBidIndex.vue");
 const ClientQuestionnaire = () => import("@app/modules/Client/Bid/New/Questionnaire/ClientQuestionnaire.vue");
-const BidCard = () => import("@app/modules/Client/Bid/New/Card/Card.vue");
 const ClientBalances = () => import("@app/modules/Client/Bid/New/Balances/ClientBalances.vue");
 const ClientDocuments = () => import("@app/modules/Client/Bid/New/Documents/ClientDocuments/ClientDocuments.vue");
 const ClientOffer = () => import("@app/modules/Client/Bid/New/Offer/Offer.vue");
@@ -89,7 +88,6 @@ let BidComments = () => import ('@app/modules/Client/Bid/View/Comments/Index.vue
 // MANAGER BID
 const ManagerBidIndex = () => import("@app/Page/Bid/Show/Manager/Index/ManagerBidIndex.vue");
 const ManagerBidQuestionnaire = () => import("@app/Page/Bid/Show/Manager/Questionnaire/ClientQuestionnaire.vue");
-const ManagerBidCard = () => import("@app/Page/Bid/Show/Manager/Card/Card.vue");
 const ManagerBidBalances = () => import("@app/Page/Bid/Show/Manager/Balances/ClientBalances.vue");
 const ManagerBidDocuments = () => import("@app/Page/Bid/Show/Manager/Documents/ClientDocuments/ClientDocuments.vue");
 const ManagerBidDiscussions = () => import('@app/Page/Bid/Show/Manager/Discussions/Discussions.vue');
@@ -222,15 +220,6 @@ const router = new Router({
             }
           },
           {
-            path: "card",
-            name: "manager-bid-card",
-            component: ManagerBidCard,
-            meta: {
-              title: 'Анкета',
-              isBidSubPage: true,
-            },
-          },
-          {
             path: "questionnaire",
             name: "manager-bid",
             component: ManagerBidQuestionnaire,
@@ -324,15 +313,6 @@ const router = new Router({
               title: "История заявки",
               isBidSubPage: true,
             }
-          },
-          {
-            path: "card",
-            name: "client-bid-card",
-            component: BidCard,
-            meta: {
-              title: 'Анкета',
-              isBidSubPage: true,
-            },
           },
           {
             path: "questionnaire",

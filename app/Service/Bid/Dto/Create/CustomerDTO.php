@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service\Bid\Dto\Create;
+namespace App\Service\Bid\DTO\Create;
 
 class CustomerDTO
 {

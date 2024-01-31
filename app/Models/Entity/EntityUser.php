@@ -2,6 +2,7 @@
 
 namespace App\Models\Entity;
 
+use App\Models\User;
 use Carbon\Carbon;
 use App\Enums\UserTypeEnum;
 use Illuminate\Support\Facades\Hash;
@@ -12,11 +13,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 /**
  * App\Admin
  *
- * @property int                     $id
- * @property integer                 $user_id   Пользователь
- * @property integer                 $entity_id Организация
- * @property-read \App\Models\User   $user      Пользователь
- * @property-read \App\Models\Entity $entity    Организация
+ * @property int         $id
+ * @property integer     $user_id   Пользователь
+ * @property integer     $entity_id Организация
+ * @property-read User   $user      Пользователь
+ * @property-read Entity $entity    Организация
  */
 class EntityUser extends Model
 {

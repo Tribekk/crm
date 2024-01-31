@@ -12,7 +12,6 @@ use App\Models\Bids\Bid;
 use App\Service\Bid\DataSpread\DataSpreader;
 use App\Service\Bid\Documents\BidDocumentService;
 use App\Service\Bid\PackageOfDocuments\Questionnaire\QuestionnairePackage;
-use App\Service\Bid\PackageOfDocuments\Services\PackageService;
 use App\Service\Bid\Updating\QuestionnaireBidUpdater;
 use Carbon\Carbon;
 use App\Models\User;
@@ -23,16 +22,14 @@ use App\Enums\BidStatusEnum;
 use App\Enums\EntityTypeEnum;
 use App\Enums\ContractTypeEnum;
 use ClassTransformer\Exceptions\ClassNotFoundException;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Service\Entity\EntityService;
 use ClassTransformer\ClassTransformer;
-use App\Service\Bid\Dto\Create\BidDTO;
+use App\Service\Bid\DTO\Create\BidDTO;
 use App\Service\Entity\DTO\CreateEntity;
-use App\Service\Bid\Dto\Base\BidSmallDTO;
+use App\Service\Bid\DTO\Base\BidSmallDTO;
 use Modules\BidLogger\BidLog;
-use App\Models\Bids\BidLog as BidHistory;
 
 /**
  * Class BidService
@@ -62,8 +59,8 @@ class BidService
     /**
      * Создание групповой заявки
      *
-     * @param \App\Service\Bid\DTO\Create\BidDTO $dto
-     * @param User                               $user
+     * @param BidDTO $dto
+     * @param User   $user
      *
      * @return array<Bid>
      * @throws ClassNotFoundException

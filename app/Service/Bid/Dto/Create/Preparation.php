@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Service\Bid\Dto\Create;
+namespace App\Service\Bid\DTO\Create;
 
 use App\Models\Bids\Bid;
-use App\Models\Entity;
+use App\Models\Entity\Entity;
 use Illuminate\Support\Collection;
 
 class Preparation
 {
     /**
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      *
-     * @return \App\Service\Bid\DTO\Create\BidDTO
+     * @return BidDTO
      */
     public function fromBid(Bid $bid): BidDTO
     {
@@ -48,9 +48,9 @@ class Preparation
     }
 
     /**
-     * @param \App\Models\Entity $principal
+     * @param Entity $principal
      *
-     * @return \App\Service\Bid\DTO\Create\PrincipalDTO
+     * @return PrincipalDTO
      */
     private function preparePrincipal(Entity $principal): PrincipalDTO
     {
@@ -67,7 +67,7 @@ class Preparation
     }
 
     /**
-     * @param null|\App\Models\Entity $customer
+     * @param null|Entity $customer
      *
      * @return ?CustomerDTO
      */
@@ -90,7 +90,7 @@ class Preparation
     }
 
     /**
-     * @param \App\Models\Bids\Bid $bid
+     * @param Bid $bid
      *
      * @return \Illuminate\Support\Collection
      */

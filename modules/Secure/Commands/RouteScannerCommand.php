@@ -4,10 +4,8 @@ namespace Modules\Secure\Commands;
 
 use App\Enums\AgentStatusEnum;
 use App\Enums\AgentSubUserAccessTypeEnum;
-use App\Models\AdminUser;
-use App\Models\AgentSubUser;
 use App\Models\AgentUser;
-use App\Models\Entity;
+use App\Models\Entity\Entity;
 use App\Models\User;
 use Illuminate\Routing\Router;
 use Illuminate\Console\Command;
@@ -15,9 +13,6 @@ use Illuminate\Support\Facades\Hash;
 use Modules\Secure\Analyze\RouteScanner;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Modules\Secure\Analyze\Report\Html\Reporter as HtmlReporter;
-use function count;
-use function mb_strlen;
-use function str_starts_with;
 
 #[AsCommand(name: 'test:secure-route')]
 class RouteScannerCommand extends Command
@@ -28,21 +23,21 @@ class RouteScannerCommand extends Command
      * @var string
      */
     protected $name = 'test:secure-route';
-    
-    
+
+
     /**
      * The console command description.
      *
      * @var string
      */
     protected $description = 'Проверка безопасности всех енд-поинтов';
-    
+
     private RouteScanner $scanner;
-    
+
     /**
      * Create a new route command instance.
      *
-     * @param \Illuminate\Routing\Router $router
+     * @param Router $router
      *
      * @return void
      */
@@ -52,7 +47,7 @@ class RouteScannerCommand extends Command
         $this->scanner = new RouteScanner($router);
         $this->createUsers();
     }
-    
+
     /**
      * Execute the console command.
      *
@@ -61,19 +56,19 @@ class RouteScannerCommand extends Command
     public function handle()
     {
         $startTime = microtime(true);
-        
+
         $routes = $this->scanner
             ->scan()
             ->tests()
             ->arguments()
             ->http()
             ->get();
-        
+
         $time = microtime(true) - $startTime;
-        
+
         $this->alert($routes->count() . ' counts');
         $this->alert($time . ' sec');
-        
+
         (new HtmlReporter(base_path()))->generate($routes);
     }
 
@@ -84,7 +79,7 @@ class RouteScannerCommand extends Command
      */
     public function createUsers()
     {
-       
+
         $curator = User::create(
             [
                 'fio' => 'Тестовый Куратор Куратович',
@@ -94,11 +89,11 @@ class RouteScannerCommand extends Command
                 'password' => Hash::make('q8V-SmS-jBQ-2FD'),
             ]
         );
-        AdminUser::create(
-            [
-                'user_id' => $curator->id,
-            ]
-        );
+//        AdminUser::create(
+//            [
+//                'user_id' => $curator->id,
+//            ]
+//        );
 
         // Create agent
         $user = \App\Models\User::create(
@@ -135,17 +130,17 @@ class RouteScannerCommand extends Command
                 'password' => bcrypt('q8V-SmS-jBQ-2FD'),
             ]
         );
-        AgentSubUser::query()->create(
-            [
-                'agent_id' => $agent->id,
-                'user_id' => $user->id,
-                'access_type' => AgentSubUserAccessTypeEnum::ACCESS_OWN,
-                'has_set_employee_to_bid' => false,
-                'has_create_bid' => false,
-                'has_reward_edit' => false,
-                'type' => 'employee',
-            ]
-        );
+//        AgentSubUser::query()->create(
+//            [
+//                'agent_id' => $agent->id,
+//                'user_id' => $user->id,
+//                'access_type' => AgentSubUserAccessTypeEnum::ACCESS_OWN,
+//                'has_set_employee_to_bid' => false,
+//                'has_create_bid' => false,
+//                'has_reward_edit' => false,
+//                'type' => 'employee',
+//            ]
+//        );
 
 
     }

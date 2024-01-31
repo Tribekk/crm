@@ -4,7 +4,7 @@ namespace App\Service\Act\Documents;
 
 use App\Enums\BidTypeEnum;
 use App\Enums\TaxSystemEnum;
-use App\Models\Entity;
+use App\Models\Entity\Entity;
 use App\Helpers\Helper;
 use App\Models\AgentUser;
 use App\Helpers\WordFormatters;
@@ -14,7 +14,6 @@ use App\Service\Agent\Acts\DTO\BidDTO;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpWord\TemplateProcessor;
 use App\Service\Documents\DocumentAbstract;
-use App\Service\Documents\Agents\AbstractAgentDocument;
 use Carbon\Carbon;
 
 /**
@@ -48,7 +47,7 @@ class AgentActDocument extends AbstractAgentDocument
     protected ActDTO $dto;
 
     /**
-     * @var \App\Models\Entity
+     * @var Entity
      */
     protected Entity $agentEntity;
 
@@ -113,7 +112,7 @@ class AgentActDocument extends AbstractAgentDocument
     /**
      * @param string $fileName
      *
-     * @return \App\Service\Documents\Agents\Catalog\AgentActDocument
+     * @return AgentActDocument
      */
     public function setFileName(string $fileName): AgentActDocument
     {
@@ -258,7 +257,7 @@ class AgentActDocument extends AbstractAgentDocument
      *
      * @return null|string
      */
-    public function get(?array $attr): ?string
+    public function get(array|null $attr = null): ?string
     {
         return $this->getPath();
     }

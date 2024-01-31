@@ -16,7 +16,7 @@ use App\BPMS\Bid\BidBpmGateway;
 use App\Service\Bid\BidService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
-use App\Service\Bid\Dto\Create\BidDTO;
+use App\Service\Bid\DTO\Create\BidDTO;
 use App\Http\Requests\Bid\BidStoreRequest;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 

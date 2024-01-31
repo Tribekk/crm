@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service\Bid\Dto\Base;
+namespace App\Service\Bid\DTO\Base;
 
 /**
  *
@@ -14,11 +14,12 @@ class BidSmallDTO
     /**
      * @param mixed $args
      *
-     * @return \App\Service\Bid\DTO\Base\BidSmallDTO
+     * @return BidSmallDTO
      */
-    public function transform($args)
+    public function transform($args): static
     {
         $this->contractType = $args['contractType'];
         $this->bidType = $args['bidType'] ?? null;
+        return $this;
     }
 }

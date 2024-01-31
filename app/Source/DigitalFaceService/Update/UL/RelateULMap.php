@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Source\DigitalFaceService\Update\UL;
 
-use App\Models\Entity;
-use App\Models\Person;
+use App\Models\Entity\Entity;
+use App\Models\Entity\Person;
 use App\Models\JSONStructures\Shareholder\Share;
 use App\Source\DigitalFaceService\Update\AbstractUpdateMap;
 

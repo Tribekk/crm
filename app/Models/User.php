@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\UserTypeEnum;
+use App\Models\Entity\EntityUser;
 use Illuminate\Database\Eloquent\Collection;
 use Ramsey\Uuid\Uuid;
 use Laravel\Sanctum\HasApiTokens;
@@ -46,7 +47,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @property mixed $two_factor_confirmed_at
  * @property string $timezone Часовой пояс
  *
- * @property-read \App\Models\EntityUser|null $entityUser
+ * @property-read EntityUser|null $entityUser
  * @property-read Collection|ModelNote[] $notes Заметки
  */
 class User extends Authenticatable

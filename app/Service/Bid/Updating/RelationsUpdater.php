@@ -2,74 +2,48 @@
 
 namespace App\Service\Bid\Updating;
 
-use App\Models\Bid;
-use App\Models\Person;
-use App\Models\Entity;
+use App\Enum\Bid\Documents\DocumentTypeEnum;
+use App\Models\Bids\Bid;
+use App\Models\Entity\Entity;
 use App\Helpers\Helper;
-use App\Models\Shareholder;
+use App\Models\Entity\Person;
+use App\Models\Entity\Shareholder;
+use Exception;
 use Illuminate\Support\Str;
 use App\Enums\PersonTypeEnum;
-use App\Enums\DocumentTypeEnum;
 use Illuminate\Support\Facades\DB;
 
 class RelationsUpdater
 {
-    
+
     /**
-     * @param \App\Models\Bid $bid
-     * @param array           $data
+     * @param Bid   $bid
+     * @param array $data
      *
      * @return void
-     * @throws \Exception
+     * @throws Exception
      */
     public function delete(Bid $bid, array $data): void
     {
         # Наименования связи(relation) будет префиксом в каждом ключе, через dot notation
         # Например shareholder.fullName
         $relationName = (string)Str::of(array_keys($data)[0])->before('.');
-        
+
         $data = collect($data)->mapWithKeys(function ($value, $key) {
             $filteredKey = Helper::customSnake((string)Str::of($key)->after('.'));
             return [$filteredKey => $value];
         })->toArray();
-        
+
         match ($relationName) {
             'shareholder' => $this->deleteShareholder($bid, $data['inn']),
             'beneficiary' => $this->deleteBeneficiary($bid, $data['inn']),
         };
     }
-    
-    
+
     /**
-     * @param \App\Models\Bid $bid
-     * @param array           $data
-     * @param null|string     $originalInn - ИНН той записи, которую требуется обновить.
-     *                                       Если не указано ИНН берется из массива data.
-     *                                       Сделано для того чтобы можно было обновить ИНН у какой либо записи
-     *
-     * @return void
-     */
-    public function createOrUpdate(Bid $bid, array $data, string $originalInn = null): void
-    {
-        # Наименования связи(relation) будет префиксом в каждом ключе, через dot notation
-        # Например shareholder.fullName
-        $relationName = (string)Str::of(array_keys($data)[0])->before('.');
-        
-        $data = collect($data)->mapWithKeys(function ($value, $key) {
-            $filteredKey = Helper::customSnake((string)Str::of($key)->after('.'));
-            return [$filteredKey => $value];
-        })->toArray();
-        
-        match ($relationName) {
-            'shareholder' => $this->createOrUpdateShareholder($bid, $data, $originalInn),
-            'beneficiary' => $this->createOrUpdateBeneficiary($bid, $data, $originalInn),
-        };
-    }
-    
-    /**
-     * @param \App\Models\Bid $bid
-     * @param array           $data
-     * @param null|string     $originalInn
+     * @param Bid         $bid
+     * @param array       $data
+     * @param null|string $originalInn
      *
      * @return void
      */
@@ -78,27 +52,27 @@ class RelationsUpdater
         if (empty($data['inn'])) {
             return;
         }
-        
+
         DB::transaction(function () use ($bid, $data, $originalInn) {
-            
+
             /** @var Shareholder $shareholder */
             $shareholder = $bid->principal->shareholders->load('unit')
                 ->first(function (Shareholder $holder) use ($originalInn) {
                     return $holder->unit->inn === $originalInn;
                 });
-            
+
             if ($shareholder === null) {
                 $holderType = Helper::isIP($originalInn) ? Person::class : Entity::class;
                 $shareholder = new Shareholder(['entity_id' => $bid->principal->id, 'shareholder_type' => $holderType]);
-                
+
                 $unit = new $holderType(['inn' => $data['inn']]);
             } else {
                 $unit = $shareholder->unit;
             }
-            
+
             if ($unit instanceof Person) {
                 $parts = Helper::getFioClient($data['full_name']);
-                
+
                 $unit->fill(
                     [
                         'first_name' => $data['first_name'] ?? $parts['firstName'],
@@ -113,7 +87,7 @@ class RelationsUpdater
                 $unit->short_name = $data['full_name'];
                 $unit->inn = $data['inn'];
             }
-            
+
             $unit->save();
             $shareholder->unit()->associate($unit);
             $shareholder->is_resident = $data['is_resident'] ?? true;
@@ -121,13 +95,13 @@ class RelationsUpdater
             $shareholder->save();
         });
     }
-    
+
     /**
-     * @param \App\Models\Bid $bid
-     * @param string          $inn
+     * @param Bid    $bid
+     * @param string $inn
      *
      * @return void
-     * @throws \Exception
+     * @throws Exception
      */
     protected function deleteShareholder(Bid $bid, string $inn): void
     {
@@ -136,18 +110,18 @@ class RelationsUpdater
             ->first(function (Shareholder $holder) use ($inn) {
                 return $holder->unit->inn === $inn;
             });
-        
+
         if ($shareholder === null) {
             return;
         }
-        
+
         $shareholder->delete();
     }
-    
+
     /**
-     * @param \App\Models\Bid $bid
-     * @param array           $data
-     * @param null|string     $originalInn
+     * @param Bid         $bid
+     * @param array       $data
+     * @param null|string $originalInn
      *
      * @return void
      */
@@ -156,15 +130,15 @@ class RelationsUpdater
         if (empty($data['inn'])) {
             return;
         }
-        
+
         DB::transaction(function () use ($bid, $data, $originalInn) {
             /** @var Person $beneficiary */
             $beneficiary = $bid->principal->beneficiaries()->where('inn', $originalInn)->first();
-            
+
             if ($beneficiary === null) {
                 $beneficiary = new Person(['type' => PersonTypeEnum::BENEFICIARY]);
             }
-            
+
             $beneficiary->first_name = $data['first_name'];
             $beneficiary->last_name = $data['last_name'];
             $beneficiary->middle_name = $data['middle_name'];
@@ -196,16 +170,16 @@ class RelationsUpdater
             $beneficiary->can_decide = $data['can_decide'] ?? false;
             $beneficiary->can_influence_profit = $data['can_influence_profit'] ?? false;
             $beneficiary->can_influence_decisions = $data['can_influence_decision'] ?? false;
-            
+
             $beneficiary->save();
-            
+
             $bid->principal->persons()->syncWithoutDetaching([$beneficiary->id]);
         });
     }
-    
+
     /**
-     * @param \App\Models\Bid $bid
-     * @param string          $inn
+     * @param Bid    $bid
+     * @param string $inn
      *
      * @return void
      */
@@ -215,12 +189,12 @@ class RelationsUpdater
         $beneficiary = $bid->principal->beneficiaries()
             ->where('inn', $inn)
             ->first();
-        
+
         if ($beneficiary === null) {
             return;
         }
-        
+
         $beneficiary->delete();
     }
-    
+
 }

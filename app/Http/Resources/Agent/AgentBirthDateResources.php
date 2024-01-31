@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Agent;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Entity\Entity;
+use App\Models\User;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -13,8 +13,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Сокращенная информация о агенте
  *
- * @mixin \App\Models\User
- * @mixin \App\Models\Entity
+ * @mixin User
+ * @mixin Entity
  *
  * @package App\Http\Resources\Agent
  * @author  yzen.dev
@@ -38,5 +38,5 @@ class AgentBirthDateResources extends JsonResource
             'birthDate' => $this->birth_date,
         ];
     }
-    
+
 }

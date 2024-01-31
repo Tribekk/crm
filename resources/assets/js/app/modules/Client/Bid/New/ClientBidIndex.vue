@@ -12,15 +12,6 @@
                   Заявка № {{ bid.number_request }}
                   <bid-badges/>
                 </h1>
-                <button
-                  v-if="isRemovable"
-                  @click="removeBidConfirm"
-                  title="Удалить заявку"
-                  class=" cursor-pointer text-red-700"
-                >
-                  <svg-trash class="lucide w-4 h-4 mr-2"/>
-                  Удалить
-                </button>
               </div>
 
               <div class="create-bid-dashboard-description">
@@ -435,23 +426,11 @@ export default {
     showHistory() {
       return this.$store.getters['user/isAgent'] || this.$store.getters['user/hasPermission'](['bids.history'])
     },
-    /**
-     * Доступно ли удаление заявки
-     *
-     * @returns {boolean}
-     */
-    isRemovable() {
-      return this.bid.id != null
-        && this.bid.status === BidStatusEnum.STATUS_DRAFT.id
-        && !this.$store.getters['user/userForSign'];
-    },
-
     showMenu() {
       return (
-        this.isRemovable || this.showUrgencyLevel
+        this.showUrgencyLevel
       );
     },
-
     showUrgencyLevel() {
       return BidStatusEnum.from(this.bid.status).in(
         BidStatusEnum.STATUS_PASSED_TO_BANK,
@@ -463,7 +442,6 @@ export default {
         BidStatusEnum.STATUS_PROPOSAL_ACCEPTED
       );
     },
-
     shouldDisplayRefusalReasons() {
       if (!this.bid.reasons_refusal) {
         return false;
@@ -518,24 +496,6 @@ export default {
         this.fieldsLoaded = true;
       }).then(() => this.bidLoaded = true).finally(() => this.$loader.hide())
     },
-    removeBidConfirm() {
-      return ConfirmModal.show({
-        title: "Удаление заявки",
-        message: "Вы уверены, что хотите удалить заявку?",
-        confirmHandler: () => {
-          ConfirmModal.hide();
-          this.removeBid(this.bid.id);
-        },
-      });
-    },
-    removeBid(bidId) {
-      return ApiBidService.remove(bidId).then(() => {
-        this.$router.push({name: "bid-list"});
-      }).catch((error) => {
-        console.error(error);
-      });
-    },
-
     shouldDisplayProcessingStatus(bid) {
       if (!this.isMultiBankMasterBid && bid.id !== this.bid.id) {
         return false;

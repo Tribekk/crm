@@ -11,7 +11,7 @@
     <template v-if="showClientDecline">
       <button
         @click="clientDeclineConfirm"
-        class="btn btn-warning"
+        class="btn btn-secondary"
       >
         Неактуальна
       </button>
@@ -32,6 +32,14 @@
         Принять предложение
       </button>
     </template>
+    <template v-if="showRemove">
+      <button
+        @click="removeConfirm"
+        class="btn btn-secondary"
+      >
+        Удалить заявку
+      </button>
+    </template>
   </div>
 </template>
 
@@ -43,6 +51,7 @@ import {
 import ApiBidService from "@/js/api/Bid/BidService";
 import ApiBidStatusService from "@/js/api/Bid/BidStatusService";
 import NotActualModal from "@app/components/Business/Modals/NotActualModal";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 
 export default {
   name: "ClientBidStatusActions",
@@ -60,6 +69,11 @@ export default {
     ...mapGetters({
       bid: 'bid/bid',
     }),
+    /**
+     * Доступен ли отказ клиента по заявке
+     *
+     * @returns {boolean}
+     */
     showClientDecline() {
       return (
           this.bid.status === BidStatusEnum.STATUS_DRAFT.id
@@ -69,6 +83,16 @@ export default {
           || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
           || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id
       );
+    },
+    /**
+     * Доступно ли удаление заявки
+     *
+     * @returns {boolean}
+     */
+    showRemove() {
+      return !!this.bid.id
+        && this.bid.status === BidStatusEnum.STATUS_DRAFT.id
+        && !this.$store.getters['user/userForSign'];
     },
   },
   methods: {
@@ -128,6 +152,29 @@ export default {
     clientDecline(bidId, data) {
       return ApiBidStatusService.clientDecline(bidId, data).then(() => {
         this.$router.push({name: "bid-list"});
+      }).catch((error) => {
+        console.error(error);
+      });
+    },
+    /**
+     * Удаление заявки: диалоговое окно
+     */
+    removeConfirm() {
+      return ConfirmModal.show({
+        title: 'Удаление заявки',
+        message: 'Вы уверены, что хотите удалить заявку?',
+        confirmHandler: () => {
+          ConfirmModal.hide();
+          this.removed();
+        },
+      });
+    },
+    /**
+     * Удаление заявки
+     */
+    removed() {
+      return ApiBidStatusService.removed(this.bid.id).then(() => {
+        this.$router.push({name: 'bid-list'});
       }).catch((error) => {
         console.error(error);
       });

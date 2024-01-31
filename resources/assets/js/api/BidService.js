@@ -4,13 +4,11 @@ Server.Init();
 
 export default class ApiBidService {
   static create(data) {
-    return Server.post('/bids/create', data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return Server.post('/bids/create', data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   /**
@@ -18,33 +16,19 @@ export default class ApiBidService {
    * @returns {Promise<unknown>}
    */
   static getUsedPrincipalsList() {
-    return Server.get('/bids/get-used-principals-list')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return Server.get('/bids/get-used-principals-list').then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static upload(id, bankSlug, abandoned = false) {
-    return Server.post('/bids/' + id + '/upload', {bankSlug, abandoned})
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static remove(id) {
-    return Server.delete(`/bids/${ id }`)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error)
-      })
+    return Server.post('/bids/' + id + '/upload', {bankSlug, abandoned}).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   /**
@@ -54,85 +38,72 @@ export default class ApiBidService {
    * @returns {Promise<*>}
    */
   static async getScore(bidId) {
-    return await Server.get('/bids/' + bidId + '/scoring')
-      .then(response => {
-        return Promise.resolve(response.data);
-      })
-      .catch((error) => {
-        return error.response ?? null;
-      })
+    return await Server.get('/bids/' + bidId + '/scoring').then(response => {
+      return Promise.resolve(response.data);
+    }).catch((error) => {
+      return error.response ?? null;
+    })
   }
+
   static async selectOffer(bidId, data) {
-    return await Server.post(`/bids/${ bidId }/bank/select`, data)
-      .then(response => {
-        return response.status === 200;
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post(`/bids/${bidId}/bank/select`, data).then(response => {
+      return response.status === 200;
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
+
   static async all(data) {
-    return await Server.post('/bids', data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/bids', data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
+
   static async getAgents(data) {
-    return await Server.post('/bids/agents', data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/bids/agents', data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async syncFromBank(id) {
-    return await Server.get('/bids/' + id + '/sync')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error)
-      })
+    return await Server.get('/bids/' + id + '/sync').then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error)
+    })
   }
 
   static async turnFavorite(id) {
-    return await Server.post('/bids/' + id + '/favorite')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/bids/' + id + '/favorite').then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async getBidsComments(ids) {
     return await Server.post('/bids/comments', {
       subjectType: 'bid',
       subjectIds: ids,
+    }).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
     })
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
   }
 
   static async getBidsMessages(ids) {
     return await Server.post('/bids/discussion', {
       bidIds: ids,
+    }).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
     })
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
   }
 
   static async getBidComments(id) {
@@ -141,49 +112,40 @@ export default class ApiBidService {
         subjectType: 'bid',
         subjectId: id,
       }
+    }).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
     })
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
   }
 
   static async setBidComment(bidId, data) {
-    return await Server.post('/bids/' + bidId + '/comments', data)
-      .then(response => {
-        return Promise.resolve(response.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/bids/' + bidId + '/comments', data).then(response => {
+      return Promise.resolve(response.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static verificationPassed(bidId) {
-    return Server.get(`/bids/${bidId}/verify`)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return Server.get(`/bids/${bidId}/verify`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async getBidHistoryYoRobot(id) {
-    return await Server.get('/bids/' + id + '/history/yoRobot')
-      .then(response => {
-        return Promise.resolve(response.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.get('/bids/' + id + '/history/yoRobot').then(response => {
+      return Promise.resolve(response.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static getBidAgentInfo(id) {
-    return Server.get('/bids/' + id + '/agent-info')
-      .then(response => {
-        return Promise.resolve(response.data.data.info);
-      });
+    return Server.get('/bids/' + id + '/agent-info').then(response => {
+      return Promise.resolve(response.data.data.info);
+    });
   }
 }

@@ -103,4 +103,18 @@ export default class ApiBidStatusService {
       return Promise.reject(error.response ?? null);
     });
   }
+
+  /**
+   * Выдана
+   *
+   * @param id
+   * @returns {Promise<*>}
+   */
+  static removed(id) {
+    return Server.post(`/bids/${id}/status/removed`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    });
+  }
 }

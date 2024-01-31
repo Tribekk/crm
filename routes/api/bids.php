@@ -56,6 +56,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                             Route::post('matching', [BidStatusController::class, 'matching']);
                             Route::post('decline', [BidStatusController::class, 'decline']);
                             Route::post('client-decline', [BidStatusController::class, 'clientDecline']);
+                            Route::post('removed', [BidStatusController::class, 'removed']);
                         });
 
                     Route::prefix('schema')

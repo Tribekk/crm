@@ -203,4 +203,19 @@ class BidStatusService
         $bid->save();
         return $bid->status;
     }
+
+    /**
+     * Удалить заявку
+     *
+     * @param Bid    $bid
+     *
+     * @return int
+     */
+    public function removed(Bid $bid): int
+    {
+        BidEvent::changeStatus($bid, BidStatusEnum::REMOVED);
+        $bid->status = BidStatusEnum::REMOVED;
+        $bid->save();
+        return $bid->status;
+    }
 }

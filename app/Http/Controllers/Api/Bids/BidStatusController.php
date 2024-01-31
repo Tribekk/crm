@@ -26,7 +26,8 @@ class BidStatusController extends Controller
      */
     public function __construct(
         private readonly BidStatusService $service
-    ) {
+    )
+    {
 
     }
 
@@ -160,5 +161,17 @@ class BidStatusController extends Controller
     public function clientDecline(Bid $bid, ClientDeclineRequest $request): JsonResponse
     {
         return ApiResponse::success($this->service->clientDecline($bid, $request->reason));
+    }
+
+    /**
+     * Удалить заявку
+     *
+     * @param Bid $bid
+     *
+     * @return JsonResponse
+     */
+    public function removed(Bid $bid): JsonResponse
+    {
+        return ApiResponse::success($this->service->removed($bid));
     }
 }

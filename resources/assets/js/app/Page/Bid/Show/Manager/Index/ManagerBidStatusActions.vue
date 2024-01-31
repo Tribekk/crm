@@ -70,6 +70,14 @@
         Отказ клиента
       </button>
     </template>
+    <template v-if="showRemove">
+      <button
+        @click="removeConfirm"
+        class="btn btn-secondary"
+      >
+        Удалить заявку
+      </button>
+    </template>
     <template v-if="isVerifyButtonEnabled">
       <button
         @click="verificationPassed"
@@ -142,6 +150,16 @@ export default {
         this.BidStatusEnum.STATUS_CLIENT_DECLINED.id,
         this.BidStatusEnum.STATUS_BANK_DECLINED.id,
       ].includes(this.bid.status);
+    },
+    /**
+     * Доступно ли удаление заявки
+     *
+     * @returns {boolean}
+     */
+    showRemove() {
+      return !!this.bid.id
+        && this.bid.status === BidStatusEnum.STATUS_DRAFT.id
+        && !this.$store.getters['user/userForSign'];
     },
   },
   created() {
@@ -293,6 +311,29 @@ export default {
     notActual(data) {
       return ApiBidStatusService.clientDecline(this.bid.id, data).then(() => {
         this.$router.push({name: "manager-bid-list"});
+      }).catch((error) => {
+        console.error(error);
+      });
+    },
+    /**
+     * Удаление заявки: диалоговое окно
+     */
+    removeConfirm() {
+      return ConfirmModal.show({
+        title: 'Удаление заявки',
+        message: 'Вы уверены, что хотите удалить заявку?',
+        confirmHandler: () => {
+          ConfirmModal.hide();
+          this.removed();
+        },
+      });
+    },
+    /**
+     * Удаление заявки
+     */
+    removed() {
+      return ApiBidStatusService.removed(this.bid.id).then(() => {
+        this.$router.push({name: 'bid-list'});
       }).catch((error) => {
         console.error(error);
       });

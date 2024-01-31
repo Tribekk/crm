@@ -27,26 +27,6 @@ export default class ApiBidService {
       })
   }
 
-  static updateFieldBid(data) {
-    return Server.post(`/bids/${ data.bidId }/update-field`, data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static toggleUrgency(bidId) {
-    return Server.post(`/bids/${ bidId }/toggle-urgency`)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
   static upload(id, bankSlug, abandoned = false) {
     return Server.post('/bids/' + id + '/upload', {bankSlug, abandoned})
       .then(response => {
@@ -82,83 +62,6 @@ export default class ApiBidService {
         return error.response ?? null;
       })
   }
-
-  static removeGroupBid(groupId) {
-    return Server.delete(`/group-bid/` + groupId + `/remove`)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error)
-      })
-  }
-
-  static returnedToRework(id, comment) {
-    return Server.post(`/bids/${ id }/status/return-to-rework`, { comment })
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static notActual(id, data) {
-    return Server.post(`/bids/${ id }/status/not-actual`, data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static bankDecline(id, reason) {
-    return Server.post(`/bids/${ id }/status/decline`, { reason })
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-  static goToReview(id) {
-    return Server.post(`/bids/${ id }/status/review`)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-  static goToProposalPreparation(id) {
-    return Server.post(`/bids/${ id }/status/proposal-preparation`)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-  static goProposalSent(id) {
-    return Server.post(`/bids/${ id }/status/proposal-sent`)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static goReleased(id) {
-    return Server.post(`/bids/${ id }/status/released`)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
   static async selectOffer(bidId, data) {
     return await Server.post(`/bids/${ bidId }/bank/select`, data)
       .then(response => {
@@ -168,7 +71,6 @@ export default class ApiBidService {
         return Promise.reject(error.response ?? null);
       })
   }
-
   static async all(data) {
     return await Server.post('/bids', data)
       .then(response => {
@@ -178,7 +80,6 @@ export default class ApiBidService {
         return Promise.reject(error.response ?? null);
       })
   }
-
   static async getAgents(data) {
     return await Server.post('/bids/agents', data)
       .then(response => {
@@ -186,46 +87,6 @@ export default class ApiBidService {
       })
       .catch((error) => {
         return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async allAbandoned(data) {
-    return await Server.post('/bids/abandoned', data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async getContinueInfo(bidId) {
-    return await Server.get('/bids/' + bidId + '/continue')
-      .then((response) => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async getBid(id) {
-    return await Server.get('/bids/' + id)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async getBidToken(id) {
-    return await Server.get('/bids/' + id + '/token')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error)
       })
   }
 
@@ -243,16 +104,6 @@ export default class ApiBidService {
     return await Server.post('/bids/' + id + '/favorite')
       .then(response => {
         return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async currentBidStatuses() {
-    return await Server.get('/bids/currentBidStatuses')
-      .then(response => {
-        return Promise.resolve(response.data);
       })
       .catch((error) => {
         return Promise.reject(error.response ?? null);
@@ -299,21 +150,6 @@ export default class ApiBidService {
       })
   }
 
-  static async getLastBidComment(id) {
-    return await Server.get('/bids/' + id + '/comments/get-last-comment', {
-      params: {
-        subjectType: 'bid',
-        subjectId: id,
-      }
-    })
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
   static async setBidComment(bidId, data) {
     return await Server.post('/bids/' + bidId + '/comments', data)
       .then(response => {
@@ -326,26 +162,6 @@ export default class ApiBidService {
 
   static verificationPassed(bidId) {
     return Server.get(`/bids/${bidId}/verify`)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async managerMe(id) {
-    return await Server.post('/bids/' + id + '/manager/me')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async curatorMe(id) {
-    return await Server.post('/bids/' + id + '/curator/me')
       .then(response => {
         return Promise.resolve(response.data.data);
       })
@@ -369,22 +185,5 @@ export default class ApiBidService {
       .then(response => {
         return Promise.resolve(response.data.data.info);
       });
-  }
-
-  static changeActiveAt(id, data) {
-    return Server.post('/bids/' + id + '/change-active', data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      });
-  }
-
-  static switchToAlternative(id) {
-    return Server.post('/bids/' + id + '/switch-to-alternative')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
   }
 }

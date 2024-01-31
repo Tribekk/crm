@@ -8,6 +8,14 @@
         Направить на рассмотрение
       </button>
     </template>
+    <template v-if="showClientDecline">
+      <button
+        @click="clientDeclineConfirm"
+        class="btn btn-warning"
+      >
+        Неактуальна
+      </button>
+    </template>
     <template v-if="bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id">
       <button
         @click="passToBank"
@@ -28,16 +36,19 @@
 </template>
 
 <script>
-
 import {mapGetters} from "vuex";
 import {
   BidStatusEnum,
 } from "@/js/api/Enums/EnumList";
 import ApiBidService from "@/js/api/Bid/BidService";
+import ApiBidStatusService from "@/js/api/Bid/BidStatusService";
+import NotActualModal from "@app/components/Business/Modals/NotActualModal";
 
 export default {
   name: "ClientBidStatusActions",
-  components: {},
+  components: {
+    NotActualModal,
+  },
   mixins: [],
   filters: {},
   data() {
@@ -49,6 +60,16 @@ export default {
     ...mapGetters({
       bid: 'bid/bid',
     }),
+    showClientDecline() {
+      return (
+          this.bid.status === BidStatusEnum.STATUS_DRAFT.id
+          || this.bid.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id
+          || this.bid.status === BidStatusEnum.STATUS_REVIEW.id
+          || this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id
+          || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
+          || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id
+      );
+    },
   },
   methods: {
     async save() {
@@ -81,6 +102,35 @@ export default {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_ACCEPTED.getId());
         this.$toast.success('Предложение принято');
       }).finally(() => this.$loader.hide());
+    },
+    /**
+     * Отказ клиента: диалоговое окно
+     */
+    clientDeclineConfirm() {
+      return NotActualModal.show({
+        title: 'Отправка заявки в отказ',
+        confirmText: 'Отправить в отказ',
+        declineText: 'Отменить',
+        bidId: this.bid.id,
+        confirmHandler: (data) => {
+          NotActualModal.hide();
+          this.clientDecline(this.bid.id, data);
+        },
+      });
+    },
+    /**
+     * Отказ клиента
+     *
+     * @param bidId
+     * @param data
+     * @returns {*}
+     */
+    clientDecline(bidId, data) {
+      return ApiBidStatusService.clientDecline(bidId, data).then(() => {
+        this.$router.push({name: "bid-list"});
+      }).catch((error) => {
+        console.error(error);
+      });
     },
   },
 }

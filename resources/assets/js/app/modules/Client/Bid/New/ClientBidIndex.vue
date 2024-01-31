@@ -13,15 +13,6 @@
                   <bid-badges/>
                 </h1>
                 <button
-                  v-if="maybeNotActual"
-                  @click="notActualConfirm"
-                  title="Отказ от заявки"
-                  class="icon-button cursor-pointer text-red-700"
-                >
-                  <svg-trash class="icon lucide w-4 h-4 mr-2"/>
-                  <label class="cursor-pointer">Неактуальна</label>
-                </button>
-                <button
                   v-if="isRemovable"
                   @click="removeBidConfirm"
                   title="Удалить заявку"
@@ -44,7 +35,7 @@
               </div>
 
               <div v-if="bid.extended.purchase" class="flex items-center mt-6">
-                <img src="@/images/emblem_gold.svg" height="24" class="mr-2">
+                <img src="@/images/emblem_gold.svg" height="24" class="mr-2" alt="">
                 <a :href="bid.extended.link" class="font-medium text-gray-700 text-xl" target="_blank">
                   {{ bid.extended.purchase }}
                 </a>
@@ -294,10 +285,8 @@ import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import SvgCircle from "@app/components/svg/SvgCircle.vue";
 import SvgBurger from "@app/components/svg/SvgBurger.vue";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
-import NotActualModal from "@app/components/Business/Modals/NotActualModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ApiBidService from "@/js/api/BidService";
-import ApiBidServiceV2 from "@/js/api/Bid/BidService";
 import SvgQuestionInCircle from "@app/components/svg/SvgQuestionInCircle.vue";
 import SvgHistory from "@app/components/svg/SvgHistory.vue";
 import {priceFilter} from "@app/util/filters";
@@ -366,7 +355,6 @@ export default {
     BankLogo,
     SvgEdit,
     SvgFinance, SvgChat, SvgFileText, BidAlerts, BidBadges,
-    NotActualModal,
   },
   mixins: [BidSaveMixin],
   filters: {
@@ -458,24 +446,9 @@ export default {
         && !this.$store.getters['user/userForSign'];
     },
 
-    /**
-     * Можно ли перевести заявку в статус "Неактуальна"
-     * @returns {boolean}
-     */
-    maybeNotActual() {
-      return (
-        this.bid.status === BidStatusEnum.STATUS_DRAFT.id
-        || this.bid.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id
-        || this.bid.status === BidStatusEnum.STATUS_REVIEW.id
-        || this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id
-        || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
-        || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id
-      );
-    },
-
     showMenu() {
       return (
-        this.isRemovable || this.maybeNotActual || this.showUrgencyLevel
+        this.isRemovable || this.showUrgencyLevel
       );
     },
 
@@ -545,18 +518,6 @@ export default {
         this.fieldsLoaded = true;
       }).then(() => this.bidLoaded = true).finally(() => this.$loader.hide())
     },
-    notActualConfirm() {
-      return this.$refs.notActualModal.show({
-        title: "Отправка заявки в отказ",
-        confirmText: "Отправить в отказ",
-        declineText: "Отменить",
-        bidId: this.bid.id,
-        confirmHandler: (data) => {
-          this.$refs.notActualModal.hide();
-          this.notActual(this.bid.id, data);
-        },
-      });
-    },
     removeBidConfirm() {
       return ConfirmModal.show({
         title: "Удаление заявки",
@@ -565,13 +526,6 @@ export default {
           ConfirmModal.hide();
           this.removeBid(this.bid.id);
         },
-      });
-    },
-    notActual(bidId, data) {
-      return ApiBidService.notActual(bidId, data).then(() => {
-        this.$router.push({name: "bid-list"});
-      }).catch((error) => {
-        console.error(error);
       });
     },
     removeBid(bidId) {

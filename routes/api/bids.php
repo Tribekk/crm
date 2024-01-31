@@ -55,7 +55,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                             Route::post('return-to-rework', [BidStatusController::class, 'returnToRework']);
                             Route::post('matching', [BidStatusController::class, 'matching']);
                             Route::post('decline', [BidStatusController::class, 'decline']);
-                            Route::post('not-actual', [BidStatusController::class, 'clientDecline']);
+                            Route::post('client-decline', [BidStatusController::class, 'clientDecline']);
                         });
 
                     Route::prefix('schema')

@@ -88,6 +88,7 @@ import {
   BidStatusEnum,
 } from "@/js/api/Enums/EnumList";
 import ApiBidService from "@/js/api/BidService";
+import ApiBidStatusService from "@/js/api/Bid/BidStatusService";
 import ReturnedToReworkModal from "@app/components/Business/Modals/ReturnedToReworkModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import NotActualModal from "@app/components/Business/Modals/NotActualModal";
@@ -153,7 +154,7 @@ export default {
      * @returns {*}
      */
     goToReview() {
-      return ApiBidService.goToReview(this.bid.id).then(() => {
+      return ApiBidStatusService.review(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_REVIEW.getId());
         this.$toast.success('Заявка взята в рассмотрение');
       }).finally(() => this.$loader.hide());
@@ -164,7 +165,7 @@ export default {
      * @returns {*}
      */
     goToProposalPreparation() {
-      return ApiBidService.goToProposalPreparation(this.bid.id).then(() => {
+      return ApiBidStatusService.proposalPreparation(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_PREPARATION.getId());
         this.$toast.success('Подготовка заявки');
       }).finally(() => this.$loader.hide());
@@ -175,7 +176,7 @@ export default {
      * @returns {*}
      */
     goProposalSent() {
-      return ApiBidService.goProposalSent(this.bid.id).then(() => {
+      return ApiBidStatusService.proposalSent(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_SENT.getId());
         this.$toast.success('Заявка одобрена');
       }).finally(() => this.$loader.hide());
@@ -186,7 +187,7 @@ export default {
      * @returns {*}
      */
     goReleased() {
-      return ApiBidService.goReleased(this.bid.id).then(() => {
+      return ApiBidStatusService.released(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_RELEASED.getId());
         this.$toast.success('Выдана');
       }).finally(() => this.$loader.hide());
@@ -204,7 +205,7 @@ export default {
         bidId: this.bid.id,
         confirmHandler: (data) => {
           ReturnedToReworkModal.hide();
-          this.returnedToRework(this.bid.id, data);
+          this.returnedToRework(data);
         },
       });
     },
@@ -215,7 +216,7 @@ export default {
      * @returns {*}
      */
     returnedToRework(comment) {
-      return ApiBidService.returnedToRework(this.bid.id, comment).then(() => {
+      return ApiBidStatusService.returnedToRework(this.bid.id, comment).then(() => {
         this.$router.push({name: "manager-bid-list"});
       }).catch((error) => {
         console.error(error);
@@ -261,7 +262,7 @@ export default {
      * @returns {*}
      */
     decline(reason) {
-      return ApiBidService.bankDecline(this.bid.id, reason).then(() => {
+      return ApiBidStatusService.decline(this.bid.id, reason).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_BANK_DECLINED.getId());
         this.$toast.success('Заявка отправлена в "Отказ"');
       }).finally(() => this.$loader.hide());
@@ -290,7 +291,7 @@ export default {
      * @returns {*}
      */
     notActual(data) {
-      return ApiBidService.notActual(this.bid.id, data).then(() => {
+      return ApiBidStatusService.clientDecline(this.bid.id, data).then(() => {
         this.$router.push({name: "manager-bid-list"});
       }).catch((error) => {
         console.error(error);

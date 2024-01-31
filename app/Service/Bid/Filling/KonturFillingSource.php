@@ -3,6 +3,7 @@
 namespace App\Service\Bid\Filling;
 
 use App\Models\Entity\FinancialData;
+use App\Service\Bid\DTO\FullBidDto;
 use App\Service\Bid\Periods\QuarterPeriod;
 use App\Service\FinancialData\BalanceService;
 use Carbon\Carbon;
@@ -16,7 +17,6 @@ use App\Service\Bid\DTO\BalanceDto;
 use App\Service\Bid\DTO\BeneficiaryDto;
 use App\Service\Bid\DTO\CompanyShareholderDto;
 use App\Service\Bid\DTO\DirectorDto;
-use App\Service\Bid\DTO\FullBidDto;
 use App\Service\Bid\DTO\LicenseDto;
 use App\Service\Bid\DTO\PersonShareholderDto;
 use App\Service\Bid\DTO\PrincipalDto;
@@ -32,6 +32,7 @@ use App\Source\Kontur\KonturSource;
 use ClassTransformer\ClassTransformer;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use ClassTransformer\Hydrator;
+use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -419,7 +420,7 @@ class KonturFillingSource implements FillingSourceInterface
      * Получить балансы
      *
      * @return array
-     * @throws \Exception
+     * @throws Exception
      */
     private function getBalances(): array
     {
@@ -453,10 +454,10 @@ class KonturFillingSource implements FillingSourceInterface
     /**
      * Сформировать данные для заполнения
      *
-     * @return FullBidDto
-     * @throws \Exception
+     * @return FullBidDto|null
+     * @throws Exception
      */
-    public function get(): FullBidDto
+    public function get(): ?FullBidDto
     {
         $fullBidDto = new FullBidDto();
 

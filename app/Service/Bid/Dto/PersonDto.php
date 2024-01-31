@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service\Bid\Dto;
+namespace App\Service\Bid\DTO;
 
 use App\Enum\Bid\Documents\DocumentTypeEnum;
 use App\Enums\GenderEnum;

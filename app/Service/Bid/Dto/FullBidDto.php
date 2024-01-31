@@ -10,49 +10,49 @@ class FullBidDto
     /**
      * Принципал
      *
-     * @var \App\Service\Bid\DTO\PrincipalDto
+     * @var PrincipalDto
      */
     public PrincipalDto $principal;
     /**
      * Директор
      *
-     * @var null|\App\Service\Bid\DTO\DirectorDto
+     * @var null|DirectorDto
      */
     public ?DirectorDto $director = null;
     /**
      * Директор
      *
-     * @var null|\App\Service\Bid\DTO\SignerDto
+     * @var null|SignerDto
      */
     public ?SignerDto $signer = null;
     /**
      * Учредители физ лица
      *
-     * @var \App\Service\Bid\DTO\PersonShareholderDto[]
+     * @var PersonShareholderDto[]
      */
     public array $personsShareholders = [];
     /**
      * Учредители юр лица
      *
-     * @var \App\Service\Bid\DTO\CompanyShareholderDto[]
+     * @var CompanyShareholderDto[]
      */
     public array $companiesShareholders = [];
     /**
      * Бенефициары
      *
-     * @var \App\Service\Bid\DTO\BeneficiaryDto[]
+     * @var BeneficiaryDto[]
      */
     public array $beneficiaries = [];
     /**
      * Лицензии принципала
      *
-     * @var \App\Service\Bid\DTO\LicenseDto[]
+     * @var LicenseDto[]
      */
     public array $licences = [];
     /**
      * Балансы
      *
-     * @var \App\Service\Bid\DTO\BalanceDto[]
+     * @var BalanceDto[]
      */
     public array $balances = [];
 }

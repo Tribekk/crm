@@ -18,7 +18,6 @@ use App\Http\Requests\Agent\DeleteAgentRateRequest;
 use App\Http\Requests\Agent\SearchAgentByNameRequest;
 use App\Http\Requests\Agent\UpdateAgentStatus;
 use App\Http\Requests\Agent\UpdatePriorityAgentStatus;
-use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Http\Resources\Agent\AgentBirthDateResources;
 use App\Http\Resources\Agent\AgentListResources;
 use App\Http\Resources\Agent\AgentRatesByBankCollection;
@@ -39,7 +38,7 @@ use ClassTransformer\Exceptions\ClassNotFoundException;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel;
 use ManagerService;
 use ReflectionException;
@@ -295,7 +294,16 @@ class AgentController extends Controller
     {
         $agent->addEventLogs('change-status-agent');
         $this->agentService->updateStatus($agent, AgentStatusEnum::from($request->status));
-        $agent->user->notify(new ChangeAgentStatusNotification($agent));
+        try {
+            $agent->user->notify(new ChangeAgentStatusNotification($agent));
+        } catch (Exception $exception) {
+            Log::error("Не удалось отправить уведомление на {$agent->user->email}" . PHP_EOL, [
+                'message' => $exception->getMessage(),
+                'user' => $agent->user,
+                'agent' => $agent,
+                'exception' => $exception
+            ]);
+        }
         return ApiResponse::success();
     }
 

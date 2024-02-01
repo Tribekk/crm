@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service\Agent\Acts\DTO;
+namespace App\Service\Act\DTO;
 
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -22,7 +22,7 @@ class ActDTO implements Arrayable
     public Carbon $to;
 
     /**
-     * @var \App\Service\Agent\Acts\DTO\StatisticsDTO
+     * @var \App\Service\Act\DTO\StatisticsDTO
      */
     public StatisticsDTO $statistics;
 

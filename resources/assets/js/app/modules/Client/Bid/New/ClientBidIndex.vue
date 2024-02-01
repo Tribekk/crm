@@ -198,18 +198,6 @@
               </router-link>
             </li>
 
-            <li v-if="isMultiBankMasterBid" class="nav-item">
-              <router-link
-                :to="{name:'client-bid-related-bids'}"
-                class="nav-link py-4 cursor-pointer nowrap"
-                exact-active-class="active"
-                exact
-              >
-                <svg-link class="lucide w-4 h-4 mr-2"/>
-                Связанные заявки
-              </router-link>
-            </li>
-
           </ul>
         </div>
       </div>
@@ -292,7 +280,6 @@ import {message} from "@app/util/i18n/numeral-messages";
 import AttachedBidNumber from "@app/modules/Client/Bid/New/_components/AttachedBidNumber.vue";
 import SvgHome from "@app/components/svg/SvgHome.vue";
 import ClientBidStatusActions from "@app/modules/Client/Bid/New/ClientBidStatusActions.vue";
-import ManagerBidStatusActions from "@app/Page/Bid/Show/Manager/Index/ManagerBidStatusActions.vue";
 import UrgencyLevel from "@app/Page/Bid/_components/UrgencyLevel.vue";
 
 extend("required", required);
@@ -329,7 +316,6 @@ export default {
   name: "ClientBidIndex",
   components: {
     UrgencyLevel,
-    ManagerBidStatusActions,
     ClientBidStatusActions,
     SvgHome,
     AttachedBidNumber,

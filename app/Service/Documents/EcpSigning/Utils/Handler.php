@@ -4,7 +4,6 @@ namespace App\Service\Documents\EcpSigning\Utils;
 
 use App\Models\Bids\Bid;
 use App\Models\Documents\Document;
-use App\Service\Documents\EcpSigning\Enums\HashTypeEnum;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 

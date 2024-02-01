@@ -2,18 +2,10 @@
 
 namespace App\Service\Bid\Documents\Builders;
 
-use App\Enums\BidStatusEnum;
-use App\Models\Bids\Bid;
-use App\Models\Documents\Document;
-use App\Service\Bid\PackageOfDocuments\Adapters\Single\BidDocumentAdapter;
 use App\Service\Bid\PackageOfDocuments\Document as PackageDocument;
 use App\Service\Bid\PackageOfDocuments\DocumentsCollection;
 use App\Service\Bid\PackageOfDocuments\Issue\IssuePackage;
-use App\Service\Bid\PackageOfDocuments\Offer\OfferPackage;
-use App\Service\Bid\PackageOfDocuments\Questionnaire\QuestionnairePackage;
-use App\Service\Bid\PackageOfDocuments\Services\PackageService;
 use App\Service\Documents\EcpSigning\Enums\HashTypeEnum;
-use App\Service\Documents\EcpSigning\Utils\OfferHash;
 use Illuminate\Support\Collection;
 
 /**

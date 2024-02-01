@@ -187,7 +187,6 @@ import {BidStatusesEnum} from "@/js/api/Enums/BidStatusesEnum";
 import tableFilterMixin from "@app/mixins/table-filter";
 import BankService from "@app/service/Bank/BankService";
 import ReleaseDate from "@app/components/Business/Filters/ReleaseDate/ReleaseDate.vue";
-import ModalManagerBidFilter from "@app/Page/Bid/ManagerBidList/ModalManagerBidFilter.vue";
 import BidItemEmployee from "@app/Page/Bid/ManagerBidList/_components/BidItemEmployee.vue";
 import BidItemContent from "@app/Page/Bid/ManagerBidList/_components/BidItemContent.vue";
 import BidItemActions from "@app/Page/Bid/ManagerBidList/_components/BidItemActions.vue";
@@ -199,7 +198,6 @@ export default {
     BidItemActions,
     BidItemContent,
     BidItemEmployee,
-    ModalManagerBidFilter,
     ReleaseDate,
     SvgLineSort,
     AddCommentModal,

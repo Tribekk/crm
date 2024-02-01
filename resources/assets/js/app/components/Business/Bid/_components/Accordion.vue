@@ -4,6 +4,7 @@
     class="intro-y box mb-4"
   >
     <div
+      v-if="!!title"
       @click="toggleExpanded"
       class="p-5 border-b border-gray-100"
     >
@@ -44,7 +45,8 @@ export default {
   name: "Accordion",
   props: {
     title: {
-      required: true,
+      required: false,
+      default: null,
     },
     description: {
       required: false,

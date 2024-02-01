@@ -10,23 +10,26 @@
     </template>
     <template v-if="bid.status === BidStatusEnum.STATUS_REVIEW.id || bid.status === BidStatusEnum.STATUS_MATCHING.id">
       <button
-        @click="goToProposalPreparation"
+        @click="proposalPreparation"
         class="btn btn-primary"
       >
         Подготовка
       </button>
     </template>
-    <template v-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id || bid.status === BidStatusEnum.STATUS_MATCHING.id">
+    <template v-if="showProposalSent">
+      <span v-tooltip="tooltipProposalSent">
       <button
-        @click="goProposalSent"
+        @click="proposalSent"
         class="btn btn-primary"
+        :disabled="disabledProposalSent"
       >
         Одобрить заявку
       </button>
+      </span>
     </template>
     <template v-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_ACCEPTED.id">
       <button
-        @click="goReleased"
+        @click="released"
         class="btn btn-primary"
       >
         Выдана
@@ -124,6 +127,19 @@ export default {
     showReviewConfirm() {
       return this.bid.status === this.BidStatusEnum.STATUS_RETURNED_TO_REWORK.id;
     },
+    showProposalSent() {
+      return this.bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
+        || this.bid.status === BidStatusEnum.STATUS_MATCHING.id;
+    },
+    tooltipProposalSent() {
+      if (!this.bid.extended.verification_passed) {
+        return 'Необходимо верифицировать заявку';
+      }
+      return null;
+    },
+    disabledProposalSent() {
+      return !!this.tooltipProposalSent;
+    },
     /**
      * Доступность "Отказ"
      */
@@ -138,8 +154,7 @@ export default {
      * @returns {boolean}
      */
     isVerifyButtonEnabled() {
-      return this.bid.status === this.BidStatusEnum.STATUS_REVIEW.id
-        && !this.bid.extended.verification_passed;
+      return !this.bid.extended.verification_passed;
     },
     /**
      * Доступность "В рассмотрение"
@@ -162,9 +177,6 @@ export default {
         && !this.$store.getters['user/userForSign'];
     },
   },
-  created() {
-  },
-
   methods: {
     /**
      * Взять в рассмотрение
@@ -182,7 +194,7 @@ export default {
      *
      * @returns {*}
      */
-    goToProposalPreparation() {
+    proposalPreparation() {
       return ApiBidStatusService.proposalPreparation(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_PREPARATION.getId());
         this.$toast.success('Подготовка заявки');
@@ -193,7 +205,7 @@ export default {
      *
      * @returns {*}
      */
-    goProposalSent() {
+    proposalSent() {
       return ApiBidStatusService.proposalSent(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_SENT.getId());
         this.$toast.success('Заявка одобрена');
@@ -204,7 +216,7 @@ export default {
      *
      * @returns {*}
      */
-    goReleased() {
+    released() {
       return ApiBidStatusService.released(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_RELEASED.getId());
         this.$toast.success('Выдана');

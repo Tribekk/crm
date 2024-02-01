@@ -12,13 +12,11 @@ use App\Enums\AgentActTagsEnum;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
-use App\Service\Agent\Acts\Creator;
 use Illuminate\Support\Facades\File;
-use App\Service\Agent\Acts\DTO\ActDTO;
+use App\Service\Act\DTO\ActDTO;
 use App\Repository\Agent\DTO\CreateActDTO;
-use App\Service\Agent\Acts\AgentDataSource;
 use Illuminate\Support\Facades\Storage;
-use App\Service\Agent\Acts\DTO\StatisticsDTO;
+use App\Service\Act\DTO\StatisticsDTO;
 
 use PhpOffice\PhpWord\Exception\CopyFileException;
 use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;

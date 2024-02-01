@@ -9,7 +9,6 @@ use App\Service\Bid\PackageOfDocuments\Adapters\Single\AnonymousAdapter;
 use App\Service\Bid\PackageOfDocuments\Document;
 use App\Service\Bid\PackageOfDocuments\DocumentsCollection;
 use App\Service\Documents\EcpSigning\Enums\HashTypeEnum;
-use App\Source\PartnerIntegration\YoRobot\Modules\Changes\YorobotChangesService;
 use Illuminate\Support\Facades\File;
 
 class ChangePackage extends AbstractBidPackage

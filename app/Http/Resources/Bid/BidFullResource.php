@@ -37,20 +37,12 @@ class BidFullResource extends JsonResource
 
         $result = $bid->withoutRelations()->toArray();
 
-        if ($bid->is_multi_bank_master_bid) {
-            $bids = $bid->multiBankChildBids;
-        } else if ($bid->multi_bank_parent_id !== null) {
-            $bids = $bid->attachedMultiBankBids;
-        } else {
-            $bids = new Collection([$bid]);
-        }
+        $bids = new Collection([$bid]);
 
         $bids->load('postScoringResult', 'commission');
 
         /** @var Bid $currentBid */
         $currentBid = $bids->first(fn(Bid $bidItem) => $bidItem->id === $bid->id);
-
-        $result['attachedBankSlugs'] = new AttachedMultiBankBidResourceCollection($bids, $bid);
 
         $result['attachedBids'] = $bid->getRelatedBids()
             ->map(fn (Bid $bid) => ['id' => $bid->id, 'numberRequest' => $bid->number_request])

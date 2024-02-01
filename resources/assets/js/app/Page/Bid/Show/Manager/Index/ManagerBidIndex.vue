@@ -21,7 +21,7 @@
               </div>
 
               <div class="create-bid-dashboard-description">
-                <p v-if="shouldDisplayBidStatus">
+                <p>
                   <span class="font-normal text-sm text-gray-500 mr-2">Статус:</span>
                   <span class="font-medium text-base text-gray-700">
                     {{
@@ -31,7 +31,7 @@
                 </p>
               </div>
 
-              <urgency-level v-if="showUrgencyLevel" />
+              <urgency-level v-if="showUrgencyLevel"/>
 
               <div v-if="bid.extended.purchase" class="flex items-center mt-6">
                 <img alt="" src="../../../../../../../images/emblem_gold.svg" height="24" class="mr-2">
@@ -145,6 +145,8 @@
 
               <manager-bid-status-actions class="my-4 flex gap-2"/>
 
+              <preparation-section></preparation-section>
+
             </div>
 
           </div>
@@ -204,10 +206,7 @@
               </router-link>
             </li>
 
-            <li
-              v-if="showChat"
-              class="nav-item"
-            >
+            <li class="nav-item">
               <router-link
                 :to="{name:'manager-bid-discussions'}"
                 class="nav-link py-4 cursor-pointer "
@@ -234,18 +233,6 @@
               >
                 <svg-history class="lucide w-4 h-4 mr-2"/>
                 История
-              </router-link>
-            </li>
-
-            <li v-if="isMultiBankMasterBid" class="nav-item">
-              <router-link
-                :to="{name:'manager-bid-related-bids'}"
-                class="nav-link py-4 cursor-pointer nowrap"
-                exact-active-class="active"
-                exact
-              >
-                <svg-link class="lucide w-4 h-4 mr-2"/>
-                Связанные заявки
               </router-link>
             </li>
 
@@ -283,7 +270,6 @@
       </div>
     </div>
   </div>
-  <div v-else></div>
 </template>
 
 <script>
@@ -331,9 +317,6 @@ import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import SvgCircle from "@app/components/svg/SvgCircle.vue";
 import SvgBurger from "@app/components/svg/SvgBurger.vue";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
-import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import ApiBidService from "@/js/api/BidService";
-import ApiBidServiceV2 from "@/js/api/Bid/BidService";
 import SvgQuestionInCircle from "@app/components/svg/SvgQuestionInCircle.vue";
 import SvgHistory from "@app/components/svg/SvgHistory.vue";
 import {phoneFilter, priceFilter} from "@app/util/filters";
@@ -352,6 +335,7 @@ import SvgPhone from "@app/components/svg/SvgPhone.vue";
 import SvgMail from "@app/components/svg/SvgMail.vue";
 import ManagerBidStatusActions from "@app/Page/Bid/Show/Manager/Index/ManagerBidStatusActions.vue";
 import UrgencyLevel from "@app/Page/Bid/_components/UrgencyLevel.vue";
+import PreparationSection from "@app/Page/Bid/Show/Manager/Index/PreparationSection.vue";
 
 extend("required", required);
 extend("length", length);
@@ -386,6 +370,7 @@ localize("ru_not", ru_not);
 export default {
   name: "ManagerBidIndex",
   components: {
+    PreparationSection,
     UrgencyLevel,
     ManagerBidStatusActions,
     SvgMail, SvgPhone, SvgClipboard,
@@ -434,7 +419,6 @@ export default {
       balancesFieldList: 'bid/balancesFieldList',
       isEditable: 'bid/isEditable',
       integrationSettings: 'bid/integrationSettings',
-      isMultiBankMasterBid: 'bid/isMultiBankMasterBid',
       hasValidationErrors: 'bid/hasValidationErrors',
       hasValidationErrorsForPage: 'bid/hasValidationErrorsForPage',
       fillingProgress: 'bid/fillingProgress',
@@ -443,21 +427,6 @@ export default {
     bidId() {
       return this.$route.params.id;
     },
-
-    showChat() {
-      if (this.bid.bank_slug === 'local') {
-        return true
-      }
-      if (this.$store.getters['user/userForSign']) {
-        return false
-      }
-      // у заявки нет идентификатора банка, поэтому скрываем чат
-      if (this.bid.external_id === '0' || !this.integrationSettings.chat_enabled) {
-        return false
-      }
-      return !this.bid.is_multi_bank_master_bid;
-    },
-
     chatMessageCount() {
       return this.bid.chatMessages.filter(message => !message.is_viewed).length;
     },
@@ -472,7 +441,6 @@ export default {
         BidStatusEnum.STATUS_PROPOSAL_ACCEPTED
       );
     },
-
     shouldDisplayRefusalReasons() {
       if (!this.bid.reasons_refusal) {
         return false;
@@ -481,16 +449,6 @@ export default {
         BidStatusEnum.STATUS_CLIENT_DECLINED,
       );
     },
-
-    isMultiBank() {
-      return this.isMultiBankMasterBid;
-    },
-
-
-    shouldDisplayBidStatus() {
-      return !this.isMultiBankMasterBid;
-    },
-
   },
   created() {
     registerBidStore(this.$store);
@@ -508,62 +466,18 @@ export default {
     }),
     fillBid(bidId) {
       this.$loader.show();
-      return this.$store.dispatch('bid/loadBid', bidId)
-        .then(async () => {
-          await Promise.all(
-            [
-              this.loadQuestionnaireFields(this.bid.id),
-              this.loadBalancesFields(this.bid.id),
-              this.loadDocuments(this.bid.id),
-            ]
-          )
-          this.fieldsLoaded = true;
-        })
-        .then(() => this.bidLoaded = true)
-        .finally(() => this.$loader.hide())
-    },
-    shouldDisplayProcessingStatus(bid) {
-      if (!this.isMultiBankMasterBid && bid.id !== this.bid.id) {
-        return false;
-      }
-      if (!BidStatusEnum.from(bid.status).in(BidStatusEnum.STATUS_DRAFT, BidStatusEnum.STATUS_RETURNED_TO_REWORK)) {
-        return false;
-      }
-      return !BidProcessingStatusEnum.from(bid.processingStatus).in(BidProcessingStatusEnum.FILLING);
-    },
-
-    getProcessingStatusNotifications(bid) {
-      if (bid.scoringErrors.length) {
-        return bid.scoringErrors;
-      }
-
-      const processingStatus = BidProcessingStatusEnum.from(bid.processingStatus);
-
-      if (processingStatus.equals(BidProcessingStatusEnum.REFILLING)) {
-        return ['Обнаружились ошибки заполнения. Перейдите в заявку для устранения'];
-      }
-
-      if (bid.isDetachedFromMultiBank && processingStatus.equals(BidProcessingStatusEnum.READY_FOR_SIGN)) {
-        return ['Перейдите в заявку для подписания в индивидуальном порядке']
-      }
-
-      return [];
-    },
-
-    shouldRenderBidLink(bid) {
-      if (!this.isMultiBankMasterBid) {
-        return false;
-      }
-      if (bid.isDetachedFromMultiBank) {
-        return true;
-      }
-      if (!BidStatusEnum.from(bid.status).in(BidStatusEnum.STATUS_DRAFT, BidStatusEnum.STATUS_RETURNED_TO_REWORK)) {
-        return true;
-      }
-      return !BidProcessingStatusEnum.from(bid.processingStatus).in(BidProcessingStatusEnum.FILLING, BidProcessingStatusEnum.READY_FOR_SIGN);
+      return this.$store.dispatch('bid/loadBid', bidId).then(async () => {
+        await Promise.all(
+          [
+            this.loadQuestionnaireFields(this.bid.id),
+            this.loadBalancesFields(this.bid.id),
+            this.loadDocuments(this.bid.id),
+          ]
+        )
+        this.fieldsLoaded = true;
+      }).then(() => this.bidLoaded = true).finally(() => this.$loader.hide())
     },
   },
-
   async beforeRouteUpdate(to, from, next) {
     if (this.isEditable && to.params.shouldSave !== false) {
       if (this.pageService.shouldPersistAsync(to, from)) {
@@ -572,13 +486,11 @@ export default {
     }
     next();
   },
-
   watch: {
     bidId(value) {
       this.fillBid(value);
     }
   }
-
 }
 </script>
 <style lang="scss" scoped>

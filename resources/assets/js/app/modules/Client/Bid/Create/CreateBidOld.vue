@@ -392,10 +392,6 @@
       </div>
       <!--region Модельные окна-->
       <modal-loader-creating-bid ref="modalLoaderCreatingBid"/>
-      <modal-multi-bid-creation-success-result
-        ref="modalMultiBidCreationSuccessResult"
-        :creationResult="creationResult"
-      />
       <!--endregion-->
     </div>
   </div>
@@ -413,8 +409,6 @@ import { required } from "vee-validate/dist/rules";
 import ru_not from "@app/util/validate/messages-empty.json";
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 import SvgAccept from "@app/components/svg/SvgAccept.vue";
-import ModalMultiBidCreationSuccessResult
-  from "@app/modules/Client/Bid/Create/Components/ModalMultiBidCreationSuccessResult.vue";
 import { ContractTypesEnum } from "@/js/api/Enums/ContractTypesEnum";
 import ProductSelector from "@app/components/Business/ProductSelector/ProductSelector.vue";
 import ModalLoaderCreatingBid from "@app/modules/Client/Bid/Create/Components/ModalLoaderCreatingBid.vue";
@@ -465,7 +459,6 @@ export default {
     SearchCustomer,
     ModalLoaderCreatingBid,
     ProductSelector,
-    ModalMultiBidCreationSuccessResult,
     SvgAccept,
     MultipleCustomer,
     SingleCustomer,

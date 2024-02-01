@@ -55,11 +55,6 @@ export default {
       }
     })
   },
-  loadCommission(store, bidId) {
-    return ApiBidService.getCommission(bidId).then(response => {
-      store.commit('fillCommission', response.data);
-    })
-  },
   loadWallet(store, bidId) {
     return ApiWalletService.getWallet(bidId).then(payload => {
       store.commit('fillWallet', payload);

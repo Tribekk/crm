@@ -252,7 +252,6 @@ class FillingSourceService
         $this->fillQuestionnaire();
         $this->fillExtended();
         $this->fillCustomer();
-        // $this->fillDocuments();
     }
 
     /**

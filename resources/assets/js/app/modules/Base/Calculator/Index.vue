@@ -4,7 +4,6 @@
       <template v-slot:breadcrumbs>
         <yo-breadcrumb>
           <yo-breadcrumb-item :to="{name: 'index'}">Главная</yo-breadcrumb-item>
-          <yo-breadcrumb-item :to="{name: 'calculator-index'}">Калькулятор</yo-breadcrumb-item>
         </yo-breadcrumb>
       </template>
     </top-bar>

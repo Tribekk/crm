@@ -2,7 +2,6 @@
 
 namespace App\Enums\Documents;
 
-use App\Enums\Commission\ChangeCommissionStatusEnum;
 use MyCLabs\Enum\Enum;
 
 /**

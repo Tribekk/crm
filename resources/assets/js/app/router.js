@@ -16,8 +16,6 @@ let Contacts = () => import ('@app/modules/Base/Contacts/Index.vue');
 let NewsShow = () => import ('@app/modules/Base/News/Show/Index.vue');
 let IndexPage = () => import ('@app/Page/Index/Index.vue');
 
-let AnalyticsIndex = () => import ('@app/Page/Analytics/Client/Index.vue');
-let AdminAnalyticsIndex = () => import ('@app/Page/Analytics/Admin/Index.vue');
 let BidListIndex = () => import ('@app/Page/Bid/List/Index.vue');
 let ManagerBidListIndex = () => import ('@app/Page/Bid/ManagerBidList/Index.vue');
 
@@ -28,7 +26,6 @@ let SettingsDocuments = () => import ('@app/Page/Settings/SubPage/Documents.vue'
 let EntitySettingsFactory = () => import ('@app/Page/Settings/SubPage/EntitySettingsFactory.vue');
 let SecurityPage = () => import ('@app/Page/Settings/SubPage/SecurityPage.vue');
 
-let GosWinnersList = () => import ('@app/Page/GosWinners/List/Index.vue');
 let NewsIndex = () => import ('@app/Page/News/Index.vue');
 let NewsCreate = () => import ('@app/Page/News/Create/Index.vue');
 let NewsUpdate = () => import ('@app/Page/News/Update/Index.vue');
@@ -61,7 +58,6 @@ let AgentsShowProfileAdditional = () => import ('@app/Page/Agents/Show/page/Prof
 let AgentsShowActsByAgent = () => import ('@app/Page/Agents/Show/page/Acts.vue');
 let AgentsShowAnalytics = () => import ('@app/Page/Agents/Show/page/Analytics/Index.vue');
 
-let CalculatorIndex = () => import ('@app/Page/Calculator/Index.vue');
 let ProjectSettingsIndex = () => import ('@app/Page/ProjectSettings/Index.vue');
 let FeedbackSettingIndex = () => import ('@app/Page/ProjectSettings/Feedback/Index.vue');
 let FeedbackSettingJivoIndex = () => import ('@app/Page/ProjectSettings/Feedback/Jivosite/Index.vue');
@@ -82,7 +78,6 @@ const ClientDocuments = () => import("@app/modules/Client/Bid/New/Documents/Clie
 const ClientOffer = () => import("@app/modules/Client/Bid/New/Offer/Offer.vue");
 const ClientDiscussions = () => import('@app/modules/Client/Bid/New/Discussions/Discussions.vue');
 const BidControlPanel = () => import('@app/modules/Client/Bid/New/ControlPanel/ControlPanel.vue');
-const RelatedBids = () => import("@app/modules/Client/Bid/New/RelatedBids/RelatedBids.vue");
 let BidComments = () => import ('@app/modules/Client/Bid/View/Comments/Index.vue');
 
 // MANAGER BID
@@ -92,7 +87,6 @@ const ManagerBidBalances = () => import("@app/Page/Bid/Show/Manager/Balances/Cli
 const ManagerBidDocuments = () => import("@app/Page/Bid/Show/Manager/Documents/ClientDocuments/ClientDocuments.vue");
 const ManagerBidDiscussions = () => import('@app/Page/Bid/Show/Manager/Discussions/Discussions.vue');
 const ManagerBidControlPanel = () => import('@app/Page/Bid/Show/Manager/ControlPanel/ControlPanel.vue');
-const ManagerRelatedBids = () => import("@app/Page/Bid/Show/Manager/RelatedBids/RelatedBids.vue");
 const ManagerBidScoring = () => import("@app/Page/Bid/Show/Manager/Scoring/Index.vue");
 let ManagerBidComments = () => import ('@app/modules/Client/Bid/View/Comments/Index.vue');
 // END MANAGER BID
@@ -127,21 +121,6 @@ const router = new Router({
         component: TelegramConnectIndex,
         meta: {
           title: "Подключение Telegram Бота"
-        }
-      },
-      {
-        name: "analytics-index",
-        path: "/analytics",
-        component: AnalyticsIndex,
-      },
-      {
-        name: "admin-analytics-index",
-        path: "/analytics/app",
-        component: AdminAnalyticsIndex,
-        meta: {
-          auth: true,
-          title: "Аналитика",
-          userTypes: ["admin"]
         }
       },
       {
@@ -283,15 +262,6 @@ const router = new Router({
               isBidSubPage: true,
             }
           },
-          {
-            path: "related-bids",
-            name: "manager-bid-related-bids",
-            component: ManagerRelatedBids,
-            meta: {
-              title: 'Связанные заявки',
-              isBidSubPage: true,
-            },
-          }
         ]
       },
 
@@ -378,15 +348,6 @@ const router = new Router({
               isBidSubPage: true,
             }
           },
-          {
-            path: "related-bids",
-            name: "client-bid-related-bids",
-            component: RelatedBids,
-            meta: {
-              title: 'Связанные заявки',
-              isBidSubPage: true,
-            },
-          }
         ]
       },
 
@@ -769,14 +730,6 @@ const router = new Router({
         }
       },
       {
-        name: "winners-index",
-        path: "/winners",
-        component: GosWinnersList,
-        meta: {
-          title: "База победителей"
-        }
-      },
-      {
         name: 'news-index',
         path: '/news',
         component: NewsIndex,
@@ -823,15 +776,6 @@ const router = new Router({
         meta: {
           userTypes: ["entity", "agent", "admin"],
           title: 'Условия банков',
-        },
-      },
-      {
-        name: 'calculator-index',
-        path: '/calculator',
-        component: CalculatorIndex,
-        meta: {
-          title: 'Калькулятор',
-          //permissions: ['calculator.news-read'],
         },
       },
       {

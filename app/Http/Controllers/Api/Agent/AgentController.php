@@ -20,7 +20,6 @@ use App\Http\Requests\Agent\UpdateAgentStatus;
 use App\Http\Requests\Agent\UpdatePriorityAgentStatus;
 use App\Http\Resources\Agent\AgentBirthDateResources;
 use App\Http\Resources\Agent\AgentListResources;
-use App\Http\Resources\Agent\AgentRatesByBankCollection;
 use App\Http\Resources\Agent\AgentResources;
 use App\Models\AgentUser;
 use App\Models\User;
@@ -63,23 +62,6 @@ class AgentController extends Controller
     ) {
     }
 
-
-    /**
-     * Получение списка заявок в Excel формате
-     *
-     * @param AgentListRequest $requestIndex
-     *
-     * @return BinaryFileResponse
-     * @throws \PhpOffice\PhpSpreadsheet\Exception
-     * @throws \PhpOffice\PhpSpreadsheet\Writer\Exception
-     */
-    public function indexFormatExcel(AgentListRequest $requestIndex): BinaryFileResponse
-    {
-        $data = $this->agentRepository->filterForExcel($requestIndex)->getAll();
-        $fileName = 'Агенты_' . Carbon::now()->format('d_M_Y_His') . '.xls';
-        return Excel::download(new AgentExport($data), $fileName);
-    }
-
     /**
      * Получить список агентов
      *
@@ -109,8 +91,6 @@ class AgentController extends Controller
 
     /**
      * Получить список агентов
-     *
-     * @param Request $request
      *
      * @return JsonResponse
      */
@@ -157,7 +137,6 @@ class AgentController extends Controller
      *
      * @return JsonResponse
      * @throws ClassNotFoundException
-     * @throws ReflectionException
      */
     public function update(AgentUser $agent, UpdateAgentStatus $request): JsonResponse
     {
@@ -181,18 +160,6 @@ class AgentController extends Controller
     }
 
     /**
-     * Получить ставку агента
-     *
-     * @param AgentUser $agent
-     *
-     * @return JsonResponse
-     */
-    public function getRate(AgentUser $agent): JsonResponse
-    {
-        return ApiResponse::success(AgentRatesByBankCollection::make(['rates' => $agent->user->rates]));
-    }
-
-    /**
      * Получить список агентов
      *
      * @param AgentUser $agent
@@ -204,38 +171,6 @@ class AgentController extends Controller
         $data = $this->agentService->getAgentTags($agent->id);
 
         return ApiResponse::success($data);
-    }
-
-    /**
-     * Задать ставку агенту
-     *
-     * @param AgentUser $agent
-     * @param CreateAgentRateRequest $request
-     *
-     * @return JsonResponse
-     */
-    public function setRate(AgentUser $agent, CreateAgentRateRequest $request): JsonResponse
-    {
-        foreach ($request->rates as $byBank) {
-            foreach ($byBank as $rates) {
-                $this->agentRateService->saveRewardRatesRules($agent->user, $rates);
-            }
-        }
-
-        return ApiResponse::success();
-    }
-
-    /**
-     * @param AgentUser $agent
-     * @param DeleteAgentRateRequest $request
-     *
-     * @return JsonResponse
-     */
-    public function deleteRate(AgentUser $agent, DeleteAgentRateRequest $request): JsonResponse
-    {
-        $this->agentRateService->deleteRatesForBank($agent->user, $request->bankSlug);
-
-        return ApiResponse::success();
     }
 
     /**
@@ -353,7 +288,7 @@ class AgentController extends Controller
 
     /**
      * @param SearchAgentByNameRequest $request
-     * @param CuratorService $service
+     * @param ManagerService           $service
      *
      * @return JsonResponse
      */

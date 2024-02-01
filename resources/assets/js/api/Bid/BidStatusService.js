@@ -3,6 +3,36 @@ import Server from '@app/util/Server';
 Server.Init();
 
 export default class ApiBidStatusService {
+
+  /**
+   * Направить менеджеру
+   *
+   * @param {Object} bid
+   *
+   * @returns {Promise<*>}
+   */
+  static async passToBank(bid) {
+    return await Server.post('/bids/' + bid.id + '/status/pass-to-bank').then(response => {
+      return Promise.resolve(response.data.data.status);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+
+  /**
+   * Одобрить
+   *
+   * @param id
+   * @returns {Promise<*>}
+   */
+  static proposalAccepted(id) {
+    return Server.post(`/bids/${id}/status/proposal-accepted`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    });
+  }
+
   /**
    * Возврат на доработку
    *

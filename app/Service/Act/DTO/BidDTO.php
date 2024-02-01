@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service\Agent\Acts\DTO;
+namespace App\Service\Act\DTO;
 
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
@@ -8,7 +8,7 @@ use Illuminate\Contracts\Support\Arrayable;
 class BidDTO implements Arrayable
 {
     use ArrayableDTO;
-    
+
     public string $number_request;
     public int $bg_type;
     public string $release_date;
@@ -20,5 +20,5 @@ class BidDTO implements Arrayable
     public float $reward_percent;
     public float $final_reward_percent;
     public array $sub_rewards;
-    
+
 }

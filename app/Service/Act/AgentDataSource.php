@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service\Agent\Acts;
+namespace App\Service\Act;
 
 use Carbon\Carbon;
 use App\Models\Bids\Bid;
@@ -8,10 +8,10 @@ use App\Models\AgentUser;
 use App\Enums\BidStatusEnum;
 use Illuminate\Support\Collection;
 use ClassTransformer\ClassTransformer;
-use App\Service\Agent\Acts\DTO\BidDTO;
+use App\Service\Act\DTO\BidDTO;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
-use App\Service\Agent\Acts\DTO\StatisticsDTO;
+use App\Service\Act\DTO\StatisticsDTO;
 
 class AgentDataSource
 {
@@ -94,7 +94,7 @@ class AgentDataSource
     }
 
     /**
-     * @return \App\Service\Agent\Acts\DTO\StatisticsDTO
+     * @return \App\Service\Act\DTO\StatisticsDTO
      * @throws \ClassTransformer\Exceptions\ClassNotFoundException
      */
     public function getStatistics(): StatisticsDTO
@@ -161,7 +161,7 @@ class AgentDataSource
 
 
     /**
-     * @return \Illuminate\Database\Eloquent\Builder
+     * @return Builder
      */
     private function makeBidsQuery(): Builder
     {

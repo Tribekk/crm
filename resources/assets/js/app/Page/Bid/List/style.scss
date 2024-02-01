@@ -52,14 +52,6 @@
         content: 'Участник';
       }
 
-      td[data-col-name="reward-percent"]:before {
-        content: 'КВ %';
-      }
-
-      td[data-col-name="reward-value"]:before {
-        content: 'КВ ₽';
-      }
-
       td[data-col-name="desired-commission"]:before {
         content: 'Комиссия';
       }
@@ -74,10 +66,6 @@
 
       td[data-col-name="excess"]:before {
         content: 'Изменение (превышение/понижение)';
-      }
-
-      td[data-col-name="yorobot_reward"]:before {
-        content: 'Доход интегратора';
       }
 
       td[data-col-name="employee"]:before {
@@ -299,8 +287,6 @@
 
         td[data-col-name="period"] {
           display: none;
-          /*flex-basis: 30%;
-          order: 5;*/
         }
 
         td[data-col-name="status"] {
@@ -310,39 +296,20 @@
 
         td[data-col-name="created-at"] {
           display: none;
-          /*order: 7;
-          flex-basis: 40%;*/
         }
 
         td[data-col-name="updated-at"] {
           display: none;
-          /*order: 8;
-          flex-basis: 40%;*/
         }
 
         td[data-col-name="bgType"] {
           display: none;
-          /*color: rgb(var(--color-gray-400));
-          font-size: 12px;
-          flex-basis: 60%;
-          order: 9;*/
         }
 
         td[data-col-name="release-date"] {
           order: 7;
           flex-basis: 30%;
           white-space: nowrap;
-        }
-
-        td[data-col-name="reward-percent"] {
-          order: 8;
-          flex-basis: 30%;
-        }
-
-        td[data-col-name="reward-value"] {
-          display: none;
-          /*order: 9;
-          flex-basis: 30%;*/
         }
 
         td[data-col-name="desired-commission"] {
@@ -355,42 +322,10 @@
           flex-basis: 100%;
         }
 
-        td[data-col-name="allegated-date-issue"] {
-          display: none;
-          /*order: 15;
-          flex-basis: 30%;*/
-        }
-
-        td[data-col-name="bidding-date"] {
-          display: none;
-          /*order: 15;
-          flex-basis: 30%;*/
-        }
-
-        td[data-col-name="excess"] {
-          display: none;
-          /*order: 16;
-          flex-basis: 50%;*/
-        }
-
-        td[data-col-name="yorobot_reward"] {
-          display: none;
-          /*order: 17;
-          flex-basis: 50%;*/
-        }
-
-        td[data-col-name="employee"] {
-          display: none;
-          /*order: 19;
-          flex-basis: 50%;*/
-        }
-
         td[data-col-name="manager"] {
           order: 20;
           flex-basis: 50%;
         }
-
-
       }
 
     }
@@ -463,21 +398,6 @@
           white-space: nowrap;
         }
 
-        td[data-col-name="reward-percent"] {
-          order: 12;
-          flex-basis: 20%;
-        }
-
-        td[data-col-name="reward-value"] {
-          order: 13;
-          flex-basis: 20%;
-        }
-
-        td[data-col-name="desired-commission"] {
-          order: 14;
-          flex-basis: 20%;
-        }
-
         td[data-col-name="allegated-date-issue"] {
           order: 15;
           flex-basis: 30%;
@@ -491,11 +411,6 @@
         td[data-col-name="excess"] {
           order: 16;
           flex-basis: 30%;
-        }
-
-        td[data-col-name="yorobot_reward"] {
-          order: 17;
-          flex-basis: 40%;
         }
 
         td[data-col-name="manager"] {

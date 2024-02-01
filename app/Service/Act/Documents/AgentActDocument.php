@@ -9,8 +9,8 @@ use App\Helpers\Helper;
 use App\Models\AgentUser;
 use App\Helpers\WordFormatters;
 use Illuminate\Support\Facades\Log;
-use App\Service\Agent\Acts\DTO\ActDTO;
-use App\Service\Agent\Acts\DTO\BidDTO;
+use App\Service\Act\DTO\ActDTO;
+use App\Service\Act\DTO\BidDTO;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpWord\TemplateProcessor;
 use App\Service\Documents\DocumentAbstract;
@@ -42,7 +42,7 @@ class AgentActDocument extends AbstractAgentDocument
     protected ?string $fileName = null;
 
     /**
-     * @var \App\Service\Agent\Acts\DTO\ActDTO
+     * @var \App\Service\Act\DTO\ActDTO
      */
     protected ActDTO $dto;
 
@@ -65,7 +65,7 @@ class AgentActDocument extends AbstractAgentDocument
      * AgentActDocument constructor.
      *
      * @param \App\Models\AgentUser              $agent
-     * @param \App\Service\Agent\Acts\DTO\ActDTO $dto
+     * @param \App\Service\Act\DTO\ActDTO $dto
      */
     public function __construct(AgentUser $agent, ActDTO $dto)
     {
@@ -195,7 +195,7 @@ class AgentActDocument extends AbstractAgentDocument
         $this->templateProcessor->cloneRow('entity', $this->dto->bids->count());
         $this->totalPrice = 0;
 
-        /** @var \App\Service\Agent\Acts\DTO\BidDTO $bid */
+        /** @var \App\Service\Act\DTO\BidDTO $bid */
         foreach ($this->dto->bids as $i => $bid) {
             $index = $i + 1;
             $this->templateProcessor->setValue("i#{$index}", "$index.");
@@ -240,7 +240,7 @@ class AgentActDocument extends AbstractAgentDocument
     }
 
     /**
-     * @param \App\Service\Agent\Acts\DTO\BidDTO $bid
+     * @param \App\Service\Act\DTO\BidDTO $bid
      *
      * @return string
      */

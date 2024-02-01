@@ -1,14 +1,18 @@
 <?php
 
-namespace App\Service\Agent\Acts;
+namespace App\Service\Act;
 
 use Carbon\Carbon;
 use App\Models\Acts\Act;
 use App\Models\AgentUser;
 use App\Enums\AgentActTagsEnum;
 use App\Enums\AgentActStatusEnum;
-use App\Service\Agent\Acts\DTO\ActDTO;
+use App\Service\Act\DTO\ActDTO;
 use App\Service\Act\Documents\AgentActDocument;
+use ClassTransformer\Exceptions\ClassNotFoundException;
+use PhpOffice\PhpWord\Exception\CopyFileException;
+use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
+use PhpOffice\PhpWord\Exception\Exception;
 
 /**
  * Фасад для создания акта агента
@@ -32,10 +36,10 @@ class Creator
      * @param string|\Carbon\Carbon $date
      * @param bool                  $withManual - обновить акты, загруженные вручную
      *
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \PhpOffice\PhpWord\Exception\CopyFileException
-     * @throws \PhpOffice\PhpWord\Exception\CreateTemporaryFileException
-     * @throws \PhpOffice\PhpWord\Exception\Exception
+     * @throws ClassNotFoundException
+     * @throws CopyFileException
+     * @throws CreateTemporaryFileException
+     * @throws Exception
      */
     public function createForAgent(AgentUser $agent, string|Carbon $date, $withManual = false): void
     {
@@ -50,14 +54,14 @@ class Creator
     }
 
     /**
-     * @param \App\Service\Agent\Acts\AgentDataSource $dataSource
-     * @param bool                                    $withManual - обновить, если акт был загружен вручную
+     * @param AgentDataSource $dataSource
+     * @param bool            $withManual - обновить, если акт был загружен вручную
      *
-     * @return \App\Models\Acts\Act
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \PhpOffice\PhpWord\Exception\CopyFileException
-     * @throws \PhpOffice\PhpWord\Exception\CreateTemporaryFileException
-     * @throws \PhpOffice\PhpWord\Exception\Exception
+     * @return Act
+     * @throws ClassNotFoundException
+     * @throws CopyFileException
+     * @throws CreateTemporaryFileException
+     * @throws Exception
      */
     public function createForDataSource(AgentDataSource $dataSource, bool $withManual = false): Act
     {
@@ -103,7 +107,7 @@ class Creator
     }
 
     /**
-     * @param \App\Service\Agent\Acts\AgentDataSource $dataSource
+     * @param AgentDataSource $dataSource
      *
      * @return void
      */

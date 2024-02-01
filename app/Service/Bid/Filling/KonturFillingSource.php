@@ -488,18 +488,6 @@ class KonturFillingSource implements FillingSourceInterface
         return $fullBidDto;
     }
 
-//    /**
-//     * Должен возвращать список документов в любом формате (для логов)
-//     *
-//     * @param array|null $list
-//     *
-//     * @return array
-//     */
-//    public function fillDocuments(?array $list = null): array
-//    {
-//        return [];
-//    }
-
     /**
      * Заполнить поля группы "Капитал и резервы"
      * 1310, 1320, 1340, 1350, 1360, 1370, 1300

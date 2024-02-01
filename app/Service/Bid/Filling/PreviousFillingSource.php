@@ -522,19 +522,4 @@ class PreviousFillingSource implements FillingSourceInterface
 
         return $fullBidDto;
     }
-
-//    /**
-//     * должен возвращать список документов в любом формате(для логов)
-//     *
-//     * @param string[]|null $list - список имен документов
-//     * @return array
-//     * @throws AuthException
-//     * @throws FileNotFoundException
-//     */
-//    public function fillDocuments(?array $list = null): array
-//    {
-//        $inheritanceFromPrevious = (new InheritanceFromPrevious($this->bid));
-//        $inheritanceFromPrevious->getSourceBid();
-//        return $inheritanceFromPrevious->fillDocuments();
-//    }
 }

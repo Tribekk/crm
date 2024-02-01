@@ -85,7 +85,6 @@ class InheritanceFromSpecificBid
             $this->fillExtended();
             $this->fillEntity();
             $this->fillDirector();
-            // $this->fillDocuments();
             $this->fillFinancialData();
             $this->fillBeneficiaries();
             $this->fillShareholders();
@@ -383,60 +382,6 @@ class InheritanceFromSpecificBid
             $shareholdersData->toArray()
         );
     }
-
-//    /**
-//     * @return void
-//     * @throws AuthException
-//     */
-//    public function fillDocuments(): void
-//    {
-//        $sourcePackage = (new QuestionnairePackage($this->sourceBid))->getSingleCollection()->checkLoad();
-//
-//        $currentPackage = new DocumentsCollection();
-//        if ($this->shouldRespectTargetDocumentPackage) {
-//            $currentPackage = (new QuestionnairePackage($this->targetBid))->getSingleCollection();
-//        }
-//
-//        $targetFolder = 'bids/' . $this->targetBid->id . '/client';
-//        $disk = Storage::disk('local');
-//        $disk->makeDirectory($targetFolder);
-//
-//        $inheritedList = new Collection();
-//
-//        /** @var Document $packageDocument */
-//        foreach ($sourcePackage as $packageDocument) {
-//            if (!$this->shouldInheritDocument($packageDocument)) {
-//                continue;
-//            }
-//            if (!$packageDocument->uploaded) {
-//                continue;
-//            }
-//            if ($this->shouldRespectTargetDocumentPackage && !$currentPackage->hasDocument($packageDocument->name)) {
-//                continue;
-//            }
-//
-//            $targetPath = $targetFolder . '/' . $packageDocument->fileName . '.' . $packageDocument->extension;
-//            $disk->put($targetPath, $disk->get($packageDocument->path));
-//
-//            $this->targetBid->document($packageDocument->name)
-//                ->fill(
-//                    [
-//                        'name' => $packageDocument->name,
-//                        'path' => $targetPath,
-//                        'hash' => md5($disk->get($packageDocument->path)),
-//                        'title' => $packageDocument->title,
-//                    ]
-//                )
-//                ->save();
-//
-//            $inheritedList->push($packageDocument);
-//        }
-//
-//        Log::debug(
-//            'Наследование в заявку ' . $this->targetBid->id . '. Список унаследованных документов с заявки: ' . $this->sourceBid->id . PHP_EOL,
-//            $inheritedList->toArray()
-//        );
-//    }
 
     /**
      * @return void

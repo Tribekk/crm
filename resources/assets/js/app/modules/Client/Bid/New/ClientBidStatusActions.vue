@@ -26,7 +26,7 @@
     </template>
     <template v-else-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id">
       <button
-        @click="goProposalAccepted"
+        @click="proposalAccepted"
         class="btn btn-primary"
       >
         Принять предложение
@@ -107,7 +107,7 @@ export default {
     passToBank() {
       this.$loader.show();
       return this.save().then(() => {
-        return ApiBidService.passToBank(this.bid).then((status) => {
+        return ApiBidStatusService.passToBank(this.bid).then((status) => {
           this.$store.commit('bid/setBidStatus', status);
         })
       }).catch(e => {
@@ -120,9 +120,9 @@ export default {
      *
      * @returns {*}
      */
-    goProposalAccepted() {
+    proposalAccepted() {
       this.$loader.show();
-      return ApiBidService.goProposalAccepted(this.bid.id).then(() => {
+      return ApiBidStatusService.proposalAccepted(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_ACCEPTED.getId());
         this.$toast.success('Предложение принято');
       }).finally(() => this.$loader.hide());

@@ -32,7 +32,7 @@ class Document
     public bool $canBeGenerated;
     public bool $isRequired;
     public ?string $ecpHash = null;
-    public ?int $hashType = null; // @see \App\Service\Documents\EcpSigning\Enums\HashTypeEnum
+    public ?int $hashType = null;
     public ?string $comment = null;
     public ?string $section = null;
     public bool $hasTemplate = false;

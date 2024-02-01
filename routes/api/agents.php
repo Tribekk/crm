@@ -45,10 +45,7 @@ Route::prefix('agents')
                 Route::get('/', [AgentController::class, 'show']);
                 Route::post('/', [AgentController::class, 'update']);//->middleware(['can:update,agent']);
                 Route::delete('/', [AgentController::class, 'delete']);//->middleware(['can:delete,agent', 'can:agents.delete']);
-                Route::get('/rate', [AgentController::class, 'getRate']);
                 Route::get('/tags', [AgentController::class, 'getAgentTags']);//->middleware(['can:agents.read']);
-                Route::post('/rate', [AgentController::class, 'setRate']);//->middleware(['can:update,agent']);
-                Route::delete('/rate', [AgentController::class, 'deleteRate']);//->middleware(['can:update,agent']);
                 Route::post('/blocked', [AgentController::class, 'toggleBlock']);//->middleware(['can:update,agent']);
                 Route::post('/check-act-ecp', [AgentController::class, 'toggleCheckEcpWhenActSigning']);//->middleware(['can:update,agent']);
                 Route::post('/status', [AgentController::class, 'updateStatus']);//->middleware(['can:update,agent', 'can:agents.change-status']);

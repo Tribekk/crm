@@ -16,10 +16,6 @@ export default {
     state.originalBid = payload;
   },
 
-  fillCommission(state, payload) {
-    state.commission = payload;
-  },
-
   fillWallet(state, payload) {
     state.wallet = payload;
   },
@@ -36,18 +32,6 @@ export default {
     state.bid.extended.verification_passed = true;
   },
 
-  setBidProcessingStatus(state, processingStatus) {
-    state.bid.processing_status = processingStatus;
-  },
-
-  setAttachedBankSlugs(state, list) {
-    state.bid.attachedBankSlugs = list;
-  },
-
-  fillDeliveryTypes(state, list) {
-    state.deliveryTypes = list;
-  },
-
   fillDeliveryInfo(state, payload) {
     // Преобразуем в формат объекта, данные подставляются в компонент yo-da-data
     payload.address = {str: payload.address};
@@ -56,10 +40,6 @@ export default {
 
   fillDiscussion(state, payload) {
     state.discussion = payload;
-  },
-
-  fillDiscussionSigningInfo(state, payload) {
-    state.discussionSignInfo = payload;
   },
 
   fillValueByPath(state, {path, value}) {
@@ -105,10 +85,6 @@ export default {
     state.bid.scoringErrors = errors;
   },
 
-  resetBackendValidationErrors(state) {
-    state.backendValidationErrors = {};
-  },
-
   /**
    * @param state
    * @param {string} sectionName e.g. beneficiaries
@@ -123,10 +99,6 @@ export default {
     }
   },
 
-  resetValidationErrors(state) {
-    state.validationErrors = {};
-  },
-
   fillSectionsStates(state, payload) {
     const result = {};
     for (const section of payload) {
@@ -137,10 +109,6 @@ export default {
 
   toggleEditableMode(state, payload) {
     state.isEditable = payload;
-  },
-
-  fillIntegrationSettings(state, payload) {
-    state.integrationSettings = payload;
   },
 
   fillContractRegionCode(state, payload) {

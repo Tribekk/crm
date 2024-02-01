@@ -2,12 +2,10 @@
 
 namespace App\Service\Bid\PackageOfDocuments\Discussion;
 
-use App\Service\EcpSigning\Enums\HashTypeEnum;
 use App\Service\Bid\PackageOfDocuments\AbstractBidPackage;
 use App\Service\Bid\PackageOfDocuments\Adapters\Single\BidDiscussionAdapter;
 use App\Service\Bid\PackageOfDocuments\Document;
 use App\Service\Bid\PackageOfDocuments\DocumentsCollection;
-use App\Source\PartnerIntegration\SourceFacadeFactory;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 

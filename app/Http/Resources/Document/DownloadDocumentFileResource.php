@@ -2,12 +2,7 @@
 
 namespace App\Http\Resources\Document;
 
-use App\Http\Resources\Bid\AttachedMultiBankBidResource;
-use App\Models\Bids\Bid;
-use App\Models\Documents\DocumentFile;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Http\Resources\Json\ResourceCollection;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;

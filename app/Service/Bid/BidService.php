@@ -241,26 +241,6 @@ class BidService
             $bid->commission->save();
         }
 
-        /*if (isset($bidDTO->commission)) {
-            $commissionDto = new UpdateCommissionDto();
-
-            $commissionDto->finalCommission =  $bidDTO->commission->desiredCommission;
-            $commissionDto->basicReward = $bidDTO->commission->rewardValue;
-            $commissionDto->finalReward = $bidDTO->commission->finalReward;
-            $commissionDto->excess = $bidDTO->commission->rewardExcess;
-            $commissionDto->bankCommission = $bidDTO->commission->basicCommission;
-            $commissionDto->integratorReward = $bidDTO->commission->integratorReward ?? null;
-            $commissionDto->tariff = new TariffDto();
-            $commissionDto->tariff->type = TariffTypeEnum::from($bidDTO->commission->tariffType);
-            $commissionDto->tariff->value = $bidDTO->commission->tariffValue;
-
-            $commissionDto->finalRewardPercent = (float)$bidDTO->commission->finalRewardPercent;
-            $commissionDto->errors = (array)$bidDTO->commission->note;
-
-
-            (new BidCommissionService($bid))->updateCommissionFromBank($commissionDto);
-        }*/
-
         $this->checkReleaseDate($bid);
 
         return $bid;

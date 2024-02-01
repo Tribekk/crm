@@ -29,7 +29,7 @@
       <div class="mt-6">
         <button
           @click="sendResetPasswordLink"
-          class="btn btn-primary"
+          class="btn btn-primary mr-2"
         >
           Восстановить
         </button>

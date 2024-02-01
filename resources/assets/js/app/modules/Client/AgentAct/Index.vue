@@ -9,16 +9,7 @@
       </template>
     </top-bar>
 
-    <div v-if="showAgentProfileFillAlert" class="content-wrapper">
-      <div class="alert alert-danger mt-10">
-        Для работы в системе необходимо заполнить профиль, загрузить и подписать
-        документы в разделе "Настройки" -
-        <router-link :to="{ name: 'setting-index' }">
-          Перейти в настройки
-        </router-link>
-      </div>
-    </div>
-    <div v-else class="content-wrapper">
+    <div class="content-wrapper">
       <div v-for="(act, key) in acts" :key="key" class="box mb-5">
         <div class="flex items-center border-b p-5">
           <h2 class="font-medium text-base mr-auto">
@@ -192,18 +183,8 @@ export default {
 
   computed: {
     ...mapGetters('user/agent', {agentTaxationSystem: 'taxationSystem'}),
-
     showInvoiceLink() {
       return this.agentTaxationSystem === TAX_SYSTEMS.OSN;
-    },
-
-    isCurrentAgentIsActive() {
-      return this.$store.getters['user/isAgent']
-        && this.$store.getters['user/agent/isActive'];
-    },
-
-    showAgentProfileFillAlert() {
-      return !this.isCurrentAgentIsActive;
     },
   },
 
@@ -234,11 +215,7 @@ export default {
     },
 
     async loadActs() {
-      if (!this.isCurrentAgentIsActive){
-        return;
-      }
       this.loading = true;
-
       const result = await AgentActsService.getActs({
         page: this.page,
         itemsPerPage: this.itemsPerPage,

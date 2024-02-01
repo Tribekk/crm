@@ -88,10 +88,7 @@ export default {
       return BidPackageTypeEnum.array().filter(item => item.id !== BidPackageTypeEnum.ISSUE.getId())
     },
     bidNumbersList() {
-      if (this.bid.attachedBids.length === 0) {
-        return [{id: this.bid.id, numberRequest: this.bid.number_request}];
-      }
-      return this.bid.attachedBids.map(bid => ({id: bid.id, numberRequest: bid.numberRequest}));
+      return [{id: this.bid.id, numberRequest: this.bid.number_request}];
     },
     isSendButtonDisabled() {
       return this.selectedBidsList.length === 0 || this.selectedPackageList.length === 0;

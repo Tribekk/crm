@@ -82,8 +82,6 @@ const store = {
     validationErrors: {},
     /** Ошибки валидации анкеты с бэка */
     backendValidationErrors: {},
-    /** Результат вызова setInterval. Для опроса бэка о статусах смежных заявок **/
-    attachedBidsPollingInterval: null,
     /** Прогресс заполнения заявки по банкам */
     fillingProgress: {},
     loadBidTimeout: null,

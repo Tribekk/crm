@@ -44,10 +44,6 @@ class BidFullResource extends JsonResource
         /** @var Bid $currentBid */
         $currentBid = $bids->first(fn(Bid $bidItem) => $bidItem->id === $bid->id);
 
-        $result['attachedBids'] = $bid->getRelatedBids()
-            ->map(fn (Bid $bid) => ['id' => $bid->id, 'numberRequest' => $bid->number_request])
-            ->values();
-
         $result['extended'] = $bid->extended;
         $result['user'] = $bid->user;
         $result['agreeStock'] = $bid->user->agree_stock;

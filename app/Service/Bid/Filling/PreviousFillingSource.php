@@ -113,16 +113,6 @@ class PreviousFillingSource implements FillingSourceInterface
             ->where('bids.is_multi_bank_master_bid', false)
             ->orderBy('bids.id', 'DESC');
 
-        if ($this->bid->isMultiBid()) {
-            $hollowQuery->whereNotIn('bids.id', $this->bid->attachedBids->pluck('id'));
-        }
-        if ($this->bid->is_multi_bank_master_bid) {
-            $hollowQuery->whereNotIn('bids.id', $this->bid->multiBankChildBids->pluck('id'));
-        }
-        if ($this->bid->multi_bank_parent_id !== null) {
-            $hollowQuery->where('bids.id', '!=', $this->bid->multi_bank_parent_id);
-        }
-
         return $hollowQuery;
     }
 

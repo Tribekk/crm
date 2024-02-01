@@ -141,7 +141,6 @@ class AgentDataSource
                     'c.final_reward',
                     'c.reward_percent',
                     'c.final_reward_percent',
-                    'c.sub_rewards',
                     'eb.release_date',
                 ]
             )
@@ -150,7 +149,6 @@ class AgentDataSource
             ->get()
             ->map(function (Model $row) {
                 $data = $row->toArray();
-                $data['sub_rewards'] = json_decode($data['sub_rewards'], true) ?? [];
                 $data['final_commission'] = (float)$data['final_commission'];
                 $data['reward_percent'] = (float)$data['reward_percent'];
                 $data['final_reward'] = (float)$data['final_reward'];

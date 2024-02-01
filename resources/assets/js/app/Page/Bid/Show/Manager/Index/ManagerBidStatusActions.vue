@@ -104,6 +104,7 @@ import ReturnedToReworkModal from "@app/components/Business/Modals/ReturnedToRew
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import NotActualModal from "@app/components/Business/Modals/NotActualModal";
 import DeclineModal from "@app/components/Business/Modals/DeclineModal";
+import _ from "lodash";
 
 export default {
   name: "ManagerBidStatusActions",
@@ -118,6 +119,7 @@ export default {
   computed: {
     ...mapGetters({
       bid: 'bid/bid',
+      commission: 'bid/commission',
     }),
     showReturnedToReworkConfirm() {
       return this.bid.status === this.BidStatusEnum.STATUS_REVIEW.id
@@ -134,6 +136,15 @@ export default {
     tooltipProposalSent() {
       if (!this.bid.extended.verification_passed) {
         return 'Необходимо верифицировать заявку';
+      }
+      if (!this.commission.bank || this.commission.bank === '') {
+        return 'Необходимо указать банк';
+      }
+      if (!this.commission.tariff_value) {
+        return 'Необходимо указать ставку банка';
+      }
+      if (!this.commission.final_reward_percent) {
+        return 'Необходимо указать КВ агента';
       }
       return null;
     },

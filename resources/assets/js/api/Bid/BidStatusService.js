@@ -13,7 +13,7 @@ export default class ApiBidStatusService {
    */
   static async passToBank(bid) {
     return await Server.post('/bids/' + bid.id + '/status/pass-to-bank').then(response => {
-      return Promise.resolve(response.data.data.status);
+      return Promise.resolve(response.data.data);
     }).catch(error => {
       return Promise.reject(error);
     });

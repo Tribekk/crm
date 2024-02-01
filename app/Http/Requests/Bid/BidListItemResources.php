@@ -4,22 +4,21 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Bid;
 
-use App\Enums\BankSlugEnum;
-use App\Enums\BidStatusEnum;
-use App\Enums\BidTagsEnum;
-use App\Enums\UserTypeEnum;
-use App\Service\Bid\Commission\CommissionHelper;
+
+use App\Models\Bids\Bid;
+use App\Models\Bids\Commission;
+use App\Models\Bids\ExtendedBid;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Auth;
 
 /**
  * Class BidsListItemResources
  *
  * Сокращенная информация о заявке (для списка)
  *
- * @mixin \App\Models\Bid
- * @mixin \App\Models\ExtendedBid
- * @mixin \App\Models\Commission
+ * @mixin Bid
+ * @mixin ExtendedBid
+ * @mixin Commission
  *
  * @package App\Http\Resources\API
  * @author yzen.dev
@@ -27,13 +26,12 @@ use Illuminate\Support\Facades\Auth;
 class BidListItemResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
     public function toArray($request): array
     {
-
         return [
             'id' => $this->id,
             'number' => $this->number_request,
@@ -65,7 +63,5 @@ class BidListItemResources extends JsonResource
                 ],
             'tags' => $this->tags,
         ];
-
     }
-
 }

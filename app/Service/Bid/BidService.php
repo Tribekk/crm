@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\Bid;
 
+use App\Enum\Commission\TariffTypeEnum;
 use App\Enums\BidProcessingStatusEnum;
 use App\Events\BidCreateEvent;
 use App\Models\AgentUser;
@@ -13,6 +14,7 @@ use App\Service\Bid\DataSpread\DataSpreader;
 use App\Service\Bid\Documents\BidDocumentService;
 use App\Service\Bid\PackageOfDocuments\Questionnaire\QuestionnairePackage;
 use App\Service\Bid\Updating\QuestionnaireBidUpdater;
+use App\Service\Commission\CommissionCalculateService;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Bids\Commission;
@@ -146,7 +148,7 @@ class BidService
         BidLog::log($bid->id, 'Заявка создана');
 
         $this->createExtendedBid($bidDTO, $bid);
-        $commission = new Commission();
+        $commission = (new CommissionCalculateService($bid->exec_sum, $bid->bg_days))->calculate()->getCommission();
         $commission->bid()->associate($bid);
         $commission->save();
 

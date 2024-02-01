@@ -12,9 +12,6 @@ use App\Http\Requests\Agent\UpdateAgentActivity;
 use App\Enums\AgentStatusEnum;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Agent\AgentListRequest;
-use App\Http\Requests\Agent\CreateAgentRateRequest;
-use App\Http\Requests\Agent\DeleteAgentRateRequest;
 use App\Http\Requests\Agent\SearchAgentByNameRequest;
 use App\Http\Requests\Agent\UpdateAgentStatus;
 use App\Http\Requests\Agent\UpdatePriorityAgentStatus;
@@ -31,17 +28,13 @@ use App\Service\Agent\AgentService;
 use App\Service\Auth\AuthService;
 use App\Service\Auth\DTO\RegisterDTO;
 use App\Service\User\UserService;
-use Carbon\Carbon;
 use ClassTransformer\ClassTransformer;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Maatwebsite\Excel\Facades\Excel;
 use ManagerService;
-use ReflectionException;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * Class AgentController

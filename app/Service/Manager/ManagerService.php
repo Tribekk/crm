@@ -4,7 +4,6 @@
 use App\Models\User;
 use App\Models\AgentUser;
 use App\Enums\AgentStatusEnum;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Builder;
 

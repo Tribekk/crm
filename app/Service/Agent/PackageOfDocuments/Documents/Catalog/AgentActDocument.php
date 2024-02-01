@@ -230,7 +230,6 @@ class AgentActDocument
             $this->templateProcessor->setValue("entity_reward_percent#{$index}", (string)round(($bid['final_reward_percent'] ?? 0.00), 2));
             $this->templateProcessor->setValue("entity_final_reward_percent#{$index}", (string)round(($bid['final_reward_percent'] ?? 0.00), 2));
             $this->templateProcessor->setValue("entity_final_reward#{$index}", $this->formatSum($bid['final_reward']));
-            $this->templateProcessor->setValue("entity_reward_excess#{$index}", $this->formatSum($bid['reward_excess']));
             $this->templateProcessor->setValue("amount#{$index}", $this->formatSum($bid['amount']));
             $tax = Helper::getNDS((float)$bid['final_reward']);
             $this->templateProcessor->setValue("amount_tax#{$index}", $tax);

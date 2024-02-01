@@ -108,6 +108,7 @@ export default {
       this.$loader.show();
       return this.save().then(() => {
         return ApiBidStatusService.passToBank(this.bid).then((status) => {
+          debugger;
           this.$store.commit('bid/setBidStatus', status);
         })
       }).catch(e => {

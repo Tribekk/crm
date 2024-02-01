@@ -148,7 +148,7 @@ class Bid extends Model
     /**
      * Расширенная информация о заявке
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne|ExtendedBid
+     * @return HasOne|ExtendedBid
      */
     public function extended()
     {
@@ -158,7 +158,7 @@ class Bid extends Model
     /**
      * Информация о комиссии заявки
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne|Commission
+     * @return HasOne
      */
     public function commission()
     {
@@ -182,7 +182,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     * @return HasOne
      */
     public function bidCustomer(): HasOne
     {
@@ -208,7 +208,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     * @return HasOne
      */
     public function anketaFieldsCache(): HasOne
     {
@@ -273,7 +273,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     * @return HasOne
      */
     public function meta(): HasOne
     {
@@ -361,7 +361,7 @@ class Bid extends Model
 
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     * @return HasOne
      */
     public function postScoringResult(): HasOne
     {

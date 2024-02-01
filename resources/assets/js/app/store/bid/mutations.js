@@ -12,6 +12,10 @@ export default {
     state.packages = { ...payload };
   },
 
+  fillCommission(state, payload) {
+    state.commission = { ...payload };
+  },
+
   fillOriginalBid(state, payload) {
     state.originalBid = payload;
   },

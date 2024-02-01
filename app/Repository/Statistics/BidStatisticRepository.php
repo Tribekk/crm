@@ -49,97 +49,6 @@ class BidStatisticRepository
             );
     }
 
-
-    /**
-     * Получение списка последних активных заявок
-     *
-     * @param int $userId
-     * @param array|null $filter
-     * @return LengthAwarePaginator
-     */
-    public function latestReleased(string $userId, ?array $filter = []): LengthAwarePaginator
-    {
-        $query = Bid::query()
-            ->where('user_id', '=', $userId)
-            ->whereIn('status', [
-                BidStatusEnum::RELEASED()->getValue(),
-            ])
-            ->join('extended_bids as eb', 'eb.bid_id', '=', 'bids.id')
-            ->join('entities as e', 'e.id', '=', 'bids.principal_id')
-            ->leftJoin('commissions as c', 'c.bid_id', '=', 'bids.id')
-            ->select(
-                [
-                    'bids.number_request',
-                    'bids.id',
-                    'bids.bank_slug',
-                    'bids.status',
-                    'e.short_name as principal_full_name',
-                    'c.sub_rewards',
-                    'c.final_reward',
-                    'c.final_reward_percent',
-                    'c.tariff_value as tariff_value',
-                    'c.tariff_type as tariff_type',
-                    'c.actual_rate as actual_rate',
-                ]
-            )
-            ->orderBy('id', 'desc')
-            ->when($filter['year'] ?? false, function (Builder $builder) use ($filter) {
-                $builder->whereYear('eb.release_date', $filter['year']);
-            })
-            ->when($filter['month'] ?? false, function (Builder $builder) use ($filter) {
-                $builder->whereMonth('eb.release_date', $filter['month']);
-            });
-
-        $bids = $query->paginate($filter['itemsPerPage'] ?? 6, ['*'], 'page', $filter['page'] ?? 1);
-
-        foreach ($bids->items() as &$bid) {
-            $mode = 'agent';
-            if (Auth::user()->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue()) {
-                $mode = 'main';
-            }
-
-            $subRewards = json_decode($bid['sub_rewards'] ?? '{}', true) ?: [];
-            $bid['final_reward'] = $subRewards[$mode]['final_reward'] ?? null;
-            $bid['final_reward_percent'] = $subRewards[$mode]['final_reward_percent'] ?? null;
-        }
-
-        return $bids;
-    }
-
-    /**
-     * @param int    $userId ID пользователя
-     * @param string $from
-     * @param string $to
-     *
-     * @return int[]
-     */
-    public function getStatsByPeriod(string $userId, string $from, string $to): array
-    {
-        $result = Bid::query()
-            ->selectRaw(
-                'COUNT(bids.id) AS count,
-                SUM(CAST(bids.exec_sum as double precision)) as exec_sum,
-                SUM(CAST(c.final_commission as double precision)) as final_commission,
-                SUM(CAST(c.final_reward as double precision)) as total_final_reward'
-            )
-            ->leftJoin('commissions as c', 'c.bid_id', '=', 'bids.id')
-            ->whereBetween('eb.release_date', [$from, $to])
-            ->where('bids.user_id', '=', $userId)
-            ->whereIn('bids.status', BidStatusEnum::releaseStatuses())
-            ->first();
-
-        if ($result === null) {
-            return [
-                'count' => 0,
-                'exec_sum' => 0,
-                'final_commission' => 0,
-                'total_final_reward' => 0,
-            ];
-        }
-
-        return $result->toArray();
-    }
-
     /**
      * @param int|string $userId
      * @param string $from
@@ -156,7 +65,6 @@ class BidStatisticRepository
                     bids.bank_slug,
                     c.final_reward,
                     c.final_reward_percent,
-                    c.sub_rewards,
                     e.short_name as principal_full_name,
                     bids.exec_sum as exec_sum'
             )
@@ -177,36 +85,19 @@ class BidStatisticRepository
             $mode = 'main';
         }
 
-        foreach ($bids as $bid) {
-            $bid['final_reward'] = $bid['sub_rewards'][$mode]['final_reward'] ?? null;
-            $bid['final_reward_percent'] = $bid['sub_rewards'][$mode]['finalRewardPercent'] ?? null;
-            unset($bid['subRewards']);
-        }
-
         $totalBids = Bid::query()
-            ->select(['sub_rewards', 'bids.exec_sum'])
+            ->select(['bids.exec_sum'])
             ->join('agent_users as au', 'au.user_id', '=', 'bids.user_id')
             ->join('extended_bids as eb', 'eb.bid_id', '=', 'bids.id')
             ->leftJoin('commissions as c', 'c.bid_id', '=', 'bids.id')
             ->whereBetween('eb.release_date', [$from, $to])
             ->where('bids.user_id', '=', $userId)
             ->whereIn('bids.status', BidStatusEnum::releaseStatuses())
-            ->get()
-            ->map(function ($record) {
-                $result = $record->toArray();
-                $result['sub_rewards'] = json_decode($result['sub_rewards'] ?? '{}', true);
-                return $result;
-            });
+            ->get();
 
         return [
             'items' => $bids,
-            'totalFinalReward' => $totalBids->sum(function ($record) use ($mode) {
-                return $record['sub_rewards'][$mode]['final_reward'] ?? 0.0;
-            }),
             'totalExecSum' => $totalBids->sum('exec_sum'),
-            'avgPercent' => $totalBids->avg(function ($record) use ($mode) {
-                return $record['sub_rewards'][$mode]['final_reward_percent'] ?? 0.0;
-            }),
             'releasedCount' => $totalBids->count(),
         ];
     }
@@ -388,7 +279,6 @@ class BidStatisticRepository
 									CASE WHEN reward_value+basic_commission = final_commission THEN 1 END
 							 END
 						) as basic,
-            count(CASE WHEN reward_excess > 0 THEN 1 END) as excess,
             count(
 							CASE WHEN bank_config.calc_reward_in_basic THEN
 									CASE WHEN basic_commission > final_commission THEN 1 END
@@ -658,52 +548,17 @@ class BidStatisticRepository
     }
 
     /**
-     * @param \Carbon\Carbon|string $dateStart
-     * @param \Carbon\Carbon|string $dateEnd
-     * @param int                   $userId
+     * @param Carbon|string $dateStart
+     * @param Carbon|string $dateEnd
+     * @param string        $userId
      *
      * @return array|int[]
      */
     public function getIncome(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): array
     {
-        $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
-        $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
-
-        $bids = Bid::query()
-            ->select(['c.sub_rewards'])
-            ->join('extended_bids as eb', 'eb.bid_id', '=', 'bids.id')
-            ->leftJoin('commissions as c', 'c.bid_id', '=', 'bids.id')
-            ->leftJoin('entity_users', 'entity_users.user_id', '=', 'bids.user_id')
-            ->leftJoin('agent_entities', 'agent_entities.entity_id', '=', 'entity_users.entity_id')
-            ->leftJoin('agent_users as referral_agent_users', 'referral_agent_users.id', '=', 'agent_entities.agent_id')
-            ->where(function (Builder $query) use ($userId) {
-                $query->where('bids.user_id', '=', $userId);
-                # Реферальные заявки
-                $query->orWhere('referral_agent_users.user_id', '=', $userId);
-            })
-            ->whereBetween('eb.release_date', [$start, $end])
-            ->whereIn('bids.status', BidStatusEnum::releaseStatuses())
-            //->whereNotIn('bids.bank_slug', $this->getExcludedBankList())
-            ->get();
-
-        if ($bids === null || $bids->count() === 0) {
-            return [
-                'averageRatePercent' => 0,
-                'amountIncome' => 0,
-            ];
-        }
-
-        $percentSum = 0;
-        $income = 0;
-        foreach ($bids as $bid) {
-            $subRewards = json_decode($bid['sub_rewards'] ?? '', true);
-            $percentSum += $subRewards['agent']['final_reward_percent'] ?? 0;
-            $income += $subRewards['agent']['final_reward'] ?? 0;
-        }
-
         return [
-            'averageRatePercent' => $percentSum / count($bids),
-            'amountIncome' => $income,
+            'averageRatePercent' => 0,
+            'amountIncome' => 0,
         ];
     }
 

@@ -102,9 +102,9 @@ class BidRepository extends BaseAbstract
                 'bids.agent_activity', 'bids.reasons_refusal',
                 DB::raw('CASE WHEN favorite_bids.bid_id is null THEN null ELSE true END as favorite'),
                 'bids.exec_sum', 'extended.verification_passed', 'extended.prof_signed', 'extended.payment_received', 'extended.release_date',
-                'commissions.yofin_profit', 'extended.purchase', 'extended.bidding_date', 'extended.date_next_touch',
+                'extended.purchase', 'extended.bidding_date', 'extended.date_next_touch',
                 'principal.id as principal_id', 'principal.inn as principal_inn', 'principal.short_name as principal_short_name',
-                'commissions.sub_rewards', 'commissions.basic_commission', 'commissions.final_commission', 'commissions.reward_excess', 'extended.alleged_date_issue',
+                'commissions.basic_commission', 'commissions.final_commission', 'extended.alleged_date_issue',
                 'deliveries.state as delivery_state',
             ]
         );

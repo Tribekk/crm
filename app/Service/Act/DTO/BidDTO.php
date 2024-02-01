@@ -8,7 +8,6 @@ use Illuminate\Contracts\Support\Arrayable;
 class BidDTO implements Arrayable
 {
     use ArrayableDTO;
-
     public string $number_request;
     public int $bg_type;
     public string $release_date;
@@ -19,6 +18,4 @@ class BidDTO implements Arrayable
     public float $final_reward;
     public float $reward_percent;
     public float $final_reward_percent;
-    public array $sub_rewards;
-
 }

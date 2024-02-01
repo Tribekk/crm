@@ -209,16 +209,12 @@ class AgentActDocument extends AbstractAgentDocument
             $this->templateProcessor->setValue("entity_desired_commission#{$index}", WordFormatters::formatSum($bid->final_commission));
             # Дата оказания услуги (дата выдачи банковской гарантии)
             $this->templateProcessor->setValue("entity_released_date#{$index}", Carbon::parse($bid->release_date)->format('d.m.Y'));
-            # Размер вознаграждения Агента, %
-            if (empty($bid->sub_rewards)) {
-                Log::warning('Генерация акта: ' . $bid->number_request . '- отсутствует расчет для агента');
-            }
-            $rewardPercent = $bid->sub_rewards['agent']['final_reward_percent'] ?? 0;
-            $this->templateProcessor->setValue("entity_reward_percent#{$index}", (string)round(($rewardPercent ?? 0.00), 2));
-            # Сумма вознаграждения Агента, руб.
-            $rewardValue = $bid->sub_rewards['agent']['final_reward'] ?? 0;
-            $this->templateProcessor->setValue("entity_final_reward#{$index}", WordFormatters::formatSum($rewardValue));
-            $this->totalPrice += $rewardValue;
+//            $rewardPercent = $bid->sub_rewards['agent']['final_reward_percent'] ?? 0;
+//            $this->templateProcessor->setValue("entity_reward_percent#{$index}", (string)round(($rewardPercent ?? 0.00), 2));
+//            # Сумма вознаграждения Агента, руб.
+//            $rewardValue = $bid->sub_rewards['agent']['final_reward'] ?? 0;
+//            $this->templateProcessor->setValue("entity_final_reward#{$index}", WordFormatters::formatSum($rewardValue));
+//            $this->totalPrice += $rewardValue;
         }
 
         $this->templateProcessor->setValue('exec_sum', WordFormatters::formatSum($this->dto->statistics->exec_sum));

@@ -258,15 +258,6 @@ class BidPackageTypeEnum extends AbstractEnum {
   static ISSUE = new BidPackageTypeEnum('ISSUE', 'Выпуск');
 }
 
-class AgentActTags extends AbstractEnum {
-  static UPLOAD_PAYMENT_INVOICE = new AgentActTags('UPLOAD_PAYMENT_INVOICE', 'Счет-фактура загружена вручную');
-  static UPLOAD_INVOICE = new AgentActTags('UPLOAD_INVOICE', 'Счет загружен в ручную');
-  static CHANGE_SUM = new AgentActTags('CHANGE_SUM', 'Изменено КВ');
-  static CHANGE_BID_COUNT = new AgentActTags('CHANGE_BID_COUNT', 'Изменено кол-во заявок');
-  static CHANGE_BID_SUM = new AgentActTags('CHANGE_BID_SUM', 'Изменена сумма заявок');
-  static UPLOAD_ACT = new AgentActTags('UPLOAD_ACT', 'Акт загружен в ручную');
-}
-
 class HashTypeEnum extends AbstractEnum {
   static HASH_ECP = new HashTypeEnum(0, 'Хеш для открепленной подписи');
   static HASH_BASE_64 = new HashTypeEnum(1, 'Хеш для прикрепленной подписи');
@@ -327,7 +318,6 @@ export {
   ContractTypeEnum,
   BiddingLawEnum,
   BidPackageTypeEnum,
-  AgentActTags,
   HashTypeEnum,
   BidTags,
   BankAdvantageEnum,

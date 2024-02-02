@@ -15,17 +15,6 @@
           <p class="font-medium">
             {{ document.isRequired ? `${ document.title }&nbsp;*` : document.title }}
           </p>
-          <div class="flex items-center text-slate-500 text-xs mt-0.5">
-            <a
-              v-if="document.sigPath && document.sigPath !== ''"
-              @click="showCertificate({document})"
-              class="flex items-center"
-            >
-              [
-              <svg-sign class="lucide w-3 h-3 mr-2"/>
-              ЭЦП ]
-            </a>
-          </div>
         </div>
         <div class="ml-auto">
           <div
@@ -66,13 +55,7 @@
         </div>
 
       </div>
-      <div v-if="$store.getters['user/agent/isNew'] || $store.getters['user/agent/needSignFile']"
-           class="card-row __between __b-top text-right">
-        <ecp-buttons
-          @sign="chooseCertificateToSign"
-          :documents="documents"
-        />
-      </div>
+
     </div>
   </div>
 
@@ -83,14 +66,10 @@ import ApiAgentDocumentService from "@/js/api/AgentDocumentService";
 import SvgUpload from "@app/components/svg/SvgUpload.vue";
 import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
 import SvgDownload from "@app/components/svg/SvgDownload.vue";
-import EcpButtons from "@app/modules/Base/AgentDocument/EcpButtons.vue";
-import EcpMixin from "@app/modules/Base/AgentDocument/mixins/ecp";
-import SvgSign from "@app/components/svg/SvgSign.vue";
 
 export default {
   name: 'Documents',
-  components: { SvgSign, SvgDownload, SvgRefresh, SvgUpload, EcpButtons},
-  mixins: [EcpMixin],
+  components: { SvgDownload, SvgRefresh, SvgUpload},
   data() {
     return {
       documents: [],

@@ -11,7 +11,6 @@ use ReflectionException;
 use App\Http\ApiResponse;
 use Illuminate\Http\Request;
 use App\Enums\TaxSystemEnum;
-use App\Enums\AgentActTagsEnum;
 use App\Service\Act\ActService;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
@@ -114,32 +113,6 @@ class ActController extends Controller
      * @param Act $agentAct
      *
      * @return JsonResponse
-
-     * @throws Exception
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     * @throws \PhpOffice\PhpWord\Exception\Exception
-     */
-    public function refreshDocuments(Act $agentAct): JsonResponse
-    {
-        $agentAct->addEventLogs('refresh-act');
-
-        $this->agentActService->updatePaymentInvoice($agentAct);
-        if ($agentAct->agent->taxation_system === TaxSystemEnum::OSN) {
-            $this->agentActService->updateInvoice($agentAct);
-        }
-
-        return ApiResponse::success(
-            new AgentActResource($this->agentActService->updateAct($agentAct))
-        );
-    }
-
-    /**
-     * Обновить Акт
-     *
-     * @param Act $agentAct
-     *
-     * @return JsonResponse
      * @throws ClassNotFoundException
      * @throws CopyFileException
      * @throws CreateTemporaryFileException
@@ -155,121 +128,22 @@ class ActController extends Controller
     }
 
     /**
-     * Обновить Акт
-     *
-     * @param Act $agentAct
-     *
-     * @return JsonResponse
-     * @throws Exception
-     */
-    public function refreshInvoiceDocuments(Act $agentAct): JsonResponse
-    {
-        $this->agentActService->updateInvoice($agentAct);
-
-        AgentActEvent::generateInvoiceEvent($agentAct, auth()->user());
-
-        return ApiResponse::success(new AgentActResource($agentAct));
-    }
-
-    /**
-     * @param Act $agentAct
-     *
-     * @return JsonResponse
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     */
-    public function refreshPaymentInvoice(Act $agentAct): JsonResponse
-    {
-        $agentAct->addEventLogs('refresh-payment-invoice');
-        $this->agentActService->updatePaymentInvoice($agentAct);
-
-        AgentActEvent::generatePaymentInvoiceEvent($agentAct, auth()->user());
-
-        return ApiResponse::success(new AgentActResource($agentAct));
-    }
-
-    /**
      * Генерация актов
      *
      * @param ActGenerateRequest $request
      *
      * @return JsonResponse
+     * @throws ClassNotFoundException
      * @throws CopyFileException
      * @throws CreateTemporaryFileException
+     * @throws ReflectionException
      * @throws \PhpOffice\PhpWord\Exception\Exception
      */
     public function generate(ActGenerateRequest $request)
     {
-        AgentActEvent::generateAllEvent($request->toArray());
         activity()->disableLogging();
-
         $this->agentActService->generateAll($request->start, $request->end);
-
         return ApiResponse::success();
-    }
-
-    /**
-     * @return JsonResponse
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     * @throws \PhpOffice\PhpWord\Exception\Exception
-     */
-    public function generateByFilter(): JsonResponse
-    {
-        AgentActEvent::generateAllEvent(request()->toArray());
-        BusinessNotificationTemplate::handle('Генерация актов за ' . request()->month . ' ' . request()->year, true);
-        activity()->disableLogging();
-        $this->agentActService->generateByFilter(request()->toArray());
-        return ApiResponse::success();
-    }
-
-    /**
-     * Скрытие актов за указанный месяц от агентов
-     *
-     * @return JsonResponse
-     */
-    public function hideMonthFromAgents(): JsonResponse
-    {
-        AgentActEvent::hideMonthEvent(request()->toArray());
-        activity()->disableLogging();
-        BusinessNotificationTemplate::handle((request()->hidden ? 'Скрыты' : 'Открыты') . ' акты за ' . request()->month . ' ' . request()->year, true);
-        $this->agentActService->hideMonthFromAgents(request()->toArray());
-        return ApiResponse::success();
-    }
-
-    /**
-     * Сформировать и скачать счет
-     *
-     * @param Act $agentAct
-     *
-     * @return BinaryFileResponse
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     */
-    public function downloadPaymentInvoice(Act $agentAct): BinaryFileResponse
-    {
-        $paymentInvoice = new AgentPaymentInvoiceDocument($agentAct);
-        if (!$paymentInvoice->exists()) {
-            $paymentInvoice->generate()->save();
-        }
-        return ApiResponse::download($paymentInvoice->getFullPath());
-    }
-
-    /**
-     * Сформировать и скачать счет-фактуру
-     *
-     * @param Act $agentAct
-     *
-     * @return BinaryFileResponse
-     * @throws Exception
-     */
-    public function downloadInvoice(Act $agentAct): BinaryFileResponse
-    {
-        $invoice = new AgentInvoiceDocument($agentAct);
-        if (!$invoice->exists()) {
-            $invoice->generate()->save();
-        }
-        return ApiResponse::download($invoice->getFullPath());
     }
 
     /**
@@ -286,87 +160,6 @@ class ActController extends Controller
         $this->agentActService->uploadAct($agentAct, $request->file('act'));
 
         return ApiResponse::success(['success' => true]);
-    }
-
-    /**
-     * Загрузка счета агента вручную
-     *
-     * @param Request $request
-     * @param Act $agentAct
-     *
-     * @return JsonResponse
-     */
-    public function uploadPaymentInvoice(Request $request, Act $agentAct): JsonResponse
-    {
-        AgentActEvent::uploadPaymentInvoiceEvent($agentAct, auth()->user());
-        $this->agentActService->uploadPaymentInvoice($agentAct, $request->file('payment_invoice'));
-
-        return ApiResponse::success(['success' => true]);
-    }
-
-    /**
-     * Загрузка счета-фактуры агента вручную
-     *
-     * @param Request $request
-     * @param Act $agentAct
-     *
-     * @return JsonResponse
-     */
-    public function uploadInvoice(Request $request, Act $agentAct): JsonResponse
-    {
-        AgentActEvent::uploadInvoiceEvent($agentAct, auth()->user());
-        $this->agentActService->uploadInvoice($agentAct, $request->file('invoice'));
-
-        return ApiResponse::success(['success' => true]);
-    }
-
-    /**
-     * Изменение КВ по акту
-     *
-     * @param Request $request
-     * @param Act $agentAct
-     *
-     * @return JsonResponse
-     */
-    public function updateCommission(Act $agentAct, Request $request): JsonResponse
-    {
-        $agentAct->applyTag(AgentActTagsEnum::CHANGE_SUM());
-        $agentAct->addEventLogs('change-act-commission');
-        $agentAct->commission = Helper::toFloat($request->input('commission'));
-
-        return ApiResponse::success(['success' => $agentAct->save()]);
-    }
-
-    /**
-     * Изменение кол-ва заявок для акта
-     *
-     * @param Request $request
-     * @param Act $agentAct
-     *
-     * @return JsonResponse
-     */
-    public function updateBidCount(Act $agentAct, Request $request): JsonResponse
-    {
-        $agentAct->applyTag(AgentActTagsEnum::CHANGE_BID_SUM());
-        $agentAct->addEventLogs('change-act-bid-count');
-        $agentAct->count = Helper::toFloat($request->input('count'));
-        return ApiResponse::success(['success' => $agentAct->save()]);
-    }
-
-    /**
-     * Изменение суммы заявок для акта
-     *
-     * @param Request $request
-     * @param Act $agentAct
-     *
-     * @return JsonResponse
-     */
-    public function updateBidSum(Act $agentAct, Request $request): JsonResponse
-    {
-        $agentAct->applyTag(AgentActTagsEnum::CHANGE_BID_COUNT());
-        $agentAct->addEventLogs('change-act-bid-sum');
-        $agentAct->sum = Helper::toFloat($request->input('sum'));
-        return ApiResponse::success(['success' => $agentAct->save()]);
     }
 
     /**
@@ -388,19 +181,4 @@ class ActController extends Controller
 
         return ApiResponse::success($this->agentActService->paid($agentAct, $request->is_paid));
     }
-
-    /**
-     * @param CreateActRequest $request
-     * @param AgentActService $service
-     *
-     * @return JsonResponse
-     */
-    public function createAct(CreateActRequest $request, AgentActService $service): JsonResponse
-    {
-        $act = $service->createAct($request->agentUser, $request->toCreateActDTO());
-        $act->addEventLogs('upload-act');
-
-        return ApiResponse::success(['act_id' => $act->id]);
-    }
-
 }

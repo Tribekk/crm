@@ -3,25 +3,15 @@
 namespace App\Service\Act;
 
 use App\Models\Acts\Act;
-use App\Service\Act\Documents\AgentInvoiceDocument;
-use App\Service\Act\Documents\AgentPaymentInvoiceDocument;
 use Carbon\Carbon;
 use App\Models\AgentUser;
 use App\Enums\AgentStatusEnum;
-use App\Enums\AgentActTagsEnum;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
-use App\Service\Act\DTO\ActDTO;
-use App\Repository\Agent\DTO\CreateActDTO;
-use Illuminate\Support\Facades\Storage;
-use App\Service\Act\DTO\StatisticsDTO;
-
 use PhpOffice\PhpWord\Exception\CopyFileException;
 use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
 use PhpOffice\PhpWord\Exception\Exception;
-use function sprintf;
 
 /**
  * Class ActService
@@ -31,25 +21,13 @@ use function sprintf;
 class ActService
 {
     /**
-     * Имя документа
-     */
-    protected const FILE_NAME = 'Акт_%s';
-
-    /**
-     * Список банков, заявки которых исключаются из актов (на основе настройки банков bank_config.exclude_from_agent_acts)
-     * @var ?array
-     */
-    protected ?array $excludedBankList = null;
-
-    /**
-     * @param \App\Models\Act $agentAct
+     * @param Act $agentAct
      *
      * @return string
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \PhpOffice\PhpWord\Exception\CopyFileException
-     * @throws \PhpOffice\PhpWord\Exception\CreateTemporaryFileException
-     * @throws \PhpOffice\PhpWord\Exception\Exception
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
+     * @throws CopyFileException
+     * @throws CreateTemporaryFileException
+     * @throws Exception
      */
     public function get(Act $agentAct): string
     {
@@ -70,72 +48,9 @@ class ActService
     {
         return Creator::init()->createForDataSource(
             AgentDataSource::for($agentAct->agent)
-                ->forMonth($agentAct->date)
-                ->forTarget($agentAct->agreement_target),
+                ->forMonth($agentAct->date),
             $withManual
         );
-    }
-
-    /**
-     * @param Act $agentAct
-     *
-     * @return AgentPaymentInvoiceDocument
-     */
-    public function updatePaymentInvoice(Act $agentAct): AgentPaymentInvoiceDocument
-    {
-        $paymentInvoice = new AgentPaymentInvoiceDocument($agentAct);
-        return $paymentInvoice->generate()->save();
-    }
-
-    /**
-     * @param \App\Models\Act $agentAct
-     *
-     * @return \App\Service\Documents\Agents\Catalog\AgentInvoiceDocument
-     * @throws \PhpOffice\PhpSpreadsheet\Writer\Exception
-     */
-    public function updateInvoice(Act $agentAct): AgentInvoiceDocument
-    {
-        $invoice = new AgentInvoiceDocument($agentAct);
-        return $invoice->generate()->save();
-    }
-
-    /**
-     * @param array $data
-     *
-     * @return void
-     *
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \PhpOffice\PhpWord\Exception\CopyFileException
-     * @throws \PhpOffice\PhpWord\Exception\CreateTemporaryFileException
-     * @throws \PhpOffice\PhpWord\Exception\Exception
-     * @throws \ReflectionException
-     */
-    public function generateByFilter(array $data): void
-    {
-        $query = AgentUser::query()
-            ->leftJoin('users', 'users.id', '=', 'agent_users.user_id')
-            ->where('agent_users.status', '=', AgentStatusEnum::ACTIVE())
-            ->where('users.is_blocked', '=', false)
-            ->select('agent_users.*');
-
-        $agents = $query->get();
-
-        foreach ($agents as $agent) {
-            Creator::init()->createForAgent($agent, Carbon::create($data['year'], $data['month']), $data['withManual']);
-        }
-    }
-
-    /**
-     * @param array $data
-     *
-     * @return int
-     */
-    public function hideMonthFromAgents(array $data): int
-    {
-        return Act::query()
-            ->whereMonth('date', $data['month'])
-            ->whereYear('date', $data['year'])
-            ->update(['hidden_for_agent' => $data['hidden']]);
     }
 
     /**
@@ -146,11 +61,10 @@ class ActService
      * @param array       $ids
      *
      * @return void
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \PhpOffice\PhpWord\Exception\CopyFileException
-     * @throws \PhpOffice\PhpWord\Exception\CreateTemporaryFileException
-     * @throws \PhpOffice\PhpWord\Exception\Exception
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
+     * @throws CopyFileException
+     * @throws CreateTemporaryFileException
+     * @throws Exception
      */
     public function generateAll(string $dateStart = null, string $dateEnd = null, array $ids = []): void
     {
@@ -180,63 +94,24 @@ class ActService
     }
 
     /**
-     * @param \App\Models\Act $agentAct
-     * @param mixed                $file
+     * @param Act   $agentAct
+     * @param mixed $file
      *
      * @return false|string
      */
     public function uploadAct(Act $agentAct, UploadedFile $file): bool|string
     {
-        $agentAct->applyTag(AgentActTagsEnum::UPLOAD_ACT())->save();
         return $file->storeAs(File::dirname($agentAct->path), File::basename($agentAct->path), 'local');
-    }
-
-    /**
-     * @param \App\Models\Act $agentAct
-     * @param mixed                $file
-     *
-     * @return false|string
-     */
-    public function uploadPaymentInvoice(Act $agentAct, UploadedFile $file): bool|string
-    {
-        $agentAct->applyTag(AgentActTagsEnum::UPLOAD_PAYMENT_INVOICE())->save();
-        $paymentInvoice = new AgentPaymentInvoiceDocument($agentAct);
-        return $file->storeAs(File::dirname($paymentInvoice->getPath()), $paymentInvoice->getFileName(), 'local');
-    }
-
-    /**
-     * @param \App\Models\Act $agentAct
-     * @param mixed                $file
-     *
-     * @return false|string
-     */
-    public function uploadInvoice(Act $agentAct, UploadedFile $file): bool|string
-    {
-        $agentAct->applyTag(AgentActTagsEnum::UPLOAD_INVOICE())->save();
-        $invoice = new AgentInvoiceDocument($agentAct);
-        return $file->storeAs(File::dirname($invoice->getPath()), $invoice->getFileName(), 'local');
-    }
-
-    /**
-     * @param \App\Models\Act $agentAct
-     * @param mixed                $content
-     *
-     * @return bool
-     */
-    public function saveSignature(Act $agentAct, mixed $content): bool
-    {
-        $sigPath = $agentAct->path . '.sig';
-        return Storage::disk('local')->put($sigPath, $content);
     }
 
     /**
      *
      * Поменять статус оплаты акта
      *
-     * @param \App\Models\Act $agentAct
-     * @param bool                 $isPaid
+     * @param Act  $agentAct
+     * @param bool $isPaid
      *
-     * @return \App\Models\Act
+     * @return Act
      */
     public function paid(Act $agentAct, bool $isPaid = true): Act
     {
@@ -245,40 +120,4 @@ class ActService
         $agentAct->save();
         return $agentAct;
     }
-
-    /**
-     * @param \App\Models\AgentUser                  $agent
-     * @param \App\Repository\Agent\DTO\CreateActDTO $dto
-     *
-     * @return \App\Models\Act
-     */
-    public function createAct(AgentUser $agent, CreateActDTO $dto): Act
-    {
-        $actDTO = new ActDTO();
-        $actDTO->from = Carbon::createFromDate($dto->year, $dto->month, 1)->startOfMonth();
-        $actDTO->to = $actDTO->from->clone()->endOfMonth();
-        $actDTO->statistics = new StatisticsDTO();
-        $actDTO->bids = new Collection();
-        $actDTO->agreementTarget = $dto->agreement_target;
-
-        # Своего рода хак. Документ создаем, не для генерации, а для того чтобы сгенерить валидное имя файла
-        $actDocument = new AgentActDocument($agent, $actDTO);
-        $path = $actDocument->getPath();
-
-        $dto->actFile->storeAs(File::dirname($path), File::basename($path));
-
-        $agentAct = new Act();
-        $agentAct->agent_id = $agent->id;
-        $agentAct->date = $actDTO->from;
-        $agentAct->path = $path;
-        $agentAct->sum = $dto->sum;
-        $agentAct->count = $dto->count;
-        $agentAct->commission = $dto->commission;
-        $agentAct->agreement_target = $dto->agreement_target;
-        $agentAct->applyTag(AgentActTagsEnum::UPLOAD_ACT());
-        $agentAct->save();
-
-        return $agentAct;
-    }
-
 }

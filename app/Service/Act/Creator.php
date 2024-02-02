@@ -5,7 +5,6 @@ namespace App\Service\Act;
 use Carbon\Carbon;
 use App\Models\Acts\Act;
 use App\Models\AgentUser;
-use App\Enums\AgentActTagsEnum;
 use App\Enums\AgentActStatusEnum;
 use App\Service\Act\DTO\ActDTO;
 use App\Service\Act\Documents\AgentActDocument;
@@ -73,7 +72,7 @@ class Creator
             ])
             ->first();
 
-        if ($agentAct && !$withManual && $agentAct->hasTag(AgentActTagsEnum::UPLOAD_ACT())) {
+        if ($agentAct && !$withManual) {
             return $agentAct;
         }
 

@@ -51,58 +51,7 @@
               Акт
               <svg-download class="lucide w-4 h-4 ml-3"/>
             </a>
-
-            <a :href="paymentInvoiceUrl(act.id)" class="flex items-center mb-3">
-              <div class="file mr-5">
-                <a class="w-7 file__icon file__icon--directory"></a>
-              </div>
-
-              Счет
-              <svg-download class="lucide w-4 h-4 ml-3"/>
-            </a>
-            <a
-              v-if="showInvoiceLink"
-              :href="invoiceUrl(act.id)"
-              class="flex items-center"
-            >
-              <div class="file mr-5">
-                <a class="w-7 file__icon file__icon--directory"></a>
-              </div>
-
-              Счет-фактура
-              <svg-download class="lucide w-4 h-4 ml-3"/>
-            </a>
-
-              <div class="flex items-cente mt-4">
-                <button
-                  v-if="agentSigned(act)"
-                  @click="showCertificate(act, 'agent')"
-                  class="btn btn-primary btn-sm flex items-center"
-                >
-                  <svg-key class="lucide w-4 h-4 mr-3"/>
-                  ЭЦП
-                </button>
-
-                <button
-                  v-if="bankSigned(act)"
-                  @click="showCertificate(act, 'bank')"
-                  class="btn btn-primary btn-sm flex items-center"
-                >
-                  <svg-key class="lucide w-4 h-4 mr-3"/>
-                  ЭЦП YoFin
-                </button>
-
-                <button
-                  v-if="showSignButton(act)"
-                  @click="chooseCertificateToSign(act)"
-                  class="btn btn-primary btn-sm"
-                >
-                  Подписать
-                </button>
-              </div>
           </div>
-
-
         </div>
       </div>
       <template v-if="loading">
@@ -134,7 +83,6 @@
 </template>
 
 <script>
-import EcpMixin from "@app/modules/Base/AgentActs/mixins/ecp";
 import AgentActsService from "@/js/api/AgentActsService";
 import { localeSum } from '@app/util/helper';
 import { mapGetters } from 'vuex';
@@ -157,13 +105,9 @@ export default {
     SvgRoundSuccess,
     SvgDownload, LineLoader, YoTableResultNotFound
   },
-
-  mixins: [EcpMixin],
-
   filters: {
     sum: localeSum,
   },
-
   data() {
     return {
       BankAgreementTargetEnum,
@@ -175,7 +119,6 @@ export default {
         total: 0,
         lastPage: 0
       },
-      // Используется для подписания. Чтобы определить какая из сторон подписала акт
       side: 'agent',
       loading: false,
     }
@@ -183,9 +126,6 @@ export default {
 
   computed: {
     ...mapGetters('user/agent', {agentTaxationSystem: 'taxationSystem'}),
-    showInvoiceLink() {
-      return this.agentTaxationSystem === TAX_SYSTEMS.OSN;
-    },
   },
 
   async created() {
@@ -198,22 +138,6 @@ export default {
       const endpoint = `/auth/agent/acts/${ actId }/download?t=${ Date.now() }`;
       return this.$server.downloadUrl(endpoint);
     },
-    /**
-     * Ссылка на счет
-     */
-    paymentInvoiceUrl(actId) {
-      const endpoint = `/auth/agent/acts/${ actId }/download-payment-invoice?t=${ Date.now() }`;
-      return this.$server.downloadUrl(endpoint);
-    },
-
-    /**
-     * Ссылка на счет-фактуру
-     */
-    invoiceUrl(actId) {
-      const endpoint = `/auth/agent/acts/${ actId }/download-invoice?t=${ Date.now() }`;
-      return this.$server.downloadUrl(endpoint);
-    },
-
     async loadActs() {
       this.loading = true;
       const result = await AgentActsService.getActs({
@@ -229,28 +153,9 @@ export default {
       }
       this.loading = false;
     },
-
-    agentSigned(act) {
-      // TODO: сделать константы
-      return (act.sig_flag & 1) !== 0;
-    },
-    bankSigned(act) {
-      // TODO: сделать константы
-      return (act.sig_flag & 2) !== 0;
-    },
-    showSignButton(act) {
-      if (this.$store.getters["user/isAdmin"] && !this.bankSigned(act)) {
-        return this.canSignAct(act);
-      }
-      if (this.$store.getters['user/isAgent'] && !this.agentSigned(act)) {
-        return true;
-      }
-      return false;
-    },
   },
 
   watch: {
-
     'filter.month'() {
       if (!this.blockWatcher) {
         this.loadActs();

@@ -106,16 +106,6 @@
               </div>
             </div>
           </div>
-
-          <button
-            v-if="canCreateAct"
-            @click="$refs.addActModal.show()"
-            class="btn btn-success shadow-md w-full mt-3"
-          >
-            <svg-circle-plus class="lucide w-4 h-4 mr-2"/>
-            Добавить акт
-          </button>
-
         </div>
         <div class="col-span-12 lg:col-span-9">
 
@@ -150,14 +140,6 @@
                         >
                           <svg-refresh class="lucide w-4 h-4 mr-2"/>
                           Перегенерировать
-                        </a>
-                        <a
-                          @click="$refs.editAct.show(act)"
-                          title="Сгенерировать акт заново"
-                          class="dropdown-item"
-                        >
-                          <svg-edit class="lucide w-4 h-4 mr-2"/>
-                          Редактировать
                         </a>
                         <a
                           v-if="$store.getters['user/hasPermission'](['log-users.read'])"
@@ -208,28 +190,6 @@
                     </a>
                   </div>
 
-                  <div class="flex items-center mb-3">
-                    <div class="file mr-5">
-                      <a :href="paymentInvoiceUrl(act.id)" target="_blank"
-                         class="w-6 file__icon file__icon--directory"></a>
-                    </div>
-
-                    <a :href="paymentInvoiceUrl(act.id)" class="flex items-center text-inherit">
-                      Счет
-                      <svg-download class="lucide w-4 h-4 ml-3"/>
-                    </a>
-                  </div>
-
-                  <div v-if="actShouldHaveInvoice(act)" class="flex items-center">
-                    <div class="file mr-5">
-                      <a :href="invoiceUrl(act.id)" target="_blank" class="w-6 file__icon file__icon--directory"></a>
-                    </div>
-
-                    <a :href="invoiceUrl(act.id)" target="_blank" class="flex items-center">
-                      Счет-фактура
-                      <svg-download class="lucide w-4 h-4 ml-3"/>
-                    </a>
-                  </div>
                 </div>
 
                 <div class="col-span-12 lg:col-span-6 2xl:col-span-5 border-t lg:border-t-0 px-5">
@@ -256,11 +216,6 @@
               </div>
 
             </div>
-            <div class="p-5 tag-list">
-              <div v-for="(tag, keyTag) in act.tags" :key="keyTag" class="tag tag_bg-primary">
-                {{ getTagTitle(tag) }}
-              </div>
-            </div>
           </div>
           <template v-if="loading">
             <line-loader class="intro-y"/>
@@ -286,15 +241,6 @@
         </div>
       </div>
     </div>
-
-    <edit-act-modal
-      ref="editAct"
-    />
-
-    <add-act-modal
-      @created="loadItems"
-      ref="addActModal"
-    />
   </div>
 </template>
 
@@ -305,13 +251,9 @@ import {ru} from "date-fns/locale";
 import {format, parseISO} from "date-fns";
 import tableFilterMixin from "@app/mixins/table-filter";
 import {localeMonthList, localeSum} from "@app/util/helper";
-import {TAX_SYSTEMS} from '@app/util/constants';
-import {AgentActTags} from "@/js/api/Enums/EnumList";
 import Month from "../Filters/Month.vue";
 import Year from "../Filters/Year.vue";
 import Widgets from "./Widgets.vue";
-import AddActModal from "./AddActModal.vue";
-import EditActModal from "./EditActModal.vue";
 import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
@@ -335,7 +277,6 @@ export default {
   components: {
     YoCheckbox,
     SvgCirclePlus,
-    AddActModal,
     Modal,
     ActivityHistoryModal,
     SvgFileText,
@@ -349,7 +290,6 @@ export default {
     SvgRefresh,
     Year,
     Month,
-    EditActModal,
     Widgets,
     LineLoader, YoTableResultNotFound, YoPagination
   },
@@ -466,14 +406,6 @@ export default {
       const endpoint = `/acts/${actId}/download?t=${Date.now()}`;
       return this.$server.downloadUrl(endpoint);
     },
-    paymentInvoiceUrl(actId) {
-      const endpoint = `/acts/${actId}/download-payment-invoice?t=${Date.now()}`;
-      return this.$server.downloadUrl(endpoint);
-    },
-    invoiceUrl(actId) {
-      const endpoint = `/acts/${actId}/download-invoice?t=${Date.now()}`;
-      return this.$server.downloadUrl(endpoint);
-    },
     afterActsLoad(response) {
       this.fillHiddenMonthFlag();
       this.pagination = {
@@ -508,7 +440,7 @@ export default {
     async refreshAct(actId, key) {
       this.$set(this.items[key], 'generated', true)
       try {
-        await AgentActsService.refreshDocuments(actId);
+        await AgentActsService.refreshAct(actId);
         this.$toast.success('Акт успешно обновлен');
         this.$set(this.items[key], 'generated', false)
         await this.loadItems();
@@ -517,81 +449,6 @@ export default {
         console.error(e);
       }
 
-      this.$loader.hide();
-    },
-    /**
-     * Загрузка акта
-     *
-     * @param actId
-     * @param e
-     * @returns {Promise<void>}
-     */
-    async uploadAct(actId, e) {
-      this.$loader.show();
-      try {
-        await AgentActsService.uploadAct(actId, e.target.files[0]);
-        await this.loadItems();
-        this.$toast.success('Акт успешно загружен');
-      } catch (e) {
-        this.$toast.error('Произошла ошибка');
-        console.error(e);
-      }
-      this.$loader.hide();
-    },
-    /**
-     * Загрузка счета
-     *
-     * @param actId
-     * @param e
-     * @returns {Promise<void>}
-     */
-    async uploadPaymentInvoice(actId, e) {
-      this.$loader.show();
-      try {
-        await AgentActsService.uploadPaymentInvoice(actId, e.target.files[0]);
-        await this.loadItems();
-        this.$toast.success('Счет успешно загружен');
-      } catch (e) {
-        this.$toast.error('Произошла ошибка');
-        console.error(e);
-      }
-      this.$loader.hide();
-    },
-    /**
-     * Загрузка счета-фактуры
-     *
-     * @param actId
-     * @param e
-     * @returns {Promise<void>}
-     */
-    async uploadInvoice(actId, e) {
-      this.$loader.show();
-      try {
-        await AgentActsService.uploadInvoice(actId, e.target.files[0]);
-        await this.loadItems();
-        this.$toast.success('Счет-фактура успешно загружена');
-      } catch (e) {
-        this.$toast.error('Произошла ошибка');
-        console.error(e);
-      }
-      this.$loader.hide();
-    },
-    async generateFilteredActs() {
-      this.$refs.confirmGenerateModal.hide()
-      const data = {
-        month: this.filter.month,
-        year: this.filter.year,
-        withManual: this.filter.withManual,
-      }
-      this.$loader.show();
-      try {
-        await AgentActsService.generateActs(data);
-        this.$toast.success('Успешно сгенерировано');
-      } catch (e) {
-        this.$toast.error('Ошибка генерации');
-        console.error(e);
-      }
-      await this.loadItems();
       this.$loader.hide();
     },
     async togglePaidStatus(act) {
@@ -608,12 +465,6 @@ export default {
         console.error(e);
       }
       this.$loader.hide();
-    },
-    actShouldHaveInvoice(act) {
-      return act.agent.taxationSystem === TAX_SYSTEMS.OSN;
-    },
-    getTagTitle(value) {
-      return AgentActTags.from(value).title
     },
     applyDataRangeFilter() {
       this.loadItems();

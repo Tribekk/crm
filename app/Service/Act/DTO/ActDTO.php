@@ -12,22 +12,22 @@ class ActDTO implements Arrayable
     use ArrayableDTO;
 
     /**
-     * @var \Carbon\Carbon
+     * @var Carbon
      */
     public Carbon $from;
 
     /**
-     * @var \Carbon\Carbon
+     * @var Carbon
      */
     public Carbon $to;
 
     /**
-     * @var \App\Service\Act\DTO\StatisticsDTO
+     * @var StatisticsDTO
      */
     public StatisticsDTO $statistics;
 
     /**
-     * @var \Illuminate\Support\Collection
+     * @var Collection
      */
     public Collection $bids;
 

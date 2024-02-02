@@ -16,4 +16,6 @@ class StatisticsDTO implements Arrayable
     public float $final_commission = 0.0;
 
     public float $total_final_reward = 0.0;
+
+    public float $bank_commission = 0.0;
 }

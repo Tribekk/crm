@@ -8,7 +8,6 @@ use App\Models\Entity\Entity;
 use App\Helpers\Helper;
 use App\Models\AgentUser;
 use App\Helpers\WordFormatters;
-use Illuminate\Support\Facades\Log;
 use App\Service\Act\DTO\ActDTO;
 use App\Service\Act\DTO\BidDTO;
 use Illuminate\Support\Facades\Storage;
@@ -42,7 +41,7 @@ class AgentActDocument extends AbstractAgentDocument
     protected ?string $fileName = null;
 
     /**
-     * @var \App\Service\Act\DTO\ActDTO
+     * @var ActDTO
      */
     protected ActDTO $dto;
 
@@ -64,8 +63,8 @@ class AgentActDocument extends AbstractAgentDocument
     /**
      * AgentActDocument constructor.
      *
-     * @param \App\Models\AgentUser              $agent
-     * @param \App\Service\Act\DTO\ActDTO $dto
+     * @param AgentUser $agent
+     * @param ActDTO    $dto
      */
     public function __construct(AgentUser $agent, ActDTO $dto)
     {

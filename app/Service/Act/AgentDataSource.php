@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use App\Models\Bids\Bid;
 use App\Models\AgentUser;
 use App\Enums\BidStatusEnum;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Support\Collection;
 use ClassTransformer\ClassTransformer;
 use App\Service\Act\DTO\BidDTO;
@@ -15,24 +16,18 @@ use App\Service\Act\DTO\StatisticsDTO;
 
 class AgentDataSource
 {
-
     /**
-     * @var array|null
-     */
-    protected array|null $excludedBankList = null;
-
-    /**
-     * @var \Carbon\Carbon
+     * @var Carbon
      */
     public Carbon $from;
 
     /**
-     * @var \Carbon\Carbon
+     * @var Carbon
      */
     public Carbon $to;
 
     /**
-     * @param \App\Models\AgentUser $agent
+     * @param AgentUser $agent
      */
     public function __construct(
         public AgentUser $agent,
@@ -40,7 +35,7 @@ class AgentDataSource
     }
 
     /**
-     * @param \App\Models\AgentUser $agent
+     * @param AgentUser $agent
      *
      * @return static
      */
@@ -50,7 +45,7 @@ class AgentDataSource
     }
 
     /**
-     * @param \Carbon\Carbon|string $date
+     * @param Carbon|string $date
      *
      * @return $this
      */
@@ -61,7 +56,7 @@ class AgentDataSource
     }
 
     /**
-     * @param \Carbon\Carbon|string $date
+     * @param Carbon|string $date
      *
      * @return $this
      */
@@ -72,7 +67,7 @@ class AgentDataSource
     }
 
     /**
-     * @param \Carbon\Carbon|string $date
+     * @param Carbon|string $date
      *
      * @return $this
      */
@@ -94,8 +89,8 @@ class AgentDataSource
     }
 
     /**
-     * @return \App\Service\Act\DTO\StatisticsDTO
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @return StatisticsDTO
+     * @throws ClassNotFoundException
      */
     public function getStatistics(): StatisticsDTO
     {
@@ -104,6 +99,7 @@ class AgentDataSource
                 'COUNT(bids.id) AS count,
                 COALESCE(SUM(CAST(bids.exec_sum as double precision)), 0) as exec_sum,
                 COALESCE(SUM(CAST(c.final_commission as double precision)), 0) as final_commission,
+                COALESCE(SUM(CAST(c.bank_commission as double precision)), 0) as bank_commission,
                 COALESCE(SUM(final_reward), 0) as total_final_reward'
             )
             ->first();
@@ -114,6 +110,7 @@ class AgentDataSource
                 'exec_sum' => 0,
                 'final_commission' => 0,
                 'total_final_reward' => 0,
+                'bank_commission' => 0,
             ];
         }
 
@@ -139,8 +136,10 @@ class AgentDataSource
                     'e.inn as principal_inn',
                     'c.final_commission',
                     'c.final_reward',
-                    'c.reward_percent',
                     'c.final_reward_percent',
+                    'c.bank',
+                    'c.bank_commission',
+                    'c.tariff_value',
                     'eb.release_date',
                 ]
             )
@@ -150,13 +149,13 @@ class AgentDataSource
             ->map(function (Model $row) {
                 $data = $row->toArray();
                 $data['final_commission'] = (float)$data['final_commission'];
-                $data['reward_percent'] = (float)$data['reward_percent'];
                 $data['final_reward'] = (float)$data['final_reward'];
                 $data['final_reward_percent'] = (float)$data['final_reward_percent'];
+                $data['bank_commission'] = (float)$data['bank_commission'];
+                $data['tariff_value'] = (float)$data['tariff_value'];
                 return ClassTransformer::transform(BidDTO::class, $data);
             });
     }
-
 
     /**
      * @return Builder
@@ -165,19 +164,11 @@ class AgentDataSource
     {
         return Bid::query()
             ->join('extended_bids as eb', 'eb.bid_id', '=', 'bids.id')
-            ->join('bank_config', 'bank_config.bank_slug', '=', 'bids.bank_slug')
             ->leftJoin('commissions as c', 'c.bid_id', '=', 'bids.id')
             ->leftJoin('entity_users', 'entity_users.user_id', '=', 'bids.user_id')
-            ->leftJoin('agent_entities', 'agent_entities.entity_id', '=', 'entity_users.entity_id')
-            ->leftJoin('agent_users as referral_agent_users', 'referral_agent_users.id', '=', 'agent_entities.agent_id')
             ->leftJoin('bid_meta', 'bid_meta.bid_id', '=', 'bids.id')
-            ->where(function (Builder $query) {
-                $query->where('bids.user_id', '=', $this->agent->user_id);
-                # Реферальные заявки
-                $query->orWhere('referral_agent_users.user_id', '=', $this->agent->user_id);
-            })
+            ->where('bids.user_id', '=', $this->agent->user_id)
             ->whereBetween('eb.release_date', [$this->from, $this->to])
             ->whereIn('bids.status', BidStatusEnum::releaseStatuses());
     }
-
 }

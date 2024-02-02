@@ -15,6 +15,7 @@ class DocumentFieldSectionsEnum extends Enum
 {
     public const COMMON = 'common';
     public const PRINCIPAL = 'principal';
+    public const AGENT = 'agent';
 
     protected static array $options = [
         self::COMMON => [
@@ -22,6 +23,9 @@ class DocumentFieldSectionsEnum extends Enum
         ],
         self::PRINCIPAL => [
             'title' => 'Данные об организации клиента',
+        ],
+        self::AGENT => [
+            'title' => 'Документы агента',
         ],
     ];
 

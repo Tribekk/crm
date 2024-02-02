@@ -11,6 +11,7 @@ use App\Helpers\FileHelper;
 use App\Http\ApiResponse;
 use App\Models\Bids\Bid;
 use App\Models\User;
+use App\Service\Act\ActService;
 use Carbon\Carbon;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
@@ -109,11 +110,12 @@ class BidStatusService
      */
     public function released(Bid $bid): int
     {
-        BidEvent::changeStatus($bid, BidStatusEnum::RELEASED);
-        $bid->status = BidStatusEnum::RELEASED;
-        $bid->save();
-        $bid->extended->release_date = Carbon::now();
-        $bid->extended->save();
+         BidEvent::changeStatus($bid, BidStatusEnum::RELEASED);
+         $bid->status = BidStatusEnum::RELEASED;
+         $bid->save();
+         $bid->extended->release_date = Carbon::now();
+         $bid->extended->save();
+        (new ActService())->generateByAgent($bid->user->agent);
         return $bid->status;
     }
 

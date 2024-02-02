@@ -2,23 +2,19 @@
 
 namespace App\Service\Act;
 
+use App\Service\Act\Documents\ActDocumentHelper;
+use App\Service\Act\Documents\FileDocumentService;
+use App\Service\Act\Documents\Generator\DocumentGeneratorService;
 use Carbon\Carbon;
 use App\Models\Acts\Act;
 use App\Models\AgentUser;
-use App\Enums\AgentActStatusEnum;
-use App\Service\Act\DTO\ActDTO;
-use App\Service\Act\Documents\AgentActDocument;
 use ClassTransformer\Exceptions\ClassNotFoundException;
-use PhpOffice\PhpWord\Exception\CopyFileException;
-use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
-use PhpOffice\PhpWord\Exception\Exception;
 
 /**
  * Фасад для создания акта агента
  */
 class Creator
 {
-
     /**
      * @return static
      */
@@ -31,78 +27,46 @@ class Creator
      * Создает для агента акты за указанный месяц,
      * если не было выдач за указанный месяц - акты не создаются
      *
-     * @param \App\Models\AgentUser $agent
-     * @param string|\Carbon\Carbon $date
-     * @param bool                  $withManual - обновить акты, загруженные вручную
+     * @param AgentUser     $agent
+     * @param string|Carbon $date
      *
      * @throws ClassNotFoundException
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     * @throws Exception
      */
-    public function createForAgent(AgentUser $agent, string|Carbon $date, $withManual = false): void
+    public function createForAgent(AgentUser $agent, string|Carbon $date): void
     {
-        $dataSource = AgentDataSource::for($agent)
-            ->forMonth($date);
-
-        if (!$dataSource->hasReleasedBids() && $withManual) {
-            $this->deleteForDataSource($dataSource);
-        }
-
-        $this->createForDataSource($dataSource, $withManual);
+        $dataSource = AgentDataSource::for($agent)->forMonth($date);
+        $this->deleteForDataSource($dataSource);
+        $this->createForDataSource($dataSource);
     }
 
     /**
      * @param AgentDataSource $dataSource
-     * @param bool            $withManual - обновить, если акт был загружен вручную
      *
      * @return Act
      * @throws ClassNotFoundException
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     * @throws Exception
      */
-    public function createForDataSource(AgentDataSource $dataSource, bool $withManual = false): Act
+    public function createForDataSource(AgentDataSource $dataSource): Act
     {
-        /** @var Act $agentAct */
-        $agentAct = Act::query()
-            ->where([
-                'agent_id' => $dataSource->agent->id,
-                'date' => $dataSource->from,
-            ])
-            ->first();
-
-        if ($agentAct && !$withManual) {
-            return $agentAct;
-        }
-
-        $dto = new ActDTO();
-        $dto->statistics = $dataSource->getStatistics();
-        $dto->bids = $dataSource->getBids();
-        $dto->from = $dataSource->from;
-        $dto->to = $dataSource->to;
-
-        $actDocument = new AgentActDocument($dataSource->agent, $dto);
-        $actDocument->generate()->save();
+        $statistics = $dataSource->getStatistics();
 
         /** @var Act $agentAct */
         $agentAct = Act::query()->updateOrCreate(
             [
-                'agent_id' => $dataSource->agent->id,
+                'user_id' => $dataSource->agent->user->id,
                 'date' => $dataSource->from,
             ],
             [
-                'path' => $actDocument->getPath(),
-                'count' => $dto->statistics->count,
-                'sum' => $dto->statistics->exec_sum,
-                'commission' => $actDocument->getTotalPrice(),
-                'tags' => [],
-                'certificates' => [],
-                'sig_flag' => AgentActStatusEnum::STATUS_NOT_SIGNED(),
+                'count' => $statistics->count,
+                'sum' => $statistics->exec_sum,
+                'commission' => $statistics->total_final_reward,
+                'commission_tax' => ActDocumentHelper::calculateTotalFinalRewardTax($dataSource->agent, $statistics->total_final_reward),
             ]
         );
 
-        return $agentAct;
+        $service = new DocumentGeneratorService($agentAct, $dataSource);
+        $service->generate()->save();
+
+        return $agentAct->refresh();
     }
 
     /**
@@ -112,9 +76,16 @@ class Creator
      */
     public function deleteForDataSource(AgentDataSource $dataSource): void
     {
+        $acts = Act::query()
+            ->where('date', $dataSource->from)
+            ->where('user_id', $dataSource->agent->user->id)
+            ->get();
+        foreach ($acts as $act) {
+            FileDocumentService::removeFiles($act);
+        }
         Act::query()
             ->where('date', $dataSource->from)
-            ->where('agent_id', $dataSource->agent->id)
+            ->where('user_id', $dataSource->agent->user->id)
             ->delete();
     }
 

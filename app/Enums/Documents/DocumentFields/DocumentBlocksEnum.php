@@ -16,6 +16,7 @@ class DocumentBlocksEnum extends Enum
     public const PRINCIPAL_TYPE_UL = 'entity_type_ul';
     public const PRINCIPAL_TYPE_IP = 'entity_type_ip';
     public const LICENSES_BLOCK = 'licenses_block';
+    public const AGENT_RELEASED_BIDS = 'agent_released_bids';
 
     protected static array $options = [
         self::PRINCIPAL_TYPE_UL => [
@@ -37,6 +38,13 @@ class DocumentBlocksEnum extends Enum
                 DocumentBlockFieldsEnum::LICENSE_DATE_END,
                 DocumentBlockFieldsEnum::LICENSE_ISSUER,
                 DocumentBlockFieldsEnum::LICENSE_SERVICES,
+            ],
+        ],
+        self::AGENT_RELEASED_BIDS => [
+            'title' => 'Блок с данными о выданных заявках агента',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+            'fields' => [
+                DocumentBlockFieldsEnum::INDEX,
             ],
         ],
     ];

@@ -9,7 +9,6 @@ use App\Http\Resources\Document\DownloadDocumentFileResource;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
 use App\Service\Bid\Documents\BidDocumentService;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;

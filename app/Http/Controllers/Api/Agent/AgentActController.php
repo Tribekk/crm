@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\Agent;
 
 use App\Http\Resources\AgentAct\ActListResource;
-use App\Http\Resources\AgentAct\AgentActResource;
 use App\Models\Acts\Act;
 use App\Http\ApiResponse;
-use App\Enums\AgentActStatusEnum;
 use App\Service\Act\ActService;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;

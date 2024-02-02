@@ -121,9 +121,8 @@ class ActController extends Controller
     public function refreshActDocuments(Act $agentAct): JsonResponse
     {
         $agentAct->addEventLogs('refresh-act');
-
         return ApiResponse::success(
-            new AgentActResource($this->agentActService->updateAct($agentAct, true))
+            new AgentActResource($this->agentActService->updateAct($agentAct))
         );
     }
 

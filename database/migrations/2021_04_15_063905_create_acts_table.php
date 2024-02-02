@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\AgentActStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -28,7 +27,7 @@ return new class extends Migration {
             $table->dateTime('paid_at')->nullable()->comment('Дата и время статуса оплаты');
             $table->timestamps();
             $table->foreign('user_id')->references('id')->on('users');
-            $table->smallInteger('sig_flag')->default(AgentActStatusEnum::STATUS_NOT_SIGNED())->comment('Статус подписания акта');
+            $table->smallInteger('sig_flag')->default(0)->comment('Статус подписания акта');
             $table->json('confirmed')->default('{}')->comment('Валидность подписей актов');
         });
     }

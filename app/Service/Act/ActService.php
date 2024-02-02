@@ -21,6 +21,24 @@ use PhpOffice\PhpWord\Exception\Exception;
 class ActService
 {
     /**
+     * Генерировать все акты за выбранный период
+     *
+     * @param null|string $dateStart
+     * @param null|string $dateEnd
+     * @param array       $ids
+     *
+     * @return void
+     * @throws ClassNotFoundException
+     * @throws CopyFileException
+     * @throws CreateTemporaryFileException
+     * @throws Exception
+     */
+    public function generateByAgent(AgentUser $agent): void
+    {
+        Creator::init()->createForAgent($agent, Carbon::parse(date('Y-m-01')));
+    }
+
+    /**
      * @param Act $agentAct
      *
      * @return string
@@ -36,20 +54,15 @@ class ActService
 
     /**
      * @param Act $agentAct
-     * @param bool $withManual - обновить, если акт был загружен вручную
      *
      * @return Act
      * @throws ClassNotFoundException
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     * @throws Exception
      */
-    public function updateAct(Act $agentAct, bool $withManual = false): Act
+    public function updateAct(Act $agentAct): Act
     {
         return Creator::init()->createForDataSource(
             AgentDataSource::for($agentAct->agent)
-                ->forMonth($agentAct->date),
-            $withManual
+                ->forMonth($agentAct->date)
         );
     }
 

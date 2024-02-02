@@ -20,6 +20,18 @@ class DocumentBlockFieldsEnum extends Enum
     public const LICENSE_ISSUER = 'license_issuer';
     public const LICENSE_DATE_END = 'license_date_end';
     public const LICENSE_SERVICES = 'license_services';
+    public const PRINCIPAL_FULL_NAME = 'principal_full_name';
+    public const PRINCIPAL_INN = 'principal_inn';
+    public const NUMBER_REQUEST = 'number_request';
+    public const BG_TYPE_TITLE = 'bg_type_title';
+    public const EXEC_SUM = 'exec_sum';
+    public const BANK = 'bank';
+    public const BANK_COMMISSION = 'bank_commission';
+    public const TARIFF_VALUE = 'tariff_value';
+    public const FINAL_REWARD = 'final_reward';
+    public const FINAL_REWARD_PERCENT = 'final_reward_percent';
+    public const FINAL_COMMISSION = 'final_commission';
+    public const RELEASE_DATE = 'release_date';
 
     protected static array $options = [
         self::INDEX => [
@@ -40,8 +52,41 @@ class DocumentBlockFieldsEnum extends Enum
         self::LICENSE_DATE_END => [
             'title' => 'Дата окончания действия лицензии',
         ],
-        self::LICENSE_SERVICES => [
-            'title' => 'Виды деятельности',
+        self::PRINCIPAL_FULL_NAME => [
+            'title' => 'Полное наименование клиента',
+        ],
+        self::PRINCIPAL_INN => [
+            'title' => 'ИНН клиента',
+        ],
+        self::NUMBER_REQUEST => [
+            'title' => 'Номер заявки',
+        ],
+        self::BG_TYPE_TITLE => [
+            'title' => 'Тип заявки',
+        ],
+        self::EXEC_SUM => [
+            'title' => 'Сумма заявки',
+        ],
+        self::BANK => [
+            'title' => 'Банк',
+        ],
+        self::BANK_COMMISSION => [
+            'title' => 'Комиссия банка, руб.',
+        ],
+        self::TARIFF_VALUE => [
+            'title' => 'Ставка банка, %и',
+        ],
+        self::FINAL_REWARD => [
+            'title' => 'КВ агента, руб.',
+        ],
+        self::FINAL_REWARD_PERCENT => [
+            'title' => 'КВ агента, %',
+        ],
+        self::FINAL_COMMISSION => [
+            'title' => 'Комиссия по заявке, руб.',
+        ],
+        self::RELEASE_DATE => [
+            'title' => 'Дата выпуска',
         ],
     ];
 

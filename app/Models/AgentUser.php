@@ -24,58 +24,58 @@ use Ramsey\Uuid\Uuid;
 /**
  * Агент
  *
- * @property string                          $id                                        ID агента
- * @property integer                         $user_id                                   Пользователь
- * @property integer                         $manager_id                                ID куратора
- * @property integer|AgentStatusEnum         $status                                    Статус активности агента
- * @property integer|AgentActivityEnum       $activity                                  Признак активности агента
- * @property integer|AgentPriorityStatusEnum $priority_status                           Статус агента
- * @property string                          $account_number                            Расчётный счёт
- * @property string                          $bank_account_number                       Корреспондентский счёт
- * @property string                          $bank_bik                                  БИК банка
- * @property string                          $bank_name                                 Наименование банка
- * @property string                          $based_on                                  Документ, на основании которого действует руководитель
- * @property string                          $fio                                       ФИО руководителя
- * @property string                          $last_name                                 Фамилия руководителя
- * @property string                          $first_name                                Имя руководителя
- * @property string                          $middle_name                               Отчество руководителя
- * @property string                          $position                                  Должность руководителя
- * @property string                          $ogrn_file                                 Скан свидетельства ОРГН
- * @property string                          $passport_file                             Копия паспорта индивидуального предпринимателя
- * @property string                          $inn_file                                  Скан свидетельства ИНН
- * @property array                           $sig_agent_certificate_info                Информация о сертификате агента
- * @property array                           $sig_agent_confirmed_files                 Какие файлы подписаны агентом, и когда
- * @property string                          $statement_file                            Заявление
- * @property string                          $statement_m_file                          Заявление
+ * @property string                          $id                                            ID агента
+ * @property integer                         $user_id                                       Пользователь
+ * @property integer                         $manager_id                                    ID куратора
+ * @property integer|AgentStatusEnum         $status                                        Статус активности агента
+ * @property integer|AgentActivityEnum       $activity                                      Признак активности агента
+ * @property integer|AgentPriorityStatusEnum $priority_status                               Статус агента
+ * @property string                          $account_number                                Расчётный счёт
+ * @property string                          $bank_account_number                           Корреспондентский счёт
+ * @property string                          $bank_bik                                      БИК банка
+ * @property string                          $bank_name                                     Наименование банка
+ * @property string                          $based_on                                      Документ, на основании которого действует руководитель
+ * @property string                          $fio                                           ФИО руководителя
+ * @property string                          $last_name                                     Фамилия руководителя
+ * @property string                          $first_name                                    Имя руководителя
+ * @property string                          $middle_name                                   Отчество руководителя
+ * @property string                          $position                                      Должность руководителя
+ * @property string                          $ogrn_file                                     Скан свидетельства ОРГН
+ * @property string                          $passport_file                                 Копия паспорта индивидуального предпринимателя
+ * @property string                          $inn_file                                      Скан свидетельства ИНН
+ * @property array                           $sig_agent_certificate_info                    Информация о сертификате агента
+ * @property array                           $sig_agent_confirmed_files                     Какие файлы подписаны агентом, и когда
+ * @property string                          $statement_file                                Заявление
+ * @property string                          $statement_m_file                              Заявление
  * @property string                          $statement_yofin_file                          Заявление
- * @property string                          $taxation_system                           Система налогообложения
- * @property string                          $agent_authorized_person                   ФИО подписанта по доверенности
- * @property string                          $agent_authorized_position                 Должность подписанта по доверенности
- * @property string                          $agent_authorized_based_on                 Документ, на основании которого действует подписант
- * @property integer                         $personal_domain_id                        Связь с таблицей personal_domains
- * @property string                          $referral_hash                             Хеш для реферальной ссылки агента
- * @property string                          $banks                                     Банки, с которыми работает Агент
- * @property string                          $products                                  Продукты, с которыми работаете
- * @property string                          $site                                      Средний объем выдач в месяц
- * @property string                          $month_sum                                 Адрес сайта, соцсети
- * @property array|string                    $tags                                      Признаки агента
- * @property array                           $additional_curators                       Признаки агента
- * @property integer                         $comment                            Комментарий агента
- * @property string                          $registration_date                         Дата регистрации/начала работы в данной сфере
- * @property bool                            $check_ecp_when_act_signing                Проверять ЭЦП при подписании актов
+ * @property string                          $taxation_system                               Система налогообложения
+ * @property string                          $agent_authorized_person                       ФИО подписанта по доверенности
+ * @property string                          $agent_authorized_position                     Должность подписанта по доверенности
+ * @property string                          $agent_authorized_based_on                     Документ, на основании которого действует подписант
+ * @property integer                         $personal_domain_id                            Связь с таблицей personal_domains
+ * @property string                          $referral_hash                                 Хеш для реферальной ссылки агента
+ * @property string                          $banks                                         Банки, с которыми работает Агент
+ * @property string                          $products                                      Продукты, с которыми работаете
+ * @property string                          $site                                          Средний объем выдач в месяц
+ * @property string                          $month_sum                                     Адрес сайта, соцсети
+ * @property array|string                    $tags                                          Признаки агента
+ * @property array                           $additional_curators                           Признаки агента
+ * @property integer                         $comment                                       Комментарий агента
+ * @property string                          $registration_date                             Дата регистрации/начала работы в данной сфере
+ * @property bool                            $check_ecp_when_act_signing                    Проверять ЭЦП при подписании актов
  *
  * @property-read \App\Models\User           $user
  * @property-read \App\Models\Entity\Entity  $entity
  * @property-read null|\App\Models\User      $manager
  * @property-read bool                       $registeredThisMonth
- * @property-read Collection<Bid>            $bids                                      Заявки агента
+ * @property-read Collection<Bid>            $bids                                          Заявки агента
  *
  * @method static Builder withReferralHash(string $hash)                     Агенты с указанным реф. хешем
  */
 class AgentUser extends Model
 {
     use HasFactory, SoftDeletes;
-    use HasUuids,ChangeModelTrait, EventLogsTrait;
+    use HasUuids, ChangeModelTrait, EventLogsTrait;
 
     /** @var bool */
     public $timestamps = false;
@@ -163,6 +163,16 @@ class AgentUser extends Model
     public function bids(): HasMany
     {
         return $this->hasMany(Bid::class, 'user_id', 'user_id');
+    }
+
+    /**
+     * Облагается ли деятельность НДС
+     *
+     * @return bool
+     */
+    public function hasNDS(): bool
+    {
+        return !empty($this->taxation_system) && $this->taxation_system !== 'УСН';
     }
 
     /**

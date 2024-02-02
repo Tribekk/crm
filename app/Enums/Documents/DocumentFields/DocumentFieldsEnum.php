@@ -23,6 +23,18 @@ class DocumentFieldsEnum extends Enum
     public const PRINCIPAL_BANK_BIK = 'principal_bank_bik';
     public const PRINCIPAL_BANK_NAME = 'principal_bank_name';
     public const PRINCIPAL_BANK_CORRESPONDENT_ACCOUNT = 'principal_bank_correspondent_account';
+    public const DATE_FROM = 'date_from';
+    public const DATE_TO = 'date_to';
+    public const AGENT_FIO = 'agent_fio';
+    public const TOTAL_BID_COUNT = 'total_bid_count';
+    public const TOTAL_EXEC_SUM = 'total_exec_sum';
+    public const TOTAL_BANK_COMMISSION = 'total_bank_commission';
+    public const TOTAL_FINAL_REWARD = 'total_final_reward';
+    public const TOTAL_FINAL_REWARD_TEXT = 'total_final_reward_text';
+    public const TOTAL_FINAL_COMMISSION = 'total_final_commission';
+    public const TAX_NDS_LABEL = 'tax_nds_label';
+    public const TAX_NDS = 'tax_nds';
+    public const TAX_NDS_TEXT = 'tax_nds_text';
 
     protected static array $options = [
         self::CURRENT_DATE => [
@@ -64,6 +76,54 @@ class DocumentFieldsEnum extends Enum
         self::PRINCIPAL_BANK_CORRESPONDENT_ACCOUNT => [
             'title' => 'Корреспондентский счет в банке клиента',
             'section' => DocumentFieldSectionsEnum::PRINCIPAL,
+        ],
+        self::DATE_FROM => [
+            'title' => 'Дата, с',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::DATE_TO => [
+            'title' => 'Дата, по',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::AGENT_FIO => [
+            'title' => 'ФИО агента',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::TOTAL_BID_COUNT => [
+            'title' => 'Итого: количество заявок',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::TOTAL_EXEC_SUM => [
+            'title' => 'Итого: сумма заявок',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::TOTAL_BANK_COMMISSION => [
+            'title' => 'Итого: комиссия банка',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::TOTAL_FINAL_REWARD => [
+            'title' => 'Итого: КВ агента',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::TOTAL_FINAL_REWARD_TEXT => [
+            'title' => 'Итого: КВ агента (текстом)',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::TOTAL_FINAL_COMMISSION => [
+            'title' => 'Итого: комиссия по заявке',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::TAX_NDS_LABEL => [
+            'title' => 'Если не УСН, выведет "в т.ч. НДС 20% в размере", в противно случае выведет: "НДС не облагается в связи с применением упрощенной системы налогообложения"',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::TAX_NDS => [
+            'title' => 'Размер НДС',
+            'section' => DocumentFieldSectionsEnum::AGENT,
+        ],
+        self::TAX_NDS_TEXT => [
+            'title' => 'Размер НДС (текстом)',
+            'section' => DocumentFieldSectionsEnum::AGENT,
         ],
     ];
 

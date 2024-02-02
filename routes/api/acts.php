@@ -22,7 +22,6 @@ Route::prefix('auth/agent/acts')
     });
 
 Route::prefix('acts')
-    /*->middleware(['user_type:admin', 'can:agent-acts.read'])*/
     ->group(static function () {
         Route::post('/', [ActController::class, 'index']);
         Route::post('/statistic', [ActController::class, 'statistic']);
@@ -39,11 +38,8 @@ Route::prefix('acts')
                 Route::post('/refresh-payment-invoice', [ActController::class, 'refreshPaymentInvoice'])->middleware(['can:agent-acts.refresh-act']);
 
                 Route::get('download', [ActController::class, 'download']);
-                Route::get('download-signed', [ActController::class, 'downloadSig']);
                 Route::get('download-invoice', [ActController::class, 'downloadInvoice']);
                 Route::get('download-payment-invoice', [ActController::class, 'downloadPaymentInvoice']);
-                Route::get('base64', [ActController::class, 'getBase64'])->middleware(['can:agent-acts.sign']);
-                Route::post('signature', [ActController::class, 'saveSigned'])->middleware(['can:agent-acts.sign']);
             });
 
 

@@ -75,24 +75,6 @@
       </div>
     </div>
 
-    <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
-      <div class="report-box zoom-in">
-        <div class="box p-5">
-          <div class="flex">
-            <svg-file-text class="lucide report-box__icon text-pending"/>
-          </div>
-          <div class="text-3xl font-medium leading-8 mt-6">
-            {{ statistic.actCount }}
-          </div>
-          <div class="w-full mb-4 lg:mb-0">
-            <div class="flex text-base text-slate-500 mt-1">
-              <div class="mr-auto">Подписано {{ statistic.actSignedCount }}</div>
-              <div>{{ percentSignedAct }} %</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 
 </template>
@@ -121,10 +103,5 @@ export default {
       return priceStringFilter(v)
     },
   },
-  computed:{
-    percentSignedAct(){
-      return parseInt(this.statistic.actSignedCount / this.statistic.actCount * 100)
-    }
-  }
 }
 </script>

@@ -8,6 +8,7 @@
               v-model="commission.bank"
               :has-errors="validation.hasErrors"
               label="Банк"
+              :disabled="!enabledPreparationSection"
               @change="updateBank"
             />
           </yo-validation>
@@ -18,6 +19,7 @@
               v-model="commission.tariff_value"
               :has-errors="validation.hasErrors"
               label="Тариф, % годовых"
+              :disabled="!enabledPreparationSection"
               :precision="2"
               @change="updateTariffValue"
             />
@@ -32,6 +34,7 @@
               v-model="commission.final_reward_percent"
               :has-errors="validation.hasErrors"
               label="КВ, %"
+              :disabled="!enabledPreparationSection"
               :precision="2"
               @change="updateRewardPercent"
             />
@@ -79,8 +82,21 @@ export default {
       bid: 'bid/bid',
     }),
     showPreparationSection() {
-      return this.bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
-        || this.bid.status === BidStatusEnum.STATUS_MATCHING.id;
+      return BidStatusEnum.from(this.bid.status).in(
+        BidStatusEnum.STATUS_PROPOSAL_PREPARATION,
+        BidStatusEnum.STATUS_MATCHING,
+        BidStatusEnum.STATUS_PROPOSAL_SENT,
+        BidStatusEnum.STATUS_MATCHING,
+        BidStatusEnum.STATUS_PROPOSAL_ACCEPTED,
+        BidStatusEnum.STATUS_WAITING_SIGNING,
+        BidStatusEnum.STATUS_RELEASED,
+      );
+    },
+    enabledPreparationSection() {
+      return BidStatusEnum.from(this.bid.status).in(
+        BidStatusEnum.STATUS_PROPOSAL_PREPARATION,
+        BidStatusEnum.STATUS_MATCHING,
+      );
     },
   },
   mounted() {

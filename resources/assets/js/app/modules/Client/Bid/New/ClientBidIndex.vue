@@ -97,6 +97,8 @@
 
               <client-bid-status-actions class="my-4 flex gap-2"/>
 
+              <preparation-section />
+
             </div>
 
           </div>
@@ -264,8 +266,6 @@ import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import SvgCircle from "@app/components/svg/SvgCircle.vue";
 import SvgBurger from "@app/components/svg/SvgBurger.vue";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
-import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import ApiBidService from "@/js/api/BidService";
 import SvgQuestionInCircle from "@app/components/svg/SvgQuestionInCircle.vue";
 import SvgHistory from "@app/components/svg/SvgHistory.vue";
 import {priceFilter} from "@app/util/filters";
@@ -280,6 +280,7 @@ import {message} from "@app/util/i18n/numeral-messages";
 import AttachedBidNumber from "@app/modules/Client/Bid/New/_components/AttachedBidNumber.vue";
 import SvgHome from "@app/components/svg/SvgHome.vue";
 import ClientBidStatusActions from "@app/modules/Client/Bid/New/ClientBidStatusActions.vue";
+import PreparationSection from "@app/modules/Client/Bid/New/PreparationSection.vue";
 import UrgencyLevel from "@app/Page/Bid/_components/UrgencyLevel.vue";
 
 extend("required", required);
@@ -315,6 +316,7 @@ localize("ru_not", ru_not);
 export default {
   name: "ClientBidIndex",
   components: {
+    PreparationSection,
     UrgencyLevel,
     ClientBidStatusActions,
     SvgHome,

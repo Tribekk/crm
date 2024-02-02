@@ -77,17 +77,20 @@ class ActController extends Controller
     }
 
     /**
-     * Получить статистику акта
+     * Генерировать акт заново
      *
-     * @param ActListRequest $request
+     * @param Act $agentAct
      *
      * @return JsonResponse
+     * @throws ClassNotFoundException
+     * @throws CopyFileException
+     * @throws CreateTemporaryFileException
+     * @throws \PhpOffice\PhpWord\Exception\Exception
      */
-    public function statistic(ActListRequest $request): JsonResponse
+    public function generate(Act $agentAct): JsonResponse
     {
-        $statistic = $this->agentActRepository->statistic($request->toArray());
-
-        return ApiResponse::success($statistic);
+        $agentAct = $this->agentActService->updateAct($agentAct);
+        return ApiResponse::success(AgentActResource::make($agentAct));
     }
 
     /**
@@ -102,82 +105,47 @@ class ActController extends Controller
      */
     public function download(Act $agentAct): BinaryFileResponse
     {
-        $path = $this->agentActService->get($agentAct);
-
-        return ApiResponse::download(Storage::disk('local')->path($path), File::basename($path));
+        $file = $this->agentActService->getFile($agentAct);
+        return ApiResponse::download(Storage::disk('local')->path($file->path));
     }
 
     /**
-     * Обновить Акт
+     * Изменить статус акта
      *
      * @param Act $agentAct
      *
      * @return JsonResponse
-     * @throws ClassNotFoundException
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     * @throws \PhpOffice\PhpWord\Exception\Exception
      */
-    public function refreshActDocuments(Act $agentAct): JsonResponse
+    public function toggleAccepted(Act $agentAct): JsonResponse
     {
-        $agentAct->addEventLogs('refresh-act');
-        return ApiResponse::success(
-            new AgentActResource($this->agentActService->updateAct($agentAct))
-        );
-    }
-
-    /**
-     * Генерация актов
-     *
-     * @param ActGenerateRequest $request
-     *
-     * @return JsonResponse
-     * @throws ClassNotFoundException
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     * @throws ReflectionException
-     * @throws \PhpOffice\PhpWord\Exception\Exception
-     */
-    public function generate(ActGenerateRequest $request)
-    {
-        activity()->disableLogging();
-        $this->agentActService->generateAll($request->start, $request->end);
-        return ApiResponse::success();
-    }
-
-    /**
-     * Загрузка акта агента вручную
-     *
-     * @param Request $request
-     * @param Act $agentAct
-     *
-     * @return JsonResponse
-     */
-    public function uploadAct(Request $request, Act $agentAct): JsonResponse
-    {
-        $agentAct->addEventLogs('upload-act');
-        $this->agentActService->uploadAct($agentAct, $request->file('act'));
-
-        return ApiResponse::success(['success' => true]);
+        $agentAct = $this->agentActService->toggleAccepted($agentAct);
+        return ApiResponse::success(AgentActResource::make($agentAct));
     }
 
     /**
      * Изменить статус оплаты акта
      *
-     * @param Request $request
      * @param Act $agentAct
      *
      * @return JsonResponse
      */
-    public function updatePaid(Act $agentAct, Request $request): JsonResponse
+    public function togglePaid(Act $agentAct): JsonResponse
     {
-        /** @var User $user */
-        $user = auth()->user();
-        if (!$user->can('updatePaidStatus', $agentAct)) {
-            return ApiResponse::badRequest(message: 'Акт еще не подписан агентом');
-        }
-        $agentAct->addEventLogs('payment-status-act');
+        $agentAct = $this->agentActService->togglePaid($agentAct);
+        return ApiResponse::success(AgentActResource::make($agentAct));
+    }
 
-        return ApiResponse::success($this->agentActService->paid($agentAct, $request->is_paid));
+    /**
+     * Получить статистику акта
+     *
+     * @param ActListRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function statistic(ActListRequest $request): JsonResponse
+    {
+        $statistic = $this->agentActRepository->statistic($request->toArray());
+
+        return ApiResponse::success($statistic);
     }
 }

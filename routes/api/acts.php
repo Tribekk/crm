@@ -17,16 +17,12 @@ Route::prefix('auth/agent/acts')
 Route::prefix('acts')
     ->group(static function () {
         Route::post('/', [ActController::class, 'index']);
-        Route::post('/statistic', [ActController::class, 'statistic']);
-        Route::post('/paid-status/{agentAct}', [ActController::class, 'updatePaid'])->middleware(['can:agent-acts.update-paid']);
+        // Route::post('/statistic', [ActController::class, 'statistic']);
+        Route::get('accepted-status/{agentAct}', [ActController::class, 'toggleAccepted']);
+        Route::get('paid-status/{agentAct}', [ActController::class, 'togglePaid']);
         Route::prefix('{agentAct}')
-            ->whereNumber('agentAct')
             ->group(function () {
-                Route::post('/refresh-act', [ActController::class, 'refreshActDocuments'])->middleware(['can:agent-acts.refresh-act']);
+                Route::get('generate', [ActController::class, 'generate']);
                 Route::get('download', [ActController::class, 'download']);
             });
-
-        Route::prefix('upload')->group(function () {
-            Route::post('act/{agent_act}', [ActController::class, 'uploadAct'])->middleware(['can:agent-acts.update']);
-        });
     });

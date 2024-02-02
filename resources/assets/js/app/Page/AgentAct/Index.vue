@@ -127,7 +127,6 @@ export default {
       acts: [],
       page: 1,
       itemsPerPage: 10,
-      defaultItemsPerPage: 10,
       pagination: {
         total: 0,
         lastPage: 0
@@ -154,7 +153,7 @@ export default {
       const result = await AgentActsService.getActs({
         page: this.page,
         itemsPerPage: this.itemsPerPage,
-      })
+      });
       if (result) {
         this.acts = result.items;
         this.pagination = {

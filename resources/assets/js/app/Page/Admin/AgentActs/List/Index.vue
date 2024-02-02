@@ -2,170 +2,45 @@
   <div class="content">
 
     <div class="content-wrapper content_lg-width">
-      <div class="row mt-2 mb-4">
-        <div class="col-12">
-          <widgets :statistic="statistic"/>
-        </div>
-      </div>
-
+<!--      <div class="row mt-2 mb-4">-->
+<!--        <div class="col-12">-->
+<!--          <widgets :statistic="statistic"/>-->
+<!--        </div>-->
+<!--      </div>-->
       <div class="grid grid-cols-12 gap-6 mt-8">
-        <div class="col-span-12 lg:col-span-3">
-          <div class="intro-y box bg-gray p-5 mt-6">
-
-            <div class="form-group mb-2">
-              <label>Агент</label>
-              <input
-                v-model="filter.agentName"
-                type="text"
-                class="form-control w-full box px-2"
-                placeholder="Поиск агента "
-              >
-            </div>
-
-            <div class="form-group mt-2">
-              <label>Организация</label>
-              <select
-                v-model="filter.type"
-                class="form-select"
-              >
-                <option value="ALL">Все</option>
-                <option value="INTEGRATOR">Интегратор</option>
-                <option value="INTEGRATOR_M">Интегратор М</option>
-
-              </select>
-            </div>
-
-            <div class="mt-2">
-
-              <template>
-                <div class="flex">
-                  <month
-                    v-model.number="filter.dateRange.fromMonth"
-                    class="mr-3 flex-1"
-                    label="с"
-                    @input="checkValuesDataRange"
-                  />
-
-                  <year
-                    v-model.number="filter.dateRange.fromYear"
-                    class="mt-6"
-                    label=""
-                    @input="checkValuesDataRange"
-                  />
-                </div>
-
-                <div class="flex">
-                  <month
-                    v-model.number="filter.dateRange.toMonth"
-                    class="mr-3 flex-1"
-                    label="по"
-                    @input="checkValuesDataRange"
-                  />
-
-                  <year
-                    v-model.number="filter.dateRange.toYear"
-                    class="mt-6"
-                    label=""
-                    @input="checkValuesDataRange"
-                  />
-                </div>
-
-                <button
-                  @click="applyDataRangeFilter"
-                  class="btn btn-primary shadow-md w-full mt-3"
-                >
-                  Применить
-                </button>
-              </template>
-
-
-              <label class="flex items-center mt-2 py-2 rounded-md font-medium cursor-pointer">
-                <input v-model="filter.paid" type="checkbox" class="mr-4">
-                Оплаченные
-              </label>
-
-              <label
-                v-if="$store.getters['user/hasPermission']('agent-acts.show-empty')"
-                class="flex items-center py-2 rounded-md font-mediumcursor-pointer"
-              >
-                <input
-                  v-model="filter.empty"
-                  type="checkbox"
-                  class="mr-4"
-                >
-                Нулевые акты
-              </label>
-
-              <div
-                v-if="issetFilter"
-                @click="resetFilter"
-                class="btn btn-outline-pending text-slate-600 w-full mt-1"
-              >
-                <svg-trash class="lucide w-4 h-4 mr-2"/>
-                Очистить фильтр
-              </div>
-            </div>
-          </div>
-        </div>
         <div class="col-span-12 lg:col-span-9">
-
-          <div v-for="(act, key) in items" :key="key" class="intro-y box mt-5">
-            <loader v-if="act.generated"/>
+          <div class="form-group mb-4">
+            <input
+              v-model="filter.agentName"
+              type="text"
+              class="form-control w-full box px-2"
+              placeholder="Поиск актов агента"
+            >
+          </div>
+          <div v-for="(act, key) in items" :key="key" class="box mb-5">
             <div class="flex items-center border-b p-5">
-              <div class="flex mr-auto">
-                <label class="flex items-center font-medium text-base">
-                  <input
-                    v-model="selectedActs"
-                    :value="act.id"
-                    type="checkbox"
-                    class="mr-3"
-                  >
-                  {{ act.agent.shortName }}
-                </label>
+              <h2 class="font-medium text-base mr-auto">
+                Акт за {{ act.date }}
+              </h2>
+              <div v-if="act.is_paid" class="flex items-center text-green-700">
+                <svg-round-success class="lucide w-4 h-4 mr-3"/>
+                Оплачено
               </div>
-              <div class="dropdown ml-auto">
-
-                <v-dropdown :placement="'bottom-end'">
-                  <a class="dropdown-toggle w-5 h-5 block">
-                    <svg-more-horizontal class="lucide w-5 h-5 text-slate-500 cursor-pointer"/>
-                  </a>
-                  <template #popper>
-                    <div class="dropdown-menu">
-                      <div class="dropdown-content">
-                        <a
-                          v-if="canRefreshAct"
-                          @click="refreshAct(act.id, key)"
-                          title="Сгенерировать акт заново"
-                          class="dropdown-item"
-                        >
-                          <svg-refresh class="lucide w-4 h-4 mr-2"/>
-                          Перегенерировать
-                        </a>
-                        <a
-                          v-if="$store.getters['user/hasPermission'](['log-users.read'])"
-                          @click="$refs.modalActivity.show(act.id, 'App\\Models\\AgentAct')"
-                          title="История акта"
-                          class="dropdown-item"
-                        >
-                          <svg-file-text class="lucide w-4 h-4 mr-2"/>
-                          История
-                        </a>
-                      </div>
-                    </div>
-                  </template>
-                </v-dropdown>
+              <div v-else-if="act.accepted" class="flex items-center text-green-700">
+                <svg-round-success class="lucide w-4 h-4 mr-3"/>
+                Утвержден {{ act.accepted }}
               </div>
             </div>
             <div class="grid grid-cols-12 gap-6 p-5">
-              <div class="col-span-12 lg:col-span-4 2xl:col-span-3 flex lg:block  border-r ">
-                <div class="flex flex-col justify-center items-center lg:items-start">
-                  <div class="truncate sm:whitespace-normal flex items-center mt-2">
-                    <div class="text-slate-500 mr-3">Период:</div>
-                    <span class="capitalize">{{ act.date | formatDateMountYear }}</span>
-                  </div>
+              <div class="col-span-12 lg:col-span-4 2xl:col-span-3 flex flex-col lg:block  sm:border-r ">
+                <div class="flex flex-col justify-center lg:items-start">
                   <div class="truncate sm:whitespace-normal flex items-center mt-2">
                     <div class="text-slate-500 mr-3">КВ:</div>
                     {{ act.commission | sum }} ₽
+                  </div>
+                  <div v-if="act.commission_tax" class="truncate sm:whitespace-normal flex items-center mt-2">
+                    <div class="text-slate-500 mr-3">В т.ч. НДС:</div>
+                    {{ act.commission_tax | sum }} ₽
                   </div>
                   <div class="truncate sm:whitespace-normal flex items-center mt-2">
                     <div class="text-slate-500 mr-3">Выдано заявок:</div>
@@ -177,44 +52,62 @@
                   </div>
                 </div>
               </div>
-              <div class="grid col-span-12 lg:col-span-8 2xl:col-span-9">
-                <div class="col-span-12 lg:col-span-6 2xl:col-span-7 border-t lg:border-t-0 px-5">
-
-                  <div class="flex items-center mb-3">
-                    <div class="file mr-5">
-                      <a :href="actUrl(act.id)" target="_blank" class="w-6 file__icon file__icon--directory"></a>
-                    </div>
-                    <a :href="actUrl(act.id)" class="flex items-center text-inherit">
-                      Акт
-                      <svg-download class="lucide w-4 h-4 ml-3"/>
+              <div class="col-span-12 lg:col-span-8 2xl:col-span-9 border-t lg:border-t-0 sm:px-5 pt-5 sm:pt-0">
+                <div class="row form-group">
+                  <div class="col-4">
+                    Акт
+                  </div>
+                  <div class="col-8 text-right">
+                    <a :href="downloadActUrl(act.id)" class="self-vertical-align-middle">
+                      <yo-button
+                        :href="downloadActUrl(act.id)"
+                        label="Скачать"
+                        class-list="btn-outline-primary btn-sm"
+                      >
+                        <template #before-icon>
+                          <svg-download class="lucide w-4 h-4 mr-3"/>
+                        </template>
+                      </yo-button>
                     </a>
-                  </div>
-
-                </div>
-
-                <div class="col-span-12 lg:col-span-6 2xl:col-span-5 border-t lg:border-t-0 px-5">
-
-                  <div class="flex items-center">
-                    <input
-                      v-if="canChangePaidStatus"
-                      v-model="act.is_paid"
-                      @change="togglePaidStatus(act)"
-                      type="checkbox"
-                      class="switch warning_background mr-4"
-                      checked
-                    >
-                    Оплачено
-                  </div>
-
-                  <div
-                    v-if="act.is_paid"
-                    class="mt-4 flex items-center text-green-700"
-                  >
-                    {{ act.paid_at | dateFormat }}
+                    <yo-button
+                      v-if="!act.accepted"
+                      @click="generate(key)"
+                      label="Генерировать"
+                      class-list="btn-outline-primary btn-sm ml-2 self-vertical-align-middle"
+                    />
                   </div>
                 </div>
               </div>
-
+            </div>
+            <div class="items-center border-t p-5">
+              <div>
+                <input
+                  v-if="canChangePaidStatus"
+                  v-model="act.is_accepted"
+                  @change="toggleAcceptedStatus(key)"
+                  type="checkbox"
+                  class="switch warning_background mr-4"
+                  checked
+                >
+                Принято
+                <small class="text-gray-400" v-if="act.is_accepted">
+                  ({{ act.accepted | dateFormat }})
+                </small>
+              </div>
+              <div class="mt-2">
+                <input
+                  v-if="canChangePaidStatus"
+                  v-model="act.is_paid"
+                  @change="togglePaidStatus(key)"
+                  type="checkbox"
+                  class="switch warning_background mr-4"
+                  checked
+                >
+                Оплачено
+                <small class="text-gray-400" v-if="act.is_paid">
+                  ({{ act.paid_at | dateFormat }})
+                </small>
+              </div>
             </div>
           </div>
           <template v-if="loading">
@@ -271,10 +164,12 @@ import SvgCirclePlus from "@app/components/svg/SvgCirclePlus.vue";
 import AgentActsService from "@/js/api/Admin/AgentActsService";
 import ActivityHistoryModal from "@app/components/Business/ActivityHistoryModal/Index.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
+import SvgRoundSuccess from "@app/components/svg/SvgRoundSuccess.vue";
 
 export default {
   name: "Index",
   components: {
+    SvgRoundSuccess,
     YoCheckbox,
     SvgCirclePlus,
     Modal,
@@ -308,28 +203,12 @@ export default {
       return `${month} ${monthYear[1]}`
     },
   },
-
   data() {
     return {
-      side: 'bank',
       loading: false,
       filter: {
-        month: new Date().getMonth() + 1,
-        year: new Date().getFullYear(),
-        withManual: false,
         agentName: null,
-        type: 'ALL',
-        paid: null,
-        empty: false,
-        dateRange: {
-          fromMonth: null,
-          fromYear: null,
-          toMonth: null,
-          toYear: null,
-        },
       },
-      selectedActs: [],
-      currentMonthHiddenForAgents: false,
       statistic: {
         actCount: 0,
         countBids: 0,
@@ -341,41 +220,14 @@ export default {
   async created() {
     this.blockWatcher = true;
     const localFilter = JSON.parse(localStorage.getItem(this.cacheName + '.filter'));
-    this.filter.month = localFilter?.month || this.filter.month;
-    this.filter.type = localFilter?.type || this.filter.type;
     this.filter.agentName = localFilter?.agentName || this.filter.agentName;
-    this.filter.year = localFilter?.year || this.filter.year;
-    this.filter.paid = localFilter?.paid || this.filter.paid;
-    this.filter.empty = localFilter?.empty || this.filter.empty;
-    await this.loadItems();
+    await this.loadActs();
     this.blockWatcher = false;
   },
   computed: {
     ...mapGetters('user', ['hasPermission']),
-    canHideActs() {
-      return this.hasPermission('agent-acts.hide-month');
-    },
     canChangePaidStatus() {
       return this.hasPermission('agent-acts.update-paid');
-    },
-    canRefreshAct() {
-      return this.hasPermission('agent-acts.refresh-act');
-    },
-    canUpdateAct() {
-      return this.hasPermission('agent-acts.update');
-    },
-    canCreateAct() {
-      return this.hasPermission('agent-acts.update');
-    },
-    selectedMonthTitle() {
-      const month = localeMonthList().find(month => month.id === this.filter.month)
-      if (month) {
-        return month.title;
-      }
-      return '';
-    },
-    lastSelectedMonthTitle() {
-      return this.selectedMonthTitle + ' ' + this.filter.year + ' года';
     },
     cacheName() {
       return `agent-acts-${this.type}`;
@@ -386,129 +238,69 @@ export default {
     currentMonth() {
       return new Date().getMonth() + 1;
     },
-    issetFilter() {
-      return this.filter.agentName ||
-        this.filter.paid ||
-        this.filter.month !== this.currentMonth ||
-        this.filter.year !== this.currentYear;
-    },
   },
   methods: {
-    fillHiddenMonthFlag() {
-      if (this.items.length === 0) {
-        this.currentMonthHiddenForAgents = false;
-        return;
-      }
-      this.currentMonthHiddenForAgents = this.items;
-    },
-    actUrl(actId) {
-      const endpoint = `/acts/${actId}/download?t=${Date.now()}`;
+    downloadActUrl(actId) {
+      const endpoint = `/api/acts/${actId}/download?t=${Date.now()}`;
       return this.$server.downloadUrl(endpoint);
     },
-    afterActsLoad(response) {
-      this.fillHiddenMonthFlag();
-      this.pagination = {
-        total: response.total,
-        lastPage: response.lastPage,
-      };
-    },
-    async loadItems() {
+    async loadActs() {
       this.loading = true;
       localStorage.setItem(this.cacheName + '.filter', JSON.stringify(this.filter));
-      this.loadStatistic();
-      const result = await AgentActsService.getList({
+      // this.loadStatistic();
+      const result = await AgentActsService.getActs({
         page: this.page,
         itemsPerPage: this.itemsPerPage,
         filter: this.filter,
         sort: this.sort,
-      })
+      });
       if (result) {
         this.items = result.items;
       }
       this.afterActsLoad(result);
       this.loading = false;
     },
-    async loadStatistic() {
-      const result = await AgentActsService.getStatistic({
-        filter: this.filter,
-      })
-      if (result) {
-        this.statistic = result;
-      }
+    afterActsLoad(response) {
+      this.pagination = {
+        total: response.total,
+        lastPage: response.lastPage,
+      };
     },
-    async refreshAct(actId, key) {
-      this.$set(this.items[key], 'generated', true)
-      try {
-        await AgentActsService.refreshAct(actId);
-        this.$toast.success('Акт успешно обновлен');
-        this.$set(this.items[key], 'generated', false)
-        await this.loadItems();
-      } catch (e) {
-        this.$toast.error('Произошла ошибка генерации');
-        console.error(e);
+    async generate(index) {
+      this.loading = true;
+      const result = await AgentActsService.generate(this.items[index].id);
+      this.loading = false;
+      if (!result) {
+        this.$toast.error('При генерации акта произошла ошибка');
+        return;
       }
-
-      this.$loader.hide();
+      this.$toast.success('Акт успешно сгенерирован');
+      this.items.splice(index, 1, result);
     },
-    async togglePaidStatus(act) {
+    async toggleAcceptedStatus(index) {
       this.$loader.show();
       try {
-        await AgentActsService.togglePaidStatus(act.id, {is_paid: act.is_paid})
-        this.$toast.success('Статус оплаты изменен');
+        await AgentActsService.toggleAcceptedStatus(this.items[index].id)
+        this.$toast.success('Статус изменен');
       } catch (e) {
-        if (e.response && e.response.status === 400) {
-          this.$toast.error(e.response.data.message);
-        } else {
-          this.$toast.error('Произошла ошибка');
-        }
+        this.$toast.error('Произошла ошибка');
         console.error(e);
       }
       this.$loader.hide();
     },
-    applyDataRangeFilter() {
-      this.loadItems();
+    async togglePaidStatus(index) {
+      this.$loader.show();
+      try {
+        await AgentActsService.togglePaidStatus(this.items[index].id)
+        this.$toast.success('Статус оплаты изменен');
+      } catch (e) {
+        this.$toast.error('Произошла ошибка');
+        console.error(e);
+      }
+      this.$loader.hide();
     },
-    checkValuesDataRange() {
-      if (this.filter.dateRange.fromYear > this.filter.dateRange.toYear) {
-        this.filter.dateRange.toYear = this.filter.dateRange.fromYear
-      }
-      if (
-        this.filter.dateRange.fromYear === this.filter.dateRange.toYear
-        && this.filter.dateRange.toMonth < this.filter.dateRange.fromMonth
-      ) {
-        this.filter.dateRange.toMonth = this.filter.dateRange.fromMonth
-      }
-    }
   },
   watch: {
-    'filter.paid'() {
-      if (!this.blockWatcher) {
-        this.loadItems();
-      }
-    },
-    'filter.type'() {
-      if (!this.blockWatcher) {
-        this.loadItems();
-      }
-    },
-    'filter.month'() {
-      if (!this.blockWatcher) {
-        this.loadItems();
-      }
-    },
-    'filter.year'() {
-      if (!this.blockWatcher) {
-        if (this.filter.year === null) {
-          this.filter.month = null
-        }
-        this.loadItems();
-      }
-    },
-    'filter.empty'() {
-      if (!this.blockWatcher) {
-        this.loadItems();
-      }
-    },
     'filter.agentName'() {
       this.delayedSearchResult()
     },

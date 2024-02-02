@@ -62,69 +62,37 @@ class ActService
     }
 
     /**
-     * Генерировать все акты за выбранный период
      *
-     * @param null|string $dateStart
-     * @param null|string $dateEnd
-     * @param array       $ids
+     * Поменять статус акта
      *
-     * @return void
-     * @throws ClassNotFoundException
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     * @throws Exception
+     * @param Act $agentAct
+     *
+     * @return Act
      */
-    public function generateAll(string $dateStart = null, string $dateEnd = null, array $ids = []): void
+    public function toggleAccepted(Act $agentAct): Act
     {
-        $query = AgentUser::query()
-            ->leftJoin('users', 'users.id', '=', 'agent_users.user_id')
-            ->where('agent_users.status', '=', AgentStatusEnum::ACTIVE())
-            ->where('users.is_blocked', '=', false)
-            ->select('agent_users.*');
-
-        if (!empty($ids)) {
-            $query->whereIn('agent_users.id', $ids);
+        if ($agentAct->paid_at) {
+            return $agentAct;
         }
-        $agents = $query->get();
-
-        $start = Carbon::parse($dateStart ?? date('Y-m-01'));
-        $end = $dateEnd ? Carbon::parse($dateEnd) : now();
-
-        while ($start->lte($end)) {
-            $date = $start->format('Y-m-d');
-            foreach ($agents as $agent) {
-                Creator::init()->createForAgent($agent, $date);
-            }
-
-            $start->addMonth();
-        }
-
-    }
-
-    /**
-     * @param Act   $agentAct
-     * @param mixed $file
-     *
-     * @return false|string
-     */
-    public function uploadAct(Act $agentAct, UploadedFile $file): bool|string
-    {
-        return $file->storeAs(File::dirname($agentAct->path), File::basename($agentAct->path), 'local');
+        $agentAct->accepted = empty($agentAct->paid_at) ? now() : null;
+        $agentAct->save();
+        return $agentAct;
     }
 
     /**
      *
      * Поменять статус оплаты акта
      *
-     * @param Act  $agentAct
-     * @param bool $isPaid
+     * @param Act $agentAct
      *
      * @return Act
      */
-    public function paid(Act $agentAct, bool $isPaid = true): Act
+    public function togglePaid(Act $agentAct): Act
     {
-        $agentAct->is_paid = $isPaid;
-        $agentAct->paid_at = now();
+        $agentAct->paid_at = empty($agentAct->paid_at) ? now() : null;
+        if ($agentAct->paid_at && empty($agentAct->accepted)) {
+            $agentAct->accepted = now();
+        }
         $agentAct->save();
         return $agentAct;
     }

@@ -32,7 +32,9 @@ class AgentActResource extends JsonResource
             'commission_tax' => $this->commission_tax,
             'date' => $this->date->translatedFormat('F Y'),
             'paid_at' => $this->paid_at,
-            'accepted' => $this->accepted ? $this->accepted->format('d.m.Y H:i') : null,
+            'is_paid' => !!$this->paid_at,
+            'accepted' => $this->accepted,
+            'is_accepted' => !!$this->accepted,
         ];
 
     }

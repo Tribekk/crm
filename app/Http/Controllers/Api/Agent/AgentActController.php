@@ -11,7 +11,6 @@ use App\Http\ApiResponse;
 use App\Service\Act\ActService;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\Acts\ActListRequest;
 use PhpOffice\PhpWord\Exception\Exception;
@@ -20,7 +19,6 @@ use PhpOffice\PhpWord\Exception\CopyFileException;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use ReflectionException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
 
 use function request;

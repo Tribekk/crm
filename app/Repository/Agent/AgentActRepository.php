@@ -36,6 +36,61 @@ class AgentActRepository extends BaseAbstract
      *
      * @return LengthAwarePaginator
      */
+    public function all(array $data = null): LengthAwarePaginator
+    {
+        $this->query->with('agent');
+
+        $filter = $data['filter'] ?? [];
+        $page = $data['page'] ?? 1;
+        $itemsPerPage = $data['items_per_page'] ?? null;
+
+        // Поиск по имени агента
+//        if (!empty($filter['agentName'])) {
+//            $this->query->whereHas(
+//                'agent.entity',
+//                static function ($query) use ($filter) {
+//                    $query->where('full_name', 'ILIKE', "%{$filter['agentName']}%");
+//                }
+//            );
+//        }
+
+
+        /** Показывать акты только своих агентов */
+        // TODO Вернуть
+        /* if (
+            Auth::user()->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue() &&
+            !Auth::user()->hasPermissionTo('agents.read-all') &&
+            Auth::user()->hasRole('manager')
+        ) {
+            $this->query->whereHas(
+                'agent',
+                static function ($query) {
+                    $query->where('manager_id', '=', Auth::user()->id);
+                }
+            );
+        } */
+
+        $this->applyDataFilter($filter);
+
+        // если выданных БГ нет
+        $this->query->where('count', '>', 0);
+
+        $this->query->orderByDesc('date');
+
+        if (empty($filter['empty'])) {
+            $this->query->where('count', '>', 0);
+        }
+
+        return $this->query->paginate($itemsPerPage ?? 20, ['*'], 'page', $page ?? 1);
+    }
+
+    /**
+     * Получить список актов агентов
+     *
+     * @param null|array $data
+     *
+     * @return LengthAwarePaginator
+     */
     public function allByAgent(array $data = null): LengthAwarePaginator
     {
         $this->query->with('agent');
@@ -55,82 +110,6 @@ class AgentActRepository extends BaseAbstract
         $this->query->where('count', '>', 0);
 
         $this->query->orderByDesc('date');
-
-        return $this->query->paginate($itemsPerPage ?? 20, ['*'], 'page', $page ?? 1);
-    }
-
-    /**
-     * Получить список актов агентов
-     *
-     * @param null|array $data
-     *
-     * @return LengthAwarePaginator
-     */
-    public function all(array $data = null): LengthAwarePaginator
-    {
-        $this->query->with('agent');
-
-        $filter = $data['filter'] ?? [];
-        $page = $data['page'] ?? 1;
-        $itemsPerPage = $data['items_per_page'] ?? null;
-
-        if (!empty($filter['agent_id'])) {
-            $this->query->where('agent_id', $filter['agent_id']);
-        }
-        if (!empty($filter['paid'])) {
-            $this->query->where('is_paid', true);
-        }
-        if (!empty($filter['signed'])) {
-            $this->query->where('sig_flag', '>', 0);
-        }
-
-        if (!empty($filter['unsigned'])) {
-            $this->query->where('sig_flag', '=', 0);
-        }
-
-        if (!empty($filter['premium'])) {
-            $this->query->whereHas(
-                'agent',
-                static function ($query) use ($filter) {
-                    $query->where('priority_status', '>', 0);
-                }
-            );
-        }
-
-        // если поиск по агенту
-        if (!empty($filter['agentName'])) {
-            // поиск по названию организации
-            $this->query->whereHas(
-                'agent.entity',
-                static function ($query) use ($filter) {
-                    $query->where('full_name', 'ILIKE', "%{$filter['agentName']}%");
-                }
-            );
-        }
-
-
-        /** Показывать акты только своих агентов */
-        // TODO Вернуть
-        /*if (
-            Auth::user()->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue() &&
-            !Auth::user()->hasPermissionTo('agents.read-all') &&
-            Auth::user()->hasRole('manager')
-        ) {
-            $this->query->whereHas(
-                'agent',
-                static function ($query) {
-                    $query->where('manager_id', '=', Auth::user()->id);
-                }
-            );
-        }*/
-
-        $this->applyDataFilter($filter);
-
-        if (empty($filter['empty'])) {
-            $this->query->where('count', '>', 0);
-        }
-
-        $this->query->orderByDesc('agent_acts.date');
 
         return $this->query->paginate($itemsPerPage ?? 20, ['*'], 'page', $page ?? 1);
     }

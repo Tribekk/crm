@@ -206,11 +206,6 @@ class SellingTaskStatusEnum extends AbstractEnum {
   static FINISHED = new SellingTaskStatusEnum('FINISHED', 'Выполнена');
 }
 
-class BankAgreementTargetEnum extends AbstractEnum {
-  static INTEGRATOR = new BankAgreementTargetEnum('INTEGRATOR', 'ООО "Интегратор"');
-  static INTEGRATOR_M = new BankAgreementTargetEnum('INTEGRATOR_M', 'ООО "Интегратор М"');
-}
-
 /**
  * Высший орган управления(FarZoom)
  */
@@ -313,7 +308,6 @@ export {
   DiscountRequestStatusEnum,
   MaritalStatusEnum,
   SellingTaskStatusEnum,
-  BankAgreementTargetEnum,
   UserTypeEnum,
   ContractTypeEnum,
   BiddingLawEnum,

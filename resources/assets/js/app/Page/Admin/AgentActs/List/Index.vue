@@ -399,8 +399,7 @@ export default {
         this.currentMonthHiddenForAgents = false;
         return;
       }
-      const filter = (act) => act.hidden_for_agent === true;
-      this.currentMonthHiddenForAgents = this.items.every(filter);
+      this.currentMonthHiddenForAgents = this.items;
     },
     actUrl(actId) {
       const endpoint = `/acts/${actId}/download?t=${Date.now()}`;

@@ -158,10 +158,10 @@ class DocumentGeneratorService
     private function getFileName(): string
     {
         return strtr(
-            'Акт (%name) %date',
+            'Акт за %date (%name)',
             [
                 '%name' => $this->agentUser->user->fio,
-                '%date' => $this->agentAct->date->translatedFormat('M-Y'),
+                '%date' => $this->agentAct->date->translatedFormat('F Y'),
             ]
         );
     }

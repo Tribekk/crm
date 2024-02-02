@@ -2,11 +2,10 @@
 
 namespace App\Http\Requests\Acts;
 
+use App\Models\Acts\Act;
 use Carbon\Carbon;
-use App\Models\AgentAct;
 use App\Models\AgentUser;
 use Illuminate\Validation\Rule;
-use App\Enums\BankAgreementTargetEnum;
 use App\Repository\Agent\DTO\CreateActDTO;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
@@ -17,14 +16,13 @@ use Illuminate\Http\UploadedFile;
  * @property-read float        $commission
  * @property-read float        $sum
  * @property-read int          $count
- * @property-read string       $agreementTarget
  * @property-read int          $agentId
  * @property-read UploadedFile $actFile
  * @property-read AgentUser    $agentUser
  */
 class CreateActRequest extends FormRequest
 {
-    
+
     /**
      * @return string[]
      */
@@ -32,12 +30,11 @@ class CreateActRequest extends FormRequest
     {
         $actRule = function ($attribute, $value, $fail) {
             $date = Carbon::createFromDate($this->year, $this->month, 1)->startOfMonth();
-            $exists = AgentAct::query()
+            $exists = Act::query()
                 ->where('date', $date)
                 ->where('agent_id', $this->agentId)
-                ->where('agreement_target', $this->agreementTarget)
                 ->exists();
-            
+
             if ($exists) {
                 $fail('На указанную дату для данного агента акт уже существует');
             }
@@ -48,32 +45,30 @@ class CreateActRequest extends FormRequest
             'commission' => ['required', 'numeric'],
             'sum' => ['required', 'numeric'],
             'count' => ['required', 'integer'],
-            'agreementTarget' => ['required', Rule::in(BankAgreementTargetEnum::toArray())],
             'agentId' => ['required', 'integer', Rule::exists('agent_users', 'id')],
             'actFile' => ['required', 'file', $actRule],
             'agentUser' => ['required'],
         ];
     }
-    
+
     /**
      * @return \App\Repository\Agent\DTO\CreateActDTO
      */
     public function toCreateActDTO(): CreateActDTO
     {
         $dto = new CreateActDTO();
-        
+
         $dto->year = $this->year;
         $dto->month = $this->month;
         $dto->commission = $this->commission;
         $dto->sum = $this->sum;
         $dto->count = $this->count;
-        $dto->agreement_target = BankAgreementTargetEnum::from($this->agreementTarget);
         $dto->agent_id = $this->agentId;
         $dto->actFile = $this->actFile;
-        
+
         return $dto;
     }
-    
+
     /**
      * @return void
      */
@@ -91,6 +86,6 @@ class CreateActRequest extends FormRequest
             ]
         );
     }
-    
-    
+
+
 }

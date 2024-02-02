@@ -47,8 +47,7 @@ class AgentActRepository extends BaseAbstract
         /** @var User $user */
         $user = auth()->user();
 
-        $this->query->where('agent_id', $user->agent->id);
-        $this->query->where('hidden_for_agent', false);
+        $this->query->where('user_id', $user->id);
 
         $this->applyDataFilter($filter);
 
@@ -178,9 +177,6 @@ class AgentActRepository extends BaseAbstract
             $this->query->whereMonth('date', $filter['month']);
         }
 
-        if ($user->isAgent()) {
-            $this->query->where('hidden_for_agent', false);
-        }
         // если выданных БГ нет
         $this->query->where('count', '>', 0);
 

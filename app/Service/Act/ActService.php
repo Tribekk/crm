@@ -3,6 +3,7 @@
 namespace App\Service\Act;
 
 use App\Models\Acts\Act;
+use App\Models\Documents\DocumentFile;
 use Carbon\Carbon;
 use App\Models\AgentUser;
 use App\Enums\AgentStatusEnum;
@@ -23,33 +24,14 @@ class ActService
     /**
      * Генерировать все акты за выбранный период
      *
-     * @param null|string $dateStart
-     * @param null|string $dateEnd
-     * @param array       $ids
+     * @param AgentUser $agent
      *
      * @return void
      * @throws ClassNotFoundException
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     * @throws Exception
      */
     public function generateByAgent(AgentUser $agent): void
     {
         Creator::init()->createForAgent($agent, Carbon::parse(date('Y-m-01')));
-    }
-
-    /**
-     * @param Act $agentAct
-     *
-     * @return string
-     * @throws ClassNotFoundException
-     * @throws CopyFileException
-     * @throws CreateTemporaryFileException
-     * @throws Exception
-     */
-    public function get(Act $agentAct): string
-    {
-        return !empty($agentAct->path) ? $agentAct->path : $this->updateAct($agentAct)->path;
     }
 
     /**
@@ -61,9 +43,22 @@ class ActService
     public function updateAct(Act $agentAct): Act
     {
         return Creator::init()->createForDataSource(
-            AgentDataSource::for($agentAct->agent)
-                ->forMonth($agentAct->date)
+            AgentDataSource::for($agentAct->agent)->forMonth($agentAct->date)
         );
+    }
+
+    /**
+     * @param Act $agentAct
+     *
+     * @return DocumentFile
+     * @throws ClassNotFoundException
+     */
+    public function getFile(Act $agentAct): DocumentFile
+    {
+        if (empty($agentAct->files)) {
+            $agentAct = $this->updateAct($agentAct);
+        }
+        return $agentAct->refresh()->files->first();
     }
 
     /**

@@ -1,35 +1,30 @@
 <template>
   <div class="content">
-    <top-bar>
-      <template v-slot:breadcrumbs>
-        <yo-breadcrumb>
-          <yo-breadcrumb-item :to="{name: 'index'}">Главная</yo-breadcrumb-item>
-          <yo-breadcrumb-item :to="{name: 'agent-act-index'}">Акты</yo-breadcrumb-item>
-        </yo-breadcrumb>
-      </template>
-    </top-bar>
-
     <div class="content-wrapper">
       <div v-for="(act, key) in acts" :key="key" class="box mb-5">
         <div class="flex items-center border-b p-5">
           <h2 class="font-medium text-base mr-auto">
             Акт за {{ act.date }}
           </h2>
-
           <div v-if="act.is_paid" class="flex items-center text-green-700">
             <svg-round-success class="lucide w-4 h-4 mr-3"/>
             Оплачено
+          </div>
+          <div v-else-if="act.accepted" class="flex items-center text-green-700">
+            <svg-round-success class="lucide w-4 h-4 mr-3"/>
+            Утвержден {{ act.accepted }}
           </div>
         </div>
         <div class="grid grid-cols-12 gap-6 p-5">
           <div class="col-span-12 lg:col-span-4 2xl:col-span-3 flex flex-col lg:block  sm:border-r ">
             <div class="flex flex-col justify-center lg:items-start">
-              <div class="truncate sm:whitespace-normal flex items-center">
-                {{ BankAgreementTargetEnum.from(act.agreement_target).getTitle() }}
-              </div>
               <div class="truncate sm:whitespace-normal flex items-center mt-2">
                 <div class="text-slate-500 mr-3">КВ:</div>
-                {{ act.sum | sum }} ₽
+                {{ act.commission | sum }} ₽
+              </div>
+              <div v-if="act.commission_tax" class="truncate sm:whitespace-normal flex items-center mt-2">
+                <div class="text-slate-500 mr-3">В т.ч. НДС:</div>
+                {{ act.commission_tax | sum }} ₽
               </div>
               <div class="truncate sm:whitespace-normal flex items-center mt-2">
                 <div class="text-slate-500 mr-3">Выдано заявок:</div>
@@ -43,14 +38,30 @@
 
           </div>
           <div class="col-span-12 lg:col-span-8 2xl:col-span-9 border-t lg:border-t-0 sm:px-5 pt-5 sm:pt-0">
-
-            <a :href="downloadActUrl(act.id)" class="flex items-center mb-3">
-              <div class="file mr-5">
-                <a class="w-7 file__icon file__icon--directory"></a>
+            <div class="row form-group">
+              <div class="col-4">
+                Акт
               </div>
-              Акт
-              <svg-download class="lucide w-4 h-4 ml-3"/>
-            </a>
+              <div class="col-8 text-right">
+                <a :href="downloadActUrl(act.id)" class="self-vertical-align-middle">
+                  <yo-button
+                    :href="downloadActUrl(act.id)"
+                    label="Скачать"
+                    class-list="btn-outline-primary btn-sm"
+                  >
+                    <template #before-icon>
+                      <svg-download class="lucide w-4 h-4 mr-3"/>
+                    </template>
+                  </yo-button>
+                </a>
+                <yo-button
+                  v-if="!act.accepted"
+                  @click="generate(key)"
+                  label="Генерировать"
+                  class-list="btn-outline-primary btn-sm ml-2 self-vertical-align-middle"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -84,21 +95,22 @@
 
 <script>
 import AgentActsService from "@/js/api/AgentActsService";
-import { localeSum } from '@app/util/helper';
-import { mapGetters } from 'vuex';
-import { TAX_SYSTEMS } from '@app/util/constants';
+import {localeSum} from '@app/util/helper';
+import {mapGetters} from 'vuex';
+import {TAX_SYSTEMS} from '@app/util/constants';
 import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import SvgDownload from "@app/components/svg/SvgDownload.vue";
 import SvgRoundSuccess from "@app/components/svg/SvgRoundSuccess.vue";
 import SvgKey from "@app/components/svg/SvgKey.vue";
-import { BankAgreementTargetEnum } from "@/js/api/Enums/EnumList";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
+import YoFile from "@app/components/_ui/YoFile.vue";
 
 export default {
   name: 'Index',
   components: {
+    YoFile,
     YoNumberItemsPerPage,
     YoPagination,
     SvgKey,
@@ -112,7 +124,6 @@ export default {
 
   data() {
     return {
-      BankAgreementTargetEnum,
       acts: [],
       page: 1,
       itemsPerPage: 10,
@@ -121,8 +132,6 @@ export default {
         total: 0,
         lastPage: 0
       },
-      // Используется для подписания. Чтобы определить какая из сторон подписала акт
-      side: 'agent',
       loading: false,
     }
   },
@@ -136,9 +145,8 @@ export default {
   },
 
   methods: {
-
     downloadActUrl(actId) {
-      const endpoint = `/auth/agent/acts/${ actId }/download?t=${ Date.now() }`;
+      const endpoint = `/api/auth/agent/acts/${actId}/download?t=${Date.now()}`;
       return this.$server.downloadUrl(endpoint);
     },
     async loadActs() {
@@ -156,25 +164,21 @@ export default {
       }
       this.loading = false;
     },
-  },
-  watch: {
-    'filter.month'() {
-      if (!this.blockWatcher) {
-        this.loadActs();
+    async generate(index) {
+      this.loading = true;
+      const result = await AgentActsService.generate(this.acts[index].id);
+      this.loading = false;
+      if (!result) {
+        this.$toast.error('При генерации акта произошла ошибка');
+        return;
       }
-    },
-    'filter.year'() {
-      if (!this.blockWatcher) {
-        this.loadActs();
-      }
+      this.$toast.success('Акт успешно сгенерирован');
+      this.acts.splice(index, 1, result);
     },
   },
-
-
 };
 </script>
 
 <style lang="scss">
 @import 'style';
-
 </style>

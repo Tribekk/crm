@@ -20,19 +20,20 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 /**
  * App\AgentAct
  *
- * @property int            $id                        ID акта
- * @property int            $agent_id                  ID агента
- * @property float          $count                     Кол-во БГ
- * @property float          $sum                       Сумма БГ
- * @property float          $commission                Сумма КВ
- * @property float          $commission_tax            Сумма НДС
- * @property Carbon|null    $paid_at                   Дата фиксации оплаты
- * @property Carbon         $date                      Дата акта
- * @property Carbon|null    $created_at
- * @property Carbon|null    $updated_at
- * @property-read Collection<DocumentFile> $files     Файлы документа
+ * @property int                           $id                        ID акта
+ * @property int                           $agent_id                  ID агента
+ * @property float                         $count                     Кол-во БГ
+ * @property float                         $sum                       Сумма БГ
+ * @property float                         $commission                Сумма КВ
+ * @property float                         $commission_tax            Сумма НДС
+ * @property Carbon|null                   $paid_at                   Дата фиксации оплаты
+ * @property Carbon                        $date                      Дата акта
+ * @property Carbon|null                   $accepted                  временная отметка: когда был принят акт
+ * @property Carbon|null                   $created_at
+ * @property Carbon|null                   $updated_at
+ * @property-read Collection<DocumentFile> $files                     Файлы документа
  *
- * @property-read AgentUser $agent                     Агент, по которому генерировался акт
+ * @property-read AgentUser                $agent                     Агент, по которому генерировался акт
  *
  */
 class Act extends Model
@@ -49,6 +50,7 @@ class Act extends Model
         'commission_tax' => 'float',
         'paid_at' => 'datetime:Y-m-d H:i:s',
         'date' => 'datetime:Y-m-d H:i:s',
+        'accepted' => 'datetime:Y-m-d H:i:s',
     ];
 
     protected $dates = ['date'];

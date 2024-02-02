@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\Agent;
 
 use App\Http\Resources\AgentAct\ActListResource;
+use App\Http\Resources\AgentAct\AgentActResource;
 use App\Models\Acts\Act;
 use App\Http\ApiResponse;
 use App\Service\Act\ActService;
@@ -17,6 +18,7 @@ use PhpOffice\PhpWord\Exception\Exception;
 use App\Repository\Agent\AgentActRepository;
 use PhpOffice\PhpWord\Exception\CopyFileException;
 use ClassTransformer\Exceptions\ClassNotFoundException;
+use ReflectionException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
@@ -64,8 +66,21 @@ class AgentActController extends Controller
     public function index(ActListRequest $request): JsonResponse
     {
         $data = $this->agentActRepository->allByAgent($request->toArray());
-
         return ApiResponse::success(ActListResource::make($data));
+    }
+
+    /**
+     * Генерировать акт заново
+     *
+     * @param Act $agentAct
+     *
+     * @return JsonResponse
+     * @throws ClassNotFoundException
+     */
+    public function generate(Act $agentAct): JsonResponse
+    {
+        $agentAct = $this->agentActService->updateAct($agentAct);
+        return ApiResponse::success(AgentActResource::make($agentAct));
     }
 
     /**
@@ -76,11 +91,11 @@ class AgentActController extends Controller
      * @throws CopyFileException
      * @throws CreateTemporaryFileException
      * @throws Exception
-     * @throws \ReflectionException
+     * @throws ReflectionException
      */
     public function download(Act $agentAct): BinaryFileResponse
     {
-        $path = $this->agentActService->get($agentAct);
-        return ApiResponse::download(Storage::disk('local')->path($path), File::basename($path));
+        $file = $this->agentActService->getFile($agentAct);
+        return ApiResponse::download(Storage::disk('local')->path($file->path));
     }
 }

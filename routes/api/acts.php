@@ -6,11 +6,10 @@ use App\Http\Controllers\Api\Agent\AgentActController;
 
 Route::prefix('auth/agent/acts')
     ->group(static function () {
-        Route::post('/', [AgentActController::class, 'index'])->middleware(['user_type:agent']);
+        Route::post('/', [AgentActController::class, 'index']);
         Route::prefix('{agentAct}')
-            ->middleware(['can:view,agentAct'])
-            ->whereNumber('agentAct')
             ->group(function () {
+                Route::get('generate', [AgentActController::class, 'generate']);
                 Route::get('download', [AgentActController::class, 'download']);
             });
     });

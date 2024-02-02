@@ -15,7 +15,7 @@ class ActListRequest extends FormRequest
     {
         return true;
     }
-    
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -26,10 +26,6 @@ class ActListRequest extends FormRequest
         return [
             'page' => 'nullable|integer',
             'items_per_page' => 'nullable|integer',
-            'filter.agent_name' => 'nullable|string',
-            'filter.agent_id' => 'nullable|integer',
-            'filter.year' => 'nullable|integer',
-            'filter.month' => 'nullable|integer',
         ];
     }
 }

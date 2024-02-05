@@ -137,7 +137,6 @@ export default {
       if (!this.bid.extended.verification_passed) {
         return 'Необходимо верифицировать заявку';
       }
-      debugger;
       if (!this.commission.bank || this.commission.bank === '') {
         return 'Необходимо указать банк';
       }

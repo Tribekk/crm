@@ -8,6 +8,6 @@ before_script:
 
 deploy_dev:
   script:
-    - ssh -o StrictHostKeyChecking=no developer@box.yorobot.ru "cd /home/developer/apps/www/box.yorobot.ru/; git pull origin master && composer install && php artisan migrate && yarn && yarn build && exit"
+    - ssh -o StrictHostKeyChecking=no developer@box.yorobot.ru "source ~/.nvm/nvm.sh; nvm use 18; cd /home/developer/apps/www/box.yorobot.ru/; git pull origin master && composer install && php artisan migrate && yarn && yarn build && exit"
   only:
     - master

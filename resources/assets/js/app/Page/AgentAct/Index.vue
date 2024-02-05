@@ -8,15 +8,15 @@
           </h2>
           <div v-if="act.is_paid" class="flex items-center text-green-700">
             <svg-round-success class="lucide w-4 h-4 mr-3"/>
-            Оплачено
+            Оплачен {{ act.paid_at | dateFormat }}
           </div>
           <div v-else-if="act.accepted" class="flex items-center text-green-700">
             <svg-round-success class="lucide w-4 h-4 mr-3"/>
-            Утвержден {{ act.accepted }}
+            Утвержден {{ act.accepted | dateFormat }}
           </div>
         </div>
         <div class="grid grid-cols-12 gap-6 p-5">
-          <div class="col-span-12 lg:col-span-4 2xl:col-span-3 flex flex-col lg:block  sm:border-r ">
+          <div class="col-span-12 lg:col-span-6 flex flex-col lg:block  sm:border-r ">
             <div class="flex flex-col justify-center lg:items-start">
               <div class="truncate sm:whitespace-normal flex items-center mt-2">
                 <div class="text-slate-500 mr-3">КВ:</div>
@@ -37,7 +37,7 @@
             </div>
 
           </div>
-          <div class="col-span-12 lg:col-span-8 2xl:col-span-9 border-t lg:border-t-0 sm:px-5 pt-5 sm:pt-0">
+          <div class="col-span-12 lg:col-span-6 border-t lg:border-t-0 sm:px-5 pt-5 sm:pt-0">
             <div class="row form-group">
               <div class="col-4">
                 Акт
@@ -106,6 +106,7 @@ import SvgKey from "@app/components/svg/SvgKey.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import YoFile from "@app/components/_ui/YoFile.vue";
+import {format, parseISO} from "date-fns";
 
 export default {
   name: 'Index',
@@ -120,6 +121,10 @@ export default {
 
   filters: {
     sum: localeSum,
+    dateFormat(v) {
+      if (!v) return '-';
+      return format(parseISO(v), 'dd.MM.yyyy HH:mm');
+    },
   },
 
   data() {

@@ -18,9 +18,17 @@ export default class ApiAgentActsService {
     });
   }
   static async toggleAcceptedStatus(actId) {
-    return await Server.get(`/acts/accepted-status/${actId}`);
+    return await Server.get(`/acts/accepted-status/${actId}`).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch(() => {
+      return false;
+    });
   }
   static async togglePaidStatus(actId) {
-    return await Server.get(`/acts/paid-status/${actId}`);
+    return await Server.get(`/acts/paid-status/${actId}`).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch(() => {
+      return false;
+    });
   }
 }

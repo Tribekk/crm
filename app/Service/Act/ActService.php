@@ -74,7 +74,7 @@ class ActService
         if ($agentAct->paid_at) {
             return $agentAct;
         }
-        $agentAct->accepted = empty($agentAct->paid_at) ? now() : null;
+        $agentAct->accepted = empty($agentAct->accepted) ? now() : null;
         $agentAct->save();
         return $agentAct;
     }

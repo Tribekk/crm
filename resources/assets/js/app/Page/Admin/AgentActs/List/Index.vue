@@ -2,11 +2,11 @@
   <div class="content">
 
     <div class="content-wrapper content_lg-width">
-<!--      <div class="row mt-2 mb-4">-->
-<!--        <div class="col-12">-->
-<!--          <widgets :statistic="statistic"/>-->
-<!--        </div>-->
-<!--      </div>-->
+      <!--      <div class="row mt-2 mb-4">-->
+      <!--        <div class="col-12">-->
+      <!--          <widgets :statistic="statistic"/>-->
+      <!--        </div>-->
+      <!--      </div>-->
       <div class="grid grid-cols-12 gap-6 mt-8">
         <div class="col-span-12 lg:col-span-9">
           <div class="form-group mb-4">
@@ -28,7 +28,7 @@
               </div>
             </div>
             <div class="grid grid-cols-12 gap-6 p-5">
-              <div class="col-span-12 lg:col-span-6 flex flex-col lg:block  sm:border-r ">
+              <div class="col-span-12 lg:col-span-5 flex flex-col lg:block  sm:border-r ">
                 <div class="flex flex-col justify-center lg:items-start">
                   <div class="truncate sm:whitespace-normal flex items-center mt-2">
                     <div class="text-slate-500 mr-3">КВ:</div>
@@ -48,7 +48,7 @@
                   </div>
                 </div>
               </div>
-              <div class="col-span-12 lg:col-span-6 border-t lg:border-t-0 sm:px-5 pt-5 sm:pt-0">
+              <div class="col-span-12 lg:col-span-7 border-t lg:border-t-0 sm:px-5 pt-5 sm:pt-0">
                 <div class="row form-group">
                   <div class="col-4">
                     Акт
@@ -58,7 +58,7 @@
                       <yo-button
                         :href="downloadActUrl(act.id)"
                         label="Скачать"
-                        class-list="btn-outline-primary btn-sm"
+                        class-list="btn-outline-primary btn-sm mb-1"
                       >
                         <template #before-icon>
                           <svg-download class="lucide w-4 h-4 mr-3"/>
@@ -69,7 +69,7 @@
                       v-if="!act.accepted"
                       @click="generate(key)"
                       label="Генерировать"
-                      class-list="btn-outline-primary btn-sm ml-2 self-vertical-align-middle"
+                      class-list="btn-outline-primary btn-sm ml-2 self-vertical-align-middle mb-1"
                     />
                   </div>
                 </div>
@@ -277,7 +277,8 @@ export default {
     async toggleAcceptedStatus(index) {
       this.$loader.show();
       try {
-        await AgentActsService.toggleAcceptedStatus(this.items[index].id)
+        const result = await AgentActsService.toggleAcceptedStatus(this.items[index].id);
+        this.items.splice(index, 1, result);
         this.$toast.success('Статус изменен');
       } catch (e) {
         this.$toast.error('Произошла ошибка');
@@ -288,7 +289,8 @@ export default {
     async togglePaidStatus(index) {
       this.$loader.show();
       try {
-        await AgentActsService.togglePaidStatus(this.items[index].id)
+        const result = await AgentActsService.togglePaidStatus(this.items[index].id);
+        this.items.splice(index, 1, result);
         this.$toast.success('Статус оплаты изменен');
       } catch (e) {
         this.$toast.error('Произошла ошибка');
@@ -298,7 +300,7 @@ export default {
     },
     filterAgentNameOnChange: debounce(function (e) {
         this.loadActs();
-      },500
+      }, 500
     ),
   },
 }

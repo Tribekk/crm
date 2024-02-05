@@ -113,19 +113,19 @@ export default {
     updateBank() {
       ApiBidCommissionService.updateBank(this.bid.id, this.commission.bank).then((commission) => {
         this.commission = { ...commission };
-        this.$store.commit('bid/fillCommission', {commission});
+        this.$store.commit('bid/fillCommission', commission);
       }).finally(() => this.$loader.hide());
     },
     updateTariffValue() {
       ApiBidCommissionService.updateTariffValue(this.bid.id, this.commission.tariff_value).then((commission) => {
         this.commission = { ...commission };
-        this.$store.commit('bid/fillCommission', {commission});
+        this.$store.commit('bid/fillCommission', commission);
       }).finally(() => this.$loader.hide());
     },
     updateRewardPercent() {
       ApiBidCommissionService.updateRewardPercent(this.bid.id, this.commission.final_reward_percent).then((commission) => {
         this.commission = { ...commission };
-        this.$store.commit('bid/fillCommission', {commission});
+        this.$store.commit('bid/fillCommission', commission);
       }).finally(() => this.$loader.hide());
     },
   },

@@ -45,15 +45,14 @@ class AgentActRepository extends BaseAbstract
         $itemsPerPage = $data['items_per_page'] ?? null;
 
         // Поиск по имени агента
-//        if (!empty($filter['agentName'])) {
-//            $this->query->whereHas(
-//                'agent.entity',
-//                static function ($query) use ($filter) {
-//                    $query->where('full_name', 'ILIKE', "%{$filter['agentName']}%");
-//                }
-//            );
-//        }
-
+        if (!empty($filter['agentName'])) {
+            $this->query->whereHas(
+                'agent',
+                static function ($query) use ($filter) {
+                    $query->where('fio', 'ILIKE', "%{$filter['agentName']}%");
+                }
+            );
+        }
 
         /** Показывать акты только своих агентов */
         // TODO Вернуть

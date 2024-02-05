@@ -15,6 +15,7 @@
               type="text"
               class="form-control w-full box px-2"
               placeholder="Поиск актов агента"
+              @input="filterAgentNameOnChange"
             >
           </div>
           <div v-for="(act, key) in items" :key="key" class="box mb-5">
@@ -22,13 +23,8 @@
               <h2 class="font-medium text-base mr-auto">
                 Акт за {{ act.date }}
               </h2>
-              <div v-if="act.is_paid" class="flex items-center text-green-700">
-                <svg-round-success class="lucide w-4 h-4 mr-3"/>
-                Оплачен {{ act.paid_at | dateFormat }}
-              </div>
-              <div v-else-if="act.accepted" class="flex items-center text-green-700">
-                <svg-round-success class="lucide w-4 h-4 mr-3"/>
-                Утвержден {{ act.accepted | dateFormat }}
+              <div class="flex items-center text-gray-400">
+                {{ act.agent.fio }}
               </div>
             </div>
             <div class="grid grid-cols-12 gap-6 p-5">
@@ -165,6 +161,7 @@ import AgentActsService from "@/js/api/Admin/AgentActsService";
 import ActivityHistoryModal from "@app/components/Business/ActivityHistoryModal/Index.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import SvgRoundSuccess from "@app/components/svg/SvgRoundSuccess.vue";
+import {debounce} from "lodash";
 
 export default {
   name: "Index",
@@ -299,13 +296,11 @@ export default {
       }
       this.$loader.hide();
     },
+    filterAgentNameOnChange: debounce(function (e) {
+        this.loadActs();
+      },500
+    ),
   },
-  watch: {
-    'filter.agentName'() {
-      this.delayedSearchResult()
-    },
-  },
-
 }
 </script>
 

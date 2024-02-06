@@ -40,15 +40,6 @@ class BidDocumentDTO
     /** @var bool Документ загружен */
     public bool $uploaded;
 
-    /** @var Collection|null Правила для чтения */
-    public Collection|null $conditions_read;
-
-    /** @var Collection|null Правила для изменения */
-    public Collection|null $conditions_write;
-
-    /** @var Collection|null Правила для подписания */
-    public Collection|null $conditions_sign;
-
     /** @var bool Можно загружать? */
     public bool $canUpload = false;
 
@@ -57,6 +48,39 @@ class BidDocumentDTO
 
     /** @var bool Можно генерировать? */
     public bool $canGenerate = false;
+
+    /** @var Collection|null Правила для чтения */
+    private Collection|null $conditions_read;
+
+    /** @var Collection|null Правила для изменения */
+    private Collection|null $conditions_write;
+
+    /** @var Collection|null Правила для подписания */
+    private Collection|null $conditions_sign;
+
+    /**
+     * @return Collection|null
+     */
+    public function getConditionsRead(): ?Collection
+    {
+        return $this->conditions_read;
+    }
+
+    /**
+     * @return Collection|null
+     */
+    public function getConditionsWrite(): ?Collection
+    {
+        return $this->conditions_write;
+    }
+
+    /**
+     * @return Collection|null
+     */
+    public function getConditionsSign(): ?Collection
+    {
+        return $this->conditions_sign;
+    }
 
     /**
      * Приведение данных к DTO

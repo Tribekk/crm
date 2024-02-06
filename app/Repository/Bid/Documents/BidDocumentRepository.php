@@ -36,6 +36,7 @@ class BidDocumentRepository
         $this->query->select(
             [
                 'bid_documents.id', 'bid_documents.comment',
+                'document_packages.is_individual',
                 'document_packages.name', 'document_packages.type', 'document_packages.template',
                 'document_packages.conditions_read', 'document_packages.conditions_write', 'document_packages.conditions_sign'
             ]
@@ -82,12 +83,12 @@ class BidDocumentRepository
             ->map(function (BidDocument $document) {
                 return (new Hydrator())->create(BidDocumentDTO::class, $document->toArray());
             })
-            ->filter(fn(BidDocumentDTO $document) => empty($document->conditions_read)
-                || $calculateService->calculate($document->conditions_read)
+            ->filter(fn(BidDocumentDTO $document) => empty($document->getConditionsRead())
+                || $calculateService->calculate($document->getConditionsRead())
             )
             ->map(function (BidDocumentDTO $document) use ($calculateService) {
-                $document->canUpload = empty($document->conditions_write)
-                    || $calculateService->calculate($document->conditions_write);
+                $document->canUpload = empty($document->getConditionsWrite())
+                    || $calculateService->calculate($document->getConditionsWrite());
                 $document->canDelete = $document->canUpload;
                 $document->canGenerate = $document->canUpload && $document->template;
                 return $document->toArray();

@@ -78,7 +78,6 @@ class BidDocumentRepository
         $calculateService = new BidConditionsCalculateService($bid);
 
         $documents = collect($this->query->get());
-
         return $documents
             ->map(function (BidDocument $document) {
                 return (new Hydrator())->create(BidDocumentDTO::class, $document->toArray());
@@ -91,7 +90,7 @@ class BidDocumentRepository
                     || $calculateService->calculate($document->getConditionsWrite());
                 $document->canDelete = $document->canUpload;
                 $document->canGenerate = $document->canUpload && $document->template;
-                return $document->toArray();
+                return $document;
             });
     }
 

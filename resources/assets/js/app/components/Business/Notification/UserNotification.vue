@@ -44,7 +44,7 @@
             </router-link>
           </div>
           <div v-else class="notification-empty">
-            Вы все прочитали
+            Вы всё прочитали
           </div>
 
         </div>

@@ -9,7 +9,6 @@ use Illuminate\Foundation\Http\FormRequest;
  *
  * @property-read string|null $title
  * @property-read string|null $description
- * @property-read bool        $is_required
  *
  * @package App\Http\Requests\Bid\Documents
  */
@@ -25,7 +24,6 @@ class UpdateIndividualDocumentRequest extends FormRequest
         return [
             'title' => ['nullable', 'string'],
             'description' => ['nullable', 'string'],
-            'is_required' => ['required', 'bool'],
         ];
     }
 }

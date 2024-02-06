@@ -52,6 +52,7 @@
           label="Удалить"
           class-list="btn-outline-primary ml-2"
         />
+        <individual-document v-if="document.isIndividual" :document="document"/>
       </div>
     </div>
   </div>
@@ -65,10 +66,14 @@ import SvgDownload from "@app/components/svg/SvgDownload.vue";
 import BidDocumentService from "@/js/api/Document/BidDocumentService";
 import {handleRequestException} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import IndividualDocument from "@app/Page/Bid/_components/Documents/BidDocument/IndividualDocument.vue";
 
 export default {
   name: "Document",
-  components: {SvgDownload, SvgChat, YoButton, YoFile},
+  components: {
+    IndividualDocument,
+    SvgDownload, SvgChat, YoButton, YoFile
+  },
   props: {
     document: {
       required: true,

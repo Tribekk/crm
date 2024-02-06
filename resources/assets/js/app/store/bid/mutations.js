@@ -16,6 +16,22 @@ export default {
     state.packages[payload.package].push(payload.document);
   },
 
+  updateDocument(state, payload) {
+    const index = Object.values(state.packages[payload.package]).findIndex(item => item.name === payload.name);
+    if (index === -1) {
+      return;
+    }
+    state.packages[payload.package].splice(index, 1, payload.document);
+  },
+
+  removeDocument(state, payload) {
+    const index = Object.values(state.packages[payload.package]).findIndex(item => item.name === payload.name);
+    if (index === -1) {
+      return;
+    }
+    state.packages[payload.package].splice(index, 1);
+  },
+
   fillCommission(state, payload) {
     state.commission = { ...payload };
   },

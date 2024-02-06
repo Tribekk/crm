@@ -43,29 +43,29 @@ class IndividualDocumentController extends Controller
     /**
      * Изменить
      *
-     * @param BidDocument                     $bidDocument
+     * @param BidDocument                     $document
      * @param UpdateIndividualDocumentRequest $request
      *
      * @return JsonResponse
      * @throws ClassNotFoundException
      */
-    public function update(BidDocument $bidDocument, UpdateIndividualDocumentRequest $request): JsonResponse
+    public function update(BidDocument $document, UpdateIndividualDocumentRequest $request): JsonResponse
     {
-        $service = new BidIndividualDocumentService($bidDocument->bid);
-        return ApiResponse::success($service->update($bidDocument, $request->all()));
+        $service = new BidIndividualDocumentService($document->bid);
+        return ApiResponse::success($service->update($document, $request->all()));
     }
 
     /**
      * Удалить
      *
-     * @param BidDocument $bidDocument
+     * @param BidDocument $document
      *
      * @return JsonResponse
      */
-    public function remove(BidDocument $bidDocument): JsonResponse
+    public function remove(BidDocument $document): JsonResponse
     {
-        $service = new BidIndividualDocumentService($bidDocument->bid);
-        $service->remove($bidDocument);
+        $service = new BidIndividualDocumentService($document->bid);
+        $service->remove($document);
         return ApiResponse::success();
     }
 }

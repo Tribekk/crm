@@ -124,6 +124,7 @@ class BidDocumentDTO
             'comment' => $this->comment,
             'type' => $this->type,
             'isRequired' => $this->isRequired,
+            'isIndividual' => $this->isIndividual,
             'files' => $this->files,
             'uploaded' => $this->uploaded,
             'canUpload' => $this->canUpload,

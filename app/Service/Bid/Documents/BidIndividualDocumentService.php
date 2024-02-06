@@ -43,6 +43,7 @@ class BidIndividualDocumentService
             'title' => $documentPackage->title,
             'description' => $documentPackage->description,
             'is_required' => $documentPackage->is_required,
+            'is_individual' => true,
         ]);
         return BidDocumentService::get($bidDocument->id);
     }
@@ -60,7 +61,6 @@ class BidIndividualDocumentService
     {
         $bidDocument->title = $attr['title'] ?? $bidDocument->title;
         $bidDocument->description = $attr['description'] ?? $bidDocument->description;
-        $bidDocument->is_required = $attr['title'] ?? $bidDocument->is_required;
         $bidDocument->save();
         return BidDocumentService::get($bidDocument->id);
     }

@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service\Bid\Documents;
 
-use App\Http\Resources\Document\BidDocumentResource;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
-use App\Repository\Bid\Documents\BidDocumentRepository;
 use App\Repository\Bid\Documents\DTO\BidDocumentDTO;
 use App\Service\DocumentPackage\DocumentQuestionnairePackageService;
 use ClassTransformer\Exceptions\ClassNotFoundException;

@@ -2,22 +2,19 @@
 
 namespace App\Service\Bid\Creating;
 
-use App\Enums\AnketaSourceEnum;
 use App\Enums\BidStatusEnum;
 use App\Enums\PersonTypeEnum;
 use App\Models\Bids\Bid;
 use App\Models\Entity\EntityLicense;
 use App\Models\Entity\EntityPerson;
+use App\Models\Entity\FinancialData;
 use App\Models\JSONStructures\Shareholder\Share;
 use App\Models\Entity\Person;
 use App\Models\Entity\Shareholder;
-use App\Service\Bid\PackageOfDocuments\Document;
-use App\Service\Bid\PackageOfDocuments\Questionnaire\QuestionnairePackage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Class InheritanceFromPrevious
@@ -28,18 +25,9 @@ use Illuminate\Support\Facades\Storage;
 class InheritanceFromPrevious
 {
     /**
-     * Список документов, которые не участвуют в наследовании
-     *
-     * @var array
-     */
-    public static array $blackListedDocuments = [
-        'doc_anketa',
-    ];
-
-    /**
      * Предыдущая заявка (откуда наследуем).
      *
-     * @var ?\App\Models\Bid
+     * @var ?Bid
      */
     protected ?Bid $sourceBid = null;
 
@@ -196,7 +184,7 @@ class InheritanceFromPrevious
     /**
      * @param Bid $bid
      *
-     * @return \App\Service\Bid\Creating\InheritanceFromPrevious
+     * @return InheritanceFromPrevious
      */
     public function from(Bid $bid): self
     {
@@ -205,7 +193,7 @@ class InheritanceFromPrevious
     }
 
     /**
-     * @return null|\App\Models\Bid
+     * @return null|Bid
      */
     public function getSourceBid(): ?Bid
     {
@@ -218,7 +206,6 @@ class InheritanceFromPrevious
     /**
      * @return void
      *
-     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      * @throws \Psr\SimpleCache\InvalidArgumentException
      * @throws \Exception
@@ -270,7 +257,7 @@ class InheritanceFromPrevious
 
         $dataList = [];
 
-        /** @var \App\Models\FinancialData $sourceBalances */
+        /** @var FinancialData $sourceBalances */
         foreach ($sourceFinancialData as $sourceBalances) {
             $data = collect($sourceBalances->toArray())
                 ->forget(['id', 'entity_id'])
@@ -606,28 +593,4 @@ class InheritanceFromPrevious
             $sourceLicenses->toArray()
         );
     }
-
-    /**
-     * @param string $documentName
-     *
-     * @return bool
-     */
-    public function isDocumentNameBlackListed(string $documentName): bool
-    {
-        return in_array($documentName, static::$blackListedDocuments);
-    }
-
-    /**
-     * @param \App\Service\PackageOfDocuments\Document $document
-     *
-     * @return bool
-     */
-    public function shouldInheritDocument(Document $document): bool
-    {
-        if ($this->isDocumentNameBlackListed($document->name)) {
-            return false;
-        }
-        return !$document->canBeGenerated;
-    }
-
 }

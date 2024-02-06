@@ -3,8 +3,6 @@
 namespace App\Service\Agent\PackageOfDocuments;
 
 use App\Models\DocumentSignature;
-use App\Models\Documents\Document as DocumentModel;
-use App\Service\Bid\PackageOfDocuments\Adapters\Single\IAdapter;
 
 /**
  * Документ
@@ -94,11 +92,6 @@ class Document
     public bool $hasFrontendCondition = false;
 
     /**
-     * @var IAdapter|null
-     */
-    protected ?IAdapter $adapter = null;
-
-    /**
      * Document constructor.
      *
      * @param array $attributes
@@ -132,68 +125,4 @@ class Document
         $this->originalBankSlug = $attributes['originalBankSlug'] ?? null;
         $this->hasFrontendCondition = $attributes['hasFrontendCondition'] ?? false;
     }
-
-    /**
-     * @return bool
-     */
-    public function hasComment(): bool
-    {
-        return !empty($this->comment);
-    }
-
-    /**
-     * @return $this
-     */
-    public function checkLoad(): Document
-    {
-        if ($this->adapter === null) {
-            throw new \RuntimeException('Не задан адаптер');
-        }
-        return $this->adapter->checkLoad($this);
-    }
-
-    /**
-     * @return $this
-     */
-    public function checkSign(): Document
-    {
-        if ($this->adapter === null) {
-            throw new \RuntimeException('Не задан адаптер');
-        }
-        return $this->adapter->checkSign($this);
-    }
-
-    /**
-     * @return \App\Service\Bid\PackageOfDocuments\Document
-     */
-    public function fillContent(): Document
-    {
-        if ($this->adapter === null) {
-            throw new \RuntimeException('Не задан адаптер');
-        }
-        return $this->adapter->fillContent($this);
-    }
-
-    /**
-     * @return \App\Service\Bid\PackageOfDocuments\Document
-     */
-    public function generate(): Document
-    {
-        if ($this->adapter === null) {
-            throw new \RuntimeException('Не задан адаптер');
-        }
-        return $this->adapter->generate($this);
-    }
-
-    /**
-     * @param IAdapter $adapter
-     *
-     * @return $this
-     */
-    public function setAdapter(IAdapter $adapter): self
-    {
-        $this->adapter = $adapter;
-        return $this;
-    }
-
 }

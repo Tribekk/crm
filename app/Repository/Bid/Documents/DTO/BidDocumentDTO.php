@@ -34,6 +34,9 @@ class BidDocumentDTO
     /** @var string|null Шаблон */
     public string|null $template;
 
+    /** @var bool Признак: запрошен индивидуально */
+    public bool $isIndividual;
+
     /** @var Collection Файлы */
     public Collection $files;
 
@@ -99,6 +102,7 @@ class BidDocumentDTO
         $this->type = $args['type'];
         $this->isRequired = $args['is_required'] ?? true;
         $this->template = $args['template'] ?? null;
+        $this->isIndividual = $args['is_individual'] ?? false;
         $this->conditions_read = $args['conditions_read'] ? collect($args['conditions_read']) : null;
         $this->conditions_write = $args['conditions_write'] ? collect($args['conditions_write']) : null;
         $this->conditions_sign = $args['conditions_sign'] ? collect($args['conditions_sign']) : null;

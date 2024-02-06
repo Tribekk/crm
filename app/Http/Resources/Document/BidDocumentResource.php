@@ -23,6 +23,7 @@ class BidDocumentResource extends JsonResource
             'isRequired' => $this->resource->is_required,
             'files' => new DocumentFileResourceCollection($this->resource->files),
             'uploaded' => !$this->resource->files->isEmpty(),
+            'isIndividual' => $this->resource->is_individual,
         ];
         if (!is_null($this->resource->can_upload)) {
             $bidDocument['canUpload'] = $this->resource->can_upload;

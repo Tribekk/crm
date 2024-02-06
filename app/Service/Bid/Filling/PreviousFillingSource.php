@@ -2,7 +2,9 @@
 
 namespace App\Service\Bid\Filling;
 
-use App\Service\Bid\Creating\InheritanceFromPrevious;
+use App\Enum\Document\DocumentPackageTypeEnum;
+use App\Repository\Bid\Documents\DTO\BidDocumentDTO;
+use App\Service\Bid\Documents\BidDocumentService;
 use Carbon\Carbon;
 use App\Models\Bids\Bid;
 use App\Models\Entity\Person;
@@ -13,7 +15,6 @@ use App\Service\Bid\DTO\SignerDto;
 use App\Service\Bid\DTO\FullBidDto;
 use App\Models\Entity\EntityLicense;
 use ClassTransformer\Exceptions\ClassNotFoundException;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Support\Facades\Log;
 use App\Service\Bid\DTO\LicenseDto;
 use App\Service\Bid\DTO\BalanceDto;
@@ -43,7 +44,8 @@ class PreviousFillingSource implements FillingSourceInterface
     public function __construct(
         /** @var Bid $bid Текущая заявка (обновляемая) */
         protected Bid $bid
-    ) {
+    )
+    {
     }
 
     /**
@@ -53,7 +55,7 @@ class PreviousFillingSource implements FillingSourceInterface
      */
     public function findSuitableBid(): ?Bid
     {
-        foreach($this->buildQueries() as $query) {
+        foreach ($this->buildQueries() as $query) {
             $bid = $this->findSuitableBidByQuery($query);
             if ($bid !== null) {
                 return $bid;
@@ -102,7 +104,7 @@ class PreviousFillingSource implements FillingSourceInterface
         return null;
     }
 
-    private function buildHollowQuery() : Builder
+    private function buildHollowQuery(): Builder
     {
         $hollowQuery = Bid::query()
             ->select(['bids.*'])
@@ -252,7 +254,7 @@ class PreviousFillingSource implements FillingSourceInterface
     /**
      * Получить директора
      *
-     * @return null|\App\Service\Bid\DTO\DirectorDto
+     * @return null|DirectorDto
      * @throws ClassNotFoundException
      */
     private function getDirector(): ?DirectorDto
@@ -284,7 +286,7 @@ class PreviousFillingSource implements FillingSourceInterface
     /**
      * Получить подписанта
      *
-     * @return null|\App\Service\Bid\DTO\SignerDto
+     * @return null|SignerDto
      * @throws ClassNotFoundException
      */
     private function getSigner(): ?SignerDto
@@ -476,6 +478,8 @@ class PreviousFillingSource implements FillingSourceInterface
         return $licences;
     }
 
+    // private function
+
     /**
      * @return null|FullBidDto
      * @throws ClassNotFoundException
@@ -483,6 +487,7 @@ class PreviousFillingSource implements FillingSourceInterface
     public function get(): ?FullBidDto
     {
         $sourceBid = $this->getSourceBid();
+        Log::debug('НАСЛЕДУЕМ ИЗ ' . $sourceBid->number);
         if (!$sourceBid) {
             return null;
         }
@@ -506,8 +511,12 @@ class PreviousFillingSource implements FillingSourceInterface
         $fullBidDto->licences = $licences;
         $fullBidDto->balances = $balances;
 
+        // Наследуем документы
+        $inheritDocumentsService = new InheritDocumentsService($this->bid, $this->sourceBid);
+        $inheritDocumentsService->inherit(DocumentPackageTypeEnum::QUESTIONNAIRE);
+
         Log::debug(
-            sprintf('Заявка %d. Завершили наследование данных из заявки %d', $this->bid->id, $this->sourceBid->id)
+            sprintf('Заявка %s. Завершили наследование данных из заявки %s', $this->bid->number, $this->sourceBid->number)
         );
 
         return $fullBidDto;

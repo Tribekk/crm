@@ -7,15 +7,18 @@ use App\Models\Bids\Bid;
 use App\Models\Entity\Entity;
 use App\Service\Address\AddressHelperService;
 use App\Service\Address\AddressService;
-use App\Service\Bid\Anketa\Fields\AnketaFieldsService;
 use App\Service\Bid\BidService;
 use App\Service\Bid\DTO\CustomerDto;
 use App\Service\Bid\DTO\FullBidDto;
 use App\Source\Kontur\KonturSource;
 use App\Source\Tagim\TagimSource;
 use Carbon\Carbon;
+use ClassTransformer\Exceptions\ClassNotFoundException;
+use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Support\Facades\Log;
+use JsonException;
 use Modules\BidLogger\BidLog;
+use ReflectionException;
 
 class FillingSourceService
 {
@@ -31,8 +34,6 @@ class FillingSourceService
 
     private ?object $customerEisInfo = null;
 
-    private AnketaFieldsService $anketaFieldsService;
-
     private AddressHelperService $addressHelperService;
 
     /**
@@ -42,7 +43,6 @@ class FillingSourceService
     public function __construct(
         private Bid $bid,
     ) {
-        $this->anketaFieldsService = app(AnketaFieldsService::class);
         $this->addressHelperService = new AddressHelperService(new AddressService());
     }
 
@@ -50,8 +50,7 @@ class FillingSourceService
      * Заполнить данные по заявке
      *
      * @return void
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \JsonException
+     * @throws GuzzleException
      */
     public function fillExtended(): void
     {
@@ -110,9 +109,7 @@ class FillingSourceService
     /**
      * Заполнить заказчика
      *
-     * @return null|\App\Models\Entity\Entity
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @return null|Entity
      */
     public function fillCustomer(): ?Entity
     {
@@ -140,7 +137,7 @@ class FillingSourceService
      * @param string $inn
      * @param string|null $biddingLaw
      *
-     * @return \App\Service\Bid\DTO\CustomerDto
+     * @return CustomerDto
      */
     public function getCustomer(string $inn, string $biddingLaw = null): CustomerDto
     {
@@ -175,8 +172,7 @@ class FillingSourceService
      * Получить информацию по закупке
      *
      * @return object
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \JsonException
+     * @throws GuzzleException
      */
     private function getPurchaseInfo(): object
     {
@@ -205,7 +201,7 @@ class FillingSourceService
      * Наполнить анкету
      *
      * @return void
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      * @throws \Exception
      */
     public function fillQuestionnaire(): void
@@ -242,28 +238,12 @@ class FillingSourceService
      * Заполнить все данные по заявке
      *
      * @return void
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \JsonException
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
+     * @throws GuzzleException
+     * @throws JsonException
+     * @throws ReflectionException
      */
     public function fill(): void
-    {
-        $this->fillQuestionnaire();
-        $this->fillExtended();
-        $this->fillCustomer();
-    }
-
-    /**
-     * Заполнить только данные (без документов)
-     *
-     * @return void
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \JsonException
-     * @throws \ReflectionException
-     */
-    public function fillDataOnly(): void
     {
         $this->fillQuestionnaire();
         $this->fillExtended();

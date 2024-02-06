@@ -9,6 +9,7 @@ use App\Http\Resources\Document\DownloadDocumentFileResource;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
 use App\Service\Bid\Documents\BidDocumentService;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -33,6 +34,7 @@ class DocumentController extends Controller
      * @param UploadDocumentRequest $request
      *
      * @return JsonResponse
+     * @throws ClassNotFoundException
      */
     public function upload(BidDocument $document, UploadDocumentRequest $request): JsonResponse
     {

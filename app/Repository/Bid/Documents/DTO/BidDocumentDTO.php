@@ -2,6 +2,7 @@
 
 namespace App\Repository\Bid\Documents\DTO;
 
+use App\Service\LogicalRule\BidConditionsCalculateService;
 use ClassTransformer\Hydrator;
 use Illuminate\Support\Collection;
 
@@ -12,6 +13,9 @@ class BidDocumentDTO
 {
     /** @var string ИД */
     public string $id;
+
+    /** @var string ИД схемы-родителя */
+    private string $pid;
 
     /** @var string Алиас */
     public string $name;
@@ -43,6 +47,9 @@ class BidDocumentDTO
     /** @var bool Документ загружен */
     public bool $uploaded;
 
+    /** @var bool Можно просматривать? */
+    public bool $canRead = false;
+
     /** @var bool Можно загружать? */
     public bool $canUpload = false;
 
@@ -58,31 +65,28 @@ class BidDocumentDTO
     /** @var Collection|null Правила для изменения */
     private Collection|null $conditions_write;
 
-    /** @var Collection|null Правила для подписания */
-    private Collection|null $conditions_sign;
-
     /**
-     * @return Collection|null
+     * @return string
      */
-    public function getConditionsRead(): ?Collection
+    public function getPid(): string
     {
-        return $this->conditions_read;
+        return $this->pid;
     }
 
     /**
-     * @return Collection|null
+     * @param BidConditionsCalculateService $service
+     *
+     * @return BidDocumentDTO
      */
-    public function getConditionsWrite(): ?Collection
+    public function calculateConditions(BidConditionsCalculateService $service): static
     {
-        return $this->conditions_write;
-    }
-
-    /**
-     * @return Collection|null
-     */
-    public function getConditionsSign(): ?Collection
-    {
-        return $this->conditions_sign;
+        $this->canRead = empty($this->conditions_read)
+            || $service->calculate($this->conditions_read);
+        $this->canUpload = empty($this->conditions_write)
+            || $service->calculate($this->conditions_write);
+        $this->canDelete = $this->canUpload;
+        $this->canGenerate = $this->canUpload && $this->template;
+        return $this;
     }
 
     /**
@@ -95,6 +99,7 @@ class BidDocumentDTO
     public function transform(array $args): void
     {
         $this->id = $args['id'];
+        $this->pid = $args['pid'];
         $this->name = $args['name'];
         $this->title = $args['title'];
         $this->description = $args['description'];

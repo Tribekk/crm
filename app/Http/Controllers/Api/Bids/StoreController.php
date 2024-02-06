@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\Auth;
 use App\Service\Bid\DTO\Create\BidDTO;
 use App\Http\Requests\Bid\BidStoreRequest;
 use ClassTransformer\Exceptions\ClassNotFoundException;
+use JsonException;
+use ReflectionException;
 
 /**
  * Class StoreController
@@ -30,10 +32,10 @@ final class StoreController
     /**
      * StoreController constructor.
      *
-     * @param \App\Service\Bid\BidService $bidService
+     * @param BidService $bidService
      */
     public function __construct(
-        private BidService $bidService,
+        private readonly BidService $bidService,
     ) {
     }
 
@@ -45,8 +47,8 @@ final class StoreController
      * @return JsonResponse
      * @throws ClassNotFoundException
      * @throws GuzzleException
-     * @throws \JsonException
-     * @throws \ReflectionException
+     * @throws JsonException
+     * @throws ReflectionException
      */
     public function store(Request $request): JsonResponse
     {
@@ -54,7 +56,7 @@ final class StoreController
         $user = Auth::user();
         $dto = (new Hydrator())->create(BidDTO::class, $request->all());
 
-        /** Создаем заявки сначала на yobox */
+        /** Создаем заявки */
         $bid = $this->bidService->create($dto, $user);
 
         $bpm = new BidBpmGateway(BidStateEnum::CREATED);

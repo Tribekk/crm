@@ -11,10 +11,14 @@ use App\Models\Entity\FinancialData;
 use App\Models\JSONStructures\Shareholder\Share;
 use App\Models\Entity\Person;
 use App\Models\Entity\Shareholder;
+use Exception;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Psr\SimpleCache\InvalidArgumentException;
+use Throwable;
 
 /**
  * Class InheritanceFromPrevious
@@ -206,10 +210,10 @@ class InheritanceFromPrevious
     /**
      * @return void
      *
-     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
-     * @throws \Psr\SimpleCache\InvalidArgumentException
-     * @throws \Exception
-     * @throws \Throwable
+     * @throws FileNotFoundException
+     * @throws InvalidArgumentException
+     * @throws Exception
+     * @throws Throwable
      */
     public function fill(): void
     {
@@ -239,9 +243,9 @@ class InheritanceFromPrevious
             DB::commit();
 
             Log::debug('Наследование данных в заявку ' . $this->bid->id . ' из заявки ' . $this->sourceBid->id . ' завершено');
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             DB::rollBack();
-            throw new \Exception('Ошибка при наследовании в заявку ' . $this->bid->id . ': ' . $e->getMessage(), 0, $e);
+            throw new Exception('Ошибка при наследовании в заявку ' . $this->bid->id . ': ' . $e->getMessage(), 0, $e);
         }
 
     }
@@ -476,7 +480,7 @@ class InheritanceFromPrevious
      * Создаем у текущей заявки акционеров из последней заявки.
      *
      * @return void
-     * @throws \Exception
+     * @throws Exception
      */
     public function fillShareholders(): void
     {

@@ -6,7 +6,6 @@
           <document :document="document"/>
         </div>
       </div>
-      <save-button class="mt-3"/>
     </template>
     <template v-else>
       Не удалось получить список документов
@@ -17,13 +16,11 @@
 <script>
 import {mapGetters} from "vuex";
 import _ from 'lodash';
-import SaveButton from "@app/modules/Client/Bid/New/_components/Controls.vue";
 import Document from "@app/Page/Bid/_components/Documents/BidDocument";
 
 export default {
   name: "ClientDocuments",
   components: {
-    SaveButton,
     Document,
   },
   computed: {

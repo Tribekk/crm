@@ -7,7 +7,6 @@ namespace App\Service\Bid\Documents;
 use App\Helpers\FileHelper;
 use App\Models\Documents\BidDocument;
 use App\Models\Documents\DocumentFile;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\File\UploadedFile;

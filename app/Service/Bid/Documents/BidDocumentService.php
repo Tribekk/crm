@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Service\Bid\Documents;
 
-use App\Http\Resources\Document\BidDocumentResource;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
 use App\Models\Documents\DocumentFile;
@@ -59,20 +58,20 @@ class BidDocumentService
      */
     public function getDocuments(): Collection
     {
-        return (new BidDocumentRepository())
-            ->getByBid($this->bid)
+        return (new BidDocumentRepository($this->bid))
+            ->getByBid()
             ->groupBy('type');
     }
 
     /**
-     * @param string $bidDocumentId
+     * @param BidDocument $bidDocument
      *
      * @return BidDocumentDTO|null
      * @throws ClassNotFoundException
      */
-    public static function get(string $bidDocumentId): ?BidDocumentDTO
+    public static function get(BidDocument $bidDocument): ?BidDocumentDTO
     {
-        return (new BidDocumentRepository())->get($bidDocumentId);
+        return (new BidDocumentRepository($bidDocument->bid))->get($bidDocument->id);
     }
 
     /**
@@ -91,7 +90,7 @@ class BidDocumentService
         foreach ($files->get('files') as $i => $file) {
             FileDocumentService::saveFile($bidDocument, $file, $i);
         }
-        return self::get($bidDocument->id);
+        return self::get($bidDocument);
     }
 
     /**
@@ -106,7 +105,7 @@ class BidDocumentService
     {
         $service = new DocumentGeneratorService($bidDocument);
         $service->generate()->save();
-        return self::get($bidDocument->id);
+        return self::get($bidDocument);
     }
 
     /**
@@ -133,6 +132,6 @@ class BidDocumentService
     public static function remove(BidDocument $bidDocument): ?BidDocumentDTO
     {
         FileDocumentService::removeFiles($bidDocument);
-        return self::get($bidDocument->id);
+        return self::get($bidDocument);
     }
 }

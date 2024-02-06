@@ -16,6 +16,17 @@ class BidFileDTO
     /** @var string Дата загрузки */
     public string $createdAt;
 
+    /** @var string Расположение */
+    public string $path;
+
+    /**
+     * @return string
+     */
+    public function getPath(): string
+    {
+        return $this->path;
+    }
+
     /**
      * Приведение данных к DTO
      *
@@ -28,6 +39,7 @@ class BidFileDTO
         $this->name = $args['name'];
         $this->title = $args['title'];
         $this->createdAt = $args['created_at'];
+        $this->path = $args['path'];
     }
 
     /**

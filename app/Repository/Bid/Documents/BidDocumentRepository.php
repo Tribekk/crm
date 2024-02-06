@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository\Bid\Documents;
 
+use App\Enum\Document\DocumentPackageTypeEnum;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
 use App\Repository\Bid\Documents\DTO\BidDocumentDTO;
@@ -23,20 +24,32 @@ class BidDocumentRepository
     /** @var QueryBuilder|EloquentBuilder */
     protected QueryBuilder|EloquentBuilder $query;
 
+    /** @var BidConditionsCalculateService */
+    protected BidConditionsCalculateService $calculateService;
+
     /**
      * BaseAbstract constructor.
      */
-    public function __construct()
+    public function __construct(protected Bid $bid)
+    {
+        $this->calculateService = new BidConditionsCalculateService($bid);
+        $this->init();
+    }
+
+    /**
+     * Инициализация запроса
+     *
+     * @return void
+     */
+    private function init(): void
     {
         $this->query = BidDocument::query()->with('files');
-
         $this->query->join('bids', 'bids.id', '=', 'bid_documents.bid_id');
         $this->query->join('document_packages', 'document_packages.id', '=', 'bid_documents.document_package_id');
-
         $this->query->select(
             [
                 'bid_documents.id', 'bid_documents.comment',
-                'document_packages.is_individual',
+                'document_packages.id as pid', 'document_packages.is_individual',
                 'document_packages.name', 'document_packages.type', 'document_packages.template',
                 'document_packages.conditions_read', 'document_packages.conditions_write', 'document_packages.conditions_sign'
             ]
@@ -53,45 +66,33 @@ class BidDocumentRepository
     }
 
     /**
-     * Получить документы для заявки
+     * Фильтр по типу пакета
      *
-     * @param Bid $bid
+     * @param DocumentPackageTypeEnum $packageType
      *
-     * @return Collection
+     * @return $this
      */
-    public function getByBid(Bid $bid): Collection
+    public function byType(DocumentPackageTypeEnum $packageType): static
     {
-        $this->query->where('bids.id', $bid->id);
-        $this->query->orderBy('document_packages.sort');
-        return $this->getAvailable($bid);
+        $this->query->where('document_packages.type', $packageType);
+        return $this;
     }
 
     /**
-     * Получить только доступные документы
-     *
-     * @param Bid $bid
+     * Получить документы для заявки
      *
      * @return Collection
      */
-    private function getAvailable(Bid $bid): Collection
+    public function getByBid(): Collection
     {
-        $calculateService = new BidConditionsCalculateService($bid);
+        $this->query->where('bids.id', $this->bid->id);
+        $this->query->orderBy('document_packages.sort');
 
         $documents = collect($this->query->get());
-        return $documents
-            ->map(function (BidDocument $document) {
-                return (new Hydrator())->create(BidDocumentDTO::class, $document->toArray());
-            })
-            ->filter(fn(BidDocumentDTO $document) => empty($document->getConditionsRead())
-                || $calculateService->calculate($document->getConditionsRead())
-            )
-            ->map(function (BidDocumentDTO $document) use ($calculateService) {
-                $document->canUpload = empty($document->getConditionsWrite())
-                    || $calculateService->calculate($document->getConditionsWrite());
-                $document->canDelete = $document->canUpload;
-                $document->canGenerate = $document->canUpload && $document->template;
-                return $document;
-            });
+        return $documents->map(function (BidDocument $document) {
+            $dto = (new Hydrator())->create(BidDocumentDTO::class, $document->toArray());
+            return $dto->calculateConditions($this->calculateService);
+        })->filter(fn(BidDocumentDTO $document) => $document->canRead);
     }
 
     /**
@@ -106,7 +107,10 @@ class BidDocumentRepository
     {
         $this->query->where('bid_documents.id', $bidDocumentId);
         $bidDocument = $this->query->first();
-        return empty($bidDocument) ? null
-            : (new Hydrator())->create(BidDocumentDTO::class, $bidDocument->toArray());
+        if (empty($bidDocument)) {
+            return null;
+        }
+        $dto = (new Hydrator())->create(BidDocumentDTO::class, $bidDocument->toArray());
+        return $dto->calculateConditions($this->calculateService);
     }
 }

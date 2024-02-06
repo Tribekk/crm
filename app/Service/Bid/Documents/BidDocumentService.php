@@ -5,14 +5,15 @@ declare(strict_types=1);
 namespace App\Service\Bid\Documents;
 
 use App\Http\Resources\Document\BidDocumentResource;
-use App\Http\Resources\Document\BidDocumentResourceCollection;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
 use App\Models\Documents\DocumentFile;
+use App\Models\Documents\DocumentPackage;
 use App\Repository\Bid\Documents\BidDocumentRepository;
 use App\Repository\Bid\Documents\DocumentPackageRepository;
 use App\Service\Bid\Documents\Generator\DocumentGeneratorService;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Collection;
 use Symfony\Component\HttpFoundation\FileBag;
 
 class BidDocumentService
@@ -34,6 +35,7 @@ class BidDocumentService
     public function createDocuments(): void
     {
         $documents = $this->repository->get($this->bid);
+        /** @var DocumentPackage $document */
         foreach ($documents as $document) {
             BidDocument::updateOrCreate([
                 'document_package_id' => $document->id,
@@ -41,6 +43,9 @@ class BidDocumentService
             ], [
                 'document_package_id' => $document->id,
                 'bid_id' => $this->bid->id,
+                'title' => $document->title,
+                'description' => $document->description,
+                'is_required' => $document->is_required,
             ]);
         }
     }
@@ -48,12 +53,13 @@ class BidDocumentService
     /**
      * Получить список документов для заявки
      *
-     * @return BidDocumentResourceCollection
+     * @return Collection
      */
-    public function getDocuments(): BidDocumentResourceCollection
+    public function getDocuments(): Collection
     {
-        $documents = (new BidDocumentRepository())->getByBid($this->bid);
-        return new BidDocumentResourceCollection($documents);
+        return (new BidDocumentRepository())
+            ->getByBid($this->bid)
+            ->groupBy('type');
     }
 
     /**

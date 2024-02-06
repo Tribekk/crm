@@ -897,15 +897,20 @@ class QuestionnaireDocumentEnum extends Enum
      * Настройки по-умолчанию
      */
     protected const DEFAULT_OPTIONS = [
-        'is_detached' => true,
         'is_required' => true,
-        'can_comment' => true,
-        'section' => 'required',
-        'need_to_sign' => true,
-        'need_to_sign_bank' => false,
-        'comment' => null,
-        'can_be_uploaded' => true,
-        'can_be_generated' => false,
+        'conditions_read' => null,
+        'conditions_write' => [[
+            'rule' => 'users',
+            'value' => ['agent'],
+            'order' => 0,
+            'operator' => 1
+        ], [
+            'rule' => 'status',
+            'value' => [2, 13],
+            'order' => 1,
+            'operator' => 0]
+        ],
+        'conditions_sign' => null,
     ];
 
     /**
@@ -925,5 +930,19 @@ class QuestionnaireDocumentEnum extends Enum
             self::DEFAULT_OPTIONS,
             $options
         );
+    }
+
+    /**
+     * @return array
+     */
+    public static function getList(): array
+    {
+        $list = [];
+        foreach (self::DOCUMENTS_OPTION as $key => $item) {
+            $list[] = array_merge($item, [
+                'name' => $key,
+            ]);
+        }
+        return $list;
     }
 }

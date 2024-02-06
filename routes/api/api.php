@@ -2,14 +2,15 @@
 
 use App\Http\Controllers\Api\AddressController;
 use App\Http\Controllers\Api\Bids\BidStatisticController;
-use App\Http\Controllers\Api\Bids\DocumentController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\Bids\Documents\DocumentController;
+use App\Http\Controllers\Api\Bids\Documents\IndividualDocumentController;
 use App\Http\Controllers\Api\Bids\PurchaseController;
-use App\Http\Controllers\Api\News\NewsController;
+use App\Http\Controllers\Api\Entity\EntityController;
 use App\Http\Controllers\Api\GosBaseWinnersController;
 use App\Http\Controllers\Api\LogActivityUserController;
+use App\Http\Controllers\Api\News\NewsController;
 use App\Http\Controllers\Api\Users\PermissionController;
-use App\Http\Controllers\Api\Entity\EntityController;
+use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => 'auth:sanctum'], static function () {
     Route::get('entity/load', [EntityController::class, 'getEntityShortInfo']);
@@ -24,6 +25,13 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
     Route::prefix('documents')
         ->group(function () {
+            Route::prefix('individual')
+                ->group(function () {
+                    Route::get('/', [IndividualDocumentController::class, 'enums']);
+                    Route::post('/{bid}', [IndividualDocumentController::class, 'create']);
+                    Route::put('/{document}', [IndividualDocumentController::class, 'update']);
+                    Route::delete('/{document}', [IndividualDocumentController::class, 'remove']);
+                });
             Route::get('/{bid}', [DocumentController::class, 'index']);
             Route::post('/{document}/upload', [DocumentController::class, 'upload']);
             Route::get('/{document}/generate', [DocumentController::class, 'generate']);
@@ -36,20 +44,13 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::prefix('bids')->group(function () {
                 Route::post('last-released', [BidStatisticController::class, 'lastReleasedBids']);
                 Route::post('statuses-count', [BidStatisticController::class, 'statusesCount']);
-//            Route::get('daily-status', [BidStatisticController::class, 'dailyStatistic']);
-//            Route::get('created', [BidStatisticController::class, 'createdBids']);
-//            Route::get('created/conversion', [BidStatisticController::class, 'getConversion']);
-//            Route::get('rates/average', [BidStatisticController::class, 'averageRates']);
             });
         });
 
-    // region Работа с логами активности
     Route::prefix('logs')
         ->group(static function () {
             Route::get('/activity/users', [LogActivityUserController::class, 'index'])->middleware(['can:log-activity.read']);
         });
-    // endregion
-
 
     // region Работа с логами активности
     Route::prefix('winners')

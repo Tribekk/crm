@@ -1,398 +1,399 @@
 fieldset[disabled] .multiselect {
-  pointer-events: none
-}
-.multiselect *{
-  transition: none;
-}
-
-.multiselect__spinner {
-  position: absolute;
-  right: 1px;
-  top: 1px;
-  width: 48px;
-  height: 35px;
-  background: #fff;
-  display: block
-}
-
-.multiselect__spinner:after, .multiselect__spinner:before {
-  position: absolute;
-  content: "";
-  top: 50%;
-  left: 50%;
-  margin: -8px 0 0 -8px;
-  width: 16px;
-  height: 16px;
-  border-radius: 100%;
-  border: 2px solid transparent;
-  border-top-color: rgb(var(--color-yellow-800));
-  box-shadow: 0 0 0 1px transparent
-}
-
-.multiselect__spinner:before {
-  animation: spinning 2.4s cubic-bezier(.41, .26, .2, .62);
-  animation-iteration-count: infinite
-}
-
-.multiselect__spinner:after {
-  animation: spinning 2.4s cubic-bezier(.51, .09, .21, .8);
-  animation-iteration-count: infinite
-}
-
-.multiselect__loading-enter-active, .multiselect__loading-leave-active {
-  transition: opacity .4s ease-in-out;
-  opacity: 1
-}
-
-.multiselect__loading-enter, .multiselect__loading-leave-active {
-  opacity: 0
-}
-
-input.multiselect__input{
-  border: none;
-}
-
-.multiselect, .multiselect__input, .multiselect__single {
-  font-family: inherit;
-  font-size: 16px;
-  -ms-touch-action: manipulation;
-  touch-action: manipulation
-}
-
-.multiselect {
-  box-sizing: content-box;
-  display: block;
-  position: relative;
-  width: 100%;
-  height: 3rem;
-  text-align: left;
-  color: var(--color-gray-700)
+    pointer-events: none
 }
 
 .multiselect * {
-  box-sizing: border-box
+    transition: none;
+}
+
+.multiselect__spinner {
+    position: absolute;
+    right: 1px;
+    top: 1px;
+    width: 48px;
+    height: 35px;
+    background: #fff;
+    display: block
+}
+
+.multiselect__spinner:after, .multiselect__spinner:before {
+    position: absolute;
+    content: "";
+    top: 50%;
+    left: 50%;
+    margin: -8px 0 0 -8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 100%;
+    border: 2px solid transparent;
+    border-top-color: rgb(var(--color-yellow-800));
+    box-shadow: 0 0 0 1px transparent
+}
+
+.multiselect__spinner:before {
+    animation: spinning 2.4s cubic-bezier(.41, .26, .2, .62);
+    animation-iteration-count: infinite
+}
+
+.multiselect__spinner:after {
+    animation: spinning 2.4s cubic-bezier(.51, .09, .21, .8);
+    animation-iteration-count: infinite
+}
+
+.multiselect__loading-enter-active, .multiselect__loading-leave-active {
+    transition: opacity .4s ease-in-out;
+    opacity: 1
+}
+
+.multiselect__loading-enter, .multiselect__loading-leave-active {
+    opacity: 0
+}
+
+input.multiselect__input {
+    border: none;
+}
+
+.multiselect, .multiselect__input, .multiselect__single {
+    font-family: inherit;
+    font-size: 16px;
+    -ms-touch-action: manipulation;
+    touch-action: manipulation
+}
+
+.multiselect {
+    box-sizing: content-box;
+    display: block;
+    position: relative;
+    width: 100%;
+    text-align: left;
+    color: var(--color-gray-700)
+}
+
+.multiselect * {
+    box-sizing: border-box
 }
 
 .multiselect:focus {
-  outline: none
+    outline: none
 }
 
 .multiselect--disabled {
-  background-color: var(--color-gray-10);
-  pointer-events: none;
-  opacity: .6
+    background-color: var(--color-gray-10);
+    pointer-events: none;
+    opacity: .6
 }
 
 .multiselect--active {
-  z-index: 50
+    z-index: 50
 }
 
 .multiselect--active:not(.multiselect--above) .multiselect__current, .multiselect--active:not(.multiselect--above) .multiselect__input, .multiselect--active:not(.multiselect--above) .multiselect__tags {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0
 }
 
 .multiselect--active .multiselect__select {
-  transform: rotate(180deg)
+    transform: rotate(180deg)
 }
 
 .multiselect--above.multiselect--active .multiselect__current, .multiselect--above.multiselect--active .multiselect__input, .multiselect--above.multiselect--active .multiselect__tags {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0
+    border-top-left-radius: 0;
+    border-top-right-radius: 0
 }
 
 .multiselect__input, .multiselect__single {
-  position: relative;
-  display: inline-block;
-  min-height: 20px;
-  line-height: 22px;
-  border: none;
-  border-radius: 5px;
-  /*background-color: var(--color-gray-10);*/
-  padding: 0 0 0 5px;
-  width: 100%;
-  transition: border .1s ease;
-  box-sizing: border-box;
-  margin-bottom: 8px;
-  vertical-align: top
+    position: relative;
+    display: inline-block;
+    min-height: 20px;
+    line-height: 22px;
+    border: none;
+    border-radius: 5px;
+    /*background-color: var(--color-gray-10);*/
+    padding: 0 0 0 5px;
+    width: 100%;
+    transition: border .1s ease;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+    vertical-align: top;
+    font-size: 0.875rem;
 }
 
 .multiselect__input:-ms-input-placeholder {
-  color: var(--color-gray-700);
+    color: var(--color-gray-700);
 }
 
 .multiselect__input::placeholder {
-  color: var(--color-gray-700);
+    color: var(--color-gray-700);
 }
 
 .multiselect__tag ~ .multiselect__input, .multiselect__tag ~ .multiselect__single {
-  width: auto
+    width: auto
 }
 
 .multiselect__input:hover, .multiselect__single:hover {
-  border-color: #cfcfcf
+    border-color: #cfcfcf
 }
 
 .multiselect__input:focus, .multiselect__single:focus {
-  border-color: #a8a8a8;
-  outline: none
+    border-color: #a8a8a8;
+    outline: none
 }
 
 .multiselect__single {
-  padding-left: 5px;
-  margin-bottom: 8px
+    padding-left: 5px;
+    margin-bottom: 8px
 }
 
 .multiselect__tags-wrap {
-  display: inline
+    display: inline
 }
 
 .multiselect__tags {
-  min-height: 50px;
-  display: block;
-  padding: 8px 8px 0 8px;
-  border-radius: 5px;
-  border: 1px solid #e8e8e8;
-  background-color: var(--color-gray-10);
-  font-size: 14px;
-
-  background-image: url('@/images/icons/down-arrow.png');
-  background-size: 16px 16px;
-  background-position: right;
-  background-repeat: no-repeat;
-  background-origin: content-box;
-  -webkit-appearance: none;
+    min-height: 3rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    display: block;
+    padding: 8px 8px 0 8px;
+    border-radius: 5px;
+    border: 1px solid #e8e8e8;
+    background-color: var(--color-gray-10);
+    background-image: url('@/images/icons/down-arrow.png');
+    background-size: 16px 16px;
+    background-position: right;
+    background-repeat: no-repeat;
+    background-origin: content-box;
+    -webkit-appearance: none;
 }
 
 .multiselect__tag {
-  position: relative;
-  display: inline-block;
-  padding: 4px 26px 4px 10px;
-  margin-right: 10px;
-  border-radius: 8px;
-  background-color: rgb(var(--color-yellow-800));
-  height: 30px;
-  line-height: 22px;
-  white-space: nowrap;
-  overflow: hidden;
-  max-width: 100%;
-  text-overflow: ellipsis
+    position: relative;
+    display: inline-block;
+    padding: 4px 26px 4px 10px;
+    margin-right: 10px;
+    border-radius: 8px;
+    background-color: rgb(var(--color-yellow-800));
+    height: 30px;
+    line-height: 22px;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis
 }
 
 .multiselect__tag-icon {
-  cursor: pointer;
-  margin-left: 7px;
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  font-weight: 700;
-  font-style: normal;
-  width: 22px;
-  text-align: center;
-  line-height: 22px;
-  transition: all .2s ease;
-  border-radius: 5px
+    cursor: pointer;
+    margin-left: 7px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    font-weight: 700;
+    font-style: normal;
+    width: 22px;
+    text-align: center;
+    line-height: 22px;
+    transition: all .2s ease;
+    border-radius: 5px
 }
 
 .multiselect__tag-icon:after {
-  content: "\D7";
-  background: var(--color-yellow-900);
-  font-size: 14px;
-  line-height: 22px;
+    content: "\D7";
+    background: var(--color-yellow-900);
+    font-size: 14px;
+    line-height: 22px;
 }
 
 .multiselect__tag-icon:focus, .multiselect__tag-icon:hover {
-  background: rgb(var(--color-yellow-800));
+    background: rgb(var(--color-yellow-800));
 }
 
 .multiselect__tag-icon:focus:after, .multiselect__tag-icon:hover:after {
-  color: #fff
+    color: #fff
 }
 
 .multiselect__current {
-  min-height: 50px;
-  overflow: hidden;
-  padding: 8px 30px 0 12px;
-  white-space: nowrap;
-  border-radius: 5px;
-  border: 1px solid #e8e8e8
+    min-height: 50px;
+    overflow: hidden;
+    padding: 8px 30px 0 12px;
+    white-space: nowrap;
+    border-radius: 5px;
+    border: 1px solid #e8e8e8
 }
 
 
 .multiselect__placeholder {
-  color: #adadad;
-  display: inline-block;
-  margin-bottom: 10px;
-  padding-top: 2px
+    color: #adadad;
+    display: inline-block;
+    margin-bottom: 10px;
+    padding-top: 2px
 }
 
 .multiselect--active .multiselect__placeholder {
-  display: none
+    display: none
 }
 
 .multiselect__content-wrapper {
-  position: absolute;
-  display: block;
-  background: #fff;
-  width: 100%;
-  max-height: 240px;
-  overflow: auto;
-  border: 1px solid #e8e8e8;
-  border-top: none;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 5px;
-  z-index: 50;
-  -webkit-overflow-scrolling: touch
+    position: absolute;
+    display: block;
+    background: #fff;
+    width: 100%;
+    max-height: 240px;
+    overflow: auto;
+    border: 1px solid #e8e8e8;
+    border-top: none;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    z-index: 50;
+    -webkit-overflow-scrolling: touch
 }
 
 .multiselect__content {
-  list-style: none;
-  display: inline-block;
-  padding: 0;
-  margin: 0;
-  min-width: 100%;
-  vertical-align: top
+    list-style: none;
+    display: inline-block;
+    padding: 0;
+    margin: 0;
+    min-width: 100%;
+    vertical-align: top
 }
 
 .multiselect--above .multiselect__content-wrapper {
-  bottom: 100%;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
-  border-bottom: none;
-  border-top: 1px solid #e8e8e8
+    bottom: 100%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom: none;
+    border-top: 1px solid #e8e8e8
 }
 
 .multiselect__content::webkit-scrollbar {
-  display: none
+    display: none
 }
 
 .multiselect__element {
-  display: block
+    display: block
 }
 
 .multiselect__option {
-  display: block;
-  padding: 12px;
-  font-size: 14px;
-  font-weight: 400;
-  min-height: 50px;
-  line-height: 16px;
-  text-decoration: none;
-  text-transform: none;
-  vertical-align: middle;
-  position: relative;
-  cursor: pointer;
-  /*white-space: nowrap*/
+    display: block;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    min-height: 24px;
+    line-height: 1.3;
+    text-decoration: none;
+    text-transform: none;
+    vertical-align: middle;
+    position: relative;
+    cursor: pointer;
+    /*white-space: nowrap*/
 }
 
 .multiselect__option:after {
-  top: 0;
-  right: 0;
-  position: absolute;
-  line-height: 50px;
-  padding-right: 12px;
-  padding-left: 20px;
-  font-size: 13px
+    top: 0;
+    right: 0;
+    position: absolute;
+    line-height: 50px;
+    padding-right: 12px;
+    padding-left: 20px;
+    font-size: 13px
 }
 
 .multiselect__option--highlight {
-  background: rgb(var(--color-yellow-800));
-  outline: none;
-  color: #fff
+    background: rgb(var(--color-yellow-800));
+    outline: none;
+    color: #fff
 }
 
 .multiselect__option--highlight:after {
-  content: attr(data-select);
-  background: rgb(var(--color-yellow-800));
-  color: #fff
+    content: attr(data-select);
+    background: rgb(var(--color-yellow-800));
+    color: #fff
 }
 
 .multiselect__option--selected {
-  background: #f3f3f3;
-  color: #35495e;
-  font-weight: 700
+    background: #f3f3f3;
+    color: #35495e;
+    font-weight: 700
 }
 
 .multiselect__option--selected:after {
-  content: attr(data-selected);
-  color: silver
+    content: attr(data-selected);
+    color: silver
 }
 
 .multiselect__option--selected.multiselect__option--highlight {
-  background: rgb(var(--color-primary));
-  color: #fff
+    background: rgb(var(--color-primary));
+    color: #fff
 }
 
 .multiselect__option--selected.multiselect__option--highlight:after {
-  background: rgb(var(--color-primary));
-  content: attr(data-deselect);
-  color: #fff
+    background: rgb(var(--color-primary));
+    content: attr(data-deselect);
+    color: #fff
 }
 
 .multiselect--disabled .multiselect__current, .multiselect--disabled .multiselect__select {
-  background: #ededed;
-  color: #a6a6a6
+    background: #ededed;
+    color: #a6a6a6
 }
 
 .multiselect__option--disabled {
-  background: #ededed !important;
-  color: #a6a6a6 !important;
-  cursor: text;
-  pointer-events: none
+    background: #ededed !important;
+    color: #a6a6a6 !important;
+    cursor: text;
+    pointer-events: none
 }
 
 .multiselect__option--group {
-  background: #ededed;
-  color: #35495e
+    background: #ededed;
+    color: #35495e
 }
 
 .multiselect__option--group.multiselect__option--highlight {
-  background: #35495e;
-  color: #fff
+    background: #35495e;
+    color: #fff
 }
 
 .multiselect__option--group.multiselect__option--highlight:after {
-  background: #35495e
+    background: #35495e
 }
 
 .multiselect__option--disabled.multiselect__option--highlight {
-  background: #dedede
+    background: #dedede
 }
 
 .multiselect__option--group-selected.multiselect__option--highlight {
-  background: #ff6a6a;
-  color: #fff
+    background: #ff6a6a;
+    color: #fff
 }
 
 .multiselect__option--group-selected.multiselect__option--highlight:after {
-  background: #ff6a6a;
-  content: attr(data-deselect);
-  color: #fff
+    background: #ff6a6a;
+    content: attr(data-deselect);
+    color: #fff
 }
 
 .multiselect-enter-active, .multiselect-leave-active {
-  transition: all .15s ease
+    transition: all .15s ease
 }
 
 .multiselect-enter, .multiselect-leave-active {
-  opacity: 0
+    opacity: 0
 }
 
 .multiselect__strong {
-  margin-bottom: 8px;
-  line-height: 20px;
-  display: inline-block;
-  vertical-align: top
+    margin-bottom: 8px;
+    line-height: 20px;
+    display: inline-block;
+    vertical-align: top
 }
 
 @keyframes spinning {
-  0% {
-    transform: rotate(0)
-  }
-  to {
-    transform: rotate(2turn)
-  }
+    0% {
+        transform: rotate(0)
+    }
+    to {
+        transform: rotate(2turn)
+    }
 }

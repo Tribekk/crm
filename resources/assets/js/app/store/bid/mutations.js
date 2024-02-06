@@ -12,6 +12,10 @@ export default {
     state.packages = { ...payload };
   },
 
+  addDocument(state, payload) {
+    state.packages[payload.package].push(payload.document);
+  },
+
   fillCommission(state, payload) {
     state.commission = { ...payload };
   },

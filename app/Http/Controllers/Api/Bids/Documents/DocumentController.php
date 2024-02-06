@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\Bids;
+namespace App\Http\Controllers\Api\Bids\Documents;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;

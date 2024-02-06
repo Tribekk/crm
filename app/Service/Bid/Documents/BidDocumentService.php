@@ -11,7 +11,9 @@ use App\Models\Documents\DocumentFile;
 use App\Models\Documents\DocumentPackage;
 use App\Repository\Bid\Documents\BidDocumentRepository;
 use App\Repository\Bid\Documents\DocumentPackageRepository;
+use App\Repository\Bid\Documents\DTO\BidDocumentDTO;
 use App\Service\Bid\Documents\Generator\DocumentGeneratorService;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Symfony\Component\HttpFoundation\FileBag;
@@ -63,21 +65,33 @@ class BidDocumentService
     }
 
     /**
+     * @param string $bidDocumentId
+     *
+     * @return BidDocumentDTO|null
+     * @throws ClassNotFoundException
+     */
+    public static function get(string $bidDocumentId): ?BidDocumentDTO
+    {
+        return (new BidDocumentRepository())->get($bidDocumentId);
+    }
+
+    /**
      * Загрузить файлы для документа
      *
      * @param BidDocument $bidDocument
      * @param FileBag     $files
      *
-     * @return BidDocumentResource
+     * @return ?BidDocumentDTO
+     * @throws ClassNotFoundException
      */
-    public static function uploadFiles(BidDocument $bidDocument, FileBag $files): BidDocumentResource
+    public static function uploadFiles(BidDocument $bidDocument, FileBag $files): ?BidDocumentDTO
     {
         FileDocumentService::removeFiles($bidDocument);
         /** @var UploadedFile $file */
         foreach ($files->get('files') as $i => $file) {
             FileDocumentService::saveFile($bidDocument, $file, $i);
         }
-        return new BidDocumentResource((new BidDocumentRepository())->get($bidDocument->id));
+        return self::get($bidDocument->id);
     }
 
     /**
@@ -85,13 +99,14 @@ class BidDocumentService
      *
      * @param BidDocument $bidDocument
      *
-     * @return BidDocumentResource
+     * @return ?BidDocumentDTO
+     * @throws ClassNotFoundException
      */
-    public static function generate(BidDocument $bidDocument): BidDocumentResource
+    public static function generate(BidDocument $bidDocument): ?BidDocumentDTO
     {
         $service = new DocumentGeneratorService($bidDocument);
         $service->generate()->save();
-        return new BidDocumentResource((new BidDocumentRepository())->get($bidDocument->id));
+        return self::get($bidDocument->id);
     }
 
     /**
@@ -112,11 +127,12 @@ class BidDocumentService
      *
      * @param BidDocument $bidDocument
      *
-     * @return BidDocumentResource
+     * @return ?BidDocumentDTO
+     * @throws ClassNotFoundException
      */
-    public static function remove(BidDocument $bidDocument): BidDocumentResource
+    public static function remove(BidDocument $bidDocument): ?BidDocumentDTO
     {
         FileDocumentService::removeFiles($bidDocument);
-        return new BidDocumentResource((new BidDocumentRepository())->get($bidDocument->id));
+        return self::get($bidDocument->id);
     }
 }

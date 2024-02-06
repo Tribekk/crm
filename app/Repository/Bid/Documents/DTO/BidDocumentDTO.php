@@ -25,7 +25,7 @@ class BidDocumentDTO
     /** @var string|null Комментарий */
     public string|null $comment;
 
-    /** @var string  Тип пакета */
+    /** @var string Тип пакета */
     public string $type;
 
     /** @var bool Обязателен ли к загрузке */

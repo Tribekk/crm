@@ -23,6 +23,7 @@ use Illuminate\Support\Collection;
  * @property Collection              $conditions_write                    Правила для разрешения изменять документ
  * @property Collection              $conditions_sign                     Правила для разрешения подписывать документ
  * @property int                     $sort                                Сортировка
+ * @property boolean                 $is_individual                       Признак: документ запрошен вручную
  */
 class DocumentPackage extends Model
 {
@@ -42,6 +43,7 @@ class DocumentPackage extends Model
         'conditions_write',
         'conditions_sign',
         'sort',
+        'is_individual',
     ];
 
     protected $casts = [
@@ -52,5 +54,6 @@ class DocumentPackage extends Model
         'conditions_write' => CastDocumentConditions::class,
         'conditions_sign' => CastDocumentConditions::class,
         'sort' => 'integer',
+        'is_individual' => 'bool',
     ];
 }

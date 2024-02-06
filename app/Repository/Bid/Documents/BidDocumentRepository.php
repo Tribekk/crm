@@ -61,6 +61,7 @@ class BidDocumentRepository
             DB::raw('CASE WHEN bid_documents.is_required IS NULL THEN document_packages.is_required ELSE bid_documents.is_required END AS is_required')
         );
         $this->query->where('bids.id', $bid->id);
+        $this->query->orderBy('document_packages.sort');
         return $this->getAvailable($bid);
     }
 

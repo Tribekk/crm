@@ -29,10 +29,10 @@
           </div>
         </div>
       </div>
-      <div class="col-span-12 lg:col-span-7 border-t lg:border-t-0 sm:px-5 pt-5 sm:pt-0">
+      <div class="col-span-12 lg:col-span-7 border-t lg:border-t-0 pt-5 sm:pt-0">
         <div class="row form-group">
           <div class="col-4">Акт</div>
-          <div class="col-8 text-right">
+          <div class="col-8 text-right flex justify-end">
             <a :href="download" class="self-vertical-align-middle">
               <yo-button
                 :href="download"

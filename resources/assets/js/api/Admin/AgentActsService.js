@@ -10,6 +10,9 @@ export default class ApiAgentActsService {
       return Promise.reject(error);
     });
   }
+  static download(actId) {
+    return Server.downloadUrl(`/api/acts/${actId}/download?t=${Date.now()}`);
+  }
   static async generate(actId) {
     return await Server.get(`/acts/${actId}/generate`).then((response) => {
       return Promise.resolve(response.data.data);

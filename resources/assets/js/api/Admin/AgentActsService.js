@@ -34,4 +34,11 @@ export default class ApiAgentActsService {
       return false;
     });
   }
+  static async getMonths() {
+    return await Server.get('/acts/months').then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
 }

@@ -17,6 +17,7 @@ Route::prefix('auth/agent/acts')
 Route::prefix('acts')
     ->group(static function () {
         Route::post('/', [ActController::class, 'index']);
+        Route::get('/months', [ActController::class, 'months']);
         // Route::post('/statistic', [ActController::class, 'statistic']);
         Route::get('accepted-status/{agentAct}', [ActController::class, 'toggleAccepted']);
         Route::get('paid-status/{agentAct}', [ActController::class, 'togglePaid']);

@@ -65,6 +65,13 @@ export default {
         sumAgentCommission: 0,
         sumBids: 0
       },
+      page: 1,
+      itemsPerPage: 10,
+      defaultItemsPerPage: 10,
+      pagination: {
+        total: 0,
+        lastPage: 0
+      },
     }
   },
   methods: {

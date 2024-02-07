@@ -21,7 +21,7 @@
         @click="passToBank"
         class="btn btn-primary"
       >
-        Вернуть в банк
+        Вернуть с доработки
       </button>
     </template>
     <template v-else-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id">

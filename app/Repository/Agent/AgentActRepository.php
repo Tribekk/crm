@@ -44,6 +44,14 @@ class AgentActRepository extends BaseAbstract
         $page = $data['page'] ?? 1;
         $itemsPerPage = $data['items_per_page'] ?? null;
 
+
+        // Поиск по периоду
+        if (!empty($filter['period'])) {
+            $date = Carbon::parse($filter['period']);
+            $this->query->whereYear('date', $date->year);
+            $this->query->whereMonth('date', $date->month);
+        }
+
         // Поиск по имени агента
         if (!empty($filter['agentName'])) {
             $this->query->whereHas(
@@ -68,8 +76,6 @@ class AgentActRepository extends BaseAbstract
                 }
             );
         } */
-
-        $this->applyDataFilter($filter);
 
         // если выданных БГ нет
         $this->query->where('count', '>', 0);
@@ -102,8 +108,6 @@ class AgentActRepository extends BaseAbstract
         $user = auth()->user();
 
         $this->query->where('user_id', $user->id);
-
-        $this->applyDataFilter($filter);
 
         // если выданных БГ нет
         $this->query->where('count', '>', 0);
@@ -174,29 +178,5 @@ class AgentActRepository extends BaseAbstract
         $response['actSignedCount'] = $statistic['act_signed_count'];
 
         return $response;
-    }
-
-    /**
-     * @param array $filter
-     * @return void
-     */
-    private function applyDataFilter(array $filter): void
-    {
-        if (isset($filter['isCustomPeriod']) && $filter['isCustomPeriod']) {
-            $from = (new Carbon())->setDay(1)->setMonth($filter['dateRange']['fromMonth'])->setYear($filter['dateRange']['fromYear']);
-            $this->query->whereDate('date', '>=', $from->format('Y-m-d'));
-
-            $to = (new Carbon())->setDay(1)->setMonth($filter['dateRange']['toMonth'])->setYear($filter['dateRange']['toYear']);
-            $toDate = $to->endOfMonth()->format('Y-m-d');
-
-            $this->query->whereDate('date', '<=', $toDate);
-        } else {
-            if (isset($filter['year'])) {
-                $this->query->whereYear('date', $filter['year']);
-            }
-            if (isset($filter['month'])) {
-                $this->query->whereMonth('date', $filter['month']);
-            }
-        }
     }
 }

@@ -182,7 +182,6 @@
     background-color: rgb(var(--color-darkmode-800) / 0.7);
 }
 
-
 .btn-secondary {
     --yo-border-opacity: 1;
     border-color: rgb(var(--color-secondary) / var(--yo-border-opacity));
@@ -323,6 +322,10 @@
 
 .dark .btn-outline-dark:hover:not(:disabled) {
     --yo-bg-opacity: 0.3;
+}
+
+.btn-link {
+    --yo-border-opacity: 0;
 }
 
 .hide-text {

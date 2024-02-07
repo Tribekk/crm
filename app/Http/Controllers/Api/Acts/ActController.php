@@ -7,6 +7,8 @@ namespace App\Http\Controllers\Api\Acts;
 use App\Models\User;
 use App\Helpers\Helper;
 use App\Models\Acts\Act;
+use App\Repository\Bid\BidStatistic\BidLastReleasedStatisticRepository;
+use App\Repository\Bid\BidStatistic\BidReleasedMonthsStatisticRepository;
 use ReflectionException;
 use App\Http\ApiResponse;
 use Illuminate\Http\Request;
@@ -74,6 +76,18 @@ class ActController extends Controller
         $data = $this->agentActRepository->all($request->toArray());
 
         return ApiResponse::success(ActListResource::make($data));
+    }
+
+    /**
+     * Получить список месяцев для фильтра
+     *
+     * @param BidReleasedMonthsStatisticRepository $statistic
+     *
+     * @return JsonResponse
+     */
+    public function months(BidReleasedMonthsStatisticRepository $statistic): JsonResponse
+    {
+        return ApiResponse::success($statistic->getReleasedMonths());
     }
 
     /**

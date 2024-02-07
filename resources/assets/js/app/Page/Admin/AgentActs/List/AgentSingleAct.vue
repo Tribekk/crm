@@ -111,11 +111,6 @@ export default {
       if (!v) return '-';
       return format(parseISO(v), 'dd.MM.yyyy HH:mm');
     },
-    formatDateMountYear(value) {
-      const monthYear = value.toString().split('.')
-      const month = ru.localize.month(monthYear[0] - 1)
-      return `${month} ${monthYear[1]}`
-    },
   },
   computed: {
     ...mapGetters('user', ['hasPermission']),

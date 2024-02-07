@@ -7,6 +7,7 @@ use App\Models\AgentUser;
 use App\Service\Act\AgentDataSource;
 use App\Service\Act\Documents\ActDocumentHelper;
 use App\Service\Act\Documents\FileDocumentService;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -54,7 +55,10 @@ class DocumentGeneratorService
         $this->agentUser = $agentAct->agent;
         $this->dataSource = $dataSource;
         $this->template = $this->getTemplate();
-        $this->path = ActDocumentHelper::getPathByFilename($this->agentUser, $this->getFileName() . '.' . self::EXTENSION);
+        $this->path = ActDocumentHelper::getPathByFilename(
+            $this->agentUser,
+            ActDocumentHelper::getFileName($agentAct, self::EXTENSION)
+        );
         $this->fieldsMap = new FieldsMapService($agentAct, $dataSource);
         try {
             $this->templateProcessor = new TemplateProcessor(Storage::disk('local')->path($this->template));
@@ -100,6 +104,7 @@ class DocumentGeneratorService
      * @param string $field
      *
      * @return void
+     * @throws ClassNotFoundException
      */
     private function setField(string $field): void
     {
@@ -146,24 +151,8 @@ class DocumentGeneratorService
     {
         Storage::disk('local')->makeDirectory(File::dirname($this->path));
         $this->templateProcessor->saveAs(Storage::disk('local')->path($this->path));
-        FileDocumentService::create($this->agentAct, $this->path, $this->getFileName());
+        FileDocumentService::create($this->agentAct, $this->path,  ActDocumentHelper::getTitle($this->agentAct));
         return $this;
-    }
-
-    /**
-     * Получить шаблон акта
-     *
-     * @return string
-     */
-    private function getFileName(): string
-    {
-        return strtr(
-            'Акт за %date (%name)',
-            [
-                '%name' => $this->agentUser->user->fio,
-                '%date' => $this->agentAct->date->translatedFormat('F Y'),
-            ]
-        );
     }
 
     /**

@@ -3,9 +3,9 @@
     :class="wrapperClasses"
     class="yo-control yo-button"
   >
-    <label
+    <button
       v-if="!loading"
-      @click="$emit('click')"
+      @click="choose"
       :class="resultClass"
       class="btn"
     >
@@ -24,7 +24,7 @@
         type="file"
         class="hidden"
       >
-    </label>
+    </button>
     <label
       v-else
       @click="$emit('click')"
@@ -126,6 +126,10 @@ export default {
   },
 
   methods: {
+    choose() {
+      this.$emit('click');
+      this.$refs.fileInput.click();
+    },
     change(e) {
       if (!this.multiple) {
         this.model = e.target.files[0];

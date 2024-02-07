@@ -4,6 +4,7 @@ namespace App\Service\Act;
 
 use App\Models\Acts\Act;
 use App\Models\Documents\DocumentFile;
+use App\Service\Act\Documents\FileDocumentService;
 use Carbon\Carbon;
 use App\Models\AgentUser;
 use App\Enums\AgentStatusEnum;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\File;
 use PhpOffice\PhpWord\Exception\CopyFileException;
 use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
 use PhpOffice\PhpWord\Exception\Exception;
+use Symfony\Component\HttpFoundation\FileBag;
 
 /**
  * Class ActService
@@ -32,6 +34,22 @@ class ActService
     public function generateByAgent(AgentUser $agent): void
     {
         Creator::init()->createForAgent($agent, Carbon::parse(date('Y-m-01')));
+    }
+
+    /**
+     * @param Act     $agentAct
+     * @param FileBag $files
+     *
+     * @return Act
+     */
+    public function upload(Act $agentAct, FileBag $files): Act
+    {
+        FileDocumentService::removeFiles($agentAct);
+        /** @var UploadedFile $file */
+        foreach ($files->get('files') as $i => $file) {
+            FileDocumentService::saveFile($agentAct, $file);
+        }
+        return $agentAct->refresh();
     }
 
     /**

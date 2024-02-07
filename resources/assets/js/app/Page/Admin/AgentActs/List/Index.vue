@@ -1,34 +1,25 @@
 <template>
   <div class="content">
-
-    <div class="content-wrapper content_lg-width">
+    <div class="content-wrapper">
       <!--      <div class="row mt-2 mb-4">-->
       <!--        <div class="col-12">-->
       <!--          <widgets :statistic="statistic"/>-->
       <!--        </div>-->
       <!--      </div>-->
-      <div class="grid grid-cols-12 gap-6 mt-8">
-        <div class="col-span-12 lg:col-span-9">
-          <agent-acts-filter @change="filterOnChange" />
-          <agent-acts :acts="acts" />
-          <template v-if="loading">
-            <line-loader class="intro-y"/>
-          </template>
-          <template v-if="acts.length === 0 && !loading">
-            <yo-table-result-not-found
-              :icon="'docs'"
-              :message="'Ничего не нашли'"
-              class="intro-y"
-            />
-          </template>
-          <yo-pagination
-            v-if="acts.length !== 0"
-            v-model="page"
-            :pageCount="pagination.lastPage"
-            class="intro-y"
-          />
-        </div>
-      </div>
+      <agent-acts-filter @change="filterOnChange" />
+      <agent-acts :acts="acts" />
+      <template v-if="loading">
+        <line-loader class="intro-y"/>
+      </template>
+      <template v-if="acts.length === 0 && !loading">
+        <yo-table-result-not-found :icon="'docs'" :message="'Ничего не нашли'" class="intro-y"/>
+      </template>
+      <yo-pagination
+        v-if="acts.length !== 0"
+        v-model="page"
+        :pageCount="pagination.lastPage"
+        class="intro-y"
+      />
     </div>
   </div>
 </template>

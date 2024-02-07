@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Agent;
 
+use App\Http\Requests\Agent\Act\UploadDocumentRequest;
 use App\Http\Resources\AgentAct\ActListResource;
 use App\Http\Resources\AgentAct\AgentActResource;
 use App\Models\Acts\Act;
@@ -65,6 +66,20 @@ class AgentActController extends Controller
     {
         $data = $this->agentActRepository->allByAgent($request->toArray());
         return ApiResponse::success(ActListResource::make($data));
+    }
+
+    /**
+     * Загрузить акт
+     *
+     * @param Act                   $agentAct
+     * @param UploadDocumentRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function upload(Act $agentAct, UploadDocumentRequest $request): JsonResponse
+    {
+        $agentAct = $this->agentActService->upload($agentAct, $request->files);
+        return ApiResponse::success(AgentActResource::make($agentAct));
     }
 
     /**

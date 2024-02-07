@@ -11,6 +11,7 @@ Route::prefix('auth/agent/acts')
             ->group(function () {
                 Route::get('generate', [AgentActController::class, 'generate']);
                 Route::get('download', [AgentActController::class, 'download']);
+                Route::post('upload', [AgentActController::class, 'upload']);
             });
     });
 
@@ -25,5 +26,6 @@ Route::prefix('acts')
             ->group(function () {
                 Route::get('generate', [ActController::class, 'generate']);
                 Route::get('download', [ActController::class, 'download']);
+                Route::post('upload', [ActController::class, 'upload']);
             });
     });

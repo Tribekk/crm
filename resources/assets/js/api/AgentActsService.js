@@ -17,4 +17,16 @@ export default class ApiAgentActsService {
       return false;
     });
   }
+
+  static async upload(actId, files) {
+    const formData = new FormData();
+    for (const file of files) {
+      formData.append('files[]', file);
+    }
+    return await Server.post(`/acts/${actId}/upload`, formData).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch(() => {
+      return false;
+    });
+  }
 }

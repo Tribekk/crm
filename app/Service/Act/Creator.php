@@ -62,6 +62,7 @@ class Creator
                 'commission_tax' => ActDocumentHelper::calculateTotalFinalRewardTax($dataSource->agent, $statistics->total_final_reward),
             ]
         );
+        FileDocumentService::removeFiles($agentAct);
 
         $service = new DocumentGeneratorService($agentAct, $dataSource);
         $service->generate()->save();
@@ -88,5 +89,4 @@ class Creator
             ->where('user_id', $dataSource->agent->user->id)
             ->delete();
     }
-
 }

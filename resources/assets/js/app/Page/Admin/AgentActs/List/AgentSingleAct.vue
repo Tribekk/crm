@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="box mb-5">
     <div class="flex items-center border-b p-5">
       <h2 class="font-medium text-base mr-auto">
         Акт за {{ act.date }}
@@ -50,6 +50,13 @@
               label="Генерировать"
               class-list="btn-outline-primary btn-sm ml-2 self-vertical-align-middle mb-1"
             />
+            <yo-file
+              v-if="!act.accepted"
+              @input="upload"
+              label="Загрузить"
+              :multiple="false"
+              classList="btn btn-outline-primary btn-sm ml-2 self-vertical-align-middle mb-1"
+            />
           </div>
         </div>
       </div>
@@ -91,14 +98,14 @@
 
 import {localeSum} from "@app/util/helper";
 import {format, parseISO} from "date-fns";
-import {ru} from "date-fns/locale";
 import SvgDownload from "@app/components/svg/SvgDownload.vue";
 import AgentActsService from "@/js/api/Admin/AgentActsService";
 import {mapGetters} from "vuex";
+import YoFile from "@app/components/_ui/YoFile.vue";
 
 export default {
   name: "AgentSingleAct",
-  components: {SvgDownload},
+  components: {YoFile, SvgDownload},
   props: {
     act: {
       type: Object,
@@ -136,6 +143,23 @@ export default {
         return;
       }
       this.$toast.success('Акт успешно сгенерирован');
+      this.$emit('change', result);
+    },
+    /**
+     * Загрузить акт
+     *
+     * @returns {Promise<void>}
+     */
+    async upload(files) {
+      files = !files.length ? [files] : files;
+      this.$loader.show();
+      const result = await AgentActsService.upload(this.act.id, files);
+      this.$loader.hide();
+      if (!result) {
+        this.$toast.error('При загрузке акта произошла ошибка');
+        return;
+      }
+      this.$toast.success('Акт успешно загружен');
       this.$emit('change', result);
     },
     /**

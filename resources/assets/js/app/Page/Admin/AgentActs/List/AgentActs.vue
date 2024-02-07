@@ -1,8 +1,10 @@
 <template>
   <div>
-    <div v-for="(act, index) in acts" :key="index" class="box mb-5">
-      <agent-single-act :act="act" @change="item => onChange(item, index)"/>
-    </div>
+    <agent-single-act v-for="(act, index) in acts"
+                      :key="index"
+                      :act="act"
+                      @change="item => onChange(item, index)"
+    />
   </div>
 </template>
 

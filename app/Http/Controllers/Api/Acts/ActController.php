@@ -4,35 +4,23 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Acts;
 
-use App\Models\User;
-use App\Helpers\Helper;
+use App\Http\Requests\Acts\UploadDocumentRequest;
 use App\Models\Acts\Act;
-use App\Repository\Bid\BidStatistic\BidLastReleasedStatisticRepository;
 use App\Repository\Bid\BidStatistic\BidReleasedMonthsStatisticRepository;
 use ReflectionException;
 use App\Http\ApiResponse;
-use Illuminate\Http\Request;
-use App\Enums\TaxSystemEnum;
 use App\Service\Act\ActService;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\Acts\ActListRequest;
 use App\Repository\Agent\AgentActRepository;
-use App\Http\Requests\Acts\CreateActRequest;
-use App\Http\Requests\Acts\ActGenerateRequest;
-use PhpOffice\PhpSpreadsheet\Writer\Exception;
 use App\Http\Resources\AgentAct\ActListResource;
 use App\Http\Resources\AgentAct\AgentActResource;
 use PhpOffice\PhpWord\Exception\CopyFileException;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
-
-use function auth;
-use function request;
-use function activity;
 
 /**
  * Class AgentActController
@@ -88,6 +76,20 @@ class ActController extends Controller
     public function months(BidReleasedMonthsStatisticRepository $statistic): JsonResponse
     {
         return ApiResponse::success($statistic->getReleasedMonths());
+    }
+
+    /**
+     * Загрузить акт
+     *
+     * @param Act                   $agentAct
+     * @param UploadDocumentRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function upload(Act $agentAct, UploadDocumentRequest $request): JsonResponse
+    {
+        $agentAct = $this->agentActService->upload($agentAct, $request->files);
+        return ApiResponse::success(AgentActResource::make($agentAct));
     }
 
     /**

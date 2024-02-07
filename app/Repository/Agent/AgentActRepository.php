@@ -6,10 +6,8 @@ namespace App\Repository\Agent;
 
 use App\Models\User;
 use App\Models\Acts\Act;
-use App\Enums\UserTypeEnum;
 use Illuminate\Support\Carbon;
 use App\Repository\BaseAbstract;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 /**

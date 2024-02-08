@@ -55,7 +55,6 @@ class AgentRepository extends BaseAbstract
             'agent' => [
                 'fio' => !empty(trim($agent->fio ?? '')) ? $agent->fio : $user->fio,
                 'email' => $user->email,
-                'comment' => $agent->comment,
                 'timezone' => $user->timezone ? (new DateTime(timezone: new DateTimeZone($user->timezone)))->format('P') : null,
             ],
             'curator' => [

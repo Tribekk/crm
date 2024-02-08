@@ -269,12 +269,6 @@
 
               <div v-if="agentInfo" class="box mt-6 mx-4 p-4">
                 <div class="mr-auto text-lg font-light flex items-center">
-                  <svg-agent-gold
-                    v-if="agentInfo.priorityStatus === AgentPriorityStatusesEnum.GOLD.id"
-                    v-tooltip="'GOLD аккаунт'"
-                    width="30" height="30"
-                    class="mr-3"
-                  />
                   {{ agentInfo.fio }}
                 </div>
 

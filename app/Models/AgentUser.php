@@ -6,6 +6,7 @@ use App\Enums\AgentActivityEnum;
 use App\Models\Bids\Bid;
 use App\Models\Entity\Entity;
 use App\Models\Traits\EventLogsTrait;
+use App\Models\Traits\Taggable;
 use Carbon\Carbon;
 use App\Enums\BidTagsEnum;
 use App\Enums\AgentStatusEnum;
@@ -29,46 +30,22 @@ use Ramsey\Uuid\Uuid;
  * @property integer                         $manager_id                                    ID куратора
  * @property integer|AgentStatusEnum         $status                                        Статус активности агента
  * @property integer|AgentActivityEnum       $activity                                      Признак активности агента
- * @property integer|AgentPriorityStatusEnum $priority_status                               Статус агента
  * @property string                          $account_number                                Расчётный счёт
  * @property string                          $bank_account_number                           Корреспондентский счёт
- * @property string                          $bank_bik                                      БИК банка
- * @property string                          $bank_name                                     Наименование банка
- * @property string                          $based_on                                      Документ, на основании которого действует руководитель
- * @property string                          $fio                                           ФИО руководителя
- * @property string                          $last_name                                     Фамилия руководителя
- * @property string                          $first_name                                    Имя руководителя
- * @property string                          $middle_name                                   Отчество руководителя
- * @property string                          $position                                      Должность руководителя
- * @property string                          $ogrn_file                                     Скан свидетельства ОРГН
- * @property string                          $passport_file                                 Копия паспорта индивидуального предпринимателя
- * @property string                          $inn_file                                      Скан свидетельства ИНН
- * @property array                           $sig_agent_certificate_info                    Информация о сертификате агента
- * @property array                           $sig_agent_confirmed_files                     Какие файлы подписаны агентом, и когда
- * @property string                          $statement_file                                Заявление
- * @property string                          $statement_m_file                              Заявление
- * @property string                          $statement_yofin_file                          Заявление
- * @property string                          $taxation_system                               Система налогообложения
- * @property string                          $agent_authorized_person                       ФИО подписанта по доверенности
- * @property string                          $agent_authorized_position                     Должность подписанта по доверенности
- * @property string                          $agent_authorized_based_on                     Документ, на основании которого действует подписант
- * @property integer                         $personal_domain_id                            Связь с таблицей personal_domains
- * @property string                          $referral_hash                                 Хеш для реферальной ссылки агента
- * @property string                          $banks                                         Банки, с которыми работает Агент
- * @property string                          $products                                      Продукты, с которыми работаете
- * @property string                          $site                                          Средний объем выдач в месяц
- * @property string                          $month_sum                                     Адрес сайта, соцсети
- * @property array|string                    $tags                                          Признаки агента
- * @property array                           $additional_curators                           Признаки агента
- * @property integer                         $comment                                       Комментарий агента
- * @property string                          $registration_date                             Дата регистрации/начала работы в данной сфере
- * @property bool                            $check_ecp_when_act_signing                    Проверять ЭЦП при подписании актов
+ * @property string                         $bank_bik                                      БИК банка
+ * @property string               $bank_name                                     Наименование банка
+ * @property string               $based_on                                      Документ, на основании которого действует руководитель
+ * @property string               $fio                                           ФИО руководителя
+ * @property string               $last_name                                     Фамилия руководителя
+ * @property string               $first_name                                    Имя руководителя
+ * @property string               $middle_name                                   Отчество руководителя
+ * @property string               $position                                      Должность руководителя
+ * @property string               $taxation_system                               Система налогообложения
  *
- * @property-read \App\Models\User           $user
- * @property-read \App\Models\Entity\Entity  $entity
- * @property-read null|\App\Models\User      $manager
- * @property-read bool                       $registeredThisMonth
- * @property-read Collection<Bid>            $bids                                          Заявки агента
+ * @property-read User            $user
+ * @property-read Entity          $entity
+ * @property-read null|User       $manager
+ * @property-read Collection<Bid> $bids                                          Заявки агента
  *
  * @method static Builder withReferralHash(string $hash)                     Агенты с указанным реф. хешем
  */
@@ -83,14 +60,6 @@ class AgentUser extends Model
     /** @var array */
     protected $guarded = [];
 
-    /** @var array */
-    protected $casts = [
-        'signed_info' => 'array',
-        'sig_agent_certificate_info' => 'array',
-        'sig_agent_confirmed_files' => 'array',
-        'tags' => 'array',
-    ];
-
     public array $ignoreAcvity = [
         'updated_at',
     ];
@@ -98,7 +67,7 @@ class AgentUser extends Model
     /**
      * Основная информация агента
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function user()
     {
@@ -108,7 +77,7 @@ class AgentUser extends Model
     /**
      * Основная информация агента
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function entity()
     {
@@ -118,7 +87,7 @@ class AgentUser extends Model
     /**
      * Куратор
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function manager()
     {
@@ -136,29 +105,8 @@ class AgentUser extends Model
         return strlen($this->entity->inn) === 12;
     }
 
-
     /**
-     * Организация является ЮЛ
-     *
-     * @return bool
-     */
-    public function isUL(): bool
-    {
-        return strlen($this->entity->inn) === 10;
-    }
-
-    /**
-     * Проверка зарегистрирован ли пользователь в текущем месяце
-     *
-     * @return bool
-     */
-    public function registeredThisMonth(): bool
-    {
-        return Carbon::parse($this->user->created_at)->greaterThan(Carbon::now()->subMonth());
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany|\App\Models\Traits\Taggable
+     * @return HasMany|Taggable
      */
     public function bids(): HasMany
     {

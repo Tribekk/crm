@@ -54,20 +54,13 @@
 
           </div>
           <div class="col-span-12 lg:col-span-6">
-
             <label class="form-label" for="gender">Пол</label>
-            <validation-provider name="gender" rules="required" v-slot="v">
-              <yo-gender-select
-                v-model="user.gender"
-                :class="{_error:v.failed}"
-                id="gender"
-              />
-              <span class="error_text">{{ v.errors[0] }}</span>
-            </validation-provider>
-
+            <yo-gender-select
+              v-model="user.gender"
+              id="gender"
+            />
           </div>
           <div class="col-span-12 lg:col-span-6">
-
             <label class="form-label" for="email">
               Email
             </label>
@@ -81,32 +74,17 @@
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
-
           </div>
 
           <div class="col-span-12 lg:col-span-6">
-
-            <label class="form-label" for="timezone">
-              Часовой пояс
-            </label>
-            <validation-provider name="timezone" rules="required" v-slot="v">
-              <select
-                v-model="user.timezone"
-                name="timezone"
-                id="timezone"
-                class="form-control"
-              >
-                <option
-                  v-for="timezone in getTimezones()"
-                  :key="timezone.timezone"
-                  :value='timezone.timezone'
-                >
-                  {{ timezone.timezone }} - ({{ timezone.gmt }})
-                </option>
-              </select>
-              <span class="error_text">{{ v.errors[0] }}</span>
-            </validation-provider>
-
+            <yo-multi-select
+              v-model="timezone"
+              label="Часовой пояс"
+              option-key="title"
+              value-key="timezone"
+              :options="timezones"
+              @input="timezoneOnChange"
+            />
           </div>
 
         </div>
@@ -143,6 +121,8 @@ import {extend, localize} from 'vee-validate';
 import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
 
 localize('ru_not', ru_not);
 extend('required', required);
@@ -150,12 +130,15 @@ extend('required', required);
 export default {
   name: "Profile",
   components: {
+    YoMultiSelect,
+    YoSelect,
     YoGenderSelect,
     ValidationProvider,
     ValidationObserver
   },
   data() {
     return {
+      timezone: null,
       user: {
         lastName: '',
         firstName: '',
@@ -168,6 +151,18 @@ export default {
       theme: null,
     }
   },
+  computed: {
+    timezones() {
+      let timezones = Intl.supportedValuesOf('timeZone');
+      return timezones.map((timezone) => {
+        return {
+          timezone: timezone,
+          gmt: this.getGMT(timezone),
+          title: `${timezone} - (${this.getGMT(timezone)})`,
+        }
+      })
+    },
+  },
   created() {
     this.theme = retrieveTheme() === THEME_DARK;
     this.user.lastName = this.$store.getters["user/lastName"];
@@ -176,18 +171,9 @@ export default {
     this.user.gender = this.$store.getters["user/gender"];
     this.user.email = this.$store.getters["user/email"];
     this.user.timezone = this.$store.getters["user/timezone"];
+    this.timezone = this.timezones.find(i => i.timezone === this.user.timezone);
   },
   methods: {
-    getTimezones() {
-      let timezones = Intl.supportedValuesOf('timeZone');
-      return timezones.map((timezone) => {
-        return {
-          timezone: timezone,
-          gmt: this.getGMT(timezone),
-        }
-      })
-    },
-
     // получает GMT смещение, не уверен, что работает правильно
     getGMT(timezone) {
       return Intl.DateTimeFormat('ru', {
@@ -211,7 +197,10 @@ export default {
       }
       this.$toast.success('Данные сохранены!');
       this.$emit('cancel')
-    }
+    },
+    timezoneOnChange(timezone) {
+      this.user.timezone = timezone.timezone;
+    },
   },
 }
 </script>

@@ -10,12 +10,6 @@
           <div class="task-card col-span-12 md:col-span-4 lg:col-span-3 h-full border-r ">
             <div class="p-5 task-card_header bg-primary">
               <h2 class="font-medium text-2xl mr-auto">
-                <svg-agent-gold
-                  v-if="agentInfo.priorityStatus === AgentPriorityStatusesEnum.GOLD.id"
-                  v-tooltip="'GOLD аккаунт'"
-                  width="30" height="30"
-                  class="mr-3"
-                />
                 {{ agentInfo.fio }}
               </h2>
               <h3 class="font-medium text-base mr-auto text-gray-700">

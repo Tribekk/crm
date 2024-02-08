@@ -1,3 +1,5 @@
+<?php use App\Http\Resources\AuthUserResources; ?>
+
 <?php echo app('Illuminate\Foundation\Vite')(['resources/assets/scss/app.scss', 'resources/assets/js/app/app.js']); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -6,8 +8,8 @@
 
 <?php $__env->startPush('scripts'); ?>
     <script>
-        window.user = <?php echo json_encode(\App\Http\Resources\AuthUserResources::make(Auth::user()), JSON_THROW_ON_ERROR, 512) ?>;
-        window.projectConfig = <?php echo json_encode(config('project'), JSON_THROW_ON_ERROR, 512) ?>
+        window.user = <?php echo json_encode(AuthUserResources::make(Auth::user()), JSON_THROW_ON_ERROR, 512) ?>;
+        window.projectConfig = <?php echo json_encode(config('project'), JSON_THROW_ON_ERROR, 512) ?>;
     </script>
 
     <?php if(config('project.metric.google.enabled')): ?>
@@ -15,7 +17,11 @@
         <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo e(config('project.metric.yandex.id')); ?>"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
+
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+
             gtag('js', new Date());
 
             gtag('config', <?php echo e(config('project.metric.yandex.id')); ?>);

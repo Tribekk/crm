@@ -43,9 +43,9 @@ class UpdateRequest extends FormRequest
             'lastName' => ['required', 'string', 'max:30'],
             'firstName' => ['required', 'string', 'max:30'],
             'middleName' => ['required', 'string', 'max:50'],
-            'gender' => ['required', 'string', 'max:50'],
+            'gender' => ['nullable', 'string', 'max:50'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . Auth::id()],
-            'timezone' => ['required', 'timezone'],
+            'timezone' => ['nullable', 'timezone'],
         ];
     }
 }

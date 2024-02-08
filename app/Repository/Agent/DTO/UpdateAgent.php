@@ -25,11 +25,4 @@ class UpdateAgent
     public ?string $position = null;
     public ?string $basedOn = null;
     public ?string $birthDate = null;
-    public ?string $comment = null;
-    public ?string $banks = null;
-    public ?string $products = null;
-    public ?string $monthSum = null;
-    public ?array $tags = null;
-    public ?string $registrationDate = null;
-
 }

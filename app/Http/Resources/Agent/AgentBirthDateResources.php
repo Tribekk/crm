@@ -35,7 +35,6 @@ class AgentBirthDateResources extends JsonResource
             'fullName' => $this->full_name,
             'email' => $this->email,
             'phone' => $this->phone,
-            'birthDate' => $this->birth_date,
         ];
     }
 

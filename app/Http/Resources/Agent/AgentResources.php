@@ -50,18 +50,10 @@ class AgentResources extends JsonResource
             'middleName' => $this->middle_name,
             'position' => $this->position,
             'basedOn' => $this->based_on,
-            'birthDate' => $this->user->birth_date,
-            'comment' => $this->comment,
-            'banks' => $this->banks,
-            'products' => $this->products,
-            'monthSum' => $this->month_sum,
             'site' => $this->site,
-            'tags' => $this->tags,
-            'priorityStatus' => $this->priority_status,
             'user' => UserResources::make($this->user),
             'manager' => ManagerResources::make($this->manager),
-            'registrationDate' => $this->registration_date,
-            'checkEcpWhenActSigning' => $this->check_ecp_when_act_signing,
+            'birthDate' => $this->user->birth_date,
         ];
     }
 

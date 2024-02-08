@@ -9,7 +9,7 @@
 @push('scripts')
     <script>
         window.user = @json(AuthUserResources::make(Auth::user()), JSON_THROW_ON_ERROR);
-        window.projectConfig = @json(config('project'), JSON_THROW_ON_ERROR)
+        window.projectConfig = @json(config('project'), JSON_THROW_ON_ERROR);
     </script>
 
     @if(config('project.metric.google.enabled'))

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api\Agent;
 
 use App\ActivityEvents\AgentUserEvent;
 use App\ActivityEvents\UserEvent;
-use App\Enums\AgentPriorityStatusEnum;
 use App\Enums\AgentActivityEnum;
 use App\Enums\UserTypeEnum;
 use App\Http\Requests\Agent\CreateAgentRequest;
@@ -12,9 +11,7 @@ use App\Http\Requests\Agent\UpdateAgentActivity;
 use App\Enums\AgentStatusEnum;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Agent\SearchAgentByNameRequest;
 use App\Http\Requests\Agent\UpdateAgentStatus;
-use App\Http\Requests\Agent\UpdatePriorityAgentStatus;
 use App\Http\Resources\Agent\AgentBirthDateResources;
 use App\Http\Resources\Agent\AgentListResources;
 use App\Http\Resources\Agent\AgentResources;
@@ -34,7 +31,6 @@ use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use ManagerService;
 
 /**
  * Class AgentController
@@ -153,20 +149,6 @@ class AgentController extends Controller
     }
 
     /**
-     * Получить список агентов
-     *
-     * @param AgentUser $agent
-     *
-     * @return JsonResponse
-     */
-    public function getAgentTags(AgentUser $agent): JsonResponse
-    {
-        $data = $this->agentService->getAgentTags($agent->id);
-
-        return ApiResponse::success($data);
-    }
-
-    /**
      * Изменить куратора агента
      *
      * @param AgentUser $agent
@@ -194,19 +176,6 @@ class AgentController extends Controller
     {
         $agent->user->addEventLogs('blocked-agent');
         $this->agentService->toggleBlock($agent);
-        return ApiResponse::success();
-    }
-
-    /**
-     * Включить/выключить проверку ЭЦП при подписании актов
-     *
-     * @param AgentUser $agent
-     *
-     * @return JsonResponse
-     */
-    public function toggleCheckEcpWhenActSigning(AgentUser $agent): JsonResponse
-    {
-        $this->agentService->toggleCheckEcpWhenActSigning($agent);
         return ApiResponse::success();
     }
 
@@ -251,24 +220,10 @@ class AgentController extends Controller
     }
 
     /**
-     * Обновить статус привилегии агента
-     *
-     * @param AgentUser $agent
-     * @param UpdatePriorityAgentStatus $request
-     *
-     * @return JsonResponse
-     */
-    public function updateAgentPriorityStatus(AgentUser $agent, UpdatePriorityAgentStatus $request): JsonResponse
-    {
-        $agent->addEventLogs('change-priority-status-agent');
-        $this->agentService->updatePriorityStatus($agent, AgentPriorityStatusEnum::from($request->status));
-        return ApiResponse::success();
-    }
-
-    /**
      * Получить токен для авторизации
      *
-     * @param AgentUser $agent
+     * @param AgentUser   $agent
+     * @param AuthService $authService
      *
      * @return JsonResponse
      */
@@ -278,19 +233,4 @@ class AgentController extends Controller
 
         return ApiResponse::success(['hash' => $authService->getAuthHash($agent->user)]);
     }
-
-    /**
-     * @param SearchAgentByNameRequest $request
-     * @param ManagerService           $service
-     *
-     * @return JsonResponse
-     */
-    public function searchByName(SearchAgentByNameRequest $request, ManagerService $service): JsonResponse
-    {
-        $list = $service->searchForActiveAgentForUserByName($request->user, $request->string ?? '', 10)
-            ->map(fn(AgentUser $agent) => ['id' => $agent->id, 'name' => sprintf('%s (%s)', $agent->entity->short_name, $agent->user->email)]);
-
-        return ApiResponse::success($list);
-    }
-
 }

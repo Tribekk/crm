@@ -229,19 +229,3 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped>
-.agent-priority-status {
-  position: absolute;
-  top: -25px;
-  left: -10px;
-  background-color: rgb(var(--color-darkmode-500, var(--color-gray-50)));
-  border-color: rgb(var(--color-darkmode-500, var(--color-gray-300)));
-  border-radius: 50%;
-  width: 45px;
-  height: 45px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 1px 1px 3px #00000040;
-}
-</style>

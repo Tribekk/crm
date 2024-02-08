@@ -28,23 +28,6 @@
               <svg-profile class="lucide w-4 h-4 mr-2"/>
               Основные сведения
             </router-link>
-            <router-link
-              :to="{name:'agents-view-profile-documents'}"
-              :activeClass="'box-active-menu-item'"
-              class="flex items-center px-3 py-2 rounded-md dark:bg-darkmode-700 font-medium text-inherit"
-            >
-              <svg-file-text class="lucide w-4 h-4 mr-2"/>
-              Документы
-            </router-link>
-            <router-link
-              :to="{name:'agents-view-profile-additional'}"
-              :activeClass="'box-active-menu-item'"
-              class="flex items-center px-3 py-2 rounded-md dark:bg-darkmode-700 font-medium text-inherit"
-            >
-              <svg-short-info class="lucide w-4 h-4 mr-2"/>
-              Дополнительные сведения
-            </router-link>
-
           </div>
           <div class="p-5 border-t  flex">
             <div

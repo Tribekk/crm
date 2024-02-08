@@ -60,14 +60,10 @@
         <div class="col-12 col-md-3">
           <div class="form-group">
             <label for="gender">Пол</label>
-            <validation-provider name="gender" rules="required" v-slot="v">
-              <yo-gender-select
-                v-model="user.gender"
-                :has-errors="v.errors[0]"
-                id="gender"
-              />
-              <span class="error_text">{{ v.errors[0] }}</span>
-            </validation-provider>
+            <yo-gender-select
+              v-model="user.gender"
+              id="gender"
+            />
           </div>
         </div>
         <div class="col-12 col-md-3">
@@ -107,23 +103,13 @@
         <div class="col-12 col-md-3">
           <div class="form-group">
             <label for="timezone">Часовой пояс</label>
-            <validation-provider name="timezone" rules="required" v-slot="v">
-              <select
-                v-model="user.timezone"
-                id="timezone"
-                name="timezone"
-                class="form-control"
-              >
-                <option
-                  v-for="timezone in getTimezones()"
-                  :key="timezone.timezone"
-                  :value='timezone.timezone'
-                >
-                  {{ timezone.timezone }} - ({{ timezone.gmt }})
-                </option>
-              </select>
-              <span class="error_text">{{ v.errors[0] }}</span>
-            </validation-provider>
+            <yo-multi-select
+              v-model="user.timezone"
+              label="Часовой пояс"
+              option-key="title"
+              value-key="timezone"
+              :options="timezones"
+            />
           </div>
         </div>
         <div class="row">
@@ -179,6 +165,7 @@ import { required } from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";
 import {passwordConfirmation, passwordLength, passwordSymbols} from "@app/util/validate/custom-rules";
+import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
 
 localize('ru_not', ru_not);
 extend('required', required);
@@ -194,6 +181,7 @@ export default {
     }
   },
   components: {
+    YoMultiSelect,
     YoGenderSelect,
     ValidationProvider,
     ValidationObserver
@@ -209,19 +197,19 @@ export default {
   computed:{
     isEditable(){
       return this.$store.getters['user/hasPermission'](['users.update'])
-    }
-  },
-  methods: {
-    getTimezones() {
+    },
+    timezones() {
       let timezones = Intl.supportedValuesOf('timeZone');
       return timezones.map((timezone) => {
         return {
           timezone: timezone,
           gmt: this.getGMT(timezone),
+          title: `${timezone} - (${this.getGMT(timezone)})`,
         }
       })
     },
-
+  },
+  methods: {
     // получает GMT смещение, не уверен, что работает правильно
     getGMT(timezone) {
       return Intl.DateTimeFormat('ru', {

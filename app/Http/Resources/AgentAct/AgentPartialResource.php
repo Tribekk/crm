@@ -31,7 +31,6 @@ class AgentPartialResource extends JsonResource
             'fio' => $this->fio,
             'position' => $this->position,
             'taxationSystem' => $this->taxation_system,
-            'priorityStatus' => $this->priority_status,
         ];
     }
 }

@@ -29,7 +29,7 @@ class UpdateUserRequest extends FormRequest
     {
         return true;
     }
-    
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -41,10 +41,10 @@ class UpdateUserRequest extends FormRequest
             'lastName' => 'sometimes|string|max:50',
             'firstName' => 'sometimes|string|max:50',
             'middleName' => 'sometimes|string|max:50',
-            'gender' => 'sometimes|string|max:50',
+            'gender' => 'nullable|string|max:50',
             'email' => "sometimes|string|email|unique:users,email,$this->id,id",
             'phone' => 'sometimes|string',
-            'timezone' => ['sometimes', 'timezone'],
+            'timezone' => ['nullable', 'timezone'],
             'password' => ['sometimes', 'nullable', 'string', 'min:6'],
             'passwordConfirmation' => ['required_with:password', 'nullable', 'string', 'min:6', 'same:password'],
         ];

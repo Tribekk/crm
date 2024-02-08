@@ -359,7 +359,6 @@ export default {
         noCurator: false,
         premium: false,
         myAgents: false,
-        tags: [],
       },
       showFilter: true,
       statistics: {
@@ -449,7 +448,6 @@ export default {
     this.filter.inn = localFilter?.inn || this.filter.inn;
     this.filter.hideBlock = localFilter?.hideBlock !== undefined ? localFilter.hideBlock : this.filter.hideBlock;
     this.filter.statuses = localFilter?.statuses || this.filter.statuses;
-    this.filter.tags = localFilter?.tags || this.filter.tags;
     this.filter.noCurator = localFilter?.noCurator || this.filter.noCurator;
     this.filter.curator = localFilter?.curator || this.filter.curator;
     this.filter.premium = localFilter?.premium || this.filter.premium;

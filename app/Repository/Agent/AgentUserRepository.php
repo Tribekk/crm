@@ -168,14 +168,6 @@ class AgentUserRepository extends BaseAbstract
             $this->query->where('created', '<=', $request['filter']['activeAgentDateEnd']);
         }
 
-        if ($request->boolean('filter.premium', false)) {
-            $this->query->where('agent.priority_status', '>', 0);
-        }
-
-        if (!empty($request['filter']['tags'])) {
-            $this->query->whereJsonContains('agent.tags', $request['filter']['tags']);
-        }
-
         if ($request->boolean('filter.myAgents', false) && $user->hasRole('curator')) {
             $this->query->where('agent.manager_id', '=', $user->id);
         }
@@ -201,35 +193,6 @@ class AgentUserRepository extends BaseAbstract
             $this->query->orderBy('agent.id', 'desc');
         }
 
-        /*if (!$user->hasPermissionTo('agents.read-all')) {
-            if ($user->hasRole('curator')) {
-                $this->query->where(function ($query) use ($user) {
-                    $query->where('agent.curator_id', '=', $user->id);
-                    $query->orWhereRaw('agent.additional_curators::jsonb @> \'' . $user->id . '\'');
-                });
-            } elseif ($user->hasRole('declined-bids-manager')) {
-                # Ищем агентов, у которых есть заявки с тэгом DECLINED_OVER_10_MILLION
-                # И отображаем их для пользователей с ролью 'Менеджер отказных заявок'
-                $this->query->leftjoin(
-                    DB::raw(
-                        '(
-                            SELECT bids.id, bids.user_id
-                            FROM bids
-                            WHERE bids.tags::jsonb @> \'"' . BidTagsEnum::DECLINED_OVER_10_MILLION . '"\'
-                            LIMIT 1
-                        ) as declined_bids'
-                    ),
-                    'declined_bids.user_id',
-                    '=',
-                    'agent.user_id'
-                );
-                $this->query->whereNotNull('declined_bids.id');
-            } else {
-                # Пустой список
-                $this->query->whereRaw('1 != 1');
-            }
-        }*/
-
         return $this;
     }
 
@@ -249,8 +212,6 @@ class AgentUserRepository extends BaseAbstract
                 'agent.id', 'entities.inn',  'entities.short_name', 'entities.full_name', 'agent.status', 'agent.activity',
                 'users.fio', 'users.email', 'users.phone', 'users.created_at', 'users.is_blocked', 'users.birth_date',
                 'curator.id as manager_id', 'curator.fio as curator_fio',
-                'agent.banks', 'agent.products', 'agent.month_sum', 'agent.tags',
-                'agent.comment', 'agent.priority_status',
                 DB::raw('(SELECT bids.created_at as created FROM bids where user_id = agent.user_id Order by bids.id desc limit 1)'),
                 DB::raw(
                     '(SELECT extended_bids.release_date FROM extended_bids WHERE extended_bids.bid_id = (
@@ -304,7 +265,6 @@ class AgentUserRepository extends BaseAbstract
                 'users.email', 'users.phone', 'users.birth_date',
                 'users.created_at', 'users.is_blocked',
                 'curator.id as manager_id', 'curator.fio as curator_fio',
-                'agent.banks', 'agent.products', 'agent.month_sum', 'agent.tags',
                 DB::raw('(SELECT bids.created_at as created FROM bids where user_id = agent.user_id Order by bids.id desc limit 1)'),
                 DB::raw(
                     '(SELECT extended_bids.release_date FROM extended_bids WHERE extended_bids.bid_id = (

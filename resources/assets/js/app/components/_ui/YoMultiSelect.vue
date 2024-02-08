@@ -9,9 +9,9 @@
       :id="fieldId"
       :track-by="valueKey"
       :label="optionKey"
-      selectLabel="Выбрать"
-      selectedLabel="Выбран"
-      deselectLabel="Удалить"
+      selectLabel=""
+      selectedLabel=""
+      deselectLabel=""
     />
   </div>
 </template>
@@ -96,7 +96,8 @@ export default {
 
     .multiselect__input {
       --yo-ring-color: none;
-      margin-bottom: 0;
+      margin: 0;
+      padding: 0;
     }
 
     .multiselect__spinner {

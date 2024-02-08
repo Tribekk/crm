@@ -42,7 +42,6 @@ class AuthUserResources extends JsonResource
             'type' => $this->type,
             'email' => $this->email,
             'phone' => $this->phone,
-            'birthDate' => $this->birth_date,
             'receiveEmail' => $this->receive_email,
             'isBlocked' => $this->is_blocked,
         ];

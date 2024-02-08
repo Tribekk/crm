@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\UserTypeEnum;
 use App\Models\Entity\EntityUser;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 use Ramsey\Uuid\Uuid;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasPermissions;
@@ -37,9 +38,9 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @property int|null $wallet_id
  * @property string|null $referrer
  * @property object|array $notification_settings
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $email_verified_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $email_verified_at
  * @property string|null $invited_by_hash Реферальный хеш по которому регистрировался пользователь
  * @property string $birth_date Дата рождения
  * @property mixed $two_factor_type

@@ -126,7 +126,6 @@
 import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 
 import AgentStatusesEnum from "@/js/api/Enums/AgentStatusesEnum";
-import AgentTagsEnum from "@/js/api/Enums/AgentTagsEnum";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
 
 export default {
@@ -147,7 +146,6 @@ export default {
         this.filter.name ||
         this.filter.statuses.length > 0 ||
         this.filter.activities.length > 0 ||
-        this.filter.tags.length > 0 ||
         this.filter.hideBlock ||
         this.filter.email ||
         this.filter.curator ||
@@ -165,14 +163,6 @@ export default {
     selectedAllStatuses() {
       return this.filter.statuses.length === this.statusList.length
     },
-
-    /** Список Признаков */
-    tagsList() {
-      return Object.values(AgentTagsEnum)
-    },
-    selectedAllTags() {
-      return this.filter.tags.length === this.tagsList.length
-    },
   },
   methods: {
     resetFilter() {
@@ -185,7 +175,6 @@ export default {
       this.filter.curator = null;
       this.filter.statuses = [];
       this.filter.activities = [];
-      this.filter.tags = [];
       this.filter.hideBlock = false;
       this.filter.noCurator = false;
       this.filter.activeAgentDateEnd = null;

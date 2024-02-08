@@ -293,19 +293,7 @@ class BidRepository extends BaseAbstract
         }
 
         if (!empty($this->filler['filter']['banks'])) {
-            // TODO: временно, от задвоения ОТП-Банка (BASE-2318)
-            if (in_array('otpBankBg', $this->filler['filter']['banks'])) {
-                $this->filler['filter']['banks'][] = 'otpBankKik';
-            }
-            if (in_array('qiwibank', $this->filler['filter']['banks'])) {
-                $this->filler['filter']['banks'][] = 'qiwibankKik';
-            }
-            // todo костыль от задваивания Модуль банка
-            if (in_array(BankSlugEnum::MODULEBANK, $this->filler['filter']['banks'])) {
-                $this->filler['filter']['banks'][] = 'module';
-            }
             $this->query->whereIn('bids.bank_slug', $this->filler['filter']['banks']);
-
         }
 
         if (!empty($this->filler['filter']['contractTypes'])) {

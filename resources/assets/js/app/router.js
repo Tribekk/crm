@@ -22,7 +22,6 @@ let ManagerBidListIndex = () => import ('@app/Page/Bid/ManagerBidList/Index.vue'
 let SettingsIndex = () => import ('@app/Page/Settings/Index.vue');
 let SettingsProfile = () => import ('@app/Page/Settings/SubPage/Profile.vue');
 let SettingsNotifications = () => import ('@app/Page/Settings/SubPage/Notifications.vue');
-let SettingsDocuments = () => import ('@app/Page/Settings/SubPage/Documents.vue');
 let EntitySettingsFactory = () => import ('@app/Page/Settings/SubPage/EntitySettingsFactory.vue');
 let SecurityPage = () => import ('@app/Page/Settings/SubPage/SecurityPage.vue');
 
@@ -53,8 +52,6 @@ let CreateAgentsIndex = () => import ('@app/Page/Agents/Create/Index.vue');
 let AgentsShow = () => import ('@app/Page/Agents/Show/Index.vue');
 let AgentsShowProfile = () => import ('@app/Page/Agents/Show/page/Profile/Index.vue');
 let AgentsShowProfileBasicInfo = () => import ('@app/Page/Agents/Show/page/Profile/BasicInfo.vue');
-let AgentsShowProfileDocuments = () => import ('@app/Page/Agents/Show/page/Profile/Documents.vue');
-let AgentsShowProfileAdditional = () => import ('@app/Page/Agents/Show/page/Profile/Additional.vue');
 let AgentsShowActsByAgent = () => import ('@app/Page/Agents/Show/page/Acts.vue');
 let AgentsShowAnalytics = () => import ('@app/Page/Agents/Show/page/Analytics/Index.vue');
 
@@ -466,12 +463,6 @@ const router = new Router({
             component: SettingsNotifications
           },
           {
-            path: "documents",
-            title: "Документы",
-            name: "settings-view-documents",
-            component: SettingsDocuments
-          },
-          {
             path: "entity",
             title: "Организация",
             name: "settings-view-entity",
@@ -575,16 +566,6 @@ const router = new Router({
                 path: "basic",
                 name: "agents-view-profile-basic",
                 component: AgentsShowProfileBasicInfo,
-              },
-              {
-                path: "documents",
-                name: "agents-view-profile-documents",
-                component: AgentsShowProfileDocuments,
-              },
-              {
-                path: "additional",
-                name: "agents-view-profile-additional",
-                component: AgentsShowProfileAdditional,
               },
             ]
           },

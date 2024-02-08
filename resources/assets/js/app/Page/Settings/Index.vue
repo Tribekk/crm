@@ -81,20 +81,6 @@
           Организация
         </router-link>
       </li>
-      <li
-        v-if="$store.getters['user/isClient'] || $store.getters['user/isAgent']"
-        class="nav-item"
-      >
-        <router-link
-          :to="{name:'settings-view-documents'}"
-          class="nav-link py-4 cursor-pointer"
-          exact-active-class="active"
-          exact
-        >
-          <svg-file-text class="lucide mr-2 h-4 w-4"/>
-          Документы
-        </router-link>
-      </li>
       <li class="nav-item">
         <router-link
           :to="{name:'settings-view-notifications'}"

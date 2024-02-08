@@ -93,20 +93,4 @@ export default class ApiAgentService {
       return Promise.reject(error.response ?? null);
     })
   }
-
-  static async searchAgentByName(string) {
-    return await Server.get(`/agents/search/by-name?string=${string}`).then(response => {
-      return Promise.resolve(response.data.data);
-    }).catch((error) => {
-      return Promise.reject(error.response ?? null);
-    })
-  }
-
-  static async toggleCheckEcpWhenActSigning(id) {
-    return await Server.post('/agents/' + id + '/check-act-ecp').then(response => {
-      return Promise.resolve(response.data.data);
-    }).catch((error) => {
-      return Promise.reject(error.response ?? null);
-    })
-  }
 }

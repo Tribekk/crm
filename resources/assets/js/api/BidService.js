@@ -86,6 +86,9 @@ export default class ApiBidService {
   }
 
   static async getBidsComments(ids) {
+    if (ids.length === 0) {
+      return;
+    }
     return await Server.post('/bids/comments', {
       subjectType: 'bid',
       subjectIds: ids,
@@ -97,6 +100,9 @@ export default class ApiBidService {
   }
 
   static async getBidsMessages(ids) {
+    if (ids.length === 0) {
+      return;
+    }
     return await Server.post('/bids/discussion', {
       bidIds: ids,
     }).then(response => {

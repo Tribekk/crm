@@ -43,7 +43,6 @@ class BidIndividualDocumentService
             'title' => $documentPackage->title,
             'description' => $documentPackage->description,
             'is_required' => $documentPackage->is_required,
-            'is_individual' => true,
         ]);
         return BidDocumentService::get($bidDocument);
     }

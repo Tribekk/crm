@@ -5,14 +5,10 @@
       <filter-principal v-model="filter"/>
       <filter-summ v-model="filter"/>
       <filter-status v-model="filter.statuses" :statusAmount="statusAmount"/>
-      <filter-alleged-date-issue v-model="filter"/>
-      <filter-bank v-model="filter.banks"/>
       <filter-contract-type v-model="filter.contractTypes"/>
       <filter-bid-type v-model="filter.bgTypes"/>
       <filter-purchase v-model="filter"/>
-      <filter-delivery-states v-model="filter.deliveryStates" />
       <filter-urgency-level v-model="filter.urgencyLevels"/>
-
       <div class="cbox-tag">
         <input v-model="filter.favorite" type="checkbox" id="favorite">
         <label for="favorite">
@@ -50,7 +46,6 @@
 <script>
 
 import FilterContractType from "@app/Page/Bid/List/Filter/FilterContractType.vue";
-import FilterBank from "@app/Page/Bid/List/Filter/FilterBank.vue";
 import FilterStatus from "@app/Page/Bid/List/Filter/FilterStatus.vue";
 import FilterSumm from "@app/Page/Bid/List/Filter/FilterSumm.vue";
 import FilterPrincipal from "@app/Page/Bid/List/Filter/FilterPrincipal.vue";
@@ -58,16 +53,12 @@ import FilterBid from "@app/Page/Bid/List/Filter/FilterBid.vue";
 import SvgBookmark from "@app/components/svg/SvgBookmark.vue";
 import FilterBidType from "@app/Page/Bid/List/Filter/FilterBidType.vue";
 import FilterPurchase from "@app/Page/Bid/List/Filter/FilterPurchase.vue";
-import FilterAllegedDateIssue from "@app/Page/Bid/List/Filter/FilterAllegedDateIssue.vue";
-import FilterDeliveryStates from "@app/Page/Bid/List/Filter/FilterDeliveryStates.vue";
 import FilterUrgencyLevel from "@app/Page/Bid/List/Filter/FilterUrgencyLeve.vue";
 
 export default {
   name: "BidsFilterBlock",
   components: {
-    FilterDeliveryStates,
     FilterUrgencyLevel,
-    FilterAllegedDateIssue,
     FilterPurchase,
     FilterBidType,
     SvgBookmark,
@@ -75,7 +66,6 @@ export default {
     FilterPrincipal,
     FilterSumm,
     FilterStatus,
-    FilterBank,
     FilterContractType
   },
   props: {

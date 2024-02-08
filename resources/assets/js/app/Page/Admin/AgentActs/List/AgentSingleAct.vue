@@ -5,7 +5,7 @@
         Акт за {{ act.date }}
       </h2>
       <div class="flex items-center text-gray-400">
-        {{ act.agent.user.fio }}
+        {{ act.agent.fio }}
       </div>
     </div>
     <div class="grid grid-cols-12 gap-6 p-5">

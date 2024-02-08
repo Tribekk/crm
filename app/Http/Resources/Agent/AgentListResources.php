@@ -33,7 +33,7 @@ class AgentListResources extends JsonResource
             'lastPage' =>  $this->lastPage(),
             'total' => $this->total(),
             'itemsPerPage' => $this->perPage(),
-            'isCurator' =>  auth()::user()->hasRole('curator'),
+            'isCurator' =>  false,
             'items' => AgentListItemResources::collection($this->getCollection()),
         ];
     }

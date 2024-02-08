@@ -487,7 +487,7 @@ class PreviousFillingSource implements FillingSourceInterface
     public function get(): ?FullBidDto
     {
         $sourceBid = $this->getSourceBid();
-        Log::debug('НАСЛЕДУЕМ ИЗ ' . $sourceBid->number);
+
         if (!$sourceBid) {
             return null;
         }

@@ -102,7 +102,6 @@
         </div>
         <div class="col-12 col-md-3">
           <div class="form-group">
-            <label for="timezone">Часовой пояс</label>
             <yo-multi-select
               v-model="user.timezone"
               label="Часовой пояс"

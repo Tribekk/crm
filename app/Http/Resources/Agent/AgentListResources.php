@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Agent;
 
-use App\Helpers\Helper;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**

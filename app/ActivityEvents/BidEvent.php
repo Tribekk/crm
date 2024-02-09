@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\ActivityEvents;
 
 use App\Models\Bids\Bid;
-use App\Notifications\Events\ChangeBidStatusNotification;
 use Modules\BidLogger\BidLog;
 use Illuminate\Support\Facades\Auth;
 

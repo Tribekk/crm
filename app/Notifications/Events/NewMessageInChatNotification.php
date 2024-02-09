@@ -2,40 +2,38 @@
 
 namespace App\Notifications\Events;
 
+use App\Enums\UserTypeEnum;
 use App\Models\Bids\Bid;
+use App\Service\Bid\StatusNotificator\Messages\Mail\Immediate\ChatMessage;
 use Illuminate\Bus\Queueable;
-use App\Enums\BidStatusTitleEnum;
-use Illuminate\Support\HtmlString;
 use Illuminate\Notifications\Notification;
-use App\Channels\Firebase\FirebaseMessage;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use App\Notifications\Traits\MailConfigable;
 use Illuminate\Notifications\Messages\MailMessage;
-use App\Notifications\Contracts\CanHaveMailConfig;
-use App\Notifications\Events\Firebase\NewMessageInBidFirebaseNotification;
 
 /**
  * Class NewMessageInChatNotification
  *
  * @package App\Notifications
  */
-class NewMessageInChatNotification extends Notification implements ShouldQueue, CanHaveMailConfig
+class NewMessageInChatNotification extends Notification implements ShouldQueue
 {
-    use Queueable, MailConfigable;
+    use Queueable;
 
     /**
-     * @var \App\Models\Bid
+     * @var Bid
      */
-    private Bid $bid;
+    protected Bid $bid;
 
     /** @var string $message Текст сообщения */
     private string $message;
 
+    protected array $attr = [];
+
     /**
      * ChangeStatusNotification constructor.
      *
-     * @param \App\Models\Bid $bid
-     * @param string          $message
+     * @param Bid    $bid
+     * @param string $message
      */
     public function __construct(Bid $bid, string $message)
     {
@@ -48,11 +46,11 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
      *
      * @param mixed $notifiable
      *
-     * @return array|string
+     * @return array
      */
-    public function via($notifiable)
+    public function via(mixed $notifiable)
     {
-        $channel = ['database', 'fcm'];
+        $channel = ['database', 'mail'];
         if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
             $channel [] = 'mail';
         }
@@ -60,34 +58,37 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
     }
 
     /**
+     * Определите, нужно ли отправлять уведомление.
+     *
+     * @param  mixed $notifiable
+     * @param string $channel
+     *
+     * @return bool
+     */
+    public function shouldSend(mixed $notifiable, string $channel): bool
+    {
+        return match ($channel) {
+            'database' => $this->shouldSendDatabase($notifiable),
+            'mail' => $this->shouldSendMail($notifiable),
+            default => false,
+        };
+    }
+
+    /**
      * Build the mail representation of the notification.
      *
      * @param mixed $notifiable
      *
-     * @return null|\Illuminate\Notifications\Messages\MailMessage
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @return null|MailMessage
      */
     public function toMail(mixed $notifiable): ?MailMessage
     {
-        if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
-            $url = $this->getUrl();
-
-            $message = sprintf(
-                'Заявка %s, %s, ИНН %s, %s₽ - получено новое сообщение',
-                $this->bid->number_request,
-                $this->bid->principal->short_name,
-                $this->bid->principal->inn,
-                number_format($this->bid->exec_sum, 2, ', ', ' '),
-            );
-
-            return (new MailMessage())
-                ->subject($message)
-                ->line($message)
-                ->with(new HtmlString('<blockquote>' . $this->message . '</blockquote>'))
-                ->action('Открыть заявку', $url);
-        }
-        return null;
+        $message = sprintf(
+            'Получено новое сообщение по заявке №%s',
+            $this->bid->number_request,
+        );
+        $this->prepareData($notifiable);
+        return new ChatMessage($this->bid, $this->attr);
     }
 
     /**
@@ -99,7 +100,10 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
      */
     public function toArray(mixed $notifiable): array
     {
-        $url = $this->getUrl();
+        $role = UserTypeEnum::from($notifiable->type);
+        $url = $role->equals(UserTypeEnum::TYPE_EMPLOYEE())
+            ? config('app.url') . '/app/manager/bids/' . $this->bid->id
+            : config('app.url') . '/app/bids/' . $this->bid->id;
         return [
             'title' => 'Заявка ' . $this->bid->number_request,
             'message' => 'По заявке ' . $this->bid->number_request . ' новое сообщение от банка.',
@@ -110,52 +114,61 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
     }
 
     /**
+     * Подготовить данные для отправки email
+     *
      * @param mixed $notifiable
      *
-     * @return null|FirebaseMessage
+     * @return void
      */
-    public function toFcm(mixed $notifiable): ?FirebaseMessage
+    private function prepareData(mixed $notifiable): void
     {
-        FirebaseMessage::new();
-        if (!empty($this->bid->user->devices)) {
-            return FirebaseMessage::new()
-                ->setNotification(
-                    NewMessageInBidFirebaseNotification::make($this->bid->number_request)
-                )
-                ->setDevices($this->bid->user->devices)
-                ->setData(
-                    [
-                        'type' => 'bid',
-                        'meta' => json_encode(['bidId' => $this->bid->id,]),
-                    ]
-                );
+        $role = UserTypeEnum::from($notifiable->type);
+        if ($role->equals(UserTypeEnum::TYPE_EMPLOYEE())) {
+            $this->attr = [
+                'url' => config('app.url') . '/app/manager/bids/' . $this->bid->id,
+                'phone' => $this->bid->user->phone,
+                'email' => $this->bid->user->email,
+                'position' => 'Агент',
+                'fio' => $this->bid->user->fio,
+                'message' => $this->message,
+            ];
+        } elseif ($role->equals(UserTypeEnum::TYPE_AGENT())) {
+            $manager = $this->bid->manager ?? $this->bid->user->agent->manager;
+            $this->attr = [
+                'url' => config('app.url') . '/app/bids/' . $this->bid->id,
+                'phone' => $manager->phone,
+                'email' => $manager->email,
+                'position' => 'Менеджер',
+                'fio' => $manager->fio,
+                'message' => $this->message,
+            ];
         }
-        return null;
     }
 
     /**
+     * Определите, нужно ли отправлять уведомление: БД
      *
      * @param mixed $notifiable
      *
-     * @return array
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @return bool
      */
-    public function toTgBotAssistant(mixed $notifiable): array
+    private function shouldSendDatabase(mixed $notifiable): bool
     {
-        $url = $this->getUrl();
+        return true;
+    }
 
-        return [
-            'message' => 'По заявке *' . $this->bid->number_request . '* новое сообщение от банка: ' . PHP_EOL . PHP_EOL .
-                '_' . strip_tags($this->message) . '_',
-            'action' => [
-                    'type' => 'link',
-                    'text' => 'Открыть',
-                    'url' => $url,
-            ],
-            'meta' => [
-                'notifyType' => 'BID_NEW_MESSAGE',
-            ],
-        ];
+    /**
+     * Определите, нужно ли отправлять уведомление: Email
+     *
+     * @param mixed $notifiable
+     *
+     * @return bool
+     */
+    private function shouldSendMail(mixed $notifiable): bool
+    {
+        if (!($notifiable->receive_email ?? false)) {
+            return false;
+        }
+        return $notifiable->notification_settings['new_message'] ?? false;
     }
 }

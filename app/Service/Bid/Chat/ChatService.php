@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Service\Bid\Chat;
 
+use App\Enums\UserTypeEnum;
 use App\Models\User;
+use App\Notifications\Events\NewMessageInChatNotification;
 use Exception;
 use App\Models\Bids\Bid;
 use App\Models\Bids\BidMessage;
@@ -65,7 +67,7 @@ class ChatService
      * @return DiscussionMessageDto
      * @throws ClassNotFoundException
      */
-    public function postMessage(Bid $bid, CreateMessageDto $message): DiscussionMessageDto
+    public function postMessage(Bid $bid, CreateMessageDto $message, User $user): DiscussionMessageDto
     {
         $data = [
             'user_id' => $message->userId,
@@ -96,6 +98,14 @@ class ChatService
 
             $bidMessage->files_attached = $attachments;
             $bidMessage->save();
+        }
+
+        $role = UserTypeEnum::from($user->type);
+        if ($role->equals(UserTypeEnum::TYPE_EMPLOYEE())) {
+            $bid->user->notify(new NewMessageInChatNotification($bid, $bidMessage->message_text));
+        } elseif ($role->equals(UserTypeEnum::TYPE_AGENT())) {
+            $manager = $bid->manager ?? $bid->user->agent->manager;
+            $manager->notify(new NewMessageInChatNotification($bid, $bidMessage->message_text));
         }
 
         return (new Hydrator())->create(DiscussionMessageDto::class, [

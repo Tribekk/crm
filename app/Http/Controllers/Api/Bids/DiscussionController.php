@@ -58,7 +58,7 @@ class DiscussionController extends Controller
             'attachedFiles' => $request->get('attachedFiles'),
             'date' => now(),
         ]);
-        $message = $this->chatService->postMessage($bid, $data);
+        $message = $this->chatService->postMessage($bid, $data, $request->user());
 
         return ApiResponse::success(DiscussionMessageResource::make($message));
     }

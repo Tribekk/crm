@@ -2,11 +2,11 @@
 
 namespace App\Notifications\Events;
 
+use App\Enums\UserTypeEnum;
 use App\Models\Bids\Bid;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 
 /**
  * Class BidReleasedNotification
@@ -44,37 +44,8 @@ class BidReleasedNotification extends Notification implements ShouldQueue
      */
     public function via($notifiable)
     {
-        $channel = ['database', 'fcm'];
-        if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
-            $channel [] = 'mail';
-        }
+        $channel = ['database'];
         return $channel;
-    }
-
-    /**
-     * Build the mail representation of the notification.
-     *
-     * @param mixed $notifiable
-     *
-     * @return null|\Illuminate\Notifications\Messages\MailMessage
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
-     */
-    public function toMail(mixed $notifiable): ?MailMessage
-    {
-        if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
-            $uuid = \Ramsey\Uuid\Uuid::uuid7();
-            $url = config('app.url') . '/bids/' . $this->bid->id;
-
-            return (new MailMessage())
-                ->subject('Заявка ' . $this->bid->number_request)
-                ->line('Поздравляем! Заявка ' . $this->bid->number_request . ' была выдана.')
-                ->action('Открыть заявку', $url)
-                ->metadata('X-MAILER-STATS-SUBJECT-ID', $this->bid->id)
-                ->metadata('X-MAILER-STATS-SUBJECT-CLASS', Bid::class)
-                ->metadata('X-MAILER-STATS-MAIL-CLASS', $this::class);
-        }
-        return null;
     }
 
     /**
@@ -83,13 +54,13 @@ class BidReleasedNotification extends Notification implements ShouldQueue
      * @param mixed $notifiable
      *
      * @return array
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
      */
     public function toArray(mixed $notifiable): array
     {
-        $url = $this->getUrl();
-
+        $role = UserTypeEnum::from($notifiable->type);
+        $url = $role->equals(UserTypeEnum::TYPE_EMPLOYEE())
+            ? config('app.url') . '/app/manager/bids/' . $this->bid->id
+            : config('app.url') . '/app/bids/' . $this->bid->id;
         return [
             'title' => 'Заявка ' . $this->bid->number_request,
             'message' => 'Поздравляем! Заявка ' . $this->bid->number_request . ' была выдана.',
@@ -98,56 +69,4 @@ class BidReleasedNotification extends Notification implements ShouldQueue
             'type' => 'released',
         ];
     }
-
-    /**
-     *
-     * @param mixed $notifiable
-     *
-     * @return array
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
-     */
-    public function toTgBotAssistant(mixed $notifiable): array
-    {
-        $url = $this->getUrl();
-
-        return [
-            'message' => 'Поздравляем!🎉' . PHP_EOL . 'Заявка *' . $this->bid->number_request . '* была выдана.',
-            'action' => [
-                'type' => 'link',
-                'text' => 'Открыть',
-                'url' => $url,
-            ],
-            'meta' => [
-                'notifyType' => 'BID_RELEASED',
-            ],
-        ];
-    }
-
-    /**
-     * @param mixed $notifiable
-     *
-     * @return null|FirebaseMessage
-     */
-    public function toFcm(mixed $notifiable): ?FirebaseMessage
-    {
-        FirebaseMessage::new();
-        if (!empty($this->bid->user->devices)) {
-            return FirebaseMessage::new()
-                ->setNotification(
-                    BidReleasedFirebaseNotification::make(
-                        $this->bid->number_request
-                    )
-                )
-                ->setDevices($this->bid->user->devices)
-                ->setData(
-                    [
-                        'type' => 'bid',
-                        'meta' => json_encode(['bidId' => $this->bid->id,]),
-                    ]
-                );
-        }
-        return null;
-    }
-
 }

@@ -2,7 +2,6 @@
     @slot('header')
         @component('mail::header')
             @slot('url'){{ config('app.url') }}@endslot
-            YoFin
         @endcomponent
     @endslot
     @slot('body')
@@ -10,7 +9,6 @@
     @endslot
     @slot('footer')
         @component('mail::footer')
-            © {{ date('Y') }} YoFin
         @endcomponent
     @endslot
 @endcomponent

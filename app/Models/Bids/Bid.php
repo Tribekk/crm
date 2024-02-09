@@ -337,6 +337,10 @@ class Bid extends Model
     public function notify(Notification $instance): void
     {
         $this->user->notify($instance);
+        if ($this->manager) {
+            $this->manager->notify($instance);
+            return;
+        }
         if ($this->user->agent && $this->user->agent->manager) {
             $this->user->agent->manager->notify($instance);
         }

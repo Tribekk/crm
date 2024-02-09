@@ -7,15 +7,10 @@ namespace App\Repository\Statistics;
 use App\Models\User;
 use Carbon\Carbon;
 use App\Models\Bids\Bid;
-use App\Enums\UserTypeEnum;
 use App\Enums\BidStatusEnum;
 use App\Helpers\StatisticHelper;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Database\Eloquent\Builder;
-use function \count;
 
 /**
  * Class BidStatisticRepository
@@ -27,7 +22,7 @@ class BidStatisticRepository
     /**
      * Получение списка заявок для клиента/агента
      *
-     * @param int $userId
+     * @param string $userId
      *
      * @return array|Collection
      */
@@ -50,10 +45,11 @@ class BidStatisticRepository
     }
 
     /**
-     * @param int|string $userId
+     * @param string $userId
      * @param string $from
      * @param string $to
-     * @param User $targetUser - пользователь для которого формируем статистику
+     * @param User   $targetUser - пользователь для которого формируем статистику
+     *
      * @return array
      */
     public function getBidsByPeriod(string $userId, string $from, string $to, User $targetUser): array
@@ -78,13 +74,6 @@ class BidStatisticRepository
             ->limit(10)
             ->get();
 
-        $mode = 'agent';
-        if ($targetUser->isSubAgent() && isset($bid['subRewards']['sub_agent'])) {
-            $mode = 'sub_agent';
-        } else if ($targetUser->isAdmin()) {
-            $mode = 'main';
-        }
-
         $totalBids = Bid::query()
             ->select(['bids.exec_sum'])
             ->join('agent_users as au', 'au.user_id', '=', 'bids.user_id')
@@ -103,7 +92,7 @@ class BidStatisticRepository
     }
 
     /**
-     * @param int|string $userId
+     * @param string $userId
      *
      * @return array
      */
@@ -147,7 +136,7 @@ class BidStatisticRepository
      *
      * @param string|Carbon $dateStart
      * @param string|Carbon $dateEnd
-     * @param int           $userId
+     * @param string        $userId
      *
      * @return array
      */
@@ -176,7 +165,7 @@ class BidStatisticRepository
      *
      * @param string|Carbon $dateStart
      * @param string|Carbon $dateEnd
-     * @param int           $userId
+     * @param string        $userId
      *
      * @return array
      */
@@ -203,9 +192,9 @@ class BidStatisticRepository
     /**
      * Получение списка заявок для клиента/агента
      *
-     * @param \Carbon\Carbon|string $dateFrom
-     * @param \Carbon\Carbon|string $dateTo
-     * @param null|int              $userId
+     * @param Carbon|string $dateFrom
+     * @param Carbon|string $dateTo
+     * @param string|null   $userId
      *
      * @return array
      */
@@ -259,51 +248,9 @@ class BidStatisticRepository
     }
 
     /**
-     * @param \Carbon\Carbon|string $dateStart
-     * @param \Carbon\Carbon|string $dateEnd
-     * @param int                   $userId
-     *
-     * @return mixed
-     */
-    public function averageRates(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): mixed
-    {
-        $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
-        $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
-
-        $baseQuery = '
-        SELECT
-            count(
-							CASE WHEN bank_config.calc_reward_in_basic THEN
-									CASE WHEN basic_commission = final_commission THEN 1 END
-									ELSE
-									CASE WHEN reward_value+basic_commission = final_commission THEN 1 END
-							 END
-						) as basic,
-            count(
-							CASE WHEN bank_config.calc_reward_in_basic THEN
-									CASE WHEN basic_commission > final_commission THEN 1 END
-									ELSE
-									CASE WHEN reward_value+basic_commission < final_commission THEN 1 END
-							 END
-
-						) as downgrade
-            from bids
-            left join extended_bids on extended_bids.bid_id = bids.id
-            left join bank_config on bank_config.bank_slug = bids.bank_slug
-            INNER JOIN "commissions" ON "bids"."id" = "commissions"."bid_id"
-
-        ';
-        return DB::select(
-            $baseQuery .
-            'where bids.user_id=\'' . $userId . '\' and ' .
-            'release_date BETWEEN \'' . $start . '\' AND \'' . $end . '\''
-        )[0];
-    }
-
-    /**
-     * @param \Carbon\Carbon|string $dateStart
-     * @param \Carbon\Carbon|string $dateEnd
-     * @param int                   $userId
+     * @param Carbon|string $dateStart
+     * @param Carbon|string $dateEnd
+     * @param string        $userId
      *
      * @return array|int[]
      */
@@ -356,9 +303,9 @@ class BidStatisticRepository
     }
 
     /**
-     * @param \Carbon\Carbon|string $dateStart
-     * @param \Carbon\Carbon|string $dateEnd
-     * @param int                   $userId
+     * @param Carbon|string $dateStart
+     * @param Carbon|string $dateEnd
+     * @param string        $userId
      *
      * @return array|int[]
      */
@@ -411,9 +358,9 @@ class BidStatisticRepository
     }
 
     /**
-     * @param \Carbon\Carbon|string $dateStart
-     * @param \Carbon\Carbon|string $dateEnd
-     * @param int                   $userId
+     * @param Carbon|string $dateStart
+     * @param Carbon|string $dateEnd
+     * @param string        $userId
      *
      * @return array|int[]
      */
@@ -461,9 +408,9 @@ class BidStatisticRepository
     }
 
     /**
-     * @param \Carbon\Carbon|string $dateStart
-     * @param \Carbon\Carbon|string $dateEnd
-     * @param int                   $userId
+     * @param Carbon|string $dateStart
+     * @param Carbon|string $dateEnd
+     * @param string        $userId
      *
      * @return array
      */
@@ -506,48 +453,6 @@ class BidStatisticRepository
     }
 
     /**
-     * @param \Carbon\Carbon|string $dateStart
-     * @param \Carbon\Carbon|string $dateEnd
-     * @param int                   $userId
-     *
-     * @return array
-     */
-    public function getConversionByBank(Carbon|string $dateStart, Carbon|string $dateEnd, string $userId): array
-    {
-        $start = Carbon::parse($dateStart)->format('Y-m-d 00:00:01');
-        $end = Carbon::parse($dateEnd)->format('Y-m-d 23:59:59');
-
-        $resultQuery = Bid::query()
-            ->selectRaw('status, bank_slug, count(*)')
-            ->where('bank_slug', '!=', '')
-            ->where('user_id', '=', $userId)
-            ->whereBetween('created_at', [$start, $end])
-            ->groupByRaw('status, bank_slug')
-            ->get()
-            ->toArray();
-
-        if (empty($resultQuery)) {
-            return [];
-        }
-        $banks = collect($resultQuery)->groupBy('bank_slug');
-        $result = [];
-        foreach ($banks as $bankSlug => $value) {
-            $stat = collect($value)->groupBy('status');
-            $getByKey = fn ($key) => isset($stat[$key]) ? $stat[$key][0]['count'] : 0;
-
-            $released = $getByKey('7') + $getByKey('16');
-            $approval = $released + $getByKey('4') + $getByKey('5') + $getByKey('19') + $getByKey('6') + $getByKey('15');
-            $created = collect($stat)->sum('count');
-            $result[$bankSlug] = [
-                'released' => $released,
-                'approval' => $approval,
-                'created' => $created,
-            ];
-        }
-        return $result;
-    }
-
-    /**
      * @param Carbon|string $dateStart
      * @param Carbon|string $dateEnd
      * @param string        $userId
@@ -563,9 +468,9 @@ class BidStatisticRepository
     }
 
     /**
-     * @param \Carbon\Carbon|string $dateStart
-     * @param \Carbon\Carbon|string $dateEnd
-     * @param int                   $userId
+     * @param Carbon|string $dateStart
+     * @param Carbon|string $dateEnd
+     * @param string        $userId
      *
      * @return null|string
      */
@@ -588,9 +493,9 @@ class BidStatisticRepository
     }
 
     /**
-     * @param \Carbon\Carbon|string $dateStart
-     * @param \Carbon\Carbon|string $dateEnd
-     * @param int                   $userId
+     * @param Carbon|string $dateStart
+     * @param Carbon|string $dateEnd
+     * @param string        $userId
      *
      * @return null|int
      */

@@ -17,10 +17,10 @@ use Illuminate\Notifications\Notification;
 class ChangeAgentDataNotification extends Notification implements ShouldQueue
 {
     use Queueable;
-    
+
     /** @var \App\Models\AgentUser */
     private AgentUser $agent;
-    
+
     /**
      * ChangeAgentDataNotification constructor.
      *
@@ -30,7 +30,7 @@ class ChangeAgentDataNotification extends Notification implements ShouldQueue
     {
         $this->agent = $agentUser;
     }
-    
+
     /**
      * Get the notification's channels.
      *
@@ -45,7 +45,7 @@ class ChangeAgentDataNotification extends Notification implements ShouldQueue
         }
         return ['database'];
     }
-    
+
     /**
      * Build the mail representation of the notification.
      *
@@ -55,15 +55,15 @@ class ChangeAgentDataNotification extends Notification implements ShouldQueue
      */
     public function toMail(mixed $notifiable): MailMessage
     {
-        $url = config('app.front_url') . '/agents/' . $this->agent->id . '/profile';
+        $url = config('app.url') . '/agents/' . $this->agent->id . '/profile';
         $notify = (new MailMessage())
             ->subject('Изменение данных агента');
         $notify->line('У агента ' . $this->agent->entity->full_name . ' изменились личные данные.');
         $notify->action('Открыть профиль', $url);
-        
+
         return $notify;
     }
-    
+
     /**
      * Представление уведомления массивом для БД
      *
@@ -73,7 +73,7 @@ class ChangeAgentDataNotification extends Notification implements ShouldQueue
      */
     public function toArray(mixed $notifiable): array
     {
-        $url = config('app.front_url') . '/agents/' . $this->agent->id . '/profile';
+        $url = config('app.url') . '/agents/' . $this->agent->id . '/profile';
         return [
             'title' => 'Изменение данных агента',
             'message' => 'У агента ' . $this->agent->entity->full_name . ' изменились личные данные.',

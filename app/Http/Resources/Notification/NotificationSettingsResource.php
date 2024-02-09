@@ -7,11 +7,10 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class NotificationSettingsResource extends JsonResource
 {
-    public function toArray($request)
+    public function toArray($request): array
     {
         /** @var User $user */
         $user = $this->resource;
-
         return [
             'receive_email' => $user->receive_email,
             'receive_email_sub' => $user->receive_email_sub,

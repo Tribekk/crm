@@ -2,19 +2,15 @@
 
 namespace App\Notifications\Events;
 
-
+use App\Enums\RoleEnum;
+use App\Enums\UserTypeEnum;
 use App\Models\Bids\Bid;
-use App\Service\Bid\Notification\NotificationStatusesAdapter;
 use App\Service\Bid\StatusNotificator\Factories\Immediate\MailMessageFactory;
-use App\Service\Bid\StatusNotificator\Factories\Immediate\PushMessageFactory;
 use Illuminate\Bus\Queueable;
 use App\Enums\BidStatusTitleEnum;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
-use ClassTransformer\Exceptions\ClassNotFoundException;
-use ReflectionException;
 
 /**
  * Class ChangeStatusNotification
@@ -30,10 +26,12 @@ class ChangeBidStatusNotification extends Notification implements ShouldQueue
      */
     protected Bid $bid;
 
+    protected array $attr = [];
+
     /**
      * ChangeStatusNotification constructor.
      *
-     * @param \App\Models\Bid $bid
+     * @param Bid $bid
      */
     public function __construct(Bid $bid)
     {
@@ -44,15 +42,10 @@ class ChangeBidStatusNotification extends Notification implements ShouldQueue
      * @param mixed $notifiable
      *
      * @return array|string
-     * @throws ClassNotFoundException
-     * @throws ReflectionException
      */
-    public function via($notifiable): array|string
+    public function via(mixed $notifiable): array|string
     {
-        $channel = ['database', 'mail'];
-
-
-        return $channel;
+        return ['database', 'mail'];
     }
 
 
@@ -62,11 +55,10 @@ class ChangeBidStatusNotification extends Notification implements ShouldQueue
      * @param mixed $notifiable
      *
      * @return MailMessage
-     * @throws ClassNotFoundException
-     * @throws ReflectionException
      */
     public function toMail(mixed $notifiable): MailMessage
     {
+        $this->prepareData($notifiable);
         return $this->getMailMessage() ?? new MailMessage();
     }
 
@@ -89,45 +81,86 @@ class ChangeBidStatusNotification extends Notification implements ShouldQueue
         ];
     }
 
-
     /**
+     * Определите, нужно ли отправлять уведомление.
+     *
+     * @param  mixed $notifiable
+     * @param string $channel
+     *
      * @return bool
-     * @throws ClassNotFoundException
-     * @throws ReflectionException
      */
-    protected function isMailChannelAvailable(): bool
+    public function shouldSend(mixed $notifiable, string $channel): bool
     {
-        $rawStatuses = $this->bid->user->notification_settings['statuses'] ?? [];
-        $processedStatuses = (new NotificationStatusesAdapter($rawStatuses))->apply();
-
-        Log::debug(
-            sprintf('Заявка %d. Проверяем возможность отправки письма', $this->bid->id) . PHP_EOL,
-            [
-                'rawStatuses' => $rawStatuses, 'processedStatuses' => $processedStatuses, 'enabled' => $this->bid->user->receive_email,
-                'status' => $this->bid->status, 'hasMailMessage' => $this->getMailMessage() !== null,
-            ]
-        );
-
-        if ($this->getMailMessage() === null) {
-            return false;
-        }
-
-        return $this->bid->user->receive_email && in_array($this->bid->status, $processedStatuses);
+        return match ($channel) {
+            'database' => $this->shouldSendDatabase($notifiable),
+            'mail' => $this->shouldSendMail($notifiable),
+            default => false,
+        };
     }
-
 
     /**
      * @return MailMessage|null
-     * @throws ClassNotFoundException
-     * @throws ReflectionException
      */
     protected function getMailMessage(): ?MailMessage
     {
-        return (new MailMessageFactory($this->bid))->get();
+        return (new MailMessageFactory($this->bid, $this->attr))->get();
     }
 
-    protected function getPushMessage(): ?BaseMessage
+    /**
+     * Подготовить данные для отправки email
+     *
+     * @param mixed $notifiable
+     *
+     * @return void
+     */
+    private function prepareData(mixed $notifiable): void
     {
-        return (new PushMessageFactory($this->bid))->get();
+        $role = UserTypeEnum::from($notifiable->type);
+        if ($role->equals(UserTypeEnum::TYPE_EMPLOYEE())) {
+            $this->attr = [
+                'url' => config('app.url') . '/app/manager/bids/' . $this->bid->id,
+                'phone' => $this->bid->user->phone,
+                'email' => $this->bid->user->email,
+                'position' => 'Агент',
+                'fio' => $this->bid->user->fio,
+            ];
+        } elseif ($role->equals(UserTypeEnum::TYPE_AGENT())) {
+            $manager = $this->bid->manager ?? $this->bid->user->agent->manager;
+            $this->attr = [
+                'url' => config('app.url') . '/app/bids/' . $this->bid->id,
+                'phone' => $manager->phone,
+                'email' => $manager->email,
+                'position' => 'Менеджер',
+                'fio' => $manager->fio,
+            ];
+        }
+    }
+
+    /**
+     * Определите, нужно ли отправлять уведомление: БД
+     *
+     * @param mixed $notifiable
+     *
+     * @return bool
+     */
+    private function shouldSendDatabase(mixed $notifiable): bool
+    {
+        return true;
+    }
+
+    /**
+     * Определите, нужно ли отправлять уведомление: Email
+     *
+     * @param mixed $notifiable
+     *
+     * @return bool
+     */
+    private function shouldSendMail(mixed $notifiable): bool
+    {
+        if (!($notifiable->receive_email ?? false)) {
+            return false;
+        }
+        $statuses = $notifiable->notification_settings['statuses'] ?? [];
+        return in_array($this->bid->status, $statuses);
     }
 }

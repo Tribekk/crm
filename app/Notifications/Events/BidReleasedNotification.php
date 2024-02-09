@@ -40,15 +40,11 @@ class BidReleasedNotification extends Notification implements ShouldQueue
      *
      * @param mixed $notifiable
      *
-     * @return array|string
+     * @return array
      */
     public function via($notifiable)
     {
-        //$telegram = $this->bid->user->botByType('telegram', 'client');
         $channel = ['database', 'fcm'];
-        /*if ($telegram !== null) {
-            $channel [] = 'toTgAssistant';
-        }*/
         if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
             $channel [] = 'mail';
         }
@@ -68,12 +64,11 @@ class BidReleasedNotification extends Notification implements ShouldQueue
     {
         if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
             $uuid = \Ramsey\Uuid\Uuid::uuid7();
-            $url = config('app.front_url') . '/bids/' . $this->bid->id . '?utm_source=e-mail&utm_medium=pochta&utm_campaign=site&utm_content=button&utm_term=bid.released&mailUUid=' . $uuid;
+            $url = config('app.url') . '/bids/' . $this->bid->id;
 
             return (new MailMessage())
                 ->subject('Заявка ' . $this->bid->number_request)
                 ->line('Поздравляем! Заявка ' . $this->bid->number_request . ' была выдана.')
-                ->with(['mailUUid' => $uuid])
                 ->action('Открыть заявку', $url)
                 ->metadata('X-MAILER-STATS-SUBJECT-ID', $this->bid->id)
                 ->metadata('X-MAILER-STATS-SUBJECT-CLASS', Bid::class)

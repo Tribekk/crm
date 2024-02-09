@@ -44,8 +44,5 @@
         </tr>
     </table>
 </div>
-@if(isset($mailUUid))
-    <img src="{{config('app.url')}}/__mails/opened/{{$mailUUid}}" />
-@endif
 </body>
 </html>

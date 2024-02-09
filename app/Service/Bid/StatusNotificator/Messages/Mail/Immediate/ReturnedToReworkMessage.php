@@ -7,15 +7,15 @@ use App\Notifications\Mail\BidMailMessage;
 
 class ReturnedToReworkMessage extends BidMailMessage
 {
-    public function __construct(Bid $bid)
+    public function __construct(Bid $bid, array $attr = [])
     {
-        parent::__construct($bid);
+        parent::__construct($bid, $attr);
 
-        $this->subject = sprintf('Заявка %s Комментарий от Банка', $this->bid->number_request);
+        $this->subject = sprintf('Необходима доработка по заявке №%s', $this->bid->number_request);
 
         $this->introLines = [
-            sprintf('По Вашей заявке %s получено сообщение от Банка.', $this->bid->number_request),
-            $this->bid->extended->bank_comment
+            sprintf('Заявка №%s направлена менеджером в доработку', $this->bid->number_request),
+            sprintf('Причина доработки: %s', $this->bid->extended->bank_comment),
         ];
     }
 }

@@ -7,17 +7,14 @@ use App\Notifications\Mail\BidMailMessage;
 
 class BankDeclinedMessage extends BidMailMessage
 {
-    public function __construct(Bid $bid)
+    public function __construct(Bid $bid, array $attr = [])
     {
-        parent::__construct($bid);
+        parent::__construct($bid, $attr);
 
-        $this->subject = sprintf('Отказ по заявке %s', $this->bid->number_request);
+        $this->subject = sprintf('Отказ по заявке №%s ❌', $this->bid->number_request);
 
         $this->introLines = [
-            sprintf('К огромному сожалению, Ваша заявка %s отклонена.', $this->bid->number_request),
-            'Но мы решим любую проблему. Попробуем индивидуальное рассмотрение?'
+            sprintf('Заявка №%s отклонена', $this->bid->number_request),
         ];
-
-        $this->outroLines = ['Менеджер YoFin поможет подобрать самый подходящий продукт и самые выгодные условия!'];
     }
 }

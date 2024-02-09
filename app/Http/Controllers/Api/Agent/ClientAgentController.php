@@ -6,6 +6,7 @@ use App\Http\ApiResponse;
 use App\Http\Requests\Client\UpdateClientRequest;
 use App\Http\Resources\Client\ClientEntityResource;
 use App\Models\User;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use App\Service\Agent\AgentService;
@@ -39,7 +40,7 @@ class ClientAgentController extends Controller
      *
      * @param \Illuminate\Http\Request $request
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function show(Request $request): JsonResponse
     {
@@ -51,19 +52,18 @@ class ClientAgentController extends Controller
     /**
      * Изменить информацию об авторизованном агенте
      *
-     * @param \App\Http\Requests\Agent\UpdateAgentRequest $request
+     * @param UpdateAgentRequest $request
      *
-     * @return \Illuminate\Http\JsonResponse
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @return JsonResponse
+     * @throws ClassNotFoundException
      */
     public function update(UpdateAgentRequest $request): JsonResponse
     {
         $agent = Auth::user()->agent;
-        //'id' => 'required|int|exists:agent_users,id',
         $dto = ClassTransformer::transform(UpdateAgent::class, $request->toArray());
         $agent = $this->agentService->update($agent->id, $dto);
         if (!empty($agent->curator)) {
-            $agent->curator->notify(new  ChangeAgentDataNotification($agent));
+            $agent->curator->notify(new ChangeAgentDataNotification($agent));
         }
 
         return ApiResponse::success();

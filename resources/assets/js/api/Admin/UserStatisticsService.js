@@ -33,26 +33,6 @@ export default class UserStatisticsService {
       })
   }
 
-  static async getAverageRate(id, filter = {}) {
-    return await Server.getSerializer(`/users/${ id }/statistic/average-rate`, {...filter})
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async getFunnel(id, filter = {}) {
-    return await Server.getSerializer(`/users/${ id }/statistic/funnel`, {...filter})
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
   static async getPercentageReleased(id, filter = {}) {
     return await Server.getSerializer(`/users/${ id }/statistic/percentage-released`, {...filter})
       .then(response => {
@@ -65,16 +45,6 @@ export default class UserStatisticsService {
 
   static async getConversion(id, filter = {}) {
     return await Server.getSerializer(`/users/${ id }/statistic/conversion`, {...filter})
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
-  }
-
-  static async getIncome(id, filter = {}) {
-    return await Server.getSerializer(`/users/${ id }/statistic/income`, {...filter})
       .then(response => {
         return Promise.resolve(response.data.data);
       })

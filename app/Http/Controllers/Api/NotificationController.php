@@ -28,7 +28,7 @@ use function request;
 class NotificationController extends Controller
 {
     /**
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function create(): JsonResponse
     {
@@ -41,20 +41,20 @@ class NotificationController extends Controller
     /**
      * Получить настройки уведомлений пользователя
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getNotificationSettings(): JsonResponse
     {
         $user = Auth::user();
-        return ApiResponse::success(new NotificationSettingsResource($user));
+        return ApiResponse::success((new NotificationSettingsResource($user)));
     }
 
     /**
      * Получить уведомления пользователя
      *
-     * @param \App\Http\Requests\Notification\IndexRequest $request
+     * @param IndexRequest $request
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function index(IndexRequest $request): JsonResponse
     {
@@ -112,7 +112,7 @@ class NotificationController extends Controller
      *
      * @param \App\Http\Requests\Notification\UpdateRequest $request
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function update(UpdateRequest $request): JsonResponse
     {
@@ -135,7 +135,7 @@ class NotificationController extends Controller
     /**
      * Пометить уведомления как прочитанные
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function markRead(): JsonResponse
     {

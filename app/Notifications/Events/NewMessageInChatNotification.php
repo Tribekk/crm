@@ -52,11 +52,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue, 
      */
     public function via($notifiable)
     {
-        $telegram = $this->bid->user->botByType('telegram', 'client');
         $channel = ['database', 'fcm'];
-        if ($telegram !== null) {
-            $channel [] = 'toTgAssistant';
-        }
         if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
             $channel [] = 'mail';
         }

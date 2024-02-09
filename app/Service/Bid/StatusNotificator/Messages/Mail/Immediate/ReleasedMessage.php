@@ -4,28 +4,17 @@ namespace App\Service\Bid\StatusNotificator\Messages\Mail\Immediate;
 
 use App\Models\Bids\Bid;
 use App\Notifications\Mail\BidMailMessage;
-use Illuminate\Mail\Attachment;
-use Illuminate\Support\Facades\Storage;
 
 class ReleasedMessage extends BidMailMessage
 {
-    public function __construct(Bid $bid)
+    public function __construct(Bid $bid, array $attr = [])
     {
-        parent::__construct($bid);
+        parent::__construct($bid, $attr);
 
-        $this->subject = sprintf('Заявка %s выдана!🎉', $this->bid->number_request);
+        $this->subject = sprintf('Заявка №%s выдана! 🔥', $this->bid->number_request);
 
         $this->introLines = [
-            sprintf('Отличные новости! Заявка %s выдана', $this->bid->number_request),
-            'Благодарим вас за выбор YoFin'
+            sprintf('Отличные новости! Заявка №%s выдана', $this->bid->number_request)
         ];
-
-        $docExtract = $this->bid->document('doc_extract_file');
-
-        if ($docExtract->uploaded) {
-            $attachment = Attachment::fromPath(Storage::path($docExtract->path))
-                ->as('Выписка из реестра.docx');
-            $this->attach($attachment);
-        }
     }
 }

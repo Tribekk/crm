@@ -101,757 +101,778 @@ const ClientHistoryBid = () => import('@app/modules/Client/Bid/New/History/Index
 
 
 const router = new Router({
-    mode: "history",
-    base: 'app',
-    routes: [
-      {
-        name: "client-success-signing",
-        path: "/client/success-signing",
-        component: ClientSuccessSigning,
-        meta: {
-          title: "Успешно подписано!"
-        }
-      },
-      {
-        name: "social-telegram-connect",
-        path: "/auth/social/telegram/connect",
-        component: TelegramConnectIndex,
-        meta: {
-          title: "Подключение Telegram Бота"
-        }
-      },
-      {
-        // для мобилки
-        name: "news-view",
-        path: "/news/:id",
-        component: NewsShow,
-        props: true,
-      },
-      {
-        path: "/",
-        redirect: {name: "index"}
-      },
-      {
-        name: "index",
-        path: "/",
-        component: IndexPage,
-        meta: {
-          title: "Заявки"
-        }
-      },
-      {
-        name: "search-index",
-        path: "/search",
-        component: SearchResultIndex,
-        meta: {
-          title: "Результат поиска"
-        }
-      },
-      {
-        name: "notification-index",
-        path: "/notification",
-        component: Notification,
-        meta: {
-          title: "Уведомления"
-        }
-      },
-      {
-        path: "/sign-bid/:hash",
-        name: "sign-bid-by-hash",
-      },
-      {
-        name: "bid-list",
-        path: "/bids",
-        component: BidListIndex,
-        meta: {
-          title: "Заявки"
-        }
-      },
-      {
-        name: "manager-bid-list",
-        path: "/manager/bids",
-        component: ManagerBidListIndex,
-        meta: {
-          title: "Заявки"
-        }
-      },
-
-      {
-        path: "/manager/bids/:id",
-        name: "manager-bid-index",
-        component: ManagerBidIndex,
-        meta: {
-          isManualRedirect: true,
-          isBidSubPage: true,
-        },
-        children: [
-          {
-            path: "history",
-            name: "manager-bid-history",
-            component: ClientHistoryBid,
-            meta: {
-              auth: true,
-              title: "История заявки",
-              isBidSubPage: true,
-            }
-          },
-          {
-            path: "questionnaire",
-            name: "manager-bid",
-            component: ManagerBidQuestionnaire,
-            meta: {
-              title: 'Анкета',
-              isBidSubPage: true,
+        mode: "history",
+        base: 'app',
+        routes: [
+            {
+                name: "client-success-signing",
+                path: "/client/success-signing",
+                component: ClientSuccessSigning,
+                meta: {
+                    title: "Успешно подписано!"
+                }
             },
-          },
-          {
-            path: "balances",
-            name: "manager-bid-balances",
-            component: ManagerBidBalances,
-            meta: {
-              title: 'Балансы',
-              isBidSubPage: true,
+            {
+                name: "social-telegram-connect",
+                path: "/auth/social/telegram/connect",
+                component: TelegramConnectIndex,
+                meta: {
+                    title: "Подключение Telegram Бота"
+                }
             },
-          },
-          {
-            path: "documents",
-            name: "manager-bid-documents",
-            component: ManagerBidDocuments,
-            meta: {
-              title: 'Документы',
-              isBidSubPage: true,
+            {
+                // для мобилки
+                name: "news-view",
+                path: "/news/:id",
+                component: NewsShow,
+                props: true,
             },
-          },
-          {
-            path: "discussions",
-            name: "manager-bid-discussions",
-            component: ManagerBidDiscussions,
-            meta: {
-              title: 'Чат',
-              isBidSubPage: true,
-            },
-          },
-          {
-            path: "comment",
-            name: "bid-manager-comment",
-            component: ManagerBidComments,
-            meta: {
-              title: "Комментарий Заявки",
-              isBidSubPage: true,
-            }
-          },
-          {
-            path: "scoring",
-            name: "bid-manager-scoring",
-            component: ManagerBidScoring,
-            meta: {
-              title: "Комментарий Заявки",
-              isBidSubPage: true,
-            }
-          },
-          {
-            path: "control-panel",
-            name: "bid-control-panel",
-            component: ManagerBidControlPanel,
-            meta: {
-              userTypes: ["admin"],
-              title: "Панель управления",
-              isBidSubPage: true,
-            }
-          },
-        ]
-      },
-
-      {
-        path: "/bids/:id",
-        name: "client-bid-index-new",
-        component: ClientBidIndex,
-        meta: {
-          isManualRedirect: true,
-          isBidSubPage: true,
-        },
-        children: [
-          {
-            path: "history",
-            name: "bid-history-new",
-            component: ClientHistoryBid,
-            meta: {
-              auth: true,
-              title: "История заявки",
-              isBidSubPage: true,
-            }
-          },
-          {
-            path: "questionnaire",
-            name: "client-bid-new",
-            component: ClientQuestionnaire,
-            meta: {
-              title: 'Анкета',
-              isBidSubPage: true,
-            },
-          },
-          {
-            path: "balances",
-            name: "client-bid-new-balances",
-            component: ClientBalances,
-            meta: {
-              title: 'Балансы',
-              isBidSubPage: true,
-            },
-          },
-          {
-            path: "documents",
-            name: "client-bid-new-documents",
-            component: ClientDocuments,
-            meta: {
-              title: 'Документы',
-              isBidSubPage: true,
-            },
-          },
-          {
-            path: "offer",
-            name: "client-bid-new-offer",
-            component: ClientOffer,
-            meta: {
-              title: 'Выпуск',
-              isBidSubPage: true,
-            },
-          },
-          {
-            path: "discussions",
-            name: "client-bid-new-discussions",
-            component: ClientDiscussions,
-            meta: {
-              title: 'Чат',
-              isBidSubPage: true,
-            },
-          },
-          {
-            path: "comment",
-            name: "bid-comment",
-            component: BidComments,
-            meta: {
-              title: "Комментарий Заявки",
-              isBidSubPage: true,
-            }
-          },
-          {
-            path: "control-panel",
-            name: "bid-control-panel",
-            component: BidControlPanel,
-            meta: {
-              userTypes: ["admin"],
-              title: "Панель управления",
-              isBidSubPage: true,
-            }
-          },
-        ]
-      },
-
-      {
-        name: "create-bid",
-        path: "/products/new",
-        component: SelectNewProduct,
-        meta: {
-          userTypes: ["entity", "agent", "sub_agent"],
-          title: "Выбор продукта"
-        }
-      },
-      {
-        name: "create-bid-bg",
-        path: "/products/new/bg",
-        component: CreateBg,
-        meta: {
-          title: "Создание заявки"
-        }
-      },
-      {
-        name: "create-bid-bg-classic",
-        path: "/products/new/bg/classic",
-        component: CreateBgClassic,
-        meta: {
-          title: "Создание заявки на БГ"
-        }
-      },
-      {
-        name: "create-bid-bg-commercial",
-        path: "/products/new/bg/commercial",
-        component: CreateBgCommercial,
-        meta: {
-          title: "Создание заявки на КБГ"
-        }
-      },
-      {
-        name: "create-bid-bg-corp",
-        path: "/products/new/bg/corp",
-        component: CreateBgCorp,
-        meta: {
-          title: "Создание заявки на КБГ"
-        }
-      },
-      {
-        name: "create-bid-credit",
-        path: "/products/new/credit",
-        component: CreateCredit,
-        meta: {
-          title: "Создание заявки"
-        }
-      },
-      {
-        name: "create-credit-bank",
-        path: "/products/new/credit/bank",
-        component: CreateCreditBank,
-        meta: {
-          title: "Создание заявки на КИК"
-        }
-      },
-      {
-        name: "create-credit-for-funds-refill",
-        path: "/products/new/credit/funds-refill",
-        component: CreateCreditForFundsRefill,
-        meta: {
-          title: "Создание заявки на КОС"
-        }
-      },
-      {
-        name: "create-corporate-credit",
-        path: "/products/new/credit/corporate",
-        component: CreateCorporateCredit,
-        meta: {
-          title: "Создание заявки на корпоративный кредит"
-        }
-      },
-      {
-        name: "create-leasing",
-        path: "/products/new/credit/leasing",
-        component: CreateLeasing,
-        meta: {
-          title: "Создание заявки на лизинг"
-        }
-      },
-      {
-        name: "create-craud-credit",
-        path: "/products/new/credit/craud",
-        component: CreateCraudCredit,
-        meta: {
-          title: "Создание заявки на КраудКредит"
-        }
-      },
-      {
-        name: "setting-index",
-        path: "/settings",
-        component: SettingsIndex,
-        redirect: {name: "settings-view-profile"},
-        meta: {
-          title: "Настройки"
-        },
-        children: [
-          {
-            path: "/",
-            redirect: {name: "settings-view-profile"}
-          },
-          {
-            path: "profile",
-            title: "Профиль",
-            name: "settings-view-profile",
-            component: SettingsProfile
-          },
-          {
-            path: "notifications",
-            title: "Уведомления",
-            name: "settings-view-notifications",
-            component: SettingsNotifications
-          },
-          {
-            path: "entity",
-            title: "Организация",
-            name: "settings-view-entity",
-            component: EntitySettingsFactory
-          },
-          {
-            path: "security",
-            name: "settings-view-security",
-            title: "Безопасность",
-            component: SecurityPage
-          },
-        ]
-      },
-
-      {
-        path: "/acts",
-        name: "agent-act-index",
-        component: AgentsActShowActs,
-        meta: {
-          title: "Акты",
-          userTypes: ["agent"]
-        }
-      },
-      {
-        path: "/agents/acts",
-        name: "admin-agent-act-index",
-        component: AdminAgentsActShowActs,
-        meta: {
-          title: "Акты",
-          userTypes: ["agent"]
-        }
-      },
-      {
-        name: "entities",
-        path: "/entity",
-        component: EntitiesIndex,
-        meta: {
-          title: "Клиенты"
-        }
-      },
-      {
-        name: "entity",
-        path: "/entity/:id",
-        component: EntityDetails,
-        meta: {
-          title: "Клиенты"
-        },
-      },
-      {
-        name: "agents-index",
-        path: "/agents",
-        component: AgentsIndex,
-        meta: {
-          auth: true,
-          title: "Агенты",
-          permissions: ["agents.read"]
-        }
-      },
-      {
-        name: "agents-create",
-        path: "/agents/create",
-        component: CreateAgentsIndex,
-        meta: {
-          auth: true,
-          title: "Создание агента",
-          permissions: ["agents.create"]
-        }
-      },
-      {
-        name: "agents-view",
-        path: "/agents/:id",
-        component: AgentsShow,
-        meta: {
-          auth: true,
-          title: "Агент",
-          permissions: ["agents.read"]
-        },
-        children: [
-          {
-            path: "",
-            redirect: {name: "agents-view-analytics"}
-          },
-          {
-            path: "/",
-            redirect: {name: "agents-view-analytics"}
-          },
-          {
-            path: "profile",
-            name: "agents-view-profile",
-            component: AgentsShowProfile,
-            children: [
-              {
-                path: "",
-                redirect: {name: "agents-view-profile-basic"}
-              },
-              {
+            {
                 path: "/",
-                redirect: {name: "agents-view-profile-basic"}
-              },
-              {
-                path: "basic",
-                name: "agents-view-profile-basic",
-                component: AgentsShowProfileBasicInfo,
-              },
-            ]
-          },
-          {
-            path: "acts",
-            name: "agents-view-act",
-            component: AgentsShowActsByAgent,
-            permissions: ["agent-acts.read"]
-          },
-          {
-            path: "analytics",
-            name: "agents-view-analytics",
-            component: AgentsShowAnalytics
-          },
+                redirect: {name: "index"}
+            },
+            {
+                name: "index",
+                path: "/",
+                component: IndexPage,
+                meta: {
+                    title: "Заявки"
+                }
+            },
+            {
+                name: "search-index",
+                path: "/search",
+                component: SearchResultIndex,
+                meta: {
+                    title: "Результат поиска"
+                }
+            },
+            {
+                name: "notification-index",
+                path: "/notification",
+                component: Notification,
+                meta: {
+                    title: "Уведомления"
+                }
+            },
+            {
+                path: "/sign-bid/:hash",
+                name: "sign-bid-by-hash",
+            },
+            {
+                name: "bid-list",
+                path: "/bids",
+                component: BidListIndex,
+                meta: {
+                    title: "Заявки"
+                }
+            },
+            {
+                name: "manager-bid-list",
+                path: "/manager/bids",
+                component: ManagerBidListIndex,
+                meta: {
+                    title: "Заявки"
+                }
+            },
+
+            {
+                path: "/manager/bids/:id",
+                name: "manager-bid-index",
+                component: ManagerBidIndex,
+                meta: {
+                    isManualRedirect: true,
+                    isBidSubPage: true,
+                },
+                children: [
+                    {
+                        path: "history",
+                        name: "manager-bid-history",
+                        component: ClientHistoryBid,
+                        meta: {
+                            auth: true,
+                            title: "История заявки",
+                            isBidSubPage: true,
+                        }
+                    },
+                    {
+                        path: "questionnaire",
+                        name: "manager-bid",
+                        component: ManagerBidQuestionnaire,
+                        meta: {
+                            title: 'Анкета',
+                            isBidSubPage: true,
+                            rules: {
+                                'employee': 'manager-bid',
+                                'agent': 'client-bid-new',
+                            },
+                        },
+                    },
+                    {
+                        path: "balances",
+                        name: "manager-bid-balances",
+                        component: ManagerBidBalances,
+                        meta: {
+                            title: 'Балансы',
+                            isBidSubPage: true,
+                        },
+                    },
+                    {
+                        path: "documents",
+                        name: "manager-bid-documents",
+                        component: ManagerBidDocuments,
+                        meta: {
+                            title: 'Документы',
+                            isBidSubPage: true,
+                        },
+                    },
+                    {
+                        path: "discussions",
+                        name: "manager-bid-discussions",
+                        component: ManagerBidDiscussions,
+                        meta: {
+                            title: 'Чат',
+                            isBidSubPage: true,
+                        },
+                    },
+                    {
+                        path: "comment",
+                        name: "bid-manager-comment",
+                        component: ManagerBidComments,
+                        meta: {
+                            title: "Комментарий Заявки",
+                            isBidSubPage: true,
+                        }
+                    },
+                    {
+                        path: "scoring",
+                        name: "bid-manager-scoring",
+                        component: ManagerBidScoring,
+                        meta: {
+                            title: "Комментарий Заявки",
+                            isBidSubPage: true,
+                        }
+                    },
+                    {
+                        path: "control-panel",
+                        name: "bid-control-panel",
+                        component: ManagerBidControlPanel,
+                        meta: {
+                            title: "Панель управления",
+                            isBidSubPage: true,
+                        }
+                    },
+                ]
+            },
+
+            {
+                path: "/bids/:id",
+                name: "client-bid-index-new",
+                component: ClientBidIndex,
+                meta: {
+                    isManualRedirect: true,
+                    isBidSubPage: true,
+                },
+                children: [
+                    {
+                        path: "history",
+                        name: "bid-history-new",
+                        component: ClientHistoryBid,
+                        meta: {
+                            auth: true,
+                            title: "История заявки",
+                            isBidSubPage: true,
+                        }
+                    },
+                    {
+                        path: "questionnaire",
+                        name: "client-bid-new",
+                        component: ClientQuestionnaire,
+                        meta: {
+                            title: 'Анкета',
+                            isBidSubPage: true,
+                            rules: {
+                                'employee': 'manager-bid',
+                                'agent': 'client-bid-new',
+                            },
+                        },
+                    },
+                    {
+                        path: "balances",
+                        name: "client-bid-new-balances",
+                        component: ClientBalances,
+                        meta: {
+                            title: 'Балансы',
+                            isBidSubPage: true,
+                        },
+                    },
+                    {
+                        path: "documents",
+                        name: "client-bid-new-documents",
+                        component: ClientDocuments,
+                        meta: {
+                            title: 'Документы',
+                            isBidSubPage: true,
+                        },
+                    },
+                    {
+                        path: "offer",
+                        name: "client-bid-new-offer",
+                        component: ClientOffer,
+                        meta: {
+                            title: 'Выпуск',
+                            isBidSubPage: true,
+                        },
+                    },
+                    {
+                        path: "discussions",
+                        name: "client-bid-new-discussions",
+                        component: ClientDiscussions,
+                        meta: {
+                            title: 'Чат',
+                            isBidSubPage: true,
+                        },
+                    },
+                    {
+                        path: "comment",
+                        name: "bid-comment",
+                        component: BidComments,
+                        meta: {
+                            title: "Комментарий Заявки",
+                            isBidSubPage: true,
+                        }
+                    },
+                    {
+                        path: "control-panel",
+                        name: "bid-control-panel",
+                        component: BidControlPanel,
+                        meta: {
+                            userTypes: ["admin"],
+                            title: "Панель управления",
+                            isBidSubPage: true,
+                        }
+                    },
+                ]
+            },
+
+            {
+                name: "create-bid",
+                path: "/products/new",
+                component: SelectNewProduct,
+                meta: {
+                    userTypes: ["entity", "agent", "sub_agent"],
+                    title: "Выбор продукта"
+                }
+            },
+            {
+                name: "create-bid-bg",
+                path: "/products/new/bg",
+                component: CreateBg,
+                meta: {
+                    title: "Создание заявки"
+                }
+            },
+            {
+                name: "create-bid-bg-classic",
+                path: "/products/new/bg/classic",
+                component: CreateBgClassic,
+                meta: {
+                    title: "Создание заявки на БГ"
+                }
+            },
+            {
+                name: "create-bid-bg-commercial",
+                path: "/products/new/bg/commercial",
+                component: CreateBgCommercial,
+                meta: {
+                    title: "Создание заявки на КБГ"
+                }
+            },
+            {
+                name: "create-bid-bg-corp",
+                path: "/products/new/bg/corp",
+                component: CreateBgCorp,
+                meta: {
+                    title: "Создание заявки на КБГ"
+                }
+            },
+            {
+                name: "create-bid-credit",
+                path: "/products/new/credit",
+                component: CreateCredit,
+                meta: {
+                    title: "Создание заявки"
+                }
+            },
+            {
+                name: "create-credit-bank",
+                path: "/products/new/credit/bank",
+                component: CreateCreditBank,
+                meta: {
+                    title: "Создание заявки на КИК"
+                }
+            },
+            {
+                name: "create-credit-for-funds-refill",
+                path: "/products/new/credit/funds-refill",
+                component: CreateCreditForFundsRefill,
+                meta: {
+                    title: "Создание заявки на КОС"
+                }
+            },
+            {
+                name: "create-corporate-credit",
+                path: "/products/new/credit/corporate",
+                component: CreateCorporateCredit,
+                meta: {
+                    title: "Создание заявки на корпоративный кредит"
+                }
+            },
+            {
+                name: "create-leasing",
+                path: "/products/new/credit/leasing",
+                component: CreateLeasing,
+                meta: {
+                    title: "Создание заявки на лизинг"
+                }
+            },
+            {
+                name: "create-craud-credit",
+                path: "/products/new/credit/craud",
+                component: CreateCraudCredit,
+                meta: {
+                    title: "Создание заявки на КраудКредит"
+                }
+            },
+            {
+                name: "setting-index",
+                path: "/settings",
+                component: SettingsIndex,
+                redirect: {name: "settings-view-profile"},
+                meta: {
+                    title: "Настройки"
+                },
+                children: [
+                    {
+                        path: "/",
+                        redirect: {name: "settings-view-profile"}
+                    },
+                    {
+                        path: "profile",
+                        title: "Профиль",
+                        name: "settings-view-profile",
+                        component: SettingsProfile
+                    },
+                    {
+                        path: "notifications",
+                        title: "Уведомления",
+                        name: "settings-view-notifications",
+                        component: SettingsNotifications
+                    },
+                    {
+                        path: "entity",
+                        title: "Организация",
+                        name: "settings-view-entity",
+                        component: EntitySettingsFactory
+                    },
+                    {
+                        path: "security",
+                        name: "settings-view-security",
+                        title: "Безопасность",
+                        component: SecurityPage
+                    },
+                ]
+            },
+
+            {
+                path: "/acts",
+                name: "agent-act-index",
+                component: AgentsActShowActs,
+                meta: {
+                    title: "Акты",
+                    userTypes: ["agent"]
+                }
+            },
+            {
+                path: "/agents/acts",
+                name: "admin-agent-act-index",
+                component: AdminAgentsActShowActs,
+                meta: {
+                    title: "Акты",
+                    userTypes: ["agent"]
+                }
+            },
+            {
+                name: "entities",
+                path: "/entity",
+                component: EntitiesIndex,
+                meta: {
+                    title: "Клиенты"
+                }
+            },
+            {
+                name: "entity",
+                path: "/entity/:id",
+                component: EntityDetails,
+                meta: {
+                    title: "Клиенты"
+                },
+            },
+            {
+                name: "agents-index",
+                path: "/agents",
+                component: AgentsIndex,
+                meta: {
+                    auth: true,
+                    title: "Агенты",
+                    permissions: ["agents.read"]
+                }
+            },
+            {
+                name: "agents-create",
+                path: "/agents/create",
+                component: CreateAgentsIndex,
+                meta: {
+                    auth: true,
+                    title: "Создание агента",
+                    permissions: ["agents.create"]
+                }
+            },
+            {
+                name: "agents-view",
+                path: "/agents/:id",
+                component: AgentsShow,
+                meta: {
+                    auth: true,
+                    title: "Агент",
+                    permissions: ["agents.read"]
+                },
+                children: [
+                    {
+                        path: "",
+                        redirect: {name: "agents-view-analytics"}
+                    },
+                    {
+                        path: "/",
+                        redirect: {name: "agents-view-analytics"}
+                    },
+                    {
+                        path: "profile",
+                        name: "agents-view-profile",
+                        component: AgentsShowProfile,
+                        children: [
+                            {
+                                path: "",
+                                redirect: {name: "agents-view-profile-basic"}
+                            },
+                            {
+                                path: "/",
+                                redirect: {name: "agents-view-profile-basic"}
+                            },
+                            {
+                                path: "basic",
+                                name: "agents-view-profile-basic",
+                                component: AgentsShowProfileBasicInfo,
+                            },
+                        ]
+                    },
+                    {
+                        path: "acts",
+                        name: "agents-view-act",
+                        component: AgentsShowActsByAgent,
+                        permissions: ["agent-acts.read"]
+                    },
+                    {
+                        path: "analytics",
+                        name: "agents-view-analytics",
+                        component: AgentsShowAnalytics
+                    },
+                ]
+            },
+            {
+                name: "employees-index",
+                path: "/employees",
+                component: UsersList,
+                meta: {
+                    title: "Сотрудники"
+                }
+            },
+            {
+                name: "employees-create",
+                path: "/employees/create",
+                component: UsersCreate,
+                meta: {
+                    auth: true,
+                    title: "Создание пользователя",
+                    permissions: ["users.create"]
+                }
+            },
+            {
+                name: "employees-view",
+                path: "/employees/:id",
+                component: UsersShow,
+                meta: {
+                    auth: true,
+                    title: "Пользователь",
+                    permissions: ["users.read"]
+                },
+                children: [
+                    {
+                        path: "/",
+                        redirect: {name: "employees-view-profile"}
+                    },
+                    {
+                        path: "profile",
+                        name: "employees-view-profile",
+                        component: UsersShowProfile
+                    },
+                    {
+                        path: "permissions",
+                        name: "employees-view-permissions",
+                        component: UsersShowPermission
+                    },
+                ]
+            },
+            {
+                name: "project-settings-index",
+                path: "/project/settings",
+                component: ProjectSettingsIndex,
+                meta: {
+                    auth: true,
+                    title: "Настройки",
+                    permissions: ["project-setting.read"]
+                }
+            },
+            {
+                name: "project-feedback-setting-index",
+                path: "/project/settings/feedback",
+                component: FeedbackSettingIndex,
+                meta: {
+                    auth: true,
+                    title: "Настройки",
+                    permissions: ["project-setting.read"]
+                }
+            },
+            {
+                name: "project-feedback-jivo-setting-index",
+                path: "/project/settings/feedback/jivo",
+                component: FeedbackSettingJivoIndex,
+                meta: {
+                    auth: true,
+                    title: "Настройки",
+                    permissions: ["project-setting.read"]
+                }
+            },
+            {
+                name: "project-crm-setting-index",
+                path: "/project/settings/crm",
+                component: CrmSettingIndex,
+                meta: {
+                    auth: true,
+                    title: "Настройки",
+                    permissions: ["project-setting.read"]
+                }
+            },
+            {
+                name: "project-mailing-setting-index",
+                path: "/project/settings/mailing",
+                component: MailingSettingIndex,
+                meta: {
+                    auth: true,
+                    title: "Настройки",
+                    permissions: ["project-setting.read"]
+                }
+            },
+            {
+                name: "project-source-setting-index",
+                path: "/project/settings/source",
+                component: SourceSettingIndex,
+                meta: {
+                    title: "Настройки",
+                }
+            },
+            {
+                name: "project-metrika-setting-index",
+                path: "/project/settings/metrika",
+                component: MetrikaSettingIndex,
+                meta: {
+                    title: "Настройки",
+                }
+            },
+            {
+                name: "project-metrika-yandex-setting-index",
+                path: "/project/settings/metrika/yandex",
+                component: MetrikaYandexSettingIndex,
+                meta: {
+                    auth: true,
+                    title: "Настройки",
+                    permissions: ["project-setting.read"]
+                }
+            },
+            {
+                name: "project-metrika-google-setting-index",
+                path: "/project/settings/metrika/google",
+                component: MetrikaGoogleSettingIndex,
+                meta: {
+                    title: "Настройки",
+                }
+            },
+            {
+                name: 'news-index',
+                path: '/news',
+                component: NewsIndex,
+                meta: {
+                    title: 'Новости',
+                },
+            },
+            {
+                name: 'news-create',
+                path: '/news/create',
+                component: NewsCreate,
+                meta: {
+                    title: 'Создание новости',
+                },
+            },
+            {
+                name: 'news-update',
+                path: '/news/:id',
+                component: NewsUpdate,
+                meta: {
+                    title: 'Редактирование новости',
+                },
+            },
+            {
+                name: "contacts",
+                path: "/contacts",
+                component: Contacts,
+                meta: {
+                    title: "Контакты"
+                }
+            },
+            {
+                name: 'banks-documents',
+                path: '/banks/documents',
+                component: BanksDocuments,
+                meta: {
+                    title: 'Документы банков',
+                },
+            },
+            {
+                name: 'banks-conditions',
+                path: '/banks/conditions',
+                component: BanksConditions,
+                meta: {
+                    userTypes: ["entity", "agent", "admin"],
+                    title: 'Условия банков',
+                },
+            },
+            {
+                path: "/articles/:id",
+                component: ArticleShow,
+                name: "articles-show",
+                meta: {
+                    title: "Новость"
+                }
+            },
+            {
+                name: 'my-clients-index',
+                path: '/clients',
+                component: MyClientsIndex,
+                meta: {
+                    title: 'Мои клиенты',
+                },
+            },
+            {
+                name: 'my-clients-create',
+                path: '/clients/create',
+                component: MyClientsForm,
+                meta: {
+                    title: 'Мои клиенты - Добавить клиента',
+                },
+            },
+            {
+                name: "activity-user-index",
+                path: "/history/activity/user",
+                component: ActivityUserIndex,
+                meta: {
+                    title: "Активность пользователей",
+                    permissions: ["log-activity.read"]
+                }
+            },
+            {
+                name: 'my-clients-edit',
+                path: '/clients/edit',
+                component: MyClientsForm,
+                meta: {
+                    title: 'Мои клиенты - Редактировать черновик',
+                },
+            },
+            {
+                path: "/error/session-already-exists",
+                component: ErrorSessionAlreadyExists,
+                name: "session-already-exists",
+                meta: {
+                    title: "Вы уже авторизованы"
+                }
+            },
+            {
+                path: "/error/403",
+                component: Error403,
+                name: "error403",
+                meta: {
+                    title: "Доступ запрещен"
+                }
+            },
+            {
+                path: "*",
+                component: Error404,
+                name: "error404",
+                meta: {
+                    title: "Страница не найдена"
+                }
+            },
         ]
-      },
-      {
-        name: "employees-index",
-        path: "/employees",
-        component: UsersList,
-        meta: {
-          title: "Сотрудники"
-        }
-      },
-      {
-        name: "employees-create",
-        path: "/employees/create",
-        component: UsersCreate,
-        meta: {
-          auth: true,
-          title: "Создание пользователя",
-          permissions: ["users.create"]
-        }
-      },
-      {
-        name: "employees-view",
-        path: "/employees/:id",
-        component: UsersShow,
-        meta: {
-          auth: true,
-          title: "Пользователь",
-          permissions: ["users.read"]
-        },
-        children: [
-          {
-            path: "/",
-            redirect: {name: "employees-view-profile"}
-          },
-          {
-            path: "profile",
-            name: "employees-view-profile",
-            component: UsersShowProfile
-          },
-          {
-            path: "permissions",
-            name: "employees-view-permissions",
-            component: UsersShowPermission
-          },
-        ]
-      },
-      {
-        name: "project-settings-index",
-        path: "/project/settings",
-        component: ProjectSettingsIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"]
-        }
-      },
-      {
-        name: "project-feedback-setting-index",
-        path: "/project/settings/feedback",
-        component: FeedbackSettingIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"]
-        }
-      },
-      {
-        name: "project-feedback-jivo-setting-index",
-        path: "/project/settings/feedback/jivo",
-        component: FeedbackSettingJivoIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"]
-        }
-      },
-      {
-        name: "project-crm-setting-index",
-        path: "/project/settings/crm",
-        component: CrmSettingIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"]
-        }
-      },
-      {
-        name: "project-mailing-setting-index",
-        path: "/project/settings/mailing",
-        component: MailingSettingIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"]
-        }
-      },
-      {
-        name: "project-source-setting-index",
-        path: "/project/settings/source",
-        component: SourceSettingIndex,
-        meta: {
-          title: "Настройки",
-        }
-      },
-      {
-        name: "project-metrika-setting-index",
-        path: "/project/settings/metrika",
-        component: MetrikaSettingIndex,
-        meta: {
-          title: "Настройки",
-        }
-      },
-      {
-        name: "project-metrika-yandex-setting-index",
-        path: "/project/settings/metrika/yandex",
-        component: MetrikaYandexSettingIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"]
-        }
-      },
-      {
-        name: "project-metrika-google-setting-index",
-        path: "/project/settings/metrika/google",
-        component: MetrikaGoogleSettingIndex,
-        meta: {
-          title: "Настройки",
-        }
-      },
-      {
-        name: 'news-index',
-        path: '/news',
-        component: NewsIndex,
-        meta: {
-          title: 'Новости',
-        },
-      },
-      {
-        name: 'news-create',
-        path: '/news/create',
-        component: NewsCreate,
-        meta: {
-          title: 'Создание новости',
-        },
-      },
-      {
-        name: 'news-update',
-        path: '/news/:id',
-        component: NewsUpdate,
-        meta: {
-          title: 'Редактирование новости',
-        },
-      },
-      {
-        name: "contacts",
-        path: "/contacts",
-        component: Contacts,
-        meta: {
-          title: "Контакты"
-        }
-      },
-      {
-        name: 'banks-documents',
-        path: '/banks/documents',
-        component: BanksDocuments,
-        meta: {
-          title: 'Документы банков',
-        },
-      },
-      {
-        name: 'banks-conditions',
-        path: '/banks/conditions',
-        component: BanksConditions,
-        meta: {
-          userTypes: ["entity", "agent", "admin"],
-          title: 'Условия банков',
-        },
-      },
-      {
-        path: "/articles/:id",
-        component: ArticleShow,
-        name: "articles-show",
-        meta: {
-          title: "Новость"
-        }
-      },
-      {
-        name: 'my-clients-index',
-        path: '/clients',
-        component: MyClientsIndex,
-        meta: {
-          title: 'Мои клиенты',
-        },
-      },
-      {
-        name: 'my-clients-create',
-        path: '/clients/create',
-        component: MyClientsForm,
-        meta: {
-          title: 'Мои клиенты - Добавить клиента',
-        },
-      },
-      {
-        name: "activity-user-index",
-        path: "/history/activity/user",
-        component: ActivityUserIndex,
-        meta: {
-          title: "Активность пользователей",
-          permissions: ["log-activity.read"]
-        }
-      },
-      {
-        name: 'my-clients-edit',
-        path: '/clients/edit',
-        component: MyClientsForm,
-        meta: {
-          title: 'Мои клиенты - Редактировать черновик',
-        },
-      },
-      {
-        path: "/error/session-already-exists",
-        component: ErrorSessionAlreadyExists,
-        name: "session-already-exists",
-        meta: {
-          title: "Вы уже авторизованы"
-        }
-      },
-      {
-        path: "/error/403",
-        component: Error403,
-        name: "error403",
-        meta: {
-          title: "Доступ запрещен"
-        }
-      },
-      {
-        path: "*",
-        component: Error404,
-        name: "error404",
-        meta: {
-          title: "Страница не найдена"
-        }
-      },
-    ]
-  })
+    })
 ;
 
 const middlewareHandle = (to, from, next) => {
-  if (to.meta.middleware) {
-    if (to.meta.middleware()) {
-      next();
-    } else {
-      next({name: "index"});
+    if (to.meta.middleware) {
+        if (to.meta.middleware()) {
+            next();
+        } else {
+            next({name: "index"});
+        }
     }
-  }
-  next();
+    next();
+}
+
+const redirectByType = (to) => {
+    if (to.meta.rules && to.name !== to.meta.rules[Store.getters["user/type"]]) {
+        return to.meta.rules[Store.getters["user/type"]];
+    }
+    return false;
 }
 
 router.beforeEach(async (to, from, next) => {
-  if (!Store.getters["user/type"]) {
-    Store.watch(
-      state => state.user.type,
-      () => {
+    if (!Store.getters["user/type"]) {
+        Store.watch(
+            state => state.user.type,
+            () => {
+                if (redirectByType(to)) {
+                    next({
+                        name: redirectByType(to),
+                        params: to.params,
+                        query: to.query,
+                    });
+                } else {
+                    middlewareHandle(to, from, next);
+                }
+            }
+        );
+    } else {
         middlewareHandle(to, from, next);
-      }
-    );
-  } else {
-    middlewareHandle(to, from, next);
-  }
+    }
 
 });
-
 
 export default router;

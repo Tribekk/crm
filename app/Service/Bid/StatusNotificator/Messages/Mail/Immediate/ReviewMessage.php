@@ -7,14 +7,14 @@ use App\Notifications\Mail\BidMailMessage;
 
 class ReviewMessage extends BidMailMessage
 {
-    public function __construct(Bid $bid)
+    public function __construct(Bid $bid, array $attr = [])
     {
-        parent::__construct($bid);
+        parent::__construct($bid, $attr);
 
-        $this->subject = sprintf('Заявка %s рассматривается Банком', $this->bid->number_request);
+        $this->subject = sprintf('Заявка №%s рассматривается', $this->bid->number_request);
         $this->introLines = [
             sprintf(
-                'Ваша заявка %s отправлена на рассмотрение в банк. Все действия будут происходить на стороне банка, а мы будем ждать положительный ответ!',
+                'Ваша заявка №%s взята в рассмотрение',
                 $this->bid->number_request
             )
         ];

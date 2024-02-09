@@ -59,7 +59,7 @@ class ChangeAgentStatusNotification extends Notification implements ShouldQueue
         }
         if ($this->agent->status === AgentStatusEnum::ACTIVE()->getValue()) {
             $notify->line('Вы успешно прошли проверку и теперь можете создавать заявки в личном кабинете');
-            $notify->action('На портал', config('app.front_url'));
+            $notify->action('На портал', config('app.url'));
         }
 
         return $notify;

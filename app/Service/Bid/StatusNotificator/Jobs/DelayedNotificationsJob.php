@@ -3,8 +3,6 @@
 namespace App\Service\Bid\StatusNotificator\Jobs;
 
 use App\Models\Bids\Bid;
-use App\Models\DelayedNotification;
-use App\Notifications\Events\DelayedChangeBidStatusNotification;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

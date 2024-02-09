@@ -11,6 +11,7 @@ use App\Helpers\FileHelper;
 use App\Http\ApiResponse;
 use App\Models\Bids\Bid;
 use App\Models\User;
+use App\Notifications\Events\ChangeBidStatusNotification;
 use App\Service\Act\ActService;
 use Carbon\Carbon;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
@@ -36,6 +37,7 @@ class BidStatusService
         BidEvent::changeStatus($bid, BidStatusEnum::PASSED_TO_BANK);
         $bid->status = BidStatusEnum::PASSED_TO_BANK;
         $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
         return $bid->status;
     }
 
@@ -53,6 +55,7 @@ class BidStatusService
         $bid->status = BidStatusEnum::REVIEW;
         $bid->manager_id = $manager->id;
         $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
         return $bid->status;
     }
 
@@ -68,6 +71,7 @@ class BidStatusService
         BidEvent::changeStatus($bid, BidStatusEnum::PROPOSAL_PREPARATION);
         $bid->status = BidStatusEnum::PROPOSAL_PREPARATION;
         $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
         return $bid->status;
     }
 
@@ -83,6 +87,7 @@ class BidStatusService
         BidEvent::changeStatus($bid, BidStatusEnum::PROPOSAL_SENT);
         $bid->status = BidStatusEnum::PROPOSAL_SENT;
         $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
         return $bid->status;
     }
 
@@ -98,6 +103,7 @@ class BidStatusService
         BidEvent::changeStatus($bid, BidStatusEnum::PROPOSAL_ACCEPTED);
         $bid->status = BidStatusEnum::PROPOSAL_ACCEPTED;
         $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
         return $bid->status;
     }
 
@@ -110,11 +116,12 @@ class BidStatusService
      */
     public function released(Bid $bid): int
     {
-         BidEvent::changeStatus($bid, BidStatusEnum::RELEASED);
-         $bid->status = BidStatusEnum::RELEASED;
-         $bid->save();
-         $bid->extended->release_date = Carbon::now();
-         $bid->extended->save();
+        BidEvent::changeStatus($bid, BidStatusEnum::RELEASED);
+        $bid->status = BidStatusEnum::RELEASED;
+        $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
+        $bid->extended->release_date = Carbon::now();
+        $bid->extended->save();
         (new ActService())->generateByAgent($bid->user->agent);
         return $bid->status;
     }
@@ -132,6 +139,7 @@ class BidStatusService
         BidEvent::changeStatus($bid, BidStatusEnum::RETURNED_TO_REWORK);
         $bid->status = BidStatusEnum::RETURNED_TO_REWORK;
         $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
         $bid->extended->bank_comment = $comment;
         $bid->extended->save();
         return $bid->status;
@@ -153,6 +161,7 @@ class BidStatusService
         BidEvent::changeStatus($bid, BidStatusEnum::MATCHING);
         $bid->status = BidStatusEnum::MATCHING;
         $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
 
         $document = $bid->document($name);
         $document->remove()
@@ -186,6 +195,7 @@ class BidStatusService
         $bid->status = BidStatusEnum::BANK_DECLINED;
         $bid->reasons_refusal = $reason;
         $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
         return $bid->status;
     }
 
@@ -203,13 +213,14 @@ class BidStatusService
         $bid->status = BidStatusEnum::CLIENT_DECLINED;
         $bid->reasons_refusal = $reason;
         $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
         return $bid->status;
     }
 
     /**
      * Удалить заявку
      *
-     * @param Bid    $bid
+     * @param Bid $bid
      *
      * @return int
      */
@@ -218,6 +229,7 @@ class BidStatusService
         BidEvent::changeStatus($bid, BidStatusEnum::REMOVED);
         $bid->status = BidStatusEnum::REMOVED;
         $bid->save();
+        $bid->notify(new ChangeBidStatusNotification($bid));
         return $bid->status;
     }
 }

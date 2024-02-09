@@ -52,15 +52,6 @@
           </div>
         </div>
       </div>
-
-      <div
-        class="row-start-2 md:row-start-auto col-span-12 md:col-span-4 py-6 box px-10 sm:px-28 md:px-5 zoom-in"
-      >
-        <div class="text-lg font-light">Средние ставки агента</div>
-        <ratio-issued-bid-pie
-          :items="averageRatesStatistics"
-        />
-      </div>
       <div
         class="col-span-12 sm:col-span-6 md:col-span-4 "
       >
@@ -361,7 +352,6 @@ export default {
     loadStat() {
       this.loadCreatedBids();
       this.loadReleasedBids();
-      this.loadAverageRatesStatistics();
       this.loadConversion();
       this.loadPercentageReleased();
       this.loadFunnelCreatedCountBidsStatistics();
@@ -386,12 +376,6 @@ export default {
       UserStatisticsService.getReleasedBid(this.agent.userId, this.filter)
         .then(result => {
           this.releasedStatistics = result
-        })
-    },
-    async loadAverageRatesStatistics() {
-      UserStatisticsService.getAverageRate(this.agent.userId, this.filter)
-        .then(result => {
-          this.averageRatesStatistics = result
         })
     },
     async loadPercentageReleased() {

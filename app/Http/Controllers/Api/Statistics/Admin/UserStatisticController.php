@@ -146,39 +146,10 @@ class UserStatisticController extends Controller
     }
 
     /**
-     * @param int $user
-     * @param \Illuminate\Http\Request $request
+     * @param string  $user
+     * @param Request $request
      *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function getAverageRate(string $user, Request $request): JsonResponse
-    {
-        if (!empty($request->dateFrom) && !empty($request->dateTo)) {
-            $dateFrom = Carbon::parse($request->dateFrom);
-            $dateTo = Carbon::parse($request->dateTo);
-        } else {
-            $dateFrom = Carbon::now()->subMonth()->startOfMonth();
-            $dateTo = Carbon::now()->subMonth()->endOfMonth();
-        }
-
-        $response = [
-            'dateFrom' => $dateFrom,
-            'dateTo' => $dateTo,
-        ];
-        $items = $this->userStatisticRepository->averageRates($dateFrom, $dateTo, $user);
-        $response['basic'] = $items->basic;
-        $response['excess'] = $items->excess;
-        $response['downgrade'] = $items->downgrade;
-
-
-        return ApiResponse::success($response);
-    }
-
-    /**
-     * @param int $user
-     * @param \Illuminate\Http\Request $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getPercentageReleased(string $user, Request $request): JsonResponse
     {

@@ -6,7 +6,6 @@ namespace App\Http\Resources\Notification;
 
 use Carbon\Carbon;
 use App\Enums\NotificationTagEnum;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -40,5 +39,5 @@ class NotificationResources extends JsonResource
             'readAt' => $this->read_at,
         ];
     }
-    
+
 }

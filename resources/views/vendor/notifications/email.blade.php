@@ -1,7 +1,7 @@
 @component('mail::layout')
     @slot('header')
         @component('mail::header')
-            @slot('url'){{ config('app.front_url') }}@endslot
+            @slot('url'){{ config('app.url') }}@endslot
             YoFin
         @endcomponent
     @endslot

@@ -1,8 +1,7 @@
 @component('mail::layout')
     @slot('header')
         @component('mail::header')
-            @slot('url'){{ config('app.front_url') }}@endslot
-            YoFin
+            @slot('url'){{ config('app.url') }}@endslot
         @endcomponent
     @endslot
     @slot('body')
@@ -12,7 +11,10 @@
     @endslot
     @slot('footer')
         @component('mail::footer')
-            © {{ date('Y') }} YoFin
+            @slot('contactPhone'){{ $contactPhone }}@endslot
+            @slot('contactEmail'){{ $contactEmail }}@endslot
+            @slot('contactPosition'){{ $contactPosition }}@endslot
+            @slot('contactFio'){{ $contactFio }}@endslot
         @endcomponent
     @endslot
 @endcomponent

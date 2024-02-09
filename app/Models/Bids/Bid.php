@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Models\Traits\Taggable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Collection;
 use App\Models\Traits\Documentable;
@@ -87,6 +88,7 @@ use Ramsey\Uuid\Uuid;
  *     банк)
  *
  * @property-read User                           $user                        Пользователь подавший заявку
+ * @property-read User                           $manager                     Менеджер, взявший заявку на рассмотрение
  * @property-read Entity                         $principal                   Принципал по заявке
  * @property-read null|Entity                    $customer                    Заказчик
  * @property-read BidMeta                        $meta                        Мета данные заявки
@@ -166,7 +168,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo|Entity
+     * @return BelongsTo|Entity
      */
     public function principal()
     {
@@ -174,7 +176,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo|Entity
+     * @return BelongsTo|Entity
      */
     public function customer()
     {
@@ -192,11 +194,21 @@ class Bid extends Model
     /**
      * Пользователь, подавший заявку
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo|User
+     * @return BelongsTo|User
      */
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Менеджер, взявший заявку на рассмотрение
+     *
+     * @return BelongsTo|User
+     */
+    public function manager()
+    {
+        return $this->belongsTo(User::class, 'manager_id', 'id');
     }
 
     /**
@@ -317,9 +329,17 @@ class Bid extends Model
         $this->save();
     }
 
-    public function notify(Notification $instance)
+    /**
+     * @param Notification $instance
+     *
+     * @return void
+     */
+    public function notify(Notification $instance): void
     {
         $this->user->notify($instance);
+        if ($this->user->agent && $this->user->agent->manager) {
+            $this->user->agent->manager->notify($instance);
+        }
     }
 
     /**

@@ -43,7 +43,6 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                             Route::get('bid-count', [UserStatisticController::class, 'getStatisticsBidCount']);
                             Route::get('conversion', [UserStatisticController::class, 'getConversion']);
 
-                            Route::get('average-rate', [UserStatisticController::class, 'getAverageRate']);
                             Route::get('amount-earned', [UserStatisticController::class, 'getAmountEarned']);
 
                             Route::get('percentage-released', [UserStatisticController::class, 'getPercentageReleased']);

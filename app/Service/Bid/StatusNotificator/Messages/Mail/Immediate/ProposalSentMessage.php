@@ -7,15 +7,15 @@ use App\Notifications\Mail\BidMailMessage;
 
 class ProposalSentMessage extends BidMailMessage
 {
-    public function __construct(Bid $bid)
+    public function __construct(Bid $bid, array $attr = [])
     {
-        parent::__construct($bid);
+        parent::__construct($bid, $attr);
 
-        $this->subject = sprintf('Заявка %s одобрена🎉', $this->bid->number_request);
+        $this->subject = sprintf('Заявка №%s одобрена 🎉', $this->bid->number_request);
 
         $this->introLines = [
-            sprintf('Отличные новости! Заявка %s одобрена', $this->bid->number_request),
-            'Осталось согласовать комиссию, ознакомиться с документами и подписать заявку у клиента.'
+            sprintf('Отличные новости! Заявка №%s одобрена', $this->bid->number_request),
+            'Осталось согласовать комиссию и ознакомиться с документами'
         ];
     }
 }

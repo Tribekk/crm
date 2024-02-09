@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Api\Bids;
 
+use App\ActivityEvents\BidEvent;
 use App\Enum\Project\BidConsiderationEnum;
 use App\Enums\BidStatusEnum;
 use App\Models\User;
 use App\Http\ApiResponse;
+use App\Notifications\Events\ChangeBidStatusNotification;
 use App\Service\Bid\Anketa\Fields\AnketaFieldsService;
 use App\Service\Bid\Filling\FillingSourceService;
 use GuzzleHttp\Exception\GuzzleException;
@@ -47,8 +49,7 @@ final class StoreController
      * @return JsonResponse
      * @throws ClassNotFoundException
      * @throws GuzzleException
-     * @throws JsonException
-     * @throws ReflectionException
+     * @throws ReflectionException|JsonException
      */
     public function store(Request $request): JsonResponse
     {
@@ -68,6 +69,8 @@ final class StoreController
         if ($nextProcess === BidStateEnum::CONSIDERATION) {
             $bid->updateStatus(BidStatusEnum::PASSED_TO_BANK);
         }
+        $bid->notify(new ChangeBidStatusNotification($bid));
+
         (new AnketaFieldsService())->refreshBidFields($bid);
 
         if (config('project.bid.consideration') === BidConsiderationEnum::LOCAL->value) {

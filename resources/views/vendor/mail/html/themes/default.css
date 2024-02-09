@@ -119,7 +119,6 @@ body {
     mso-table-rspace: 0pt;
     border-collapse: collapse;
     border-spacing: 0;
-    background-color: #FAFAFA;
     width: 600px;
 }
 
@@ -278,6 +277,7 @@ body {
     border-radius: 20px;
     width: auto;
     mso-hide: all;
+    margin-bottom: 24px;
 }
 
 .es-button {

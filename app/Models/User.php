@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Enums\UserTypeEnum;
 use App\Models\Entity\EntityUser;
+use App\Service\HttpUserAgent\UserAgent;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 use Ramsey\Uuid\Uuid;
 use Laravel\Sanctum\HasApiTokens;
@@ -48,6 +50,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @property mixed $two_factor_confirmed_at
  * @property string $timezone Часовой пояс
  *
+ * @property-read AgentUser|null $agent
  * @property-read EntityUser|null $entityUser
  * @property-read Collection|ModelNote[] $notes Заметки
  */
@@ -118,9 +121,9 @@ class User extends Authenticatable
     }
 
     /**
-     * Получение информации о агенте
+     * Получение информации об агенте
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     * @return HasOne
      */
     public function agent()
     {

@@ -21,7 +21,7 @@
                   placeholder="Email"
                   autocomplete="false"
               >
-              <span class="error_text">{{ v.errors[0] }}</span>
+              <span v-if="!!error" class="error_text text-right">{{ error }}</span>
             </validation-provider>
           </div>
 
@@ -71,28 +71,18 @@ export default {
       loading: false,
       section: 'login',
       email: null,
-      successSend: false
+      successSend: false,
+      error: null,
     };
-  },
-  computed: {
-    apiHost() {
-      return process.env.VUE_APP_API_HOST;
-    },
   },
   methods: {
     async sendResetPasswordLink() {
       this.loading = true;
+      this.error = null;
       AuthorizationService.sendResetPasswordLink(this.email).then(result => {
         this.successSend = true;
       }).catch(error => {
-        // if (error.status === 400) {
-        //   if (error.data.errors) {
-        //     this.$refs.resetPasswordForm.setErrors(error.data.errors.message);
-        //   } else {
-        //     this.$refs.resetPasswordForm.setErrors(error.data.data)
-        //   }
-        // }
-        this.$toast.error(error.data?.errors?.message ?? 'Произошла ошибка');
+        this.error = error.data?.errors?.message ?? error.data?.message ?? 'Произошла ошибка';
       }).finally(() => {
         this.loading = false;
       });

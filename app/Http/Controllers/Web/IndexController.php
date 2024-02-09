@@ -39,7 +39,14 @@ final class IndexController
         if (auth()->check()) {
             return redirect('/app');
         }
-
         return view('auth.login');
+    }
+
+    /**
+     * @return Application|Factory|View|RedirectResponse
+     */
+    public function reset(): View|Factory|RedirectResponse|Application
+    {
+        return view('auth.reset');
     }
 }

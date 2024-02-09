@@ -16,7 +16,7 @@
             <span class="error_text">{{ v.errors[0] }}</span>
           </validation-provider>
         </div>
-        <div class="reset-password-form_input">
+        <div class="reset-password-form_input mt-2">
           <validation-provider name="passwordConfirmation" rules="required" v-slot="v">
             <input
               v-model="passwordConfirmation"
@@ -29,17 +29,21 @@
           </validation-provider>
         </div>
       </ValidationObserver>
-      <button @click="sendNewPassword">
-        Сохранить
-      </button>
+      <div class="text-right">
+        <button @click="sendNewPassword" class="btn btn-primary mt-2">
+          Сохранить
+        </button>
+      </div>
     </div>
     <div v-else class="form-login">
       <div class="alert alert-secondary">
         Пароль успешно изменен!
       </div>
-      <router-link :to="{name:'login-page'}" tag="button">
-        На главную
-      </router-link>
+      <div class="text-right">
+        <router-link :to="{name:'login-page'}" tag="button" class="btn btn-primary">
+          На главную
+        </router-link>
+      </div>
     </div>
   </div>
 </template>
@@ -83,8 +87,9 @@ export default {
       });
       if (result.status === 400) {
         this.$refs.resetPasswordForm.setErrors(result.data.errors);
+        return;
       }
-      if (result === true) {
+      if (!!result) {
         this.success = true;
       }
       this.loading = false;

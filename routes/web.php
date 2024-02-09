@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [IndexController::class, 'index'])->name('web.index');
 Route::get('/auth/login', [IndexController::class, 'login'])->name('web.login');
+Route::get('/auth/password/reset', [IndexController::class, 'reset'])->name('web.password.reset');
 
 Route::group(['middleware' => 'auth'], static function () {
     Route::get('/app', [IndexController::class, 'app'])->name('web.app');

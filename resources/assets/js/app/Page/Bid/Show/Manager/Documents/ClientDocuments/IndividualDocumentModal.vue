@@ -89,9 +89,15 @@ export default {
         return;
       }
       const document = await BidIndividualDocumentService.create(this.bid.id, this.individualDocument);
-      this.$store.commit('bid/addDocument', {
-        package: document.type, document
-      });
+      if (!document) {
+        this.$toast.warning('Документ уже существует с списке запрашиваемых документов');
+      } else {
+        this.$store.commit('bid/addDocument', {
+          package: document.type, document
+        });
+        this.$toast.success('Документ успешно запрошен');
+      }
+
       this.hide();
     },
     reset() {

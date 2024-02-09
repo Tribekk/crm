@@ -35,10 +35,16 @@ class BidIndividualDocumentService
             $attr['title'] ?? null,
             $attr['description'] ?? null
         );
-        $bidDocument = BidDocument::updateOrCreate([
+
+        $bidDocument = BidDocument::where([
             'document_package_id' => $documentPackage->id,
             'bid_id' => $this->bid->id,
-        ], [
+        ])->first();
+        if ($bidDocument) {
+            return null;
+        }
+
+        $bidDocument = BidDocument::create([
             'document_package_id' => $documentPackage->id,
             'bid_id' => $this->bid->id,
             'title' => $attr['title'] ?? $documentPackage->title,

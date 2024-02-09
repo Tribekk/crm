@@ -315,6 +315,9 @@ export default {
     isMobile() {
       return isMobile;
     },
+    query() {
+      return this.$route.query;
+    },
   },
   async created() {
     this.$set(this, 'columns', this.defaultColumns);
@@ -328,31 +331,14 @@ export default {
     }
     this.showFilter = !this.isMobile;
     this.blockWatcher = true;
-    const localFilter = JSON.parse(localStorage.getItem('bid-list.filter'));
+
+    if (Object.values(this.query).length !== 0) {
+      this.initQueryFilter();
+    } else {
+      this.initFilter();
+    }
+
     const localSort = JSON.parse(localStorage.getItem('bid-list.sort'));
-    const query = this.$route.query;
-
-    this.filter.bidId = query?.bidId || localFilter?.bidId || this.defaultFilter.bidId;
-    this.filter.multibidGroup = localFilter?.multibidGroup || this.defaultFilter.multibidGroup;
-    this.filter.purchase = query?.purchase || localFilter?.purchase || this.defaultFilter.purchase;
-    this.filter.principalInn = query?.principalInn || localFilter?.principalInn || this.defaultFilter.principalInn;
-    this.filter.principalName = localFilter?.principalName || this.defaultFilter.principalName;
-    this.filter.sumFrom = localFilter?.sumFrom || this.defaultFilter.sumFrom;
-    this.filter.sumTo = localFilter?.sumTo || this.defaultFilter.sumTo;
-    this.filter.statuses = localFilter?.statuses || this.defaultFilter.statuses;
-    this.filter.banks = localFilter?.banks || this.defaultFilter.banks;
-    this.filter.contractTypes = localFilter?.contractTypes || this.defaultFilter.contractTypes;
-    this.filter.bgTypes = localFilter?.bgTypes || this.defaultFilter.bgTypes;
-    this.filter.favorite = localFilter?.favorite || this.defaultFilter.favorite;
-    this.filter.activeBid = localFilter?.activeBid || this.defaultFilter.activeBid;
-    this.filter.kv = localFilter?.kv || this.defaultFilter.kv;
-    this.filter.employee = localFilter?.employee || this.defaultFilter.employee;
-    this.filter.deliveryStates = localFilter?.deliveryStates || this.defaultFilter.deliveryStates;
-    this.filter.urgencyLevels = localFilter?.urgencyLevels || this.defaultFilter.urgencyLevels;
-    this.filter.allegedDateIssueEnd = localFilter?.allegedDateIssueEnd || this.defaultFilter.allegedDateIssueEnd;
-    this.filter.allegedDateIssueStart = localFilter?.allegedDateIssueStart || this.defaultFilter.allegedDateIssueStart;
-    this.filter.sortByUrgency = localFilter?.sortByUrgency || this.defaultFilter.sortByUrgency;
-
     this.sort = localSort ? {...localSort} : {...this.defaultSort};
 
     this.synchronizeQueryFilter();
@@ -363,6 +349,35 @@ export default {
   methods: {
     message,
     getBankName,
+    initQueryFilter() {
+      this.filter.bidId = this.query?.bidId ?? this.defaultFilter.bidId;
+      this.filter.purchase = this.query?.purchase ?? this.defaultFilter.purchase;
+      this.filter.principalInn = this.query?.principalInn ?? this.defaultFilter.principalInn;
+      this.filter.statuses = this.query.status ? [this.query.status] : this.defaultFilter.statuses;
+    },
+    initFilter() {
+      const localFilter = JSON.parse(localStorage.getItem('bid-list.filter'));
+      this.filter.bidId = localFilter?.bidId || this.defaultFilter.bidId;
+      this.filter.multibidGroup = localFilter?.multibidGroup || this.defaultFilter.multibidGroup;
+      this.filter.purchase = localFilter?.purchase || this.defaultFilter.purchase;
+      this.filter.principalInn = localFilter?.principalInn || this.defaultFilter.principalInn;
+      this.filter.principalName = localFilter?.principalName || this.defaultFilter.principalName;
+      this.filter.sumFrom = localFilter?.sumFrom || this.defaultFilter.sumFrom;
+      this.filter.sumTo = localFilter?.sumTo || this.defaultFilter.sumTo;
+      this.filter.statuses = localFilter?.statuses ?? this.defaultFilter.statuses;
+      this.filter.banks = localFilter?.banks || this.defaultFilter.banks;
+      this.filter.contractTypes = localFilter?.contractTypes || this.defaultFilter.contractTypes;
+      this.filter.bgTypes = localFilter?.bgTypes || this.defaultFilter.bgTypes;
+      this.filter.favorite = localFilter?.favorite || this.defaultFilter.favorite;
+      this.filter.activeBid = localFilter?.activeBid || this.defaultFilter.activeBid;
+      this.filter.kv = localFilter?.kv || this.defaultFilter.kv;
+      this.filter.employee = localFilter?.employee || this.defaultFilter.employee;
+      this.filter.deliveryStates = localFilter?.deliveryStates || this.defaultFilter.deliveryStates;
+      this.filter.urgencyLevels = localFilter?.urgencyLevels || this.defaultFilter.urgencyLevels;
+      this.filter.allegedDateIssueEnd = localFilter?.allegedDateIssueEnd || this.defaultFilter.allegedDateIssueEnd;
+      this.filter.allegedDateIssueStart = localFilter?.allegedDateIssueStart || this.defaultFilter.allegedDateIssueStart;
+      this.filter.sortByUrgency = localFilter?.sortByUrgency || this.defaultFilter.sortByUrgency;
+    },
     async loadItems() {
       localStorage.setItem(this.cacheName + '.filter', JSON.stringify(this.filter));
       localStorage.setItem(this.cacheName + '.itemsPerPage', this.itemsPerPage);

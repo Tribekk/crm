@@ -164,15 +164,15 @@ const router = new Router({
                 path: "/bids",
                 component: BidListIndex,
                 meta: {
-                    title: "Заявки"
-                }
+                    title: "Заявки",
+                },
             },
             {
                 name: "manager-bid-list",
                 path: "/manager/bids",
                 component: ManagerBidListIndex,
                 meta: {
-                    title: "Заявки"
+                    title: "Заявки",
                 }
             },
 
@@ -202,10 +202,6 @@ const router = new Router({
                         meta: {
                             title: 'Анкета',
                             isBidSubPage: true,
-                            rules: {
-                                'employee': 'manager-bid',
-                                'agent': 'client-bid-new',
-                            },
                         },
                     },
                     {
@@ -291,10 +287,6 @@ const router = new Router({
                         meta: {
                             title: 'Анкета',
                             isBidSubPage: true,
-                            rules: {
-                                'employee': 'manager-bid',
-                                'agent': 'client-bid-new',
-                            },
                         },
                     },
                     {
@@ -846,27 +838,12 @@ const middlewareHandle = (to, from, next) => {
     next();
 }
 
-const redirectByType = (to) => {
-    if (to.meta.rules && to.name !== to.meta.rules[Store.getters["user/type"]]) {
-        return to.meta.rules[Store.getters["user/type"]];
-    }
-    return false;
-}
-
 router.beforeEach(async (to, from, next) => {
     if (!Store.getters["user/type"]) {
         Store.watch(
             state => state.user.type,
             () => {
-                if (redirectByType(to)) {
-                    next({
-                        name: redirectByType(to),
-                        params: to.params,
-                        query: to.query,
-                    });
-                } else {
-                    middlewareHandle(to, from, next);
-                }
+                middlewareHandle(to, from, next);
             }
         );
     } else {

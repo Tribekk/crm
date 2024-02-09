@@ -6,6 +6,7 @@ namespace App\Service\Bid\Documents;
 
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
+use App\Notifications\Events\BidDocumentRequestNotification;
 use App\Repository\Bid\Documents\DTO\BidDocumentDTO;
 use App\Service\DocumentPackage\DocumentQuestionnairePackageService;
 use ClassTransformer\Exceptions\ClassNotFoundException;
@@ -40,10 +41,15 @@ class BidIndividualDocumentService
         ], [
             'document_package_id' => $documentPackage->id,
             'bid_id' => $this->bid->id,
-            'title' => $documentPackage->title,
-            'description' => $documentPackage->description,
+            'title' => $attr['title'] ?? $documentPackage->title,
+            'description' => $attr['description'] ?? $documentPackage->description,
             'is_required' => $documentPackage->is_required,
         ]);
+
+        $this->bid->user->notify(
+            new BidDocumentRequestNotification($this->bid, $attr['title'] ?? $documentPackage->title)
+        );
+
         return BidDocumentService::get($bidDocument);
     }
 

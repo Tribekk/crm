@@ -6,6 +6,13 @@ use App\Models\Bids\Bid;
 use App\Notifications\Mail\BidMailMessage;
 use Illuminate\Support\HtmlString;
 
+/**
+ * Class ChatMessage
+ *
+ * @package App\Service\Bid\StatusNotificator\Messages\Mail\Immediate
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
 class ChatMessage extends BidMailMessage
 {
     public function __construct(Bid $bid, array $attr = [])

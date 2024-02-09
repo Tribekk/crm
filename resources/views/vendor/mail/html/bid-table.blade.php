@@ -2,7 +2,7 @@
     <td class="p-0 m-0" align="center">
         <table bgcolor="#ffffff" class="es-inner-wrapper" align="center" cellpadding="0" cellspacing="0">
             <tr class="bcc">
-                <td class="pt-20 m-0" align="left">
+                <td class="pt-30 m-0" align="left">
                     <!--[if mso]>
                     <table class="w-560" cellpadding="0" cellspacing="0">
                         <tr>

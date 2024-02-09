@@ -50,11 +50,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
      */
     public function via(mixed $notifiable)
     {
-        $channel = ['database', 'mail'];
-        if ($this->bid->user->receive_email && $this->bid->user->notification_settings['new_message']) {
-            $channel [] = 'mail';
-        }
-        return $channel;
+        return ['database', 'mail'];
     }
 
     /**
@@ -83,10 +79,6 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
      */
     public function toMail(mixed $notifiable): ?MailMessage
     {
-        $message = sprintf(
-            'Получено новое сообщение по заявке №%s',
-            $this->bid->number_request,
-        );
         $this->prepareData($notifiable);
         return new ChatMessage($this->bid, $this->attr);
     }

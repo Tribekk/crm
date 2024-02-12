@@ -36,7 +36,7 @@ return new class extends Migration
                 'name' => 'doc_extract_file',
                 'title' => 'Выписка',
                 'is_required' => true,
-                'conditions_write' => json_decode('[{"rule":"users","value":["employee"],"order":0,"operator":1},{"rule":"status","value":[4,20],"order":1,"operator":0}]'),
+                'conditions_write' => json_decode('[{"rule":"users","value":["employee"],"order":0,"operator":1},{"rule":"status","value":[4,6,20],"order":1,"operator":0}]'),
                 'sort' => 5,
             ],
             [
@@ -52,7 +52,7 @@ return new class extends Migration
                 'name' => 'bg_warranty_file',
                 'title' => 'Скан гарантии',
                 'is_required' => true,
-                'conditions_write' => json_decode('[{"rule":"users","value":["employee"],"order":0,"operator":1},{"rule":"status","value":[4,20],"order":1,"operator":0}]'),
+                'conditions_write' => json_decode('[{"rule":"users","value":["employee"],"order":0,"operator":1},{"rule":"status","value":[4,6,20],"order":1,"operator":0}]'),
                 'sort' => 6,
             ],
             [

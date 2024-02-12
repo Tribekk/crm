@@ -65,7 +65,12 @@
     </div>
     <div class="flex justify-end">
       <save-button class="mt-3"/>
-      <yo-button @click="reload" label="Обновить данные" class="mt-3 ml-2 btn btn-outline-primary" />
+      <yo-button
+        v-if="isEditable"
+        @click="reload"
+        label="Обновить данные"
+        class="mt-3 ml-2 btn btn-outline-primary"
+      />
     </div>
   </div>
 </template>
@@ -94,6 +99,7 @@ export default {
       fieldList: 'bid/balancesFieldList',
       isBalancesFieldListLoading: 'bid/isBalancesFieldListLoading',
       quarters: 'bid/quarters',
+      isEditable: 'bid/isEditable',
     }),
 
     balancesErrors() {

@@ -60,12 +60,21 @@
       <line-loader v-if="isBalancesFieldListLoading"/>
       <span v-else>Не удалось получить список балансов от банка</span>
     </div>
-    <save-button class="mt-3"/>
+
+    <div class="flex justify-end">
+      <save-button class="mt-3"/>
+      <yo-button
+        v-if="isEditable"
+        @click="reload"
+        label="Обновить данные"
+        class="mt-3 ml-2 btn btn-outline-primary"
+      />
+    </div>
   </div>
 </template>
 
 <script>
-import {mapGetters} from "vuex";
+import {mapActions, mapGetters} from "vuex";
 import Field from "@app/modules/Client/Bid/New/Helpers/Field.vue";
 import SubSectionsEnum from "@app/service/Bid/Balances/SubSectionsEnum";
 import BalancesCalculator from "@app/service/Bid/Balances/BalancesCalculator";
@@ -75,6 +84,8 @@ import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import {ValidationObserver} from "vee-validate";
 import SvgInfo from "@app/components/svg/SvgInfo.vue";
 import SaveButton from "@app/modules/Client/Bid/New/_components/Controls.vue";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import ApiBidService from "@/js/api/Bid/BidService";
 
 export default {
   name: "ClientBalances",
@@ -86,6 +97,7 @@ export default {
       fieldList: 'bid/balancesFieldList',
       isBalancesFieldListLoading: 'bid/isBalancesFieldListLoading',
       quarters: 'bid/quarters',
+      isEditable: 'bid/isEditable',
     }),
 
     balancesErrors() {
@@ -134,11 +146,20 @@ export default {
   },
 
   methods: {
-
+    ...mapActions({
+      loadBid: 'bid/loadBid',
+    }),
+    /**
+     *
+     * @returns {number}
+     */
     sectionHeaderColspan() {
       return 2 + this.sortedQuarters().length;
     },
-
+    /**
+     *
+     * @returns {any[]}
+     */
     sortedQuarters() {
       // Сортировка desc
       const sort = (a, b) => {
@@ -151,7 +172,10 @@ export default {
 
       return Object.values(this.quarters).sort(sort).map(map);
     },
-
+    /**
+     *
+     * @returns {{}}
+     */
     fieldsBySubSection() {
       const result = {};
       for (const fieldCode in this.balanceFields) {
@@ -167,7 +191,6 @@ export default {
       }
       return result;
     },
-
     /**
      * Переключить на следующий input
      */
@@ -220,26 +243,44 @@ export default {
     balanceFieldChange(quarter) {
       BalancesCalculator.calculateBalances(this.bid.principal.balances[quarter.slug]);
     },
+    /**
+     *
+     * @param codeName
+     * @returns {string}
+     */
     parseCodeTitle(codeName) {
       return String(codeName).split('code_')[1];
     },
-
     /**
      * @param {object} quarter
      */
     hasQuarterErrors(quarter) {
       return !!this.errorsByQuarter[quarter.slug];
     },
-
     /**
      * @param {object} quarter
      */
     quarterErrorsTooltip(quarter) {
       return {content: this.errorsByQuarter[quarter.slug].join('<br />'), html: true};
     },
-
+    /**
+     *
+     */
+    async reload() {
+      return ConfirmModal.show({
+        title: "Повторный запрос балансов",
+        message: "Вы уверены, что хотите повторно загрузить балансы из открытых источников? Все внесенные вручную изменения будут утеряны",
+        confirmText: "Да, запросить балансы",
+        confirmHandler: async () => {
+          ConfirmModal.hide();
+          this.$loader.show();
+          await ApiBidService.balanceReload(this.bid.id);
+          await this.loadBid(this.bid.id);
+          this.$loader.hide();
+        },
+      });
+    },
   }
-
 }
 </script>
 <style lang="scss" scoped>

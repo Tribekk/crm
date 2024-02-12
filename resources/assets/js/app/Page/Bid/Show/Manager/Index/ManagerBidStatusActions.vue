@@ -28,12 +28,15 @@
       </span>
     </template>
     <template v-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_ACCEPTED.id">
-      <button
-        @click="released"
-        class="btn btn-primary"
-      >
-        Выдана
-      </button>
+      <span v-tooltip="tooltipReleased">
+        <button
+          @click="released"
+          class="btn btn-primary"
+          :disabled="disabledReleased"
+        >
+          Выдана
+        </button>
+      </span>
     </template>
     <template v-if="showReturnedToReworkConfirm">
       <button
@@ -119,8 +122,15 @@ export default {
   computed: {
     ...mapGetters({
       bid: 'bid/bid',
+      packages: 'bid/packages',
       commission: 'bid/commission',
     }),
+    offerDocuments() {
+      return this.packages.offer.filter(document => document.isRequired && !document.uploaded);
+    },
+    issueDocuments() {
+      return this.packages.issue.filter(document => document.isRequired && !document.uploaded);
+    },
     showReturnedToReworkConfirm() {
       return this.bid.status === this.BidStatusEnum.STATUS_REVIEW.id
         || this.bid.status === this.BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
@@ -137,6 +147,9 @@ export default {
       if (!this.bid.extended.verification_passed) {
         return 'Необходимо верифицировать заявку';
       }
+      if (this.offerDocuments.length !== 0) {
+        return 'Необходимо загрузить документы предложения';
+      }
       if (!this.commission.bank || this.commission.bank === '') {
         return 'Необходимо указать банк';
       }
@@ -150,6 +163,15 @@ export default {
     },
     disabledProposalSent() {
       return !!this.tooltipProposalSent;
+    },
+    tooltipReleased() {
+      if (this.issueDocuments.length !== 0) {
+        return 'Необходимо загрузить документы гарантии';
+      }
+      return null;
+    },
+    disabledReleased() {
+      return !!this.tooltipReleased;
     },
     /**
      * Доступность "Отказ"
@@ -197,6 +219,7 @@ export default {
     goToReview() {
       return ApiBidStatusService.review(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_REVIEW.getId());
+        this.$store.dispatch('bid/loadDocuments', this.bid.id);
         this.$toast.success('Заявка взята в рассмотрение');
       }).finally(() => this.$loader.hide());
     },
@@ -208,6 +231,7 @@ export default {
     proposalPreparation() {
       return ApiBidStatusService.proposalPreparation(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_PREPARATION.getId());
+        this.$store.dispatch('bid/loadDocuments', this.bid.id);
         this.$toast.success('Подготовка заявки');
       }).finally(() => this.$loader.hide());
     },
@@ -219,6 +243,7 @@ export default {
     proposalSent() {
       return ApiBidStatusService.proposalSent(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_SENT.getId());
+        this.$store.dispatch('bid/loadDocuments', this.bid.id);
         this.$toast.success('Заявка одобрена');
       }).finally(() => this.$loader.hide());
     },
@@ -230,6 +255,7 @@ export default {
     released() {
       return ApiBidStatusService.released(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_RELEASED.getId());
+        this.$store.dispatch('bid/loadDocuments', this.bid.id);
         this.$toast.success('Выдана');
       }).finally(() => this.$loader.hide());
     },
@@ -305,6 +331,7 @@ export default {
     decline(reason) {
       return ApiBidStatusService.decline(this.bid.id, reason).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_BANK_DECLINED.getId());
+        this.$store.dispatch('bid/loadDocuments', this.bid.id);
         this.$toast.success('Заявка отправлена в "Отказ"');
       }).finally(() => this.$loader.hide());
     },

@@ -3,7 +3,7 @@
     <template v-if="hasDocuments">
       <div v-for="(document, i) in packages.questionnaire" :key="`${document.id}`" class="row">
         <div class="col-12">
-          <document :document="document"/>
+          <document :value="document"/>
         </div>
       </div>
     </template>

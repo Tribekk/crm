@@ -3,7 +3,7 @@
     <div class="flex justify-space-between flex-col sm:flex-row">
       <div>
         <div class="flex items-center">
-          <div v-if="document.comment" v-tooltip="document.comment" class="comment-info">
+          <div v-if="value.comment" v-tooltip="value.comment" class="comment-info">
             <svg-chat class="text-warning mr-2"/>
           </div>
           <div v-html="title"
@@ -14,8 +14,8 @@
           </div>
         </div>
         <div
-          v-if="document.description"
-          v-html="document.description"
+          v-if="value.description"
+          v-html="value.description"
           class="text-sm text-gray-700 mt-2"
           :class="titleClass"
         >
@@ -23,22 +23,22 @@
       </div>
       <div class="flex mr-2 mt-4 sm:mt-0">
         <yo-file
-          v-if="isEditable && document.canUpload"
+          v-if="isEditable && value.canUpload"
           @input="input"
           label="Загрузить"
           :multiple="false"
           :classList="uploadButtonClass"
         />
         <yo-button
-          v-if="isEditable && document.canGenerate"
+          v-if="isEditable && value.canGenerate"
           @click="generate"
           label="Генерировать"
           class-list="btn-outline-primary mr-2"
           class="ml-2"
         />
         <yo-button
-          v-if="document.uploaded"
-          :href="`/api/documents/${document.id}/download?t=${Date.now()}`"
+          v-if="value.uploaded"
+          :href="`/api/documents/${value.id}/download?t=${Date.now()}`"
           label="Скачать"
           class-list="btn-outline-primary ml-2 nowrap"
         >
@@ -47,12 +47,12 @@
           </template>
         </yo-button>
         <yo-button
-          v-if="document.uploaded && isEditable && document.canDelete"
+          v-if="value.uploaded && isEditable && value.canDelete"
           @click="removeConfirm"
           label="Удалить"
           class-list="btn-outline-primary ml-2"
         />
-        <individual-document v-if="document.isIndividual" :document="document"/>
+        <individual-document v-if="value.isIndividual" :value="value"/>
       </div>
     </div>
   </div>
@@ -75,7 +75,7 @@ export default {
     SvgDownload, SvgChat, YoButton, YoFile
   },
   props: {
-    document: {
+    value: {
       required: true,
       type: Object,
     },
@@ -86,15 +86,15 @@ export default {
   },
   computed: {
     isDanger() {
-      return !this.document.uploaded
-        && this.document.isRequired
-        && this.document.canUpload;
+      return !this.value.uploaded
+        && this.value.isRequired
+        && this.value.canUpload;
     },
     title() {
-      if (!this.document.isRequired) {
-        return this.document.title;
+      if (!this.value.isRequired) {
+        return this.value.title;
       }
-      return this.document.title + (this.document.uploaded ? ' *' : ' <b>*</b>');
+      return this.value.title + (this.value.uploaded ? ' *' : ' <b>*</b>');
     },
     boxClass() {
       return {
@@ -113,7 +113,7 @@ export default {
         };
       }
       return {
-        content: this.document.title,
+        content: this.value.title,
         html: true
       };
     },
@@ -129,23 +129,21 @@ export default {
       files = !files.length ? [files] : files;
       this.$loader.show();
       try {
-        const result = await BidDocumentService.upload(this.document.id, files);
+        const document = await BidDocumentService.upload(this.value.id, files);
         this.$toast.success('Файл загружен');
-        this.document = {...this.document, ...result};
-        this.$emit('upload', this.document);
+        this.update(document);
       } catch (e) {
         handleRequestException(e, this.$toast);
       }
       this.$loader.hide();
     },
     async generate() {
-      const result = await BidDocumentService.generate(this.document.id);
+      const document = await BidDocumentService.generate(this.value.id);
       this.$toast.success('Документ успешно сгенерирован');
-      this.document = {...this.document, ...result};
-      this.$emit('generate', this.document);
+      this.update(document);
     },
     async removeConfirm() {
-      const isMultiple = (this.document.files.length > 1);
+      const isMultiple = (this.value.files.length > 1);
       ConfirmModal.show({
         title: isMultiple ? 'Удаление файлов'
           : 'Удаление файла',
@@ -161,15 +159,21 @@ export default {
     async remove(isMultiple) {
       this.$loader.show();
       try {
-        const result = await BidDocumentService.remove(this.document.id);
+        const document = await BidDocumentService.remove(this.value.id);
         this.$toast.success(isMultiple ? 'Файлы документа успешно удалены'
           : 'Файл документа успешно удален');
-        this.document = {...this.document, ...result};
-        this.$emit('remove', this.document);
+        this.update(document);
       } catch (e) {
         handleRequestException(e, this.$toast);
       }
       this.$loader.hide();
+    },
+    update(document) {
+      this.$store.commit('bid/updateDocument', {
+        package: document.type,
+        name: document.name,
+        document
+      });
     },
   }
 }

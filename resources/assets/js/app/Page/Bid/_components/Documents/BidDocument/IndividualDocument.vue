@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-dropdown :placement="'bottom-end'">
-      <svg-burger v-if="document.isIndividual"
+      <svg-burger v-if="value.isIndividual"
                   class="mt-2 ml-4 lucide w-6 h-6 text-gray-400 cursor-pointer"
                   v-tooltip="{ content: 'Запрошенный документ' }"
       />
@@ -18,7 +18,7 @@
         </div>
       </template>
     </v-dropdown>
-    <individual-update-modal ref="individualUpdateModal" :document="document" />
+    <individual-update-modal ref="individualUpdateModal" :value="value" />
   </div>
 </template>
 
@@ -34,17 +34,17 @@ export default {
     SvgBurger,
   },
   props: {
-    document: {
+    value: {
       required: true,
       type: Object,
     },
   },
   methods: {
     async remove() {
-      await BidIndividualDocumentService.delete(this.document.id);
+      await BidIndividualDocumentService.delete(this.value.id);
       this.$store.commit('bid/removeDocument', {
-        package: this.document.type,
-        name: this.document.name,
+        package: this.value.type,
+        name: this.value.name,
       });
     },
   },

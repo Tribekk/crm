@@ -28,6 +28,12 @@ export default {
       commit('fillDocuments', response);
     });
   },
+  loadCommission({commit, dispatch}, id) {
+    return ApiBidCommissionService.get(id).then(response => {
+      commit('fillCommission', response);
+      return response;
+    });
+  },
   loadQuestionnaireFields(store, bidId) {
     return ApiAnketaSchemaService.getQuestionnaireFields(bidId).then(({fields}) => {
       const fieldList = new FieldList(

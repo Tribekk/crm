@@ -110,7 +110,6 @@ class BidDocumentDTO
         $this->isIndividual = $args['is_individual'] ?? false;
         $this->conditions_read = $args['conditions_read'] ? collect($args['conditions_read']) : null;
         $this->conditions_write = $args['conditions_write'] ? collect($args['conditions_write']) : null;
-        $this->conditions_sign = $args['conditions_sign'] ? collect($args['conditions_sign']) : null;
         $this->files = collect($args['files'] ?? [])
             ->map(fn ($file) => (new Hydrator())->create(BidFileDTO::class, $file));
         $this->uploaded = !$this->files->isEmpty();

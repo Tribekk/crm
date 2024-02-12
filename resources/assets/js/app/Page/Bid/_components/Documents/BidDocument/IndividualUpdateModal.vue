@@ -7,13 +7,13 @@
       <div class="row form-group">
         <div class="col-12 mt-4">
           <yo-input
-            v-model="document.title"
+            v-model="value.title"
             label="Наименование"
           />
         </div>
         <div class="col-12 mt-4">
           <yo-input
-            v-model="document.description"
+            v-model="value.description"
             label="Описание"
           />
         </div>
@@ -40,16 +40,16 @@ export default {
     Modal,
   },
   props: {
-    document: {
+    value: {
       required: true,
       type: Object,
     },
   },
   methods: {
     async apply() {
-      const document = await BidIndividualDocumentService.update(this.document.id, {
-        title: this.document.title,
-        description: this.document.description,
+      const document = await BidIndividualDocumentService.update(this.value.id, {
+        title: this.value.title,
+        description: this.value.description,
       });
       this.$store.commit('bid/updateDocument', {
         package: document.type,

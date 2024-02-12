@@ -109,6 +109,7 @@ export default {
       return this.save().then(() => {
         return ApiBidStatusService.passToBank(this.bid).then((status) => {
           this.$store.commit('bid/setBidStatus', status);
+          this.$store.dispatch('bid/loadDocuments', this.bid.id);
         })
       }).catch(e => {
         console.error(e);
@@ -124,6 +125,7 @@ export default {
       this.$loader.show();
       return ApiBidStatusService.proposalAccepted(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_ACCEPTED.getId());
+        this.$store.dispatch('bid/loadDocuments', this.bid.id);
         this.$toast.success('Предложение принято');
       }).finally(() => this.$loader.hide());
     },

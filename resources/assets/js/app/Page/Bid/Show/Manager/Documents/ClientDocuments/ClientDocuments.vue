@@ -9,7 +9,7 @@
       >
         <div v-for="(document, i) in packages.questionnaire" :key="`${document.id}`" class="row">
           <div class="col-12">
-            <document :document="document"/>
+            <document :value="document"/>
           </div>
         </div>
         <div class="row mt-4">
@@ -29,7 +29,7 @@
       >
         <div v-for="(document, i) in packages.offer" :key="`${document.name}.${document.bidId}`" class="row">
           <div class="col-12">
-            <document :document="document"/>
+            <document :value="document"/>
           </div>
         </div>
       </accordion>
@@ -40,7 +40,7 @@
       >
         <div v-for="(document, i) in packages.issue" :key="`${document.name}.${document.bidId}`" class="row">
           <div class="col-12">
-            <document :document="document"/>
+            <document :value="document"/>
           </div>
         </div>
       </accordion>

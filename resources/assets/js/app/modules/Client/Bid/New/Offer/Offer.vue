@@ -9,7 +9,7 @@
       </div>
       <div v-for="(document, i) in packages.offer" :key="`${document.id}`" class="row">
         <div class="col-12">
-          <document :document="document"/>
+          <document :value="document"/>
         </div>
       </div>
     </template>
@@ -63,6 +63,7 @@ export default {
       try {
         const status = await ApiBidService.proposeProject(this.bid.id, {file, comment, name: 'doc_bg_project'});
         this.$store.commit('bid/setBidStatus', status);
+        this.$store.dispatch('bid/loadDocuments', this.bid.id);
         this.$toast.success('Проект успешно направлен');
         this.$refs.proposeProjectModal.hide();
         this.loadOfferPackage(this.bid.id);

@@ -36,6 +36,9 @@ class BidDocument extends Model
         'document_package_id',
         'bid_id',
         'comment',
+        'title',
+        'description',
+        'is_required',
     ];
 
     protected $casts = [

@@ -49,7 +49,6 @@ class DocumentQuestionnairePackageService
             'sort' => $sort,
             'conditions_read' => $questionnaireDocument['conditions_read'],
             'conditions_write' => $questionnaireDocument['conditions_write'],
-            'conditions_sign' => $questionnaireDocument['conditions_sign'],
             'is_individual' => true,
         ]);
     }

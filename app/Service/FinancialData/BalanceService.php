@@ -2,6 +2,8 @@
 
 namespace App\Service\FinancialData;
 
+use App\Models\Bids\Bid;
+use App\Models\Entity\FinancialData;
 use App\Source\GIRBO\GIRBOFacade;
 use Illuminate\Support\Facades\Log;
 use App\Service\FinancialData\DTO\BalanceDTO;
@@ -32,27 +34,30 @@ class BalanceService
             }
             Log::debug("ГИР БО (ИНН $inn) не смог вернуть балансы");
         }
-        // return KonturSource::getBalance($inn, $year);
         return null;
     }
 
     /**
-     * Получить баланс за последний доступный год
+     * @param Bid $bid
      *
-     * @param string $inn
-     *
-     * @return null|BalanceDTO
+     * @return void
+     * @throws InvalidArgumentException
      */
-    public static function getLastBalance(string $inn): ?BalanceDTO
+    public static function reloadBalance(Bid $bid): void
     {
-        if (config('nalog-ru.url')) {
-            $balance = GIRBOFacade::init($inn)->getLastBalance();
-            if (!empty($balance)) {
-                return $balance;
-            }
-            Log::debug("ГИР БО (ИНН $inn) не смог вернуть балансы");
+        $periods = $bid->principal->financialDatas->map(function (FinancialData $financialData) {
+            return [
+                'year' => $financialData->year,
+                'quarter' => $financialData->quarter,
+            ];
+        })->filter(fn ($item) => $item['quarter'] === 4)->pluck('year')->toArray();
+        foreach ($periods as $period) {
+            $balance = self::getBalance($bid->principal->inn, $period);
+            FinancialData::updateOrCreate([
+                'entity_id' => $bid->principal->id,
+                'year' => $period,
+                'quarter' => 4,
+            ], $balance->toArray());
         }
-        // return KonturSource::getLastBalance($inn);
-        return null;
     }
 }

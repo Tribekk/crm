@@ -41,44 +41,11 @@ export default class ApiBidService {
   }
 
   /**
-   * Получить данные по комиссии с домена банка
-   *
-   * @param bidId
-   * @returns {Promise<*>}
-   */
-  static async getCommission(bidId) {
-    return await Server.get('/bids/' + bidId + '/commission').then(response => {
-      return Promise.resolve(response.data);
-    }).catch((error) => {
-      return error.response ?? null;
-    });
-  }
-
-  static changeAgentRateByBid(bidId, data) {
-    return Server.post('/bids/' + bidId + '/commission/agent-rate/change', data).then(response => {
-      return Promise.resolve(response.data.data);
-    });
-  }
-
-  /**
    * @param bidId
    * @param urgencyLevel
    */
   static changeUrgencyLevel(bidId, urgencyLevel) {
     return Server.post(`/bids/${bidId}/urgency-level`, {urgencyLevel}).then(response => {
-      return Promise.resolve(response.data.data);
-    }).catch((error) => {
-      return Promise.reject(error.response ?? null);
-    })
-  }
-
-  /**
-   * @param bidId
-   * @param period
-   * @param year
-   */
-  static addPeriod(bidId, period, year) {
-    return Server.post(`/bids/${bidId}/add-new-period`, {period, year}).then(response => {
       return Promise.resolve(response.data.data);
     }).catch((error) => {
       return Promise.reject(error.response ?? null);
@@ -108,6 +75,12 @@ export default class ApiBidService {
   static getPostScoringResult(bidId) {
     return Server.get(`/bids/${bidId}/postscore/result`).then(response => {
       return response.data.data;
-    })
+    });
+  }
+
+  static balanceReload(bidId) {
+    return Server.get(`/bids/${bidId}/balance/reload`).then(response => {
+      return response.data.data;
+    });
   }
 }

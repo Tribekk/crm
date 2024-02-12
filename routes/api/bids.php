@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\Bids\BidScoringController;
 use App\Http\Controllers\Api\Bids\BidStatusController;
 use App\Http\Controllers\Api\Bids\CommissionController;
 use App\Http\Controllers\Api\Bids\DiscussionController;
+use App\Http\Controllers\Api\Bids\FinancialDataController;
 use App\Http\Controllers\Api\Bids\ModelNotesController;
 use App\Http\Controllers\Api\Bids\UrgencyController;
 use Illuminate\Support\Facades\Route;
@@ -58,6 +59,11 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                             Route::post('decline', [BidStatusController::class, 'decline']);
                             Route::post('client-decline', [BidStatusController::class, 'clientDecline']);
                             Route::post('removed', [BidStatusController::class, 'removed']);
+                        });
+
+                    Route::prefix('balance')
+                        ->group(function () {
+                            Route::get('reload', [FinancialDataController::class, 'reload']);
                         });
 
                     Route::prefix('schema')

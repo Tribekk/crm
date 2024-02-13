@@ -21,10 +21,24 @@ export default class ApiBidOfferService {
    *
    * @returns {Promise<*>}
    * @param bidId
-   * @param value
+   * @param bank
    */
-  static async create(bidId, value) {
-    return await Server.put(`/offer/${bidId}`).then(response => {
+  static async create(bidId, bank = null) {
+    return await Server.put(`/offer/${bidId}`, { bank }).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+  /**
+   * Изменить выбор предложения
+   *
+   * @returns {Promise<*>}
+   * @param offerId
+   * @param bank
+   */
+  static async toggleSelect(offerId, bank) {
+    return await Server.post(`/offer/${offerId}/toggle`).then(response => {
       return Promise.resolve(response.data.data);
     }).catch(error => {
       return Promise.reject(error);

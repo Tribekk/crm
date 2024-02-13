@@ -45,6 +45,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         Route::put('/{bid}', [BidOfferController::class, 'store'])->name('create-offers');
         Route::prefix('{offer}')
             ->group(function () {
+                Route::post('/toggle', [BidOfferController::class, 'toggle'])->name('toggle-bank-offer');
                 Route::post('/bank', [BidOfferController::class, 'updateBank'])->name('update-bank-offer');
                 Route::post('/tariff-value', [BidOfferController::class, 'updateTariffValue'])->name('update-tariff-value-offer');
                 Route::post('/reward-percent', [BidOfferController::class, 'updateRewardPercent'])->name('update-reward-percent-offer');

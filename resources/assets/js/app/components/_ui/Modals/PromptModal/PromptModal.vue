@@ -9,16 +9,24 @@
       <slot name="body">
         <label
           v-if="message"
-          for="prompt-modal-textarea"
+          for="prompt-modal-text"
         >
           {{ message }}
         </label>
-        <textarea
+        <yo-input
+          v-if="isString"
           v-model="model"
-          id="prompt-modal-textarea"
+          id="prompt-modal-text"
+          :placeholder="placeholder"
+          class="form-control mt-2"
+        />
+        <textarea
+          v-else
+          v-model="model"
+          id="prompt-modal-text"
           :placeholder="placeholder"
           rows="5"
-          class="form-control"
+          class="form-control mt-2"
         >
         </textarea>
       </slot>
@@ -28,7 +36,7 @@
         @click="confirmClick"
         :disabled="confirmButtonDisabled"
         type="button"
-        class="btn btn-primary _sm "
+        class="btn btn-primary _sm mr-2"
       >
         {{ confirmText }}
       </button>
@@ -108,6 +116,11 @@ export default {
       required: false,
       default: true,
     },
+    isString: {
+      required: false,
+      type: Boolean,
+      default: false,
+    },
   },
 
   computed: {
@@ -167,7 +180,7 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.prompt-modal-textarea {
+.prompt-modal-text {
   min-height: 100px;
 }
 </style>

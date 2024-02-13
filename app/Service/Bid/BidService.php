@@ -10,7 +10,7 @@ use App\Models\Bids\Bid;
 use App\Service\Bid\DataSpread\DataSpreader;
 use App\Service\Bid\Documents\BidDocumentService;
 use App\Service\Bid\Updating\QuestionnaireBidUpdater;
-use App\Service\Commission\CommissionCalculateService;
+use App\Service\BidOffer\CommissionCalculateService;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Bids\Commission;

@@ -12,17 +12,21 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * Class BidOffer
  *
- * @property string      $bid_id                              ИД заявки
- * @property string|null $bank                                Банк
- * @property string      $tariff_type                         Тип тарифа
- * @property float       $tariff_value                        Значение тарифа
- * @property float       $bank_commission                     Комиссия банка
- * @property float       $reward_percent                      КВ агента в процентах
- * @property float       $reward_value                        КВ агента в рублях
- * @property float       $final_commission                    Комиссия заявки
- * @property boolean     $is_selected                         Выбранное предложение
+ * @property string        $id                                  ИД
+ * @property string        $bid_id                              ИД заявки
+ * @property string|null   $bank                                Банк
+ * @property string        $tariff_type                         Тип тарифа
+ * @property float         $tariff_value                        Значение тарифа
+ * @property float         $bank_commission                     Комиссия банка
+ * @property float         $reward_percent                      КВ агента в процентах
+ * @property float         $reward_value                        КВ агента в рублях
+ * @property float         $final_commission                    Комиссия заявки
+ * @property boolean       $is_selected                         Выбранное предложение
+ * @property string|null   $parent_offer_id                     ИД родительского предложения, для пожеланий агента
  *
- * @property-read Bid    $bid
+ * @property-read Bid      $bid
+ * @property-read BidOffer $parent                              Родительское предложение
+ * @property-read BidOffer $desired                             Пожелания агента
  *
  * @package App\Models\Bids
  *
@@ -54,5 +58,25 @@ class BidOffer extends Model
     public function bid(): BelongsTo|Bid
     {
         return $this->belongsTo(Bid::class);
+    }
+
+    /**
+     * Родительское предложение
+     *
+     * @return BelongsTo|Bid
+     */
+    public function parent(): BelongsTo|Bid
+    {
+        return $this->belongsTo(BidOffer::class, 'parent_offer_id', 'id');
+    }
+
+    /**
+     * Пожелания агента
+     *
+     * @return BelongsTo|Bid
+     */
+    public function desired(): BelongsTo|Bid
+    {
+        return $this->belongsTo(BidOffer::class, 'id', 'parent_offer_id');
     }
 }

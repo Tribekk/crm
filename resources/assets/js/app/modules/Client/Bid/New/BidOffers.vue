@@ -7,6 +7,17 @@
         </div>
       </div>
       <single-offer v-for="offer in offers" :key="offer.id" :offer="offer" />
+      <div class="row">
+        <div class="col-12 text-right mt-4">
+          <yo-button
+            @click="create"
+            class="btn-outline-primary"
+            v-tooltip="{content:'Добавить предложение от банка'}"
+          >
+            Добавить предложение от банка
+          </yo-button>
+        </div>
+      </div>
     </accordion>
   </div>
 </template>
@@ -18,6 +29,8 @@ import {
 } from "@/js/api/Enums/EnumList";
 import Accordion from "@app/components/Business/Bid/_components/Accordion.vue";
 import SingleOffer from "@app/modules/Client/Bid/New/SingleOffer.vue";
+import ApiBidOfferService from "@/js/api/Bid/BidOfferService";
+import PromptModal from "@app/components/_ui/Modals/PromptModal";
 
 export default {
   name: "BidOffers",
@@ -52,6 +65,26 @@ export default {
   methods: {
     getCommission() {
       this.$store.dispatch('bid/loadOffers', this.bid.id);
+    },
+    create() {
+      return PromptModal.show({
+        title: 'Добавить банк',
+        message: 'Вы можете добавить свой банк в список предложений. ' +
+          'Необходимо будет скорректировать ставку банка и указать желаемый КВ',
+        allowSendOnEmpty: false,
+        confirmText: 'Добавить банк',
+        declineText: 'Отменить',
+        placeholder: 'Наименование банка',
+        isString: true,
+        confirmHandler: async (bank) => {
+          PromptModal.hide();
+          this.$loader.show();
+          await ApiBidOfferService.create(this.bid.id, bank);
+          await this.getCommission();
+          this.$loader.hide();
+        },
+        clickOutside: false,
+      });
     },
   },
 }

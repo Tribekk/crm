@@ -2,18 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Requests\Commission;
+namespace App\Http\Requests\BidOffer;
 
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Class UpdateTariffValueRequest
+ * Class UpdateRewardPercentRequest
  *
- * @property-read float  $value
+ * @property-read float $value
  *
  * @package App\Http\Requests\Commission
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
  */
-class UpdateTariffValueRequest extends FormRequest
+class UpdateRewardPercentRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.

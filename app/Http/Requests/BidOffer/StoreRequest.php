@@ -2,18 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Requests\Commission;
+namespace App\Http\Requests\BidOffer;
 
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Class UpdateBankRequest
+ * Class StoreRequest
  *
- * @property-read string  $bank
+ * @property-read string $bank
  *
  * @package App\Http\Requests\Commission
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
  */
-class UpdateBankRequest extends FormRequest
+class StoreRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -33,7 +35,7 @@ class UpdateBankRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'bank' => ['required', 'string'],
+            'bank' => ['nullable', 'string'],
         ];
     }
 }

@@ -46,6 +46,7 @@
         @click="remove"
         class="mt-4 btn-link btn-outline-danger"
         v-tooltip="{content:'Удалить предложение'}"
+        :disabled="!enabled"
       >
         <svg-trash />
       </yo-button>

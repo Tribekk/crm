@@ -381,7 +381,8 @@ class Bid extends Model
      */
     public function offers(): HasMany
     {
-        return $this->hasMany(BidOffer::class, 'bid_id');
+        return $this->hasMany(BidOffer::class, 'bid_id')
+            ->orderBy('created_at');
     }
 
 }

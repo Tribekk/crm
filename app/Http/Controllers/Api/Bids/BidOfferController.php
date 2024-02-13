@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Api\Bids;
 
 use App\Http\ApiResponse;
-use App\Http\Requests\Commission\UpdateBankRequest;
-use App\Http\Requests\Commission\UpdateRewardPercentRequest;
-use App\Http\Requests\Commission\UpdateTariffValueRequest;
+use App\Http\Requests\BidOffer\StoreRequest;
+use App\Http\Requests\BidOffer\UpdateBankRequest;
+use App\Http\Requests\BidOffer\UpdateRewardPercentRequest;
+use App\Http\Requests\BidOffer\UpdateTariffValueRequest;
 use App\Models\Bids\Bid;
 use App\Models\Bids\BidOffer;
-use App\Service\Commission\CommissionCalculateService;
+use App\Service\BidOffer\BidOfferService;
+use App\Service\BidOffer\CommissionCalculateService;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -29,17 +31,26 @@ class BidOfferController
     {
         return ApiResponse::success($bid->offers);
     }
+
     /**
-     * @param Bid $bid
+     * @param Bid          $bid
+     * @param StoreRequest $request
      *
      * @return JsonResponse
      */
-    public function store(Bid $bid): JsonResponse
+    public function store(Bid $bid, StoreRequest $request): JsonResponse
     {
-        $offer = (new CommissionCalculateService($bid->exec_sum, $bid->bg_days))->calculate()->getOffer();
-        $offer->bid()->associate($bid);
-        $offer->save();
-        return ApiResponse::success($offer);
+        return ApiResponse::success(BidOfferService::store($bid, $request->bank ?? null));
+    }
+
+    /**
+     * @param BidOffer          $offer
+     *
+     * @return JsonResponse
+     */
+    public function toggle(BidOffer $offer): JsonResponse
+    {
+        return ApiResponse::success(BidOfferService::toggle($offer));
     }
 
     /**

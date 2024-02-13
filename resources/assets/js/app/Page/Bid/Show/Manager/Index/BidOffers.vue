@@ -12,7 +12,7 @@
           <yo-button
             @click="create"
             class="btn-outline-primary"
-            v-tooltip="{content:'Удалить предложение'}"
+            v-tooltip="{content:'Добавить предложение'}"
           >
             Добавить
           </yo-button>

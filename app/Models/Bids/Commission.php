@@ -12,17 +12,18 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 /**
  * Class Commission
  *
- * @property string   $bid_id                              Заявка для которой рассчитана комиссия
- * @property float    $final_commission                    Итоговая Комиссия БГ
- * @property float    $basic_commission                    Базовая Комиссия по тарифу (данное значение включает в себя так же базовое КВ агента)
- * @property float    $bank_commission                     Комиссия банка
- * @property float    $reward_value                        КВ агента в рублях от комиссии по тарифу
- * @property float    $reward_percent                      КВ агента в процентах. Синхронизируется с agent_request_rewards.bg_reward_percent из assist24
- * @property float    $final_reward                        Итоговое КВ агента в рублях
- * @property float    $final_reward_percent                КВ % агента от итоговой суммы
- * @property float    $tariff_value                        Значение тарифа из таблицы тарифов (рубли либо проценты) на момент расчета
+ * @property string   $bid_id                              ИД заявки
+ * @property float    $tariff_value                        Значение тарифа
  * @property string   $tariff_type                         Тип тарифа
  * @property string   $bank                                Банк
+ * @property float    $bank_commission                     Комиссия банка
+ * @property float    $reward_percent                      КВ агента в процентах
+ * @property float    $reward_value                        КВ агента в рублях
+ * @property float    $final_commission                    Комиссия заявки
+ *
+ * @property float    $basic_commission                    Базовая Комиссия по тарифу (данное значение включает в себя так же базовое КВ агента)
+ * @property float    $final_reward                        Итоговое КВ агента в рублях
+ * @property float    $final_reward_percent                КВ % агента от итоговой суммы
  *
  * @property-read Bid $bid
  *
@@ -38,7 +39,6 @@ class Commission extends Model
 
     /** @var string[] */
     protected $casts = [
-        'basic_commission' => 'float',
         'final_commission' => 'float',
         'bank_commission' => 'float',
         'final_reward' => 'float',

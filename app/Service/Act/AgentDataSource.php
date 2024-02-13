@@ -13,6 +13,7 @@ use App\Service\Act\DTO\BidDTO;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use App\Service\Act\DTO\StatisticsDTO;
+use Illuminate\Support\Facades\DB;
 
 class AgentDataSource
 {
@@ -98,9 +99,9 @@ class AgentDataSource
             ->selectRaw(
                 'COUNT(bids.id) AS count,
                 COALESCE(SUM(CAST(bids.exec_sum as double precision)), 0) as exec_sum,
-                COALESCE(SUM(CAST(c.final_commission as double precision)), 0) as final_commission,
-                COALESCE(SUM(CAST(c.bank_commission as double precision)), 0) as bank_commission,
-                COALESCE(SUM(final_reward), 0) as total_final_reward'
+                COALESCE(SUM(CAST(offer.final_commission as double precision)), 0) as final_commission,
+                COALESCE(SUM(CAST(offer.bank_commission as double precision)), 0) as bank_commission,
+                COALESCE(SUM(reward_value), 0) as total_reward_value'
             )
             ->first();
 
@@ -109,7 +110,7 @@ class AgentDataSource
                 'count' => 0,
                 'exec_sum' => 0,
                 'final_commission' => 0,
-                'total_final_reward' => 0,
+                'total_reward_value' => 0,
                 'bank_commission' => 0,
             ];
         }
@@ -134,12 +135,12 @@ class AgentDataSource
                     'eb.release_date',
                     'e.full_name as principal_full_name',
                     'e.inn as principal_inn',
-                    'c.final_commission',
-                    'c.final_reward',
-                    'c.final_reward_percent',
-                    'c.bank',
-                    'c.bank_commission',
-                    'c.tariff_value',
+                    'offer.final_commission',
+                    'offer.reward_value',
+                    'offer.reward_percent',
+                    'offer.bank',
+                    'offer.bank_commission',
+                    'offer.tariff_value',
                     'eb.release_date',
                 ]
             )
@@ -149,8 +150,8 @@ class AgentDataSource
             ->map(function (Model $row) {
                 $data = $row->toArray();
                 $data['final_commission'] = (float)$data['final_commission'];
-                $data['final_reward'] = (float)$data['final_reward'];
-                $data['final_reward_percent'] = (float)$data['final_reward_percent'];
+                $data['reward_value'] = (float)$data['reward_value'];
+                $data['reward_percent'] = (float)$data['reward_percent'];
                 $data['bank_commission'] = (float)$data['bank_commission'];
                 $data['tariff_value'] = (float)$data['tariff_value'];
                 return ClassTransformer::transform(BidDTO::class, $data);
@@ -164,7 +165,12 @@ class AgentDataSource
     {
         return Bid::query()
             ->join('extended_bids as eb', 'eb.bid_id', '=', 'bids.id')
-            ->leftJoin('commissions as c', 'c.bid_id', '=', 'bids.id')
+            ->leftJoin('bid_offers as offer', function ($query) {
+                $query->on('offer.bid_id', '=', 'bids.id')
+                    ->on('offer.updated_at', '=',
+                        DB::raw('(select max(updated_at) from bid_offers where bid_offers.bid_id = offer.bid_id)'))
+                    ->where('offer.is_selected', true);
+            })
             ->leftJoin('entity_users', 'entity_users.user_id', '=', 'bids.user_id')
             ->leftJoin('bid_meta', 'bid_meta.bid_id', '=', 'bids.id')
             ->where('bids.user_id', '=', $this->agent->user_id)

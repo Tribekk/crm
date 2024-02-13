@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Service\Commission;
 
 use App\Enum\Commission\TariffTypeEnum;
-use App\Models\Bids\Commission;
+use App\Models\Bids\BidOffer;
 
 /**
  * Class CommissionService
@@ -18,7 +18,7 @@ class CommissionCalculateService
     private const TARIFF_TYPE = TariffTypeEnum::PPY;
     private const REWARD_PERCENT = 50;
 
-    private Commission $commission;
+    private BidOffer $bidOffers;
 
     /**
      * Create a new rule instance.
@@ -28,18 +28,17 @@ class CommissionCalculateService
     public function __construct(
         private readonly float $execSum,
         private readonly int   $days,
-        ?Commission $commission = null
+        ?BidOffer $bidOffers = null
     )
     {
-        if ($commission) {
-            $this->commission = $commission;
+        if ($bidOffers) {
+            $this->bidOffers = $bidOffers;
             return;
         }
-        $this->commission = new Commission();
-        $this->commission->tariff_value = self::TARIFF_VALUE;
-        $this->commission->tariff_type = self::TARIFF_TYPE;
-        $this->commission->reward_percent = self::REWARD_PERCENT;
-        $this->commission->final_reward_percent = self::REWARD_PERCENT;
+        $this->bidOffers = new BidOffer();
+        $this->bidOffers->tariff_type = self::TARIFF_TYPE;
+        $this->bidOffers->tariff_value = self::TARIFF_VALUE;
+        $this->bidOffers->reward_percent = self::REWARD_PERCENT;
     }
 
     /**
@@ -49,7 +48,7 @@ class CommissionCalculateService
      */
     public function setTariffValue(float $tariffValue): self
     {
-        $this->commission->tariff_value = $tariffValue;
+        $this->bidOffers->tariff_value = $tariffValue;
         $this->calculate();
         return $this;
     }
@@ -61,18 +60,17 @@ class CommissionCalculateService
      */
     public function setRewardPercent(float $rewardPercent): self
     {
-        $this->commission->reward_percent = $rewardPercent;
-        $this->commission->final_reward_percent = $rewardPercent;
+        $this->bidOffers->reward_percent = $rewardPercent;
         $this->calculate();
         return $this;
     }
 
     /**
-     * @return Commission
+     * @return BidOffer
      */
-    public function getCommission(): Commission
+    public function getOffer(): BidOffer
     {
-        return $this->commission;
+        return $this->bidOffers;
     }
 
     /**
@@ -87,34 +85,35 @@ class CommissionCalculateService
     }
 
     /**
+     * Расчет комиссии по заявке
      *
      * @return void
      */
     private function calculateFinalCommission(): void
     {
-        $daysAmount = 365 + ((int)date("L"));
-        $percent = ($this->commission->tariff_value / $daysAmount) * $this->days;
-        $this->commission->basic_commission = round(($this->execSum * $percent) / 100, 2);
-        $this->commission->final_commission = $this->commission->basic_commission;
+        $days = 365 + ((int)date("L"));
+        $percent = ($this->bidOffers->tariff_value / $days) * $this->days;
+        $this->bidOffers->final_commission = round(($this->execSum * $percent) / 100, 2);
     }
 
     /**
+     * Расчет КВ агента в рублях
      *
      * @return void
      */
     private function calculateFinalReward(): void
     {
-        $this->commission->reward_value =
-            round(($this->commission->final_commission * $this->commission->final_reward_percent) / 100, 2);
-        $this->commission->final_reward = $this->commission->reward_value;
+        $this->bidOffers->reward_value =
+            round(($this->bidOffers->final_commission * $this->bidOffers->reward_percent) / 100, 2);
     }
 
     /**
+     * Расчет комиссии банка
      *
      * @return void
      */
     private function calculateBasicCommission(): void
     {
-        $this->commission->bank_commission = $this->commission->basic_commission - $this->commission->final_reward;
+        $this->bidOffers->bank_commission = $this->bidOffers->final_commission - $this->bidOffers->reward_value;
     }
 }

@@ -97,7 +97,7 @@
 
               <client-bid-status-actions class="my-4 flex gap-2"/>
 
-              <preparation-section />
+              <bid-offers />
 
             </div>
 
@@ -280,7 +280,7 @@ import {message} from "@app/util/i18n/numeral-messages";
 import AttachedBidNumber from "@app/modules/Client/Bid/New/_components/AttachedBidNumber.vue";
 import SvgHome from "@app/components/svg/SvgHome.vue";
 import ClientBidStatusActions from "@app/modules/Client/Bid/New/ClientBidStatusActions.vue";
-import PreparationSection from "@app/modules/Client/Bid/New/PreparationSection.vue";
+import BidOffers from "@app/modules/Client/Bid/New/BidOffers.vue";
 import UrgencyLevel from "@app/Page/Bid/_components/UrgencyLevel.vue";
 
 extend("required", required);
@@ -316,7 +316,7 @@ localize("ru_not", ru_not);
 export default {
   name: "ClientBidIndex",
   components: {
-    PreparationSection,
+    BidOffers,
     UrgencyLevel,
     ClientBidStatusActions,
     SvgHome,

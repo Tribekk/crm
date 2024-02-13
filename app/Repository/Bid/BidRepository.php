@@ -104,7 +104,7 @@ class BidRepository extends BaseAbstract
                 'bids.exec_sum', 'extended.verification_passed', 'extended.prof_signed', 'extended.payment_received', 'extended.release_date',
                 'extended.purchase', 'extended.bidding_date', 'extended.date_next_touch',
                 'principal.id as principal_id', 'principal.inn as principal_inn', 'principal.short_name as principal_short_name',
-                'commissions.basic_commission', 'commissions.final_commission', 'extended.alleged_date_issue',
+                'commissions.final_commission', 'extended.alleged_date_issue',
                 'deliveries.state as delivery_state',
             ]
         );

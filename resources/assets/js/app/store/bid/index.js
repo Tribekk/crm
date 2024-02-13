@@ -13,7 +13,6 @@ const store = {
     integrationSettings: {
       questionnaire_signing: false,
       chat_enabled: false,
-      change_commission: false,
       accept_offer_without_sign: false,
       delivery_on_proposal_sent: false,
       auto_offer_availability_check: false,
@@ -24,7 +23,7 @@ const store = {
     bankConfig: {},
 
     /**
-     * Поля которые требуются для хранения промежуточно состояния только на фронте
+     * Поля, которые требуются для хранения промежуточно состояния только на фронте
      */
     misc: {
       bid: {
@@ -62,7 +61,8 @@ const store = {
     isEditable: false,
     /** Скрывать заполненные поля анкеты */
     filledFieldsHidden: false,
-    commission: {},
+    /** Предложения по заявке */
+    offers: [],
     wallet: {},
     /** Данные по доставке оригиналов документов */
     delivery: {},

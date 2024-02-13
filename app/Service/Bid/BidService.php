@@ -27,6 +27,7 @@ use App\Service\Bid\DTO\Create\BidDTO;
 use App\Service\Entity\DTO\CreateEntity;
 use App\Service\Bid\DTO\Base\BidSmallDTO;
 use Modules\BidLogger\BidLog;
+use Throwable;
 
 /**
  * Class BidService
@@ -143,9 +144,9 @@ class BidService
         BidLog::log($bid->id, 'Заявка создана');
 
         $this->createExtendedBid($bidDTO, $bid);
-        $commission = (new CommissionCalculateService($bid->exec_sum, $bid->bg_days))->calculate()->getCommission();
-        $commission->bid()->associate($bid);
-        $commission->save();
+        $bidOffer = (new CommissionCalculateService($bid->exec_sum, $bid->bg_days))->calculate()->getOffer();
+        $bidOffer->bid()->associate($bid);
+        $bidOffer->save();
 
         $bid->number_request = $bidDTO->guaranteeNum ?? NumberRequest::forId($bid->number)->toDefault();
 
@@ -291,17 +292,11 @@ class BidService
      * @param array $data
      *
      * @return void
-     * @throws \Throwable
+     * @throws Throwable
      */
     public function updateFull(Bid $bid, array $data): void
     {
         $service = new QuestionnaireBidUpdater();
         $service->fullUpdate($bid, $data);
-
-        if ($bid->is_multi_bank_master_bid) {
-            (new DataSpreader($bid, $bid->multiBankChildBids))->spreadData();
-        } elseif ($bid->isMultiBid()) {
-            (new DataSpreader($bid, $bid->adjacentBids))->spreadData();
-        }
     }
 }

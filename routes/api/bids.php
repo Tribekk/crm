@@ -4,7 +4,7 @@ use App\Http\Controllers\Api\Bids\BidExtendedController;
 use App\Http\Controllers\Api\Bids\BidHistoryController;
 use App\Http\Controllers\Api\Bids\BidScoringController;
 use App\Http\Controllers\Api\Bids\BidStatusController;
-use App\Http\Controllers\Api\Bids\CommissionController;
+use App\Http\Controllers\Api\Bids\BidOfferController;
 use App\Http\Controllers\Api\Bids\DiscussionController;
 use App\Http\Controllers\Api\Bids\FinancialDataController;
 use App\Http\Controllers\Api\Bids\ModelNotesController;
@@ -85,13 +85,6 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                         Route::get('/file', [DiscussionController::class, 'downloadFile'])->name('download-file');
                         Route::post('/', [DiscussionController::class, 'postMessage'])->name('post-message');
                         Route::post('/read', [DiscussionController::class, 'readChat'])->name('read-chat');
-                    });
-
-                    Route::prefix('commission')->name('commission.')->group(function () {
-                        Route::get('/', [CommissionController::class, 'get'])->name('get-commission');
-                        Route::post('/bank', [CommissionController::class, 'updateBank'])->name('update-bank-commission');
-                        Route::post('/tariff-value', [CommissionController::class, 'updateTariffValue'])->name('update-tariff-value-commission');
-                        Route::post('/reward-percent', [CommissionController::class, 'updateRewardPercent'])->name('update-reward-percent-commission');
                     });
                 });
         });

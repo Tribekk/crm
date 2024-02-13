@@ -107,7 +107,6 @@ import ReturnedToReworkModal from "@app/components/Business/Modals/ReturnedToRew
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import NotActualModal from "@app/components/Business/Modals/NotActualModal";
 import DeclineModal from "@app/components/Business/Modals/DeclineModal";
-import _ from "lodash";
 
 export default {
   name: "ManagerBidStatusActions",
@@ -123,7 +122,7 @@ export default {
     ...mapGetters({
       bid: 'bid/bid',
       packages: 'bid/packages',
-      commission: 'bid/commission',
+      offers: 'bid/offers',
     }),
     offerDocuments() {
       return this.packages.offer.filter(document => document.isRequired && !document.uploaded);
@@ -150,14 +149,17 @@ export default {
       if (this.offerDocuments.length !== 0) {
         return 'Необходимо загрузить документы предложения';
       }
-      if (!this.commission.bank || this.commission.bank === '') {
-        return 'Необходимо указать банк';
+      if (!this.offers || this.offers.length === 0) {
+        return 'Необходимо добавить хотя бы одно предложение';
       }
-      if (!this.commission.tariff_value) {
-        return 'Необходимо указать ставку банка';
+      if (!!this.offers.find(offer => !offer.bank)) {
+        return 'Необходимо указать банк для всех предложений';
       }
-      if (!this.commission.final_reward_percent) {
-        return 'Необходимо указать КВ агента';
+      if (!!this.offers.find(offer => !offer.tariff_value)) {
+        return 'Необходимо указать ставку банка для всех предложений';
+      }
+      if (!!this.offers.find(offer => !offer.reward_percent)) {
+        return 'Необходимо указать КВ агента для всех предложений';
       }
       return null;
     },

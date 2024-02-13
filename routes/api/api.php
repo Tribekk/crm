@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AddressController;
+use App\Http\Controllers\Api\Bids\BidOfferController;
 use App\Http\Controllers\Api\Bids\BidStatisticController;
 use App\Http\Controllers\Api\Bids\Documents\DocumentController;
 use App\Http\Controllers\Api\Bids\Documents\IndividualDocumentController;
@@ -38,6 +39,17 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::get('/{document}/download', [DocumentController::class, 'download']);
             Route::delete('/{document}', [DocumentController::class, 'remove']);
         });
+
+    Route::prefix('offer')->name('offer.')->group(function () {
+        Route::get('/{bid}', [BidOfferController::class, 'index'])->name('get-offers');
+        Route::prefix('{offer}')
+            ->group(function () {
+                Route::post('/bank', [BidOfferController::class, 'updateBank'])->name('update-bank-offer');
+                Route::post('/tariff-value', [BidOfferController::class, 'updateTariffValue'])->name('update-tariff-value-offer');
+                Route::post('/reward-percent', [BidOfferController::class, 'updateRewardPercent'])->name('update-reward-percent-offer');
+                Route::delete('/', [BidOfferController::class, 'remove'])->name('remove-offer');
+            });
+    });
 
     Route::prefix('statistic')
         ->group(static function () {

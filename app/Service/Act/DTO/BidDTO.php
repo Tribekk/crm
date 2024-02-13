@@ -31,10 +31,10 @@ class BidDTO implements Arrayable
     public float $final_commission;
 
     /** @var float КВ по заявке, руб. */
-    public float $final_reward;
+    public float $reward_value;
 
     /** @var float КВ агента, % */
-    public float $final_reward_percent;
+    public float $reward_percent;
 
     /** @var string Наименование банка */
     public string $bank;

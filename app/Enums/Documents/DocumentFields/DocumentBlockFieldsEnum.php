@@ -28,8 +28,8 @@ class DocumentBlockFieldsEnum extends Enum
     public const BANK = 'bank';
     public const BANK_COMMISSION = 'bank_commission';
     public const TARIFF_VALUE = 'tariff_value';
-    public const FINAL_REWARD = 'final_reward';
-    public const FINAL_REWARD_PERCENT = 'final_reward_percent';
+    public const REWARD_VALUE = 'reward_value';
+    public const REWARD_PERCENT = 'reward_percent';
     public const FINAL_COMMISSION = 'final_commission';
     public const RELEASE_DATE = 'release_date';
 
@@ -76,10 +76,10 @@ class DocumentBlockFieldsEnum extends Enum
         self::TARIFF_VALUE => [
             'title' => 'Ставка банка, %и',
         ],
-        self::FINAL_REWARD => [
+        self::REWARD_VALUE => [
             'title' => 'КВ агента, руб.',
         ],
-        self::FINAL_REWARD_PERCENT => [
+        self::REWARD_PERCENT => [
             'title' => 'КВ агента, %',
         ],
         self::FINAL_COMMISSION => [

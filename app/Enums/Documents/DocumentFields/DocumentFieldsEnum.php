@@ -29,8 +29,8 @@ class DocumentFieldsEnum extends Enum
     public const TOTAL_BID_COUNT = 'total_bid_count';
     public const TOTAL_EXEC_SUM = 'total_exec_sum';
     public const TOTAL_BANK_COMMISSION = 'total_bank_commission';
-    public const TOTAL_FINAL_REWARD = 'total_final_reward';
-    public const TOTAL_FINAL_REWARD_TEXT = 'total_final_reward_text';
+    public const TOTAL_REWARD_VALUE = 'total_reward_value';
+    public const TOTAL_REWARD_VALUE_TEXT = 'total_reward_value_text';
     public const TOTAL_FINAL_COMMISSION = 'total_final_commission';
     public const TAX_NDS_LABEL = 'tax_nds_label';
     public const TAX_NDS = 'tax_nds';
@@ -101,11 +101,11 @@ class DocumentFieldsEnum extends Enum
             'title' => 'Итого: комиссия банка',
             'section' => DocumentFieldSectionsEnum::AGENT,
         ],
-        self::TOTAL_FINAL_REWARD => [
+        self::TOTAL_REWARD_VALUE => [
             'title' => 'Итого: КВ агента',
             'section' => DocumentFieldSectionsEnum::AGENT,
         ],
-        self::TOTAL_FINAL_REWARD_TEXT => [
+        self::TOTAL_REWARD_VALUE_TEXT => [
             'title' => 'Итого: КВ агента (текстом)',
             'section' => DocumentFieldSectionsEnum::AGENT,
         ],

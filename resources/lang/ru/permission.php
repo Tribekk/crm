@@ -42,7 +42,7 @@ return [
     'agent-acts.read' => 'Просмотр актов по агентам',
     'agent-acts.update-commission' => 'Изменить комиссию для акта',
     'agent-acts.update-paid' => 'Изменить статус оплаты акта',
-    'agent-acts.generate-range' => 'Генерировать акты по указанному диапазуну дат',
+    'agent-acts.generate-range' => 'Генерировать акты по указанному диапазону дат',
     'agent-acts.hide-month' => 'Спрятать акты от агентов за указанный месяц',
     'agent-acts.refresh-act' => 'Сгенерировать акт заново',
     'agent-acts.show-empty' => 'Отображать нулевые акты',

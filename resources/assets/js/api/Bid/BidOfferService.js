@@ -1,0 +1,75 @@
+import Server from '@app/util/Server';
+
+Server.Init();
+
+export default class ApiBidOfferService {
+  /**
+   * Получить все предложения по заявке
+   *
+   * @returns {Promise<*>}
+   * @param bidId
+   */
+  static async get(bidId) {
+    return await Server.get(`/offer/${bidId}`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+  /**
+   * Изменить банк
+   *
+   * @returns {Promise<*>}
+   * @param offerId
+   * @param bank
+   */
+  static async updateBank(offerId, bank) {
+    return await Server.post(`/offer/${offerId}/bank`, {bank}).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+  /**
+   * Изменить % банка
+   *
+   * @returns {Promise<*>}
+   * @param offerId
+   * @param value
+   */
+  static async updateTariffValue(offerId, value) {
+    return await Server.post(`/offer/${offerId}/tariff-value`, {value}).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+  /**
+   * Изменить КВ, % агента
+   *
+   * @returns {Promise<*>}
+   * @param offerId
+   * @param value
+   */
+  static async updateRewardPercent(offerId, value) {
+    return await Server.post(`/offer/${offerId}/reward-percent`, {value}).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+  /**
+   * Удалить предложение
+   *
+   * @returns {Promise<*>}
+   * @param offerId
+   * @param value
+   */
+  static async remove(offerId, value) {
+    return await Server.delete(`/offer/${offerId}`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+}

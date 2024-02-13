@@ -32,8 +32,18 @@ export default {
     state.packages[payload.package].splice(index, 1);
   },
 
-  fillCommission(state, payload) {
-    state.commission = { ...payload };
+  fillOffers(state, payload) {
+    state.offers = payload;
+  },
+
+  updateOffer(state, payload) {
+    const index = state.offers.findIndex(offer => offer.id === payload.id);
+    state.offers.splice(index, 1, payload);
+  },
+
+  removeOffer(state, payload) {
+    const index = state.offers.findIndex(offer => offer.id === payload.id);
+    state.offers.splice(index, 1);
   },
 
   fillOriginalBid(state, payload) {

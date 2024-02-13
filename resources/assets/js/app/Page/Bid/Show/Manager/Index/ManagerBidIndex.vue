@@ -145,7 +145,7 @@
 
               <manager-bid-status-actions class="my-4 flex gap-2"/>
 
-              <preparation-section></preparation-section>
+              <bid-offers />
 
             </div>
 
@@ -335,7 +335,7 @@ import SvgPhone from "@app/components/svg/SvgPhone.vue";
 import SvgMail from "@app/components/svg/SvgMail.vue";
 import ManagerBidStatusActions from "@app/Page/Bid/Show/Manager/Index/ManagerBidStatusActions.vue";
 import UrgencyLevel from "@app/Page/Bid/_components/UrgencyLevel.vue";
-import PreparationSection from "@app/Page/Bid/Show/Manager/Index/PreparationSection.vue";
+import BidOffers from "@app/Page/Bid/Show/Manager/Index/BidOffers.vue";
 
 extend("required", required);
 extend("length", length);
@@ -370,7 +370,7 @@ localize("ru_not", ru_not);
 export default {
   name: "ManagerBidIndex",
   components: {
-    PreparationSection,
+    BidOffers,
     UrgencyLevel,
     ManagerBidStatusActions,
     SvgMail, SvgPhone, SvgClipboard,

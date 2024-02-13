@@ -72,10 +72,10 @@ class FieldsMapService
                 return WordFormatters::formatSum($this->getStatistics()->exec_sum);
             case DocumentFieldsEnum::TOTAL_BANK_COMMISSION:
                 return WordFormatters::formatSum($this->getStatistics()->bank_commission);
-            case DocumentFieldsEnum::TOTAL_FINAL_REWARD:
-                return WordFormatters::formatSum($this->getStatistics()->total_final_reward);
-            case DocumentFieldsEnum::TOTAL_FINAL_REWARD_TEXT:
-                return WordFormatters::convertFloatSumToText($this->getStatistics()->total_final_reward);
+            case DocumentFieldsEnum::TOTAL_REWARD_VALUE:
+                return WordFormatters::formatSum($this->getStatistics()->total_reward_value);
+            case DocumentFieldsEnum::TOTAL_REWARD_VALUE_TEXT:
+                return WordFormatters::convertFloatSumToText($this->getStatistics()->total_reward_value);
             case DocumentFieldsEnum::TOTAL_FINAL_COMMISSION:
                 return WordFormatters::formatSum($this->getStatistics()->final_commission);
             case DocumentFieldsEnum::TOTAL_BID_COUNT:
@@ -132,8 +132,8 @@ class FieldsMapService
                 DocumentBlockFieldsEnum::BANK => $bid->bank,
                 DocumentBlockFieldsEnum::BANK_COMMISSION => WordFormatters::formatSum($bid->bank_commission),
                 DocumentBlockFieldsEnum::TARIFF_VALUE => WordFormatters::formatSum($bid->tariff_value),
-                DocumentBlockFieldsEnum::FINAL_REWARD => WordFormatters::formatSum($bid->final_reward),
-                DocumentBlockFieldsEnum::FINAL_REWARD_PERCENT => WordFormatters::formatSum($bid->final_reward_percent),
+                DocumentBlockFieldsEnum::REWARD_VALUE => WordFormatters::formatSum($bid->reward_value),
+                DocumentBlockFieldsEnum::REWARD_PERCENT => WordFormatters::formatSum($bid->reward_percent),
                 DocumentBlockFieldsEnum::FINAL_COMMISSION => WordFormatters::formatSum($bid->final_commission),
                 DocumentBlockFieldsEnum::RELEASE_DATE => Carbon::parse($bid->release_date)->format('d.m.Y'),
             ];

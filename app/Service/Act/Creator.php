@@ -58,8 +58,8 @@ class Creator
             [
                 'count' => $statistics->count,
                 'sum' => $statistics->exec_sum,
-                'commission' => $statistics->total_final_reward,
-                'commission_tax' => ActDocumentHelper::calculateTotalFinalRewardTax($dataSource->agent, $statistics->total_final_reward),
+                'commission' => $statistics->total_reward_value,
+                'commission_tax' => ActDocumentHelper::calculateTotalFinalRewardTax($dataSource->agent, $statistics->total_reward_value),
             ]
         );
         FileDocumentService::removeFiles($agentAct);

@@ -40,7 +40,7 @@ export default {
   quarters: state => state.quarters,
   fieldByPath: state => (path) => _.get(state, path),
   packages: state => state.packages,
-  commission: state => state.commission,
+  offers: state => state.offers,
   wallet: state => state.wallet,
   delivery: state => state.delivery,
   deliveryTypes: state => state.deliveryTypes,

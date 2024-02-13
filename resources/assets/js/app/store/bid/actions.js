@@ -13,7 +13,7 @@ import ApiSectionsService from "@/js/api/Bid/SectionsService";
 import ValidationService from "@app/service/Bid/Validation/ValidationService";
 import _ from 'lodash';
 import ApiAddressService from "@/js/api/AddressService";
-import ApiBidCommissionService from "@/js/api/Bid/BidCommissionService";
+import ApiBidOfferService from "@/js/api/Bid/BidOfferService";
 
 export default {
   loadBid({commit, dispatch}, id) {
@@ -28,9 +28,9 @@ export default {
       commit('fillDocuments', response);
     });
   },
-  loadCommission({commit, dispatch}, id) {
-    return ApiBidCommissionService.get(id).then(response => {
-      commit('fillCommission', response);
+  loadOffers({commit, dispatch}, id) {
+    return ApiBidOfferService.get(id).then(response => {
+      commit('fillOffers', response);
       return response;
     });
   },

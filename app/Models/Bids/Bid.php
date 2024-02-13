@@ -66,7 +66,6 @@ use Ramsey\Uuid\Uuid;
  * @property null|string                         $active_at                   Временная метка последней активности по заявке. Обновляется при смене
  *     статуса, либо вручную куратором
  * @property array                               $tags                        Теги
- * @property Commission                          $commission                  Комиссия
  * @property bool                                $is_accepted                 Принято ли предложение клиентом (данные приходят с платформы банка) TODO: для банков
  *     не имеющих своей платформы yorobot, нужно реализовать заполнение
  * @property bool                                $is_synced_with_bank         Данные заявки были синхронизированы с банком (т.е. пришли из банка после
@@ -81,7 +80,6 @@ use Ramsey\Uuid\Uuid;
  * @property BidProcessingStatusEnum             $processing_status           Статус обработки заявки до момента передачи в банк
  * @property array                               $selected_banks              Банки, которые были выбраны для подачи. Требуется по большей части для
  *     мультибанковских мастер-заявок
- * @property SigningLink|null                    $lastSigningLink             Самая свежая ссылка на подписания по заявке
  * @property bool                                $is_multi_bank_master_bid    Является ли заявка мультибанк мастер заявкой
  * @property bool                                $is_detached_from_multi_bank Была ли заявка отделена от мультибанк мастер заявки (заявки отделяются
  *     для индивидуальной подачи, при получении ошибки скоринга, при ошибке валидации от банка или после направления в
@@ -95,17 +93,15 @@ use Ramsey\Uuid\Uuid;
  * @property-read ?BidCustomer                   $bidCustomer                 Данные относящиеся к сущности заказчика
  * @property-read ExtendedBid                    $extended                    Расширенная информация по заявке
  * @property-read null|Bid                       $linkedBid                   Привязанная заявка в рамках мультипродукта
- * @property-read EloquentCollection             $documents                   Все документы по заявке
  * @property-read Collection<ModelNote>          $notes                       Статусы разделов заявки
  * @property-read Delivery                       $delivery                    Данные по доставке
  * @property-read Collection<BidLog>             $logs
  * @property-read Collection<BidMessage>         $chatMessages                Сообщения чата
+ * @property-read Collection<BidOffer>           $offers                      Предложения по заявке
  *
  * @property-read PostScoringResult              $postScoringResult           Результаты пост скоринга
- * @property-read Collection<SigningLink>        $signingLinks                Ссылки для подписания заявки
  * @property-read Collection<AnketaSectionState> $sectionStates               Статусы разделов заявки
  * @property-read null|AnketaFieldsCache         $anketaFieldsCache           Закешированные поля анкеты
- * @property-read Collection<Bid>                $multiBankChildBids          Дочерние заявки для текущей мастер-заявки
  *
  * @package App\Models
  */
@@ -212,7 +208,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     * @return MorphMany
      */
     public function sectionStates(): MorphMany
     {
@@ -293,7 +289,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     * @return MorphMany
      */
     public function notes(): MorphMany
     {
@@ -355,36 +351,6 @@ class Bid extends Model
     }
 
     /**
-     * @return MorphMany
-     */
-    public function signingLinks(): MorphMany
-    {
-        return $this->morphMany(SigningLink::class, 'linkable');
-    }
-
-    /**
-     * @return MorphOne
-     */
-    public function lastSigningLink(): MorphOne
-    {
-        return $this->morphOne(SigningLink::class, 'linkable')->orderByDesc('id');
-    }
-
-    /**
-     * @return HasMany
-     */
-    public function multiBankChildBids(): HasMany
-    {
-        return $this->hasMany(Bid::class, 'multi_bank_parent_id');
-    }
-
-    public function attachedMultiBankBids(): HasMany
-    {
-        return $this->hasMany(Bid::class, 'multi_bank_parent_id', 'multi_bank_parent_id');
-    }
-
-
-    /**
      * @return HasOne
      */
     public function postScoringResult(): HasOne
@@ -408,6 +374,14 @@ class Bid extends Model
     public function uniqueIds(): array
     {
         return ['id'];
+    }
+
+    /**
+     * @return HasMany
+     */
+    public function offers(): HasMany
+    {
+        return $this->hasMany(BidOffer::class, 'bid_id');
     }
 
 }

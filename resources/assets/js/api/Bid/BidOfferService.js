@@ -17,6 +17,20 @@ export default class ApiBidOfferService {
     });
   }
   /**
+   * Создать предложение
+   *
+   * @returns {Promise<*>}
+   * @param bidId
+   * @param value
+   */
+  static async create(bidId, value) {
+    return await Server.put(`/offer/${bidId}`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+  /**
    * Изменить банк
    *
    * @returns {Promise<*>}

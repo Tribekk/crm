@@ -7,6 +7,17 @@
         </div>
       </div>
       <single-offer v-for="offer in offers" :key="offer.id" :offer="offer" />
+      <div class="row">
+        <div class="col-12 text-right mt-4">
+          <yo-button
+            @click="create"
+            class="btn-outline-primary"
+            v-tooltip="{content:'Удалить предложение'}"
+          >
+            Добавить
+          </yo-button>
+        </div>
+      </div>
     </accordion>
   </div>
 </template>
@@ -18,6 +29,7 @@ import {
 } from "@/js/api/Enums/EnumList";
 import Accordion from "@app/components/Business/Bid/_components/Accordion.vue";
 import SingleOffer from "@app/Page/Bid/Show/Manager/Index/SingleOffer.vue";
+import ApiBidOfferService from "@/js/api/Bid/BidOfferService";
 
 export default {
   name: "BidOffers",
@@ -50,6 +62,11 @@ export default {
   methods: {
     getCommission() {
       this.$store.dispatch('bid/loadOffers', this.bid.id);
+    },
+    create() {
+      ApiBidOfferService.create(this.bid.id).then((offer) => {
+        this.$store.commit('bid/pushOffer', offer);
+      }).finally(() => this.$loader.hide());
     },
   },
 }

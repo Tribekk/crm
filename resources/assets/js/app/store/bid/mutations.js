@@ -46,6 +46,10 @@ export default {
     state.offers.splice(index, 1);
   },
 
+  pushOffer(state, payload) {
+    state.offers.push(payload);
+  },
+
   fillOriginalBid(state, payload) {
     state.originalBid = payload;
   },

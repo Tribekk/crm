@@ -26,7 +26,7 @@
         <small v-tooltip="{content: 'Итоговая комиссия'}">₽ {{ offer.final_commission }}</small>
       </div>
     </div>
-    <div class="col-sm-3">
+    <div :class="{'col-sm-4': offers.length < 2, 'col-sm-3': offers.length > 1}">
       <yo-validation v-slot="validation" :rules="{ required: true }">
         <yo-input-numeric
           v-model="offer.reward_percent"
@@ -41,8 +41,12 @@
         <small v-tooltip="{content: 'Комиссия агента'}">₽ {{ offer.reward_value }}</small>
       </div>
     </div>
-    <div class="col-sm-1 pt-2">
-      <yo-button @click="remove" class="mt-4 btn-link btn-outline-danger">
+    <div v-if="offers.length > 1" class="col-sm-1 pt-2 text-right">
+      <yo-button
+        @click="remove"
+        class="mt-4 btn-link btn-outline-danger"
+        v-tooltip="{content:'Удалить предложение'}"
+      >
         <svg-trash />
       </yo-button>
     </div>

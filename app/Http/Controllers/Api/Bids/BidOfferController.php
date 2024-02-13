@@ -29,6 +29,18 @@ class BidOfferController
     {
         return ApiResponse::success($bid->offers);
     }
+    /**
+     * @param Bid $bid
+     *
+     * @return JsonResponse
+     */
+    public function store(Bid $bid): JsonResponse
+    {
+        $offer = (new CommissionCalculateService($bid->exec_sum, $bid->bg_days))->calculate()->getOffer();
+        $offer->bid()->associate($bid);
+        $offer->save();
+        return ApiResponse::success($offer);
+    }
 
     /**
      * @param BidOffer          $offer

@@ -50,6 +50,9 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                 Route::post('/tariff-value', [BidOfferController::class, 'updateTariffValue'])->name('update-tariff-value-offer');
                 Route::post('/reward-percent', [BidOfferController::class, 'updateRewardPercent'])->name('update-reward-percent-offer');
                 Route::delete('/', [BidOfferController::class, 'remove'])->name('remove-offer');
+                Route::post('/desired/tariff-value', [BidOfferController::class, 'updateDesiredTariffValue'])->name('update-desired-tariff-value-offer');
+                Route::post('/desired/reward-percent', [BidOfferController::class, 'updateDesiredRewardPercent'])->name('update-desired-reward-percent-offer');
+                Route::delete('/desired', [BidOfferController::class, 'removeDesired'])->name('remove-desired-offer');
             });
     });
 

@@ -27,12 +27,14 @@ class BidOfferService
      */
     public static function store(Bid $bid, ?string $bank = null): BidOffer
     {
-        $offer = (new CommissionCalculateService($bid->exec_sum, $bid->bg_days))->calculate()->getOffer();
+        $offer = (new CommissionCalculateService($bid->exec_sum, $bid->bg_days))
+            ->calculate()
+            ->getOffer();
         $offer->bid()->associate($bid);
         $offer->save();
 
         if ($bank) {
-            $offer->bank = $bank;
+            $offer->desired_bank = $bank;
             $offer->is_selected = true;
             $offer->save();
             self::selectionControl($bid->id, $offer->id);
@@ -61,6 +63,113 @@ class BidOfferService
     }
 
     /**
+     * @param BidOffer $offer
+     * @param string   $bank
+     *
+     * @return BidOffer
+     */
+    public static function updateBank(BidOffer $offer, string $bank): BidOffer
+    {
+        $offer->bank = $bank;
+        $offer->save();
+        return $offer;
+    }
+
+    /**
+     * @param BidOffer $offer
+     * @param float    $value
+     *
+     * @return BidOffer
+     */
+    public static function updateTariffValue(BidOffer $offer, float $value): BidOffer
+    {
+        $offer = self::getCalculateService($offer)
+            ->setTariffValue($value)
+            ->calculate()
+            ->getOffer();
+        $offer->save();
+        return $offer;
+    }
+
+    /**
+     * @param BidOffer $offer
+     * @param float    $value
+     *
+     * @return BidOffer
+     */
+    public static function updateRewardPercent(BidOffer $offer, float $value): BidOffer
+    {
+        $offer = self::getCalculateService($offer)
+            ->setRewardPercent($value)
+            ->calculate()
+            ->getOffer();
+        $offer->save();
+        return $offer;
+    }
+
+    /**
+     * @param BidOffer   $offer
+     * @param float|null $value
+     *
+     * @return BidOffer
+     */
+    public static function updateDesiredTariffValue(BidOffer $offer, ?float $value = null): BidOffer
+    {
+        $offer = self::getCalculateService($offer)
+            ->setDesiredTariffValue($value)
+            ->calculate()
+            ->getOffer();
+        $offer->save();
+        return $offer;
+    }
+
+    /**
+     * @param BidOffer   $offer
+     * @param float|null $value
+     *
+     * @return BidOffer
+     */
+    public static function updateDesiredRewardPercent(BidOffer $offer, ?float $value = null): BidOffer
+    {
+        $offer = self::getCalculateService($offer)
+            ->setDesiredRewardPercent($value)
+            ->calculate()
+            ->getOffer();
+        $offer->save();
+        return $offer;
+    }
+
+    /**
+     * @param BidOffer $offer
+     *
+     * @return BidOffer|null
+     */
+    public static function removeDesired(BidOffer $offer): ?BidOffer
+    {
+        if (empty($offer->bank)) {
+            self::remove($offer);
+            return null;
+        }
+        $offer = self::getCalculateService($offer)
+            ->setDesiredTariffValue()
+            ->setDesiredRewardPercent()
+            ->calculate()
+            ->getOffer();
+        $offer->save();
+        return $offer;
+    }
+
+    /**
+     * @param BidOffer $offer
+     *
+     * @return void
+     */
+    public static function remove(BidOffer $offer): void
+    {
+        $offer->delete();
+    }
+
+    /**
      * @param string $bidId
      * @param string $selectedOfferId
      *
@@ -68,12 +177,19 @@ class BidOfferService
      */
     private static function selectionControl(string $bidId, string $selectedOfferId): void
     {
-        DB::update('UPDATE bid_offers SET is_selected = false
-                  WHERE bid_id = ? AND id != ?',
-            [
-                $bidId,
-                $selectedOfferId
-            ]
-        );
+        DB::update('UPDATE bid_offers SET is_selected = false WHERE bid_id = ? AND id != ?', [
+            $bidId,
+            $selectedOfferId
+        ]);
+    }
+
+    /**
+     * @param BidOffer $offer
+     *
+     * @return CommissionCalculateService
+     */
+    private static function getCalculateService(BidOffer $offer): CommissionCalculateService
+    {
+        return new CommissionCalculateService($offer->bid->exec_sum, $offer->bid->bg_days, $offer);
     }
 }

@@ -132,8 +132,6 @@
   color: rgb(var(--color-success) / var(--yo-text-opacity));
 }
 
-
-
 /*   DARK COLOR   */
 .dark .dark\:text-white{color:rgb(var(--color-white))}
 .dark .dark\:text-black{color:rgb(var(--color-black))}
@@ -198,3 +196,12 @@
 .dark .dark\:text-slate-800{color:rgb(var(--color-slate-800))}
 .dark .dark\:text-slate-900{color:rgb(var(--color-slate-900))}
 
+.content-opacity-75 {
+    opacity: 75%;
+}
+.content-opacity-50 {
+    opacity: 50%;
+}
+.content-opacity-25 {
+    opacity: 25%;
+}

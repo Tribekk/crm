@@ -61,9 +61,7 @@ class BidOfferController
      */
     public function updateBank(BidOffer $offer, UpdateBankRequest $request): JsonResponse
     {
-        $offer->bank = $request->bank;
-        $offer->save();
-        return ApiResponse::success($offer);
+        return ApiResponse::success(BidOfferService::updateBank($offer, $request->bank));
     }
 
     /**
@@ -74,10 +72,7 @@ class BidOfferController
      */
     public function updateTariffValue(BidOffer $offer, UpdateTariffValueRequest $request): JsonResponse
     {
-        $service = new CommissionCalculateService($offer->bid->exec_sum, $offer->bid->bg_days, $offer);
-        $offer = $service->setTariffValue($request->value)->calculate()->getOffer();
-        $offer->save();
-        return ApiResponse::success($offer);
+        return ApiResponse::success(BidOfferService::updateTariffValue($offer, $request->value));
     }
 
     /**
@@ -88,10 +83,29 @@ class BidOfferController
      */
     public function updateRewardPercent(BidOffer $offer, UpdateRewardPercentRequest $request): JsonResponse
     {
-        $service = new CommissionCalculateService($offer->bid->exec_sum, $offer->bid->bg_days, $offer);
-        $offer = $service->setRewardPercent($request->value)->calculate()->getOffer();
-        $offer->save();
-        return ApiResponse::success($offer);
+        return ApiResponse::success(BidOfferService::updateRewardPercent($offer, $request->value));
+    }
+
+    /**
+     * @param BidOffer                 $offer
+     * @param UpdateTariffValueRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function updateDesiredTariffValue(BidOffer $offer, UpdateTariffValueRequest $request): JsonResponse
+    {
+        return ApiResponse::success(BidOfferService::updateDesiredTariffValue($offer, $request->value));
+    }
+
+    /**
+     * @param BidOffer                   $offer
+     * @param UpdateRewardPercentRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function updateDesiredRewardPercent(BidOffer $offer, UpdateRewardPercentRequest $request): JsonResponse
+    {
+        return ApiResponse::success(BidOfferService::updateDesiredRewardPercent($offer, $request->value));
     }
 
     /**
@@ -101,7 +115,17 @@ class BidOfferController
      */
     public function remove(BidOffer $offer): JsonResponse
     {
-        $offer->delete();
+        BidOfferService::remove($offer);
         return ApiResponse::success();
+    }
+
+    /**
+     * @param BidOffer $offer
+     *
+     * @return JsonResponse
+     */
+    public function removeDesired(BidOffer $offer): JsonResponse
+    {
+        return ApiResponse::success(BidOfferService::removeDesired($offer));
     }
 }

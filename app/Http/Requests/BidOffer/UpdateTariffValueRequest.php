@@ -35,7 +35,7 @@ class UpdateTariffValueRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'value' => ['required', 'numeric', 'min:0', 'max:50'],
+            'value' => ['nullable', 'numeric', 'min:0', 'max:50'],
         ];
     }
 }

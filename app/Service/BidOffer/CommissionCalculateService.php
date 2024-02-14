@@ -49,7 +49,6 @@ class CommissionCalculateService
     public function setTariffValue(float $tariffValue): self
     {
         $this->bidOffers->tariff_value = $tariffValue;
-        $this->calculate();
         return $this;
     }
 
@@ -61,7 +60,28 @@ class CommissionCalculateService
     public function setRewardPercent(float $rewardPercent): self
     {
         $this->bidOffers->reward_percent = $rewardPercent;
-        $this->calculate();
+        return $this;
+    }
+
+    /**
+     * @param float|null $desiredTariffValue
+     *
+     * @return self
+     */
+    public function setDesiredTariffValue(?float $desiredTariffValue = null): self
+    {
+        $this->bidOffers->desired_tariff_value = $desiredTariffValue;
+        return $this;
+    }
+
+    /**
+     * @param float|null $desiredRewardPercent
+     *
+     * @return self
+     */
+    public function setDesiredRewardPercent(?float $desiredRewardPercent = null): self
+    {
+        $this->bidOffers->desired_reward_percent = $desiredRewardPercent;
         return $this;
     }
 
@@ -94,6 +114,15 @@ class CommissionCalculateService
         $days = 365 + ((int)date("L"));
         $percent = ($this->bidOffers->tariff_value / $days) * $this->days;
         $this->bidOffers->final_commission = round(($this->execSum * $percent) / 100, 2);
+        if ($this->hasDesired()) {
+            if (empty($this->bidOffers->desired_tariff_value)) {
+                $this->bidOffers->desired_tariff_value = $this->bidOffers->tariff_value;
+            }
+            $percent = ($this->bidOffers->desired_tariff_value / $days) * $this->days;
+            $this->bidOffers->desired_final_commission = round(($this->execSum * $percent) / 100, 2);
+        } else {
+            $this->bidOffers->desired_final_commission = null;
+        }
     }
 
     /**
@@ -105,6 +134,15 @@ class CommissionCalculateService
     {
         $this->bidOffers->reward_value =
             round(($this->bidOffers->final_commission * $this->bidOffers->reward_percent) / 100, 2);
+        if ($this->hasDesired()) {
+            if (empty($this->bidOffers->desired_reward_percent)) {
+                $this->bidOffers->desired_reward_percent = $this->bidOffers->reward_percent;
+            }
+            $this->bidOffers->desired_reward_value =
+                round(($this->bidOffers->desired_final_commission * $this->bidOffers->desired_reward_percent) / 100, 2);
+        } else {
+            $this->bidOffers->desired_reward_value = null;
+        }
     }
 
     /**
@@ -115,5 +153,16 @@ class CommissionCalculateService
     private function calculateBasicCommission(): void
     {
         $this->bidOffers->bank_commission = $this->bidOffers->final_commission - $this->bidOffers->reward_value;
+        if ($this->hasDesired()) {
+            $this->bidOffers->desired_bank_commission = $this->bidOffers->desired_final_commission - $this->bidOffers->desired_reward_value;
+        } else {
+            $this->bidOffers->desired_bank_commission = null;
+        }
+    }
+
+    private function hasDesired(): bool
+    {
+        return !empty($this->bidOffers->desired_tariff_value)
+            || !empty($this->bidOffers->desired_reward_percent);
     }
 }

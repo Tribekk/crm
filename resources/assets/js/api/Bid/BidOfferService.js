@@ -73,6 +73,20 @@ export default class ApiBidOfferService {
     });
   }
   /**
+   * Изменить желаемый % банка
+   *
+   * @returns {Promise<*>}
+   * @param offerId
+   * @param value
+   */
+  static async updateDesiredTariffValue(offerId, value) {
+    return await Server.post(`/offer/${offerId}/desired/tariff-value`, {value}).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+  /**
    * Изменить КВ, % агента
    *
    * @returns {Promise<*>}
@@ -87,6 +101,20 @@ export default class ApiBidOfferService {
     });
   }
   /**
+   * Изменить желаемый КВ, % агента
+   *
+   * @returns {Promise<*>}
+   * @param offerId
+   * @param value
+   */
+  static async updateDesiredRewardPercent(offerId, value) {
+    return await Server.post(`/offer/${offerId}/desired/reward-percent`, {value}).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+  /**
    * Удалить предложение
    *
    * @returns {Promise<*>}
@@ -95,6 +123,19 @@ export default class ApiBidOfferService {
    */
   static async remove(offerId, value) {
     return await Server.delete(`/offer/${offerId}`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+  /**
+   * Удалить предложение
+   *
+   * @returns {Promise<*>}
+   * @param offerId
+   */
+  static async removeDesired(offerId) {
+    return await Server.delete(`/offer/${offerId}/desired`).then(response => {
       return Promise.resolve(response.data.data);
     }).catch(error => {
       return Promise.reject(error);

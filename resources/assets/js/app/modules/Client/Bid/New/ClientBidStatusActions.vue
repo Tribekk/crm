@@ -25,11 +25,24 @@
       </button>
     </template>
     <template v-else-if="bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id">
+      <span
+        v-if="!hasDesired"
+        v-tooltip="{content:hasSelectedOffer?'Принять выбранное предложение':'Необходимо выбрать предложение'}"
+      >
+        <button
+          @click="proposalAccepted"
+          class="btn btn-primary"
+          :disabled="!hasSelectedOffer"
+        >
+          Принять предложение
+        </button>
+      </span>
       <button
-        @click="proposalAccepted"
+        v-else
+        @click="showFileModal"
         class="btn btn-primary"
       >
-        Принять предложение
+        Отправить проект на согласование
       </button>
     </template>
     <template v-if="showRemove">
@@ -52,6 +65,8 @@ import ApiBidService from "@/js/api/Bid/BidService";
 import ApiBidStatusService from "@/js/api/Bid/BidStatusService";
 import NotActualModal from "@app/components/Business/Modals/NotActualModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import FileModal from "@app/components/_ui/Modals/FileModal";
+import ApiBidOfferService from "@/js/api/Bid/BidOfferService";
 
 export default {
   name: "ClientBidStatusActions",
@@ -68,7 +83,34 @@ export default {
   computed: {
     ...mapGetters({
       bid: 'bid/bid',
+      offers: 'bid/offers',
     }),
+    /**
+     * Выбрал ли агент предложение
+     * @returns {boolean}
+     */
+    selectedOffer() {
+      return this.offers.find(offer => offer.is_selected);
+    },
+    /**
+     * Добавил ли агент/клиент свои правки в предложение
+     * @returns {boolean}
+     */
+    hasDesired() {
+      if (!this.selectedOffer) {
+        return false;
+      }
+      return !!this.selectedOffer.desired_bank
+        || !!this.selectedOffer.desired_tariff_value
+        || !!this.selectedOffer.desired_reward_percent;
+    },
+    /**
+     * Выбрал ли агент предложение
+     * @returns {boolean}
+     */
+    hasSelectedOffer() {
+      return !!this.selectedOffer;
+    },
     /**
      * Доступен ли отказ клиента по заявке
      *
@@ -76,12 +118,12 @@ export default {
      */
     showClientDecline() {
       return (
-          this.bid.status === BidStatusEnum.STATUS_DRAFT.id
-          || this.bid.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id
-          || this.bid.status === BidStatusEnum.STATUS_REVIEW.id
-          || this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id
-          || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
-          || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id
+        this.bid.status === BidStatusEnum.STATUS_DRAFT.id
+        || this.bid.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id
+        || this.bid.status === BidStatusEnum.STATUS_REVIEW.id
+        || this.bid.status === BidStatusEnum.STATUS_RETURNED_TO_REWORK.id
+        || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
+        || this.bid.status === BidStatusEnum.STATUS_PROPOSAL_SENT.id
       );
     },
     /**
@@ -128,6 +170,32 @@ export default {
         this.$store.dispatch('bid/loadDocuments', this.bid.id);
         this.$toast.success('Предложение принято');
       }).finally(() => this.$loader.hide());
+    },
+    showFileModal() {
+      FileModal.show({
+        title: 'Согласование проекта',
+        message: 'Для согласования желаемых условий, необходимо добавить свой проект и направить заявку менеджеру',
+        confirmText: 'Направить проект на согласование',
+        declineText: 'Отменить',
+        confirmHandler: async (file) => {
+          FileModal.hide();
+          this.matching(file);
+        },
+        clickOutside: false,
+      });
+    },
+    /**
+     * Отправить проект на согласование
+     *
+     * @returns {*}
+     */
+    async matching(file) {
+      this.$loader.show();
+      const status = ApiBidStatusService.matching(this.bid.id, {file, name: 'doc_bg_project'});
+      this.$store.commit('bid/setBidStatus', status);
+      this.$loader.hide();
+      this.$toast.success('Проект успешно направлен менеджера');
+      this.$store.dispatch('bid/loadDocuments', this.bid.id);
     },
     /**
      * Отказ клиента: диалоговое окно

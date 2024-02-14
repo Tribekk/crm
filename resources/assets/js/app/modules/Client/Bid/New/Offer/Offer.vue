@@ -18,10 +18,6 @@
         Не удалось получить список документов
       </div>
     </template>
-    <propose-project-modal
-      @apply="proposeProject"
-      ref="proposeProjectModal"
-    />
   </div>
 </template>
 
@@ -31,13 +27,10 @@ import _ from "lodash";
 import BidStatusesMixin from '@app/mixins/bid-statuses';
 import Document from "@app/Page/Bid/_components/Documents/BidDocument";
 import {BidStatusEnum} from "@/js/api/Enums/EnumList";
-import ProposeProjectModal from "@app/modules/Client/Bid/New/Offer/ProposeProjectModal";
-import ApiBidService from "@/js/api/Bid/BidService";
 
 export default {
   name: "Offer",
   components: {
-    ProposeProjectModal,
     Document,
   },
   mixins: [BidStatusesMixin],
@@ -55,23 +48,8 @@ export default {
   },
   methods: {
     ...mapActions({
-      loadOfferPackage: 'bid/loadOfferPackage',
       loadBid: 'bid/loadBid',
     }),
-    async proposeProject({file, comment}) {
-      this.$loader.show();
-      try {
-        const status = await ApiBidService.proposeProject(this.bid.id, {file, comment, name: 'doc_bg_project'});
-        this.$store.commit('bid/setBidStatus', status);
-        this.$store.dispatch('bid/loadDocuments', this.bid.id);
-        this.$toast.success('Проект успешно направлен');
-        this.$refs.proposeProjectModal.hide();
-        this.loadOfferPackage(this.bid.id);
-      } catch (e) {
-        this.$toast.error('Произошла ошибка');
-      }
-      this.$loader.hide();
-    },
   }
 }
 </script>

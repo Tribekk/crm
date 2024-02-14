@@ -12,6 +12,7 @@ use App\Models\Bids\Bid;
 use App\Http\ApiResponse;
 use App\Models\User;
 use App\Service\Bid\BidStatus\BidStatusService;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\Request;
 use App\Enums\BidStatusEnum;
@@ -125,15 +126,14 @@ class BidStatusController extends Controller
      * @param ProposeProjectRequest $request
      *
      * @return JsonResponse
-     * @throws FileNotFoundException
+     * @throws ClassNotFoundException
      */
     public function matching(Bid $bid, ProposeProjectRequest $request): JsonResponse
     {
         return ApiResponse::success($this->service->matching(
             $bid,
-            $request->comment,
             $request->name,
-            $request->file,
+            $request->files,
         ));
     }
 

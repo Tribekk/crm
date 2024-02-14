@@ -27,19 +27,6 @@ export default class ApiBidService {
     })
   }
 
-  static async proposeProject(bidId, data) {
-    const formData = new FormData();
-    formData.set('file', data.file);
-    formData.set('comment', data.comment);
-    formData.set('name', data.name);
-
-    return await Server.post('/bids/' + bidId + '/status/matching', formData).then(response => {
-      return Promise.resolve(response.data.data.status);
-    }).catch(error => {
-      return Promise.reject(error);
-    });
-  }
-
   /**
    * @param bidId
    * @param urgencyLevel

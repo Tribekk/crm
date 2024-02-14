@@ -75,6 +75,21 @@ class BidDocumentService
     }
 
     /**
+     * @param string $name
+     *
+     * @return BidDocument|null
+     */
+    public function getByName(string $name): ?BidDocument
+    {
+        $documents = (new BidDocumentRepository($this->bid))->getByBid();
+        $bidDocumentDTO = $documents->first(fn(BidDocumentDTO $documentDTO) => $documentDTO->name === $name);
+        if (!$bidDocumentDTO) {
+            return null;
+        }
+        return BidDocument::find($bidDocumentDTO->id);
+    }
+
+    /**
      * Загрузить файлы для документа
      *
      * @param BidDocument $bidDocument

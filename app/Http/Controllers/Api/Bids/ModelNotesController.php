@@ -107,14 +107,6 @@ class ModelNotesController extends Controller
 
         $note = $noteService->createNote($dto);
 
-        if ($type === SellingTask::class) {
-            /** @var SellingTask|null $sellingTask */
-            $sellingTask = SellingTask::query()->find($request->input('subjectId'));
-            /*if ($sellingTask) {
-                NewCommentTaskTgTemplate::handle($sellingTask, $note);
-            }*/
-        }
-
         return ApiResponse::success(new NoteResource($note));
     }
 

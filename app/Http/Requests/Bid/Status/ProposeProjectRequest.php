@@ -4,13 +4,13 @@ namespace App\Http\Requests\Bid\Status;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
+use Symfony\Component\HttpFoundation\FileBag;
 
 /**
  * Class ProposeProjectRequest
  *
- * @property-read string       $comment   Комментарий банка
- * @property-read string       $name      Наименование документа
- * @property-read UploadedFile $file      Файл документа
+ * @property-read string  $name       Наименование документа
+ * @property-read FileBag $files      Файл документа
  */
 class ProposeProjectRequest extends FormRequest
 {
@@ -23,8 +23,8 @@ class ProposeProjectRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string'],
-            'file' => ['required', 'file', 'max:20000'],
-            'comment' => ['sometimes', 'string', 'max:191'],
+            'files' => ['sometimes', 'array'],
+            'files.*' => ['required', 'file', 'max:20000'],
         ];
     }
 

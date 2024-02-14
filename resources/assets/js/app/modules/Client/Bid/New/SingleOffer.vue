@@ -146,6 +146,9 @@ export default {
       offers: 'bid/offers',
     }),
     isSelected() {
+      if (this.offers.filter(offer => offer.is_selected).length === 0) {
+        return true;
+      }
       return this.offer.is_selected;
     },
     bank() {

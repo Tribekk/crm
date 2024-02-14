@@ -13,10 +13,13 @@ use App\Models\Bids\Bid;
 use App\Models\User;
 use App\Notifications\Events\ChangeBidStatusNotification;
 use App\Service\Act\ActService;
+use App\Service\Bid\Documents\BidDocumentService;
 use Carbon\Carbon;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\UploadedFile;
+use Symfony\Component\HttpFoundation\FileBag;
 
 /**
  * Class BidStatusService
@@ -148,35 +151,22 @@ class BidStatusService
     /**
      * Предложен проект
      *
-     * @param Bid          $bid
-     * @param string       $comment
-     * @param string       $name
-     * @param UploadedFile $file
+     * @param Bid     $bid
+     * @param string  $name
+     * @param FileBag $files
      *
      * @return int
-     * @throws FileNotFoundException
+     * @throws ClassNotFoundException
      */
-    public function matching(Bid $bid, string $comment, string $name, UploadedFile $file): int
+    public function matching(Bid $bid, string $name, FileBag $files): int
     {
         BidEvent::changeStatus($bid, BidStatusEnum::MATCHING);
         $bid->status = BidStatusEnum::MATCHING;
         $bid->save();
         $bid->notify(new ChangeBidStatusNotification($bid));
 
-        $document = $bid->document($name);
-        $document->remove()
-            ->setTitle($document->title ?? '')
-            ->unsign();
-
-        $directory = "bids/{$bid->id}/documents";
-
-        $fileName = FileHelper::generateBasenameWithStamp("{$document->name}.{$file->getClientOriginalExtension()}");
-
-        $document
-            ->applyTag(DocumentTagEnum::IS_ORIGINAL())
-            ->putUploadedFile($directory . "/" . $fileName, $file)
-            ->setComment($comment)
-            ->save();
+        $document = (new BidDocumentService($bid))->getByName($name);
+        BidDocumentService::uploadFiles($document, $files);
 
         return $bid->status;
     }

@@ -121,6 +121,24 @@ export default class ApiBidStatusService {
   }
 
   /**
+   * Предложен проект
+   *
+   * @param bidId
+   * @param data
+   * @returns {Promise<*>}
+   */
+  static async matching(bidId, data) {
+    const formData = new FormData();
+    formData.append('files[]', data.file);
+    formData.set('name', data.name);
+    return await Server.post('/bids/' + bidId + '/status/matching', formData).then(response => {
+      return Promise.resolve(response.data.data.status);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
+
+  /**
    * Выдана
    *
    * @param id
@@ -135,7 +153,7 @@ export default class ApiBidStatusService {
   }
 
   /**
-   * Выдана
+   * Удалить
    *
    * @param id
    * @returns {Promise<*>}

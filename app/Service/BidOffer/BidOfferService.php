@@ -140,6 +140,8 @@ class BidOfferService
     }
 
     /**
+     * Удалить запрос на желаемую комиссию, КВ, банк
+     *
      * @param BidOffer $offer
      *
      * @return BidOffer|null
@@ -151,6 +153,30 @@ class BidOfferService
             return null;
         }
         $offer = self::getCalculateService($offer)
+            ->setDesiredTariffValue()
+            ->setDesiredRewardPercent()
+            ->calculate()
+            ->getOffer();
+        $offer->save();
+        return $offer;
+    }
+
+    /**
+     * Утвердить запрос
+     *
+     * @param BidOffer $offer
+     *
+     * @return BidOffer|null
+     */
+    public static function approveDesired(BidOffer $offer): ?BidOffer
+    {
+        if ($offer->desired_bank) {
+            $offer->bank = $offer->desired_bank;
+            $offer->desired_bank = null;
+        }
+        $offer = self::getCalculateService($offer)
+            ->setTariffValue($offer->desired_tariff_value ?? $offer->tariff_value)
+            ->setRewardPercent($offer->desired_reward_percent ?? $offer->reward_percent)
             ->setDesiredTariffValue()
             ->setDesiredRewardPercent()
             ->calculate()

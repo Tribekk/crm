@@ -7,7 +7,7 @@
         </div>
       </div>
       <single-offer v-for="offer in offers" :key="offer.id" :offer="offer" />
-      <div class="row">
+      <div v-if="enabled" class="row">
         <div class="col-12 text-right mt-4">
           <yo-button
             @click="create"
@@ -53,6 +53,11 @@ export default {
         BidStatusEnum.STATUS_PROPOSAL_ACCEPTED,
         BidStatusEnum.STATUS_WAITING_SIGNING,
         BidStatusEnum.STATUS_RELEASED,
+      );
+    },
+    enabled() {
+      return BidStatusEnum.from(this.bid.status).in(
+        BidStatusEnum.STATUS_PROPOSAL_PREPARATION,
       );
     },
   },

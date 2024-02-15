@@ -33,6 +33,8 @@ class BidOfferController
     }
 
     /**
+     * Создать новое предложение
+     *
      * @param Bid          $bid
      * @param StoreRequest $request
      *
@@ -44,6 +46,8 @@ class BidOfferController
     }
 
     /**
+     * Выбрать/отменить выбор предложение
+     *
      * @param BidOffer          $offer
      *
      * @return JsonResponse
@@ -54,6 +58,8 @@ class BidOfferController
     }
 
     /**
+     * Изменить банк
+     *
      * @param BidOffer          $offer
      * @param UpdateBankRequest $request
      *
@@ -65,6 +71,8 @@ class BidOfferController
     }
 
     /**
+     * Изменить комиссию
+     *
      * @param BidOffer                 $offer
      * @param UpdateTariffValueRequest $request
      *
@@ -76,6 +84,8 @@ class BidOfferController
     }
 
     /**
+     * Изменить КВ
+     *
      * @param BidOffer                   $offer
      * @param UpdateRewardPercentRequest $request
      *
@@ -87,6 +97,8 @@ class BidOfferController
     }
 
     /**
+     * Изменить желаемую комиссию
+     *
      * @param BidOffer                 $offer
      * @param UpdateTariffValueRequest $request
      *
@@ -98,6 +110,8 @@ class BidOfferController
     }
 
     /**
+     * Изменить желаемый КВ
+     *
      * @param BidOffer                   $offer
      * @param UpdateRewardPercentRequest $request
      *
@@ -109,6 +123,8 @@ class BidOfferController
     }
 
     /**
+     * Удалить предложение
+     *
      * @param BidOffer $offer
      *
      * @return JsonResponse
@@ -120,6 +136,8 @@ class BidOfferController
     }
 
     /**
+     * Удалить запрос
+     *
      * @param BidOffer $offer
      *
      * @return JsonResponse
@@ -127,5 +145,17 @@ class BidOfferController
     public function removeDesired(BidOffer $offer): JsonResponse
     {
         return ApiResponse::success(BidOfferService::removeDesired($offer));
+    }
+
+    /**
+     * Утвердить запрос
+     *
+     * @param BidOffer $offer
+     *
+     * @return JsonResponse
+     */
+    public function approveDesired(BidOffer $offer): JsonResponse
+    {
+        return ApiResponse::success(BidOfferService::approveDesired($offer));
     }
 }

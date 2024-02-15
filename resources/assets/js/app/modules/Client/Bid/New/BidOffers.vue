@@ -46,12 +46,12 @@ export default {
     ...mapGetters({
       bid: 'bid/bid',
       offers: 'bid/offers',
-      enabled() {
-        return BidStatusEnum.from(this.bid.status).in(
-          BidStatusEnum.STATUS_PROPOSAL_SENT,
-        );
-      },
     }),
+    enabled() {
+      return BidStatusEnum.from(this.bid.status).in(
+        BidStatusEnum.STATUS_PROPOSAL_SENT,
+      );
+    },
     show() {
       return BidStatusEnum.from(this.bid.status).in(
         BidStatusEnum.STATUS_PROPOSAL_PREPARATION,

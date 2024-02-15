@@ -141,4 +141,17 @@ export default class ApiBidOfferService {
       return Promise.reject(error);
     });
   }
+  /**
+   * Утвердить предложение
+   *
+   * @returns {Promise<*>}
+   * @param offerId
+   */
+  static async approveDesired(offerId) {
+    return await Server.get(`/offer/${offerId}/desired/approve`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch(error => {
+      return Promise.reject(error);
+    });
+  }
 }

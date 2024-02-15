@@ -132,7 +132,7 @@ export default class ApiBidStatusService {
     formData.append('files[]', data.file);
     formData.set('name', data.name);
     return await Server.post('/bids/' + bidId + '/status/matching', formData).then(response => {
-      return Promise.resolve(response.data.data.status);
+      return Promise.resolve(response.data.data);
     }).catch(error => {
       return Promise.reject(error);
     });

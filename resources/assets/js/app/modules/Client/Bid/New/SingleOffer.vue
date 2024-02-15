@@ -9,7 +9,7 @@
         @input="toggleSelect"
       />
     </div>
-    <div class="col-sm-3" :class="{'content-opacity-25':!isSelected}">
+    <div class="col-sm-3" :class="{'content-opacity-25':!isOpacity}">
       <yo-validation v-slot="validation" :rules="{ required: true }">
         <yo-input
           :value="bank"
@@ -19,7 +19,7 @@
         />
       </yo-validation>
     </div>
-    <div class="col-sm-4" :class="{'content-opacity-25':!isSelected}">
+    <div class="col-sm-4" :class="{'content-opacity-25':!isOpacity}">
       <yo-validation v-slot="validation" :rules="{ required: true }">
         <yo-input-numeric
           :value="offer.tariff_value"
@@ -33,7 +33,7 @@
         <small v-tooltip="{content: 'Итоговая комиссия'}">₽ {{ offer.final_commission }}</small>
       </div>
     </div>
-    <div class="col-sm-4" :class="{'content-opacity-25':!isSelected}">
+    <div class="col-sm-4" :class="{'content-opacity-25':!isOpacity}">
       <yo-validation v-slot="validation" :rules="{ required: true }">
         <yo-input-numeric
           :value="offer.reward_percent"
@@ -147,10 +147,13 @@ export default {
       bid: 'bid/bid',
       offers: 'bid/offers',
     }),
-    isSelected() {
+    isOpacity() {
       if (this.offers.filter(offer => offer.is_selected).length === 0) {
         return true;
       }
+      return this.offer.is_selected;
+    },
+    isSelected() {
       return this.offer.is_selected;
     },
     bank() {

@@ -69,6 +69,7 @@
               :has-errors="validation.hasErrors"
               label="Желаемый тариф, % годовых"
               :precision="2"
+              :disabled="!enabled"
               @change="updateDesiredTariffValue"
             />
           </yo-validation>
@@ -85,6 +86,7 @@
               :has-errors="validation.hasErrors"
               label="Желаемый КВ, %"
               :precision="2"
+              :disabled="!enabled"
               @change="updateDesiredRewardPercent"
             />
           </yo-validation>
@@ -94,7 +96,7 @@
             </small>
           </div>
         </div>
-        <div class="col-12 text-right mb-4">
+        <div v-if="enabled" class="col-12 text-right mb-4">
           <yo-button
             @click="removeDesired"
             class="mt-4 btn-link btn-outline-primary"

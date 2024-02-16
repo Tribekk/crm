@@ -100,7 +100,7 @@ export default {
       if (!this.selectedOffer) {
         return false;
       }
-      return !!this.selectedOffer.desired_bank
+      return !!this.selectedOffer.desired_bank_id
         || !!this.selectedOffer.desired_tariff_value
         || !!this.selectedOffer.desired_reward_percent;
     },
@@ -191,7 +191,7 @@ export default {
      */
     async matching(file) {
       this.$loader.show();
-      const status = ApiBidStatusService.matching(this.bid.id, {file, name: 'doc_bg_project'});
+      const status = await ApiBidStatusService.matching(this.bid.id, {file, name: 'doc_bg_project'});
       this.$store.commit('bid/setBidStatus', status);
       this.$loader.hide();
       this.$toast.success('Проект успешно направлен менеджера');

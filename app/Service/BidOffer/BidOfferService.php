@@ -34,7 +34,7 @@ class BidOfferService
         $offer->save();
 
         if ($bank) {
-            $offer->desired_bank = $bank;
+            $offer->desired_bank_id = $bank;
             $offer->is_selected = true;
             $offer->save();
             self::selectionControl($bid->id, $offer->id);
@@ -70,7 +70,7 @@ class BidOfferService
      */
     public static function updateBank(BidOffer $offer, string $bank): BidOffer
     {
-        $offer->bank = $bank;
+        $offer->bank_id = $bank;
         $offer->save();
         return $offer;
     }
@@ -170,9 +170,9 @@ class BidOfferService
      */
     public static function approveDesired(BidOffer $offer): ?BidOffer
     {
-        if ($offer->desired_bank) {
-            $offer->bank = $offer->desired_bank;
-            $offer->desired_bank = null;
+        if ($offer->desired_bank_id) {
+            $offer->bank_id = $offer->desired_bank_id;
+            $offer->desired_bank_id = null;
         }
         $offer = self::getCalculateService($offer)
             ->setTariffValue($offer->desired_tariff_value ?? $offer->tariff_value)

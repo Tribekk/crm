@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\Bids\BidStatisticController;
 use App\Http\Controllers\Api\Bids\Documents\DocumentController;
 use App\Http\Controllers\Api\Bids\Documents\IndividualDocumentController;
 use App\Http\Controllers\Api\Bids\PurchaseController;
+use App\Http\Controllers\Api\Directory\BankDirectoryController;
 use App\Http\Controllers\Api\Entity\EntityController;
 use App\Http\Controllers\Api\GosBaseWinnersController;
 use App\Http\Controllers\Api\LogActivityUserController;
@@ -68,6 +69,11 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
     Route::prefix('logs')
         ->group(static function () {
             Route::get('/activity/users', [LogActivityUserController::class, 'index'])->middleware(['can:log-activity.read']);
+        });
+
+    Route::prefix('directory')
+        ->group(function () {
+            Route::get('bank', [BankDirectoryController::class, 'index']);
         });
 
     // region Работа с логами активности

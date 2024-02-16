@@ -138,7 +138,6 @@ class AgentDataSource
                     'offer.final_commission',
                     'offer.reward_value',
                     'offer.reward_percent',
-                    'offer.bank',
                     'offer.bank_commission',
                     'offer.tariff_value',
                     'eb.release_date',

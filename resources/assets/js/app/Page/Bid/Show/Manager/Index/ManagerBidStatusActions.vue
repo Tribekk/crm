@@ -125,9 +125,15 @@ export default {
       offers: 'bid/offers',
     }),
     offerDocuments() {
+      if (!this.packages.offer) {
+        return [];
+      }
       return this.packages.offer.filter(document => document.isRequired && !document.uploaded);
     },
     issueDocuments() {
+      if (!this.packages.issue) {
+        return [];
+      }
       return this.packages.issue.filter(document => document.isRequired && !document.uploaded);
     },
     showReturnedToReworkConfirm() {
@@ -152,7 +158,7 @@ export default {
       if (!this.offers || this.offers.length === 0) {
         return 'Необходимо добавить хотя бы одно предложение';
       }
-      if (!!this.offers.find(offer => !offer.bank)) {
+      if (!!this.offers.find(offer => !offer.bank_id)) {
         return 'Необходимо указать банк для всех предложений';
       }
       if (!!this.offers.find(offer => !offer.tariff_value)) {

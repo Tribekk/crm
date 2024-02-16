@@ -97,7 +97,7 @@
 
               <client-bid-status-actions class="my-4 flex gap-2"/>
 
-              <bid-offers />
+              <bid-offers v-if="showOffer"/>
 
             </div>
 

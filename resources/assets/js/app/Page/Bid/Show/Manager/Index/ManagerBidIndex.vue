@@ -145,7 +145,7 @@
 
               <manager-bid-status-actions class="my-4 flex gap-2"/>
 
-              <bid-offers />
+              <bid-offers v-if="showOffer"/>
 
             </div>
 
@@ -424,6 +424,17 @@ export default {
       fillingProgress: 'bid/fillingProgress',
     }),
     ...mapGetters('user', ['isAgent', 'isClient']),
+    showOffer() {
+      return BidStatusEnum.from(this.bid.status).in(
+        BidStatusEnum.STATUS_PROPOSAL_PREPARATION,
+        BidStatusEnum.STATUS_MATCHING,
+        BidStatusEnum.STATUS_PROPOSAL_SENT,
+        BidStatusEnum.STATUS_MATCHING,
+        BidStatusEnum.STATUS_PROPOSAL_ACCEPTED,
+        BidStatusEnum.STATUS_WAITING_SIGNING,
+        BidStatusEnum.STATUS_RELEASED,
+      );
+    },
     bidId() {
       return this.$route.params.id;
     },

@@ -135,6 +135,10 @@ export default {
       type: Object,
       required: true,
     },
+    banks: {
+      type: Array,
+      default: () => [],
+    },
   },
   data() {
     return {
@@ -157,10 +161,13 @@ export default {
       return this.offer.is_selected;
     },
     bank() {
-      return this.offer.bank ?? this.offer.desired_bank ?? '';
+      if (this.offer.bank_id) {
+        return this.banks.find(item => item.id === this.offer.bank_id)?.full_name ?? '';
+      }
+      return this.banks.find(item => item.id === this.offer.desired_bank_id)?.full_name ?? '';
     },
     hasDesired() {
-      return !!this.offer.desired_bank
+      return !!this.offer.desired_bank_id
         || !!this.offer.desired_tariff_value
         || !!this.offer.desired_reward_percent
         || this.editor;

@@ -1,12 +1,17 @@
 <template>
-  <div v-if="show">
+  <div>
     <accordion :isExpanded="true">
       <div class="row">
         <div class="col-12 mb-2">
           <b>{{ offers.length < 2 ? 'Предложение' : 'Предложения' }}</b>
         </div>
       </div>
-      <single-offer v-for="offer in offers" :key="offer.id" :offer="offer" />
+      <single-offer
+        v-for="offer in offers"
+        :key="offer.id"
+        :offer="offer"
+        :banks="banks"
+      />
       <div v-if="enabled" class="row">
         <div class="col-12 text-right mt-4">
           <yo-button
@@ -30,6 +35,7 @@ import {
 import Accordion from "@app/components/Business/Bid/_components/Accordion.vue";
 import SingleOffer from "@app/Page/Bid/Show/Manager/Index/SingleOffer.vue";
 import ApiBidOfferService from "@/js/api/Bid/BidOfferService";
+import BanksDirectoryService from "@/js/api/Directories/BanksDirectoryService";
 
 export default {
   name: "BidOffers",
@@ -37,6 +43,7 @@ export default {
   data() {
     return {
       BidStatusEnum,
+      banks: [],
     }
   },
   computed: {
@@ -44,30 +51,34 @@ export default {
       bid: 'bid/bid',
       offers: 'bid/offers',
     }),
-    show() {
-      return BidStatusEnum.from(this.bid.status).in(
-        BidStatusEnum.STATUS_PROPOSAL_PREPARATION,
-        BidStatusEnum.STATUS_MATCHING,
-        BidStatusEnum.STATUS_PROPOSAL_SENT,
-        BidStatusEnum.STATUS_MATCHING,
-        BidStatusEnum.STATUS_PROPOSAL_ACCEPTED,
-        BidStatusEnum.STATUS_WAITING_SIGNING,
-        BidStatusEnum.STATUS_RELEASED,
-      );
-    },
     enabled() {
       return BidStatusEnum.from(this.bid.status).in(
         BidStatusEnum.STATUS_PROPOSAL_PREPARATION,
       );
     },
   },
-  mounted() {
+  async mounted() {
+    await this.loadBanks();
     this.getCommission();
   },
   methods: {
+    /**
+     * Список доступных банков
+     *
+     * @returns {Promise<void>}
+     */
+    async loadBanks() {
+      this.banks = await BanksDirectoryService.index();
+    },
+    /**
+     * Список предложений
+     */
     getCommission() {
       this.$store.dispatch('bid/loadOffers', this.bid.id);
     },
+    /**
+     * Создать новое предложение
+     */
     create() {
       ApiBidOfferService.create(this.bid.id).then((offer) => {
         this.$store.commit('bid/pushOffer', offer);

@@ -9,15 +9,14 @@
       />
     </div>
     <div class="col-sm-3">
-      <yo-validation v-slot="validation" :rules="{ required: true }">
-        <yo-input
-          v-model="offer.bank"
-          :has-errors="validation.hasErrors"
-          label="Банк"
-          :disabled="!enabled"
-          @change="updateBank"
-        />
-      </yo-validation>
+      <yo-multi-select
+        v-model="bank"
+        label="Банк"
+        option-key="full_name"
+        value-key="id"
+        :options="banks"
+        @input="updateBank"
+      />
     </div>
     <div class="col-sm-4">
       <yo-validation v-slot="validation" :rules="{ required: true }">
@@ -62,9 +61,9 @@
     <template v-if="hasDesired">
       <div class="col-sm-1 mt-4"></div>
       <div class="col-sm-3">
-        <yo-validation v-if="offer.desired_bank" v-slot="validation" :rules="{ required: true }">
+        <yo-validation v-if="offer.desired_bank_id" v-slot="validation" :rules="{ required: true }">
           <yo-input
-            v-model="offer.desired_bank"
+            :value="desiredBank"
             :has-errors="validation.hasErrors"
             label="Желаемый банк"
             disabled="true"
@@ -136,19 +135,25 @@ import YoInputNumeric from "@app/components/_ui/YoInputNumeric.vue";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import SvgAccept from "@app/components/svg/SvgAccept.vue";
+import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
 
 export default {
   name: "SingleOffer",
-  components: {SvgAccept, SvgTrash, YoInputNumeric, YoValidation},
+  components: {YoMultiSelect, SvgAccept, SvgTrash, YoInputNumeric, YoValidation},
   props: {
     offer: {
       type: Object,
       required: true,
     },
+    banks: {
+      type: Array,
+      default: () => [],
+    },
   },
   data() {
     return {
       BidStatusEnum,
+      bank: null,
     }
   },
   computed: {
@@ -163,7 +168,7 @@ export default {
       );
     },
     hasDesired() {
-      return !!this.offer.desired_bank
+      return !!this.offer.desired_bank_id
         || !!this.offer.desired_tariff_value
         || !!this.offer.desired_reward_percent;
     },
@@ -173,23 +178,42 @@ export default {
       }
       return this.offer.is_selected;
     },
+    desiredBank() {
+      return this.banks.find(item => item.id === this.offer.desired_bank_id)?.full_name ?? '';
+    },
+  },
+  mounted() {
+    this.bank = this.banks.find(item => item.id === this.offer.bank_id);
   },
   methods: {
-    updateBank() {
-      ApiBidOfferService.updateBank(this.offer.id, this.offer.bank).then((offer) => {
+    /**
+     * Изменить банк
+     */
+    updateBank(bank) {
+      ApiBidOfferService.updateBank(this.offer.id, bank.id).then((offer) => {
         this.$store.commit('bid/updateOffer', offer);
       }).finally(() => this.$loader.hide());
     },
+    /**
+     * Изменить КВ
+     */
     updateTariffValue() {
       ApiBidOfferService.updateTariffValue(this.offer.id, this.offer.tariff_value).then((offer) => {
         this.$store.commit('bid/updateOffer', offer);
       }).finally(() => this.$loader.hide());
     },
+    /**
+     * Изменить КВ
+     */
     updateRewardPercent() {
       ApiBidOfferService.updateRewardPercent(this.offer.id, this.offer.reward_percent).then((offer) => {
         this.$store.commit('bid/updateOffer', offer);
       }).finally(() => this.$loader.hide());
     },
+    /**
+     * Удалить предложение
+     * @returns {null}
+     */
     remove() {
       return ConfirmModal.show({
         title: 'Удаление предложения',
@@ -203,11 +227,19 @@ export default {
         }
       });
     },
+    /**
+     * Одобрить запрос желаемой комиссии, КВ или банка
+     */
     approveDesired() {
       ApiBidOfferService.approveDesired(this.offer.id).then((offer) => {
         this.$store.commit('bid/updateOffer', offer);
+        this.bank = this.banks.find(item => item.id === offer.bank_id);
       }).finally(() => this.$loader.hide());
     },
+    /**
+     * Удалить запрос желаемой комиссии, КВ или банка
+     * @returns {null}
+     */
     removeDesired() {
       return ConfirmModal.show({
         title: 'Удаление запроса',

@@ -12,6 +12,7 @@
       selectLabel=""
       selectedLabel=""
       deselectLabel=""
+      class="mt-2"
     />
   </div>
 </template>

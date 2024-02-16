@@ -25,27 +25,27 @@ use Ramsey\Uuid\Uuid;
 /**
  * Агент
  *
- * @property string                          $id                                            ID агента
- * @property integer                         $user_id                                       Пользователь
- * @property integer                         $manager_id                                    ID куратора
- * @property integer|AgentStatusEnum         $status                                        Статус активности агента
- * @property integer|AgentActivityEnum       $activity                                      Признак активности агента
- * @property string                          $account_number                                Расчётный счёт
- * @property string                          $bank_account_number                           Корреспондентский счёт
- * @property string                         $bank_bik                                      БИК банка
- * @property string               $bank_name                                     Наименование банка
- * @property string               $based_on                                      Документ, на основании которого действует руководитель
- * @property string               $fio                                           ФИО руководителя
- * @property string               $last_name                                     Фамилия руководителя
- * @property string               $first_name                                    Имя руководителя
- * @property string               $middle_name                                   Отчество руководителя
- * @property string               $position                                      Должность руководителя
- * @property string               $taxation_system                               Система налогообложения
+ * @property string                    $id                                            ID агента
+ * @property integer                   $user_id                                       Пользователь
+ * @property integer                   $manager_id                                    ID куратора
+ * @property integer|AgentStatusEnum   $status                                        Статус активности агента
+ * @property integer|AgentActivityEnum $activity                                      Признак активности агента
+ * @property string                    $account_number                                Расчётный счёт
+ * @property string                    $bank_account_number                           Корреспондентский счёт
+ * @property string                    $bank_bik                                      БИК банка
+ * @property string                    $bank_name                                     Наименование банка
+ * @property string                    $based_on                                      Документ, на основании которого действует руководитель
+ * @property string                    $fio                                           ФИО руководителя
+ * @property string                    $last_name                                     Фамилия руководителя
+ * @property string                    $first_name                                    Имя руководителя
+ * @property string                    $middle_name                                   Отчество руководителя
+ * @property string                    $position                                      Должность руководителя
+ * @property string                    $taxation_system                               Система налогообложения
  *
- * @property-read User            $user
- * @property-read Entity          $entity
- * @property-read null|User       $manager
- * @property-read Collection<Bid> $bids                                          Заявки агента
+ * @property-read User                 $user
+ * @property-read Entity               $entity
+ * @property-read null|User            $manager
+ * @property-read Collection<Bid>      $bids                                          Заявки агента
  *
  * @method static Builder withReferralHash(string $hash)                     Агенты с указанным реф. хешем
  */

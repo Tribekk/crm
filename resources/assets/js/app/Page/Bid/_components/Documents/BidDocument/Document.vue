@@ -52,7 +52,7 @@
           label="Удалить"
           class-list="btn-outline-primary ml-2"
         />
-        <individual-document v-if="value.isIndividual" :value="value"/>
+        <individual-document v-if="showIndividualDocument" :value="value"/>
       </div>
     </div>
   </div>
@@ -85,6 +85,10 @@ export default {
     },
   },
   computed: {
+    showIndividualDocument() {
+      return this.$store.getters['user/isEmployee']
+        && this.value.isIndividual;
+    },
     isDanger() {
       return !this.value.uploaded
         && this.value.isRequired

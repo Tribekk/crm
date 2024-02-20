@@ -128,10 +128,10 @@ class ChangeBidStatusNotification extends Notification implements ShouldQueue
             $manager = $this->bid->manager ?? $this->bid->user->agent->manager;
             $this->attr = [
                 'url' => config('app.url') . '/app/bids/' . $this->bid->id,
-                'phone' => $manager->phone,
-                'email' => $manager->email,
+                'phone' => ($manager->phone ?? ''),
+                'email' => ($manager->email ?? ''),
                 'position' => 'Менеджер',
-                'fio' => $manager->fio,
+                'fio' => ($manager->fio ?? ''),
             ];
         }
     }

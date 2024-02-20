@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
 {
     public function run()
     {
-        $this->createAgent();
+        // $this->createAgent();
         $this->createAdmin();
     }
 

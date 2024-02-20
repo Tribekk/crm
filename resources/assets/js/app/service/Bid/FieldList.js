@@ -162,7 +162,6 @@ class FieldList extends AbstractFieldList {
           "model": "bid.date_finish",
           "section": "bid",
           // "rules": {required: true},
-          "disabled": true,
           "placeholder": "Введите дату",
         }
       ),

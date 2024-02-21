@@ -96,6 +96,11 @@ class BidService
         $principalEntity = (new EntityService())->create($principalData);
         $bid->principal()->associate($principalEntity);
 
+        // Назначение менеджера по заявке
+        if ($user->isAgent() && $user->agent->manager) {
+            $bid->manager()->associate($user->agent->manager);
+        }
+
         $smallDTO = ClassTransformer::transform(
             BidSmallDTO::class,
             [

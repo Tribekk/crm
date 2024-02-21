@@ -28,17 +28,11 @@
       </div>
     </div>
 
-    <div class="col-12 mt-5">
-      <permissions
-        v-model="userAccess.permissions"
-      />
-    </div>
-
     <div
       v-if="$store.getters['user/hasPermission']('users.permission-update') || $store.getters['user/hasPermission']('users.role-update')"
       class="row mt-4">
       <div class="col-12">
-        <button @click="updatePermissionUser" class="btn btn-primary">Сохранить</button>
+        <button @click="updatePermissionUser" class="btn btn-primary mr-2">Сохранить</button>
         <button class="btn">Отмена</button>
       </div>
     </div>
@@ -106,10 +100,8 @@ export default {
       }
     },
     async updatePermissionUser() {
-      console.log(this.userAccess);
       const data = await ApiUserService.updatePermissionUser(this.user.id, this.userAccess);
       if (data) {
-        this.userAccess = data
         this.$toast.success('Настройки сохранены');
       }
     }

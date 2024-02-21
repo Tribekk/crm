@@ -5,12 +5,17 @@
         Менеджер
       </label>
       <template>
-        <button class="flex btn btn-sm btn-light mt-1"
-                v-tooltip="{content: bid.managerFio ? 'Изменить менеджера' : 'Назначить менеджера'}"
-                @click="selectManager()"
+        <button
+          v-if="userRoleIsAdmin"
+          class="flex btn btn-sm btn-light mt-1"
+          v-tooltip="{content: bid.managerFio ? 'Изменить менеджера' : 'Назначить менеджера'}"
+          @click="selectManager()"
         >
           {{ bid.managerFio ?? 'Отсутствует' }}
         </button>
+        <div v-else class="flex">
+          {{ bid.managerFio ?? 'Отсутствует' }}
+        </div>
       </template>
     </div>
     <div>
@@ -18,12 +23,17 @@
         Агент
       </label>
       <template>
-        <button class="flex btn btn-sm btn-light mt-1"
-                v-tooltip="{content:'Изменить агента'}"
-                @click="selectAgent()"
+        <button
+          v-if="userRoleIsAdmin"
+          class="flex btn btn-sm btn-light mt-1"
+          v-tooltip="{content:'Изменить агента'}"
+          @click="selectAgent()"
         >
           {{ bid.userFio ?? 'Отсутствует' }}
         </button>
+        <div v-else class="flex">
+          {{ bid.userFio ?? 'Отсутствует' }}
+        </div>
       </template>
     </div>
   </div>
@@ -48,6 +58,10 @@ export default {
     },
   },
   computed: {
+    userRoleIsAdmin() {
+      return this.$store.getters['user/role'].includes('admin')
+        || this.$store.getters['user/role'].includes('super-admin');
+    },
     managers() {
       return this.$store.getters['managersDirectory'].map(item => {
         return {

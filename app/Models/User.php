@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\UserTypeEnum;
 use App\Models\Entity\EntityUser;
-use App\Service\HttpUserAgent\UserAgent;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;

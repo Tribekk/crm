@@ -78,6 +78,7 @@ class BidRepository extends BaseAbstract
         $this->query->leftJoin('entity_users', 'entity_users.user_id', '=', 'bids.user_id');
 
         $this->applyFilter();
+
         $this->query->whereNotIn('bids.status', [BidStatusEnum::REMOVED()->getValue(), BidStatusEnum::VERIFY()->getValue()]);
 
         if ($user->type === UserTypeEnum::TYPE_AGENT()->getValue()) {
@@ -90,6 +91,11 @@ class BidRepository extends BaseAbstract
                 $query->where('bids.user_id', '=', $user->id);
                 $query->orWhere('bid_principal_users.user_id', '=', $user->id);
             });
+        } elseif ($user->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue()) {
+            if (!$user->hasRole('super-admin') && !$user->hasRole('admin')) {
+                $this->query->join('agent_users', 'bids.user_id', '=', 'agent_users.user_id');
+                $this->query->where('agent_users.manager_id', '=', $user->id);
+            }
         }
 
         $this->query->select(

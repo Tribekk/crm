@@ -94,7 +94,13 @@ class BidRepository extends BaseAbstract
         } elseif ($user->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue()) {
             if (!$user->hasRole('super-admin') && !$user->hasRole('admin')) {
                 $this->query->join('agent_users', 'bids.user_id', '=', 'agent_users.user_id');
-                $this->query->where('agent_users.manager_id', '=', $user->id);
+                $this->query->where(function (EloquentBuilder $query) use ($user) {
+                    $query->where('bids.manager_id', '=', $user->id);
+                    $query->orWhere(function (EloquentBuilder $subQuery) use ($user) {
+                        $subQuery->whereNull('bids.manager_id');
+                        $subQuery->where('agent_users.manager_id', '=', $user->id);
+                    });
+                });
             }
         }
 

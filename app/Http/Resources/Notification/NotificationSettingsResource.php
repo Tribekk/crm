@@ -16,6 +16,7 @@ class NotificationSettingsResource extends JsonResource
             'document_request' => $user->notification_settings['document_request'] ?? false,
             'statuses' => $user->notification_settings['statuses'] ?? [],
             'new_message' => $user->notification_settings['new_message'] ?? false,
+            'agent_registered' => $user->notification_settings['agent_registered'] ?? false,
         ];
     }
 }

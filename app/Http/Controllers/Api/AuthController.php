@@ -10,15 +10,12 @@ use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Http\Requests\Auth\ResetPasswordRequest;
+use App\Notifications\Events\AgentRegisteredNotification;
 use App\Service\Auth\AuthService;
-use App\Service\Auth\DTO\RegisterDTO;
-use ClassTransformer\ClassTransformer;
+use App\Service\User\UserAdminService;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
@@ -93,6 +90,10 @@ final class AuthController
         $registerDTO->email_verify_at = $cacheEmail['email_verify_at'] ?? null;
 
         $user = $this->authService->register($registerDTO);
+
+        UserAdminService::notify(
+            new AgentRegisteredNotification($user->agent)
+        );
 
         Auth::login($user);
         UserEvent::auth(Auth::user());

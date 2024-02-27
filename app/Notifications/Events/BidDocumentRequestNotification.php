@@ -2,7 +2,6 @@
 
 namespace App\Notifications\Events;
 
-use App\Enums\UserTypeEnum;
 use App\Models\Bids\Bid;
 use App\Service\Bid\StatusNotificator\Messages\Mail\Immediate\BidDocumentRequest;
 use Illuminate\Bus\Queueable;

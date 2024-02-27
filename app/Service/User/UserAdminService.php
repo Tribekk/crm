@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Service\User;
 
 use App\Models\User;
-use App\Models\AdminUser;
 use App\Enums\UserTypeEnum;
 use App\Service\User\DTO\CreateUser;
 use ClassTransformer\ClassTransformer;
 use App\Service\User\DTO\CreateAdminUser;
+use Spatie\Permission\Models\Role;
 
 /**
  * Class UserAdminService
@@ -38,5 +38,22 @@ class UserAdminService
         $user->syncRoles($data->roles);
 
         return $user;
+    }
+
+    /**
+     * Отправить уведомление всем администраторам
+     *
+     * @param $notification
+     *
+     * @return void
+     */
+    public static function notify($notification): void
+    {
+        Role::findByName('super-admin')->users->each(function (User $user) use ($notification) {
+           $user->notify($notification);
+        });
+        Role::findByName('admin')->users->each(function (User $user) use ($notification) {
+           $user->notify($notification);
+        });
     }
 }

@@ -35,7 +35,7 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'field' => ['required', 'string', 'max:255', Rule::in(['receive_email','new_message','statuses','document_request'])],
+            'field' => ['required', 'string', 'max:255', Rule::in(['receive_email','new_message','statuses','document_request','agent_registered'])],
             'value' => ['required', new BoolOrArrayRule()],
         ];
     }

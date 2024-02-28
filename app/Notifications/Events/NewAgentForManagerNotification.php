@@ -4,10 +4,7 @@ namespace App\Notifications\Events;
 
 use App\Models\AgentUser;
 use Illuminate\Bus\Queueable;
-use App\Enums\AgentStatusEnum;
-use App\Enums\BidStatusTitleEnum;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
@@ -46,6 +43,7 @@ class NewAgentForManagerNotification extends Notification implements ShouldQueue
 
     /**
      * Представление уведомления массивом для БД
+     *
      * @param mixed $notifiable
      *
      * @return array
@@ -55,11 +53,22 @@ class NewAgentForManagerNotification extends Notification implements ShouldQueue
         return [
             'title' => 'Закреплен новый агент',
             'message' => 'За вами закреплен новый агент ' . $this->agent->entity->short_name,
+            'action' => $this->getURL(),
             'object' => 'agent',
             'type' => 'change-manager',
             'meta' => [
-                'agentId' => $this->agent->id
+                'agentId' => $this->agent->id,
             ]
         ];
+    }
+
+    /**
+     * Ссылка
+     *
+     * @return string
+     */
+    private function getURL(): string
+    {
+        return '/agents/' . $this->agent->id . '/profile';
     }
 }

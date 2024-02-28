@@ -80,12 +80,13 @@ export default {
     markRead() {
       ApiNotificationService.markRead()
     },
-
     getUrlByAction(notification) {
+      if (!!notification.action) {
+        return notification.action;
+      }
       if (notification.object === 'bid' && notification.meta && notification.meta.bidId) {
         return {name: 'bid-view', params: {id: notification.meta.bidId}};
       }
-      //window.location = notification.action;
       return {};
     },
   }

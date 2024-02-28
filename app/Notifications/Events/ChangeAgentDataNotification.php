@@ -51,7 +51,7 @@ class ChangeAgentDataNotification extends Notification implements ShouldQueue
      *
      * @param mixed $notifiable
      *
-     * @return \Illuminate\Notifications\Messages\MailMessage
+     * @return MailMessage
      */
     public function toMail(mixed $notifiable): MailMessage
     {
@@ -77,10 +77,22 @@ class ChangeAgentDataNotification extends Notification implements ShouldQueue
         return [
             'title' => 'Изменение данных агента',
             'message' => 'У агента ' . $this->agent->entity->full_name . ' изменились личные данные.',
-            'action' => $url,
+            'action' => $this->getURL(),
             'object' => 'agent',
             'type' => 'agent_changed_data',
-            'meta' => ['agentId' => $this->agent->id,],
+            'meta' => [
+                'agentId' => $this->agent->id,
+            ],
         ];
+    }
+
+    /**
+     * Ссылка
+     *
+     * @return string
+     */
+    private function getURL(): string
+    {
+        return '/agents/' . $this->agent->id . '/profile';
     }
 }

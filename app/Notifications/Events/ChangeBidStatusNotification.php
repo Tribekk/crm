@@ -75,10 +75,28 @@ class ChangeBidStatusNotification extends Notification implements ShouldQueue
         return [
             'title' => 'Заявка ' . $this->bid->number_request,
             'message' => 'Заявка ' . $this->bid->number_request . ' переведена в статус ' . $bidStatus,
+            'action' => $this->getURL($notifiable),
             'object' => 'bid',
             'type' => 'status',
-            'meta' => ['bidId' => $this->bid->id,],
+            'meta' => [
+                'bidId' => $this->bid->id
+            ],
         ];
+    }
+
+    /**
+     * Ссылка
+     *
+     * @param mixed $notifiable
+     *
+     * @return string
+     */
+    private function getURL(mixed $notifiable): string
+    {
+        $role = UserTypeEnum::from($notifiable->type);
+        return $role->equals(UserTypeEnum::TYPE_EMPLOYEE())
+            ? '/manager/bids/' . $this->bid->id
+            : '/bids/' . $this->bid->id;
     }
 
     /**

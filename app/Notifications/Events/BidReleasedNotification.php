@@ -57,16 +57,27 @@ class BidReleasedNotification extends Notification implements ShouldQueue
      */
     public function toArray(mixed $notifiable): array
     {
-        $role = UserTypeEnum::from($notifiable->type);
-        $url = $role->equals(UserTypeEnum::TYPE_EMPLOYEE())
-            ? config('app.url') . '/app/manager/bids/' . $this->bid->id
-            : config('app.url') . '/app/bids/' . $this->bid->id;
         return [
             'title' => 'Заявка ' . $this->bid->number_request,
             'message' => 'Поздравляем! Заявка ' . $this->bid->number_request . ' была выдана.',
-            'action' => $url,
+            'action' => $this->getURL($notifiable),
             'object' => 'bid',
             'type' => 'released',
         ];
+    }
+
+    /**
+     * Ссылка
+     *
+     * @param mixed $notifiable
+     *
+     * @return string
+     */
+    private function getURL(mixed $notifiable): string
+    {
+        $role = UserTypeEnum::from($notifiable->type);
+        return $role->equals(UserTypeEnum::TYPE_EMPLOYEE())
+            ? '/manager/bids/' . $this->bid->id
+            : '/bids/' . $this->bid->id;
     }
 }

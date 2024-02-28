@@ -92,14 +92,10 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
      */
     public function toArray(mixed $notifiable): array
     {
-        $role = UserTypeEnum::from($notifiable->type);
-        $url = $role->equals(UserTypeEnum::TYPE_EMPLOYEE())
-            ? config('app.url') . '/app/manager/bids/' . $this->bid->id
-            : config('app.url') . '/app/bids/' . $this->bid->id;
         return [
             'title' => 'Заявка ' . $this->bid->number_request,
             'message' => 'По заявке ' . $this->bid->number_request . ' новое сообщение от банка.',
-            'action' => $url,
+            'action' => $this->getURL($notifiable),
             'object' => 'bid',
             'type' => 'message',
         ];
@@ -117,7 +113,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
         $role = UserTypeEnum::from($notifiable->type);
         if ($role->equals(UserTypeEnum::TYPE_EMPLOYEE())) {
             $this->attr = [
-                'url' => config('app.url') . '/app/manager/bids/' . $this->bid->id,
+                'url' => config('app.url') . '/app' . $this->getURL($notifiable),
                 'phone' => $this->bid->user->phone,
                 'email' => $this->bid->user->email,
                 'position' => 'Агент',
@@ -127,7 +123,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
         } elseif ($role->equals(UserTypeEnum::TYPE_AGENT())) {
             $manager = $this->bid->manager ?? $this->bid->user->agent->manager;
             $this->attr = [
-                'url' => config('app.url') . '/app/bids/' . $this->bid->id,
+                'url' => config('app.url') . '/app' . $this->getURL($notifiable),
                 'phone' => $manager->phone,
                 'email' => $manager->email,
                 'position' => 'Менеджер',
@@ -135,6 +131,21 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
                 'message' => $this->message,
             ];
         }
+    }
+
+    /**
+     * Ссылка
+     *
+     * @param mixed $notifiable
+     *
+     * @return string
+     */
+    private function getURL(mixed $notifiable): string
+    {
+        $role = UserTypeEnum::from($notifiable->type);
+        return $role->equals(UserTypeEnum::TYPE_EMPLOYEE())
+            ? '/manager/bids/' . $this->bid->id
+            : '/bids/' . $this->bid->id;
     }
 
     /**

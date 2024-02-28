@@ -49,7 +49,7 @@ class AgentRegisteredNotification extends Notification implements ShouldQueue
     /**
      * Определите, нужно ли отправлять уведомление.
      *
-     * @param  mixed $notifiable
+     * @param mixed  $notifiable
      * @param string $channel
      *
      * @return bool
@@ -58,7 +58,7 @@ class AgentRegisteredNotification extends Notification implements ShouldQueue
     {
         return match ($channel) {
             'mail' => $this->shouldSendMail($notifiable),
-            default => false,
+            default => true,
         };
     }
 
@@ -74,11 +74,12 @@ class AgentRegisteredNotification extends Notification implements ShouldQueue
         return [
             'title' => 'Зарегистрирован новый агент',
             'message' => 'В системе был зарегистрирован агент ' . $this->agent->entity->short_name,
+            'action' => $this->getURL(),
             'object' => 'agent',
             'type' => 'agent_changed_data',
             'meta' => [
-                'agentId' => $this->agent->id
-            ]
+                'agentId' => $this->agent->id,
+            ],
         ];
     }
 
@@ -91,27 +92,21 @@ class AgentRegisteredNotification extends Notification implements ShouldQueue
      */
     public function toMail(mixed $notifiable): ?MailMessage
     {
-        $this->prepareData($notifiable);
         return (new MailMessage)
-            ->subject(sprintf('Зарегистрирован новый агент: %s', $this->attr['fio']))
-            ->greeting(sprintf('Зарегистрирован новый агент: %s', $this->attr['fio']))
+            ->subject(sprintf('Зарегистрирован новый агент: %s', $this->agent->fio))
+            ->greeting(sprintf('Зарегистрирован новый агент: %s', $this->agent->fio))
             ->line('В системе зарегистрирован новый агент')
-            ->action('Подробнее', $this->attr['url']);
+            ->action('Подробнее', $this->getURL());
     }
 
     /**
-     * Подготовить данные для отправки email
+     * Ссылка
      *
-     * @param mixed $notifiable
-     *
-     * @return void
+     * @return string
      */
-    private function prepareData(mixed $notifiable): void
+    private function getURL(): string
     {
-        $this->attr = [
-            'url' => config('app.url') . 'app/agents/' . $this->agent->id . '/profile',
-            'fio' => $this->agent->fio,
-        ];
+        return '/agents/' . $this->agent->id . '/profile';
     }
 
     /**

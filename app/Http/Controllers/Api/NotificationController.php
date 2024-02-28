@@ -5,18 +5,14 @@ namespace App\Http\Controllers\Api;
 use App\Http\ApiResponse;
 use App\Http\Resources\Notification\NotificationSettingsResource;
 use App\Models\Bids\Bid;
+use App\Models\User;
+use App\Service\Notification\NotificationService;
 use Illuminate\Http\JsonResponse;
-use App\Enums\NotificationTagEnum;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Notification\IndexRequest;
 use App\Http\Requests\Notification\UpdateRequest;
-use App\Notifications\Events\BidReleasedNotification;
-use App\Notifications\Events\ResetPasswordNotification;
 use App\Notifications\Events\ChangeBidStatusNotification;
-use App\Http\Resources\Notification\NotificationResources;
-use App\Notifications\Events\NewMessageInChatNotification;
-use App\Notifications\Events\ChangeAgentStatusNotification;
 
 use function request;
 
@@ -56,55 +52,26 @@ class NotificationController extends Controller
      *
      * @return JsonResponse
      */
-    public function index(IndexRequest $request): JsonResponse
+    public function index(IndexRequest $request, NotificationService $service): JsonResponse
     {
         if (!Auth::user()) {
             return ApiResponse::notFound();
         }
+
+        /** @var User $user */
+        $user = Auth::user();
+
         if ($request->has('fields') && $request->fields === 'unreadCount') {
-            return ApiResponse::success(['unreadCount' => Auth::user()->unreadNotifications()->count()]);
+            return ApiResponse::success(['unreadCount' => $service->getUnreadCountByUser($user)]);
         }
 
-        $notifications = Auth::user()->notifications();
-
-        $notifications->limit($request->count ?? 20);
-        if (!empty($request->search)) {
-            $words = explode(' ', str_replace(',', ' ', $request->search));
-            $notifications->where(function ($query) use ($words) {
-                foreach ($words as $word) {
-                    $query->where('data', 'ILIKE', '%' . $word . '%');
-                }
-            });
-        }
-
-        if (!empty($request->tag) && $request->tag !== NotificationTagEnum::TAG_ALL()->getValue()) {
-            $types = match ($request->tag) {
-                NotificationTagEnum::TAG_NEW_MESSAGE()->getValue() => [NewMessageInChatNotification::class],
-                NotificationTagEnum::TAG_BID_STATUS()->getValue() => [ChangeBidStatusNotification::class],
-                NotificationTagEnum::TAG_BID_RELEASED()->getValue() => [BidReleasedNotification::class],
-                NotificationTagEnum::TAG_MAIN()->getValue() => [ResetPasswordNotification::class, ChangeAgentStatusNotification::class],
-                default => []
-            };
-            $notifications->whereIn('type', $types);
-        }
-
-        $copyNotification = clone $notifications;
-        $totalCount = $copyNotification->count();
-
-        $offset = $request['offset'] ?? 0;
-        $count = $request['count'] ?? 15;
-        $notifications->offset($offset);
-        $notifications->limit($count);
-        $page = $offset > 0 ? ceil($offset / $count) : 1;
-
-        return ApiResponse::success([
-            'offset' => $offset,
-            'currentPage' => $page,
-            'lastPage' => ceil($totalCount / $count),
-            'total' => $totalCount,
-            'unreadCount' => Auth::user()->unreadNotifications()->count(),
-            'list' => NotificationResources::collection($notifications->get()),
-        ]);
+        return ApiResponse::success($service->getAllByUser(
+            $user,
+            $request->count ?? 20,
+            $request->offset ?? 0,
+            $request->search,
+            $request->tag
+        ));
     }
 
     /**

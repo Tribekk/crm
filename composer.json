@@ -17,15 +17,16 @@
         "laravel/tinker": "^2.8",
         "maatwebsite/excel": "3.1.48",
         "myclabs/php-enum": "1.8.4",
+        "opekunov/laravel-centrifugo-broadcaster": "^2.1",
         "packagebackup/laravel-dadata": "dev-master",
+        "paquettg/php-html-parser": "^3.1",
         "phpoffice/phpspreadsheet": "1.18.0",
         "phpoffice/phpword": "0.18.3",
         "pragmarx/google2fa": "v8.0.1",
         "sentry/sentry-laravel": "^3.7.0",
         "spatie/laravel-activitylog": "4.7.3",
         "spatie/laravel-permission": "5.10.2",
-        "yzen.dev/plain-to-class": "3.0.3",
-        "paquettg/php-html-parser": "^3.1"
+        "yzen.dev/plain-to-class": "3.0.3"
     },
     "require-dev": {
         "roave/security-advisories": "dev-latest",

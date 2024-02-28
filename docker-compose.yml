@@ -72,6 +72,22 @@ services:
         networks:
             - yofin-box
 
+    centrifugo:
+        container_name: yofin-centrifugo
+        restart: unless-stopped
+        image: centrifugo/centrifugo:latest
+        volumes:
+            - ./_docker/centrifugo/config.json:/centrifugo/config.json
+        command: centrifugo -c config.json --port=8000
+        ports:
+            - ${DOCKER_CENTRIFUGO_PORT:-8000}:8000
+        ulimits:
+            nofile:
+                soft: 65535
+                hard: 65535
+        networks:
+            - yofin-box
+
 volumes:
     pgdata:
         external: true

@@ -56,6 +56,12 @@ class AuthUserResources extends JsonResource
                 . base64_encode(Storage::disk('local')->get($this->logo));
         }
 
+        /** @var string $userId */
+        $userId = $this->id;
+        $broadcastTokens = (new BroadcastCentrifugoService())->getBroadcastTokens($userId);
+        $data['broadcastPublicToken'] = $broadcastTokens['public'];
+        $data['broadcastPrivateToken'] = $broadcastTokens['private'];
+
         return $data;
     }
 }

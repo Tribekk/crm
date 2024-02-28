@@ -19,7 +19,7 @@
                   </div>
                 </div>
                 <div class="text-slate-500 dark:text-gray-400">
-                  {{ statusesTitle(agent.status) }}
+                  {{ statusesTitle(agent) }}
                 </div>
               </div>
             </div>
@@ -205,8 +205,6 @@ export default {
       }
     },
     async loadStatBidsCount() {
-      console.log('asda dasda ');
-      console.log(this.agent.userId);
       UserStatisticsService.getStatisticsBidCount(this.agent.userId)
         .then(result => {
           this.statisticsBidCount = result
@@ -221,8 +219,11 @@ export default {
         })
     },
 
-    statusesTitle(statusId) {
-      const status = Object.values(AgentStatusesEnum).find(item => item.id === +statusId);
+    statusesTitle(agent) {
+      if (!agent) {
+        return 'Не определен';
+      }
+      const status = Object.values(AgentStatusesEnum).find(item => item.id === (agent.status ?? 0));
       return status === undefined ? 'Не определен' : status.title;
     },
   },

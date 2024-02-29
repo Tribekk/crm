@@ -1,5 +1,5 @@
 <template>
-  <v-dropdown :placement="'bottom-end'">
+  <v-dropdown :placement="'bottom-end'" ref="notificationPopup">
     <div @click="markRead" class="notification cursor-pointer">
       <svg-notification class="lucide notification__icon"/>
       <div v-if="$store.getters['user/notifications'].unreadCount > 0" class="notification-amount">
@@ -19,13 +19,12 @@
         </div>
         <div class="notifications-list-wrapper">
           <div v-if="$store.getters['user/notifications'].list.length > 0" class="notification-list">
-            <router-link
+            <button
               v-for="notification in $store.getters['user/notifications'].list"
-              :to="getUrlByAction(notification)"
-              @click.native="$refs.notificationPopup.closePopover()"
+              @click="notificationCheck(notification)"
               :key="notification.id"
-              :class="{'__no-read':!notification.readAt}"
-              class="notification-item"
+              :class="{ '__no-read': !notification.readAt }"
+              class="notification-item text-left"
             >
               <div class="notify_icon">
                 <svg-info :height="20" :weight="20"/>
@@ -41,7 +40,7 @@
                   {{ notification.message }}
                 </div>
               </div>
-            </router-link>
+            </button>
           </div>
           <div v-else class="notification-empty">
             Вы всё прочитали
@@ -80,14 +79,12 @@ export default {
     markRead() {
       ApiNotificationService.markRead()
     },
-    getUrlByAction(notification) {
-      if (!!notification.action) {
-        return notification.action;
+    notificationCheck(notification) {
+      this.$refs.notificationPopup.hide();
+      if (!!notification.action && this.$route.path !== notification.action) {
+        this.$router.push({ path: notification.action });
       }
-      if (notification.object === 'bid' && notification.meta && notification.meta.bidId) {
-        return {name: 'bid-view', params: {id: notification.meta.bidId}};
-      }
-      return {};
+      this.$store.dispatch('user/loadNotifications');
     },
   }
 };
@@ -190,6 +187,7 @@ export default {
         margin-bottom: 10px;
         cursor: pointer;
         position: relative;
+        width: 100%;
 
         &.__no-read {
           background: rgb(var(--color-yellow-900));

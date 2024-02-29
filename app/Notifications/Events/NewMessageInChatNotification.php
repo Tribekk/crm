@@ -144,8 +144,8 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
     {
         $role = UserTypeEnum::from($notifiable->type);
         return $role->equals(UserTypeEnum::TYPE_EMPLOYEE())
-            ? '/manager/bids/' . $this->bid->id
-            : '/bids/' . $this->bid->id;
+            ? '/manager/bids/' . $this->bid->id . '/questionnaire'
+            : '/bids/' . $this->bid->id . '/questionnaire';
     }
 
     /**

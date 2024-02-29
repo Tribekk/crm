@@ -1,6 +1,7 @@
 import Vue from 'vue';
 import Vuex from 'vuex';
 import { user } from './user'
+import { common } from './common'
 import actions from './actions';
 import getters from './getters';
 import mutations from './mutations';
@@ -23,6 +24,7 @@ const store = new Vuex.Store({
   mutations,
   modules: {
     user,
+    common,
   },
 });
 

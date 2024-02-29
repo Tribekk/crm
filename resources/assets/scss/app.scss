@@ -81,6 +81,15 @@ html.dark, .dark body {
         background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
     }
 
+    &.badge-info {
+        background-color: rgb(var(--color-info));
+    }
+
+    &.badge-circle {
+        border-radius: 50%;
+        width: 28px;
+    }
+
     &.badge-count {
         background-color: rgb(var(--color-gray-600));
         color: #fff;

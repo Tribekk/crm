@@ -326,6 +326,22 @@ class Bid extends Model
     }
 
     /**
+     * Получить менеджера по заявке
+     *
+     * @return User|null
+     */
+    public function getManager(): ?User
+    {
+        if ($this->manager) {
+            return $this->manager;
+        }
+        if ($this->user->agent && $this->user->agent->manager) {
+            return $this->user->agent->manager;
+        }
+        return null;
+    }
+
+    /**
      * @param Notification $instance
      *
      * @return void
@@ -333,12 +349,8 @@ class Bid extends Model
     public function notify(Notification $instance): void
     {
         $this->user->notify($instance);
-        if ($this->manager) {
-            $this->manager->notify($instance);
-            return;
-        }
-        if ($this->user->agent && $this->user->agent->manager) {
-            $this->user->agent->manager->notify($instance);
+        if ($manager = $this->getManager()) {
+            $manager->notify($instance);
         }
     }
 

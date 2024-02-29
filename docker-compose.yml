@@ -77,8 +77,8 @@ services:
         restart: unless-stopped
         image: centrifugo/centrifugo:latest
         volumes:
-            - ./_docker/centrifugo/config.json:/centrifugo/config.json
-        command: centrifugo -c config.json --port=8000
+            - ./centrifugo/config.json:/centrifugo/config.json
+        command: centrifugo -c config.json --port=8000 --admin
         ports:
             - ${DOCKER_CENTRIFUGO_PORT:-8000}:8000
         ulimits:

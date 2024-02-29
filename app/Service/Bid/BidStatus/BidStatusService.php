@@ -6,19 +6,14 @@ namespace App\Service\Bid\BidStatus;
 
 use App\ActivityEvents\BidEvent;
 use App\Enums\BidStatusEnum;
-use App\Enums\DocumentTagEnum;
-use App\Helpers\FileHelper;
-use App\Http\ApiResponse;
 use App\Models\Bids\Bid;
 use App\Models\User;
 use App\Notifications\Events\ChangeBidStatusNotification;
 use App\Service\Act\ActService;
 use App\Service\Bid\Documents\BidDocumentService;
+use App\Service\Broadcast\BroadcastNotificationService;
 use Carbon\Carbon;
 use ClassTransformer\Exceptions\ClassNotFoundException;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\UploadedFile;
 use Symfony\Component\HttpFoundation\FileBag;
 
 /**
@@ -116,6 +111,7 @@ class BidStatusService
      * @param Bid $bid
      *
      * @return int
+     * @throws ClassNotFoundException
      */
     public function released(Bid $bid): int
     {

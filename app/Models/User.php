@@ -19,7 +19,7 @@ use App\Notifications\Events\ResetPasswordNotification;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
- * @property int $id ID
+ * @property string $id ID
  * @property string $fio ФИО @deprecated
  * @property string $last_name Фамилия
  * @property string $first_name Имя

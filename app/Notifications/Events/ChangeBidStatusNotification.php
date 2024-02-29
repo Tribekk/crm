@@ -39,6 +39,14 @@ class ChangeBidStatusNotification extends Notification implements ShouldQueue
     }
 
     /**
+     * @return Bid
+     */
+    public function getBid(): Bid
+    {
+        return $this->bid;
+    }
+
+    /**
      * @param mixed $notifiable
      *
      * @return array|string

@@ -10,6 +10,7 @@ use App\Http\ApiResponse;
 use App\Notifications\Events\ChangeBidStatusNotification;
 use App\Service\Bid\Anketa\Fields\AnketaFieldsService;
 use App\Service\Bid\Filling\FillingSourceService;
+use App\Service\Broadcast\BroadcastNotificationService;
 use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Http\Request;
 use App\Enum\Bid\BidStateEnum;
@@ -68,6 +69,8 @@ final class StoreController
         }
         if ($nextProcess === BidStateEnum::CONSIDERATION) {
             $bid->updateStatus(BidStatusEnum::PASSED_TO_BANK);
+            // Сокет: количество направленных заявок
+            BroadcastNotificationService::bidPassedCountNotify($bid);
         }
         $bid->notify(new ChangeBidStatusNotification($bid));
 

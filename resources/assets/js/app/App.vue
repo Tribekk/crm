@@ -25,7 +25,7 @@ export default {
       if (!user || !user.id) {
         return;
       }
-      const endpoint = `${import.meta.env.VUE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
+      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
       const centrifuge = new Centrifuge(endpoint, {
         token: user.broadcastPublicToken
       })

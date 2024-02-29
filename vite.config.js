@@ -5,7 +5,6 @@ import path from 'path';
 
 
 export default defineConfig({
-  envDir: "./env",
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './resources/assets'),

@@ -78,9 +78,9 @@ services:
         image: centrifugo/centrifugo:latest
         volumes:
             - ./centrifugo/config.json:/centrifugo/config.json
-        command: centrifugo -c config.json --port=8000 --admin
+        command: centrifugo -c config.json --port=8888 --admin
         ports:
-            - ${DOCKER_CENTRIFUGO_PORT:-8000}:8000
+            - ${DOCKER_CENTRIFUGO_PORT:-8888}:8888
         ulimits:
             nofile:
                 soft: 65535

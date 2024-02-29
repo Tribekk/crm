@@ -16,7 +16,7 @@ class BidStatusEnum extends AbstractEnum {
   static STATUS_PASSED_TO_BANK = new BidStatusEnum(3, 'Направлена');
   static STATUS_REVIEW = new BidStatusEnum(20, 'Рассмотрение');
   static STATUS_RETURNED_TO_REWORK = new BidStatusEnum(13, 'Доработка');
-  static STATUS_PROPOSAL_PREPARATION = new BidStatusEnum(4, 'Подготовка');
+  static STATUS_PROPOSAL_PREPARATION = new BidStatusEnum(4, 'Подготовка условий');
   static STATUS_PROPOSAL_SENT = new BidStatusEnum(5, 'Одобрено');
   static STATUS_MATCHING = new BidStatusEnum(19, 'Предложен проект');
   static STATUS_PROPOSAL_ACCEPTED = new BidStatusEnum(6, 'Принята');

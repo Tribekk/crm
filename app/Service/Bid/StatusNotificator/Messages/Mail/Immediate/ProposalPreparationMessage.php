@@ -18,10 +18,10 @@ class ProposalPreparationMessage extends BidMailMessage
     {
         parent::__construct($bid, $attr);
 
-        $this->subject = sprintf('Подготовка по заявке №%s', $this->bid->number_request);
+        $this->subject = sprintf('Подготовка условий по заявке №%s', $this->bid->number_request);
         $this->introLines = [
             sprintf(
-                'Менеджер начал подготовку по заявке №%s',
+                'Менеджер начал подготовку условий по заявке №%s',
                 $this->bid->number_request
             )
         ];

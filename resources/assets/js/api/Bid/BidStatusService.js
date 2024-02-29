@@ -93,7 +93,7 @@ export default class ApiBidStatusService {
   }
 
   /**
-   * Подготовка
+   * Подготовка условий
    *
    * @param id
    * @returns {Promise<*>}

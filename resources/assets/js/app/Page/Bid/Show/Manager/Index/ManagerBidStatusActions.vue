@@ -8,14 +8,6 @@
         Взять в рассмотрение
       </button>
     </template>
-    <template v-if="bid.status === BidStatusEnum.STATUS_REVIEW.id || bid.status === BidStatusEnum.STATUS_MATCHING.id">
-      <button
-        @click="proposalPreparation"
-        class="btn btn-primary"
-      >
-        Подготовка
-      </button>
-    </template>
     <template v-if="showProposalSent">
       <span v-tooltip="tooltipProposalSent">
       <button
@@ -82,6 +74,14 @@
         class="btn btn-secondary"
       >
         Удалить заявку
+      </button>
+    </template>
+    <template v-if="bid.status === BidStatusEnum.STATUS_REVIEW.id || bid.status === BidStatusEnum.STATUS_MATCHING.id">
+      <button
+        @click="proposalPreparation"
+        class="btn btn-primary"
+      >
+        Подготовка условий
       </button>
     </template>
   </div>
@@ -213,7 +213,7 @@ export default {
       }).finally(() => this.$loader.hide());
     },
     /**
-     * Подготовка
+     * Подготовка условий
      *
      * @returns {*}
      */
@@ -221,7 +221,7 @@ export default {
       return ApiBidStatusService.proposalPreparation(this.bid.id).then(() => {
         this.$store.commit('bid/setBidStatus', this.BidStatusEnum.STATUS_PROPOSAL_PREPARATION.getId());
         this.$store.dispatch('bid/loadDocuments', this.bid.id);
-        this.$toast.success('Подготовка заявки');
+        this.$toast.success('Заявка переведена в статус "Подготовка условий"');
       }).finally(() => this.$loader.hide());
     },
     /**

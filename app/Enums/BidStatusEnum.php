@@ -15,7 +15,7 @@ use App\Enums\Traits\ExtendedEnum;
  * @method static BidStatusEnum NOT_COMPLETED() Подача не завершена
  * @method static BidStatusEnum DRAFT() Черновик
  * @method static BidStatusEnum PASSED_TO_BANK() Направлена
- * @method static BidStatusEnum PROPOSAL_PREPARATION() Подготовка
+ * @method static BidStatusEnum PROPOSAL_PREPARATION() Подготовка условий
  * @method static BidStatusEnum PROPOSAL_SENT() Одобрено
  * @method static BidStatusEnum PROPOSAL_ACCEPTED() Принята
  * @method static BidStatusEnum RELEASED() Выдана
@@ -48,7 +48,7 @@ class BidStatusEnum extends Enum implements HasTitle
     /** @var int Направлена */
     public const PASSED_TO_BANK = 3;
 
-    /** @var int Подготовка */
+    /** @var int Подготовка условий */
     public const PROPOSAL_PREPARATION = 4;
 
     /** @var int Одобрено */
@@ -98,7 +98,7 @@ class BidStatusEnum extends Enum implements HasTitle
         self::NOT_COMPLETED => 'Подача не завершена',
         self::DRAFT => 'Черновик',
         self::PASSED_TO_BANK => 'Направлена',
-        self::PROPOSAL_PREPARATION => 'Подготовка',
+        self::PROPOSAL_PREPARATION => 'Подготовка условий',
         self::PROPOSAL_SENT => 'Одобрено',
         self::PROPOSAL_ACCEPTED => 'Принята',
         self::RELEASED => 'Выдана',

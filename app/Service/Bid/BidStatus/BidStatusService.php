@@ -63,7 +63,7 @@ class BidStatusService
     }
 
     /**
-     * Подготовка
+     * Подготовка условий
      *
      * @param Bid $bid
      *

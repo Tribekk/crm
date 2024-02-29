@@ -10,7 +10,7 @@ use MyCLabs\Enum\Enum;
  *
  * @method static BidStatusTitleEnum DRAFT() Черновик
  * @method static BidStatusTitleEnum PASSED_TO_BANK() Направлена
- * @method static BidStatusTitleEnum PROPOSAL_PREPARATION() Подготовка
+ * @method static BidStatusTitleEnum PROPOSAL_PREPARATION() Подготовка условий
  * @method static BidStatusTitleEnum PROPOSAL_SENT() Одобрено
  * @method static BidStatusTitleEnum PROPOSAL_ACCEPTED() Принята
  * @method static BidStatusTitleEnum RELEASED() Выдана
@@ -26,14 +26,14 @@ use MyCLabs\Enum\Enum;
  * @method static BidStatusTitleEnum REVIEW() Рассмотрение
  *
  * @method static BidStatusTitleEnum from($value)
- *           
+ *
  * @package App\Enums
  */
 class BidStatusTitleEnum extends Enum
 {
     private const DRAFT = 'Черновик';
     private const PASSED_TO_BANK = 'Направлена';
-    private const PROPOSAL_PREPARATION = 'Подготовка';
+    private const PROPOSAL_PREPARATION = 'Подготовка условий';
     private const PROPOSAL_SENT = 'Одобрено';
     private const PROPOSAL_ACCEPTED = 'Принята';
     private const RELEASED = 'Выдана';
@@ -47,13 +47,13 @@ class BidStatusTitleEnum extends Enum
     private const REMOVED = 'Удалена';
     private const MATCHING = 'Предложен проект';
     private const REVIEW = 'Рассмотрение';
-    
+
     public const STATUS_MAP = [
         0 => 'Не допущена',
         1 => 'Выбор банка',
         2 => 'Черновик',
         3 => 'Направлена',
-        4 => 'Подготовка',
+        4 => 'Подготовка условий',
         5 => 'Одобрено',
         6 => 'Принята',
         7 => 'Выдана',

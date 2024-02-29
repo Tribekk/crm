@@ -59,7 +59,7 @@ class BidStatusController extends Controller
     }
 
     /**
-     * Подготовка
+     * Подготовка условий
      *
      * @param Bid $bid
      *

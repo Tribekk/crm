@@ -112,7 +112,7 @@ class BidRepository extends BaseAbstract
                 'bids.bg_days', 'bids.source', 'bids.bank_slug', 'bids.date_finish', 'bids.status', 'bids.active_at', 'bids.urgency',
                 'bids.agent_activity', 'bids.reasons_refusal',
                 DB::raw('CASE WHEN favorite_bids.bid_id is null THEN null ELSE true END as favorite'),
-                'bids.exec_sum', 'extended.verification_passed', 'extended.prof_signed', 'extended.payment_received', 'extended.release_date',
+                'bids.exec_sum', 'extended.payment_received', 'extended.release_date',
                 'extended.purchase', 'extended.bidding_date', 'extended.date_next_touch',
                 'principal.id as principal_id', 'principal.inn as principal_inn', 'principal.short_name as principal_short_name',
                 'extended.alleged_date_issue',
@@ -294,12 +294,6 @@ class BidRepository extends BaseAbstract
             }
             if (in_array('PAYMENT_RECEIVED', $this->filler['filter']['signs'])) {
                 $this->query->where('extended.payment_received', true);
-            }
-            if (in_array('VERIFICATION_PASSED', $this->filler['filter']['signs'])) {
-                $this->query->where('extended.verification_passed', true);
-            }
-            if (in_array('PROF_SIGNED', $this->filler['filter']['signs'])) {
-                $this->query->where('extended.prof_signed', true);
             }
         }
 

@@ -1,10 +1,8 @@
 <?php
 
-use App\Http\Controllers\Api\Bids\BidExtendedController;
 use App\Http\Controllers\Api\Bids\BidHistoryController;
 use App\Http\Controllers\Api\Bids\BidScoringController;
 use App\Http\Controllers\Api\Bids\BidStatusController;
-use App\Http\Controllers\Api\Bids\BidOfferController;
 use App\Http\Controllers\Api\Bids\DiscussionController;
 use App\Http\Controllers\Api\Bids\FinancialDataController;
 use App\Http\Controllers\Api\Bids\ModelNotesController;
@@ -35,7 +33,6 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
                     Route::post('favorite', [BidController::class, 'turnFavorite']);
                     Route::get('scoring', [BidScoringController::class, 'score']);
-                    Route::get('verify', [BidExtendedController::class, 'verificationPassed']);
                     Route::get('history', [BidHistoryController::class, 'getBidHistory']);
 
                     Route::post('urgency-level', [UrgencyController::class, 'update']);

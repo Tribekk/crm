@@ -84,14 +84,6 @@
         Удалить заявку
       </button>
     </template>
-    <template v-if="isVerifyButtonEnabled">
-      <button
-        @click="verificationPassed"
-        class="btn btn-primary"
-      >
-        Верификация пройдена
-      </button>
-    </template>
   </div>
 </template>
 
@@ -149,9 +141,6 @@ export default {
         || this.bid.status === BidStatusEnum.STATUS_MATCHING.id;
     },
     tooltipProposalSent() {
-      if (!this.bid.extended.verification_passed) {
-        return 'Необходимо верифицировать заявку';
-      }
       if (this.offerDocuments.length !== 0) {
         return 'Необходимо загрузить документы предложения';
       }
@@ -188,14 +177,6 @@ export default {
       return this.bid.status === this.BidStatusEnum.STATUS_REVIEW.id
         || this.bid.status === this.BidStatusEnum.STATUS_PROPOSAL_PREPARATION.id
         || this.bid.status === this.BidStatusEnum.STATUS_PROPOSAL_ACCEPTED.id;
-    },
-    /**
-     * Видимость "Верификация пройдена"
-     *
-     * @returns {boolean}
-     */
-    isVerifyButtonEnabled() {
-      return !this.bid.extended.verification_passed;
     },
     /**
      * Доступность "В рассмотрение"
@@ -396,17 +377,6 @@ export default {
         console.error(error);
       });
     },
-    /**
-     * Верификация пройдена
-     *
-     * @returns {*}
-     */
-    verificationPassed() {
-      return ApiBidService.verificationPassed(this.bid.id).then(() => {
-        this.$store.commit('bid/bidVerificationPassed');
-        this.$toast.success('Верификация пройдена');
-      }).finally(() => this.$loader.hide());
-    }
   },
 }
 </script>

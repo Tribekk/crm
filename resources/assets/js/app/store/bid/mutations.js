@@ -66,10 +66,6 @@ export default {
     state.bid.chatMessages = chatMessages;
   },
 
-  bidVerificationPassed(state) {
-    state.bid.extended.verification_passed = true;
-  },
-
   fillDeliveryInfo(state, payload) {
     // Преобразуем в формат объекта, данные подставляются в компонент yo-da-data
     payload.address = {str: payload.address};

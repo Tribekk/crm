@@ -224,8 +224,6 @@ class BidService
 
         $bid->extended->exec_sum = $bidDTO->execSum;
         $bid->extended->release_date = $bidDTO->releaseDate ?? $bid->extended->release_date;
-        $bid->extended->verification_passed = $bidDTO->verificationPassed;
-        $bid->extended->prof_signed = $bidDTO->profSigned;
         $bid->extended->payment_received = $bidDTO->paymentReceived;
         $bid->extended->auction_date = $bidDTO->auctionDate ?? null;
         $bid->extended->submission_end_date = $bidDTO->submissionEndDate ?? null;

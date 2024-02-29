@@ -43,8 +43,6 @@ use Ramsey\Uuid\Uuid;
  * @property bool|null   $warranty_extension          Продление гарантии
  * @property string      $release_date                Дата выдачи гарантии. Дата и время получения заявкой статуса 7(STATUS_RELEASED)
  * @property string      $bidding_date                Дата проведения торгов
- * @property bool        $verification_passed         Верификация пройдена
- * @property bool        $prof_signed                 Верификация пройдена
  * @property bool        $payment_received            Оплата поступила
  * @property bool        $is_no_doubt_write_off       Бесспорное списание
  * @property bool        $is_beneficiary_form         БГ по форме Бенефициара

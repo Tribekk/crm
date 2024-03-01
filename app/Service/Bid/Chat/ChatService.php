@@ -72,7 +72,6 @@ class ChatService
         $data = [
             'user_id' => $message->userId,
             'message_text' => $message->message,
-            'is_signing' => $message->withSign,
             'files_attached' => [],
             'created_at' => $message->date,
             'updated_at' => $message->date,

@@ -10,7 +10,6 @@ class CreateMessageDto
 {
     public string $userId;
     public string $message;
-    public bool $withSign;
     public array $attachedFiles;
     public Carbon $date;
 }

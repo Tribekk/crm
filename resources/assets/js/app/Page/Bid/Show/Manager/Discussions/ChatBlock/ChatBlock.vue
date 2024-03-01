@@ -90,10 +90,10 @@
           </div>
         </div>
         <button
-            v-tooltip="{ content: 'Отправить' }"
+            v-tooltip="{ content: sendButtonDisabled ? 'Необходимо ввести текст сообщения или прикрепить документ(ы)' : 'Отправить' }"
             @click="sendMessage"
             :disabled="sendButtonDisabled"
-            class="w-8 h-8 sm:w-10 sm:h-10 block bg-primary text-white rounded-full flex-none flex items-center justify-center mr-5"
+            class="w-8 h-8 sm:w-10 sm:h-10 btn btn-primary cursor-pointer block text-white rounded-full flex-none flex items-center justify-center mr-5"
         >
           <svg-send class="lucide w-4 h-4"/>
         </button>
@@ -137,7 +137,7 @@ export default {
       })
     },
     sendButtonDisabled() {
-      return !this.messageText;
+      return !this.messageText && !this.hasAttachedFiles;
     },
     hasAttachedFiles() {
       return this.attachedFiles.length > 0;
@@ -189,10 +189,9 @@ export default {
     detachFile(index) {
       this.attachedFiles.splice(index, 1);
     },
-    async sendMessage(params = {withSigning: false}) {
+    async sendMessage() {
       const formData = new FormData();
       formData.set('message', this.messageText);
-      formData.set('withSign', String(+params.withSigning));
       for (const file of this.attachedFiles) {
         formData.append('attachedFiles[]', file);
       }

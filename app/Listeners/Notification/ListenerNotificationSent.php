@@ -8,6 +8,7 @@ use App\Service\Broadcast\BroadcastCentrifugoService;
 use App\Service\Broadcast\BroadcastNotificationService;
 use App\Service\Notification\NotificationService;
 use Illuminate\Notifications\Events\NotificationSent;
+use Illuminate\Support\Facades\Log;
 
 class ListenerNotificationSent
 {
@@ -36,6 +37,7 @@ class ListenerNotificationSent
 
         /** @var User $user */
         $user = $event->notifiable;
+        Log::debug('уведомление для ' . $user->email);
         BroadcastNotificationService::notificationsNotify($user);
 
         if (is_a($event->notification, ChangeBidStatusNotification::class)) {

@@ -6,7 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * @property string $message
- * @property bool   $withSign
  * @property array  $attachedFiles
  *
  */
@@ -17,9 +16,13 @@ class PostMessageRequest extends FormRequest
      */
     public function rules(): array
     {
+        if (empty($this->attachedFiles)) {
+            return [
+                'message' => ['required', 'string', 'min:1', 'max:3000'],
+            ];
+        }
         return [
-            'message' => ['required', 'string', 'min:1', 'max:3000'],
-            'withSign' => ['sometimes', 'boolean'],
+            'message' => ['nullable', 'string', 'min:1', 'max:3000'],
             'attachedFiles' => ['sometimes', 'array'],
             'attachedFiles.*' => ['required', 'file', 'max:20000'],
         ];
@@ -32,7 +35,6 @@ class PostMessageRequest extends FormRequest
     {
         $this->merge(
             [
-                'withSign' => (bool)$this->withSign,
                 'attachedFiles' => (array)($this->attachedFiles ?? null),
             ]
         );

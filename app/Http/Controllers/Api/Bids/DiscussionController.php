@@ -54,7 +54,6 @@ class DiscussionController extends Controller
         $data = (new Hydrator())->create(CreateMessageDto::class, [
             'userId' => $request->user()->id,
             'message' => $request->get('message'),
-            'withSign' => $request->get('withSign'),
             'attachedFiles' => $request->get('attachedFiles'),
             'date' => now(),
         ]);

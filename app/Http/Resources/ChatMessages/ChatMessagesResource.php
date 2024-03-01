@@ -30,7 +30,6 @@ class ChatMessagesResource extends JsonResource
         $result['user_id'] = $chatMessage->user_id;
         $result['message_text'] = $chatMessage->message_text;
         $result['files_attached'] = $chatMessage->files_attached;
-        $result['is_signing'] = $chatMessage->is_signing;
         $result['created_at'] = $chatMessage->created_at;
         $result['is_viewed'] = !$user
             || $user->id === $chatMessage->user_id

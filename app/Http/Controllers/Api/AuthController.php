@@ -13,6 +13,7 @@ use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Notifications\Events\AgentRegisteredNotification;
 use App\Service\Auth\AuthService;
 use App\Service\Auth\DTO\RegisterDTO;
+use App\Service\Broadcast\BroadcastNotificationService;
 use App\Service\User\UserAdminService;
 use ClassTransformer\ClassTransformer;
 use Illuminate\Auth\Events\PasswordReset;
@@ -48,7 +49,7 @@ final class AuthController
     {
         if (Auth::attempt(['email' => $request->email, 'password' => $request->password], $request->remember)) {
             UserEvent::auth(Auth::user());
-
+            BroadcastNotificationService::notificationsNotify(Auth::user());
             $request->session()->regenerate();
 
             return ApiResponse::success();

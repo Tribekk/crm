@@ -21,20 +21,6 @@ class PeriodHelper
     ];
 
     /**
-     * @param string $period
-     *
-     * @return Period
-     */
-    public static function convertForYofin(string $period): Period
-    {
-        [$year, $quarter] = explode('-', $period);
-
-        $transformQuarter = array_search($quarter, self::MAP);
-
-        return new Period($year, $transformQuarter);
-    }
-
-    /**
      * Получить номер квартала по последнему месяцу квартала
      *
      * @param string $lastMonthInQuarter

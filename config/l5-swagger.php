@@ -5,7 +5,7 @@ return [
     'documentations' => [
         'internal' => [
             'api' => [
-                'title' => 'API - YoFin',
+                'title' => 'API - ' . config('app.name'),
             ],
 
             'routes' => [
@@ -57,7 +57,7 @@ return [
         ],
         'agent' => [
             'api' => [
-                'title' => 'API - YoFin',
+                'title' => 'API - ' . config('app.name'),
             ],
 
             'routes' => [

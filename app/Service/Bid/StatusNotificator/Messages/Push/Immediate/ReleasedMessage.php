@@ -12,6 +12,6 @@ class ReleasedMessage extends BaseMessage
         parent::__construct($bid);
 
         $this->title = sprintf('Заявка %s Выдана!🎉', $this->bid->number_request);
-        $this->message = 'Поздравляем вас, благодарим за выбор YoFin!';
+        $this->message = 'Поздравляем вас, благодарим за выбор ' . config('app.name') . '!';
     }
 }

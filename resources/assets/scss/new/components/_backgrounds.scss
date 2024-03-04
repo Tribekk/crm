@@ -7,6 +7,10 @@
 .bg-success {
     --yo-bg-opacity: 1;
     background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
+
+    &:hover {
+        background-color: rgb(var(--color-success) / .8);
+    }
 }
 
 .bg-primary {

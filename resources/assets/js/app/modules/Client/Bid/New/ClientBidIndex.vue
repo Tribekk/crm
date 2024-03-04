@@ -1,6 +1,6 @@
 <template>
   <div v-if="bidLoaded" class="content">
-    <div class="page-head-card full-width__outer bg-mint ">
+    <div class="page-head-card full-width__outer">
       <div class="full-width__inner">
 
         <div class="create-bid-dashboard">

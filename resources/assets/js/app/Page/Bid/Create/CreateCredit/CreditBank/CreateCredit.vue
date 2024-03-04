@@ -608,7 +608,7 @@ export default {
 
   &__title {
     font-size: 19px;
-    font-family: SBSansDisplay, SBSans, Arial, Helvetica, sans-serif;
+    font-family: Roboto, Arial, sans-serif;
     line-height: 24px;
     letter-spacing: -0.3px;
     text-align: left;
@@ -622,7 +622,7 @@ export default {
     padding: 0;
     margin: 12px 0;
     color: rgba(38, 38, 38, 0.7);
-    font-family: SBSans, Arial, Helvetica, sans-serif;
+    font-family: Roboto, Arial, sans-serif;
     text-align: left;
     font-size: 15px;
     line-height: 20px;

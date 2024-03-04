@@ -1,7 +1,7 @@
 <template>
   <div class="box p-4 flex mt-4 items-center">
     <div class="mr-3">
-      <svg-check-circle v-if="isFinished" class="text-green-600"/>
+      <svg-check-circle v-if="isFinished" class="text-success"/>
       <svg-calendar-check-outline v-else class="text-gray-600"/>
     </div>
     <div class="flex flex-col">

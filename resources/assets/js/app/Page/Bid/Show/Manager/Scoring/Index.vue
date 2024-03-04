@@ -66,7 +66,7 @@
 
           <div v-if="item.payload &&item.payload.link">
             <hr class="my-2"/>
-            <a :href="item.payload.link" class="text-green-500 flex items-center">
+            <a :href="item.payload.link" class="text-success flex items-center">
               Источник
               <svg-link class="ml-3"/>
             </a>

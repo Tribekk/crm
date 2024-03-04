@@ -166,8 +166,8 @@ import ApiSellingTasksService from "@/js/api/SellingTasksService";
 import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
-import { SellingTaskStatusEnum } from "@/js/api/Enums/EnumList";
-import { priceFilter } from "@app/util/filters";
+import {SellingTaskStatusEnum} from "@/js/api/Enums/EnumList";
+import {priceFilter} from "@app/util/filters";
 import Filters from "@app/modules/Base/SellingTask/SellingTaskListPage/Filters";
 import _ from 'lodash';
 
@@ -242,12 +242,10 @@ export default {
       }
       this.taskList = [];
       this.pagination.totalRecords = 0;
-      return ApiSellingTasksService.getTaskList(queryData)
-        .then(data => {
-          this.taskList = data.items;
-          this.pagination.totalRecords = data.total;
-        })
-        .finally(() => this.loading = false);
+      return ApiSellingTasksService.getTaskList(queryData).then(data => {
+        this.taskList = data.items;
+        this.pagination.totalRecords = data.total;
+      }).finally(() => this.loading = false);
     },
 
     sortByKey(key) {
@@ -310,7 +308,7 @@ export default {
 }
 
 .task-finished {
-  background-color: rgb(var(--color-green-500));
+  background-color: rgb(var(--color-success));
   color: white;
 }
 

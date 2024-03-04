@@ -96,7 +96,7 @@ export default {
   }
 
   &.__success {
-    border-top-color: rgb(var(--color-green-600));
+    border-top-color: rgb(var(--color-success));
   }
 }
 </style>

@@ -8,7 +8,7 @@
         :style="item.done ? 'opacity: .5' : ''"
       >
         <div class="mr-3">
-          <svg-clock class="text-green-600"/>
+          <svg-clock class="text-success"/>
         </div>
         <div class="flex flex-1 flex-col">
           <div>{{ dateFormat(item.remind_datetime) }}</div>

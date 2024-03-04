@@ -110,6 +110,6 @@ export default {
 
 <style lang="scss" scoped>
   .border-uploaded {
-    border-color: rgb(var(--color-green-500));
+    border-color: rgb(var(--color-success));
   }
 </style>

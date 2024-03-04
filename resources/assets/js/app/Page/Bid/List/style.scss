@@ -121,7 +121,7 @@
 
         svg {
           &.__active-bid {
-            fill: rgb(var(--color-green-900));
+            fill: rgb(var(--color-success));
           }
         }
       }
@@ -190,7 +190,7 @@
 
   &.agent-activity-green {
     display: block;
-    background-color: rgb(var(--color-green-600));
+    background-color: rgb(var(--color-success));
   }
 
   &.agent-activity-yellow {
@@ -218,7 +218,7 @@
 
   &.agent-activity-line-green {
     & > td:first-child {
-      border-color: rgb(var(--color-green-600));
+      border-color: rgb(var(--color-success));
     }
   }
 

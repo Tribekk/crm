@@ -571,11 +571,11 @@ export default {
       }
 
       .bid-processing-filled {
-        color: rgb(var(--color-green-500));
+        color: rgb(var(--color-success));
         font-weight: bold;
 
         span {
-          color: rgb(var(--color-green-500));
+          color: rgb(var(--color-success));
         }
       }
     }

@@ -100,7 +100,7 @@
                       </div>
                     </div>
                     <span class="error_text">{{ v.errors[0] }}</span>
-                    <span v-if="entityLoaded" class="text-green-600">Данные получены</span>
+                    <span v-if="entityLoaded" class="text-success">Данные получены</span>
                   </validation-provider>
                 </div>
               </div>
@@ -141,7 +141,7 @@
                     <span v-if="purchaseNotFound" class="text-warning">
                     Не удалось получить данные
                   </span>
-                    <span v-if="purchaseLoaded" class="text-green-600">Данные получены</span>
+                    <span v-if="purchaseLoaded" class="text-success">Данные получены</span>
                   </validation-provider>
                 </div>
               </div>

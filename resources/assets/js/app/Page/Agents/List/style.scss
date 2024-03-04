@@ -155,7 +155,7 @@
 @media (max-width: 480px) {
   .agent-activity-green {
     border-top: 4px solid;
-    border-top-color: rgb(var(--color-green-600));
+    border-top-color: rgb(var(--color-success));
   }
 
   .agent-activity-yellow {
@@ -177,7 +177,7 @@
 @media (min-width: 1025px) {
   .agent-activity-green td:first-child {
     border-left: 4px solid;
-    border-left-color: rgb(var(--color-green-600));
+    border-left-color: rgb(var(--color-success));
   }
 
   .agent-activity-yellow td:first-child {

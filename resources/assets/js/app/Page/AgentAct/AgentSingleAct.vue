@@ -4,11 +4,11 @@
       <h2 class="font-medium text-base mr-auto">
         Акт за {{ act.date }}
       </h2>
-      <div v-if="act.is_paid" class="flex items-center text-green-700">
+      <div v-if="act.is_paid" class="flex items-center text-success">
         <svg-round-success class="lucide w-4 h-4 mr-3"/>
         Оплачен {{ act.paid_at | dateFormat }}
       </div>
-      <div v-else-if="act.accepted" class="flex items-center text-green-700">
+      <div v-else-if="act.accepted" class="flex items-center text-success">
         <svg-round-success class="lucide w-4 h-4 mr-3"/>
         Утвержден {{ act.accepted | dateFormat }}
       </div>

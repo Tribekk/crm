@@ -81,7 +81,7 @@ export default {
       border-color: rgb(var(--color-primary));
       padding: 15px 25px;
       margin-right: 15px;
-      color: rgb(var(--color-text-primary));
+      color: rgb(var(--text-primary));
 
       &:hover {
         background-color: rgba(var(--color-primary), .5);

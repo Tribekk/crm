@@ -87,7 +87,7 @@
     border-color: rgb(var(--color-primary) / var(--yo-border-opacity));
     --yo-bg-opacity: 1;
     background-color: rgb(var(--color-primary) / var(--yo-bg-opacity));
-    color: rgb(var(--color-black));
+    color: rgb(var(--text-primary));
 }
 
 .dark .btn-primary {
@@ -215,6 +215,7 @@
 
 .btn-outline-primary:hover:not(:disabled) {
     background-color: rgb(var(--color-primary) / 0.1);
+    color: rgb(var(--text-primary));
 }
 
 .btn-outline-secondary {

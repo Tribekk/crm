@@ -179,7 +179,7 @@ export default {
     border-bottom-left-radius: 8px;
     border-bottom-right-radius: 8px;
     background: rgb(var(--color-gray-50));
-    border-color: rgb(var(--color-yellow-800));
+    border-color: rgb(var(--color-primary));
     z-index: 4;
 
     .yo-dadata-dropdown__list-item {

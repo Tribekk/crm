@@ -139,7 +139,7 @@ html.dark, .dark body {
 ::-webkit-scrollbar-thumb {
     background-color: rgb(var(--color-primary));
     border-radius: 5px;
-    color: rgb(var(--color-text-primary));
+    color: rgb(var(--text-primary));
 }
 
 @keyframes rotation {

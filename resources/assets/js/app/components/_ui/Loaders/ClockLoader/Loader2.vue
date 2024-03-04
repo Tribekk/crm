@@ -6,14 +6,14 @@
 export default {
   name: 'ClockLoader',
   props: {
-    
+
   },
 };
 </script>
 
 <style lang="scss" scoped>
 .clock-loader {
-  --clock-color: rgb(var(--color-yellow-800));
+  --clock-color: rgb(var(--color-primary));
   --clock-width: 4rem;
   --clock-radius: calc(var(--clock-width) / 2);
   --clock-minute-length: calc(var(--clock-width) * 0.4);

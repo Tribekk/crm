@@ -243,7 +243,7 @@ export default {
     .preview-news-item-wrapper {
       border-radius: 8px;
       box-shadow: 0 0 3px 0 rgb(var(--color-gray-100));
-      border: 1px solid rgb(var(--color-yellow-700));
+      border: 1px solid rgb(var(--color-primary));
       padding: 1px;
       flex-basis: 107px;
       height: 107px;

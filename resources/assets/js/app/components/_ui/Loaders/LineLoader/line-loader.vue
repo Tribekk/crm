@@ -29,14 +29,14 @@
 .loader__element {
   height: 5px;
   width: 100%;
-  background-color: rgba(234, 207, 98, 0.4);
+  background-color: rgb(var(--color-background));
 
 }
 
 .loader__element:before {
   content: '';
   display: block;
-  background-color: rgb(var(--color-yellow-800));
+  background-color: rgb(var(--color-primary));
   height: 5px;
   width: 0;
   animation: getWidth 3s ease-in infinite;

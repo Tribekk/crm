@@ -138,7 +138,7 @@
                       />
                     </div>
                     <span class="error_text">{{ v.errors[0] }}</span>
-                    <span v-if="purchaseNotFound" class="text-yellow-800">
+                    <span v-if="purchaseNotFound" class="text-warning">
                     Не удалось получить данные
                   </span>
                     <span v-if="purchaseLoaded" class="text-green-600">Данные получены</span>

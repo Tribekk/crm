@@ -107,7 +107,7 @@ export default {
     right: -8px;
     width: 18px;
     height: 18px;
-    color: white;
+    color: rgb(var(--text-primary));
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -126,6 +126,7 @@ export default {
 
     &.__no-read {
       background: rgb(var(--color-primary));
+      color: rgb(var(--text-primary));
       .notify_content .notify_message {
         color: rgb(var(--color-gray-200));
       }
@@ -133,6 +134,7 @@ export default {
 
     &:hover {
       background: rgb(var(--color-primary));
+      color: rgb(var(--text-primary));
     }
 
     .notify_content .notify_title .notify_date {
@@ -189,14 +191,6 @@ export default {
         position: relative;
         width: 100%;
 
-        &.__no-read {
-          background: rgb(var(--color-yellow-900));
-        }
-
-        &:hover {
-          background: rgb(var(--color-yellow-900));
-        }
-
         .notify_icon {
           padding: 5px;
           border-radius: 50%;
@@ -233,6 +227,14 @@ export default {
             line-height: 16px;
             font-size: 13px;
             margin-top: 5px;
+          }
+        }
+
+        &.__no-read, &:hover {
+          background: rgb(var(--color-primary));
+          color: rgb(var(--text-primary));
+          .notify_message {
+            color: rgb(var(--text-primary));
           }
         }
       }

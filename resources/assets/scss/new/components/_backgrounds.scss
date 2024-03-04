@@ -1,77 +1,77 @@
 .img-cover {
-  width: 100%;
-  height: 100%;
-  background-size: cover;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
 }
 
 .bg-success {
-  --yo-bg-opacity: 1;
-  background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
+    --yo-bg-opacity: 1;
+    background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
 }
 
 .bg-primary {
-  --yo-bg-opacity: 1;
-  background-color: rgb(var(--color-primary) / var(--yo-bg-opacity));
+    --yo-bg-opacity: 1;
+    background-color: rgb(var(--color-primary) / var(--yo-bg-opacity));
+    color: rgb(var(--text-primary));
+    border: none;
+    &:hover {
+        background-color: rgb(var(--color-primary) / .8);
+    }
 }
 
 .bg-danger {
-  --yo-bg-opacity: 1;
-  background-color: rgb(var(--color-danger) / var(--yo-bg-opacity));
+    --yo-bg-opacity: 1;
+    background-color: rgb(var(--color-danger) / var(--yo-bg-opacity));
 }
 
 
 .bg-white {
-  background-color: rgb(255 255 255);
+    background-color: rgb(255 255 255);
 }
-
 
 
 .bg-gray {
-  background-color: rgb(var(--color-gray-100));
+    background-color: rgb(var(--color-gray-100));
 }
 
 .bg-white\/20 {
-  background-color: rgb(255 255 255 / 0.2);
+    background-color: rgb(255 255 255 / 0.2);
 }
 
 .bg-white\/10 {
-  background-color: rgb(255 255 255 / 0.1);
+    background-color: rgb(255 255 255 / 0.1);
 }
 
 .bg-blue-700 {
-  --yo-bg-opacity: 1;
-  background-color: rgb(4 133 157 / var(--yo-bg-opacity));
+    --yo-bg-opacity: 1;
+    background-color: rgb(4 133 157 / var(--yo-bg-opacity));
 }
+
 .bg-blue-800 {
-  --yo-bg-opacity: 1;
-  background-color: rgb(30 64 175 / var(--yo-bg-opacity));
+    --yo-bg-opacity: 1;
+    background-color: rgb(30 64 175 / var(--yo-bg-opacity));
 }
 
 .bg-blue-900 {
-  --yo-bg-opacity: 1;
-  background-color: rgb(30 58 138 / var(--yo-bg-opacity));
-}
-
-.bg-yellow-800 {
-  --yo-bg-opacity: 1;
-  background-color: rgb(255 207 17 / var(--yo-bg-opacity));
+    --yo-bg-opacity: 1;
+    background-color: rgb(30 58 138 / var(--yo-bg-opacity));
 }
 
 .bg-emerald-900 {
-  --yo-bg-opacity: 1;
-  background-color: rgb(6 78 59 / var(--yo-bg-opacity));
+    --yo-bg-opacity: 1;
+    background-color: rgb(6 78 59 / var(--yo-bg-opacity));
 }
 
 .bg-cyan-900 {
-  --yo-bg-opacity: 1;
-  background-color: rgb(22 78 99 / var(--yo-bg-opacity));
+    --yo-bg-opacity: 1;
+    background-color: rgb(22 78 99 / var(--yo-bg-opacity));
 }
 
 .bg-indigo-900 {
-  --yo-bg-opacity: 1;
-  background-color: rgb(49 46 129 / var(--yo-bg-opacity));
+    --yo-bg-opacity: 1;
+    background-color: rgb(49 46 129 / var(--yo-bg-opacity));
 }
 
-.\32xl\:bg-transparent{
-  background-color: transparent;
+.\32xl\:bg-transparent {
+    background-color: transparent;
 }

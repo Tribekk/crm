@@ -115,12 +115,11 @@ export default {
   font-size: 19px;
   line-height: 42px;
   margin-left: 6px;
-
   width: 40px;
   height: 40px;
   border-radius: 20px;
   background: rgb(var(--color-primary));
-
+  color: rgb(var(--text-primary));
   position: relative;
   font-style: normal;
   text-align: center;

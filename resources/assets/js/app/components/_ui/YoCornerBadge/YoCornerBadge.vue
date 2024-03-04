@@ -29,7 +29,8 @@ export default {
     right: -10px;
     top: -10px;
     text-align: center;
-    background: var(--color-yellow-900);
+    background: var(--color-primary);
+    color: rgb(var(--text-primary));
     font-size: 12px;
     display: flex;
     align-items: center;

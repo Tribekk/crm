@@ -20,14 +20,6 @@
         <slot></slot>
       </component>
     </div>
-<!--    <div
-      v-if="showMultiBankSubSection"
-      class="text-sm text-yellow-600 mt-2"
-    >
-      <template v-if="showBankSlugs">
-        Требуется только в {{ makeBankList() }}
-      </template>
-    </div>-->
   </yo-validation>
 </template>
 

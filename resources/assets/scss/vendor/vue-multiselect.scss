@@ -26,8 +26,9 @@ fieldset[disabled] .multiselect {
     height: 16px;
     border-radius: 100%;
     border: 2px solid transparent;
-    border-top-color: rgb(var(--color-yellow-800));
-    box-shadow: 0 0 0 1px transparent
+    border-top-color: rgb(var(--color-primary));
+    box-shadow: 0 0 0 1px transparent;
+    color: rgb(var(--text-primary));
 }
 
 .multiselect__spinner:before {
@@ -171,7 +172,8 @@ input.multiselect__input {
     padding: 4px 26px 4px 10px;
     margin-right: 10px;
     border-radius: 8px;
-    background-color: rgb(var(--color-yellow-800));
+    background-color: rgb(var(--color-primary));
+    color: rgb(var(--text-primary));
     height: 30px;
     line-height: 22px;
     white-space: nowrap;
@@ -198,13 +200,15 @@ input.multiselect__input {
 
 .multiselect__tag-icon:after {
     content: "\D7";
-    background: var(--color-yellow-900);
+    background: var(--color-primary);
+    color: rgb(var(--text-primary));
     font-size: 14px;
     line-height: 22px;
 }
 
 .multiselect__tag-icon:focus, .multiselect__tag-icon:hover {
-    background: rgb(var(--color-yellow-800));
+    background: rgb(var(--color-primary));
+    color: rgb(var(--text-primary));
 }
 
 .multiselect__tag-icon:focus:after, .multiselect__tag-icon:hover:after {
@@ -300,15 +304,15 @@ input.multiselect__input {
 }
 
 .multiselect__option--highlight {
-    background: rgb(var(--color-yellow-800));
+    background: rgb(var(--color-primary));
     outline: none;
-    color: #fff
+    color: rgb(var(--text-primary));
 }
 
 .multiselect__option--highlight:after {
     content: attr(data-select);
-    background: rgb(var(--color-yellow-800));
-    color: #fff
+    background: rgb(var(--color-primary));
+    color: rgb(var(--text-primary));
 }
 
 .multiselect__option--selected {

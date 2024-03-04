@@ -35,7 +35,7 @@
       }
     }
   }
-  
+
   .agent-page-link {
     color: rgb(var(--color-black));
     &:hover {
@@ -57,7 +57,7 @@
           order: 2;
           flex-basis: 100%;
         }
-        
+
         td[data-col-name="contacts"] {
           order: 5;
           flex-basis: 100%;
@@ -82,7 +82,7 @@
           order: 8;
           flex-basis: 40%;
         }
-        
+
         td[data-col-name="actions"] {
           position: absolute;
           right: 0;
@@ -160,7 +160,7 @@
 
   .agent-activity-yellow {
     border-top: 4px solid;
-    border-top-color: rgb(var(--color-yellow-600));
+    border-top-color: rgb(var(--color-primary));
   }
 
   .agent-activity-orange {
@@ -182,7 +182,7 @@
 
   .agent-activity-yellow td:first-child {
     border-left: 4px solid;
-    border-left-color: rgb(var(--color-yellow-600));
+    border-left-color: rgb(var(--color-primary));
   }
 
   .agent-activity-orange td:first-child {

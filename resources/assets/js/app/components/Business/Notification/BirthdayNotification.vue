@@ -76,7 +76,7 @@ export default {
     &__yellow{
       font-size: 38px;
       line-height: 43px;
-      color: rgb(var(--color-yellow-800));
+      color: rgb(var(--color-primary));
     }
   }
 
@@ -85,10 +85,10 @@ export default {
     align-items: center;
     font-size: 38px;
     white-space: nowrap;
-    border: 2px solid rgb(var(--color-yellow-800));
+    border: 2px solid rgb(var(--color-primary));
     border-radius: 100px;
     padding: 10px;
-    color:  rgb(var(--color-yellow-800));
+    color:  rgb(var(--color-primary));
     margin-left: 30px;
     height: fit-content;
   }

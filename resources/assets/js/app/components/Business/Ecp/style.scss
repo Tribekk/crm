@@ -1,36 +1,37 @@
 .cert-item {
-  border-bottom: 1px solid rgb(var(--color-gray-50));
+    border-bottom: 1px solid rgb(var(--color-gray-50));
 
-  .wrapper {
-    padding: 0.75rem 1.25rem;
-    margin: .5rem 0;
-    border-radius: 0.25rem;
-
-    .value {
-      font-weight: 600;
-    }
-  }
-
-  &:hover {
     .wrapper {
-      background: rgb(var(--color-gray-50));
-      cursor: pointer;
-    }
-  }
+        padding: 0.75rem 1.25rem;
+        margin: .5rem 0;
+        border-radius: 0.25rem;
 
-  &.selected-cert .wrapper {
-    background: rgb(var(--color-primary)/8);
-  }
+        .value {
+            font-weight: 600;
+        }
+    }
+
+    &:hover {
+        .wrapper {
+            background: rgb(var(--color-gray-50));
+            cursor: pointer;
+        }
+    }
+
+    &.selected-cert .wrapper {
+        background: rgb(var(--color-primary)/8);
+        color: rgb(var(--text-primary));
+    }
 }
 
 .modal-footer {
-  .btn:nth-child(n+2) {
-    margin-left: 5px;
-  }
+    .btn:nth-child(n+2) {
+        margin-left: 5px;
+    }
 }
 
 @media (max-width: 480px) {
-  .cert-item .wrapper {
-    padding: 0.5rem .5rem;
-  }
+    .cert-item .wrapper {
+        padding: 0.5rem .5rem;
+    }
 }

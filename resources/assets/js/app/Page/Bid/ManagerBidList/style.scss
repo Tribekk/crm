@@ -162,14 +162,14 @@
 }
 
 .favorite {
-  color: rgb(var(--color-yellow-800));
+  color: rgb(var(--color-primary));
 
   &.__active {
-    fill: rgb(var(--color-yellow-800));
+    fill: rgb(var(--color-primary));
   }
 
   &:hover {
-    fill: rgb(var(--color-yellow-800));
+    fill: rgb(var(--color-primary-800));
   }
 }
 
@@ -191,7 +191,7 @@
 
   &.agent-activity-yellow {
     display: block;
-    background-color: rgb(var(--color-yellow-600));
+    background-color: rgb(var(--color-primary));
   }
 
   &.agent-activity-orange {
@@ -220,7 +220,7 @@
 
   &.agent-activity-line-yellow {
     & > td:first-child {
-      border-color: rgb(var(--color-yellow-600));
+      border-color: rgb(var(--color-primary));
     }
   }
 

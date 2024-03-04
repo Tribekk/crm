@@ -61,7 +61,7 @@
   .news-item-wrapper {
     border-radius: 8px;
     box-shadow: 0 0 3px 0 rgb(var(--color-gray-100));
-    border: 1px solid rgb(var(--color-yellow-700));
+    border: 1px solid rgb(var(--color-primary));
     padding: 1px;
     flex-basis: 107px;
     height: 107px;
@@ -189,13 +189,13 @@
 
     .index-left-column {
       order: 2;
-      
+
       .bids_wrapper{
         .bids_item{
           width: 50%;
           margin-right: 0;
           margin-bottom: 10px;
-          
+
           &:nth-child(2n){
             align-items: end;
           }

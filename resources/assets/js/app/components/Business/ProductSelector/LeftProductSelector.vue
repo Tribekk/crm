@@ -85,12 +85,12 @@ export default {
 
       &:hover {
         background-color: rgba(var(--color-primary), .5);
-        color: rgb(var(--color-gray-700));
+        color: rgb(var(--text-primary));
       }
 
       &._active-type {
         background-color: rgb(var(--color-primary));
-        color: rgb(var(--color-text-primary));
+        color: rgb(var(--text-primary));
       }
 
       .contract-type_icon {
@@ -137,6 +137,6 @@ export default {
 
 .dark .contract-type-list .contract-type-wrapper .contract-type_item._active-type {
   background-color: rgb(var(--color-primary));
-  color: rgb(var(--color-gray-100));
+  color: rgb(var(--text-primary));
 }
 </style>

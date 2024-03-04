@@ -37,7 +37,8 @@ export default {
 <style lang="scss" scoped>
 .new-agent {
   padding: 10px 20px;
-  background-color: rgb(var(--color-yellow-800));
+  background-color: rgb(var(--color-primary));
+  color: rgb(var(--text-primary));
 }
 
 @media (max-width: 480px) {

@@ -113,13 +113,12 @@ export default {
   background-color: rgb(var(--color-primary));
   border-radius: 9px;
   display: flex;
-  filter: drop-shadow(rgba(51, 51, 51, .3) 0 4px 4px);
   height: 48px;
   justify-content: center;
   position: relative;
   width: 48px;
   z-index: 1;
-  color: white;
+  color: rgb(var(--text-primary));
   cursor: pointer;
 }
 

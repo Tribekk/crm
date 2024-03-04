@@ -46,7 +46,7 @@ export default {
 <style lang="scss" scoped>
 .warning-notification {
   padding: 10px 20px;
-  background-color: rgb(var(--color-yellow-600));
+  background-color: rgb(var(--color-primary));
   display: flex;
   justify-content: space-between;
 }

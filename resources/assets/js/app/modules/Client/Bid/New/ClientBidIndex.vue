@@ -736,6 +736,7 @@ export default {
             border-right-color: rgb(var(--color-primary) / var(--tw-border-opacity));
             background-color: rgb(var(--color-primary) / 0.3);
             border-bottom-color: transparent;
+            color: rgb(var(--text-primary));
           }
         }
       }

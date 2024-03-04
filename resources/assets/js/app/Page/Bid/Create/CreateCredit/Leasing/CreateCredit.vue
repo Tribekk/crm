@@ -363,7 +363,7 @@ export default {
     font-size: 13px;
     line-height: 16px;
     letter-spacing: -0.3px;
-    color: rgb(255, 255, 255);
+    color: rgb(var(--text-primary));
     margin: 0;
     padding: 4px 8px;
     background-color: rgb(var(--color-primary));

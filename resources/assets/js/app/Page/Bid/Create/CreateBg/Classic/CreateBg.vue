@@ -86,7 +86,7 @@
                   />
                 </div>
                 <span class="error_text">{{ v.errors[0] }}</span>
-                <span v-if="purchaseNotFound" class="text-yellow-800">
+                <span v-if="purchaseNotFound" class="text-warning">
                     Не удалось получить данные
                   </span>
               </validation-provider>
@@ -697,7 +697,7 @@ export default {
     font-size: 13px;
     line-height: 16px;
     letter-spacing: -0.3px;
-    color: rgb(255, 255, 255);
+    color: rgb(var(--text-primary));
     margin: 0;
     padding: 4px 8px;
     background-color: rgb(var(--color-primary));

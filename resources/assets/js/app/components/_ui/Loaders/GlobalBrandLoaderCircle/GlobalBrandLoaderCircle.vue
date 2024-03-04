@@ -97,7 +97,7 @@ export default {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgb(var(--color-yellow-800));
+  background: rgb(var(--color-primary));
   margin: -4px 0 0 -4px;
 }
 

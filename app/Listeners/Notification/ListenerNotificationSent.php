@@ -40,7 +40,7 @@ class ListenerNotificationSent
         Log::debug('уведомление для ' . $user->email);
         BroadcastNotificationService::notificationsNotify($user);
 
-        if (is_a($event->notification, ChangeBidStatusNotification::class)) {
+        if (is_a($event->notification, ChangeBidStatusNotification::class) && auth()->check()) {
             /** @var ChangeBidStatusNotification $notification */
             $notification = $event->notification;
             BroadcastNotificationService::bidPassedCountNotify($notification->getBid());

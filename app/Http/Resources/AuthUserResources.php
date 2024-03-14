@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
-use App\Http\Resources\Wallet\WalletResources;
 use App\Models\User;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use Illuminate\Http\Request;
@@ -49,7 +48,7 @@ class AuthUserResources extends JsonResource
         $data['role'] = $this->getRoleNames();
         $data['permissions'] = $this->getAllPermissions()->pluck('name');
 
-        if ($this->logo) {
+        if ($this->logo && Storage::disk('local')->exists($this->logo)) {
             $data['logo'] = 'data:image/'
                 . File::extension(Storage::disk('local')->path($this->logo))
                 . ';base64,'

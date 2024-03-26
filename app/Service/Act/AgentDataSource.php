@@ -141,6 +141,7 @@ class AgentDataSource
                     'offer.bank_commission',
                     'offer.tariff_value',
                     'eb.release_date',
+                    'bank.full_name as bank'
                 ]
             )
             ->join('entities as e', 'e.id', '=', 'bids.principal_id')
@@ -169,6 +170,12 @@ class AgentDataSource
                     ->on('offer.updated_at', '=',
                         DB::raw('(select max(updated_at) from bid_offers where bid_offers.bid_id = offer.bid_id)'))
                     ->where('offer.is_selected', true);
+            })
+            ->leftJoin('directory_banks as bank', function ($join) {
+                $join->on(
+                    DB::raw("bank.id::uuid"),
+                    DB::raw("offer.bank_id::uuid")
+                );
             })
             ->leftJoin('entity_users', 'entity_users.user_id', '=', 'bids.user_id')
             ->leftJoin('bid_meta', 'bid_meta.bid_id', '=', 'bids.id')

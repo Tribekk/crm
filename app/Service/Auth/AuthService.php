@@ -49,7 +49,6 @@ class AuthService
     {
         $userId = Cache::get($hash);
         $this->invalidateAuthHash($hash);
-
         return $userId;
     }
 

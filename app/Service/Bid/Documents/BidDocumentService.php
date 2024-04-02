@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Service\Bid\Documents;
 
 use App\Enum\Document\DocumentPackageTypeEnum;
+use App\Enums\Documents\DocumentTypeEnum;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
 use App\Models\Documents\DocumentFile;
 use App\Models\Documents\DocumentPackage;
 use App\Repository\Bid\Documents\BidDocumentRepository;
+use App\Repository\Bid\Documents\BidOfferDocumentRepository;
 use App\Repository\Bid\Documents\DocumentPackageRepository;
 use App\Repository\Bid\Documents\DTO\BidDocumentDTO;
 use App\Service\Bid\Documents\Generator\DocumentGeneratorService;
@@ -36,7 +38,10 @@ class BidDocumentService
      */
     public function createDocuments(): void
     {
-        $documents = $this->repository->get($this->bid);
+        $documents = $this->repository->getByTypes($this->bid, [
+            DocumentTypeEnum::ISSUE()->getValue(),
+            DocumentTypeEnum::QUESTIONNAIRE()->getValue()
+        ]);
         /** @var DocumentPackage $document */
         foreach ($documents as $document) {
             BidDocument::updateOrCreate([
@@ -59,9 +64,13 @@ class BidDocumentService
      */
     public function getDocuments(): Collection
     {
-        return (new BidDocumentRepository($this->bid))
+        $bidDocuments = (new BidDocumentRepository($this->bid))
             ->getByBid()
             ->groupBy('type');
+        $bidOfferDocuments = (new BidOfferDocumentRepository($this->bid))
+            ->getByBid()
+            ->groupBy('type');
+        return $bidDocuments->merge($bidOfferDocuments);
     }
 
     /**
@@ -160,22 +169,6 @@ class BidDocumentService
     public static function remove(BidDocument $bidDocument): ?BidDocumentDTO
     {
         FileDocumentService::removeFiles($bidDocument);
-        return self::get($bidDocument);
-    }
-
-    /**
-     * Обновить наименование
-     *
-     * @param BidDocument $bidDocument
-     * @param string      $title
-     *
-     * @return BidDocumentDTO|null
-     * @throws ClassNotFoundException
-     */
-    public static function updateTitle(BidDocument $bidDocument, string $title): ?BidDocumentDTO
-    {
-        $bidDocument->title = $title;
-        $bidDocument->save();
         return self::get($bidDocument);
     }
 }

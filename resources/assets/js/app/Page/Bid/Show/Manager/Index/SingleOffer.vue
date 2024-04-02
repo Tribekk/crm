@@ -224,6 +224,7 @@ export default {
           ConfirmModal.hide();
           ApiBidOfferService.remove(this.offer.id).then(() => {
             this.$store.commit('bid/removeOffer', this.offer);
+            this.$store.dispatch('bid/loadDocuments', this.bid.id);
           }).finally(() => this.$loader.hide());
         }
       });

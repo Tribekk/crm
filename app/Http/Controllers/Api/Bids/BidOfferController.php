@@ -12,6 +12,7 @@ use App\Models\Bids\BidOffer;
 use App\Service\Bid\Documents\BidOfferDocumentService;
 use App\Service\BidOffer\BidOfferService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Class BidOfferController
@@ -42,7 +43,9 @@ class BidOfferController
      */
     public function store(Bid $bid, StoreRequest $request): JsonResponse
     {
-        return ApiResponse::success(BidOfferService::store($bid, $request->bank ?? null));
+        $offer = BidOfferService::store($bid, $request->bank ?? null);
+        (new BidOfferDocumentService($offer))->create();
+        return ApiResponse::success($offer);
     }
 
     /**
@@ -68,7 +71,7 @@ class BidOfferController
     public function updateBank(BidOffer $offer, UpdateBankRequest $request): JsonResponse
     {
         $result = BidOfferService::updateBank($offer, $request->bank);
-        (new BidOfferDocumentService($offer))->updateOrCreate();
+        (new BidOfferDocumentService($offer))->update();
         return ApiResponse::success($result);
     }
 
@@ -133,6 +136,7 @@ class BidOfferController
      */
     public function remove(BidOffer $offer): JsonResponse
     {
+        (new BidOfferDocumentService($offer))->remove();
         BidOfferService::remove($offer);
         return ApiResponse::success();
     }

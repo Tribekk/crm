@@ -9,6 +9,7 @@ use App\Events\BidCreateEvent;
 use App\Models\Bids\Bid;
 use App\Service\Bid\DataSpread\DataSpreader;
 use App\Service\Bid\Documents\BidDocumentService;
+use App\Service\Bid\Documents\BidOfferDocumentService;
 use App\Service\Bid\Updating\QuestionnaireBidUpdater;
 use App\Service\BidOffer\CommissionCalculateService;
 use Carbon\Carbon;
@@ -152,6 +153,7 @@ class BidService
         $bidOffer = (new CommissionCalculateService($bid->exec_sum, $bid->bg_days))->calculate()->getOffer();
         $bidOffer->bid()->associate($bid);
         $bidOffer->save();
+        (new BidOfferDocumentService($bidOffer))->create();
 
         $bid->number_request = $bidDTO->guaranteeNum ?? NumberRequest::forId($bid->number)->toDefault();
 

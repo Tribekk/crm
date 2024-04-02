@@ -48,7 +48,7 @@ class BidDocumentRepository
         $this->query->join('document_packages', 'document_packages.id', '=', 'bid_documents.document_package_id');
         $this->query->select(
             [
-                'bid_documents.id', 'bid_documents.comment',
+                'bid_documents.id', 'bid_documents.comment', 'bid_documents.created_at',
                 'document_packages.id as pid', 'document_packages.is_individual',
                 'document_packages.name', 'document_packages.type', 'document_packages.template',
                 'document_packages.conditions_read', 'document_packages.conditions_write', 'document_packages.conditions_sign'
@@ -63,6 +63,7 @@ class BidDocumentRepository
         $this->query->addSelect(
             DB::raw('CASE WHEN bid_documents.is_required IS NULL THEN document_packages.is_required ELSE bid_documents.is_required END AS is_required')
         );
+        $this->query->orderBy('created_at');
     }
 
     /**

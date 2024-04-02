@@ -82,6 +82,7 @@ export default {
     create() {
       ApiBidOfferService.create(this.bid.id).then((offer) => {
         this.$store.commit('bid/pushOffer', offer);
+        this.$store.dispatch('bid/loadDocuments', this.bid.id);
       }).finally(() => this.$loader.hide());
     },
   },

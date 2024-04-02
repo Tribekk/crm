@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\Bid\Documents;
 
+use App\Enum\Document\DocumentPackageTypeEnum;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
 use App\Models\Documents\DocumentFile;
@@ -61,6 +62,18 @@ class BidDocumentService
         return (new BidDocumentRepository($this->bid))
             ->getByBid()
             ->groupBy('type');
+    }
+
+    /**
+     * Получить список документов для заявки
+     *
+     * @return Collection
+     */
+    public function getOfferDocuments(): Collection
+    {
+        return (new BidDocumentRepository($this->bid))
+            ->byType(DocumentPackageTypeEnum::OFFER)
+            ->getByBid();
     }
 
     /**
@@ -147,6 +160,22 @@ class BidDocumentService
     public static function remove(BidDocument $bidDocument): ?BidDocumentDTO
     {
         FileDocumentService::removeFiles($bidDocument);
+        return self::get($bidDocument);
+    }
+
+    /**
+     * Обновить наименование
+     *
+     * @param BidDocument $bidDocument
+     * @param string      $title
+     *
+     * @return BidDocumentDTO|null
+     * @throws ClassNotFoundException
+     */
+    public static function updateTitle(BidDocument $bidDocument, string $title): ?BidDocumentDTO
+    {
+        $bidDocument->title = $title;
+        $bidDocument->save();
         return self::get($bidDocument);
     }
 }

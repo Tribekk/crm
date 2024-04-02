@@ -192,6 +192,7 @@ export default {
     updateBank(bank) {
       ApiBidOfferService.updateBank(this.offer.id, bank.id).then((offer) => {
         this.$store.commit('bid/updateOffer', offer);
+        this.$store.dispatch('bid/loadDocuments', this.bid.id);
       }).finally(() => this.$loader.hide());
     },
     /**

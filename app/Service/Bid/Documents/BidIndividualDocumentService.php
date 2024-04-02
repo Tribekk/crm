@@ -11,6 +11,13 @@ use App\Repository\Bid\Documents\DTO\BidDocumentDTO;
 use App\Service\DocumentPackage\DocumentQuestionnairePackageService;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 
+/**
+ * Class BidIndividualDocumentService
+ *
+ * @package App\Service\Bid\Documents
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
 class BidIndividualDocumentService
 {
     public function __construct(

@@ -9,6 +9,7 @@ use App\Http\Requests\BidOffer\UpdateRewardPercentRequest;
 use App\Http\Requests\BidOffer\UpdateTariffValueRequest;
 use App\Models\Bids\Bid;
 use App\Models\Bids\BidOffer;
+use App\Service\Bid\Documents\BidOfferDocumentService;
 use App\Service\BidOffer\BidOfferService;
 use Illuminate\Http\JsonResponse;
 
@@ -66,7 +67,9 @@ class BidOfferController
      */
     public function updateBank(BidOffer $offer, UpdateBankRequest $request): JsonResponse
     {
-        return ApiResponse::success(BidOfferService::updateBank($offer, $request->bank));
+        $result = BidOfferService::updateBank($offer, $request->bank);
+        (new BidOfferDocumentService($offer))->updateOrCreate();
+        return ApiResponse::success($result);
     }
 
     /**

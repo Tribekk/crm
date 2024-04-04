@@ -117,7 +117,7 @@ class BidService
             $bid->customer()->associate($customerEntity);
         }
 
-        $bid->status = BidStatusEnum::NOT_COMPLETED()->getValue();
+        $bid->status = BidStatusEnum::DRAFT()->getValue();
         $bid->external_id = 0;
         $bid->active_at = now();
         $bid->number_request = '';

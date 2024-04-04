@@ -96,17 +96,19 @@ class AgentRegisteredNotification extends Notification implements ShouldQueue
             ->subject(sprintf('Зарегистрирован новый агент: %s', $this->agent->fio))
             ->greeting(sprintf('Зарегистрирован новый агент: %s', $this->agent->fio))
             ->line('В системе зарегистрирован новый агент')
-            ->action('Подробнее', $this->getURL());
+            ->action('Подробнее', $this->getURL(config('app.url') . '/app'));
     }
 
     /**
      * Ссылка
      *
+     * @param string|null $url
+     *
      * @return string
      */
-    private function getURL(): string
+    private function getURL(?string $url = null): string
     {
-        return '/agents/' . $this->agent->id . '/profile';
+        return ($url ?? '') . "/agents/{$this->agent->id}/profile";
     }
 
     /**

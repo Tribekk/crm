@@ -18,13 +18,13 @@ class ChangeAgentDataNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    /** @var \App\Models\AgentUser */
+    /** @var AgentUser */
     private AgentUser $agent;
 
     /**
      * ChangeAgentDataNotification constructor.
      *
-     * @param \App\Models\AgentUser $agentUser
+     * @param AgentUser $agentUser
      */
     public function __construct(AgentUser $agentUser)
     {
@@ -36,7 +36,7 @@ class ChangeAgentDataNotification extends Notification implements ShouldQueue
      *
      * @param mixed $notifiable
      *
-     * @return array|string
+     * @return array
      */
     public function via($notifiable)
     {
@@ -73,11 +73,10 @@ class ChangeAgentDataNotification extends Notification implements ShouldQueue
      */
     public function toArray(mixed $notifiable): array
     {
-        $url = config('app.url') . '/agents/' . $this->agent->id . '/profile';
         return [
             'title' => 'Изменение данных агента',
             'message' => 'У агента ' . $this->agent->entity->full_name . ' изменились личные данные.',
-            'action' => $this->getURL(),
+            'action' => $this->getURL(config('app.url') . '/app'),
             'object' => 'agent',
             'type' => 'agent_changed_data',
             'meta' => [
@@ -89,10 +88,12 @@ class ChangeAgentDataNotification extends Notification implements ShouldQueue
     /**
      * Ссылка
      *
+     * @param string|null $url
+     *
      * @return string
      */
-    private function getURL(): string
+    private function getURL(?string $url = null): string
     {
-        return '/agents/' . $this->agent->id . '/profile';
+        return ($url ?? '') . "/agents/{$this->agent->id}/profile";
     }
 }

@@ -36,20 +36,22 @@
                 <div class="message-text" v-html="message.message"></div>
                 <div class="message-time">
                   <label class="self-vertical-align-middle">{{ getMessageTime(message.date) }}</label>
-                  <svg-check
-                    v-if="message.viewedUsers.length === 0"
-                    class="ml-2 self-vertical-align-middle message-state text-gray-300 cursor-pointer"
-                    height="16"
-                    width="16"
-                    v-tooltip="{content:'Сообщение не прочитано'}"
-                  />
-                  <svg-check-double
-                    v-else
-                    class="ml-2 self-vertical-align-middle message-state text-gray-300 cursor-pointer"
-                    height="16"
-                    width="16"
-                    v-tooltip="{content:messageViewed(message),html:true}"
-                  />
+                  <template v-if="message.userId === $store.getters['user/id']">
+                    <svg-check
+                      v-if="message.viewedUsers.length === 0"
+                      class="ml-2 self-vertical-align-middle message-state text-gray-300 cursor-pointer"
+                      height="16"
+                      width="16"
+                      v-tooltip="{content:messageViewed(message)}"
+                    />
+                    <svg-check-double
+                      v-else
+                      class="ml-2 self-vertical-align-middle message-state text-gray-300 cursor-pointer"
+                      height="16"
+                      width="16"
+                      v-tooltip="{content:messageViewed(message),html:true}"
+                    />
+                  </template>
                 </div>
                 <div v-if="message.files.length !== 0" class="message-docs">
                   <div class="message-docs_header">
@@ -235,7 +237,10 @@ export default {
       return !this.daysList.includes(this.messageDate(date));
     },
     messageViewed(message) {
-      return (message.viewedUsers ?? []).map(m => m.fio).join('<br/>');
+      if ((message.viewedUsers ?? []).length === 0) {
+        return 'Сообщение не прочитано';
+      }
+      return 'Прочитано:<br/>' + (message.viewedUsers ?? []).map(m => m.fio).join('<br/>');
     },
     scrollBottom() {
       if (this.$refs.message_list) {

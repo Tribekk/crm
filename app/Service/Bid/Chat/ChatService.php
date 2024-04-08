@@ -54,7 +54,7 @@ class ChatService
             $viewedUsers = [];
             foreach (($message->viewed_users ?? []) as $viewedUser) {
                 $user = User::find($viewedUser);
-                if (!$user) {
+                if (!$user || $message->user->id === $viewedUser) {
                     continue;
                 }
                 $viewedUsers[] = [

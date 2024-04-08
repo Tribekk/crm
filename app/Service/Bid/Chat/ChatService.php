@@ -51,19 +51,34 @@ class ChatService
                 ];
             }
 
+            $viewedUsers = [];
+            foreach (($message->viewed_users ?? []) as $viewedUser) {
+                $user = User::find($viewedUser);
+                if (!$user) {
+                    continue;
+                }
+                $viewedUsers[] = [
+                    'fio' => $user->fio,
+                    'email' => $user->email,
+                    'phone' => $user->phone,
+                ];
+            }
+
             return (new Hydrator())->create(DiscussionMessageDto::class, [
                 'fio' => $message->user->fio,
                 'userId' => $message->user->id,
                 'date' => Carbon::parse($message->created_at)->format('Y-m-d H:i:s'),
                 'message' => $message->message_text,
                 'files' => $attachments,
+                'viewedUsers' => $viewedUsers,
             ]);
         });
     }
 
     /**
-     * @param Bid $bid
+     * @param Bid              $bid
      * @param CreateMessageDto $message
+     *
      * @return DiscussionMessageDto
      * @throws ClassNotFoundException
      */
@@ -137,8 +152,9 @@ class ChatService
     }
 
     /**
-     * @param string $identifier
+     * @param string      $identifier
      * @param string|null $messageId
+     *
      * @return string
      * @throws Exception
      */
@@ -166,7 +182,8 @@ class ChatService
 
     /**
      * @param array $bidIds
-     * @param User $user
+     * @param User  $user
+     *
      * @return Collection<DiscussionMessageDto>
      */
     public function getDiscussionsByBids(array $bidIds, User $user): Collection

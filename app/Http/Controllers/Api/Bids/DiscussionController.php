@@ -38,7 +38,6 @@ class DiscussionController extends Controller
     public function getDiscussion(Bid $bid): JsonResponse
     {
         $data = $this->chatService->getDiscussion($bid);
-
         return ApiResponse::success(['discussion' => DiscussionMessageResource::collection($data)]);
     }
 

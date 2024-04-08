@@ -18,7 +18,8 @@ class DiscussionMessageResource extends JsonResource
             'files' => $this->files,
             'fio' => $this->fio,
             'message' => $this->message,
-            'userId' => $this->userId
+            'userId' => $this->userId,
+            'viewedUsers' => $this->viewedUsers,
         ];
     }
 }

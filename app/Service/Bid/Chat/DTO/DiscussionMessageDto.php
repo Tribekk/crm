@@ -10,4 +10,5 @@ class DiscussionMessageDto
     public string $fio;
     public string $message;
     public string $userId;
+    public array $viewedUsers = [];
 }

@@ -11,9 +11,9 @@
             </div>
           </div>
           <div
-              @click="refresh"
-              label="Обновить"
-              class="w-5 h-5 text-slate-500 ml-auto"
+            @click="refresh"
+            label="Обновить"
+            class="w-5 h-5 text-slate-500 ml-auto"
           >
             <svg-refresh class="lucide w-5 h-5"/>
           </div>
@@ -35,7 +35,21 @@
               <div class="message-content">
                 <div class="message-text" v-html="message.message"></div>
                 <div class="message-time">
-                  {{ getMessageTime(message.date) }}
+                  <label class="self-vertical-align-middle">{{ getMessageTime(message.date) }}</label>
+                  <svg-check
+                    v-if="message.viewedUsers.length === 0"
+                    class="ml-2 self-vertical-align-middle message-state text-gray-300 cursor-pointer"
+                    height="16"
+                    width="16"
+                    v-tooltip="{content:'Сообщение не прочитано'}"
+                  />
+                  <svg-check-double
+                    v-else
+                    class="ml-2 self-vertical-align-middle message-state text-gray-300 cursor-pointer"
+                    height="16"
+                    width="16"
+                    v-tooltip="{content:messageViewed(message),html:true}"
+                  />
                 </div>
                 <div v-if="message.files.length !== 0" class="message-docs">
                   <div class="message-docs_header">
@@ -43,13 +57,13 @@
                   </div>
                   <div class="message-docs_list">
                     <a
-                        v-for="(file, index) in message.files"
-                        v-tooltip="'Скачать'"
-                        :href="makeDownloadUrl(file.storedName, file.originalName, file.messageId)"
-                        :title="file.originalName"
-                        :key="index"
-                        class="message-docs_list_item"
-                        target="_blank"
+                      v-for="(file, index) in message.files"
+                      v-tooltip="'Скачать'"
+                      :href="makeDownloadUrl(file.storedName, file.originalName, file.messageId)"
+                      :title="file.originalName"
+                      :key="index"
+                      class="message-docs_list_item"
+                      target="_blank"
                     >
                       {{ file.originalName }}
                     </a>
@@ -71,29 +85,29 @@
       </div>
       <div class="pt-4 py-2 sm:py-4 flex items-center border-t  dark:border-darkmode-400">
         <textarea
-            v-model="messageText"
-            class="form-control border-none dark:bg-darkmode-600 h-16 resize-none border-transparent px-5 py-3 shadow-none focus:border-transparent focus:ring-0 outline-none"
-            rows="1" placeholder="Введите сообщение...">
+          v-model="messageText"
+          class="form-control border-none dark:bg-darkmode-600 h-16 resize-none border-transparent px-5 py-3 shadow-none focus:border-transparent focus:ring-0 outline-none"
+          rows="1" placeholder="Введите сообщение...">
         </textarea>
 
         <div
-            class="flex relative sm:static left-0 bottom-0 ml-5 sm:ml-0"
+          class="flex relative sm:static left-0 bottom-0 ml-5 sm:ml-0"
         >
           <div class="w-4 h-4 sm:w-6 sm:h-6 relative text-slate-500 mr-3 sm:mr-5">
             <svg-clip class="lucide w-full h-full"/>
 
             <input
-                @change="fileInput"
-                id="messageFileInput"
-                :multiple="true"
-                type="file" class="w-full h-full top-0 left-0 absolute opacity-0">
+              @change="fileInput"
+              id="messageFileInput"
+              :multiple="true"
+              type="file" class="w-full h-full top-0 left-0 absolute opacity-0">
           </div>
         </div>
         <button
-            v-tooltip="{ content: sendButtonDisabled ? 'Необходимо ввести текст сообщения или прикрепить документ(ы)' : 'Отправить' }"
-            @click="sendMessage"
-            :disabled="sendButtonDisabled"
-            class="w-8 h-8 sm:w-10 sm:h-10 btn btn-primary cursor-pointer block text-white rounded-full flex-none flex items-center justify-center mr-5"
+          v-tooltip="{ content: sendButtonDisabled ? 'Необходимо ввести текст сообщения или прикрепить документ(ы)' : 'Отправить' }"
+          @click="sendMessage"
+          :disabled="sendButtonDisabled"
+          class="w-8 h-8 sm:w-10 sm:h-10 btn btn-primary cursor-pointer block text-white rounded-full flex-none flex items-center justify-center mr-5"
         >
           <svg-send class="lucide w-4 h-4"/>
         </button>
@@ -112,10 +126,13 @@ import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import ApiDiscussionService from "@/js/api/Bid/DiscussionService";
 import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
 import BankLogo from "@app/components/svg/banks/BankLogo.vue";
+import SvgCheck from "@app/components/svg/SvgCheck.vue";
+import SvgBookmark from "@app/components/svg/SvgBookmark.vue";
+import SvgCheckDouble from "@app/components/svg/SvgCheckDouble.vue";
 
 export default {
   name: "ChatBlock",
-  components: {BankLogo, SvgRefresh, SvgXCircle, SvgClip, SvgSend},
+  components: {SvgCheckDouble, SvgBookmark, SvgCheck, BankLogo, SvgRefresh, SvgXCircle, SvgClip, SvgSend},
   computed: {
     ...mapGetters({
       bid: 'bid/bid',
@@ -167,7 +184,6 @@ export default {
   },
   methods: {
     ...mapActions({loadDiscussion: 'bid/loadDiscussion'}),
-
     getMessageItemClass(message) {
       if (message.userId !== this.$store.getters['user/id']) {
         return 'message__bank';
@@ -216,10 +232,10 @@ export default {
       return format(new Date(rawDate), 'dd.MM.yyyy');
     },
     showMessageDate(date) {
-      if (this.daysList.includes(this.messageDate(date))) {
-        return false;
-      }
-      return true;
+      return !this.daysList.includes(this.messageDate(date));
+    },
+    messageViewed(message) {
+      return (message.viewedUsers ?? []).map(m => m.fio).join('<br/>');
     },
     scrollBottom() {
       if (this.$refs.message_list) {
@@ -374,6 +390,10 @@ export default {
             background: rgb(var(--color-blue-400));
             color: #fff;
             border-bottom-right-radius: 0;
+          }
+
+          .message-state {
+            color: rgb(var(--color-blue-200));
           }
         }
       }

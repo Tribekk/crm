@@ -42,7 +42,7 @@ return new class extends Migration
             [
                 'type' => 'questionnaire',
                 'name' => 'doc_register_existing_contracts',
-                'title' => 'Реестр Контрактов за последние 3 завершенных календарных года отчетность по Ф1 и Ф2 за прошедший календарный год',
+                'title' => 'Реестр Контрактов за последние 3 завершенных календарных года',
                 'is_required' => true,
                 'conditions_write' => json_decode('[{"rule":"users","value":["agent"],"order":0,"operator":1},{"rule":"status","value":[2,13],"order":1,"operator":0}]'),
                 'sort' => 2,

@@ -89,15 +89,15 @@
         <textarea
           v-model="messageText"
           class="form-control border-none dark:bg-darkmode-600 h-16 resize-none border-transparent px-5 py-3 shadow-none focus:border-transparent focus:ring-0 outline-none"
-          rows="1" placeholder="Введите сообщение...">
+          rows="1"
+          placeholder="Введите сообщение..."
+          @keyup.ctrl.enter.prevent="sendMessage"
+        >
         </textarea>
 
-        <div
-          class="flex relative sm:static left-0 bottom-0 ml-5 sm:ml-0"
-        >
+        <div class="flex relative sm:static left-0 bottom-0 ml-5 sm:ml-0">
           <div class="w-4 h-4 sm:w-6 sm:h-6 relative text-slate-500 mr-3 sm:mr-5">
             <svg-clip class="lucide w-full h-full"/>
-
             <input
               @change="fileInput"
               id="messageFileInput"
@@ -106,7 +106,7 @@
           </div>
         </div>
         <button
-          v-tooltip="{ content: sendButtonDisabled ? 'Необходимо ввести текст сообщения или прикрепить документ(ы)' : 'Отправить' }"
+          v-tooltip="{content:sendButtonDisabled?'Необходимо ввести текст сообщения или прикрепить документ(ы)':'Отправить'}"
           @click="sendMessage"
           :disabled="sendButtonDisabled"
           class="w-8 h-8 sm:w-10 sm:h-10 btn btn-primary cursor-pointer block text-white rounded-full flex-none flex items-center justify-center mr-5"
@@ -208,6 +208,9 @@ export default {
       this.attachedFiles.splice(index, 1);
     },
     async sendMessage() {
+      if (this.sendButtonDisabled) {
+        return;
+      }
       const formData = new FormData();
       formData.set('message', this.messageText);
       for (const file of this.attachedFiles) {
@@ -340,6 +343,10 @@ export default {
           padding-bottom: 20px;
           min-width: 200px;
           word-wrap: break-word;
+
+          .message-text {
+            white-space: pre;
+          }
 
           .message-time {
             font-size: 0.85em;

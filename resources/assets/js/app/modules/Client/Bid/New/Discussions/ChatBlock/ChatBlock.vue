@@ -73,7 +73,10 @@
         <textarea
             v-model="messageText"
             class="form-control border-none dark:bg-darkmode-600 h-16 resize-none border-transparent px-5 py-3 shadow-none focus:border-transparent focus:ring-0 outline-none"
-            rows="1" placeholder="Введите сообщение...">
+            rows="1"
+            placeholder="Введите сообщение..."
+            @keyup.ctrl.enter.prevent="sendMessage"
+        >
         </textarea>
 
         <div class="flex relative sm:static left-0 bottom-0 ml-5 sm:ml-0">
@@ -187,6 +190,9 @@ export default {
       this.attachedFiles.splice(index, 1);
     },
     async sendMessage() {
+      if (this.sendButtonDisabled) {
+        return;
+      }
       const formData = new FormData();
       formData.set('message', this.messageText);
       for (const file of this.attachedFiles) {
@@ -317,6 +323,10 @@ export default {
           padding-bottom: 20px;
           min-width: 200px;
           word-wrap: break-word;
+
+          .message-text {
+            white-space: pre;
+          }
 
           .message-time {
             font-size: 0.85em;

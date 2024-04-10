@@ -345,7 +345,7 @@ export default {
           word-wrap: break-word;
 
           .message-text {
-            white-space: pre;
+            white-space: pre-line;
           }
 
           .message-time {

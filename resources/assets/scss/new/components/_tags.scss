@@ -69,6 +69,7 @@
     &_bg-success {
         border: none;
         background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
+        color: rgb(var(--text-primary));
         &:hover {
             background-color: rgb(var(--color-primary) / .8);
             color: rgb(var(--text-primary));

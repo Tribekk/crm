@@ -18,7 +18,7 @@ docker-compose up -d
 ```
 
 ```shell
-docker-compose exec app composer update
+docker-compose exec app composer install
 ```
 
 ```shell
@@ -39,3 +39,10 @@ docker volume create --name=pgdata
 
 * необходимо указать KONTUR_API_KEY в .env
 * необходимо указать DADATA_TOKEN и DADATA_SECRET в .env
+
+## FRONTEND
+
+```shell
+yarn install
+yarn dev
+```

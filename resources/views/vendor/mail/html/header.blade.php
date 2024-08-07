@@ -18,9 +18,9 @@
                                         <tr class="bcc">
                                             <td class="p-0 m-0 fs-0" align="left">
                                                 <img
-                                                        alt="Призма"
-                                                        src="{{asset('images/logo/prizma.png')}}"
-                                                        width="100"
+                                                    alt="Призма"
+                                                    src="{{asset('images/logo/logo.png')}}"
+                                                    width="48"
                                                 >
                                             </td>
                                         </tr>

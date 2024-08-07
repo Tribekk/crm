@@ -11,7 +11,7 @@
             </div>
           </div>
           <a title="PRIZMA, главная страница" class="app-header__logo" id="link-main" href="/app">
-            <img src="@/images/logo/prizma.png" alt=""/>
+            <img src="@/images/logo/logo.png" alt=""/>
           </a>
           <div style="margin-left: auto"  class="ml-auto user-logo mr-2 ml-4 pointer">
             <router-link :to="{ name: 'setting-index' }">

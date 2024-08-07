@@ -4,6 +4,7 @@ namespace App\Service\Bid\Documents\Generator;
 
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
+use App\Models\Documents\BidOfferDocument;
 use App\Service\Bid\Documents\BidDocumentHelper;
 use App\Service\Bid\Documents\FileDocumentService;
 use Illuminate\Support\Facades\File;
@@ -42,9 +43,9 @@ class DocumentGeneratorService
     private array $blocks;
 
     /**
-     * @param BidDocument $bidDocument
+     * @param BidDocument|BidOfferDocument $bidDocument
      */
-    public function __construct(BidDocument $bidDocument)
+    public function __construct(BidDocument|BidOfferDocument $bidDocument)
     {
         $this->bid = $bidDocument->bid;
         $this->bidDocument = $bidDocument;

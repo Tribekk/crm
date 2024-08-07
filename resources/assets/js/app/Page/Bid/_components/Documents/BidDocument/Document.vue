@@ -38,7 +38,7 @@
         />
         <yo-button
           v-if="value.uploaded"
-          :href="`/api/documents/${value.id}/download?t=${Date.now()}`"
+          :href="downloadUrl"
           label="Скачать"
           class-list="btn-outline-primary ml-2 nowrap"
         >
@@ -83,6 +83,10 @@ export default {
       required: false,
       default: true,
     },
+    package: {
+      required: false,
+      default: null,
+    },
   },
   computed: {
     showIndividualDocument() {
@@ -104,6 +108,11 @@ export default {
       return {
         'box-danger': this.isDanger
       };
+    },
+    downloadUrl() {
+      return !!this.package
+        ? `/api/documents/${this.package}/${this.value.id}/download?t=${Date.now()}`
+        : `/api/documents/${this.value.id}/download?t=${Date.now()}`;
     },
     titleClass() {
       return {
@@ -133,7 +142,7 @@ export default {
       files = !files.length ? [files] : files;
       this.$loader.show();
       try {
-        const document = await BidDocumentService.upload(this.value.id, files);
+        const document = await BidDocumentService.upload(this.value.id, files, this.package);
         this.$toast.success('Файл загружен');
         this.update(document);
       } catch (e) {
@@ -142,7 +151,7 @@ export default {
       this.$loader.hide();
     },
     async generate() {
-      const document = await BidDocumentService.generate(this.value.id);
+      const document = await BidDocumentService.generate(this.value.id, this.package);
       this.$toast.success('Документ успешно сгенерирован');
       this.update(document);
     },
@@ -163,7 +172,7 @@ export default {
     async remove(isMultiple) {
       this.$loader.show();
       try {
-        const document = await BidDocumentService.remove(this.value.id);
+        const document = await BidDocumentService.remove(this.value.id, this.package);
         this.$toast.success(isMultiple ? 'Файлы документа успешно удалены'
           : 'Файл документа успешно удален');
         this.update(document);

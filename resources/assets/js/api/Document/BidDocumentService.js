@@ -21,14 +21,16 @@ export default class BidDocumentService {
    *
    * @param documentId
    * @param files
+   * @param pack
    * @returns {Promise<*>}
    */
-  static async upload(documentId, files) {
+  static async upload(documentId, files, pack) {
     const formData = new FormData();
     for (const file of files) {
       formData.append('files[]', file);
     }
-    return await Server.post(`/documents/${documentId}/upload`, formData).then(response => {
+    const url = pack ? `/documents/${pack}/${documentId}/upload` : `/documents/${documentId}/upload`;
+    return await Server.post(url, formData).then(response => {
       return Promise.resolve(response.data.data);
     }).catch((error) => {
       return Promise.reject(error);
@@ -39,10 +41,11 @@ export default class BidDocumentService {
    * Генерировать документ
    *
    * @param documentId
+   * @param pack
    * @returns {Promise<*>}
    */
-  static async generate(documentId) {
-    return await Server.get(`/documents/${documentId}/generate`).then(response => {
+  static async generate(documentId, pack) {
+    return await Server.get(`/documents/${pack}/${documentId}/generate`).then(response => {
       return Promise.resolve(response.data.data);
     }).catch((error) => {
       return Promise.reject(error);
@@ -53,10 +56,11 @@ export default class BidDocumentService {
    * Удалить документ (удалить файлы документа)
    *
    * @param documentId
+   * @param pack
    * @returns {Promise<*>}
    */
-  static async remove(documentId) {
-    return await Server.delete(`/documents/${documentId}`).then(response => {
+  static async remove(documentId, pack) {
+    return await Server.delete(`/documents/${pack}/${documentId}`).then(response => {
       return Promise.resolve(response.data.data);
     }).catch((error) => {
       return Promise.reject(error);

@@ -27,9 +27,9 @@
         :state="sectionOfferState"
         title="Документы предложения"
       >
-        <div v-for="(document, i) in packages.offer" :key="`${document.name}.${document.bidId}`" class="row">
+        <div v-for="(document, i) in packages.offer" :key="`${document.id}`" class="row">
           <div class="col-12">
-            <document :value="document"/>
+            <document :value="document" package="offer"/>
           </div>
         </div>
       </accordion>

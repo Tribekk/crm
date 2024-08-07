@@ -8,6 +8,7 @@ use App\Enum\Document\DocumentPackageTypeEnum;
 use App\Enums\Documents\DocumentTypeEnum;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;
+use App\Models\Documents\BidOfferDocument;
 use App\Models\Documents\DocumentFile;
 use App\Models\Documents\DocumentPackage;
 use App\Repository\Bid\Documents\BidDocumentRepository;
@@ -86,13 +87,16 @@ class BidDocumentService
     }
 
     /**
-     * @param BidDocument $bidDocument
+     * @param BidDocument|BidOfferDocument $bidDocument
      *
      * @return BidDocumentDTO|null
      * @throws ClassNotFoundException
      */
-    public static function get(BidDocument $bidDocument): ?BidDocumentDTO
+    public static function get(BidDocument|BidOfferDocument $bidDocument): ?BidDocumentDTO
     {
+        if (is_a($bidDocument, BidOfferDocument::class)) {
+            return (new BidOfferDocumentRepository($bidDocument->bid))->get($bidDocument->id);
+        }
         return (new BidDocumentRepository($bidDocument->bid))->get($bidDocument->id);
     }
 
@@ -114,13 +118,13 @@ class BidDocumentService
     /**
      * Загрузить файлы для документа
      *
-     * @param BidDocument $bidDocument
-     * @param FileBag     $files
+     * @param BidDocument|BidOfferDocument $bidDocument
+     * @param FileBag                      $files
      *
      * @return ?BidDocumentDTO
      * @throws ClassNotFoundException
      */
-    public static function uploadFiles(BidDocument $bidDocument, FileBag $files): ?BidDocumentDTO
+    public static function uploadFiles(BidDocument|BidOfferDocument $bidDocument, FileBag $files): ?BidDocumentDTO
     {
         FileDocumentService::removeFiles($bidDocument);
         /** @var UploadedFile $file */
@@ -133,12 +137,12 @@ class BidDocumentService
     /**
      * Генерировать документ
      *
-     * @param BidDocument $bidDocument
+     * @param BidDocument|BidOfferDocument $bidDocument
      *
      * @return ?BidDocumentDTO
      * @throws ClassNotFoundException
      */
-    public static function generate(BidDocument $bidDocument): ?BidDocumentDTO
+    public static function generate(BidDocument|BidOfferDocument $bidDocument): ?BidDocumentDTO
     {
         $service = new DocumentGeneratorService($bidDocument);
         $service->generate()->save();
@@ -148,11 +152,11 @@ class BidDocumentService
     /**
      * Расположение файла документа
      *
-     * @param BidDocument $bidDocument
+     * @param BidDocument|BidOfferDocument $bidDocument
      *
      * @return DocumentFile|null
      */
-    public static function getDocumentFile(BidDocument $bidDocument): ?DocumentFile
+    public static function getDocumentFile(BidDocument|BidOfferDocument $bidDocument): ?DocumentFile
     {
         $files = $bidDocument->files;
         return $files->isEmpty() ? null : $files->first();
@@ -161,12 +165,12 @@ class BidDocumentService
     /**
      * Удалить файлы документа
      *
-     * @param BidDocument $bidDocument
+     * @param BidDocument|BidOfferDocument $bidDocument
      *
      * @return ?BidDocumentDTO
      * @throws ClassNotFoundException
      */
-    public static function remove(BidDocument $bidDocument): ?BidDocumentDTO
+    public static function remove(BidDocument|BidOfferDocument $bidDocument): ?BidDocumentDTO
     {
         FileDocumentService::removeFiles($bidDocument);
         return self::get($bidDocument);

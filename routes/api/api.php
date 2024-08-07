@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Bids\BidOfferController;
 use App\Http\Controllers\Api\Bids\BidStatisticController;
 use App\Http\Controllers\Api\Bids\Documents\DocumentController;
 use App\Http\Controllers\Api\Bids\Documents\IndividualDocumentController;
+use App\Http\Controllers\Api\Bids\Documents\OfferDocumentController;
 use App\Http\Controllers\Api\Bids\PurchaseController;
 use App\Http\Controllers\Api\Directory\BankDirectoryController;
 use App\Http\Controllers\Api\Entity\EntityController;
@@ -39,6 +40,13 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::get('/{document}/generate', [DocumentController::class, 'generate']);
             Route::get('/{document}/download', [DocumentController::class, 'download']);
             Route::delete('/{document}', [DocumentController::class, 'remove']);
+            Route::prefix('offer')
+                ->group(function () {
+                    Route::post('/{document}/upload', [OfferDocumentController::class, 'upload']);
+                    Route::get('/{document}/generate', [OfferDocumentController::class, 'generate']);
+                    Route::get('/{document}/download', [OfferDocumentController::class, 'download']);
+                    Route::delete('/{document}', [OfferDocumentController::class, 'remove']);
+                });
         });
 
     Route::prefix('offer')->name('offer.')->group(function () {

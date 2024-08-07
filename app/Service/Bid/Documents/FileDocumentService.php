@@ -6,6 +6,7 @@ namespace App\Service\Bid\Documents;
 
 use App\Helpers\FileHelper;
 use App\Models\Documents\BidDocument;
+use App\Models\Documents\BidOfferDocument;
 use App\Models\Documents\DocumentFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -16,13 +17,13 @@ class FileDocumentService
     /**
      * Сохранить файл для документа заявки
      *
-     * @param BidDocument  $bidDocument
-     * @param UploadedFile $file
-     * @param int          $index
+     * @param BidDocument|BidOfferDocument $bidDocument
+     * @param UploadedFile                 $file
+     * @param int                          $index
      *
      * @return void
      */
-    public static function saveFile(BidDocument $bidDocument, UploadedFile $file, int $index = 0): void
+    public static function saveFile(BidDocument|BidOfferDocument $bidDocument, UploadedFile $file, int $index = 0): void
     {
         $path = self::getFilePath($bidDocument, $file);
         Storage::disk('local')->put($path, $file->getContent());
@@ -31,15 +32,16 @@ class FileDocumentService
 
     /**
      * Сохранить в базу
-     * @param BidDocument $bidDocument
-     * @param String      $path
+     *
+     * @param BidDocument|BidOfferDocument $bidDocument
+     * @param String                       $path
      *
      * @return void
      */
-    public static function create(BidDocument $bidDocument, String $path): void
+    public static function create(BidDocument|BidOfferDocument $bidDocument, string $path): void
     {
         DocumentFile::create([
-            'fileable_type' => BidDocument::class,
+            'fileable_type' => get_class($bidDocument),
             'fileable_id' => $bidDocument->id,
             'hash' => md5(Storage::disk('local')->get($path)),
             'path' => $path,
@@ -51,11 +53,11 @@ class FileDocumentService
     /**
      * Удалить все файлы документа
      *
-     * @param BidDocument $bidDocument
+     * @param BidDocument|BidOfferDocument $bidDocument
      *
      * @return void
      */
-    public static function removeFiles(BidDocument $bidDocument): void
+    public static function removeFiles(BidDocument|BidOfferDocument $bidDocument): void
     {
         $files = $bidDocument->files;
         $files->each(function (DocumentFile $file) {
@@ -67,12 +69,12 @@ class FileDocumentService
     /**
      * Получить путь к сохраняемому файлу
      *
-     * @param BidDocument  $bidDocument
-     * @param UploadedFile $file
+     * @param BidDocument|BidOfferDocument $bidDocument
+     * @param UploadedFile                 $file
      *
      * @return string
      */
-    private static function getFilePath(BidDocument $bidDocument, UploadedFile $file): string
+    private static function getFilePath(BidDocument|BidOfferDocument $bidDocument, UploadedFile $file): string
     {
         $filename = FileHelper::generateBasenameWithStamp(
             "{$bidDocument->documentPackage->name}.{$file->getClientOriginalExtension()}"

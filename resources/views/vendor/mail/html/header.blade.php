@@ -18,7 +18,7 @@
                                         <tr class="bcc">
                                             <td class="p-0 m-0 fs-0" align="left">
                                                 <img
-                                                    alt="Призма"
+                                                    alt="YOCRM"
                                                     src="{{asset('images/logo/logo.png')}}"
                                                     width="48"
                                                 >

@@ -1,13 +1,183 @@
-image: alpine
-before_script:
-  - apk add openssh-client
-  - eval $(ssh-agent -s)
-  - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-  - mkdir -p ~/.ssh
-  - chmod 700 ~/.ssh
+image: $CI_REGISTRY/devops/pipeline-images/php-8.2:latest
 
-deploy_dev:
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    # - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BEFORE_SHA == "0000000000000000000000000000000000000000"
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH      
+    - if: $CI_PIPELINE_SOURCE == "push"
+
+variables:
+  #TEST_IMAGE: git.tag24.ru:5555/tag/assist24:$CI_COMMIT_REF_NAME
+  #RELEASE_IMAGE: git.tag24.ru:5555/tag/assist24:latest
+  POSTGRES_DB: assist24_test
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: 1123443255
+  POSTGRES_HOST_AUTH_METHOD: trust
+  REDIS_HOST: redis
+  REDIS_PORT: 6379
+
+stages:
+  - build
+  - analysis
+  - test
+  - deploy
+
+composer:
+  stage: build
+  before_script:
+    - apt update
+    - apt install -y autoconf
   script:
-    - ssh -o StrictHostKeyChecking=no developer@box.yorobot.ru "source ~/.nvm/nvm.sh; nvm use 18; export VUE_APP_BROADCAST_HOST=http://box.yorobot.ru:8084 ; cd /home/developer/apps/www/box.yorobot.ru/; git pull origin master && composer install && php artisan migrate && yarn && yarn build && exit"
+    - composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
+  cache:
+    - key:
+        files:
+          - composer.lock
+      paths:
+        - vendor
+      policy: pull-push
+  artifacts:
+    paths:
+      - vendor
+    expire_in: 1d
+    when: on_success
+
+npm:
+  stage: build
+  image: node:18
+  cache:
+    - key:
+        files:
+          - package-lock.json
+          - yarn.lock
+      paths:
+        - node_modules
+      policy: pull-push
+  script:
+      - yarn install --immutable --immutable-cache --check-cache
+      - yarn build
+  artifacts:
+    expire_in: 1d
+    paths:
+      # - node_modules
+      - public
+
+lint:push:
+  stage: test
+  # script: |
+  #   files=$(git diff-tree --no-commit-id --name-only -r ${CI_COMMIT_SHA} origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME})
+  #   if [[ ! $files =~ \.php$ ]]; then
+  #     exit 0
+  #   else
+  #     git diff-tree --no-commit-id --name-only -r ${CI_COMMIT_SHA} origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} | grep .php | xargs -r php -l
+  #   fi
+  script: |
+    files=$(git diff-tree --no-commit-id --name-only -r $CI_COMMIT_SHA)
+    if [[ ! $files =~ \.php$ ]]; then
+      exit 0
+    else
+      git diff-tree --no-commit-id --name-only -r $CI_COMMIT_SHA | grep .php | xargs -r php -l
+    fi
+  needs:
+    - composer    
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "push"
+      changes:
+        - "**/*.php"
+      when: always
+    
+lint:MR:
+  stage: test
+  script:
+    - find . -type f -name '*.php' -not -path "./vendor/*" -not -path "./node_modules/*" -not -path "./.*/*" -print0 | xargs -0 -n1 -P8 php -l -n | (! grep -v "No syntax errors detected" )
+  needs:
+    - composer
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: always
+    - when: never
+      
+# phpunit:
+#   stage: test
+#   services:
+#     - redis:latest
+#     - postgres:latest
+#   script:
+#     - redis-cli -h redis PING
+#     - cp .env.testing.example .env.testing
+#     - COMPOSER_MEMORY_LIMIT=-1 composer run-script phpunit
+#   needs:
+#     - composer
+#   dependencies:
+#     - composer
+#   artifacts:
+#     paths:
+#       - ./public/phpunit-junit.xml
+#     reports:
+#       junit: ./public/phpunit-junit.xml
+#     expire_in: 1d
+#   when: always
+
+Development:
+  stage: deploy
+  environment:
+    name: development
+    url: https://crm.yorobot.ru/
+  image: alpine
+  needs:
+    - composer
+    - npm
+    # - phpunit
+  dependencies:
+    - composer
+    - npm  
+  before_script:
+    - apk add openssh-client rsync
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+  script:
+    - ssh -o StrictHostKeyChecking=no developer@dev.yorobot.ru "cd /home/developer/apps/www/crm.yorobot.ru/; git pull origin dev && exit"
+    - rsync -rav --delete public developer@dev.yorobot.ru:/home/developer/apps/www/crm.yorobot.ru/
+    # - rsync -rav --delete node_modules developer@dev.yorobot.ru:/home/developer/apps/www/crm.yorobot.ru/
+    - rsync -rav --delete vendor developer@dev.yorobot.ru:/home/developer/apps/www/crm.yorobot.ru/
+    - >
+      ssh -o StrictHostKeyChecking=no developer@dev.yorobot.ru "cd /home/developer/apps/www/crm.yorobot.ru/; /usr/bin/php8.2 /usr/local/bin/composer dump-autoload; /usr/bin/php8.2 artisan migrate --force; && exit"
   only:
-    - master
+    refs:
+      - dev
+        
+# Production:
+#   stage: deploy
+#   environment:
+#     name: production
+#     url: https://crm.yofin.ru/
+#   image: alpine
+#   needs:
+#     - composer
+#     - npm
+#     - phpunit
+#   dependencies:
+#     - composer
+#     - npm  
+#   before_script:
+#     - apk add openssh-client rsync
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+#     - mkdir -p ~/.ssh
+#     - chmod 700 ~/.ssh
+#   script:
+#     - ssh -o StrictHostKeyChecking=no deploy@crm.yofin.ru "cd /srv/crm.yofin.ru/www; git pull origin master && exit"
+#     - rsync -rav --delete public deploy@crm.yofin.ru:/srv/crm.yofin.ru/www/
+#     # - rsync -rav --delete node_modules deploy@crm.yofin.ru:/srv/crm.yofin.ru/www/
+#     - rsync -rav --delete vendor deploy@crm.yofin.ru:/srv/crm.yofin.ru/www/
+#     - ssh -o StrictHostKeyChecking=no deploy@crm.yofin.ru "cd /srv/crm.yofin.ru/www; php artisan migrate --force && php artisan queue:restart && exit"
+#   only:
+#     refs:
+#       - master

@@ -1,9 +1,7 @@
 <template>
   <keep-alive>
     <div class="loader-block" id="loader">
-      <div class="loader-wrapper">
-        <span class="loader"></span>
-      </div>
+      <span class="loader"></span>
       <div v-if="message" class="loader-message">{{ message }}</div>
     </div>
   </keep-alive>
@@ -31,8 +29,8 @@ export default {
 .loader {
   width: 48px !important;
   height: 48px;
-  background: rgb(249,22,166);
-  background: radial-gradient(circle, rgba(109,194,243,1) 0%, rgba(249,22,166,1) 100%);
+  background: rgb(249, 22, 166);
+  background: radial-gradient(circle, rgba(109, 194, 243, 1) 0%, rgba(249, 22, 166, 1) 100%);
   display: inline-block;
   border-radius: 50%;
   box-sizing: border-box;
@@ -64,15 +62,12 @@ export default {
   background: rgba(10, 10, 10, 0.5);
 
   .loader-message {
-    padding: 10px;
-    background: #616161;
     color: white;
-    border-radius: 5px;
-    margin-top: 20px;
+    text-transform: lowercase;
   }
 }
 
-.loader-wrapper{
+.loader-wrapper {
   display: inline-block;
   position: relative;
   width: 80px;

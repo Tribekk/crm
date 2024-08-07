@@ -390,9 +390,6 @@
           </div>
         </div>
       </div>
-      <!--region Модельные окна-->
-      <modal-loader-creating-bid ref="modalLoaderCreatingBid"/>
-      <!--endregion-->
     </div>
   </div>
 </template>
@@ -411,7 +408,6 @@ import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 import SvgAccept from "@app/components/svg/SvgAccept.vue";
 import { ContractTypesEnum } from "@/js/api/Enums/ContractTypesEnum";
 import ProductSelector from "@app/components/Business/ProductSelector/ProductSelector.vue";
-import ModalLoaderCreatingBid from "@app/modules/Client/Bid/Create/Components/ModalLoaderCreatingBid.vue";
 import SearchCustomer from "@app/modules/Client/Bid/Create/SearchCustomer.vue";
 import SingleCustomer from "@app/modules/Client/Bid/Create/SingleCustomer.vue";
 import MultipleCustomer from "@app/modules/Client/Bid/Create/MultipleCustomer";
@@ -457,7 +453,6 @@ export default {
     SvgInfo,
     YoDatePicker,
     SearchCustomer,
-    ModalLoaderCreatingBid,
     ProductSelector,
     SvgAccept,
     MultipleCustomer,
@@ -851,11 +846,10 @@ export default {
         return;
       }
 
-      this.$refs.modalLoaderCreatingBid.show();
+      this.$loader.show('Обрабатываем вашу заявку...');
 
       ApiBidService.create(this.bid)
         .then(result => {
-          this.$refs.modalLoaderCreatingBid.hide();
           this.$router.push({
             name: 'client-bid-new',
             params: {id: result.bidId},
@@ -863,7 +857,6 @@ export default {
           });
         })
         .catch(result => {
-          this.$refs.modalLoaderCreatingBid.hide();
           if (result.status === 500) {
             this.$toast.error("Возникла непредвиденная ошибка");
             this.$loader.hide();
@@ -878,7 +871,6 @@ export default {
           if (result.status === 400) {
             this.$refs.createBidForm.setErrors(result.data.errors);
             this.$loader.hide();
-            return;
           }
         })
         .finally(() => {

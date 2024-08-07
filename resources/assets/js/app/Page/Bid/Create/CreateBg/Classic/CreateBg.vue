@@ -329,8 +329,6 @@
     <button @click="createBid" class="btn btn-primary mt-4 btn-lg">
       Создать заявку
     </button>
-
-    <modal-loader-creating-bid ref="modalLoaderCreatingBid"/>
   </div>
 </template>
 
@@ -353,7 +351,6 @@ import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
 import SvgAccept from "@app/components/svg/SvgAccept.vue";
 import {ContractTypesEnum} from "@/js/api/Enums/ContractTypesEnum";
 import {format} from "date-fns";
-import ModalLoaderCreatingBid from "@app/modules/Client/Bid/Create/Components/ModalLoaderCreatingBid.vue";
 import ApiBidService from "@/js/api/BidService";
 import ReturnRoute from "@app/Page/Bid/Create/_components/ReturnRoute.vue";
 import CreateProductHeader from "@app/Page/Bid/Create/_components/CreateProductHeader.vue";
@@ -395,7 +392,6 @@ export default {
   components: {
     CreateProductHeader,
     ReturnRoute,
-    ModalLoaderCreatingBid,
     SvgAccept, YoCheckbox, YoDatePicker,
     SvgSuccess,
     ValidationProvider,
@@ -618,17 +614,14 @@ export default {
         return;
       }
 
-      this.$refs.modalLoaderCreatingBid.show();
+      this.$loader.show('Обрабатываем вашу заявку...');
 
       ApiBidService.create(this.bid).then(result => {
-        this.$refs.modalLoaderCreatingBid.hide();
         this.$router.push({
           name: 'client-bid-new',
           params: {id: result.bidId},
           query: {new: true}
         });
-      }).catch(result => {
-        this.$refs.modalLoaderCreatingBid.hide();
       }).finally(() => {
         this.$loader.hide();
       });

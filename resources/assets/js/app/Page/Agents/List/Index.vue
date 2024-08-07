@@ -288,7 +288,6 @@
 </template>
 
 <script>
-import _ from 'lodash';
 import ApiAgentService from "@/js/api/AgentService";
 import { phoneFilter, shortFio } from "@app/util/filters";
 import { parseISO, format, differenceInDays } from 'date-fns'

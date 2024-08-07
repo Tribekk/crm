@@ -117,10 +117,8 @@ import Field from "@app/modules/Client/Bid/New/Helpers/Field.vue";
 import AnketaServiceFactory from '@app/modules/Client/Bid/New/_service/_factories/AnketaServiceFactory';
 import ConfidentialAlertBlock
   from "@app/modules/Client/Bid/New/Questionnaire/Sections/ApplicantInfo/ConfidentialAlertBlock/ConfidentialAlertBlock.vue";
-// import _ from 'lodash';
 import Accordion from "@app/components/Business/Bid/_components/Accordion.vue";
 import FillingCheckService from '@app/service/Bid/FillingCheckService';
-//import GaugeProcess from "@app/components/Charts/GaugeProcess";
 import { mapGetters } from 'vuex';
 
 export default {

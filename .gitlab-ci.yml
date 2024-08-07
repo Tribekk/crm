@@ -148,7 +148,7 @@ Development:
     # - rsync -rav --delete node_modules developer@dev.yorobot.ru:/home/developer/apps/www/crm.yorobot.ru/
     - rsync -rav --delete vendor developer@dev.yorobot.ru:/home/developer/apps/www/crm.yorobot.ru/
     - >
-      ssh -o StrictHostKeyChecking=no developer@dev.yorobot.ru "cd /home/developer/apps/www/crm.yorobot.ru/; /usr/bin/php8.2 /usr/local/bin/composer dump-autoload; /usr/bin/php8.2 artisan migrate --force; && exit"
+      ssh -o StrictHostKeyChecking=no developer@dev.yorobot.ru "cd /home/developer/apps/www/crm.yorobot.ru/; /usr/bin/php8.2 /usr/local/bin/composer dump-autoload && /usr/bin/php8.2 artisan migrate --force && exit"
   only:
     refs:
       - dev

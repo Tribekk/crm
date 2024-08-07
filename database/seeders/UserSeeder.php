@@ -13,29 +13,7 @@ class UserSeeder extends Seeder
 {
     public function run()
     {
-        // $this->createAgent();
         $this->createAdmin();
-    }
-
-    private function createAgent()
-    {
-        $userAgent = User::updateOrCreate(
-            [
-                'email' => 'test-employee@yofin.ru',
-            ],
-            [
-                'fio' => 'Яценко Андрей Владимирович',
-                'last_name' => 'Яценко',
-                'first_name' => 'Андрей',
-                'middle_name' => 'Владимирович',
-                'gender' => GenderEnum::MALE,
-                'phone' => '79000000000',
-                'email' => 'test-employee@yofin.ru',
-                'type' => 'employee',
-                'password' => '1123443255',
-            ]
-        );
-        $userAgent->assignRole('manager');
     }
 
     private function createAdmin()

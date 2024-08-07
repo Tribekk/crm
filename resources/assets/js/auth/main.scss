@@ -1,7 +1,7 @@
 .login {
     position: relative;
     overflow: hidden;
-    background: no-repeat url("../../images/login-background.png");
+    background: no-repeat url("../../images/login-background.png") top center;
     background-size: cover;
 }
 
@@ -9,6 +9,12 @@
     margin-top: auto;
     margin-bottom: auto;
     z-index: 1;
+    .login_main {
+        text-align: center;
+        .logo {
+            max-width: 400px;
+        }
+    }
 }
 
 .form-login {
@@ -16,9 +22,13 @@
     min-width: 350px;
     margin-left: auto;
     margin-right: auto;
-    position: relative;
     background-color: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(10px);
+    border: 1px solid rgb(var(--color-gray-50));
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 10px 4px rgb(0 0 0 / 4%);
+    position: relative;
 
     .login__input {
         padding: .75rem 1rem;
@@ -35,6 +45,12 @@
         flex: 1;
     }
 
+}
+
+.dark .form-login {
+    border: 1px solid rgb(var(--color-gray-700));
+    border-radius: 20px;
+    padding: 20px;
 }
 
 .form-registration {
@@ -60,28 +76,6 @@
             margin-left: auto;
             margin-right: auto;
         }
-    }
-}
-
-@media (max-width: 1280px) {
-    .login_main {
-        text-align: center;
-
-        .logo {
-            max-width: 400px;
-        }
-    }
-    .form-login {
-        border: 1px solid rgb(var(--color-gray-50));
-        border-radius: 20px;
-        padding: 20px;
-        box-shadow: 0 0 10px 4px rgb(0 0 0 / 4%);
-        position: relative;
-    }
-    .dark .form-login {
-        border: 1px solid rgb(var(--color-gray-700));
-        border-radius: 20px;
-        padding: 20px;
     }
 }
 

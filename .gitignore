@@ -21,3 +21,5 @@ yarn-error.log
 /.vscode
 /_docker/nginx/logs/*
 /database/redis/dump.rdb
+docker-compose.override.yml
+/_docker/volumes/

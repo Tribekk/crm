@@ -15,9 +15,7 @@
             <h4 class="navigation-element__link-title">
               Создать заявку
             </h4>
-            <span class="navigation-list-item-action__icon" aria-hidden="true">
-              <svg-plus height="36px" width="36px"/>
-            </span>
+            <i class="pi pi-plus-circle text-black text-xl mr-2"></i>
           </router-link>
         </div>
       </div>
@@ -28,9 +26,7 @@
           <div class="navigation-list-item__block">
             <router-link :to="{name:'bid-list'}" class="navigation-list-item-button">
               <div class="navigation-list-item-button-wrapper">
-                <span aria-hidden="true" class="navigation-list-item-button__icon">
-                  <img src="@/images/illustrations/bids.png" alt="Заявки"/>
-                </span>
+                <i class="pi pi-list text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title">
                   Заявки
                 </h4>
@@ -43,9 +39,7 @@
           <div class="navigation-list-item__block">
             <router-link :to="{name:'manager-bid-list'}" class="navigation-list-item-button">
               <div class="navigation-list-item-button-wrapper">
-                <span aria-hidden="true" class="navigation-list-item-button__icon">
-                  <img src="@/images/illustrations/bids.png" alt="Рассмотрение"/>
-                </span>
+                <i class="pi pi-list text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title flex">
                   Рассмотрение
                   <div v-tooltip="{content:'Количество направленных заявок'}" v-if="bidPassedCount !== -1" class="ml-4 badge badge-info badge-circle">
@@ -61,9 +55,7 @@
           <div class="navigation-list-item__block">
             <router-link :to="{name:'admin-agent-act-index'}" class="navigation-list-item-button">
               <div class="navigation-list-item-button-wrapper">
-                <span aria-hidden="true" class="navigation-list-item-button__icon">
-                  <img src="@/images/illustrations/folder-file.png" alt="Акты"/>
-                </span>
+                <i class="pi pi-file text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title">
                   Акты
                 </h4>
@@ -76,9 +68,7 @@
           <div class="navigation-list-item__block">
             <router-link :to="{name:'agent-act-index'}" class="navigation-list-item-button">
               <div class="navigation-list-item-button-wrapper">
-                <span aria-hidden="true" class="navigation-list-item-button__icon">
-                  <img src="@/images/illustrations/folder-file.png" alt="Акты"/>
-                </span>
+                <i class="pi pi-file text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title">
                   Акты
                 </h4>
@@ -91,9 +81,7 @@
           <div class="navigation-list-item__block">
             <router-link :to="{name:'setting-index'}" class="navigation-list-item-button">
               <div class="navigation-list-item-button-wrapper">
-                <span aria-hidden="true" class="navigation-list-item-button__icon">
-                  <img src="@/images/illustrations/settings.png" alt="Настройки"/>
-                </span>
+                <i class="pi pi-sliders-h text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title">
                   Настройки
                 </h4>
@@ -106,9 +94,7 @@
           <div class="navigation-list-item__block">
             <router-link :to="{name:'employees-index'}" class="navigation-list-item-button">
               <div class="navigation-list-item-button-wrapper">
-                <span aria-hidden="true" class="navigation-list-item-button__icon">
-                  <img src="@/images/illustrations/user.png" alt="Сотрудники"/>
-                </span>
+                <i class="pi pi-users text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title">
                   Сотрудники
                 </h4>
@@ -121,9 +107,7 @@
           <div class="navigation-list-item__block">
             <router-link :to="{name:'agents-index'}" class="navigation-list-item-button">
               <div class="navigation-list-item-button-wrapper">
-                <span aria-hidden="true" class="navigation-list-item-button__icon">
-                  <img src="@/images/illustrations/users.png" alt="Агенты"/>
-                </span>
+                <i class="pi pi-users text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title">
                   Агенты
                 </h4>
@@ -136,9 +120,7 @@
           <div class="navigation-list-item__block">
             <button @click="openSubMenu('adminInfo')" class="navigation-list-item-button">
               <div class="navigation-list-item-button-wrapper">
-                <span aria-hidden="true" class="navigation-list-item-button__icon">
-                <img src="@/images/illustrations/hand-wrench-setting.png" alt="Администрирование"/>
-              </span>
+                <i class="pi pi-desktop text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title">
                   Администрирование
                 </h4>
@@ -158,9 +140,7 @@
               <li class="sub-menu__item">
                 <router-link :to="{name:'project-metrika-setting-index'}" class="sub-menu-item__link">
                   <div class="sub-menu-item__link-wrapper">
-                      <span aria-hidden="true" class="sub-menu-item__icon">
-                      <img src="@/images/illustrations/chart-growth-report-financial.png" alt="Метрики Сайта"/>
-                    </span>
+                    <i class="pi pi-chart-line text-black text-xl mr-2"></i>
                     <span class="sub-menu-item__title">
                       Метрики Сайта
                     </span>
@@ -172,9 +152,7 @@
               <li class="sub-menu__item">
                 <router-link :to="{name:'project-mailing-setting-index'}" class="sub-menu-item__link">
                   <div class="sub-menu-item__link-wrapper">
-                      <span aria-hidden="true" class="sub-menu-item__icon">
-                      <img src="@/images/illustrations/blue-email-with-bell-notification.png" alt="Информирование"/>
-                    </span>
+                    <i class="pi pi-info-circle text-black text-xl mr-2"></i>
                     <span class="sub-menu-item__title">
                       Информирование
                     </span>
@@ -186,9 +164,7 @@
               <li class="sub-menu__item">
                 <router-link :to="{name:'project-crm-setting-index'}" class="sub-menu-item__link">
                   <div class="sub-menu-item__link-wrapper">
-                      <span aria-hidden="true" class="sub-menu-item__icon">
-                      <img src="@/images/illustrations/bpm-crm.png" alt="CRM"/>
-                    </span>
+                    <i class="pi pi-tablet text-black text-xl mr-2"></i>
                     <span class="sub-menu-item__title">
                       CRM
                     </span>
@@ -200,9 +176,7 @@
               <li class="sub-menu__item">
                 <router-link :to="{name:'project-feedback-setting-index'}" class="sub-menu-item__link">
                   <div class="sub-menu-item__link-wrapper">
-                      <span aria-hidden="true" class="sub-menu-item__icon">
-                      <img src="@/images/illustrations/support.png" alt="Обратная связь"/>
-                    </span>
+                    <i class="pi pi-pencil text-black text-xl mr-2"></i>
                     <span class="sub-menu-item__title">
                       Обратная связь
                     </span>
@@ -214,10 +188,7 @@
               <li v-if="$store.getters['user/hasPermission']('log-activity.read')" class="sub-menu__item">
                 <router-link :to="{name:'activity-user-index'}" class="sub-menu-item__link">
                   <div class="sub-menu-item__link-wrapper">
-                      <span aria-hidden="true" class="sub-menu-item__icon">
-                      <img src="@/images/illustrations/pie-chart-growth-report-financial-graph-icon-isolated.png"
-                           alt="Активность"/>
-                    </span>
+                    <i class="pi pi-history text-black text-xl mr-2"></i>
                     <span class="sub-menu-item__title">
                       Активность
                     </span>
@@ -226,6 +197,35 @@
                 <hr class="sub-menu__item-hr">
               </li>
             </ul>
+          </div>
+        </li>
+      </ul>
+
+      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+        <!-- База компаний -->
+        <li class="navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name:'bid-list'}" class="navigation-list-item-button">
+              <div class="navigation-list-item-button-wrapper">
+                <i class="pi pi-building text-black text-xl mr-2"></i>
+                <h4 class="navigation-list-item-button__title">
+                  База компаний
+                </h4>
+              </div>
+            </router-link>
+          </div>
+        </li>
+        <!-- Победы -->
+        <li class="navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name:'manager-bid-list'}" class="navigation-list-item-button">
+              <div class="navigation-list-item-button-wrapper">
+                <i class="pi pi-briefcase text-black text-xl mr-2"></i>
+                <h4 class="navigation-list-item-button__title flex">
+                  Победы
+                </h4>
+              </div>
+            </router-link>
           </div>
         </li>
       </ul>

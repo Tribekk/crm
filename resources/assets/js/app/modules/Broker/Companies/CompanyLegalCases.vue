@@ -82,13 +82,11 @@
         </div>
 
         <div>
-          <yo-field class="col-span-5 flex grid grid-cols-12 w-100 md:flex-col xl:flex-row">
-            <yo-select
-              v-model="filter.date"
-              :list="dateOptions"
-              :selectClass="'select-h-auto'"
-            />
-          </yo-field>
+          <yo-select
+            v-model="filter.date"
+            :list="dateOptions"
+            :selectClass="'select-h-auto'"
+          />
         </div>
       </div>
 
@@ -164,16 +162,14 @@
 <script>
 import {format, parseISO} from "date-fns";
 import {priceFilter} from "@app/util/filters";
-import YoField from "@/components/_ui/YoField.vue";
-import YoSelect from "@/components/_ui/YoSelect.vue";
-import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
 
 export default {
   name: 'CompanyLegalCases',
   components: {
-    LineLoader,
     YoSelect,
-    YoField
+    LineLoader,
   },
   data() {
     return {

@@ -6,22 +6,18 @@
     <template v-else>
       <div class="my-8 flex gap-2">
         <div>
-          <yo-field class="col-span-5 flex grid grid-cols-12 w-100 md:flex-col xl:flex-row">
-            <yo-select
-              v-model="filter.date"
-              :list="dateOptions"
-              :selectClass="'select-h-auto'"
-            />
-          </yo-field>
+          <yo-select
+            v-model="filter.date"
+            :list="dateOptions"
+            :selectClass="'select-h-auto'"
+          />
         </div>
         <div>
-          <yo-field class="col-span-5 flex grid grid-cols-12 w-100 md:flex-col xl:flex-row">
-            <yo-select
-              v-model="filter.category"
-              :list="categoryOptions"
-              :selectClass="'select-h-auto'"
-            />
-          </yo-field>
+          <yo-select
+            v-model="filter.category"
+            :list="categoryOptions"
+            :selectClass="'select-h-auto'"
+          />
         </div>
       </div>
       <div class="box" v-if="isEmpty">
@@ -40,20 +36,26 @@
             <div class="text-xs text-gray-400">
               {{ event.date | dateFormat }}
             </div>
-            <div v-if="event.category === 'ACTIVITY'" class="tag tag_bg-success text-white"
-                 v-tooltip="'Категория события'">
-              <svg-check-circle width="16" height="16" color="#FFFFFF" class="mr-2"/>
+            <div
+              v-if="event.category === 'ACTIVITY'"
+              class="tag tag_bg-success text-white"
+              v-tooltip="'Категория события'"
+            >
+              <i class="pi pi-check-circle mr-2" />
               <label class="mt-1">Деятельность</label>
             </div>
-            <div v-else-if="event.category === 'GOSTENDERS'" class="tag tag_bg-primary text-white"
-                 v-tooltip="'Категория события'">
-              <svg-bulb width="16" height="16" color="#FFFFFF" class="mr-2"/>
+            <div
+              v-else-if="event.category === 'GOSTENDERS'"
+              class="tag tag_bg-primary text-white"
+              v-tooltip="'Категория события'"
+            >
+              <i class="pi pi-file mr-2 "></i>
               <label class="mt-1">Госконтракты</label>
             </div>
             <div v-else class="tag tag_bg-default" v-tooltip="'Категория события'">
-              <svg-location v-if="event.type === 'LOCATION'" width="16" height="16" class="mr-2"/>
-              <svg-user v-else-if="event.type === 'MANAGEMENT'" width="16" height="16" class="mr-2"/>
-              <svg-list v-else width="16" height="16" class="mr-2"/>
+              <i v-if="event.type === 'LOCATION'" class="pi pi-map mr-2 "></i>
+              <i v-else-if="event.type === 'MANAGEMENT'" class="pi pi-user mr-2 "></i>
+              <i v-else class="pi pi-list mr-2 "></i>
               <label class="mt-1">Регистрационные сведения</label>
             </div>
           </div>
@@ -85,18 +87,15 @@
 <script>
 import {format, parseISO} from "date-fns";
 import {priceFilter} from "@app/util/filters";
-import SvgCheckCircle from "@/components/svg/SvgCheckCircle.vue";
-import SvgLocation from "@/components/svg/SvgLocation.vue";
-import SvgUser from "@/components/svg/SvgUser.vue";
-import SvgBulb from "@/components/svg/SvgBulb.vue";
-import SvgList from "@/components/svg/SvgList.vue";
-import YoSelect from "@/components/_ui/YoSelect.vue";
-import YoField from "@/components/_ui/YoField.vue";
-import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
 
 export default {
   name: 'CompanyEvents',
-  components: {LineLoader, YoField, YoSelect, SvgList, SvgBulb, SvgUser, SvgLocation, SvgCheckCircle},
+  components: {
+    YoSelect,
+    LineLoader,
+  },
   props: {
     company: {
       type: Object,

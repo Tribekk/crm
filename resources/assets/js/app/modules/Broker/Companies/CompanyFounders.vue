@@ -191,7 +191,7 @@
 <script>
 import {format, parseISO} from "date-fns";
 import {boolFilter, priceFilter} from "@app/util/filters";
-import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 
 export default {
   name: 'CompanyFounders',

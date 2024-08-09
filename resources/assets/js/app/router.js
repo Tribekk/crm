@@ -99,25 +99,25 @@ const MyClientsForm = () => import('@app/modules/Client/MyClients/Form.vue');
 const ActivityUserIndex = () => import('@app/Page/History/Activity/User/Index.vue');
 const ClientHistoryBid = () => import('@app/modules/Client/Bid/New/History/Index.vue');
 const BrokerCompanies = () => import("@app/modules/Broker/Companies/Companies.vue");
-// const BrokerCompany = () => import("@app/modules/Broker/Companies/Company.vue");
-// const BrokerCompanyData = () => import("@app/modules/Broker/Companies/CompanyData.vue");
-// const BrokerCompanyBalance = () => import("@app/modules/Broker/Companies/CompanyBalance.vue");
-// const BrokerCompanyTax = () => import("@app/modules/Broker/Companies/CompanyTax.vue");
-// const BrokerCompanyFounders = () => import("@app/modules/Broker/Companies/CompanyFounders.vue");
-// const BrokerCompanyLicenses = () => import("@app/modules/Broker/Companies/CompanyLicenses.vue");
-// const BrokerCompanyOkved = () => import("@app/modules/Broker/Companies/CompanyOkved.vue");
-// const BrokerCompanyContacts = () => import("@app/modules/Broker/Companies/CompanyContacts.vue");
-// const BrokerCompanyDirectors = () => import("@app/modules/Broker/Companies/CompanyDirectors.vue");
-// const BrokerCompanyContracts = () => import("@app/modules/Broker/Companies/CompanyContracts.vue");
-// const BrokerCompanyBankRegistry = () => import("@app/modules/Broker/Companies/CompanyBankRegistry.vue");
-// const BrokerCompanyMspSupports = () => import("@app/modules/Broker/Companies/CompanyMspSupports.vue");
-// const BrokerCompanyRnp = () => import("@app/modules/Broker/Companies/CompanyRnp.vue");
-// const BrokerCompanyLegalCases = () => import("@app/modules/Broker/Companies/CompanyLegalCases.vue");
-// const BrokerCompanyAccountSuspensions = () => import("@app/modules/Broker/Companies/CompanyAccountSuspensions.vue");
-// const BrokerCompanyFederalMessages = () => import("@app/modules/Broker/Companies/CompanyFederalMessages.vue");
-// const BrokerCompanyEvents = () => import("@app/modules/Broker/Companies/CompanyEvents.vue");
-// const BrokerCompanySeller = () => import("@app/modules/Broker/Companies/CompanySeller.vue");
-// const BrokerCompanyScoring = () => import("@app/modules/Broker/Companies/CompanyScoring.vue");
+const BrokerCompany = () => import("@app/modules/Broker/Companies/Company.vue");
+const BrokerCompanyData = () => import("@app/modules/Broker/Companies/CompanyData.vue");
+const BrokerCompanyBalance = () => import("@app/modules/Broker/Companies/CompanyBalance.vue");
+const BrokerCompanyTax = () => import("@app/modules/Broker/Companies/CompanyTax.vue");
+const BrokerCompanyFounders = () => import("@app/modules/Broker/Companies/CompanyFounders.vue");
+const BrokerCompanyLicenses = () => import("@app/modules/Broker/Companies/CompanyLicenses.vue");
+const BrokerCompanyOkved = () => import("@app/modules/Broker/Companies/CompanyOkved.vue");
+const BrokerCompanyContacts = () => import("@app/modules/Broker/Companies/CompanyContacts.vue");
+const BrokerCompanyDirectors = () => import("@app/modules/Broker/Companies/CompanyDirectors.vue");
+const BrokerCompanyContracts = () => import("@app/modules/Broker/Companies/CompanyContracts.vue");
+const BrokerCompanyBankRegistry = () => import("@app/modules/Broker/Companies/CompanyBankRegistry.vue");
+const BrokerCompanyMspSupports = () => import("@app/modules/Broker/Companies/CompanyMspSupports.vue");
+const BrokerCompanyRnp = () => import("@app/modules/Broker/Companies/CompanyRnp.vue");
+const BrokerCompanyLegalCases = () => import("@app/modules/Broker/Companies/CompanyLegalCases.vue");
+const BrokerCompanyAccountSuspensions = () => import("@app/modules/Broker/Companies/CompanyAccountSuspensions.vue");
+const BrokerCompanyFederalMessages = () => import("@app/modules/Broker/Companies/CompanyFederalMessages.vue");
+const BrokerCompanyEvents = () => import("@app/modules/Broker/Companies/CompanyEvents.vue");
+const BrokerCompanySeller = () => import("@app/modules/Broker/Companies/CompanySeller.vue");
+const BrokerCompanyScoring = () => import("@app/modules/Broker/Companies/CompanyScoring.vue");
 const BrokerWinners = () => import("@app/modules/Broker/Winners/Winners.vue");
 const BrokerWinner = () => import("@app/modules/Broker/Winners/Winner.vue");
 
@@ -830,130 +830,130 @@ const router = new Router({
           title: 'Организации',
         },
       },
-      // {
-      //   name: 'broker-company',
-      //   redirect: {name: 'broker-company-data'},
-      //   path: '/broker/company/:id',
-      //   component: BrokerCompany,
-      //   meta: {
-      //     auth: true,
-      //     title: 'Данные организации',
-      //   },
-      //   children: [
-      //     {
-      //       path: "/",
-      //       redirect: {name: 'broker-company-data'}
-      //     },
-      //     {
-      //       path: "data",
-      //       title: "Основные данные",
-      //       name: 'broker-company-data',
-      //       component: BrokerCompanyData
-      //     },
-      //     {
-      //       path: "balance",
-      //       title: "Финансы",
-      //       name: "broker-company-balance",
-      //       component: BrokerCompanyBalance
-      //     },
-      //     {
-      //       path: "tax",
-      //       title: "Налоги",
-      //       name: "broker-company-tax",
-      //       component: BrokerCompanyTax
-      //     },
-      //     {
-      //       path: "founders",
-      //       title: "Представители компании",
-      //       name: "broker-company-founders",
-      //       component: BrokerCompanyFounders
-      //     },
-      //     {
-      //       path: "licenses",
-      //       title: "Лицензии",
-      //       name: "broker-company-licenses",
-      //       component: BrokerCompanyLicenses
-      //     },
-      //     {
-      //       path: "okved",
-      //       title: "Лицензии",
-      //       name: "broker-company-okved",
-      //       component: BrokerCompanyOkved
-      //     },
-      //     {
-      //       path: "contacts",
-      //       title: "Контакты",
-      //       name: "broker-company-contacts",
-      //       component: BrokerCompanyContacts
-      //     },
-      //     {
-      //       path: "directors",
-      //       title: "Исполнительный орган",
-      //       name: "broker-company-directors",
-      //       component: BrokerCompanyDirectors
-      //     },
-      //     {
-      //       path: "contracts",
-      //       title: "Закупки",
-      //       name: "broker-company-contracts",
-      //       component: BrokerCompanyContracts
-      //     },
-      //     {
-      //       path: "bank-registry",
-      //       title: "БГ и кредиты",
-      //       name: "broker-company-bank-registry",
-      //       component: BrokerCompanyBankRegistry
-      //     },
-      //     {
-      //       path: "msp-supports",
-      //       title: "Сведения из реестра субъектов малого и среднего предпринимательства - получателей поддержки",
-      //       name: "broker-company-msp-supports",
-      //       component: BrokerCompanyMspSupports
-      //     },
-      //     {
-      //       path: "rnp",
-      //       title: "Реестр недобросовестных поставщиков",
-      //       name: "broker-company-rnp",
-      //       component: BrokerCompanyRnp
-      //     },
-      //     {
-      //       path: "legal-cases",
-      //       title: "Арбитражные дела",
-      //       name: "broker-company-legal-cases",
-      //       component: BrokerCompanyLegalCases
-      //     },
-      //     {
-      //       path: "account-suspensions",
-      //       title: "Приостановки по счетам",
-      //       name: "broker-company-account-suspensions",
-      //       component: BrokerCompanyAccountSuspensions
-      //     },
-      //     {
-      //       path: "federal-messages",
-      //       title: "Сообщения Федресурса",
-      //       name: "broker-company-federal-messages",
-      //       component: BrokerCompanyFederalMessages
-      //     },
-      //     {
-      //       path: "events",
-      //       title: "История изменений",
-      //       name: "broker-company-events",
-      //       component: BrokerCompanyEvents
-      //     },
-      //     {
-      //       path: "seller",
-      //       title: "Селлер",
-      //       name: "broker-company-seller",
-      //       component: BrokerCompanySeller
-      //     },
-      //     {
-      //       path: "scoring",
-      //       title: "Скоринг",
-      //       name: "broker-company-scoring",
-      //       component: BrokerCompanyScoring
-      //     },
-      //   ]
-      // },
+      {
+        name: 'broker-company',
+        redirect: {name: 'broker-company-data'},
+        path: '/broker/company/:id',
+        component: BrokerCompany,
+        meta: {
+          auth: true,
+          title: 'Данные организации',
+        },
+        children: [
+          {
+            path: "/",
+            redirect: {name: 'broker-company-data'}
+          },
+          {
+            path: "data",
+            title: "Основные данные",
+            name: 'broker-company-data',
+            component: BrokerCompanyData
+          },
+          {
+            path: "balance",
+            title: "Финансы",
+            name: "broker-company-balance",
+            component: BrokerCompanyBalance
+          },
+          {
+            path: "tax",
+            title: "Налоги",
+            name: "broker-company-tax",
+            component: BrokerCompanyTax
+          },
+          {
+            path: "founders",
+            title: "Представители компании",
+            name: "broker-company-founders",
+            component: BrokerCompanyFounders
+          },
+          {
+            path: "licenses",
+            title: "Лицензии",
+            name: "broker-company-licenses",
+            component: BrokerCompanyLicenses
+          },
+          {
+            path: "okved",
+            title: "Лицензии",
+            name: "broker-company-okved",
+            component: BrokerCompanyOkved
+          },
+          {
+            path: "contacts",
+            title: "Контакты",
+            name: "broker-company-contacts",
+            component: BrokerCompanyContacts
+          },
+          {
+            path: "directors",
+            title: "Исполнительный орган",
+            name: "broker-company-directors",
+            component: BrokerCompanyDirectors
+          },
+          {
+            path: "contracts",
+            title: "Закупки",
+            name: "broker-company-contracts",
+            component: BrokerCompanyContracts
+          },
+          {
+            path: "bank-registry",
+            title: "БГ и кредиты",
+            name: "broker-company-bank-registry",
+            component: BrokerCompanyBankRegistry
+          },
+          {
+            path: "msp-supports",
+            title: "Сведения из реестра субъектов малого и среднего предпринимательства - получателей поддержки",
+            name: "broker-company-msp-supports",
+            component: BrokerCompanyMspSupports
+          },
+          {
+            path: "rnp",
+            title: "Реестр недобросовестных поставщиков",
+            name: "broker-company-rnp",
+            component: BrokerCompanyRnp
+          },
+          {
+            path: "legal-cases",
+            title: "Арбитражные дела",
+            name: "broker-company-legal-cases",
+            component: BrokerCompanyLegalCases
+          },
+          {
+            path: "account-suspensions",
+            title: "Приостановки по счетам",
+            name: "broker-company-account-suspensions",
+            component: BrokerCompanyAccountSuspensions
+          },
+          {
+            path: "federal-messages",
+            title: "Сообщения Федресурса",
+            name: "broker-company-federal-messages",
+            component: BrokerCompanyFederalMessages
+          },
+          {
+            path: "events",
+            title: "История изменений",
+            name: "broker-company-events",
+            component: BrokerCompanyEvents
+          },
+          {
+            path: "seller",
+            title: "Селлер",
+            name: "broker-company-seller",
+            component: BrokerCompanySeller
+          },
+          {
+            path: "scoring",
+            title: "Скоринг",
+            name: "broker-company-scoring",
+            component: BrokerCompanyScoring
+          },
+        ]
+      },
       {
         name: "broker-winners",
         path: "/broker/winners",

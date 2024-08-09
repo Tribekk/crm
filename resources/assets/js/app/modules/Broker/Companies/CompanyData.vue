@@ -5,12 +5,11 @@
     </template>
     <template v-else>
       <div class="box p-5">
-        <div class="mt-2">
+        <div class="my-2 text-right">
           <span v-html="companyStatus"/>
         </div>
         <div class="flex gap-4">
           <div>
-
             <div class="flex gap-4">
               <div class="flex flex-column gap-1 mt-2">
                 <small>Полное наименование</small>
@@ -264,13 +263,13 @@
 <script>
 import {format, parseISO} from "date-fns";
 import {priceFilter, priceStringFilter} from "@app/util/filters";
-import BoxCardBackLine from "@/App/Admin/Pages/Analytics/_components/BoxCardBackLine.vue";
-import BoxCard from "@/App/Admin/Pages/Analytics/_components/BoxCard.vue";
-import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
+import BoxCard from "@app/modules/Base/Analytics/BoxCard.vue";
+import BoxCardBackLine from "@app/modules/Base/Analytics/BoxCardBackLine.vue";
 
 export default {
   name: 'CompanyData',
-  components: {LineLoader, BoxCard, BoxCardBackLine},
+  components: {BoxCardBackLine, BoxCard, LineLoader},
   props: {
     company: {
       type: Object,
@@ -288,15 +287,15 @@ export default {
     companyStatus() {
       switch (this.company.main.status) {
         case 'ACTUAL':
-          return '<div class="tag tag_bg-success">Действующая</div>';
+          return '<span class="badge badge--success">Действующая</span>';
         case 'BAD':
-          return '<div class="tag tag_bg-warning mb-2">Не действующая</div>'
+          return '<span class="badge badge--warning mb-2">Не действующая</span>'
             + (this.company.main.egrul_status_name ? `<small>${this.company.main.egrul_status_name}</small>` : '');
         case 'LIQUIDATED':
-          return '<div class="tag tag_bg-warning mb-2">Ликвидирована</div>'
+          return '<span class="badge badge--warning mb-2">Ликвидирована</span>'
             + (this.company.main.egrul_status_name ? `<small>${this.company.main.egrul_status_name}</small>` : '');
         default:
-          return '<div class="tag tag_bg-default">Нет данных</div>';
+          return '<span class="badge badge--default">Нет данных</span>';
       }
     },
     employeesIsEmpty() {
@@ -331,8 +330,8 @@ export default {
   methods: {
     priceStringFilter,
     checkFormat(v) {
-      return v ? '<div class="tag tag_bg-success">Положительный результат</div>'
-        : '<div class="tag tag_bg-error">Отрицательный результат</div>';
+      return v ? '<div class="badge badge--success">Положительный результат</div>'
+        : '<div class="badge badge--error">Отрицательный результат</div>';
     },
   },
   filters: {

@@ -51,9 +51,9 @@
             >
               <div class="box p-5">
               <span class="absolute top-4 right-4">
-                <svg-question-in-circle
+                <i
+                  class="pi pi-question-circle text-gray-400"
                   v-tooltip="'Налог, взимаемый в связи с применением упрощенной системы налогообложения'"
-                  class="w-6 h-6 text-gray-400"
                 />
               </span>
                 <div class="font-medium text-3xl">
@@ -71,9 +71,9 @@
             >
               <div class="box p-5">
               <span class="absolute top-4 right-4">
-                <svg-question-in-circle
+                <i
+                  class="pi pi-question-circle text-gray-400"
                   v-tooltip="'Страховые взносы на обязательное медицинское страхование работающего населения, зачисляемые в  бюджет Федерального фонда обязательного медицинского страхования'"
-                  class="w-6 h-6 text-gray-400"
                 />
               </span>
 
@@ -95,9 +95,9 @@
             >
               <div class="box p-5">
               <span class="absolute top-4 right-4">
-                <svg-question-in-circle
+                <i
+                  class="pi pi-question-circle text-gray-400"
                   v-tooltip="'Страховые взносы на обязательное медицинское страхование работающего населения, зачисляемые в  бюджет Федерального фонда обязательного медицинского страхования'"
-                  class="w-6 h-6 text-gray-400"
                 />
               </span>
                 <div class="font-medium text-3xl">{{ tax.social_insurance_tax | priceFilter }}</div>
@@ -111,9 +111,9 @@
             >
               <div class="box p-5">
               <span class="absolute top-4 right-4">
-                <svg-question-in-circle
+                <i
+                  class="pi pi-question-circle text-gray-400"
                   v-tooltip="'Страховые и другие взносы на обязательное пенсионное страхование, зачисляемые в Пенсионный фонд Российской Федерации'"
-                  class="w-6 h-6 text-gray-400"
                 />
               </span>
                 <div class="font-medium text-3xl">{{ tax.pension_insurance_tax | priceFilter }}</div>
@@ -306,7 +306,10 @@
               class="col-span-12 sm:col-span-6 md:col-span-4"
             >
               <div class="box p-5">
-                <div class="font-medium text-3xl">{{ tax.additional_income_extraction_hydrocarbons | priceFilter }}</div>
+                <div class="font-medium text-3xl">{{
+                    tax.additional_income_extraction_hydrocarbons | priceFilter
+                  }}
+                </div>
                 <div class="font-light text-base text-gray-700 mt-2">Налог на дополнительный доход от добычи
                   углеводородного сырья
                 </div>
@@ -430,12 +433,11 @@
 <script>
 import {format, parseISO} from "date-fns";
 import {priceFilter, priceStringFilter} from "@app/util/filters";
-import SvgQuestionInCircle from "@/components/svg/SvgQuestionInCircle.vue";
-import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 
 export default {
   name: 'CompanyTax',
-  components: {LineLoader, SvgQuestionInCircle},
+  components: {LineLoader},
   props: {
     company: {
       type: Object,

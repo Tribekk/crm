@@ -12,18 +12,16 @@
           <tbody>
           <tr v-for="(item, key) in company.scoring" :key="key">
             <td>
-              {{ item.title }}
+              <div class="mb-2">{{ item.title }}</div>
+              <small v-html="item.description" class="text-gray-400"></small>
             </td>
             <td>
               <div
-                class="tag w-min text-white"
-                :class="{'tag_bg-success': item.status === 3, 'tag_bg-warning': item.status === 2, 'tag_bg-danger': item.status === 1}"
+                class="badge text-white"
+                :class="{'badge-success': item.status === 3, 'badge-warning': item.status === 2, 'badge-danger': item.status === 1}"
               >
                 {{ item.status_title }}
               </div>
-            </td>
-            <td>
-              <div v-html="item.description"></div>
             </td>
           </tr>
           </tbody>
@@ -36,7 +34,7 @@
 <script>
 import {format, parseISO} from "date-fns";
 import {numberFilter} from "@app/util/filters";
-import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 
 export default {
   name: 'CompanyScoring',

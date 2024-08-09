@@ -146,7 +146,7 @@
                      target="_blank"
                      class="btn btn-sm btn-outline-secondary btn- mr-2 px-3 flex items-center"
                   >
-                    <svg-download class="lucide report-box__icon text-primary mr-2"/>
+                    <i class="pi pi-download mr-2" />
                     <span class="mt-1">PDF</span>
                   </a>
                 </td>
@@ -606,14 +606,13 @@
 <script>
 import { format, parseISO } from "date-fns";
 import { numberFilter, priceFilter, priceStringFilter } from "@app/util/filters";
-import BoxCardBackLine from "@/App/Admin/Pages/Analytics/_components/BoxCardBackLine.vue";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
-import SvgDownload from "@/components/svg/SvgDownload.vue";
-import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
+import BoxCardBackLine from "@app/modules/Base/Analytics/BoxCardBackLine.vue";
 
 export default {
   name: 'CompanyBalance',
-  components: {LineLoader, SvgDownload, BoxCardBackLine},
+  components: {BoxCardBackLine, LineLoader},
   props: {
     company: {
       type: Object,

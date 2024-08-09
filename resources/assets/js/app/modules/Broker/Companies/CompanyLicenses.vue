@@ -42,7 +42,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 
 export default {
   name: 'CompanyLicenses',

@@ -11,7 +11,7 @@
         <div class="intro-y col-span-12 text-right">
             <span v-tooltip="{content: 'Скачать список победителей'}">
               <a
-                :href="$server.downloadUrl('/broker/winners/excel?'+ stringifyFilter)"
+                :href="$server.downloadUrl('/api/broker/winners/excel?'+ stringifyFilter)"
                 target="_blank"
                 class="text-inherit btn btn-sm"
               >

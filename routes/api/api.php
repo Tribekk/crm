@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\Bids\Documents\DocumentController;
 use App\Http\Controllers\Api\Bids\Documents\IndividualDocumentController;
 use App\Http\Controllers\Api\Bids\Documents\OfferDocumentController;
 use App\Http\Controllers\Api\Bids\PurchaseController;
+use App\Http\Controllers\Api\Broker\CompaniesController;
+use App\Http\Controllers\Api\Broker\WinnersController;
 use App\Http\Controllers\Api\Directory\BankDirectoryController;
 use App\Http\Controllers\Api\Entity\EntityController;
 use App\Http\Controllers\Api\GosBaseWinnersController;
@@ -115,6 +117,44 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             ->group(function () {
                 Route::get('address', [AddressController::class, 'getAddressSuggestions']);
                 Route::get('fms-unit', [AddressController::class, 'getFmsUnitSuggestions']);
+            });
+    });
+
+    Route::prefix('broker')->group(function () {
+        Route::post('companies', [CompaniesController::class, 'index']);
+        Route::get('company/find/{inn}/{ogrn?}', [CompaniesController::class, 'find']);
+        Route::prefix('company')
+            ->group(static function () {
+                Route::get('{id}', [CompaniesController::class, 'get']);
+                Route::get('{id}/balance', [CompaniesController::class, 'balance']);
+                Route::get('{id}/balance/document/{year}', [CompaniesController::class, 'balanceDocument']);
+                Route::get('{id}/tax', [CompaniesController::class, 'tax']);
+                Route::get('{id}/tax-arrears', [CompaniesController::class, 'taxArrears']);
+                Route::get('{id}/founders', [CompaniesController::class, 'founders']);
+                Route::get('{id}/licenses', [CompaniesController::class, 'licenses']);
+                Route::get('{id}/contacts', [CompaniesController::class, 'contacts']);
+                Route::get('{id}/contracts', [CompaniesController::class, 'contracts']);
+                Route::get('{id}/legal-cases', [CompaniesController::class, 'legalCases']);
+                Route::get('{id}/account-suspensions', [CompaniesController::class, 'accountSuspensions']);
+                Route::get('{id}/employee', [CompaniesController::class, 'employee']);
+                Route::get('{id}/directors', [CompaniesController::class, 'directors']);
+                Route::get('{id}/bank-registry', [CompaniesController::class, 'bankRegistry']);
+                Route::get('{id}/msp-supports', [CompaniesController::class, 'mspSupports']);
+                Route::get('{id}/rnp', [CompaniesController::class, 'rnp']);
+                Route::get('{id}/cbr-black-list', [CompaniesController::class, 'cbrBlackList']);
+                Route::get('{id}/federal-messages', [CompaniesController::class, 'federalMessages']);
+                Route::get('{id}/federal-messages/{messageId}/document/{documentId}/download', [CompaniesController::class, 'federalMessageDocumentDownload']);
+                Route::get('{id}/events', [CompaniesController::class, 'events']);
+                Route::get('{id}/sanction', [CompaniesController::class, 'sanction']);
+                Route::get('{id}/seller', [CompaniesController::class, 'seller']);
+                Route::get('{id}/scoring', [CompaniesController::class, 'scoring']);
+            });
+
+        Route::post('winners', [WinnersController::class, 'index']);
+        Route::get('winners/excel', [WinnersController::class, 'excel']);
+        Route::prefix('winner')
+            ->group(static function () {
+                Route::get('{id}', [WinnersController::class, 'get']);
             });
     });
 });

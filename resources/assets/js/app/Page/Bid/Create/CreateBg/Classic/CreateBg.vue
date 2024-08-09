@@ -352,7 +352,6 @@ import SvgAccept from "@app/components/svg/SvgAccept.vue";
 import {ContractTypesEnum} from "@/js/api/Enums/ContractTypesEnum";
 import {format} from "date-fns";
 import ApiBidService from "@/js/api/BidService";
-import ReturnRoute from "@app/Page/Bid/Create/_components/ReturnRoute.vue";
 import CreateProductHeader from "@app/Page/Bid/Create/_components/CreateProductHeader.vue";
 
 localize("ru_not", ru_not);
@@ -391,7 +390,6 @@ export default {
   name: "CreateBg",
   components: {
     CreateProductHeader,
-    ReturnRoute,
     SvgAccept, YoCheckbox, YoDatePicker,
     SvgSuccess,
     ValidationProvider,
@@ -434,6 +432,15 @@ export default {
   },
   created() {
     this.minDate = format(new Date(), "yyyy-MM-dd");
+    const query = this.$route.query;
+    if (query?.principalInn) {
+      this.bid.entity.inn = query?.principalInn || null;
+      this.entityInnChange();
+    }
+    if (query?.purchase) {
+      this.bid.purchase = query?.purchase || null;
+      this.purchaseChange();
+    }
   },
   computed: {
     bgTypes() {

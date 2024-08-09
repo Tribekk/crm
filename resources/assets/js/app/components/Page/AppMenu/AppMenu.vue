@@ -42,8 +42,9 @@
                 <i class="pi pi-list text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title flex">
                   Рассмотрение
-                  <div v-tooltip="{content:'Количество направленных заявок'}" v-if="bidPassedCount !== -1" class="ml-4 badge badge-info badge-circle">
-                    {{ bidPassedCount < 100 ? bidPassedCount  : 99 }}
+                  <div v-tooltip="{content:'Количество направленных заявок'}" v-if="bidPassedCount !== -1"
+                       class="ml-4 badge badge-info badge-circle">
+                    {{ bidPassedCount < 100 ? bidPassedCount : 99 }}
                   </div>
                 </h4>
               </div>
@@ -205,7 +206,7 @@
         <!-- База компаний -->
         <li class="navigation-list-item">
           <div class="navigation-list-item__block">
-            <router-link :to="{name:'bid-list'}" class="navigation-list-item-button">
+            <router-link :to="{name:'broker-companies'}" class="navigation-list-item-button">
               <div class="navigation-list-item-button-wrapper">
                 <i class="pi pi-building text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title">
@@ -218,7 +219,7 @@
         <!-- Победы -->
         <li class="navigation-list-item">
           <div class="navigation-list-item__block">
-            <router-link :to="{name:'manager-bid-list'}" class="navigation-list-item-button">
+            <router-link :to="{name:'broker-winners'}" class="navigation-list-item-button">
               <div class="navigation-list-item-button-wrapper">
                 <i class="pi pi-briefcase text-black text-xl mr-2"></i>
                 <h4 class="navigation-list-item-button__title flex">

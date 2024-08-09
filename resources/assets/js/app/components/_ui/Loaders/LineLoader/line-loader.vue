@@ -36,7 +36,8 @@
 .loader__element:before {
   content: '';
   display: block;
-  background-color: rgb(var(--color-primary));
+  background: rgb(245,47,169);
+  background: linear-gradient(90deg, rgba(245,47,169,1) 0%, rgba(25,190,244,1) 100%);
   height: 5px;
   width: 0;
   animation: getWidth 3s ease-in infinite;

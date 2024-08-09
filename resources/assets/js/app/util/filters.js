@@ -1,3 +1,8 @@
+export function numberFilter(value) {
+  if(!value) return '0'
+
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+}
 export function priceFilter(value, round = true) {
   if(!value) return '0,00'
   let val = (value/1).toFixed(2).replace('.', ',')

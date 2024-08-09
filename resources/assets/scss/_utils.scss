@@ -16,6 +16,12 @@
     }
 }
 
+.inline-block {
+    display: inline-block;
+    &.vertical-align-middle {
+        vertical-align: middle;
+    }
+}
 
 @media (max-width: 480px) {
   ._hide_sm {

@@ -17,7 +17,7 @@
         </a>
       </div>
     </div>
-    <div 
+    <div
       v-if="$store.getters['user/hasPermission'](['agents.change-curator']) && curators.length > 0"
       class="mt-3"
     >
@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import { phoneFilter } from "@/util/filters";
+import { phoneFilter } from "@app/util/filters";
 import mixin from "@/modules/Admin/Agents/Show/mixin";
 import ApiCuratorService from "@/api/Admin/CuratorService";
 import SvgPhone from "@/components/svg/SvgPhone";
@@ -66,7 +66,7 @@ export default {
     this.loadCurators()
     this.curator = this.agent.curator ? this.agent.curator.id : null
   },
- 
+
   methods: {
     async loadCurators() {
       const data = await ApiCuratorService.getAllCurators();

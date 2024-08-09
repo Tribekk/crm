@@ -84,7 +84,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {priceFilter} from "@/util/filters";
+import {priceFilter} from "@app/util/filters";
 import SvgCheckCircle from "@/components/svg/SvgCheckCircle.vue";
 import SvgLocation from "@/components/svg/SvgLocation.vue";
 import SvgUser from "@/components/svg/SvgUser.vue";

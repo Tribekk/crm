@@ -190,7 +190,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {boolFilter, priceFilter} from "@/util/filters";
+import {boolFilter, priceFilter} from "@app/util/filters";
 import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
 
 export default {

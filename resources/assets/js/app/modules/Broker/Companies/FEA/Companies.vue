@@ -127,7 +127,7 @@
 import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {format, parseISO} from "date-fns";
 import YoNumberItemsPerPage from "@/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
-import BrokerCompanyService from "@/api/Broker/CompanyService";
+import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import SmartFilter from "@/App/Admin/Pages/Broker/_components/SmartFilter.vue";
 import YoTableResultNotFound from "@/components/_ui/YoTable/YoTableResultNotFound.vue";
 import SvgClipboard from "@/components/svg/SvgClipboard.vue";

@@ -429,7 +429,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {priceFilter, priceStringFilter} from "@/util/filters";
+import {priceFilter, priceStringFilter} from "@app/util/filters";
 import SvgQuestionInCircle from "@/components/svg/SvgQuestionInCircle.vue";
 import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
 

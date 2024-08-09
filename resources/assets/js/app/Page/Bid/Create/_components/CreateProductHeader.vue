@@ -3,7 +3,7 @@
     <div class="full-width__inner">
       <div class="create-bid-dashboard">
         <div class="create-bid-dashboard-content">
-          <return-route/>
+          <return-route route="create-bid" title="В каталог"/>
           <div class="create-bid-dashboard-card">
             <h1 class="create-bid-dashboard-title">
               {{ title }}
@@ -57,11 +57,14 @@
 </template>
 
 <script>
-import ReturnRoute from "@app/Page/Bid/Create/_components/ReturnRoute.vue";
+
+import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
 
 export default {
   name: "CreateProductHeader",
-  components: {ReturnRoute},
+  components: {
+    ReturnRoute
+  },
   props: {
     title: {
       type: String,

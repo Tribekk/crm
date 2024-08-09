@@ -605,9 +605,9 @@
 
 <script>
 import { format, parseISO } from "date-fns";
-import { numberFilter, priceFilter, priceStringFilter } from "@/util/filters";
+import { numberFilter, priceFilter, priceStringFilter } from "@app/util/filters";
 import BoxCardBackLine from "@/App/Admin/Pages/Analytics/_components/BoxCardBackLine.vue";
-import BrokerCompanyService from "@/api/Broker/CompanyService";
+import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import SvgDownload from "@/components/svg/SvgDownload.vue";
 import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
 

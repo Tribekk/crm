@@ -163,7 +163,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {priceFilter} from "@/util/filters";
+import {priceFilter} from "@app/util/filters";
 import YoField from "@/components/_ui/YoField.vue";
 import YoSelect from "@/components/_ui/YoSelect.vue";
 import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";

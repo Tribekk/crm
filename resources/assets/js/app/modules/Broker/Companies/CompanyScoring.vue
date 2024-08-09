@@ -35,7 +35,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {numberFilter} from "@/util/filters";
+import {numberFilter} from "@app/util/filters";
 import LineLoader from "@/components/_ui/Loaders/LineLoader/line-loader.vue";
 
 export default {

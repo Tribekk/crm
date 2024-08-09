@@ -181,7 +181,6 @@ import SvgAccept from "@app/components/svg/SvgAccept.vue";
 import {ContractTypesEnum} from "@/js/api/Enums/ContractTypesEnum";
 import {format} from "date-fns";
 import ApiBidService from "@/js/api/BidService";
-import ReturnRoute from "@app/Page/Bid/Create/_components/ReturnRoute.vue";
 import CreateProductHeader from "@app/Page/Bid/Create/_components/CreateProductHeader.vue";
 
 localize("ru_not", ru_not);
@@ -220,7 +219,6 @@ export default {
   name: "CreateCredit",
   components: {
     CreateProductHeader,
-    ReturnRoute,
     SvgAccept, YoCheckbox, YoDatePicker,
     SvgSuccess,
     ValidationProvider,

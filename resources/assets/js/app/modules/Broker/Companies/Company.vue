@@ -334,7 +334,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import BrokerCompanyService from "@/api/Broker/CompanyService";
+import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import SvgBriefcase from "@/components/svg/SvgBriefcase.vue";
 import SvgFinance from "@/components/svg/SvgFinance.vue";
 import SvgUser from "@/components/svg/SvgUser.vue";

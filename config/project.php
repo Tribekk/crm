@@ -1,4 +1,5 @@
 <?php
+$env = env('APP_ENV');
 
 return [
     'bid' => [
@@ -102,7 +103,7 @@ return [
             'id' => 'G-BB60PLV9T3',
         ],
         'yandex' => [
-            'enabled' => true,
+            'enabled' => $env === 'production' ? env('YANDEX_METRIC_ENABLED', true) : env('YANDEX_METRIC_ENABLED', false),
             'id' => '95640505',
             'clickmap' => true,
             'trackLinks' => true,

@@ -24,6 +24,8 @@ use App\Enums\AccountingTypeEnum;
 use App\Enums\PledgeTypeEnum;
 use App\Models\Casts\Person\CastExtraPledgeType;
 use Ramsey\Uuid\Uuid;
+use Database\Factories\EntityFactory;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * Принципал
@@ -167,6 +169,8 @@ class Entity extends Model
     public $timestamps = false;
 
     protected $guarded = ['id'];
+
+    protected $table = 'entities';
 
     protected $casts = [
         'legal_address' => CastAddress::class,
@@ -320,5 +324,10 @@ class Entity extends Model
     public function uniqueIds(): array
     {
         return ['id'];
+    }
+
+    protected static function newFactory(): Factory
+    {
+        return EntityFactory::new();
     }
 }

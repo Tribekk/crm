@@ -34,6 +34,7 @@ return new class extends Migration
             $table->smallInteger('sig_flag')->default(0)->comment('Статус подписания акта');
             $table->json('confirmed')->default('{}')->comment('Валидность подписей актов');
             $table->boolean('is_paid')->comment('Было оплачено')->nullable();
+            $table->dropColumn('commission_tax');
         });
     }
 };

@@ -82,6 +82,18 @@
 
 /* Button Colors */
 
+.btn-light {
+    border-color: initial;
+    background-color: initial;
+    color: rgb(var(--text-primary));
+    box-shadow: none;
+
+    &:hover {
+        border-color: initial;
+        background-color: rgb(var(--color-gray-100) / var(--yo-bg-opacity));
+    }
+}
+
 .btn-primary {
     --yo-border-opacity: 1;
     border-color: rgb(var(--color-primary) / var(--yo-border-opacity));

@@ -83,6 +83,14 @@ html.dark, .dark body {
         background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
     }
 
+    &.badge-warning {
+        background-color: rgb(var(--color-warning) / var(--yo-bg-opacity));
+    }
+
+    &.badge-danger {
+        background-color: rgb(var(--color-danger) / var(--yo-bg-opacity));
+    }
+
     &.badge-info {
         background-color: rgb(var(--color-info));
         color: rgb(var(--color-black));

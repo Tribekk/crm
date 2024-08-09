@@ -434,6 +434,15 @@ export default {
   },
   created() {
     this.minDate = format(new Date(), "yyyy-MM-dd");
+    const query = this.$route.query;
+    if (query?.principalInn) {
+      this.bid.entity.inn = query?.principalInn || null;
+      this.entityInnChange();
+    }
+    if (query?.purchase) {
+      this.bid.purchase = query?.purchase || null;
+      this.purchaseChange();
+    }
   },
   computed: {
     bgTypes() {

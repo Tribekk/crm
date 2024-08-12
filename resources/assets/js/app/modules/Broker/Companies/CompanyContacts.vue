@@ -19,14 +19,14 @@
             <tr v-for="(contact, keyContact) in director.contacts" :key="'contact-' + keyContact">
               <template v-if="contact.type === 'phone'">
                 <td>
-                  <a :href="`tel:${contact.value}`" title="Позвонить" target="_blank">
+                  <a :href="`tel:${contact.value}`" title="Позвонить" target="_blank" class="text-black">
                     {{ contact.value | phoneFilter }}
                   </a>
                 </td>
               </template>
               <template v-if="contact.type === 'email'">
                 <td>
-                  <a :href="`mailto:${contact.value}`" title="Написать" target="_blank">
+                  <a :href="`mailto:${contact.value}`" title="Написать" target="_blank" class="text-black">
                     {{ contact.value }}
                   </a>
                 </td>
@@ -52,14 +52,14 @@
             <tr v-for="(contact, keyContact) in director.contacts" :key="'contact-' + keyContact">
               <template v-if="contact.type === 'phone'">
                 <td>
-                  <a :href="`tel:${contact.value}`" title="Позвонить" target="_blank">
+                  <a :href="`tel:${contact.value}`" title="Позвонить" target="_blank" class="text-black">
                     {{ contact.value | phoneFilter }}
                   </a>
                 </td>
               </template>
               <template v-if="contact.type === 'email'">
                 <td>
-                  <a :href="`mailto:${contact.value}`" title="Написать" target="_blank">
+                  <a :href="`mailto:${contact.value}`" title="Написать" target="_blank" class="text-black">
                     {{ contact.value }}
                   </a>
                 </td>
@@ -81,19 +81,19 @@
             <tbody>
             <tr v-for="(phone, i) in phones" :key="i">
               <td>
-                <a :href="`tel:${phone.value}`" title="Позвонить" target="_blank">
+                <a :href="`tel:${phone.value}`" title="Позвонить" target="_blank" class="text-black">
                   {{ phone.value | phoneFilter }}
                 </a>
               </td>
               <td>
-                <img v-if="phone.is_telegram" src="/icons/telegram.png" width="20" height="20"/>
+                <img v-if="phone.is_telegram" src="@/images/icons/telegram.png" width="20" height="20"/>
                 <a v-if="phone.is_whatsapp" :href="`https://api.whatsapp.com/send?phone=${phone.value}`"
-                   title="Перейти в чат" target="_blank" class="pointer">
-                  <img src="/icons/whatsapp.png" width="20" height="20"/>
+                   title="Перейти в чат" target="_blank" class="pointer text-black">
+                  <img src="@/images/icons/whatsapp.png" width="20" height="20"/>
                 </a>
                 <a v-if="phone.is_viber" :href="`viber://chat?number=+${phone.value}`" title="Перейти в чат"
-                   target="_blank" class="pointer">
-                  <img src="/icons/viber.png" width="20" height="20"/>
+                   target="_blank" class="pointer text-black">
+                  <img src="@/images/icons/viber.png" width="20" height="20"/>
                 </a>
               </td>
             </tr>
@@ -113,7 +113,7 @@
             <tbody>
             <tr v-for="(email, i) in emails" :key="i">
               <td>
-                <a :href="`mailto:${email.value}`" title="Написать" target="_blank">
+                <a :href="`mailto:${email.value}`" title="Написать" target="_blank" class="text-black">
                   {{ email.value }}
                 </a>
               </td>
@@ -134,7 +134,7 @@
             <tbody>
             <tr v-for="(contact, i) in other" :key="i">
               <td>
-                <a :href="contact.value" target="_blank">
+                <a :href="contact.value" target="_blank" class="text-black">
                   {{ contact.value }}
                 </a>
               </td>

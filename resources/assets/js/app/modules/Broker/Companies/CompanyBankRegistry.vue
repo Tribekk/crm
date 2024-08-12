@@ -14,28 +14,44 @@
           <div v-if="isEmpty" class="alert alert-secondary">
             Для данной организации информация отсутствует
           </div>
-          <table v-else class="intro-y table table-report max-md:table-adaptive w-full mt-6 sm:mt-0 ">
-            <thead>
-            <tr>
-              <th>Банк</th>
-              <th>Сумма</th>
-              <th>НМЦК</th>
-              <th>Закупка</th>
-              <th>ФЗ</th>
-              <th>Дата выдачи</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr v-for="(item, i) in registry" :key="i">
-              <td>{{ item.bank_name }}</td>
-              <td>{{ item.sum | priceFilter }}</td>
-              <td>{{ item.max_price | priceFilter }}</td>
-              <td>{{ item.purchase }}</td>
-              <td>{{ item.fz | fzFormat }}</td>
-              <td>{{ item.release_date | dateFormat }}</td>
-            </tr>
-            </tbody>
-          </table>
+          <template v-else>
+            <div v-for="(item, i) in registry" :key="i" class="box mt-4">
+              <div class="flex items-center px-5 py-5 sm:py-3 border-b justify-space-between">
+                <div>
+                  <b>№{{ item.purchase }}</b>
+                </div>
+                <div class="text-right">
+                  <small class="badge mt-2">{{ item.fz | fzFormat }}</small>
+                </div>
+              </div>
+              <div class="p-5">
+                <div class="flex gap-4">
+                  <div class="flex flex-column gap-1 mt-2">
+                    <small>Банк</small>
+                    <b>{{ item.bank_name }}</b>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <div class="flex flex-column gap-1 mt-2">
+                    <small>Сумма, руб.</small>
+                    <b>{{ item.sum | priceFilter }}</b>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <div class="flex flex-column gap-1 mt-2">
+                    <small>НМЦК, руб.</small>
+                    <b>{{ item.max_price | priceFilter }}</b>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <div class="flex flex-column gap-1 mt-2">
+                    <small>Дата выдачи</small>
+                    <b>{{ item.release_date | dateFormat }}</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </template>
         </div>
       </div>
     </template>

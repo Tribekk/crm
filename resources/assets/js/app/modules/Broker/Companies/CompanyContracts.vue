@@ -14,31 +14,42 @@
           <div v-if="isEmpty" class="alert alert-secondary">
             Для данной организации информация отсутствует
           </div>
-          <table v-else class="intro-y table table-report max-md:table-adaptive w-full mt-6 sm:mt-0 ">
-            <thead>
-            <tr>
-              <th>Контракт</th>
-              <th>Сумма, руб.</th>
-              <th>Номер уведомления</th>
-              <th>Регион</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr v-for="(contract, i) in contracts" :key="i">
-              <td>
-                №{{ contract.reg_number }}<br/>
-                <small>от {{ contract.start_date | dateFormat }}</small>
-                <small v-if="contract.end_date"> по {{ contract.end_date | dateFormat }}</small>
-                <span v-html="contractStatus(contract)"></span>
-              </td>
-              <td>
-                {{ contract.sum | priceFilter }}
-              </td>
-              <td>{{ contract.notification_number }}</td>
-              <td>{{ contract.region }}</td>
-            </tr>
-            </tbody>
-          </table>
+          <template v-else>
+            <div v-for="(contract, i) in contracts" :key="i" class="box mt-4">
+              <div class="flex items-center px-5 py-5 sm:py-3 border-b justify-space-between">
+                <div>
+                  <b>№{{ contract.reg_number }}</b>
+                  <small class="text-gray-500 ml-2 mr-1 vertical-align-middle">
+                    от {{ contract.start_date | dateFormat }}
+                  </small>
+                  <small class="text-gray-500 vertical-align-middle" v-if="contract.end_date">
+                    по {{ contract.end_date | dateFormat }}
+                  </small>
+                </div>
+                <div v-html="contractStatus(contract)" class="text-right"></div>
+              </div>
+              <div class="p-5">
+                <div class="flex gap-4">
+                  <div class="flex flex-column gap-1 mt-2">
+                    <small>Номер уведомления</small>
+                    <b>{{ contract.notification_number }}</b>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <div class="flex flex-column gap-1 mt-2">
+                    <small>Регион</small>
+                    <b>{{ contract.region }}</b>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <div class="flex flex-column gap-1 mt-2">
+                    <small>Сумма, руб.</small>
+                    <b>{{ contract.sum | priceFilter }}</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </template>
         </div>
       </div>
     </template>
@@ -76,11 +87,11 @@ export default {
       }
       switch (contract.status_code) {
         case 'ET':
-          return `<small class="tag tag_bg-warning mt-2">${contract.status_text}</small>`;
+          return `<small class="badge badge-warning mt-2">${contract.status_text}</small>`;
         case 'EC':
-          return `<small class="tag tag_bg-success mt-2">${contract.status_text}</small>`;
+          return `<small class="badge badge-success mt-2">${contract.status_text}</small>`;
         default:
-          return `<small class="tag tag_bg-default mt-2">${contract.status_text ?? contract.status ?? ''}</small>`;
+          return `<small class="badge badge-default mt-2">${contract.status_text ?? contract.status ?? ''}</small>`;
       }
     },
   },

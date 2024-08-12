@@ -60,8 +60,6 @@
                     <b>{{ founder.person.country }}</b>
                   </div>
                 </div>
-              </div>
-              <div>
                 <div class="flex gap-4">
                   <div class="flex flex-column gap-1 mt-2">
                     <small>Бенефициарный владелец</small>

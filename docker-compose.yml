@@ -9,12 +9,13 @@ services:
             dockerfile: ./_docker/app/Dockerfile
         image: yobox-box-app
         tty: true
-        container_name: yobox-box-app
+        container_name: ${DOCKER_APP_CONTAINER_NAME:-yobox-box-app}
         restart: unless-stopped
         working_dir: /var/www/
         volumes:
             - ./_docker/app/php.ini:/usr/local/etc/php/php.ini
             - ./:/var/www
+            - ./_docker/app/.bashrc:/home/yofin-box/.bashrc
 
         networks:
             - yobox-box

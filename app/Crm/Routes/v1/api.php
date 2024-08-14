@@ -1,0 +1,41 @@
+<?php
+
+use App\Crm\Modules\Company\Http\Controllers\CompanyController;
+use App\Crm\Modules\Deal\Http\Controllers\DealController;
+use App\Crm\Modules\Boards\Http\Controllers\BoardController;
+use Illuminate\Support\Facades\Route;
+
+Route::group(['middleware' => 'auth:sanctum'], static function () {
+
+    Route::get('companies', [CompanyController::class, 'list'])->name('crm.companies.list');
+    Route::prefix('company')->group(static function () {
+        Route::post('', [CompanyController::class, 'store'])->name('crm.company.store');
+
+        Route::prefix('{company}')->group(static function () {
+            Route::delete('', [CompanyController::class, 'deleteCompany'])->name('crm.company.destroy');
+        });
+    });
+
+    Route::get('boards', [BoardController::class, 'list'])->name('crm.boards.list');
+    Route::prefix('board')->group(static function () {
+        Route::prefix('{board}')->group(static function () {
+            Route::get('', [BoardController::class, 'show'])->name('crm.board.show');
+            Route::get('deals', [BoardController::class, 'getDeals'])->name('crm.board.deals');
+        });
+    });
+
+    Route::prefix('deals')->group(static function () {
+        Route::get('', [DealController::class, 'list'])->name('crm.deals.list');
+        Route::get('possible-responsible-users', [DealController::class, 'getPossibleResponsibleUsers'])->name('crm.deals.possible-responsible-users');
+    });
+
+    Route::prefix('deal')->group(static function () {
+        Route::post('', [DealController::class, 'store'])->name('crm.deal.store');
+
+        Route::prefix('{deal}')->group(static function () {
+            Route::get('', [DealController::class, 'show'])->name('crm.deal.show');
+            Route::post('state', [DealController::class, 'changeState'])->name('crm.deal.change-state');
+            Route::delete('', [DealController::class, 'deleteDeal'])->name('crm.deal.destroy');
+        });
+    });
+});

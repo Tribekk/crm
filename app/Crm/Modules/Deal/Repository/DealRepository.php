@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Crm\Modules\Deal\Repository;
+
+use App\Crm\Models\CrmDeal;
+use App\Crm\Modules\Base\Repository\AbstractRepository;
+use App\Crm\Modules\Deal\Dto\ChangeStateDto;
+use App\Crm\Modules\Deal\Dto\CreateDealDto;
+use Illuminate\Contracts\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
+
+class DealRepository extends AbstractRepository
+{
+    public function getModelClass(): string
+    {
+        return CrmDeal::class;
+    }
+
+    public function create(CreateDealDto $dto): CrmDeal
+    {
+        /** @var CrmDeal $model */
+        $model = $this->performCreate($dto);
+
+        return $model;
+    }
+
+    public function getAllWithRelationsByBoardId(string $boarId): Collection
+    {
+        return $this->getAllWithRelationsBuilder()
+            ->select('crm_deals.*')
+            ->join('crm_boards', 'crm_boards.id', '=', 'crm_deals.board_id')
+            ->where('crm_deals.board_id', $boarId)
+            ->get();
+    }
+
+    public function getAllWithRelations(): Collection
+    {
+        return $this->getAllWithRelationsBuilder()->get();
+    }
+
+    public function changeState(ChangeStateDto $dto): void
+    {
+        $this->performUpdateById($dto);
+    }
+
+    private function getAllWithRelationsBuilder(): Builder
+    {
+        return $this->getQuery()
+            ->with(['company.entity', 'board', 'responsibleUser']);
+    }
+}

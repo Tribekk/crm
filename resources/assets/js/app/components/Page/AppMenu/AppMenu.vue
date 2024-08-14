@@ -202,6 +202,28 @@
         </li>
       </ul>
 
+      <!-- CRM -->
+      <ul
+        v-if="hasCrmBoards"
+        class="app-menu__navigation-list app-menu__navigation-block mt-4"
+      >
+        <li
+          v-for="board in crmBoards"
+          class="navigation-list-item"
+        >
+          <div class="navigation-list-item__block">
+            <router-link :to="{name:'board', params: {id: board.id}}" class="navigation-list-item-button">
+              <div class="navigation-list-item-button-wrapper">
+                <i class="pi pi-angle-right text-black text-xl mr-2"></i>
+                <h4 class="navigation-list-item-button__title">
+                  {{ board.title }}
+                </h4>
+              </div>
+            </router-link>
+          </div>
+        </li>
+      </ul>
+
       <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- База компаний -->
         <li class="navigation-list-item">
@@ -248,6 +270,12 @@ export default {
   computed: {
     ...mapGetters('user', ['isAdmin', 'hasPermission']),
     ...mapGetters('common', ['bidPassedCount']),
+    ...mapGetters({
+      crmBoards: 'crm/boards',
+    }),
+    hasCrmBoards() {
+      return this.crmBoards.length > 0;
+    },
   },
   mounted() {
     this.loadBidStatusesCount();

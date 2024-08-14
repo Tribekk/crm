@@ -9,7 +9,10 @@
     <app-header/>
     <main class="page-body">
       <app-menu/>
-      <div class="page-content">
+      <div
+        class="page-content"
+        :class="classes"
+      >
         <transition name="fade">
           <router-view></router-view>
         </transition>
@@ -26,6 +29,7 @@ import AppHeader from "@app/components/Page/AppHeader.vue";
 import AppMenu from "@app/components/Page/AppMenu";
 import BirthdayNotification from "@app/components/Business/Notification/BirthdayNotification.vue";
 import BitrixWidget from "@app/components/BitrixWidget.vue";
+import {register as registerCrmStore} from "./store/crm";
 
 export default {
   name: 'BasePage',
@@ -35,10 +39,20 @@ export default {
     AppMenu,
     AppHeader,
   },
+  computed: {
+    classes() {
+      return {
+        'overflow-x-auto': this.$route.name === 'board'
+      }
+    }
+  },
   created() {
     document.documentElement.classList.add('design-v2');
     document.body.classList.add('bg_gray');
     //document.documentElement.classList.add('bg_gray');
+
+    registerCrmStore(this.$store);
+    this.$store.dispatch('crm/loadBoards');
   }
 };
 </script>

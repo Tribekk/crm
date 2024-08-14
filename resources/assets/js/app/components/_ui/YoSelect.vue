@@ -110,3 +110,8 @@ export default {
   }
 }
 </script>
+<style scoped lang="scss">
+.yo-select select {
+  color: black;
+}
+</style>

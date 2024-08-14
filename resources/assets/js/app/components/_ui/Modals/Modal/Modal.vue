@@ -21,6 +21,14 @@
             v-click-outside="onClickOutsideModal"
             class="modal-content"
           >
+            <button
+              v-if="leftClose"
+              @click="hide()"
+              type="button"
+              class="close-left"
+            >
+              <svg-x/>
+            </button>
             <div v-if="$slots['title']" class="modal-header">
               <h5 class="modal-title" :class="[title.align]">
                 <slot name="title"></slot>
@@ -85,7 +93,10 @@ export default {
     },
     position: {
       default: 'center'
-    }
+    },
+    leftClose: {
+      default: false
+    },
   },
   data() {
     return {

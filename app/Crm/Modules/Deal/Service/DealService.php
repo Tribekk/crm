@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Crm\Modules\Deal\Service;
+
+use App\Crm\Models\CrmComment;
+use App\Crm\Models\CrmDeal;
+use App\Crm\Modules\Company\Service\CompanyService;
+use App\Crm\Modules\Deal\Dto\AddCommentDto;
+use App\Crm\Modules\Deal\Dto\ChangeStateDto;
+use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
+use App\Crm\Modules\Deal\Events\DealCreated;
+use App\Crm\Modules\Deal\Events\DealUpdated;
+use App\Crm\Modules\Deal\Repository\DealRepository;
+
+class DealService
+{
+    public function __construct(
+        private readonly DealRepository $dealRepository,
+        private readonly CompanyService $companyService,
+    )
+    {
+    }
+
+    public function create(SaveDealDto $dto): CrmDeal
+    {
+        $deal = new CrmDeal();
+
+        $deal->stackEvent(new DealCreated($deal, $dto->currentUser->id));
+        $deal->creator_user_id = $dto->currentUser->id;
+
+        return $this->performUpdate($deal, $dto);
+    }
+
+    public function update(CrmDeal $deal, SaveDealDto $dto): CrmDeal
+    {
+        $deal->stackEvent(new DealUpdated($deal, $dto->currentUser->id));
+
+        return $this->performUpdate($deal, $dto);
+    }
+
+    public function changeState(CrmDeal $deal, ChangeStateDto $dto): void
+    {
+        # TODO: логирование
+        $this->dealRepository->changeState($dto);
+    }
+
+    public function addComment(CrmDeal $deal, AddCommentDto $dto): void
+    {
+        $deal->comments()->create($dto->toArray());
+    }
+
+    private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
+    {
+        $company = $this->companyService->updateOrCreate($dto->toSaveCompanyDto());
+
+        $deal->title = $dto->title;
+        $deal->sum = $dto->sum;
+        $deal->board_id = $dto->board->id;
+        $deal->state = $dto->state;
+        $deal->company_id = $company->id;
+        $deal->responsible_user_id = $dto->responsibleUser->id;
+
+        $deal->save();
+
+        return $deal;
+    }
+}

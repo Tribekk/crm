@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Crm\Modules\Deal\Http\Controllers;
+
+use App\Crm\Models\CrmDeal;
+use App\Crm\Modules\Base\Http\Resources\HistoryRecordResource;
+use App\Crm\Modules\Base\Repository\UserRepository;
+use App\Crm\Modules\Deal\Http\Requests\AddCommentRequest;
+use App\Crm\Modules\Deal\Http\Requests\ChangeStateRequest;
+use App\Crm\Modules\Deal\Http\Requests\CreateDealRequest;
+use App\Crm\Modules\Deal\Http\Requests\SaveDealRequest;
+use App\Crm\Modules\Deal\Http\Resources\CreateDealResource;
+use App\Crm\Modules\Deal\Http\Resources\DealResource;
+use App\Crm\Modules\Deal\Http\Resources\ResponsibleUserResource;
+use App\Crm\Modules\Deal\Repository\DealRepository;
+use App\Crm\Modules\Deal\Service\DealService;
+use App\Http\ApiResponse;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
+
+class DealController extends Controller
+{
+
+    public function show(CrmDeal $deal): JsonResponse
+    {
+        return ApiResponse::success(new DealResource($deal));
+    }
+
+    public function createDeal(SaveDealRequest $request, DealService $dealService): JsonResponse
+    {
+        $deal = $dealService->create($request->toSaveDealDto());
+
+        return ApiResponse::success(new DealResource($deal));
+    }
+
+    public function updateDeal(CrmDeal $deal, SaveDealRequest $request, DealService $dealService): JsonResponse
+    {
+        $dealService->update($deal, $request->toSaveDealDto());
+
+        return ApiResponse::success();
+    }
+
+    public function getPossibleResponsibleUsers(UserRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(ResponsibleUserResource::collection($repository->getAll()));
+    }
+
+    public function list(DealRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(DealResource::collection($repository->getAllWithRelations()));
+    }
+
+    public function changeState(
+        CrmDeal            $deal,
+        ChangeStateRequest $request,
+        DealService        $dealService,
+    ): JsonResponse
+    {
+        $dealService->changeState($deal, $request->toChangeStateDto());
+
+        return ApiResponse::success();
+    }
+
+    public function deleteDeal(CrmDeal $deal, DealRepository $repository): JsonResponse
+    {
+        $repository->performDeleteById($deal->id);
+
+        return ApiResponse::success();
+    }
+
+    public function getHistory(CrmDeal $deal, DealRepository $repository): JsonResponse
+    {
+        $history = $repository->getHistory($deal);
+
+        return ApiResponse::success(HistoryRecordResource::collection($history));
+    }
+
+    public function addComment(CrmDeal $deal, AddCommentRequest $request, DealService $service): JsonResponse
+    {
+        $service->addComment($deal, $request->toAddCommentDto());
+
+        return ApiResponse::success();
+    }
+
+}

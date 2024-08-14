@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Crm\Modules\Deal\Http\Requests;
+
+use App\Crm\Models\CrmBoard;
+use App\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
+use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
+use App\Http\Rules\InnRule;
+use App\Http\Rules\OgrnRule;
+use ClassTransformer\Hydrator;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class SaveDealRequest extends FormRequest
+{
+    public function rules(): array
+    {
+        /** @var CrmBoard $board */
+        $board = null;
+        $boardId = $this->post('board')['id'] ?? null;
+        $allowedStates = [];
+
+        if ($boardId) {
+            $board = CrmBoard::query()->find($boardId);
+        }
+
+        if ($board) {
+            $allowedStates = collect($board->type->getStates())->map(function (\BackedEnum $state) {
+                return $state->value;
+            });
+        }
+
+        return [
+            'title' => ['required', 'string'],
+            'sum' => ['required', 'numeric'],
+            'state' => ['required', 'string', Rule::in($allowedStates)],
+            'board.id' => ['required', 'string', function (string $attribute, string $boardId, \Closure $fail) use ($board) {
+                if (!$board) {
+                    $fail(__('Воронка не найдена'));
+                }
+            }],
+            'company.entity.inn' => ['required', 'string', new InnRule()],
+            'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
+            'company.entity.fullName' => ['required', 'string'],
+            'responsibleUser.id' => ['required', 'string', 'exists:users,id'],
+        ];
+    }
+
+    public function toSaveDealDto(): SaveDealDto
+    {
+        $dto = (new Hydrator())->create(SaveDealDto::class, $this->all());
+
+        $currentUser = new CurrentUser();
+        $currentUser->id = $this->user()->id;
+        $dto->currentUser = $currentUser;
+
+        return $dto;
+    }
+
+}

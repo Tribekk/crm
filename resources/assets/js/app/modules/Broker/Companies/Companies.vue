@@ -38,11 +38,11 @@
                   @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
                 >
-                  <svg-clipboard
+                  <i
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                     v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => company.short_name"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
-                    height="18"
                   />
                 </span>
               </div>
@@ -57,11 +57,11 @@
                   @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
                 >
-                  <svg-clipboard
+                  <i
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                     v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => company.inn"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
-                    height="18"
                   />
                 </span>
               </div>
@@ -73,11 +73,11 @@
                   @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
                 >
-                  <svg-clipboard
+                  <i
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                     v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => company.ogrn"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
-                    height="18"
                   />
                 </span>
               </div>
@@ -108,7 +108,6 @@
 <script>
 import {format, parseISO} from "date-fns";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
-import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
 import SvgUserPlus from "@app/components/svg/SvgUserPlus.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPagination.vue";
@@ -125,7 +124,6 @@ export default {
     YoCursorPagination,
     LineLoader,
     SvgUserPlus,
-    SvgClipboard,
   },
   data() {
     return {

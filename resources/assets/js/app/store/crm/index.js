@@ -10,6 +10,7 @@ const store = {
     currentBoardId: null,
     boards: [],
     deals: [],
+    idDealsLoaded: false,
     possibleResponsibleUsers: [],
   },
   getters: {
@@ -19,6 +20,7 @@ const store = {
     isCurrentBoardLoaded: (state, getters) => getters?.currentBoard?.id !== undefined,
     boards: state => state.boards,
     deals: state => state.deals,
+    idDealsLoaded: state => state.idDealsLoaded,
     possibleResponsibleUsers: state => state.possibleResponsibleUsers,
   },
   mutations: {
@@ -27,7 +29,10 @@ const store = {
     resetCurrentDeal: state => state.currentDeal = {},
     resetCurrentBoard: state => state.currentBoard = {},
     fillBoards: (state, payload) => state.boards = payload,
-    fillDeals: (state, payload) => state.deals = payload,
+    fillDeals: (state, payload) => {
+      state.deals = payload;
+      state.idDealsLoaded = true;
+    },
     fillPossibleResponsibleUsers: (state, payload) => state.possibleResponsibleUsers = payload,
   },
   actions: {

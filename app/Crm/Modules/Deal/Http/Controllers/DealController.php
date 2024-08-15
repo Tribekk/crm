@@ -41,7 +41,18 @@ class DealController extends Controller
 
     public function list(DealListRequest $request, DealRepository $repository): JsonResponse
     {
-        return ApiResponse::success(DealResource::collection($repository->getAllWithRelations($request->filter)));
+        $result = $repository->paginateAllWithRelations(
+            $request->filter,
+            $request->page ?? null,
+            $request->limit ?? null
+        );
+        return ApiResponse::success([
+            'items' => DealResource::collection($result),
+            'perPage' => $result->perPage(),
+            'currentPage' => $result->currentPage(),
+            'total' => $result->total(),
+            'lastPage' => $result->lastPage(),
+        ]);
     }
 
     public function changeState(

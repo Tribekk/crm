@@ -7,6 +7,7 @@ use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\CreateDealDto;
 use Illuminate\Contracts\Database\Eloquent\Builder;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 class DealRepository extends AbstractRepository
@@ -33,11 +34,30 @@ class DealRepository extends AbstractRepository
             ->get();
     }
 
+    /**
+     * @param array $filter
+     *
+     * @return Collection
+     */
     public function getAllWithRelations(array $filter = []): Collection
     {
         $builder = $this->getAllWithRelationsBuilder();
         $builder = $this->filter($builder, $filter);
         return $builder->get();
+    }
+
+    /**
+     * @param array    $filter
+     * @param int|null $page
+     * @param int|null $limit
+     *
+     * @return LengthAwarePaginator
+     */
+    public function paginateAllWithRelations(array $filter = [], ?int $page = null, ?int $limit = null): LengthAwarePaginator
+    {
+        $builder = $this->getAllWithRelationsBuilder();
+        $builder = $this->filter($builder, $filter);
+        return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
     }
 
     public function changeState(ChangeStateDto $dto): void

@@ -9,6 +9,8 @@ use Illuminate\Foundation\Http\FormRequest;
 /**
  * Class DealListRequest
  *
+ * @property-read int        $page
+ * @property-read int        $limit
  * @property-read array|null $filter
  */
 class DealListRequest extends FormRequest
@@ -27,6 +29,8 @@ class DealListRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'page' => 'sometimes|numeric',
+            'limit' => 'sometimes|numeric',
             'filter' => 'sometimes|array',
             'filter.boards' => 'sometimes|array',
             'filter.states' => 'sometimes|array',

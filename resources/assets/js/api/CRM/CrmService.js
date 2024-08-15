@@ -40,8 +40,8 @@ export default class CrmService {
     })
   }
 
-  static async deals() {
-    return await Server.get('crm/v1/deals').then((response) => {
+  static async deals(filter, page, limit) {
+    return await Server.post('crm/v1/deals', {filter, page, limit}).then((response) => {
       return Promise.resolve(response.data.data);
     }).catch((error) => {
       return Promise.reject(error.response.data.errors ?? 'При выполнении запроса произошла ошибка');
@@ -75,6 +75,8 @@ export default class CrmService {
   static async createDeal(data) {
     return await Server.post('crm/v1/deal', data).then((response) => {
       return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response.data.errors ?? 'При выполнении запроса произошла ошибка');
     })
   }
 
@@ -87,6 +89,8 @@ export default class CrmService {
   static async addDealComment(dealId, message) {
     return await Server.post(`crm/v1/deal/${dealId}/comment`, {message}).then((response) => {
       return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response.data.errors ?? 'При выполнении запроса произошла ошибка');
     })
   }
 

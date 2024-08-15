@@ -8,6 +8,7 @@ use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\CreateDealDto;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use Illuminate\Contracts\Database\Eloquent\Builder;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 class DealRepository extends AbstractRepository
@@ -34,9 +35,30 @@ class DealRepository extends AbstractRepository
             ->get();
     }
 
-    public function getAllWithRelations(): Collection
+    /**
+     * @param array $filter
+     *
+     * @return Collection
+     */
+    public function getAllWithRelations(array $filter = []): Collection
     {
-        return $this->getAllWithRelationsBuilder()->get();
+        $builder = $this->getAllWithRelationsBuilder();
+        $builder = $this->filter($builder, $filter);
+        return $builder->get();
+    }
+
+    /**
+     * @param array    $filter
+     * @param int|null $page
+     * @param int|null $limit
+     *
+     * @return LengthAwarePaginator
+     */
+    public function paginateAllWithRelations(array $filter = [], ?int $page = null, ?int $limit = null): LengthAwarePaginator
+    {
+        $builder = $this->getAllWithRelationsBuilder();
+        $builder = $this->filter($builder, $filter);
+        return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
     }
 
     public function changeState(ChangeStateDto $dto): void
@@ -58,5 +80,56 @@ class DealRepository extends AbstractRepository
     {
         return $this->getQuery()
             ->with(['company.entity', 'board', 'responsibleUser']);
+    }
+
+    /**
+     * @param Builder $builder
+     * @param array   $filter
+     *
+     * @return Builder
+     */
+    private function filter(Builder $builder, array $filter = []): Builder
+    {
+        if (empty($filter)) {
+            return $builder;
+        }
+        if (!empty($filter['boards'])) {
+            $builder->whereIn('board_id', $filter['boards']);
+        }
+        if (!empty($filter['states'])) {
+            $builder->whereIn('state', $filter['states']);
+        }
+        if (!empty($filter['sum_from'])) {
+            $builder->where('sum', '>', $filter['sum_from']);
+        }
+        if (!empty($filter['sum_to'])) {
+            $builder->where('sum', '<=', $filter['sum_to']);
+        }
+        if (!empty($filter['title'])) {
+            $builder->where('title', 'ilike', "%{$filter['title']}%");
+        }
+        if (!empty($filter['responsible'])) {
+            $builder->whereHas('responsibleUser', function (Builder $query) use ($filter) {
+                $query->where('fio', 'ilike', "%{$filter['responsible']}%");
+                $query->orWhere('email', 'ilike', "%{$filter['responsible']}%");
+            });
+        }
+        if (!empty($filter['inn'])) {
+            $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
+                $query->where('inn', $filter['inn']);
+            });
+        }
+        if (!empty($filter['ogrn'])) {
+            $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
+                $query->where('ogrn', $filter['ogrn']);
+            });
+        }
+        if (!empty($filter['company_name'])) {
+            $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
+                $query->where('full_name', 'ilike', "%{$filter['company_name']}%");
+                $query->orWhere('short_name', 'ilike', "%{$filter['company_name']}%");
+            });
+        }
+        return $builder;
     }
 }

@@ -18,6 +18,7 @@ class CompanyControllerTest extends TestCase
         $this->actingAsEmployee();
 
         $response = $this->post(route('crm.company.store'), ['inn' => '3329000602', 'ogrn' => '0106051071302', 'fullName' => 'ООО Рога и Копыта', 'comments' => ['привет']]);
+        $response->assertStatus(200);
         $response->assertJsonStructure(['data' => ['id']]);
 
         $this->assertDatabaseHas('entities', ['inn' => '3329000602', 'ogrn' => '0106051071302']);

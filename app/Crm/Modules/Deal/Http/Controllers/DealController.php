@@ -9,6 +9,7 @@ use App\Crm\Modules\Deal\Http\Requests\AddCommentRequest;
 use App\Crm\Modules\Deal\Http\Requests\ChangeStateRequest;
 use App\Crm\Modules\Deal\Http\Requests\CreateDealRequest;
 use App\Crm\Modules\Deal\Http\Requests\SaveDealRequest;
+use App\Crm\Modules\Deal\Http\Requests\DealListRequest;
 use App\Crm\Modules\Deal\Http\Resources\CreateDealResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Crm\Modules\Deal\Http\Resources\ResponsibleUserResource;
@@ -45,9 +46,20 @@ class DealController extends Controller
         return ApiResponse::success(ResponsibleUserResource::collection($repository->getAll()));
     }
 
-    public function list(DealRepository $repository): JsonResponse
+    public function list(DealListRequest $request, DealRepository $repository): JsonResponse
     {
-        return ApiResponse::success(DealResource::collection($repository->getAllWithRelations()));
+        $result = $repository->paginateAllWithRelations(
+            $request->filter,
+            $request->page ?? null,
+            $request->limit ?? null
+        );
+        return ApiResponse::success([
+            'items' => DealResource::collection($result),
+            'perPage' => $result->perPage(),
+            'currentPage' => $result->currentPage(),
+            'total' => $result->total(),
+            'lastPage' => $result->lastPage(),
+        ]);
     }
 
     public function changeState(

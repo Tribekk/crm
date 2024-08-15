@@ -69,24 +69,23 @@
                 <a :href="'mailto:'+user.email" class="text-inherit">
                   {{ user.email }}
                 </a>
-                <svg-clipboard
+                <i
+                  class="pi pi-copy text-gray-400 cursor-pointer"
                   v-tooltip="{content:'Скопировать'}"
                   v-clipboard="() => user.email"
                   v-clipboard:success="()=>{$toast.success('Email скопирован')}"
-                  height="20"
-                  class="lucide w-4 h-4 ml-2 clipboard-icon"
                 />
               </div>
               <div @click.prevent="" class="mt-2 flex items-center text-sm clipboard-block">
                 <a :href="'tel:'+user.phone" class="text-inherit">
                   <svg-phone class="lucide w-4 h-4 mr-2"/>
                   {{ user.phone | phoneFormat }}
-                  <svg-clipboard
+                  <i
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                     v-if="user.phone"
                     v-tooltip="{content:'Скопировать'}"
                     v-clipboard="() => user.phone"
                     v-clipboard:success="()=>{$toast.success('Номер телефона скопирован')}"
-                    class="lucide w-4 h-4 ml-2 clipboard-icon"
                   />
                 </a>
               </div>
@@ -135,7 +134,6 @@ import ApiUserService from "@/js/api/UserService";
 import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
-import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
 import tableFilterMixin from "@app/mixins/table-filter";
 import ApiPermissionService from "@/js/api/PermissionService";
 import Server from "@app/util/Server";
@@ -152,7 +150,7 @@ export default {
     SvgCalendar, SvgMoreVertical, SvgUser,
     SvgPhone,
     SvgMail,
-    SvgClipboard, YoPagination, YoTableResultNotFound, UserFilterBlock, SvgUserPlus, SvgUserX, LineLoader
+    YoPagination, YoTableResultNotFound, UserFilterBlock, SvgUserPlus, SvgUserX, LineLoader
   },
   mixins: [tableFilterMixin],
   data() {

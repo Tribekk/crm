@@ -11,14 +11,12 @@
             >
               {{ bid.number }}
             </router-link>
-            <svg-clipboard
+            <i
+              class="pi pi-copy text-gray-400 cursor-pointer"
               @click.prevent
               v-tooltip="{ content: 'Скопировать' }"
               v-clipboard="() => bid.number"
               v-clipboard:success="() => { $toast.success('Номер заявки скопирован') }"
-              height="14"
-              width="14"
-              class="ml-2 hidden sm:block cursor-pointer"
             />
           </div>
           <div>
@@ -29,14 +27,12 @@
               <span class="nowrap flex items-center text-xs text-gray-500 ml-2">
                 (ИНН {{ bid.principal.inn }})
               </span>
-              <svg-clipboard
+              <i
+                class="pi pi-copy text-gray-400 cursor-pointer"
                 @click.prevent
                 v-tooltip="{ content: 'Скопировать' }"
                 v-clipboard="() => bid.principal.inn"
                 v-clipboard:success="() => { $toast.success('Клиент скопирован') }"
-                height="14"
-                width="14"
-                class="text-gray-500 ml-2 hidden sm:block cursor-pointer"
               />
             </div>
           </div>
@@ -46,13 +42,12 @@
           >
             <img src="@/images/emblem_gold.svg" height="16" class="mr-2">
             {{ bid.purchase }}
-            <svg-clipboard
+            <i
+              class="pi pi-copy text-gray-400 cursor-pointer"
               @click.prevent
               v-tooltip="{ content: 'Скопировать номер закупки' }"
               v-clipboard="() => bid.purchase"
               v-clipboard:success="() => { $toast.success('Номер закупки скопирован') }"
-              height="16"
-              class="text-gray-500 ml-2 hidden sm:inline-block cursor-pointer"
             />
           </div>
         </div>
@@ -127,7 +122,6 @@
 
 <script>
 
-import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
 import {daysFilter, priceFilter} from "@app/util/filters";
 import {getBidStatusesTitle} from "@/js/api/Enums/BidStatusesEnum";
 import {getContractTypeName} from "@/js/api/Enums/ContractTypesEnum";
@@ -140,7 +134,7 @@ import {format, parseISO} from "date-fns";
 
 export default {
   name: 'BidItemContent',
-  components: {BidComments, SvgCalendarCheckOutline, BidChat, SvgClipboard},
+  components: {BidComments, SvgCalendarCheckOutline, BidChat},
   props: {
     bid: {
       type: [Object],

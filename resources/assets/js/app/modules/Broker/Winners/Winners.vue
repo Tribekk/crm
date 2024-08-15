@@ -83,11 +83,11 @@
                   @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
                 >
-                  <svg-clipboard
+                  <i
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                     v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => winner.inn"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
-                    height="18"
                   />
                 </span>
               </div>
@@ -99,11 +99,11 @@
                   @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
                 >
-                  <svg-clipboard
+                  <i
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                     v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => winner.ogrn"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
-                    height="18"
                   />
                 </span>
               </div>
@@ -126,11 +126,11 @@
                   @click.prevent
                   class="text-gray-500 ml-1 pt-1 hidden sm:inline-block sm:vertical-align-middle"
                 >
-                  <svg-clipboard
+                  <i
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                     v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => winner.purchase_number"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
-                    height="18"
                   />
                 </span>
               </div>
@@ -154,11 +154,11 @@
                   @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
                 >
-                  <svg-clipboard
+                  <i
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                     v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => winner.customer_inn"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
-                    height="18"
                   />
                 </span>
               </div>
@@ -208,8 +208,7 @@ import {format, parseISO} from "date-fns";
 import BrokerWinnerService from "@/js/api/Broker/WinnerService";
 import {priceFilter} from "@app/util/filters";
 import qs from "qs";
-import SmartFilter from "@app/modules/Broker/_components/SmartFilter.vue";
-import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
+import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
@@ -222,7 +221,6 @@ export default {
     YoNumberItemsPerPage,
     YoCursorPagination,
     LineLoader,
-    SvgClipboard,
     SmartFilter
 
   },

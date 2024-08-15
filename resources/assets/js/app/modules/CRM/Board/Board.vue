@@ -1,5 +1,5 @@
 <template>
-  <div class="content">
+  <div class="content board-content">
     <div class="text-right">
       <yo-button
         @click="showAddDealModal"
@@ -90,14 +90,13 @@ export default {
     priceFilter,
     init() {
       this.fillCurrentBoardId(this.boardId);
-      this.loadDeals(this.boardId)
-        .then(() => {
-          if (this.$route.name === 'board-new-deal') {
-            this.showAddDealModal();
-          } else if (this.$route.query.dealId) {
-            this.showDealModal();
-          }
-        })
+      this.loadDeals(this.boardId).then(() => {
+        if (this.$route.name === 'board-new-deal') {
+          this.showAddDealModal();
+        } else if (this.$route.query.dealId) {
+          this.showDealModal();
+        }
+      })
     },
     stateStyle(state) {
       return 'leads-column-head__' + (state.color ?? 'blue');
@@ -168,6 +167,14 @@ export default {
   font-size: 26px;
   line-height: 40px;
   letter-spacing: -0.3px;
+}
+
+.board-content {
+  padding: 0;
+
+  .content-wrapper {
+    max-height: calc(100vh - 190px);
+  }
 }
 
 .leads-column {

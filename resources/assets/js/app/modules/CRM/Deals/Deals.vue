@@ -18,6 +18,9 @@
               {{ deal.title }}
             </div>
             <div class="flex">
+              <div class="badge badge-info" :class="getStateStyle(deal)">
+                {{ getStateTitle(deal) }}
+              </div>
               <div v-for="(tag, i) in deal.tags" :key="i" class="badge badge-info">
                 {{ tag }}
               </div>
@@ -25,7 +28,7 @@
           </div>
           <div class="mt-4 flex justify-space-between">
             <div>
-              <i class="pi pi-building mr-1 inline-block vertical-align-middle" />
+              <i class="pi pi-building mr-1 inline-block vertical-align-middle"/>
               <span>
                 {{ deal.company.entity.fullName }}
                   <i
@@ -63,7 +66,7 @@
           </div>
           <div class="mt-4 flex justify-space-between">
             <div>
-              <i class="pi pi-user mr-1 inline-block vertical-align-middle" />
+              <i class="pi pi-user mr-1 inline-block vertical-align-middle"/>
               <span>
                 {{ deal.responsibleUser.fio }}
                   <i
@@ -77,8 +80,9 @@
             <div>
               <div class="mt-1">
                 <small class="ml-1">
-                  <i class="pi pi-at text-gray-400 inline-block vertical-align-middle" />
-                  <a :href="`mailto:${deal.responsibleUser.email}`" class="text-black text-underline inline-block vertical-align-middle">
+                  <i class="pi pi-at text-gray-400 inline-block vertical-align-middle"/>
+                  <a :href="`mailto:${deal.responsibleUser.email}`"
+                     class="text-black text-underline inline-block vertical-align-middle">
                     <span class="ml-1">{{ deal.responsibleUser.email }}</span>
                   </a>
                   <i
@@ -93,7 +97,7 @@
           </div>
           <div class="mt-4 flex justify-space-between">
             <div>
-              <i class="pi pi-money-bill mr-1 inline-block vertical-align-middle" />
+              <i class="pi pi-money-bill mr-1 inline-block vertical-align-middle"/>
               <span>
                 {{ deal.sum | priceFilter }}
               </span>
@@ -101,7 +105,7 @@
           </div>
         </div>
       </div>
-      <line-loader v-else />
+      <line-loader v-else/>
     </div>
   </div>
 </template>
@@ -122,6 +126,7 @@ export default {
       deals: [],
       loading: false,
       filter: [],
+      states: [],
       filterList: {
         boards: {
           label: 'Доски',
@@ -153,35 +158,43 @@ export default {
       }
     }
   },
-  mounted() {
-    this.loadBoards();
-    this.loadDeals();
+  async mounted() {
+    await this.loadBoards();
+    await this.loadDeals();
   },
   methods: {
     async loadBoards() {
       await CrmService.getBoards().then((response) => {
+        response.forEach(board => {
+          this.states = this.states.concat(board.states);
+        });
         this.filterList.boards.options = response.map(board => {
           return {
             label: board.title,
             value: board.id,
           };
         });
-        response.forEach(board => {
-          this.filterList.states.options = this.filterList.states.options.concat(board.states.map(state => {
-            return {
-              label: state.title,
-              value: state.id,
-            };
-          }));
+        this.filterList.states.options = this.states.map(state => {
+          return {
+            label: state.title,
+            value: state.id,
+          };
         });
-
-        console.log(this.filterList.states.options);
+        console.log(1);
       });
     },
     async loadDeals() {
       this.loading = true;
       await CrmService.deals(this.filter).then((response) => this.deals = response);
       this.loading = false;
+    },
+    getStateTitle(deal) {
+      const state = this.states.find(s => s.id === deal.state);
+      return !!state ? state.title : deal.state;
+    },
+    getStateStyle(deal) {
+      const state = this.states.find(s => s.id === deal.state);
+      return 'deal-badge__' + (!!state ? state.color : 'blue');
     },
     filterChange(value) {
       if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
@@ -195,5 +208,45 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.deal-badge {
+  &__blue {
+    background: #00b2ff;
+  }
 
+  &__green {
+    background: green;
+  }
+
+  &__red {
+    background: #ff0c0c;
+  }
+
+  &__yellow {
+    background: #ffd91b;
+  }
+
+  &__yellow-light {
+    background: rgba(255, 217, 27, 0.4);
+  }
+
+  &__pink {
+    background: #f5dcd8;
+  }
+
+  &__purple {
+    background: #e3b9ec;
+  }
+
+  &__purple-light {
+    background: #d6d4f0;
+  }
+
+  &__orange {
+    background: #f0b0b0;
+  }
+
+  &__gray {
+    background: #bfbfbf;
+  }
+}
 </style>

@@ -58,9 +58,9 @@ class DealControllerTest extends TestCase
         $this->actingAsEmployee();
         (new DealFactory())->create();
 
-        $response = $this->get(route('crm.deals.list'));
+        $response = $this->post(route('crm.deals.list'), ['filter' => []]);
         $response->assertSuccessful();
-        $response->assertJsonStructure(['data' => [['id', 'title', 'sum', 'state', 'company', 'board', 'responsibleUser']]]);
+        $response->assertJsonStructure(['data' => ['items' => [['id', 'title', 'sum', 'state', 'company', 'board', 'responsibleUser']]]]);
     }
 
     public function testChangeState()

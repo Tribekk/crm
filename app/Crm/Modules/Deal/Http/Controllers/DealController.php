@@ -6,6 +6,7 @@ use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Base\Repository\UserRepository;
 use App\Crm\Modules\Deal\Http\Requests\ChangeStateRequest;
 use App\Crm\Modules\Deal\Http\Requests\CreateDealRequest;
+use App\Crm\Modules\Deal\Http\Requests\DealListRequest;
 use App\Crm\Modules\Deal\Http\Resources\CreateDealResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Crm\Modules\Deal\Http\Resources\ResponsibleUserResource;
@@ -38,9 +39,9 @@ class DealController extends Controller
         return ApiResponse::success(ResponsibleUserResource::collection($repository->getAll()));
     }
 
-    public function list(DealRepository $repository): JsonResponse
+    public function list(DealListRequest $request, DealRepository $repository): JsonResponse
     {
-        return ApiResponse::success(DealResource::collection($repository->getAllWithRelations()));
+        return ApiResponse::success(DealResource::collection($repository->getAllWithRelations($request->filter)));
     }
 
     public function changeState(

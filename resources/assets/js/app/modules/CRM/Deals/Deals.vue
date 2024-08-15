@@ -1,7 +1,13 @@
 <template>
   <div class="content">
+    <smart-filter
+      :list="filterList"
+      :disabled="loading"
+      name="crm.deals"
+      @change="filterChange"
+    />
     <div class="overflow-x-auto -mx-2 px-3 mt-6">
-      <div v-if="idDealsLoaded">
+      <div v-if="!loading">
         <div
           v-for="(deal) in deals"
           :key="deals.id"
@@ -95,46 +101,95 @@
           </div>
         </div>
       </div>
-      <line-loader v-if="!idDealsLoaded"/>
+      <line-loader v-else />
     </div>
   </div>
 </template>
 <script>
 import {priceFilter} from "@app/util/filters";
-import {mapActions, mapGetters, mapMutations} from "vuex";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
+import CrmService from "@/js/api/CRM/CrmService";
+import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 
 export default {
   name: "Deals",
-  components: {LineLoader},
+  components: {SmartFilter, LineLoader},
   filters: {
     priceFilter,
   },
-  computed: {
-    ...mapGetters({
-      currentBoard: 'crm/currentBoard',
-      idDealsLoaded: 'crm/idDealsLoaded',
-      isCurrentBoardLoaded: 'crm/isCurrentBoardLoaded',
-      boards: 'crm/boards',
-      deals: 'crm/deals',
-    }),
+  data() {
+    return {
+      deals: [],
+      loading: false,
+      filter: [],
+      filterList: {
+        boards: {
+          label: 'Доски',
+          value: 'boards',
+          type: 'multiselect',
+          options: [],
+        },
+        states: {
+          label: 'Статусы',
+          value: 'states',
+          type: 'multiselect',
+          options: [],
+        },
+        title: {label: 'Наименование лида', value: 'title'},
+        inn: {label: 'ИНН компании', value: 'inn'},
+        ogrn: {label: 'ОГРН компании', value: 'ogrn'},
+        company_name: {label: 'Наименование компании', value: 'company_name'},
+        responsible: {label: 'Ответственный', value: 'responsible'},
+        sum_from: {
+          label: 'Сумма (руб.), от',
+          value: 'sum_from',
+          type: 'price',
+        },
+        sum_to: {
+          label: 'Сумма (руб.), до',
+          value: 'sum_to',
+          type: 'price',
+        },
+      }
+    }
   },
   mounted() {
-    this.loadBoards().then(() => {
-      if (!this.isCurrentBoardLoaded && this.boards.length !== 0) {
-        this.fillCurrentBoardId(this.boards[0].id);
-      }
-      this.loadDeals(this.currentBoard.id);
-    });
+    this.loadBoards();
+    this.loadDeals();
   },
   methods: {
-    ...mapActions({
-      loadBoards: 'crm/loadBoards',
-      loadDeals: 'crm/loadDeals',
-    }),
-    ...mapMutations({
-      fillCurrentBoardId: 'crm/fillCurrentBoardId',
-    }),
+    async loadBoards() {
+      await CrmService.getBoards().then((response) => {
+        this.filterList.boards.options = response.map(board => {
+          return {
+            label: board.title,
+            value: board.id,
+          };
+        });
+        response.forEach(board => {
+          this.filterList.states.options = this.filterList.states.options.concat(board.states.map(state => {
+            return {
+              label: state.title,
+              value: state.id,
+            };
+          }));
+        });
+
+        console.log(this.filterList.states.options);
+      });
+    },
+    async loadDeals() {
+      this.loading = true;
+      await CrmService.deals(this.filter).then((response) => this.deals = response);
+      this.loading = false;
+    },
+    filterChange(value) {
+      if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
+        return;
+      }
+      this.filter = {...value};
+      this.loadDeals();
+    },
   },
 }
 </script>

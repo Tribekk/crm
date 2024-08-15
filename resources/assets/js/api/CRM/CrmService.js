@@ -40,8 +40,8 @@ export default class CrmService {
     })
   }
 
-  static async deals() {
-    return await Server.get('crm/v1/deals').then((response) => {
+  static async deals(filter) {
+    return await Server.post('crm/v1/deals', {filter}).then((response) => {
       return Promise.resolve(response.data.data);
     }).catch((error) => {
       return Promise.reject(error.response.data.errors ?? 'При выполнении запроса произошла ошибка');

@@ -1,5 +1,5 @@
 <template>
-  <div class="content">
+  <div class="content board-content">
     <div class="text-right">
       <yo-button
         @click="showAddDealModal"
@@ -47,7 +47,7 @@
 
 import {humanPriceStringFilter, priceFilter} from "@app/util/filters";
 import DealsColumn from "@app/modules/CRM/Board/DealsColumn.vue";
-import {mapGetters, mapMutations, mapActions} from "vuex";
+import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import Deal from "../Deals/Deal.vue";
 
@@ -89,14 +89,13 @@ export default {
     priceFilter,
     init() {
       this.fillCurrentBoardId(this.boardId);
-      this.loadDeals(this.boardId)
-        .then(() => {
-          if (this.$route.name === 'board-new-deal') {
-            this.showAddDealModal();
-          } else if (this.$route.query.dealId) {
-            this.showDealModal();
-          }
-        })
+      this.loadDeals(this.boardId).then(() => {
+        if (this.$route.name === 'board-new-deal') {
+          this.showAddDealModal();
+        } else if (this.$route.query.dealId) {
+          this.showDealModal();
+        }
+      })
     },
     stateStyle(state) {
       return 'leads-column-head__' + (state.color ?? 'blue');
@@ -151,23 +150,18 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.dashboard-title {
-  text-align: left;
-  margin: 0;
+.board-content {
   padding: 0;
-  font-weight: 600;
-  color: rgb(38, 38, 38);
-  font-size: 26px;
-  line-height: 40px;
-  letter-spacing: -0.3px;
+
+  .content-wrapper {
+    max-height: calc(100vh - 190px);
+  }
 }
 
 .leads-column {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 350px;
-  min-width: 350px;
 
   .leads-column-head {
     display: flex;
@@ -225,7 +219,6 @@ export default {
   }
 }
 
-
 .leads-list {
   display: flex;
   gap: 20px;
@@ -233,8 +226,6 @@ export default {
 
 @media (max-width: 480px) {
   .leads-list {
-    overflow-x: scroll;
-
     .leads-column {
       width: 100%;
       min-width: 100%;

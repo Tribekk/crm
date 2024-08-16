@@ -18,6 +18,7 @@ const store = new Vuex.Store({
       managers: [],
       agents: [],
     },
+    crmBoards: [],
   },
   actions,
   getters,

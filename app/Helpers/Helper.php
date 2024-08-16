@@ -3,6 +3,7 @@
 namespace App\Helpers;
 
 use App\Enums\GenderEnum;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
@@ -371,5 +372,39 @@ class Helper
         }
 
         return $merged;
+    }
+
+    public static function diffRecursive(array $array1, array $array2): array
+    {
+        $difference = array();
+        foreach ($array1 as $key => $value) {
+            if (is_array($value) && isset($array2[$key])) { // it's an array and both have the key
+                $new_diff = static::diffRecursive($value, $array2[$key]);
+                if (!empty($new_diff))
+                    $difference[$key] = $new_diff;
+            } else if (!is_numeric($key) && !array_key_exists($key, $array2)) { // the key is not numberic and is missing from array B
+                $difference[$key] = "Missing from the second array";
+            } else if (!is_numeric($key) && array_key_exists($key, $array2) && $array2[$key] !== $value) {
+                $difference[$key] = $value . " is different from second array";
+            } else if (is_numeric($key) && is_string($value) && !in_array($value, $array2, true)) { // the value is a string and it's not in array B
+                $difference[$key] = $value . " is missing from the second array";
+            }
+        }
+        return $difference;
+    }
+
+    public static function diffResult(array $array1, array $array2): array
+    {
+        $diff = static::diffRecursive($array1, $array2);
+
+        $result = [];
+        foreach (Arr::dot($diff) as $key => $value) {
+            $result[$key] = [
+                Arr::get($array1, $key),
+                Arr::get($array2, $key),
+            ];
+        }
+
+        return $result;
     }
 }

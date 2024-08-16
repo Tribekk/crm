@@ -15,7 +15,7 @@ class Test extends Command
      *
      * @var string
      */
-    protected $signature = 'test';
+    protected $signature = 'test-case';
 
     /**
      * Execute the console command.

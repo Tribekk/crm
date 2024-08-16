@@ -45,7 +45,7 @@ export const getBackendValidationErrorsPlain = (errors) => {
 export const handleRequestException = (exception, toast) => {
   if (exception?.response?.status === 403) {
     toast.error('Действие запрещено');
-  } else if (exception?.response?.status === 400) {
+  } else if (exception?.response?.status === 422) {
     toast.error(getBackendValidationErrorsPlain(exception.response.data.errors).join('\n'));
   } else {
     console.error(exception);

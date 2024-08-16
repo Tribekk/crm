@@ -114,11 +114,11 @@
                     <div v-if="agent.inn" class='nowrap flex md:inline-flex md:ml-2 items-center text-gray-500 text-sm'>
                       ИНН {{ agent.inn }}
                       <span @click.prevent class="text-gray-500 ml-2 hidden sm:block pt-1">
-                          <svg-clipboard
-                              v-tooltip="{content:'Скопировать ИНН'}"
-                              v-clipboard="() => agent.inn"
-                              v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
-                              height="20"
+                          <i
+                            class="pi pi-copy text-gray-400 cursor-pointer"
+                            v-tooltip="{content:'Скопировать ИНН'}"
+                            v-clipboard="() => agent.inn"
+                            v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
                           />
                         </span>
                     </div>
@@ -151,24 +151,24 @@
                     <a :href="'mailto:'+agent.email" class="text-inherit">
                       {{ agent.email }}
                     </a>
-                    <svg-clipboard
-                        v-if="agent.email"
-                        v-tooltip="{content:'Скопировать'}"
-                        v-clipboard="() => agent.email"
-                        v-clipboard:success="()=>{$toast.success('Email скопирован')}"
-                        class="lucide w-4 h-4 ml-2 clipboard-icon"
+                    <i
+                      class="pi pi-copy text-gray-400 cursor-pointer"
+                      v-if="agent.email"
+                      v-tooltip="{content:'Скопировать'}"
+                      v-clipboard="() => agent.email"
+                      v-clipboard:success="()=>{$toast.success('Email скопирован')}"
                     />
                   </div>
                   <div @click.prevent="" class="mt-2 flex items-center text-sm clipboard-block">
                     <a :href="'tel:'+agent.phone" class="text-inherit">
                       <svg-phone class="lucide w-4 h-4 mr-2"/>
                       {{ agent.phone | phoneFormat }}
-                      <svg-clipboard
-                          v-if="agent.phone"
-                          v-tooltip="{content:'Скопировать'}"
-                          v-clipboard="() => agent.phone"
-                          v-clipboard:success="()=>{$toast.success('Номер телефона скопирован')}"
-                          class="lucide w-4 h-4 ml-2 clipboard-icon"
+                      <i
+                        class="pi pi-copy text-gray-400 cursor-pointer"
+                        v-if="agent.phone"
+                        v-tooltip="{content:'Скопировать'}"
+                        v-clipboard="() => agent.phone"
+                        v-clipboard:success="()=>{$toast.success('Номер телефона скопирован')}"
                       />
                     </a>
                   </div>
@@ -227,7 +227,7 @@
                               @click.prevent="getUserToken(agent)"
                               class="dropdown-item"
                           >
-                            <svg-clipboard height="18" width="18" class="_icon mr-2"/>
+                            <i class="pi pi-copy text-gray-400 cursor-pointer"/>
                             Ссылка на вход
                           </div>
 
@@ -297,7 +297,6 @@ import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 
 import SvgUserX from "@app/components/svg/SvgUserX.vue";
 import SvgUserPlus from "@app/components/svg/SvgUserPlus.vue";
-import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
 import SvgSort from "@app/components/svg/SvgSort.vue";
 import SvgFilter from "@app/components/svg/SvgFilter.vue";
 import SvgGrid from "@app/components/svg/SvgGrid.vue";
@@ -334,7 +333,6 @@ export default {
     SvgFilter,
     YoNumberItemsPerPage,
     SvgSort,
-    SvgClipboard,
     YoTableResultNotFound,
     YoPagination,
     SvgUserPlus,

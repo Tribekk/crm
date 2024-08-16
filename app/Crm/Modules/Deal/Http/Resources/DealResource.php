@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Crm\Modules\Deal\Http\Resources;
+
+use App\Crm\Models\CrmDeal;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class DealResource extends JsonResource
+{
+    public function __construct(
+        private readonly CrmDeal $deal,
+    )
+    {
+        parent::__construct($deal);
+    }
+
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->deal->id,
+            'title' => $this->deal->title,
+            'execSum' => $this->deal->exec_sum,
+            'creditSum' => $this->deal->credit_sum,
+            'budgetCompany' => $this->deal->budget_company,
+            'budgetAgent' => $this->deal->budget_agent,
+            'clientType' => $this->deal->client_type,
+            'productType' => $this->deal->product_type,
+            'sourceType' => $this->deal->source_type,
+            'refusalReason' => $this->deal->refusal_reason,
+            'state' => $this->deal->state,
+
+            'company' => new CompanyResource($this->deal->company),
+            'board' => new BoardResource($this->deal->board),
+            'responsibleUser' => new ResponsibleUserResource($this->deal->responsibleUser),
+        ];
+    }
+}

@@ -23,3 +23,5 @@ yarn-error.log
 /database/redis/dump.rdb
 docker-compose.override.yml
 /_docker/volumes/
+.DS_Store
+/.env.testing

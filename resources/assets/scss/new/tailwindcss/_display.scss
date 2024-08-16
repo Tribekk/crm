@@ -154,6 +154,14 @@
   justify-content: center;
 }
 
+.flex-grow-1 {
+  flex-grow: 1;
+}
+
+.flex-grow-2 {
+  flex-grow: 2;
+}
+
 @media (min-width: 640px) {
   .sm\:block {
     display: block;
@@ -446,7 +454,7 @@
   .md\:justify-end {
     justify-content: flex-end;
   }
-  
+
   .md\:justify-space-between {
     justify-content: space-between;
   }
@@ -600,7 +608,7 @@
   .lg\:justify-end {
     justify-content: flex-end;
   }
-  
+
   .lg\:justify-space-between {
     justify-content: space-between;
   }
@@ -754,7 +762,7 @@
   .xl\:justify-end {
     justify-content: flex-end;
   }
-  
+
   .xl\:justify-space-between {
     justify-content: space-between;
   }
@@ -911,7 +919,7 @@
   .\32xl\:justify-end {
     justify-content: flex-end;
   }
-  
+
   .\32xl\:justify-space-between {
     justify-content: space-between;
   }

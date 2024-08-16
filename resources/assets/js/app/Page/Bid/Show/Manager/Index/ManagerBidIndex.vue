@@ -75,24 +75,24 @@
                     <a :href="'mailto:'+bid.user.email" class="text-inherit">
                       {{ bid.user.email }}
                     </a>
-                    <svg-clipboard
+                    <i
+                      class="pi pi-copy text-gray-400 cursor-pointer"
                       v-if="bid.user.email"
                       v-tooltip="{content:'Скопировать'}"
                       v-clipboard="() => bid.user.email"
                       v-clipboard:success="()=>{$toast.success('Email скопирован')}"
-                      class="lucide w-4 h-4 ml-2 clipboard-icon"
                     />
                   </div>
                   <div @click.prevent="" class="mt-2 flex items-center text-sm clipboard-block">
                     <a :href="'tel:'+bid.user.phone" class="text-inherit">
                       <svg-phone class="lucide w-4 h-4 mr-2"/>
                       {{ bid.user.phone | phoneFilter }}
-                      <svg-clipboard
+                      <i
+                        class="pi pi-copy text-gray-400 cursor-pointer"
                         v-if="bid.user.phone"
                         v-tooltip="{content:'Скопировать'}"
                         v-clipboard="() => bid.user.phone"
                         v-clipboard:success="()=>{$toast.success('Номер телефона скопирован')}"
-                        class="lucide w-4 h-4 ml-2 clipboard-icon"
                       />
                     </a>
                   </div>
@@ -330,7 +330,6 @@ import AttachedBidNumber from "@app/Page/Bid/Show/Manager/_components/AttachedBi
 import SvgHome from "@app/components/svg/SvgHome.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
-import SvgClipboard from "@app/components/svg/SvgClipboard.vue";
 import SvgPhone from "@app/components/svg/SvgPhone.vue";
 import SvgMail from "@app/components/svg/SvgMail.vue";
 import ManagerBidStatusActions from "@app/Page/Bid/Show/Manager/Index/ManagerBidStatusActions.vue";
@@ -373,7 +372,8 @@ export default {
     BidOffers,
     UrgencyLevel,
     ManagerBidStatusActions,
-    SvgMail, SvgPhone, SvgClipboard,
+    SvgMail,
+    SvgPhone,
     SvgXCircle,
     Modal,
     SvgHome,

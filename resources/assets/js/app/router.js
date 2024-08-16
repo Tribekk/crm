@@ -98,6 +98,8 @@ const MyClientsIndex = () => import('@app/modules/Client/MyClients/Index.vue');
 const MyClientsForm = () => import('@app/modules/Client/MyClients/Form.vue');
 const ActivityUserIndex = () => import('@app/Page/History/Activity/User/Index.vue');
 const ClientHistoryBid = () => import('@app/modules/Client/Bid/New/History/Index.vue');
+const Board = () => import("@app/modules/CRM/Board/Board.vue");
+const Deals = () => import("@app/modules/CRM/Deals/Deals.vue");
 const BrokerCompanies = () => import("@app/modules/Broker/Companies/Companies.vue");
 const BrokerCompany = () => import("@app/modules/Broker/Companies/Company.vue");
 const BrokerCompanyData = () => import("@app/modules/Broker/Companies/CompanyData.vue");
@@ -821,6 +823,35 @@ const router = new Router({
           title: 'Мои клиенты - Редактировать черновик',
         },
       },
+      // CRM
+      {
+        name: 'deals',
+        path: '/deals',
+        component: Deals,
+        meta: {
+          auth: true,
+          title: 'Сделки',
+        },
+      },
+      {
+        name: 'board',
+        path: '/board/:id',
+        component: Board,
+        meta: {
+          auth: true,
+          title: 'Доска',
+        },
+      },
+      {
+        name: 'board-new-deal',
+        path: '/board/:id/new-deal',
+        component: Board,
+        meta: {
+          auth: true,
+          title: 'Доска',
+        },
+      },
+      // Брокер
       {
         name: 'broker-companies',
         path: '/broker/companies',

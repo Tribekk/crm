@@ -169,8 +169,8 @@ export default {
 
 @media (min-width: 1360px) {
   .app-header-content {
-    max-width: 1312px;
-    width: 1312px;
+    max-width: 95%;
+    width: 95%;
     margin: 0 auto;
   }
 }

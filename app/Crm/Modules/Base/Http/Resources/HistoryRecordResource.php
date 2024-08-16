@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Crm\Modules\Base\Http\Resources;
+
+use App\Crm\Models\CrmComment;
+use App\Crm\Models\CrmEvent;
+use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class HistoryRecordResource extends JsonResource
+{
+    public function __construct(
+        private readonly HistoryRecordInterface $historyRecord,
+    )
+    {
+        parent::__construct($this->historyRecord);
+    }
+
+    public function toArray(Request $request): array
+    {
+        if ($this->historyRecord instanceof CrmEvent) {
+            return (new EventResource($this->historyRecord))->toArray($request);
+        } else if ($this->historyRecord instanceof CrmComment) {
+            return (new CommentResource($this->historyRecord))->toArray($request);
+        }
+
+        return [];
+    }
+}

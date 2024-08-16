@@ -6,4 +6,5 @@ export default {
   managersDirectory: state => state.directories.managers,
   /** Справочник агентов */
   agentsDirectory: state => state.directories.agents,
+  crmBoards: state => state.crmBoards,
 };

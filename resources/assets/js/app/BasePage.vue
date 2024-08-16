@@ -9,7 +9,10 @@
     <app-header/>
     <main class="page-body">
       <app-menu/>
-      <div class="page-content">
+      <div
+        class="page-content"
+        :class="classes"
+      >
         <transition name="fade">
           <router-view></router-view>
         </transition>
@@ -35,10 +38,19 @@ export default {
     AppMenu,
     AppHeader,
   },
+  computed: {
+    classes() {
+      return {
+        'overflow-x-auto': this.$route.name === 'board'
+      }
+    }
+  },
   created() {
     document.documentElement.classList.add('design-v2');
     document.body.classList.add('bg_gray');
     //document.documentElement.classList.add('bg_gray');
+
+    this.$store.dispatch('loadCrmBoards');
   }
 };
 </script>

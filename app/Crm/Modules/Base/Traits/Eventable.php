@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Crm\Modules\Base\Traits;
+
+use App\Crm\Models\CrmEvent;
+use App\Crm\Modules\Deal\Events\LoggableEventInterface;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+
+/**
+ * @mixin Model
+ */
+trait Eventable
+{
+    public array $crmEvents = [];
+
+    public function events(): MorphMany
+    {
+        return $this->morphMany(CrmEvent::class, 'eventable');
+    }
+
+    public function stackEvent(LoggableEventInterface $event): void
+    {
+        $this->crmEvents[$event::class] = $event;
+    }
+
+    public function hasEvent(string $className): bool
+    {
+        return isset($this->crmEvents[$className]);
+    }
+
+    /**
+     * @template T
+     * @param class-string<T> $className
+     * @return T
+     */
+    public function pullEvent(string $className): LoggableEventInterface
+    {
+        $event = $this->crmEvents[$className];
+
+        unset($this->crmEvents[$className]);
+        return $event;
+    }
+
+}

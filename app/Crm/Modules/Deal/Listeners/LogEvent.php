@@ -20,6 +20,8 @@ class LogEvent
             $currentState = $this->prepareData($model->toArray());
             $diff = Helper::diffResult($initialState, $currentState);
             $content = $diff;
+
+            logger('foo', compact('initialState', 'currentState', 'diff'));
         }
 
         return ['event' => $event->getSlug(), 'user_id' => $event->userId, 'content' => $content];
@@ -34,7 +36,7 @@ class LogEvent
     {
         return collect($data)->filter(function ($item, $key) {
             return !in_array($key, ['created_at', 'updated_at']);
-        })->map(function ($item) {
+        })->map(function ($item, $key) {
             if (is_array($item)) {
                 return $item;
             }
@@ -46,6 +48,9 @@ class LogEvent
             }
             if ($item instanceof Arrayable) {
                 return $item->toArray();
+            }
+            if ($item instanceof \BackedEnum) {
+                return $item->value;
             }
             if (is_object($item)) {
                 return (array)$item;

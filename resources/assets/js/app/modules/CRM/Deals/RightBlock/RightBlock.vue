@@ -42,8 +42,8 @@
             <div v-for="(value, key) in record.content">
               <div>Изменено поле: <b>{{ key }}</b></div>
               <div class="mt-2">
-                <div>Было: "{{ value[0] }}"</div>
-                <div>Стало: "{{ value[1] }}"</div>
+                <div><span class="text-gray-400">Было:</span> {{ parseValue(value[0]) }}</div>
+                <div><span class="text-gray-400">Стало:</span> {{ parseValue(value[1]) }}</div>
               </div>
             </div>
           </div>
@@ -125,7 +125,19 @@ export default {
     addComment() {
       return CrmService.addDealComment(this.deal.id, this.comment)
         .then(() => this.loadCurrentDealHistory())
-    }
+    },
+    parseValue(value) {
+      if (value === null || value === undefined) {
+        return 'Нет данных'
+      }
+      if (typeof value === 'boolean') {
+        return value ? 'Да' : 'Нет'
+      }
+      if (String(value).trim() === '') {
+        return 'Нет данных'
+      }
+      return value
+    },
   }
 }
 </script>

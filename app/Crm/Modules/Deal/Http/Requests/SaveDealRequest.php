@@ -2,6 +2,9 @@
 
 namespace App\Crm\Modules\Deal\Http\Requests;
 
+use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealProductType;
+use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
@@ -32,7 +35,14 @@ class SaveDealRequest extends FormRequest
 
         return [
             'title' => ['required', 'string'],
-            'sum' => ['required', 'numeric'],
+            'execSum' => ['nullable', 'numeric'],
+            'creditSum' => ['nullable', 'numeric'],
+            'budgetCompany' => ['nullable', 'numeric'],
+            'budgetAgent' => ['nullable', 'numeric'],
+            'clientType' => ['nullable', 'string', Rule::in(DealClientType::plain())],
+            'productType' => ['nullable', 'string', Rule::in(DealProductType::plain())],
+            'sourceType' => ['nullable', 'string', Rule::in(DealSourceType::plain())],
+            'refusalReason' => ['nullable', 'string'],
             'state' => ['required', 'string', Rule::in($allowedStates)],
             'board.id' => ['required', 'string', function (string $attribute, string $boardId, \Closure $fail) use ($board) {
                 if (!$board) {

@@ -2,6 +2,9 @@
 
 namespace App\Crm\Models;
 
+use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealProductType;
+use App\Crm\Enums\DealSourceType;
 use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
@@ -19,10 +22,17 @@ use Illuminate\Support\Collection;
  * @property string $company_id Идентификатор компании
  * @property string $board_id Воронка
  * @property string $responsible_user_id Ответственный
- * @property string $creator_user_id Ответственный
+ * @property string $creator_user_id Пользователь, создавший сделку
  * @property string $title Наименование сделки
- * @property float $sum Бюджет
  * @property string $state Статус в воронке
+ * @property ?float $exec_sum Сумма БГ
+ * @property ?float $credit_sum Сумма кредита
+ * @property ?float $budget_company Бюджет на компанию
+ * @property ?float $budget_agent Бюджет на агента
+ * @property ?DealClientType $client_type Тип клиента
+ * @property ?DealProductType $product_type Вид БГ
+ * @property ?DealSourceType $source_type Источник
+ * @property ?string $refusal_reason Причина отказа
  *
  * @property-read CrmCompany $company
  * @property-read CrmBoard $board
@@ -40,7 +50,13 @@ class CrmDeal extends Model implements EventableInterface
     protected $guarded = ['id'];
 
     protected $casts = [
-        'sum' => 'float',
+        'exec_sum' => 'float',
+        'credit_sum' => 'float',
+        'budget_company' => 'float',
+        'budget_agent' => 'float',
+        'client_type' => DealClientType::class,
+        'product_type' => DealProductType::class,
+        'source_type' => DealSourceType::class,
     ];
 
     public function responsibleUser(): BelongsTo

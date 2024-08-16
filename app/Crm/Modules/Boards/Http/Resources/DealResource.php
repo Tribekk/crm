@@ -22,7 +22,7 @@ class DealResource extends JsonResource
         return [
             'id' => $this->deal->id,
             'title' => $this->deal->title,
-            'sum' => $this->deal->sum,
+            'execSum' => $this->deal->exec_sum,
             'state' => $this->deal->state,
 
             'company' => new CompanyResource($this->deal->company),

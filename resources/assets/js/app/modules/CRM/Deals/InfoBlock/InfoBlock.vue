@@ -42,10 +42,35 @@
             placeholder="Выберите ответственного"
           />
         </div>
-        <div class="col-span-1 text-gray-400">Бюджет</div>
+        <div class="col-span-1 text-gray-400">Сумма БГ</div>
         <div class="col-span-2">
           <yo-currency-input
-            v-model="deal.sum"
+            v-model="deal.execSum"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">Сумма кредита</div>
+        <div class="col-span-2">
+          <yo-currency-input
+            v-model="deal.creditSum"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">Бюджет на компанию</div>
+        <div class="col-span-2">
+          <yo-currency-input
+            v-model="deal.budgetCompany"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">Бюджет на агента</div>
+        <div class="col-span-2">
+          <yo-currency-input
+            v-model="deal.budgetAgent"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">Причина отказа</div>
+        <div class="col-span-2">
+          <yo-input
+            v-model="deal.refusalReason"
+            placeholder="Введите причину отказа"
           />
         </div>
       </div>

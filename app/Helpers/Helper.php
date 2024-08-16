@@ -382,10 +382,12 @@ class Helper
                 $new_diff = static::diffRecursive($value, $array2[$key]);
                 if (!empty($new_diff))
                     $difference[$key] = $new_diff;
-            } else if (is_string($value) && !in_array($value, $array2, true)) { // the value is a string and it's not in array B
-                $difference[$key] = $value . " is missing from the second array";
             } else if (!is_numeric($key) && !array_key_exists($key, $array2)) { // the key is not numberic and is missing from array B
                 $difference[$key] = "Missing from the second array";
+            } else if (!is_numeric($key) && array_key_exists($key, $array2) && $array2[$key] !== $value) {
+                $difference[$key] = $value . " is different from second array";
+            } else if (is_numeric($key) && is_string($value) && !in_array($value, $array2, true)) { // the value is a string and it's not in array B
+                $difference[$key] = $value . " is missing from the second array";
             }
         }
         return $difference;

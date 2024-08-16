@@ -100,7 +100,7 @@
               <div>
                 <i class="pi pi-money-bill mr-1 inline-block vertical-align-middle"/>
                 <span>
-                {{ deal.sum | priceFilter }}
+                {{ deal.execSum | priceFilter }}
               </span>
               </div>
             </div>

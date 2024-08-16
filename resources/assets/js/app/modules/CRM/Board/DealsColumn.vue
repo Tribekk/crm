@@ -40,7 +40,7 @@
       </div>
       <div class="mt-4">
         <i class="pi pi-money-bill mr-1 inline-block vertical-align-middle" />
-        {{ deal.sum | priceFilter }}
+        {{ deal.execSum | priceFilter }}
       </div>
     </div>
 

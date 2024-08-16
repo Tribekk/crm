@@ -20,7 +20,14 @@ class DealResource extends JsonResource
         return [
             'id' => $this->deal->id,
             'title' => $this->deal->title,
-            'sum' => $this->deal->sum,
+            'execSum' => $this->deal->exec_sum,
+            'creditSum' => $this->deal->credit_sum,
+            'budgetCompany' => $this->deal->budget_company,
+            'budgetAgent' => $this->deal->budget_agent,
+            'clientType' => $this->deal->client_type,
+            'productType' => $this->deal->product_type,
+            'sourceType' => $this->deal->source_type,
+            'refusalReason' => $this->deal->refusal_reason,
             'state' => $this->deal->state,
 
             'company' => new CompanyResource($this->deal->company),

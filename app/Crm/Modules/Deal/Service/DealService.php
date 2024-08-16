@@ -54,7 +54,14 @@ class DealService
         $company = $this->companyService->updateOrCreate($dto->toSaveCompanyDto());
 
         $deal->title = $dto->title;
-        $deal->sum = $dto->sum;
+        $deal->exec_sum = $dto->exec_sum;
+        $deal->credit_sum = $dto->credit_sum;
+        $deal->budget_company = $dto->budget_company;
+        $deal->budget_agent = $dto->budget_agent;
+        $deal->client_type = $dto->client_type;
+        $deal->product_type = $dto->product_type;
+        $deal->source_type = $dto->source_type;
+        $deal->refusal_reason = $dto->refusal_reason;
         $deal->board_id = $dto->board->id;
         $deal->state = $dto->state;
         $deal->company_id = $company->id;

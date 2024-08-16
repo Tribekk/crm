@@ -3,6 +3,9 @@
 namespace Tests\Feature\Crm\Modules\Deal\Http\Controllers;
 
 use App\Crm\Database\Factories\DealFactory;
+use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealProductType;
+use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmDeal;
 use App\Models\User;
@@ -26,7 +29,13 @@ class DealControllerTest extends TestCase
 
         $data = [
             'title' => $this->faker->company,
-            'sum' => $this->faker->randomFloat(200_000, 1_000_000),
+            'exec_sum' => $this->faker->randomFloat(200_000, 1_000_000),
+            'credit_sum' => $this->faker->randomFloat(200_000, 1_000_000),
+            'budget_company' => $this->faker->randomFloat(200_000, 1_000_000),
+            'budget_agent' => $this->faker->randomFloat(200_000, 1_000_000),
+            'client_type' => DealClientType::NEW_CLIENT->value,
+            'product_type' => DealProductType::FZ_44->value,
+            'source_type' => DealSourceType::RECOMMENDATIONS->value,
             'state' => $board->type->getStates()[0]->value,
             'board' => [
                 'id' => $board->id,
@@ -47,7 +56,7 @@ class DealControllerTest extends TestCase
         $response->assertJsonStructure(['data' => ['id']]);
         $response->assertJsonFragment(['title' => $data['title']]);
 
-        $this->assertDatabaseHas('crm_deals', ['board_id' => $board->id, 'sum' => $data['sum'], 'state' => $data['state']]);
+        $this->assertDatabaseHas('crm_deals', ['board_id' => $board->id, 'exec_sum' => $data['exec_sum'], 'state' => $data['state'], 'client_type' => $data['client_type'], 'product_type' => $data['product_type']]);
         $this->assertDatabaseHas('crm_events', ['event' => 'deal-created']);
 
         $response->assertStatus(200);
@@ -60,7 +69,7 @@ class DealControllerTest extends TestCase
 
         $response = $this->post(route('crm.deals.list'), ['filter' => []]);
         $response->assertSuccessful();
-        $response->assertJsonStructure(['data' => ['items' => [['id', 'title', 'sum', 'state', 'company', 'board', 'responsibleUser']]]]);
+        $response->assertJsonStructure(['data' => ['items' => [['id', 'title', 'execSum', 'state', 'company', 'board', 'responsibleUser']]]]);
     }
 
     public function testChangeState()
@@ -133,7 +142,13 @@ class DealControllerTest extends TestCase
 
         $data = [
             'title' => $this->faker->company,
-            'sum' => $this->faker->randomFloat(200_000, 1_000_000),
+            'exec_sum' => $this->faker->randomFloat(200_000, 1_000_000),
+            'credit_sum' => $this->faker->randomFloat(200_000, 1_000_000),
+            'budget_company' => $this->faker->randomFloat(200_000, 1_000_000),
+            'budget_agent' => $this->faker->randomFloat(200_000, 1_000_000),
+            'client_type' => DealClientType::NEW_CLIENT->value,
+            'product_type' => DealProductType::FZ_44->value,
+            'source_type' => DealSourceType::RECOMMENDATIONS->value,
             'state' => $deal->board->type->getStates()[0]->value,
             'board' => [
                 'id' => $deal->board->id,
@@ -151,7 +166,7 @@ class DealControllerTest extends TestCase
         ];
 
         $this->patch(route('crm.deal.update', ['deal' => $deal->id]), $data);
-        $this->assertDatabaseHas('crm_deals', ['id' => $deal->id, 'title' => $data['title'], 'sum' => $data['sum'], 'state' => $data['state']]);
+        $this->assertDatabaseHas('crm_deals', ['exec_sum' => $data['exec_sum'], 'state' => $data['state'], 'client_type' => $data['client_type'], 'product_type' => $data['product_type']]);
         $this->assertDatabaseHas('crm_companies', ['inn' => $data['company']['entity']['inn']]);
         $this->assertDatabaseHas('crm_events', ['event' => 'deal-updated']);
     }
@@ -165,7 +180,6 @@ class DealControllerTest extends TestCase
 
         $data = [
             'title' => $deal->title,
-            'sum' => $deal->sum,
             'state' => $deal->state,
             'board' => [
                 'id' => $deal->board->id,

@@ -49,6 +49,6 @@ class BoardControllerTest extends TestCase
         $response = $this->get(route('crm.board.deals', ['board' => $deal->board_id]));
         $response->assertSuccessful();
 
-        $response->assertJsonStructure(['data' => [['id', 'title', 'sum', 'state', 'company', 'responsibleUser']]]);
+        $response->assertJsonStructure(['data' => [['id', 'title', 'execSum', 'state', 'company', 'responsibleUser']]]);
     }
 }

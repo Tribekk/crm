@@ -19,8 +19,8 @@ export default {
   components: {RightBlock, InfoBlock},
   computed: {
     ...mapGetters({
-      deal: 'crm/currentDeal',
-      isDealLoaded: 'crm/isCurrentDealLoaded',
+      deal: 'crm/deal',
+      isDealLoaded: 'crm/isDealLoaded',
     }),
     dealId() {
       return this.$route.query.dealId;
@@ -28,14 +28,14 @@ export default {
   },
   methods: {
     ...mapActions({
-      loadDeal: 'crm/loadCurrentDeal',
+      loadDeal: 'crm/loadDeal',
     }),
     ...mapMutations({
-      resetCurrentDeal: 'crm/resetCurrentDeal',
+      resetDeal: 'crm/resetDeal',
     }),
   },
   beforeDestroy() {
-    this.resetCurrentDeal();
+    this.resetDeal();
   },
   watch: {
     dealId: {

@@ -10,7 +10,7 @@
           #{{ deal.id }}
         </div>
         <div class="mt-2">
-          {{ currentBoard.title }}
+          {{ board.title }}
         </div>
         <div>
           <yo-select
@@ -130,13 +130,13 @@ export default {
   },
   computed: {
     ...mapGetters({
-      deal: 'crm/currentDeal',
-      currentBoard: 'crm/currentBoard',
-      isCurrentDealHasCompany: 'crm/isCurrentDealHasCompany',
+      deal: 'crm/deal',
+      board: 'crm/board',
+      isDealHasCompany: 'crm/isDealHasCompany',
       possibleResponsibleUsers: 'crm/possibleResponsibleUsers',
     }),
     states() {
-      return this.currentBoard.states.map(item => ({label: item.title, value: item.id}));
+      return this.board.states.map(item => ({label: item.title, value: item.id}));
     },
     isNewDeal() {
       return this.deal.id === undefined;
@@ -150,18 +150,18 @@ export default {
   },
   methods: {
     ...mapMutations({
-      fillCurrentDeal: 'crm/fillCurrentDeal',
+      fillDeal: 'crm/fillDeal',
     }),
     ...mapActions({
       loadDeals: 'crm/loadDeals',
       loadPossibleResponsibleUsers: 'crm/loadPossibleResponsibleUsers',
-      loadCurrentDealHistory: 'crm/loadCurrentDealHistory',
+      loadDealHistory: 'crm/loadDealHistory',
     }),
     async saveDeal() {
       try {
         if (this.isNewDeal) {
           const deal = await CrmService.createDeal(this.deal)
-          this.fillCurrentDeal(deal)
+          this.fillDeal(deal)
         } else {
           await CrmService.updateDeal(this.deal.id, this.deal)
         }
@@ -172,8 +172,8 @@ export default {
         return this.$toast.error('Произошла ошибка')
       }
       this.$toast.success('Успешно')
-      await this.loadDeals(this.currentBoard.id)
-      await this.loadCurrentDealHistory();
+      await this.loadDeals(this.board.id)
+      await this.loadDealHistory();
     }
   }
 }

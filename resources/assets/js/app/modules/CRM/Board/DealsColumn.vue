@@ -1,5 +1,14 @@
 <template>
-  <div>
+  <div class="flex leads-column">
+    <div class="leads-column-head" :class="stateStyle">
+      {{ state.title }}
+      <div class="text-gray-500 font-light text-sm">
+        {{ stateCount }} заявок на
+        <span v-tooltip="{content: priceFilter(stateSum), trigger: 'hover'}">
+          {{ stateSum | humanPriceStringFilter }}
+        </span>
+      </div>
+    </div>
     <div
       v-for="(deal, key) in deals"
       :key="key"
@@ -17,7 +26,7 @@
         </div>
       </div>
       <div class="mt-2">
-        <i class="pi pi-building mr-1 inline-block vertical-align-middle" />
+        <i class="pi pi-building mr-1 inline-block vertical-align-middle"/>
         <span>{{ deal.company.entity.fullName }}</span>
       </div>
       <div class="mt-2">
@@ -29,7 +38,7 @@
         <small class="ml-1">{{ deal.company.entity.ogrn }}</small>
       </div>
       <div class="mt-4">
-        <i class="pi pi-user mr-1 inline-block vertical-align-middle" />
+        <i class="pi pi-user mr-1 inline-block vertical-align-middle"/>
         <span>{{ deal.responsibleUser.fio }}</span>
       </div>
       <div class="mt-2">
@@ -39,7 +48,7 @@
         </a>
       </div>
       <div class="mt-4">
-        <i class="pi pi-money-bill mr-1 inline-block vertical-align-middle" />
+        <i class="pi pi-money-bill mr-1 inline-block vertical-align-middle"/>
         {{ deal.execSum | priceFilter }}
       </div>
     </div>
@@ -49,18 +58,42 @@
 </template>
 <script>
 import {humanPriceStringFilter, priceFilter} from "@app/util/filters";
+import {mapGetters} from "vuex";
 
 export default {
   name: "DealsColumn",
-  props: ['deals'],
+  props: {
+    state: {
+      required: true,
+      type: Object,
+    }
+  },
   filters: {
     humanPriceStringFilter,
     priceFilter,
   },
+  computed: {
+    ...mapGetters({
+      boardDeals: 'crm/deals',
+    }),
+    deals() {
+      return this.boardDeals.filter(deal => deal.state === this.state.id);
+    },
+    stateStyle() {
+      return 'leads-column-head__' + (this.state.color ?? 'blue');
+    },
+    stateCount() {
+      return this.deals.length;
+    },
+    stateSum() {
+      return this.deals.reduce((sum, deal) => sum + parseInt(deal.sum, 10), 0);
+    },
+  },
   methods: {
+    priceFilter,
     openDeal(lead) {
       this.$emit('openDeal', lead.id)
-    }
+    },
   }
 }
 </script>
@@ -71,6 +104,8 @@ export default {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  width: 18rem;
+  min-width: 18rem;
 
   .leads-column-head {
     display: flex;
@@ -90,13 +125,48 @@ export default {
     &__red {
       border-bottom: 2px solid #ff0c0c;
     }
+
+    &__yellow {
+      border-bottom: 2px solid #ffd91b;
+    }
+
+    &__yellow-light {
+      border-bottom: 2px solid rgba(255, 217, 27, 0.4);
+    }
+
+    &__pink {
+      border-bottom: 2px solid #f5dcd8;
+    }
+
+    &__purple {
+      border-bottom: 2px solid #e3b9ec;
+    }
+
+    &__purple-light {
+      border-bottom: 2px solid #d6d4f0;
+    }
+
+    &__orange {
+      border-bottom: 2px solid #f0b0b0;
+    }
+
+    &__gray {
+      border-bottom: 2px solid #bfbfbf;
+    }
+  }
+
+  .leads-column-head-description {
+    text-align: center;
+    font-weight: 300;
+    color: rgb(var(--color-gray-500));
+    min-height: 60px;
   }
 }
 
-.box__warning {
-  background-color: rgb(255 162 0 / 27%);
-  box-shadow: 1px 3px 14px 3px rgba(240, 176, 13, 0.4);
-  border-color: rgb(255 162 0);
+@media (max-width: 480px) {
+  .leads-column {
+    width: 100%;
+    min-width: 100%;
+  }
 }
-
 </style>

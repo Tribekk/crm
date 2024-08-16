@@ -7,24 +7,18 @@ export default class CrmService {
   static async companies() {
     return await Server.get('crm/v1/companies').then((response) => {
       return Promise.resolve(response.data.data);
-    }).catch((error) => {
-      return Promise.reject(error.response.data.errors ?? 'При выполнении запроса произошла ошибка');
     })
   }
 
   static async createCompany(data) {
     return await Server.post('crm/v1/company', data).then((response) => {
       return Promise.resolve(response.data.data);
-    }).catch((error) => {
-      return Promise.reject(error.response.data.errors ?? 'При выполнении запроса произошла ошибка');
     })
   }
 
   static async deleteCompany(id) {
     return await Server.delete(`crm/v1/company/${id}`).then((response) => {
       return Promise.resolve(response.data.data);
-    }).catch((error) => {
-      return Promise.reject(error.response.data.errors ?? 'При выполнении запроса произошла ошибка');
     })
   }
 
@@ -34,17 +28,21 @@ export default class CrmService {
     })
   }
 
-  static async getBoard(boardId) {
-    return await Server.get(`crm/v1/boards/${boardId}`).then((response) => {
+  static async getBoardsVerbose() {
+    return await Server.get('crm/v1/boards/verbose').then((response) => {
       return Promise.resolve(response.data.data);
     })
   }
 
-  static async deals(filter, page, limit) {
+  static async getBoard(boardId) {
+    return await Server.get(`crm/v1/board/${boardId}`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getDeals(filter, page, limit) {
     return await Server.post('crm/v1/deals', {filter, page, limit}).then((response) => {
       return Promise.resolve(response.data.data);
-    }).catch((error) => {
-      return Promise.reject(error.response.data.errors ?? 'При выполнении запроса произошла ошибка');
     })
   }
 

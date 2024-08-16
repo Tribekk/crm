@@ -132,6 +132,7 @@ import CrmService from "@/js/api/CRM/CrmService";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: "Deals",
@@ -191,7 +192,7 @@ export default {
   },
   methods: {
     async loadBoards() {
-      await CrmService.getBoards().then((response) => {
+      await CrmService.getBoardsVerbose().then((response) => {
         response.forEach(board => {
           this.states = this.states.concat(board.states);
         });
@@ -211,7 +212,7 @@ export default {
     },
     async loadDeals() {
       this.loading = true;
-      await CrmService.deals(this.filter, this.page, this.itemsPerPage).then((response) => {
+      await CrmService.getDeals(this.filter, this.page, this.itemsPerPage).then((response) => {
         this.deals = response.items;
         this.pagination = {
           total: response.total,

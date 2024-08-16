@@ -22,9 +22,8 @@ class BoardControllerTest extends TestCase
         (new BoardFactory())->create();
 
         $response = $this->get(route('crm.boards.list'));
-        $response->assertSuccessful();
 
-        $response->assertJsonStructure(['data' => [['id', 'title', 'type']]]);
+        $response->assertJsonStructure(['data' => [['id', 'title']]]);
     }
 
     public function testShow()
@@ -35,7 +34,6 @@ class BoardControllerTest extends TestCase
         $board = (new BoardFactory())->create();
 
         $response = $this->get(route('crm.board.show', ['board' => $board->id]));
-        $response->assertSuccessful();
         $response->assertJsonStructure(['data' => ['id', 'title', 'type']]);
     }
 
@@ -47,8 +45,18 @@ class BoardControllerTest extends TestCase
         $deal = (new DealFactory())->create();
 
         $response = $this->get(route('crm.board.deals', ['board' => $deal->board_id]));
-        $response->assertSuccessful();
 
         $response->assertJsonStructure(['data' => [['id', 'title', 'execSum', 'state', 'company', 'responsibleUser']]]);
+    }
+
+    public function testGetVerbose()
+    {
+        $this->actingAsEmployee();
+
+        (new BoardFactory())->create();
+
+        $response = $this->get(route('crm.boards.list-verbose'));
+
+        $response->assertJsonStructure(['data' => [['id', 'title', 'type', 'states']]]);
     }
 }

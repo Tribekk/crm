@@ -16,7 +16,10 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         });
     });
 
-    Route::get('boards', [BoardController::class, 'list'])->name('crm.boards.list');
+    Route::prefix('boards')->group(static function () {
+        Route::get('', [BoardController::class, 'list'])->name('crm.boards.list');
+        Route::get('verbose', [BoardController::class, 'listVerbose'])->name('crm.boards.list-verbose');
+    });
     Route::prefix('board')->group(static function () {
         Route::prefix('{board}')->group(static function () {
             Route::get('', [BoardController::class, 'show'])->name('crm.board.show');

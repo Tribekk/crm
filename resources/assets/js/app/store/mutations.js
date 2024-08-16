@@ -5,4 +5,5 @@ export default {
   setBanksConfigs: (state, value) => state.banksConfigs = value,
   /** Справочники */
   setDirectories: (state, value) => state.directories = value,
+  setCrmBoards: (state, value) => state.crmBoards = value,
 };

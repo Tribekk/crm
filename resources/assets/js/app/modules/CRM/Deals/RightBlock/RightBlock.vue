@@ -83,8 +83,8 @@ export default {
   },
   computed: {
     ...mapGetters({
-      deal: 'crm/currentDeal',
-      history: 'crm/currentDealHistory',
+      deal: 'crm/deal',
+      history: 'crm/dealHistory',
     }),
     isCommentingDisabled() {
       return !this.deal.id;
@@ -98,12 +98,12 @@ export default {
   },
   created() {
     if (this.deal.id) {
-      this.loadCurrentDealHistory();
+      this.loadDealHistory();
     }
   },
   methods: {
     ...mapActions({
-      loadCurrentDealHistory: 'crm/loadCurrentDealHistory',
+      loadDealHistory: 'crm/loadDealHistory',
     }),
     hasContent(record) {
       return Object.values(record.content).length > 0;
@@ -124,7 +124,7 @@ export default {
     },
     addComment() {
       return CrmService.addDealComment(this.deal.id, this.comment)
-        .then(() => this.loadCurrentDealHistory())
+        .then(() => this.loadDealHistory())
     },
     parseValue(value) {
       if (value === null || value === undefined) {

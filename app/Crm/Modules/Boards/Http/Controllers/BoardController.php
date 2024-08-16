@@ -5,6 +5,7 @@ namespace App\Crm\Modules\Boards\Http\Controllers;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Modules\Boards\Http\Resources\BoardResource;
 use App\Crm\Modules\Boards\Http\Resources\DealResource;
+use App\Crm\Modules\Boards\Http\Resources\ShortBoardResource;
 use App\Crm\Modules\Boards\Repository\BoardRepository;
 use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Http\ApiResponse;
@@ -20,7 +21,7 @@ class BoardController extends Controller
 
     public function list(BoardRepository $repository): JsonResponse
     {
-        return ApiResponse::success(BoardResource::collection($repository->getAll()));
+        return ApiResponse::success(ShortBoardResource::collection($repository->getAll()));
     }
 
     public function getDeals(CrmBoard $board, DealRepository $repository): JsonResponse

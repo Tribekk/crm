@@ -285,7 +285,7 @@ export default {
     ...mapGetters('user', ['isAdmin', 'hasPermission']),
     ...mapGetters('common', ['bidPassedCount']),
     ...mapGetters({
-      crmBoards: 'crm/boards',
+      crmBoards: 'crmBoards',
     }),
     hasCrmBoards() {
       return this.crmBoards.length > 0;

@@ -8,8 +8,7 @@ const store = {
   state: {
     currentDeal: {},
     currentDealHistory: [],
-    currentBoardId: null,
-    boards: [],
+    board: {},
     deals: [],
     idDealsLoaded: false,
     possibleResponsibleUsers: [],
@@ -17,10 +16,9 @@ const store = {
   getters: {
     currentDeal: state => state.currentDeal,
     currentDealHistory: state => state.currentDealHistory,
-    currentBoard: state => state.boards.find(item => item.id === state.currentBoardId),
+    board: state => state.board,
     isCurrentDealLoaded: state => Object.values(state.currentDeal).length > 0,
-    isCurrentBoardLoaded: (state, getters) => getters?.currentBoard?.id !== undefined,
-    boards: state => state.boards,
+    isCurrentBoardLoaded: state => state.board.id !== undefined,
     deals: state => state.deals,
     idDealsLoaded: state => state.idDealsLoaded,
     possibleResponsibleUsers: state => state.possibleResponsibleUsers,
@@ -28,11 +26,8 @@ const store = {
   mutations: {
     fillCurrentDeal: (state, payload) => state.currentDeal = payload,
     fillCurrentDealHistory: (state, payload) => state.currentDealHistory = payload,
-    fillCurrentBoardId: (state, payload) => state.currentBoardId = payload,
-    resetCurrentDeal: state => state.currentDeal = {},
-    resetCurrentBoard: state => state.currentBoard = {},
     resetCurrentDealHistory: state => state.currentDealHistory = [],
-    fillBoards: (state, payload) => state.boards = payload,
+    fillBoard: (state, payload) => state.board = payload,
     fillDeals: (state, payload) => {
       state.deals = payload;
       state.idDealsLoaded = true;
@@ -56,6 +51,10 @@ const store = {
       return CrmService.getPossibleResponsibleUsers()
         .then(users => commit('fillPossibleResponsibleUsers', users));
     },
+    loadBoard({commit}, boardId) {
+      return CrmService.getBoard(boardId)
+        .then(boards => commit('fillBoard', boards))
+    },
     loadCurrentDealHistory({getters, commit}) {
       return CrmService.getDealHistory(getters.currentDeal.id)
         .then(history => commit('fillCurrentDealHistory', history));
@@ -70,7 +69,7 @@ const register = (rootStore) => {
   rootStore.registerModule(STORE_NAME, store);
 };
 
-const unRegister = (rootStore) => {
+const unregister = (rootStore) => {
   if (rootStore.state[STORE_NAME]) {
     rootStore.unregisterModule(STORE_NAME);
   }
@@ -78,5 +77,5 @@ const unRegister = (rootStore) => {
 
 export {
   register,
-  unRegister
+  unregister
 }

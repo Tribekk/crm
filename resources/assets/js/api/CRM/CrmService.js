@@ -35,7 +35,7 @@ export default class CrmService {
   }
 
   static async getBoard(boardId) {
-    return await Server.get(`crm/v1/boards/${boardId}`).then((response) => {
+    return await Server.get(`crm/v1/board/${boardId}`).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

@@ -29,7 +29,6 @@ import AppHeader from "@app/components/Page/AppHeader.vue";
 import AppMenu from "@app/components/Page/AppMenu";
 import BirthdayNotification from "@app/components/Business/Notification/BirthdayNotification.vue";
 import BitrixWidget from "@app/components/BitrixWidget.vue";
-import {register as registerCrmStore} from "./store/crm";
 
 export default {
   name: 'BasePage',
@@ -51,8 +50,7 @@ export default {
     document.body.classList.add('bg_gray');
     //document.documentElement.classList.add('bg_gray');
 
-    registerCrmStore(this.$store);
-    this.$store.dispatch('crm/loadBoards');
+    this.$store.dispatch('loadCrmBoards');
   }
 };
 </script>

@@ -8,17 +8,14 @@
     </div>
     <div class="content-wrapper overflow-x-auto mt-6">
       <div
-        v-if="isCurrentBoardLoaded"
+        v-if="isBoardLoaded"
         class="leads-list mt-2"
       >
-        <div v-for="state in board.states" class="flex leads-column">
-          <div>
-            <deals-column
-              @openDeal="openDeal"
-              :state="state"
-            />
-          </div>
-        </div>
+        <deals-column
+          v-for="state in board.states"
+          @openDeal="openDeal"
+          :state="state"
+        />
       </div>
     </div>
     <modal
@@ -59,25 +56,23 @@ export default {
   computed: {
     ...mapGetters({
       board: 'crm/board',
-      isCurrentBoardLoaded: 'crm/isCurrentBoardLoaded',
+      isBoardLoaded: 'crm/isBoardLoaded',
       deals: 'crm/deals',
     }),
     boardId() {
       return this.$route.params.id;
     },
   },
-  mounted() {
-  },
   methods: {
     ...mapMutations({
-      fillCurrentBoardId: 'crm/fillCurrentBoardId',
-      fillCurrentDeal: 'crm/fillCurrentDeal',
-      resetCurrentBoard: 'crm/resetCurrentBoard',
-      resetCurrentDealHistory: 'crm/resetCurrentDealHistory',
+      fillDeal: 'crm/fillDeal',
+      resetBoard: 'crm/resetBoard',
+      resetDealHistory: 'crm/resetDealHistory',
     }),
     ...mapActions({
       loadBoard: 'crm/loadBoard',
-      loadDeals: 'crm/loadDeals',
+      loadDeals: 'crm/loadDealsForBoard',
+      unregisterCrmModule: 'unregisterCrmModule',
     }),
     priceFilter,
     async init() {
@@ -102,7 +97,7 @@ export default {
     },
     hideDeal() {
       this.$router.push({name: 'board'})
-      this.resetCurrentDealHistory();
+      this.resetDealHistory();
     },
     showAddDealModal() {
       const deal = {
@@ -119,7 +114,7 @@ export default {
         },
         responsibleUser: {id: null},
       }
-      this.fillCurrentDeal(deal);
+      this.fillDeal(deal);
       this.showDealModal();
       if (this.$route.name !== 'board-new-deal') {
         this.$router.push({name: 'board-new-deal'});
@@ -128,7 +123,6 @@ export default {
   },
   beforeDestroy() {
     unregisterCrmStore(this.$store)
-    // this.resetCurrentBoard();
   },
   watch: {
     'boardId': {
@@ -158,11 +152,6 @@ export default {
 @media (max-width: 480px) {
   .leads-list {
     overflow-x: scroll;
-
-    .leads-column {
-      width: 100%;
-      min-width: 100%;
-    }
   }
 }
 </style>

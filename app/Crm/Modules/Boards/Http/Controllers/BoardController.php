@@ -24,6 +24,11 @@ class BoardController extends Controller
         return ApiResponse::success(ShortBoardResource::collection($repository->getAll()));
     }
 
+    public function listVerbose(BoardRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(BoardResource::collection($repository->getAll()));
+    }
+
     public function getDeals(CrmBoard $board, DealRepository $repository): JsonResponse
     {
         $list = DealResource::collection($repository->getAllWithRelationsByBoardId($board->id));

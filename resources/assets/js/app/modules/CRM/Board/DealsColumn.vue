@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="flex leads-column">
     <div class="leads-column-head" :class="stateStyle">
       {{ state.title }}
       <div class="text-gray-500 font-light text-sm">
@@ -104,40 +104,8 @@ export default {
   display: flex;
   flex-direction: column;
   gap: 10px;
-
-  .leads-column-head {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 50px;
-
-    &__blue {
-      border-bottom: 2px solid #00b2ff;
-    }
-
-    &__green {
-      border-bottom: 2px solid green;
-    }
-
-    &__red {
-      border-bottom: 2px solid #ff0c0c;
-    }
-  }
-}
-
-.box__warning {
-  background-color: rgb(255 162 0 / 27%);
-  box-shadow: 1px 3px 14px 3px rgba(240, 176, 13, 0.4);
-  border-color: rgb(255 162 0);
-}
-
-.leads-column {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 350px;
-  min-width: 350px;
+  width: 18rem;
+  min-width: 18rem;
 
   .leads-column-head {
     display: flex;
@@ -192,6 +160,13 @@ export default {
     font-weight: 300;
     color: rgb(var(--color-gray-500));
     min-height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .leads-column {
+    width: 100%;
+    min-width: 100%;
   }
 }
 </style>

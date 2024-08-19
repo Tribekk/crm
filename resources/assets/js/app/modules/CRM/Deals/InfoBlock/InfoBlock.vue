@@ -200,6 +200,86 @@
           />
         </div>
       </div>
+
+      <div class="p-4">
+        <hr>
+      </div>
+
+      <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+        <div class="text-xl text-gray-400 col-span-3">
+          Контакты
+        </div>
+        <div class="col-span-3">
+          <span
+            @click="addContact"
+            class="pointer"
+          >
+            <svg-circle-plus class="add-contact-button"/>
+          </span>
+        </div>
+        <template
+          v-for="(contact, index) in deal.company.entity.contacts"
+        >
+          <div class="col-span-3 text-right">
+            <v-dropdown :placement="'bottom-end'" class="inline-block">
+              <a class="dropdown-toggle w-5 h-5 block">
+                <svg-more-horizontal color="gray" width="14"/>
+              </a>
+              <template #popper>
+                <div class="dropdown-menu">
+                  <div class="dropdown-content">
+                    <div
+                      @click="deleteContact(index)"
+                      class="dropdown-item cursor-pointer"
+                    >
+                      Удалить контакт
+                    </div>
+                  </div>
+                </div>
+
+              </template>
+            </v-dropdown>
+          </div>
+          <div class="col-span-1 text-gray-400">
+            ФИО
+          </div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="contact.fio"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">
+            Должность
+          </div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="contact.position"
+            />
+          </div>
+          <contact-values
+            :contact="contact"
+            :collection-name="'phones'"
+            class="col-span-3"
+            label="Раб. тел"
+          >
+            <template v-slot="props">
+              <yo-phone v-model="props.item.value"/>
+            </template>
+          </contact-values>
+          <contact-values
+            :contact="contact"
+            :collection-name="'emails'"
+            class="col-span-3"
+            label="Email"
+          >
+            <template v-slot="props">
+              <yo-input v-model="props.item.value" type="email"/>
+            </template>
+          </contact-values>
+          <hr class="col-span-3 my-3">
+        </template>
+      </div>
+
     </div>
     <div class="p-4">
       <yo-button
@@ -219,10 +299,15 @@ import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealSourceType, DealProductType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import {handleRequestException} from "@app/util/helper";
+import SvgCirclePlus from "@app/components/svg/SvgCirclePlus.vue";
+import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
+import SvgLink from "@app/components/svg/SvgLink.vue";
+import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
+import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 
 export default {
   name: "InfoBlock",
-  components: {YoGroupedSelect, YoOgrn, YoSelect},
+  components: {ContactValues, SvgXCircle, SvgLink, SvgMoreHorizontal, SvgCirclePlus, YoGroupedSelect, YoOgrn, YoSelect},
   filters: {
     priceFilter,
   },
@@ -254,6 +339,8 @@ export default {
   methods: {
     ...mapMutations({
       fillDeal: 'crm/fillDeal',
+      addContactFromBlueprint: 'crm/addContactFromBlueprint',
+      deleteEntityContactByIndex: 'crm/deleteEntityContactByIndex',
     }),
     ...mapActions({
       loadDeals: 'crm/loadDealsForBoard',
@@ -267,7 +354,8 @@ export default {
           this.fillDeal(deal)
           await this.$router.replace({name: 'board', params: {id: this.board.id}, query: {dealId: deal.id}})
         } else {
-          await CrmService.updateDeal(this.deal.id, this.deal)
+          const deal = await CrmService.updateDeal(this.deal.id, this.deal)
+          this.fillDeal(deal)
         }
       } catch (e) {
         return handleRequestException(e, this.$toast, true)
@@ -275,6 +363,24 @@ export default {
       this.$toast.success('Успешно')
       await this.loadDeals(this.board.id)
       await this.loadDealHistory();
+    },
+    addContact() {
+      this.addContactFromBlueprint()
+    },
+    deleteContact(index) {
+      this.deleteEntityContactByIndex(index)
+    },
+    addEmptyPhoneToContact(contact) {
+      contact.phones.push({value: null})
+    },
+    deletePhoneFromContact(contact, index) {
+      contact.phones.splice(index, 1)
+    },
+    shouldDisplayAddPhoneToContactButton(index) {
+      return index === 0
+    },
+    shouldDisplayDeletePhoneFromContactButton(index) {
+      return index > 0
     }
   }
 }
@@ -315,6 +421,24 @@ select {
 .deal-title {
   min-height: 1rem;
   line-height: 1rem;
+}
+
+.add-contact-button {
+  color: rgb(var(--color-gray-400));
+}
+
+.add-phone-button {
+  color: rgb(var(--color-gray-300));
+  position: absolute;
+  left: -1.2rem;
+  cursor: pointer;
+}
+
+.remove-phone-button {
+  color: rgb(var(--color-red-300));
+  position: absolute;
+  left: -1.2rem;
+  cursor: pointer;
 }
 
 </style>

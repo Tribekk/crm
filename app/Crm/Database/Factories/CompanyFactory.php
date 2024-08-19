@@ -2,7 +2,7 @@
 
 namespace App\Crm\Database\Factories;
 
-use App\Models\Entity\Entity;
+use App\Crm\Models\CrmEntity as Entity;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Crm\Models\CrmCompany;
 

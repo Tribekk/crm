@@ -5,6 +5,8 @@ namespace App\Models\Entity;
 use App\Helpers\Helper;
 use App\Enums\PersonTypeEnum;
 use App\Models\Bids\Bid;
+use App\Models\Contact;
+use App\Models\Traits\Contactable;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;

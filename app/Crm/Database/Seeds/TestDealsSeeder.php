@@ -3,7 +3,6 @@
 namespace App\Crm\Database\Seeds;
 
 use App\Crm\Database\Factories\BoardFactory;
-use App\Crm\Database\Factories\CompanyFactory;
 use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Enums\BoardType;
 use App\Crm\Models\CrmBoard;

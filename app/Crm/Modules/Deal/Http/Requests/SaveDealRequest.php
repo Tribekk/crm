@@ -51,12 +51,6 @@ class SaveDealRequest extends FormRequest
                     $fail(__('Воронка не найдена'));
                 }
             }],
-            'company.entity.inn' => ['required', 'string', new InnRule()],
-            'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
-            'company.entity.fullName' => ['required', 'string'],
-            'company.entity.contactPhone' => ['nullable', 'string'],
-            'company.entity.contactEmail' => ['nullable', 'string', 'email'],
-            'company.entity.contactSite' => ['nullable', 'string'],
             'responsibleUser.id' => ['required', 'string', Rule::exists('users', 'id')->where(function (Builder $query) {
                 return $query->where('users.type', UserTypeEnum::TYPE_EMPLOYEE);
             })],
@@ -65,6 +59,17 @@ class SaveDealRequest extends FormRequest
             })],
             'department.id' => ['nullable', 'string', 'exists:departments,id'],
             'hasBeenInAnalytics' => ['boolean'],
+
+            'company.entity.inn' => ['required', 'string', new InnRule()],
+            'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
+            'company.entity.fullName' => ['required', 'string'],
+            'company.entity.contactPhone' => ['nullable', 'string'],
+            'company.entity.contactEmail' => ['nullable', 'string', 'email'],
+            'company.entity.contactSite' => ['nullable', 'string'],
+            'company.entity.contacts.*.fio' => ['nullable', 'string'],
+            'company.entity.contacts.*.phones.*.value' => ['nullable', 'string'],
+            'company.entity.contacts.*.emails.*.value' => ['nullable', 'string', 'email'],
+            'company.entity.contacts.*.position' => ['nullable', 'string'],
         ];
     }
 

@@ -43,6 +43,10 @@
     border: none;
     z-index: 100;
 
+    &.v-popper__popper--shown {
+      z-index: 70001;
+    }
+
     &.v-popper--theme-tooltip {
         // Чтобы была возможность использовать в модальных окнах, у которых z-index: 70000
         z-index: 70001;

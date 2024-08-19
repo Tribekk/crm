@@ -2,7 +2,9 @@
 
 namespace App\Crm\Modules\Company\Dto;
 
+use App\Crm\Modules\Deal\Dto\SaveDeal\Contact;
 use App\Models\Base\Traits\ArrayableDTO;
+use ClassTransformer\Attributes\ConvertArray;
 use ClassTransformer\Attributes\WritingStyle;
 use Illuminate\Contracts\Support\Arrayable;
 
@@ -21,17 +23,13 @@ class SaveCompanyDto implements Arrayable
     public ?string $contact_phone = null;
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public ?string $contact_site = null;
-    /**
-     * @var string[]
-     */
+    #[ConvertArray(Contact::class)]
+    public array $contacts = [];
+    /** @var string[] */
     public array $comments = [];
-    /**
-     * @var string[]
-     */
+    /** @var string[] */
     public array $warnings = [];
-    /**
-     * @var string[]
-     */
+    /** @var string[] */
     public array $tags = [];
 
     public string $currentUserId;

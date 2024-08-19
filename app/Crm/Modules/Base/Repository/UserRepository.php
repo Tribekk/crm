@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Base\Repository;
 
+use App\Enums\UserTypeEnum;
 use App\Models\User;
 use Illuminate\Support\Collection;
 
@@ -12,8 +13,10 @@ class UserRepository extends AbstractRepository
         return User::class;
     }
 
-    public function getAllWithDepartments(): Collection
+    public function getAllEmployeesWithDepartments(): Collection
     {
-        return $this->getQuery()->with('department')->get();
+        return $this->getQuery()
+            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
+            ->with('department')->get();
     }
 }

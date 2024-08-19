@@ -46,8 +46,10 @@ class SaveDealDto implements Arrayable
 
         $dto->inn = $this->company->entity->inn;
         $dto->ogrn = $this->company->entity->ogrn;
-        # TODO: consistency with case
-        $dto->fullName = $this->company->entity->full_name;
+        $dto->full_name = $this->company->entity->full_name;
+        $dto->contact_phone = $this->company->entity->contact_phone;
+        $dto->contact_email = $this->company->entity->contact_email;
+        $dto->contact_site = $this->company->entity->contact_site;
         $dto->currentUserId = $this->currentUser->id;
 
         return $dto;

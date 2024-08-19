@@ -35,9 +35,13 @@
           Отв-ный
         </div>
         <div class="col-span-2">
-          <yo-select
+          <yo-grouped-select
             v-model="deal.responsibleUser.id"
-            :list="possibleResponsibleUsersList"
+            :list="assignableUsers"
+            group-by-path="department.id"
+            group-by-title-path="department.title"
+            value-key="id"
+            option-key="fio"
             class="col-span-2"
             placeholder="Выберите ответственного"
           />
@@ -103,9 +107,13 @@
           Менеджер
         </div>
         <div class="col-span-2">
-          <yo-select
+          <yo-grouped-select
             v-model="deal.manager.id"
-            :list="possibleResponsibleUsersList"
+            :list="assignableUsers"
+            group-by-path="department.id"
+            group-by-title-path="department.title"
+            value-key="id"
+            option-key="fio"
             class="col-span-2"
             placeholder="Выберите менеджера"
           />
@@ -187,10 +195,11 @@ import {priceFilter} from "@app/util/filters";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealSourceType, DealProductType} from "@app/modules/CRM/Enum/EnumList";
+import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 
 export default {
   name: "InfoBlock",
-  components: {YoOgrn, YoSelect},
+  components: {YoGroupedSelect, YoOgrn, YoSelect},
   filters: {
     priceFilter,
   },
@@ -199,7 +208,7 @@ export default {
       deal: 'crm/deal',
       board: 'crm/board',
       isDealHasCompany: 'crm/isDealHasCompany',
-      possibleResponsibleUsers: 'crm/possibleResponsibleUsers',
+      assignableUsers: 'crm/assignableUsers',
       departments: 'departments',
     }),
     states() {
@@ -208,12 +217,9 @@ export default {
     isNewDeal() {
       return this.deal.id === undefined;
     },
-    possibleResponsibleUsersList() {
-      return this.possibleResponsibleUsers.map(item => ({label: item.fio, value: item.id}));
-    },
   },
   created() {
-    this.loadPossibleResponsibleUsers();
+    this.loadAssignableUsers();
   },
   data() {
     return {
@@ -228,7 +234,7 @@ export default {
     }),
     ...mapActions({
       loadDeals: 'crm/loadDealsForBoard',
-      loadPossibleResponsibleUsers: 'crm/loadPossibleResponsibleUsers',
+      loadAssignableUsers: 'crm/loadAssignableUsers',
       loadDealHistory: 'crm/loadDealHistory',
     }),
     async saveDeal() {

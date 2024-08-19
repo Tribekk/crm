@@ -9,6 +9,7 @@ use App\Crm\Modules\Deal\Http\Requests\AddCommentRequest;
 use App\Crm\Modules\Deal\Http\Requests\ChangeStateRequest;
 use App\Crm\Modules\Deal\Http\Requests\SaveDealRequest;
 use App\Crm\Modules\Deal\Http\Requests\DealListRequest;
+use App\Crm\Modules\Deal\Http\Resources\AssignableUserResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Crm\Modules\Deal\Http\Resources\DealUserResource;
 use App\Crm\Modules\Deal\Repository\DealRepository;
@@ -39,9 +40,9 @@ class DealController extends Controller
         return ApiResponse::success();
     }
 
-    public function getPossibleResponsibleUsers(UserRepository $repository): JsonResponse
+    public function getDealAssignableUsers(UserRepository $repository): JsonResponse
     {
-        return ApiResponse::success(DealUserResource::collection($repository->getAll()));
+        return ApiResponse::success(AssignableUserResource::collection($repository->getAllWithDepartments()));
     }
 
     public function list(DealListRequest $request, DealRepository $repository): JsonResponse

@@ -54,6 +54,9 @@ class SaveDealRequest extends FormRequest
             'company.entity.inn' => ['required', 'string', new InnRule()],
             'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
             'company.entity.fullName' => ['required', 'string'],
+            'company.entity.contactPhone' => ['nullable', 'string'],
+            'company.entity.contactEmail' => ['nullable', 'string', 'email'],
+            'company.entity.contactSite' => ['nullable', 'string'],
             'responsibleUser.id' => ['required', 'string', Rule::exists('users', 'id')->where(function (Builder $query) {
                 return $query->where('users.type', UserTypeEnum::TYPE_EMPLOYEE);
             })],

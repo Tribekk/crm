@@ -177,6 +177,28 @@
             placeholder="Введите ОГРН"
           />
         </div>
+        <div class="col-span-1 text-gray-400">Раб. тел</div>
+        <div class="col-span-2">
+          <yo-phone
+            v-model="deal.company.entity.contactPhone"
+            placeholder="Введите номер телефона"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">Email</div>
+        <div class="col-span-2">
+          <yo-input
+            v-model="deal.company.entity.contactEmail"
+            type="email"
+            placeholder="Введите email"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">Веб сайт</div>
+        <div class="col-span-2">
+          <yo-input
+            v-model="deal.company.entity.contactSite"
+            placeholder="Введите сайт"
+          />
+        </div>
       </div>
     </div>
     <div class="p-4">
@@ -196,6 +218,7 @@ import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealSourceType, DealProductType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
+import {handleRequestException} from "@app/util/helper";
 
 export default {
   name: "InfoBlock",
@@ -247,10 +270,7 @@ export default {
           await CrmService.updateDeal(this.deal.id, this.deal)
         }
       } catch (e) {
-        if (e.response?.status === 422) {
-          return this.$toast.error('Не все обязательные поля заполнены')
-        }
-        return this.$toast.error('Произошла ошибка')
+        return handleRequestException(e, this.$toast, true)
       }
       this.$toast.success('Успешно')
       await this.loadDeals(this.board.id)

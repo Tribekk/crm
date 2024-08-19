@@ -45,7 +45,10 @@ class CompanyService
         $company->tags = $companyDto->tags;
 
         $company->entity->stackEvent(new CompanyUpdated($company->entity, $companyDto->currentUserId));
-        $company->entity->full_name = $companyDto->fullName;
+        $company->entity->full_name = $companyDto->full_name;
+        $company->entity->contact_phone = $companyDto->contact_phone;
+        $company->entity->contact_email = $companyDto->contact_email;
+        $company->entity->contact_site = $companyDto->contact_site;
         $company->entity->save();
         $company->save();
 
@@ -71,7 +74,10 @@ class CompanyService
 
         $entity->inn = $dto->inn;
         $entity->ogrn = $dto->ogrn;
-        $entity->full_name = $dto->fullName;
+        $entity->full_name = $dto->full_name;
+        $entity->contact_phone = $dto->contact_phone;
+        $entity->contact_email = $dto->contact_email;
+        $entity->contact_site = $dto->contact_site;
         $entity->save();
 
         return $entity;

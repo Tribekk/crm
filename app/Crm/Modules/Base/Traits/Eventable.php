@@ -6,9 +6,12 @@ use App\Crm\Models\CrmEvent;
 use App\Crm\Modules\Deal\Events\LoggableEventInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * @mixin Model
+ *
+ * @property-read Model $eventable
  */
 trait Eventable
 {
@@ -17,6 +20,11 @@ trait Eventable
     public function events(): MorphMany
     {
         return $this->morphMany(CrmEvent::class, 'eventable');
+    }
+
+    public function eventable(): MorphTo
+    {
+        return $this->morphTo(__FUNCTION__);
     }
 
     public function stackEvent(LoggableEventInterface $event): void

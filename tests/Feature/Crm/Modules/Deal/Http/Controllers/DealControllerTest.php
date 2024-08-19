@@ -50,6 +50,9 @@ class DealControllerTest extends TestCase
                     'inn' => (string)rand(1000000000, 9999999999),
                     'ogrn' => (string)rand(1000000000000, 9999999999999),
                     'fullName' => $this->faker->company,
+                    'contactPhone' => $this->faker->phoneNumber,
+                    'contactEmail' => $this->faker->email,
+                    'contactSite' => $this->faker->url,
                 ]
             ],
             'responsibleUser' => [
@@ -149,6 +152,8 @@ class DealControllerTest extends TestCase
     {
         $this->actingAsEmployee();
 
+        $this->withoutExceptionHandling();
+
         /** @var CrmDeal $deal */
         $deal = (new DealFactory())->create();
 
@@ -170,6 +175,9 @@ class DealControllerTest extends TestCase
                     'inn' => (string)rand(1000000000, 9999999999),
                     'ogrn' => $deal->company->ogrn,
                     'fullName' => $this->faker->company,
+                    'contactPhone' => $this->faker->phoneNumber,
+                    'contactEmail' => $this->faker->email,
+                    'contactSite' => $this->faker->url,
                 ]
             ],
             'responsibleUser' => [
@@ -177,7 +185,8 @@ class DealControllerTest extends TestCase
             ]
         ];
 
-        $this->patch(route('crm.deal.update', ['deal' => $deal->id]), $data);
+        $response = $this->patch(route('crm.deal.update', ['deal' => $deal->id]), $data);
+        $response->assertSuccessful();
         $this->assertDatabaseHas('crm_deals', ['exec_sum' => $data['exec_sum'], 'state' => $data['state'], 'client_type' => $data['client_type'], 'product_type' => $data['product_type']]);
         $this->assertDatabaseHas('crm_companies', ['inn' => $data['company']['entity']['inn']]);
         $this->assertDatabaseHas('crm_events', ['event' => 'deal-updated']);

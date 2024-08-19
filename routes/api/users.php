@@ -15,6 +15,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::post('/create', [UserController::class, 'createAdmin'])->middleware(['can:users.create']);
 
             Route::prefix('{user}')
+                ->name('user.')
                 /*->middleware(['can:users.read'])*/
                 ->group(function () {
                     Route::get('/', [UserController::class, 'show']);//->middleware([]);
@@ -49,6 +50,8 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                             Route::get('income', [UserStatisticController::class, 'income']);
                             Route::get('main', [UserStatisticController::class, 'main']);
                         });
+
+                    Route::post('department', [UserController::class, 'attachToDepartment'])->name('department.update');
                 });
         });
 });

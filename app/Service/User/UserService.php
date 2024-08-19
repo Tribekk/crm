@@ -10,6 +10,7 @@ use App\Enums\BidStatusEnum;
 use App\Service\User\DTO\UpdateUser;
 use App\Service\User\DTO\CreateUser;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Dto\User\AttachToDepartmentDto;
 
 /**
  * Class UserService
@@ -112,5 +113,11 @@ class UserService
         $user->save();
 
         return $user;
+    }
+
+    public function attachToDepartment(User $user, AttachToDepartmentDto $dto): void
+    {
+        $user->department_id = $dto->department_id;
+        $user->save();
     }
 }

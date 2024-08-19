@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\Bids\Documents\OfferDocumentController;
 use App\Http\Controllers\Api\Bids\PurchaseController;
 use App\Http\Controllers\Api\Broker\CompaniesController;
 use App\Http\Controllers\Api\Broker\WinnersController;
+use App\Http\Controllers\Api\Department\DepartmentController;
 use App\Http\Controllers\Api\Directory\BankDirectoryController;
 use App\Http\Controllers\Api\Entity\EntityController;
 use App\Http\Controllers\Api\GosBaseWinnersController;
@@ -156,5 +157,14 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             ->group(static function () {
                 Route::get('{id}', [WinnersController::class, 'get']);
             });
+    });
+
+    Route::get('departments', [DepartmentController::class, 'index'])->name('departments.index');
+    Route::prefix('department')->name('department.')->group(function () {
+        Route::post('', [DepartmentController::class, 'create'])->name('create');
+        Route::prefix('{department}')->group(function () {
+            Route::patch('', [DepartmentController::class, 'update'])->name('update');
+            Route::delete('', [DepartmentController::class, 'delete'])->name('delete');
+        });
     });
 });

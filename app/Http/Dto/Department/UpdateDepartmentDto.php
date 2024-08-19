@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Crm\Modules\Deal\Dto\SaveDeal;
+namespace App\Http\Dto\Department;
 
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
 
-class ResponsibleUser implements Arrayable
+class UpdateDepartmentDto implements Arrayable
 {
     use ArrayableDTO;
 
-    public string $id;
+    public string $title;
 }

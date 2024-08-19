@@ -113,6 +113,8 @@ export default {
           },
         },
         responsibleUser: {id: null},
+        manager: {id: null},
+        department: {id: null},
       }
       this.fillDeal(deal);
       this.showDealModal();

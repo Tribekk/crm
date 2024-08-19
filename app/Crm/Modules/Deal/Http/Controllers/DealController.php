@@ -10,7 +10,7 @@ use App\Crm\Modules\Deal\Http\Requests\ChangeStateRequest;
 use App\Crm\Modules\Deal\Http\Requests\SaveDealRequest;
 use App\Crm\Modules\Deal\Http\Requests\DealListRequest;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
-use App\Crm\Modules\Deal\Http\Resources\ResponsibleUserResource;
+use App\Crm\Modules\Deal\Http\Resources\DealUserResource;
 use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Crm\Modules\Deal\Service\DealService;
 use App\Http\ApiResponse;
@@ -41,7 +41,7 @@ class DealController extends Controller
 
     public function getPossibleResponsibleUsers(UserRepository $repository): JsonResponse
     {
-        return ApiResponse::success(ResponsibleUserResource::collection($repository->getAll()));
+        return ApiResponse::success(DealUserResource::collection($repository->getAll()));
     }
 
     public function list(DealListRequest $request, DealRepository $repository): JsonResponse

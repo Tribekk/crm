@@ -53,6 +53,9 @@ class SaveDealRequest extends FormRequest
             'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
             'company.entity.fullName' => ['required', 'string'],
             'responsibleUser.id' => ['required', 'string', 'exists:users,id'],
+            'manager.id' => ['nullable', 'string', 'exists:users,id'],
+            'department.id' => ['nullable', 'string', 'exists:departments,id'],
+            'hasBeenInAnalytics' => ['boolean'],
         ];
     }
 

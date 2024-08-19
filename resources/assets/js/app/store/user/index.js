@@ -27,6 +27,7 @@ export let user = {
     botConnect: false,
     userForSign: false,
     receiveEmail: '',
+    departmentId: null,
   },
   getters,
   actions,

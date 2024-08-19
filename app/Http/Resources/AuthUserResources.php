@@ -43,6 +43,7 @@ class AuthUserResources extends JsonResource
             'phone' => $this->phone,
             'receiveEmail' => $this->receive_email,
             'isBlocked' => $this->is_blocked,
+            'departmentId' => $this->department_id,
         ];
 
         $data['role'] = $this->getRoleNames();

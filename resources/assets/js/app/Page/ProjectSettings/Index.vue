@@ -190,6 +190,31 @@
         </div>
       </router-link>
 
+      <router-link
+        :to="{name:'project-departments-settings'}"
+        class="col-span-12 sm:col-span-6"
+      >
+        <div class="product-card">
+          <div class="product-card__content">
+
+            <h4 class="product-card__title">
+              Отделы
+            </h4>
+            <div class="product-card__description">
+              <p>Настройте свой список отделов</p>
+            </div>
+            <p class="product-card__feature">Подключен</p>
+          </div>
+
+          <img
+            src="@/images/illustrations/fill-profile.png"
+            alt=""
+            role="presentation"
+            class="product-card__image"
+          >
+        </div>
+      </router-link>
+
     </div>
 
     <h2 class="font-medium text-2xl mt-6">

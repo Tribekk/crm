@@ -129,6 +129,14 @@ class Enum {
     return result;
   }
 
+  static forSelect() {
+    const result = [];
+    for (const key in this) {
+      result.push({value: this[key].id, label: this[key].title})
+    }
+    return result;
+  }
+
 }
 
 export default Enum;

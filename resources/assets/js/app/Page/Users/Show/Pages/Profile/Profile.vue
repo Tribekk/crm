@@ -1,7 +1,15 @@
 <template>
-  <div class="box p-5 mt-5">
-    <basic-info v-if="user" :user="user"/>
-    <additional-info v-if="user.admin" :admin="user.admin"/>
+  <div>
+    <div class="box p-5 mt-5">
+      <basic-info v-if="user" :user="user"/>
+      <additional-info v-if="user.admin" :admin="user.admin"/>
+    </div>
+    <div
+      v-if="hasAdminRole"
+      class="box p-5 mt-5"
+    >
+      <department-info/>
+    </div>
   </div>
 </template>
 
@@ -9,10 +17,12 @@
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import BasicInfo from "./_components/BasicInfo.vue";
 import AdditionalInfo from "./_components/AdditionalInfo.vue";
+import {mapGetters} from "vuex";
+import DepartmentInfo from "@app/Page/Users/Show/Pages/Profile/_components/DepartmentInfo.vue";
 
 export default {
   name: "Profile",
-  components: {AdditionalInfo, BasicInfo},
+  components: {DepartmentInfo, AdditionalInfo, BasicInfo},
   props:['user'],
   data() {
     return {
@@ -20,9 +30,15 @@ export default {
     };
   },
   computed: {
+    ...mapGetters({
+      hasRole: 'user/hasRole',
+    }),
     userTypeEnum() {
       return UserTypeEnum;
     },
+    hasAdminRole() {
+      return this.hasRole('admin') || this.hasRole('super-admin')
+    }
   },
   methods: {
   },

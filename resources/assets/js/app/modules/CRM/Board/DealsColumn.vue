@@ -86,7 +86,7 @@ export default {
       return this.deals.length;
     },
     stateSum() {
-      return this.deals.reduce((sum, deal) => sum + parseInt(deal.sum, 10), 0);
+      return this.deals.reduce((sum, deal) => sum + parseInt(deal.execSum, 10), 0);
     },
   },
   methods: {

@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Enums\UserTypeEnum;
 use App\Models\Entity\EntityUser;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 use Ramsey\Uuid\Uuid;
@@ -48,10 +50,12 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @property mixed $two_factor_secret
  * @property mixed $two_factor_confirmed_at
  * @property string $timezone Часовой пояс
+ * @property string $department_id Отдел
  *
  * @property-read AgentUser|null $agent
  * @property-read EntityUser|null $entityUser
  * @property-read Collection|ModelNote[] $notes Заметки
+ * @property-read Department $department Отдел
  */
 class User extends Authenticatable
 {
@@ -184,5 +188,10 @@ class User extends Authenticatable
     public function uniqueIds(): array
     {
         return ['id'];
+    }
+
+    public function department(): BelongsTo
+    {
+        return $this->belongsTo(Department::class);
     }
 }

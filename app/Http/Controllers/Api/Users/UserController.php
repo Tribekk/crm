@@ -3,6 +3,7 @@ namespace App\Http\Controllers\Api\Users;
 
 use App\ActivityEvents\UserEvent;
 use App\Http\ApiResponse;
+use App\Http\Requests\User\AttachToDepartmentRequest;
 use App\Http\Requests\User\CreateAdminUserRequest;
 use App\Http\Requests\User\UpdateUserPermissionRequest;
 use App\Http\Requests\User\UpdateUserRequest;
@@ -177,5 +178,12 @@ final class UserController
         $user = $userAdminService->create($dto);
 
         return ApiResponse::success(UserWithRoleResources::make($user));
+    }
+
+    public function attachToDepartment(User $user, AttachToDepartmentRequest $request): JsonResponse
+    {
+        $this->userService->attachToDepartment($user, $request->toAttachToDepartmentDto());
+
+        return ApiResponse::success();
     }
 }

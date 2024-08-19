@@ -8,7 +8,9 @@ use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmDeal;
+use App\Crm\Modules\Deal\Dto\SaveDeal\Department;
 use App\Models\User;
+use Database\Factories\DepartmentFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
@@ -26,6 +28,9 @@ class DealControllerTest extends TestCase
 
         /** @var CrmBoard $board */
         $board = CrmBoard::factory()->create();
+
+        /** @var Department $department */
+        $department = (new DepartmentFactory())->create();
 
         $data = [
             'title' => $this->faker->company,
@@ -49,6 +54,13 @@ class DealControllerTest extends TestCase
             ],
             'responsibleUser' => [
                 'id' => $this->getUserId(),
+            ],
+            'manager' => [
+                'id' => $this->getUserId(),
+            ],
+            'hasBeenInAnalytics' => true,
+            'department' => [
+                'id' => $department->id,
             ]
         ];
 

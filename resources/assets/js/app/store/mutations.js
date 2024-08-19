@@ -6,4 +6,5 @@ export default {
   /** Справочники */
   setDirectories: (state, value) => state.directories = value,
   setCrmBoards: (state, value) => state.crmBoards = value,
+  setDepartments: (state, value) => state.departments = value,
 };

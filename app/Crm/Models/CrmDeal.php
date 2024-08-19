@@ -8,6 +8,7 @@ use App\Crm\Enums\DealSourceType;
 use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
+use App\Models\Department;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -23,6 +24,7 @@ use Illuminate\Support\Collection;
  * @property string $board_id Воронка
  * @property string $responsible_user_id Ответственный
  * @property string $creator_user_id Пользователь, создавший сделку
+ * @property ?string $manager_user_id Менеджер
  * @property string $title Наименование сделки
  * @property string $state Статус в воронке
  * @property ?float $exec_sum Сумма БГ
@@ -33,13 +35,17 @@ use Illuminate\Support\Collection;
  * @property ?DealProductType $product_type Вид БГ
  * @property ?DealSourceType $source_type Источник
  * @property ?string $refusal_reason Причина отказа
+ * @property ?string $department_id Отдел
+ * @property boolean $has_been_in_analytics Была в отделе аналитики
  *
  * @property-read CrmCompany $company
  * @property-read CrmBoard $board
  * @property-read User $responsibleUser
+ * @property-read User $manager
  * @property-read User $creatorUser
  * @property-read Collection<CrmEvent> $events
  * @property-read Collection<CrmComment> $comments
+ * @property-read Department $department
  */
 class CrmDeal extends Model implements EventableInterface
 {
@@ -77,6 +83,16 @@ class CrmDeal extends Model implements EventableInterface
     public function board(): BelongsTo
     {
         return $this->belongsTo(CrmBoard::class, 'board_id');
+    }
+
+    public function manager(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'manager_user_id');
+    }
+
+    public function department(): BelongsTo
+    {
+        return $this->belongsTo(Department::class, 'department_id');
     }
 
     protected static function newFactory(): Factory

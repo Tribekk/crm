@@ -26,9 +26,13 @@ export default {
       return this.$route.query.dealId;
     },
   },
+  created() {
+    this.loadDepartments()
+  },
   methods: {
     ...mapActions({
       loadDeal: 'crm/loadDeal',
+      loadDepartments: 'loadDepartments',
     }),
     ...mapMutations({
       resetDeal: 'crm/resetDeal',

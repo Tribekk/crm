@@ -42,6 +42,29 @@
             placeholder="Выберите ответственного"
           />
         </div>
+        <div class="col-span-1 text-gray-400">Бюджет на компанию</div>
+        <div class="col-span-2">
+          <yo-currency-input
+            v-model="deal.budgetCompany"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">Бюджет на агента</div>
+        <div class="col-span-2">
+          <yo-currency-input
+            v-model="deal.budgetAgent"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">
+          Тип клиента
+        </div>
+        <div class="col-span-2">
+          <yo-select
+            v-model="deal.clientType"
+            :list="DealClientType.forSelect()"
+            class="col-span-2"
+            placeholder="Выберите тип клиента"
+          />
+        </div>
         <div class="col-span-1 text-gray-400">Сумма БГ</div>
         <div class="col-span-2">
           <yo-currency-input
@@ -54,16 +77,58 @@
             v-model="deal.creditSum"
           />
         </div>
-        <div class="col-span-1 text-gray-400">Бюджет на компанию</div>
+        <div class="col-span-1 text-gray-400">
+          Вид БГ
+        </div>
         <div class="col-span-2">
-          <yo-currency-input
-            v-model="deal.budgetCompany"
+          <yo-select
+            v-model="deal.productType"
+            :list="DealProductType.forSelect()"
+            class="col-span-2"
+            placeholder="Выберите вид"
           />
         </div>
-        <div class="col-span-1 text-gray-400">Бюджет на агента</div>
+        <div class="col-span-1 text-gray-400">
+          Источник
+        </div>
         <div class="col-span-2">
-          <yo-currency-input
-            v-model="deal.budgetAgent"
+          <yo-select
+            v-model="deal.sourceType"
+            :list="DealSourceType.forSelect()"
+            class="col-span-2"
+            placeholder="Выберите источник"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">
+          Менеджер
+        </div>
+        <div class="col-span-2">
+          <yo-select
+            v-model="deal.manager.id"
+            :list="possibleResponsibleUsersList"
+            class="col-span-2"
+            placeholder="Выберите менеджера"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">
+          Отдел
+        </div>
+        <div class="col-span-2">
+          <yo-select
+            v-model="deal.department.id"
+            :list="departments"
+            value-key="id"
+            option-key="title"
+            class="col-span-2"
+            placeholder="Выберите отдел"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">
+          Была в отделе аналитики
+        </div>
+        <div class="col-span-2">
+          <yo-checkbox
+            v-model="deal.hasBeenInAnalytics"
           />
         </div>
         <div class="col-span-1 text-gray-400">Причина отказа</div>
@@ -121,6 +186,7 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import CrmService from "@/js/api/CRM/CrmService";
+import {DealClientType, DealSourceType, DealProductType} from "@app/modules/CRM/Enum/EnumList";
 
 export default {
   name: "InfoBlock",
@@ -134,6 +200,7 @@ export default {
       board: 'crm/board',
       isDealHasCompany: 'crm/isDealHasCompany',
       possibleResponsibleUsers: 'crm/possibleResponsibleUsers',
+      departments: 'departments',
     }),
     states() {
       return this.board.states.map(item => ({label: item.title, value: item.id}));
@@ -148,12 +215,19 @@ export default {
   created() {
     this.loadPossibleResponsibleUsers();
   },
+  data() {
+    return {
+      DealClientType,
+      DealSourceType,
+      DealProductType,
+    }
+  },
   methods: {
     ...mapMutations({
       fillDeal: 'crm/fillDeal',
     }),
     ...mapActions({
-      loadDeals: 'crm/loadDeals',
+      loadDeals: 'crm/loadDealsForBoard',
       loadPossibleResponsibleUsers: 'crm/loadPossibleResponsibleUsers',
       loadDealHistory: 'crm/loadDealHistory',
     }),
@@ -162,6 +236,7 @@ export default {
         if (this.isNewDeal) {
           const deal = await CrmService.createDeal(this.deal)
           this.fillDeal(deal)
+          await this.$router.replace({name: 'board', params: {id: this.board.id}, query: {dealId: deal.id}})
         } else {
           await CrmService.updateDeal(this.deal.id, this.deal)
         }
@@ -180,8 +255,8 @@ export default {
 </script>
 <style scoped lang="scss">
 .lead-box {
-  flex-basis: 400px;
-  min-width: 400px;
+  flex-basis: 450px;
+  min-width: 450px;
   height: 100%;
 }
 

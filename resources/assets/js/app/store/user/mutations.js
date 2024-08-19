@@ -63,6 +63,9 @@ export default {
   setNotifications(state, notifications) {
     state.notifications = notifications;
   },
+  setDepartmentId(state, departmentId) {
+    state.departmentId = departmentId;
+  },
   fillUser(state, user) {
     state.id =  user.id;
     state.lastName =  user.lastName;
@@ -80,5 +83,6 @@ export default {
     state.receiveEmail =  user.receiveEmail;
     state.isBlocked =  user.isBlocked;
     state.logo = user.logo;
+    state.departmentId = user.departmentId;
   },
 }

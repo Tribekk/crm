@@ -94,4 +94,8 @@ export default class ApiUserService {
       })
   }
 
+  static async attachToDepartment(id, departmentId) {
+    return await Server.post('/users/' + id + '/department', {departmentId})
+  }
+
 }

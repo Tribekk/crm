@@ -65,6 +65,8 @@ let MetrikaSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Index
 let MetrikaYandexSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Yandex/Index.vue');
 let MetrikaGoogleSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Google/Index.vue');
 
+const DepartmentsSettings = () => import('@app/Page/ProjectSettings/Departments')
+
 let AgentsActShowActs = () => import("@app/Page/AgentAct/Index.vue");
 let AdminAgentsActShowActs = () => import("@app/Page/Admin/AgentActs/List/Index.vue");
 
@@ -731,6 +733,15 @@ const router = new Router({
         component: MetrikaGoogleSettingIndex,
         meta: {
           title: "Настройки",
+        }
+      },
+      {
+        name: "project-departments-settings",
+        path: "/project/settings/departments",
+        component: DepartmentsSettings,
+        meta: {
+          title: "Отделы",
+          permissions: ["project-setting.read"]
         }
       },
       {

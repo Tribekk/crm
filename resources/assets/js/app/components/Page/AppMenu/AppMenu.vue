@@ -173,6 +173,18 @@
                 </router-link>
                 <hr class="sub-menu__item-hr">
               </li>
+              <!-- Отделы -->
+              <li class="sub-menu__item">
+                <router-link :to="{name:'project-departments-settings'}" class="sub-menu-item__link">
+                  <div class="sub-menu-item__link-wrapper">
+                    <i class="pi pi-users text-black text-xl mr-2"></i>
+                    <span class="sub-menu-item__title">
+                      Отделы
+                    </span>
+                  </div>
+                </router-link>
+                <hr class="sub-menu__item-hr">
+              </li>
               <!-- Обратная связь -->
               <li class="sub-menu__item">
                 <router-link :to="{name:'project-feedback-setting-index'}" class="sub-menu-item__link">

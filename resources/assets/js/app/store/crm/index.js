@@ -11,7 +11,7 @@ const store = {
     board: {},
     deals: [],
     idDealsLoaded: false,
-    possibleResponsibleUsers: [],
+    assignableUsers: [],
   },
   getters: {
     deal: state => state.deal,
@@ -19,7 +19,7 @@ const store = {
     board: state => state.board,
     isDealLoaded: state => Object.values(state.deal).length > 0,
     isBoardLoaded: state => state.board.id !== undefined,
-    possibleResponsibleUsers: state => state.possibleResponsibleUsers,
+    assignableUsers: state => state.assignableUsers,
     deals: state => state.deals,
   },
   mutations: {
@@ -29,7 +29,7 @@ const store = {
     resetDealHistory: state => state.dealHistory = [],
     fillBoard: (state, payload) => state.board = payload,
     fillDeals: (state, payload) => state.deals = payload,
-    fillPossibleResponsibleUsers: (state, payload) => state.possibleResponsibleUsers = payload,
+    fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
   },
   actions: {
     loadDeal({commit}, dealId) {
@@ -51,9 +51,9 @@ const store = {
           return response
         })
     },
-    loadPossibleResponsibleUsers({commit}) {
-      return CrmService.getPossibleResponsibleUsers()
-        .then(users => commit('fillPossibleResponsibleUsers', users));
+    loadAssignableUsers({commit}) {
+      return CrmService.getAssignableUsers()
+        .then(users => commit('fillAssignableUsers', users));
     },
     loadBoard({commit}, boardId) {
       return CrmService.getBoard(boardId)

@@ -46,8 +46,8 @@ export default class CrmService {
     })
   }
 
-  static async getPossibleResponsibleUsers() {
-    return await Server.get(`crm/v1/deals/possible-responsible-users`).then((response) => {
+  static async getAssignableUsers() {
+    return await Server.get(`crm/v1/deals/assignable-users`).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

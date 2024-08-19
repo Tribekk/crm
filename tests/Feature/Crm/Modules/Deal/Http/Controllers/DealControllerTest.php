@@ -136,13 +136,13 @@ class DealControllerTest extends TestCase
         $response->assertJsonFragment(['id' => $deal->id]);
     }
 
-    public function testGetPossibleResponsibleUsers()
+    public function testGetAssignableUsers()
     {
         $this->actingAsEmployee();
 
-        $response = $this->get(route('crm.deals.possible-responsible-users'));
+        $response = $this->get(route('crm.deals.assignable-users'));
 
-        $response->assertJsonStructure(['data' => [['id', 'fio', 'email']]]);
+        $response->assertJsonStructure(['data' => [['id', 'fio', 'email', 'department' => ['id']]]]);
     }
 
     public function testUpdateDeal()

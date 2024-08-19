@@ -29,7 +29,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
     Route::prefix('deals')->group(static function () {
         Route::post('', [DealController::class, 'list'])->name('crm.deals.list');
-        Route::get('possible-responsible-users', [DealController::class, 'getPossibleResponsibleUsers'])->name('crm.deals.possible-responsible-users');
+        Route::get('assignable-users', [DealController::class, 'getDealAssignableUsers'])->name('crm.deals.assignable-users');
     });
 
     Route::prefix('deal')->group(static function () {

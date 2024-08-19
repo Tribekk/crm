@@ -37,16 +37,26 @@ export const uuidv4 = () => {
   );
 }
 
-export const getBackendValidationErrorsPlain = (errors) => {
-  return Object.values(errors)
-    .reduce((stack, error) => stack.concat(error), []);
+export const getBackendValidationErrorsPlain = (errors, withFieldNames = false) => {
+  const result = []
+
+  for (const fieldName in errors) {
+    const fieldErrors = errors[fieldName]
+    if (withFieldNames) {
+      result.push(`${fieldName}: ${fieldErrors.join(', ')}`)
+    } else {
+      result.push(fieldErrors.join(', '))
+    }
+  }
+
+  return result
 }
 
-export const handleRequestException = (exception, toast) => {
+export const handleRequestException = (exception, toast, withFieldNames = false) => {
   if (exception?.response?.status === 403) {
     toast.error('Действие запрещено');
   } else if (exception?.response?.status === 422) {
-    toast.error(getBackendValidationErrorsPlain(exception.response.data.errors).join('\n'));
+    toast.error(getBackendValidationErrorsPlain(exception.response.data.errors, withFieldNames).join('\n'));
   } else {
     console.error(exception);
     toast.error('Произошла ошибка');

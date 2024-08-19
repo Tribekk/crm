@@ -10,6 +10,7 @@ use App\Crm\Modules\Deal\Http\Requests\ChangeStateRequest;
 use App\Crm\Modules\Deal\Http\Requests\SaveDealRequest;
 use App\Crm\Modules\Deal\Http\Requests\DealListRequest;
 use App\Crm\Modules\Deal\Http\Resources\AssignableUserResource;
+use App\Crm\Modules\Deal\Http\Resources\DealFullResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Crm\Modules\Deal\Http\Resources\DealUserResource;
 use App\Crm\Modules\Deal\Repository\DealRepository;
@@ -23,21 +24,21 @@ class DealController extends Controller
 
     public function show(CrmDeal $deal): JsonResponse
     {
-        return ApiResponse::success(new DealResource($deal));
+        return ApiResponse::success(new DealFullResource($deal));
     }
 
     public function createDeal(SaveDealRequest $request, DealService $dealService): JsonResponse
     {
         $deal = $dealService->create($request->toSaveDealDto());
 
-        return ApiResponse::success(new DealResource($deal));
+        return ApiResponse::success(new DealFullResource($deal));
     }
 
     public function updateDeal(CrmDeal $deal, SaveDealRequest $request, DealService $dealService): JsonResponse
     {
-        $dealService->update($deal, $request->toSaveDealDto());
+        $deal = $dealService->update($deal, $request->toSaveDealDto());
 
-        return ApiResponse::success();
+        return ApiResponse::success(new DealFullResource($deal));
     }
 
     public function getDealAssignableUsers(UserRepository $repository): JsonResponse

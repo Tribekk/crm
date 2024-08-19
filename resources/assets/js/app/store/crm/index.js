@@ -1,5 +1,5 @@
 import CrmService from "../../../api/CRM/CrmService";
-import Promise from "lodash/_Promise";
+import _ from 'lodash';
 
 const STORE_NAME = 'crm';
 
@@ -12,6 +12,29 @@ const store = {
     deals: [],
     idDealsLoaded: false,
     assignableUsers: [],
+    dealBlueprint: {
+      title: null,
+      state: null,
+      sum: null,
+      board: {id: null},
+      company: {
+        entity: {
+          fullName: null,
+          inn: null,
+          ogrn: null,
+          contacts: [],
+        },
+      },
+      responsibleUser: {id: null},
+      manager: {id: null},
+      department: {id: null},
+    },
+    contactBlueprint: {
+      fio: null,
+      phones: [{value: null}],
+      emails: [{value: null}],
+      position: null,
+    },
   },
   getters: {
     deal: state => state.deal,
@@ -30,6 +53,16 @@ const store = {
     fillBoard: (state, payload) => state.board = payload,
     fillDeals: (state, payload) => state.deals = payload,
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
+    fillDealFromBlueprint: state => {
+      state.deal = _.cloneDeep(state.dealBlueprint)
+      state.deal.state = state.board.states[0].id
+      state.deal.board.id = state.board.id
+    },
+    addContactFromBlueprint: state => {
+      const contact = _.cloneDeep(state.contactBlueprint)
+      state.deal.company.entity.contacts.push(contact)
+    },
+    deleteEntityContactByIndex: (state, index) => state.deal.company.entity.contacts.splice(index, 1),
   },
   actions: {
     loadDeal({commit}, dealId) {

@@ -5,6 +5,7 @@ namespace App\Crm\Modules\Deal\Dto\SaveDeal;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
 use ClassTransformer\Attributes\WritingStyle;
+use ClassTransformer\Attributes\ConvertArray;
 
 class Entity implements Arrayable
 {
@@ -20,4 +21,6 @@ class Entity implements Arrayable
     public ?string $contact_phone = null;
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public ?string $contact_site = null;
+    #[ConvertArray(Contact::class)]
+    public array $contacts = [];
 }

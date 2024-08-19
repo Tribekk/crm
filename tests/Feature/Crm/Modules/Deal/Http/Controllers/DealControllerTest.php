@@ -9,7 +9,9 @@ use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Deal\Dto\SaveDeal\Department;
+use App\Models\Contact;
 use App\Models\User;
+use Database\Factories\ContactFactory;
 use Database\Factories\DepartmentFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -53,6 +55,20 @@ class DealControllerTest extends TestCase
                     'contactPhone' => $this->faker->phoneNumber,
                     'contactEmail' => $this->faker->email,
                     'contactSite' => $this->faker->url,
+                    'contacts' => [
+                        [
+                            'fio' => $this->faker->name,
+                            'position' => $this->faker->jobTitle,
+                            'phones' => [['value' => $this->faker->phoneNumber], ['value' => $this->faker->phoneNumber]],
+                            'emails' => [['value' => $this->faker->email], ['value' => $this->faker->email]],
+                        ],
+                        [
+                            'fio' => $this->faker->name,
+                            'position' => $this->faker->jobTitle,
+                            'phones' => [['value' => $this->faker->phoneNumber], ['value' => $this->faker->phoneNumber]],
+                            'emails' => [['value' => $this->faker->email], ['value' => $this->faker->email]],
+                        ],
+                    ]
                 ]
             ],
             'responsibleUser' => [
@@ -72,6 +88,7 @@ class DealControllerTest extends TestCase
         $response->assertJsonFragment(['title' => $data['title']]);
 
         $this->assertDatabaseHas('crm_deals', ['board_id' => $board->id, 'exec_sum' => $data['exec_sum'], 'state' => $data['state'], 'client_type' => $data['client_type'], 'product_type' => $data['product_type']]);
+        $this->assertDatabaseHas('contacts', ['fio' => $data['company']['entity']['contacts'][0]['fio']]);
         $this->assertDatabaseHas('crm_events', ['event' => 'deal-created']);
 
         $response->assertStatus(200);
@@ -134,9 +151,13 @@ class DealControllerTest extends TestCase
         /** @var CrmDeal $deal */
         $deal = (new DealFactory())->create();
 
+        /** @var Contact $contact */
+        $contact = (new ContactFactory())->custom($deal->company->entity)->create();
+
         $response = $this->get(route('crm.deal.show', $deal->id));
 
         $response->assertJsonFragment(['id' => $deal->id]);
+        $response->assertJsonFragment(['id' => $contact->id]);
     }
 
     public function testGetAssignableUsers()
@@ -156,6 +177,9 @@ class DealControllerTest extends TestCase
 
         /** @var CrmDeal $deal */
         $deal = (new DealFactory())->create();
+
+        /** @var \App\Models\Contact $contact */
+        $contact = (new ContactFactory())->custom($deal->company->entity)->create();
 
         $data = [
             'title' => $this->faker->company,
@@ -178,6 +202,12 @@ class DealControllerTest extends TestCase
                     'contactPhone' => $this->faker->phoneNumber,
                     'contactEmail' => $this->faker->email,
                     'contactSite' => $this->faker->url,
+                    'contacts' => [
+                        [
+                            ...$contact->toArray(),
+                            ...['fio' => $this->faker->lastName]
+                        ]
+                    ]
                 ]
             ],
             'responsibleUser' => [
@@ -190,6 +220,8 @@ class DealControllerTest extends TestCase
         $this->assertDatabaseHas('crm_deals', ['exec_sum' => $data['exec_sum'], 'state' => $data['state'], 'client_type' => $data['client_type'], 'product_type' => $data['product_type']]);
         $this->assertDatabaseHas('crm_companies', ['inn' => $data['company']['entity']['inn']]);
         $this->assertDatabaseHas('crm_events', ['event' => 'deal-updated']);
+        $this->assertDatabaseHas('contacts', ['fio' => $data['company']['entity']['contacts'][0]['fio']]);
+        $this->assertDatabaseHas('contacts', ['id' => $contact->id, 'fio' => $contact->fio]);
     }
 
     public function testUpdateCompanyViaDealCreation()

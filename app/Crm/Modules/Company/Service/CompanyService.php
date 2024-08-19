@@ -5,9 +5,11 @@ namespace App\Crm\Modules\Company\Service;
 use App\Crm\Models\CrmCompany;
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
 use App\Crm\Modules\Company\Repository\CompanyRepository;
+use App\Crm\Modules\Deal\Dto\SaveDeal\Contact as ContactDto;
 use App\Crm\Modules\Deal\Events\CompanyCreated;
 use App\Crm\Modules\Deal\Events\CompanyUpdated;
-use App\Models\Entity\Entity;
+use App\Models\Contact;
+use App\Crm\Models\CrmEntity as Entity;
 
 class CompanyService
 {
@@ -45,11 +47,8 @@ class CompanyService
         $company->tags = $companyDto->tags;
 
         $company->entity->stackEvent(new CompanyUpdated($company->entity, $companyDto->currentUserId));
-        $company->entity->full_name = $companyDto->full_name;
-        $company->entity->contact_phone = $companyDto->contact_phone;
-        $company->entity->contact_email = $companyDto->contact_email;
-        $company->entity->contact_site = $companyDto->contact_site;
-        $company->entity->save();
+        $this->updateEntity($company->entity, $companyDto);
+
         $company->save();
 
         return $company;
@@ -70,8 +69,11 @@ class CompanyService
 
     private function createEntity(SaveCompanyDto $dto): Entity
     {
-        $entity = new Entity();
+        return $this->updateEntity(new Entity(), $dto);
+    }
 
+    private function updateEntity(Entity $entity, SaveCompanyDto $dto): Entity
+    {
         $entity->inn = $dto->inn;
         $entity->ogrn = $dto->ogrn;
         $entity->full_name = $dto->full_name;
@@ -79,6 +81,27 @@ class CompanyService
         $entity->contact_email = $dto->contact_email;
         $entity->contact_site = $dto->contact_site;
         $entity->save();
+
+        $contactIds = [];
+        /** @var ContactDto $contactDto */
+        foreach ($dto->contacts as $contactDto) {
+            $contact = new Contact();
+
+            $contact->fio = $contactDto->fio;
+            $contact->position = $contactDto->position;
+            $contact->phones = $contactDto->phones;
+            $contact->emails = $contactDto->emails;
+
+            if ($entity->wasRecentlyCreated || !$contactDto->id) {
+                $contact = $entity->contacts()->save($contact);
+                $contactIds[] = $contact->getAttribute('id');
+            } else {
+                $entity->contacts()->where('id', $contactDto->id)->update($contact->toArray());
+                $contactIds[] = $contactDto->id;
+            }
+        }
+
+        $entity->contacts()->whereNotIn('id', $contactIds)->delete();
 
         return $entity;
     }

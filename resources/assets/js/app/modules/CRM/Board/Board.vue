@@ -65,7 +65,7 @@ export default {
   },
   methods: {
     ...mapMutations({
-      fillDeal: 'crm/fillDeal',
+      fillDealFromBlueprint: 'crm/fillDealFromBlueprint',
       resetBoard: 'crm/resetBoard',
       resetDealHistory: 'crm/resetDealHistory',
     }),
@@ -100,23 +100,7 @@ export default {
       this.resetDealHistory();
     },
     showAddDealModal() {
-      const deal = {
-        title: null,
-        state: this.board.states[0].id,
-        sum: null,
-        board: {id: this.board.id},
-        company: {
-          entity: {
-            fullName: null,
-            inn: null,
-            ogrn: null,
-          },
-        },
-        responsibleUser: {id: null},
-        manager: {id: null},
-        department: {id: null},
-      }
-      this.fillDeal(deal);
+      this.fillDealFromBlueprint();
       this.showDealModal();
       if (this.$route.name !== 'board-new-deal') {
         this.$router.push({name: 'board-new-deal'});

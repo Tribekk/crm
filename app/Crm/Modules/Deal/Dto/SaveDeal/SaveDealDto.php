@@ -50,6 +50,7 @@ class SaveDealDto implements Arrayable
         $dto->contact_phone = $this->company->entity->contact_phone;
         $dto->contact_email = $this->company->entity->contact_email;
         $dto->contact_site = $this->company->entity->contact_site;
+        $dto->contacts = $this->company->entity->contacts;
         $dto->currentUserId = $this->currentUser->id;
 
         return $dto;

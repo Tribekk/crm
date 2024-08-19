@@ -3,7 +3,6 @@
 namespace Database\Factories;
 
 use App\Models\Contact;
-use App\Models\Entity\Entity;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -16,12 +15,12 @@ class ContactFactory extends Factory
         return [
             'fio' => $this->faker->lastName . ' ' . $this->faker->firstName,
             'position' => $this->faker->jobTitle,
-            'emails' => [$this->faker->email, $this->faker->email],
-            'phones' => [$this->faker->phoneNumber, $this->faker->phoneNumber],
+            'phones' => [['value' => $this->faker->phoneNumber], ['value' => $this->faker->phoneNumber]],
+            'emails' => [['value' => $this->faker->email], ['value' => $this->faker->email]],
         ];
     }
 
-    public function custom(Model $model) :static
+    public function custom(Model $model): static
     {
         return $this->state(fn(array $attributes) => [
             'contactable_id' => $model->getAttribute('id'),

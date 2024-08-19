@@ -23,21 +23,11 @@ class DealResource extends JsonResource
             'id' => $this->deal->id,
             'title' => $this->deal->title,
             'execSum' => $this->deal->exec_sum,
-            'creditSum' => $this->deal->credit_sum,
-            'budgetCompany' => $this->deal->budget_company,
-            'budgetAgent' => $this->deal->budget_agent,
-            'clientType' => $this->deal->client_type,
-            'productType' => $this->deal->product_type,
-            'sourceType' => $this->deal->source_type,
-            'refusalReason' => $this->deal->refusal_reason,
             'state' => $this->deal->state,
-            'hasBeenInAnalytics' => $this->deal->has_been_in_analytics,
 
             'company' => new CompanyResource($this->deal->company),
             'board' => new BoardResource($this->deal->board),
             'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
-            'manager' => new DealUserResource($this->deal->manager ?? new User()),
-            'department' => new DepartmentResource($this->deal->department ?? new Department()),
         ];
     }
 }

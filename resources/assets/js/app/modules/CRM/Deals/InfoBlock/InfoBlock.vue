@@ -1,5 +1,5 @@
 <template>
-  <div class="lead-box flex flex-col">
+  <div class="lead-box flex flex-col overflow-y-auto">
     <div class="flex-grow-1">
       <div class="p-4 bg-primary">
         <div class="text-xl deal-title">{{ deal.title }}</div>

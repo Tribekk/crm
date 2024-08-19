@@ -66,6 +66,9 @@ class DealService
         $deal->state = $dto->state;
         $deal->company_id = $company->id;
         $deal->responsible_user_id = $dto->responsibleUser->id;
+        $deal->manager_user_id = $dto->manager->id ?? null;
+        $deal->department_id = $dto->department->id ?? null;
+        $deal->has_been_in_analytics = $dto->hasBeenInAnalytics;
 
         $deal->save();
 

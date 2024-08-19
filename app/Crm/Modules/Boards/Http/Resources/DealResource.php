@@ -4,7 +4,7 @@ namespace App\Crm\Modules\Boards\Http\Resources;
 
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Deal\Http\Resources\CompanyResource;
-use App\Crm\Modules\Deal\Http\Resources\responsibleUserResource;
+use App\Crm\Modules\Deal\Http\Resources\DealUserResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -26,7 +26,7 @@ class DealResource extends JsonResource
             'state' => $this->deal->state,
 
             'company' => new CompanyResource($this->deal->company),
-            'responsibleUser' => new ResponsibleUserResource($this->deal->responsibleUser),
+            'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
         ];
     }
 }

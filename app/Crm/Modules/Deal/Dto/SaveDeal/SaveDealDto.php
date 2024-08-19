@@ -34,8 +34,11 @@ class SaveDealDto implements Arrayable
     public string $state;
     public Board $board;
     public Company $company;
-    public ResponsibleUser $responsibleUser;
+    public DealUser $responsibleUser;
     public CurrentUser $currentUser;
+    public ?DealUser $manager = null;
+    public ?Department $department = null;
+    public bool $hasBeenInAnalytics = false;
 
     public function toSaveCompanyDto(): SaveCompanyDto
     {

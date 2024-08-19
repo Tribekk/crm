@@ -8,11 +8,13 @@ use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
+use App\Enums\UserTypeEnum;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
 use ClassTransformer\Hydrator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Database\Query\Builder;
 
 class SaveDealRequest extends FormRequest
 {
@@ -52,8 +54,12 @@ class SaveDealRequest extends FormRequest
             'company.entity.inn' => ['required', 'string', new InnRule()],
             'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
             'company.entity.fullName' => ['required', 'string'],
-            'responsibleUser.id' => ['required', 'string', 'exists:users,id'],
-            'manager.id' => ['nullable', 'string', 'exists:users,id'],
+            'responsibleUser.id' => ['required', 'string', Rule::exists('users', 'id')->where(function (Builder $query) {
+                return $query->where('users.type', UserTypeEnum::TYPE_EMPLOYEE);
+            })],
+            'manager.id' => ['nullable', 'string', Rule::exists('users', 'id')->where(function (Builder $query) {
+                return $query->where('users.type', UserTypeEnum::TYPE_EMPLOYEE);
+            })],
             'department.id' => ['nullable', 'string', 'exists:departments,id'],
             'hasBeenInAnalytics' => ['boolean'],
         ];

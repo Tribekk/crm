@@ -42,7 +42,7 @@ class DealController extends Controller
 
     public function getDealAssignableUsers(UserRepository $repository): JsonResponse
     {
-        return ApiResponse::success(AssignableUserResource::collection($repository->getAllWithDepartments()));
+        return ApiResponse::success(AssignableUserResource::collection($repository->getAllEmployeesWithDepartments()));
     }
 
     public function list(DealListRequest $request, DealRepository $repository): JsonResponse

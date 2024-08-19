@@ -6,6 +6,7 @@ use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealSourceType;
 use App\Models\User;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmCompany;
@@ -20,8 +21,9 @@ class DealFactory extends Factory
         return [
             'company_id' => CrmCompany::factory(),
             'board_id' => CrmBoard::factory(),
-            'responsible_user_id' => User::factory(),
-            'creator_user_id' => User::factory(),
+            'responsible_user_id' => (new UserFactory())->employee(),
+            'creator_user_id' => (new UserFactory())->employee(),
+            'manager_user_id' => (new UserFactory())->employee(),
             'title' => $this->faker->company,
             'exec_sum' => $this->faker->randomFloat(10_000, 1_000_000),
             'credit_sum' => $this->faker->randomFloat(10_000, 1_000_000),

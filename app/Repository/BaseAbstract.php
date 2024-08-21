@@ -7,6 +7,7 @@ namespace App\Repository;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 /**
  * Class BaseAbstract
@@ -41,5 +42,15 @@ abstract class BaseAbstract
     public function newInstance(): static
     {
         return new static($this->model);
+    }
+
+    public function all(): Collection
+    {
+        return $this->model->all();
+    }
+
+    public function delete(Model $model): void
+    {
+        $model->delete();
     }
 }

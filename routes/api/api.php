@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\News\NewsController;
 use App\Http\Controllers\Api\Users\PermissionController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\TaskTypes\TaskTypesController;
 
 Route::group(['middleware' => 'auth:sanctum'], static function () {
     Route::get('entity/load', [EntityController::class, 'getEntityShortInfo']);
@@ -165,6 +166,15 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         Route::prefix('{department}')->group(function () {
             Route::patch('', [DepartmentController::class, 'update'])->name('update');
             Route::delete('', [DepartmentController::class, 'delete'])->name('delete');
+        });
+    });
+
+    Route::get('task-types', [TaskTypesController::class, 'index'])->name('task-types.index');
+    Route::prefix('task-type')->name('task-type.')->group(function () {
+        Route::post('', [TaskTypesController::class, 'create'])->name('create');
+        Route::prefix('{taskType}')->group(function () {
+            Route::patch('', [TaskTypesController::class, 'update'])->name('update');
+            Route::delete('', [TaskTypesController::class, 'delete'])->name('delete');
         });
     });
 });

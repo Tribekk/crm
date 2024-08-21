@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Repository\Tasks;
+
+use App\Http\Dto\Tasks\Request\List\CriteriaDto;
+use App\Repository\RawAbstract;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Query\Builder;
+
+class TaskListRepository extends RawAbstract
+{
+    public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator
+    {
+        return $this->allBuilder()
+            ->when($criteria->isForSpecificUser(), function (Builder $builder) use ($criteria) {
+                $builder->where('responsible_users.id', $criteria->userId);
+            })
+            ->when($criteria->filter->status ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.status', $criteria->filter->status);
+            })
+            ->when($criteria->filter->createdAt->from ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.created_at', '>=', $criteria->filter->createdAt->from . ' 00:00:00');
+            })
+            ->when($criteria->filter->createdAt->to ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.created_at', '<=', $criteria->filter->createdAt->to . ' 23:59:59');
+            })
+            ->when($criteria->filter->plannedDate->from ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.planned_date', '>=', $criteria->filter->plannedDate->from . ' 00:00:00');
+            })
+            ->when($criteria->filter->plannedDate->to ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.planned_date', '<=', $criteria->filter->plannedDate->to . ' 23:59:59');
+            })
+            ->when($criteria->filter->finishDate->from ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.finish_date', '>=', $criteria->filter->finishDate->from . ' 00:00:00');
+            })
+            ->when($criteria->filter->finishDate->to ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.finish_date', '<=', $criteria->filter->finishDate->to . ' 23:59:59');
+            })
+            ->when($criteria->filter->startDate->from ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.start_date', '>=', $criteria->filter->startDate->from . ' 00:00:00');
+            })
+            ->when($criteria->filter->startDate->to ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.start_date', '<=', $criteria->filter->startDate->to . ' 23:59:59');
+            })
+            ->when($criteria->filter->responsibleFio ?? false, function (Builder $builder) use ($criteria) {
+                $builder->whereRaw("responsible_users.fio ilike ?", ['%' . $criteria->filter->responsibleFio . '%']);
+            })
+            ->when($criteria->filter->authorFio ?? false, function (Builder $builder) use ($criteria) {
+                $builder->whereRaw("responsible_users.fio ilike ?", ['%' . $criteria->filter->authorFio . '%']);
+            })
+            ->when($criteria->filter->text ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where(function (Builder $query) use ($criteria) {
+                    $query->whereRaw("tasks.title ilike ?", ['%' . $criteria->filter->text . '%']);
+                    $query->orWhereRaw("tasks.message ilike ?", ['%' . $criteria->filter->text . '%']);
+                });
+            })
+            ->when($criteria->filter->type ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('task_types.id', $criteria->filter->type);
+            })
+            ->orderBy($criteria->sort->column, $criteria->sort->direction)
+            ->paginate($criteria->limit, page: $criteria->page);
+    }
+
+    private function allBuilder(): Builder
+    {
+        return $this->getQuery()
+            ->select([
+                'tasks.title',
+                'tasks.message',
+                'tasks.status',
+                'tasks.planned_date as plannedDate',
+
+                'responsible_users.fio as responsibleUser.fio',
+
+                'task_types.id as type.id',
+                'task_types.title as type.title',
+            ])
+            ->leftJoin('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
+            ->join('task_types', 'task_types.id', '=', 'tasks.type_id');
+    }
+
+    protected function getTable(): string
+    {
+        return 'tasks';
+    }
+}

@@ -10,6 +10,11 @@ init:
 fresh:
 	docker exec -it ${DOCKER_APP_CONTAINER_NAME} php artisan migrate:fresh --seed
 
+.PHONY: fresh-dev
+fresh-dev:
+	docker exec -it ${DOCKER_APP_CONTAINER_NAME} php artisan migrate:fresh --seed
+	docker exec -it ${DOCKER_APP_CONTAINER_NAME} php artisan db:seed --class=DummyDataSeeder
+
 .PHONY: bash
 bash:
 	@docker exec -it ${DOCKER_APP_CONTAINER_NAME} /bin/bash

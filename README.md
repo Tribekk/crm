@@ -25,6 +25,11 @@ docker-compose exec app composer install
 docker-compose exec app php artisan migrate --seed
 ```
 
+Для заполнения таблиц тестовыми данными
+```shell
+docker-compose exec app php artisan db:seed --class=DummyDataSeeder
+```
+
 ## Для Windows
 
 ```shell

@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Enums\Tasks;
+
+use App\Enums\Contracts\HasPlainValues;
+use App\Enums\Contracts\HasTitle;
+use App\Enums\Traits\WithPlainValues;
+
+enum TaskStatus: string implements HasTitle, HasPlainValues
+{
+    use WithPlainValues;
+
+    case NEW = 'NEW';
+    case EXECUTING = 'EXECUTING';
+    case PAUSED = 'PAUSED';
+    case RETURNED = 'RETURNED';
+    case FINISHED = 'FINISHED';
+
+    public function getTitle(): string
+    {
+        return match ($this) {
+            TaskStatus::NEW => 'Новая',
+            TaskStatus::EXECUTING => 'В работе',
+            TaskStatus::PAUSED => 'Пауза',
+            TaskStatus::RETURNED => 'Возврат',
+            TaskStatus::FINISHED => 'Выполнена',
+        };
+    }
+}

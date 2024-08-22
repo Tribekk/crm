@@ -182,6 +182,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
     Route::get('tasks', [TasksController::class, 'list'])->name('tasks.list');
     Route::get('tasks/my', [TasksController::class, 'currentUserList'])->name('tasks.my-list');
     Route::prefix('task')->name('task.')->group(function () {
+        Route::post('', [TasksController::class, 'create'])->name('create');
         Route::prefix('{task}')->group(function () {
             Route::get('', [TasksController::class, 'show'])->name('show');
         });

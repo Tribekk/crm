@@ -2,6 +2,8 @@
 
 namespace App\Http\Dto\Tasks\Request\List;
 
+use App\Http\Dto\Tasks\Request\List\Partials\Filter;
+use App\Http\Dto\Tasks\Request\List\Partials\Sort;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
 

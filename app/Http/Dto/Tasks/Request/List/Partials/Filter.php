@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Dto\Tasks\Request\List;
+namespace App\Http\Dto\Tasks\Request\List\Partials;
 
 use App\Enums\Tasks\TaskStatus;
 use App\Models\Base\Traits\ArrayableDTO;

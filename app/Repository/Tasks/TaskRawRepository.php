@@ -16,6 +16,7 @@ class TaskRawRepository extends RawAbstract
                     'tasks.id',
                     'tasks.title',
                     'tasks.message',
+                    'tasks.status',
                     'tasks.created_at as createdAt',
                     'tasks.planned_date as plannedDate',
                     'tasks.finish_date as finishDate',

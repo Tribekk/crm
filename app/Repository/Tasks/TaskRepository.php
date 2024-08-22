@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Repository\Tasks;
+
+use App\Enums\Tasks\TaskStatus;
+use App\Http\Dto\Tasks\Request\Create\CreateTaskDto;
+use App\Models\Task;
+use App\Models\User;
+use App\Repository\BaseAbstract;
+use Illuminate\Database\Eloquent\Model;
+
+class TaskRepository extends BaseAbstract
+{
+    public function __construct(Task $task)
+    {
+        parent::__construct($task);
+    }
+
+    public function create(CreateTaskDto $dto, ?Model $model = null): Task
+    {
+        $task = new Task();
+
+        $task->title = $dto->title;
+        $task->message = $dto->message;
+        $task->type_id = $dto->typeId;
+        $task->author_id = $dto->authorId;
+        $task->responsible_id = $dto->responsibleId;
+        $task->planned_date = $dto->plannedDate;
+        $task->status = TaskStatus::NEW;
+        $task->taskable_type = is_null($model) ? User::class : get_class($model);
+        $task->taskable_id = is_null($model) ? $dto->responsibleId : $model->getAttribute('id');
+
+        $task->save();
+
+        return $task;
+    }
+}

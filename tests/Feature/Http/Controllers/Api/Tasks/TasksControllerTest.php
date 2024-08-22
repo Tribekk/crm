@@ -8,8 +8,10 @@ use App\Enums\Tasks\TaskStatus;
 use App\Models\Task;
 use App\Models\User;
 use Database\Factories\TaskFactory;
+use Database\Factories\TaskTypeFactory;
 use Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 use Tests\Traits\UserTrait;
 
@@ -17,11 +19,17 @@ class TasksControllerTest extends TestCase
 {
     use RefreshDatabase;
     use UserTrait;
+    use WithFaker;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAsEmployee();
+    }
 
     public function testList()
     {
-        $this->actingAsEmployee();
-
         /** @var CrmDeal $deal */
         $deal = (new DealFactory())->create();
         (new TaskFactory(2))->custom($deal)->create();
@@ -34,8 +42,6 @@ class TasksControllerTest extends TestCase
 
     public function testListFilter()
     {
-        $this->actingAsEmployee();
-
         /** @var CrmDeal $deal */
         $deal = (new DealFactory())->create();
 
@@ -75,8 +81,6 @@ class TasksControllerTest extends TestCase
 
     public function testCurrentUserList()
     {
-        $this->actingAsEmployee();
-
         /** @var User $randomUser */
         $randomUser = (new UserFactory())->create();
 
@@ -89,8 +93,6 @@ class TasksControllerTest extends TestCase
 
     public function testShow()
     {
-        $this->actingAsEmployee();
-
         /** @var Task $task */
         $task = (new TaskFactory())->create();
 
@@ -99,5 +101,22 @@ class TasksControllerTest extends TestCase
 
         $this->assertEquals($task->id, $response->json('data.id'));
         $this->assertEquals($task->responsibleUser->id, $response->json('data.responsibleUser.id'));
+    }
+
+    public function testCreate()
+    {
+        $data = [
+            'title' => $this->faker->words(2, true),
+            'message' => $this->faker->sentence,
+            'responsibleId' => (new UserFactory())->create()->id,
+            'plannedDate' => now()->addHours(3),
+            'typeId' => (new TaskTypeFactory())->create()->id,
+        ];
+
+        $response = $this->post(route('task.create'), $data);
+        $response->assertSuccessful();
+
+        $this->assertEquals($data['title'], $response->json('data.title'));
+        $this->assertNotEmpty($response->json('data.author.id'));
     }
 }

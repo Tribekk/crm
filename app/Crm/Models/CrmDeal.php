@@ -9,6 +9,8 @@ use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Department;
+use App\Models\Task;
+use App\Models\Traits\Taskable;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -46,12 +48,14 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmEvent> $events
  * @property-read Collection<CrmComment> $comments
  * @property-read Department $department
+ * @property-read Collection<Task> $tasks
  */
 class CrmDeal extends Model implements EventableInterface
 {
     use HasFactory, HasUuids;
     use Eventable;
     use Commentable;
+    use Taskable;
 
     protected $guarded = ['id'];
 

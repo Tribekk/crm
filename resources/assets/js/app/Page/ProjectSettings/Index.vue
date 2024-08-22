@@ -191,17 +191,17 @@
       </router-link>
 
       <router-link
-        :to="{name:'project-departments-settings'}"
+        :to="{name:'project-directories'}"
         class="col-span-12 sm:col-span-6"
       >
         <div class="product-card">
           <div class="product-card__content">
 
             <h4 class="product-card__title">
-              Отделы
+              Справочники
             </h4>
             <div class="product-card__description">
-              <p>Настройте свой список отделов</p>
+              <p>Полный список системных справочников</p>
             </div>
             <p class="product-card__feature">Подключен</p>
           </div>

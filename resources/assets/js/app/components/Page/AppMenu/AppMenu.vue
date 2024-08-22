@@ -102,20 +102,24 @@
         <!-- Администрирование -->
         <li v-if="$store.getters['user/isEmployee']" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
-            <button @click="openSubMenu('adminInfo')" class="app-menu__navigation-list-item-button flex p-4">
+            <router-link :to="{name:'project-settings-index'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-desktop text-black mr-2"></i>
               <h4 class="app-menu__navigation-list-item-button__title">
                 Администрирование
               </h4>
-              <i class="pi pi-angle-down text-gray-400 ml-1" />
-            </button>
+              <i class="pi pi-angle-down text-gray-400 ml-1"/>
+            </router-link>
           </div>
 
-          <div v-if="activeSubMenu === 'adminInfo'" class="navigation-list-item__menu">
+          <div
+            v-if="isShow('project-settings-index')"
+            class="navigation-list-item__menu"
+          >
             <ul class="app-menu__navigation-list sub-menu">
               <!-- Метрики Сайта -->
               <li class="sub-menu__item">
-                <router-link :to="{name:'project-metrika-setting-index'}" class="sub-menu__item__button flex p-4 pl-8 pl-8">
+                <router-link :to="{name:'project-metrika-setting-index'}"
+                             class="sub-menu__item__button flex p-4 pl-8 pl-8">
                   <i class="pi pi-chart-line text-black mr-2"></i>
                   <h5 class="sub-menu__item__button__title">
                     Метрики Сайта
@@ -140,14 +144,32 @@
                   </h5>
                 </router-link>
               </li>
-              <!-- Отделы -->
+              <!-- Справочники -->
               <li class="sub-menu__item">
-                <router-link :to="{name:'project-departments-settings'}" class="sub-menu__item__button flex p-4 pl-8">
-                  <i class="pi pi-users text-black mr-2"></i>
-                  <h5 class="sub-menu__item__button__title">
-                    Отделы
-                  </h5>
-                </router-link>
+                <div class="navigation-list-item__block">
+                  <router-link :to="{name:'project-directories'}" class="sub-menu__item__button flex p-4 pl-8">
+                    <i class="pi pi-book text-black mr-2"></i>
+                    <h5 class="sub-menu__item__button__title">
+                      Справочники
+                    </h5>
+                    <i class="pi pi-angle-down text-gray-400 ml-1"/>
+                  </router-link>
+                </div>
+                <div
+                  v-if="isShow('project-directories')"
+                  class="navigation-list-item__menu"
+                >
+                  <ul class="app-menu__navigation-list sub-menu">
+                    <li class="sub-menu__item">
+                      <router-link :to="{name:'project-directories-departments'}"
+                                   class="sub-menu__item__button flex p-4 pl-14">
+                        <h5 class="sub-menu__item__button__title">
+                          Отделы
+                        </h5>
+                      </router-link>
+                    </li>
+                  </ul>
+                </div>
               </li>
               <!-- Обратная связь -->
               <li class="sub-menu__item">
@@ -253,25 +275,17 @@ export default {
   mounted() {
     this.loadBidStatusesCount();
   },
-  data() {
-    return {
-      activeSubMenu: null,
-    };
-  },
   methods: {
-    openSubMenu(sub) {
-      if (this.activeSubMenu === null || this.activeSubMenu !== sub) {
-        this.activeSubMenu = sub;
-      } else {
-        this.activeSubMenu = null;
-      }
-    },
     loadBidStatusesCount() {
       ApiStatisticsService.bidsStatusesCount().then(result => {
         const item = result.find(item => item.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id)
         this.$store.commit('common/setBidPassedCount', !!item ? item.amount : 0);
       });
     },
+    isShow(name) {
+      return this.$route.name === name
+        || (!!this.$route.meta.parents && this.$route.meta.parents.includes(name));
+    }
   },
 };
 </script>

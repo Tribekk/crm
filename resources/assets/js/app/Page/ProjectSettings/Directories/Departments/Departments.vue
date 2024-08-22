@@ -6,24 +6,7 @@
 
         <div class="create-bid-dashboard">
           <div class="create-bid-dashboard-content">
-            <router-link
-              tabindex="0"
-              aria-label="В настройки"
-              class="create-bid-dashboard-link"
-              :to="{name:'project-settings-index'}"
-            >
-              <span
-                aria-hidden="true"
-                class="create-bid-dashboard-link__back"
-              >
-                <svg focusable="false" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path
-                  fill-rule="evenodd" clip-rule="evenodd"
-                  d="M14.121 8.707a1 1 0 0 0-1.414-1.414L8 12l4.707 4.707a1 1 0 0 0 1.414-1.414L10.828 12l3.293-3.293Z"></path>
-                </svg>
-              </span>
-              <span class="create-bid-dashboard-link__title">В настройки</span>
-            </router-link>
-
+            <return-route route="project-directories"  title="Список справочников"/>
           </div>
         </div>
 
@@ -69,10 +52,11 @@ import CreateProductHeader from "@app/Page/Bid/Create/_components/CreateProductH
 import ApiDepartmentService from "@/js/api/DepartmentService";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
 
 export default {
   name: "Departments",
-  components: {CreateProductHeader},
+  components: {ReturnRoute, CreateProductHeader},
   computed: {
     hasDepartments() {
       return this.departments.length > 0

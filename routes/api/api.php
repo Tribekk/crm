@@ -180,4 +180,9 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
     });
 
     Route::get('tasks', [TasksController::class, 'list'])->name('tasks.list');
+    Route::prefix('task')->name('task.')->group(function () {
+        Route::prefix('{task}')->group(function () {
+            Route::get('', [TasksController::class, 'show'])->name('show');
+        });
+    });
 });

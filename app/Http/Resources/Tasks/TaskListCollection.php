@@ -2,11 +2,10 @@
 
 namespace App\Http\Resources\Tasks;
 
-use Illuminate\Http\Resources\Json\JsonResource;
+use App\Core\Http\Resources\ArrayBasedCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Arr;
 
-class TaskListResource extends JsonResource
+class TaskListCollection extends ArrayBasedCollection
 {
     public function __construct(
         private readonly LengthAwarePaginator $paginator,
@@ -17,17 +16,8 @@ class TaskListResource extends JsonResource
 
     public function toArray($request): array
     {
-        $items = [];
-        foreach ($this->paginator->items() as $record) {
-            $item = [];
-            foreach ((array)$record as $key => $value) {
-                Arr::set($item, $key, $value);
-            }
-            $items[] = $item;
-        }
-
         return [
-            'items' => $items,
+            'items' => $this->prepareItems($this->paginator->items()),
             'perPage' => $this->paginator->perPage(),
             'currentPage' => $this->paginator->currentPage(),
             'total' => $this->paginator->total(),

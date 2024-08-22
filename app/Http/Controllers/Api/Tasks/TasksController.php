@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Api\Tasks;
 
+use App\Core\Http\Resources\ArrayBasedResource;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Tasks\GetTaskListRequest;
-use App\Http\Resources\Tasks\TaskListResource;
+use App\Http\Resources\Tasks\TaskListCollection;
 use App\Repository\Tasks\TaskListRepository;
+use App\Repository\Tasks\TaskRawRepository;
 use Illuminate\Http\JsonResponse;
 
 class TasksController extends Controller
@@ -15,6 +17,11 @@ class TasksController extends Controller
     {
         $list = $repository->allByCriteria($request->transform());
 
-        return ApiResponse::success(new TaskListResource($list));
+        return ApiResponse::success(new TaskListCollection($list));
+    }
+
+    public function show(string $task, TaskRawRepository $repository): JsonResponse
+    {
+       return ApiResponse::success(new ArrayBasedResource($repository->find($task)));
     }
 }

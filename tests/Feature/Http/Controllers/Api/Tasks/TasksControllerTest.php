@@ -70,4 +70,18 @@ class TasksControllerTest extends TestCase
         $response = $this->get(route('tasks.list') . '?' . $query);
         $this->assertCount(0, $response->json('data.items'));
     }
+
+    public function testShow()
+    {
+        $this->actingAsEmployee();
+
+        /** @var Task $task */
+        $task = (new TaskFactory())->create();
+
+        $response = $this->get(route('task.show', ['task' => $task->id]));
+        $response->assertSuccessful();
+
+        $this->assertEquals($task->id, $response->json('data.id'));
+        $this->assertEquals($task->responsibleUser->id, $response->json('data.responsibleUser.id'));
+    }
 }

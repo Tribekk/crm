@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Builder;
 
 return new class extends Migration
 {
@@ -11,10 +12,12 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Builder::$defaultMorphKeyType = 'uuid';
+
         Schema::create('tasks', function (Blueprint $table) {
             $table->uuid('id')->primary();
 
-            $table->string('status')->comment('Статус задачи');
+            $table->string('status')->default('NEW')->comment('Статус задачи');
             $table->uuid('type_id')->comment('Тип задачи');
             $table->string('title')->comment('Заголовок');
             $table->text('message')->comment('Сообщение/Описание задачи');

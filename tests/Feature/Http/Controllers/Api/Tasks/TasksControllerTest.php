@@ -18,7 +18,7 @@ use Tests\Traits\UserTrait;
 
 class TasksControllerTest extends TestCase
 {
-    use RefreshDatabase;
+//    use RefreshDatabase;
     use UserTrait;
     use WithFaker;
 
@@ -152,6 +152,8 @@ class TasksControllerTest extends TestCase
         $response->assertSuccessful();
 
         $this->assertEquals(TaskStatus::EXECUTING, $task->fresh()->status);
+
+        $this->assertDatabaseHas('task_logs', ['task_id' => $task->id, 'status' => TaskStatus::EXECUTING]);
     }
 
     public function testReturnFromAuthor()
@@ -187,7 +189,7 @@ class TasksControllerTest extends TestCase
         $this->assertEquals(TaskStatus::RETURNED, $task->fresh()->status);
     }
 
-    public function testFinish()
+    public function testUnacceptableStatus()
     {
         /** @var Task $task */
         $task = (new TaskFactory())
@@ -201,12 +203,22 @@ class TasksControllerTest extends TestCase
         $this->expectException(UnacceptableStatusException::class);
         $this->post(route('task.finish', ['task' => $task->id]), ['message' => $this->faker->sentence]);
         $this->assertEquals(TaskStatus::PAUSED, $task->fresh()->status);
+    }
 
-        $this->withExceptionHandling();
-        $task->status = TaskStatus::EXECUTING;
-        $task->save();
+    public function testFinish()
+    {
+        /** @var Task $task */
+        $task = (new TaskFactory())
+            ->create([
+                'status' => TaskStatus::EXECUTING,
+                'author_id' => $this->getUser()->id,
+                'responsible_id' => $this->getUser()->id,
+            ]);
+
         $response = $this->post(route('task.finish', ['task' => $task->id]), ['message' => $this->faker->sentence]);
         $response->assertSuccessful();
         $this->assertEquals(TaskStatus::FINISHED, $task->fresh()->status);
+
+        $this->assertDatabaseHas('task_logs', ['task_id' => $task->id, 'status' => TaskStatus::FINISHED]);
     }
 }

@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Events\Tasks;
+
+use App\Events\Contracts\ModelEventInterface;
+use App\Models\Task;
+use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Foundation\Events\Dispatchable;
+use Illuminate\Queue\SerializesModels;
+
+class TaskCreated implements ModelEventInterface
+{
+    use Dispatchable, InteractsWithSockets, SerializesModels;
+
+    public function __construct(
+        public readonly Task   $task,
+        public readonly string $userId,
+    )
+    {
+    }
+
+    public function getModel(): Task
+    {
+        return $this->task;
+    }
+
+    public function getCausedById(): string
+    {
+        return $this->userId;
+    }
+}

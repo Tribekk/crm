@@ -37,5 +37,13 @@ abstract class TaskActionRequest extends FormRequest
         return $this->task;
     }
 
+    public function getUserId(): string
+    {
+        /** @var User $user */
+        $user = $this->user();
+
+        return $user->id;
+    }
+
     abstract protected function getActionName(): string;
 }

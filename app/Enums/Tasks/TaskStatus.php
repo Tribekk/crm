@@ -2,13 +2,16 @@
 
 namespace App\Enums\Tasks;
 
+use App\Enums\Contracts\HasExtensions;
 use App\Enums\Contracts\HasPlainValues;
 use App\Enums\Contracts\HasTitle;
+use App\Enums\Traits\WithExtensions;
 use App\Enums\Traits\WithPlainValues;
 
-enum TaskStatus: string implements HasTitle, HasPlainValues
+enum TaskStatus: string implements HasTitle, HasPlainValues, HasExtensions
 {
     use WithPlainValues;
+    use WithExtensions;
 
     case NEW = 'NEW';
     case EXECUTING = 'EXECUTING';

@@ -11,6 +11,7 @@ class TasksService
 {
     public function __construct(
         private readonly TaskRepository $taskRepository,
+        private readonly StateManager   $stateManager,
     )
     {
     }
@@ -18,7 +19,30 @@ class TasksService
     public function createTask(CreateTaskDto $dto, ?Model $model = null): Task
     {
         # TODO: запись в историю
-
         return $this->taskRepository->create($dto, $model);
+    }
+
+    public function startTask(Task $task): Task
+    {
+        # TODO: запись в историю
+        return $this->stateManager->start($task);
+    }
+
+    public function pauseTask(Task $task, string $message): Task
+    {
+        # TODO: запись в историю
+        return $this->stateManager->pause($task);
+    }
+
+    public function finishTask(Task $task, string $message): Task
+    {
+        # TODO: запись в историю
+        return $this->stateManager->finish($task);
+    }
+
+    public function returnTask(Task $task, string $message): Task
+    {
+        # TODO: запись в историю
+        return $this->stateManager->return($task);
     }
 }

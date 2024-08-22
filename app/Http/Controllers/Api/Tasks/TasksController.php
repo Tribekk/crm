@@ -6,8 +6,12 @@ use App\Core\Http\Resources\ArrayBasedResource;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Tasks\CreateTaskRequest;
+use App\Http\Requests\Tasks\FinishTaskRequest;
 use App\Http\Requests\Tasks\GetCurrentUserTaskListRequest;
 use App\Http\Requests\Tasks\GetTaskListRequest;
+use App\Http\Requests\Tasks\PauseTaskRequest;
+use App\Http\Requests\Tasks\ReturnTaskRequest;
+use App\Http\Requests\Tasks\StartTaskRequest;
 use App\Http\Resources\Tasks\TaskListCollection;
 use App\Repository\Tasks\TaskListRepository;
 use App\Repository\Tasks\TaskRawRepository;
@@ -40,5 +44,33 @@ class TasksController extends Controller
         $task = $service->createTask($request->transform());
 
         return ApiResponse::success(new ArrayBasedResource($repository->find($task->id)));
+    }
+
+    public function start(TasksService $service, StartTaskRequest $request): JsonResponse
+    {
+        $service->startTask($request->getTask());
+
+        return ApiResponse::success();
+    }
+
+    public function pause(TasksService $service, PauseTaskRequest $request): JsonResponse
+    {
+        $service->pauseTask($request->getTask(), $request->message);
+
+        return ApiResponse::success();
+    }
+
+    public function finish(TasksService $service, FinishTaskRequest $request): JsonResponse
+    {
+        $service->finishTask($request->getTask(), $request->message);
+
+        return ApiResponse::success();
+    }
+
+    public function return(TasksService $service, ReturnTaskRequest $request): JsonResponse
+    {
+        $service->returnTask($request->getTask(), $request->message);
+
+        return ApiResponse::success();
     }
 }

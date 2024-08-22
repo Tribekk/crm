@@ -185,6 +185,10 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         Route::post('', [TasksController::class, 'create'])->name('create');
         Route::prefix('{task}')->group(function () {
             Route::get('', [TasksController::class, 'show'])->name('show');
+            Route::post('start', [TasksController::class, 'start'])->name('start');
+            Route::post('pause', [TasksController::class, 'pause'])->name('pause');
+            Route::post('return', [TasksController::class, 'return'])->name('return');
+            Route::post('finish', [TasksController::class, 'finish'])->name('finish');
         });
     });
 });

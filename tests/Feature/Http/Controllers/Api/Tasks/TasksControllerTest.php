@@ -7,6 +7,7 @@ use App\Crm\Models\CrmDeal;
 use App\Enums\Tasks\TaskStatus;
 use App\Models\Task;
 use App\Models\User;
+use App\Service\Tasks\Exceptions\UnacceptableStatusException;
 use Database\Factories\TaskFactory;
 use Database\Factories\TaskTypeFactory;
 use Database\Factories\UserFactory;
@@ -118,5 +119,94 @@ class TasksControllerTest extends TestCase
 
         $this->assertEquals($data['title'], $response->json('data.title'));
         $this->assertNotEmpty($response->json('data.author.id'));
+    }
+
+    public function testStartFromAuthor()
+    {
+        /** @var User $responsibleUser */
+        $responsibleUser = (new UserFactory())->create();
+
+        /** @var Task $task */
+        $task = (new TaskFactory())
+            ->create([
+                'status' => TaskStatus::NEW,
+                'author_id' => $this->getUser()->id,
+                'responsible_id' => $responsibleUser->id,
+            ]);
+
+        $response = $this->post(route('task.start', ['task' => $task->id]));
+        $response->assertForbidden();
+    }
+
+    public function testStart()
+    {
+        /** @var Task $task */
+        $task = (new TaskFactory())
+            ->create([
+                'status' => TaskStatus::NEW,
+                'author_id' => $this->getUser()->id,
+                'responsible_id' => $this->getUser()->id,
+            ]);
+
+        $response = $this->post(route('task.start', ['task' => $task->id]));
+        $response->assertSuccessful();
+
+        $this->assertEquals(TaskStatus::EXECUTING, $task->fresh()->status);
+    }
+
+    public function testReturnFromAuthor()
+    {
+        /** @var User $responsibleUser */
+        $responsibleUser = (new UserFactory())->create();
+
+        /** @var Task $task */
+        $task = (new TaskFactory())
+            ->create([
+                'status' => TaskStatus::EXECUTING,
+                'author_id' => $this->getUser()->id,
+                'responsible_id' => $responsibleUser->id,
+            ]);
+
+        $response = $this->post(route('task.return', ['task' => $task->id]));
+        $response->assertForbidden();
+    }
+
+    public function testReturnFrom()
+    {
+        /** @var Task $task */
+        $task = (new TaskFactory())
+            ->create([
+                'status' => TaskStatus::EXECUTING,
+                'author_id' => $this->getUser()->id,
+                'responsible_id' => $this->getUser()->id,
+            ]);
+
+        $response = $this->post(route('task.return', ['task' => $task->id]), ['message' => $this->faker->sentence]);
+        $response->assertSuccessful();
+
+        $this->assertEquals(TaskStatus::RETURNED, $task->fresh()->status);
+    }
+
+    public function testFinish()
+    {
+        /** @var Task $task */
+        $task = (new TaskFactory())
+            ->create([
+                'status' => TaskStatus::PAUSED,
+                'author_id' => $this->getUser()->id,
+                'responsible_id' => $this->getUser()->id,
+            ]);
+
+        $this->withoutExceptionHandling();
+        $this->expectException(UnacceptableStatusException::class);
+        $this->post(route('task.finish', ['task' => $task->id]), ['message' => $this->faker->sentence]);
+        $this->assertEquals(TaskStatus::PAUSED, $task->fresh()->status);
+
+        $this->withExceptionHandling();
+        $task->status = TaskStatus::EXECUTING;
+        $task->save();
+        $response = $this->post(route('task.finish', ['task' => $task->id]), ['message' => $this->faker->sentence]);
+        $response->assertSuccessful();
+        $this->assertEquals(TaskStatus::FINISHED, $task->fresh()->status);
     }
 }

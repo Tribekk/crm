@@ -6,7 +6,9 @@ use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Models\CrmDeal;
 use App\Enums\Tasks\TaskStatus;
 use App\Models\Task;
+use App\Models\User;
 use Database\Factories\TaskFactory;
+use Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use Tests\Traits\UserTrait;
@@ -69,6 +71,20 @@ class TasksControllerTest extends TestCase
         $query = http_build_query($params);
         $response = $this->get(route('tasks.list') . '?' . $query);
         $this->assertCount(0, $response->json('data.items'));
+    }
+
+    public function testCurrentUserList()
+    {
+        $this->actingAsEmployee();
+
+        /** @var User $randomUser */
+        $randomUser = (new UserFactory())->create();
+
+        (new TaskFactory())->recycle($randomUser)->create();
+        $this->get(route('tasks.my-list'))->assertJsonCount(0, 'data.items');
+
+        (new TaskFactory())->recycle($this->getUser())->create();
+        $this->get(route('tasks.my-list'))->assertJsonCount(1, 'data.items');
     }
 
     public function testShow()

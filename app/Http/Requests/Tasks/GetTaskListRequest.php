@@ -24,9 +24,10 @@ class GetTaskListRequest extends TransformableRequest
             'filter.authorFio' => ['nullable', 'string'],
             'filter.text' => ['nullable', 'string'],
             'filter.type' => ['nullable', 'string'],
+            'sort.direction' => ['nullable', 'string'],
+            'sort.column' => ['nullable', 'string'],
             'page' => ['nullable', 'integer', 'min:1'],
             'limit' => ['nullable', 'integer', 'min:1'],
-            'userId' => ['nullable', 'string', 'exists:users,id'],
         ];
     }
 

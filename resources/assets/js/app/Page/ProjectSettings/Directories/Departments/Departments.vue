@@ -1,55 +1,50 @@
 <template>
   <div class="content">
-
     <div class="page-head-card full-width__outer">
       <div class="full-width__inner">
-
         <div class="create-bid-dashboard">
           <div class="create-bid-dashboard-content">
             <return-route route="project-directories"  title="Список справочников"/>
           </div>
         </div>
-
       </div>
     </div>
-
     <div class="content-wrapper">
-      <table
-        v-if="hasDepartments"
-        class="table table-report table-bid-logs max-md:table-adaptive"
-      >
+      <table v-if="hasDepartments" class="table table-report table-bid-logs max-md:table-adaptive">
         <thead>
         <tr>
           <th>Наименование</th>
         </tr>
         </thead>
         <tbody>
-        <tr
-          v-for="department in departments"
-        >
+        <tr v-for="department in departments">
           <td class="w-full">{{ department.title }}</td>
           <td>
-            <yo-button
-              @click="showConfirmRemoval(department)"
-              label="Удалить"
-            />
+            <yo-button @click="showConfirmRemoval(department)" label="Удалить"/>
           </td>
         </tr>
         </tbody>
       </table>
-      <yo-button
-        @click="showAddDepartmentModal"
-        class-list="btn-primary"
-        label="Добавить отдел"
-      />
+      <div v-else class="alert alert-warning">
+        Справочник отделов пуст.
+        <span class="text-underline cursor-pointer" @click="showAddDepartmentModal">
+          Добавить отдел
+        </span>
+      </div>
+      <div class="text-right">
+        <yo-button
+          @click="showAddDepartmentModal"
+          class-list="btn-primary"
+          label="Добавить отдел"
+        />
+      </div>
     </div>
-
   </div>
 </template>
 <script>
 
 import CreateProductHeader from "@app/Page/Bid/Create/_components/CreateProductHeader.vue";
-import ApiDepartmentService from "@/js/api/DepartmentService";
+import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";

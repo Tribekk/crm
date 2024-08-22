@@ -66,7 +66,8 @@ let MetrikaYandexSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika
 let MetrikaGoogleSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Google/Index.vue');
 
 const Directories = () => import('@app/Page/ProjectSettings/Directories/Directories')
-const DepartmentsSettings = () => import('@app/Page/ProjectSettings/Directories/Departments')
+const DirectorDepartments = () => import('@app/Page/ProjectSettings/Directories/Departments')
+const DirectoryTaskTypes = () => import('@app/Page/ProjectSettings/Directories/TaskTypes')
 
 let AgentsActShowActs = () => import("@app/Page/AgentAct/Index.vue");
 let AdminAgentsActShowActs = () => import("@app/Page/Admin/AgentActs/List/Index.vue");
@@ -753,9 +754,19 @@ const router = new Router({
       {
         name: "project-directories-departments",
         path: "/project/settings/directories/departments",
-        component: DepartmentsSettings,
+        component: DirectorDepartments,
         meta: {
           title: "Отделы",
+          permissions: ["project-setting.read"],
+          parents: ['project-directories', 'project-settings-index']
+        },
+      },
+      {
+        name: "project-directories-task-types",
+        path: "/project/settings/directories/task/types",
+        component: DirectoryTaskTypes,
+        meta: {
+          title: "Типы задач",
           permissions: ["project-setting.read"],
           parents: ['project-directories', 'project-settings-index']
         },

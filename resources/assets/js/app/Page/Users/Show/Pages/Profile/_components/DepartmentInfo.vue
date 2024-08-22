@@ -23,7 +23,7 @@
   </div>
 </template>
 <script>
-import ApiDepartmentService from "@/js/api/DepartmentService";
+import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import ApiUserService from "@/js/api/UserService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {mapGetters, mapMutations} from "vuex";

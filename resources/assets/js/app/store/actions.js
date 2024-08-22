@@ -1,6 +1,6 @@
 import Server from '../util/Server';
 import CrmService from "../../api/CRM/CrmService";
-import ApiDepartmentService from "../../api/DepartmentService";
+import ApiDepartmentService from "../../api/Directories/DepartmentService";
 
 Server.Init();
 

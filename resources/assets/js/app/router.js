@@ -65,7 +65,9 @@ let MetrikaSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Index
 let MetrikaYandexSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Yandex/Index.vue');
 let MetrikaGoogleSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Google/Index.vue');
 
-const DepartmentsSettings = () => import('@app/Page/ProjectSettings/Departments')
+const Directories = () => import('@app/Page/ProjectSettings/Directories/Directories')
+const DirectorDepartments = () => import('@app/Page/ProjectSettings/Directories/Departments')
+const DirectoryTaskTypes = () => import('@app/Page/ProjectSettings/Directories/TaskTypes')
 
 let AgentsActShowActs = () => import("@app/Page/AgentAct/Index.vue");
 let AdminAgentsActShowActs = () => import("@app/Page/Admin/AgentActs/List/Index.vue");
@@ -668,7 +670,8 @@ const router = new Router({
         meta: {
           auth: true,
           title: "Настройки",
-          permissions: ["project-setting.read"]
+          permissions: ["project-setting.read"],
+          parents: ['project-settings-index'],
         }
       },
       {
@@ -688,7 +691,8 @@ const router = new Router({
         meta: {
           auth: true,
           title: "Настройки",
-          permissions: ["project-setting.read"]
+          permissions: ["project-setting.read"],
+          parents: ['project-settings-index'],
         }
       },
       {
@@ -698,7 +702,8 @@ const router = new Router({
         meta: {
           auth: true,
           title: "Настройки",
-          permissions: ["project-setting.read"]
+          permissions: ["project-setting.read"],
+          parents: ['project-settings-index'],
         }
       },
       {
@@ -715,6 +720,7 @@ const router = new Router({
         component: MetrikaSettingIndex,
         meta: {
           title: "Настройки",
+          parents: ['project-settings-index'],
         }
       },
       {
@@ -736,13 +742,34 @@ const router = new Router({
         }
       },
       {
-        name: "project-departments-settings",
-        path: "/project/settings/departments",
-        component: DepartmentsSettings,
+        name: "project-directories",
+        path: "/project/settings/directories",
+        component: Directories,
+        meta: {
+          title: "Справочники",
+          permissions: ["project-setting.read"],
+          parents: ['project-settings-index'],
+        },
+      },
+      {
+        name: "project-directories-departments",
+        path: "/project/settings/directories/departments",
+        component: DirectorDepartments,
         meta: {
           title: "Отделы",
-          permissions: ["project-setting.read"]
-        }
+          permissions: ["project-setting.read"],
+          parents: ['project-directories', 'project-settings-index']
+        },
+      },
+      {
+        name: "project-directories-task-types",
+        path: "/project/settings/directories/task/types",
+        component: DirectoryTaskTypes,
+        meta: {
+          title: "Типы задач",
+          permissions: ["project-setting.read"],
+          parents: ['project-directories', 'project-settings-index']
+        },
       },
       {
         name: 'news-index',
@@ -823,7 +850,8 @@ const router = new Router({
         component: ActivityUserIndex,
         meta: {
           title: "Активность пользователей",
-          permissions: ["log-activity.read"]
+          permissions: ["log-activity.read"],
+          parents: ['project-settings-index'],
         }
       },
       {

@@ -48,28 +48,28 @@ class TasksController extends Controller
 
     public function start(TasksService $service, StartTaskRequest $request): JsonResponse
     {
-        $service->startTask($request->getTask());
+        $service->startTask($request->getTask(), $request->getUserId());
 
         return ApiResponse::success();
     }
 
     public function pause(TasksService $service, PauseTaskRequest $request): JsonResponse
     {
-        $service->pauseTask($request->getTask(), $request->message);
+        $service->pauseTask($request->getTask(), $request->getUserId(), $request->message);
 
         return ApiResponse::success();
     }
 
     public function finish(TasksService $service, FinishTaskRequest $request): JsonResponse
     {
-        $service->finishTask($request->getTask(), $request->message);
+        $service->finishTask($request->getTask(), $request->getUserId(), $request->message);
 
         return ApiResponse::success();
     }
 
     public function return(TasksService $service, ReturnTaskRequest $request): JsonResponse
     {
-        $service->returnTask($request->getTask(), $request->message);
+        $service->returnTask($request->getTask(), $request->getUserId(), $request->message);
 
         return ApiResponse::success();
     }

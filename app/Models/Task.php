@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Tasks\TaskStatus;
+use App\Models\Traits\EventableModel;
 use Carbon\Carbon;
 use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -35,6 +36,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Task extends Model
 {
     use HasFactory, HasUuids;
+    use EventableModel;
 
     protected $guarded = ['id'];
 

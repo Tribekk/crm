@@ -2,10 +2,15 @@
 
 namespace App\Providers;
 
+use App\Events\Tasks\TaskCreated;
+use App\Events\Tasks\TaskUpdated;
 use App\Listeners\Auth\LogFailedAuthenticationAttempt;
 use App\Listeners\Notification\ListenerNotificationSent;
+use App\Listeners\Tasks\LogEvent as LogTaskEvent;
 use App\Models\AgentUser;
+use App\Models\Task;
 use App\Observers\AgentUserObserver;
+use App\Observers\TaskObserver;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -28,6 +33,12 @@ class EventServiceProvider extends ServiceProvider
         'Illuminate\Auth\Events\Failed' => [
             LogFailedAuthenticationAttempt::class,
         ],
+        TaskCreated::class => [
+            LogTaskEvent::class,
+        ],
+        TaskUpdated::class => [
+            LogTaskEvent::class,
+        ],
     ];
 
     /**
@@ -36,6 +47,7 @@ class EventServiceProvider extends ServiceProvider
     public function boot(): void
     {
         AgentUser::observe(AgentUserObserver::class);
+        Task::observe(TaskObserver::class);
     }
 
     /**

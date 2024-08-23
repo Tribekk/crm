@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->uuid('id')->primary();
             $table->text('message')->nullable()->comment('Сообщение');
             $table->string('status')->comment('Текущий статус');
-            $table->string('previous_status')->comment('Предыдущий статус');
+            $table->string('previous_status')->nullable()->comment('Предыдущий статус');
             $table->uuid('task_id')->comment('Идентификатор задачи');
             $table->uuid('user_id')->comment('Пользователь сменивший статус');
             $table->datetime('created_at')->default(DB::raw('NOW()'));

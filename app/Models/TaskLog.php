@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Tasks\TaskStatus;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $id
  * @property string $message Сообщение
  * @property TaskStatus $status Текущий статус
- * @property TaskStatus $previous_status Предыдущий статус
+ * @property ?TaskStatus $previous_status Предыдущий статус
  * @property string $task_id Идентификатор задачи
  * @property string $user_id Пользователь, сменивший статус
  * @property Carbon $created_at
@@ -21,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class TaskLog extends Model
 {
     use HasFactory;
+    use HasUuids;
 
     public $timestamps = false;
 

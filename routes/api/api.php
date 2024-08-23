@@ -179,6 +179,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         });
     });
 
+    Route::get('task-statuses', [TasksController::class, 'statuses'])->name('task.statuses');
     Route::get('tasks', [TasksController::class, 'list'])->name('tasks.list');
     Route::get('tasks/my', [TasksController::class, 'currentUserList'])->name('tasks.my-list');
     Route::prefix('task')->name('task.')->group(function () {

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Tasks;
 
 use App\Core\Http\Resources\ArrayBasedResource;
+use App\Enums\Tasks\TaskStatus;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Tasks\CreateTaskRequest;
@@ -13,6 +14,7 @@ use App\Http\Requests\Tasks\PauseTaskRequest;
 use App\Http\Requests\Tasks\ReturnTaskRequest;
 use App\Http\Requests\Tasks\StartTaskRequest;
 use App\Http\Resources\Tasks\TaskListCollection;
+use App\Http\Resources\Tasks\TaskStatusListCollection;
 use App\Repository\Tasks\TaskListRepository;
 use App\Repository\Tasks\TaskRawRepository;
 use App\Service\Tasks\TasksService;
@@ -72,5 +74,17 @@ class TasksController extends Controller
         $service->returnTask($request->getTask(), $request->getUserId(), $request->message);
 
         return ApiResponse::success();
+    }
+
+    /**
+     * @return JsonResponse
+     */
+    public function statuses(): JsonResponse
+    {
+        $list = collect(TaskStatus::cases());
+        return ApiResponse::success($list->map(fn(TaskStatus $status) => [
+            'id' => $status->value,
+            'title' => $status->getTitle(),
+        ]));
     }
 }

@@ -104,6 +104,7 @@ const ActivityUserIndex = () => import('@app/Page/History/Activity/User/Index.vu
 const ClientHistoryBid = () => import('@app/modules/Client/Bid/New/History/Index.vue');
 const Board = () => import("@app/modules/CRM/Board/Board.vue");
 const Deals = () => import("@app/modules/CRM/Deals/Deals.vue");
+const Tasks = () => import("@app/modules/CRM/Tasks/Tasks.vue");
 const BrokerCompanies = () => import("@app/modules/Broker/Companies/Companies.vue");
 const BrokerCompany = () => import("@app/modules/Broker/Companies/Company.vue");
 const BrokerCompanyData = () => import("@app/modules/Broker/Companies/CompanyData.vue");
@@ -863,6 +864,15 @@ const router = new Router({
         },
       },
       // CRM
+      {
+        name: 'tasks',
+        path: '/tasks',
+        component: Tasks,
+        meta: {
+          auth: true,
+          title: 'Список задач',
+        },
+      },
       {
         name: 'deals',
         path: '/deals',

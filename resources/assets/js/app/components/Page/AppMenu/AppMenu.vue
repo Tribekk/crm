@@ -201,9 +201,7 @@
       </ul>
 
       <!-- CRM -->
-      <ul
-        v-if="hasCrmBoards"
-        class="app-menu__navigation-list app-menu__navigation-block mt-4"
+      <ul v-if="hasCrmBoards" class="app-menu__navigation-list app-menu__navigation-block mt-4"
       >
         <!-- Сделки -->
         <li class="app-menu__navigation-list-item">
@@ -215,17 +213,27 @@
               </h4>
             </router-link>
           </div>
+          <!-- Борды -->
+          <div class="navigation-list-item__menu">
+            <ul class="app-menu__navigation-list sub-menu">
+              <li v-for="board in crmBoards" class="sub-menu__item">
+                <router-link :to="{name:'board', params: {id: board.id}}"
+                             class="app-menu__navigation-list-item-button flex p-4">
+                  <h5 class="sub-menu__item__button__title">
+                    {{ board.title }}
+                  </h5>
+                </router-link>
+              </li>
+            </ul>
+          </div>
         </li>
         <!-- Борды -->
-        <li
-          v-for="board in crmBoards"
-          class="app-menu__navigation-list-item"
-        >
+        <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
-            <router-link :to="{name:'board', params: {id: board.id}}"
-                         class="app-menu__navigation-list-item-button flex p-4">
+            <router-link :to="{name:'tasks'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-calendar text-black mr-2"></i>
               <h4 class="app-menu__navigation-list-item-button__title">
-                {{ board.title }}
+                Список задач
               </h4>
             </router-link>
           </div>

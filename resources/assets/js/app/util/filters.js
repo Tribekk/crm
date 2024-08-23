@@ -1,3 +1,5 @@
+import moment from "moment/moment";
+
 export function numberFilter(value) {
   if(!value) return '0'
 
@@ -70,7 +72,7 @@ export function boolFilter(value) {
 
 export function daysFilter(value) {
   const preLastDigit = value % 100 / 10;
-  if (preLastDigit == 1) {
+  if (preLastDigit === 1) {
     return value + " дней";
   }
   switch (value % 10) {
@@ -88,4 +90,9 @@ export function daysFilter(value) {
 export function phoneFilter(phone) {
   if (!phone) return '';
   return phone.replace(/(\d)(\d\d\d)(\d\d\d)(\d\d)(\d\d)/, "$1 ($2) $3-$4-$5");
+}
+
+export function dateTimeFilter(date) {
+  if (!date) return '-';
+  return moment(date).format('DD.MM.YYYY HH:mm:ss');
 }

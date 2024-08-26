@@ -7,6 +7,7 @@ use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Enums\BoardType;
 use App\Crm\Models\CrmBoard;
 use App\Enums\UserTypeEnum;
+use App\Models\Department;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Seeder;
 
@@ -20,7 +21,9 @@ class TestDealsSeeder extends Seeder
             ['type' => BoardType::INACTIVE_CLIENTS, 'title' => BoardType::INACTIVE_CLIENTS->getTitle()],
         ];
 
-        $users = (new UserFactory(10))->create(['type' => UserTypeEnum::TYPE_EMPLOYEE]);
+        $departments = Department::query()->get();
+
+        $users = (new UserFactory(10))->recycle($departments)->create(['type' => UserTypeEnum::TYPE_EMPLOYEE]);
 
         foreach ($data as $boardData) {
             $board = CrmBoard::query()->where('type', $boardData['type']->value)->first();

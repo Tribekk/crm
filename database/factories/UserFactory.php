@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\UserTypeEnum;
+use App\Models\Department;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -32,6 +33,7 @@ class UserFactory extends Factory
             'middle_name' => $middleName,
             'fio' => sprintf('%s %s %s', $lastName, $firstName, $middleName),
             'phone' => $this->faker->phoneNumber(),
+            'department_id' => Department::factory(),
         ];
     }
 
@@ -49,6 +51,7 @@ class UserFactory extends Factory
     {
         return $this->state(fn(array $attributes) => [
             'type' => UserTypeEnum::TYPE_EMPLOYEE,
+            'department_id' => Department::factory(),
         ]);
     }
 }

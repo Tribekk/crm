@@ -180,12 +180,23 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
     });
 
     Route::get('task-statuses', [TasksController::class, 'statuses'])->name('task.statuses');
-    Route::get('tasks', [TasksController::class, 'list'])->name('tasks.list');
-    Route::get('tasks/my', [TasksController::class, 'currentUserList'])->name('tasks.my-list');
+
+    Route::prefix('tasks')->name('tasks.')->group(function () {
+        Route::get('', [TasksController::class, 'list'])->name('list');
+        Route::prefix('my')->name('my.')->group(function () {
+            Route::get('as-responsible', [TasksController::class, 'listAsResponsible'])->name('as-responsible');
+            Route::get('as-author', [TasksController::class, 'listAsAuthor'])->name('as-author');
+        });
+        Route::get('assignable-users', [TasksController::class, 'getAssignableUsers'])->name('assignable-users');
+        Route::get('non-viewed', [TasksController::class, 'getNonViewedTasks'])->name('show.non-viewed');
+    });
     Route::prefix('task')->name('task.')->group(function () {
         Route::post('', [TasksController::class, 'create'])->name('create');
         Route::prefix('{task}')->group(function () {
             Route::get('', [TasksController::class, 'show'])->name('show');
+            Route::get('target', [TasksController::class, 'getTarget'])->name('show.target');
+            Route::get('history', [TasksController::class, 'getHistory'])->name('history');
+            Route::post('comment', [TasksController::class, 'addComment'])->name('add-comment');
             Route::post('start', [TasksController::class, 'start'])->name('start');
             Route::post('pause', [TasksController::class, 'pause'])->name('pause');
             Route::post('return', [TasksController::class, 'return'])->name('return');

@@ -2,11 +2,14 @@
 
 namespace App\Providers;
 
+use App\Events\Tasks\TaskCommentAdded;
 use App\Events\Tasks\TaskCreated;
 use App\Events\Tasks\TaskUpdated;
 use App\Listeners\Auth\LogFailedAuthenticationAttempt;
 use App\Listeners\Notification\ListenerNotificationSent;
 use App\Listeners\Tasks\LogEvent as LogTaskEvent;
+use App\Listeners\Tasks\NotifyOnCreate as NotifyOnCreateTask;
+use App\Listeners\Tasks\NotifyRelatedUsersOnComment as NotifyRelatedTaskUsersOnComment;
 use App\Models\AgentUser;
 use App\Models\Task;
 use App\Observers\AgentUserObserver;
@@ -35,9 +38,13 @@ class EventServiceProvider extends ServiceProvider
         ],
         TaskCreated::class => [
             LogTaskEvent::class,
+            NotifyOnCreateTask::class,
         ],
         TaskUpdated::class => [
             LogTaskEvent::class,
+        ],
+        TaskCommentAdded::class => [
+            NotifyRelatedTaskUsersOnComment::class,
         ],
     ];
 

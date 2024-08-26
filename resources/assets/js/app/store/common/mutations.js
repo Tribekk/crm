@@ -4,4 +4,7 @@ export default {
   setBidPassedCount(state, bidPassedCount) {
     state.bidPassedCount = bidPassedCount;
   },
+  fillNonViewedTasks(state, payload) {
+    state.nonViewedTasks = payload
+  }
 }

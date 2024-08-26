@@ -5,6 +5,10 @@ import { common } from './common'
 import actions from './actions';
 import getters from './getters';
 import mutations from './mutations';
+import tasks from "./tasks";
+import task from './task';
+import deals from './crm/deals';
+import deal from './crm/deal';
 
 Vue.use(Vuex);
 
@@ -20,6 +24,7 @@ const store = new Vuex.Store({
     },
     crmBoards: [],
     departments: [],
+    previousPage: null,
   },
   actions,
   getters,
@@ -27,6 +32,10 @@ const store = new Vuex.Store({
   modules: {
     user,
     common,
+    tasks,
+    task,
+    deals,
+    deal,
   },
 });
 

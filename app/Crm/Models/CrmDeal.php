@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Crm\Database\Factories\DealFactory;
 use Illuminate\Support\Collection;
+use Carbon\Carbon;
 
 /**
  * @property string $id
@@ -39,6 +40,8 @@ use Illuminate\Support\Collection;
  * @property ?string $refusal_reason Причина отказа
  * @property ?string $department_id Отдел
  * @property boolean $has_been_in_analytics Была в отделе аналитики
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property-read CrmCompany $company
  * @property-read CrmBoard $board

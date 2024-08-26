@@ -227,14 +227,23 @@
             </ul>
           </div>
         </li>
-        <!-- Борды -->
+
+      </ul>
+
+      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'tasks'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-calendar text-black mr-2"></i>
               <h4 class="app-menu__navigation-list-item-button__title">
-                Список задач
+                Задачи
               </h4>
+              <div
+                v-if="nonViewedTasksCount"
+                class="ml-4 badge badge-info badge-circle"
+              >
+                {{ nonViewedTasksCount }}
+              </div>
             </router-link>
           </div>
         </li>
@@ -281,6 +290,7 @@ export default {
     ...mapGetters('common', ['bidPassedCount']),
     ...mapGetters({
       crmBoards: 'crmBoards',
+      nonViewedTasksCount: 'common/nonViewedTasksCount',
     }),
     hasCrmBoards() {
       return this.crmBoards.length > 0;

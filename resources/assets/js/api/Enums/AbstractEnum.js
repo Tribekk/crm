@@ -21,13 +21,13 @@ class Enum {
   getId() {
     return this.id;
   }
-  
+
   getTitle() {
     return this.title;
   }
 
   getShortTitle() {
-    return this.shortTitle 
+    return this.shortTitle
   }
 
   /**
@@ -57,6 +57,14 @@ class Enum {
       }
     }
     return false;
+  }
+
+  pair() {
+    return {id: this.getId(), title: this.getTitle()}
+  }
+
+  shortPair() {
+    return {id: this.getId(), title: this.getShortTitle()}
   }
 
   /**
@@ -104,7 +112,7 @@ class Enum {
   /**
    * Ключ - slug
    * Значение - {id, enum}
-   * 
+   *
    * @returns {Object}
    */
   static list() {

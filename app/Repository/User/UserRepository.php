@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Repository\User;
 
+use App\Enums\UserTypeEnum;
 use App\Models\User;
 use App\Repository\BaseAbstract;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -91,5 +93,12 @@ class UserRepository extends BaseAbstract
             'phone' => $user->phone,
             'email' => $user->email,
         ];
+    }
+
+    public function getAllEmployeesWithDepartments(): Collection
+    {
+        return $this->query
+            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
+            ->with('department')->get();
     }
 }

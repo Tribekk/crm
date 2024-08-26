@@ -15,6 +15,7 @@ class TaskCreated implements ModelEventInterface
     public function __construct(
         public readonly Task   $task,
         public readonly string $userId,
+        public string          $message,
     )
     {
     }

@@ -142,11 +142,11 @@ export default {
   },
   computed: {
     canSetFilter() {
-      return this.items.filter(item => item.value).length !== 0;
+      return this.items.filter(item => item.value !== null && String(item.value).trim() !== '').length !== 0;
     },
     filter() {
       let filter = {};
-      this.items.filter(item => !!item.value).forEach((item) => {
+      this.items.filter(item => item.value !== null && String(item.value).trim() !== '').forEach((item) => {
         if (this.list[item.filter].type === 'select-checkbox') {
           filter[item.value] = true;
           return 1;

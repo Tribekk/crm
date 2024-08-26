@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Crm\Modules\Base\Http\Resources;
+namespace App\Http\Resources\Tasks\History;
 
 use App\Crm\Models\CrmComment;
 use Illuminate\Http\Request;

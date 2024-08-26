@@ -74,7 +74,7 @@ export default {
   },
   computed: {
     ...mapGetters({
-      boardDeals: 'crm/deals',
+      boardDeals: 'deals/deals',
     }),
     deals() {
       return this.boardDeals.filter(deal => deal.state === this.state.id);

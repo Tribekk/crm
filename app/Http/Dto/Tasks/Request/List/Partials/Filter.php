@@ -19,5 +19,5 @@ class Filter implements Arrayable
     public ?DateRange $finishDate = null;
     public ?string $type = null; // TaskType uuid
     public ?string $text = null;
-
+    public ?bool $isViewed = null;
 }

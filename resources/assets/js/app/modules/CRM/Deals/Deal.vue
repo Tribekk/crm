@@ -1,59 +1,105 @@
 <template>
   <div class="h-full">
-    <div
-      v-if="isDealLoaded"
-      class="flex h-full lead-panel"
+    <modal
+      @hide="onHideDeal"
+      :clickOutside="false"
+      :leftClose="true"
+      ref="dealModal"
+      position="right"
+      size="full"
+      class="no-padding"
     >
-      <info-block/>
-      <right-block/>
-    </div>
+      <template v-slot:body>
+        <div
+          v-if="shouldDisplayDeal"
+          class="flex h-full lead-panel"
+        >
+          <info-block/>
+          <right-block/>
+        </div>
+      </template>
+    </modal>
   </div>
 </template>
 <script>
 import InfoBlock from "./InfoBlock/InfoBlock.vue";
 import RightBlock from "./RightBlock/RightBlock.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
+import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 
 export default {
   name: "Deal",
-  components: {RightBlock, InfoBlock},
+  components: {Modal, RightBlock, InfoBlock},
   computed: {
     ...mapGetters({
-      deal: 'crm/deal',
-      isDealLoaded: 'crm/isDealLoaded',
+      deal: 'deal/deal',
+      isDealLoaded: 'deal/isDealLoaded',
+      isBoardLoaded: 'deal/isBoardLoaded',
+      hasPreviousPage: 'hasPreviousPage',
+      isTaskTypesLoaded: 'tasks/isTypesLoaded',
     }),
     dealId() {
-      return this.$route.query.dealId;
+      return this.$route.params.id
+    },
+    boardId() {
+      if (this.isNewDeal) {
+        return this.$route.params.boardId
+      }
+      return this.deal.board.id
+    },
+    isNewDeal() {
+      return this.$route.name === 'new-deal'
+    },
+    shouldDisplayDeal() {
+      return this.isDealLoaded
+        && this.isBoardLoaded
+        && this.isTaskTypesLoaded
     },
   },
   created() {
     this.loadDepartments()
+    this.loadTaskTypes()
+  },
+  async mounted() {
+    this.$refs.dealModal.show()
+
+    if (this.isNewDeal) {
+      await this.loadBoard(this.boardId)
+      this.fillDealFromBlueprint()
+    }
   },
   methods: {
     ...mapActions({
-      loadDeal: 'crm/loadDeal',
+      loadBoard: 'deal/loadBoard',
+      loadDeal: 'deal/loadDeal',
       loadDepartments: 'loadDepartments',
+      loadTaskTypes: 'tasks/loadTypes',
     }),
     ...mapMutations({
-      resetDeal: 'crm/resetDeal',
+      fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
+      resetStore: 'deal/reset',
     }),
+    onHideDeal() {
+      if (this.hasPreviousPage) {
+        this.$router.go(-1)
+      } else {
+        this.$router.push({name: 'deals'})
+      }
+    }
   },
   beforeDestroy() {
-    this.resetDeal();
+    this.resetStore()
   },
   watch: {
     dealId: {
       immediate: true,
-      handler(dealId) {
-        if (dealId) {
-          this.loadDeal(dealId);
+      async handler(dealId) {
+        if (!this.isNewDeal && dealId) {
+          await this.loadDeal(dealId)
+          await this.loadBoard(this.boardId)
         }
       }
     }
   }
 }
 </script>
-
-<style scoped lang="scss">
-
-</style>

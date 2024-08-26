@@ -17,7 +17,7 @@ class StateManager
     {
         $status = TaskStatus::EXECUTING;
 
-        return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::RETURNED)
+        return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::RETURNED, TaskStatus::PAUSED)
             ->updateStatus($task, $status);
     }
 
@@ -82,6 +82,13 @@ class StateManager
     private function updateStatus(Task $task, TaskStatus $status): Task
     {
         $task->status = $status;
+
+        if ($status === TaskStatus::EXECUTING) {
+            $task->start_date = now();
+        } else if ($status === TaskStatus::FINISHED) {
+            $task->finish_date = now();
+        }
+
         $task->save();
 
         return $task;

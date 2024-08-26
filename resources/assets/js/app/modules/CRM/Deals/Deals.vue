@@ -12,11 +12,15 @@
           <div
             v-for="(deal) in deals"
             :key="deals.id"
-            class="box p-5 mb-6 relative"
+            class="box p-5 mb-6 relative deal"
           >
             <div class="flex justify-space-between items-center">
               <div class="text-lg text-inherit">
-                {{ deal.title }}
+                <router-link
+                  :to="{name: 'deal', params: {id: deal.id}}"
+                >
+                  {{ deal.title }}
+                </router-link>
               </div>
               <div class="flex">
                 <div class="badge badge-info" :class="getStateStyle(deal)">
@@ -132,7 +136,6 @@ import CrmService from "@/js/api/CRM/CrmService";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
-import {mapGetters} from "vuex";
 
 export default {
   name: "Deals",
@@ -251,6 +254,14 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.deal {
+  a {
+    color: rgb(var(--color-black));
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
 .deal-badge {
   &__blue {
     background: #00b2ff;

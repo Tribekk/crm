@@ -22,6 +22,8 @@ class TaskRawRepository extends RawAbstract
                     'tasks.finish_date as finishDate',
                     'tasks.start_date as startDate',
 
+                    'tasks.taskable_id as target.id',
+
                     'authors.id as author.id',
                     'authors.fio as author.fio',
 

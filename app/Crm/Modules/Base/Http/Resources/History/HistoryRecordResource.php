@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Crm\Modules\Base\Http\Resources;
+namespace App\Crm\Modules\Base\Http\Resources\History;
 
 use App\Crm\Models\CrmComment;
 use App\Crm\Models\CrmEvent;
 use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
+use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -23,6 +24,8 @@ class HistoryRecordResource extends JsonResource
             return (new EventResource($this->historyRecord))->toArray($request);
         } else if ($this->historyRecord instanceof CrmComment) {
             return (new CommentResource($this->historyRecord))->toArray($request);
+        } else if ($this->historyRecord instanceof Task) {
+            return (new TaskResource($this->historyRecord))->toArray($request);
         }
 
         return [];

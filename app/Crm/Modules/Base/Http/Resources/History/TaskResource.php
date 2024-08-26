@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Crm\Modules\Base\Http\Resources\History;
+
+use App\Models\Task;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class TaskResource extends JsonResource
+{
+    public function __construct(
+        private readonly Task $task,
+    )
+    {
+        parent::__construct($this->task);
+    }
+
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->task->id,
+            'event' => 'task',
+            'message' => $this->task->message,
+            'createdAt' => $this->task->created_at,
+            'responsibleUser' => [
+                'id' => $this->task->responsibleUser->id,
+                'fio' => $this->task->responsibleUser->fio,
+            ],
+            'type' => [
+                'id' => $this->task->type->id,
+                'title' => $this->task->type->title,
+            ],
+            'plannedDate' => $this->task->planned_date,
+        ];
+    }
+}

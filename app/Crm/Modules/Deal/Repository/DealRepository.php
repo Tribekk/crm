@@ -48,7 +48,7 @@ class DealRepository extends AbstractRepository
     }
 
     /**
-     * @param array    $filter
+     * @param array $filter
      * @param int|null $page
      * @param int|null $limit
      *
@@ -71,6 +71,7 @@ class DealRepository extends AbstractRepository
         $events = $deal->events
             ->merge($deal->company->events)
             ->merge($deal->company->entity->events)
+            ->merge($deal->tasks()->with('responsibleUser', 'type')->get())
             ->merge($deal->comments()->with('user')->get());
 
         return $events->sortBy('created_at');
@@ -84,7 +85,7 @@ class DealRepository extends AbstractRepository
 
     /**
      * @param Builder $builder
-     * @param array   $filter
+     * @param array $filter
      *
      * @return Builder
      */

@@ -9,10 +9,15 @@ use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Deal\Dto\SaveDeal\Department;
+use App\Enums\Tasks\TaskStatus;
 use App\Models\Contact;
+use App\Models\Task;
+use App\Models\TaskType;
 use App\Models\User;
 use Database\Factories\ContactFactory;
 use Database\Factories\DepartmentFactory;
+use Database\Factories\TaskTypeFactory;
+use Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
@@ -24,10 +29,16 @@ class DealControllerTest extends TestCase
     use UserTrait;
     use WithFaker;
 
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAsEmployee();
+    }
+
     public function testCreateDeal()
     {
-        $this->actingAsEmployee();
-
         /** @var CrmBoard $board */
         $board = CrmBoard::factory()->create();
 
@@ -96,7 +107,6 @@ class DealControllerTest extends TestCase
 
     public function testList()
     {
-        $this->actingAsEmployee();
         (new DealFactory())->create();
 
         $response = $this->post(route('crm.deals.list'), ['filter' => []]);
@@ -106,8 +116,6 @@ class DealControllerTest extends TestCase
 
     public function testChangeState()
     {
-        $this->actingAsEmployee();
-
         $factory = new DealFactory();
         $board = CrmBoard::factory()->create();
 
@@ -135,7 +143,6 @@ class DealControllerTest extends TestCase
 
     public function testDelete()
     {
-        $this->actingAsEmployee();
         /** @var CrmDeal $deal */
         $deal = (new DealFactory())->create();
 
@@ -147,7 +154,6 @@ class DealControllerTest extends TestCase
 
     public function testShow()
     {
-        $this->actingAsEmployee();
         /** @var CrmDeal $deal */
         $deal = (new DealFactory())->create();
 
@@ -162,8 +168,6 @@ class DealControllerTest extends TestCase
 
     public function testGetAssignableUsers()
     {
-        $this->actingAsEmployee();
-
         $response = $this->get(route('crm.deals.assignable-users'));
 
         $response->assertJsonStructure(['data' => [['id', 'fio', 'email', 'department' => ['id']]]]);
@@ -171,8 +175,6 @@ class DealControllerTest extends TestCase
 
     public function testUpdateDeal()
     {
-        $this->actingAsEmployee();
-
         $this->withoutExceptionHandling();
 
         /** @var CrmDeal $deal */
@@ -226,8 +228,6 @@ class DealControllerTest extends TestCase
 
     public function testUpdateCompanyViaDealCreation()
     {
-        $this->actingAsEmployee();
-
         /** @var CrmDeal $deal */
         $deal = (new DealFactory())->create();
 
@@ -255,8 +255,6 @@ class DealControllerTest extends TestCase
 
     public function testGetHistory()
     {
-        $this->actingAsEmployee();
-
         /** @var CrmDeal $deal */
         $deal = (new DealFactory())->create();
 
@@ -292,14 +290,35 @@ class DealControllerTest extends TestCase
 
     public function testAddComment()
     {
-        $this->actingAsEmployee();
-
         /** @var CrmDeal $deal */
         $deal = (new DealFactory())->create();
 
         $data = ['message' => $this->faker->text];
         $response = $this->post(route('crm.deal.add-comment', ['deal' => $deal->id]), $data);
         $response->assertSuccessful();
+    }
+
+    public function testCreateTask()
+    {
+        /** @var CrmDeal $deal */
+        $deal = (new DealFactory())->create();
+
+        /** @var TaskType $type */
+        $type = (new TaskTypeFactory())->create();
+
+        $data = [
+            'title' => $this->faker->words(2, true),
+            'message' => $this->faker->sentence,
+            'responsibleId' => $this->getUserId(),
+            'plannedDate' => now()->addHours(3),
+            'typeId' => $type->id,
+        ];
+
+        $response = $this->post(route('crm.deal.create-task', ['deal' => $deal->id]), $data);
+        $response->assertSuccessful();
+
+        $this->assertDatabaseHas('tasks', ['status' => TaskStatus::NEW->value, 'taskable_id' => $deal->id]);
+        $this->assertDatabaseHas('task_logs', ['status' => TaskStatus::NEW->value, 'task_id' => $response->json('data.id')]);
     }
 
 }

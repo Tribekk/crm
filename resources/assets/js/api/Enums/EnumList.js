@@ -286,6 +286,14 @@ class BidProcessingStatusEnum extends AbstractEnum {
   static REJECTED = new BidProcessingStatusEnum('REJECTED', 'Отказ');
 }
 
+class TaskStatus extends AbstractEnum {
+  static NEW = new TaskStatus('NEW', 'Новая');
+  static EXECUTING = new TaskStatus('EXECUTING', 'В работе', 'В работу');
+  static PAUSED = new TaskStatus('PAUSED', 'Пауза', 'На паузу');
+  static RETURNED = new TaskStatus('RETURNED', 'Возврат', 'Вернуть');
+  static FINISHED = new TaskStatus('FINISHED', 'Выполнена', 'Выполнить');
+}
+
 export {
   DocumentTypeEnum,
   BidStatusEnum,
@@ -317,4 +325,5 @@ export {
   BankAdvantageEnum,
   BidProcessingStatusEnum,
   OversupplyReasonEnum,
+  TaskStatus,
 };

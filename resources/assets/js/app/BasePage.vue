@@ -21,6 +21,8 @@
 
     <bitrix-widget/>
 
+    <overlay />
+
   </div>
 </template>
 
@@ -29,10 +31,12 @@ import AppHeader from "@app/components/Page/AppHeader.vue";
 import AppMenu from "@app/components/Page/AppMenu";
 import BirthdayNotification from "@app/components/Business/Notification/BirthdayNotification.vue";
 import BitrixWidget from "@app/components/BitrixWidget.vue";
+import Overlay from "@app/Overlay.vue";
 
 export default {
   name: 'BasePage',
   components: {
+    Overlay,
     BitrixWidget,
     BirthdayNotification,
     AppMenu,

@@ -40,6 +40,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::get('history', [DealController::class, 'getHistory'])->name('crm.deal.history');
             Route::post('state', [DealController::class, 'changeState'])->name('crm.deal.change-state');
             Route::post('comment', [DealController::class, 'addComment'])->name('crm.deal.add-comment');
+            Route::post('task', [DealController::class, 'createTask'])->name('crm.deal.create-task');
             Route::delete('', [DealController::class, 'deleteDeal'])->name('crm.deal.destroy');
             Route::patch('', [DealController::class, 'updateDeal'])->name('crm.deal.update');
         });

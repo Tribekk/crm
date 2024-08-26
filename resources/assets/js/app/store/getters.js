@@ -8,4 +8,6 @@ export default {
   agentsDirectory: state => state.directories.agents,
   crmBoards: state => state.crmBoards,
   departments: state => state.departments,
+  previousPage: state => state.previousPage,
+  hasPreviousPage: state => !!state.previousPage?.name,
 };

@@ -88,4 +88,10 @@ export default class CrmService {
     })
   }
 
+  static async createTask(dealId, data) {
+    return await Server.post(`crm/v1/deal/${dealId}/task`, data).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
 }

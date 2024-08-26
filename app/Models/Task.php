@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Crm\Models\CrmComment;
+use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
+use App\Crm\Modules\Base\Traits\Commentable;
 use App\Enums\Tasks\TaskStatus;
 use App\Models\Traits\EventableModel;
 use Carbon\Carbon;
@@ -11,6 +14,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Collection;
 
 /**
  * @property string $id
@@ -20,6 +26,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $message Сообщение/Описание задачи
  * @property string $author_id Автор задачи
  * @property string $responsible_id Ответственный по задаче
+ * @property bool $is_viewed_by_responsible_user Была просмотрена исполнителем
+ * @property bool $is_viewed_by_author Была просмотрена автором
+ *
  * @property Carbon $planned_date Запланированные дата и время задачи
  * @property ?Carbon $finish_date Дата и время выполнения задачи
  * @property ?Carbon $start_date Дата и время начала работы
@@ -32,11 +41,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read User $author
  * @property-read User $responsibleUser
  * @property-read TaskType $type
+ * @property-read Model $taskable
+ * @property-read Collection<TaskLog> $logs
+ * @property-read Collection<CrmComment> $comments
  */
-class Task extends Model
+class Task extends Model implements HistoryRecordInterface
 {
     use HasFactory, HasUuids;
     use EventableModel;
+    use Commentable;
 
     protected $guarded = ['id'];
 
@@ -60,6 +73,29 @@ class Task extends Model
     public function type(): BelongsTo
     {
         return $this->belongsTo(TaskType::class, 'type_id');
+    }
+
+    public function taskable(): MorphTo
+    {
+        return $this->morphTo(__FUNCTION__);
+    }
+
+    public function logs(): HasMany
+    {
+        return $this->hasMany(TaskLog::class);
+    }
+
+    public function markViewedBy(User $user): static
+    {
+        if ($this->responsible_id === $user->id) {
+            $this->is_viewed_by_responsible_user = true;
+        }
+
+        if ($this->author_id === $user->id) {
+            $this->is_viewed_by_author = true;
+        }
+
+        return $this;
     }
 
     protected static function newFactory(): Factory

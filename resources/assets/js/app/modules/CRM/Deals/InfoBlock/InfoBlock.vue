@@ -313,10 +313,9 @@ export default {
   },
   computed: {
     ...mapGetters({
-      deal: 'crm/deal',
-      board: 'crm/board',
-      isDealHasCompany: 'crm/isDealHasCompany',
-      assignableUsers: 'crm/assignableUsers',
+      deal: 'deal/deal',
+      board: 'deal/board',
+      assignableUsers: 'deal/assignableUsers',
       departments: 'departments',
     }),
     states() {
@@ -338,21 +337,20 @@ export default {
   },
   methods: {
     ...mapMutations({
-      fillDeal: 'crm/fillDeal',
-      addContactFromBlueprint: 'crm/addContactFromBlueprint',
-      deleteEntityContactByIndex: 'crm/deleteEntityContactByIndex',
+      fillDeal: 'deal/fillDeal',
+      addContactFromBlueprint: 'deal/addContactFromBlueprint',
+      deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
     }),
     ...mapActions({
-      loadDeals: 'crm/loadDealsForBoard',
-      loadAssignableUsers: 'crm/loadAssignableUsers',
-      loadDealHistory: 'crm/loadDealHistory',
+      loadAssignableUsers: 'deal/loadAssignableUsers',
+      loadDealHistory: 'deal/loadDealHistory',
     }),
     async saveDeal() {
       try {
         if (this.isNewDeal) {
           const deal = await CrmService.createDeal(this.deal)
           this.fillDeal(deal)
-          await this.$router.replace({name: 'board', params: {id: this.board.id}, query: {dealId: deal.id}})
+          await this.$router.replace({name: 'deal', params: {id: deal.id}})
         } else {
           const deal = await CrmService.updateDeal(this.deal.id, this.deal)
           this.fillDeal(deal)
@@ -361,7 +359,6 @@ export default {
         return handleRequestException(e, this.$toast, true)
       }
       this.$toast.success('Успешно')
-      await this.loadDeals(this.board.id)
       await this.loadDealHistory();
     },
     addContact() {

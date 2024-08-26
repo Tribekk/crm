@@ -12,8 +12,11 @@ class TaskListRepository extends RawAbstract
     public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator
     {
         return $this->allBuilder()
-            ->when($criteria->isForSpecificUser(), function (Builder $builder) use ($criteria) {
-                $builder->where('responsible_users.id', $criteria->userId);
+            ->when($criteria->responsibleId, function (Builder $builder) use ($criteria) {
+                $builder->where('responsible_users.id', $criteria->responsibleId);
+            })
+            ->when($criteria->authorId, function (Builder $builder) use ($criteria) {
+                $builder->where('authors.id', $criteria->authorId);
             })
             ->when($criteria->filter->status ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.status', $criteria->filter->status);
@@ -46,7 +49,7 @@ class TaskListRepository extends RawAbstract
                 $builder->whereRaw("responsible_users.fio ilike ?", ['%' . $criteria->filter->responsibleFio . '%']);
             })
             ->when($criteria->filter->authorFio ?? false, function (Builder $builder) use ($criteria) {
-                $builder->whereRaw("responsible_users.fio ilike ?", ['%' . $criteria->filter->authorFio . '%']);
+                $builder->whereRaw("authors.fio ilike ?", ['%' . $criteria->filter->authorFio . '%']);
             })
             ->when($criteria->filter->text ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where(function (Builder $query) use ($criteria) {
@@ -58,25 +61,48 @@ class TaskListRepository extends RawAbstract
                 $builder->where('task_types.id', $criteria->filter->type);
             })
             ->orderBy($criteria->sort->column, $criteria->sort->direction)
-            ->paginate($criteria->limit, page: $criteria->page);
+            ->paginate($criteria->limit ?: PHP_INT_MAX, page: $criteria->page);
+    }
+
+    public function nonViewedTaskIdsForUser(string $userId): array
+    {
+        $list = $this->getQuery()
+            ->select(['tasks.id'])
+            ->where(function (Builder $query) use ($userId) {
+                $query->where('tasks.responsible_id', $userId);
+                $query->where('tasks.is_viewed_by_responsible_user', false);
+            })
+            ->orWhere(function (Builder $query) use ($userId) {
+                $query->where('tasks.author_id', $userId);
+                $query->where('tasks.is_viewed_by_author', false);
+            })
+            ->get()
+            ->pluck('id')
+            ->toArray();
+
+        return array_unique($list);
     }
 
     private function allBuilder(): Builder
     {
         return $this->getQuery()
             ->select([
+                'tasks.id',
                 'tasks.title',
                 'tasks.message',
                 'tasks.status',
                 'tasks.planned_date as plannedDate',
                 'tasks.created_at as createdDate',
+                'tasks.finish_date as finishDate',
 
                 'responsible_users.fio as responsibleUser.fio',
+                'authors.fio as author.fio',
 
                 'task_types.id as type.id',
                 'task_types.title as type.title',
             ])
             ->leftJoin('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
+            ->leftJoin('users as authors', 'authors.id', '=', 'tasks.author_id')
             ->join('task_types', 'task_types.id', '=', 'tasks.type_id');
     }
 

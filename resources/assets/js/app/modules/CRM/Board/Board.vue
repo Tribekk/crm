@@ -15,22 +15,10 @@
           v-for="state in board.states"
           @openDeal="openDeal"
           :state="state"
+          :key="state.id"
         />
       </div>
     </div>
-    <modal
-      @hide="hideDeal"
-      :clickOutside="false"
-      :leftClose="true"
-      ref="dealModal"
-      position="right"
-      size="full"
-      class="no-padding"
-    >
-      <template v-slot:body>
-        <deal/>
-      </template>
-    </modal>
   </div>
 </template>
 
@@ -41,7 +29,6 @@ import DealsColumn from "@app/modules/CRM/Board/DealsColumn.vue";
 import {mapGetters, mapMutations, mapActions} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import Deal from "../Deals/Deal.vue";
-import {register as registerCrmStore, unregister as unregisterCrmStore} from "@app/store/crm";
 
 export default {
   name: 'Board',
@@ -55,9 +42,9 @@ export default {
   },
   computed: {
     ...mapGetters({
-      board: 'crm/board',
-      isBoardLoaded: 'crm/isBoardLoaded',
-      deals: 'crm/deals',
+      board: 'deals/board',
+      isBoardLoaded: 'deals/isBoardLoaded',
+      deals: 'deals/deals',
     }),
     boardId() {
       return this.$route.params.id;
@@ -65,50 +52,26 @@ export default {
   },
   methods: {
     ...mapMutations({
-      fillDealFromBlueprint: 'crm/fillDealFromBlueprint',
-      resetBoard: 'crm/resetBoard',
-      resetDealHistory: 'crm/resetDealHistory',
+      resetStore: 'deals/reset',
     }),
     ...mapActions({
-      loadBoard: 'crm/loadBoard',
-      loadDeals: 'crm/loadDealsForBoard',
-      unregisterCrmModule: 'unregisterCrmModule',
+      loadBoard: 'deals/loadBoard',
+      loadDeals: 'deals/loadDealsForBoard',
     }),
     priceFilter,
     async init() {
-      registerCrmStore(this.$store)
-
       await this.loadBoard(this.boardId)
-
-      this.loadDeals(this.boardId).then(() => {
-        if (this.$route.name === 'board-new-deal') {
-          this.showAddDealModal();
-        } else if (this.$route.query.dealId) {
-          this.showDealModal();
-        }
-      })
+      await this.loadDeals(this.boardId)
     },
     openDeal(dealId) {
-      this.showDealModal()
-      this.$router.push({name: 'board', query: {dealId: dealId}})
-    },
-    showDealModal() {
-      this.$refs.dealModal.show();
-    },
-    hideDeal() {
-      this.$router.push({name: 'board'})
-      this.resetDealHistory();
+      this.$router.push({name: 'deal', params: {id: dealId}})
     },
     showAddDealModal() {
-      this.fillDealFromBlueprint();
-      this.showDealModal();
-      if (this.$route.name !== 'board-new-deal') {
-        this.$router.push({name: 'board-new-deal'});
-      }
+      this.$router.push({name: 'new-deal', params: {boardId: String(this.boardId)}})
     },
   },
   beforeDestroy() {
-    unregisterCrmStore(this.$store)
+    this.resetStore()
   },
   watch: {
     'boardId': {

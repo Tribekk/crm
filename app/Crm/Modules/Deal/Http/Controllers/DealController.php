@@ -2,21 +2,24 @@
 
 namespace App\Crm\Modules\Deal\Http\Controllers;
 
+use App\Core\Http\Resources\ArrayBasedResource;
 use App\Crm\Models\CrmDeal;
-use App\Crm\Modules\Base\Http\Resources\HistoryRecordResource;
+use App\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Crm\Modules\Base\Repository\UserRepository;
 use App\Crm\Modules\Deal\Http\Requests\AddCommentRequest;
 use App\Crm\Modules\Deal\Http\Requests\ChangeStateRequest;
-use App\Crm\Modules\Deal\Http\Requests\SaveDealRequest;
 use App\Crm\Modules\Deal\Http\Requests\DealListRequest;
+use App\Crm\Modules\Deal\Http\Requests\SaveDealRequest;
 use App\Crm\Modules\Deal\Http\Resources\AssignableUserResource;
 use App\Crm\Modules\Deal\Http\Resources\DealFullResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
-use App\Crm\Modules\Deal\Http\Resources\DealUserResource;
 use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Crm\Modules\Deal\Service\DealService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Tasks\CreateTaskRequest;
+use App\Repository\Tasks\TaskRawRepository;
+use App\Service\Tasks\TasksService;
 use Illuminate\Http\JsonResponse;
 
 class DealController extends Controller
@@ -92,6 +95,18 @@ class DealController extends Controller
         $service->addComment($deal, $request->toAddCommentDto());
 
         return ApiResponse::success();
+    }
+
+    public function createTask(
+        CrmDeal           $deal,
+        CreateTaskRequest $request,
+        TasksService      $service,
+        TaskRawRepository $repository
+    ): JsonResponse
+    {
+        $task = $service->createTask($request->transform(), $deal);
+
+        return ApiResponse::success(new ArrayBasedResource($repository->find($task->id)));
     }
 
 }

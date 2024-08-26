@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Crm\Modules\Base\Http\Resources;
+namespace App\Crm\Modules\Base\Http\Resources\History;
 
 use App\Crm\Models\CrmEvent;
 use Illuminate\Http\Request;

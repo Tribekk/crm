@@ -104,7 +104,9 @@ const ActivityUserIndex = () => import('@app/Page/History/Activity/User/Index.vu
 const ClientHistoryBid = () => import('@app/modules/Client/Bid/New/History/Index.vue');
 const Board = () => import("@app/modules/CRM/Board/Board.vue");
 const Deals = () => import("@app/modules/CRM/Deals/Deals.vue");
-const Tasks = () => import("@app/modules/CRM/Tasks/Tasks.vue");
+const Deal = () => import("@app/modules/CRM/Deals/Deal.vue");
+const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
+const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
 const BrokerCompanies = () => import("@app/modules/Broker/Companies/Companies.vue");
 const BrokerCompany = () => import("@app/modules/Broker/Companies/Company.vue");
 const BrokerCompanyData = () => import("@app/modules/Broker/Companies/CompanyData.vue");
@@ -127,7 +129,6 @@ const BrokerCompanySeller = () => import("@app/modules/Broker/Companies/CompanyS
 const BrokerCompanyScoring = () => import("@app/modules/Broker/Companies/CompanyScoring.vue");
 const BrokerWinners = () => import("@app/modules/Broker/Winners/Winners.vue");
 const BrokerWinner = () => import("@app/modules/Broker/Winners/Winner.vue");
-
 
 const router = new Router({
     mode: "history",
@@ -883,6 +884,39 @@ const router = new Router({
         },
       },
       {
+        name: 'new-deal',
+        path: '/deals/new',
+        components: {
+          'new-deal': Deal,
+        },
+        meta: {
+          auth: true,
+          title: 'Сделка',
+        },
+      },
+      {
+        name: 'deal',
+        path: '/deals/:id',
+        components: {
+          deal: Deal,
+        },
+        meta: {
+          auth: true,
+          title: 'Сделка',
+        },
+      },
+      {
+        name: 'task',
+        path: '/tasks/:id',
+        components: {
+          task: Task,
+        },
+        meta: {
+          auth: true,
+          title: 'Задача',
+        },
+      },
+      {
         name: 'board',
         path: '/board/:id',
         component: Board,
@@ -1094,17 +1128,21 @@ const router = new Router({
 ;
 
 const middlewareHandle = (to, from, next) => {
+  router.app.$store.commit('setPreviousPage', from)
+
   if (to.meta.middleware) {
     if (to.meta.middleware()) {
       next();
     } else {
       next({name: "index"});
     }
+  } else {
+    next();
   }
-  next();
 }
 
 router.beforeEach(async (to, from, next) => {
+
   if (!Store.getters["user/type"]) {
     Store.watch(
       state => state.user.type,

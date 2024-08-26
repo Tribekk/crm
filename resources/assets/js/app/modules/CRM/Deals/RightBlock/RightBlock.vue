@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 flex flex-col w-full border border-gray-300 right-block">
+  <div class="p-4 flex flex-col w-full border border-gray-300 right-block gap-2">
     <div class="deal-history flex-grow-1 gap-3 flex flex-col">
       <div
         v-for="record in history"
@@ -10,7 +10,7 @@
           class="flex flex-col border p-2 comment-block"
         >
           <div class="text-gray-400 flex gap-3">
-            <div>{{ record.createdAt | dateTime }}</div>
+            <div>{{ record.createdAt | dateTimeSeconds }}</div>
             <div>{{ record.user.fio }}</div>
           </div>
           <div>
@@ -18,10 +18,27 @@
           </div>
         </div>
 
+        <div
+          v-else-if="record.event === 'task'"
+          class="flex flex-col border p-2"
+        >
+          <div class="flex gap-3">
+            <div class="text-gray-400">
+              {{ record.createdAt | dateTimeSeconds }}
+            </div>
+            <div>
+              Задача для {{ record.responsibleUser.fio }} на <b>{{ record.plannedDate | dateTime }}</b>
+            </div>
+          </div>
+          <div>
+            {{ record.type.title }}: {{ record.message }}
+          </div>
+        </div>
+
         <div v-else class="flex gap-1 p-2 flex-col">
           <div class="flex gap-3">
             <div class="text-gray-400">
-              {{ record.createdAt | dateTime }}
+              {{ record.createdAt | dateTimeSeconds }}
             </div>
             <div>
               {{ record.eventTitle }}
@@ -48,7 +65,37 @@
             </div>
           </div>
         </div>
+
       </div>
+    </div>
+    <div class="flex gap-2 flex-wrap">
+      <yo-select
+        v-model="inputType"
+        :list="inputTypeList"
+      />
+      <template v-if="isTaskAction">
+        <span>срок до</span>
+        <date-time
+          v-model="task.plannedDate"
+        />
+        <span>для</span>
+        <yo-grouped-select
+          v-model="task.responsibleId"
+          :list="assignableUsers"
+          group-by-path="department.id"
+          group-by-title-path="department.title"
+          value-key="id"
+          option-key="fio"
+          class="col-span-2"
+          placeholder="Выберите ответственного"
+        />
+        <yo-select
+          v-model="task.typeId"
+          :list="taskTypes"
+          value-key="id"
+          option-key="title"
+        />
+      </template>
     </div>
     <div class="input-block flex gap-3">
       <yo-text
@@ -57,11 +104,20 @@
         class="flex-grow-2"
       />
       <button
-        @click="addComment"
-        :disabled="isCommentingDisabled"
-        class="btn"
+        v-if="isTaskAction"
+        @click="createTask"
+        :disabled="isActionButtonDisabled"
+        class="btn action-button"
       >
-        <svg-send class="lucide"/>
+        Поставить
+      </button>
+      <button
+        v-else
+        @click="addComment"
+        :disabled="isActionButtonDisabled"
+        class="btn action-button"
+      >
+        Добавить
       </button>
     </div>
   </div>
@@ -72,38 +128,79 @@ import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
 import SvgSend from "@app/components/svg/SvgSend.vue";
 import CrmService from "@/js/api/CRM/CrmService";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
+import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
+import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 
 export default {
   name: "RightBlock",
-  components: {SvgSend, YoText},
+  components: {YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText},
   filters: {
-    dateTime(value) {
+    dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')
-    }
+    },
+    dateTime(value) {
+      return format(new Date(value), 'dd.MM.yyyy HH:mm')
+    },
   },
   computed: {
     ...mapGetters({
-      deal: 'crm/deal',
-      history: 'crm/dealHistory',
+      deal: 'deal/deal',
+      history: 'deal/dealHistory',
+      assignableUsers: 'deal/assignableUsers',
+      taskTypes: 'tasks/types',
+      taskTitleById: 'tasks/titleById',
     }),
     isCommentingDisabled() {
       return !this.deal.id;
+    },
+    isActionButtonDisabled() {
+      let allowed = !this.isCommentingDisabled
+      if (this.isTaskAction) {
+        allowed = allowed && this.isTaskDataFilled
+      } else {
+        allowed = allowed && this.isCommentDataFilled
+      }
+      return !allowed
+    },
+    isTaskDataFilled() {
+      return this.task.plannedDate
+        && this.task.responsibleId
+        && this.task.typeId
+        && this.comment
+    },
+    isCommentDataFilled() {
+      return !!this.comment
+    },
+    isTaskAction() {
+      return this.inputType === 'task'
     },
   },
   data() {
     return {
       comment: null,
       expandedRecords: [],
+      inputType: 'note',
+      inputTypeList: [
+        {value: 'task', label: 'Задача'},
+        {value: 'note', label: 'Примечание'},
+      ],
+      task: {
+        plannedDate: null,
+        responsibleId: null,
+        typeId: null,
+      },
     }
   },
   created() {
     if (this.deal.id) {
       this.loadDealHistory();
     }
+    this.task.typeId = this.taskTypes[0].id
   },
   methods: {
     ...mapActions({
-      loadDealHistory: 'crm/loadDealHistory',
+      loadDealHistory: 'deal/loadDealHistory',
     }),
     hasContent(record) {
       return Object.values(record.content).length > 0;
@@ -123,8 +220,23 @@ export default {
       return this.expandedRecords.includes(record.id);
     },
     addComment() {
-      return CrmService.addDealComment(this.deal.id, this.comment)
-        .then(() => this.loadDealHistory())
+      return CrmService.addDealComment(this.deal.id, this.comment).then(() => {
+        this.loadDealHistory()
+        this.comment = null
+      })
+    },
+    createTask() {
+      const data = {
+        title: this.taskTitleById(this.task.typeId),
+        message: this.comment,
+        responsibleId: this.task.responsibleId,
+        plannedDate: format(this.task.plannedDate, 'yyyy-MM-dd HH:mm:ss'),
+        typeId: this.task.typeId,
+      }
+
+      return CrmService.createTask(this.deal.id, data).then(() =>
+        this.loadDealHistory()
+      )
     },
     parseValue(value) {
       if (value === null || value === undefined) {
@@ -148,5 +260,31 @@ export default {
 
 .comment-block {
   background: rgb(var(--color-white));
+}
+
+.action-button {
+  min-width: 7rem;
+  height: 100%;
+}
+
+::v-deep(.yo-select) select,
+select {
+  height: 1.6rem;
+  padding: .1rem .6rem;
+}
+
+::v-deep(.calendar-selector) {
+  input[type=text].form-control {
+    height: 1.6rem;
+    padding: 0.5rem .1rem 0.5rem 2.2rem;
+  }
+
+  .calendar-icon {
+    left: .2rem;
+  }
+
+  .date-clear {
+    top: inherit;
+  }
 }
 </style>

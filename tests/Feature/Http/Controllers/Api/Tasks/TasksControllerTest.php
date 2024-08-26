@@ -5,9 +5,13 @@ namespace Tests\Feature\Http\Controllers\Api\Tasks;
 use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Models\CrmDeal;
 use App\Enums\Tasks\TaskStatus;
+use App\Helpers\Yo;
+use App\Http\Dto\Tasks\Request\Create\CreateTaskDto;
 use App\Models\Task;
 use App\Models\User;
 use App\Service\Tasks\Exceptions\UnacceptableStatusException;
+use App\Service\Tasks\TasksService;
+use ClassTransformer\Hydrator;
 use Database\Factories\TaskFactory;
 use Database\Factories\TaskTypeFactory;
 use Database\Factories\UserFactory;
@@ -86,10 +90,10 @@ class TasksControllerTest extends TestCase
         $randomUser = (new UserFactory())->create();
 
         (new TaskFactory())->recycle($randomUser)->create();
-        $this->get(route('tasks.my-list'))->assertJsonCount(0, 'data.items');
+        $this->get(route('tasks.my.as-responsible'))->assertJsonCount(0, 'data.items');
 
         (new TaskFactory())->recycle($this->getUser())->create();
-        $this->get(route('tasks.my-list'))->assertJsonCount(1, 'data.items');
+        $this->get(route('tasks.my.as-responsible'))->assertJsonCount(1, 'data.items');
     }
 
     public function testShow()
@@ -220,5 +224,49 @@ class TasksControllerTest extends TestCase
         $this->assertEquals(TaskStatus::FINISHED, $task->fresh()->status);
 
         $this->assertDatabaseHas('task_logs', ['task_id' => $task->id, 'status' => TaskStatus::FINISHED]);
+    }
+
+    public function testHistory()
+    {
+        $data = [
+            'title' => $this->faker->words(2, true),
+            'message' => $this->faker->sentence,
+            'responsibleId' => (new UserFactory())->create()->id,
+            'plannedDate' => now()->addHours(3),
+            'typeId' => (new TaskTypeFactory())->create()->id,
+        ];
+
+        $response = $this->post(route('task.create'), $data);
+        $taskId = $response->json('data.id');
+
+        $data = ['message' => $this->faker->sentence];
+        $this->post(route('task.add-comment', ['task' => $taskId]), $data);
+
+        $response = $this->get(route('task.history', ['task' => $taskId]));
+        $response->assertSuccessful();
+        $response->assertJsonFragment(['event' => 'comment']);
+        $response->assertJsonFragment(['event' => 'log-record']);
+
+        $this->assertCount(2, $response->json('data'));
+    }
+
+    public function testGetNonViewedTasks()
+    {
+        $data = [
+            'title' => $this->faker->words(2, true),
+            'message' => $this->faker->sentence,
+            'responsibleId' => $this->getUserId(),
+            'authorId' => (new UserFactory())->create()->id,
+            'plannedDate' => now()->addHours(3),
+            'typeId' => (new TaskTypeFactory())->create()->id,
+        ];
+
+        $dto = (new Hydrator())->create(CreateTaskDto::class, $data);
+        Yo::make(TasksService::class)->createTask($dto);
+
+        $response = $this->get(route('tasks.show.non-viewed'));
+        $response->assertSuccessful();
+        $this->assertCount(1, $response->json('data'));
+
     }
 }

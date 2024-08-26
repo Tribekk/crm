@@ -8,6 +8,7 @@ use App\Models\Task;
 use App\Models\User;
 use App\Repository\BaseAbstract;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class TaskRepository extends BaseAbstract
 {
@@ -29,9 +30,17 @@ class TaskRepository extends BaseAbstract
         $task->status = TaskStatus::NEW;
         $task->taskable_type = is_null($model) ? User::class : get_class($model);
         $task->taskable_id = is_null($model) ? $dto->responsibleId : $model->getAttribute('id');
+        $task->is_viewed_by_responsible_user = $dto->authorId === $dto->responsibleId;
 
         $task->save();
 
         return $task;
+    }
+
+    public function getHistory(Task $task): Collection
+    {
+        return $task->comments()->with('user')->get()
+            ->merge($task->logs()->with('user')->get())
+            ->sortBy('created_at');
     }
 }

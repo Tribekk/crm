@@ -57,6 +57,7 @@ import YoDocumentNumber from "@app/components/_ui/Specific/YoDocumentNumber.vue"
 import YoBasisOfAuthoritySelect from "@app/components/_ui/Specific/YoBasisOfAuthoritySelect.vue";
 import YoDaDataFms from "@app/components/_ui/Specific/YoDaDataFms.vue";
 import YoBalanceInput from "@app/components/_ui/Specific/YoBalanceInput.vue";
+import VCalendar from 'v-calendar';
 
 Vue.component('YoButtonSign', YoButtonSign);
 Vue.component('YoButton', YoButton);
@@ -121,6 +122,7 @@ Vue.component('YoBreadcrumbItem', YoBreadcrumbItem);
 Vue.use(Toast, options);
 Vue.use(Clipboard)
 Vue.use(VueCurrencyInput, pluginOptions)
+Vue.use(VCalendar)
 
 Vue.component('VDropdown', DropdownFloating)
 Vue.directive('tooltip', VTooltip);
@@ -135,6 +137,11 @@ new Vue({
   el: '#app',
   router,
   store,
+  data() {
+    return {
+      prevPage: null,
+    }
+  },
   async created() {
     applyTheme();
     this.$store.commit('user/fillUser', window.user);
@@ -142,6 +149,7 @@ new Vue({
     if (this.$store.getters['user/id']) {
       this.$store.dispatch('loadDirectories');
     }
+    this.$store.dispatch('common/loadNonViewedTasks')
   },
   render: h => h(App),
 });

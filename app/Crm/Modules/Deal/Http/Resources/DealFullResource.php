@@ -32,6 +32,7 @@ class DealFullResource extends JsonResource
             'refusalReason' => $this->deal->refusal_reason,
             'state' => $this->deal->state,
             'hasBeenInAnalytics' => $this->deal->has_been_in_analytics,
+            'createdAt' => $this->deal->created_at,
 
             'company' => new CompanyFullResource($this->deal->company),
             'board' => new BoardResource($this->deal->board),

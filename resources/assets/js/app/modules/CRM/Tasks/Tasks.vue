@@ -56,7 +56,7 @@
             </div>
           </div>
         </div>
-        <div class="flex flex-col sm:flex-row justify-space-between ">
+        <div class="flex flex-col sm:flex-row justify-space-between">
           <yo-pagination
             @input="pageChange"
             v-model="page"
@@ -77,6 +77,7 @@
 import {priceFilter, dateTimeFilter} from "@app/util/filters";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import TaskService from "@/js/api/CRM/TaskService";
+import ApiTaskTypeService from "@/js/api/Directories/TaskTypeService";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
@@ -97,32 +98,44 @@ export default {
       filter: [],
       states: [],
       filterList: {
-        // boards: {
-        //   label: 'Доски',
-        //   value: 'boards',
-        //   type: 'multiselect',
-        //   options: [],
-        // },
-        states: {
-          label: 'Статусы',
-          value: 'states',
-          type: 'multiselect',
+        status: {
+          label: 'Статус',
+          value: 'status',
+          type: 'select',
           options: [],
         },
-        title: {label: 'Наименование лида', value: 'title'},
-        inn: {label: 'ИНН компании', value: 'inn'},
-        ogrn: {label: 'ОГРН компании', value: 'ogrn'},
-        company_name: {label: 'Наименование компании', value: 'company_name'},
-        responsible: {label: 'Ответственный', value: 'responsible'},
-        sum_from: {
-          label: 'Сумма (руб.), от',
-          value: 'sum_from',
-          type: 'price',
+        type: {
+          label: 'Тип задачи',
+          value: 'type',
+          type: 'select',
+          options: [],
         },
-        sum_to: {
-          label: 'Сумма (руб.), до',
-          value: 'sum_to',
-          type: 'price',
+        text: {
+          label: 'Текст задачи',
+          value: 'text'
+        },
+        createdAt: {
+          label: 'Дата создания',
+          value: 'createdAt',
+          type: 'date-range',
+        },
+        plannedDate: {
+          label: 'Планируемая дата завершения',
+          value: 'plannedDate',
+          type: 'date-range',
+        },
+        finishDate: {
+          label: 'Дата завершения',
+          value: 'finishDate',
+          type: 'date-range',
+        },
+        responsibleFio: {
+          label: 'Исполнитель',
+          value: 'responsibleFio'
+        },
+        authorFio: {
+          label: 'Автор',
+          value: 'authorFio'
         },
       },
       page: 1,
@@ -135,15 +148,32 @@ export default {
     }
   },
   async mounted() {
-    this.page = localStorage.getItem('crm.tasks.page') ?? this.page;
+    this.page = localStorage.getItem('crm.tasks.page') ? parseInt(localStorage.getItem('crm.tasks.page'), 10) : this.page;
     this.perPage = parseInt(localStorage.getItem('crm.tasks.perPage') ?? this.perPage, 10);
+    await this.loadTaskTypes();
     await this.loadTaskStatuses();
     await this.loadTasks();
   },
   methods: {
+    async loadTaskTypes() {
+      return await ApiTaskTypeService.getTaskTypes().then((list) => {
+        this.filterList.type.options = list.map(type => {
+          return {
+            label: type.title,
+            value: type.id
+          };
+        });
+      });
+    },
     async loadTaskStatuses() {
       await TaskService.getTaskStatuses().then((response) => {
         this.statuses = response;
+        this.filterList.status.options = this.statuses.map(status => {
+          return {
+            label: status.title,
+            value: status.id
+          };
+        });
       });
     },
     async loadTasks() {

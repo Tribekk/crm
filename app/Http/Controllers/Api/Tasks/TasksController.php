@@ -14,7 +14,6 @@ use App\Http\Requests\Tasks\PauseTaskRequest;
 use App\Http\Requests\Tasks\ReturnTaskRequest;
 use App\Http\Requests\Tasks\StartTaskRequest;
 use App\Http\Resources\Tasks\TaskListCollection;
-use App\Http\Resources\Tasks\TaskStatusListCollection;
 use App\Repository\Tasks\TaskListRepository;
 use App\Repository\Tasks\TaskRawRepository;
 use App\Service\Tasks\TasksService;

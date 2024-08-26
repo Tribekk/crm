@@ -55,6 +55,13 @@
             class="mb-2"
             :disabled="disabled"
           />
+          <yo-date-range
+            v-if="list[item.filter].type === 'date-range'"
+            v-model="item.value"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+            :disabled="disabled"
+          />
         </template>
         <yo-input v-else v-model="item.value" :disabled="disabled"/>
         <button
@@ -94,10 +101,12 @@ import YoField from "@app/components/_ui/YoField.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import YoDateRange from "@app/components/_ui/YoDateRange.vue";
 
 export default {
   name: 'SmartFilter',
   components: {
+    YoDateRange,
     YoDatePicker,
     YoMultiSelect,
     YoSelect,
@@ -144,6 +153,13 @@ export default {
         }
         if (this.list[item.filter].type === 'multiselect') {
           filter[item.filter] = Object.values(item.value).map(option => option.value);
+          return 1;
+        }
+        if (this.list[item.filter].type === 'date-range') {
+          filter[item.filter] = {
+            from: item.value.from ?? null,
+            to: item.value.to ?? null,
+          };
           return 1;
         }
         filter[item.filter] = item.value;

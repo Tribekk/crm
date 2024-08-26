@@ -18,7 +18,7 @@ use Tests\Traits\UserTrait;
 
 class TasksControllerTest extends TestCase
 {
-//    use RefreshDatabase;
+    use RefreshDatabase;
     use UserTrait;
     use WithFaker;
 

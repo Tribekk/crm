@@ -25,7 +25,8 @@ class DepartmentControllerTest extends TestCase
 
         $list = $response->json('data');
 
-        $this->assertCount(3, $list);
+        # 4, а не 3, тк с пользователем так же создается отдел
+        $this->assertCount(4, $list);
         $response->assertJsonStructure(['data' => [['id', 'title']]]);
     }
 

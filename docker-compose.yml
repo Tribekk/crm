@@ -30,6 +30,8 @@ services:
             POSTGRES_PASSWORD: ${DB_PASSWORD}
             POSTGRES_DB: ${DB_DATABASE}
             POSTGRES_HOST_AUTH_METHOD: trust
+            TZ: 'Europe/Moscow'
+            PGTZ: 'Europe/Moscow'
         ports:
             - ${DOCKER_DB_PORT}:5432
         volumes:

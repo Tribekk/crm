@@ -33,7 +33,7 @@ class BroadcastNotificationService
 
        $service = new BroadcastCentrifugoService();
        $data = [
-           'action' => 'common/setBidPassedCount',
+           'mutation' => 'common/setBidPassedCount',
            'data' => $item->amount ?? 0,
        ];
 
@@ -63,7 +63,7 @@ class BroadcastNotificationService
        (new BroadcastCentrifugoService())->sendPrivateToFront(
            $user->id,
            [
-               'action' => 'user/setNotifications',
+               'mutation' => 'user/setNotifications',
                'data' => (new NotificationService())->getAllByUser($user),
            ]
        );

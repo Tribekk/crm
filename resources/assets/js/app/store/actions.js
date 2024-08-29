@@ -11,10 +11,11 @@ export default {
     });
   },
   broadcastProcess(store, payload) {
-    if (!payload.action) {
-      return;
+    if (payload.mutation && this._mutations[payload.mutation]) {
+      store.commit(payload.mutation, payload.data);
+    } else if (payload.action && this._actions[payload.action]) {
+      store.dispatch(payload.action, payload.data);
     }
-    store.commit(payload.action, payload.data);
   },
   loadCrmBoards({commit}) {
     return CrmService.getBoards().then(boards => {

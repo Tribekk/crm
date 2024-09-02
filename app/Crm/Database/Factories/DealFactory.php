@@ -18,15 +18,27 @@ class DealFactory extends Factory
 
     public function definition(): array
     {
+        $creditSum = rand(10_000, 1_000_000);
+        $execSum = rand(10_000, 1_000_000);
+
+        $titles = [
+            sprintf('БГ %s %s', DealProductType::FZ_44->getTitle(), number_format($execSum, 0, ',', ' ')),
+            sprintf('БГ %s %s', DealProductType::FZ_223->getTitle(), number_format($execSum, 0, ',', ' ')),
+            sprintf('БГ %s %s', DealProductType::FZ_615->getTitle(), number_format($execSum, 0, ',', ' ')),
+            sprintf('КБГ на %s', number_format($execSum, 2, ',', ' ')),
+            sprintf('Кредит на %s', number_format($creditSum, 2, ',', ' ')),
+            sprintf('ТЗ на %s', number_format($execSum, 2, ',', ' ')),
+        ];
+
         return [
             'company_id' => CrmCompany::factory(),
             'board_id' => CrmBoard::factory(),
             'responsible_user_id' => (new UserFactory())->employee(),
             'creator_user_id' => (new UserFactory())->employee(),
             'manager_user_id' => (new UserFactory())->employee(),
-            'title' => $this->faker->company,
-            'exec_sum' => $this->faker->randomFloat(10_000, 1_000_000),
-            'credit_sum' => $this->faker->randomFloat(10_000, 1_000_000),
+            'title' => $this->faker->randomElement($titles),
+            'exec_sum' => $execSum,
+            'credit_sum' => $creditSum,
             'budget_company' => $this->faker->randomFloat(10_000, 1_000_000),
             'budget_agent' => $this->faker->randomFloat(10_000, 1_000_000),
             'client_type' => $this->faker->randomElement(DealClientType::plain()),

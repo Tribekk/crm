@@ -3,7 +3,7 @@
     "baseUrl": "./",
     "paths": {
       "@/*": ["resources/assets/*"],
-      "@app/*": ["resources/assets/js/app/*"],
+      "@app/*": ["resources/assets/js/app/*"]
     }
   }
 }

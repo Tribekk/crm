@@ -1,9 +1,7 @@
 import CrmService from "../../../api/CRM/CrmService";
 import _ from 'lodash';
 
-const STORE_NAME = 'crm';
-
-const store = {
+export default {
   namespaced: true,
   state: {
     deal: {},
@@ -97,22 +95,4 @@ const store = {
         .then(history => commit('fillDealHistory', history));
     },
   }
-}
-
-const register = (rootStore) => {
-  if (rootStore.hasModule(STORE_NAME)) {
-    rootStore.unregisterModule(STORE_NAME);
-  }
-  rootStore.registerModule(STORE_NAME, store);
-};
-
-const unregister = (rootStore) => {
-  if (rootStore.hasModule(STORE_NAME)) {
-    rootStore.unregisterModule(STORE_NAME);
-  }
-};
-
-export {
-  register,
-  unregister
 }

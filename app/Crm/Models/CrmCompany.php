@@ -3,9 +3,12 @@
 namespace App\Crm\Models;
 
 use App\Crm\Modules\Base\Contracts\EventableInterface;
+use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Casts\CastJsonArray;
 use App\Models\Entity\Entity;
+use App\Models\Task;
+use App\Models\Traits\Taskable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,17 +22,20 @@ use Illuminate\Support\Collection;
  * @property string $entity_id
  * @property string $inn
  * @property string $ogrn
- * @property array $comments Примечания
  * @property array $warnings Проблемы
  * @property array $tags
  *
  * @property-read CrmEntity $entity
  * @property-read Collection<CrmEvent> $events
+ * @property-read Collection<CrmComment> $comments
+ * @property-read Collection<Task> $tasks
  */
 class CrmCompany extends Model implements EventableInterface
 {
     use HasFactory, HasUuids;
     use Eventable;
+    use Commentable;
+    use Taskable;
 
     protected $guarded = ['id'];
 

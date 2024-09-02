@@ -75,6 +75,7 @@ import {mapActions, mapGetters, mapMutations} from "vuex";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import List from "@app/modules/CRM/Tasks/Pages/List";
 import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth";
+import _ from 'lodash';
 
 export default {
   name: "Tasks",
@@ -93,6 +94,8 @@ export default {
       filter: 'tasks/filter',
       isTaskListLoading: 'tasks/isTaskListLoading',
       typesForSelect: 'tasks/typesForSelect',
+      viewType: 'tasks/viewType',
+      listType: 'tasks/listType',
     }),
     filterList() {
       let list = {
@@ -162,14 +165,15 @@ export default {
   },
   data() {
     return {
-      listType: 'all',
-      viewType: 'list',
-      viewTypes: ['list', 'calendar-month'],
       statuses: [],
       states: [],
+      loadTasksDebounced: _.debounce(this.loadTasks, 150, {trailing: true})
     }
   },
   async mounted() {
+    this.fillViewType(this.$route.query?.viewType ?? 'list')
+    this.fillListType(this.$route.query?.listType ?? 'all')
+
     await this.loadTypes()
     await this.loadTasks()
   },
@@ -181,9 +185,8 @@ export default {
       fillFilter: 'tasks/fillFilter',
       fillPage: 'tasks/fillPage',
       resetStore: 'tasks/reset',
-      prepareCriteriaForCalendarView: 'tasks/prepareCriteriaForCalendarView',
-      prepareCriteriaForListView: 'tasks/prepareCriteriaForListView',
-      prepareCriteriaForListType: 'tasks/prepareCriteriaForListType',
+      fillListType: 'tasks/fillListType',
+      fillViewType: 'tasks/fillViewType',
     }),
     ...mapActions({
       loadTasks: 'tasks/loadTasks',
@@ -191,47 +194,30 @@ export default {
       loadTasksAsResponsible: 'tasks/loadTasksAsResponsible',
       loadTasksAsAuthor: 'tasks/loadTasksAsAuthor',
     }),
+    loadTasksWithDebounce() {
+      this.loadTasksDebounced()
+    },
     filterChange(value) {
       if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
         return;
       }
       this.fillFilter({...value})
-      this.loadTasks();
-    },
-    showTaskModal() {
-      this.$refs.taskModal.show()
+      this.loadTasksWithDebounce();
     },
     showAddTaskModal() {
       this.$refs.createTaskModal.show()
     },
-    hideTaskModal() {
-      this.$refs.taskModal.hide()
-    },
     changeListType(type) {
-      this.listType = type
+      this.$router.push({name: 'tasks', query: {...this.$route.query, ...{listType: type}}})
+      this.fillListType(type)
       this.$refs.smartFilter.clearFilter()
-
-      this.prepareCriteriaForListType(type)
-
-      if (type === 'asResponsible') {
-        this.loadTasksAsResponsible()
-      } else if (type === 'asAuthor') {
-        this.loadTasksAsAuthor()
-      } else {
-        this.loadTasks()
-      }
-
+      this.loadTasksWithDebounce()
     },
     changeViewType(type) {
-      this.viewType = type
-
+      this.$router.push({name: 'tasks', query: {...this.$route.query, ...{viewType: type}}})
+      this.fillViewType(type)
       this.$refs.smartFilter.clearFilter()
-      if (this.isMonthCalendarView) {
-        this.prepareCriteriaForCalendarView(new Date())
-      } else if (this.isListView) {
-        this.prepareCriteriaForListView()
-        this.loadTasks()
-      }
+      this.loadTasksWithDebounce()
     },
   },
 }

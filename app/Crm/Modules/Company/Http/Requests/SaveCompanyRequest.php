@@ -3,23 +3,28 @@
 namespace App\Crm\Modules\Company\Http\Requests;
 
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
+use App\Helpers\Yo;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
 use ClassTransformer\Hydrator;
 use Illuminate\Foundation\Http\FormRequest;
 
-class CreateCompanyRequest extends FormRequest
+class SaveCompanyRequest extends FormRequest
 {
     public function rules(): array
     {
         return [
-            'fullName' => ['required', 'string'],
             'inn' => ['required', 'string', new InnRule()],
             'ogrn' => ['required', 'string', new OgrnRule()],
+            'fullName' => ['required', 'string'],
             'contactPhone' => ['nullable', 'string'],
             'contactEmail' => ['nullable', 'string', 'email'],
             'contactSite' => ['nullable', 'string'],
-            'comments' => ['sometimes', 'array'],
+            'contacts.*.id' => ['nullable', 'string'],
+            'contacts.*.fio' => ['nullable', 'string'],
+            'contacts.*.phones.*.value' => ['nullable', 'string'],
+            'contacts.*.emails.*.value' => ['nullable', 'string', 'email'],
+            'contacts.*.position' => ['nullable', 'string'],
             'warnings' => ['sometimes', 'array'],
             'tags' => ['sometimes', 'array'],
         ];
@@ -29,7 +34,7 @@ class CreateCompanyRequest extends FormRequest
     {
         $dto = (new Hydrator())->create(SaveCompanyDto::class, $this->all());
 
-        $dto->currentUserId = auth()->user()->id;
+        $dto->currentUserId = Yo::user()->id;
 
         return $dto;
     }

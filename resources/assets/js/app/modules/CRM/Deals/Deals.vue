@@ -17,7 +17,7 @@
             <div class="flex justify-space-between items-center">
               <div class="text-lg text-inherit">
                 <router-link
-                  :to="{name: 'deal', params: {id: deal.id}}"
+                  :to="{name: 'crm-deal', params: {id: deal.id}}"
                 >
                   {{ deal.title }}
                 </router-link>

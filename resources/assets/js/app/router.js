@@ -102,11 +102,6 @@ const MyClientsIndex = () => import('@app/modules/Client/MyClients/Index.vue');
 const MyClientsForm = () => import('@app/modules/Client/MyClients/Form.vue');
 const ActivityUserIndex = () => import('@app/Page/History/Activity/User/Index.vue');
 const ClientHistoryBid = () => import('@app/modules/Client/Bid/New/History/Index.vue');
-const Board = () => import("@app/modules/CRM/Board/Board.vue");
-const Deals = () => import("@app/modules/CRM/Deals/Deals.vue");
-const Deal = () => import("@app/modules/CRM/Deals/Deal.vue");
-const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
-const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
 const BrokerCompanies = () => import("@app/modules/Broker/Companies/Companies.vue");
 const BrokerCompany = () => import("@app/modules/Broker/Companies/Company.vue");
 const BrokerCompanyData = () => import("@app/modules/Broker/Companies/CompanyData.vue");
@@ -129,6 +124,14 @@ const BrokerCompanySeller = () => import("@app/modules/Broker/Companies/CompanyS
 const BrokerCompanyScoring = () => import("@app/modules/Broker/Companies/CompanyScoring.vue");
 const BrokerWinners = () => import("@app/modules/Broker/Winners/Winners.vue");
 const BrokerWinner = () => import("@app/modules/Broker/Winners/Winner.vue");
+
+const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
+const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
+
+const CrmBoard = () => import("@app/modules/CRM/Board/Board.vue");
+const CrmDeals = () => import("@app/modules/CRM/Deals/Deals.vue");
+const CrmDeal = () => import("@app/modules/CRM/Deals/Deal.vue");
+const CrmCompany = () => import("@app/modules/CRM/Company/Company.vue");
 
 const router = new Router({
     mode: "history",
@@ -864,7 +867,6 @@ const router = new Router({
           title: 'Мои клиенты - Редактировать черновик',
         },
       },
-      // CRM
       {
         name: 'tasks',
         path: '/tasks',
@@ -872,37 +874,6 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'Список задач',
-        },
-      },
-      {
-        name: 'deals',
-        path: '/deals',
-        component: Deals,
-        meta: {
-          auth: true,
-          title: 'Сделки',
-        },
-      },
-      {
-        name: 'new-deal',
-        path: '/deals/new',
-        components: {
-          'new-deal': Deal,
-        },
-        meta: {
-          auth: true,
-          title: 'Сделка',
-        },
-      },
-      {
-        name: 'deal',
-        path: '/deals/:id',
-        components: {
-          deal: Deal,
-        },
-        meta: {
-          auth: true,
-          title: 'Сделка',
         },
       },
       {
@@ -916,22 +887,56 @@ const router = new Router({
           title: 'Задача',
         },
       },
+      // CRM
       {
-        name: 'board',
-        path: '/board/:id',
-        component: Board,
+        name: 'crm-deal-board',
+        path: '/crm-deal-board/:id',
+        component: CrmBoard,
         meta: {
           auth: true,
           title: 'Доска',
         },
       },
       {
-        name: 'board-new-deal',
-        path: '/board/:id/new-deal',
-        component: Board,
+        name: 'crm-company',
+        path: '/crm-companies/:id',
+        components: {
+          'crm-deal': CrmCompany,
+        },
         meta: {
           auth: true,
-          title: 'Доска',
+          title: 'Компания',
+        },
+      },
+      {
+        name: 'crm-deals',
+        path: '/crm-deals',
+        component: CrmDeals,
+        meta: {
+          auth: true,
+          title: 'Сделки',
+        },
+      },
+      {
+        name: 'crm-new-deal',
+        path: '/crm-deals/new',
+        components: {
+          'crm-new-deal': CrmDeal,
+        },
+        meta: {
+          auth: true,
+          title: 'Сделка',
+        },
+      },
+      {
+        name: 'crm-deal',
+        path: '/crm-deals/:id',
+        components: {
+          'crm-deal': CrmDeal,
+        },
+        meta: {
+          auth: true,
+          title: 'Сделка',
         },
       },
       // Брокер

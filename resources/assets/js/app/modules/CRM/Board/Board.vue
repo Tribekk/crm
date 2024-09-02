@@ -64,10 +64,10 @@ export default {
       await this.loadDeals(this.boardId)
     },
     openDeal(dealId) {
-      this.$router.push({name: 'deal', params: {id: dealId}})
+      this.$router.push({name: 'crm-deal', params: {id: dealId}})
     },
     showAddDealModal() {
-      this.$router.push({name: 'new-deal', params: {boardId: String(this.boardId)}})
+      this.$router.push({name: 'crm-new-deal', params: {boardId: String(this.boardId)}})
     },
   },
   beforeDestroy() {

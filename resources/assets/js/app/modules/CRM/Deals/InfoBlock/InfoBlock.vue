@@ -1,8 +1,8 @@
 <template>
-  <div class="lead-box flex flex-col overflow-y-auto">
+  <div class="left-block flex flex-col overflow-y-auto">
     <div class="flex-grow-1">
       <div class="p-4 bg-primary">
-        <div class="text-xl deal-title">{{ deal.title }}</div>
+        <div class="text-xl">{{ deal.title }}</div>
         <div
           v-if="deal.id"
           class="mt-2"
@@ -157,11 +157,22 @@
           Компания
         </div>
         <div class="col-span-1 text-gray-400">Наименование</div>
-        <div class="col-span-2">
+        <div class="col-span-2 relative">
           <yo-input
             v-model="deal.company.entity.fullName"
             placeholder="Введите наименование"
           />
+          <template
+            v-if="deal.company.id"
+          >
+            <router-link
+              v-tooltip="'Перейти в компанию'"
+              :to="{name: 'crm-company', params: {id: deal.company.id}}"
+              class="absolute top-0 right-0 company-link"
+            >
+              <svg-share/>
+            </router-link>
+          </template>
         </div>
         <div class="col-span-1 text-gray-400">ИНН</div>
         <div class="col-span-2">
@@ -304,10 +315,14 @@ import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import SvgLink from "@app/components/svg/SvgLink.vue";
 import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
+import SvgShare from "@app/components/svg/SvgShare.vue";
 
 export default {
   name: "InfoBlock",
-  components: {ContactValues, SvgXCircle, SvgLink, SvgMoreHorizontal, SvgCirclePlus, YoGroupedSelect, YoOgrn, YoSelect},
+  components: {
+    SvgShare,
+    ContactValues, SvgXCircle, SvgLink, SvgMoreHorizontal, SvgCirclePlus, YoGroupedSelect, YoOgrn, YoSelect
+  },
   filters: {
     priceFilter,
   },
@@ -350,7 +365,7 @@ export default {
         if (this.isNewDeal) {
           const deal = await CrmService.createDeal(this.deal)
           this.fillDeal(deal)
-          await this.$router.replace({name: 'deal', params: {id: deal.id}})
+          await this.$router.replace({name: 'crm-deal', params: {id: deal.id}})
         } else {
           const deal = await CrmService.updateDeal(this.deal.id, this.deal)
           this.fillDeal(deal)
@@ -367,59 +382,10 @@ export default {
     deleteContact(index) {
       this.deleteEntityContactByIndex(index)
     },
-    addEmptyPhoneToContact(contact) {
-      contact.phones.push({value: null})
-    },
-    deletePhoneFromContact(contact, index) {
-      contact.phones.splice(index, 1)
-    },
-    shouldDisplayAddPhoneToContactButton(index) {
-      return index === 0
-    },
-    shouldDisplayDeletePhoneFromContactButton(index) {
-      return index > 0
-    }
   }
 }
 </script>
 <style scoped lang="scss">
-.lead-box {
-  flex-basis: 450px;
-  min-width: 450px;
-  height: 100%;
-}
-
-@media (max-width: 480px) {
-  .lead-box {
-    height: auto;
-  }
-}
-
-::v-deep(.yo-input) input,
-::v-deep(.yo-currency-input) input,
-input[type=text] {
-  outline: none;
-  border-top: none;
-  box-shadow: none;
-  border-bottom-width: 1px;
-  border-left: none;
-  border-right: none;
-  border-radius: 0;
-  padding: .8rem .2rem;
-  height: 1.4rem;
-}
-
-::v-deep(.yo-select) select,
-select {
-  height: 1.6rem;
-  padding: .1rem .6rem;
-}
-
-.deal-title {
-  min-height: 1rem;
-  line-height: 1rem;
-}
-
 .add-contact-button {
   color: rgb(var(--color-gray-400));
 }
@@ -436,6 +402,14 @@ select {
   position: absolute;
   left: -1.2rem;
   cursor: pointer;
+}
+
+::v-deep(.company-link) {
+  color: rgb(var(--color-black));
+
+  & svg {
+    height: 1rem;
+  }
 }
 
 </style>

@@ -1,0 +1,48 @@
+::v-deep(.left-block) {
+  flex-basis: 450px;
+  min-width: 450px;
+  height: 100%;
+
+  .inline-text {
+    border-bottom: 1px solid rgb(var(--color-gray-200));
+  }
+}
+
+@media (max-width: 480px) {
+  ::v-deep(.left-block) {
+    height: auto;
+  }
+}
+
+::v-deep(.yo-input) input,
+::v-deep(.yo-currency-input) input,
+input[type=text] {
+  outline: none;
+  border-top: none;
+  box-shadow: none;
+  border-bottom-width: 1px;
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  padding: .8rem .2rem;
+  height: 1.4rem;
+}
+
+::v-deep(.yo-select) select,
+select {
+  height: 1.6rem;
+  padding: .1rem .6rem;
+}
+
+::v-deep(.right-block) {
+  background: rgb(var(--color-gray-50));
+
+  .comment-block {
+    background: rgb(var(--color-white));
+  }
+
+  .action-button {
+    min-width: 7rem;
+    height: 100%;
+  }
+}

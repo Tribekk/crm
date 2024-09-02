@@ -79,4 +79,5 @@ export default {
 </script>
 
 <style scoped lang="scss">
+@import "@app/modules/CRM/_styles/overlay-modal";
 </style>

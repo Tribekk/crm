@@ -71,7 +71,7 @@ export default {
       loadTasks: 'tasks/loadTasks',
     }),
     open(taskId) {
-      this.$emit('open', taskId)
+      this.$router.push({name: 'task', params: {id: taskId}})
     },
     getBlockClass(status) {
       return `task-badge__${status}`

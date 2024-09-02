@@ -12,7 +12,7 @@
       <template v-slot:body>
         <div
           v-if="shouldDisplayDeal"
-          class="flex h-full lead-panel"
+          class="flex h-full"
         >
           <info-block/>
           <right-block/>
@@ -48,7 +48,7 @@ export default {
       return this.deal.board.id
     },
     isNewDeal() {
-      return this.$route.name === 'new-deal'
+      return this.$route.name === 'crm-new-deal'
     },
     shouldDisplayDeal() {
       return this.isDealLoaded
@@ -83,7 +83,7 @@ export default {
       if (this.hasPreviousPage) {
         this.$router.go(-1)
       } else {
-        this.$router.push({name: 'deals'})
+        this.$router.push({name: 'crm-deals'})
       }
     }
   },
@@ -103,3 +103,6 @@ export default {
   }
 }
 </script>
+<style scoped lang="scss">
+@import "@app/modules/CRM/_styles/overlay-modal";
+</style>

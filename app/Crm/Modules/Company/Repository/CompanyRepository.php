@@ -31,6 +31,16 @@ class CompanyRepository extends AbstractRepository
         return $company;
     }
 
+    public function getHistory(CrmCompany $company): Collection
+    {
+        $events = $company->events
+            ->merge($company->entity->events)
+            ->merge($company->tasks()->with('responsibleUser', 'type')->get())
+            ->merge($company->comments()->with('user')->get());
+
+        return $events->sortBy('created_at');
+    }
+
     public function getAllWithRelations(): Collection
     {
         return $this->getAllWithRelationsBuilder()->get();

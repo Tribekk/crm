@@ -206,7 +206,7 @@
         <!-- Сделки -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
-            <router-link :to="{name:'deals'}" class="app-menu__navigation-list-item-button flex p-4">
+            <router-link :to="{name:'crm-deals'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-briefcase text-black mr-2"></i>
               <h4 class="app-menu__navigation-list-item-button__title">
                 Сделки
@@ -217,7 +217,7 @@
           <div class="navigation-list-item__menu">
             <ul class="app-menu__navigation-list sub-menu">
               <li v-for="board in crmBoards" class="sub-menu__item">
-                <router-link :to="{name:'board', params: {id: board.id}}"
+                <router-link :to="{name:'crm-deal-board', params: {id: board.id}}"
                              class="app-menu__navigation-list-item-button flex p-4">
                   <h5 class="sub-menu__item__button__title">
                     {{ board.title }}

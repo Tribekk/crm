@@ -2,19 +2,26 @@
 
 namespace App\Crm\Modules\Company\Http\Controllers;
 
+use App\Core\Http\Resources\ArrayBasedResource;
 use App\Crm\Models\CrmCompany;
-use App\Crm\Modules\Company\Http\Requests\CreateCompanyRequest;
+use App\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
+use App\Crm\Modules\Company\Http\Requests\AddCommentRequest;
+use App\Crm\Modules\Company\Http\Requests\SaveCompanyRequest;
 use App\Crm\Modules\Company\Http\Resources\CompanyResource;
 use App\Crm\Modules\Company\Http\Resources\CreateCompanyResource;
 use App\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Crm\Modules\Company\Service\CompanyService;
+use App\Crm\Modules\Deal\Http\Resources\CompanyFullResource;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Tasks\CreateTaskRequest;
+use App\Repository\Tasks\TaskRawRepository;
+use App\Service\Tasks\TasksService;
 use Illuminate\Http\JsonResponse;
 
 class CompanyController extends Controller
 {
-    public function create(CreateCompanyRequest $request, CompanyService $service): JsonResponse
+    public function create(SaveCompanyRequest $request, CompanyService $service): JsonResponse
     {
         $company = $service->create($request->toSaveCompanyDto());
 
@@ -26,10 +33,48 @@ class CompanyController extends Controller
         return ApiResponse::success(CompanyResource::collection($repository->getAllWithRelations()));
     }
 
+    public function show(CrmCompany $company): JsonResponse
+    {
+        return ApiResponse::success(new CompanyFullResource($company));
+    }
+
+    public function updateCompany(CrmCompany $company, SaveCompanyRequest $request, CompanyService $service): JsonResponse
+    {
+        $service->update($company, $request->toSaveCompanyDto());
+
+        return ApiResponse::success();
+    }
+
+    public function getHistory(CrmCompany $company, CompanyRepository $repository): JsonResponse
+    {
+        $history = $repository->getHistory($company);
+
+        return ApiResponse::success(HistoryRecordResource::collection($history));
+    }
+
     public function deleteCompany(CrmCompany $company, CompanyRepository $repository): JsonResponse
     {
         $repository->performDeleteById($company->id);
 
         return ApiResponse::success();
+    }
+
+    public function addComment(CrmCompany $company, AddCommentRequest $request, CompanyService $service): JsonResponse
+    {
+        $service->addComment($company, $request->toAddCommentDto());
+
+        return ApiResponse::success();
+    }
+
+    public function createTask(
+        CrmCompany        $company,
+        CreateTaskRequest $request,
+        TasksService      $service,
+        TaskRawRepository $repository
+    ): JsonResponse
+    {
+        $task = $service->createTask($request->transform(), $company);
+
+        return ApiResponse::success(new ArrayBasedResource($repository->find($task->id)));
     }
 }

@@ -20,6 +20,8 @@ const getDefaultState = () => {
     types: [],
     typesById: {},
     assignableUsers: [],
+    viewType: 'list',
+    listType: 'all',
   }
 }
 
@@ -38,6 +40,8 @@ export default {
     isTypesLoaded: state => state.types.length > 0,
     titleById: state => id => state.typesById[id].title,
     assignableUsers: state => state.assignableUsers,
+    viewType: state => state.viewType,
+    listType: state => state.listType,
   },
   mutations: {
     fillTasks: (state, payload) => {
@@ -56,6 +60,8 @@ export default {
     fillFilter: (state, payload) => state.filter = payload,
     fillPage: (state, payload) => state.pagination.page = payload,
     fillIsTaskListLoading: (state, payload) => state.isTaskListLoading = payload,
+    fillViewType: (state, payload) => state.viewType = payload,
+    fillListType: (state, payload) => state.listType = payload,
     prepareCriteriaForCalendarView: (state, date) => {
       delete state.filter.createdAt
       delete state.filter.finishDate
@@ -89,7 +95,24 @@ export default {
     loadAssignableUsers({commit}) {
       return TaskService.getAssignableUsers().then(users => commit('fillAssignableUsers', users))
     },
-    loadTasks({commit, state}) {
+    loadTasks({commit, getters, dispatch}) {
+      commit('prepareCriteriaForListType', getters.listType)
+
+      if (getters.viewType === 'calendar-month') {
+        commit('prepareCriteriaForCalendarView', new Date())
+      } else {
+        commit('prepareCriteriaForListType')
+      }
+
+      if (getters.listType === 'asResponsible') {
+        dispatch('loadTasksAsResponsible')
+      } else if (getters.listType === 'asAuthor') {
+        dispatch('loadTasksAsAuthor')
+      } else {
+        dispatch('loadAllTasks')
+      }
+    },
+    loadAllTasks({commit, state}) {
       commit('fillIsTaskListLoading', true)
       return TaskService.getTasks(state.filter, state.pagination.page, state.pagination.itemsPerPage, state.sort).then(response => {
         commit('fillTasks', response.items)

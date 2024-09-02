@@ -3,6 +3,7 @@
 namespace App\Crm\Modules\Company\Service;
 
 use App\Crm\Models\CrmCompany;
+use App\Crm\Modules\Company\Dto\AddCommentDto;
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
 use App\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Crm\Modules\Deal\Dto\SaveDeal\Contact as ContactDto;
@@ -29,7 +30,6 @@ class CompanyService
         $company->entity_id = $entity->id;
         $company->inn = $companyDto->inn;
         $company->ogrn = $companyDto->ogrn;
-        $company->comments = $companyDto->comments;
         $company->warnings = $companyDto->warnings;
         $company->tags = $companyDto->tags;
 
@@ -42,7 +42,8 @@ class CompanyService
     {
         $company->stackEvent(new CompanyUpdated($company, $companyDto->currentUserId));
 
-        $company->comments = $companyDto->comments;
+        $company->inn = $companyDto->inn;
+        $company->ogrn = $companyDto->ogrn;
         $company->warnings = $companyDto->warnings;
         $company->tags = $companyDto->tags;
 
@@ -104,5 +105,10 @@ class CompanyService
         $entity->contacts()->whereNotIn('id', $contactIds)->delete();
 
         return $entity;
+    }
+
+    public function addComment(CrmCompany $company, AddCommentDto $dto): void
+    {
+        $company->comments()->create($dto->toArray());
     }
 }

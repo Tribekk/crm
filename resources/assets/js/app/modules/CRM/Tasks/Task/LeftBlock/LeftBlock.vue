@@ -1,8 +1,8 @@
 <template>
-  <div class="task-box flex flex-col overflow-y-auto">
+  <div class="left-block flex flex-col overflow-y-auto">
     <div class="flex-grow-1">
       <div class="p-4 bg-primary">
-        <div class="text-xl task-title">
+        <div class="text-xl">
           Задача: {{ task.title }}
         </div>
         <div
@@ -59,13 +59,13 @@
         >
           <div class="col-span-1 text-gray-400">Объект задачи</div>
           <div class="col-span-2">
-            <div class="inline-text w-full">
+            <div class="inline-text w-full relative">
+              {{ task.target.title }}
               <router-link
-                v-if="task.target.type === 'deal'"
-                :to="{name: 'board', params: {id: task.target.boardId}, query: {dealId: task.target.id}}"
-                target="_blank"
+                :to="{name: `crm-${task.target.type}`, params: {id: task.target.id}}"
+                class="absolute top-0 right-0 target-link"
               >
-                {{ task.target.title }}
+                <svg-share/>
               </router-link>
             </div>
           </div>
@@ -84,9 +84,11 @@
 import {mapGetters} from "vuex";
 import {format} from "date-fns";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
+import SvgShare from "@app/components/svg/SvgShare.vue";
 
 export default {
   name: "LeftBlock",
+  components: {SvgShare},
   filters: {
     dateTimeSeconds(value) {
       if (!value) {
@@ -113,26 +115,12 @@ export default {
   },
 }
 </script>
+<style lang="scss" scoped>
+::v-deep(.target-link) {
+  color: rgb(var(--color-black));
 
-<style scoped lang="scss">
-.task-box {
-  flex-basis: 450px;
-  min-width: 450px;
-  height: 100%;
-
-  .task-title {
-    min-height: 1rem;
-    line-height: 1rem;
-  }
-
-  .inline-text {
-    border-bottom: 1px solid rgb(var(--color-gray-200));
-  }
-}
-
-@media (max-width: 480px) {
-  .task-box {
-    height: auto;
+  & svg {
+    height: 1rem;
   }
 }
 </style>

@@ -45,7 +45,7 @@ export default {
   computed: {
     classes() {
       return {
-        'overflow-x-auto': this.$route.name === 'board'
+        'overflow-x-auto': this.$route.name === 'crm-deal-board'
       }
     }
   },

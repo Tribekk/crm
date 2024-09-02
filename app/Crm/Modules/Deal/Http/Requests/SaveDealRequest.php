@@ -66,6 +66,7 @@ class SaveDealRequest extends FormRequest
             'company.entity.contactPhone' => ['nullable', 'string'],
             'company.entity.contactEmail' => ['nullable', 'string', 'email'],
             'company.entity.contactSite' => ['nullable', 'string'],
+            'company.entity.contacts.*.id' => ['nullable', 'string'],
             'company.entity.contacts.*.fio' => ['nullable', 'string'],
             'company.entity.contacts.*.phones.*.value' => ['nullable', 'string'],
             'company.entity.contacts.*.emails.*.value' => ['nullable', 'string', 'email'],

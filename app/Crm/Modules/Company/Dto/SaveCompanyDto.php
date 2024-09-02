@@ -26,8 +26,6 @@ class SaveCompanyDto implements Arrayable
     #[ConvertArray(Contact::class)]
     public array $contacts = [];
     /** @var string[] */
-    public array $comments = [];
-    /** @var string[] */
     public array $warnings = [];
     /** @var string[] */
     public array $tags = [];

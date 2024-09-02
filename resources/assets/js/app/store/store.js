@@ -9,6 +9,7 @@ import tasks from "./tasks";
 import task from './task';
 import deals from './crm/deals';
 import deal from './crm/deal';
+import company from './crm/company';
 
 Vue.use(Vuex);
 
@@ -36,6 +37,7 @@ const store = new Vuex.Store({
     task,
     deals,
     deal,
+    company,
   },
 });
 

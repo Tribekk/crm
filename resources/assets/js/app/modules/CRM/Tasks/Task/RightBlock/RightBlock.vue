@@ -215,24 +215,3 @@ export default {
   }
 }
 </script>
-
-<style scoped lang="scss">
-.right-block {
-  background: rgb(var(--color-gray-50));
-}
-
-.comment-block {
-  background: rgb(var(--color-white));
-}
-
-.action-button {
-  min-width: 7rem;
-  height: 100%;
-}
-
-::v-deep(.yo-select) select,
-select {
-  height: 1.6rem;
-  padding: .1rem .6rem;
-}
-</style>

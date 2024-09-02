@@ -1,8 +1,9 @@
 <template>
   <div>
-    <router-view name="deal"></router-view>
-    <router-view name="new-deal"></router-view>
     <router-view name="task"></router-view>
+    <router-view name="crm-deal"></router-view>
+    <router-view name="crm-new-deal"></router-view>
+    <router-view name="crm-company"></router-view>
   </div>
 </template>
 <script>

@@ -1,6 +1,6 @@
 <template>
   <div class="p-4 flex flex-col w-full border border-gray-300 right-block gap-2">
-    <div class="deal-history flex-grow-1 gap-3 flex flex-col">
+    <div class="flex-grow-1 gap-3 flex flex-col">
       <div
         v-for="record in history"
         class="flex gap-3 flex-col"
@@ -234,7 +234,7 @@ export default {
         typeId: this.task.typeId,
       }
 
-      return CrmService.createTask(this.deal.id, data).then(() =>
+      return CrmService.createTaskFromDeal(this.deal.id, data).then(() =>
         this.loadDealHistory()
       )
     },
@@ -254,25 +254,6 @@ export default {
 }
 </script>
 <style scoped lang="scss">
-.right-block {
-  background: rgb(var(--color-gray-50));
-}
-
-.comment-block {
-  background: rgb(var(--color-white));
-}
-
-.action-button {
-  min-width: 7rem;
-  height: 100%;
-}
-
-::v-deep(.yo-select) select,
-select {
-  height: 1.6rem;
-  padding: .1rem .6rem;
-}
-
 ::v-deep(.calendar-selector) {
   input[type=text].form-control {
     height: 1.6rem;

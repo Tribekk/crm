@@ -219,7 +219,7 @@ export default {
     },
     addComment() {
       return CrmService.addCompanyComment(this.company.id, this.comment).then(() => {
-        this.loadCompanyHistory()
+        this.loadCompanyHistory(this.company.id)
         this.comment = null
       })
     },
@@ -233,7 +233,7 @@ export default {
       }
 
       return CrmService.createTaskFromCompany(this.company.id, data).then(() =>
-        this.loadCompanyHistory()
+        this.loadCompanyHistory(this.company.id)
       )
     },
     parseValue(value) {

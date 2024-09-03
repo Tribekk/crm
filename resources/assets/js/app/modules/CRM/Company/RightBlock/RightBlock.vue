@@ -27,7 +27,8 @@
               {{ record.createdAt | dateTimeSeconds }}
             </div>
             <div>
-              Задача для {{ record.responsibleUser.fio }} на <b>{{ record.plannedDate | dateTime }}</b>
+              <router-link :to="{name: 'task', params: {id: record.id}}" class="task-link">Задача</router-link>&nbsp;
+              <span>для {{ record.responsibleUser.fio }} на <b>{{ record.plannedDate | dateTime }}</b></span>
             </div>
           </div>
           <div>
@@ -193,9 +194,6 @@ export default {
     }
   },
   created() {
-    if (this.company.id) {
-      this.loadCompanyHistory();
-    }
     this.task.typeId = this.taskTypes[0].id
   },
   methods: {

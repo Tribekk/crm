@@ -45,4 +45,9 @@ select {
     min-width: 7rem;
     height: 100%;
   }
+
+  .task-link {
+    color: rgb(var(--color-black));
+    text-decoration: underline;
+  }
 }

@@ -49,8 +49,8 @@ export default {
       return CrmService.getCompany(companyId)
         .then(company => commit('fillCompany', company))
     },
-    loadCompanyHistory({getters, commit}) {
-      return CrmService.getCompanyHistory(getters.company.id)
+    loadCompanyHistory({getters, commit}, companyId) {
+      return CrmService.getCompanyHistory(companyId)
         .then(history => commit('fillCompanyHistory', history));
     },
     loadAssignableUsers({commit}) {

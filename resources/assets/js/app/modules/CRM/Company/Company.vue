@@ -46,6 +46,7 @@ export default {
   },
   created() {
     this.loadCompany(this.companyId)
+    this.loadCompanyHistory(this.companyId)
     this.loadTaskTypes()
     this.loadAssignableUsers()
   },
@@ -55,6 +56,7 @@ export default {
   methods: {
     ...mapActions({
       loadCompany: 'company/loadCompany',
+      loadCompanyHistory: 'company/loadCompanyHistory',
       loadTaskTypes: 'tasks/loadTypes',
       loadAssignableUsers: 'company/loadAssignableUsers',
     }),

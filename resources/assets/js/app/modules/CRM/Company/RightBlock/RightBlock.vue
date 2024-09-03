@@ -233,7 +233,7 @@ export default {
       }
 
       return CrmService.createTaskFromCompany(this.company.id, data).then(() =>
-        this.loadCompanyHistory(this.company.id)
+        this.loadCompanyHistory()
       )
     },
     parseValue(value) {

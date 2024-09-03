@@ -20,7 +20,9 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
-        $fio = $this->faker->name;
+        $isMale = $this->faker->boolean();
+
+        $fio = $this->faker->name();
         $partials = Helper::getFioClient($fio);
 
         return [

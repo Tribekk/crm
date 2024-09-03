@@ -41,10 +41,10 @@ export default {
       return this.$route.params.id
     },
   },
-  created() {
-    this.loadTask(this.taskId)
-    this.loadTaskTarget(this.taskId)
-    this.loadTaskHistory(this.taskId)
+  async created() {
+    await this.loadTask(this.taskId)
+    await this.loadTaskTarget(this.taskId)
+    await this.loadTaskHistory(this.taskId)
   },
   mounted() {
     this.$refs.taskModal.show()

@@ -4,13 +4,13 @@ namespace Tests\Feature\Http\Controllers\Api\Tasks;
 
 use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Models\CrmDeal;
-use App\Enums\Tasks\TaskStatus;
 use App\Helpers\Yo;
-use App\Http\Dto\Tasks\Request\Create\CreateTaskDto;
 use App\Models\Task;
 use App\Models\User;
-use App\Service\Tasks\Exceptions\UnacceptableStatusException;
-use App\Service\Tasks\TasksService;
+use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
+use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
+use App\Modules\Tasks\Service\TasksService;
 use ClassTransformer\Hydrator;
 use Database\Factories\TaskFactory;
 use Database\Factories\TaskTypeFactory;

@@ -14,9 +14,9 @@ use App\Crm\Modules\Company\Service\CompanyService;
 use App\Crm\Modules\Deal\Http\Resources\CompanyFullResource;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Tasks\CreateTaskRequest;
-use App\Repository\Tasks\TaskRawRepository;
-use App\Service\Tasks\TasksService;
+use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
+use App\Modules\Tasks\Repository\TaskRawRepository;
+use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
 
 class CompanyController extends Controller

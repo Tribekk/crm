@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Enums\Tasks\TaskStatus;
 use App\Models\Task;
 use App\Models\TaskType;
 use App\Models\User;
+use App\Modules\Tasks\Enums\TaskStatus;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -23,18 +24,16 @@ class TaskFactory extends Factory
             'responsible_id' => User::factory(),
             'planned_date' => now()->addHours(rand(5, 72)),
             'finish_date' => function (array $attributes) {
-                /** @var TaskStatus $status */
                 $status = $attributes['status'];
-                if ($status === TaskStatus::FINISHED) {
-                    return now()->addHours(rand(5, 100));
+                if ($status === TaskStatus::FINISHED->value) {
+                    return now()->addHours(rand(11, 100));
                 }
                 return null;
             },
             'start_date' => function (array $attributes) {
-                /** @var TaskStatus $status */
                 $status = $attributes['status'];
-                if ($status !== TaskStatus::NEW) {
-                    return now()->addHours(rand(1, 48));
+                if ($status !== TaskStatus::NEW->value) {
+                    return now()->addHours(rand(1, 10));
                 }
                 return null;
             },

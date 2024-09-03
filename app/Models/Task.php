@@ -5,8 +5,8 @@ namespace App\Models;
 use App\Crm\Models\CrmComment;
 use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
-use App\Enums\Tasks\TaskStatus;
 use App\Models\Traits\EventableModel;
+use App\Modules\Tasks\Enums\TaskStatus;
 use Carbon\Carbon;
 use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -93,6 +93,19 @@ class Task extends Model implements HistoryRecordInterface
 
         if ($this->author_id === $user->id) {
             $this->is_viewed_by_author = true;
+        }
+
+        return $this;
+    }
+
+    public function markNonViewedBy(User $user): static
+    {
+        if ($this->responsible_id === $user->id) {
+            $this->is_viewed_by_responsible_user = false;
+        }
+
+        if ($this->author_id === $user->id) {
+            $this->is_viewed_by_author = false;
         }
 
         return $this;

@@ -15,10 +15,10 @@ use App\Http\Controllers\Api\Entity\EntityController;
 use App\Http\Controllers\Api\GosBaseWinnersController;
 use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\News\NewsController;
-use App\Http\Controllers\Api\Users\PermissionController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\TaskTypes\TaskTypesController;
-use App\Http\Controllers\Api\Tasks\TasksController;
+use App\Http\Controllers\Api\Users\PermissionController;
+use App\Modules\Tasks\Http\Controllers\TasksController;
+use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => 'auth:sanctum'], static function () {
     Route::get('entity/load', [EntityController::class, 'getEntityShortInfo']);

@@ -17,9 +17,9 @@ use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Crm\Modules\Deal\Service\DealService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Tasks\CreateTaskRequest;
-use App\Repository\Tasks\TaskRawRepository;
-use App\Service\Tasks\TasksService;
+use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
+use App\Modules\Tasks\Repository\TaskRawRepository;
+use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
 
 class DealController extends Controller

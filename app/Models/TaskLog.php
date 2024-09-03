@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Enums\Tasks\TaskStatus;
+use App\Modules\Tasks\Enums\TaskStatus;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

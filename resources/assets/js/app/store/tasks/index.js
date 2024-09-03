@@ -62,14 +62,9 @@ export default {
     fillIsTaskListLoading: (state, payload) => state.isTaskListLoading = payload,
     fillViewType: (state, payload) => state.viewType = payload,
     fillListType: (state, payload) => state.listType = payload,
-    prepareCriteriaForCalendarView: (state, date) => {
+    prepareCriteriaForCalendarView: state => {
       delete state.filter.createdAt
       delete state.filter.finishDate
-
-      state.filter.plannedDate = {
-        from: format(startOfMonth(date), 'yyyy-MM-dd'),
-        to: format(endOfMonth(date), 'yyyy-MM-dd'),
-      }
 
       state.sort.direction = 'asc'
 
@@ -99,7 +94,7 @@ export default {
       commit('prepareCriteriaForListType', getters.listType)
 
       if (getters.viewType === 'calendar-month') {
-        commit('prepareCriteriaForCalendarView', new Date())
+        commit('prepareCriteriaForCalendarView')
       } else {
         commit('prepareCriteriaForListType')
       }

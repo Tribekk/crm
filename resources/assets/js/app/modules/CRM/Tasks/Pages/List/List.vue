@@ -149,8 +149,7 @@ export default {
       if (task.status !== TaskStatus.FINISHED.id) {
         return '';
       }
-      const finish = '2024-08-23 12:12:00';
-      const duration = moment.duration(moment(finish).diff(moment(task.createdDate)));
+      const duration = moment.duration(moment(task.finishDate).diff(moment(task.startDate)));
       return 'Выполнена за: '
         + (duration.days() === 0 ? '' : (duration.days() + ' д. '))
         + (duration.hours() === 0 ? '' : (duration.hours() + ' ч. '))

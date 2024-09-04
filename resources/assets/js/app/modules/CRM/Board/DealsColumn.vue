@@ -52,9 +52,7 @@
         {{ deal.execSum | priceFilter }}
       </div>
     </div>
-
   </div>
-
 </template>
 <script>
 import {humanPriceStringFilter, priceFilter} from "@app/util/filters";

@@ -35,6 +35,14 @@ html, body {
     background-color: rgb(var(--color-background));
 }
 
+h1 {
+  font-size: 1.6em;
+  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-top: 0.25rem;
+}
+
 @media (max-width: 480px) {
     html body {
         font-size: 12px;

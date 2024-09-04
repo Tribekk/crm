@@ -726,11 +726,6 @@ export default {
   text-align: left;
   margin: 0;
   padding: 0;
-  font-weight: 600;
-  color: rgb(38, 38, 38);
-  font-size: 34px;
-  line-height: 40px;
-  letter-spacing: -0.3px;
 }
 
 .profile-dashboard-description {

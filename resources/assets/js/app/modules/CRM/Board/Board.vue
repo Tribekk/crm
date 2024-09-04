@@ -1,22 +1,30 @@
 <template>
   <div class="content board-content">
-    <div class="text-right">
-      <yo-button
-        @click="showAddDealModal"
-        label="Добавить сделку"
-      />
+    <div class="flex justify-space-between">
+      <div>
+        <h1 class="inline-block vertical-align-middle">Клиенты в активной работе</h1>
+        <view-style class="inline-block vertical-align-middle" v-model="view" @change="style"/>
+      </div>
+      <div class="text-right">
+        <yo-button
+          @click="showAddDealModal"
+          label="Добавить сделку"
+        />
+      </div>
     </div>
     <div class="content-wrapper overflow-x-auto mt-6">
-      <div
-        v-if="isBoardLoaded"
-        class="leads-list mt-2"
-      >
-        <deals-column
-          v-for="state in board.states"
-          @openDeal="openDeal"
-          :state="state"
-          :key="state.id"
-        />
+      <div v-if="isBoardLoaded" class="leads-list mt-2">
+        <template v-if="isDashboard">
+          <deals-column
+            v-for="state in board.states"
+            @openDeal="openDeal"
+            :state="state"
+            :key="state.id"
+          />
+        </template>
+        <template v-else>
+          <deals-table />
+        </template>
       </div>
     </div>
   </div>
@@ -26,13 +34,17 @@
 
 import {humanPriceStringFilter, priceFilter} from "@app/util/filters";
 import DealsColumn from "@app/modules/CRM/Board/DealsColumn.vue";
-import {mapGetters, mapMutations, mapActions} from "vuex";
+import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import Deal from "../Deals/Deal.vue";
+import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
+import DealsTable from "@app/modules/CRM/Board/DealsTable.vue";
 
 export default {
   name: 'Board',
   components: {
+    DealsTable,
+    ViewStyle,
     Deal,
     DealsColumn,
     Modal,
@@ -49,6 +61,17 @@ export default {
     boardId() {
       return this.$route.params.id;
     },
+    isDashboard() {
+      return this.view === 'dashboard';
+    },
+    isTable() {
+      return this.view === 'table';
+    },
+  },
+  data() {
+    return {
+      view: 'dashboard',
+    };
   },
   methods: {
     ...mapMutations({
@@ -68,6 +91,9 @@ export default {
     },
     showAddDealModal() {
       this.$router.push({name: 'crm-new-deal', params: {boardId: String(this.boardId)}})
+    },
+    style(v) {
+      this.view = v;
     },
   },
   beforeDestroy() {

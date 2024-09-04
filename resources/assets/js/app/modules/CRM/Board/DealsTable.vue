@@ -1,8 +1,15 @@
 <template>
-  <div class="px-3 mt-6">
+  <div class="py-4 pr-2 mt-6">
+    <smart-filter
+      :list="filterList"
+      :disabled="loading"
+      name="crm.deals"
+      @change="filterChange"
+    />
     <template v-if="!loading">
-      <table v-if="!loading" class="table table-report table-agents max-md:table-adaptive sm:mt-2">
-        <thead>
+      <div class="overflow-x-auto px-2">
+        <table v-if="!loading" class="table table-report table-agents max-md:table-adaptive sm:mt-2">
+          <thead>
           <tr>
             <th>Наименование</th>
             <th>Статус</th>
@@ -16,8 +23,8 @@
             <th>ФИО ответственного</th>
             <th>Email ответственного</th>
           </tr>
-        </thead>
-        <tbody>
+          </thead>
+          <tbody>
           <tr v-for="(deal) in deals">
             <td>{{ deal.title }}</td>
             <td :class="getStateStyle(deal)">
@@ -35,8 +42,21 @@
             <td>{{ deal.responsibleUser.fio }}</td>
             <td>{{ deal.responsibleUser.email }}</td>
           </tr>
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex flex-col sm:flex-row justify-space-between mb-2">
+        <yo-pagination
+          @input="pageChange"
+          v-model="page"
+          :pageCount="pagination.lastPage"
+          class="intro-y"
+        />
+        <yo-number-items-per-page
+          @input="perPageChange"
+          v-model="itemsPerPage"
+        />
+      </div>
     </template>
     <line-loader v-else/>
   </div>
@@ -48,10 +68,12 @@ import {priceFilter} from "@app/util/filters";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
+import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: "DealsTable",
-  components: {LineLoader, YoPagination, YoNumberItemsPerPage},
+  components: {SmartFilter, LineLoader, YoPagination, YoNumberItemsPerPage},
   filters: {
     priceFilter,
   },
@@ -62,12 +84,6 @@ export default {
       filter: [],
       states: [],
       filterList: {
-        boards: {
-          label: 'Доски',
-          value: 'boards',
-          type: 'multiselect',
-          options: [],
-        },
         states: {
           label: 'Статусы',
           value: 'states',
@@ -100,29 +116,27 @@ export default {
     }
   },
   async mounted() {
-    // this.page = localStorage.getItem('crm.deals.page') ?? this.page;
-    // this.perPage = parseInt(localStorage.getItem('crm.deals.perPage') ?? this.perPage, 10);
-    await this.loadBoards();
+    this.page = parseInt(localStorage.getItem('crm.deals.page') ?? this.page, 10);
+    this.perPage = parseInt(localStorage.getItem('crm.deals.perPage') ?? this.perPage, 10);
+    this.setStatuses();
     await this.loadDeals();
   },
+  computed: {
+    ...mapGetters({
+      board: 'deals/board',
+    }),
+  },
   methods: {
-    async loadBoards() {
-      await CrmService.getBoardsVerbose().then((response) => {
-        response.forEach(board => {
-          this.states = this.states.concat(board.states);
-        });
-        this.filterList.boards.options = response.map(board => {
-          return {
-            label: board.title,
-            value: board.id,
-          };
-        });
-        this.filterList.states.options = this.states.map(state => {
-          return {
-            label: state.title,
-            value: state.id,
-          };
-        });
+    setStatuses() {
+      if (!this.board.states) {
+        return;
+      }
+      this.states = this.board.states;
+      this.filterList.states.options = this.board.states.map(state => {
+        return {
+          label: state.title,
+          value: state.id,
+        };
       });
     },
     async loadDeals() {
@@ -136,6 +150,23 @@ export default {
       });
       this.loading = false;
     },
+    pageChange(value) {
+      this.loadDeals();
+      localStorage.setItem('crm.deals.page', value);
+    },
+    perPageChange(value) {
+      this.page = 1;
+      this.loadDeals();
+      localStorage.setItem('crm.deals.perPage', value);
+      localStorage.setItem('crm.deals.page', this.page);
+    },
+    filterChange(value) {
+      if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
+        return;
+      }
+      this.filter = {...value};
+      this.loadDeals();
+    },
     getStateTitle(deal) {
       const state = this.states.find(s => s.id === deal.state);
       return !!state ? state.title : deal.state;
@@ -145,33 +176,11 @@ export default {
       return 'text__' + (!!state ? state.color : 'blue');
     },
   },
-  // filters: {
-  //   humanPriceStringFilter,
-  //   priceFilter,
-  // },
-  // computed: {
-  //   ...mapGetters({
-  //     boardDeals: 'deals/deals',
-  //   }),
-  //   deals() {
-  //     return this.boardDeals.filter(deal => deal.state === this.state.id);
-  //   },
-  //   stateStyle() {
-  //     return 'leads-column-head__' + (this.state.color ?? 'blue');
-  //   },
-  //   stateCount() {
-  //     return this.deals.length;
-  //   },
-  //   stateSum() {
-  //     return this.deals.reduce((sum, deal) => sum + parseInt(deal.execSum, 10), 0);
-  //   },
-  // },
-  // methods: {
-  //   priceFilter,
-  //   openDeal(lead) {
-  //     this.$emit('openDeal', lead.id)
-  //   },
-  // }
+  watch: {
+    board() {
+      this.setStatuses();
+    }
+  },
 }
 </script>
 

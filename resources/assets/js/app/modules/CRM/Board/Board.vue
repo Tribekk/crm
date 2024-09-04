@@ -12,21 +12,23 @@
         />
       </div>
     </div>
-    <div class="content-wrapper overflow-x-auto mt-6">
-      <div v-if="isBoardLoaded" class="leads-list mt-2">
-        <template v-if="isDashboard">
-          <deals-column
-            v-for="state in board.states"
-            @openDeal="openDeal"
-            :state="state"
-            :key="state.id"
-          />
-        </template>
-        <template v-else>
-          <deals-table />
-        </template>
-      </div>
-    </div>
+    <template v-if="isBoardLoaded">
+      <template v-if="isDashboard">
+        <div class="content-wrapper overflow-x-auto mt-6">
+          <div class="leads-list mt-2">
+            <deals-column
+              v-for="state in board.states"
+              @openDeal="openDeal"
+              :state="state"
+              :key="state.id"
+            />
+          </div>
+        </div>
+      </template>
+      <template v-else>
+        <deals-table />
+      </template>
+    </template>
   </div>
 </template>
 

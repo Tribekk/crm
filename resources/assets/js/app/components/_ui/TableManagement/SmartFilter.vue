@@ -1,0 +1,194 @@
+<template>
+  <div class="box mb-4" :class="{'box-gray':disabled}">
+    <div class="flex items-center px-5 py-5 sm:py-3 border-b">
+      <h2 class="font-medium text-base mr-auto">
+        Поиск и фильтрация
+      </h2>
+    </div>
+    <div class="p-5">
+      <div v-for="(item, i) in items" :key="i" class="mt-2 flex gap-4 items-end">
+        <yo-select
+          v-model="item.filter"
+          :list="filterTypes(item.filter)"
+          class="flex-1"
+          :disabled="disabled"
+        />
+        <template v-if="item.filter && list[item.filter].type">
+          <yo-select
+            v-if="list[item.filter].type === 'select' || list[item.filter].type === 'select-checkbox'"
+            :list="list[item.filter].options"
+            v-model="item.value"
+            :disabled="disabled"
+          />
+          <yo-multi-select
+            v-if="list[item.filter].type === 'multiselect'"
+            v-model="item.value"
+            :options="list[item.filter].options"
+            option-key="label"
+            value-key="value"
+            placeholder="Выберите одно или несколько значений"
+            :multiple="true"
+            :disabled="disabled"
+          />
+          <yo-date-picker
+            v-if="list[item.filter].type === 'date'"
+            v-model="item.value"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+            :disabled="disabled"
+          />
+          <yo-currency-input
+            v-if="list[item.filter].type === 'price'"
+            v-model="item.value"
+            :disabled="disabled"
+          />
+          <yo-checkbox
+            v-if="list[item.filter].type === 'checkbox'"
+            v-model="item.value"
+            class="mb-2"
+            :disabled="disabled"
+          />
+          <yo-date-range
+            v-if="list[item.filter].type === 'date-range'"
+            v-model="item.value"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+            :disabled="disabled"
+          />
+        </template>
+        <yo-input v-else v-model="item.value" :disabled="disabled"/>
+        <button
+          class="btn btn-light"
+          @click="remove(i)"
+          :disabled="disabled"
+          v-tooltip="{content:'удалить параметр фильтрации'}"
+        >
+          <i class="pi pi-times text-black text-sm mx-1"></i>
+        </button>
+      </div>
+      <div class="row mt-4 gap-4 items-end">
+        <div class="col-12 text-right">
+          <button v-if="canSetFilter" @click="saveAndSetFilter" :disabled="disabled"
+                  class="btn btn-primary _sm ml-2 h-initial">
+            Применить
+          </button>
+          <button v-if="canSetFilter" @click="clearFilter" :disabled="disabled"
+                  class="btn btn-error _sm ml-2 h-initial">
+            Очистить
+          </button>
+          <button @click="addFilter" :disabled="disabled" class="btn _outline-light _sm ml-2 h-initial">
+            Добавить параметр фильтрации
+          </button>
+          <button @click="$emit('hide')" class="btn _outline-light _sm ml-2 h-initial">
+            Свернуть панель
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+
+import YoField from "@app/components/_ui/YoField.vue";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import YoDateRange from "@app/components/_ui/YoDateRange.vue";
+
+export default {
+  name: 'SmartFilter',
+  components: {
+    YoDateRange,
+    YoDatePicker,
+    YoMultiSelect,
+    YoSelect,
+    YoField
+  },
+  props: {
+    list: {
+      type: Object,
+      required: true,
+    },
+    name: {
+      type: String,
+      required: true,
+    },
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  data() {
+    return {
+      items: [],
+    };
+  },
+  created() {
+    if (localStorage.getItem(this.storageKeyItems)) {
+      this.items = JSON.parse(localStorage.getItem(this.storageKeyItems));
+    }
+    this.setFilter();
+  },
+  computed: {
+    canSetFilter() {
+      return this.items.filter(item => item.value !== null && String(item.value).trim() !== '').length !== 0;
+    },
+    filter() {
+      let filter = {};
+      this.items.filter(item => item.value !== null && String(item.value).trim() !== '').forEach((item) => {
+        if (this.list[item.filter].type === 'select-checkbox') {
+          filter[item.value] = true;
+          return 1;
+        }
+        if (this.list[item.filter].type === 'multiselect') {
+          filter[item.filter] = Object.values(item.value).map(option => option.value);
+          return 1;
+        }
+        if (this.list[item.filter].type === 'date-range') {
+          filter[item.filter] = {
+            from: item.value.from ?? null,
+            to: item.value.to ?? null,
+          };
+          return 1;
+        }
+        filter[item.filter] = item.value;
+      });
+      return filter;
+    },
+    storageKeyItems() {
+      return `${this.name}.filter.items`;
+    },
+  },
+  methods: {
+    setFilter() {
+      if (!this.canSetFilter) {
+        this.$emit('change', {});
+      }
+      this.$emit('change', this.filter);
+    },
+    saveAndSetFilter() {
+      localStorage.setItem(this.storageKeyItems, JSON.stringify(this.items));
+      this.setFilter();
+    },
+    clearFilter() {
+      this.items = [];
+      this.saveAndSetFilter();
+    },
+    addFilter() {
+      this.items.push({filter: null, value: null});
+    },
+    remove(index) {
+      this.items.splice(index, 1);
+      if (this.items.length === 0) {
+        this.clearFilter();
+      }
+    },
+    filterTypes(type) {
+      const used = this.items.filter(item => item.filter !== type).map(item => item.filter);
+      return Object.values(this.list).filter(item => !used.includes(item.value));
+    },
+  },
+};
+</script>
+

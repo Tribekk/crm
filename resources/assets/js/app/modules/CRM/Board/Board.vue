@@ -2,7 +2,7 @@
   <div class="content board-content">
     <div class="flex justify-space-between">
       <div>
-        <h1 class="inline-block vertical-align-middle">Клиенты в активной работе</h1>
+        <h1 class="inline-block vertical-align-middle">{{ board.title }}</h1>
         <view-style class="inline-block vertical-align-middle" v-model="view" @change="style"/>
       </div>
       <div class="text-right">

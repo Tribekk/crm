@@ -1,46 +1,31 @@
 <template>
   <div class="py-4 pr-2 mt-6">
-    <smart-filter
-      :list="filterList"
+    <table-management
+      :filterList="filterList"
+      :columnsList="columnsList"
+      :defaultColumnsList="columns"
       :disabled="loading"
       name="crm.deals"
-      @change="filterChange"
+      @filter="filterChange"
+      @columns="columnsChange"
+      class="mb-1"
     />
     <template v-if="!loading">
       <div class="overflow-x-auto px-2">
         <table v-if="!loading" class="table table-report table-agents max-md:table-adaptive sm:mt-2">
           <thead>
           <tr>
-            <th>Наименование</th>
-            <th>Статус</th>
-            <th>Сумма</th>
-            <th>ИНН компании</th>
-            <th>ОГРН компании</th>
-            <th>Наименование компании</th>
-            <th>Email компании</th>
-            <th>Телефон компании</th>
-            <th>Сайт компании</th>
-            <th>ФИО ответственного</th>
-            <th>Email ответственного</th>
+            <th v-for="column in columns">
+              {{ column.label }}
+            </th>
           </tr>
           </thead>
           <tbody>
           <tr v-for="(deal) in deals">
-            <td>{{ deal.title }}</td>
-            <td :class="getStateStyle(deal)">
-              {{ getStateTitle(deal) }}
+            <td v-for="column in columns">
+              <span v-if="!!column.map" v-html="column.map(deal)"/>
+              <span v-else></span>
             </td>
-            <td>
-              {{ deal.execSum | priceFilter }}
-            </td>
-            <td>{{ deal.company.entity.inn }}</td>
-            <td>{{ deal.company.entity.ogrn }}</td>
-            <td>{{ deal.company.entity.fullName }}</td>
-            <td>{{ deal.company.entity.contactEmail }}</td>
-            <td>{{ deal.company.entity.contactPhone }}</td>
-            <td>{{ deal.company.entity.contactSite }}</td>
-            <td>{{ deal.responsibleUser.fio }}</td>
-            <td>{{ deal.responsibleUser.email }}</td>
           </tr>
           </tbody>
         </table>
@@ -68,21 +53,18 @@ import {priceFilter} from "@app/util/filters";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
-import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import {mapGetters} from "vuex";
+import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
 
 export default {
   name: "DealsTable",
-  components: {SmartFilter, LineLoader, YoPagination, YoNumberItemsPerPage},
-  filters: {
-    priceFilter,
-  },
+  components: {TableManagement, LineLoader, YoPagination, YoNumberItemsPerPage},
   data() {
     return {
       deals: [],
       loading: false,
-      filter: [],
       states: [],
+      filter: [],
       filterList: {
         states: {
           label: 'Статусы',
@@ -106,6 +88,34 @@ export default {
           type: 'price',
         },
       },
+      columns: [
+        {label: 'Наименование', value: 'title', map: deal => deal.title},
+        {label: 'ИНН компании', value: 'inn', map: deal => deal.company.entity.inn},
+        {label: 'ОГРН компании', value: 'ogrn', map: deal => deal.company.entity.ogrn},
+        {label: 'ФИО ответственного', value: 'responsibleFio', map: deal => deal.responsibleUser.fio},
+      ],
+      availableColumns: {
+        title: {label: 'Наименование', value: 'title', map: deal => deal.title},
+        state: {
+          label: 'Статус', value: 'state', map: deal => {
+            const state = this.states.find(s => s.id === deal.state);
+            return (!!state ? state.title : deal.state);
+          }
+        },
+        sum: {label: 'Сумма', value: 'sum', map: deal => priceFilter(deal.execSum)},
+        inn: {label: 'ИНН компании', value: 'inn', map: deal => deal.company.entity.inn},
+        ogrn: {label: 'ОГРН компании', value: 'ogrn', map: deal => deal.company.entity.ogrn},
+        name: {label: 'Наименование компании', value: 'name', map: deal => deal.company.entity.fullName},
+        email: {label: 'Email компании', value: 'email', map: deal => deal.company.entity.contactEmail},
+        phone: {label: 'Телефон компании', value: 'phone', map: deal => deal.company.entity.contactPhone},
+        site: {label: 'Сайт компании', value: 'site', map: deal => deal.company.entity.contactSite},
+        responsibleFio: {label: 'ФИО ответственного', value: 'responsibleFio', map: deal => deal.responsibleUser.fio},
+        responsibleEmail: {
+          label: 'Email ответственного',
+          value: 'responsibleEmail',
+          map: deal => deal.responsibleUser.email
+        },
+      },
       page: 1,
       itemsPerPage: 10,
       defaultItemsPerPage: 10,
@@ -125,6 +135,14 @@ export default {
     ...mapGetters({
       board: 'deals/board',
     }),
+    columnsList() {
+      return Object.values(this.availableColumns).map(item => {
+        return {
+          label: item.label, value:
+          item.value
+        };
+      });
+    },
   },
   methods: {
     setStatuses() {
@@ -167,13 +185,16 @@ export default {
       this.filter = {...value};
       this.loadDeals();
     },
-    getStateTitle(deal) {
-      const state = this.states.find(s => s.id === deal.state);
-      return !!state ? state.title : deal.state;
-    },
-    getStateStyle(deal) {
-      const state = this.states.find(s => s.id === deal.state);
-      return 'text__' + (!!state ? state.color : 'blue');
+    columnsChange(value) {
+      this.columns = Object.values(value)
+        .filter(item => !!this.availableColumns[item.value].map)
+        .map(item => {
+          return {
+            label: item.label,
+            value: item.value,
+            map: this.availableColumns[item.value].map
+          };
+        });
     },
   },
   watch: {
@@ -185,45 +206,44 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.text {
-  &__blue {
-    color: #00b2ff;
-  }
 
-  &__green {
-    color: green;
-  }
+.text-blue {
+  color: #00b2ff;
+}
 
-  &__red {
-    color: #ff0c0c;
-  }
+.text-green {
+  color: green;
+}
 
-  &__yellow {
-    color: #ffd91b;
-  }
+.text-red {
+  color: #ff0c0c;
+}
 
-  &__yellow-light {
-    color: rgba(255, 217, 27, 0.4);
-  }
+.text-yellow {
+  color: #ffd91b;
+}
 
-  &__pink {
-    color: #f5dcd8;
-  }
+.text-yellow-light {
+  color: rgba(255, 217, 27, 0.4);
+}
 
-  &__purple {
-    color: #e3b9ec;
-  }
+.text-pink {
+  color: #f5dcd8;
+}
 
-  &__purple-light {
-    color: #d6d4f0;
-  }
+.text-purple {
+  color: #e3b9ec;
+}
 
-  &__orange {
-    color: #f0b0b0;
-  }
+.text-purple-light {
+  color: #d6d4f0;
+}
 
-  &__gray {
-    color: #bfbfbf;
-  }
+.text-orange {
+  color: #f0b0b0;
+}
+
+.text-gray {
+  color: #bfbfbf;
 }
 </style>

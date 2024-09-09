@@ -35,7 +35,7 @@ class NotificationResources extends JsonResource
             'action' => $this->data['action'] ?? null,
             'meta' => $this->data['meta'] ?? null,
             'tag' => NotificationTagEnum::getTagByNotification($this->type),
-            'createdAt' => Carbon::parse($this->created_at)->format('Y-m-d H:m:s'),
+            'createdAt' => Carbon::parse($this->created_at)->format('Y-m-d H:i:s'),
             'readAt' => $this->read_at,
         ];
     }

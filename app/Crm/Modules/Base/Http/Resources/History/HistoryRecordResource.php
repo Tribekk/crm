@@ -5,7 +5,7 @@ namespace App\Crm\Modules\Base\Http\Resources\History;
 use App\Crm\Models\CrmComment;
 use App\Crm\Models\CrmEvent;
 use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
-use App\Models\Task;
+use App\Modules\Tasks\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

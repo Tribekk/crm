@@ -2,10 +2,9 @@
 
 namespace App\Models\Traits;
 
-use App\Models\Task;
+use App\Modules\Tasks\Models\Task;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 /**
  * @mixin Model

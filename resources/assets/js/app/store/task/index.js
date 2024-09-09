@@ -1,10 +1,12 @@
 import TaskService from "../../../api/Tasks/TaskService"
 import _ from 'lodash'
+import CrmService from "@/js/api/CRM/CrmService";
 
 const getDefaultState = () => {
   return {
     task: {},
     history: [],
+    assignableUsers: [],
   }
 }
 
@@ -17,6 +19,7 @@ export default {
     task: state => state.task,
     history: state => state.history,
     isTaskLoaded: state => state.task.id !== undefined,
+    assignableUsers: state => state.assignableUsers,
   },
   mutations: {
     fillTypes: (state, payload) => {
@@ -26,6 +29,7 @@ export default {
     fillTask: (state, payload) => state.task = payload,
     fillTaskTarget: (state, payload) => state.task.target = payload,
     fillTaskHistory: (state, payload) => state.history = payload,
+    fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
     reset: state => Object.assign(state, getDefaultState()),
   },
   actions: {
@@ -37,6 +41,10 @@ export default {
     },
     loadTaskHistory({commit}, id) {
       return TaskService.getTaskHistory(id).then(data => commit('fillTaskHistory', data))
+    },
+    loadAssignableUsers({commit}) {
+      return CrmService.getAssignableUsers()
+        .then(users => commit('fillAssignableUsers', users));
     },
   }
 }

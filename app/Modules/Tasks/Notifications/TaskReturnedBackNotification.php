@@ -2,7 +2,7 @@
 
 namespace App\Modules\Tasks\Notifications;
 
-use App\Models\Task;
+use App\Modules\Tasks\Models\Task;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;

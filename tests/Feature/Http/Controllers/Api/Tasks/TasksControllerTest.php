@@ -5,10 +5,11 @@ namespace Tests\Feature\Http\Controllers\Api\Tasks;
 use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Models\CrmDeal;
 use App\Helpers\Yo;
-use App\Models\Task;
 use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskLog;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Modules\Tasks\Service\TasksService;
 use ClassTransformer\Hydrator;
@@ -157,7 +158,9 @@ class TasksControllerTest extends TestCase
 
         $this->assertEquals(TaskStatus::EXECUTING, $task->fresh()->status);
 
-        $this->assertDatabaseHas('task_logs', ['task_id' => $task->id, 'status' => TaskStatus::EXECUTING]);
+        /** @var TaskLog $taskLogRecord */
+        $taskLogRecord = $task->logs()->first();
+        $this->assertEquals(['old' => ['status' => TaskStatus::NEW->value], 'new' => ['status' => TaskStatus::EXECUTING->value]], $taskLogRecord->content);
     }
 
     public function testReturnFromAuthor()
@@ -187,7 +190,7 @@ class TasksControllerTest extends TestCase
                 'responsible_id' => $this->getUser()->id,
             ]);
 
-        $response = $this->post(route('task.return', ['task' => $task->id]), ['message' => $this->faker->sentence]);
+        $response = $this->post(route('task.return', ['task' => $task->id]), ['message' => $this->faker->sentence, 'targetUserId' => $this->getUserId()]);
         $response->assertSuccessful();
 
         $this->assertEquals(TaskStatus::RETURNED, $task->fresh()->status);
@@ -223,7 +226,9 @@ class TasksControllerTest extends TestCase
         $response->assertSuccessful();
         $this->assertEquals(TaskStatus::FINISHED, $task->fresh()->status);
 
-        $this->assertDatabaseHas('task_logs', ['task_id' => $task->id, 'status' => TaskStatus::FINISHED]);
+        /** @var TaskLog $taskLogRecord */
+        $taskLogRecord = $task->logs()->first();
+        $this->assertEquals(['old' => ['status' => TaskStatus::EXECUTING->value], 'new' => ['status' => TaskStatus::FINISHED->value]], $taskLogRecord->content);
     }
 
     public function testHistory()

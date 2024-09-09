@@ -135,25 +135,21 @@ export default {
       if (moment.now() >= moment(task.plannedDate)) {
         const duration = moment.duration(moment(new Date()).diff(moment(task.plannedDate)));
         return 'Просрочена: '
-          + (duration.days() === 0 ? '' : (duration.days() + ' д. '))
-          + (duration.hours() + ' ч. ')
-          + (duration.minutes() + ' м. ');
+          + (duration.days() === 0 ? '' : (duration.days() + 'д '))
+          + (duration.hours() + 'ч ')
+          + (duration.minutes() + 'м');
       }
       const duration = moment.duration(moment(task.plannedDate).diff(moment(new Date())));
       return 'Осталось: '
-        + (duration.days() === 0 ? '' : (duration.days() + ' д. '))
-        + (duration.hours() + ' ч. ')
-        + (duration.minutes() + ' м. ');
+        + (duration.days() === 0 ? '' : (duration.days() + 'д '))
+        + (duration.hours() + 'ч ')
+        + (duration.minutes() + 'м');
     },
     getFinishDateDuration(task) {
       if (task.status !== TaskStatus.FINISHED.id) {
         return '';
       }
-      const duration = moment.duration(moment(task.finishDate).diff(moment(task.startDate)));
-      return 'Выполнена за: '
-        + (duration.days() === 0 ? '' : (duration.days() + ' д. '))
-        + (duration.hours() === 0 ? '' : (duration.hours() + ' ч. '))
-        + (duration.minutes() + ' м. ');
+      return 'Выполнена за: ' + (task.timeSpentString || '0м')
     },
     pageChange() {
       this.loadTasks()

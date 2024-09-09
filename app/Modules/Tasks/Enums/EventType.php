@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Modules\Tasks\Enums;
+
+use App\Enums\Contracts\HasExtensions;
+use App\Enums\Contracts\HasPlainValues;
+use App\Enums\Contracts\HasTitle;
+use App\Enums\Traits\WithExtensions;
+use App\Enums\Traits\WithPlainValues;
+
+enum EventType: string implements HasTitle, HasPlainValues, HasExtensions
+{
+    use WithPlainValues;
+    use WithExtensions;
+
+    case STATUS_CHANGE = 'STATUS_CHANGE';
+    case RESPONSIBLE_CHANGE = 'RESPONSIBLE_CHANGE';
+    case ESTIMATE_CHANGE = 'ESTIMATE_CHANGE';
+
+    public function getTitle(): string
+    {
+        return match ($this) {
+            EventType::STATUS_CHANGE => 'Изменение статуса',
+            EventType::RESPONSIBLE_CHANGE => 'Изменение исполнителя',
+            EventType::ESTIMATE_CHANGE => 'Изменение оценки сроков',
+        };
+    }
+}

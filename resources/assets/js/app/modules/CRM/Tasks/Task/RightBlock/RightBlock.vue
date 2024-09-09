@@ -40,6 +40,42 @@
           value-key="id"
           option-key="title"
         />
+        <template v-if="targetStatus === TaskStatus.RETURNED.id">
+          <yo-grouped-select
+            v-model="returnableUserId"
+            :list="returnableUsers"
+            group-by-path="department.id"
+            group-by-title-path="department.title"
+            value-key="id"
+            option-key="fio"
+            class="col-span-2"
+            placeholder="Выберите ответственного"
+          />
+        </template>
+      </template>
+      <template v-else-if="inputType === 'change-responsible-user'">
+        <div
+          v-if="task.status === TaskStatus.NEW.id"
+          class="flex gap-2"
+        >
+          <span>на</span>
+          <yo-grouped-select
+            v-model="responsibleUserId"
+            :list="assignableUsers"
+            group-by-path="department.id"
+            group-by-title-path="department.title"
+            value-key="id"
+            option-key="fio"
+            class="col-span-2"
+            placeholder="Выберите ответственного"
+          />
+          <span>оценка</span>
+          <yo-input
+            v-model="task.estimateString"
+            class="estimate-string-input"
+            placeholder="1д 1ч 1м"
+          />
+        </div>
       </template>
     </div>
 
@@ -61,6 +97,13 @@
         class-list="action-button"
         label="Добавить"
       />
+      <yo-button
+        @click="changeResponsibleUser"
+        v-if="inputType === 'change-responsible-user'"
+        :disabled="isActionButtonDisabled"
+        class-list="action-button"
+        label="Назначить"
+      />
     </div>
   </div>
 </template>
@@ -72,10 +115,13 @@ import TaskService from "@/js/api/Tasks/TaskService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import LogRecord from "@app/modules/CRM/Tasks/Task/RightBlock/LogRecord/LogRecord.vue";
+import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
+import {handleRequestException} from "@app/util/helper";
+import _ from 'lodash';
 
 export default {
   name: "RightBlock",
-  components: {LogRecord, YoText, YoSelect},
+  components: {YoGroupedSelect, LogRecord, YoText, YoSelect},
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')
@@ -89,7 +135,13 @@ export default {
       task: "task/task",
       history: "task/history",
       currentUserId: "user/id",
+      assignableUsers: 'task/assignableUsers',
     }),
+    isAbleToChangeStatus() {
+      return this.targetStatusesList.length > 0
+        && this.currentUserId === this.task.responsibleUser.id
+        && this.hasEstimate
+    },
     actionButtonLabel() {
       if (this.isStatusInputType && this.targetStatus) {
         return TaskStatus.from(this.targetStatus).getShortTitle()
@@ -105,10 +157,15 @@ export default {
         if (this.task.status === TaskStatus.NEW.id) {
           return false
         }
-        if (this.task.status === TaskStatus.PAUSED.id && this.targetStatus === TaskStatus.EXECUTING.id) {
+        if (this.targetStatus === TaskStatus.EXECUTING.id) {
           return false
         }
       }
+
+      if (this.inputType === 'change-responsible-user') {
+        return String(this.task.estimateString).trim() === ''
+      }
+
       return !this.comment
     },
     targetStatusesList() {
@@ -131,29 +188,44 @@ export default {
       }
 
       if (this.task.status === TaskStatus.RETURNED.id) {
-        return [
-          TaskStatus.EXECUTING.shortPair(),
-        ];
+        if (this.task.lastUserIdInChain === this.currentUserId) {
+          return [
+            TaskStatus.EXECUTING.shortPair(),
+            TaskStatus.RETURNED.shortPair(),
+          ];
+        } else {
+          return [
+            TaskStatus.RETURNED.shortPair(),
+          ];
+        }
       }
 
       return []
     },
     inputTypeList() {
-      const list = [
-        {value: 'note', label: 'Примечание'},
-      ]
+      const list = []
 
-      if (this.targetStatusesList.length > 0) {
-        if (
-          this.currentUserId === this.task.responsibleUser.id && this.task.status !== TaskStatus.RETURNED.id
-          ||
-          this.currentUserId === this.task.author.id && this.task.status === TaskStatus.RETURNED.id
-        ) {
-          list.splice(0, 0, {value: 'status', label: 'Смена статуса'})
-        }
+      if (this.task.status === TaskStatus.NEW.id) {
+        list.push({value: 'change-responsible-user', label: 'Назначить'})
       }
 
+      if (this.isAbleToChangeStatus) {
+        list.push({value: 'status', label: 'Действие'})
+      }
+
+      list.push({value: 'note', label: 'Примечание'})
+
       return list
+    },
+    hasEstimate() {
+      return this.task.estimateInMinutes !== null
+    },
+    lastChainUser() {
+      return _.last(this.returnableUsers);
+    },
+    returnableUsers() {
+      return this.assignableUsers
+        .filter(user => this.task.userChain.includes(user.id) && user.id !== this.currentUserId)
     },
   },
   data() {
@@ -162,13 +234,18 @@ export default {
       comment: null,
       targetStatus: null,
       inputType: 'status',
+      responsibleUserId: null,
+      returnableUserId: null,
     }
+  },
+  created() {
+    this.responsibleUserId = this.task.responsibleUser.id
   },
   methods: {
     ...mapActions({
-      'loadTasks': 'tasks/loadTasks',
-      'loadTask': "task/loadTask",
-      'loadTaskHistory': "task/loadTaskHistory",
+      loadTasks: 'tasks/loadTasks',
+      loadTask: "task/loadTask",
+      loadTaskHistory: "task/loadTaskHistory",
     }),
     addComment() {
       return TaskService.addComment(this.task.id, this.comment).then(() => {
@@ -186,7 +263,7 @@ export default {
       } else if (this.targetStatus === TaskStatus.PAUSED.id) {
         action = TaskService.pauseTask(this.task.id, {message: this.comment})
       } else if (this.targetStatus === TaskStatus.RETURNED.id) {
-        action = TaskService.returnTask(this.task.id, {message: this.comment})
+        action = TaskService.returnTask(this.task.id, {message: this.comment, targetUserId: this.returnableUserId})
       }
 
       if (action === null) {
@@ -200,18 +277,45 @@ export default {
         this.loadTasks()
       })
     },
+    changeResponsibleUser() {
+      const data = {
+        responsibleUser: {
+          id: this.responsibleUserId,
+        },
+        message: this.comment,
+        estimateString: this.task.estimateString,
+      }
+      return TaskService.changeResponsible(this.task.id, data)
+        .then(() => {
+          this.comment = null
+          this.loadTask(this.task.id)
+          this.loadTaskHistory(this.task.id)
+        })
+        .catch(e => {
+          handleRequestException(e, this.$toast, true)
+        })
+    },
   },
   watch: {
     'task.status': {
       immediate: true,
       handler() {
-        this.inputType = this.inputTypeList[0].value
+        if (this.hasEstimate && this.isAbleToChangeStatus) {
+          this.inputType = 'status'
+        } else {
+          this.inputType = this.inputTypeList[0].value
+        }
 
         if (this.inputType === 'status') {
           this.targetStatus = this.targetStatusesList[0]?.id ?? null
         }
       },
     },
+    'lastChainUser.id'(value) {
+      if (value) {
+        this.returnableUserId = value
+      }
+    }
   }
 }
 </script>

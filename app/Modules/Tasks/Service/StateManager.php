@@ -2,8 +2,8 @@
 
 namespace App\Modules\Tasks\Service;
 
-use App\Models\Task;
 use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 
 class StateManager

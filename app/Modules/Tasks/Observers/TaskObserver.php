@@ -2,15 +2,19 @@
 
 namespace App\Modules\Tasks\Observers;
 
-use App\Models\Task;
-use App\Modules\Tasks\Events\TaskUpdated;
+use App\Modules\Tasks\Events\TaskResponsibleChanged;
+use App\Modules\Tasks\Events\TaskStatusChanged;
+use App\Modules\Tasks\Models\Task;
 
 class TaskObserver
 {
     public function updated(Task $task): void
     {
-        if ($task->hasEvent(TaskUpdated::class)) {
-            event($task->pullEvent(TaskUpdated::class));
+        if ($task->hasEvent(TaskStatusChanged::class)) {
+            event($task->pullEvent(TaskStatusChanged::class));
+        }
+        if ($task->hasEvent(TaskResponsibleChanged::class)) {
+            event($task->pullEvent(TaskResponsibleChanged::class));
         }
     }
 }

@@ -43,8 +43,11 @@ export default {
   },
   async created() {
     await this.loadTask(this.taskId)
-    await this.loadTaskTarget(this.taskId)
-    await this.loadTaskHistory(this.taskId)
+    await (() => {
+      this.loadTaskTarget(this.taskId)
+      this.loadTaskHistory(this.taskId)
+      this.loadAssignableUsers()
+    })()
   },
   mounted() {
     this.$refs.taskModal.show()
@@ -57,6 +60,7 @@ export default {
       loadTask: "task/loadTask",
       loadTaskTarget: "task/loadTaskTarget",
       loadTaskHistory: "task/loadTaskHistory",
+      loadAssignableUsers: 'task/loadAssignableUsers',
     }),
     show() {
       this.$refs.taskModal.show()

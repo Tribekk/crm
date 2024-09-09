@@ -1,6 +1,5 @@
 import TaskService from "../../../api/Tasks/TaskService"
 import _ from 'lodash'
-import {startOfMonth, endOfMonth, format} from "date-fns";
 
 const getDefaultState = () => {
   return {

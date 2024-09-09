@@ -1,7 +1,10 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Tasks\Models;
 
+use App\Models\Casts\CastJsonArray;
+use App\Models\User;
+use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -12,8 +15,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property string $id
  * @property string $message Сообщение
- * @property TaskStatus $status Текущий статус
- * @property ?TaskStatus $previous_status Предыдущий статус
+ * @property array $content
+ * @property EventType $type Тип события
  * @property string $task_id Идентификатор задачи
  * @property string $user_id Пользователь, сменивший статус
  * @property Carbon $created_at
@@ -34,6 +37,8 @@ class TaskLog extends Model
         'status' => TaskStatus::class,
         'previous_status' => TaskStatus::class,
         'created_at' => 'datetime',
+        'content' => CastJsonArray::class,
+        'type' => EventType::class,
     ];
 
     public function user(): BelongsTo

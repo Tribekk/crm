@@ -3,7 +3,7 @@
 namespace App\Modules\Tasks\Events;
 
 use App\Events\Contracts\ModelEventInterface;
-use App\Models\Task;
+use App\Modules\Tasks\Models\Task;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;

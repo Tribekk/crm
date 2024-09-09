@@ -2,15 +2,19 @@
 
 namespace App\Modules\Tasks\Service;
 
-use App\Models\Task;
 use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Comments\AddCommentDto;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
+use App\Modules\Tasks\Dto\Request\ReturnTask\ReturnTaskDto;
+use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskCommentAdded;
 use App\Modules\Tasks\Events\TaskCreated;
+use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskReturned;
 use App\Modules\Tasks\Events\TaskReturnedBack;
-use App\Modules\Tasks\Events\TaskUpdated;
+use App\Modules\Tasks\Events\TaskStatusChanged;
+use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use Illuminate\Database\Eloquent\Model;
@@ -21,6 +25,7 @@ class TasksService
         private readonly TaskRepository             $taskRepository,
         private readonly StateManager               $stateManager,
         private readonly BroadcastCentrifugoService $centrifugoService,
+        private readonly TaskWorkLogService         $taskWorkLogService,
     )
     {
     }
@@ -32,34 +37,37 @@ class TasksService
         return $task;
     }
 
-    public function startTask(Task $task, string $userId, ?string $message = null): Task
+    public function startTask(Task $task, string $userId, ?string $message = null): void
     {
-        if ($userId === $task->author_id) {
-            event(new TaskReturnedBack($task, $userId, $message));
+        $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
+        $this->stateManager->start($task);
+        $this->taskWorkLogService->startWorkingSession($task, $userId);
+    }
+
+    public function pauseTask(Task $task, string $userId, string $message): void
+    {
+        $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
+        $this->stateManager->pause($task);
+        $this->taskWorkLogService->finishActiveWorkingSession($task, $userId);
+    }
+
+    public function finishTask(Task $task, string $userId, string $message): void
+    {
+        $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
+        $this->stateManager->finish($task);
+        $this->taskWorkLogService->finishActiveWorkingSession($task, $userId);
+    }
+
+    public function returnTask(Task $task, ReturnTaskDto $dto): void
+    {
+        if ($task->status !== TaskStatus::RETURNED) {
+            $this->stateManager->return($task);
         }
 
-        $task->stackEvent(new TaskUpdated($task, $userId, $message));
-        return $this->stateManager->start($task);
-    }
+        $this->taskRepository->setResponsible($task, $dto->targetUserId);
+        event(new TaskReturned($task, $dto));
 
-    public function pauseTask(Task $task, string $userId, string $message): Task
-    {
-        $task->stackEvent(new TaskUpdated($task, $userId, $message));
-        return $this->stateManager->pause($task);
-    }
-
-    public function finishTask(Task $task, string $userId, string $message): Task
-    {
-        $task->stackEvent(new TaskUpdated($task, $userId, $message));
-        return $this->stateManager->finish($task);
-    }
-
-    public function returnTask(Task $task, string $userId, string $message): Task
-    {
-        event(new TaskReturned($task, $userId, $message));
-
-        $task->stackEvent(new TaskUpdated($task, $userId, $message));
-        return $this->stateManager->return($task);
+        $this->taskWorkLogService->finishActiveWorkingSession($task, $dto->causerUserId);
     }
 
     public function addComment(Task $task, AddCommentDto $dto): void
@@ -67,6 +75,13 @@ class TasksService
         event(new TaskCommentAdded($task, $dto->user_id));
 
         $task->comments()->create($dto->toArray());
+    }
+
+    public function changeResponsibleUser(Task $task, ChangeResponsibleDto $dto): void
+    {
+        $task->stackEvent(new TaskResponsibleChanged($task, $dto, $dto->message));
+
+        $this->taskRepository->changeResponsible($task, $dto);
     }
 
     public function markAsViewed(Task $task, User $user): void

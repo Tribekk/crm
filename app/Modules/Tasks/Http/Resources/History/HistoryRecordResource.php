@@ -3,7 +3,7 @@
 namespace App\Modules\Tasks\Http\Resources\History;
 
 use App\Crm\Models\CrmComment;
-use App\Models\TaskLog;
+use App\Modules\Tasks\Models\TaskLog;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;

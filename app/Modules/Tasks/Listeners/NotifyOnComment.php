@@ -2,9 +2,9 @@
 
 namespace App\Modules\Tasks\Listeners;
 
-use App\Models\Task;
 use App\Models\User;
 use App\Modules\Tasks\Events\TaskCommentAdded;
+use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Notifications\TaskCommentNotification;
 use App\Modules\Tasks\Service\TasksService;
 

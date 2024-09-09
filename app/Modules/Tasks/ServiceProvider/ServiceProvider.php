@@ -10,5 +10,9 @@ class ServiceProvider extends BaseServiceProvider
     {
         $this->app->register(AuthServiceProvider::class);
         $this->app->register(EventServiceProvider::class);
+
+        $this->loadTranslationsFrom(
+            __DIR__ . '/../Lang', 'tasks'
+        );
     }
 }

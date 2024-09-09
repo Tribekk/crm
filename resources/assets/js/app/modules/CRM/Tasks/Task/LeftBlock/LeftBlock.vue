@@ -76,6 +76,18 @@
             {{ TaskStatus.from(task.status).getTitle() }}
           </div>
         </div>
+        <div class="col-span-1 text-gray-400">Оценка</div>
+        <div class="col-span-2">
+          <div class="inline-text w-full">
+            {{ task.estimateString || '-' }}
+          </div>
+        </div>
+        <div class="col-span-1 text-gray-400">Затраченное время</div>
+        <div class="col-span-2">
+          <div class="inline-text w-full">
+            {{ task.timeSpentString || '-' }}
+          </div>
+        </div>
       </div>
     </div>
   </div>

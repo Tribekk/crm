@@ -294,6 +294,12 @@ class TaskStatus extends AbstractEnum {
   static FINISHED = new TaskStatus('FINISHED', 'Выполнена', 'Выполнить');
 }
 
+class TaskLogEventType extends AbstractEnum {
+  static STATUS_CHANGE = new TaskStatus('STATUS_CHANGE', 'Изменение статуса');
+  static RESPONSIBLE_CHANGE = new TaskStatus('RESPONSIBLE_CHANGE', 'Изменение исполнителя');
+  static ESTIMATE_CHANGE = new TaskStatus('ESTIMATE_CHANGE', 'Изменение оценки сроков');
+}
+
 export {
   DocumentTypeEnum,
   BidStatusEnum,
@@ -326,4 +332,5 @@ export {
   BidProcessingStatusEnum,
   OversupplyReasonEnum,
   TaskStatus,
+  TaskLogEventType,
 };

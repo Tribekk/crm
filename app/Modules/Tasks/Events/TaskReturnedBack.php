@@ -3,19 +3,26 @@
 namespace App\Modules\Tasks\Events;
 
 use App\Events\Contracts\ModelEventInterface;
-use App\Models\Task;
+use App\Modules\Tasks\Dto\Request\ReturnTask\ReturnTaskDto;
+use App\Modules\Tasks\Listeners\LogTaskReturned;
+use App\Modules\Tasks\Listeners\NotifyOnReturn;
+use App\Modules\Tasks\Listeners\NotifyOnReturnBack;
+use App\Modules\Tasks\Models\Task;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
+/**
+ * @see NotifyOnReturnBack
+ * @see LogTaskReturned
+ */
 class TaskReturnedBack implements ModelEventInterface
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public function __construct(
         public readonly Task   $task,
-        public readonly string $userId,
-        public ?string         $message = null,
+        public readonly ReturnTaskDto $dto,
     )
     {
     }
@@ -27,6 +34,6 @@ class TaskReturnedBack implements ModelEventInterface
 
     public function getCausedById(): string
     {
-        return $this->userId;
+        return $this->dto->causerUserId;
     }
 }

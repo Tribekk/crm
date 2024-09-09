@@ -6,6 +6,20 @@
   .inline-text {
     border-bottom: 1px solid rgb(var(--color-gray-200));
   }
+
+  .yo-input input,
+  .yo-currency-input input,
+  input[type=text] {
+    outline: none;
+    border-top: none;
+    box-shadow: none;
+    border-bottom-width: 1px;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    padding: .8rem .2rem;
+    height: 1.4rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -14,24 +28,10 @@
   }
 }
 
-::v-deep(.yo-input) input,
-::v-deep(.yo-currency-input) input,
-input[type=text] {
-  outline: none;
-  border-top: none;
-  box-shadow: none;
-  border-bottom-width: 1px;
-  border-left: none;
-  border-right: none;
-  border-radius: 0;
-  padding: .8rem .2rem;
-  height: 1.4rem;
-}
-
 ::v-deep(.yo-select) select,
 select {
   height: 1.6rem;
-  padding: .1rem .6rem;
+  padding: .1rem 2rem 0.1rem .6rem;
 }
 
 ::v-deep(.right-block) {
@@ -49,5 +49,14 @@ select {
   .task-link {
     color: rgb(var(--color-black));
     text-decoration: underline;
+  }
+
+  .yo-input input,
+  input[type=text] {
+    height: 1.6rem;
+  }
+
+  .estimate-string-input {
+    width: 6rem;
   }
 }

@@ -2,19 +2,18 @@
 
 namespace App\Crm\Models;
 
+use App\Crm\Database\Factories\CompanyFactory;
 use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Casts\CastJsonArray;
-use App\Models\Entity\Entity;
-use App\Models\Task;
 use App\Models\Traits\Taskable;
+use App\Modules\Tasks\Models\Task;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Crm\Database\Factories\CompanyFactory;
 use Illuminate\Support\Collection;
 
 /**

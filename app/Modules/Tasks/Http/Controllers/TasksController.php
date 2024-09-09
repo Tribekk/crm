@@ -6,9 +6,9 @@ use App\Core\Http\Resources\ArrayBasedResource;
 use App\Helpers\Yo;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Models\Task;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
+use App\Modules\Tasks\Http\Requests\ChangeResponsibleUserRequest;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
 use App\Modules\Tasks\Http\Requests\FinishTaskRequest;
 use App\Modules\Tasks\Http\Requests\GetListAsAuthorRequest;
@@ -20,7 +20,9 @@ use App\Modules\Tasks\Http\Requests\StartTaskRequest;
 use App\Modules\Tasks\Http\Resources\AssignableUserResource;
 use App\Modules\Tasks\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Tasks\Http\Resources\TaskListCollection;
+use App\Modules\Tasks\Http\Resources\TaskRawResource;
 use App\Modules\Tasks\Http\Resources\TaskTargetResource;
+use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRawRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
@@ -60,7 +62,7 @@ class TasksController extends Controller
     {
         $service->markAsViewed($task, Yo::user());
 
-        return ApiResponse::success(new ArrayBasedResource($repository->find($task->id)));
+        return ApiResponse::success(new TaskRawResource($repository->find($task->id)));
     }
 
     public function getNonViewedTasks(TaskListRepository $repository): JsonResponse
@@ -89,7 +91,7 @@ class TasksController extends Controller
     {
         $task = $service->createTask($request->transform());
 
-        return ApiResponse::success(new ArrayBasedResource($repository->find($task->id)));
+        return ApiResponse::success(new TaskRawResource($repository->find($task->id)));
     }
 
     public function start(TasksService $service, StartTaskRequest $request): JsonResponse
@@ -115,7 +117,18 @@ class TasksController extends Controller
 
     public function return(TasksService $service, ReturnTaskRequest $request): JsonResponse
     {
-        $service->returnTask($request->getTask(), $request->getUserId(), $request->message);
+        $service->returnTask($request->getTask(), $request->transform());
+
+        return ApiResponse::success();
+    }
+
+    public function changeResponsible(
+        Task                         $task,
+        TasksService                 $service,
+        ChangeResponsibleUserRequest $request,
+    ): JsonResponse
+    {
+        $service->changeResponsibleUser($task, $request->transform());
 
         return ApiResponse::success();
     }

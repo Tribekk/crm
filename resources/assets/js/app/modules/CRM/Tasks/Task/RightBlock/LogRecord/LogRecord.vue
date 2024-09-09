@@ -4,7 +4,7 @@
   >
     <div class="text-gray-400 flex gap-3">
       <div>{{ record.createdAt | dateTimeSeconds }}</div>
-      <div> {{ record.eventTitle }}. Пользователь: {{ record.user.fio }}</div>
+      <div> {{ getTitle(record) }}. Инициатор: {{ record.user.fio }}</div>
     </div>
     <div>
       {{ record.message }}
@@ -14,7 +14,7 @@
 
 <script>
 import {format} from "date-fns";
-import {TaskStatus} from "@/js/api/Enums/EnumList";
+import TitleBuilder from "./TitleBuilder";
 
 export default {
   name: "LogRecord",
@@ -29,5 +29,10 @@ export default {
       type: Object,
     }
   },
+  methods: {
+    getTitle(record) {
+      return TitleBuilder.build(record)
+    },
+  }
 }
 </script>

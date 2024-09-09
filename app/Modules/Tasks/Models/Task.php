@@ -1,11 +1,13 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Tasks\Models;
 
 use App\Crm\Models\CrmComment;
 use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
+use App\Models\TaskType;
 use App\Models\Traits\EventableModel;
+use App\Models\User;
 use App\Modules\Tasks\Enums\TaskStatus;
 use Carbon\Carbon;
 use Database\Factories\TaskFactory;
@@ -34,6 +36,8 @@ use Illuminate\Support\Collection;
  * @property ?Carbon $start_date Дата и время начала работы
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ * @property ?int $estimate_in_minutes Оценка задачи в минутах
+ * @property array $user_chain Пользователи, которые участвуют в работе с задачей
  *
  * @property string $taskable_id
  * @property string $taskable_type
@@ -44,6 +48,7 @@ use Illuminate\Support\Collection;
  * @property-read Model $taskable
  * @property-read Collection<TaskLog> $logs
  * @property-read Collection<CrmComment> $comments
+ * @property-read Collection<TaskWorkLog> $workLogs
  */
 class Task extends Model implements HistoryRecordInterface
 {
@@ -58,6 +63,7 @@ class Task extends Model implements HistoryRecordInterface
         'planned_date' => 'datetime',
         'finish_date' => 'datetime',
         'start_date' => 'datetime',
+        'user_chain' => 'array',
     ];
 
     public function author(): BelongsTo
@@ -109,6 +115,21 @@ class Task extends Model implements HistoryRecordInterface
         }
 
         return $this;
+    }
+
+    public function hasEstimate(): bool
+    {
+        return $this->estimate_in_minutes !== null;
+    }
+
+    public function workLogs(): HasMany
+    {
+        return $this->hasMany(TaskWorkLog::class);
+    }
+
+    public function lastUserIdInChain(): string
+    {
+        return $this->user_chain[count($this->user_chain) - 1];
     }
 
     protected static function newFactory(): Factory

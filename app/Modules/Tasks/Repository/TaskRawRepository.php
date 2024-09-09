@@ -2,7 +2,7 @@
 
 namespace App\Modules\Tasks\Repository;
 
-use App\Models\Task;
+use App\Modules\Tasks\Models\Task;
 use App\Repository\RawAbstract;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
@@ -11,28 +11,34 @@ class TaskRawRepository extends RawAbstract
     public function find(string $id): object
     {
         return $this->getQuery()
-            ->select(
-                [
-                    'tasks.id',
-                    'tasks.title',
-                    'tasks.message',
-                    'tasks.status',
-                    'tasks.created_at as createdAt',
-                    'tasks.planned_date as plannedDate',
-                    'tasks.finish_date as finishDate',
-                    'tasks.start_date as startDate',
+            ->selectRaw(
+                '
+                    tasks.id,
+                    tasks.title,
+                    tasks.message,
+                    tasks.status,
+                    tasks.created_at as "createdAt",
+                    tasks.planned_date as "plannedDate",
+                    tasks.finish_date as "finishDate",
+                    tasks.start_date as "startDate",
+                    tasks.estimate_in_minutes as "estimateInMinutes",
+                    tasks.user_chain as "userChain",
 
-                    'tasks.taskable_id as target.id',
+                    tasks.taskable_id as "target.id",
 
-                    'authors.id as author.id',
-                    'authors.fio as author.fio',
+                    authors.id as "author.id",
+                    authors.fio as "author.fio",
 
-                    'responsible_users.id as responsibleUser.id',
-                    'responsible_users.fio as responsibleUser.fio',
+                    responsible_users.id as "responsibleUser.id",
+                    responsible_users.fio as "responsibleUser.fio",
 
-                    'task_types.id as type.id',
-                    'task_types.title as type.title',
-                ],
+                    task_types.id as "type.id",
+                    task_types.title as "type.title",
+
+                    (
+                    SELECT SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
+                    ) AS "timeSpentInSeconds"
+                '
             )
             ->join('users as authors', 'authors.id', '=', 'tasks.author_id')
             ->join('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')

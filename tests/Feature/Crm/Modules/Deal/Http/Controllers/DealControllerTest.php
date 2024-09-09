@@ -13,6 +13,7 @@ use App\Models\Contact;
 use App\Models\TaskType;
 use App\Models\User;
 use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Models\TaskLog;
 use Database\Factories\ContactFactory;
 use Database\Factories\DepartmentFactory;
 use Database\Factories\TaskTypeFactory;
@@ -316,7 +317,11 @@ class DealControllerTest extends TestCase
         $response->assertSuccessful();
 
         $this->assertDatabaseHas('tasks', ['status' => TaskStatus::NEW->value, 'taskable_id' => $deal->id]);
-        $this->assertDatabaseHas('task_logs', ['status' => TaskStatus::NEW->value, 'task_id' => $response->json('data.id')]);
+        $this->assertDatabaseHas('task_logs', ['task_id' => $response->json('data.id')]);
+
+        /** @var TaskLog $taskLogRecord */
+        $taskLogRecord = TaskLog::query()->where('task_id', $response->json('data.id'))->first();
+        $this->assertEquals(['old' => ['status' => null], 'new' => ['status' => TaskStatus::NEW->value]], $taskLogRecord->content);
     }
 
 }

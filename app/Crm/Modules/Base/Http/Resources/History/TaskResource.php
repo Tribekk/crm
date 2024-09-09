@@ -2,7 +2,7 @@
 
 namespace App\Crm\Modules\Base\Http\Resources\History;
 
-use App\Models\Task;
+use App\Modules\Tasks\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

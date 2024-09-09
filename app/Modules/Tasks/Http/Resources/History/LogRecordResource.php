@@ -2,7 +2,7 @@
 
 namespace App\Modules\Tasks\Http\Resources\History;
 
-use App\Models\TaskLog;
+use App\Modules\Tasks\Models\TaskLog;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -20,10 +20,10 @@ class LogRecordResource extends JsonResource
         return [
             'id' => $this->taskLog->id,
             'event' => 'log-record',
-            'eventTitle' => __('task-events.status.' . strtolower($this->taskLog->status->value)),
+            'type' => $this->taskLog->type,
+            'content' => $this->taskLog->content,
             'message' => $this->taskLog->message,
             'createdAt' => $this->taskLog->created_at,
-            'status' => $this->taskLog->status,
             'user' => [
                 'id' => $this->taskLog->user->id,
                 'fio' => $this->taskLog->user->fio,

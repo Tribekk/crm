@@ -3,13 +3,13 @@
 namespace App\Modules\Tasks\Events;
 
 use App\Events\Contracts\ModelEventInterface;
-use App\Models\Task;
+use App\Modules\Tasks\Models\Task;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class TaskUpdated implements ModelEventInterface
+class TaskStatusChanged implements ModelEventInterface
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 

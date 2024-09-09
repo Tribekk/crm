@@ -2,10 +2,12 @@
 
 namespace App\Modules\Tasks\Repository;
 
-use App\Models\Task;
 use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
+use App\Modules\Tasks\Dto\Request\ReturnTask\ReturnTaskDto;
 use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Models\Task;
 use App\Repository\BaseAbstract;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -31,10 +33,29 @@ class TaskRepository extends BaseAbstract
         $task->taskable_type = is_null($model) ? User::class : get_class($model);
         $task->taskable_id = is_null($model) ? $dto->responsibleId : $model->getAttribute('id');
         $task->is_viewed_by_responsible_user = $dto->authorId === $dto->responsibleId;
+        $task->user_chain = [$dto->authorId, $dto->responsibleId];
 
         $task->save();
 
         return $task;
+    }
+
+    public function changeResponsible(Task $task, ChangeResponsibleDto $dto): void
+    {
+        $chain = $task->user_chain;
+        $chain[] = $dto->responsibleUser->id;
+
+        $task->responsible_id = $dto->responsibleUser->id;
+        $task->estimate_in_minutes = $dto->estimateInMinutes;
+        $task->user_chain = $chain;
+
+        $task->save();
+    }
+
+    public function setResponsible(Task $task, string $userId): void
+    {
+        $task->responsible_id = $userId;
+        $task->save();
     }
 
     public function getHistory(Task $task): Collection

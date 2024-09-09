@@ -10,11 +10,11 @@
     <div class="flex justify-space-between mt-2">
       <div class="flex gap-2">
         <div class="btn-group w-auto">
-          <yo-button
-            @click="changeListType('all')"
-            :class-list="{'btn-primary' : listType === 'all'}"
-            label="Все задачи"
-          />
+<!--          <yo-button-->
+<!--            @click="changeListType('all')"-->
+<!--            :class-list="{'btn-primary' : listType === 'all'}"-->
+<!--            label="Все задачи"-->
+<!--          />-->
           <yo-button
             @click="changeListType('asResponsible')"
             :class-list="{'btn-primary' : listType === 'asResponsible'}"
@@ -172,7 +172,7 @@ export default {
   },
   async mounted() {
     this.fillViewType(this.$route.query?.viewType ?? 'list')
-    this.fillListType(this.$route.query?.listType ?? 'all')
+    this.fillListType(this.$route.query?.listType ?? 'asResponsible')
 
     await this.loadTypes()
     await this.loadTasks()

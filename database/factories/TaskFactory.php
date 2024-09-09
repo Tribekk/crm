@@ -2,11 +2,10 @@
 
 namespace Database\Factories;
 
-use App\Models\Task;
 use App\Models\TaskType;
 use App\Models\User;
 use App\Modules\Tasks\Enums\TaskStatus;
-use Carbon\Carbon;
+use App\Modules\Tasks\Models\Task;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -42,6 +41,9 @@ class TaskFactory extends Factory
                 return $attributes['responsible_id'];
             },
             'taskable_type' => User::class,
+            'user_chain' => function (array $attributes) {
+                return [$attributes['author_id'], $attributes['responsible_id']];
+            },
         ];
     }
 

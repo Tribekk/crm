@@ -86,21 +86,27 @@ class TaskListRepository extends RawAbstract
     private function allBuilder(): Builder
     {
         return $this->getQuery()
-            ->select([
-                'tasks.id',
-                'tasks.title',
-                'tasks.message',
-                'tasks.status',
-                'tasks.planned_date as plannedDate',
-                'tasks.created_at as createdDate',
-                'tasks.finish_date as finishDate',
+            ->selectRaw(
+                '
+                tasks.id,
+                tasks.title,
+                tasks.message,
+                tasks.status,
+                tasks.planned_date as "plannedDate",
+                tasks.created_at as "createdDate",
+                tasks.finish_date as "finishDate",
 
-                'responsible_users.fio as responsibleUser.fio',
-                'authors.fio as author.fio',
+                responsible_users.fio as "responsibleUser.fio",
+                authors.fio as "author.fio",
 
-                'task_types.id as type.id',
-                'task_types.title as type.title',
-            ])
+                task_types.id as "type.id",
+                task_types.title as "type.title",
+
+                (
+                SELECT SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
+                ) AS "timeSpentInSeconds"
+                '
+            )
             ->leftJoin('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
             ->leftJoin('users as authors', 'authors.id', '=', 'tasks.author_id')
             ->join('task_types', 'task_types.id', '=', 'tasks.type_id');

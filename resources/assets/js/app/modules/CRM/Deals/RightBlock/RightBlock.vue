@@ -235,9 +235,10 @@ export default {
         typeId: this.task.typeId,
       }
 
-      return CrmService.createTaskFromDeal(this.deal.id, data).then(() =>
+      return CrmService.createTaskFromDeal(this.deal.id, data).then(() => {
         this.loadDealHistory()
-      )
+        this.comment = null
+      })
     },
     parseValue(value) {
       if (value === null || value === undefined) {

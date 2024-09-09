@@ -2,6 +2,7 @@
 
 namespace App\Crm\Models;
 
+use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealSourceType;
@@ -9,17 +10,16 @@ use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Department;
-use App\Models\Task;
 use App\Models\Traits\Taskable;
 use App\Models\User;
+use App\Modules\Tasks\Models\Task;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Crm\Database\Factories\DealFactory;
 use Illuminate\Support\Collection;
-use Carbon\Carbon;
 
 /**
  * @property string $id

@@ -132,6 +132,16 @@ class Task extends Model implements HistoryRecordInterface
         return $this->user_chain[count($this->user_chain) - 1];
     }
 
+    public function getTimeSpentInMinutes(): int
+    {
+        return $this->workLogs->sum(function (TaskWorkLog $log) {
+            if ($log->finished_at === null) {
+                return 0;
+            }
+            return $log->duration_in_minutes;
+        });
+    }
+
     protected static function newFactory(): Factory
     {
         return TaskFactory::new();

@@ -59,6 +59,7 @@ export default {
   created() {
     this.loadDepartments()
     this.loadTaskTypes()
+    this.loadTaskAssignableUsers()
   },
   async mounted() {
     this.$refs.dealModal.show()
@@ -74,6 +75,7 @@ export default {
       loadDeal: 'deal/loadDeal',
       loadDepartments: 'loadDepartments',
       loadTaskTypes: 'tasks/loadTypes',
+      loadTaskAssignableUsers: 'tasks/loadAssignableUsers',
     }),
     ...mapMutations({
       fillDealFromBlueprint: 'deal/fillDealFromBlueprint',

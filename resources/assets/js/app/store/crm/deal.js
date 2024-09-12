@@ -56,6 +56,9 @@ export default {
       state.deal.state = state.board.states[0].id
       state.deal.board.id = state.board.id
     },
+    resetCompany: state => {
+      state.deal.company = _.cloneDeep(state.dealBlueprint.company)
+    },
     addContactFromBlueprint: state => {
       const contact = _.cloneDeep(state.contactBlueprint)
       state.deal.company.entity.contacts.push(contact)

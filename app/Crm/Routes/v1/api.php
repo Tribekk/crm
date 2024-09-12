@@ -7,7 +7,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => 'auth:sanctum'], static function () {
 
-    Route::get('companies', [CompanyController::class, 'list'])->name('crm.companies.list');
+    Route::prefix('companies')->group(function () {
+        Route::get('', [CompanyController::class, 'list'])->name('crm.companies.list');
+        Route::get('search', [CompanyController::class, 'search'])->name('crm.companies.search');
+    });
+
     Route::prefix('company')->group(static function () {
         Route::post('', [CompanyController::class, 'create'])->name('crm.company.store');
 

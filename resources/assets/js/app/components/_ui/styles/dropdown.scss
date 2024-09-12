@@ -2,7 +2,6 @@
   .yo-simple-dropdown__arrow {
     margin-left: .5em;
   }
-
 }
 
 .yo-simple-dropdown__list-wrapper {
@@ -11,10 +10,9 @@
   .yo-simple-dropdown__list {
     position: absolute;
     min-width: 140px;
-    border: 1px solid;
-    border-radius: 8px;
-    background: var(--color-gray-25);
-    border-color: var(--color-gray-50);
+    border-radius: .3rem;
+    background: rgb(var(--color-white));
+    border: 1px solid rgb(var(--color-gray-200));
     z-index: 4;
     font-size: initial;
 
@@ -23,7 +21,7 @@
       cursor: pointer;
 
       &:hover {
-        background: var(--color-gray-50);
+        background: rgb(var(--color-gray-100));
       }
     }
   }

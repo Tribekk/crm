@@ -7,11 +7,12 @@ use App\Crm\Models\CrmCompany;
 use App\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Crm\Modules\Company\Http\Requests\AddCommentRequest;
 use App\Crm\Modules\Company\Http\Requests\SaveCompanyRequest;
+use App\Crm\Modules\Company\Http\Requests\SearchCompanyRequest;
 use App\Crm\Modules\Company\Http\Resources\CompanyResource;
 use App\Crm\Modules\Company\Http\Resources\CreateCompanyResource;
 use App\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Crm\Modules\Company\Service\CompanyService;
-use App\Crm\Modules\Deal\Http\Resources\CompanyFullResource;
+use App\Crm\Modules\Company\Http\Resources\CompanyFullResource;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
@@ -31,6 +32,11 @@ class CompanyController extends Controller
     public function list(CompanyRepository $repository): JsonResponse
     {
         return ApiResponse::success(CompanyResource::collection($repository->getAllWithRelations()));
+    }
+
+    public function search(SearchCompanyRequest $request, CompanyRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(CompanyFullResource::collection($repository->searchByName($request->name)));
     }
 
     public function show(CrmCompany $company): JsonResponse

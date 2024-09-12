@@ -1,0 +1,35 @@
+:root {
+  --task-color-new: #00b2ff;
+  --task-color-executing: #ffd91b;
+  --task-color-paused: #f5dcd8;
+  --task-color-returned: #f0b0b0;
+  --task-color-finished: #71a863;
+}
+
+.task-status-badge {
+  min-width: 5rem;
+}
+
+.task-badge,
+.task-status-badge {
+
+  &__NEW {
+    background: var(--task-color-new);
+  }
+
+  &__EXECUTING {
+    background: var(--task-color-executing);
+  }
+
+  &__PAUSED {
+    background: var(--task-color-paused);
+  }
+
+  &__RETURNED {
+    background: var(--task-color-returned);
+  }
+
+  &__FINISHED {
+    background: var(--task-color-finished);
+  }
+}

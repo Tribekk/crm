@@ -4,10 +4,13 @@
   >
     <div class="text-gray-400 flex gap-3">
       <div>{{ record.createdAt | dateTimeSeconds }}</div>
-      <div> {{ getTitle(record) }}. Инициатор: {{ record.user.fio }}</div>
+      <div> {{ getTitle(record) }}</div>
     </div>
     <div>
       {{ record.message }}
+    </div>
+    <div>
+      Инициатор: {{ record.user.fio }}
     </div>
   </div>
 </template>

@@ -3,6 +3,7 @@
 namespace App\Crm\Modules\Base\Http\Resources\History;
 
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -17,6 +18,9 @@ class TaskResource extends JsonResource
 
     public function toArray(Request $request): array
     {
+        # TODO: нужно оптимизировать этот вызов
+        $timeSpentInMinutes = $this->task->getTimeSpentInMinutes();
+
         return [
             'id' => $this->task->id,
             'event' => 'task',
@@ -31,6 +35,9 @@ class TaskResource extends JsonResource
                 'title' => $this->task->type->title,
             ],
             'plannedDate' => $this->task->planned_date,
+            'status' => $this->task->status,
+            'timeSpentInMinutes' => $timeSpentInMinutes,
+            'timeSpentString' => (new EstimateParser())->toString($timeSpentInMinutes),
         ];
     }
 }

@@ -60,7 +60,7 @@ export default {
       loadTask: "task/loadTask",
       loadTaskTarget: "task/loadTaskTarget",
       loadTaskHistory: "task/loadTaskHistory",
-      loadAssignableUsers: 'task/loadAssignableUsers',
+      loadAssignableUsers: 'tasks/loadAssignableUsers',
     }),
     show() {
       this.$refs.taskModal.show()

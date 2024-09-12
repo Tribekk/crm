@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 flex flex-col w-full border border-gray-300 right-block gap-2">
+  <div class="p-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
     <div class="flex-grow-1 gap-3 flex flex-col">
       <div
         v-for="record in history"

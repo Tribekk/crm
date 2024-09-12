@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 flex flex-col w-full border border-gray-300 right-block gap-2">
+  <div class="p-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
     <div class="flex-grow-1 gap-3 flex flex-col">
       <div
         v-for="record in history"
@@ -18,23 +18,11 @@
           </div>
         </div>
 
-        <div
+        <task
           v-else-if="record.event === 'task'"
-          class="flex flex-col border p-2"
-        >
-          <div class="flex gap-3">
-            <div class="text-gray-400">
-              {{ record.createdAt | dateTimeSeconds }}
-            </div>
-            <div>
-              <router-link :to="{name: 'task', params: {id: record.id}}" class="task-link">Задача</router-link>&nbsp;
-              <span>для {{ record.responsibleUser.fio }} на <b>{{ record.plannedDate | dateTime }}</b></span>
-            </div>
-          </div>
-          <div>
-            {{ record.type.title }}: {{ record.message }}
-          </div>
-        </div>
+          @onAction="onTaskAction"
+          :record="record"
+        />
 
         <div v-else class="flex gap-1 p-2 flex-col">
           <div class="flex gap-3">
@@ -45,12 +33,12 @@
               {{ record.eventTitle }}
             </div>
             <div v-if="hasContent(record)">
-            <span
-              @click="toggleContent(record)"
-              class="text-gray-400 cursor-pointer text-decoration-underline"
-            >
-              {{ contentActionTitle(record) }}
-            </span>
+              <span
+                @click="toggleContent(record)"
+                class="text-gray-400 cursor-pointer text-decoration-underline"
+              >
+                {{ contentActionTitle(record) }}
+              </span>
             </div>
           </div>
           <div
@@ -102,6 +90,7 @@
       <yo-text
         v-model="comment"
         :disabled="isCommentingDisabled"
+        placeholder="Введите комментарий"
         class="flex-grow-2"
       />
       <button
@@ -126,16 +115,17 @@
 <script>
 import YoText from "@app/components/_ui/YoText.vue";
 import {mapActions, mapGetters} from "vuex";
-import {format} from "date-fns";
+import {format, endOfDay} from "date-fns";
 import SvgSend from "@app/components/svg/SvgSend.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
+import Task from './Task/Task.vue'
 
 export default {
   name: "RightBlock",
-  components: {YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText},
+  components: {YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText, Task},
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')
@@ -198,6 +188,9 @@ export default {
       this.loadDealHistory();
     }
     this.task.typeId = this.taskTypes[0].id
+    if (!this.task.plannedDate) {
+      this.task.plannedDate = endOfDay(new Date())
+    }
   },
   methods: {
     ...mapActions({
@@ -251,6 +244,9 @@ export default {
         return 'Нет данных'
       }
       return value
+    },
+    onTaskAction() {
+      this.loadDealHistory()
     },
   }
 }

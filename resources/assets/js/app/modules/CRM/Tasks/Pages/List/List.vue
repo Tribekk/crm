@@ -16,9 +16,7 @@
             </router-link>
           </div>
           <div class="flex">
-            <div class="badge badge-info" :class="getStateStyle(task)">
-              {{ TaskStatus.from(task.status).getTitle() }}
-            </div>
+            <task-status-badge :status="task.status" />
             <div
               v-if="isTaskNonViewed(task.id)"
               class="badge badge-info"
@@ -81,10 +79,11 @@ import {mapActions, mapGetters, mapMutations} from "vuex";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import moment from "moment/moment";
 import {dateTimeFilter, priceFilter} from "@app/util/filters";
+import TaskStatusBadge from "@app/modules/CRM/_components/TaskStatusBadge.vue";
 
 export default {
   name: "List",
-  components: {YoNumberItemsPerPage, YoPagination},
+  components: {TaskStatusBadge, YoNumberItemsPerPage, YoPagination},
   filters: {
     priceFilter,
     dateTimeFilter

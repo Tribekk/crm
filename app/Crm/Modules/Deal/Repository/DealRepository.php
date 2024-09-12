@@ -68,6 +68,7 @@ class DealRepository extends AbstractRepository
 
     public function getHistory(CrmDeal $deal): Collection
     {
+        # TODO: можно оптимизировать и сделать один запрос
         $events = $deal->events
             ->merge($deal->company->events)
             ->merge($deal->company->entity->events)

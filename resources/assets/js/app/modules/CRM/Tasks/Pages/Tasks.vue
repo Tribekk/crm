@@ -222,7 +222,3 @@ export default {
   },
 }
 </script>
-
-<style scoped lang="scss">
-@import "./_styles/style";
-</style>

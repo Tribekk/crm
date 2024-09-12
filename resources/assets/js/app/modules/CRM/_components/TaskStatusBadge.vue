@@ -1,7 +1,7 @@
 <template>
   <div
     :class="badgeClass"
-    class="badge"
+    class="task-status-badge badge"
   >
     {{ TaskStatus.from(status).getTitle() }}
   </div>
@@ -19,7 +19,7 @@ export default {
   },
   computed: {
     badgeClass() {
-      return `task-badge__${this.status}`
+      return `task-status-badge__${this.status}`
     },
   },
   data() {
@@ -29,27 +29,3 @@ export default {
   },
 }
 </script>
-
-<style scoped lang="scss">
-.task-badge {
-  &__NEW {
-    background: #00b2ff;
-  }
-
-  &__EXECUTING {
-    background: #ffd91b;
-  }
-
-  &__PAUSED {
-    background: #f5dcd8;
-  }
-
-  &__RETURNED {
-    background: #f0b0b0;
-  }
-
-  &__FINISHED {
-    background: #71a863;
-  }
-}
-</style>

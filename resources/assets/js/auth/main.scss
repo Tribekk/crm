@@ -1,147 +1,156 @@
 .login {
-    position: relative;
-    overflow: hidden;
-    background: no-repeat url("../../images/login-background.png") top center;
-    background-size: cover;
+  position: relative;
+  overflow: hidden;
+  background: no-repeat url("../../images/login-background.png") bottom left;
+  background-size: cover;
 }
 
 .login_main {
-    margin-top: auto;
-    margin-bottom: auto;
-    z-index: 1;
-    .login_main {
-        text-align: center;
-        .logo {
-            max-width: 400px;
-        }
+  margin-top: auto;
+  margin-bottom: auto;
+  z-index: 1;
+
+  .login_main {
+    text-align: center;
+
+    .logo {
+      max-width: 400px;
     }
+  }
 }
 
 .form-login {
-    width: 100%;
-    min-width: 350px;
-    margin-left: auto;
-    margin-right: auto;
-    background-color: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgb(var(--color-gray-50));
-    border-radius: 20px;
-    padding: 20px;
-    box-shadow: 0 0 10px 4px rgb(0 0 0 / 4%);
-    position: relative;
+  width: 100%;
+  min-width: 350px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(var(--color-gray-50));
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 0 10px 4px rgb(0 0 0 / 4%);
+  position: relative;
 
+  .login__input {
+    padding: .75rem 1rem;
+  }
+
+  @media (max-width: 1279px) {
     .login__input {
-        padding: .75rem 1rem;
+      min-width: 100%;
     }
+  }
 
-    @media (max-width: 1279px) {
-        .login__input {
-            min-width: 100%;
-        }
-    }
-
-    .form-login-logo-block {
-        display: none;
-        flex: 1;
-    }
+  .form-login-logo-block {
+    display: none;
+    flex: 1;
+  }
 
 }
 
 .dark .form-login {
-    border: 1px solid rgb(var(--color-gray-700));
-    border-radius: 20px;
-    padding: 20px;
+  border: 1px solid rgb(var(--color-gray-700));
+  border-radius: 20px;
+  padding: 20px;
 }
 
 .form-registration {
-    margin: 50px 30px 0 30px;
+  margin: 50px 30px 0 30px;
 }
 
 @media (min-width: 640px) {
 
-    .login_form-block {
+  .login_form-block {
 
-        .form-login {
-            width: 75%;
-        }
+    .form-login {
+      width: 75%;
     }
+  }
 }
 
 @media (min-width: 1024px) {
 
-    .login_form-block {
+  .login_form-block {
 
-        .form-login {
-            width: 50%;
-            margin-left: auto;
-            margin-right: auto;
-        }
+    .form-login {
+      width: 50%;
+      margin-left: auto;
+      margin-right: auto;
     }
+  }
 }
 
 @media (min-width: 1280px) {
-    .login_main {
-        text-align: left;
+  .login_main {
+    text-align: left;
 
-        .logo {
-            margin: 0;
-        }
+    .logo {
+      margin: 0;
     }
-    .login_form-block {
-        .form-login {
-            margin-left: 50px;
-            margin-right: auto;
-        }
+  }
+  .login_form-block {
+    .form-login {
+      margin-left: 50px;
+      margin-right: auto;
     }
+  }
 }
 
 @media (max-width: 768px) {
 
-    .login_main {
-        padding: 0 30px;
+  .login_main {
+    padding: 0 30px;
 
 
-        .login_title {
-            font-size: 2rem;
+    .login_title {
+      font-size: 2rem;
 
-        }
     }
+  }
 
-    .login_form-block {
-        flex-basis: 300px;
+  .login_form-block {
+    flex-basis: 300px;
 
-        .form-login {
-            margin: 0;
-        }
+    .form-login {
+      margin: 0;
     }
+  }
 }
 
 @media screen and (max-width: 480px) {
 
-    .login_form-block {
-        flex: 1;
+  .login_form-block {
+    flex: 1;
 
-        .form-login {
-            margin: 0;
-            width: 100%;
+    .form-login {
+      margin: 0;
+      width: 100%;
 
-            .form-login-logo-block {
-                height: 45%;
-                display: flex;
-                align-items: flex-end;
+      .form-login-logo-block {
+        height: 45%;
+        display: flex;
+        align-items: flex-end;
 
 
-                .form-login-logo {
-                    flex: 1;
-                    width: 100%;
-                    height: 50px;
-                    background-image: url("/api/v1/logo/light-theme");
-                    background-size: contain;
-                    background-repeat: no-repeat;
-                    background-position: center;
-                }
-            }
+        .form-login-logo {
+          flex: 1;
+          width: 100%;
+          height: 50px;
+          background-image: url("/api/v1/logo/light-theme");
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
         }
+      }
     }
+  }
 
+}
+
+@media screen and (orientation: portrait) and (max-width: 768px) {
+  .login {
+    background: no-repeat url("../../images/login-background-portrait.png") bottom center;
+    background-size: contain;
+  }
 }

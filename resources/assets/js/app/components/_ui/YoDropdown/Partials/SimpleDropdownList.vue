@@ -7,15 +7,14 @@
       :style="styles"
       class="yo-simple-dropdown__list"
     >
-      <!-- Если массив объектов с ключами label, value -->
       <template v-if="containsObjects">
         <div
           v-for="item in items"
           @click="() => $emit('itemSelected', item)"
-          :key="item.value"
+          :key="getValue(item)"
           class="yo-simple-dropdown__item"
         >
-          {{ item.label }}
+          {{ getLabel(item) }}
         </div>
       </template>
       <!-- Если обычный одномерный массив -->
@@ -49,7 +48,15 @@ export default {
     },
     styles: {
       required: false
-    }
+    },
+    labelKey: {
+      required: false,
+      default: 'label',
+    },
+    valueKey: {
+      required: false,
+      default: 'value',
+    },
   },
   computed: {
     containsObjects() {
@@ -57,6 +64,14 @@ export default {
         return false;
       }
       return _.isObject(this.items[0]);
+    },
+  },
+  methods: {
+    getLabel(item) {
+      return _.get(item, this.labelKey)
+    },
+    getValue(item) {
+      return _.get(item, this.valueKey)
     },
   }
 }

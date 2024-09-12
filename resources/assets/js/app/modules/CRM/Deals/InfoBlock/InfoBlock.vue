@@ -158,21 +158,45 @@
         </div>
         <div class="col-span-1 text-gray-400">Наименование</div>
         <div class="col-span-2 relative">
-          <yo-input
-            v-model="deal.company.entity.fullName"
+          <yo-input-drop-down-v2
+            v-model="deal.company"
+            :is-filterable="false"
+            :is-expandable-on-empty-result="false"
+            :remote-search="searchCompanies"
+            :has-arrow="false"
+            value-key="id"
+            label-key="entity.fullName"
             placeholder="Введите наименование"
           />
-          <template
+
+          <v-dropdown
             v-if="deal.company.id"
+            :placement="'bottom-end'"
+            class="inline-block absolute top-0 right-0"
           >
-            <router-link
-              v-tooltip="'Перейти в компанию'"
-              :to="{name: 'crm-company', params: {id: deal.company.id}}"
-              class="absolute top-0 right-0 company-link"
-            >
-              <svg-share/>
-            </router-link>
-          </template>
+            <a class="dropdown-toggle w-5 h-5 block">
+              <svg-more-horizontal color="gray" width="14"/>
+            </a>
+            <template #popper>
+              <div class="dropdown-menu">
+                <div class="dropdown-content">
+                  <router-link
+                    :to="{name: 'crm-company', params: {id: deal.company.id}}"
+                    class="dropdown-item company-link"
+                  >
+                    Перейти к компании
+                  </router-link>
+                  <div
+                    @click="detachCompany"
+                    class="dropdown-item"
+                  >
+                    Отсоединить компанию
+                  </div>
+                </div>
+              </div>
+
+            </template>
+          </v-dropdown>
         </div>
         <div class="col-span-1 text-gray-400">ИНН</div>
         <div class="col-span-2">
@@ -316,10 +340,12 @@ import SvgLink from "@app/components/svg/SvgLink.vue";
 import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import SvgShare from "@app/components/svg/SvgShare.vue";
+import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 
 export default {
   name: "InfoBlock",
   components: {
+    YoInputDropDownV2,
     SvgShare,
     ContactValues, SvgXCircle, SvgLink, SvgMoreHorizontal, SvgCirclePlus, YoGroupedSelect, YoOgrn, YoSelect
   },
@@ -353,6 +379,7 @@ export default {
   methods: {
     ...mapMutations({
       fillDeal: 'deal/fillDeal',
+      resetCompany: 'deal/resetCompany',
       addContactFromBlueprint: 'deal/addContactFromBlueprint',
       deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
     }),
@@ -381,6 +408,28 @@ export default {
     },
     deleteContact(index) {
       this.deleteEntityContactByIndex(index)
+    },
+    asyncFind(query) {
+      this.isLoading = true
+      this.options = []
+      setTimeout(() => {
+        for (const value of this.remoteOptions) {
+          if (value.name.includes(query)) {
+            this.options.push(value)
+          }
+        }
+        this.isLoading = false
+      }, 2000)
+    },
+    searchCompanies(query) {
+      if (!String(query).trim()) {
+        return Promise.resolve([])
+      }
+      return CrmService.searchCompanies(query)
+        .then(list => list)
+    },
+    detachCompany() {
+      this.resetCompany()
     },
   }
 }

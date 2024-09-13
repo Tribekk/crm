@@ -54,7 +54,8 @@
             <td v-if="$store.getters['user/hasPermission']('users.role-read')" data-col-name="role">
               <template v-if="user.roles">
                 <div v-if="user.roles.length > 0" class="tag-list">
-                  <div v-for="role in user.roles" :key="'user-'+user.id +'-' + role.id" class="tag tag-sm bg-primary mt-1">
+                  <div v-for="role in user.roles" :key="'user-'+user.id +'-' + role.id"
+                       class="tag tag-sm bg-primary mt-1">
                     {{ getRoleTitle(role.id) }}
                   </div>
                 </div>
@@ -124,8 +125,8 @@
 </template>
 
 <script>
-import { phoneFilter } from "@app/util/filters";
-import { parseISO, format } from 'date-fns'
+import {phoneFilter} from "@app/util/filters";
+import {format, parseISO} from 'date-fns'
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import SvgUserX from "@app/components/svg/SvgUserX.vue";
 import SvgUserPlus from "@app/components/svg/SvgUserPlus.vue";
@@ -136,8 +137,6 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import tableFilterMixin from "@app/mixins/table-filter";
 import ApiPermissionService from "@/js/api/PermissionService";
-import Server from "@app/util/Server";
-import qs from "qs";
 import SvgMail from "@app/components/svg/SvgMail.vue";
 import SvgPhone from "@app/components/svg/SvgPhone.vue";
 import SvgUser from "@app/components/svg/SvgUser.vue";
@@ -179,17 +178,17 @@ export default {
     this.blockWatcher = true;
     this.loadRoleList();
     /*const localFilter = JSON.parse(localStorage.getItem(this.cacheName + '.filter'));
-    const localSort = JSON.parse(localStorage.getItem(this.cacheName + '.sort'));
+     const localSort = JSON.parse(localStorage.getItem(this.cacheName + '.sort'));
 
-    this.filter.email = localFilter?.email || this.filter.email;
-    this.filter.name = localFilter?.name || this.filter.name;
-    this.filter.hideBlock = localFilter?.hideBlock || this.filter.hideBlock;
-    this.filter.roles = localFilter?.roles || this.filter.roles;
-    this.filter.types = localFilter?.types || this.filter.types;
+     this.filter.email = localFilter?.email || this.filter.email;
+     this.filter.name = localFilter?.name || this.filter.name;
+     this.filter.hideBlock = localFilter?.hideBlock || this.filter.hideBlock;
+     this.filter.roles = localFilter?.roles || this.filter.roles;
+     this.filter.types = localFilter?.types || this.filter.types;
 
-    this.sort = localSort ? {...localSort} : {...this.defaultSort};
+     this.sort = localSort ? {...localSort} : {...this.defaultSort};
 
-    this.synchronizeQueryFilter();*/
+     this.synchronizeQueryFilter();*/
     await this.loadItems()
     this.blockWatcher = false;
   },
@@ -237,7 +236,7 @@ export default {
     },
 
     getUserTypeName(slug) {
-      return Object.values(UserTypeEnum).find(item => item.key === slug).title
+      return Object.values(UserTypeEnum).find(item => item.key === slug)?.title || '-';
     },
 
     getRoleTitle(role) {

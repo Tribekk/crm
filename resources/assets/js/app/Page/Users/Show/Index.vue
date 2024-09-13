@@ -118,7 +118,7 @@ export default {
       }
     },
     getUserTypeName(slug) {
-      return Object.values(UserTypeEnum).find(item => item.key === slug).title
+      return Object.values(UserTypeEnum).find(item => item.key === slug)?.title || '-';
     },
     async getUserToken() {
       ApiUserService.getUserToken(this.$route.params.id)

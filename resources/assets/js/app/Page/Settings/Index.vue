@@ -159,7 +159,7 @@ export default {
   },
   methods: {
     getUserTypeName(slug) {
-      return Object.values(UserTypeEnum).find(item => item.key === slug).title;
+      return Object.values(UserTypeEnum).find(item => item.key === slug)?.title || '-';
     },
     upload(e) {
       const file = e.target.files[0];

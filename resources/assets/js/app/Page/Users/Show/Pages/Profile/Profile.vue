@@ -5,10 +5,10 @@
       <additional-info v-if="user.admin" :admin="user.admin"/>
     </div>
     <div
-      v-if="hasAdminRole"
+      v-if="user && hasAdminRole"
       class="box p-5 mt-5"
     >
-      <department-info/>
+      <department-info :user="user" @update="onUpdate"/>
     </div>
   </div>
 </template>

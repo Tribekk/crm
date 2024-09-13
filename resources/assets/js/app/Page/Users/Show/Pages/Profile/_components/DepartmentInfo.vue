@@ -31,11 +31,12 @@ import {mapGetters, mapMutations} from "vuex";
 export default {
   name: "DepartmentInfo",
   components: {YoSelect},
+  props: {
+    user: {
+      required: true
+    }
+  },
   computed: {
-    ...mapGetters({
-      'userId': 'user/id',
-      'currentDepartmentId': 'user/departmentId',
-    }),
     isEditable() {
       return this.$store.getters['user/hasPermission'](['users.update'])
     },
@@ -43,7 +44,7 @@ export default {
       return this.rawDepartments.map(item => ({label: item.title, value: item.id}))
     },
     shouldDisplayResetButton() {
-      return this.currentDepartmentId !== this.departmentId
+      return this.user.departmentId !== this.departmentId;
     },
   },
   data() {
@@ -54,8 +55,7 @@ export default {
   },
   created() {
     this.loadDepartments()
-
-    this.departmentId = this.currentDepartmentId
+    this.departmentId = this.user.departmentId;
   },
   methods: {
     ...mapMutations({
@@ -65,13 +65,14 @@ export default {
       return ApiDepartmentService.getDepartments().then(list => this.rawDepartments = list)
     },
     save() {
-      return ApiUserService.attachToDepartment(this.userId, this.departmentId).then(() => {
-        this.setDepartmentId(this.departmentId)
-        this.$toast.success('Успешно')
+      return ApiUserService.attachToDepartment(this.user.id, this.departmentId).then(() => {
+        this.setDepartmentId(this.departmentId);
+        this.$toast.success('Успешно');
+        this.$emit('update', { ...this.user, departmentId: this.departmentId });
       })
     },
     reset() {
-      this.departmentId = this.currentDepartmentId
+      this.departmentId = this.user.departmentId;
     }
   },
 }

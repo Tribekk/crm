@@ -42,6 +42,7 @@ class UserWithRoleResources extends JsonResource
             'blocked' => $this->is_blocked,
             'createdAt' => $this->created_at,
             'roles' => $this->roles->pluck('name'),
+            'departmentId' => $this->department_id,
         ];
 
 

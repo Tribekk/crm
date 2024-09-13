@@ -34,7 +34,8 @@ class UserListItemResources extends JsonResource
             'blocked' => $this->is_blocked,
             'roles' => $this->roles,
             'createdAt' => $this->created_at,
+            'departmentId' => $this->department_id,
         ];
     }
-    
+
 }

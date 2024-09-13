@@ -7,6 +7,7 @@ use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
 use Illuminate\Contracts\Database\Query\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 
 class CompanyRepository extends AbstractRepository
 {
@@ -29,6 +30,17 @@ class CompanyRepository extends AbstractRepository
         $company = $this->findByCriteria(compact('inn', 'ogrn'));
 
         return $company;
+    }
+
+    public function searchByName(string $query, int $limit = 10): Collection
+    {
+        return $this->getQuery()
+            ->whereHas('entity', function (EloquentBuilder $builder) use ($query) {
+                $builder->where('full_name', 'ilike', "%{$query}%");
+                $builder->orWhere('short_name', 'ilike', "%{$query}%");
+            })
+            ->limit($limit)
+            ->get();
     }
 
     public function getHistory(CrmCompany $company): Collection

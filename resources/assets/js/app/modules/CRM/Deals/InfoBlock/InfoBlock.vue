@@ -1,6 +1,9 @@
 <template>
-  <div class="left-block flex flex-col overflow-y-auto">
-    <div class="flex-grow-1">
+  <div
+    class="left-block flex flex-col overflow-y-auto relative"
+    :class="leftBlockClasses"
+  >
+    <div class="overflow-y-auto inputs-section h-full">
       <div class="p-4 bg-primary">
         <div class="text-xl">{{ deal.title }}</div>
         <div
@@ -158,21 +161,45 @@
         </div>
         <div class="col-span-1 text-gray-400">Наименование</div>
         <div class="col-span-2 relative">
-          <yo-input
-            v-model="deal.company.entity.fullName"
+          <yo-input-drop-down-v2
+            v-model="deal.company"
+            :is-filterable="false"
+            :is-expandable-on-empty-result="false"
+            :remote-search="searchCompanies"
+            :has-arrow="false"
+            value-key="id"
+            label-key="entity.fullName"
             placeholder="Введите наименование"
           />
-          <template
+
+          <v-dropdown
             v-if="deal.company.id"
+            :placement="'bottom-end'"
+            class="inline-block absolute top-0 right-0"
           >
-            <router-link
-              v-tooltip="'Перейти в компанию'"
-              :to="{name: 'crm-company', params: {id: deal.company.id}}"
-              class="absolute top-0 right-0 company-link"
-            >
-              <svg-share/>
-            </router-link>
-          </template>
+            <a class="dropdown-toggle w-5 h-5 block">
+              <svg-more-horizontal color="gray" width="14"/>
+            </a>
+            <template #popper>
+              <div class="dropdown-menu">
+                <div class="dropdown-content">
+                  <router-link
+                    :to="{name: 'crm-company', params: {id: deal.company.id}}"
+                    class="dropdown-item company-link"
+                  >
+                    Перейти к компании
+                  </router-link>
+                  <div
+                    @click="detachCompany"
+                    class="dropdown-item"
+                  >
+                    Отсоединить компанию
+                  </div>
+                </div>
+              </div>
+
+            </template>
+          </v-dropdown>
         </div>
         <div class="col-span-1 text-gray-400">ИНН</div>
         <div class="col-span-2">
@@ -292,10 +319,18 @@
       </div>
 
     </div>
-    <div class="p-4">
+    <div
+      v-if="shouldDisplayActions"
+      class="p-4 bg-primary absolute bottom-0 w-full flex gap-2"
+    >
       <yo-button
-        @click="saveDeal"
+        @click="performSave"
         label="Сохранить"
+        class-list="btn-sm bg-white text-black"
+      />
+      <yo-button
+        @click="performReset"
+        label="Отмена"
         class-list="btn-sm"
       />
     </div>
@@ -316,10 +351,12 @@ import SvgLink from "@app/components/svg/SvgLink.vue";
 import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import SvgShare from "@app/components/svg/SvgShare.vue";
+import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 
 export default {
   name: "InfoBlock",
   components: {
+    YoInputDropDownV2,
     SvgShare,
     ContactValues, SvgXCircle, SvgLink, SvgMoreHorizontal, SvgCirclePlus, YoGroupedSelect, YoOgrn, YoSelect
   },
@@ -329,15 +366,22 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
+      isNewDeal: 'deal/isNewDeal',
       board: 'deal/board',
       assignableUsers: 'deal/assignableUsers',
+      isDealModified: 'deal/isDealModified',
       departments: 'departments',
     }),
     states() {
       return this.board.states.map(item => ({label: item.title, value: item.id}));
     },
-    isNewDeal() {
-      return this.deal.id === undefined;
+    shouldDisplayActions() {
+      return this.isDealModified
+    },
+    leftBlockClasses() {
+      return {
+        'left-block__is-modified': this.isDealModified,
+      }
     },
   },
   created() {
@@ -353,22 +397,21 @@ export default {
   methods: {
     ...mapMutations({
       fillDeal: 'deal/fillDeal',
+      resetCompany: 'deal/resetCompany',
       addContactFromBlueprint: 'deal/addContactFromBlueprint',
       deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
+      resetDealToOriginal: 'deal/resetDealToOriginal',
     }),
     ...mapActions({
       loadAssignableUsers: 'deal/loadAssignableUsers',
       loadDealHistory: 'deal/loadDealHistory',
+      saveDeal: 'deal/saveDeal',
     }),
-    async saveDeal() {
+    async performSave() {
       try {
+        await this.saveDeal()
         if (this.isNewDeal) {
-          const deal = await CrmService.createDeal(this.deal)
-          this.fillDeal(deal)
           await this.$router.replace({name: 'crm-deal', params: {id: deal.id}})
-        } else {
-          const deal = await CrmService.updateDeal(this.deal.id, this.deal)
-          this.fillDeal(deal)
         }
       } catch (e) {
         return handleRequestException(e, this.$toast, true)
@@ -376,11 +419,24 @@ export default {
       this.$toast.success('Успешно')
       await this.loadDealHistory();
     },
+    performReset() {
+      this.resetDealToOriginal()
+    },
     addContact() {
       this.addContactFromBlueprint()
     },
     deleteContact(index) {
       this.deleteEntityContactByIndex(index)
+    },
+    searchCompanies(query) {
+      if (!String(query).trim()) {
+        return Promise.resolve([])
+      }
+      return CrmService.searchCompanies(query)
+        .then(list => list)
+    },
+    detachCompany() {
+      this.resetCompany()
     },
   }
 }

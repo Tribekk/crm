@@ -28,6 +28,12 @@ export default class CrmService {
     })
   }
 
+  static async searchCompanies(name) {
+    return await Server.get(`crm/v1/companies/search?name=${name}`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async deleteCompany(companyId) {
     return await Server.delete(`crm/v1/company/${companyId}`).then((response) => {
       return Promise.resolve(response.data.data);

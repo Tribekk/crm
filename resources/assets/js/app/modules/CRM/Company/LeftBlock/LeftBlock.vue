@@ -1,6 +1,9 @@
 <template>
-  <div class="left-block flex flex-col overflow-y-auto">
-    <div class="flex-grow-1">
+  <div
+    class="left-block flex flex-col overflow-y-auto relative"
+    :class="leftBlockClasses"
+  >
+    <div class="overflow-y-auto inputs-section h-full">
       <div class="p-4 bg-primary">
         <div class="text-xl deal-title">{{ company.entity.fullName }}</div>
         <div
@@ -140,10 +143,18 @@
       </div>
 
     </div>
-    <div class="p-4">
+    <div
+      v-if="shouldDisplayActions"
+      class="p-4 bg-primary absolute bottom-0 w-full flex gap-2"
+    >
       <yo-button
-        @click="saveCompany"
+        @click="performSave"
         label="Сохранить"
+        class-list="btn-sm bg-white text-black"
+      />
+      <yo-button
+        @click="performReset"
+        label="Отмена"
         class-list="btn-sm"
       />
     </div>
@@ -159,7 +170,6 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {handleRequestException} from "@app/util/helper";
-import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "LeftBlock",
@@ -167,15 +177,26 @@ export default {
   computed: {
     ...mapGetters({
       company: 'company/company',
+      isCompanyModified: 'company/isCompanyModified',
     }),
+    shouldDisplayActions() {
+      return this.isCompanyModified
+    },
+    leftBlockClasses() {
+      return {
+        'left-block__is-modified': this.isCompanyModified,
+      }
+    },
   },
   methods: {
     ...mapMutations({
       addContactFromBlueprint: 'company/addContactFromBlueprint',
       deleteEntityContactByIndex: 'company/deleteEntityContactByIndex',
+      resetCompanyToOriginal: 'company/resetCompanyToOriginal',
     }),
     ...mapActions({
       loadCompanyHistory: 'company/loadCompanyHistory',
+      saveCompany: 'company/saveCompany',
     }),
     addContact() {
       this.addContactFromBlueprint()
@@ -183,14 +204,17 @@ export default {
     deleteContact(index) {
       this.deleteEntityContactByIndex(index)
     },
-    async saveCompany() {
+    async performSave() {
       try {
-        await CrmService.updateCompany(this.company.id, this.company.entity)
-        this.loadCompanyHistory(this.company.id)
+        await this.saveCompany()
       } catch (e) {
         return handleRequestException(e, this.$toast, true)
       }
       this.$toast.success('Успешно')
+      await this.loadCompanyHistory(this.company.id)
+    },
+    performReset() {
+      this.resetCompanyToOriginal()
     },
   }
 }

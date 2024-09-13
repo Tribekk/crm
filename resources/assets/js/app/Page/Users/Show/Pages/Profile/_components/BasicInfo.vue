@@ -42,19 +42,14 @@
         <div class="col-12 col-md-6 ">
           <div class="form-group">
             <label for="middleName">Отчество</label>
-            <validation-provider name="middleName" rules="required" v-slot="v">
-              <input
-                v-model="user.middleName"
-                :class="{_error:v.failed}"
-                :disabled="!isEditable"
-                rules="required"
-                type="text"
-                class="form-control"
-                id="middleName"
-                autocomplete="off"
-              >
-              <span class="error_text">{{ v.errors[0] }}</span>
-            </validation-provider>
+            <input
+              v-model="user.middleName"
+              :disabled="!isEditable"
+              type="text"
+              class="form-control"
+              id="middleName"
+              autocomplete="off"
+            >
           </div>
         </div>
         <div class="col-12 col-md-3">
@@ -108,6 +103,7 @@
               option-key="title"
               value-key="timezone"
               :options="timezones"
+              autocomplete="off"
             />
           </div>
         </div>

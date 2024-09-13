@@ -41,17 +41,12 @@
 
           <div class="col-span-12 lg:col-span-4">
             <label class="form-label" for="middleName">Отчество</label>
-            <validation-provider name="middleName" rules="required" v-slot="v">
-              <input
-                v-model="user.middleName"
-                :class="{_error:v.failed}"
-                class="form-control"
-                type="text"
-                id="middleName"
-              >
-              <span class="error_text">{{ v.errors[0] }}</span>
-            </validation-provider>
-
+            <input
+              v-model="user.middleName"
+              class="form-control"
+              type="text"
+              id="middleName"
+            >
           </div>
           <div class="col-span-12 lg:col-span-6">
             <label class="form-label" for="gender">Пол</label>
@@ -84,6 +79,7 @@
               value-key="timezone"
               :options="timezones"
               @input="timezoneOnChange"
+              autocomplete="off"
             />
           </div>
 

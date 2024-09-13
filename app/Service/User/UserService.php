@@ -55,7 +55,7 @@ class UserService
         $newUserData = [
             'last_name' => $data->lastName,
             'first_name' => $data->firstName,
-            'middle_name' => $data->middleName,
+            'middle_name' => $data->middleName ?? null,
             'fio' => Helper::uniteFio($data->firstName, $data->lastName, $data->middleName),
             'gender' => $data->gender,
             'phone' => $data->phone,
@@ -65,7 +65,7 @@ class UserService
         if (!empty($data->password)) {
             $newUserData['password'] = Hash::make($data->password);
         }
-        $user->update(Helper::removeNullableValue($newUserData));
+        $user->update($newUserData);
 
         return $user;
     }

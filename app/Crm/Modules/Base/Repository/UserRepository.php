@@ -17,6 +17,9 @@ class UserRepository extends AbstractRepository
     {
         return $this->getQuery()
             ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
-            ->with('department')->get();
+            ->leftJoin('departments', 'departments.id', '=', 'users.department_id')
+            ->orderBy('departments.created_at')
+            ->orderBy('users.created_at')
+            ->get();
     }
 }

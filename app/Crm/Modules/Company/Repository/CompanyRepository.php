@@ -32,6 +32,15 @@ class CompanyRepository extends AbstractRepository
         return $company;
     }
 
+    /**
+     * @param array $ids
+     * @return Collection<CrmCompany>
+     */
+    public function findByIds(array $ids): Collection
+    {
+        return $this->getQuery()->whereIn('id', $ids)->get();
+    }
+
     public function searchByName(string $query, int $limit = 10): Collection
     {
         return $this->getQuery()

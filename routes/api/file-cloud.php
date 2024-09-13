@@ -1,0 +1,20 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Modules\FileCloud\Http\Controllers\CompanyBasedController;
+
+Route::group(['middleware' => 'auth:sanctum'], static function () {
+    Route::prefix('cloud')->name('cloud.')->group(function () {
+        Route::prefix('company-based')->name('company-based.')->group(function () {
+            Route::prefix('{department?}/{user?}/{company?}')->group(function () {
+                Route::get('', [CompanyBasedController::class, 'listContent'])->name('content.list');
+            });
+            Route::prefix('{department}/{user}/{company}')->group(function () {
+                Route::post('', [CompanyBasedController::class, 'createCompanyFolder'])->name('create');
+                Route::post('{fileName}', [CompanyBasedController::class, 'uploadFile'])->name('file.put');
+                Route::get('{fileName}', [CompanyBasedController::class, 'downloadFile'])->name('file.get');
+                Route::delete('{fileName}', [CompanyBasedController::class, 'deleteFile'])->name('file.delete');
+            });
+        });
+    });
+});

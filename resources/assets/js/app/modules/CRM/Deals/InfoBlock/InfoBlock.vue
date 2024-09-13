@@ -1,6 +1,9 @@
 <template>
-  <div class="left-block flex flex-col overflow-y-auto">
-    <div class="flex-grow-1">
+  <div
+    class="left-block flex flex-col overflow-y-auto relative"
+    :class="leftBlockClasses"
+  >
+    <div class="overflow-y-auto inputs-section h-full">
       <div class="p-4 bg-primary">
         <div class="text-xl">{{ deal.title }}</div>
         <div
@@ -316,10 +319,18 @@
       </div>
 
     </div>
-    <div class="p-4">
+    <div
+      v-if="shouldDisplayActions"
+      class="p-4 bg-primary absolute bottom-0 w-full flex gap-2"
+    >
       <yo-button
-        @click="saveDeal"
+        @click="performSave"
         label="Сохранить"
+        class-list="btn-sm bg-white text-black"
+      />
+      <yo-button
+        @click="performReset"
+        label="Отмена"
         class-list="btn-sm"
       />
     </div>
@@ -355,15 +366,22 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
+      isNewDeal: 'deal/isNewDeal',
       board: 'deal/board',
       assignableUsers: 'deal/assignableUsers',
+      isDealModified: 'deal/isDealModified',
       departments: 'departments',
     }),
     states() {
       return this.board.states.map(item => ({label: item.title, value: item.id}));
     },
-    isNewDeal() {
-      return this.deal.id === undefined;
+    shouldDisplayActions() {
+      return this.isDealModified
+    },
+    leftBlockClasses() {
+      return {
+        'left-block__is-modified': this.isDealModified,
+      }
     },
   },
   created() {
@@ -382,20 +400,18 @@ export default {
       resetCompany: 'deal/resetCompany',
       addContactFromBlueprint: 'deal/addContactFromBlueprint',
       deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
+      resetDealToOriginal: 'deal/resetDealToOriginal',
     }),
     ...mapActions({
       loadAssignableUsers: 'deal/loadAssignableUsers',
       loadDealHistory: 'deal/loadDealHistory',
+      saveDeal: 'deal/saveDeal',
     }),
-    async saveDeal() {
+    async performSave() {
       try {
+        await this.saveDeal()
         if (this.isNewDeal) {
-          const deal = await CrmService.createDeal(this.deal)
-          this.fillDeal(deal)
           await this.$router.replace({name: 'crm-deal', params: {id: deal.id}})
-        } else {
-          const deal = await CrmService.updateDeal(this.deal.id, this.deal)
-          this.fillDeal(deal)
         }
       } catch (e) {
         return handleRequestException(e, this.$toast, true)
@@ -403,23 +419,14 @@ export default {
       this.$toast.success('Успешно')
       await this.loadDealHistory();
     },
+    performReset() {
+      this.resetDealToOriginal()
+    },
     addContact() {
       this.addContactFromBlueprint()
     },
     deleteContact(index) {
       this.deleteEntityContactByIndex(index)
-    },
-    asyncFind(query) {
-      this.isLoading = true
-      this.options = []
-      setTimeout(() => {
-        for (const value of this.remoteOptions) {
-          if (value.name.includes(query)) {
-            this.options.push(value)
-          }
-        }
-        this.isLoading = false
-      }, 2000)
     },
     searchCompanies(query) {
       if (!String(query).trim()) {

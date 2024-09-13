@@ -4,6 +4,7 @@ import _ from 'lodash';
 const getDefaultState = () => {
   return {
     deal: {},
+    originalDeal: {},
     dealHistory: [],
     board: {},
     assignableUsers: [],
@@ -45,9 +46,12 @@ export default {
     isDealLoaded: state => Object.values(state.deal).length > 0,
     isBoardLoaded: state => state.board.id !== undefined,
     assignableUsers: state => state.assignableUsers,
+    isNewDeal: state => state.deal.id === undefined,
+    isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal)
   },
   mutations: {
     fillDeal: (state, payload) => state.deal = payload,
+    fillOriginalDeal: (state, payload) => state.originalDeal = payload,
     fillDealHistory: (state, payload) => state.dealHistory = payload,
     fillBoard: (state, payload) => state.board = payload,
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
@@ -59,6 +63,9 @@ export default {
     resetCompany: state => {
       state.deal.company = _.cloneDeep(state.dealBlueprint.company)
     },
+    resetDealToOriginal: state => {
+      state.deal = _.cloneDeep(state.originalDeal)
+    },
     addContactFromBlueprint: state => {
       const contact = _.cloneDeep(state.contactBlueprint)
       state.deal.company.entity.contacts.push(contact)
@@ -69,7 +76,10 @@ export default {
   actions: {
     loadDeal({commit}, dealId) {
       return CrmService.getDeal(dealId)
-        .then(deal => commit('fillDeal', deal))
+        .then(deal => {
+          commit('fillDeal', deal)
+          commit('fillOriginalDeal', _.cloneDeep(deal))
+        })
     },
     loadAssignableUsers({commit}) {
       return CrmService.getAssignableUsers()
@@ -82,6 +92,16 @@ export default {
     loadDealHistory({getters, commit}) {
       return CrmService.getDealHistory(getters.deal.id)
         .then(history => commit('fillDealHistory', history));
+    },
+    async saveDeal({commit, getters}) {
+      let deal = null
+      if (getters.isNewDeal) {
+        deal = await CrmService.createDeal(getters.deal)
+      } else {
+        deal = await CrmService.updateDeal(getters.deal.id, getters.deal)
+      }
+      commit('fillDeal', deal)
+      commit('fillOriginalDeal', deal)
     },
   }
 }

@@ -8,7 +8,7 @@ class UpdateUser
 {
     public string $lastName;
     public string $firstName;
-    public string $middleName;
+    public ?string $middleName;
     public string $gender;
     public string $email;
     public ?string $timezone;

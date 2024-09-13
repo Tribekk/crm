@@ -64,18 +64,14 @@
         <div class="col-12 col-md-3">
           <div class="form-group">
             <label for="phone">Телефон</label>
-            <validation-provider name="phone" rules="required" v-slot="v">
-              <input
-                v-model="user.phone"
-                :class="{_error:v.failed}"
-                :disabled="!isEditable"
-                type="text"
-                class="form-control"
-                id="phone"
-                autocomplete="off"
-              >
-              <span class="error_text">{{ v.errors[0] }}</span>
-            </validation-provider>
+            <input
+              v-model="user.phone"
+              :disabled="!isEditable"
+              type="text"
+              class="form-control"
+              id="phone"
+              autocomplete="off"
+            >
           </div>
         </div>
         <div class="col-12 col-md-3">
@@ -225,8 +221,9 @@ export default {
       try {
         const result = await ApiUserService.update(this.user.id, this.user);
         if (result) {
-          this.originuser = {...this.user};
+          this.originuser = { ...this.user, ...result };
           this.$toast.success('Изменения сохранены');
+          this.$emit('update', this.originuser);
         }
       } catch(e) {
         console.error(e);

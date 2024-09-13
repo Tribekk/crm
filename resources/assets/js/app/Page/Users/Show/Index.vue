@@ -71,6 +71,7 @@
 
         <router-view
           :user="user"
+          @update="onUpdate"
         />
 
       </template>
@@ -126,6 +127,9 @@ export default {
           this.$clipboard(window.location.origin + '/auth/token/' + response.hash)
           this.$toast.success('Ссылка скопирована!')
         })
+    },
+    onUpdate(user) {
+      this.user = { ...user };
     },
   },
 }

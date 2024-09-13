@@ -4,9 +4,9 @@ namespace App\Helpers;
 
 use App\Enums\GenderEnum;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 /**
  * Class Helper
@@ -15,6 +15,30 @@ use Illuminate\Support\Facades\Hash;
  */
 class Helper
 {
+    /**
+     * Объединение ФИО клиента
+     *
+     * @param string|null $firstname
+     * @param string|null $lastname
+     * @param string|null $middlename
+     *
+     * @return string|null
+     */
+    public static function uniteFio(?string $firstname = null, ?string $lastname = null, ?string $middlename = null): ?string
+    {
+        $fio = [];
+        if (!empty(trim($firstname))) {
+            $fio[] = trim($firstname);
+        }
+        if (!empty(trim($lastname))) {
+            $fio[] = trim($lastname);
+        }
+        if (!empty(trim($middlename))) {
+            $fio[] = trim($middlename);
+        }
+        return empty($fio) ? null : implode(' ', $fio);
+    }
+
     /**
      * Разбиение ФИО клиента
      *
@@ -39,11 +63,12 @@ class Helper
 
     /**
      * Разбиение ФИО ИП клиента
-     * @example Индивидуальный предприниматель Васин Вася
      *
      * @param string $fio
      *
      * @return array
+     * @example Индивидуальный предприниматель Васин Вася
+     *
      */
     public static function parseFioIpClient(string $fio): array
     {
@@ -330,7 +355,7 @@ class Helper
     /**
      * Форматировать числовой тип данных
      *
-     * @param $number
+     * @param     $number
      * @param int $decimals
      *
      * @return string
@@ -338,8 +363,8 @@ class Helper
     public static function formatSum($number, int $decimals = 2): string
     {
         try {
-            if (is_string($number)){
-                $number = str_replace(',','.',$number);
+            if (is_string($number)) {
+                $number = str_replace(',', '.', $number);
             }
 
             return number_format((float)$number, $decimals, ',', ' ');
@@ -354,6 +379,7 @@ class Helper
      *
      * @param array $array1
      * @param array $array2
+     *
      * @return array
      */
     public static function arrayMergeRecursiveDistinct(array &$array1, array &$array2): array

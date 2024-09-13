@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="box p-5 mt-5">
-      <basic-info v-if="user" :user="user"/>
+      <basic-info v-if="user" :user="user" @update="onUpdate"/>
       <additional-info v-if="user.admin" :admin="user.admin"/>
     </div>
     <div
@@ -41,6 +41,9 @@ export default {
     }
   },
   methods: {
+    onUpdate(user) {
+      this.$emit('update', user);
+    },
   },
 }
 </script>

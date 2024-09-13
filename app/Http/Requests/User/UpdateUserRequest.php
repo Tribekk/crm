@@ -11,7 +11,10 @@ use Illuminate\Foundation\Http\FormRequest;
 /**
  * Class UpdateUserRequest
  *
- * @property-read string $fio
+ * @property-read string $lastName
+ * @property-read string $firstName
+ * @property-read string $middleName
+ * @property-read string $gender
  * @property-read string $email
  * @property-read string $phone
  * @property-read string $password
@@ -40,10 +43,10 @@ class UpdateUserRequest extends FormRequest
         return [
             'lastName' => 'sometimes|string|max:50',
             'firstName' => 'sometimes|string|max:50',
-            'middleName' => 'sometimes|string|max:50',
+            'middleName' => 'nullable|string|max:50',
             'gender' => 'nullable|string|max:50',
-            'email' => "sometimes|string|email|unique:users,email,$this->id,id",
-            'phone' => 'sometimes|string',
+            'email' => "sometimes|string|email|unique:users,email,{$this->id},id",
+            'phone' => 'nullable|string',
             'timezone' => ['nullable', 'timezone'],
             'password' => ['sometimes', 'nullable', 'string', 'min:6'],
             'passwordConfirmation' => ['required_with:password', 'nullable', 'string', 'min:6', 'same:password'],

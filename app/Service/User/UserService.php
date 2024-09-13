@@ -56,6 +56,7 @@ class UserService
             'last_name' => $data->lastName,
             'first_name' => $data->firstName,
             'middle_name' => $data->middleName,
+            'fio' => Helper::uniteFio($data->firstName, $data->lastName, $data->middleName),
             'gender' => $data->gender,
             'phone' => $data->phone,
             'email' => $data->email,

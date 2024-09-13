@@ -78,7 +78,7 @@ class UserService
     public function create(CreateUser $data): User
     {
         $user = new User();
-        $fio = Helper::getFioClient($user->fio ?? '');
+        $fio = Helper::getFioClient($data->fio ?? '');
         $user->last_name = $fio['lastName'] ?? null;
         $user->first_name = $fio['firstName'] ?? null;
         $user->middle_name = $fio['middleName'] ?? null;

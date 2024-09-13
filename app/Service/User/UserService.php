@@ -78,11 +78,11 @@ class UserService
     public function create(CreateUser $data): User
     {
         $user = new User();
-        $user->fio = $data->fio;
         $fio = Helper::getFioClient($user->fio ?? '');
         $user->last_name = $fio['lastName'] ?? null;
         $user->first_name = $fio['firstName'] ?? null;
         $user->middle_name = $fio['middleName'] ?? null;
+        $user->fio = Helper::uniteFio($fio['firstName'] ?? null, $fio['lastName'] ?? null, $fio['middleName'] ?? null);
         $user->phone = $data->phone!== null ? preg_replace("/[^0-9]/", '', $data->phone) : null;
         $user->email = strtolower($data->email);
         $user->password = Hash::make($data->password);

@@ -27,11 +27,11 @@ class Helper
     public static function uniteFio(?string $firstname = null, ?string $lastname = null, ?string $middlename = null): ?string
     {
         $fio = [];
-        if (!empty(trim($firstname))) {
-            $fio[] = trim($firstname);
-        }
         if (!empty(trim($lastname))) {
             $fio[] = trim($lastname);
+        }
+        if (!empty(trim($firstname))) {
+            $fio[] = trim($firstname);
         }
         if (!empty(trim($middlename))) {
             $fio[] = trim($middlename);

@@ -2,7 +2,7 @@ import CrmService from "../../../api/CRM/CrmService";
 import _ from 'lodash';
 
 const getDefaultState = () => {
-  return {
+  const data = {
     company: {
       entity: {
         fullName: null,
@@ -11,6 +11,7 @@ const getDefaultState = () => {
         contacts: [],
       },
     },
+    originalCompany: {},
     companyHistory: [],
     assignableUsers: [],
     contactBlueprint: {
@@ -20,6 +21,9 @@ const getDefaultState = () => {
       position: null,
     },
   }
+  data.originalCompany = _.cloneDeep(data.company)
+
+  return data
 }
 
 const state = _.cloneDeep(getDefaultState())
@@ -32,9 +36,11 @@ export default {
     companyHistory: state => state.companyHistory,
     isCompanyLoaded: state => Object.values(state.company).length > 0,
     assignableUsers: state => state.assignableUsers,
+    isCompanyModified: state => JSON.stringify(state.company) !== JSON.stringify(state.originalCompany)
   },
   mutations: {
     fillCompany: (state, payload) => state.company = payload,
+    fillOriginalCompany: (state, payload) => state.originalCompany = payload,
     fillCompanyHistory: (state, payload) => state.companyHistory = payload,
     addContactFromBlueprint: state => {
       const contact = _.cloneDeep(state.contactBlueprint)
@@ -42,12 +48,18 @@ export default {
     },
     deleteEntityContactByIndex: (state, index) => state.company.entity.contacts.splice(index, 1),
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
+    resetCompanyToOriginal: state => {
+      state.company = _.cloneDeep(state.originalCompany)
+    },
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
   },
   actions: {
     loadCompany({commit}, companyId) {
       return CrmService.getCompany(companyId)
-        .then(company => commit('fillCompany', company))
+        .then(company => {
+          commit('fillCompany', company)
+          commit('fillOriginalCompany', _.cloneDeep(company))
+        })
     },
     loadCompanyHistory({getters, commit}, companyId) {
       return CrmService.getCompanyHistory(companyId)
@@ -56,6 +68,10 @@ export default {
     loadAssignableUsers({commit}) {
       return CrmService.getAssignableUsers()
         .then(users => commit('fillAssignableUsers', users));
+    },
+    async saveCompany({commit, getters}) {
+      await CrmService.updateCompany(getters.company.id, getters.company.entity)
+      commit('fillOriginalCompany', _.cloneDeep(getters.company))
     },
   }
 }

@@ -10,7 +10,7 @@
               <span></span>
             </div>
           </div>
-          <a title="PRIZMA, главная страница" class="app-header__logo" id="link-main" href="/app">
+          <a title="Главная страница" class="app-header__logo" id="link-main" href="/app">
             <img src="@/images/logo/logo.png" alt=""/>
           </a>
           <div style="margin-left: auto"  class="ml-auto user-logo mr-2 ml-4 pointer">

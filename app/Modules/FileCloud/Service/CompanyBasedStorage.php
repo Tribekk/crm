@@ -6,10 +6,11 @@ use App\Crm\Models\CrmCompany;
 use App\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Models\Department;
 use App\Models\User;
-use App\Modules\FileCloud\Dto\CompanyBased\Request\DeleteFileDto;
-use App\Modules\FileCloud\Dto\CompanyBased\Request\DownloadFileDto;
+use App\Modules\FileCloud\Dto\CompanyBased\Request\CopyDirectoryDto;
+use App\Modules\FileCloud\Dto\CompanyBased\Request\CopyFilesDto;
+use App\Modules\FileCloud\Dto\CompanyBased\Request\FilePartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\ListContentDto;
-use App\Modules\FileCloud\Dto\CompanyBased\Request\LocationPartialsDto;
+use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\UploadFileDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Response\LocationItemDto;
 use App\Repository\Department\DepartmentRepository;
@@ -25,7 +26,7 @@ class CompanyBasedStorage
     {
     }
 
-    public function createCompanyFolder(LocationPartialsDto $dto): void
+    public function createCompanyFolder(DirectoryPartialsDto $dto): void
     {
         Storage::makeDirectory($dto->toPath());
     }
@@ -55,7 +56,7 @@ class CompanyBasedStorage
         return [];
     }
 
-    public function getFile(DownloadFileDto $dto): ?string
+    public function getFile(FilePartialsDto $dto): ?string
     {
         return Storage::get($dto->toPath());
     }
@@ -65,9 +66,29 @@ class CompanyBasedStorage
         Storage::put($dto->toPath(), $dto->content);
     }
 
-    public function deleteFile(DeleteFileDto $dto): void
+    public function deleteFile(FilePartialsDto $dto): void
     {
         Storage::delete($dto->toPath());
+    }
+
+    public function copyFiles(CopyFilesDto $dto): void
+    {
+        foreach ($dto->sourceFiles as $filePartialsDto) {
+            $targetLocation = $dto->targetDirectory->toPath() . '/' . $filePartialsDto->fileName;
+            Storage::copy($filePartialsDto->toPath(), $targetLocation);
+        }
+    }
+
+    public function copyDirectory(CopyDirectoryDto $dto): void
+    {
+        Storage::makeDirectory($dto->target->toPath() . '/' . $dto->source->companyId);
+
+        $sourceFiles = Storage::files($dto->source->toPath());
+
+        foreach ($sourceFiles as $sourceLocation) {
+            $targetLocation = sprintf('%s/%s/%s', $dto->target->toPath(), $dto->source->companyId, File::basename($sourceLocation));
+            Storage::copy($sourceLocation, $targetLocation);
+        }
     }
 
     /**

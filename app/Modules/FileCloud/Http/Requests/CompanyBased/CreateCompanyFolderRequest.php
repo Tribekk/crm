@@ -3,7 +3,7 @@
 namespace App\Modules\FileCloud\Http\Requests\CompanyBased;
 
 use App\Helpers\Yo;
-use App\Modules\FileCloud\Dto\CompanyBased\Request\LocationPartialsDto;
+use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
 
@@ -24,9 +24,9 @@ class CreateCompanyFolderRequest extends FormRequest
         ];
     }
 
-    public function transform(): LocationPartialsDto
+    public function transform(): DirectoryPartialsDto
     {
-        $dto = new LocationPartialsDto();
+        $dto = new DirectoryPartialsDto();
 
         $dto->departmentId = $this->route('department');
         $dto->userId = $this->route('user');

@@ -15,6 +15,10 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                 Route::get('{fileName}', [CompanyBasedController::class, 'downloadFile'])->name('file.get');
                 Route::delete('{fileName}', [CompanyBasedController::class, 'deleteFile'])->name('file.delete');
             });
+            Route::prefix('copy')->name('copy.')->group(function () {
+                Route::post('directory', [CompanyBasedController::class, 'copyDirectory'])->name('directory');
+                Route::post('files', [CompanyBasedController::class, 'copyFiles'])->name('files');
+            });
         });
     });
 });

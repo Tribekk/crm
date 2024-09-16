@@ -4,6 +4,8 @@ namespace App\Modules\FileCloud\Http\Controllers;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Modules\FileCloud\Http\Requests\CompanyBased\CopyDirectoryRequest;
+use App\Modules\FileCloud\Http\Requests\CompanyBased\CopyFilesRequest;
 use App\Modules\FileCloud\Http\Requests\CompanyBased\CreateCompanyFolderRequest;
 use App\Modules\FileCloud\Http\Requests\CompanyBased\DeleteFileRequest;
 use App\Modules\FileCloud\Http\Requests\CompanyBased\DownloadFileRequest;
@@ -52,6 +54,20 @@ class CompanyBasedController extends Controller
     public function createCompanyFolder(CreateCompanyFolderRequest $request, CompanyBasedStorage $storage): JsonResponse
     {
         $storage->createCompanyFolder($request->transform());
+
+        return ApiResponse::success();
+    }
+
+    public function copyFiles(CopyFilesRequest $request, CompanyBasedStorage $storage): JsonResponse
+    {
+        $storage->copyFiles($request->transform());
+
+        return ApiResponse::success();
+    }
+
+    public function copyDirectory(CopyDirectoryRequest $request, CompanyBasedStorage $storage): JsonResponse
+    {
+        $storage->copyDirectory($request->transform());
 
         return ApiResponse::success();
     }

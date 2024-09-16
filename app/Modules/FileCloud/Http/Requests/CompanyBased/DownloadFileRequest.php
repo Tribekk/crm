@@ -2,7 +2,7 @@
 
 namespace App\Modules\FileCloud\Http\Requests\CompanyBased;
 
-use App\Modules\FileCloud\Dto\CompanyBased\Request\DownloadFileDto;
+use App\Modules\FileCloud\Dto\CompanyBased\Request\FilePartialsDto;
 use Illuminate\Foundation\Http\FormRequest;
 
 class DownloadFileRequest extends FormRequest
@@ -12,9 +12,9 @@ class DownloadFileRequest extends FormRequest
         return [];
     }
 
-    public function transform(): DownloadFileDto
+    public function transform(): FilePartialsDto
     {
-        $dto = new DownloadFileDto();
+        $dto = new FilePartialsDto();
 
         $dto->departmentId = $this->route('department');
         $dto->userId = $this->route('user');

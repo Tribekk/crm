@@ -2,6 +2,6 @@
 
 namespace App\Modules\FileCloud\Dto\CompanyBased\Request;
 
-class ListContentDto extends LocationPartialsDto
+class ListContentDto extends DirectoryPartialsDto
 {
 }

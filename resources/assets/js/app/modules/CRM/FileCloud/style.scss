@@ -1,0 +1,10 @@
+.disk-content {
+  width: 100%;
+  .disk-item {
+    transition: opacity .1s ease-out;
+    flex-basis: 128px;
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+}

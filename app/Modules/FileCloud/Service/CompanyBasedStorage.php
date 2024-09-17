@@ -12,6 +12,7 @@ use App\Modules\FileCloud\Dto\CompanyBased\Request\FilePartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\ListContentDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\UploadFileDto;
+use App\Modules\FileCloud\Dto\CompanyBased\Response\FileItemDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Response\LocationItemDto;
 use App\Repository\Department\DepartmentRepository;
 use Illuminate\Support\Facades\File;
@@ -200,7 +201,8 @@ class CompanyBasedStorage
         return array_map(
             function (string $path) {
                 $baseName = File::basename($path);
-                return new LocationItemDto($baseName, $baseName);
+                $extension = File::extension($path);
+                return new FileItemDto($baseName, $baseName, $extension);
             },
             Storage::files($dto->toPath())
         );

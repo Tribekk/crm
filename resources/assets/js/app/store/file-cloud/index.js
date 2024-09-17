@@ -1,0 +1,113 @@
+import FileCloudService from "../../../api/FileCloud/FileCloudService"
+
+const getDefaultState = () => {
+  return {
+    department: null,
+    user: null,
+    company: null,
+    files: [],
+    isLoading: false,
+  }
+}
+
+const state = getDefaultState()
+
+export default {
+  namespaced: true,
+  state: state,
+  getters: {
+    department: state => state.department,
+    user: state => state.user,
+    company: state => state.company,
+    files: state => state.files,
+    isRootDirectory: state => !state.department,
+    isDepartmentDirectory: state => !!state.department && !state.user,
+    isUserDirectory: state => !!state.user && !state.company,
+    isCompanyDirectory: state => !!state.company,
+    isLoading: state => state.isLoading,
+  },
+  mutations: {
+    setRoot: (state) => {
+      state.department = null;
+      state.user = null;
+      state.company = null;
+    },
+    setDepartment: (state, payload) => {
+      state.department = payload;
+      state.user = null;
+      state.company = null;
+    },
+    setUser: (state, payload) => {
+      state.user = payload;
+      state.company = null;
+    },
+    setCompany: (state, payload) => {
+      state.company = payload;
+    },
+    fillFiles: (state, payload) => {
+      state.files = payload;
+    },
+  },
+  actions: {
+    loadFiles({commit}) {
+      if (!!state.company) {
+        return FileCloudService.getList(
+          state.department.id,
+          state.user.id,
+          state.company.id).then(list => commit('fillFiles', list));
+      }
+      if (!!state.user) {
+        return FileCloudService.getList(
+          state.department.id,
+          state.user.id).then(list => commit('fillFiles', list));
+      }
+      if (!!state.department) {
+        return FileCloudService.getList(
+          state.department.id).then(list => commit('fillFiles', list));
+      }
+      return FileCloudService.getList().then(list => commit('fillFiles', list));
+    },
+    selectRoot: ({commit, dispatch}) => {
+      commit('setRoot');
+      dispatch('loadFiles');
+    },
+    selectDepartment: ({commit, dispatch}, department) => {
+      commit('setDepartment', department);
+      dispatch('loadFiles');
+    },
+    selectUser: ({commit, dispatch}, user) => {
+      commit('setUser', user);
+      dispatch('loadFiles');
+    },
+    selectCompany: ({commit, dispatch}, company) => {
+      commit('setCompany', company);
+      dispatch('loadFiles');
+    },
+    createCompany: ({commit, dispatch}, company) => {
+      FileCloudService.createCompanyFolder(
+        state.department.id,
+        state.user.id,
+        company.id
+      ).then(() => dispatch('loadFiles'));
+    },
+    uploadFile: ({commit, dispatch}, file) => {
+      FileCloudService.upload(
+        state.department.id,
+        state.user.id,
+        state.company.id,
+        file
+      ).then(() => dispatch('loadFiles'));
+    },
+    uploadFiles: async ({commit, dispatch}, files) => {
+      for (let i = 0; i < files.length; i++) {
+        await FileCloudService.upload(
+          state.department.id,
+          state.user.id,
+          state.company.id,
+          files[i]
+        ).then();
+      }
+      dispatch('loadFiles');
+    },
+  }
+}

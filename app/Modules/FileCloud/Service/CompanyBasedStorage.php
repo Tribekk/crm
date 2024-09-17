@@ -202,7 +202,7 @@ class CompanyBasedStorage
             function (string $path) {
                 $baseName = File::basename($path);
                 $extension = File::extension($path);
-                return new FileItemDto($baseName, $baseName, $extension);
+                return new FileItemDto($baseName, $baseName, strtolower($extension));
             },
             Storage::files($dto->toPath())
         );

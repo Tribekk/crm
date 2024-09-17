@@ -101,7 +101,7 @@ export default {
         deal = await CrmService.updateDeal(getters.deal.id, getters.deal)
       }
       commit('fillDeal', deal)
-      commit('fillOriginalDeal', deal)
+      commit('fillOriginalDeal', _.cloneDeep(deal))
     },
   }
 }

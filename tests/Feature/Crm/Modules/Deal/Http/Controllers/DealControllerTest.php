@@ -19,12 +19,13 @@ use Database\Factories\DepartmentFactory;
 use Database\Factories\TaskTypeFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 use Tests\Traits\UserTrait;
 
 class DealControllerTest extends TestCase
 {
-    use RefreshDatabase;
+//    use RefreshDatabase;
     use UserTrait;
     use WithFaker;
 
@@ -322,6 +323,19 @@ class DealControllerTest extends TestCase
         /** @var TaskLog $taskLogRecord */
         $taskLogRecord = TaskLog::query()->where('task_id', $response->json('data.id'))->first();
         $this->assertEquals(['old' => ['status' => null], 'new' => ['status' => TaskStatus::NEW->value]], $taskLogRecord->content);
+    }
+
+    public function testAddAttachment(): void
+    {
+        /** @var CrmDeal $deal */
+        $deal = (new DealFactory())->create();
+
+        $data = [
+            'file' => UploadedFile::fake()->image('scan.png')
+        ];
+
+        $response = $this->post(route('crm.deal.attachment.add', ['deal' => $deal->id]), $data);
+        $response->assertSuccessful();
     }
 
 }

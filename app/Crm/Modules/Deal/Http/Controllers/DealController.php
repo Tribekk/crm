@@ -6,6 +6,7 @@ use App\Core\Http\Resources\ArrayBasedResource;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Crm\Modules\Base\Repository\UserRepository;
+use App\Crm\Modules\Deal\Http\Requests\AddAttachmentRequest;
 use App\Crm\Modules\Deal\Http\Requests\AddCommentRequest;
 use App\Crm\Modules\Deal\Http\Requests\ChangeStateRequest;
 use App\Crm\Modules\Deal\Http\Requests\DealListRequest;
@@ -107,6 +108,23 @@ class DealController extends Controller
         $task = $service->createTask($request->transform(), $deal);
 
         return ApiResponse::success(new ArrayBasedResource($repository->find($task->id)));
+    }
+
+    public function addAttachment(CrmDeal $deal, AddAttachmentRequest $request, DealService $service): JsonResponse
+    {
+        $service->addAttachment($deal, $request->transform());
+
+        return ApiResponse::success();
+    }
+
+    public function removeAttachment(): JsonResponse
+    {
+        return ApiResponse::success();
+    }
+
+    public function addAttachmentFromCloud(): JsonResponse
+    {
+        return ApiResponse::success();
     }
 
 }

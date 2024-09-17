@@ -5,18 +5,23 @@ namespace App\Crm\Modules\Deal\Service;
 use App\Crm\Models\CrmComment;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Company\Service\CompanyService;
+use App\Crm\Modules\Deal\Dto\AddAttachmentDto;
 use App\Crm\Modules\Deal\Dto\AddCommentDto;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Crm\Modules\Deal\Events\DealCreated;
 use App\Crm\Modules\Deal\Events\DealUpdated;
 use App\Crm\Modules\Deal\Repository\DealRepository;
+use App\Models\Documents\DocumentFile;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class DealService
 {
     public function __construct(
         private readonly DealRepository $dealRepository,
         private readonly CompanyService $companyService,
+        private readonly DealStorage    $storage,
     )
     {
     }
@@ -47,6 +52,20 @@ class DealService
     public function addComment(CrmDeal $deal, AddCommentDto $dto): void
     {
         $deal->comments()->create($dto->toArray());
+    }
+
+    public function addAttachment(CrmDeal $deal, AddAttachmentDto $dto): void
+    {
+        $location = $this->storage->put($deal->id, $dto->originalBaseName, $dto->content);
+
+        $document = new DocumentFile();
+        $document->hash = md5(Storage::path($location));
+        $document->name = File::name($location);
+        $document->title = File::basename($dto->originalBaseName);
+        $document->path = $location;
+
+        $document->fileable()->associate($deal);
+        $document->save();
     }
 
     private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal

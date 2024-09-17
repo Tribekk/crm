@@ -90,5 +90,24 @@ export default {
         company.id
       ).then(() => dispatch('loadFiles'));
     },
+    uploadFile: ({commit, dispatch}, file) => {
+      FileCloudService.upload(
+        state.department.id,
+        state.user.id,
+        state.company.id,
+        file
+      ).then(() => dispatch('loadFiles'));
+    },
+    uploadFiles: async ({commit, dispatch}, files) => {
+      for (let i = 0; i < files.length; i++) {
+        await FileCloudService.upload(
+          state.department.id,
+          state.user.id,
+          state.company.id,
+          files[i]
+        ).then();
+      }
+      dispatch('loadFiles');
+    },
   }
 }

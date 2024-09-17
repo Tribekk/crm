@@ -1,7 +1,6 @@
 <template>
   <div>
     <button
-      v-if="canCreateCompany"
       class="ml-4 btn btn-sm cursor-pointer btn-primary"
       @click="show"
     >
@@ -42,12 +41,10 @@
 <script>
 
 import {mapActions, mapGetters, mapMutations} from "vuex";
-import BreadCrumbs from "@app/modules/CRM/FileCloud/BreadCrumbs.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import Multiselect from "vue-multiselect";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import CrmService from "@/js/api/CRM/CrmService";
-import {user} from "@app/store/user";
 
 export default {
   name: "CreateCompany",
@@ -55,12 +52,7 @@ export default {
   computed: {
     ...mapGetters({
       isUserDirectory: 'fileCloud/isUserDirectory',
-      user: 'fileCloud/user',
-      userId: 'user/id',
     }),
-    canCreateCompany() {
-      return this.isUserDirectory && this.userId === this.user.id;
-    },
   },
   data() {
     return {

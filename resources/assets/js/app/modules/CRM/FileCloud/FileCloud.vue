@@ -1,8 +1,20 @@
 <template>
-  <div>
+  <div
+    :class="{'file-form': isCompanyDirectory, 'file-form-dragging': isCompanyDirectory && isDragging}"
+    @dragover="dragover"
+    @dragleave="dragleave"
+    @drop="drop"
+  >
     <div class="mt-4 flex items-baseline justify-space-between">
       <bread-crumbs />
-      <create-company />
+      <create-company v-if="canCreateCompany" />
+      <yo-file
+        v-if="canUploadFile"
+        @input="upload"
+        label="Загрузить файл"
+        :multiple="false"
+        classList="ml-4 btn btn-sm cursor-pointer btn-primary"
+      />
     </div>
     <div class="content px-4 disk-content flex flex-wrap gap-8">
       <template v-if="isRootDirectory">
@@ -14,7 +26,7 @@
           @dblclick="selectDepartment(item)"
         >
           <i class="pi pi-folder text-8xl text-gray-400 mb-2"/>
-          <h2 class="text-base text-gray-800">{{ item.name }}</h2>
+          <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
         </div>
       </template>
       <template v-else-if="isDepartmentDirectory">
@@ -26,7 +38,7 @@
           @dblclick="selectUser(item)"
         >
           <i class="pi pi-folder text-8xl text-gray-400 mb-2"/>
-          <h2 class="text-base text-gray-800">{{ item.name }}</h2>
+          <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
         </div>
       </template>
       <template v-else-if="isUserDirectory">
@@ -38,7 +50,7 @@
           @dblclick="selectCompany(item)"
         >
           <i class="pi pi-folder text-8xl text-gray-400 mb-2"/>
-          <h2 class="text-base text-gray-800">{{ item.name }}</h2>
+          <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
         </div>
       </template>
       <template v-else-if="isCompanyDirectory">
@@ -48,7 +60,7 @@
           class="disk-folder disk-item text-center cursor-pointer"
         >
           <file-icon :extension="item.extension" />
-          <h2 class="text-base text-gray-800 mt-2">{{ item.name }}</h2>
+          <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
         </div>
       </template>
     </div>
@@ -60,10 +72,11 @@ import {mapActions, mapGetters, mapMutations} from "vuex";
 import BreadCrumbs from "@app/modules/CRM/FileCloud/BreadCrumbs.vue";
 import CreateCompany from "@app/modules/CRM/FileCloud/CreateCompany.vue";
 import FileIcon from "@app/modules/CRM/FileCloud/FileIcon.vue";
+import YoFile from "@app/components/_ui/YoFile.vue";
 
 export default {
   name: "FileCloud",
-  components: {FileIcon, CreateCompany, BreadCrumbs},
+  components: {YoFile, FileIcon, CreateCompany, BreadCrumbs},
   filters: {},
   computed: {
     ...mapGetters({
@@ -75,7 +88,19 @@ export default {
       isDepartmentDirectory: 'fileCloud/isDepartmentDirectory',
       isUserDirectory: 'fileCloud/isUserDirectory',
       isCompanyDirectory: 'fileCloud/isCompanyDirectory',
+      userId: 'user/id',
     }),
+    canCreateCompany() {
+      return this.isUserDirectory && this.userId === this.user.id;
+    },
+    canUploadFile() {
+      return this.isCompanyDirectory && this.userId === this.user.id;
+    },
+  },
+  data() {
+    return {
+      isDragging: false,
+    };
   },
   async mounted() {
     this.restoreStorage();
@@ -87,12 +112,40 @@ export default {
       selectDepartment: 'fileCloud/selectDepartment',
       selectUser: 'fileCloud/selectUser',
       selectCompany: 'fileCloud/selectCompany',
+      uploadFile: 'fileCloud/uploadFile',
+      uploadFiles: 'fileCloud/uploadFiles',
     }),
     ...mapMutations({
       setDepartment: 'fileCloud/setDepartment',
       setUser: 'fileCloud/setUser',
       setCompany: 'fileCloud/setCompany',
     }),
+    upload(file) {
+      this.$loader.show();
+      this.uploadFile(file);
+      this.$loader.hide();
+    },
+    dragover(e) {
+      e.preventDefault();
+      if (!this.isCompanyDirectory) {
+        return;
+      }
+      this.isDragging = true;
+    },
+    dragleave() {
+      if (!this.isCompanyDirectory) {
+        return;
+      }
+      this.isDragging = false;
+    },
+    drop(e) {
+      e.preventDefault();
+      if (!this.isCompanyDirectory) {
+        return;
+      }
+      this.isDragging = false;
+      this.uploadFiles(e.dataTransfer.files);
+    },
     restoreStorage() {
       if (localStorage.getItem('file-cloud.department')) {
         this.setDepartment(JSON.parse(localStorage.getItem('file-cloud.department')))

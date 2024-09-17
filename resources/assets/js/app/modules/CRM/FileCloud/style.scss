@@ -1,10 +1,43 @@
 .disk-content {
   width: 100%;
+
   .disk-item {
     transition: opacity .1s ease-out;
     flex-basis: 128px;
+
     &:hover {
       opacity: 0.75;
     }
+  }
+}
+
+.file-form {
+  height: 100%;
+  position: relative;
+
+  &.file-form-dragging {
+    &:before {
+      position: absolute;
+      content: "";
+      width: 100%;
+      display: block;
+      top: 0;
+      right: 0;
+      height: 100%;
+      animation-name: awesome-background;
+      animation-duration: 0.5s;
+      animation-iteration-count: 1;
+      background: rgb(245, 47, 169);
+      background: radial-gradient(circle, rgba(245, 47, 169, 0.15) 0%, rgba(25, 190, 244, 0.1) 25%, rgba(25, 190, 244, 0) 80%, rgba(25, 190, 244, 0) 100%);
+    }
+  }
+}
+
+@keyframes awesome-background {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 100;
   }
 }

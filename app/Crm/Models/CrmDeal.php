@@ -10,6 +10,7 @@ use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Department;
+use App\Models\Documents\DocumentFile;
 use App\Models\Traits\Taskable;
 use App\Models\User;
 use App\Modules\Tasks\Models\Task;
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
 /**
@@ -52,6 +54,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmComment> $comments
  * @property-read Department $department
  * @property-read Collection<Task> $tasks
+ * @property-read Collection<DocumentFile> $documents
  */
 class CrmDeal extends Model implements EventableInterface
 {
@@ -100,6 +103,11 @@ class CrmDeal extends Model implements EventableInterface
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class, 'department_id');
+    }
+
+    public function documents(): MorphMany
+    {
+        return $this->morphMany(DocumentFile::class, 'fileable');
     }
 
     protected static function newFactory(): Factory

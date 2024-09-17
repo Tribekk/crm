@@ -41,17 +41,23 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         Route::get('assignable-users', [DealController::class, 'getDealAssignableUsers'])->name('crm.deals.assignable-users');
     });
 
-    Route::prefix('deal')->group(static function () {
-        Route::post('', [DealController::class, 'createDeal'])->name('crm.deal.store');
+    Route::prefix('deal')->name('crm.deal.')->group(static function () {
+        Route::post('', [DealController::class, 'createDeal'])->name('store');
 
         Route::prefix('{deal}')->group(static function () {
-            Route::get('', [DealController::class, 'show'])->name('crm.deal.show');
-            Route::get('history', [DealController::class, 'getHistory'])->name('crm.deal.history');
-            Route::post('state', [DealController::class, 'changeState'])->name('crm.deal.change-state');
-            Route::post('comment', [DealController::class, 'addComment'])->name('crm.deal.add-comment');
-            Route::post('task', [DealController::class, 'createTask'])->name('crm.deal.create-task');
-            Route::delete('', [DealController::class, 'deleteDeal'])->name('crm.deal.destroy');
-            Route::patch('', [DealController::class, 'updateDeal'])->name('crm.deal.update');
+            Route::get('', [DealController::class, 'show'])->name('show');
+            Route::get('history', [DealController::class, 'getHistory'])->name('history');
+            Route::post('state', [DealController::class, 'changeState'])->name('change-state');
+            Route::post('comment', [DealController::class, 'addComment'])->name('add-comment');
+            Route::post('task', [DealController::class, 'createTask'])->name('create-task');
+            Route::prefix('attachments')->name('attachments.')->group(static function () {
+                Route::get('', [DealController::class, 'getAttachments'])->name('get');
+                Route::post('', [DealController::class, 'addAttachments'])->name('add');
+                Route::post('from-cloud', [DealController::class, 'addAttachmentFromCloud'])->name('add.from-cloud');
+                Route::delete('', [DealController::class, 'deleteAttachments'])->name('delete');
+            });
+            Route::delete('', [DealController::class, 'deleteDeal'])->name('destroy');
+            Route::patch('', [DealController::class, 'updateDeal'])->name('update');
         });
     });
 });

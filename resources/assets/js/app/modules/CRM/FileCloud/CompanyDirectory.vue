@@ -129,12 +129,11 @@ export default {
     items() {
       let items = [
         {label: 'Скачать', icon: 'download', handle: this.download},
+        {label: 'Копировать себе', icon: 'copy', handle: this.copy}
       ];
       if (this.canEdit) {
         items.push({label: 'Удалить', icon: 'trash', handle: this.delete});
         items.push({label: 'Переименовать', icon: 'file-edit', handle: this.rename, isShow: this.isSingleFileSelected});
-      } else {
-        items.push({label: 'Копировать себе', icon: 'copy', handle: this.copy});
       }
       return items;
     },

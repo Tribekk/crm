@@ -66,18 +66,18 @@ export default {
         return FileCloudService.getList(
           state.department.id,
           state.user.id,
-          state.company.id).then(list => commit('fillFiles', list));
+          state.company.id).then(list => commit('fillFiles', list ?? []));
       }
       if (!!state.user) {
         return FileCloudService.getList(
           state.department.id,
-          state.user.id).then(list => commit('fillFiles', list));
+          state.user.id).then(list => commit('fillFiles', list ?? []));
       }
       if (!!state.department) {
         return FileCloudService.getList(
-          state.department.id).then(list => commit('fillFiles', list));
+          state.department.id).then(list => commit('fillFiles', list ?? []));
       }
-      return FileCloudService.getList().then(list => commit('fillFiles', list));
+      return FileCloudService.getList().then(list => commit('fillFiles', list ?? []));
     },
     selectRoot: ({commit, dispatch}) => {
       commit('setRoot');

@@ -1,12 +1,15 @@
 <template>
-  <div class="content px-4 disk-content flex flex-wrap my-8">
+  <div
+    @contextmenu.prevent="e => showDirectoryContextMenu(e)"
+    class="content px-4 disk-content flex flex-wrap my-8"
+  >
     <!-- Список файлов -->
     <div
       v-for="item in files"
       :key="item.id"
       class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
       :class="{'selected': selectedFilesNames.includes(item.name)}"
-      @contextmenu.prevent="(event) => showMenu(event, item)"
+      @contextmenu.prevent.stop="(event) => showMenu(event, item)"
       @dblclick="downloadFile(item)"
       @click.exact="selectSingleFile(item)"
       @click.ctrl="selectFile(item)"
@@ -74,7 +77,7 @@
 </template>
 <script>
 
-import {mapActions, mapGetters} from "vuex";
+import {mapActions, mapGetters, mapMutations} from "vuex";
 import FileIcon from "@app/modules/CRM/FileCloud/FileIcon.vue";
 import YoContextMenu from "@app/components/_ui/YoContextMenu";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
@@ -118,8 +121,11 @@ export default {
     ...mapGetters({
       currentDirectory: 'fileCloud/currentDirectory',
       files: 'fileCloud/files',
+      department: 'fileCloud/department',
       user: 'fileCloud/user',
       company: 'fileCloud/company',
+      fileBuffer: 'fileCloud/fileBuffer',
+      isEmptyFileBuffer: 'fileCloud/isEmptyFileBuffer',
       userId: 'user/id',
       departmentId: 'user/departmentId',
     }),
@@ -129,7 +135,8 @@ export default {
     items() {
       let items = [
         {label: 'Скачать', icon: 'download', handle: this.download},
-        {label: 'Копировать себе', icon: 'copy', handle: this.copy}
+        {label: 'Копировать себе', icon: 'copy', handle: this.copyTo},
+        {label: 'Копировать', icon: 'copy', handle: this.copyToBuffer},
       ];
       if (this.canEdit) {
         items.push({label: 'Удалить', icon: 'trash', handle: this.delete});
@@ -155,6 +162,9 @@ export default {
       }
       return this.selectedFiles[0];
     },
+    isAllowedToPaste() {
+      return !this.isEmptyFileBuffer && this.userId === this.user.id
+    },
   },
   methods: {
     ...mapActions({
@@ -162,6 +172,10 @@ export default {
       deleteFiles: 'fileCloud/deleteFiles',
       renameFile: 'fileCloud/renameFile',
       copyFiles: 'fileCloud/copyFiles',
+      loadFiles: 'fileCloud/loadFiles',
+    }),
+    ...mapMutations({
+      fillFileBuffer: 'fileCloud/fillFileBuffer',
     }),
     showMenu(event, file) {
       YoContextMenu.show(event, this.items);
@@ -213,6 +227,7 @@ export default {
         confirmHandler: async () => {
           await this.deleteFiles(this.selectedFiles);
           ConfirmModal.hide();
+          this.clearSelectedFiles()
         },
       })
     },
@@ -239,11 +254,40 @@ export default {
         clickOutside: true,
       });
     },
-    copy() {
+    copyTo() {
       if (!this.hasSelectedFiles) {
         return;
       }
       this.$refs.fileCloudSelectCompany.show();
+    },
+    copyToBuffer() {
+      this.fillFileBuffer(this.selectedFilesNames.map(name => `${this.currentDirectory}/${name}`))
+    },
+    async paste() {
+      if (!this.isAllowedToPaste) {
+        return
+      }
+      await this.copyFiles({
+        files: this.fileBuffer,
+        companyDirectory: `${this.department.id}/${this.user.id}/${this.company.id}`
+      }).catch(e => {
+        if (e.response?.status === 403) {
+          this.$toast.error('Вы не можете вставлять файлы в чужую директорию')
+        }
+      })
+      await this.loadFiles()
+    },
+    refreshDirectory() {
+      this.loadFiles()
+    },
+    showDirectoryContextMenu(event) {
+      let items = [
+        {label: 'Обновить', icon: 'refresh', handle: this.refreshDirectory},
+      ];
+      if (this.isAllowedToPaste) {
+        items.push({label: 'Вставить', icon: 'file-import', handle: this.paste})
+      }
+      YoContextMenu.show(event, items);
     },
     async selectCompany() {
       await this.copyFiles({

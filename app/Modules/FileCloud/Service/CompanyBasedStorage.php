@@ -83,7 +83,7 @@ class CompanyBasedStorage
     {
         foreach ($dto->sourceFiles as $filePartialsDto) {
             $targetLocation = $dto->targetDirectory->toPath() . '/' . $filePartialsDto->fileName;
-            Storage::copy($filePartialsDto->toPath(), $targetLocation);
+            $this->copy($filePartialsDto->toPath(), $targetLocation);
         }
     }
 
@@ -95,7 +95,7 @@ class CompanyBasedStorage
 
         foreach ($sourceFiles as $sourceLocation) {
             $targetLocation = sprintf('%s/%s/%s', $dto->target->toPath(), $dto->source->companyId, File::basename($sourceLocation));
-            Storage::copy($sourceLocation, $targetLocation);
+            $this->copy($sourceLocation, $targetLocation);
         }
     }
 
@@ -217,5 +217,21 @@ class CompanyBasedStorage
             },
             Storage::files($dto->toPath())
         );
+    }
+
+    private function copy(string $sourceLocation, string $targetLocation): void
+    {
+        if (Storage::exists($targetLocation)) {
+            $directory = File::dirname($targetLocation);
+            $fileName = File::name($targetLocation);
+            $extension = File::extension($targetLocation);
+            $baseName = sprintf('%s(copy).%s', $fileName, $extension);
+            $newTargetLocation = sprintf('%s/%s', $directory, $baseName);
+
+            $this->copy($sourceLocation, $newTargetLocation);
+            return;
+        }
+
+        Storage::copy($sourceLocation, $targetLocation);
     }
 }

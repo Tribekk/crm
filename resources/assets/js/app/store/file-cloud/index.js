@@ -1,4 +1,5 @@
 import FileCloudService from "../../../api/FileCloud/FileCloudService"
+import _ from 'lodash'
 
 const getDefaultState = () => {
   return {
@@ -6,6 +7,8 @@ const getDefaultState = () => {
     user: null,
     company: null,
     files: [],
+    fileBuffer: [],
+    companyBuffer: null,
     isLoading: false,
   }
 }
@@ -20,6 +23,10 @@ export default {
     user: state => state.user,
     company: state => state.company,
     files: state => state.files,
+    fileBuffer: state => state.fileBuffer,
+    companyBuffer: state => state.companyBuffer,
+    isEmptyFileBuffer: state => state.fileBuffer.length === 0,
+    isEmptyCompanyBuffer: state => state.companyBuffer === null,
     isRootDirectory: state => !state.department,
     isDepartmentDirectory: state => !!state.department && !state.user,
     isUserDirectory: state => !!state.user && !state.company,
@@ -36,7 +43,7 @@ export default {
         return `${state.department.id}/${state.user.id}/${state.company.id}`;
       }
       return '/';
-    }
+    },
   },
   mutations: {
     setRoot: (state) => {
@@ -58,6 +65,14 @@ export default {
     },
     fillFiles: (state, payload) => {
       state.files = payload;
+    },
+    fillFileBuffer: (state, payload) => {
+      state.fileBuffer = payload
+      state.companyBuffer = null
+    },
+    fillCompanyBuffer: (state, payload) => {
+      state.companyBuffer = payload
+      state.fileBuffer = []
     },
   },
   actions: {

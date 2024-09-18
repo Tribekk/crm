@@ -1,9 +1,9 @@
 <template>
-  <div class="content px-4 disk-content flex flex-wrap gap-8">
+  <div class="content px-4 disk-content flex flex-wrap my-8">
     <div
       v-for="item in files"
       :key="item.id"
-      class="disk-folder disk-item text-center cursor-pointer"
+      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
       v-tooltip="'Перейти в папку подразделения'"
       @dblclick="selectDepartment(item)"
     >

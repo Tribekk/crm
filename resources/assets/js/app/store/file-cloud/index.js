@@ -167,9 +167,6 @@ export default {
     },
     copyDirectory: async ({commit, dispatch}, data) => {
       await FileCloudService.copyDirectory(
-        state.department.id,
-        state.user.id,
-        state.company.id,
         data.companyDirectory,
         data.userDirectory
       );

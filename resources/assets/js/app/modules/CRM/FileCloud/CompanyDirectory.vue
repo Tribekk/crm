@@ -193,7 +193,7 @@ export default {
       if (!item.handle) {
         return;
       }
-      this.selectedFiles.forEach(file => item.handle(file));
+      item.handle();
     },
     download() {
       if (!this.hasSelectedFiles) {

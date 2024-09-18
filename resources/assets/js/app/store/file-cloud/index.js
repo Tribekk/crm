@@ -109,5 +109,22 @@ export default {
       }
       dispatch('loadFiles');
     },
+    downloadFile: ({commit, dispatch}, file) => {
+      return FileCloudService.download(
+        state.department.id,
+        state.user.id,
+        state.company.id,
+        file
+      );
+    },
+    deleteFile: async ({commit, dispatch}, file) => {
+      await FileCloudService.delete(
+        state.department.id,
+        state.user.id,
+        state.company.id,
+        file
+      );
+      dispatch('loadFiles');
+    },
   }
 }

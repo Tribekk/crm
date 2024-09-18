@@ -6,8 +6,8 @@
     @drop="drop"
   >
     <div class="mt-4 flex items-baseline justify-space-between">
-      <bread-crumbs />
-      <create-company v-if="canCreateCompany" />
+      <bread-crumbs/>
+      <create-company v-if="canCreateCompany"/>
       <yo-file
         v-if="canUploadFile"
         @input="upload"
@@ -16,54 +16,10 @@
         classList="ml-4 btn btn-sm cursor-pointer btn-primary"
       />
     </div>
-    <div class="content px-4 disk-content flex flex-wrap gap-8">
-      <template v-if="isRootDirectory">
-        <div
-          v-for="item in files"
-          :key="item.id"
-          class="disk-folder disk-item text-center cursor-pointer"
-          v-tooltip="'Перейти в папку подразделения'"
-          @dblclick="selectDepartment(item)"
-        >
-          <i class="pi pi-folder text-8xl text-gray-400 mb-2"/>
-          <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
-        </div>
-      </template>
-      <template v-else-if="isDepartmentDirectory">
-        <div
-          v-for="item in files"
-          :key="item.id"
-          class="disk-folder disk-item text-center cursor-pointer"
-          v-tooltip="'Перейти в папку пользователя'"
-          @dblclick="selectUser(item)"
-        >
-          <i class="pi pi-folder text-8xl text-gray-400 mb-2"/>
-          <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
-        </div>
-      </template>
-      <template v-else-if="isUserDirectory">
-        <div
-          v-for="item in files"
-          :key="item.id"
-          class="disk-folder disk-item text-center cursor-pointer"
-          v-tooltip="'Перейти в папку компании'"
-          @dblclick="selectCompany(item)"
-        >
-          <i class="pi pi-folder text-8xl text-gray-400 mb-2"/>
-          <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
-        </div>
-      </template>
-      <template v-else-if="isCompanyDirectory">
-        <div
-          v-for="item in files"
-          :key="item.id"
-          class="disk-folder disk-item text-center cursor-pointer"
-        >
-          <file-icon :extension="item.extension" />
-          <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
-        </div>
-      </template>
-    </div>
+    <root-directory v-if="isRootDirectory"/>
+    <department-directory v-else-if="isDepartmentDirectory"/>
+    <user-directory v-else-if="isUserDirectory"/>
+    <company-directory v-else/>
   </div>
 </template>
 <script>
@@ -71,12 +27,23 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import BreadCrumbs from "@app/modules/CRM/FileCloud/BreadCrumbs.vue";
 import CreateCompany from "@app/modules/CRM/FileCloud/CreateCompany.vue";
-import FileIcon from "@app/modules/CRM/FileCloud/FileIcon.vue";
 import YoFile from "@app/components/_ui/YoFile.vue";
+import RootDirectory from "@app/modules/CRM/FileCloud/RootDirectory.vue";
+import DepartmentDirectory from "@app/modules/CRM/FileCloud/DepartmentDirectory.vue";
+import UserDirectory from "@app/modules/CRM/FileCloud/UserDirectory.vue";
+import CompanyDirectory from "@app/modules/CRM/FileCloud/CompanyDirectory.vue";
 
 export default {
   name: "FileCloud",
-  components: {YoFile, FileIcon, CreateCompany, BreadCrumbs},
+  components: {
+    CompanyDirectory,
+    UserDirectory,
+    DepartmentDirectory,
+    RootDirectory,
+    YoFile,
+    CreateCompany,
+    BreadCrumbs
+  },
   filters: {},
   computed: {
     ...mapGetters({

@@ -61,11 +61,11 @@
             class="btn btn-sm mr-2"
             v-tooltip="item.label"
           >
-            <i v-if="item.icon" :class="`pi pi-${item.icon} mr-2`" />
-            <span v-html="item.label" />
+            <i v-if="item.icon" :class="`pi pi-${item.icon} mr-2`"/>
+            <span v-html="item.label"/>
           </button>
           <button @click="clearSelectedFiles" class="btn btn-sm mr-2" v-tooltip="'Снять выделение'">
-            <i class="pi pi-times" />
+            <i class="pi pi-times"/>
           </button>
         </div>
       </div>
@@ -74,7 +74,7 @@
 </template>
 <script>
 
-import {mapActions, mapGetters, mapMutations} from "vuex";
+import {mapActions, mapGetters} from "vuex";
 import FileIcon from "@app/modules/CRM/FileCloud/FileIcon.vue";
 import YoContextMenu from "@app/components/_ui/YoContextMenu";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
@@ -98,6 +98,20 @@ export default {
         id: null
       },
       selectedFiles: [],
+    };
+  },
+  async created() {
+    const company = await CrmService.getCompany(this.company.id);
+    if (!company) {
+      return;
+    }
+    this.selectedCompany = {
+      entity: {
+        fullName: company.entity.fullName,
+        inn: company.entity.inn,
+        ogrn: company.entity.ogrn,
+      },
+      id: company.id
     };
   },
   computed: {
@@ -218,7 +232,7 @@ export default {
         },
         confirmHandler: async (name) => {
           await this.renameFile({file: this.singleSelectedFile, name});
-          let file = { ...this.singleSelectedFile, id: name, name: name };
+          let file = {...this.singleSelectedFile, id: name, name: name};
           this.clearSelectedFiles();
           this.selectSingleFile(file);
           PromptModal.hide();

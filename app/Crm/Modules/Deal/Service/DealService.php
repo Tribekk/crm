@@ -2,12 +2,13 @@
 
 namespace App\Crm\Modules\Deal\Service;
 
-use App\Crm\Models\CrmComment;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Company\Service\CompanyService;
-use App\Crm\Modules\Deal\Dto\AddAttachmentDto;
+use App\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
+use App\Crm\Modules\Deal\Dto\AddAttachmentsFromCloud\AddAttachmentsDto as AddAttachmentsFromCloudDto;
 use App\Crm\Modules\Deal\Dto\AddCommentDto;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
+use App\Crm\Modules\Deal\Dto\DeleteAttachmentsDto;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Crm\Modules\Deal\Events\DealCreated;
 use App\Crm\Modules\Deal\Events\DealUpdated;
@@ -54,18 +55,54 @@ class DealService
         $deal->comments()->create($dto->toArray());
     }
 
-    public function addAttachment(CrmDeal $deal, AddAttachmentDto $dto): void
+    public function addAttachments(CrmDeal $deal, AddAttachmentsDto $dto): void
     {
-        $location = $this->storage->put($deal->id, $dto->originalBaseName, $dto->content);
+        foreach ($dto->attachments as $attachment) {
+            $location = $this->storage->put($deal->id, $attachment->originalBaseName, $attachment->content);
 
-        $document = new DocumentFile();
-        $document->hash = md5(Storage::path($location));
-        $document->name = File::name($location);
-        $document->title = File::basename($dto->originalBaseName);
-        $document->path = $location;
+            $document = new DocumentFile();
+            $document->hash = md5(Storage::path($location));
+            $document->name = File::name($location);
+            $document->title = $attachment->originalBaseName;
+            $document->path = $location;
 
-        $document->fileable()->associate($deal);
-        $document->save();
+            $document->fileable()->associate($deal);
+            $document->save();
+        }
+    }
+
+    public function addAttachmentsFromCloud(CrmDeal $deal, AddAttachmentsFromCloudDto $dto): void
+    {
+        foreach ($dto->sourceLocations as $location) {
+            $sourceLocation = 'file-cloud/company-based/' . $location;
+            $originalBaseName = File::basename($sourceLocation);
+
+            $targetLocation = $this->storage->put($deal->id, $originalBaseName, Storage::get($sourceLocation));
+
+            $document = new DocumentFile();
+            $document->hash = md5(Storage::path($targetLocation));
+            $document->name = File::name($targetLocation);
+            $document->title = $originalBaseName;
+            $document->path = $targetLocation;
+
+            $document->fileable()->associate($deal);
+            $document->save();
+        }
+    }
+
+    public function deleteAttachments(CrmDeal $deal, DeleteAttachmentsDto $dto): void
+    {
+        foreach ($dto->attachmentIds as $id) {
+
+            /** @var DocumentFile $document */
+            $document = $deal->documents()->find($id);
+
+            if (!$document) {
+                continue;
+            }
+
+            $document->remove();
+        }
     }
 
     private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal

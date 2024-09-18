@@ -50,10 +50,11 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::post('state', [DealController::class, 'changeState'])->name('change-state');
             Route::post('comment', [DealController::class, 'addComment'])->name('add-comment');
             Route::post('task', [DealController::class, 'createTask'])->name('create-task');
-            Route::prefix('attachment')->name('attachment.')->group(static function () {
-                Route::post('', [DealController::class, 'addAttachment'])->name('add');
-                Route::delete('', [DealController::class, 'removeAttachment'])->name('remove');
+            Route::prefix('attachments')->name('attachments.')->group(static function () {
+                Route::get('', [DealController::class, 'getAttachments'])->name('get');
+                Route::post('', [DealController::class, 'addAttachments'])->name('add');
                 Route::post('from-cloud', [DealController::class, 'addAttachmentFromCloud'])->name('add.from-cloud');
+                Route::delete('', [DealController::class, 'deleteAttachments'])->name('delete');
             });
             Route::delete('', [DealController::class, 'deleteDeal'])->name('destroy');
             Route::patch('', [DealController::class, 'updateDeal'])->name('update');

@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @property string                $id              ID
@@ -45,5 +47,23 @@ class DocumentFile extends Model
     {
         return $this->morphTo('fileable')
             ->where('fileable_type', BidDocument::class);
+    }
+
+    public function basename(): ?string
+    {
+        if (!$this->path) {
+            return null;
+        }
+
+        return File::basename($this->path);
+    }
+
+    public function remove(): void
+    {
+        $this->delete();
+
+        if ($this->path && Storage::exists($this->path)) {
+            Storage::delete($this->path);
+        }
     }
 }

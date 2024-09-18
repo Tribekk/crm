@@ -54,6 +54,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmComment> $comments
  * @property-read Department $department
  * @property-read Collection<Task> $tasks
+ * @property-read Collection<DocumentFile> $documents
  */
 class CrmDeal extends Model implements EventableInterface
 {

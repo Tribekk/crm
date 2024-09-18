@@ -6,12 +6,15 @@ use App\Core\Http\Resources\ArrayBasedResource;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Crm\Modules\Base\Repository\UserRepository;
-use App\Crm\Modules\Deal\Http\Requests\AddAttachmentRequest;
+use App\Crm\Modules\Deal\Http\Requests\AddAttachmentsFromCloudRequest;
+use App\Crm\Modules\Deal\Http\Requests\AddAttachmentsRequest;
 use App\Crm\Modules\Deal\Http\Requests\AddCommentRequest;
 use App\Crm\Modules\Deal\Http\Requests\ChangeStateRequest;
 use App\Crm\Modules\Deal\Http\Requests\DealListRequest;
+use App\Crm\Modules\Deal\Http\Requests\DeleteAttachmentsRequest;
 use App\Crm\Modules\Deal\Http\Requests\SaveDealRequest;
 use App\Crm\Modules\Deal\Http\Resources\AssignableUserResource;
+use App\Crm\Modules\Deal\Http\Resources\AttachmentResource;
 use App\Crm\Modules\Deal\Http\Resources\DealFullResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Crm\Modules\Deal\Repository\DealRepository;
@@ -110,21 +113,33 @@ class DealController extends Controller
         return ApiResponse::success(new ArrayBasedResource($repository->find($task->id)));
     }
 
-    public function addAttachment(CrmDeal $deal, AddAttachmentRequest $request, DealService $service): JsonResponse
+    public function getAttachments(CrmDeal $deal): JsonResponse
     {
-        $service->addAttachment($deal, $request->transform());
+        return ApiResponse::success(AttachmentResource::collection($deal->documents));
+    }
+
+    public function addAttachments(CrmDeal $deal, AddAttachmentsRequest $request, DealService $service): JsonResponse
+    {
+        $service->addAttachments($deal, $request->transform());
 
         return ApiResponse::success();
     }
 
-    public function removeAttachment(): JsonResponse
+    public function addAttachmentFromCloud(
+        CrmDeal                        $deal,
+        AddAttachmentsFromCloudRequest $request,
+        DealService                    $service
+    ): JsonResponse
     {
+        $service->addAttachmentsFromCloud($deal, $request->transform());
+
         return ApiResponse::success();
     }
 
-    public function addAttachmentFromCloud(): JsonResponse
+    public function deleteAttachments(CrmDeal $deal, DeleteAttachmentsRequest $request, DealService $service): JsonResponse
     {
+        $service->deleteAttachments($deal, $request->transform());
+
         return ApiResponse::success();
     }
-
 }

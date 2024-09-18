@@ -7,7 +7,12 @@
     v-click-outside="hide"
   >
     <ul>
-      <li v-for="(item, i) in items" :key="i" class="p-2 px-4 cursor-pointer" @click="handle(item)">
+      <li
+        v-for="(item, i) in items"
+        :key="i"
+        class="p-2 px-4 cursor-pointer"
+        @click="handle(item)"
+      >
         <i v-if="item.icon" :class="`pi pi-${item.icon} mr-2`" />
         <span v-html="item.label" />
       </li>

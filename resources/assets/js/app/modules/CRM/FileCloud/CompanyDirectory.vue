@@ -27,33 +27,24 @@ export default {
   computed: {
     ...mapGetters({
       files: 'fileCloud/files',
+      user: 'fileCloud/user',
+      userId: 'user/id',
     }),
-  },
-  data() {
-    return {
-      items: [
-        {
-          label: 'Скачать',
-          icon: 'download',
-          handle: this.download,
-        },
-        {
-          label: 'Удалить',
-          icon: 'trash',
-          handle: this.delete,
-        },
-        {
-          label: 'Переименовать',
-          icon: 'file-edit',
-          handle: this.rename,
-        },
-        // {
-        //   label: 'Копировать себе',
-        //   icon: 'copy',
-        //   handle: this.copy,
-        // },
-      ],
-    };
+    canEdit() {
+      return this.userId === this.user.id;
+    },
+    items() {
+      let items = [
+        {label: 'Скачать', icon: 'download', handle: this.download},
+      ];
+      if (this.canEdit) {
+        items.push({label: 'Удалить', icon: 'trash', handle: this.delete});
+        items.push({label: 'Переименовать', icon: 'file-edit', handle: this.rename});
+      } else {
+        items.push({label: 'Копировать себе', icon: 'copy', handle: this.copy});
+      }
+      return items;
+    },
   },
   methods: {
     ...mapActions({

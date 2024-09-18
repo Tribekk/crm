@@ -10,6 +10,36 @@
       <file-icon :extension="item.extension"/>
       <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
     </div>
+    <modal id="file-cloud-select-company" ref="fileCloudSelectCompany" :scrollable="false">
+      <template v-slot:title>
+        Укажите, куда необходимо копировать
+        {{ selectedFiles.length > 1 ? 'файлы' : 'файл' }}
+      </template>
+      <template v-slot:body>
+        <div class="row form-group">
+          <div class="col-12">
+            <yo-input-drop-down-v2
+              v-model="selectedCompany"
+              :is-filterable="false"
+              :is-expandable-on-empty-result="false"
+              :remote-search="searchCompanies"
+              :has-arrow="false"
+              value-key="id"
+              label-key="entity.fullName"
+              placeholder="Введите наименование"
+            />
+          </div>
+        </div>
+      </template>
+      <template v-slot:footer>
+        <button @click="selectCompany" :disabled="!selectedCompany.id" class="btn _sm btn-primary mr-2">
+          Выбрать
+        </button>
+        <button @click="$refs.fileCloudSelectCompany.hide()" class="btn _sm _primary">
+          Отмена
+        </button>
+      </template>
+    </modal>
   </div>
 </template>
 <script>
@@ -19,16 +49,34 @@ import FileIcon from "@app/modules/CRM/FileCloud/FileIcon.vue";
 import YoContextMenu from "@app/components/_ui/YoContextMenu";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
+import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
+import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
+import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "CompanyDirectory",
-  components: {FileIcon},
+  components: {Modal, YoInputDropDownV2, FileIcon},
   filters: {},
+  data() {
+    return {
+      selectedCompany: {
+        entity: {
+          fullName: null,
+          inn: null,
+          ogrn: null,
+        },
+        id: null
+      },
+      selectedFiles: [],
+    };
+  },
   computed: {
     ...mapGetters({
+      currentDirectory: 'fileCloud/currentDirectory',
       files: 'fileCloud/files',
       user: 'fileCloud/user',
       userId: 'user/id',
+      departmentId: 'user/departmentId',
     }),
     canEdit() {
       return this.userId === this.user.id;
@@ -51,9 +99,16 @@ export default {
       downloadFile: 'fileCloud/downloadFile',
       deleteFile: 'fileCloud/deleteFile',
       renameFile: 'fileCloud/renameFile',
+      copyFiles: 'fileCloud/copyFiles',
     }),
     showMenu(event, file) {
       YoContextMenu.show(event, this.items, file);
+    },
+    searchCompanies(query) {
+      if (!String(query).trim()) {
+        return Promise.resolve([]);
+      }
+      return CrmService.searchCompanies(query).then(list => list);
     },
     download(file) {
       if (!file.name) {
@@ -99,8 +154,21 @@ export default {
       if (!file.name) {
         return;
       }
-
+      this.selectedFiles = [`${this.currentDirectory}/${file.name}`];
+      this.$refs.fileCloudSelectCompany.show();
     },
+    async selectCompany() {
+      await this.copyFiles({
+        files: this.selectedFiles,
+        companyDirectory: `${this.departmentId}/${this.userId}/${this.selectedCompany.id}`
+      });
+      if (this.selectedFiles.length > 1) {
+        this.$toast.success('Файлы успешно скопированы');
+      } else {
+        this.$toast.success('Файл успешно скопирован');
+      }
+      this.$refs.fileCloudSelectCompany.hide();
+    }
   },
 }
 </script>

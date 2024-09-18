@@ -25,6 +25,18 @@ export default {
     isUserDirectory: state => !!state.user && !state.company,
     isCompanyDirectory: state => !!state.company,
     isLoading: state => state.isLoading,
+    currentDirectory: state => {
+      if (!!state.department && !state.user) {
+        return `${state.department}`;
+      }
+      if (!!state.user && !state.company) {
+        return `${state.department.id}/${state.user.id}`;
+      }
+      if (!!state.company) {
+        return `${state.department.id}/${state.user.id}/${state.company.id}`;
+      }
+      return '/';
+    }
   },
   mutations: {
     setRoot: (state) => {
@@ -135,6 +147,21 @@ export default {
         data.name,
       );
       dispatch('loadFiles');
+    },
+    copyFiles: async ({commit, dispatch}, data) => {
+      await FileCloudService.copyFiles(
+        data.files,
+        data.companyDirectory
+      );
+    },
+    copyDirectory: async ({commit, dispatch}, data) => {
+      await FileCloudService.copyDirectory(
+        state.department.id,
+        state.user.id,
+        state.company.id,
+        data.companyDirectory,
+        data.userDirectory
+      );
     },
   }
 }

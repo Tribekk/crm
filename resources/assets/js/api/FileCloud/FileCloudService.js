@@ -98,7 +98,37 @@ export default class FileCloudService {
    * @returns {Promise<*>}
    */
   static async rename(departmentId, userId, companyId, file, name) {
-    return await Server.patch(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`, { name: name }).then(response => {
+    return await Server.patch(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`, {name}).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Копировать файлы в свою директорию компании
+   *
+   * @returns {Promise<*>}
+   * @param sourceFiles
+   * @param targetDirectory
+   */
+  static async copyFiles(sourceFiles, targetDirectory) {
+    return await Server.post(`v1/cloud/company-based/copy/files`, {
+      sourceFiles, targetDirectory
+    }).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Копировать директорию компании к себе
+   *
+   * @returns {Promise<*>}
+   * @param sourceDirectory
+   * @param targetDirectory
+   */
+  static async copyDirectory(sourceDirectory, targetDirectory) {
+    return await Server.post(`v1/cloud/company-based/copy/directory`, {
+      sourceDirectory, targetDirectory
+    }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }

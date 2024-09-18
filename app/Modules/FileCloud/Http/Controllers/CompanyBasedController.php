@@ -10,6 +10,7 @@ use App\Modules\FileCloud\Http\Requests\CompanyBased\CreateCompanyFolderRequest;
 use App\Modules\FileCloud\Http\Requests\CompanyBased\DeleteFileRequest;
 use App\Modules\FileCloud\Http\Requests\CompanyBased\DownloadFileRequest;
 use App\Modules\FileCloud\Http\Requests\CompanyBased\ListContentRequest;
+use App\Modules\FileCloud\Http\Requests\CompanyBased\UpdateFileRequest;
 use App\Modules\FileCloud\Http\Requests\CompanyBased\UploadFileRequest;
 use App\Modules\FileCloud\Service\CompanyBasedStorage;
 use Illuminate\Http\JsonResponse;
@@ -47,6 +48,13 @@ class CompanyBasedController extends Controller
     public function deleteFile(DeleteFileRequest $request, CompanyBasedStorage $storage): JsonResponse
     {
         $storage->deleteFile($request->transform());
+
+        return ApiResponse::success();
+    }
+
+    public function renameFile(UpdateFileRequest $request, CompanyBasedStorage $storage): JsonResponse
+    {
+        $storage->updateFile($request->transform());
 
         return ApiResponse::success();
     }

@@ -12,6 +12,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::prefix('{department}/{user}/{company}')->group(function () {
                 Route::post('', [CompanyBasedController::class, 'createCompanyFolder'])->name('create');
                 Route::post('{fileName}', [CompanyBasedController::class, 'uploadFile'])->name('file.put');
+                Route::patch('{fileName}', [CompanyBasedController::class, 'renameFile'])->name('file.patch');
                 Route::get('{fileName}', [CompanyBasedController::class, 'downloadFile'])->name('file.get');
                 Route::delete('{fileName}', [CompanyBasedController::class, 'deleteFile'])->name('file.delete');
             });

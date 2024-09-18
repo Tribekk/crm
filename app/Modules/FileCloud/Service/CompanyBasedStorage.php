@@ -11,6 +11,7 @@ use App\Modules\FileCloud\Dto\CompanyBased\Request\CopyFilesDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\FilePartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\ListContentDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;
+use App\Modules\FileCloud\Dto\CompanyBased\Request\UpdateFileDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\UploadFileDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Response\FileItemDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Response\LocationItemDto;
@@ -34,6 +35,7 @@ class CompanyBasedStorage
 
     /**
      * @param ListContentDto $dto
+     *
      * @return LocationItemDto[]
      */
     public function listContent(ListContentDto $dto): array
@@ -72,6 +74,11 @@ class CompanyBasedStorage
         Storage::delete($dto->toPath());
     }
 
+    public function updateFile(UpdateFileDto $dto): void
+    {
+        Storage::move($dto->toPath(), $dto->toNewPath());
+    }
+
     public function copyFiles(CopyFilesDto $dto): void
     {
         foreach ($dto->sourceFiles as $filePartialsDto) {
@@ -94,6 +101,7 @@ class CompanyBasedStorage
 
     /**
      * @param ListContentDto $dto
+     *
      * @return LocationItemDto[]
      */
     private function listRootDirectory(ListContentDto $dto): array
@@ -129,6 +137,7 @@ class CompanyBasedStorage
 
     /**
      * @param ListContentDto $dto
+     *
      * @return LocationItemDto[]
      */
     private function listDepartmentDirectory(ListContentDto $dto): array
@@ -164,6 +173,7 @@ class CompanyBasedStorage
 
     /**
      * @param ListContentDto $dto
+     *
      * @return LocationItemDto[]
      */
     private function listUserDirectory(ListContentDto $dto): array
@@ -194,6 +204,7 @@ class CompanyBasedStorage
 
     /**
      * @param ListContentDto $dto
+     *
      * @return LocationItemDto[]
      */
     private function listCompanyDirectory(ListContentDto $dto): array

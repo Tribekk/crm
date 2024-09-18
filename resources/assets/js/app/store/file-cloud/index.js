@@ -138,6 +138,17 @@ export default {
       );
       dispatch('loadFiles');
     },
+    deleteFiles: async ({commit, dispatch}, files) => {
+      for (let i = 0; i < files.length; i++) {
+        await FileCloudService.delete(
+          state.department.id,
+          state.user.id,
+          state.company.id,
+          files[i]
+        );
+      }
+      dispatch('loadFiles');
+    },
     renameFile: async ({commit, dispatch}, data) => {
       await FileCloudService.rename(
         state.department.id,

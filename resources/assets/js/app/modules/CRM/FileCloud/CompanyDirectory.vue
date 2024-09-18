@@ -1,19 +1,24 @@
 <template>
-  <div class="content px-4 disk-content flex flex-wrap gap-8">
+  <div class="content px-4 disk-content flex flex-wrap my-8">
+    <!-- Список файлов -->
     <div
       v-for="item in files"
       :key="item.id"
-      class="disk-folder disk-item text-center cursor-pointer"
+      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
+      :class="{'selected': selectedFilesNames.includes(item.name)}"
       @contextmenu.prevent="(event) => showMenu(event, item)"
       @dblclick="downloadFile(item)"
+      @click.exact="selectSingleFile(item)"
+      @click.ctrl="selectFile(item)"
     >
       <file-icon :extension="item.extension"/>
       <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
     </div>
+    <!-- Модальное окно с выбором компании -->
     <modal id="file-cloud-select-company" ref="fileCloudSelectCompany" :scrollable="false">
       <template v-slot:title>
         Укажите, куда необходимо копировать
-        {{ selectedFiles.length > 1 ? 'файлы' : 'файл' }}
+        {{ isSingleFileSelected ? 'файл' : 'файлы' }}
       </template>
       <template v-slot:body>
         <div class="row form-group">
@@ -40,6 +45,31 @@
         </button>
       </template>
     </modal>
+    <!-- Всплывающая панель -->
+    <div v-if="hasSelectedFiles" class="disk-folder-panel p-4">
+      <div class="disk-folder-panel__content p-4 flex items-baseline justify-space-between">
+        <div>
+          <b v-if="isSingleFileSelected">{{ singleSelectedFile.name }}</b>
+          <b v-else>Выбрано: {{ selectedFiles.length }}</b>
+        </div>
+        <div class="text-right">
+          <button
+            v-for="(item, i) in items"
+            :key="i"
+            v-if="item.isShow !== false"
+            @click="handle(item)"
+            class="btn btn-sm mr-2"
+            v-tooltip="item.label"
+          >
+            <i v-if="item.icon" :class="`pi pi-${item.icon} mr-2`" />
+            <span v-html="item.label" />
+          </button>
+          <button @click="clearSelectedFiles" class="btn btn-sm mr-2" v-tooltip="'Снять выделение'">
+            <i class="pi pi-times" />
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 <script>
@@ -75,6 +105,7 @@ export default {
       currentDirectory: 'fileCloud/currentDirectory',
       files: 'fileCloud/files',
       user: 'fileCloud/user',
+      company: 'fileCloud/company',
       userId: 'user/id',
       departmentId: 'user/departmentId',
     }),
@@ -87,22 +118,41 @@ export default {
       ];
       if (this.canEdit) {
         items.push({label: 'Удалить', icon: 'trash', handle: this.delete});
-        items.push({label: 'Переименовать', icon: 'file-edit', handle: this.rename});
+        items.push({label: 'Переименовать', icon: 'file-edit', handle: this.rename, isShow: this.isSingleFileSelected});
       } else {
         items.push({label: 'Копировать себе', icon: 'copy', handle: this.copy});
       }
       return items;
     },
+    selectedFilesNames() {
+      return this.selectedFiles.map(file => file.name);
+    },
+    hasSelectedFiles() {
+      return this.selectedFiles.length > 0;
+    },
+    isSingleFileSelected() {
+      return this.selectedFiles.length === 1;
+    },
+    isManyFileSelectedFile() {
+      return this.selectedFiles.length > 0;
+    },
+    singleSelectedFile() {
+      if (!this.hasSelectedFiles) {
+        return null;
+      }
+      return this.selectedFiles[0];
+    },
   },
   methods: {
     ...mapActions({
       downloadFile: 'fileCloud/downloadFile',
-      deleteFile: 'fileCloud/deleteFile',
+      deleteFiles: 'fileCloud/deleteFiles',
       renameFile: 'fileCloud/renameFile',
       copyFiles: 'fileCloud/copyFiles',
     }),
     showMenu(event, file) {
-      YoContextMenu.show(event, this.items, file);
+      YoContextMenu.show(event, this.items);
+      this.selectedFiles = [file];
     },
     searchCompanies(query) {
       if (!String(query).trim()) {
@@ -110,32 +160,55 @@ export default {
       }
       return CrmService.searchCompanies(query).then(list => list);
     },
-    download(file) {
+    selectSingleFile(file) {
       if (!file.name) {
         return;
       }
-      this.downloadFile(file);
+      this.selectedFiles = this.selectedFilesNames.includes(file.name) ? [] : [file];
     },
-    delete(file) {
+    selectFile(file) {
       if (!file.name) {
+        return;
+      }
+      this.selectedFiles.push(file);
+    },
+    clearSelectedFiles() {
+      this.selectedFiles = [];
+    },
+    handle(item) {
+      if (!item.handle) {
+        return;
+      }
+      this.selectedFiles.forEach(file => item.handle(file));
+    },
+    download() {
+      if (!this.hasSelectedFiles) {
+        return;
+      }
+      this.selectedFiles.forEach(file => this.downloadFile(file));
+    },
+    delete() {
+      if (!this.hasSelectedFiles) {
         return;
       }
       return ConfirmModal.show({
-        title: 'Удаление файла',
-        message: `Вы уверены, что хотите удалить файл "${file.name}"?`,
+        title: this.isSingleFileSelected ? 'Удаление файла' : 'Удаление файлов',
+        message: this.isSingleFileSelected
+          ? `Вы уверены, что хотите удалить файл "${this.singleSelectedFile.name}"?`
+          : `Вы уверены, что хотите удалить все выбранные файлы?`,
         confirmText: 'Да',
         confirmHandler: async () => {
-          await this.deleteFile(file);
-          ConfirmModal.hide()
+          await this.deleteFiles(this.selectedFiles);
+          ConfirmModal.hide();
         },
       })
     },
-    rename(file) {
-      if (!file.name) {
+    rename() {
+      if (!this.isSingleFileSelected) {
         return;
       }
       return PromptModal.show({
-        title: file.name,
+        title: this.singleSelectedFile.name,
         message: 'Введите новое имя файла',
         allowSendOnEmpty: false,
         declineText: 'Отмена',
@@ -144,29 +217,27 @@ export default {
           PromptModal.hide();
         },
         confirmHandler: async (name) => {
-          await this.renameFile({file, name});
+          await this.renameFile({file: this.singleSelectedFile, name});
+          let file = { ...this.singleSelectedFile, id: name, name: name };
+          this.clearSelectedFiles();
+          this.selectSingleFile(file);
           PromptModal.hide();
         },
         clickOutside: true,
       });
     },
-    copy(file) {
-      if (!file.name) {
+    copy() {
+      if (!this.hasSelectedFiles) {
         return;
       }
-      this.selectedFiles = [`${this.currentDirectory}/${file.name}`];
       this.$refs.fileCloudSelectCompany.show();
     },
     async selectCompany() {
       await this.copyFiles({
-        files: this.selectedFiles,
+        files: this.selectedFilesNames.map(name => `${this.currentDirectory}/${name}`),
         companyDirectory: `${this.departmentId}/${this.userId}/${this.selectedCompany.id}`
       });
-      if (this.selectedFiles.length > 1) {
-        this.$toast.success('Файлы успешно скопированы');
-      } else {
-        this.$toast.success('Файл успешно скопирован');
-      }
+      this.$toast.success(this.isSingleFileSelected ? 'Файл успешно скопирован' : 'Файлы успешно скопированы');
       this.$refs.fileCloudSelectCompany.hide();
     }
   },

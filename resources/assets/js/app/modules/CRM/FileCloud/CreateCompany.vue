@@ -40,7 +40,7 @@
 </template>
 <script>
 
-import {mapActions, mapGetters, mapMutations} from "vuex";
+import {mapActions, mapGetters} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import Multiselect from "vue-multiselect";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
@@ -52,7 +52,11 @@ export default {
   computed: {
     ...mapGetters({
       isUserDirectory: 'fileCloud/isUserDirectory',
+      files: 'fileCloud/files',
     }),
+    createdCompany() {
+      return this.files.map(file => file.id);
+    },
   },
   data() {
     return {
@@ -71,11 +75,12 @@ export default {
       loadFiles: 'fileCloud/loadFiles',
       createCompany: 'fileCloud/createCompany',
     }),
-    searchCompanies(query) {
+    async searchCompanies(query) {
       if (!String(query).trim()) {
         return Promise.resolve([]);
       }
-      return CrmService.searchCompanies(query).then(list => list);
+      const companies = await CrmService.searchCompanies(query).then(list => list);
+      return !companies ? [] : companies.filter(company => !this.createdCompany.includes(company.id));
     },
     create() {
       this.createCompany(this.company);

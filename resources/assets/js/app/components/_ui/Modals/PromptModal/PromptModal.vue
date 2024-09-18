@@ -142,10 +142,7 @@ export default {
       if (this.disabled !== null) {
         return this.disabled;
       }
-      if (!this.model && !this.allowSendOnEmpty) {
-        return true;
-      }
-      return false;
+      return !this.model && !this.allowSendOnEmpty;
     }
   },
 

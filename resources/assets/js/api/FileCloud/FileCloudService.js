@@ -87,4 +87,20 @@ export default class FileCloudService {
     })
   }
 
+  /**
+   * Переименовать файл
+   *
+   * @param departmentId
+   * @param userId
+   * @param companyId
+   * @param file
+   * @param name
+   * @returns {Promise<*>}
+   */
+  static async rename(departmentId, userId, companyId, file, name) {
+    return await Server.patch(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`, { name: name }).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
 }

@@ -126,5 +126,15 @@ export default {
       );
       dispatch('loadFiles');
     },
+    renameFile: async ({commit, dispatch}, data) => {
+      await FileCloudService.rename(
+        state.department.id,
+        state.user.id,
+        state.company.id,
+        data.file,
+        data.name,
+      );
+      dispatch('loadFiles');
+    },
   }
 }

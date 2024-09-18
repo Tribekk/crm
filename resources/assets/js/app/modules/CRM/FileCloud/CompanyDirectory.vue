@@ -5,6 +5,7 @@
       :key="item.id"
       class="disk-folder disk-item text-center cursor-pointer"
       @contextmenu.prevent="(event) => showMenu(event, item)"
+      @dblclick="downloadFile(item)"
     >
       <file-icon :extension="item.extension"/>
       <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
@@ -17,6 +18,7 @@ import {mapActions, mapGetters, mapMutations} from "vuex";
 import FileIcon from "@app/modules/CRM/FileCloud/FileIcon.vue";
 import YoContextMenu from "@app/components/_ui/YoContextMenu";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import PromptModal from "@app/components/_ui/Modals/PromptModal";
 
 export default {
   name: "CompanyDirectory",
@@ -40,11 +42,11 @@ export default {
           icon: 'trash',
           handle: this.delete,
         },
-        // {
-        //   label: 'Переименовать',
-        //   icon: 'file-edit',
-        //   handle: this.rename,
-        // },
+        {
+          label: 'Переименовать',
+          icon: 'file-edit',
+          handle: this.rename,
+        },
         // {
         //   label: 'Копировать себе',
         //   icon: 'copy',
@@ -57,6 +59,7 @@ export default {
     ...mapActions({
       downloadFile: 'fileCloud/downloadFile',
       deleteFile: 'fileCloud/deleteFile',
+      renameFile: 'fileCloud/renameFile',
     }),
     showMenu(event, file) {
       YoContextMenu.show(event, this.items, file);
@@ -82,13 +85,27 @@ export default {
       })
     },
     rename(file) {
-      if (!file.id) {
+      if (!file.name) {
         return;
       }
-
+      return PromptModal.show({
+        title: file.name,
+        message: 'Введите новое имя файла',
+        allowSendOnEmpty: false,
+        declineText: 'Отмена',
+        isString: true,
+        declineHandler: () => {
+          PromptModal.hide();
+        },
+        confirmHandler: async (name) => {
+          await this.renameFile({file, name});
+          PromptModal.hide();
+        },
+        clickOutside: true,
+      });
     },
     copy(file) {
-      if (!file.id) {
+      if (!file.name) {
         return;
       }
 

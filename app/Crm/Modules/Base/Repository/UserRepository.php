@@ -16,6 +16,7 @@ class UserRepository extends AbstractRepository
     public function getAllEmployeesWithDepartments(): Collection
     {
         return $this->getQuery()
+            ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
             ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
             ->leftJoin('departments', 'departments.id', '=', 'users.department_id')
             ->orderBy('departments.created_at')

@@ -61,7 +61,7 @@ export default {
       YoContextMenu.show(
         event,
         [
-          {label: 'Копировать себе', icon: 'copy', handle: this.copyTo},
+          {label: 'Копировать себе', icon: 'file-import', handle: this.copyTo},
           {label: 'Копировать', icon: 'copy', handle: this.copyToBuffer},
         ]
       )

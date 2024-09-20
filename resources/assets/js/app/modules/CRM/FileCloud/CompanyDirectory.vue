@@ -135,7 +135,7 @@ export default {
     items() {
       let items = [
         {label: 'Скачать', icon: 'download', handle: this.download},
-        {label: 'Копировать себе', icon: 'copy', handle: this.copyTo},
+        {label: 'Копировать себе', icon: 'file-import', handle: this.copyTo},
         {label: 'Копировать', icon: 'copy', handle: this.copyToBuffer},
       ];
       if (this.canEdit) {

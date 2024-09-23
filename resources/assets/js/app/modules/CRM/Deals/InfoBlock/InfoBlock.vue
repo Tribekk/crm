@@ -23,300 +23,23 @@
         </div>
       </div>
 
-      <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-        <div class="text-xl text-gray-400 col-span-3">
-          Сделка
-        </div>
-        <div class="col-span-1 text-gray-400">Наименование</div>
-        <div class="col-span-2">
-          <yo-input
-            v-model="deal.title"
-            placeholder="Введите наименование"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">
-          Отв-ный
-        </div>
-        <div class="col-span-2">
-          <yo-grouped-select
-            v-model="deal.responsibleUser.id"
-            :list="assignableUsers"
-            group-by-path="department.id"
-            group-by-title-path="department.title"
-            value-key="id"
-            option-key="fio"
-            class="col-span-2"
-            placeholder="Выберите ответственного"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">Бюджет на компанию</div>
-        <div class="col-span-2">
-          <yo-currency-input
-            v-model="deal.budgetCompany"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">Бюджет на агента</div>
-        <div class="col-span-2">
-          <yo-currency-input
-            v-model="deal.budgetAgent"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">
-          Тип клиента
-        </div>
-        <div class="col-span-2">
-          <yo-select
-            v-model="deal.clientType"
-            :list="DealClientType.forSelect()"
-            class="col-span-2"
-            placeholder="Выберите тип клиента"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">Сумма БГ</div>
-        <div class="col-span-2">
-          <yo-currency-input
-            v-model="deal.execSum"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">Сумма кредита</div>
-        <div class="col-span-2">
-          <yo-currency-input
-            v-model="deal.creditSum"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">
-          Вид БГ
-        </div>
-        <div class="col-span-2">
-          <yo-select
-            v-model="deal.productType"
-            :list="DealProductType.forSelect()"
-            class="col-span-2"
-            placeholder="Выберите вид"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">
-          Источник
-        </div>
-        <div class="col-span-2">
-          <yo-select
-            v-model="deal.sourceType"
-            :list="DealSourceType.forSelect()"
-            class="col-span-2"
-            placeholder="Выберите источник"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">
-          Менеджер
-        </div>
-        <div class="col-span-2">
-          <yo-grouped-select
-            v-model="deal.manager.id"
-            :list="assignableUsers"
-            group-by-path="department.id"
-            group-by-title-path="department.title"
-            value-key="id"
-            option-key="fio"
-            class="col-span-2"
-            placeholder="Выберите менеджера"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">
-          Отдел
-        </div>
-        <div class="col-span-2">
-          <yo-select
-            v-model="deal.department.id"
-            :list="departments"
-            value-key="id"
-            option-key="title"
-            class="col-span-2"
-            placeholder="Выберите отдел"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">
-          Была в отделе аналитики
-        </div>
-        <div class="col-span-2">
-          <yo-checkbox
-            v-model="deal.hasBeenInAnalytics"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">Причина отказа</div>
-        <div class="col-span-2">
-          <yo-input
-            v-model="deal.refusalReason"
-            placeholder="Введите причину отказа"
-          />
-        </div>
-      </div>
-
-      <div class="p-4">
-        <hr>
-      </div>
-
-      <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-        <div class="text-xl text-gray-400 col-span-3">
-          Компания
-        </div>
-        <div class="col-span-1 text-gray-400">Наименование</div>
-        <div class="col-span-2 relative">
-          <yo-input-drop-down-v2
-            v-model="deal.company"
-            :is-filterable="false"
-            :is-expandable-on-empty-result="false"
-            :remote-search="searchCompanies"
-            :has-arrow="false"
-            value-key="id"
-            label-key="entity.fullName"
-            placeholder="Введите наименование"
-          />
-
-          <v-dropdown
-            v-if="deal.company.id"
-            :placement="'bottom-end'"
-            class="inline-block absolute top-0 right-0"
-          >
-            <a class="dropdown-toggle w-5 h-5 block">
-              <svg-more-horizontal color="gray" width="14"/>
-            </a>
-            <template #popper>
-              <div class="dropdown-menu">
-                <div class="dropdown-content">
-                  <router-link
-                    :to="{name: 'crm-company', params: {id: deal.company.id}}"
-                    class="dropdown-item company-link"
-                  >
-                    Перейти к компании
-                  </router-link>
-                  <div
-                    @click="detachCompany"
-                    class="dropdown-item"
-                  >
-                    Отсоединить компанию
-                  </div>
-                </div>
-              </div>
-
-            </template>
-          </v-dropdown>
-        </div>
-        <div class="col-span-1 text-gray-400">ИНН</div>
-        <div class="col-span-2">
-          <yo-inn
-            v-model="deal.company.entity.inn"
-            placeholder="Введите ИНН"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">ОГРН</div>
-        <div class="col-span-2">
-          <yo-ogrn
-            v-model="deal.company.entity.ogrn"
-            placeholder="Введите ОГРН"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">Раб. тел</div>
-        <div class="col-span-2">
-          <yo-phone
-            v-model="deal.company.entity.contactPhone"
-            placeholder="Введите номер телефона"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">Email</div>
-        <div class="col-span-2">
-          <yo-input
-            v-model="deal.company.entity.contactEmail"
-            type="email"
-            placeholder="Введите email"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">Веб сайт</div>
-        <div class="col-span-2">
-          <yo-input
-            v-model="deal.company.entity.contactSite"
-            placeholder="Введите сайт"
-          />
-        </div>
-      </div>
-
-      <div class="p-4">
-        <hr>
-      </div>
-
-      <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-        <div class="text-xl text-gray-400 col-span-3">
-          Контакты
-        </div>
-        <div class="col-span-3">
-          <span
-            @click="addContact"
-            class="pointer"
-          >
-            <svg-circle-plus class="add-contact-button"/>
-          </span>
-        </div>
-        <template
-          v-for="(contact, index) in deal.company.entity.contacts"
+      <div class="flex">
+        <div
+          v-for="s in sections"
+          :key="s.name"
+          @click="section = s.name"
+          class="p-2 px-4 cursor-pointer text-xs"
+          :class="{'bg-primary': section === s.name}"
         >
-          <div class="col-span-3 text-right">
-            <v-dropdown :placement="'bottom-end'" class="inline-block">
-              <a class="dropdown-toggle w-5 h-5 block">
-                <svg-more-horizontal color="gray" width="14"/>
-              </a>
-              <template #popper>
-                <div class="dropdown-menu">
-                  <div class="dropdown-content">
-                    <div
-                      @click="deleteContact(index)"
-                      class="dropdown-item cursor-pointer"
-                    >
-                      Удалить контакт
-                    </div>
-                  </div>
-                </div>
-
-              </template>
-            </v-dropdown>
-          </div>
-          <div class="col-span-1 text-gray-400">
-            ФИО
-          </div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="contact.fio"
-            />
-          </div>
-          <div class="col-span-1 text-gray-400">
-            Должность
-          </div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="contact.position"
-            />
-          </div>
-          <contact-values
-            :contact="contact"
-            :collection-name="'phones'"
-            class="col-span-3"
-            label="Раб. тел"
-          >
-            <template v-slot="props">
-              <yo-phone v-model="props.item.value"/>
-            </template>
-          </contact-values>
-          <contact-values
-            :contact="contact"
-            :collection-name="'emails'"
-            class="col-span-3"
-            label="Email"
-          >
-            <template v-slot="props">
-              <yo-input v-model="props.item.value" type="email"/>
-            </template>
-          </contact-values>
-          <hr class="col-span-3 my-3">
-        </template>
+          {{ s.title }}
+        </div>
       </div>
+
+      <!-- Основная информация -->
+      <main-section v-if="section === 'main'" />
+
+      <!-- Список файлов -->
+      <files-section v-if="section === 'files'" />
 
     </div>
     <div
@@ -352,10 +75,14 @@ import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
+import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection.vue";
+import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
 
 export default {
   name: "InfoBlock",
   components: {
+    FilesSection,
+    MainSection,
     YoInputDropDownV2,
     SvgShare,
     ContactValues, SvgXCircle, SvgLink, SvgMoreHorizontal, SvgCirclePlus, YoGroupedSelect, YoOgrn, YoSelect
@@ -392,6 +119,17 @@ export default {
       DealClientType,
       DealSourceType,
       DealProductType,
+      section: localStorage.getItem('crm.deals.info-block') ?? 'main',
+      sections: [
+        {
+          name: 'main',
+          title: 'Основная информация'
+        },
+        {
+          name: 'files',
+          title: 'Файлы'
+        },
+      ],
     }
   },
   methods: {
@@ -438,7 +176,12 @@ export default {
     detachCompany() {
       this.resetCompany()
     },
-  }
+  },
+  watch: {
+    section(value) {
+      localStorage.setItem('crm.deals.info-block', value);
+    },
+  },
 }
 </script>
 <style scoped lang="scss">
@@ -465,6 +208,12 @@ export default {
 
   & svg {
     height: 1rem;
+  }
+}
+
+.bg-primary {
+  &:hover {
+    background: rgb(var(--color-primary));
   }
 }
 

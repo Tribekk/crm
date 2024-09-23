@@ -7,7 +7,7 @@
         :multiple="true"
         classList="btn btn-sm cursor-pointer btn-primary inline-block mr-2"
       />
-      <button class="btn btn-primary btn-sm inline-block">
+      <button @click="$refs.fileCloudModal.show()" class="btn btn-primary btn-sm inline-block">
         <i class="pi pi-plus-circle mr-2"/>
         Прикрепить файлы
       </button>
@@ -37,6 +37,19 @@
         </div>
       </div>
     </div>
+    <modal id="file-cloud-modal" ref="fileCloudModal" size="full">
+      <template v-slot:body>
+        <file-cloud :readonly="true" @select="selectFiles"/>
+      </template>
+      <template v-slot:footer>
+        <button @click="applySelectedFiles" class="btn _sm btn-primary mr-2">
+          Прикрепить
+        </button>
+        <button @click="hideFileCloudModal" class="btn _sm _primary">
+          Отменить
+        </button>
+      </template>
+    </modal>
   </div>
 </template>
 <script>
@@ -44,13 +57,17 @@
 import {mapActions, mapGetters} from "vuex";
 import YoFile from "@app/components/_ui/YoFile.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
+import FileCloud from "@app/modules/CRM/FileCloud/FileCloud.vue";
+import CompanyDirectory from "@app/modules/CRM/FileCloud/CompanyDirectory.vue";
 
 export default {
   name: "FilesSection",
-  components: {YoFile},
+  components: {CompanyDirectory, FileCloud, Modal, YoFile},
   data() {
     return {
       isDragging: false,
+      selectedFiles: [],
     };
   },
   computed: {
@@ -105,6 +122,20 @@ export default {
           ConfirmModal.hide();
         },
       })
+    },
+    selectFiles(files) {
+      this.selectedFiles = files;
+    },
+    applySelectedFiles() {
+      this.addDealAttachmentsFromCloud({
+        dealId: this.dealId,
+        sourceLocations: this.selectedFiles
+      });
+      this.hideFileCloudModal();
+    },
+    hideFileCloudModal() {
+      this.selectedFiles = [];
+      this.$refs.fileCloudModal.hide();
     },
   },
   created() {

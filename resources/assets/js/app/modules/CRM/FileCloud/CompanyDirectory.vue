@@ -1,18 +1,18 @@
 <template>
   <div
-    @contextmenu.prevent="e => showDirectoryContextMenu(e)"
-    class="content px-4 disk-content flex flex-wrap my-8"
+      @contextmenu.prevent="e => showDirectoryContextMenu(e)"
+      class="content px-4 disk-content flex flex-wrap my-8"
   >
     <!-- Список файлов -->
     <div
-      v-for="item in files"
-      :key="item.id"
-      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
-      :class="{'selected': selectedFilesNames.includes(item.name)}"
-      @contextmenu.prevent.stop="(event) => showMenu(event, item)"
-      @dblclick="downloadFile(item)"
-      @click.exact="selectSingleFile(item)"
-      @click.ctrl="selectFile(item)"
+        v-for="item in files"
+        :key="item.id"
+        class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
+        :class="{'selected': selectedFilesNames.includes(item.name)}"
+        @contextmenu.prevent.stop="(event) => showMenu(event, item)"
+        @dblclick="download(item)"
+        @click.exact="selectSingleFile(item)"
+        @click.ctrl="selectFile(item)"
     >
       <file-icon :extension="item.extension"/>
       <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
@@ -27,14 +27,14 @@
         <div class="row form-group">
           <div class="col-12">
             <yo-input-drop-down-v2
-              v-model="selectedCompany"
-              :is-filterable="false"
-              :is-expandable-on-empty-result="false"
-              :remote-search="searchCompanies"
-              :has-arrow="false"
-              value-key="id"
-              label-key="entity.fullName"
-              placeholder="Введите наименование"
+                v-model="selectedCompany"
+                :is-filterable="false"
+                :is-expandable-on-empty-result="false"
+                :remote-search="searchCompanies"
+                :has-arrow="false"
+                value-key="id"
+                label-key="entity.fullName"
+                placeholder="Введите наименование"
             />
           </div>
         </div>
@@ -49,7 +49,7 @@
       </template>
     </modal>
     <!-- Всплывающая панель -->
-    <div v-if="hasSelectedFiles" class="disk-folder-panel p-4">
+    <div v-if="hasSelectedFiles && !this.readonly" class="disk-folder-panel p-4">
       <div class="disk-folder-panel__content p-4 flex items-baseline justify-space-between">
         <div>
           <b v-if="isSingleFileSelected">{{ singleSelectedFile.name }}</b>
@@ -57,12 +57,12 @@
         </div>
         <div class="text-right">
           <button
-            v-for="(item, i) in items"
-            :key="i"
-            v-if="item.isShow !== false"
-            @click="handle(item)"
-            class="btn btn-sm mr-2"
-            v-tooltip="item.label"
+              v-for="(item, i) in items"
+              :key="i"
+              v-if="item.isShow !== false"
+              @click="handle(item)"
+              class="btn btn-sm mr-2"
+              v-tooltip="item.label"
           >
             <i v-if="item.icon" :class="`pi pi-${item.icon} mr-2`"/>
             <span v-html="item.label"/>
@@ -89,7 +89,12 @@ import CrmService from "@/js/api/CRM/CrmService";
 export default {
   name: "CompanyDirectory",
   components: {Modal, YoInputDropDownV2, FileIcon},
-  filters: {},
+  props: {
+    readonly: {
+      type: Boolean,
+      default: false,
+    },
+  },
   data() {
     return {
       selectedCompany: {
@@ -134,7 +139,7 @@ export default {
     },
     items() {
       let items = [
-        {label: 'Скачать', icon: 'download', handle: this.download},
+        {label: 'Скачать', icon: 'download', handle: this.downloadSelectedFiles},
         {label: 'Копировать себе', icon: 'file-import', handle: this.copyTo},
         {label: 'Копировать', icon: 'copy', handle: this.copyToBuffer},
       ];
@@ -178,6 +183,9 @@ export default {
       fillFileBuffer: 'fileCloud/fillFileBuffer',
     }),
     showMenu(event, file) {
+      if (this.readonly) {
+        return;
+      }
       YoContextMenu.show(event, this.items);
       this.selectedFiles = [file];
     },
@@ -208,7 +216,13 @@ export default {
       }
       item.handle();
     },
-    download() {
+    download(file) {
+      if (this.readonly) {
+        return;
+      }
+      this.downloadFile(file)
+    },
+    downloadSelectedFiles() {
       if (!this.hasSelectedFiles) {
         return;
       }
@@ -221,8 +235,8 @@ export default {
       return ConfirmModal.show({
         title: this.isSingleFileSelected ? 'Удаление файла' : 'Удаление файлов',
         message: this.isSingleFileSelected
-          ? `Вы уверены, что хотите удалить файл "${this.singleSelectedFile.name}"?`
-          : `Вы уверены, что хотите удалить все выбранные файлы?`,
+            ? `Вы уверены, что хотите удалить файл "${this.singleSelectedFile.name}"?`
+            : `Вы уверены, что хотите удалить все выбранные файлы?`,
         confirmText: 'Да',
         confirmHandler: async () => {
           await this.deleteFiles(this.selectedFiles);
@@ -281,6 +295,9 @@ export default {
       this.loadFiles()
     },
     showDirectoryContextMenu(event) {
+      if (this.readonly) {
+        return;
+      }
       let items = [
         {label: 'Обновить', icon: 'refresh', handle: this.refreshDirectory},
       ];
@@ -296,6 +313,11 @@ export default {
       });
       this.$toast.success(this.isSingleFileSelected ? 'Файл успешно скопирован' : 'Файлы успешно скопированы');
       this.$refs.fileCloudSelectCompany.hide();
+    }
+  },
+  watch: {
+    selectedFiles() {
+      this.$emit('select', this.selectedFilesNames.map(name => `${this.currentDirectory}/${name}`));
     }
   },
 }

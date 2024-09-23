@@ -1,13 +1,13 @@
 <template>
   <div
-    :class="{'file-form': isCompanyDirectory, 'file-form-dragging': isCompanyDirectory && isDragging}"
+    :class="{'file-form': isCompanyDirectory && !readonly, 'file-form-dragging': isCompanyDirectory && isDragging}"
     @dragover="dragover"
     @dragleave="dragleave"
     @drop="drop"
   >
     <div class="mt-4 flex items-baseline justify-space-between">
       <bread-crumbs/>
-      <create-company v-if="canCreateCompany"/>
+      <create-company v-if="canCreateCompany && !readonly"/>
       <yo-file
         v-if="canUploadFile"
         @input="upload"
@@ -18,8 +18,8 @@
     </div>
     <root-directory v-if="isRootDirectory"/>
     <department-directory v-else-if="isDepartmentDirectory"/>
-    <user-directory v-else-if="isUserDirectory"/>
-    <company-directory v-else/>
+    <user-directory v-else-if="isUserDirectory"  :readonly="readonly" />
+    <company-directory v-else :readonly="readonly" @select="files => $emit('select', files)"/>
   </div>
 </template>
 <script>
@@ -44,7 +44,12 @@ export default {
     CreateCompany,
     BreadCrumbs
   },
-  filters: {},
+  props: {
+    readonly: {
+      type: Boolean,
+      default: false,
+    },
+  },
   computed: {
     ...mapGetters({
       department: 'fileCloud/department',
@@ -61,7 +66,7 @@ export default {
       return this.isUserDirectory && this.userId === this.user.id;
     },
     canUploadFile() {
-      return this.isCompanyDirectory && this.userId === this.user.id;
+      return this.isCompanyDirectory && this.userId === this.user.id && !this.readonly;
     },
   },
   data() {
@@ -94,20 +99,20 @@ export default {
     },
     dragover(e) {
       e.preventDefault();
-      if (!this.isCompanyDirectory) {
+      if (!this.isCompanyDirectory || this.readonly) {
         return;
       }
       this.isDragging = true;
     },
     dragleave() {
-      if (!this.isCompanyDirectory) {
+      if (!this.isCompanyDirectory || this.readonly) {
         return;
       }
       this.isDragging = false;
     },
     drop(e) {
       e.preventDefault();
-      if (!this.isCompanyDirectory) {
+      if (!this.isCompanyDirectory || this.readonly) {
         return;
       }
       this.isDragging = false;

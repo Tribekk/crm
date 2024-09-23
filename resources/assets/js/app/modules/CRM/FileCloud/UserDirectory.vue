@@ -24,7 +24,12 @@ import YoContextMenu from "@app/components/_ui/YoContextMenu";
 
 export default {
   name: "UserDirectory",
-  filters: {},
+  props: {
+    readonly: {
+      type: Boolean,
+      default: false,
+    },
+  },
   data() {
     return {
       selectedDirectory: null,
@@ -54,6 +59,9 @@ export default {
       fillCompanyBuffer: 'fileCloud/fillCompanyBuffer',
     }),
     showMenu(event, directory) {
+      if (this.readonly) {
+        return;
+      }
       if (this.userId === this.user.id) {
         return false
       }
@@ -67,6 +75,9 @@ export default {
       )
     },
     showDirectoryContextMenu(event) {
+      if (this.readonly) {
+        return;
+      }
       let items = [
         {label: 'Обновить', icon: 'refresh', handle: this.refreshDirectory},
       ];

@@ -126,6 +126,9 @@ class CompanyBasedStorage
         foreach ($directories as $directory) {
             /** @var Department $department */
             $department = $departments->get($directory);
+            if (empty($department)) {
+                continue;
+            }
             $result[] = new LocationItemDto(
                 $directory,
                 $department->title ?? $directory,

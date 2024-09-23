@@ -30,16 +30,15 @@
           @click="section = s.name"
           class="p-2 px-4 cursor-pointer text-xs"
           :class="{'bg-primary': section === s.name}"
-        >
-          {{ s.title }}
-        </div>
+          v-html="s.title"
+        />
       </div>
 
       <!-- Основная информация -->
-      <main-section v-if="section === 'main'" />
+      <main-section v-if="section === 'main'"/>
 
       <!-- Список файлов -->
-      <files-section v-if="section === 'files'" />
+      <files-section v-if="section === 'files'"/>
 
     </div>
     <div
@@ -65,7 +64,7 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import CrmService from "@/js/api/CRM/CrmService";
-import {DealClientType, DealSourceType, DealProductType} from "@app/modules/CRM/Enum/EnumList";
+import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import {handleRequestException} from "@app/util/helper";
 import SvgCirclePlus from "@app/components/svg/SvgCirclePlus.vue";
@@ -92,6 +91,7 @@ export default {
   },
   computed: {
     ...mapGetters({
+      dealAttachments: 'deal/dealAttachments',
       deal: 'deal/deal',
       isNewDeal: 'deal/isNewDeal',
       board: 'deal/board',
@@ -110,6 +110,18 @@ export default {
         'left-block__is-modified': this.isDealModified,
       }
     },
+    sections() {
+      return [
+        {
+          name: 'main',
+          title: 'Основная информация'
+        },
+        {
+          name: 'files',
+          title: 'Файлы: ' + this.dealAttachments.length
+        },
+      ];
+    },
   },
   created() {
     this.loadAssignableUsers();
@@ -120,16 +132,6 @@ export default {
       DealSourceType,
       DealProductType,
       section: localStorage.getItem('crm.deals.info-block') ?? 'main',
-      sections: [
-        {
-          name: 'main',
-          title: 'Основная информация'
-        },
-        {
-          name: 'files',
-          title: 'Файлы'
-        },
-      ],
     }
   },
   methods: {
@@ -170,8 +172,7 @@ export default {
       if (!String(query).trim()) {
         return Promise.resolve([])
       }
-      return CrmService.searchCompanies(query)
-        .then(list => list)
+      return CrmService.searchCompanies(query).then(list => list)
     },
     detachCompany() {
       this.resetCompany()

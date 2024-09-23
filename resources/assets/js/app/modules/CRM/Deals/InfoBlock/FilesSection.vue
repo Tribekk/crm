@@ -13,20 +13,28 @@
       </button>
     </div>
     <div
-      v-for="attachment in dealAttachments"
-      :key="attachment.id"
-      class="flex gap-3 justify-space-between mt-2"
+      class="file-form p-4"
+      :class="{'file-form-dragging': isDragging}"
+      @dragover="dragover"
+      @dragleave="dragleave"
+      @drop="drop"
     >
-      <div>
-        {{ attachment.title }}
-      </div>
-      <div class="text-right">
-        <button @click.prevent="download(attachment)" class="btn btn-sm inline-block mr-2" v-tooltip="'Скачать'">
-          <i class="pi pi-download"/>
-        </button>
-        <button @click="deleteAttachment(attachment)" class="btn btn-sm inline-block" v-tooltip="'Удалить'">
-          <i class="pi pi-trash"/>
-        </button>
+      <div
+        v-for="attachment in dealAttachments"
+        :key="attachment.id"
+        class="flex gap-3 justify-space-between mt-2"
+      >
+        <div>
+          {{ attachment.title }}
+        </div>
+        <div class="text-right">
+          <button @click.prevent="download(attachment)" class="btn btn-sm inline-block mr-2" v-tooltip="'Скачать'">
+            <i class="pi pi-download"/>
+          </button>
+          <button @click="deleteAttachment(attachment)" class="btn btn-sm inline-block" v-tooltip="'Удалить'">
+            <i class="pi pi-trash"/>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -40,6 +48,11 @@ import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 export default {
   name: "FilesSection",
   components: {YoFile},
+  data() {
+    return {
+      isDragging: false,
+    };
+  },
   computed: {
     ...mapGetters({
       dealAttachments: 'deal/dealAttachments',
@@ -59,6 +72,18 @@ export default {
       deleteDealAttachments: 'deal/deleteDealAttachments',
       downloadDealAttachment: 'deal/downloadDealAttachment',
     }),
+    dragover(e) {
+      e.preventDefault();
+      this.isDragging = true;
+    },
+    dragleave() {
+      this.isDragging = false;
+    },
+    drop(e) {
+      e.preventDefault();
+      this.isDragging = false;
+      this.upload(e.dataTransfer.files);
+    },
     async upload(files) {
       this.$loader.show();
       await this.uploadDealAttachments({dealId: this.dealId, files});
@@ -97,3 +122,30 @@ export default {
   }
 }
 </script>
+
+<style scoped lang="scss">
+
+
+.file-form {
+  min-height: calc(100% - 260px);;
+  position: relative;
+  border: 1px dashed rgb(var(--color-gray-300));
+
+  &.file-form-dragging {
+    &:before {
+      position: absolute;
+      content: "";
+      width: 100%;
+      display: block;
+      top: 0;
+      right: 0;
+      height: 100%;
+      animation-name: awesome-background;
+      animation-duration: 0.5s;
+      animation-iteration-count: 1;
+      background: rgb(245, 47, 169);
+      background: radial-gradient(circle, rgba(245, 47, 169, 0.15) 0%, rgba(25, 190, 244, 0.1) 25%, rgba(25, 190, 244, 0) 80%, rgba(25, 190, 244, 0) 100%);
+    }
+  }
+}
+</style>

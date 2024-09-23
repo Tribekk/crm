@@ -112,6 +112,39 @@ export default class CrmService {
     })
   }
 
+  static async getDealAttachments(dealId) {
+    return await Server.get(`crm/v1/deal/${dealId}/attachments`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async addDealAttachments(dealId, files) {
+    const formData = new FormData();
+    for (const file of files) {
+      formData.append('attachments[]', file);
+    }
+    return await Server.post(`crm/v1/deal/${dealId}/attachments`, formData).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async addDealAttachmentFromCloud(dealId, sourceLocations) {
+    return await Server.post(`crm/v1/deal/${dealId}/attachments/from-cloud`, {sourceLocations}).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async deleteDealAttachment(dealId, attachmentIds) {
+    return await Server.post(`crm/v1/deal/${dealId}/attachments/delete`, {attachmentIds}).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async downloadDealAttachment(dealId, attachment) {
+    const url = `crm/v1/deal/${dealId}/attachments/${attachment.id}?t=${Date.now()}`;
+    return Server.download(url, attachment.title);
+  }
+
   static async getDealHistory(dealId) {
     return await Server.get(`crm/v1/deal/${dealId}/history`).then((response) => {
       return Promise.resolve(response.data.data);

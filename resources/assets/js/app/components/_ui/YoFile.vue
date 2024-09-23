@@ -9,7 +9,7 @@
       :class="resultClass"
       class="btn"
     >
-      <svg-upload class="lucide w-4 h-4 mr-3"/>
+      <i class="pi pi-upload mr-3" />
       <slot>
         {{ label }}
       </slot>

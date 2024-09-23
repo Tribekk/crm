@@ -1,9 +1,4 @@
 import axios from 'axios'
-
-window.axios = axios
-window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'
-axios.defaults.withCredentials = true
-
 import 'floating-vue/dist/style.css'
 import "vue-toastification/dist/index.css";
 import './bitrix'
@@ -58,6 +53,10 @@ import YoBasisOfAuthoritySelect from "@app/components/_ui/Specific/YoBasisOfAuth
 import YoDaDataFms from "@app/components/_ui/Specific/YoDaDataFms.vue";
 import YoBalanceInput from "@app/components/_ui/Specific/YoBalanceInput.vue";
 import VCalendar from 'v-calendar';
+
+window.axios = axios
+window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'
+axios.defaults.withCredentials = true
 
 Vue.component('YoButtonSign', YoButtonSign);
 Vue.component('YoButton', YoButton);
@@ -126,6 +125,19 @@ Vue.use(VCalendar)
 
 Vue.component('VDropdown', DropdownFloating)
 Vue.directive('tooltip', VTooltip);
+Vue.directive('click-outside', {
+  bind: function (el, binding, vnode) {
+    el.clickOutsideEvent = function (event) {
+      if (!(el === event.target || el.contains(event.target))) {
+        vnode.context[binding.expression](event);
+      }
+    };
+    document.body.addEventListener('click', el.clickOutsideEvent)
+  },
+  unbind: function (el) {
+    document.body.removeEventListener('click', el.clickOutsideEvent)
+  },
+});
 
 Vue.prototype.$server = Server;
 Vue.prototype.$loader = GlobalBrandLoaderCircle;

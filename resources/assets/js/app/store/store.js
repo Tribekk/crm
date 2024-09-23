@@ -10,6 +10,7 @@ import task from './task';
 import deals from './crm/deals';
 import deal from './crm/deal';
 import company from './crm/company';
+import fileCloud from "./file-cloud";
 
 Vue.use(Vuex);
 
@@ -38,6 +39,7 @@ const store = new Vuex.Store({
     deals,
     deal,
     company,
+    fileCloud,
   },
 });
 

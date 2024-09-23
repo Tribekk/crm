@@ -133,6 +133,8 @@ const CrmDeals = () => import("@app/modules/CRM/Deals/Deals.vue");
 const CrmDeal = () => import("@app/modules/CRM/Deals/Deal.vue");
 const CrmCompany = () => import("@app/modules/CRM/Company/Company.vue");
 
+const FileCloud = () => import("@app/modules/CRM/FileCloud/FileCloud.vue");
+
 const router = new Router({
     mode: "history",
     base: 'app',
@@ -885,6 +887,16 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'Задача',
+        },
+      },
+      // File Cloud
+      {
+        name: 'disk',
+        path: '/disk',
+        component: FileCloud,
+        meta: {
+          auth: true,
+          title: 'Файловое хранилище',
         },
       },
       // CRM

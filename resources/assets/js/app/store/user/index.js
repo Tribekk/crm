@@ -28,6 +28,7 @@ export let user = {
     userForSign: false,
     receiveEmail: '',
     departmentId: null,
+    departmentName: null,
   },
   getters,
   actions,

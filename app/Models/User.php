@@ -2,23 +2,26 @@
 
 namespace App\Models;
 
+use App\Crm\Models\CrmCompany;
 use App\Enums\UserTypeEnum;
 use App\Models\Entity\EntityUser;
+use App\Modules\FileCloud\Models\FileCloudRecord;
+use App\Notifications\Events\ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
-use Ramsey\Uuid\Uuid;
 use Laravel\Sanctum\HasApiTokens;
+use Ramsey\Uuid\Uuid;
 use Spatie\Permission\Traits\HasPermissions;
 use Spatie\Permission\Traits\HasRoles;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Notifications\Events\ResetPasswordNotification;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
  * @property string $id ID
@@ -56,6 +59,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @property-read EntityUser|null $entityUser
  * @property-read Collection|ModelNote[] $notes Заметки
  * @property-read Department $department Отдел
+ * @property-read Collection<Model> $cloudRecords
+ * @property-read Collection<CrmCompany> $crmCompaniesCloudRecords
  */
 class User extends Authenticatable
 {
@@ -193,5 +198,15 @@ class User extends Authenticatable
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);
+    }
+
+    public function cloudRecords(): HasMany
+    {
+        return $this->hasMany(FileCloudRecord::class);
+    }
+
+    public function crmCompaniesCloudRecords(): HasMany
+    {
+        return $this->cloudRecords()->where('storagable_type', CrmCompany::class);
     }
 }

@@ -1,6 +1,5 @@
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import { parseISO } from "date-fns";
-import AgentStatusesEnum from "@/js/api/Enums/AgentStatusesEnum";
 
 export default {
   id: state => state.id,
@@ -29,6 +28,7 @@ export default {
   isAgent: state => state.type === UserTypeEnum.TYPE_AGENT.key,
   isEmployee: state => state.type === UserTypeEnum.TYPE_EMPLOYEE.key,
   departmentId: state => state.departmentId,
+  departmentName: state => state.departmentName,
 
   todayBirthday: state => {
     if (state.birthDate) {

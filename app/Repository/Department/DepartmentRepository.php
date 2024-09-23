@@ -6,6 +6,7 @@ use App\Http\Dto\Department\CreateDepartmentDto;
 use App\Http\Dto\Department\UpdateDepartmentDto;
 use App\Models\Department;
 use App\Repository\BaseAbstract;
+use Illuminate\Support\Collection;
 
 class DepartmentRepository extends BaseAbstract
 {
@@ -30,5 +31,18 @@ class DepartmentRepository extends BaseAbstract
         $department->save();
 
         return $department;
+    }
+
+    public function find(string $id): ?Department
+    {
+        return $this->query->find($id);
+    }
+
+    /**
+     * @return Collection<Department>
+     */
+    public function findAll(): Collection
+    {
+        return $this->query->get();
     }
 }

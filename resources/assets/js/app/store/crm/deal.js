@@ -31,6 +31,7 @@ const getDefaultState = () => {
       emails: [{value: null}],
       position: null,
     },
+    dealAttachments: [],
   }
 }
 
@@ -47,7 +48,8 @@ export default {
     isBoardLoaded: state => state.board.id !== undefined,
     assignableUsers: state => state.assignableUsers,
     isNewDeal: state => state.deal.id === undefined,
-    isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal)
+    isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal),
+    dealAttachments: state => state.dealAttachments,
   },
   mutations: {
     fillDeal: (state, payload) => state.deal = payload,
@@ -72,26 +74,23 @@ export default {
     },
     deleteEntityContactByIndex: (state, index) => state.deal.company.entity.contacts.splice(index, 1),
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
+    fillDealAttachments: (state, payload) => state.dealAttachments = payload,
   },
   actions: {
     loadDeal({commit}, dealId) {
-      return CrmService.getDeal(dealId)
-        .then(deal => {
-          commit('fillDeal', deal)
-          commit('fillOriginalDeal', _.cloneDeep(deal))
-        })
+      return CrmService.getDeal(dealId).then(deal => {
+        commit('fillDeal', deal)
+        commit('fillOriginalDeal', _.cloneDeep(deal))
+      })
     },
     loadAssignableUsers({commit}) {
-      return CrmService.getAssignableUsers()
-        .then(users => commit('fillAssignableUsers', users));
+      return CrmService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
     },
     loadBoard({commit}, boardId) {
-      return CrmService.getBoard(boardId)
-        .then(boards => commit('fillBoard', boards))
+      return CrmService.getBoard(boardId).then(boards => commit('fillBoard', boards))
     },
     loadDealHistory({getters, commit}) {
-      return CrmService.getDealHistory(getters.deal.id)
-        .then(history => commit('fillDealHistory', history));
+      return CrmService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));
     },
     async saveDeal({commit, getters}) {
       let deal = null
@@ -101,7 +100,30 @@ export default {
         deal = await CrmService.updateDeal(getters.deal.id, getters.deal)
       }
       commit('fillDeal', deal)
-      commit('fillOriginalDeal', deal)
+      commit('fillOriginalDeal', _.cloneDeep(deal))
+    },
+    loadDealAttachments({commit}, dealId) {
+      return CrmService.getDealAttachments(dealId).then(attachments => {
+        commit('fillDealAttachments', attachments);
+      })
+    },
+    uploadDealAttachments({commit, dispatch}, data) {
+      return CrmService.addDealAttachments(data.dealId, data.files).then(attachments => {
+        dispatch('loadDealAttachments', data.dealId);
+      })
+    },
+    addDealAttachmentsFromCloud({commit, dispatch}, data) {
+      return CrmService.addDealAttachmentFromCloud(data.dealId, data.sourceLocations).then(attachments => {
+        dispatch('loadDealAttachments', data.dealId);
+      })
+    },
+    deleteDealAttachments({commit, dispatch}, data) {
+      return CrmService.deleteDealAttachment(data.dealId, data.attachmentIds).then(attachments => {
+        dispatch('loadDealAttachments', data.dealId);
+      })
+    },
+    downloadDealAttachment({commit}, data) {
+      return CrmService.downloadDealAttachment(data.dealId, data.attachment);
     },
   }
 }

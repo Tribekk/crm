@@ -2,14 +2,21 @@
 
 namespace Tests\Feature\Crm\Modules\Deal\Http\Controllers;
 
+use App\Crm\Database\Factories\CompanyFactory;
 use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
+use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
+use App\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
+use App\Crm\Modules\Deal\Dto\AddAttachments\Attachment;
 use App\Crm\Modules\Deal\Dto\SaveDeal\Department;
+use App\Crm\Modules\Deal\Service\DealService;
+use App\Helpers\Yo;
 use App\Models\Contact;
+use App\Models\Documents\DocumentFile;
 use App\Models\TaskType;
 use App\Models\User;
 use App\Modules\Tasks\Enums\TaskStatus;
@@ -19,6 +26,9 @@ use Database\Factories\DepartmentFactory;
 use Database\Factories\TaskTypeFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 use Tests\Traits\UserTrait;
 
@@ -324,4 +334,104 @@ class DealControllerTest extends TestCase
         $this->assertEquals(['old' => ['status' => null], 'new' => ['status' => TaskStatus::NEW->value]], $taskLogRecord->content);
     }
 
+    public function testAddAttachments(): void
+    {
+        Storage::fake();
+
+        /** @var CrmDeal $deal */
+        $deal = (new DealFactory())->create();
+
+        $data = [
+            'attachments' => [UploadedFile::fake()->image('scan.png'), UploadedFile::fake()->image('passport.png')]
+        ];
+
+        $this->post(route('crm.deal.attachments.add', ['deal' => $deal->id]), $data);
+
+        /** @var DocumentFile $documentFile */
+        $documentFile = DocumentFile::query()->firstWhere('title', 'scan.png');
+        $this->assertNotNull($documentFile);
+
+        Storage::assertExists(sprintf('deals/%s/%s', $deal->id, $documentFile->basename()));
+    }
+
+    public function testAddAttachmentsFromCloud(): void
+    {
+        Storage::fake();
+
+        /** @var CrmDeal $deal */
+        $deal = (new DealFactory())->create();
+
+        $department = $this->getUser()->department;
+
+        /** @var CrmCompany $company */
+        $company = (new CompanyFactory())->create();
+        $relativePath = sprintf('%s/%s/%s/%s', $department->id, $this->getUserId(), $company->id, 'document.txt');
+        $path = sprintf('file-cloud/company-based/%s', $relativePath);
+        Storage::put($path, 'dummy');
+
+        $this->post(route('crm.deal.attachments.add.from-cloud', ['deal' => $deal->id]), ['sourceLocations' => [$relativePath]]);
+
+        $files = Storage::files('deals/' . $deal->id);
+        $this->assertNotEmpty($files);
+
+        /** @var Collection<DocumentFile> $documents */
+        $documents = DocumentFile::query()->get();
+        $this->assertTrue($documents->isNotEmpty());
+
+        $this->assertDatabaseHas('document_files', ['path' => $files[0]]);
+    }
+
+    public function testGetAttachments(): void
+    {
+        Storage::fake();
+
+        /** @var CrmDeal $deal */
+        $deal = (new DealFactory())->create();
+
+        $dto = new AddAttachmentsDto();
+        $attachment = new Attachment();
+        $attachment->originalBaseName = 'Паспорт.txt';
+        $attachment->content = 'foobar';
+        $dto->attachments[] = $attachment;
+
+        $service = Yo::make(DealService::class);
+        $service->addAttachments($deal, $dto);
+
+        $response = $this->get(route('crm.deal.attachments.get', ['deal' => $deal->id]));
+
+        $this->assertEquals('Паспорт.txt', $response->json('data.0.title'));
+    }
+
+    public function testDeleteAttachments(): void
+    {
+        Storage::fake();
+
+        /** @var CrmDeal $deal */
+        $deal = (new DealFactory())->create();
+
+        $dto = new AddAttachmentsDto();
+        $attachment = new Attachment();
+        $attachment->originalBaseName = 'Паспорт.txt';
+        $attachment->content = 'foobar';
+        $dto->attachments[] = $attachment;
+
+        $service = Yo::make(DealService::class);
+        $service->addAttachments($deal, $dto);
+
+        $files = Storage::files('deals/' . $deal->id);
+        $this->assertNotEmpty($files);
+
+        /** @var Collection<DocumentFile> $documents */
+        $documents = DocumentFile::query()->get();
+        $this->assertTrue($documents->isNotEmpty());
+
+        $this->delete(route('crm.deal.attachments.delete', ['deal' => $deal->id]), ['attachmentIds' => $documents->pluck('id')->toArray()]);
+
+        $files = Storage::files('deals/' . $deal->id);
+        $this->assertEmpty($files);
+
+        /** @var Collection<DocumentFile> $documents */
+        $documents = DocumentFile::query()->get();
+        $this->assertTrue($documents->isEmpty());
+    }
 }

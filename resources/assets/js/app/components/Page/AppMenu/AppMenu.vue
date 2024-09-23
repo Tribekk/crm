@@ -250,6 +250,19 @@
       </ul>
 
       <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+        <li class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name:'disk'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-database text-black mr-2"></i>
+              <h4 class="app-menu__navigation-list-item-button__title">
+                Файловое хранилище
+              </h4>
+            </router-link>
+          </div>
+        </li>
+      </ul>
+
+      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- База компаний -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">

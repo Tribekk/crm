@@ -84,5 +84,6 @@ export default {
     state.isBlocked =  user.isBlocked;
     state.logo = user.logo;
     state.departmentId = user.departmentId;
+    state.departmentName = user.departmentName;
   },
 }

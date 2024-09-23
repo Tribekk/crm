@@ -21,10 +21,12 @@ use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Crm\Modules\Deal\Service\DealService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Models\Documents\DocumentFile;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
 use App\Modules\Tasks\Repository\TaskRawRepository;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Storage;
 
 class DealController extends Controller
 {
@@ -141,5 +143,10 @@ class DealController extends Controller
         $service->deleteAttachments($deal, $request->transform());
 
         return ApiResponse::success();
+    }
+
+    public function download(CrmDeal $deal, DocumentFile $attachment)
+    {
+        return ApiResponse::download(Storage::disk('local')->path($attachment->path));
     }
 }

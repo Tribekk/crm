@@ -54,7 +54,8 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                 Route::get('', [DealController::class, 'getAttachments'])->name('get');
                 Route::post('', [DealController::class, 'addAttachments'])->name('add');
                 Route::post('from-cloud', [DealController::class, 'addAttachmentFromCloud'])->name('add.from-cloud');
-                Route::delete('', [DealController::class, 'deleteAttachments'])->name('delete');
+                Route::post('delete', [DealController::class, 'deleteAttachments'])->name('delete');
+                Route::get('{attachment}', [DealController::class, 'download'])->name('download');
             });
             Route::delete('', [DealController::class, 'deleteDeal'])->name('destroy');
             Route::patch('', [DealController::class, 'updateDeal'])->name('update');

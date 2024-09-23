@@ -158,7 +158,7 @@ export default {
 
 
 .file-form {
-  min-height: calc(100% - 260px);;
+  height: calc(100% - 260px);;
   position: relative;
   border: 1px dashed rgb(var(--color-gray-300));
 

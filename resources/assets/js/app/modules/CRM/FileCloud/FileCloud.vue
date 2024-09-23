@@ -15,6 +15,14 @@
         :multiple="false"
         classList="ml-4 btn btn-sm cursor-pointer btn-primary"
       />
+      <button
+          v-if="home !== currentDirectory"
+          @click="toHome"
+          class="ml-4 btn btn-sm cursor-pointer"
+      >
+        <i class="pi pi-home text-xs mr-2"/>
+        В свою папку
+      </button>
     </div>
     <root-directory v-if="isRootDirectory"/>
     <department-directory v-else-if="isDepartmentDirectory"/>
@@ -56,17 +64,24 @@ export default {
       user: 'fileCloud/user',
       company: 'fileCloud/company',
       files: 'fileCloud/files',
+      currentDirectory: 'fileCloud/currentDirectory',
       isRootDirectory: 'fileCloud/isRootDirectory',
       isDepartmentDirectory: 'fileCloud/isDepartmentDirectory',
       isUserDirectory: 'fileCloud/isUserDirectory',
       isCompanyDirectory: 'fileCloud/isCompanyDirectory',
       userId: 'user/id',
+      userName: 'user/fioStr',
+      departmentId: 'user/departmentId',
+      departmentName: 'user/departmentName',
     }),
     canCreateCompany() {
       return this.isUserDirectory && this.userId === this.user.id;
     },
     canUploadFile() {
       return this.isCompanyDirectory && this.userId === this.user.id && !this.readonly;
+    },
+    home() {
+      return `${this.departmentId}/${this.userId}`;
     },
   },
   data() {
@@ -92,6 +107,16 @@ export default {
       setUser: 'fileCloud/setUser',
       setCompany: 'fileCloud/setCompany',
     }),
+    toHome() {
+      this.selectDepartment({
+        id: this.departmentId,
+        name: this.departmentName,
+      });
+      this.selectUser({
+        id: this.userId,
+        name: this.userName,
+      });
+    },
     upload(file) {
       this.$loader.show();
       this.uploadFile(file);

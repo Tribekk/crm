@@ -28,6 +28,7 @@ export default {
   isAgent: state => state.type === UserTypeEnum.TYPE_AGENT.key,
   isEmployee: state => state.type === UserTypeEnum.TYPE_EMPLOYEE.key,
   departmentId: state => state.departmentId,
+  departmentName: state => state.departmentName,
 
   todayBirthday: state => {
     if (state.birthDate) {

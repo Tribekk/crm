@@ -197,6 +197,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::get('target', [TasksController::class, 'getTarget'])->name('show.target');
             Route::get('history', [TasksController::class, 'getHistory'])->name('history');
             Route::patch('responsible', [TasksController::class, 'changeResponsible'])->name('patch.responsible');
+            Route::patch('type', [TasksController::class, 'changeType'])->name('patch.type');
             Route::post('comment', [TasksController::class, 'addComment'])->name('add-comment');
             Route::post('start', [TasksController::class, 'start'])->name('start');
             Route::post('pause', [TasksController::class, 'pause'])->name('pause');

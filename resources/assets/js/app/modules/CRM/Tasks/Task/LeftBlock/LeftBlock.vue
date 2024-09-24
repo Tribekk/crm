@@ -29,6 +29,17 @@
             {{ task.createdAt | dateTimeSeconds }}
           </div>
         </div>
+        <div class="col-span-1 text-gray-400">Тип задачи</div>
+        <div class="col-span-2">
+          <div class="inline-text w-full">
+            <yo-select
+              v-model="task.type.id"
+              :list="taskTypes"
+              value-key="id"
+              option-key="title"
+            />
+          </div>
+        </div>
         <div class="mt-4 col-span-3"></div>
         <div class="col-span-1 text-gray-400">Исполнитель</div>
         <div class="col-span-2">
@@ -93,14 +104,18 @@
   </div>
 </template>
 <script>
-import {mapGetters} from "vuex";
+import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import SvgShare from "@app/components/svg/SvgShare.vue";
+import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
+import TaskService from "@/js/api/Tasks/TaskService";
+import {handleRequestException} from "@app/util/helper";
 
 export default {
   name: "LeftBlock",
-  components: {SvgShare},
+  components: {YoSelect, YoGroupedSelect, SvgShare},
   filters: {
     dateTimeSeconds(value) {
       if (!value) {
@@ -115,14 +130,37 @@ export default {
       return format(new Date(value), 'dd.MM.yyyy HH:mm')
     },
   },
+  mounted() {
+    this.loadTaskTypes();
+  },
   computed: {
     ...mapGetters({
       task: 'task/task',
+      taskTypes: 'tasks/types',
     }),
+  },
+  methods: {
+    ...mapActions({
+      loadTaskTypes: 'tasks/loadTypes',
+    }),
+    changeTaskType() {
+      return TaskService.changeType(this.task.id, {
+        typeId: this.task.type.id,
+      }).then(() => {
+        this.$emit('onTypeChanged')
+      }).catch(e => {
+        handleRequestException(e, this.$toast, true)
+      })
+    },
   },
   data() {
     return {
       TaskStatus,
+    }
+  },
+  watch: {
+    'task.type.id': function () {
+      this.changeTaskType();
     }
   },
 }

@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Comments\AddCommentDto;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Dto\Request\ReturnTask\ReturnTaskDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskCommentAdded;
@@ -14,6 +15,7 @@ use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskReturned;
 use App\Modules\Tasks\Events\TaskReturnedBack;
 use App\Modules\Tasks\Events\TaskStatusChanged;
+use App\Modules\Tasks\Events\TaskTypeChanged;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Service\Broadcast\BroadcastCentrifugoService;
@@ -82,6 +84,13 @@ class TasksService
         $task->stackEvent(new TaskResponsibleChanged($task, $dto, $dto->message));
 
         $this->taskRepository->changeResponsible($task, $dto);
+    }
+
+    public function changeTaskType(Task $task, ChangeTypeDto $dto): void
+    {
+        $task->stackEvent(new TaskTypeChanged($task, $dto));
+
+        $this->taskRepository->changeType($task, $dto);
     }
 
     public function markAsViewed(Task $task, User $user): void

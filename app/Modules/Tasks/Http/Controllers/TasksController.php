@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Http\Requests\ChangeResponsibleUserRequest;
+use App\Modules\Tasks\Http\Requests\ChangeTaskTypeRequest;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
 use App\Modules\Tasks\Http\Requests\FinishTaskRequest;
 use App\Modules\Tasks\Http\Requests\GetListAsAuthorRequest;
@@ -129,6 +130,17 @@ class TasksController extends Controller
     ): JsonResponse
     {
         $service->changeResponsibleUser($task, $request->transform());
+
+        return ApiResponse::success();
+    }
+
+    public function changeType(
+        Task                  $task,
+        TasksService          $service,
+        ChangeTaskTypeRequest $request,
+    ): JsonResponse
+    {
+        $service->changeTaskType($task, $request->transform());
 
         return ApiResponse::success();
     }

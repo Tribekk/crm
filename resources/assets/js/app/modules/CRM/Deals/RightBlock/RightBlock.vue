@@ -115,7 +115,7 @@
 <script>
 import YoText from "@app/components/_ui/YoText.vue";
 import {mapActions, mapGetters} from "vuex";
-import {format, endOfDay} from "date-fns";
+import {endOfDay, format} from "date-fns";
 import SvgSend from "@app/components/svg/SvgSend.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
@@ -231,6 +231,11 @@ export default {
       return CrmService.createTaskFromDeal(this.deal.id, data).then(() => {
         this.loadDealHistory()
         this.comment = null
+        this.task = {
+          plannedDate: null,
+          responsibleId: null,
+          typeId: null,
+        };
       })
     },
     parseValue(value) {

@@ -28,6 +28,7 @@ class DealResource extends JsonResource
             'company' => new CompanyResource($this->deal->company),
             'board' => new BoardResource($this->deal->board),
             'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
+            'tasks' => DealTaskResource::collection($this->deal->tasks),
         ];
     }
 }

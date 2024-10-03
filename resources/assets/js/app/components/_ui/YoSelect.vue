@@ -20,6 +20,7 @@
               :value="item[valueKey]"
               :key="item[valueKey]"
               :selected="item[valueKey] === model"
+              :disabled="item.disabled"
       >
         {{ item[optionKey] }}
       </option>

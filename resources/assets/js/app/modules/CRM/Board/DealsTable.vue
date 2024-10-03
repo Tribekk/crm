@@ -18,13 +18,21 @@
             <th v-for="column in columns">
               {{ column.label }}
             </th>
+            <th></th>
           </tr>
           </thead>
           <tbody>
-          <tr v-for="(deal) in deals">
+          <tr v-for="(deal) in deals" @click="openDeal(deal)" class="cursor-pointer">
             <td v-for="column in columns">
               <span v-if="!!column.map" v-html="column.map(deal)"/>
               <span v-else></span>
+            </td>
+            <td>
+              <div v-if="taskCount(deal)">
+                <div class="badge badge-circle cursor-pointer" :class="taskStyle(deal)" v-tooltip="taskTooltip(deal)">
+                  {{ taskCount(deal) }}
+                </div>
+              </div>
             </td>
           </tr>
           </tbody>
@@ -134,6 +142,7 @@ export default {
   computed: {
     ...mapGetters({
       board: 'deals/board',
+      userId: 'user/id',
     }),
     columnsList() {
       return Object.values(this.availableColumns).map(item => {
@@ -145,6 +154,9 @@ export default {
     },
   },
   methods: {
+    openDeal(lead) {
+      this.$emit('openDeal', lead.id)
+    },
     setStatuses() {
       if (!this.board.states) {
         return;
@@ -195,6 +207,25 @@ export default {
             map: this.availableColumns[item.value].map
           };
         });
+    },
+    taskCount(deal) {
+      const count = deal.tasks.filter(task => task.responsible_id === this.userId).length;
+      return count >= 100 ? '99+' : count;
+    },
+    taskStyle(deal) {
+      const newTasks = deal.tasks.filter(task => task.responsible_id === this.userId);
+      return {
+        'badge-info': newTasks.length === 0,
+        'badge-primary': newTasks.length > 0,
+      };
+    },
+    taskTooltip(deal) {
+      const tasks = deal.tasks.filter(task => task.responsible_id === this.userId);
+      const newTasks = deal.tasks.filter(task => task.responsible_id === this.userId);
+      return {
+        content: 'Назначено задач: ' + tasks.length + (newTasks.length > 0 ? ('<br/>' + 'Новых: ' + newTasks.length) : ''),
+        html: true
+      }
     },
   },
   watch: {

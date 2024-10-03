@@ -15,9 +15,14 @@
       @click="openDeal(deal)"
       class="box deal-box p-3 mb-2 text-sm"
     >
-      <div class="flex text-gray-600">
-        <div class=" font-light flex items-center">
+      <div class="flex text-gray-600 justify-space-between">
+        <div class="font-light flex items-center">
           {{ deal.title }}
+        </div>
+        <div v-if="taskCount(deal)">
+          <div class="badge badge-circle cursor-pointer" :class="taskStyle(deal)" v-tooltip="taskTooltip(deal)">
+            {{ taskCount(deal) }}
+          </div>
         </div>
       </div>
       <div class="mt-2 flex gap-1">
@@ -73,6 +78,7 @@ export default {
   computed: {
     ...mapGetters({
       boardDeals: 'deals/deals',
+      userId: 'user/id',
     }),
     deals() {
       return this.boardDeals.filter(deal => deal.state === this.state.id);
@@ -91,6 +97,25 @@ export default {
     priceFilter,
     openDeal(lead) {
       this.$emit('openDeal', lead.id)
+    },
+    taskCount(deal) {
+      const count = deal.tasks.filter(task => task.responsible_id === this.userId).length;
+      return count >= 100 ? '99+' : count;
+    },
+    taskStyle(deal) {
+      const newTasks = deal.tasks.filter(task => task.responsible_id === this.userId);
+      return {
+        'badge-info': newTasks.length === 0,
+        'badge-primary': newTasks.length > 0,
+      };
+    },
+    taskTooltip(deal) {
+      const tasks = deal.tasks.filter(task => task.responsible_id === this.userId);
+      const newTasks = deal.tasks.filter(task => task.responsible_id === this.userId);
+      return {
+        content: 'Назначено задач: ' + tasks.length + (newTasks.length > 0 ? ('<br/>' + 'Новых: ' + newTasks.length) : ''),
+        html: true
+      }
     },
   }
 }

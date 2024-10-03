@@ -26,7 +26,7 @@
         </div>
       </template>
       <template v-else>
-        <deals-table />
+        <deals-table @openDeal="openDeal" />
       </template>
     </template>
   </div>

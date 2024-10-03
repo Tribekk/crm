@@ -13,11 +13,12 @@
           #{{ deal.id }}
         </div>
         <div class="mt-2">
-          {{ board.title }}
+          {{ deal.board.title }}
         </div>
         <div>
           <yo-select
-            v-model="deal.state"
+            @change="onStateChange"
+            v-model="state"
             :list="states"
           />
         </div>
@@ -94,14 +95,10 @@ export default {
       dealAttachments: 'deal/dealAttachments',
       deal: 'deal/deal',
       isNewDeal: 'deal/isNewDeal',
-      board: 'deal/board',
       assignableUsers: 'deal/assignableUsers',
       isDealModified: 'deal/isDealModified',
       departments: 'departments',
     }),
-    states() {
-      return this.board.states.map(item => ({label: item.title, value: item.id}));
-    },
     shouldDisplayActions() {
       return this.isDealModified
     },
@@ -124,7 +121,9 @@ export default {
     },
   },
   created() {
+    this.state = this.deal.state;
     this.loadAssignableUsers();
+    this.loadBoards();
   },
   data() {
     return {
@@ -132,6 +131,9 @@ export default {
       DealSourceType,
       DealProductType,
       section: localStorage.getItem('crm.deals.info-block') ?? 'main',
+      state: null,
+      boards: [],
+      states: [],
     }
   },
   methods: {
@@ -147,6 +149,32 @@ export default {
       loadDealHistory: 'deal/loadDealHistory',
       saveDeal: 'deal/saveDeal',
     }),
+    async loadBoards() {
+      await CrmService.getBoardsVerbose().then((response) => {
+        response.forEach(board => {
+          this.states.push({disabled: true, label: board.title, value: board.id});
+          board.states.forEach(state => {
+            this.states.push({label: state.title, value: state.id});
+          });
+        });
+        this.boards = response;
+      });
+    },
+    onStateChange() {
+      const boardByState = this.boards.find(board => {
+        return !!board.states.find(state => state.id === this.state);
+      });
+      if (!boardByState) {
+        this.state = this.deal.state;
+        return;
+      }
+      this.deal.state = this.state;
+      this.deal.board = {
+        id: boardByState.id,
+        title: boardByState.title,
+        type: boardByState.type,
+      };
+    },
     async performSave() {
       try {
         await this.saveDeal()

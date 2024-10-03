@@ -63,7 +63,7 @@
         :list="inputTypeList"
       />
       <template v-if="isTaskAction">
-        <span>срок до</span>
+        <span>на</span>
         <date-time
           v-model="task.plannedDate"
         />

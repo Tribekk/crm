@@ -102,10 +102,10 @@ class DealRepository extends AbstractRepository
             $builder->whereIn('state', $filter['states']);
         }
         if (!empty($filter['sum_from'])) {
-            $builder->where('sum', '>', $filter['sum_from']);
+            $builder->where('exec_sum', '>', $filter['sum_from']);
         }
         if (!empty($filter['sum_to'])) {
-            $builder->where('sum', '<=', $filter['sum_to']);
+            $builder->where('exec_sum', '<=', $filter['sum_to']);
         }
         if (!empty($filter['title'])) {
             $builder->where('title', 'ilike', "%{$filter['title']}%");

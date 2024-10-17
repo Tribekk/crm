@@ -9,6 +9,7 @@ use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Casts\CastJsonArray;
 use App\Models\Traits\Taskable;
 use App\Modules\Tasks\Models\Task;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,17 +18,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Collection;
 
 /**
- * @property string $id
- * @property string $entity_id
- * @property string $inn
- * @property string $ogrn
- * @property array $warnings Проблемы
- * @property array $tags
+ * @property string                      $id
+ * @property string                      $entity_id
+ * @property string                      $inn
+ * @property string                      $ogrn
+ * @property array                       $warnings Проблемы
+ * @property array                       $tags
+ * @property Carbon                      $created_at
  *
- * @property-read CrmEntity $entity
- * @property-read Collection<CrmEvent> $events
+ * @property-read CrmEntity              $entity
+ * @property-read Collection<CrmEvent>   $events
  * @property-read Collection<CrmComment> $comments
- * @property-read Collection<Task> $tasks
+ * @property-read Collection<Task>       $tasks
  */
 class CrmCompany extends Model implements EventableInterface
 {
@@ -42,6 +44,7 @@ class CrmCompany extends Model implements EventableInterface
         'comments' => CastJsonArray::class,
         'warnings' => CastJsonArray::class,
         'tags' => CastJsonArray::class,
+        'created_at' => 'datetime',
     ];
 
     public function entity(): BelongsTo

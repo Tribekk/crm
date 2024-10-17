@@ -13,14 +13,29 @@
           <table class="table table-report table-agents max-md:table-adaptive sm:mt-2">
             <thead>
             <tr>
-              <th>
-                Наименование
+              <th @click="sortByKey('name')">
+                <div class="flex items-center">
+                  Наименование
+                  <i :class="getSortClass('name')" class="ml-2 cursor-pointer"></i>
+                </div>
               </th>
-              <th>
-                ИНН
+              <th @click="sortByKey('inn')">
+                <div class="flex items-center">
+                  ИНН
+                  <i :class="getSortClass('inn')" class="ml-2 cursor-pointer"></i>
+                </div>
               </th>
-              <th>
-                ОГРН
+              <th @click="sortByKey('ogrn')">
+                <div class="flex items-center">
+                  ОГРН
+                  <i :class="getSortClass('ogrn')" class="ml-2 cursor-pointer"></i>
+                </div>
+              </th>
+              <th @click="sortByKey('createdAt')">
+                <div class="flex items-center">
+                  Дата создания
+                  <i :class="getSortClass('createdAt')" class="ml-2 cursor-pointer"></i>
+                </div>
               </th>
             </tr>
             </thead>
@@ -53,6 +68,9 @@
                     v-clipboard="() => company.entity.ogrn"
                     v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
                 />
+              </td>
+              <td>
+                {{ company.createdAt | dateTimeFilter }}
               </td>
             </tr>
             </tbody>
@@ -122,6 +140,9 @@ export default {
   async mounted() {
     this.page = parseInt(localStorage.getItem('crm.companies.page') ?? this.page, 10);
     this.perPage = parseInt(localStorage.getItem('crm.companies.perPage') ?? this.perPage, 10);
+    if (localStorage.getItem('crm.companies.sort')) {
+      this.sort = JSON.parse(localStorage.getItem('crm.companies.sort'));
+    }
     await this.loadCompanies()
   },
   methods: {
@@ -155,6 +176,23 @@ export default {
       this.page = 1;
       this.filter = {...value};
       this.loadCompaniesWithDebounce();
+    },
+    sortByKey(key) {
+      if (this.sort.column === key) {
+        this.sort.direction = this.sort.direction === 'asc' ? 'desc' : 'asc';
+      } else {
+        this.sort.column = key;
+        this.sort.direction = 'desc';
+      }
+      this.loadCompaniesWithDebounce();
+      localStorage.setItem('crm.companies.sort', JSON.stringify(this.sort));
+    },
+    getSortClass(key) {
+      if (this.sort.column === key) {
+        return this.sort.direction === 'desc' ? 'pi pi-sort-amount-down text-black text-sm mx-1'
+            : 'pi pi-sort-amount-down-alt text-black text-sm mx-1'
+      }
+      return 'pi pi-sort-amount-down text-gray-300 text-sm mx-1';
     },
   },
 }

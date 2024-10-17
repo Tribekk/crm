@@ -12,6 +12,7 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read int        $page
  * @property-read int        $limit
  * @property-read array|null $filter
+ * @property-read array|null $sort
  */
 class CompanyListRequest extends FormRequest
 {

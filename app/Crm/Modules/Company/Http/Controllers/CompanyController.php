@@ -34,8 +34,9 @@ class CompanyController extends Controller
     {
         $result = $repository->paginateAllWithRelations(
             $request->filter,
+            $request->sort,
             $request->page ?? null,
-            $request->limit ?? null
+            $request->limit ?? null,
         );
         return ApiResponse::success([
             'items' => CompanyResource::collection($result),

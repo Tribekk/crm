@@ -19,6 +19,7 @@ class CompanyResource extends JsonResource
     {
         return [
             'id' => $this->company->id,
+            'createdAt' => $this->company->created_at,
             'entity' => new EntityResource($this->company->entity),
         ];
     }

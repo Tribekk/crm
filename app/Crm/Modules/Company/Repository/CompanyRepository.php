@@ -6,8 +6,9 @@ use App\Crm\Models\CrmCompany;
 use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
 use Illuminate\Contracts\Database\Query\Builder;
-use Illuminate\Support\Collection;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+use Illuminate\Support\Collection;
 
 class CompanyRepository extends AbstractRepository
 {
@@ -34,6 +35,7 @@ class CompanyRepository extends AbstractRepository
 
     /**
      * @param array $ids
+     *
      * @return Collection<CrmCompany>
      */
     public function findByIds(array $ids): Collection
@@ -67,8 +69,39 @@ class CompanyRepository extends AbstractRepository
         return $this->getAllWithRelationsBuilder()->get();
     }
 
+    public function paginateAllWithRelations(?array $filter = [], ?int $page = null, ?int $limit = null): LengthAwarePaginator
+    {
+        $builder = $this->getAllWithRelationsBuilder();
+        $builder = $this->filter($builder, $filter);
+        return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
+    }
+
     private function getAllWithRelationsBuilder(): Builder
     {
         return $this->getQuery()->with('entity');
+    }
+
+    private function filter(Builder $builder, ?array $filter = []): Builder
+    {
+        if (empty($filter)) {
+            return $builder;
+        }
+        if (!empty($filter['name'])) {
+            $builder->whereHas('entity', function (Builder $query) use ($filter) {
+                $query->where('full_name', 'ilike', "%{$filter['name']}%");
+                $query->orWhere('short_name', 'ilike', "%{$filter['name']}%");
+            });
+        }
+        if (!empty($filter['inn'])) {
+            $builder->whereHas('entity', function (Builder $query) use ($filter) {
+                $query->where('inn', $filter['inn']);
+            });
+        }
+        if (!empty($filter['ogrn'])) {
+            $builder->whereHas('entity', function (Builder $query) use ($filter) {
+                $query->where('ogrn', $filter['ogrn']);
+            });
+        }
+        return $builder;
     }
 }

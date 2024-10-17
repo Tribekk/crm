@@ -84,7 +84,7 @@ import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
-import CrmService from "@/js/api/CRM/CrmService";
+import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 
 export default {
   name: "CompanyDirectory",
@@ -109,7 +109,7 @@ export default {
     };
   },
   async created() {
-    const company = await CrmService.getCompany(this.company.id);
+    const company = await CrmCompanyService.getCompany(this.company.id);
     if (!company) {
       return;
     }
@@ -193,7 +193,7 @@ export default {
       if (!String(query).trim()) {
         return Promise.resolve([]);
       }
-      return CrmService.searchCompanies(query).then(list => list);
+      return CrmCompanyService.searchCompanies(query).then(list => list);
     },
     selectSingleFile(file) {
       if (!file.name) {

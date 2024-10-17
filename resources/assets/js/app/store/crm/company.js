@@ -1,5 +1,6 @@
 import CrmService from "../../../api/CRM/CrmService";
 import _ from 'lodash';
+import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 
 const getDefaultState = () => {
   const data = {
@@ -55,14 +56,14 @@ export default {
   },
   actions: {
     loadCompany({commit}, companyId) {
-      return CrmService.getCompany(companyId)
+      return CrmCompanyService.getCompany(companyId)
         .then(company => {
           commit('fillCompany', company)
           commit('fillOriginalCompany', _.cloneDeep(company))
         })
     },
     loadCompanyHistory({getters, commit}, companyId) {
-      return CrmService.getCompanyHistory(companyId)
+      return CrmCompanyService.getCompanyHistory(companyId)
         .then(history => commit('fillCompanyHistory', history));
     },
     loadAssignableUsers({commit}) {
@@ -70,7 +71,7 @@ export default {
         .then(users => commit('fillAssignableUsers', users));
     },
     async saveCompany({commit, getters}) {
-      await CrmService.updateCompany(getters.company.id, getters.company.entity)
+      await CrmCompanyService.updateCompany(getters.company.id, getters.company.entity)
       commit('fillOriginalCompany', _.cloneDeep(getters.company))
     },
   }

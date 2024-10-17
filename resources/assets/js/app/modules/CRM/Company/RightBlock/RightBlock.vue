@@ -132,6 +132,7 @@ import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
+import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 
 export default {
   name: "RightBlock",
@@ -218,7 +219,7 @@ export default {
       return this.expandedRecords.includes(record.id);
     },
     addComment() {
-      return CrmService.addCompanyComment(this.company.id, this.comment).then(() => {
+      return CrmCompanyService.addCompanyComment(this.company.id, this.comment).then(() => {
         this.loadCompanyHistory(this.company.id)
         this.comment = null
       })
@@ -232,7 +233,7 @@ export default {
         typeId: this.task.typeId,
       }
 
-      return CrmService.createTaskFromCompany(this.company.id, data).then(() =>
+      return CrmCompanyService.createTaskFromCompany(this.company.id, data).then(() =>
         this.loadCompanyHistory(this.company.id)
       )
     },

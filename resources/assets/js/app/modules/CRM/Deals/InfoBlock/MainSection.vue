@@ -312,6 +312,7 @@ import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
+import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 
 export default {
   name: "MainSection",
@@ -366,7 +367,7 @@ export default {
       if (!String(query).trim()) {
         return Promise.resolve([])
       }
-      return CrmService.searchCompanies(query).then(list => list)
+      return CrmCompanyService.searchCompanies(query).then(list => list)
     },
     detachCompany() {
       this.resetCompany()

@@ -6,6 +6,7 @@ use App\Core\Http\Resources\ArrayBasedResource;
 use App\Crm\Models\CrmCompany;
 use App\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Crm\Modules\Company\Http\Requests\AddCommentRequest;
+use App\Crm\Modules\Company\Http\Requests\CompanyListRequest;
 use App\Crm\Modules\Company\Http\Requests\SaveCompanyRequest;
 use App\Crm\Modules\Company\Http\Requests\SearchCompanyRequest;
 use App\Crm\Modules\Company\Http\Resources\CompanyResource;
@@ -29,9 +30,20 @@ class CompanyController extends Controller
         return ApiResponse::success(new CreateCompanyResource($company));
     }
 
-    public function list(CompanyRepository $repository): JsonResponse
+    public function list(CompanyListRequest $request, CompanyRepository $repository): JsonResponse
     {
-        return ApiResponse::success(CompanyResource::collection($repository->getAllWithRelations()));
+        $result = $repository->paginateAllWithRelations(
+            $request->filter,
+            $request->page ?? null,
+            $request->limit ?? null
+        );
+        return ApiResponse::success([
+            'items' => CompanyResource::collection($result),
+            'perPage' => $result->perPage(),
+            'currentPage' => $result->currentPage(),
+            'total' => $result->total(),
+            'lastPage' => $result->lastPage(),
+        ]);
     }
 
     public function search(SearchCompanyRequest $request, CompanyRepository $repository): JsonResponse

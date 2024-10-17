@@ -1,12 +1,12 @@
 <template>
   <div class="content">
-<!--    <smart-filter-->
-<!--      @change="filterChange"-->
-<!--      :list="filterList"-->
-<!--      :disabled="isTaskListLoading"-->
-<!--      ref="smartFilter"-->
-<!--      name="crm.tasks"-->
-<!--    />-->
+    <smart-filter
+      @change="filterChange"
+      :list="filterList"
+      :disabled="loading"
+      ref="smartFilter"
+      name="crm.companies"
+    />
     <div class="py-4 pr-2 mt-6">
       <template v-if="!loading">
         <div class="overflow-x-auto px-2">
@@ -25,15 +25,34 @@
             </tr>
             </thead>
             <tbody>
-            <tr v-for="(company) in companies" @click="openCompany(company)" class="cursor-pointer">
+            <tr v-for="(company) in companies" class="cursor-pointer">
               <td>
-                {{ company.entity.fullName }}
+                <router-link
+                    :to="{name: 'crm-company', params: {id: company.id}}"
+                    class="bid-number text-lg text-inherit text-underline"
+                >
+                  {{ company.entity.fullName }}
+                </router-link>
               </td>
               <td>
                 {{ company.entity.inn }}
+                <i
+                    @click.prevent
+                    class="pi pi-copy text-gray-400 cursor-pointer"
+                    v-tooltip="{content:'Скопировать ИНН'}"
+                    v-clipboard="() => company.entity.inn"
+                    v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+                />
               </td>
               <td>
                 {{ company.entity.ogrn }}
+                <i
+                    @click.prevent
+                    class="pi pi-copy text-gray-400 cursor-pointer"
+                    v-tooltip="{content:'Скопировать ОГРН'}"
+                    v-clipboard="() => company.entity.ogrn"
+                    v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+                />
               </td>
             </tr>
             </tbody>
@@ -63,6 +82,8 @@ import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
+import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
+import SvgUserPlus from "@app/components/svg/SvgUserPlus.vue";
 
 export default {
   name: "Companies",
@@ -82,10 +103,17 @@ export default {
         total: 0,
         lastPage: 0
       },
-      loadTasksDebounced: _.debounce(this.loadCompanies, 150, {trailing: true})
+      loadCompaniesDebounced: _.debounce(this.loadCompanies, 150, {trailing: true}),
+      filterList: {
+        name: {label: 'Наименование', value: 'name'},
+        inn: {label: 'ИНН', value: 'inn'},
+        ogrn: {label: 'ОГРН', value: 'ogrn'},
+      }
     };
   },
   components: {
+    SvgUserPlus,
+    SmartFilter,
     YoNumberItemsPerPage, YoPagination, LineLoader
   },
   filters: {
@@ -97,6 +125,9 @@ export default {
     await this.loadCompanies()
   },
   methods: {
+    loadCompaniesWithDebounce() {
+      this.loadCompaniesDebounced()
+    },
     async loadCompanies() {
       this.loading = true;
       const response = await CrmCompanyService.companies(this.filter, this.page, this.perPage, this.sort);
@@ -108,17 +139,22 @@ export default {
       this.loading = false;
     },
     pageChange(value) {
-      this.loadCompanies();
+      this.loadCompaniesWithDebounce();
       localStorage.setItem('crm.companies.page', value);
     },
     perPageChange(value) {
       this.page = 1;
-      this.loadCompanies();
+      this.loadCompaniesWithDebounce();
       localStorage.setItem('crm.companies.perPage', value);
       localStorage.setItem('crm.companies.page', this.page);
     },
-    openCompany(company) {
-      this.$router.push({name: 'crm-company', params: {id: company.id}})
+    filterChange(value) {
+      if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
+        return;
+      }
+      this.page = 1;
+      this.filter = {...value};
+      this.loadCompaniesWithDebounce();
     },
   },
 }

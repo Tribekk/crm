@@ -32,9 +32,12 @@ class CompanyListRequest extends FormRequest
             'page' => 'sometimes|numeric',
             'limit' => 'sometimes|numeric',
             'filter' => 'sometimes|array',
-            'filter.name' => 'sometimes|array',
-            'filter.inn' => 'sometimes|array',
+            'filter.name' => 'sometimes|string',
+            'filter.inn' => 'sometimes|string',
             'filter.ogrn' => 'sometimes|string',
+            'sort' => 'sometimes|array',
+            'sort.direction' => 'sometimes|string',
+            'sort.column' => 'sometimes|string',
         ];
     }
 }

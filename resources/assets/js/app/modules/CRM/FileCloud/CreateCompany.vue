@@ -45,6 +45,7 @@ import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import Multiselect from "vue-multiselect";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import CrmService from "@/js/api/CRM/CrmService";
+import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 
 export default {
   name: "CreateCompany",
@@ -79,7 +80,7 @@ export default {
       if (!String(query).trim()) {
         return Promise.resolve([]);
       }
-      const companies = await CrmService.searchCompanies(query).then(list => list);
+      const companies = await CrmCompanyService.searchCompanies(query).then(list => list);
       return !companies ? [] : companies.filter(company => !this.createdCompany.includes(company.id));
     },
     create() {

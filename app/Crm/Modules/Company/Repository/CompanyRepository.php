@@ -6,8 +6,11 @@ use App\Crm\Models\CrmCompany;
 use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
 use Illuminate\Contracts\Database\Query\Builder;
-use Illuminate\Support\Collection;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class CompanyRepository extends AbstractRepository
 {
@@ -34,6 +37,7 @@ class CompanyRepository extends AbstractRepository
 
     /**
      * @param array $ids
+     *
      * @return Collection<CrmCompany>
      */
     public function findByIds(array $ids): Collection
@@ -67,8 +71,64 @@ class CompanyRepository extends AbstractRepository
         return $this->getAllWithRelationsBuilder()->get();
     }
 
+    public function paginateAllWithRelations(
+        ?array $filter = [],
+        ?array $sort = [],
+        ?int $page = null,
+        ?int $limit = null
+    ): LengthAwarePaginator
+    {
+        $builder = $this->getAllWithRelationsBuilder();
+        $builder = $this->filter($builder, $filter);
+        $builder = $this->sort($builder, $sort);
+        return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
+    }
+
     private function getAllWithRelationsBuilder(): Builder
     {
-        return $this->getQuery()->with('entity');
+        return $this->getQuery()
+            ->join('entities', 'entities.id', '=', 'crm_companies.entity_id')
+            ->with('entity');
+    }
+
+    private function filter(Builder $builder, ?array $filter = []): Builder
+    {
+        if (empty($filter)) {
+            return $builder;
+        }
+        if (!empty($filter['name'])) {
+            $builder->whereHas('entity', function (Builder $query) use ($filter) {
+                $query->where('full_name', 'ilike', "%{$filter['name']}%");
+                $query->orWhere('short_name', 'ilike', "%{$filter['name']}%");
+            });
+        }
+        if (!empty($filter['inn'])) {
+            $builder->whereHas('entity', function (Builder $query) use ($filter) {
+                $query->where('inn', $filter['inn']);
+            });
+        }
+        if (!empty($filter['ogrn'])) {
+            $builder->whereHas('entity', function (Builder $query) use ($filter) {
+                $query->where('ogrn', $filter['ogrn']);
+            });
+        }
+        return $builder;
+    }
+
+    private function sort(Builder $builder, ?array $sort = []): Builder
+    {
+        if (empty($sort) || empty($sort['column']) || empty($sort['direction'])) {
+            return $builder->orderBy('created_at', 'desc');
+        }
+        if ($sort['column'] === 'inn') {
+            return $builder->orderBy('entities.inn', $sort['direction']);
+        }
+        if ($sort['column'] === 'ogrn') {
+            return $builder->orderBy('entities.ogrn', $sort['direction']);
+        }
+        if ($sort['column'] === 'name') {
+            return $builder->orderBy('entities.full_name', $sort['direction']);
+        }
+        return $builder->orderBy('created_at', $sort['direction']);
     }
 }

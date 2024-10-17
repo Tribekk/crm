@@ -77,6 +77,7 @@ import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection.vue";
 import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
+import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 
 export default {
   name: "InfoBlock",
@@ -200,7 +201,7 @@ export default {
       if (!String(query).trim()) {
         return Promise.resolve([])
       }
-      return CrmService.searchCompanies(query).then(list => list)
+      return CrmCompanyService.searchCompanies(query).then(list => list)
     },
     detachCompany() {
       this.resetCompany()

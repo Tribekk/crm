@@ -233,6 +233,19 @@
       <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
+            <router-link :to="{name: 'crm-companies'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-verified text-black mr-2"></i>
+              <h4 class="app-menu__navigation-list-item-button__title">
+                Мои компании
+              </h4>
+            </router-link>
+          </div>
+        </li>
+      </ul>
+
+      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+        <li class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
             <router-link :to="{name:'tasks'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-calendar text-black mr-2"></i>
               <h4 class="app-menu__navigation-list-item-button__title">

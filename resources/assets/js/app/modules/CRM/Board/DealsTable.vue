@@ -63,12 +63,14 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {mapGetters} from "vuex";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
+import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 
 export default {
   name: "DealsTable",
   components: {TableManagement, LineLoader, YoPagination, YoNumberItemsPerPage},
   data() {
     return {
+      DealClientType,
       deals: [],
       loading: false,
       states: [],
@@ -98,30 +100,94 @@ export default {
       },
       columns: [
         {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
-        {label: 'ИНН компании', value: 'inn', map: deal => deal.company.entity.inn},
-        {label: 'ОГРН компании', value: 'ogrn', map: deal => deal.company.entity.ogrn},
-        {label: 'ФИО ответственного', value: 'responsibleFio', map: deal => deal.responsibleUser.fio},
+        {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company.entity.inn},
+        {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company.entity.ogrn},
+        {label: 'Ответственный по сделке', value: 'responsibleFio', map: deal => deal.responsibleUser.fio},
       ],
       availableColumns: {
         title: {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
+        responsibleFio: {
+          label: 'Ответственный по сделке',
+          value: 'responsibleFio',
+          map: deal => deal.responsibleUser.fio
+        },
+        responsibleEmail: {
+          label: 'Email ответственного',
+          value: 'responsibleEmail',
+          map: deal => deal.responsibleUser.email
+        },
+        budgetCompany: {
+          label: 'Бюджет на компанию',
+          value: 'budgetCompany',
+          map: deal => priceFilter(deal.budgetCompany)
+        },
+        budgetAgent: {label: 'Бюджет на агента', value: 'budgetAgent', map: deal => priceFilter(deal.budgetAgent)},
+        clientType: {label: 'Тип клиента', value: 'clientType', map: deal => DealClientType[deal.clientType].title},
+        execSum: {label: 'Сумма БГ', value: 'execSum', map: deal => priceFilter(deal.execSum)},
+        creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum)},
+        productType: {label: 'Вид БГ', value: 'productType', map: deal => DealProductType[deal.productType].title},
+        sourceType: {label: 'Источник', value: 'sourceType', map: deal => DealSourceType[deal.sourceType].title},
+        managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager.fio},
+        departmentTitle: {label: 'Отдел', value: 'departmentTitle', map: deal => deal.department.title},
+        hasBeenInAnalytics: {
+          label: 'Была в отделе аналитики',
+          value: 'hasBeenInAnalytics',
+          map: deal => deal.hasBeenInAnalytics ? 'Да' : 'Нет'
+        },
+        refusalReason: {label: 'Причина отказа', value: 'refusalReason', map: deal => deal.refusalReason},
+        entityFullName: {
+          label: 'Наименование организации',
+          value: 'entityFullName',
+          map: deal => deal.company.entity.fullName
+        },
+        entityInn: {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company.entity.inn},
+        entityOgrn: {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company.entity.ogrn},
+        entityEmail: {label: 'Email организации', value: 'entityEmail', map: deal => deal.company.entity.contactEmail},
+        entityPhone: {
+          label: 'Телефон организации',
+          value: 'entityPhone',
+          map: deal => deal.company.entity.contactPhone
+        },
+        entitySite: {label: 'Сайт организации', value: 'entitySite', map: deal => deal.company.entity.contactSite},
+        entityContactFio: {
+          label: 'ФИО контактного лица',
+          value: 'entityContactFio',
+          map: deal => deal.company.entity.contacts.length ? deal.company.entity.contacts[0].fio : ''
+        },
+        entityContactPosition: {
+          label: 'Должность контактного лица',
+          value: 'entityContactPosition',
+          map: deal => deal.company.entity.contacts.length ? deal.company.entity.contacts[0].position : ''
+        },
+        entityContactPhone: {
+          label: 'Раб. телефон контактного лица', value: 'entityContactPhone', map: deal => {
+            if (deal.company.entity.contacts.length === 0) {
+              return '';
+            }
+            if (deal.company.entity.contacts[0].phones.length === 0) {
+              return '';
+            }
+            return deal.company.entity.contacts[0].phones[0].value;
+          }
+        },
+        entityContactEmail: {
+          label: 'Email контактного лица',
+          value: 'entityContactEmail',
+          map: deal => {
+            if (deal.company.entity.contacts.length === 0) {
+              return '';
+            }
+            if (deal.company.entity.contacts[0].emails.length === 0) {
+              return '';
+            }
+            return deal.company.entity.contacts[0].emails[0].value;
+          }
+        },
         state: {
           label: 'Статус', value: 'state', map: deal => {
             const state = this.states.find(s => s.id === deal.state);
             return (!!state ? state.title : deal.state);
           }
-        },
-        sum: {label: 'Сумма', value: 'sum', map: deal => priceFilter(deal.execSum)},
-        inn: {label: 'ИНН компании', value: 'inn', map: deal => deal.company.entity.inn},
-        ogrn: {label: 'ОГРН компании', value: 'ogrn', map: deal => deal.company.entity.ogrn},
-        name: {label: 'Наименование компании', value: 'name', map: deal => deal.company.entity.fullName},
-        email: {label: 'Email компании', value: 'email', map: deal => deal.company.entity.contactEmail},
-        phone: {label: 'Телефон компании', value: 'phone', map: deal => deal.company.entity.contactPhone},
-        site: {label: 'Сайт компании', value: 'site', map: deal => deal.company.entity.contactSite},
-        responsibleFio: {label: 'ФИО ответственного', value: 'responsibleFio', map: deal => deal.responsibleUser.fio},
-        responsibleEmail: {
-          label: 'Email ответственного',
-          value: 'responsibleEmail',
-          map: deal => deal.responsibleUser.email
         },
       },
       page: 1,
@@ -174,7 +240,10 @@ export default {
     },
     async loadDeals() {
       this.loading = true;
-      await CrmService.getDeals({ ...this.filter, board: this.boardId}, this.page, this.itemsPerPage).then((response) => {
+      await CrmService.getDeals({
+        ...this.filter,
+        board: this.boardId
+      }, this.page, this.itemsPerPage).then((response) => {
         this.deals = response.items;
         this.pagination = {
           total: response.total,
@@ -201,15 +270,13 @@ export default {
       this.loadDeals();
     },
     columnsChange(value) {
-      this.columns = Object.values(value)
-        .filter(item => !!this.availableColumns[item.value].map)
-        .map(item => {
-          return {
-            label: item.label,
-            value: item.value,
-            map: this.availableColumns[item.value].map
-          };
-        });
+      this.columns = Object.values(value).filter(item => !!this.availableColumns[item.value].map).map(item => {
+        return {
+          label: item.label,
+          value: item.value,
+          map: this.availableColumns[item.value].map
+        };
+      });
     },
     taskCount(deal) {
       const count = deal.tasks.filter(task => task.responsible_id === this.userId).length;

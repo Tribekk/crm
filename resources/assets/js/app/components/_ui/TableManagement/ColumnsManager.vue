@@ -7,6 +7,7 @@
     </div>
     <div class="p-5">
       <yo-multi-select
+        @input="saveAndSet"
         v-model="items"
         :options="list"
         option-key="label"
@@ -17,14 +18,6 @@
       />
       <div class="row mt-4 gap-4 items-end">
         <div class="col-12 text-right">
-          <button @click="saveAndSet" :disabled="disabled"
-                  class="btn btn-primary _sm ml-2 h-initial">
-            Применить
-          </button>
-<!--          <button @click="clear" :disabled="disabled"-->
-<!--                  class="btn btn-error _sm ml-2 h-initial">-->
-<!--            Очистить-->
-<!--          </button>-->
           <button @click="$emit('hide')" class="btn _outline-light _sm ml-2 h-initial">
             Свернуть панель
           </button>

@@ -72,7 +72,7 @@ export default {
       deals: [],
       loading: false,
       states: [],
-      filter: [],
+      filter: {},
       filterList: {
         states: {
           label: 'Статусы',
@@ -144,6 +144,9 @@ export default {
       board: 'deals/board',
       userId: 'user/id',
     }),
+    boardId() {
+      return this.$route.params.id;
+    },
     columnsList() {
       return Object.values(this.availableColumns).map(item => {
         return {
@@ -171,7 +174,7 @@ export default {
     },
     async loadDeals() {
       this.loading = true;
-      await CrmService.getDeals(this.filter, this.page, this.itemsPerPage).then((response) => {
+      await CrmService.getDeals({ ...this.filter, board: this.boardId}, this.page, this.itemsPerPage).then((response) => {
         this.deals = response.items;
         this.pagination = {
           total: response.total,
@@ -229,8 +232,9 @@ export default {
     },
   },
   watch: {
-    board() {
-      this.setStatuses();
+    async board() {
+      await this.setStatuses();
+      await this.loadDeals();
     }
   },
 }

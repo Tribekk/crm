@@ -7,22 +7,24 @@
   >
     <div class="mt-4 flex items-baseline justify-space-between">
       <bread-crumbs/>
-      <create-company v-if="canCreateCompany && !readonly"/>
-      <yo-file
-        v-if="canUploadFile"
-        @input="upload"
-        label="Загрузить файл"
-        :multiple="false"
-        classList="ml-4 btn btn-sm cursor-pointer btn-primary"
-      />
-      <button
-          v-if="home !== currentDirectory"
+      <create-company v-if="canCreateCompany"/>
+      <div v-else class="flex">
+        <yo-file
+          v-if="canUploadFile"
+          @input="upload"
+          label="Загрузить файл"
+          :multiple="false"
+          classList="ml-4 btn btn-sm cursor-pointer btn-primary"
+        />
+        <button
+          v-if="showToHome"
           @click="toHome"
           class="ml-4 btn btn-sm cursor-pointer"
-      >
-        <i class="pi pi-home text-xs mr-2"/>
-        В свою папку
-      </button>
+        >
+          <i class="pi pi-home text-xs mr-2"/>
+          В свою папку
+        </button>
+      </div>
     </div>
     <root-directory v-if="isRootDirectory"/>
     <department-directory v-else-if="isDepartmentDirectory"/>
@@ -75,10 +77,13 @@ export default {
       departmentName: 'user/departmentName',
     }),
     canCreateCompany() {
-      return this.isUserDirectory && this.userId === this.user.id;
+      return this.isUserDirectory && this.userId === this.user.id && !this.readonly;
     },
     canUploadFile() {
       return this.isCompanyDirectory && this.userId === this.user.id && !this.readonly;
+    },
+    showToHome() {
+      return this.home !== this.currentDirectory && !!this.departmentId;
     },
     home() {
       return `${this.departmentId}/${this.userId}`;

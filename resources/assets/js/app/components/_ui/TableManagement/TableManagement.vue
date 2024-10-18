@@ -11,7 +11,7 @@
       </div>
     </div>
     <smart-filter
-      v-if="isShowFilter"
+      v-show="isShowFilter"
       :list="filterList"
       :name="name"
       :disabled="disabled"
@@ -19,7 +19,7 @@
       @hide="toggleShowFilter"
     />
     <columns-manager
-      v-if="isShowColumns"
+      v-show="isShowColumns"
       :list="columnsList"
       :default="defaultColumnsList"
       :name="name"

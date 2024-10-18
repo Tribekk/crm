@@ -97,13 +97,13 @@ export default {
         },
       },
       columns: [
-        {label: 'Наименование', value: 'title', map: deal => deal.title},
+        {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
         {label: 'ИНН компании', value: 'inn', map: deal => deal.company.entity.inn},
         {label: 'ОГРН компании', value: 'ogrn', map: deal => deal.company.entity.ogrn},
         {label: 'ФИО ответственного', value: 'responsibleFio', map: deal => deal.responsibleUser.fio},
       ],
       availableColumns: {
-        title: {label: 'Наименование', value: 'title', map: deal => deal.title},
+        title: {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
         state: {
           label: 'Статус', value: 'state', map: deal => {
             const state = this.states.find(s => s.id === deal.state);

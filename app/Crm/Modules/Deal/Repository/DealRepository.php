@@ -95,9 +95,7 @@ class DealRepository extends AbstractRepository
         if (empty($filter)) {
             return $builder;
         }
-        if (!empty($filter['boards'])) {
-            $builder->whereIn('board_id', $filter['boards']);
-        }
+        $builder->where('board_id', $filter['board']);
         if (!empty($filter['states'])) {
             $builder->whereIn('state', $filter['states']);
         }

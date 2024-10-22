@@ -1,6 +1,9 @@
 <template>
   <div
-    :class="{'file-form': isCompanyDirectory && !readonly, 'file-form-dragging': isCompanyDirectory && isDragging}"
+    :class="{
+      'file-form': (isCompanyDirectory || isCompanyFolderDirectory) && !readonly,
+      'file-form-dragging': (isCompanyDirectory || isCompanyFolderDirectory) && isDragging
+    }"
     @dragover="dragover"
     @dragleave="dragleave"
     @drop="drop"
@@ -9,13 +12,21 @@
       <bread-crumbs/>
       <create-company v-if="canCreateCompany"/>
       <div v-else class="flex">
-        <yo-file
-          v-if="canUploadFile"
-          @input="upload"
-          label="Загрузить файл"
-          :multiple="false"
-          classList="ml-4 btn btn-sm cursor-pointer btn-primary"
-        />
+        <template v-if="canUploadFile">
+          <button
+            @click="createDirectory"
+            class="ml-4 btn btn-sm cursor-pointer"
+          >
+            <i class="pi pi-plus text-xs mr-2"/>
+            Новая папка
+          </button>
+          <yo-file
+            @input="upload"
+            label="Загрузить файл"
+            :multiple="false"
+            classList="ml-4 btn btn-sm cursor-pointer btn-primary"
+          />
+        </template>
         <button
           v-if="showToHome"
           @click="toHome"
@@ -65,12 +76,14 @@ export default {
       department: 'fileCloud/department',
       user: 'fileCloud/user',
       company: 'fileCloud/company',
+      folder: 'fileCloud/folder',
       files: 'fileCloud/files',
       currentDirectory: 'fileCloud/currentDirectory',
       isRootDirectory: 'fileCloud/isRootDirectory',
       isDepartmentDirectory: 'fileCloud/isDepartmentDirectory',
       isUserDirectory: 'fileCloud/isUserDirectory',
       isCompanyDirectory: 'fileCloud/isCompanyDirectory',
+      isCompanyFolderDirectory: 'fileCloud/isCompanyFolderDirectory',
       userId: 'user/id',
       userName: 'user/fioStr',
       departmentId: 'user/departmentId',
@@ -80,7 +93,8 @@ export default {
       return this.isUserDirectory && this.userId === this.user.id && !this.readonly;
     },
     canUploadFile() {
-      return this.isCompanyDirectory && this.userId === this.user.id && !this.readonly;
+      return (this.isCompanyDirectory || this.isCompanyFolderDirectory)
+        && this.userId === this.user.id && !this.readonly;
     },
     showToHome() {
       return this.home !== this.currentDirectory && !!this.departmentId;
@@ -104,6 +118,7 @@ export default {
       selectDepartment: 'fileCloud/selectDepartment',
       selectUser: 'fileCloud/selectUser',
       selectCompany: 'fileCloud/selectCompany',
+      createFolder: 'fileCloud/createFolder',
       uploadFile: 'fileCloud/uploadFile',
       uploadFiles: 'fileCloud/uploadFiles',
     }),
@@ -111,6 +126,7 @@ export default {
       setDepartment: 'fileCloud/setDepartment',
       setUser: 'fileCloud/setUser',
       setCompany: 'fileCloud/setCompany',
+      setFolder: 'fileCloud/setFolder',
     }),
     toHome() {
       this.selectDepartment({
@@ -121,6 +137,13 @@ export default {
         id: this.userId,
         name: this.userName,
       });
+      this.selectCompany(null);
+      this.setFolder(null);
+    },
+    createDirectory() {
+      this.$loader.show();
+      this.createFolder()
+      this.$loader.hide();
     },
     upload(file) {
       this.$loader.show();
@@ -129,20 +152,20 @@ export default {
     },
     dragover(e) {
       e.preventDefault();
-      if (!this.isCompanyDirectory || this.readonly) {
+      if (!(this.isCompanyDirectory || this.isCompanyFolderDirectory) || this.readonly) {
         return;
       }
       this.isDragging = true;
     },
     dragleave() {
-      if (!this.isCompanyDirectory || this.readonly) {
+      if (!(this.isCompanyDirectory || this.isCompanyFolderDirectory) || this.readonly) {
         return;
       }
       this.isDragging = false;
     },
     drop(e) {
       e.preventDefault();
-      if (!this.isCompanyDirectory || this.readonly) {
+      if (!(this.isCompanyDirectory || this.isCompanyFolderDirectory) || this.readonly) {
         return;
       }
       this.isDragging = false;
@@ -158,11 +181,15 @@ export default {
       if (localStorage.getItem('file-cloud.company')) {
         this.setCompany(JSON.parse(localStorage.getItem('file-cloud.company')))
       }
+      if (localStorage.getItem('file-cloud.folder')) {
+        this.setFolder(JSON.parse(localStorage.getItem('file-cloud.folder')))
+      }
     },
     setStorage() {
       localStorage.setItem('file-cloud.department', JSON.stringify(this.department));
       localStorage.setItem('file-cloud.user', JSON.stringify(this.user));
       localStorage.setItem('file-cloud.company', JSON.stringify(this.company));
+      localStorage.setItem('file-cloud.folder', JSON.stringify(this.folder));
     },
   },
   watch: {
@@ -173,6 +200,9 @@ export default {
       this.setStorage();
     },
     company() {
+      this.setStorage();
+    },
+    folder() {
       this.setStorage();
     },
   }

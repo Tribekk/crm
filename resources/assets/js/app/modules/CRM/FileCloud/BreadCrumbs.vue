@@ -1,37 +1,53 @@
 <template>
   <div>
     <button
-      class="btn btn-sm cursor-pointer"
+      class="btn btn-sm cursor-pointer ml-2 mb-2"
       :disabled="isRootDirectory"
       @click="selectRoot"
     >
       Файловое хранилище
     </button>
     <template v-if="!isRootDirectory">
-      <span class="ml-2">/</span>
+      <span class="ml-2 mb-2">/</span>
       <button
-        class="ml-2 btn btn-sm cursor-pointer"
+        class="ml-2 mb-2 btn btn-sm cursor-pointer"
         :disabled="isDepartmentDirectory"
         @click="selectDepartment(department)"
       >
         {{ department.name }}
       </button>
     </template>
-    <template v-if="isUserDirectory || isCompanyDirectory">
-      <span class="ml-2">/</span>
+    <template v-if="isUserDirectory || isCompanyDirectory || isCompanyFolderDirectory">
+      <span class="ml-2 mb-2">/</span>
       <button
-        class="ml-2 btn btn-sm cursor-pointer"
+        class="ml-2 mb-2 btn btn-sm cursor-pointer"
         :disabled="isUserDirectory"
         @click="selectUser(user)"
       >
         {{ user.name }}
       </button>
     </template>
-    <template v-if="isCompanyDirectory">
-      <span class="ml-2">/</span>
-      <button class="ml-2 btn btn-sm cursor-pointer" disabled>
+    <template v-if="isCompanyDirectory || isCompanyFolderDirectory">
+      <span class="ml-2 mb-2">/</span>
+      <button
+        class="ml-2 mb-2 btn btn-sm cursor-pointer"
+        :disabled="isCompanyDirectory"
+        @click="selectCompany(company)"
+      >
         {{ company.name }}
       </button>
+    </template>
+    <template v-if="isCompanyFolderDirectory">
+      <template v-for="(item, i) in folders">
+        <span class="ml-2 mb-2">/</span>
+        <button
+          class="ml-2 mb-2 btn btn-sm cursor-pointer"
+          :disabled="i === folders.length - 1"
+          @click="selectFolder(item)"
+        >
+          {{ item.name }}
+        </button>
+      </template>
     </template>
   </div>
 </template>
@@ -47,11 +63,23 @@ export default {
       department: 'fileCloud/department',
       user: 'fileCloud/user',
       company: 'fileCloud/company',
+      folder: 'fileCloud/folder',
       isRootDirectory: 'fileCloud/isRootDirectory',
       isDepartmentDirectory: 'fileCloud/isDepartmentDirectory',
       isUserDirectory: 'fileCloud/isUserDirectory',
       isCompanyDirectory: 'fileCloud/isCompanyDirectory',
+      isCompanyFolderDirectory: 'fileCloud/isCompanyFolderDirectory',
     }),
+    folders() {
+      let parent = '';
+      return this.folder.id.split('/').map(folder => {
+        parent = !!parent ? `${parent}/${folder}` : folder;
+        return {
+          id: parent,
+          name: folder
+        };
+      });
+    },
   },
   methods: {
     ...mapMutations({
@@ -65,6 +93,7 @@ export default {
       selectDepartment: 'fileCloud/selectDepartment',
       selectUser: 'fileCloud/selectUser',
       selectCompany: 'fileCloud/selectCompany',
+      selectFolder: 'fileCloud/selectFolder',
     }),
   },
 }

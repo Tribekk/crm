@@ -5,7 +5,6 @@ namespace App\Modules\FileCloud\Http\Requests\CompanyBased;
 use App\Helpers\Yo;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\FilePartialsDto;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\UploadedFile;
 
 class DeleteFileRequest extends FormRequest
 {
@@ -26,6 +25,7 @@ class DeleteFileRequest extends FormRequest
         $dto->departmentId = $this->route('department');
         $dto->userId = $this->route('user');
         $dto->companyId = $this->route('company');
+        $dto->folder = $this->get('folder');
         $dto->fileName = $this->route('fileName');
 
         return $dto;

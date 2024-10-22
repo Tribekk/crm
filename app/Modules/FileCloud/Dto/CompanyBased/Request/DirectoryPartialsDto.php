@@ -12,6 +12,7 @@ class DirectoryPartialsDto implements Arrayable
     public ?string $departmentId = null;
     public ?string $userId = null;
     public ?string $companyId = null;
+    public ?string $folder = null;
 
     public static function fromPath(string $path): static
     {
@@ -22,6 +23,7 @@ class DirectoryPartialsDto implements Arrayable
         $dto->departmentId = $partials[0] ?? null;
         $dto->userId = $partials[1] ?? null;
         $dto->companyId = $partials[2] ?? null;
+        $dto->folder = $partials[3] ?? null;
 
         return $dto;
     }
@@ -33,32 +35,48 @@ class DirectoryPartialsDto implements Arrayable
 
     public function toRelativePath(): string
     {
-        return implode('/', array_filter([$this->departmentId, $this->userId, $this->companyId]));
+        return implode('/', array_filter([$this->departmentId, $this->userId, $this->companyId, $this->folder]));
+    }
+
+    public function toCompanyPath(): string
+    {
+        return 'file-cloud/company-based/' . implode('/', array_filter([$this->departmentId, $this->userId, $this->companyId]));
     }
 
     public function isRoot(): bool
     {
-        return count(array_filter([$this->departmentId, $this->userId, $this->companyId])) === 0;
+        return count(array_filter([$this->departmentId, $this->userId, $this->companyId, $this->folder])) === 0;
     }
 
     public function isDepartmentDirectory(): bool
     {
         return $this->departmentId !== null
             && $this->userId === null
-            && $this->companyId === null;
+            && $this->companyId === null
+            && $this->folder === null;
     }
 
     public function isUserDirectory(): bool
     {
         return $this->departmentId !== null
             && $this->userId !== null
-            && $this->companyId === null;
+            && $this->companyId === null
+            && $this->folder === null;
     }
 
     public function isCompanyDirectory(): bool
     {
         return $this->departmentId !== null
             && $this->userId !== null
-            && $this->companyId !== null;
+            && $this->companyId !== null
+            && $this->folder === null;
+    }
+
+    public function isCompanyFolderDirectory(): bool
+    {
+        return $this->departmentId !== null
+            && $this->userId !== null
+            && $this->companyId !== null
+            && $this->folder !== null;
     }
 }

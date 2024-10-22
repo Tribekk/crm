@@ -9,9 +9,10 @@ export default class FileCloudService {
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
    * @returns {Promise<*>}
    */
-  static async getList(departmentId, userId, companyId) {
+  static async getList(departmentId, userId, companyId, folder) {
     let url = 'v1/cloud/company-based';
     if (departmentId) {
       url += `/${departmentId}`;
@@ -22,7 +23,7 @@ export default class FileCloudService {
         }
       }
     }
-    return await Server.get(url).then(response => {
+    return await Server.getSerializer(url, { folder }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -42,18 +43,42 @@ export default class FileCloudService {
   }
 
   /**
-   * Загрузить файл в директорию компании
+   * Создать папку
    *
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
+   * @returns {Promise<*>}
+   */
+  static async createFolder(departmentId, userId, companyId, folder) {
+    let url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/folder`;
+    if (folder) {
+      url += `?folder=${folder}`
+    }
+    return await Server.post(url).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Загрузить файл
+   *
+   * @param departmentId
+   * @param userId
+   * @param companyId
+   * @param folder
    * @param file
    * @returns {Promise<*>}
    */
-  static async upload(departmentId, userId, companyId, file) {
+  static async upload(departmentId, userId, companyId, folder, file) {
     const formData = new FormData();
     formData.set('file', file);
-    return await Server.post(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`, formData).then(response => {
+    let url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`;
+    if (folder) {
+      url += `?folder=${folder}`
+    }
+    return await Server.post(url, formData).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -64,11 +89,15 @@ export default class FileCloudService {
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
    * @param file
    * @returns {Promise<*>}
    */
-  static async download(departmentId, userId, companyId, file) {
-    const url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?t=${Date.now()}`;
+  static async download(departmentId, userId, companyId, folder, file) {
+    let url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?t=${Date.now()}`;
+    if (folder) {
+      url += `&folder=${folder}`
+    }
     return Server.download(url, file.name);
   }
 
@@ -78,11 +107,16 @@ export default class FileCloudService {
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
    * @param file
    * @returns {Promise<*>}
    */
-  static async delete(departmentId, userId, companyId, file) {
-    return await Server.delete(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`).then(response => {
+  static async delete(departmentId, userId, companyId, folder, file) {
+    let url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`;
+    if (folder) {
+      url += `?folder=${folder}`
+    }
+    return await Server.delete(url).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -93,12 +127,17 @@ export default class FileCloudService {
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
    * @param file
    * @param name
    * @returns {Promise<*>}
    */
-  static async rename(departmentId, userId, companyId, file, name) {
-    return await Server.patch(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`, {name}).then(response => {
+  static async rename(departmentId, userId, companyId, folder, file, name) {
+    let url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`;
+    if (folder) {
+      url += `?folder=${folder}`
+    }
+    return await Server.patch(url, {name}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }

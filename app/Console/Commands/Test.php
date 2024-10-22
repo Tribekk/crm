@@ -26,6 +26,5 @@ class Test extends Command
         $bid = Bid::firstWhere('number_request', '=', '000158/24');
         /** @var BidOffer $offer */
         $offer = $bid->offers->first();
-        dd($offer->documents);
     }
 }

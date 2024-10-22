@@ -19,7 +19,12 @@ class FilePartialsDto extends DirectoryPartialsDto
         $dto->departmentId = $partials[0] ?? null;
         $dto->userId = $partials[1] ?? null;
         $dto->companyId = $partials[2] ?? null;
-        $dto->fileName = $partials[3] ?? null;
+        $folders = [];
+        for ($i = 3; $i < count($partials) - 1; $i++) {
+            $folders[] = $partials[$i];
+        }
+        $dto->folder = implode('/', $folders);
+        $dto->fileName = $partials[count($partials) - 1] ?? null;
 
         return $dto;
     }

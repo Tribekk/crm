@@ -16,6 +16,6 @@ class UpdateFileDto extends FilePartialsDto
 
     public function toDirectoryPath(): string
     {
-        return implode('/', array_filter([$this->departmentId, $this->userId, $this->companyId]));
+        return implode('/', array_filter([$this->departmentId, $this->userId, $this->companyId, $this->folder]));
     }
 }

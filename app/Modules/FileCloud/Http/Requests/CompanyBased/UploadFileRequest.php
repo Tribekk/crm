@@ -31,6 +31,7 @@ class UploadFileRequest extends FormRequest
         $dto->departmentId = $this->route('department');
         $dto->userId = $this->route('user');
         $dto->companyId = $this->route('company');
+        $dto->folder = $this->get('folder');
         $dto->fileName = $this->file->getClientOriginalName();
         $dto->content = $this->file->getContent();
 

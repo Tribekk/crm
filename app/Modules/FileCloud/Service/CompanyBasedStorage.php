@@ -21,6 +21,8 @@ use Illuminate\Support\Facades\Storage;
 
 class CompanyBasedStorage
 {
+    private const DEFAULT_FOLDER_NAME = 'Новая папка';
+
     public function __construct(
         private readonly DepartmentRepository $departmentRepository,
         private readonly CompanyRepository    $companyRepository,
@@ -31,6 +33,20 @@ class CompanyBasedStorage
     public function createCompanyFolder(DirectoryPartialsDto $dto): void
     {
         Storage::makeDirectory($dto->toPath());
+    }
+
+    public function createDirectory(DirectoryPartialsDto $dto): void
+    {
+        $folder =  $dto->toPath() . "/" . self::DEFAULT_FOLDER_NAME;
+        if (!Storage::exists($folder)) {
+            Storage::makeDirectory($folder);
+            return;
+        }
+        $index = 2;
+        while (Storage::exists("{$folder} ($index)")) {
+            $index++;
+        }
+        Storage::makeDirectory("{$folder} ($index)");
     }
 
     /**
@@ -52,7 +68,7 @@ class CompanyBasedStorage
             return $this->listUserDirectory($dto);
         }
 
-        if ($dto->isCompanyDirectory()) {
+        if ($dto->isCompanyDirectory() || $dto->isCompanyFolderDirectory()) {
             return $this->listCompanyDirectory($dto);
         }
 
@@ -71,6 +87,10 @@ class CompanyBasedStorage
 
     public function deleteFile(FilePartialsDto $dto): void
     {
+        if (Storage::directoryExists($dto->toPath())) {
+            Storage::deleteDirectory($dto->toPath());
+            return;
+        }
         Storage::delete($dto->toPath());
     }
 
@@ -212,29 +232,48 @@ class CompanyBasedStorage
      */
     private function listCompanyDirectory(ListContentDto $dto): array
     {
-        return array_map(
+        $folders = array_map(
+            function (string $path) use ($dto) {
+                $baseName = File::basename($path);
+                return new FileItemDto($dto->folder ? "{$dto->folder}/{$baseName}" : $baseName, $baseName, 'folder');
+            },
+            Storage::directories($dto->toPath())
+        );
+        $files = array_map(
             function (string $path) {
                 $baseName = File::basename($path);
-                $extension = File::extension($path);
-                return new FileItemDto($baseName, $baseName, strtolower($extension));
+                return new FileItemDto($baseName, $baseName, strtolower(File::extension($path)));
             },
             Storage::files($dto->toPath())
         );
+        return array_merge($folders, $files);
     }
 
     private function copy(string $sourceLocation, string $targetLocation): void
     {
-        if (Storage::exists($targetLocation)) {
-            $directory = File::dirname($targetLocation);
-            $fileName = File::name($targetLocation);
-            $extension = File::extension($targetLocation);
-            $baseName = sprintf('%s(copy).%s', $fileName, $extension);
-            $newTargetLocation = sprintf('%s/%s', $directory, $baseName);
-
-            $this->copy($sourceLocation, $newTargetLocation);
+        if (Storage::directoryExists($sourceLocation)) {
+            if (!Storage::exists($targetLocation)) {
+                Storage::makeDirectory($targetLocation);
+            }
+            $files = Storage::files($sourceLocation);
+            foreach ($files as $file) {
+                $this->copy($file, $targetLocation . '/' . File::basename($file));
+            }
+            $folders = Storage::directories($sourceLocation);
+            foreach ($folders as $folder) {
+                $this->copy($folder, $targetLocation . '/' . File::basename($folder));
+            }
             return;
         }
-
-        Storage::copy($sourceLocation, $targetLocation);
+        if (!Storage::exists($targetLocation)) {
+            Storage::copy($sourceLocation, $targetLocation);
+            return;
+        }
+        $directory = File::dirname($targetLocation);
+        $fileName = File::name($targetLocation);
+        $extension = File::extension($targetLocation);
+        $baseName = sprintf('%s - копия.%s', $fileName, $extension);
+        $newTargetLocation = sprintf('%s/%s', $directory, $baseName);
+        $this->copy($sourceLocation, $newTargetLocation);
     }
 }

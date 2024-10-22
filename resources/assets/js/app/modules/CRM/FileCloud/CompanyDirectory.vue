@@ -206,6 +206,7 @@ export default {
   },
   methods: {
     ...mapActions({
+      selectFolder: 'fileCloud/selectFolder',
       downloadFile: 'fileCloud/downloadFile',
       deleteFiles: 'fileCloud/deleteFiles',
       renameFile: 'fileCloud/renameFile',
@@ -257,7 +258,7 @@ export default {
       item.handle();
     },
     open(directory) {
-      console.log('OPEN ' + directory.name);
+      this.selectFolder(directory.id);
     },
     openSelectedFolder() {
       if (!this.isSingleFolderSelected) {

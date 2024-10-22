@@ -6,6 +6,7 @@ const getDefaultState = () => {
     department: null,
     user: null,
     company: null,
+    folder: null,
     files: [],
     fileBuffer: [],
     companyBuffer: null,
@@ -22,6 +23,7 @@ export default {
     department: state => state.department,
     user: state => state.user,
     company: state => state.company,
+    folder: state => state.folder,
     files: state => state.files,
     fileBuffer: state => state.fileBuffer,
     companyBuffer: state => state.companyBuffer,
@@ -30,7 +32,8 @@ export default {
     isRootDirectory: state => !state.department,
     isDepartmentDirectory: state => !!state.department && !state.user,
     isUserDirectory: state => !!state.user && !state.company,
-    isCompanyDirectory: state => !!state.company,
+    isCompanyDirectory: state => !!state.company && !state.folder,
+    isCompanyFolderDirectory: state => !!state.folder,
     isLoading: state => state.isLoading,
     currentDirectory: state => {
       if (!!state.department && !state.user) {
@@ -39,8 +42,11 @@ export default {
       if (!!state.user && !state.company) {
         return `${state.department.id}/${state.user.id}`;
       }
-      if (!!state.company) {
+      if (!!state.company && !state.folder) {
         return `${state.department.id}/${state.user.id}/${state.company.id}`;
+      }
+      if (!!state.folder) {
+        return `${state.department.id}/${state.user.id}/${state.company.id}/${state.folder}`;
       }
       return '/';
     },
@@ -50,18 +56,25 @@ export default {
       state.department = null;
       state.user = null;
       state.company = null;
+      state.folder = null;
     },
     setDepartment: (state, payload) => {
       state.department = payload;
       state.user = null;
       state.company = null;
+      state.folder = null;
     },
     setUser: (state, payload) => {
       state.user = payload;
       state.company = null;
+      state.folder = null;
     },
     setCompany: (state, payload) => {
       state.company = payload;
+      state.folder = null;
+    },
+    setFolder: (state, payload) => {
+      state.folder = payload;
     },
     fillFiles: (state, payload) => {
       state.files = payload;
@@ -77,6 +90,13 @@ export default {
   },
   actions: {
     loadFiles({commit}) {
+      if (!!state.folder) {
+        return FileCloudService.getList(
+          state.department.id,
+          state.user.id,
+          state.company.id,
+          state.folder).then(list => commit('fillFiles', list ?? []));
+      }
       if (!!state.company) {
         return FileCloudService.getList(
           state.department.id,
@@ -108,6 +128,10 @@ export default {
     },
     selectCompany: ({commit, dispatch}, company) => {
       commit('setCompany', company);
+      dispatch('loadFiles');
+    },
+    selectFolder: ({commit, dispatch}, folder) => {
+      commit('setFolder', folder);
       dispatch('loadFiles');
     },
     createCompany: ({commit, dispatch}, company) => {

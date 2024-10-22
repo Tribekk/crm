@@ -9,9 +9,10 @@ export default class FileCloudService {
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
    * @returns {Promise<*>}
    */
-  static async getList(departmentId, userId, companyId) {
+  static async getList(departmentId, userId, companyId, folder) {
     let url = 'v1/cloud/company-based';
     if (departmentId) {
       url += `/${departmentId}`;
@@ -19,6 +20,9 @@ export default class FileCloudService {
         url += `/${userId}`;
         if (companyId) {
           url += `/${companyId}`;
+        }
+        if (folder) {
+          url += `?folder=${folder}`;
         }
       }
     }

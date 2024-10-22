@@ -27,13 +27,13 @@ class CopyFilesRequest extends FormRequest
             'sourceFiles' => ['required', 'array'],
             'sourceFiles.*' => ['required', 'string', function ($attribute, $value, $fail) {
                 $dto = FilePartialsDto::fromPath($value);
-                if (!$dto->isCompanyDirectory()) {
+                if (!$dto->isCompanyDirectory() && !$dto->isCompanyFolderDirectory()) {
                     $fail('Не полный путь исходного файла: ' . $value);
                 }
             }],
             'targetDirectory' => ['required', 'string', function ($attribute, $value, $fail) {
                 $dto = DirectoryPartialsDto::fromPath($value);
-                if (!$dto->isCompanyDirectory()) {
+                if (!$dto->isCompanyDirectory() && !$dto->isCompanyFolderDirectory()) {
                     $fail('Целевая директория не является директорией компании: ' . $value);
                 }
             }],

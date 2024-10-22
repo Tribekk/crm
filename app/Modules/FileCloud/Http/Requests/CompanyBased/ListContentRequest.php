@@ -19,6 +19,7 @@ class ListContentRequest extends FormRequest
         $dto->departmentId = $this->route('department');
         $dto->userId = $this->route('user');
         $dto->companyId = $this->route('company');
+        $dto->folder = $this->get('folder');
 
         return $dto;
     }

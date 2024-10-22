@@ -68,7 +68,7 @@ class CompanyBasedStorage
             return $this->listUserDirectory($dto);
         }
 
-        if ($dto->isCompanyDirectory()) {
+        if ($dto->isCompanyDirectory() || $dto->isCompanyFolderDirectory()) {
             return $this->listCompanyDirectory($dto);
         }
 
@@ -233,9 +233,9 @@ class CompanyBasedStorage
     private function listCompanyDirectory(ListContentDto $dto): array
     {
         $folders = array_map(
-            function (string $path) {
+            function (string $path) use ($dto) {
                 $baseName = File::basename($path);
-                return new FileItemDto($baseName, $baseName, 'folder');
+                return new FileItemDto($dto->folder ? "{$dto->folder}/{$baseName}" : $baseName, $baseName, 'folder');
             },
             Storage::directories($dto->toPath())
         );

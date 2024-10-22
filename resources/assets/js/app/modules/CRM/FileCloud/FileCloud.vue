@@ -73,6 +73,7 @@ export default {
       department: 'fileCloud/department',
       user: 'fileCloud/user',
       company: 'fileCloud/company',
+      folder: 'fileCloud/folder',
       files: 'fileCloud/files',
       currentDirectory: 'fileCloud/currentDirectory',
       isRootDirectory: 'fileCloud/isRootDirectory',
@@ -120,6 +121,7 @@ export default {
       setDepartment: 'fileCloud/setDepartment',
       setUser: 'fileCloud/setUser',
       setCompany: 'fileCloud/setCompany',
+      setFolder: 'fileCloud/setFolder',
     }),
     toHome() {
       this.selectDepartment({
@@ -172,11 +174,15 @@ export default {
       if (localStorage.getItem('file-cloud.company')) {
         this.setCompany(JSON.parse(localStorage.getItem('file-cloud.company')))
       }
+      if (localStorage.getItem('file-cloud.folder')) {
+        this.setFolder(JSON.parse(localStorage.getItem('file-cloud.folder')))
+      }
     },
     setStorage() {
       localStorage.setItem('file-cloud.department', JSON.stringify(this.department));
       localStorage.setItem('file-cloud.user', JSON.stringify(this.user));
       localStorage.setItem('file-cloud.company', JSON.stringify(this.company));
+      localStorage.setItem('file-cloud.folder', JSON.stringify(this.folder));
     },
   },
   watch: {
@@ -187,6 +193,9 @@ export default {
       this.setStorage();
     },
     company() {
+      this.setStorage();
+    },
+    folder() {
       this.setStorage();
     },
   }

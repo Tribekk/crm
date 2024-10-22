@@ -17,7 +17,7 @@
         {{ department.name }}
       </button>
     </template>
-    <template v-if="isUserDirectory || isCompanyDirectory">
+    <template v-if="isUserDirectory || isCompanyDirectory || isCompanyFolderDirectory">
       <span class="ml-2 mb-2">/</span>
       <button
         class="ml-2 mb-2 btn btn-sm cursor-pointer"
@@ -27,11 +27,27 @@
         {{ user.name }}
       </button>
     </template>
-    <template v-if="isCompanyDirectory">
+    <template v-if="isCompanyDirectory || isCompanyFolderDirectory">
       <span class="ml-2 mb-2">/</span>
-      <button class="ml-2 mb-2 btn btn-sm cursor-pointer" disabled>
+      <button
+        class="ml-2 mb-2 btn btn-sm cursor-pointer"
+        :disabled="isCompanyDirectory"
+        @click="selectCompany(company)"
+      >
         {{ company.name }}
       </button>
+    </template>
+    <template v-if="isCompanyFolderDirectory">
+      <template v-for="(item, i) in folders">
+        <span class="ml-2 mb-2">/</span>
+        <button
+          class="ml-2 mb-2 btn btn-sm cursor-pointer"
+          :disabled="i === folders.length - 1"
+          @click="selectFolder(item)"
+        >
+          {{ item }}
+        </button>
+      </template>
     </template>
   </div>
 </template>
@@ -47,11 +63,16 @@ export default {
       department: 'fileCloud/department',
       user: 'fileCloud/user',
       company: 'fileCloud/company',
+      folder: 'fileCloud/folder',
       isRootDirectory: 'fileCloud/isRootDirectory',
       isDepartmentDirectory: 'fileCloud/isDepartmentDirectory',
       isUserDirectory: 'fileCloud/isUserDirectory',
       isCompanyDirectory: 'fileCloud/isCompanyDirectory',
+      isCompanyFolderDirectory: 'fileCloud/isCompanyFolderDirectory',
     }),
+    folders() {
+      return this.folder.split('/');
+    },
   },
   methods: {
     ...mapMutations({
@@ -65,6 +86,7 @@ export default {
       selectDepartment: 'fileCloud/selectDepartment',
       selectUser: 'fileCloud/selectUser',
       selectCompany: 'fileCloud/selectCompany',
+      selectFolder: 'fileCloud/selectFolder',
     }),
   },
 }

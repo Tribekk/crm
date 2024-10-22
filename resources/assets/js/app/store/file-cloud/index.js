@@ -146,6 +146,7 @@ export default {
         state.department.id,
         state.user.id,
         state.company.id,
+        state.folder
       ).then(() => dispatch('loadFiles')).catch(error => {
         console.error(error.response.data.message)
       })
@@ -155,6 +156,7 @@ export default {
         state.department.id,
         state.user.id,
         state.company.id,
+        state.folder,
         file
       ).then(() => dispatch('loadFiles'));
     },
@@ -164,6 +166,7 @@ export default {
           state.department.id,
           state.user.id,
           state.company.id,
+          state.folder,
           files[i]
         ).then();
       }
@@ -174,6 +177,7 @@ export default {
         state.department.id,
         state.user.id,
         state.company.id,
+        state.folder,
         file
       );
     },
@@ -182,6 +186,7 @@ export default {
         state.department.id,
         state.user.id,
         state.company.id,
+        state.folder,
         file
       );
       dispatch('loadFiles');
@@ -192,6 +197,7 @@ export default {
           state.department.id,
           state.user.id,
           state.company.id,
+          state.folder,
           files[i]
         );
       }
@@ -202,6 +208,7 @@ export default {
         state.department.id,
         state.user.id,
         state.company.id,
+        state.folder,
         data.file,
         data.name,
       );

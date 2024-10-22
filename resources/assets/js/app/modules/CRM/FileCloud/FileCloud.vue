@@ -1,6 +1,9 @@
 <template>
   <div
-    :class="{'file-form': isCompanyDirectory && !readonly, 'file-form-dragging': isCompanyDirectory && isDragging}"
+    :class="{
+      'file-form': (isCompanyDirectory || isCompanyFolderDirectory) && !readonly,
+      'file-form-dragging': (isCompanyDirectory || isCompanyFolderDirectory) && isDragging
+    }"
     @dragover="dragover"
     @dragleave="dragleave"
     @drop="drop"
@@ -80,6 +83,7 @@ export default {
       isDepartmentDirectory: 'fileCloud/isDepartmentDirectory',
       isUserDirectory: 'fileCloud/isUserDirectory',
       isCompanyDirectory: 'fileCloud/isCompanyDirectory',
+      isCompanyFolderDirectory: 'fileCloud/isCompanyFolderDirectory',
       userId: 'user/id',
       userName: 'user/fioStr',
       departmentId: 'user/departmentId',
@@ -89,7 +93,8 @@ export default {
       return this.isUserDirectory && this.userId === this.user.id && !this.readonly;
     },
     canUploadFile() {
-      return this.isCompanyDirectory && this.userId === this.user.id && !this.readonly;
+      return (this.isCompanyDirectory || this.isCompanyFolderDirectory)
+        && this.userId === this.user.id && !this.readonly;
     },
     showToHome() {
       return this.home !== this.currentDirectory && !!this.departmentId;
@@ -145,20 +150,20 @@ export default {
     },
     dragover(e) {
       e.preventDefault();
-      if (!this.isCompanyDirectory || this.readonly) {
+      if (!(this.isCompanyDirectory || this.isCompanyFolderDirectory) || this.readonly) {
         return;
       }
       this.isDragging = true;
     },
     dragleave() {
-      if (!this.isCompanyDirectory || this.readonly) {
+      if (!(this.isCompanyDirectory || this.isCompanyFolderDirectory) || this.readonly) {
         return;
       }
       this.isDragging = false;
     },
     drop(e) {
       e.preventDefault();
-      if (!this.isCompanyDirectory || this.readonly) {
+      if (!(this.isCompanyDirectory || this.isCompanyFolderDirectory) || this.readonly) {
         return;
       }
       this.isDragging = false;

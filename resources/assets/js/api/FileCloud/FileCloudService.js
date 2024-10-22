@@ -51,27 +51,29 @@ export default class FileCloudService {
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
    * @returns {Promise<*>}
    */
-  static async createFolder(departmentId, userId, companyId) {
-    return await Server.post(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/folder`).then(response => {
+  static async createFolder(departmentId, userId, companyId, folder) {
+    return await Server.post(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/folder?folder=${folder}`).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
 
   /**
-   * Загрузить файл в директорию компании
+   * Загрузить файл
    *
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
    * @param file
    * @returns {Promise<*>}
    */
-  static async upload(departmentId, userId, companyId, file) {
+  static async upload(departmentId, userId, companyId, folder, file) {
     const formData = new FormData();
     formData.set('file', file);
-    return await Server.post(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`, formData).then(response => {
+    return await Server.post(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?folder=${folder}`, formData).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -82,11 +84,12 @@ export default class FileCloudService {
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
    * @param file
    * @returns {Promise<*>}
    */
-  static async download(departmentId, userId, companyId, file) {
-    const url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?t=${Date.now()}`;
+  static async download(departmentId, userId, companyId, folder, file) {
+    const url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?folder=${folder}&t=${Date.now()}`;
     return Server.download(url, file.name);
   }
 
@@ -96,11 +99,12 @@ export default class FileCloudService {
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
    * @param file
    * @returns {Promise<*>}
    */
-  static async delete(departmentId, userId, companyId, file) {
-    return await Server.delete(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`).then(response => {
+  static async delete(departmentId, userId, companyId, folder, file) {
+    return await Server.delete(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?folder=${folder}`).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -111,12 +115,13 @@ export default class FileCloudService {
    * @param departmentId
    * @param userId
    * @param companyId
+   * @param folder
    * @param file
    * @param name
    * @returns {Promise<*>}
    */
-  static async rename(departmentId, userId, companyId, file, name) {
-    return await Server.patch(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`, {name}).then(response => {
+  static async rename(departmentId, userId, companyId, folder, file, name) {
+    return await Server.patch(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?folder=${folder}`, {name}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }

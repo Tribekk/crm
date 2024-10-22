@@ -11,6 +11,8 @@
       :class="{'selected': selectedFilesNames.includes(item.name)}"
       @contextmenu.prevent.stop="(event) => showFolderMenu(event, item)"
       @dblclick="open(item)"
+      @click.exact="selectSingleFile(item)"
+      @click.ctrl="selectFile(item)"
     >
       <i class="pi pi-folder text-8xl text-gray-400 mb-2"/>
       <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>

@@ -71,7 +71,6 @@ class CompanyBasedController extends Controller
     public function copyFiles(CopyFilesRequest $request, CompanyBasedStorage $storage): JsonResponse
     {
         $storage->copyFiles($request->transform());
-
         return ApiResponse::success();
     }
 

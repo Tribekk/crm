@@ -24,6 +24,7 @@ export default {
     user: state => state.user,
     company: state => state.company,
     folder: state => state.folder,
+    folderId: state => !!state.folder ? state.folder.id : null,
     files: state => state.files,
     fileBuffer: state => state.fileBuffer,
     companyBuffer: state => state.companyBuffer,
@@ -46,7 +47,7 @@ export default {
         return `${state.department.id}/${state.user.id}/${state.company.id}`;
       }
       if (!!state.folder) {
-        return `${state.department.id}/${state.user.id}/${state.company.id}/${state.folder}`;
+        return `${state.department.id}/${state.user.id}/${state.company.id}/${state.folder.id}`;
       }
       return '/';
     },
@@ -89,13 +90,13 @@ export default {
     },
   },
   actions: {
-    loadFiles({commit}) {
+    loadFiles({commit, getters}) {
       if (!!state.folder) {
         return FileCloudService.getList(
           state.department.id,
           state.user.id,
           state.company.id,
-          state.folder.id).then(list => commit('fillFiles', list ?? []));
+          getters.folderId).then(list => commit('fillFiles', list ?? []));
       }
       if (!!state.company) {
         return FileCloudService.getList(
@@ -141,74 +142,74 @@ export default {
         company.id
       ).then(() => dispatch('loadFiles'));
     },
-    createFolder: ({commit, dispatch}, company) => {
+    createFolder: ({commit, dispatch, getters}, company) => {
       FileCloudService.createFolder(
         state.department.id,
         state.user.id,
         state.company.id,
-        state.folder.id
+        getters.folderId
       ).then(() => dispatch('loadFiles')).catch(error => {
         console.error(error.response.data.message)
       })
     },
-    uploadFile: ({commit, dispatch}, file) => {
+    uploadFile: ({commit, dispatch, getters}, file) => {
       FileCloudService.upload(
         state.department.id,
         state.user.id,
         state.company.id,
-        state.folder.id,
+        getters.folderId,
         file
       ).then(() => dispatch('loadFiles'));
     },
-    uploadFiles: async ({commit, dispatch}, files) => {
+    uploadFiles: async ({commit, dispatch, getters}, files) => {
       for (let i = 0; i < files.length; i++) {
         await FileCloudService.upload(
           state.department.id,
           state.user.id,
           state.company.id,
-          state.folder.id,
+          getters.folderId,
           files[i]
         ).then();
       }
       dispatch('loadFiles');
     },
-    downloadFile: ({commit, dispatch}, file) => {
+    downloadFile: ({commit, dispatch, getters}, file) => {
       return FileCloudService.download(
         state.department.id,
         state.user.id,
         state.company.id,
-        state.folder.id,
+        getters.folderId,
         file
       );
     },
-    deleteFile: async ({commit, dispatch}, file) => {
+    deleteFile: async ({commit, dispatch, getters}, file) => {
       await FileCloudService.delete(
         state.department.id,
         state.user.id,
         state.company.id,
-        state.folder.id,
+        getters.folderId,
         file
       );
       dispatch('loadFiles');
     },
-    deleteFiles: async ({commit, dispatch}, files) => {
+    deleteFiles: async ({commit, dispatch, getters}, files) => {
       for (let i = 0; i < files.length; i++) {
         await FileCloudService.delete(
           state.department.id,
           state.user.id,
           state.company.id,
-          state.folder.id,
+          getters.folderId,
           files[i]
         );
       }
       dispatch('loadFiles');
     },
-    renameFile: async ({commit, dispatch}, data) => {
+    renameFile: async ({commit, dispatch, getters}, data) => {
       await FileCloudService.rename(
         state.department.id,
         state.user.id,
         state.company.id,
-        state.folder.id,
+        getters.folderId,
         data.file,
         data.name,
       );

@@ -21,12 +21,9 @@ export default class FileCloudService {
         if (companyId) {
           url += `/${companyId}`;
         }
-        if (folder) {
-          url += `?folder=${folder}`;
-        }
       }
     }
-    return await Server.get(url).then(response => {
+    return await Server.getSerializer(url, { folder }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -55,7 +52,11 @@ export default class FileCloudService {
    * @returns {Promise<*>}
    */
   static async createFolder(departmentId, userId, companyId, folder) {
-    return await Server.post(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/folder?folder=${folder}`).then(response => {
+    let url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/folder`;
+    if (folder) {
+      url += `?folder=${folder}`
+    }
+    return await Server.post(url).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -73,7 +74,11 @@ export default class FileCloudService {
   static async upload(departmentId, userId, companyId, folder, file) {
     const formData = new FormData();
     formData.set('file', file);
-    return await Server.post(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?folder=${folder}`, formData).then(response => {
+    let url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`;
+    if (folder) {
+      url += `?folder=${folder}`
+    }
+    return await Server.post(url, formData).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -89,7 +94,10 @@ export default class FileCloudService {
    * @returns {Promise<*>}
    */
   static async download(departmentId, userId, companyId, folder, file) {
-    const url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?folder=${folder}&t=${Date.now()}`;
+    let url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?t=${Date.now()}`;
+    if (folder) {
+      url += `&folder=${folder}`
+    }
     return Server.download(url, file.name);
   }
 
@@ -104,7 +112,11 @@ export default class FileCloudService {
    * @returns {Promise<*>}
    */
   static async delete(departmentId, userId, companyId, folder, file) {
-    return await Server.delete(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?folder=${folder}`).then(response => {
+    let url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`;
+    if (folder) {
+      url += `?folder=${folder}`
+    }
+    return await Server.delete(url).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -121,7 +133,11 @@ export default class FileCloudService {
    * @returns {Promise<*>}
    */
   static async rename(departmentId, userId, companyId, folder, file, name) {
-    return await Server.patch(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}?folder=${folder}`, {name}).then(response => {
+    let url = `v1/cloud/company-based/${departmentId}/${userId}/${companyId}/${file.name}`;
+    if (folder) {
+      url += `?folder=${folder}`
+    }
+    return await Server.patch(url, {name}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }

@@ -95,7 +95,7 @@ export default {
           state.department.id,
           state.user.id,
           state.company.id,
-          state.folder).then(list => commit('fillFiles', list ?? []));
+          state.folder.id).then(list => commit('fillFiles', list ?? []));
       }
       if (!!state.company) {
         return FileCloudService.getList(
@@ -146,7 +146,7 @@ export default {
         state.department.id,
         state.user.id,
         state.company.id,
-        state.folder
+        state.folder.id
       ).then(() => dispatch('loadFiles')).catch(error => {
         console.error(error.response.data.message)
       })
@@ -156,7 +156,7 @@ export default {
         state.department.id,
         state.user.id,
         state.company.id,
-        state.folder,
+        state.folder.id,
         file
       ).then(() => dispatch('loadFiles'));
     },
@@ -166,7 +166,7 @@ export default {
           state.department.id,
           state.user.id,
           state.company.id,
-          state.folder,
+          state.folder.id,
           files[i]
         ).then();
       }
@@ -177,7 +177,7 @@ export default {
         state.department.id,
         state.user.id,
         state.company.id,
-        state.folder,
+        state.folder.id,
         file
       );
     },
@@ -186,7 +186,7 @@ export default {
         state.department.id,
         state.user.id,
         state.company.id,
-        state.folder,
+        state.folder.id,
         file
       );
       dispatch('loadFiles');
@@ -197,7 +197,7 @@ export default {
           state.department.id,
           state.user.id,
           state.company.id,
-          state.folder,
+          state.folder.id,
           files[i]
         );
       }
@@ -208,7 +208,7 @@ export default {
         state.department.id,
         state.user.id,
         state.company.id,
-        state.folder,
+        state.folder.id,
         data.file,
         data.name,
       );

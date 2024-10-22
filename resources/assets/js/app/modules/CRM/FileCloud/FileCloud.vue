@@ -137,6 +137,8 @@ export default {
         id: this.userId,
         name: this.userName,
       });
+      this.selectCompany(null);
+      this.setFolder(null);
     },
     createDirectory() {
       this.$loader.show();

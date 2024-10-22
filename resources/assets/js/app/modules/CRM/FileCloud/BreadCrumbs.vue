@@ -45,7 +45,7 @@
           :disabled="i === folders.length - 1"
           @click="selectFolder(item)"
         >
-          {{ item }}
+          {{ item.name }}
         </button>
       </template>
     </template>
@@ -71,7 +71,14 @@ export default {
       isCompanyFolderDirectory: 'fileCloud/isCompanyFolderDirectory',
     }),
     folders() {
-      return this.folder.split('/');
+      let parent = '';
+      return this.folder.id.split('/').map(folder => {
+        parent = !!parent ? `${parent}/${folder}` : folder;
+        return {
+          id: parent,
+          name: folder
+        };
+      });
     },
   },
   methods: {

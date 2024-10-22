@@ -258,7 +258,7 @@ export default {
       item.handle();
     },
     open(directory) {
-      this.selectFolder(directory.id);
+      this.selectFolder(directory);
     },
     openSelectedFolder() {
       if (!this.isSingleFolderSelected) {

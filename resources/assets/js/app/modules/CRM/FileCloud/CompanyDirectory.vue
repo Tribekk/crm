@@ -3,25 +3,37 @@
       @contextmenu.prevent="e => showDirectoryContextMenu(e)"
       class="content px-4 disk-content flex flex-wrap my-8"
   >
+    <!-- Папки -->
+    <div
+      v-for="item in folders"
+      :key="item.id"
+      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
+      :class="{'selected': selectedFilesNames.includes(item.name)}"
+      @contextmenu.prevent.stop="(event) => showFolderMenu(event, item)"
+      @dblclick="open(item)"
+    >
+      <i class="pi pi-folder text-8xl text-gray-400 mb-2"/>
+      <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
+    </div>
     <!-- Список файлов -->
     <div
-        v-for="item in files"
+        v-for="item in documents"
         :key="item.id"
         class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
         :class="{'selected': selectedFilesNames.includes(item.name)}"
-        @contextmenu.prevent.stop="(event) => showMenu(event, item)"
+        @contextmenu.prevent.stop="(event) => showDocumentMenu(event, item)"
         @dblclick="download(item)"
         @click.exact="selectSingleFile(item)"
         @click.ctrl="selectFile(item)"
     >
-      <file-icon :extension="item.extension"/>
+      <file-icon :extension="item.type"/>
       <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
     </div>
     <!-- Модальное окно с выбором компании -->
     <modal id="file-cloud-select-company" ref="fileCloudSelectCompany" :scrollable="false">
       <template v-slot:title>
         Укажите, куда необходимо копировать
-        {{ isSingleFileSelected ? 'файл' : 'файлы' }}
+        {{ isSingleFileSelected ? 'элемент' : 'элементы' }}
       </template>
       <template v-slot:body>
         <div class="row form-group">
@@ -57,7 +69,7 @@
         </div>
         <div class="text-right">
           <button
-              v-for="(item, i) in items"
+              v-for="(item, i) in actions"
               :key="i"
               v-if="item.isShow !== false"
               @click="handle(item)"
@@ -134,15 +146,24 @@ export default {
       userId: 'user/id',
       departmentId: 'user/departmentId',
     }),
+    documents() {
+      return this.files.filter(file => file.type !== 'folder');
+    },
+    folders() {
+      return this.files.filter(file => file.type === 'folder');
+    },
     canEdit() {
       return this.userId === this.user.id;
     },
-    items() {
-      let items = [
-        {label: 'Скачать', icon: 'download', handle: this.downloadSelectedFiles},
-        {label: 'Копировать себе', icon: 'file-import', handle: this.copyTo},
-        {label: 'Копировать', icon: 'copy', handle: this.copyToBuffer},
-      ];
+    actions() {
+      let items = [];
+      if (this.isOnlyDocumentsSelected) {
+        items.push({label: 'Скачать', icon: 'download', handle: this.downloadSelectedFiles});
+      } else if (this.isSingleFolderSelected) {
+        items.push({label: 'Открыть', icon: 'folder-open', handle: this.openSelectedFolder});
+      }
+      items.push({label: 'Копировать себе', icon: 'file-import', handle: this.copyTo});
+      items.push({label: 'Копировать', icon: 'copy', handle: this.copyToBuffer});
       if (this.canEdit) {
         items.push({label: 'Удалить', icon: 'trash', handle: this.delete});
         items.push({label: 'Переименовать', icon: 'file-edit', handle: this.rename, isShow: this.isSingleFileSelected});
@@ -155,14 +176,24 @@ export default {
     hasSelectedFiles() {
       return this.selectedFiles.length > 0;
     },
+    isOnlyDocumentsSelected() {
+      return this.selectedFiles.length === this.selectedFiles.filter(file => file.type !== 'folder').length;
+    },
     isSingleFileSelected() {
       return this.selectedFiles.length === 1;
     },
-    isManyFileSelectedFile() {
-      return this.selectedFiles.length > 0;
+    isSingleFolderSelected() {
+      return this.selectedFiles.length === 1
+        && this.selectedFiles.filter(file => file.type === 'folder').length === 1;
     },
     singleSelectedFile() {
       if (!this.hasSelectedFiles) {
+        return null;
+      }
+      return this.selectedFiles[0];
+    },
+    singleSelectedFolder() {
+      if (!this.isSingleFolderSelected) {
         return null;
       }
       return this.selectedFiles[0];
@@ -182,12 +213,19 @@ export default {
     ...mapMutations({
       fillFileBuffer: 'fileCloud/fillFileBuffer',
     }),
-    showMenu(event, file) {
+    showFolderMenu(event, file) {
       if (this.readonly) {
         return;
       }
-      YoContextMenu.show(event, this.items);
       this.selectedFiles = [file];
+      YoContextMenu.show(event, this.actions);
+    },
+    showDocumentMenu(event, file) {
+      if (this.readonly) {
+        return;
+      }
+      this.selectedFiles = [file];
+      YoContextMenu.show(event, this.actions);
     },
     searchCompanies(query) {
       if (!String(query).trim()) {
@@ -216,6 +254,15 @@ export default {
       }
       item.handle();
     },
+    open(directory) {
+      console.log('OPEN ' + directory.name);
+    },
+    openSelectedFolder() {
+      if (!this.isSingleFolderSelected) {
+        return;
+      }
+      this.open(this.singleSelectedFolder);
+    },
     download(file) {
       if (this.readonly) {
         return;
@@ -233,10 +280,10 @@ export default {
         return;
       }
       return ConfirmModal.show({
-        title: this.isSingleFileSelected ? 'Удаление файла' : 'Удаление файлов',
+        title: this.isSingleFileSelected ? 'Удаление элемента' : 'Удаление элементов',
         message: this.isSingleFileSelected
-            ? `Вы уверены, что хотите удалить файл "${this.singleSelectedFile.name}"?`
-            : `Вы уверены, что хотите удалить все выбранные файлы?`,
+            ? `Вы уверены, что хотите удалить "${this.singleSelectedFile.name}"?`
+            : `Вы уверены, что хотите удалить все выбранные элементы?`,
         confirmText: 'Да',
         confirmHandler: async () => {
           await this.deleteFiles(this.selectedFiles);
@@ -251,7 +298,7 @@ export default {
       }
       return PromptModal.show({
         title: this.singleSelectedFile.name,
-        message: 'Введите новое имя файла',
+        message: this.singleSelectedFile.type === 'folder' ? 'Введите новое имя папки' : 'Введите новое имя файла',
         allowSendOnEmpty: false,
         declineText: 'Отмена',
         isString: true,

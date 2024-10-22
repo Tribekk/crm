@@ -9,13 +9,21 @@
       <bread-crumbs/>
       <create-company v-if="canCreateCompany"/>
       <div v-else class="flex">
-        <yo-file
-          v-if="canUploadFile"
-          @input="upload"
-          label="Загрузить файл"
-          :multiple="false"
-          classList="ml-4 btn btn-sm cursor-pointer btn-primary"
-        />
+        <template v-if="canUploadFile">
+          <button
+            @click="createDirectory"
+            class="ml-4 btn btn-sm cursor-pointer"
+          >
+            <i class="pi pi-plus text-xs mr-2"/>
+            Новая папка
+          </button>
+          <yo-file
+            @input="upload"
+            label="Загрузить файл"
+            :multiple="false"
+            classList="ml-4 btn btn-sm cursor-pointer btn-primary"
+          />
+        </template>
         <button
           v-if="showToHome"
           @click="toHome"
@@ -104,6 +112,7 @@ export default {
       selectDepartment: 'fileCloud/selectDepartment',
       selectUser: 'fileCloud/selectUser',
       selectCompany: 'fileCloud/selectCompany',
+      createFolder: 'fileCloud/createFolder',
       uploadFile: 'fileCloud/uploadFile',
       uploadFiles: 'fileCloud/uploadFiles',
     }),
@@ -121,6 +130,11 @@ export default {
         id: this.userId,
         name: this.userName,
       });
+    },
+    createDirectory() {
+      this.$loader.show();
+      this.createFolder()
+      this.$loader.hide();
     },
     upload(file) {
       this.$loader.show();

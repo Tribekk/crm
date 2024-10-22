@@ -11,7 +11,7 @@ class FileItemDto extends LocationItemDto
     public function __construct(
         public string $id,
         public string $name,
-        public string $extension
+        public string $type
     )
     {
         parent::__construct($this->id, $this->name);

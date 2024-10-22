@@ -117,6 +117,15 @@ export default {
         company.id
       ).then(() => dispatch('loadFiles'));
     },
+    createFolder: ({commit, dispatch}, company) => {
+      FileCloudService.createFolder(
+        state.department.id,
+        state.user.id,
+        state.company.id,
+      ).then(() => dispatch('loadFiles')).catch(error => {
+        console.error(error.response.data.message)
+      })
+    },
     uploadFile: ({commit, dispatch}, file) => {
       FileCloudService.upload(
         state.department.id,

@@ -42,6 +42,20 @@ export default class FileCloudService {
   }
 
   /**
+   * Создать папку
+   *
+   * @param departmentId
+   * @param userId
+   * @param companyId
+   * @returns {Promise<*>}
+   */
+  static async createFolder(departmentId, userId, companyId) {
+    return await Server.post(`v1/cloud/company-based/${departmentId}/${userId}/${companyId}/folder`).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
    * Загрузить файл в директорию компании
    *
    * @param departmentId

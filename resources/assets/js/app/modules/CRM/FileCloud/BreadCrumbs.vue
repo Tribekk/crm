@@ -1,16 +1,16 @@
 <template>
   <div>
     <button
-      class="btn btn-sm cursor-pointer"
+      class="btn btn-sm cursor-pointer ml-2 mb-2"
       :disabled="isRootDirectory"
       @click="selectRoot"
     >
       Файловое хранилище
     </button>
     <template v-if="!isRootDirectory">
-      <span class="ml-2">/</span>
+      <span class="ml-2 mb-2">/</span>
       <button
-        class="ml-2 btn btn-sm cursor-pointer"
+        class="ml-2 mb-2 btn btn-sm cursor-pointer"
         :disabled="isDepartmentDirectory"
         @click="selectDepartment(department)"
       >
@@ -18,9 +18,9 @@
       </button>
     </template>
     <template v-if="isUserDirectory || isCompanyDirectory">
-      <span class="ml-2">/</span>
+      <span class="ml-2 mb-2">/</span>
       <button
-        class="ml-2 btn btn-sm cursor-pointer"
+        class="ml-2 mb-2 btn btn-sm cursor-pointer"
         :disabled="isUserDirectory"
         @click="selectUser(user)"
       >
@@ -28,8 +28,8 @@
       </button>
     </template>
     <template v-if="isCompanyDirectory">
-      <span class="ml-2">/</span>
-      <button class="ml-2 btn btn-sm cursor-pointer" disabled>
+      <span class="ml-2 mb-2">/</span>
+      <button class="ml-2 mb-2 btn btn-sm cursor-pointer" disabled>
         {{ company.name }}
       </button>
     </template>

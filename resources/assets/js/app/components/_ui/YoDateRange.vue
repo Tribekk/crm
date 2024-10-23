@@ -8,7 +8,7 @@
       v-bind="$attrs"
       @focus="() => $emit('focus')"
       @blur="() => $emit('blur')"
-      :customClass="{'_error' : this.hasErrors}"
+      :customClass="{'_error' : this.hasErrors, '_md_small': true}"
       :disabled="disabled"
       :format="format"
       :placeholder="finalPlaceholder"
@@ -21,7 +21,7 @@
       v-bind="$attrs"
       @focus="() => $emit('focus')"
       @blur="() => $emit('blur')"
-      :customClass="{'_error' : this.hasErrors}"
+      :customClass="{'_error' : this.hasErrors, '_md_small': true}"
       :disabled="disabled"
       :format="format"
       :placeholder="finalPlaceholder"
@@ -80,6 +80,13 @@ export default {
     this.to = this.value.to ?? null;
   },
   watch: {
+    value() {
+      if (!this.value) {
+        return;
+      }
+      this.from = this.value.from ?? null;
+      this.to = this.value.to ?? null;
+    },
     from(from) {
       this.$emit('input', {from, to: this.to});
     },

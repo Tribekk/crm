@@ -21,6 +21,7 @@ class DealResource extends JsonResource
     {
         return [
             'id' => $this->deal->id,
+            'createdAt' => $this->deal->created_at,
             'title' => $this->deal->title,
             'execSum' => round($this->deal->exec_sum, 2),
             'creditSum' => round($this->deal->credit_sum, 2),

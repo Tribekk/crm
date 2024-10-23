@@ -23,8 +23,8 @@ export default {
     reset: state => Object.assign(state, getDefaultState()),
   },
   actions: {
-    loadDealsForBoard({commit}, boardId) {
-      return CrmService.getDealsForBoard(boardId)
+    loadDealsForBoard({commit}, {boardId, filter}) {
+      return CrmService.getDealsForBoard(boardId, filter)
         .then(deals => commit('fillDeals', deals))
     },
     loadDeals({commit}, {filter, page, limit}) {

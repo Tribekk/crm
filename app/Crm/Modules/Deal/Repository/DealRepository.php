@@ -7,6 +7,7 @@ use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\CreateDealDto;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
+use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -26,13 +27,14 @@ class DealRepository extends AbstractRepository
         return $model;
     }
 
-    public function getAllWithRelationsByBoardId(string $boarId): Collection
+    public function getAllWithRelationsByBoardId(string $boarId, array $filter = []): Collection
     {
-        return $this->getAllWithRelationsBuilder()
+        $builder = $this->getAllWithRelationsBuilder()
             ->select('crm_deals.*')
             ->join('crm_boards', 'crm_boards.id', '=', 'crm_deals.board_id')
-            ->where('crm_deals.board_id', $boarId)
-            ->get();
+            ->where('crm_deals.board_id', $boarId);
+        $this->filter($builder, $filter);
+        return $builder->get();
     }
 
     /**
@@ -95,7 +97,15 @@ class DealRepository extends AbstractRepository
         if (empty($filter)) {
             return $builder;
         }
-        $builder->where('board_id', $filter['board']);
+        if (!empty($filter['board'] ?? null)) {
+            $builder->where('board_id', $filter['board']);
+        }
+        if (!empty($filter['createdAt']['from'] ?? null)) {
+            $builder->whereDate('crm_deals.created_at', '>=', $filter['createdAt']['from']);
+        }
+        if (!empty($filter['createdAt']['to'] ?? null)) {
+            $builder->whereDate('crm_deals.created_at', '<=', $filter['createdAt']['to']);
+        }
         if (!empty($filter['states'])) {
             $builder->whereIn('state', $filter['states']);
         }

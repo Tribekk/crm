@@ -46,8 +46,8 @@ export default class CrmService {
         })
     }
 
-    static async getDealsForBoard(boardId) {
-        return await Server.get(`crm/v1/board/${boardId}/deals`).then((response) => {
+    static async getDealsForBoard(boardId, filter) {
+        return await Server.getSerializer(`crm/v1/board/${boardId}/deals`, {filter}).then((response) => {
             return Promise.resolve(response.data.data);
         })
     }

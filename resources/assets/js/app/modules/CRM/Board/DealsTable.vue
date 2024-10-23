@@ -10,6 +10,15 @@
       @columns="columnsChange"
       class="mb-1"
     />
+    <div class="flex justify-end items-center my-4">
+      <yo-date-range
+        @input="createdAtFilterChange"
+        v-model="createdAtFilter"
+        format="DD.MM.YYYY"
+        placeholder="дд.мм.гггг"
+        :disabled="loading"
+      />
+    </div>
     <template v-if="!loading">
       <div class="overflow-x-auto px-2">
         <table v-if="!loading" class="table table-report table-agents max-md:table-adaptive sm:mt-2">
@@ -64,10 +73,12 @@ import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {mapGetters} from "vuex";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
 import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
+import YoDateRange from "@app/components/_ui/YoDateRange.vue";
+import moment from "moment";
 
 export default {
   name: "DealsTable",
-  components: {TableManagement, LineLoader, YoPagination, YoNumberItemsPerPage},
+  components: {YoDateRange, TableManagement, LineLoader, YoPagination, YoNumberItemsPerPage},
   data() {
     return {
       DealClientType,
@@ -75,6 +86,10 @@ export default {
       loading: false,
       states: [],
       filter: {},
+      createdAtFilter: {
+        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
+        to: moment(new Date()).format('YYYY-MM-DD'),
+      },
       filterList: {
         states: {
           label: 'Статусы',
@@ -106,6 +121,7 @@ export default {
       ],
       availableColumns: {
         title: {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
+        createdAt: {label: 'Дата и время', value: 'createdAt', map: deal => moment(deal.createdAt).format('DD.MM.YYYY H:m:s')},
         responsibleFio: {
           label: 'Ответственный по сделке',
           value: 'responsibleFio',
@@ -202,6 +218,9 @@ export default {
   async mounted() {
     this.page = parseInt(localStorage.getItem('crm.deals.page') ?? this.page, 10);
     this.perPage = parseInt(localStorage.getItem('crm.deals.perPage') ?? this.perPage, 10);
+    if (localStorage.getItem('crm.deals.createdAtFilter')) {
+      this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
+    }
     this.setStatuses();
     await this.loadDeals();
   },
@@ -224,7 +243,7 @@ export default {
   },
   methods: {
     openDeal(lead) {
-      this.$emit('openDeal', lead.id)
+      this.$router.push({name: 'crm-deal', params: { id: lead.id }})
     },
     setStatuses() {
       if (!this.board.states) {
@@ -242,7 +261,8 @@ export default {
       this.loading = true;
       await CrmService.getDeals({
         ...this.filter,
-        board: this.boardId
+        board: this.boardId,
+        createdAt: this.createdAtFilter,
       }, this.page, this.itemsPerPage).then((response) => {
         this.deals = response.items;
         this.pagination = {
@@ -267,6 +287,10 @@ export default {
         return;
       }
       this.filter = {...value};
+      this.loadDeals();
+    },
+    createdAtFilterChange(value) {
+      localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));
       this.loadDeals();
     },
     columnsChange(value) {
@@ -302,7 +326,7 @@ export default {
     async board() {
       await this.setStatuses();
       await this.loadDeals();
-    }
+    },
   },
 }
 </script>

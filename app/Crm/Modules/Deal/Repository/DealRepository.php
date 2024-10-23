@@ -27,13 +27,14 @@ class DealRepository extends AbstractRepository
         return $model;
     }
 
-    public function getAllWithRelationsByBoardId(string $boarId): Collection
+    public function getAllWithRelationsByBoardId(string $boarId, array $filter = []): Collection
     {
-        return $this->getAllWithRelationsBuilder()
+        $builder = $this->getAllWithRelationsBuilder()
             ->select('crm_deals.*')
             ->join('crm_boards', 'crm_boards.id', '=', 'crm_deals.board_id')
-            ->where('crm_deals.board_id', $boarId)
-            ->get();
+            ->where('crm_deals.board_id', $boarId);
+        $this->filter($builder, $filter);
+        return $builder->get();
     }
 
     /**
@@ -96,12 +97,14 @@ class DealRepository extends AbstractRepository
         if (empty($filter)) {
             return $builder;
         }
-        $builder->where('board_id', $filter['board']);
+        if (!empty($filter['board'] ?? null)) {
+            $builder->where('board_id', $filter['board']);
+        }
         if (!empty($filter['createdAt']['from'] ?? null)) {
-            $builder->whereDate('created_at', '>=', $filter['createdAt']['from']);
+            $builder->whereDate('crm_deals.created_at', '>=', $filter['createdAt']['from']);
         }
         if (!empty($filter['createdAt']['to'] ?? null)) {
-            $builder->whereDate('created_at', '<=', $filter['createdAt']['to']);
+            $builder->whereDate('crm_deals.created_at', '<=', $filter['createdAt']['to']);
         }
         if (!empty($filter['states'])) {
             $builder->whereIn('state', $filter['states']);

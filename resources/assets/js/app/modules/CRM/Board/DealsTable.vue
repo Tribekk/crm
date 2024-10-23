@@ -243,7 +243,7 @@ export default {
   },
   methods: {
     openDeal(lead) {
-      this.$emit('openDeal', lead.id)
+      this.$router.push({name: 'crm-deal', params: { id: lead.id }})
     },
     setStatuses() {
       if (!this.board.states) {

@@ -13,46 +13,31 @@
       </div>
     </div>
     <template v-if="isBoardLoaded">
-      <template v-if="isDashboard">
-        <div class="content-wrapper overflow-x-auto mt-6">
-          <div class="leads-list mt-2">
-            <deals-column
-              v-for="state in board.states"
-              @openDeal="openDeal"
-              :state="state"
-              :key="state.id"
-            />
-          </div>
-        </div>
-      </template>
-      <template v-else>
-        <deals-table @openDeal="openDeal" />
-      </template>
+      <deals-board v-if="isDashboard" />
+      <deals-table v-else />
     </template>
   </div>
 </template>
 
 <script>
 
-import {humanPriceStringFilter, priceFilter} from "@app/util/filters";
 import DealsColumn from "@app/modules/CRM/Board/DealsColumn.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import Deal from "../Deals/Deal.vue";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 import DealsTable from "@app/modules/CRM/Board/DealsTable.vue";
+import DealsBoard from "@app/modules/CRM/Board/DealsBoard.vue";
 
 export default {
   name: 'Board',
   components: {
+    DealsBoard,
     DealsTable,
     ViewStyle,
     Deal,
     DealsColumn,
     Modal,
-  },
-  filters: {
-    humanPriceStringFilter
   },
   computed: {
     ...mapGetters({
@@ -60,14 +45,14 @@ export default {
       isBoardLoaded: 'deals/isBoardLoaded',
       deals: 'deals/deals',
     }),
-    boardId() {
-      return this.$route.params.id;
-    },
     isDashboard() {
       return this.view === 'dashboard';
     },
     isTable() {
       return this.view === 'table';
+    },
+    boardId() {
+      return this.$route.params.id;
     },
   },
   data() {
@@ -81,16 +66,7 @@ export default {
     }),
     ...mapActions({
       loadBoard: 'deals/loadBoard',
-      loadDeals: 'deals/loadDealsForBoard',
     }),
-    priceFilter,
-    async init() {
-      await this.loadBoard(this.boardId)
-      await this.loadDeals(this.boardId)
-    },
-    openDeal(dealId) {
-      this.$router.push({name: 'crm-deal', params: {id: dealId}})
-    },
     showAddDealModal() {
       this.$router.push({name: 'crm-new-deal', params: {boardId: String(this.boardId)}})
     },
@@ -105,7 +81,7 @@ export default {
     'boardId': {
       immediate: true,
       handler() {
-        this.init();
+        this.loadBoard(this.boardId)
       },
     }
   }
@@ -118,17 +94,6 @@ export default {
 
   .content-wrapper {
     max-height: calc(100vh - 190px);
-  }
-}
-
-.leads-list {
-  display: flex;
-  gap: 20px;
-}
-
-@media (max-width: 480px) {
-  .leads-list {
-    overflow-x: scroll;
   }
 }
 </style>

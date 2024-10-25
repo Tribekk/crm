@@ -44,10 +44,12 @@
             placeholder="Выберите ответственного"
           />
           <span>оценка</span>
-          <yo-input
-            v-model="task.estimateString"
+          <yo-select
             class="estimate-string-input"
-            placeholder="1д 1ч 1м"
+            :list="estimateStringList"
+            v-model="task.estimateString"
+            value-key="value"
+            option-key="title"
           />
         </div>
       </template>
@@ -206,6 +208,23 @@ export default {
       inputType: 'status',
       responsibleUserId: null,
       returnableUserId: null,
+      estimateStringList: [
+        {value: '15м', title: '15 минут'},
+        {value: '30м', title: '30 минут'},
+        {value: '1ч', title: '1 час'},
+        {value: '1ч 30м', title: '1 час 30 минут'},
+        {value: '2ч', title: '2 часа'},
+        {value: '3ч', title: '3 часа'},
+        {value: '4ч', title: '4 часа'},
+        {value: '5ч', title: '5 часов'},
+        {value: '6ч', title: '6 часов'},
+        {value: '7ч', title: '7 часов'},
+        {value: '8ч', title: '8 часов'},
+        {value: '9ч', title: '9 часов'},
+        {value: '12ч', title: '12 часов'},
+        {value: '15ч', title: '15 часов'},
+        {value: '18ч', title: '18 часов'},
+      ],
     }
   },
   created() {

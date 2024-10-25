@@ -55,11 +55,11 @@ export default class {
   }
 
   static buildEstimateChangeTitle(record) {
-    if (!record.content.old.estimate_string && !!record.content.new.estimate_string) {
-      return `Установлена оценка сроков: "${record.content.new.estimate_string}"`
-    }
-    if (!record.content.old.estimate_string || !record.content.new.estimate_string) {
+    if (!record.content.new.estimate_string) {
       return record.type
+    }
+    if (!record.content.old.estimate_string) {
+      return `Установлена оценка сроков: "${record.content.new.estimate_string}"`
     }
 
     return `Изменена оценка сроков с "${record.content.old.estimate_string}" на "${record.content.new.estimate_string}"`

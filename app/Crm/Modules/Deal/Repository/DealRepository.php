@@ -7,6 +7,8 @@ use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\CreateDealDto;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
+use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Repository\TaskRepository;
 use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -74,8 +76,16 @@ class DealRepository extends AbstractRepository
         $events = $deal->events
             ->merge($deal->company->events)
             ->merge($deal->company->entity->events)
-            ->merge($deal->tasks()->with('responsibleUser', 'type')->get())
             ->merge($deal->comments()->with('user')->get());
+
+        $tasks = $deal->tasks()->with('responsibleUser', 'type')->get();
+        $tasksComments = new Collection();
+        /** @var Task $task */
+        foreach ($tasks as $task) {
+            $tasksComments = $tasksComments->merge($task->logs()->with(['task', 'user'])->get());
+        }
+
+        $events = $events->merge($tasksComments);
 
         return $events->sortBy('created_at');
     }

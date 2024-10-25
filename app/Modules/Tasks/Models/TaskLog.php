@@ -2,6 +2,7 @@
 
 namespace App\Modules\Tasks\Models;
 
+use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
 use App\Models\Casts\CastJsonArray;
 use App\Models\User;
 use App\Modules\Tasks\Enums\EventType;
@@ -24,19 +25,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read User $user
  *
  */
-class TaskLog extends Model
+class TaskLog extends Model implements HistoryRecordInterface
 {
     use HasFactory;
     use HasUuids;
-
-    public $timestamps = false;
 
     protected $guarded = ['id'];
 
     protected $casts = [
         'status' => TaskStatus::class,
         'previous_status' => TaskStatus::class,
-        'created_at' => 'datetime',
         'content' => CastJsonArray::class,
         'type' => EventType::class,
     ];

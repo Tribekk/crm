@@ -24,13 +24,7 @@ class CrmComment extends Model implements HistoryRecordInterface
 {
     use HasFactory, HasUuids;
 
-    public $timestamps = false;
-
     protected $guarded = ['id'];
-
-    protected $casts = [
-        'created_at' => 'datetime',
-    ];
 
     public function user(): BelongsTo
     {

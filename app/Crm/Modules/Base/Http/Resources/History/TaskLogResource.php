@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Crm\Modules\Base\Http\Resources\History;
+
+use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
+use App\Modules\Tasks\Service\EstimateParser;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class TaskLogResource extends JsonResource
+{
+    public function __construct(
+        private readonly HistoryRecordInterface $task,
+    )
+    {
+        parent::__construct($this->task);
+    }
+
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'task_id' => $this->task_id,
+            'event' => 'task-log-record',
+            'type' => $this->type,
+            'content' => $this->content,
+            'message' => $this->message,
+            'createdAt' => $this->created_at,
+            'user' => [
+                'id' => $this->user->id,
+                'fio' => $this->user->fio,
+            ],
+            'task' => $this->task,
+            'task_title' => $this->task->task->message,
+            'task_estimate' => (new EstimateParser())->toString($this->task->task->estimate_in_minutes),
+        ];
+    }
+}

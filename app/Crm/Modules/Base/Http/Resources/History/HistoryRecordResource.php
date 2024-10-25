@@ -6,6 +6,7 @@ use App\Crm\Models\CrmComment;
 use App\Crm\Models\CrmEvent;
 use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskLog;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -26,6 +27,8 @@ class HistoryRecordResource extends JsonResource
             return (new CommentResource($this->historyRecord))->toArray($request);
         } else if ($this->historyRecord instanceof Task) {
             return (new TaskResource($this->historyRecord))->toArray($request);
+        } else if ($this->historyRecord instanceof TaskLog) {
+            return (new TaskLogResource($this->historyRecord))->toArray($request);
         }
 
         return [];

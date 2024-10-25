@@ -18,9 +18,8 @@
           </div>
         </div>
 
-        <task
-          v-else-if="record.event === 'task'"
-          @onAction="onTaskAction"
+        <task-log
+          v-else-if="record.event === 'task-log-record'"
           :record="record"
         />
 
@@ -122,10 +121,11 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import Task from './Task/Task.vue'
+import TaskLog from "@app/modules/CRM/Deals/RightBlock/Task/TaskLog.vue";
 
 export default {
   name: "RightBlock",
-  components: {YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText, Task},
+  components: {TaskLog, YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText, Task},
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')

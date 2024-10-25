@@ -13,10 +13,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('crm_comments', function (Blueprint $table) {
-            $table->dropColumn('created_at');
+            $table->renameColumn('created_at', 'created_at_tmp');
         });
         Schema::table('crm_comments', function (Blueprint $table) {
             $table->timestamps();
+        });
+        DB::update('UPDATE crm_comments SET created_at = created_at_tmp');
+        DB::update('UPDATE crm_comments SET updated_at = created_at_tmp');
+        Schema::table('crm_comments', function (Blueprint $table) {
+            $table->dropColumn('created_at_tmp');
         });
     }
 
@@ -26,11 +31,15 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('crm_comments', function (Blueprint $table) {
+            $table->timestamp('created_at_new')->default(DB::raw('NOW()'));
+        });
+        DB::update('UPDATE crm_comments SET created_at_new = created_at');
+        Schema::table('crm_comments', function (Blueprint $table) {
             $table->dropColumn('created_at');
             $table->dropColumn('updated_at');
         });
         Schema::table('crm_comments', function (Blueprint $table) {
-            $table->timestamp('created_at')->default(DB::raw('NOW()'));
+            $table->renameColumn('created_at_new', 'created_at');
         });
     }
 };

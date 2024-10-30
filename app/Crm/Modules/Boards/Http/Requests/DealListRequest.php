@@ -28,9 +28,24 @@ class DealListRequest extends FormRequest
     {
         return [
             'filter' => 'sometimes|array',
+            'filter.onlyMy' => 'sometimes|boolean',
             'filter.createdAt' => 'sometimes|array',
             'filter.createdAt.from' => 'nullable|string',
             'filter.createdAt.to' => 'nullable|string',
         ];
+    }
+
+    /**
+     * Prepare inputs for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'filter' => array_merge($this->filter, [
+                'onlyMy' => $this->filter['onlyMy'] === 'true'
+            ])
+        ]);
     }
 }

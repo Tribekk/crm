@@ -11,6 +11,13 @@
       class="mb-1"
     />
     <div class="flex justify-end items-center my-4">
+      <yo-button
+        @click="onlyMyDealsFilterChange"
+        :class="{'btn-primary':onlyMyDealsFilter}"
+        class="btn btn-sm mr-4"
+        label="Только мои сделки"
+        :disabled="loading"
+      />
       <yo-date-range
         @input="createdAtFilterChange"
         v-model="createdAtFilter"
@@ -90,6 +97,7 @@ export default {
         from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
         to: moment(new Date()).format('YYYY-MM-DD'),
       },
+      onlyMyDealsFilter: true,
       filterList: {
         states: {
           label: 'Статусы',
@@ -221,6 +229,9 @@ export default {
     if (localStorage.getItem('crm.deals.createdAtFilter')) {
       this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
     }
+    if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
+      this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
+    }
     this.setStatuses();
     await this.loadDeals();
   },
@@ -263,6 +274,7 @@ export default {
         ...this.filter,
         board: this.boardId,
         createdAt: this.createdAtFilter,
+        onlyMy: this.onlyMyDealsFilter,
       }, this.page, this.itemsPerPage).then((response) => {
         this.deals = response.items;
         this.pagination = {
@@ -287,6 +299,11 @@ export default {
         return;
       }
       this.filter = {...value};
+      this.loadDeals();
+    },
+    onlyMyDealsFilterChange(value) {
+      this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
+      localStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
       this.loadDeals();
     },
     createdAtFilterChange(value) {

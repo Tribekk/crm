@@ -33,6 +33,7 @@ class DealListRequest extends FormRequest
             'limit' => 'sometimes|numeric',
             'filter' => 'sometimes|array',
             'filter.board' => 'required|string',
+            'filter.onlyMy' => 'sometimes|boolean',
             'filter.createdAt' => 'sometimes|array',
             'filter.createdAt.from' => 'sometimes|string',
             'filter.createdAt.to' => 'sometimes|string',

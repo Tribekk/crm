@@ -110,6 +110,9 @@ class DealRepository extends AbstractRepository
         if (!empty($filter['board'] ?? null)) {
             $builder->where('board_id', $filter['board']);
         }
+        if (($filter['onlyMy'] ?? false) && auth()->check()) {
+            $builder->where('responsible_user_id', auth()->user()->id ?? null);
+        }
         if (!empty($filter['createdAt']['from'] ?? null)) {
             $builder->whereDate('crm_deals.created_at', '>=', $filter['createdAt']['from']);
         }

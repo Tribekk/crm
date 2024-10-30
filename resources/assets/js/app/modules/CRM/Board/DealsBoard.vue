@@ -1,6 +1,13 @@
 <template>
   <div>
     <div class="flex justify-end items-center my-4">
+      <yo-button
+        @click="onlyMyDealsFilterChange"
+        :class="{'btn-primary':onlyMyDealsFilter}"
+        class="btn btn-sm mr-4"
+        label="Только мои сделки"
+        :disabled="loading"
+      />
       <yo-date-range
         @input="createdAtFilterChange"
         v-model="createdAtFilter"
@@ -50,11 +57,15 @@ export default {
         from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
         to: moment(new Date()).format('YYYY-MM-DD'),
       },
+      onlyMyDealsFilter: true,
     };
   },
   async mounted() {
     if (localStorage.getItem('crm.deals.createdAtFilter')) {
       this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
+    }
+    if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
+      this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
     }
   },
   methods: {
@@ -64,16 +75,30 @@ export default {
     openDeal(dealId) {
       this.$router.push({name: 'crm-deal', params: {id: dealId}})
     },
+    reload() {
+      this.loadDeals({
+        boardId: this.boardId,
+        filter: {
+          createdAt: this.createdAtFilter,
+          onlyMy: this.onlyMyDealsFilter,
+        }
+      });
+    },
     createdAtFilterChange(value) {
       localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));
-      this.loadDeals({ boardId: this.boardId, filter: {createdAt: this.createdAtFilter} })
+      this.reload();
+    },
+    onlyMyDealsFilterChange(value) {
+      this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
+      localStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
+      this.reload();
     },
   },
   watch: {
     'boardId': {
       immediate: true,
       handler() {
-        this.loadDeals({ boardId: this.boardId, filter: {createdAt: this.createdAtFilter} })
+        this.reload();
       },
     }
   }

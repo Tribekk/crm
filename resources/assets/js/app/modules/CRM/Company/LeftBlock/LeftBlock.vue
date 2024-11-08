@@ -63,7 +63,14 @@
         </div>
       </div>
 
-      <div class="p-4">
+      <div v-if="userRoleIsAdmin" class="mt-2 text-right p-2">
+        <yo-button
+          @click="deleteCrmCompany"
+          label="Удалить компанию"
+          class-list="btn-danger btn-sm"
+        />
+      </div>
+      <div v-else class="p-4">
         <hr>
       </div>
 
@@ -170,6 +177,7 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {handleRequestException} from "@app/util/helper";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 
 export default {
   name: "LeftBlock",
@@ -187,6 +195,10 @@ export default {
         'left-block__is-modified': this.isCompanyModified,
       }
     },
+    userRoleIsAdmin() {
+      return this.$store.getters['user/role'].includes('admin')
+        || this.$store.getters['user/role'].includes('super-admin');
+    },
   },
   methods: {
     ...mapMutations({
@@ -197,6 +209,7 @@ export default {
     ...mapActions({
       loadCompanyHistory: 'company/loadCompanyHistory',
       saveCompany: 'company/saveCompany',
+      deleteCompany: 'company/deleteCompany',
     }),
     addContact() {
       this.addContactFromBlueprint()
@@ -216,6 +229,25 @@ export default {
     performReset() {
       this.resetCompanyToOriginal()
     },
+    deleteCrmCompany() {
+      return ConfirmModal.show({
+        title: 'Удаление компании',
+        message: `Вы уверены, что хотите удалить компанию "${this.company.entity.fullName}"?`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          const result = await this.deleteCompany(this.company.id);
+          ConfirmModal.hide();
+          if (!!result) {
+            this.$toast.error(result);
+            return;
+          }
+          this.$toast.success('Компания успешно удалена');
+          this.$router.push({
+            name: 'crm-companies',
+          });
+        },
+      })
+    }
   }
 }
 </script>

@@ -390,6 +390,7 @@ export default {
         confirmText: 'Да',
         confirmHandler: async () => {
           this.deleteDeal(this.deal.id);
+          this.$toast.success('Сделка успешно удалена');
           ConfirmModal.hide();
           this.$router.push({
             name: 'crm-deal-board',

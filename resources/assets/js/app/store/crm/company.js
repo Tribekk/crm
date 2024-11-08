@@ -56,23 +56,25 @@ export default {
   },
   actions: {
     loadCompany({commit}, companyId) {
-      return CrmCompanyService.getCompany(companyId)
-        .then(company => {
-          commit('fillCompany', company)
-          commit('fillOriginalCompany', _.cloneDeep(company))
-        })
+      return CrmCompanyService.getCompany(companyId).then(company => {
+        commit('fillCompany', company)
+        commit('fillOriginalCompany', _.cloneDeep(company))
+      })
     },
     loadCompanyHistory({getters, commit}, companyId) {
-      return CrmCompanyService.getCompanyHistory(companyId)
-        .then(history => commit('fillCompanyHistory', history));
+      return CrmCompanyService.getCompanyHistory(companyId).then(history => commit('fillCompanyHistory', history));
     },
     loadAssignableUsers({commit}) {
-      return CrmService.getAssignableUsers()
-        .then(users => commit('fillAssignableUsers', users));
+      return CrmService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
     },
     async saveCompany({commit, getters}) {
       await CrmCompanyService.updateCompany(getters.company.id, getters.company.entity)
       commit('fillOriginalCompany', _.cloneDeep(getters.company))
+    },
+    async deleteCompany({commit}, companyId) {
+      return await CrmCompanyService.deleteCompany(companyId).then(response => {
+        return Promise.resolve(response);
+      })
     },
   }
 }

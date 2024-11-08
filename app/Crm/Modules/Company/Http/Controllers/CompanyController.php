@@ -73,8 +73,11 @@ class CompanyController extends Controller
 
     public function deleteCompany(CrmCompany $company, CompanyRepository $repository): JsonResponse
     {
-        $repository->performDeleteById($company->id);
-
+        try {
+            $repository->performDeleteById($company->id);
+        } catch (\Throwable $exception) {
+            return ApiResponse::success('Невозможно удалить компанию, т.к. для неё создана одна или несколько сделок');
+        }
         return ApiResponse::success();
     }
 

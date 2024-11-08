@@ -87,6 +87,9 @@ class CompanyRepository extends AbstractRepository
     private function getAllWithRelationsBuilder(): Builder
     {
         return $this->getQuery()
+            ->select([
+                'crm_companies.*',
+            ])
             ->join('entities', 'entities.id', '=', 'crm_companies.entity_id')
             ->with('entity');
     }

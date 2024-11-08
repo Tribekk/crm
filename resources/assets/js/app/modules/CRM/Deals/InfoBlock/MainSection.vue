@@ -128,7 +128,14 @@
       </div>
     </div>
 
-    <div class="p-4">
+    <div v-if="userRoleIsAdmin" class="mt-2 text-right">
+      <yo-button
+        @click="deleteDealConfirm"
+        label="Удалить сделку"
+        class-list="btn-danger btn-sm"
+      />
+    </div>
+    <div v-else class="p-4">
       <hr>
     </div>
 
@@ -301,10 +308,8 @@ import {mapActions, mapGetters, mapMutations} from "vuex";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
-import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import {handleRequestException} from "@app/util/helper";
 import SvgCirclePlus from "@app/components/svg/SvgCirclePlus.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import SvgLink from "@app/components/svg/SvgLink.vue";
@@ -313,6 +318,7 @@ import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/Contac
 import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 
 export default {
   name: "MainSection",
@@ -333,6 +339,10 @@ export default {
       isDealModified: 'deal/isDealModified',
       departments: 'departments',
     }),
+    userRoleIsAdmin() {
+      return this.$store.getters['user/role'].includes('admin')
+        || this.$store.getters['user/role'].includes('super-admin');
+    },
   },
   created() {
     this.loadAssignableUsers();
@@ -356,6 +366,7 @@ export default {
       loadAssignableUsers: 'deal/loadAssignableUsers',
       loadDealHistory: 'deal/loadDealHistory',
       saveDeal: 'deal/saveDeal',
+      deleteDeal: 'deal/deleteDeal',
     }),
     addContact() {
       this.addContactFromBlueprint()
@@ -371,6 +382,21 @@ export default {
     },
     detachCompany() {
       this.resetCompany()
+    },
+    deleteDealConfirm() {
+      return ConfirmModal.show({
+        title: 'Удаление сделки',
+        message: `Вы уверены, что хотите удалить сделку "${this.deal.title}"?`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          this.deleteDeal(this.deal.id);
+          ConfirmModal.hide();
+          this.$router.push({
+            name: 'crm-deal-board',
+            params: {id: this.deal.board.id},
+          });
+        },
+      })
     },
   }
 }

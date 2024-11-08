@@ -58,6 +58,12 @@ export default class CrmService {
         })
     }
 
+    static async deleteDeal(dealId) {
+      return await Server.delete(`crm/v1/deal/${dealId}`).then((response) => {
+        return Promise.resolve(response.data.data);
+      })
+    }
+
     static async getDealAttachments(dealId) {
         return await Server.get(`crm/v1/deal/${dealId}/attachments`).then((response) => {
             return Promise.resolve(response.data.data);

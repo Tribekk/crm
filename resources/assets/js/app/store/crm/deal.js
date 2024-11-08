@@ -102,6 +102,9 @@ export default {
       commit('fillDeal', deal)
       commit('fillOriginalDeal', _.cloneDeep(deal))
     },
+    async deleteDeal({commit}, dealId) {
+      await CrmService.deleteDeal(dealId)
+    },
     loadDealAttachments({commit}, dealId) {
       return CrmService.getDealAttachments(dealId).then(attachments => {
         commit('fillDealAttachments', attachments);

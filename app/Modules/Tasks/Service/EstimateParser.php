@@ -15,8 +15,9 @@ class EstimateParser
         return ($days * 24 * 60) + ($hours * 60) + ($minutes);
     }
 
-    public function toString(int $minutes): string
+    public function toString(?int $minutes): string
     {
+        $minutes = is_null($minutes) ? 0 : $minutes;
         $days = intdiv($minutes, (24 * 60));
         $hours = intdiv(($minutes - ($days * 24 * 60)), 60);
         $minutes = $minutes - ($days * 24 * 60) - ($hours * 60);

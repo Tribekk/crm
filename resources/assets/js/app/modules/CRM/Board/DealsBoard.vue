@@ -67,6 +67,7 @@ export default {
     if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
       this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
     }
+    this.reload();
   },
   methods: {
     ...mapActions({

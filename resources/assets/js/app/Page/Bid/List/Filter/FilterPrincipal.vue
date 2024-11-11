@@ -5,7 +5,7 @@
       class="filter-button filter-tag"
     >
       Клиент
-      <svg-arrow-down width="20"/>
+      <i class="pi pi-angle-down ml-2" />
     </div>
 
     <template #popper>
@@ -38,11 +38,8 @@
 
 <script>
 
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
-
 export default {
   name: "FilterPrincipal",
-  components: {SvgArrowDown,},
   props: {
     value: {
       required: true,

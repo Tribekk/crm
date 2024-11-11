@@ -6,7 +6,7 @@
       <v-dropdown>
         <div class="filter-button filter-tag" :class="{'_active-filter':filter.fio || filter.email}">
           Пользователь
-          <svg-arrow-down width="20"/>
+          <i class="pi pi-angle-down ml-2" />
         </div>
 
         <template #popper>
@@ -38,7 +38,7 @@
       <v-dropdown v-if="$store.getters['user/hasPermission']('users.role-read')">
         <div class="filter-button filter-tag" :class="{'_active-filter':filter.roles.length > 0}">
           Роль
-          <svg-arrow-down width="20"/>
+          <i class="pi pi-angle-down ml-2" />
         </div>
 
         <template #popper>
@@ -65,7 +65,7 @@
       <v-dropdown>
         <div class="filter-button filter-tag" :class="{'_active-filter':filter.types.length > 0}">
           Тип
-          <svg-arrow-down width="20"/>
+          <i class="pi pi-angle-down ml-2" />
         </div>
 
         <template #popper>
@@ -102,14 +102,9 @@
 </template>
 
 <script>
-
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
-
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
-
 export default {
   name: "UserFilterBlock",
-  components: {SvgArrowDown,},
   props: {
     filter: {
       required: true,

@@ -5,7 +5,7 @@
       class="filter-button filter-tag"
     >
       Тип продукта
-      <svg-arrow-down width="20"/>
+      <i class="pi pi-angle-down ml-2" />
     </div>
 
     <template #popper>
@@ -47,11 +47,9 @@
 <script>
 
 import { ContractTypesEnum } from "@/js/api/Enums/ContractTypesEnum";
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 
 export default {
   name: "FilterContractType",
-  components: {SvgArrowDown,},
   props: {
     value: {
       required: true,

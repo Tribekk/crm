@@ -5,7 +5,7 @@
       class="filter-button filter-tag"
     >
       Теги
-      <svg-arrow-down width="20"/>
+      <i class="pi pi-angle-down ml-2" />
     </div>
 
     <template #popper>
@@ -47,13 +47,9 @@
 </template>
 
 <script>
-
 import {  BidTags } from "@/js/api/Enums/EnumList";
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
-
 export default {
   name: "FilterTags",
-  components: {SvgArrowDown,},
   props: {
     value: {
       required: true,

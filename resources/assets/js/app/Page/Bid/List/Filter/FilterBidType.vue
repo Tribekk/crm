@@ -5,7 +5,7 @@
       class="filter-button filter-tag"
     >
       Тип заявки
-      <svg-arrow-down width="20"/>
+      <i class="pi pi-angle-down ml-2" />
     </div>
 
     <template #popper>
@@ -35,13 +35,10 @@
 </template>
 
 <script>
-
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 import { BgTypesEnum } from "@/js/api/Enums/BgTypesEnum";
 
 export default {
   name: "FilterBidType",
-  components: {SvgArrowDown,},
   props: {
     value: {
       required: true,

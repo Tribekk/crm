@@ -5,7 +5,7 @@
       <v-dropdown>
         <div class="filter-button filter-tag" :class="{'_active-filter':filter.causerId || filter.causerFio}">
           Пользователь
-          <svg-arrow-down width="20"/>
+          <i class="pi pi-angle-down ml-2" />
         </div>
 
         <template #popper>
@@ -37,7 +37,7 @@
       <v-dropdown>
         <div class="filter-button filter-tag" :class="{'_active-filter':filter.subjectId || filter.subjectType}">
           Цель
-          <svg-arrow-down width="20"/>
+          <i class="pi pi-angle-down ml-2" />
         </div>
 
         <template #popper>
@@ -69,7 +69,7 @@
       <v-dropdown>
         <div class="filter-button filter-tag" :class="{'_active-filter':filter.events.length > 0}">
           Действие
-          <svg-arrow-down width="20"/>
+          <i class="pi pi-angle-down ml-2" />
         </div>
 
         <template #popper>
@@ -103,12 +103,8 @@
 </template>
 
 <script>
-
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
-
 export default {
   name: "FilterBlock",
-  components: {SvgArrowDown},
   props: {
     filter: {
       required: true,

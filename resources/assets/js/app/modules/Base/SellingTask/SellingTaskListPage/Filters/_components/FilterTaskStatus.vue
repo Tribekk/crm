@@ -5,7 +5,7 @@
       class="filter-button filter-tag"
     >
       Статус задачи
-      <svg-arrow-down width="20"/>
+      <i class="pi pi-angle-down ml-2" />
     </div>
 
     <template #popper>
@@ -35,13 +35,9 @@
 </template>
 
 <script>
-
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 import {SellingTaskStatusEnum} from "@/js/api/Enums/EnumList";
-
 export default {
   name: "FilterTaskStatus",
-  components: {SvgArrowDown,},
   props: {
     value: {
       required: true,

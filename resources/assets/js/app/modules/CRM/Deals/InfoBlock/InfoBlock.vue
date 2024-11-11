@@ -16,11 +16,7 @@
           {{ deal.board.title }}
         </div>
         <div>
-          <yo-select
-            @change="onStateChange"
-            v-model="state"
-            :list="states"
-          />
+          <deal-state-select v-model="state" :boards="boards" @change="onStateChange" />
         </div>
       </div>
 
@@ -78,10 +74,12 @@ import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection.vue";
 import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
+import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vue";
 
 export default {
   name: "InfoBlock",
   components: {
+    DealStateSelect,
     FilesSection,
     MainSection,
     YoInputDropDownV2,
@@ -134,7 +132,6 @@ export default {
       section: localStorage.getItem('crm.deals.info-block') ?? 'main',
       state: null,
       boards: [],
-      states: [],
     }
   },
   methods: {
@@ -152,28 +149,16 @@ export default {
     }),
     async loadBoards() {
       await CrmService.getBoardsVerbose().then((response) => {
-        response.forEach(board => {
-          this.states.push({disabled: true, label: board.title, value: board.id});
-          board.states.forEach(state => {
-            this.states.push({label: state.title, value: state.id});
-          });
-        });
         this.boards = response;
       });
     },
-    onStateChange() {
-      const boardByState = this.boards.find(board => {
-        return !!board.states.find(state => state.id === this.state);
-      });
-      if (!boardByState) {
-        this.state = this.deal.state;
-        return;
-      }
-      this.deal.state = this.state;
+    onStateChange(data) {
+      this.state = data.state.id;
+      this.deal.state = data.state.id;
       this.deal.board = {
-        id: boardByState.id,
-        title: boardByState.title,
-        type: boardByState.type,
+        id: data.board.id,
+        title: data.board.title,
+        type: data.board.type,
       };
     },
     async performSave() {

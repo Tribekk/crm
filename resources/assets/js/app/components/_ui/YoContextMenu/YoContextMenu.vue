@@ -12,6 +12,7 @@
         :key="i"
         class="p-2 px-4 cursor-pointer"
         @click="handle(item)"
+        v-if="(item.isShow ?? true)"
       >
         <i v-if="item.icon" :class="`pi pi-${item.icon} mr-2`" />
         <span v-html="item.label" />

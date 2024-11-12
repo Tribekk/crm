@@ -169,6 +169,8 @@ export default {
       if (this.canEdit) {
         items.push({label: 'Удалить', icon: 'trash', handle: this.delete});
         items.push({label: 'Переименовать', icon: 'file-edit', handle: this.rename, isShow: this.isSingleFileSelected});
+      } else {
+        items.push({label: 'Переименовать', icon: 'file-edit', handle: this.rename, isShow: this.isSingleFolderSelected});
       }
       return items;
     },

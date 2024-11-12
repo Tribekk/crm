@@ -13,11 +13,6 @@ use Illuminate\Http\UploadedFile;
  */
 class UpdateFileRequest extends FormRequest
 {
-    public function authorize(): bool
-    {
-        return Yo::user()->id === $this->route('user');
-    }
-
     public function rules(): array
     {
         return [

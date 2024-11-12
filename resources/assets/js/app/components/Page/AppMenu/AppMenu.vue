@@ -240,6 +240,18 @@
               </h4>
             </router-link>
           </div>
+          <!-- Добавить новую -->
+          <div class="navigation-list-item__menu">
+            <ul class="app-menu__navigation-list sub-menu">
+              <li class="sub-menu__item">
+                <router-link :to="{name:'crm-new-company'}" class="app-menu__navigation-list-item-button flex p-4">
+                  <h5 class="sub-menu__item__button__title">
+                    Добавить новую компанию
+                  </h5>
+                </router-link>
+              </li>
+            </ul>
+          </div>
         </li>
       </ul>
 

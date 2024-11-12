@@ -39,14 +39,15 @@ export default {
     companyId() {
       return this.$route.params.id
     },
+    isNewCompany() {
+      return this.$route.name === 'crm-new-company'
+    },
     shouldDisplayCompany() {
       return this.isCompanyLoaded
         && this.isTaskTypesLoaded
     },
   },
   created() {
-    this.loadCompany(this.companyId)
-    this.loadCompanyHistory(this.companyId)
     this.loadTaskTypes()
     this.loadAssignableUsers()
   },
@@ -56,6 +57,7 @@ export default {
   methods: {
     ...mapActions({
       loadCompany: 'company/loadCompany',
+      resetCompany: 'company/resetCompany',
       loadCompanyHistory: 'company/loadCompanyHistory',
       loadTaskTypes: 'tasks/loadTypes',
       loadAssignableUsers: 'company/loadAssignableUsers',
@@ -65,6 +67,19 @@ export default {
         this.$router.go(-1)
       } else {
         this.$router.push({name: 'index'})
+      }
+    }
+  },
+  watch: {
+    companyId: {
+      immediate: true,
+      handler(companyId) {
+        if (!this.isNewCompany && companyId) {
+          this.loadCompany(this.companyId)
+          this.loadCompanyHistory(this.companyId)
+        } else {
+          this.resetCompany();
+        }
       }
     }
   }

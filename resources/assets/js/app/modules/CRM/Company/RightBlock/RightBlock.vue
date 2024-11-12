@@ -73,6 +73,7 @@
       <yo-select
         v-model="inputType"
         :list="inputTypeList"
+        :disabled="isNewCompany"
       />
       <template v-if="isTaskAction">
         <span>на</span>
@@ -176,6 +177,9 @@ export default {
     },
     isTaskAction() {
       return this.inputType === 'task'
+    },
+    isNewCompany() {
+      return this.$route.name === 'crm-new-company'
     },
   },
   data() {

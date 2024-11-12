@@ -9,8 +9,6 @@ use Illuminate\Contracts\Database\Query\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class CompanyRepository extends AbstractRepository
 {
@@ -45,12 +43,13 @@ class CompanyRepository extends AbstractRepository
         return $this->getQuery()->whereIn('id', $ids)->get();
     }
 
-    public function searchByName(string $query, int $limit = 10): Collection
+    public function searchByNameAndInn(string $query, int $limit = 10): Collection
     {
         return $this->getQuery()
             ->whereHas('entity', function (EloquentBuilder $builder) use ($query) {
                 $builder->where('full_name', 'ilike', "%{$query}%");
                 $builder->orWhere('short_name', 'ilike', "%{$query}%");
+                $builder->orWhere('inn', $query);
             })
             ->limit($limit)
             ->get();
@@ -74,8 +73,8 @@ class CompanyRepository extends AbstractRepository
     public function paginateAllWithRelations(
         ?array $filter = [],
         ?array $sort = [],
-        ?int $page = null,
-        ?int $limit = null
+        ?int   $page = null,
+        ?int   $limit = null
     ): LengthAwarePaginator
     {
         $builder = $this->getAllWithRelationsBuilder();

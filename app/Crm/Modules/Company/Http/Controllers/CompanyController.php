@@ -49,7 +49,7 @@ class CompanyController extends Controller
 
     public function search(SearchCompanyRequest $request, CompanyRepository $repository): JsonResponse
     {
-        return ApiResponse::success(CompanyFullResource::collection($repository->searchByName($request->name)));
+        return ApiResponse::success(CompanyFullResource::collection($repository->searchByNameAndInn($request->name)));
     }
 
     public function show(CrmCompany $company): JsonResponse

@@ -133,7 +133,6 @@ const CrmDeals = () => import("@app/modules/CRM/Deals/Deals.vue");
 const CrmDeal = () => import("@app/modules/CRM/Deals/Deal.vue");
 const CrmCompanies = () => import("@app/modules/CRM/Company/List/Companies.vue");
 const CrmCompany = () => import("@app/modules/CRM/Company/Company.vue");
-
 const FileCloud = () => import("@app/modules/CRM/FileCloud/FileCloud.vue");
 
 const router = new Router({
@@ -949,6 +948,15 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'Мои компании',
+        },
+      },
+      {
+        name: 'crm-new-company',
+        path: '/crm-companies/new',
+        component: CrmCompany,
+        meta: {
+          auth: true,
+          title: 'Моя компания',
         },
       },
       {

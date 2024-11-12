@@ -55,6 +55,18 @@ export default {
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
   },
   actions: {
+    resetCompany({commit}) {
+      const emptyCompany = {
+        entity: {
+          fullName: null,
+          inn: null,
+          ogrn: null,
+          contacts: [],
+        },
+      };
+      commit('fillCompany', emptyCompany)
+      commit('fillOriginalCompany', _.cloneDeep(emptyCompany))
+    },
     loadCompany({commit}, companyId) {
       return CrmCompanyService.getCompany(companyId).then(company => {
         commit('fillCompany', company)
@@ -66,6 +78,10 @@ export default {
     },
     loadAssignableUsers({commit}) {
       return CrmService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
+    },
+    async createCompany({commit, getters}) {
+      commit('fillOriginalCompany', _.cloneDeep(getters.company))
+      return CrmCompanyService.createCompany(getters.company.entity)
     },
     async saveCompany({commit, getters}) {
       await CrmCompanyService.updateCompany(getters.company.id, getters.company.entity)

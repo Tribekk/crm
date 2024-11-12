@@ -28,8 +28,8 @@ export default class CrmCompanyService {
     })
   }
 
-  static async searchCompanies(name) {
-    return await Server.get(`crm/v1/companies/search?name=${name}`).then((response) => {
+  static async searchCompanies(query) {
+    return await Server.get(`crm/v1/companies/search?name=${query}`).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

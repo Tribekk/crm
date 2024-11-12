@@ -1,5 +1,16 @@
 <template>
   <div class="content">
+    <div class="flex justify-space-between mb-4">
+      <div>
+        <h1 class="inline-block vertical-align-middle">Мои компании</h1>
+      </div>
+      <div class="text-right">
+        <yo-button
+          label="Добавить компанию"
+          @click="showAddCompanyModal"
+        />
+      </div>
+    </div>
     <smart-filter
       @change="filterChange"
       :list="filterList"
@@ -102,6 +113,7 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import SvgUserPlus from "@app/components/svg/SvgUserPlus.vue";
+import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 
 export default {
   name: "Companies",
@@ -130,6 +142,7 @@ export default {
     };
   },
   components: {
+    ViewStyle,
     SvgUserPlus,
     SmartFilter,
     YoNumberItemsPerPage, YoPagination, LineLoader
@@ -193,6 +206,9 @@ export default {
             : 'pi pi-sort-amount-down-alt text-black text-sm mx-1'
       }
       return 'pi pi-sort-amount-down text-gray-300 text-sm mx-1';
+    },
+    showAddCompanyModal() {
+      this.$router.push({name: 'crm-new-company'})
     },
   },
 }

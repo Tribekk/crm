@@ -12,21 +12,21 @@
       <bread-crumbs/>
       <create-company v-if="canCreateCompany"/>
       <div v-else class="flex">
-        <template v-if="canUploadFile">
-          <button
-            @click="createDirectory"
-            class="ml-4 btn btn-sm cursor-pointer"
-          >
-            <i class="pi pi-plus text-xs mr-2"/>
-            Новая папка
-          </button>
-          <yo-file
-            @input="upload"
-            label="Загрузить файл"
-            :multiple="false"
-            classList="ml-4 btn btn-sm cursor-pointer btn-primary"
-          />
-        </template>
+        <button
+          v-if="canCreateDirectory"
+          @click="createDirectory"
+          class="ml-4 btn btn-sm cursor-pointer"
+        >
+          <i class="pi pi-plus text-xs mr-2"/>
+          Новая папка
+        </button>
+        <yo-file
+          v-if="canUploadFile"
+          @input="upload"
+          label="Загрузить файл"
+          :multiple="false"
+          classList="ml-4 btn btn-sm cursor-pointer btn-primary"
+        />
         <button
           v-if="showToHome"
           @click="toHome"
@@ -91,6 +91,10 @@ export default {
     }),
     canCreateCompany() {
       return this.isUserDirectory && this.userId === this.user.id && !this.readonly;
+    },
+    canCreateDirectory() {
+      return (this.isCompanyDirectory || this.isCompanyFolderDirectory)
+        && !this.readonly;
     },
     canUploadFile() {
       return (this.isCompanyDirectory || this.isCompanyFolderDirectory)

@@ -10,11 +10,6 @@ use Illuminate\Foundation\Http\FormRequest;
  */
 class CreateFolderRequest extends FormRequest
 {
-    public function authorize(): bool
-    {
-        return Yo::user()->id === $this->route('user');
-    }
-
     public function rules(): array
     {
         return [];

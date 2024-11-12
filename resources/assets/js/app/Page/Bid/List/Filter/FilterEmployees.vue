@@ -5,7 +5,7 @@
       :class="{'_active-filter':value.curator || value.agentEntity || value.agentFio}"
     >
       Участники
-      <svg-arrow-down width="20"/>
+      <i class="pi pi-angle-down ml-2" />
     </div>
 
     <template #popper>
@@ -45,12 +45,8 @@
 </template>
 
 <script>
-
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
-
 export default {
   name: "FilterEmployees",
-  components: {SvgArrowDown,},
   props: {
     value: {
       required: true,

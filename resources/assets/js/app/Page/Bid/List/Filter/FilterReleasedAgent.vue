@@ -2,7 +2,7 @@
   <v-dropdown>
     <div class="filter-button filter-tag">
       Последняя выдача
-      <svg-arrow-down width="20"/>
+      <i class="pi pi-angle-down ml-2" />
     </div>
 
     <template #popper>
@@ -33,13 +33,10 @@
 </template>
 
 <script>
-
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
-
 export default {
   name: "FilterReleasedAgent",
-  components: {YoDatePicker, SvgArrowDown,},
+  components: {YoDatePicker},
   props: {
     value: {
       required: true,

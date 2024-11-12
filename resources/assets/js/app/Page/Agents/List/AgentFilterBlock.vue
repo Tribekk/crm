@@ -7,7 +7,7 @@
           :class="{'_active-filter':filter.id||filter.inn || filter.fio || filter.name || filter.email}"
         >
           Агент
-          <svg-arrow-down width="20"/>
+          <i class="pi pi-angle-down ml-2" />
         </div>
 
         <template #popper>
@@ -84,7 +84,7 @@
       <v-dropdown>
         <div class="filter-button filter-tag" :class="{'_active-filter':filter.statuses.length > 0}">
           Статус
-          <svg-arrow-down width="20"/>
+          <i class="pi pi-angle-down ml-2" />
         </div>
 
         <template #popper>
@@ -122,15 +122,12 @@
 </template>
 
 <script>
-
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
-
 import AgentStatusesEnum from "@/js/api/Enums/AgentStatusesEnum";
 import SvgTrash from "@app/components/svg/SvgTrash.vue";
 
 export default {
   name: "AgentFilterBlock",
-  components: {SvgTrash, SvgArrowDown},
+  components: {SvgTrash},
   props: {
     filter: {
       required: true,

@@ -5,7 +5,7 @@
       :class="{'_active-filter':value.biddingDateStart || value.biddingDateEnd}"
     >
       Дата торгов/Подведение итогов
-      <svg-arrow-down width="20"/>
+      <i class="pi pi-angle-down ml-2" />
     </div>
 
     <template #popper>
@@ -37,11 +37,10 @@
 
 <script>
 import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 
 export default {
   name: "FilterBiddingDate",
-  components: {YoDatePicker, SvgArrowDown},
+  components: {YoDatePicker},
   props: {
     value: {
       required: true,

@@ -1,5 +1,4 @@
 import FileCloudService from "../../../api/FileCloud/FileCloudService"
-import _ from 'lodash'
 
 const getDefaultState = () => {
   return {
@@ -7,6 +6,10 @@ const getDefaultState = () => {
     user: null,
     company: null,
     folder: null,
+    sort: {
+      sortBy: 'name',
+      direction: 'asc',
+    },
     files: [],
     fileBuffer: [],
     companyBuffer: null,
@@ -24,6 +27,7 @@ export default {
     user: state => state.user,
     company: state => state.company,
     folder: state => state.folder,
+    sort: state => state.sort,
     folderId: state => !!state.folder ? state.folder.id : null,
     files: state => state.files,
     fileBuffer: state => state.fileBuffer,
@@ -77,6 +81,12 @@ export default {
     setFolder: (state, payload) => {
       state.folder = payload;
     },
+    setSortBy: (state, payload) => {
+      state.sort.sortBy = payload;
+    },
+    setSortDirection: (state, payload) => {
+      state.sort.direction = payload;
+    },
     fillFiles: (state, payload) => {
       state.files = payload;
     },
@@ -93,27 +103,32 @@ export default {
     loadFiles({commit, getters}) {
       if (!!state.folder) {
         return FileCloudService.getList(
+          state.sort,
           state.department.id,
           state.user.id,
           state.company.id,
-          getters.folderId).then(list => commit('fillFiles', list ?? []));
+          getters.folderId
+        ).then(list => commit('fillFiles', list ?? []));
       }
       if (!!state.company) {
         return FileCloudService.getList(
+          state.sort,
           state.department.id,
           state.user.id,
           state.company.id).then(list => commit('fillFiles', list ?? []));
       }
       if (!!state.user) {
         return FileCloudService.getList(
+          state.sort,
           state.department.id,
           state.user.id).then(list => commit('fillFiles', list ?? []));
       }
       if (!!state.department) {
         return FileCloudService.getList(
+          state.sort,
           state.department.id).then(list => commit('fillFiles', list ?? []));
       }
-      return FileCloudService.getList().then(list => commit('fillFiles', list ?? []));
+      return FileCloudService.getList(state.sort).then(list => commit('fillFiles', list ?? []));
     },
     selectRoot: ({commit, dispatch}) => {
       commit('setRoot');

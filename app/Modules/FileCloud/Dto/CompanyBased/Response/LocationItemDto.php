@@ -9,6 +9,8 @@ class LocationItemDto implements Arrayable
 {
     use ArrayableDTO;
 
+    public int $lastModified = 0;
+
     public function __construct(
         public string $id,
         public string $name,

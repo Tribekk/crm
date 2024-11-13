@@ -24,7 +24,6 @@ class CompanyBasedController extends Controller
     public function listContent(ListContentRequest $request, CompanyBasedStorage $storage): JsonResponse
     {
         $list = $storage->listContent($request->transform());
-
         return ApiResponse::success($list);
     }
 

@@ -8,33 +8,36 @@
     @dragleave="dragleave"
     @drop="drop"
   >
-    <div class="mt-4 flex items-baseline justify-space-between">
+    <div class="mt-4 flex items-center justify-space-between">
       <bread-crumbs/>
-      <create-company v-if="canCreateCompany"/>
-      <div v-else class="flex">
-        <button
-          v-if="canCreateDirectory"
-          @click="createDirectory"
-          class="ml-4 btn btn-sm cursor-pointer"
-        >
-          <i class="pi pi-plus text-xs mr-2"/>
-          Новая папка
-        </button>
-        <yo-file
-          v-if="canUploadFile"
-          @input="upload"
-          label="Загрузить файл"
-          :multiple="false"
-          classList="ml-4 btn btn-sm cursor-pointer btn-primary"
-        />
-        <button
-          v-if="showToHome"
-          @click="toHome"
-          class="ml-4 btn btn-sm cursor-pointer"
-        >
-          <i class="pi pi-home text-xs mr-2"/>
-          В свою папку
-        </button>
+      <div class="flex items-center">
+        <file-cloud-sort @change="loadFiles"/>
+        <create-company v-if="canCreateCompany"/>
+        <div v-else class="flex items-center">
+          <button
+            v-if="canCreateDirectory"
+            @click="createDirectory"
+            class="ml-4 btn btn-sm cursor-pointer"
+          >
+            <i class="pi pi-plus text-xs mr-2"/>
+            Новая папка
+          </button>
+          <yo-file
+            v-if="canUploadFile"
+            @input="upload"
+            label="Загрузить файл"
+            :multiple="false"
+            classList="ml-4 btn btn-sm cursor-pointer btn-primary"
+          />
+          <button
+            v-if="showToHome"
+            @click="toHome"
+            class="ml-4 btn btn-sm cursor-pointer"
+          >
+            <i class="pi pi-home text-xs mr-2"/>
+            В свою папку
+          </button>
+        </div>
       </div>
     </div>
     <root-directory v-if="isRootDirectory"/>
@@ -53,10 +56,12 @@ import RootDirectory from "@app/modules/CRM/FileCloud/RootDirectory.vue";
 import DepartmentDirectory from "@app/modules/CRM/FileCloud/DepartmentDirectory.vue";
 import UserDirectory from "@app/modules/CRM/FileCloud/UserDirectory.vue";
 import CompanyDirectory from "@app/modules/CRM/FileCloud/CompanyDirectory.vue";
+import FileCloudSort from "@app/modules/CRM/FileCloud/FileCloudSort.vue";
 
 export default {
   name: "FileCloud",
   components: {
+    FileCloudSort,
     CompanyDirectory,
     UserDirectory,
     DepartmentDirectory,

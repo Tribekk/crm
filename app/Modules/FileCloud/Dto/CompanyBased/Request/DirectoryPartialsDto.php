@@ -13,6 +13,8 @@ class DirectoryPartialsDto implements Arrayable
     public ?string $userId = null;
     public ?string $companyId = null;
     public ?string $folder = null;
+    public ?string $sortBy = null;
+    public ?string $direction = null;
 
     public static function fromPath(string $path): static
     {
@@ -78,5 +80,15 @@ class DirectoryPartialsDto implements Arrayable
             && $this->userId !== null
             && $this->companyId !== null
             && $this->folder !== null;
+    }
+
+    public function isCreatedAtSort(): bool
+    {
+        return $this->sortBy === 'createdAt';
+    }
+
+    public function isAscSort(): bool
+    {
+        return $this->direction === 'asc';
     }
 }

@@ -6,13 +6,14 @@ export default class FileCloudService {
   /**
    * Получить содержимое директории - корневой, подразделения, пользователя или компании
    *
+   * @param sort
    * @param departmentId
    * @param userId
    * @param companyId
    * @param folder
    * @returns {Promise<*>}
    */
-  static async getList(departmentId, userId, companyId, folder) {
+  static async getList(sort, departmentId, userId, companyId, folder) {
     let url = 'v1/cloud/company-based';
     if (departmentId) {
       url += `/${departmentId}`;
@@ -23,7 +24,7 @@ export default class FileCloudService {
         }
       }
     }
-    return await Server.getSerializer(url, { folder }).then(response => {
+    return await Server.getSerializer(url, { folder, sortBy: sort.sortBy, direction: sort.direction }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }

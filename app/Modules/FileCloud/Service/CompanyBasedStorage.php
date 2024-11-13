@@ -16,6 +16,7 @@ use App\Modules\FileCloud\Dto\CompanyBased\Request\UploadFileDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Response\FileItemDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Response\LocationItemDto;
 use App\Repository\Department\DepartmentRepository;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
@@ -56,23 +57,18 @@ class CompanyBasedStorage
      */
     public function listContent(ListContentDto $dto): array
     {
+        $files = [];
         if ($dto->isRoot()) {
-            return $this->listRootDirectory($dto);
+            $files = $this->listRootDirectory($dto);
+        } elseif ($dto->isDepartmentDirectory()) {
+            $files = $this->listDepartmentDirectory($dto);
+        } elseif ($dto->isUserDirectory()) {
+            $files = $this->listUserDirectory($dto);
+        } elseif ($dto->isCompanyDirectory() || $dto->isCompanyFolderDirectory()) {
+            $files = $this->listCompanyDirectory($dto);
         }
 
-        if ($dto->isDepartmentDirectory()) {
-            return $this->listDepartmentDirectory($dto);
-        }
-
-        if ($dto->isUserDirectory()) {
-            return $this->listUserDirectory($dto);
-        }
-
-        if ($dto->isCompanyDirectory() || $dto->isCompanyFolderDirectory()) {
-            return $this->listCompanyDirectory($dto);
-        }
-
-        return [];
+        return array_values($this->sort($files, $dto));
     }
 
     public function getFile(FilePartialsDto $dto): ?string
@@ -128,31 +124,29 @@ class CompanyBasedStorage
     {
         $result = [];
 
-        $directories = array_map(
-            function (string $path) {
-                return File::name($path);
-            },
-            Storage::directories($dto->toPath())
-        );
+        $directories = Storage::directories($dto->toPath());
 
         $departments = $this->departmentRepository->findAll()
             ->mapWithKeys(fn(Department $department) => [$department->id => $department]);
 
         $directories = array_unique(array_merge(
             $directories,
-            $departments->keys()->toArray(),
+            $departments->keys()->map(fn($name) => $dto->toPath() . $name)->toArray(),
         ));
 
         foreach ($directories as $directory) {
+            $name = File::name($directory);
             /** @var Department $department */
-            $department = $departments->get($directory);
+            $department = $departments->get($name);
             if (empty($department)) {
                 continue;
             }
-            $result[] = new LocationItemDto(
-                $directory,
-                $department->title ?? $directory,
+            $item = new LocationItemDto(
+                $name,
+                $department->title ?? $name,
             );
+            $item->lastModified = Storage::exists($directory) ? filectime(Storage::path($directory)) : Carbon::now()->timestamp;
+            $result[] = $item;
         }
 
         return $result;
@@ -167,28 +161,29 @@ class CompanyBasedStorage
     {
         $result = [];
 
-        $directories = array_map(
-            function (string $path) {
-                return File::name($path);
-            },
-            Storage::directories($dto->toPath())
-        );
+        $directories = Storage::directories($dto->toPath());
 
         $users = $this->departmentRepository->find($dto->departmentId)->users
             ->mapWithKeys(fn(User $user) => [$user->id => $user]);
 
         $directories = array_unique(array_merge(
             $directories,
-            $users->keys()->toArray(),
+            $users->keys()->map(fn($name) => $dto->toPath() . $name)->toArray(),
         ));
 
         foreach ($directories as $directory) {
+            $name = File::name($directory);
             /** @var User $user */
-            $user = $users->get($directory);
-            $result[] = new LocationItemDto(
-                $directory,
-                $user?->getFio() ?? $directory,
+            $user = $users->get($name);
+            if (!$user) {
+                continue;
+            }
+            $item = new LocationItemDto(
+                $name,
+                $user?->getFio() ?? $name,
             );
+            $item->lastModified = Storage::exists($directory) ? filectime(Storage::path($directory)) : Carbon::now()->timestamp;
+            $result[] = $item;
         }
 
         return $result;
@@ -203,23 +198,24 @@ class CompanyBasedStorage
     {
         $result = [];
 
-        $directories = array_map(
-            function (string $path) {
-                return File::name($path);
-            },
-            Storage::directories($dto->toPath())
-        );
+        $directories = Storage::directories($dto->toPath());
+        $companyIds = array_map(function ($directory) {
+            return File::name($directory);
+        }, $directories);
 
-        $companies = $this->companyRepository->findByIds($directories)
+        $companies = $this->companyRepository->findByIds($companyIds)
             ->mapWithKeys(fn(CrmCompany $company) => [$company->id => $company]);
 
         foreach ($directories as $directory) {
+            $name = File::name($directory);
             /** @var CrmCompany $company */
-            $company = $companies->get($directory);
-            $result[] = new LocationItemDto(
-                $directory,
-                $company->entity->short_name ?? $company->entity->full_name ?? $directory,
+            $company = $companies->get($name);
+            $item = new LocationItemDto(
+                $name,
+                $company->entity->short_name ?? $company->entity->full_name ?? $name,
             );
+            $item->lastModified = filectime(Storage::path($directory));
+            $result[] = $item;
         }
 
         return $result;
@@ -235,14 +231,26 @@ class CompanyBasedStorage
         $folders = array_map(
             function (string $path) use ($dto) {
                 $baseName = File::basename($path);
-                return new FileItemDto($dto->folder ? "{$dto->folder}/{$baseName}" : $baseName, $baseName, 'folder');
+                $file = new FileItemDto(
+                    $dto->folder ? "{$dto->folder}/{$baseName}" : $baseName,
+                    $baseName,
+                    'folder',
+                );
+                $file->lastModified = filectime(Storage::path($path));
+                return $file;
             },
             Storage::directories($dto->toPath())
         );
         $files = array_map(
             function (string $path) {
                 $baseName = File::basename($path);
-                return new FileItemDto($baseName, $baseName, strtolower(File::extension($path)));
+                $file = new FileItemDto(
+                    $baseName,
+                    $baseName,
+                    strtolower(File::extension($path)),
+                );
+                $file->lastModified = filectime(Storage::path($path));
+                return $file;
             },
             Storage::files($dto->toPath())
         );
@@ -275,5 +283,23 @@ class CompanyBasedStorage
         $baseName = sprintf('%s - копия.%s', $fileName, $extension);
         $newTargetLocation = sprintf('%s/%s', $directory, $baseName);
         $this->copy($sourceLocation, $newTargetLocation);
+    }
+
+    /**
+     * @param array          $files
+     * @param ListContentDto $dto
+     *
+     * @return array
+     */
+    private function sort(array $files, ListContentDto $dto): array
+    {
+        if ($dto->isCreatedAtSort()) {
+            return $dto->isAscSort()
+                ? collect($files)->sortBy('lastModified')->toArray()
+                : collect($files)->sortByDesc('lastModified')->toArray();
+        }
+        return $dto->isAscSort()
+            ? collect($files)->sortBy('name')->toArray()
+            : collect($files)->sortByDesc('name')->toArray();
     }
 }

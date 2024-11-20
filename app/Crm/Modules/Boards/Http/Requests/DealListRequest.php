@@ -28,6 +28,7 @@ class DealListRequest extends FormRequest
     {
         return [
             'filter' => 'sometimes|array',
+            'filter.search' => 'nullable|string',
             'filter.onlyMy' => 'sometimes|boolean',
             'filter.createdAt' => 'sometimes|array',
             'filter.createdAt.from' => 'nullable|string',

@@ -1,19 +1,32 @@
 <template>
   <div>
-    <div class="flex justify-end items-center my-4">
-      <yo-button
-        @click="onlyMyDealsFilterChange"
-        :class="{'btn-primary':onlyMyDealsFilter}"
-        class="btn btn-sm mr-4"
-        label="Только мои сделки"
-        :disabled="loading"
-      />
-      <yo-date-range
-        @input="createdAtFilterChange"
-        v-model="createdAtFilter"
-        format="DD.MM.YYYY"
-        placeholder="дд.мм.гггг"
-      />
+    <div class="row form-group items-center">
+      <div class="col-6">
+        <input
+          @change="searchFilterChange"
+          v-model="searchFilter"
+          class="form-control w-full box _md_small mr-2"
+          type="text"
+          autocomplete="off"
+          placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
+        >
+      </div>
+      <div class="col-6">
+        <div class="flex justify-end items-center my-4">
+          <yo-button
+            @click="onlyMyDealsFilterChange"
+            :class="{'btn-primary':onlyMyDealsFilter}"
+            class="btn btn-sm mr-4"
+            label="Только мои сделки"
+          />
+          <yo-date-range
+            @input="createdAtFilterChange"
+            v-model="createdAtFilter"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+          />
+        </div>
+      </div>
     </div>
     <div class="content-wrapper overflow-x-auto mt-6">
       <div class="leads-list mt-2">
@@ -58,21 +71,28 @@ export default {
         to: moment(new Date()).format('YYYY-MM-DD'),
       },
       onlyMyDealsFilter: true,
+      searchFilter: null,
     };
   },
   async mounted() {
-    if (localStorage.getItem('crm.deals.createdAtFilter')) {
-      this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
-    }
-    if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
-      this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
-    }
-    this.reload();
+    this.init();
   },
   methods: {
     ...mapActions({
       loadDeals: 'deals/loadDealsForBoard',
     }),
+    init() {
+      if (localStorage.getItem('crm.deals.createdAtFilter')) {
+        this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
+      }
+      if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
+        this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
+      }
+      if (localStorage.getItem('crm.deals.searchFilter')) {
+        this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
+      }
+      this.reload();
+    },
     openDeal(dealId) {
       this.$router.push({name: 'crm-deal', params: {id: dealId}})
     },
@@ -82,6 +102,7 @@ export default {
         filter: {
           createdAt: this.createdAtFilter,
           onlyMy: this.onlyMyDealsFilter,
+          search: this.searchFilter,
         }
       });
     },
@@ -94,12 +115,16 @@ export default {
       localStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
       this.reload();
     },
+    searchFilterChange(value) {
+      localStorage.setItem('crm.deals.searchFilter', this.searchFilter);
+      this.reload();
+    },
   },
   watch: {
     'boardId': {
       immediate: true,
       handler() {
-        this.reload();
+        this.init();
       },
     }
   }

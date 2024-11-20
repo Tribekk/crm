@@ -10,22 +10,37 @@
       @columns="columnsChange"
       class="mb-1"
     />
-    <div class="flex justify-end items-center my-4">
-      <yo-button
-        @click="onlyMyDealsFilterChange"
-        :class="{'btn-primary':onlyMyDealsFilter}"
-        class="btn btn-sm mr-4"
-        label="Только мои сделки"
-        :disabled="loading"
-      />
-      <yo-date-range
-        @input="createdAtFilterChange"
-        v-model="createdAtFilter"
-        format="DD.MM.YYYY"
-        placeholder="дд.мм.гггг"
-        :disabled="loading"
-      />
+    <div class="row form-group items-center">
+      <div class="col-6">
+        <input
+          @change="searchFilterChange"
+          v-model="searchFilter"
+          class="form-control w-full box _md_small mr-2"
+          type="text"
+          autocomplete="off"
+          placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
+        >
+      </div>
+      <div class="col-6">
+        <div class="flex justify-end items-center my-4">
+          <yo-button
+            @click="onlyMyDealsFilterChange"
+            :class="{'btn-primary':onlyMyDealsFilter}"
+            class="btn btn-sm mr-4"
+            label="Только мои сделки"
+            :disabled="loading"
+          />
+          <yo-date-range
+            @input="createdAtFilterChange"
+            v-model="createdAtFilter"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+            :disabled="loading"
+          />
+        </div>
+      </div>
     </div>
+
     <template v-if="!loading">
       <div class="overflow-x-auto px-2">
         <table v-if="!loading" class="table table-report table-agents max-md:table-adaptive sm:mt-2">
@@ -98,6 +113,7 @@ export default {
         to: moment(new Date()).format('YYYY-MM-DD'),
       },
       onlyMyDealsFilter: true,
+      searchFilter: null,
       filterList: {
         states: {
           label: 'Статусы',
@@ -232,7 +248,10 @@ export default {
     if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
       this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
     }
-    this.setStatuses();
+    if (localStorage.getItem('crm.deals.searchFilter')) {
+      this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
+    }
+    await this.setStatuses();
     await this.loadDeals();
   },
   computed: {
@@ -275,6 +294,7 @@ export default {
         board: this.boardId,
         createdAt: this.createdAtFilter,
         onlyMy: this.onlyMyDealsFilter,
+        search: this.searchFilter,
       }, this.page, this.itemsPerPage).then((response) => {
         this.deals = response.items;
         this.pagination = {
@@ -299,6 +319,10 @@ export default {
         return;
       }
       this.filter = {...value};
+      this.loadDeals();
+    },
+    searchFilterChange(value) {
+      localStorage.setItem('crm.deals.searchFilter', this.searchFilter);
       this.loadDeals();
     },
     onlyMyDealsFilterChange(value) {

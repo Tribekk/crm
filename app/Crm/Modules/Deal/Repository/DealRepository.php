@@ -110,6 +110,17 @@ class DealRepository extends AbstractRepository
         if (!empty($filter['board'] ?? null)) {
             $builder->where('board_id', $filter['board']);
         }
+        if (!empty($filter['search'] ?? null)) {
+            $builder->where(function (Builder $query) use ($filter) {
+                $query->whereHas('company.entity', function (Builder $query) use ($filter) {
+                    $query->where('full_name', 'ilike', "%{$filter['search']}%");
+                    $query->orWhere('short_name', 'ilike', "%{$filter['search']}%");
+                    $query->orWhere('inn',$filter['search']);
+                    $query->orWhere('kpp',$filter['search']);
+                });
+                $query->orWhere('crm_deals.title', 'ilike', "%{$filter['search']}%");
+            });
+        }
         if (($filter['onlyMy'] ?? false) && auth()->check()) {
             $builder->where('responsible_user_id', auth()->user()->id ?? null);
         }
@@ -120,16 +131,16 @@ class DealRepository extends AbstractRepository
             $builder->whereDate('crm_deals.created_at', '<=', $filter['createdAt']['to']);
         }
         if (!empty($filter['states'])) {
-            $builder->whereIn('state', $filter['states']);
+            $builder->whereIn('crm_deals.state', $filter['states']);
         }
         if (!empty($filter['sum_from'])) {
-            $builder->where('exec_sum', '>', $filter['sum_from']);
+            $builder->where('crm_deals.exec_sum', '>', $filter['sum_from']);
         }
         if (!empty($filter['sum_to'])) {
-            $builder->where('exec_sum', '<=', $filter['sum_to']);
+            $builder->where('crm_deals.exec_sum', '<=', $filter['sum_to']);
         }
         if (!empty($filter['title'])) {
-            $builder->where('title', 'ilike', "%{$filter['title']}%");
+            $builder->where('crm_deals.title', 'ilike', "%{$filter['title']}%");
         }
         if (!empty($filter['responsible'])) {
             $builder->whereHas('responsibleUser', function (Builder $query) use ($filter) {

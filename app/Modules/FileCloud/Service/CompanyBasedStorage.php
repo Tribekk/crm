@@ -212,7 +212,7 @@ class CompanyBasedStorage
             $company = $companies->get($name);
             $item = new LocationItemDto(
                 $name,
-                $company->entity->short_name ?? $company->entity->full_name ?? $name,
+                ($company->entity->short_name ?? $company->entity->full_name ?? $name) . " ({$company->entity->inn})",
             );
             $item->lastModified = filectime(Storage::path($directory));
             $result[] = $item;

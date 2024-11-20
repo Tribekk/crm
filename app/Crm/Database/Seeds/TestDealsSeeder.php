@@ -15,9 +15,9 @@ class TestDealsSeeder extends Seeder
     public function run(): void
     {
         $data = [
-            ['type' => BoardType::LEADS, 'title' => BoardType::LEADS->getTitle()],
-            ['type' => BoardType::ACTIVE_CLIENTS, 'title' => BoardType::ACTIVE_CLIENTS->getTitle()],
-            ['type' => BoardType::INACTIVE_CLIENTS, 'title' => BoardType::INACTIVE_CLIENTS->getTitle()],
+            ['type' => BoardType::LEADS, 'title' => BoardType::LEADS->getTitle(), 'priority' => 2],
+            ['type' => BoardType::ACTIVE_CLIENTS, 'title' => BoardType::ACTIVE_CLIENTS->getTitle(), 'priority' => 0],
+            ['type' => BoardType::INACTIVE_CLIENTS, 'title' => BoardType::INACTIVE_CLIENTS->getTitle(), 'priority' => 1],
         ];
 
         $users = User::where('type', UserTypeEnum::TYPE_EMPLOYEE)->get();

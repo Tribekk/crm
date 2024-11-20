@@ -2,19 +2,20 @@
 
 namespace App\Crm\Models;
 
+use App\Crm\Database\Factories\BoardFactory;
+use App\Crm\Enums\BoardType;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Crm\Database\Factories\BoardFactory;
-use App\Crm\Enums\BoardType;
 
 /**
- * @property string $id
- * @property string $title Наименование воронки
- * @property BoardType $type Тип воронки
+ * @property string    $id
+ * @property string    $title    Наименование воронки
+ * @property BoardType $type     Тип воронки
+ * @property integer   $priority Приоритет
  *
  * @property-read Collection<CrmDeal>
  */

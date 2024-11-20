@@ -210,7 +210,10 @@ export default {
         state: {
           label: 'Статус', value: 'state', map: deal => {
             const state = this.states.find(s => s.id === deal.state);
-            return (!!state ? state.title : deal.state);
+            return '<div class="deal-state deal-state__'
+              + (!!state ? state.color : 'blue') + '">'
+              + (!!state ? state.title : deal.state)
+              + '</div>';
           }
         },
       },
@@ -348,45 +351,46 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
+.deal-state {
+  &__blue {
+    color: #00b2ff;
+  }
 
-.text-blue {
-  color: #00b2ff;
-}
+  &__green {
+    color: green;
+  }
 
-.text-green {
-  color: green;
-}
+  &__red {
+    color: #ff0c0c;
+  }
 
-.text-red {
-  color: #ff0c0c;
-}
+  &__yellow {
+    color: #ffd400;
+  }
 
-.text-yellow {
-  color: #ffd91b;
-}
+  &__yellow-light {
+    color: rgba(161, 136, 11, 0.4);
+  }
 
-.text-yellow-light {
-  color: rgba(255, 217, 27, 0.4);
-}
+  &__pink {
+    color: #ff3ac7;
+  }
 
-.text-pink {
-  color: #f5dcd8;
-}
+  &__purple {
+    color: #d200ff;
+  }
 
-.text-purple {
-  color: #e3b9ec;
-}
+  &__purple-light {
+    color: #e982ff;
+  }
 
-.text-purple-light {
-  color: #d6d4f0;
-}
+  &__orange {
+    color: #fda600;
+  }
 
-.text-orange {
-  color: #f0b0b0;
-}
-
-.text-gray {
-  color: #bfbfbf;
+  &__gray {
+    color: #939393;
+  }
 }
 </style>

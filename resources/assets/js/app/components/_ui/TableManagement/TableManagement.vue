@@ -17,6 +17,7 @@
       :disabled="disabled"
       @change="filterChange"
       @hide="toggleShowFilter"
+      ref="smartFilter"
     />
     <columns-manager
       v-show="isShowColumns"
@@ -99,6 +100,9 @@ export default {
     filterTypes(type) {
       const used = this.items.filter(item => item.filter !== type).map(item => item.filter);
       return Object.values(this.list).filter(item => !used.includes(item.value));
+    },
+    filterClear() {
+      this.$refs.smartFilter.clearFilter();
     },
   },
 };

@@ -13,8 +13,8 @@
       </div>
     </div>
     <template v-if="isBoardLoaded">
-      <deals-board v-if="isDashboard" />
-      <deals-table v-else />
+      <deals-board @add="showAddDealModal" v-if="isDashboard" />
+      <deals-table @add="showAddDealModal" v-else />
     </template>
   </div>
 </template>

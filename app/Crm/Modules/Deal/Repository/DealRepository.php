@@ -115,8 +115,8 @@ class DealRepository extends AbstractRepository
                 $query->whereHas('company.entity', function (Builder $query) use ($filter) {
                     $query->where('full_name', 'ilike', "%{$filter['search']}%");
                     $query->orWhere('short_name', 'ilike', "%{$filter['search']}%");
-                    $query->orWhere('inn',$filter['search']);
-                    $query->orWhere('kpp',$filter['search']);
+                    $query->orWhere('inn', 'ilike', "%{$filter['search']}%");
+                    $query->orWhere('kpp', 'ilike', "%{$filter['search']}%");
                 });
                 $query->orWhere('crm_deals.title', 'ilike', "%{$filter['search']}%");
             });

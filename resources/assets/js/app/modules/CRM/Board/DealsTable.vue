@@ -9,20 +9,30 @@
       @filter="filterChange"
       @columns="columnsChange"
       class="mb-1"
+      ref="dealsTableManagement"
     />
-    <div class="row form-group items-center">
+    <div class="row form-group items-center my-4">
       <div class="col-6">
-        <input
-          @change="searchFilterChange"
-          v-model="searchFilter"
-          class="form-control w-full box _md_small mr-2"
-          type="text"
-          autocomplete="off"
-          placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
-        >
+        <div class="flex justify-space-between items-center">
+          <input
+            @input="searchFilterChange"
+            v-model="searchFilter"
+            class="form-control w-full box _md_small mr-2"
+            type="text"
+            autocomplete="off"
+            placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
+            :disabled="loading"
+          >
+          <yo-button
+            @click="searchFilterClear"
+            class="btn btn-sm mr-4"
+            label="Очистить"
+            :disabled="loading || !searchFilter"
+          />
+        </div>
       </div>
       <div class="col-6">
-        <div class="flex justify-end items-center my-4">
+        <div class="flex justify-end items-center">
           <yo-button
             @click="onlyMyDealsFilterChange"
             :class="{'btn-primary':onlyMyDealsFilter}"
@@ -42,45 +52,63 @@
     </div>
 
     <template v-if="!loading">
-      <div class="overflow-x-auto px-2">
-        <table v-if="!loading" class="table table-report table-agents max-md:table-adaptive sm:mt-2">
-          <thead>
-          <tr>
-            <th v-for="column in columns">
-              {{ column.label }}
-            </th>
-            <th></th>
-          </tr>
-          </thead>
-          <tbody>
-          <tr v-for="(deal) in deals" @click="openDeal(deal)" class="cursor-pointer">
-            <td v-for="column in columns">
-              <span v-if="!!column.map" v-html="column.map(deal)"/>
-              <span v-else></span>
-            </td>
-            <td>
-              <div v-if="taskCount(deal)">
-                <div class="badge badge-circle cursor-pointer" :class="taskStyle(deal)" v-tooltip="taskTooltip(deal)">
-                  {{ taskCount(deal) }}
+      <template v-if="isEmpty">
+        <div class="alert alert-secondary" v-if="isEmpty">
+          Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
+          <yo-button
+            @click="$emit('add')"
+            class="btn btn-sm mx-2"
+            label="добавить новую сделку"
+          />
+          или
+          <yo-button
+            @click="filterClear"
+            class="btn btn-sm mx-2"
+            label="очистить фильтр"
+          />
+        </div>
+      </template>
+      <template v-else>
+        <div class="overflow-x-auto px-2">
+          <table class="table table-report table-agents max-md:table-adaptive sm:mt-2">
+            <thead>
+            <tr>
+              <th v-for="column in columns">
+                {{ column.label }}
+              </th>
+              <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="(deal) in deals" @click="openDeal(deal)" class="cursor-pointer">
+              <td v-for="column in columns">
+                <span v-if="!!column.map" v-html="column.map(deal)"/>
+                <span v-else></span>
+              </td>
+              <td>
+                <div v-if="taskCount(deal)">
+                  <div class="badge badge-circle cursor-pointer" :class="taskStyle(deal)" v-tooltip="taskTooltip(deal)">
+                    {{ taskCount(deal) }}
+                  </div>
                 </div>
-              </div>
-            </td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="flex flex-col sm:flex-row justify-space-between mb-2">
-        <yo-pagination
-          @input="pageChange"
-          v-model="page"
-          :pageCount="pagination.lastPage"
-          class="intro-y"
-        />
-        <yo-number-items-per-page
-          @input="perPageChange"
-          v-model="itemsPerPage"
-        />
-      </div>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-space-between mb-2">
+          <yo-pagination
+            @input="pageChange"
+            v-model="page"
+            :pageCount="pagination.lastPage"
+            class="intro-y"
+          />
+          <yo-number-items-per-page
+            @input="perPageChange"
+            v-model="itemsPerPage"
+          />
+        </div>
+      </template>
     </template>
     <line-loader v-else/>
   </div>
@@ -97,6 +125,7 @@ import TableManagement from "@app/components/_ui/TableManagement/TableManagement
 import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoDateRange from "@app/components/_ui/YoDateRange.vue";
 import moment from "moment";
+import _ from "lodash";
 
 export default {
   name: "DealsTable",
@@ -112,7 +141,7 @@ export default {
         from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
         to: moment(new Date()).format('YYYY-MM-DD'),
       },
-      onlyMyDealsFilter: true,
+      onlyMyDealsFilter: false,
       searchFilter: null,
       filterList: {
         states: {
@@ -240,6 +269,7 @@ export default {
         total: 0,
         lastPage: 0
       },
+      debounce: null,
     }
   },
   async mounted() {
@@ -256,6 +286,7 @@ export default {
     }
     await this.setStatuses();
     await this.loadDeals();
+    this.debounce = _.debounce(this.loadDeals, 300, {trailing: true});
   },
   computed: {
     ...mapGetters({
@@ -273,8 +304,24 @@ export default {
         };
       });
     },
+    isEmpty() {
+      return !this.loading && this.deals.length === 0;
+    },
   },
   methods: {
+    filterClear() {
+      this.createdAtFilter = {
+        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
+        to: moment(new Date()).format('YYYY-MM-DD'),
+      };
+      this.onlyMyDealsFilter = false;
+      this.searchFilter = null;
+      this.page = 1;
+      this.itemsPerPage = 10;
+      this.defaultItemsPerPage = 10;
+      this.$refs.dealsTableManagement.filterClear();
+      this.loadDeals();
+    },
     openDeal(lead) {
       this.$router.push({name: 'crm-deal', params: { id: lead.id }})
     },
@@ -308,12 +355,12 @@ export default {
       this.loading = false;
     },
     pageChange(value) {
-      this.loadDeals();
+      this.debounce();
       localStorage.setItem('crm.deals.page', value);
     },
     perPageChange(value) {
       this.page = 1;
-      this.loadDeals();
+      this.debounce();
       localStorage.setItem('crm.deals.perPage', value);
       localStorage.setItem('crm.deals.page', this.page);
     },
@@ -322,20 +369,25 @@ export default {
         return;
       }
       this.filter = {...value};
-      this.loadDeals();
+      this.debounce();
     },
-    searchFilterChange(value) {
+    searchFilterChange() {
       localStorage.setItem('crm.deals.searchFilter', this.searchFilter);
-      this.loadDeals();
+      this.debounce();
+    },
+    searchFilterClear() {
+      this.searchFilter = null;
+      localStorage.removeItem('crm.deals.searchFilter');
+      this.debounce();
     },
     onlyMyDealsFilterChange(value) {
       this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
       localStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
-      this.loadDeals();
+      this.debounce();
     },
     createdAtFilterChange(value) {
       localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));
-      this.loadDeals();
+      this.debounce();
     },
     columnsChange(value) {
       this.columns = Object.values(value).filter(item => !!this.availableColumns[item.value].map).map(item => {
@@ -369,7 +421,7 @@ export default {
   watch: {
     async board() {
       await this.setStatuses();
-      await this.loadDeals();
+      this.debounce();
     },
   },
 }

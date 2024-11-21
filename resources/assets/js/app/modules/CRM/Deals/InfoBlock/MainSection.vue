@@ -365,7 +365,6 @@ export default {
     ...mapActions({
       loadAssignableUsers: 'deal/loadAssignableUsers',
       loadDealHistory: 'deal/loadDealHistory',
-      saveDeal: 'deal/saveDeal',
       deleteDeal: 'deal/deleteDeal',
     }),
     addContact() {

@@ -93,11 +93,13 @@ export default {
     ...mapGetters({
       dealAttachments: 'deal/dealAttachments',
       deal: 'deal/deal',
-      isNewDeal: 'deal/isNewDeal',
       assignableUsers: 'deal/assignableUsers',
       isDealModified: 'deal/isDealModified',
       departments: 'departments',
     }),
+    isNewDeal() {
+      return this.$route.name === 'crm-new-deal'
+    },
     shouldDisplayActions() {
       return this.isDealModified
     },
@@ -163,7 +165,8 @@ export default {
     },
     async performSave() {
       try {
-        await this.saveDeal()
+        const deal = await this.saveDeal()
+        debugger
         if (this.isNewDeal) {
           await this.$router.replace({name: 'crm-deal', params: {id: deal.id}})
         }

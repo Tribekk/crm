@@ -15,7 +15,7 @@ class SaveCompanyRequest extends FormRequest
     {
         return [
             'inn' => ['required', 'string', new InnRule()],
-            'ogrn' => ['required', 'string', new OgrnRule()],
+            'ogrn' => ['nullable', 'string'],
             'fullName' => ['required', 'string'],
             'contactPhone' => ['nullable', 'string'],
             'contactEmail' => ['nullable', 'string', 'email'],

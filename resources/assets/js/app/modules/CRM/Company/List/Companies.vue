@@ -11,13 +11,36 @@
         />
       </div>
     </div>
-    <smart-filter
-      @change="filterChange"
-      :list="filterList"
-      :disabled="loading"
-      ref="smartFilter"
-      name="crm.companies"
-    />
+    <div class="row form-group items-center my-4">
+      <div class="col-6">
+        <div class="flex justify-space-between items-center">
+          <input
+            @input="searchFilterChange"
+            v-model="searchFilter"
+            class="form-control w-full box _md_small mr-2"
+            type="text"
+            autocomplete="off"
+            placeholder="Быстрый поиск по наименованию компании, ИНН, КПП"
+            :disabled="loading"
+          >
+          <yo-button
+            @click="searchFilterClear"
+            class="btn btn-sm mr-4"
+            label="Очистить"
+            :disabled="loading || !searchFilter"
+          />
+        </div>
+      </div>
+      <div class="col-6">
+        <smart-filter
+          @change="filterChange"
+          :list="filterList"
+          :disabled="loading"
+          ref="smartFilter"
+          name="crm.companies"
+        />
+      </div>
+    </div>
     <div class="py-4 pr-2 mt-6">
       <template v-if="!loading">
         <div class="overflow-x-auto px-2">
@@ -34,12 +57,6 @@
                 <div class="flex items-center">
                   ИНН
                   <i :class="getSortClass('inn')" class="ml-2 cursor-pointer"></i>
-                </div>
-              </th>
-              <th @click="sortByKey('ogrn')">
-                <div class="flex items-center">
-                  ОГРН
-                  <i :class="getSortClass('ogrn')" class="ml-2 cursor-pointer"></i>
                 </div>
               </th>
               <th @click="sortByKey('createdAt')">
@@ -67,16 +84,6 @@
                     class="pi pi-copy text-gray-400 cursor-pointer"
                     v-tooltip="{content:'Скопировать ИНН'}"
                     v-clipboard="() => company.entity.inn"
-                    v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
-                />
-              </td>
-              <td>
-                {{ company.entity.ogrn }}
-                <i
-                    @click.prevent
-                    class="pi pi-copy text-gray-400 cursor-pointer"
-                    v-tooltip="{content:'Скопировать ОГРН'}"
-                    v-clipboard="() => company.entity.ogrn"
                     v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
                 />
               </td>
@@ -122,6 +129,7 @@ export default {
       companies: [],
       loading: false,
       filter: [],
+      searchFilter: null,
       sort: {
         direction: 'desc',
         column: 'createdAt',
@@ -137,8 +145,7 @@ export default {
       filterList: {
         name: {label: 'Наименование', value: 'name'},
         inn: {label: 'ИНН', value: 'inn'},
-        ogrn: {label: 'ОГРН', value: 'ogrn'},
-      }
+      },
     };
   },
   components: {
@@ -156,15 +163,20 @@ export default {
     if (localStorage.getItem('crm.companies.sort')) {
       this.sort = JSON.parse(localStorage.getItem('crm.companies.sort'));
     }
+    if (localStorage.getItem('crm.companies.searchFilter')) {
+      this.searchFilter = localStorage.getItem('crm.companies.searchFilter');
+    }
     await this.loadCompanies()
   },
   methods: {
-    loadCompaniesWithDebounce() {
-      this.loadCompaniesDebounced()
-    },
     async loadCompanies() {
       this.loading = true;
-      const response = await CrmCompanyService.companies(this.filter, this.page, this.perPage, this.sort);
+      const response = await CrmCompanyService.companies(
+        { ...this.filter, search: this.searchFilter },
+        this.page,
+        this.perPage,
+        this.sort
+      );
       this.companies = response.items ?? [];
       this.pagination = {
         total: response.total,
@@ -173,12 +185,12 @@ export default {
       this.loading = false;
     },
     pageChange(value) {
-      this.loadCompaniesWithDebounce();
+      this.loadCompaniesDebounced();
       localStorage.setItem('crm.companies.page', value);
     },
     perPageChange(value) {
       this.page = 1;
-      this.loadCompaniesWithDebounce();
+      this.loadCompaniesDebounced();
       localStorage.setItem('crm.companies.perPage', value);
       localStorage.setItem('crm.companies.page', this.page);
     },
@@ -188,7 +200,16 @@ export default {
       }
       this.page = 1;
       this.filter = {...value};
-      this.loadCompaniesWithDebounce();
+      this.loadCompaniesDebounced();
+    },
+    searchFilterChange() {
+      localStorage.setItem('crm.companies.searchFilter', this.searchFilter);
+      this.loadCompaniesDebounced();
+    },
+    searchFilterClear() {
+      this.searchFilter = null;
+      localStorage.removeItem('crm.companies.searchFilter');
+      this.loadCompaniesDebounced();
     },
     sortByKey(key) {
       if (this.sort.column === key) {
@@ -197,7 +218,7 @@ export default {
         this.sort.column = key;
         this.sort.direction = 'desc';
       }
-      this.loadCompaniesWithDebounce();
+      this.loadCompaniesDebounced();
       localStorage.setItem('crm.companies.sort', JSON.stringify(this.sort));
     },
     getSortClass(key) {

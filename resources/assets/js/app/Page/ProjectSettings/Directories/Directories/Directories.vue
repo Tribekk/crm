@@ -1,8 +1,5 @@
 <template>
   <div class="content">
-    <div class="page-head-card">
-      <return-route route="project-settings-index" title="Администрирование"/>
-    </div>
     <div class="grid grid-cols-12 gap-6 mt-5">
       <router-link :to="{name:'project-directories-departments'}" class="col-span-12 sm:col-span-6">
         <div class="product-card">

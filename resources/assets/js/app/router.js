@@ -8,8 +8,6 @@ Vue.use(Router);
 let Error403 = () => import("@app/modules/Base/Errors/Error403.vue");
 let Error404 = () => import("@app/modules/Base/Errors/Error404.vue");
 let ErrorSessionAlreadyExists = () => import("@app/modules/Base/Errors/ErrorSessionAlreadyExists.vue");
-
-let TelegramConnectIndex = () => import ('@app/modules/Base/TelegramConnect/Index.vue');
 let Notification = () => import ('@app/modules/Base/Notification/Index.vue');
 let SearchResultIndex = () => import ('@app/modules/Base/Search/ResultIndex.vue');
 let Contacts = () => import ('@app/modules/Base/Contacts/Index.vue');
@@ -54,16 +52,6 @@ let AgentsShowProfile = () => import ('@app/Page/Agents/Show/page/Profile/Index.
 let AgentsShowProfileBasicInfo = () => import ('@app/Page/Agents/Show/page/Profile/BasicInfo.vue');
 let AgentsShowActsByAgent = () => import ('@app/Page/Agents/Show/page/Acts.vue');
 let AgentsShowAnalytics = () => import ('@app/Page/Agents/Show/page/Analytics/Index.vue');
-
-let ProjectSettingsIndex = () => import ('@app/Page/ProjectSettings/Index.vue');
-let FeedbackSettingIndex = () => import ('@app/Page/ProjectSettings/Feedback/Index.vue');
-let FeedbackSettingJivoIndex = () => import ('@app/Page/ProjectSettings/Feedback/Jivosite/Index.vue');
-let CrmSettingIndex = () => import ('@app/Page/ProjectSettings/Crm/Index.vue');
-let MailingSettingIndex = () => import ('@app/Page/ProjectSettings/Mailing/Index.vue');
-let SourceSettingIndex = () => import ('@app/Page/ProjectSettings/Source/Index.vue');
-let MetrikaSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Index.vue');
-let MetrikaYandexSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Yandex/Index.vue');
-let MetrikaGoogleSettingIndex = () => import ('@app/Page/ProjectSettings/Metrika/Google/Index.vue');
 
 const Directories = () => import('@app/Page/ProjectSettings/Directories/Directories')
 const DirectorDepartments = () => import('@app/Page/ProjectSettings/Directories/Departments')
@@ -146,14 +134,6 @@ const router = new Router({
         component: ClientSuccessSigning,
         meta: {
           title: "Успешно подписано!"
-        }
-      },
-      {
-        name: "social-telegram-connect",
-        path: "/auth/social/telegram/connect",
-        component: TelegramConnectIndex,
-        meta: {
-          title: "Подключение Telegram Бота"
         }
       },
       {
@@ -662,101 +642,12 @@ const router = new Router({
         ]
       },
       {
-        name: "project-settings-index",
-        path: "/project/settings",
-        component: ProjectSettingsIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"]
-        }
-      },
-      {
-        name: "project-feedback-setting-index",
-        path: "/project/settings/feedback",
-        component: FeedbackSettingIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"],
-          parents: ['project-settings-index'],
-        }
-      },
-      {
-        name: "project-feedback-jivo-setting-index",
-        path: "/project/settings/feedback/jivo",
-        component: FeedbackSettingJivoIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"]
-        }
-      },
-      {
-        name: "project-crm-setting-index",
-        path: "/project/settings/crm",
-        component: CrmSettingIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"],
-          parents: ['project-settings-index'],
-        }
-      },
-      {
-        name: "project-mailing-setting-index",
-        path: "/project/settings/mailing",
-        component: MailingSettingIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"],
-          parents: ['project-settings-index'],
-        }
-      },
-      {
-        name: "project-source-setting-index",
-        path: "/project/settings/source",
-        component: SourceSettingIndex,
-        meta: {
-          title: "Настройки",
-        }
-      },
-      {
-        name: "project-metrika-setting-index",
-        path: "/project/settings/metrika",
-        component: MetrikaSettingIndex,
-        meta: {
-          title: "Настройки",
-          parents: ['project-settings-index'],
-        }
-      },
-      {
-        name: "project-metrika-yandex-setting-index",
-        path: "/project/settings/metrika/yandex",
-        component: MetrikaYandexSettingIndex,
-        meta: {
-          auth: true,
-          title: "Настройки",
-          permissions: ["project-setting.read"]
-        }
-      },
-      {
-        name: "project-metrika-google-setting-index",
-        path: "/project/settings/metrika/google",
-        component: MetrikaGoogleSettingIndex,
-        meta: {
-          title: "Настройки",
-        }
-      },
-      {
         name: "project-directories",
         path: "/project/settings/directories",
         component: Directories,
         meta: {
           title: "Справочники",
           permissions: ["project-setting.read"],
-          parents: ['project-settings-index'],
         },
       },
       {
@@ -766,7 +657,7 @@ const router = new Router({
         meta: {
           title: "Отделы",
           permissions: ["project-setting.read"],
-          parents: ['project-directories', 'project-settings-index']
+          parents: ['project-directories']
         },
       },
       {
@@ -776,7 +667,7 @@ const router = new Router({
         meta: {
           title: "Типы задач",
           permissions: ["project-setting.read"],
-          parents: ['project-directories', 'project-settings-index']
+          parents: ['project-directories']
         },
       },
       {
@@ -859,7 +750,6 @@ const router = new Router({
         meta: {
           title: "Активность пользователей",
           permissions: ["log-activity.read"],
-          parents: ['project-settings-index'],
         }
       },
       {

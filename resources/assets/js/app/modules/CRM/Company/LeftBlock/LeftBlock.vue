@@ -6,11 +6,17 @@
     <div class="overflow-y-auto inputs-section h-full">
       <div class="p-4 bg-primary">
         <div class="text-xl deal-title">{{ company.entity.fullName }}</div>
-        <div
-          v-if="company.id"
-          class="mt-2"
-        >
-          #{{ company.id }}
+        <div class="mt-2 flex gap-6 items-center">
+          <div class="flex gap-2 items-center">
+            <label class="mt-1">ИНН {{ company.entity.inn ?? '-' }}</label>
+            <i
+              @click.prevent
+              class="pi pi-copy cursor-pointer"
+              v-tooltip="{content:'Скопировать ИНН'}"
+              v-clipboard="() => company.entity.inn"
+              v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+            />
+          </div>
         </div>
       </div>
 
@@ -32,13 +38,6 @@
             v-model="company.entity.inn"
             placeholder="Введите ИНН"
             @change="searchCompany(company.entity.inn)"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">ОГРН</div>
-        <div class="col-span-2">
-          <yo-ogrn
-            v-model="company.entity.ogrn"
-            placeholder="Введите ОГРН"
           />
         </div>
         <div class="col-span-1 text-gray-400">Раб. тел</div>
@@ -117,14 +116,6 @@
             <div class="col-span-2">
               <yo-input
                 v-model="contact.fio"
-              />
-            </div>
-            <div class="col-span-1 text-gray-400">
-              Должность
-            </div>
-            <div class="col-span-2">
-              <yo-input
-                v-model="contact.position"
               />
             </div>
             <contact-values

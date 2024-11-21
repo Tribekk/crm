@@ -192,13 +192,6 @@
           placeholder="Введите ИНН"
         />
       </div>
-      <div class="col-span-1 text-gray-400">ОГРН</div>
-      <div class="col-span-2">
-        <yo-ogrn
-          v-model="deal.company.entity.ogrn"
-          placeholder="Введите ОГРН"
-        />
-      </div>
       <div class="col-span-1 text-gray-400">Раб. тел</div>
       <div class="col-span-2">
         <yo-phone
@@ -268,14 +261,6 @@
         <div class="col-span-2">
           <yo-input
             v-model="contact.fio"
-          />
-        </div>
-        <div class="col-span-1 text-gray-400">
-          Должность
-        </div>
-        <div class="col-span-2">
-          <yo-input
-            v-model="contact.position"
           />
         </div>
         <contact-values

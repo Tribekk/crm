@@ -36,6 +36,8 @@ class TasksService
     {
         $task = $this->taskRepository->create($dto, $model);
         event(new TaskCreated($task, $dto->authorId, $dto->message));
+        $this->sendNotifications($task);
+        $this->centrifugoService->sendPrivateToFront($task->responsible_id, ['action' => 'common/loadNonViewedTasks']);
         return $task;
     }
 
@@ -44,6 +46,7 @@ class TasksService
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->start($task);
         $this->taskWorkLogService->startWorkingSession($task, $userId);
+        $this->sendNotifications($task);
     }
 
     public function pauseTask(Task $task, string $userId, string $message): void
@@ -51,6 +54,7 @@ class TasksService
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->pause($task);
         $this->taskWorkLogService->finishActiveWorkingSession($task, $userId);
+        $this->sendNotifications($task);
     }
 
     public function finishTask(Task $task, string $userId, string $message): void
@@ -58,6 +62,7 @@ class TasksService
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->finish($task);
         $this->taskWorkLogService->finishActiveWorkingSession($task, $userId);
+        $this->sendNotifications($task);
     }
 
     public function returnTask(Task $task, ReturnTaskDto $dto): void
@@ -70,6 +75,7 @@ class TasksService
         event(new TaskReturned($task, $dto));
 
         $this->taskWorkLogService->finishActiveWorkingSession($task, $dto->causerUserId);
+        $this->sendNotifications($task);
     }
 
     public function addComment(Task $task, AddCommentDto $dto): void
@@ -77,6 +83,7 @@ class TasksService
         event(new TaskCommentAdded($task, $dto->user_id));
 
         $task->comments()->create($dto->toArray());
+        $this->sendNotifications($task);
     }
 
     public function changeResponsibleUser(Task $task, ChangeResponsibleDto $dto): void
@@ -84,6 +91,7 @@ class TasksService
         $task->stackEvent(new TaskResponsibleChanged($task, $dto, $dto->message));
 
         $this->taskRepository->changeResponsible($task, $dto);
+        $this->sendNotifications($task);
     }
 
     public function changeTaskType(Task $task, ChangeTypeDto $dto): void
@@ -91,6 +99,7 @@ class TasksService
         $task->stackEvent(new TaskTypeChanged($task, $dto));
 
         $this->taskRepository->changeType($task, $dto);
+        $this->sendNotifications($task);
     }
 
     public function markAsViewed(Task $task, User $user): void
@@ -102,6 +111,7 @@ class TasksService
 
             $this->centrifugoService->sendPrivateToFront($user->id, ['action' => 'common/loadNonViewedTasks']);
         }
+        $this->sendNotifications($task);
     }
 
     public function markAsNonViewed(Task $task, User $user): void
@@ -112,6 +122,14 @@ class TasksService
             $task->save();
 
             $this->centrifugoService->sendPrivateToFront($user->id, ['action' => 'common/loadNonViewedTasks']);
+        }
+        $this->sendNotifications($task);
+    }
+
+    private function sendNotifications(Task $task): void
+    {
+        foreach ($task->user_chain as $userId) {
+            $this->centrifugoService->sendPrivateToFront($userId, ['action' => 'deal/loadDealHistory']);
         }
     }
 }

@@ -85,7 +85,7 @@ export default {
       if (this.hasPreviousPage) {
         this.$router.go(-1)
       } else {
-        this.$router.push({name: 'crm-deals'})
+        this.$router.push({name: 'crm-deal-board', params: {id: this.boardId}})
       }
     }
   },

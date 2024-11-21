@@ -232,7 +232,7 @@ export default {
         this.loadDealHistory()
         this.comment = null
         this.task = {
-          plannedDate: null,
+          plannedDate: endOfDay(new Date()),
           responsibleId: null,
           typeId: null,
         };

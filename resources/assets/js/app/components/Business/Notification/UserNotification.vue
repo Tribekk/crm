@@ -218,7 +218,6 @@ export default {
               top: 8px;
               font-size: 10px;
               font-weight: 500;
-              color: rgb(var(--color-gray-500));
             }
           }
 

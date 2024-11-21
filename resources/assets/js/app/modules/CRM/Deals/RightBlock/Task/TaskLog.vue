@@ -17,10 +17,13 @@
       - {{ estimateChange }}
     </div>
     <div>
-      Комментарий: {{ record.message }}
+      Комментарий: <b>{{ record.message }}</b>
     </div>
     <div>
       Инициатор: {{ record.user.fio }}
+    </div>
+    <div>
+      Исполнитель: {{ record.task_responsible_fio }}
     </div>
   </div>
 </template>

@@ -26,7 +26,7 @@ class NewTaskNotification extends Notification implements ShouldQueue
     {
         return [
             'title' => 'Новая задача',
-            'message' => 'Вы были назначены ответственным по задаче ' . $this->task->id,
+            'message' => "Вы были назначены ответственным по задаче \"{$this->task->message}\"",
             'action' => '/tasks/' . $this->task->id,
             'object' => 'task',
             'type' => 'message',

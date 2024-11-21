@@ -90,6 +90,7 @@ export default {
       return CrmService.getBoard(boardId).then(boards => commit('fillBoard', boards))
     },
     loadDealHistory({getters, commit}) {
+      if (!getters.deal.id) return
       return CrmService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));
     },
     async saveDeal({commit, getters}) {

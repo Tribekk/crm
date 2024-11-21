@@ -26,7 +26,7 @@ class TaskResponsibleChangedNotification extends Notification implements ShouldQ
     {
         return [
             'title' => 'Задача',
-            'message' => 'Вы были назначены отвественным по задаче' . $this->task->id,
+            'message' => "Вы были назначены ответственным по задаче \"{$this->task->message}\"",
             'action' => '/tasks/' . $this->task->id,
             'object' => 'task',
             'type' => 'message',

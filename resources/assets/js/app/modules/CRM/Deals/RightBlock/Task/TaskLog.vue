@@ -17,7 +17,7 @@
       - {{ estimateChange }}
     </div>
     <div>
-      Комментарий: {{ record.message }}
+      Комментарий: <b>{{ record.message }}</b>
     </div>
     <div>
       Инициатор: {{ record.user.fio }}

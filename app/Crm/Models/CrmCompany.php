@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
 /**
@@ -30,6 +31,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmEvent>   $events
  * @property-read Collection<CrmComment> $comments
  * @property-read Collection<Task>       $tasks
+ * @property-read Collection<CrmDeal>    $deals
  */
 class CrmCompany extends Model implements EventableInterface
 {
@@ -52,10 +54,13 @@ class CrmCompany extends Model implements EventableInterface
         return $this->belongsTo(CrmEntity::class);
     }
 
+    public function deals(): HasMany
+    {
+        return $this->hasMany(CrmDeal::class, 'company_id');
+    }
+
     protected static function newFactory(): Factory
     {
         return CompanyFactory::new();
     }
-
-
 }

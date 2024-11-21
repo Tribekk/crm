@@ -14,6 +14,7 @@ const getDefaultState = () => {
     },
     originalCompany: {},
     companyHistory: [],
+    companyDeals: [],
     assignableUsers: [],
     contactBlueprint: {
       fio: null,
@@ -35,6 +36,7 @@ export default {
   getters: {
     company: state => state.company,
     companyHistory: state => state.companyHistory,
+    companyDeals: state => state.companyDeals,
     isCompanyLoaded: state => Object.values(state.company).length > 0,
     assignableUsers: state => state.assignableUsers,
     isCompanyModified: state => JSON.stringify(state.company) !== JSON.stringify(state.originalCompany)
@@ -43,6 +45,7 @@ export default {
     fillCompany: (state, payload) => state.company = payload,
     fillOriginalCompany: (state, payload) => state.originalCompany = payload,
     fillCompanyHistory: (state, payload) => state.companyHistory = payload,
+    fillCompanyDeals: (state, payload) => state.companyDeals = payload,
     addContactFromBlueprint: state => {
       const contact = _.cloneDeep(state.contactBlueprint)
       state.company.entity.contacts.push(contact)
@@ -75,6 +78,9 @@ export default {
     },
     loadCompanyHistory({getters, commit}, companyId) {
       return CrmCompanyService.getCompanyHistory(companyId).then(history => commit('fillCompanyHistory', history));
+    },
+    loadCompanyDeals({getters, commit}, companyId) {
+      return CrmCompanyService.getCompanyDeals(companyId).then(history => commit('fillCompanyDeals', history));
     },
     loadAssignableUsers({commit}) {
       return CrmService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));

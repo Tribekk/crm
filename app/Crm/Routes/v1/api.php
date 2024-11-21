@@ -13,13 +13,14 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
     });
 
     Route::prefix('company')->group(static function () {
-        Route::post('', [CompanyController::class, 'create'])->name('crm.company.store');
+        Route::post('/', [CompanyController::class, 'create'])->name('crm.company.store');
 
         Route::prefix('{company}')->name('crm.company.')->group(static function () {
-            Route::get('', [CompanyController::class, 'show'])->name('show');
-            Route::patch('', [CompanyController::class, 'updateCompany'])->name('update');
-            Route::delete('', [CompanyController::class, 'deleteCompany'])->name('destroy');
+            Route::get('/', [CompanyController::class, 'show'])->name('show');
+            Route::patch('/', [CompanyController::class, 'updateCompany'])->name('update');
+            Route::delete('/', [CompanyController::class, 'deleteCompany'])->name('destroy');
             Route::get('history', [CompanyController::class, 'getHistory'])->name('history');
+            Route::get('deals', [CompanyController::class, 'getDeals'])->name('company-deals');
             Route::post('comment', [CompanyController::class, 'addComment'])->name('add-comment');
             Route::post('task', [CompanyController::class, 'createTask'])->name('create-task');
         });

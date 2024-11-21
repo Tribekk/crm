@@ -59,6 +59,7 @@ export default {
       loadCompany: 'company/loadCompany',
       resetCompany: 'company/resetCompany',
       loadCompanyHistory: 'company/loadCompanyHistory',
+      loadCompanyDeals: 'company/loadCompanyDeals',
       loadTaskTypes: 'tasks/loadTypes',
       loadAssignableUsers: 'company/loadAssignableUsers',
     }),
@@ -77,6 +78,7 @@ export default {
         if (!this.isNewCompany && companyId) {
           this.loadCompany(this.companyId)
           this.loadCompanyHistory(this.companyId)
+          this.loadCompanyDeals(this.companyId)
         } else {
           this.resetCompany();
         }

@@ -14,6 +14,7 @@ use App\Crm\Modules\Company\Http\Resources\CreateCompanyResource;
 use App\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Crm\Modules\Company\Service\CompanyService;
 use App\Crm\Modules\Company\Http\Resources\CompanyFullResource;
+use App\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
@@ -69,6 +70,11 @@ class CompanyController extends Controller
         $history = $repository->getHistory($company);
 
         return ApiResponse::success(HistoryRecordResource::collection($history));
+    }
+
+    public function getDeals(CrmCompany $company): JsonResponse
+    {
+        return ApiResponse::success(DealResource::collection($company->deals));
     }
 
     public function deleteCompany(CrmCompany $company, CompanyRepository $repository): JsonResponse

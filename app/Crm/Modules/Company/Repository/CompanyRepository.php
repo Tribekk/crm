@@ -98,6 +98,13 @@ class CompanyRepository extends AbstractRepository
         if (empty($filter)) {
             return $builder;
         }
+        if (!empty($filter['search'])) {
+            $builder->whereHas('entity', function (Builder $query) use ($filter) {
+                $query->where('full_name', 'ilike', "%{$filter['search']}%");
+                $query->orWhere('short_name', 'ilike', "%{$filter['search']}%");
+                $query->orWhere('inn', 'ilike', "%{$filter['search']}%");
+            });
+        }
         if (!empty($filter['name'])) {
             $builder->whereHas('entity', function (Builder $query) use ($filter) {
                 $query->where('full_name', 'ilike', "%{$filter['name']}%");

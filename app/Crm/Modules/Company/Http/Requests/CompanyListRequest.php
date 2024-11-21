@@ -33,6 +33,7 @@ class CompanyListRequest extends FormRequest
             'page' => 'sometimes|numeric',
             'limit' => 'sometimes|numeric',
             'filter' => 'sometimes|array',
+            'filter.search' => 'nullable|string',
             'filter.name' => 'sometimes|string',
             'filter.inn' => 'sometimes|string',
             'filter.ogrn' => 'sometimes|string',

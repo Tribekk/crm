@@ -223,11 +223,6 @@ export default {
           value: 'entityContactFio',
           map: deal => deal.company.entity.contacts.length ? deal.company.entity.contacts[0].fio : ''
         },
-        entityContactPosition: {
-          label: 'Должность контактного лица',
-          value: 'entityContactPosition',
-          map: deal => deal.company.entity.contacts.length ? deal.company.entity.contacts[0].position : ''
-        },
         entityContactPhone: {
           label: 'Раб. телефон контактного лица', value: 'entityContactPhone', map: deal => {
             if (deal.company.entity.contacts.length === 0) {

@@ -118,14 +118,6 @@
                 v-model="contact.fio"
               />
             </div>
-            <div class="col-span-1 text-gray-400">
-              Должность
-            </div>
-            <div class="col-span-2">
-              <yo-input
-                v-model="contact.position"
-              />
-            </div>
             <contact-values
               :contact="contact"
               :collection-name="'phones'"

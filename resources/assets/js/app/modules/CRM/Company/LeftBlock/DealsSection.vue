@@ -1,23 +1,44 @@
 <template>
-  <div class="p-4">
-    <div v-for="deal in deals" class="flex gap-3 flex-col mt-4">
-      <div class="flex flex-col border p-2 comment-block">
-        <div class="flex justify-space-between gap-3">
-          <router-link :to="{name:'crm-deal', params: {id: deal.id}}" class="flex gap-4 text-black text-decoration-none">
-            <b>{{ deal.title }}</b>
-            <div class="text-gray-400">₽ {{ deal.execSum | priceFilter }}</div>
-          </router-link>
-          <div class="text-gray-400">{{ deal.createdAt | dateFormat }}</div>
-        </div>
-        <div class="flex mt-4">
-          <router-link :to="{name:'crm-deal-board', params: {id: deal.board.id}}" class="badge badge-secondary">
-            {{ deal.board.title }}
-          </router-link>
-          <div class="badge badge-secondary " :class="getStateStyle(deal)">
-            {{ getStateTitle(deal) }}
+  <div>
+    <div class="p-4">
+      <div v-for="deal in deals" class="flex gap-3 flex-col mt-4">
+        <div class="flex flex-col border p-2 comment-block">
+          <div class="flex justify-space-between gap-3">
+            <router-link :to="{name:'crm-deal', params: {id: deal.id}}"
+                         class="flex gap-4 text-black text-decoration-none">
+              <b>{{ deal.title }}</b>
+              <div class="text-gray-400">₽ {{ deal.execSum | priceFilter }}</div>
+            </router-link>
+            <div class="text-gray-400">{{ deal.createdAt | dateFormat }}</div>
+          </div>
+          <div class="flex mt-4">
+            <router-link :to="{name:'crm-deal-board', params: {id: deal.board.id}}" class="badge badge-secondary">
+              {{ deal.board.title }}
+            </router-link>
+            <div class="badge badge-secondary " :class="getStateStyle(deal)">
+              {{ getStateTitle(deal) }}
+            </div>
           </div>
         </div>
       </div>
+    </div>
+    <div
+      v-if="this.boards.length !== 0"
+      class="p-4 bg-primary absolute bottom-0 w-full flex gap-2 items-center justify-space-between"
+    >
+      <yo-select
+        v-model="boardId"
+        :list="boards"
+        value-key="id"
+        option-key="title"
+        placeholder="Выберите воронку"
+      />
+      <yo-button
+        :disabled="!boardId"
+        label="Создать сделку"
+        class-list="btn-sm bg-white text-black"
+        @click="addDeal"
+      />
     </div>
   </div>
 </template>
@@ -27,11 +48,15 @@ import {mapGetters} from "vuex";
 import {format, parseISO} from "date-fns";
 import {priceFilter} from "@app/util/filters";
 import CrmService from "@/js/api/CRM/CrmService";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
 
 export default {
   name: "DealsSection",
+  components: {YoSelect},
   data() {
     return {
+      boardId: null,
+      boards: [],
       states: [],
     };
   },
@@ -44,6 +69,7 @@ export default {
   },
   computed: {
     ...mapGetters({
+      company: 'company/company',
       deals: 'company/companyDeals',
     }),
   },
@@ -53,9 +79,11 @@ export default {
   methods: {
     async loadBoards() {
       await CrmService.getBoardsVerbose().then((response) => {
+        this.boards = response;
         response.forEach(board => {
           this.states = this.states.concat(board.states);
         });
+        this.boardId = this.boards.length !== 0 ? this.boards[0].id : null;
       });
     },
     getStateTitle(deal) {
@@ -65,6 +93,15 @@ export default {
     getStateStyle(deal) {
       const state = this.states.find(s => s.id === deal.state);
       return 'deal-badge__' + (!!state ? state.color : 'blue');
+    },
+    addDeal() {
+      this.$router.push({
+        name: 'crm-new-deal',
+        params: {
+          boardId: String(this.boardId),
+          company: this.company,
+        }
+      })
     },
   },
 }

@@ -36,12 +36,6 @@
                   <i :class="getSortClass('inn')" class="ml-2 cursor-pointer"></i>
                 </div>
               </th>
-              <th @click="sortByKey('ogrn')">
-                <div class="flex items-center">
-                  ОГРН
-                  <i :class="getSortClass('ogrn')" class="ml-2 cursor-pointer"></i>
-                </div>
-              </th>
               <th @click="sortByKey('createdAt')">
                 <div class="flex items-center">
                   Дата создания
@@ -67,16 +61,6 @@
                     class="pi pi-copy text-gray-400 cursor-pointer"
                     v-tooltip="{content:'Скопировать ИНН'}"
                     v-clipboard="() => company.entity.inn"
-                    v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
-                />
-              </td>
-              <td>
-                {{ company.entity.ogrn }}
-                <i
-                    @click.prevent
-                    class="pi pi-copy text-gray-400 cursor-pointer"
-                    v-tooltip="{content:'Скопировать ОГРН'}"
-                    v-clipboard="() => company.entity.ogrn"
                     v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
                 />
               </td>
@@ -137,7 +121,6 @@ export default {
       filterList: {
         name: {label: 'Наименование', value: 'name'},
         inn: {label: 'ИНН', value: 'inn'},
-        ogrn: {label: 'ОГРН', value: 'ogrn'},
       }
     };
   },

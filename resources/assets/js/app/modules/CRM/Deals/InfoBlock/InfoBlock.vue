@@ -166,7 +166,6 @@ export default {
     async performSave() {
       try {
         const deal = await this.saveDeal()
-        debugger
         if (this.isNewDeal) {
           await this.$router.replace({name: 'crm-deal', params: {id: deal.id}})
         }

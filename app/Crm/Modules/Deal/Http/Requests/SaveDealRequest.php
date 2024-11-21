@@ -61,7 +61,7 @@ class SaveDealRequest extends FormRequest
             'hasBeenInAnalytics' => ['boolean'],
 
             'company.entity.inn' => ['required', 'string', new InnRule()],
-            'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
+            'company.entity.ogrn' => ['nullable', 'string'],
             'company.entity.fullName' => ['required', 'string'],
             'company.entity.contactPhone' => ['nullable', 'string'],
             'company.entity.contactEmail' => ['nullable', 'string', 'email'],

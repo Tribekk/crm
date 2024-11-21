@@ -136,7 +136,6 @@ const router = new Router({
         }
       },
       {
-        // для мобилки
         name: "news-view",
         path: "/news/:id",
         component: NewsShow,
@@ -144,14 +143,14 @@ const router = new Router({
       },
       {
         path: "/",
-        redirect: {name: "index"}
+        redirect: {name: "crm-boards"}
       },
       {
         name: "index",
         path: "/",
-        component: IndexPage,
+        component: CrmBoards,
         meta: {
-          title: "Заявки"
+          title: "Воронки"
         }
       },
       {

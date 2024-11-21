@@ -22,6 +22,9 @@
     <div>
       Инициатор: {{ record.user.fio }}
     </div>
+    <div>
+      Исполнитель: {{ record.task_responsible_fio }}
+    </div>
   </div>
 </template>
 <script>

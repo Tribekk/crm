@@ -78,7 +78,8 @@ class DealRepository extends AbstractRepository
             ->merge($deal->company->entity->events)
             ->merge($deal->comments()->with('user')->get());
 
-        $tasks = $deal->tasks()->with('responsibleUser', 'type')->get();
+        $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
+
         $tasksComments = new Collection();
         /** @var Task $task */
         foreach ($tasks as $task) {

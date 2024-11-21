@@ -315,9 +315,13 @@ export default {
       this.searchFilter = null;
       this.page = 1;
       this.itemsPerPage = 10;
-      this.defaultItemsPerPage = 10;
       this.$refs.dealsTableManagement.filterClear();
       this.loadDeals();
+      localStorage.removeItem('crm.deals.createdAtFilter');
+      localStorage.removeItem('crm.deals.onlyMyDealsFilter');
+      localStorage.removeItem('crm.deals.searchFilter');
+      localStorage.removeItem('crm.deals.perPage');
+      localStorage.removeItem('crm.deals.page');
     },
     openDeal(lead) {
       this.$router.push({name: 'crm-deal', params: { id: lead.id }})

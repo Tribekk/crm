@@ -128,6 +128,7 @@ const BrokerWinner = () => import("@app/modules/Broker/Winners/Winner.vue");
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
 
+const CrmBoards = () => import("@app/modules/CRM/Board/Boards.vue");
 const CrmBoard = () => import("@app/modules/CRM/Board/Board.vue");
 const CrmDeals = () => import("@app/modules/CRM/Deals/Deals.vue");
 const CrmDeal = () => import("@app/modules/CRM/Deals/Deal.vue");
@@ -900,6 +901,15 @@ const router = new Router({
         },
       },
       // CRM
+      {
+        name: 'crm-boards',
+        path: '/crm-boards',
+        component: CrmBoards,
+        meta: {
+          auth: true,
+          title: 'Доски',
+        },
+      },
       {
         name: 'crm-deal-board',
         path: '/crm-deal-board/:id',

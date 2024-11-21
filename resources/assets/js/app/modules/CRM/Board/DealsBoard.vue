@@ -119,6 +119,9 @@ export default {
       this.onlyMyDealsFilter = false;
       this.searchFilter = null;
       this.reload();
+      localStorage.removeItem('crm.deals.createdAtFilter');
+      localStorage.removeItem('crm.deals.onlyMyDealsFilter');
+      localStorage.removeItem('crm.deals.searchFilter');
     },
     init() {
       if (localStorage.getItem('crm.deals.createdAtFilter')) {

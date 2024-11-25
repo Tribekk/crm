@@ -57,7 +57,7 @@ class CompanyService
 
     public function updateOrCreate(SaveCompanyDto $companyDto): CrmCompany
     {
-        $company = $this->companyRepository->findBy($companyDto->inn);
+        $company = $this->companyRepository->findBy($companyDto->inn, $companyDto->ogrn);
 
         if (!$company) {
             $company = $this->create($companyDto);

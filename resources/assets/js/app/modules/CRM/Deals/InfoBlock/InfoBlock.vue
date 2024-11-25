@@ -37,6 +37,9 @@
       <!-- Список файлов -->
       <files-section v-if="section === 'files'"/>
 
+      <!-- Интеграция с YoFin -->
+      <yo-fin-section v-if="section === 'yofin'"/>
+
     </div>
     <div
       v-if="shouldDisplayActions"
@@ -75,10 +78,12 @@ import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection.vue";
 import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vue";
+import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
 
 export default {
   name: "InfoBlock",
   components: {
+    YoFinSection,
     DealStateSelect,
     FilesSection,
     MainSection,
@@ -92,6 +97,7 @@ export default {
   computed: {
     ...mapGetters({
       dealAttachments: 'deal/dealAttachments',
+      dealBids: 'deal/dealBids',
       deal: 'deal/deal',
       assignableUsers: 'deal/assignableUsers',
       isDealModified: 'deal/isDealModified',
@@ -117,6 +123,10 @@ export default {
         {
           name: 'files',
           title: 'Файлы: ' + this.dealAttachments.length
+        },
+        {
+          name: 'yofin',
+          title: 'YoFin: ' + this.dealBids.length
         },
       ];
     },

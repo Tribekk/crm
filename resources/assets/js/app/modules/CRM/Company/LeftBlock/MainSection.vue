@@ -22,6 +22,13 @@
           @change="searchCompany(company.entity.inn)"
         />
       </div>
+      <div class="col-span-1 text-gray-400">ОГРН</div>
+      <div class="col-span-2">
+        <yo-ogrn
+          v-model="company.entity.ogrn"
+          placeholder="Введите ОГРН"
+        />
+      </div>
       <div class="col-span-1 text-gray-400">Раб. тел</div>
       <div class="col-span-2">
         <yo-phone
@@ -164,10 +171,11 @@ import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import SvgCirclePlus from "@app/components/svg/SvgCirclePlus.vue";
 import {handleRequestException} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 
 export default {
   name: "MainSection",
-  components: {SvgCirclePlus, SvgMoreHorizontal, ContactValues},
+  components: {YoOgrn, SvgCirclePlus, SvgMoreHorizontal, ContactValues},
   data() {
     return {
       duplicate: null,

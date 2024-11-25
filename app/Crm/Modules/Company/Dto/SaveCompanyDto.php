@@ -16,7 +16,7 @@ class SaveCompanyDto implements Arrayable
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public string $full_name;
     public string $inn;
-    public ?string $ogrn = null;
+    public string $ogrn;
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public ?string $contact_email = null;
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]

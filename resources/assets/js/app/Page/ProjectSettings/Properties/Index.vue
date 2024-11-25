@@ -1,25 +1,27 @@
 <template>
-  <div class="box" id="agentProfileSetting">
-    <div class="flex items-center px-5 py-5 sm:py-3 border-b">
-      <h2 class="font-medium text-base mr-auto">
-        Интеграция YoFin API
-      </h2>
-    </div>
-    <div class="p-5">
-      <div class="grid grid-cols-12 gap-2">
-        <div class="col-span-12 lg:col-span-12 2xl:col-span-6">
-          <yo-input
-            v-model="settings.YOFIN_API_URL"
-            label="URL"
-            @change="save('YOFIN_API_URL', settings.YOFIN_API_URL)"
-          />
-        </div>
-        <div class="col-span-12 lg:col-span-12 2xl:col-span-6">
-          <yo-input
-            v-model="settings.YOFIN_API_TOKEN"
-            label="Ключ доступа"
-            @change="save('YOFIN_API_TOKEN', settings.YOFIN_API_TOKEN)"
-          />
+  <div>
+    <div class="box" id="agentProfileSetting">
+      <div class="flex items-center px-5 py-5 sm:py-3 border-b">
+        <h2 class="font-medium text-base mr-auto">
+          Интеграция YoFin API
+        </h2>
+      </div>
+      <div class="p-5">
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-12 lg:col-span-12 2xl:col-span-6">
+            <yo-input
+              v-model="settings.YOFIN_API_URL"
+              label="URL"
+              @change="save('YOFIN_API_URL', settings.YOFIN_API_URL)"
+            />
+          </div>
+          <div class="col-span-12 lg:col-span-12 2xl:col-span-6">
+            <yo-input
+              v-model="settings.YOFIN_API_TOKEN"
+              label="Ключ доступа"
+              @change="save('YOFIN_API_TOKEN', settings.YOFIN_API_TOKEN)"
+            />
+          </div>
         </div>
       </div>
     </div>

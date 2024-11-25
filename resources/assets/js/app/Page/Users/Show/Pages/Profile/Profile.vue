@@ -10,6 +10,12 @@
     >
       <department-info :user="user" @update="onUpdate"/>
     </div>
+    <div
+      v-if="user"
+      class="box p-5 mt-5"
+    >
+      <integration-setting :user="user" />
+    </div>
   </div>
 </template>
 
@@ -19,10 +25,11 @@ import BasicInfo from "./_components/BasicInfo.vue";
 import AdditionalInfo from "./_components/AdditionalInfo.vue";
 import {mapGetters} from "vuex";
 import DepartmentInfo from "@app/Page/Users/Show/Pages/Profile/_components/DepartmentInfo.vue";
+import IntegrationSetting from "@app/Page/Users/Show/Pages/Profile/_components/IntegrationSetting.vue";
 
 export default {
   name: "Profile",
-  components: {DepartmentInfo, AdditionalInfo, BasicInfo},
+  components: {DepartmentInfo, IntegrationSetting, AdditionalInfo, BasicInfo},
   props:['user'],
   data() {
     return {

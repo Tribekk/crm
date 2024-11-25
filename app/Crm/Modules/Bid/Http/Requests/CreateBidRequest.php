@@ -2,29 +2,29 @@
 
 namespace App\Crm\Modules\Bid\Http\Requests;
 
-use App\Crm\Modules\Deal\Dto\AddAttachmentDto;
+use App\Enums\BidTypeEnum;
+use App\Enums\ContractTypeEnum;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\UploadedFile;
+use Illuminate\Validation\Rule;
 
 /**
- * @property-read UploadedFile $file
+ * @property-read integer $product
+ * @property-read integer $type
+ * @property-read Carbon  $finishDate
+ * @property-read float   $sum
+ * @property-read ?string $purchase
  */
 class CreateBidRequest extends FormRequest
 {
     public function rules(): array
     {
         return [
-            'file' => ['required', 'file', 'max:20000'],
+            'product' => ['required', 'int', Rule::in(array_values(ContractTypeEnum::toArray()))],
+            'type' => ['required', 'int', Rule::in(array_values(BidTypeEnum::toArray()))],
+            'finishDate' => ['required', 'date'],
+            'sum' => ['required', 'numeric'],
+            'purchase' => ['nullable', 'string'],
         ];
-    }
-
-    public function transform(): AddAttachmentDto
-    {
-        $dto = new AddAttachmentDto();
-
-        $dto->originalBaseName = $this->file->getClientOriginalName();
-        $dto->content = $this->file->getContent();
-
-        return $dto;
     }
 }

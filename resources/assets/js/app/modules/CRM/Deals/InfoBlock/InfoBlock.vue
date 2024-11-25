@@ -41,10 +41,7 @@
       <yo-fin-section v-if="section === 'yofin'"/>
 
     </div>
-    <div
-      v-if="shouldDisplayActions"
-      class="p-4 bg-primary absolute bottom-0 w-full flex gap-2"
-    >
+    <div v-if="shouldDisplayActions" class="p-4 bg-primary absolute bottom-0 w-full flex gap-2">
       <yo-button
         @click="performSave"
         label="Сохранить"

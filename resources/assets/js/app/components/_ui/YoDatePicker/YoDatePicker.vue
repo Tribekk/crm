@@ -1,7 +1,6 @@
 <template>
   <div class="datepicker">
     <div @click="activateDatePicker" class="datepicker_field" id="datepickerInput">
-      <svg-calendar class="datepicker_icon"/>
       <input
         v-mask="['##.##.####']"
         v-model="displayValue"

@@ -1,0 +1,65 @@
+<?php
+
+namespace App\Crm\Modules\Bid\Service;
+
+use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmDealBid;
+use App\Crm\Modules\Bid\Dto\DealBidDto;
+use App\Crm\Modules\Bid\Repository\DealBidRepository;
+use App\Source\YoFin\Dto\CreateBidDto;
+use App\Source\YoFin\YoFinSource;
+use Carbon\Carbon;
+use Exception;
+
+class DealBidService
+{
+    public function __construct(
+        private readonly YoFinSource       $source,
+        private readonly DealBidRepository $repository
+    )
+    {
+    }
+
+    /**
+     * @param CrmDeal $deal
+     * @param string  $purchase
+     * @param float   $sum
+     * @param string  $finishDate
+     * @param int     $product
+     * @param int     $type
+     *
+     * @return CrmDealBid|null
+     * @throws Exception
+     */
+    public function create(CrmDeal $deal, string $purchase, float $sum, string $finishDate, int $product, int $type): ?CrmDealBid
+    {
+        $dto = new CreateBidDto();
+        $dto->inn = $deal->company->inn;
+        $dto->ogrn = $deal->company->ogrn;
+        $dto->sum = $sum;
+        $dto->dateFinish = $finishDate;
+        $dto->purchase = $purchase;
+        $dto->product = $product;
+        $dto->type = $type;
+        $response = $this->source->createBid($dto);
+
+        if (empty($response->data) || empty($response->data->bid->id ?? null)) {
+            return null;
+        }
+
+        $dealBidDto = new DealBidDto();
+        $dealBidDto->crm_deal_id = $deal->id;
+        $dealBidDto->bid_id = $response->data->bid->id;
+        $dealBidDto->link = $response->data->bid->link;
+        $dealBidDto->inn = $dto->inn;
+        $dealBidDto->ogrn = $dto->ogrn;
+        $dealBidDto->sum = $dto->sum;
+        $dealBidDto->dateFinish = $dto->dateFinish;
+        $dealBidDto->purchase = $dto->purchase;
+        $dealBidDto->product = $dto->product;
+        $dealBidDto->type = $dto->type;
+        $dealBidDto->response = $response->data;
+
+        return $this->repository->create($dealBidDto);
+    }
+}

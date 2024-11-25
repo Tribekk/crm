@@ -62,6 +62,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::delete('', [DealController::class, 'deleteDeal'])->name('destroy');
             Route::patch('', [DealController::class, 'updateDeal'])->name('update');
             Route::get('bids', [DealBidController::class, 'get'])->name('bids.get');
+            Route::post('bids', [DealBidController::class, 'create'])->name('bids.create');
         });
     });
 });

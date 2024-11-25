@@ -139,12 +139,7 @@ export default {
       })
     },
     createBid({commit}, data) {
-      return CrmService.createBid(data.dealId, {
-        product: data.product,
-        type: data.type,
-        dateFinish: data.dateFinish,
-        sum: data.sum,
-      });
+      return CrmService.createBid(data.dealId, data);
     },
   }
 }

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->uuid('crm_deal_id')->comment('ИД сделки');
             $table->foreign('crm_deal_id')->references('id')->on('crm_deals')->cascadeOnDelete();
             $table->integer('bid_id')->comment('ИД заявки');
+            $table->string('link')->comment('Ссылка на заявку');
             $table->float('sum')->comment('Сумма заявки');
             $table->string('inn')->comment('ИНН принципала');
             $table->string('ogrn')->comment('ОГРН принципала');

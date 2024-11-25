@@ -217,7 +217,7 @@
           </div>
         </li>
         <!-- Справочники -->
-        <li v-if="$store.getters['user/isEmployee']" class="app-menu__navigation-list-item">
+        <li v-if="isAdmin" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'project-directories'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-book text-black mr-2"></i>
@@ -244,6 +244,17 @@
                 </router-link>
               </li>
             </ul>
+          </div>
+        </li>
+        <!-- Настройки -->
+        <li v-if="isAdmin" class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name:'project-properties'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-cog text-black mr-2"></i>
+              <h4 class="app-menu__navigation-list-item-button__title">
+                Настройки
+              </h4>
+            </router-link>
           </div>
         </li>
         <!-- Активность -->

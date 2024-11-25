@@ -283,7 +283,7 @@ import {BidStatusEnum} from "@/js/api/Enums/EnumList";
 export default {
   name: 'AppMenu',
   computed: {
-    ...mapGetters('user', ['isAdmin', 'hasPermission']),
+    ...mapGetters('user', ['hasPermission']),
     ...mapGetters('common', ['bidPassedCount']),
     ...mapGetters({
       crmBoards: 'crmBoards',
@@ -291,6 +291,10 @@ export default {
     }),
     hasCrmBoards() {
       return this.crmBoards.length > 0;
+    },
+    isAdmin() {
+      return this.$store.getters['user/hasRole']('super-admin')
+        || this.$store.getters['user/hasRole']('admin');
     },
   },
   mounted() {

@@ -78,6 +78,7 @@ export default {
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
     fillDealAttachments: (state, payload) => state.dealAttachments = payload,
     fillDealBids: (state, payload) => state.dealBids = payload,
+    pushDealBids: (state, payload) => state.dealBids.push(payload),
   },
   actions: {
     loadDeal({commit}, dealId) {
@@ -138,8 +139,10 @@ export default {
         commit('fillDealBids', bids);
       })
     },
-    createBid({commit}, data) {
-      return CrmService.createBid(data.dealId, data);
+    createBid({commit, state}, data) {
+      return CrmService.createBid(data.dealId, data).then(bid => {
+        commit('pushDealBids', bid);
+      })
     },
   }
 }

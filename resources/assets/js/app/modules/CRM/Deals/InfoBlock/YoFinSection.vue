@@ -7,8 +7,41 @@
       <div v-if="dealBids.length === 0" class="alert alert-secondary">
         Для данного лида не было создано ни одной заявки
       </div>
+      <div v-else>
+        <div class="text-xl text-gray-400 col-span-3 mt-6 mb-2">
+          Список заявок
+        </div>
+        <div v-for="dealBid in dealBids" class="flex gap-3 flex-col mt-4">
+          <div class="flex flex-col border p-2 comment-block">
+            <div class="flex justify-space-between gap-3">
+              <a :href="dealBid.link" target="_blank" class="flex gap-4 text-black text-decoration-none">
+                <b>Заявка №{{ dealBid.bid_id }}</b>
+                <div class="text-gray-400">₽ {{ dealBid.sum | priceFilter }}</div>
+              </a>
+              <div class="text-gray-400">до {{ dealBid.dateFinish | dateFormat }}</div>
+            </div>
+            <div class="flex justify-space-between gap-3">
+              <a
+                :href="`https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=${dealBid.purchase}`"
+                target="_blank"
+                class="flex gap-4 text-black text-decoration-underline cursor-pointer"
+              >
+                Закупка №{{ dealBid.purchase }}
+              </a>
+            </div>
+            <div class="flex mt-4">
+              <div class="badge badge-pimary">
+                {{ dealBid.product | contractType }}
+              </div>
+              <div class="badge badge-secondary">
+                {{ dealBid.type | bgType }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="text-xl text-gray-400 col-span-3 mt-6 mb-2">
-        Подача заявки
+        Создание новой заявки
       </div>
       <div class="col-span-1 text-gray-400 mt-2">Продукт</div>
       <div class="col-span-2">
@@ -48,7 +81,7 @@
       <div class="flex items-center justify-end w-100 mb-4 mt-2">
         <button @click="create" class="btn btn-primary btn-sm inline-block items-center flex">
           <i class="pi pi-plus-circle mr-2"/>
-          Подать заявку
+          Создать заявку
         </button>
       </div>
     </div>
@@ -63,6 +96,8 @@ import { ContractTypesEnum } from "@/js/api/Enums/ContractTypesEnum";
 import { BgTypesEnum } from "@/js/api/Enums/BgTypesEnum";
 import _ from "lodash";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
+import {priceFilter} from "@app/util/filters";
+import {format, parseISO} from "date-fns";
 
 export default {
   name: "YoFinSection",
@@ -76,8 +111,25 @@ export default {
         finishDate: null,
         purchase: null,
       },
+      contractTypesEnum: ContractTypesEnum,
+      bgTypesEnum: BgTypesEnum,
       productList: _.map(Object.values(ContractTypesEnum), item => ({ label: item.fullTitle, value: item.id   }))
     };
+  },
+  filters: {
+    priceFilter,
+    dateFormat(v) {
+      if (!v) return '-';
+      return format(parseISO(v), 'dd.MM.yyyy');
+    },
+    contractType(v) {
+      if (v === undefined) return '-';
+      return Object.values(ContractTypesEnum).find(a => a.id === v).fullTitle;
+    },
+    bgType(v) {
+      if (v === undefined) return '-';
+      return Object.values(BgTypesEnum).find(a => a.value === v).name;
+    },
   },
   computed: {
     ...mapGetters({
@@ -105,9 +157,12 @@ export default {
       createBid: 'deal/createBid',
     }),
     async create() {
-      const response = await this.createBid({
+      this.$loader.show();
+      await this.createBid({
         ...this.bid, dealId: this.dealId
       })
+      this.$toast.success('Заявка создана на YoFin. Перейдите в заявку, что бы выбрать банки для подачи');
+      this.$loader.hide();
     },
   },
   watch: {

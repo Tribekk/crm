@@ -20,6 +20,11 @@ class DealBidRepository extends AbstractRepository
         return CrmDealBid::where('crm_deal_id', $deal->id)->with('statuses')->get();
     }
 
+    public function getById(int $bidId): CrmDealBid|null
+    {
+        return CrmDealBid::where('bid_id', $bidId)->first();
+    }
+
     public function create(DealBidDto $dto): CrmDealBid
     {
         return CrmDealBid::create($dto->toArray());

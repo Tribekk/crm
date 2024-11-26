@@ -14,28 +14,41 @@
         <div v-for="dealBid in dealBids" class="flex gap-3 flex-col mt-4">
           <div class="flex flex-col border p-2 comment-block">
             <div class="flex justify-space-between gap-3">
-              <a :href="dealBid.link" target="_blank" class="flex gap-4 text-black text-decoration-none">
-                <b>Заявка №{{ dealBid.bid_id }}</b>
+              <a
+                :href="dealBid.link"
+                target="_blank"
+                class="flex gap-4 text-black text-decoration-none"
+                v-tooltip="{content: 'Перейти в заявку'}"
+              >
+                <b class="text-decoration-underline">Заявка №{{ dealBid.bid_id }}</b>
                 <div class="text-gray-400">₽ {{ dealBid.sum | priceFilter }}</div>
               </a>
               <div class="text-gray-400">до {{ dealBid.dateFinish | dateFormat }}</div>
             </div>
-            <div class="flex justify-space-between gap-3">
+            <div class="flex justify-end gap-3 mt-2">
               <a
                 :href="`https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=${dealBid.purchase}`"
                 target="_blank"
                 class="flex gap-4 text-black text-decoration-underline cursor-pointer"
+                v-tooltip="{content: 'Перейти в закупку'}"
               >
                 Закупка №{{ dealBid.purchase }}
               </a>
             </div>
             <div class="flex mt-4">
-              <div class="badge badge-pimary">
-                {{ dealBid.product | contractType }}
-              </div>
-              <div class="badge badge-secondary">
-                {{ dealBid.type | bgType }}
-              </div>
+              <a
+                :href="dealBid.link"
+                target="_blank"
+                class="flex text-black text-decoration-none"
+                v-tooltip="{content: 'Перейти в заявку'}"
+              >
+                <div class="badge badge-pimary">
+                  {{ dealBid.product | contractType }}
+                </div>
+                <div class="badge badge-secondary">
+                  {{ dealBid.type | bgType }}
+                </div>
+              </a>
             </div>
           </div>
         </div>

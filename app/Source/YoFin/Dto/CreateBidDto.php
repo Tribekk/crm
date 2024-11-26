@@ -29,6 +29,8 @@ final class CreateBidDto
     public int $product;
     /** @var int  */
     public int $type;
+    /** @var string  */
+    public string $source;
 
     /**
      * @return array

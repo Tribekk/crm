@@ -3,12 +3,14 @@
 namespace App\Crm\Modules\Bid\Http\Controllers;
 
 use App\Crm\Models\CrmDeal;
+use App\Crm\Modules\Bid\Http\Requests\BidStatusChangeRequest;
 use App\Crm\Modules\Bid\Http\Requests\CreateBidRequest;
 use App\Crm\Modules\Bid\Repository\DealBidRepository;
 use App\Crm\Modules\Bid\Service\DealBidService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Log;
 
 class DealBidController extends Controller
 {
@@ -29,6 +31,7 @@ class DealBidController extends Controller
      * @param DealBidService   $service
      *
      * @return JsonResponse
+     * @throws \Exception
      */
     public function create(CrmDeal $deal, CreateBidRequest $request, DealBidService $service): JsonResponse
     {
@@ -40,5 +43,18 @@ class DealBidController extends Controller
             $request->product,
             $request->type
         ));
+    }
+
+    /**
+     * @param BidStatusChangeRequest $request
+     * @param DealBidService         $service
+     *
+     * @return JsonResponse
+     */
+    public function statusChange(BidStatusChangeRequest $request, DealBidService $service): JsonResponse
+    {
+        return ApiResponse::success(
+            $service->statusChange($request->parent_bid_id, $request->bid_id, $request->bank, $request->status)
+        );
     }
 }

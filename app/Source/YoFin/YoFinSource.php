@@ -70,7 +70,7 @@ class YoFinSource
             'headers' => [
                 'Authorization' => 'Bearer ' . $this->token
             ],
-            'json' => array_merge($query, ['source' => url('/')])
+            'json' => $query
         ];
 
         try {

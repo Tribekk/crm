@@ -31,6 +31,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         Route::get('', [BoardController::class, 'list'])->name('crm.boards.list');
         Route::get('verbose', [BoardController::class, 'listVerbose'])->name('crm.boards.list-verbose');
     });
+
     Route::prefix('board')->group(static function () {
         Route::prefix('{board}')->group(static function () {
             Route::get('', [BoardController::class, 'show'])->name('crm.board.show');
@@ -45,7 +46,6 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
     Route::prefix('deal')->name('crm.deal.')->group(static function () {
         Route::post('', [DealController::class, 'createDeal'])->name('store');
-
         Route::prefix('{deal}')->group(static function () {
             Route::get('', [DealController::class, 'show'])->name('show');
             Route::get('history', [DealController::class, 'getHistory'])->name('history');
@@ -64,5 +64,9 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::get('bids', [DealBidController::class, 'get'])->name('bids.get');
             Route::post('bids', [DealBidController::class, 'create'])->name('bids.create');
         });
+    });
+
+    Route::prefix('bid')->name('crm.deal.')->group(static function () {
+        Route::post('status-change', [DealBidController::class, 'statusChange'])->name('bids.status-change');
     });
 });

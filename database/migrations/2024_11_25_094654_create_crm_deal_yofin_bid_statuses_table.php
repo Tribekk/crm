@@ -15,6 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('crm_bid_id')->comment('ИД заявки');
             $table->foreign('crm_bid_id')->references('id')->on('crm_deal_yofin_bids')->cascadeOnDelete();
+            $table->integer('bid_id')->comment('ИД заявки');
             $table->string('bank_slug')->comment('Банк');
             $table->integer('status')->comment('Статус заявки');
             $table->timestamps();

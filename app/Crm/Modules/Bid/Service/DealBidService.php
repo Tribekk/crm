@@ -4,18 +4,21 @@ namespace App\Crm\Modules\Bid\Service;
 
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealBid;
+use App\Crm\Models\CrmDealBidStatus;
 use App\Crm\Modules\Bid\Dto\DealBidDto;
+use App\Crm\Modules\Bid\Dto\DealBidStatusDto;
 use App\Crm\Modules\Bid\Repository\DealBidRepository;
+use App\Crm\Modules\Bid\Repository\DealBidStatusRepository;
 use App\Source\YoFin\Dto\CreateBidDto;
 use App\Source\YoFin\YoFinSource;
-use Carbon\Carbon;
 use Exception;
 
 class DealBidService
 {
     public function __construct(
-        private readonly YoFinSource       $source,
-        private readonly DealBidRepository $repository
+        private readonly YoFinSource             $source,
+        private readonly DealBidRepository       $repository,
+        private readonly DealBidStatusRepository $statusRepository
     )
     {
     }
@@ -41,6 +44,7 @@ class DealBidService
         $dto->purchase = $purchase;
         $dto->product = $product;
         $dto->type = $type;
+        $dto->source = url('/api/crm/v1');
         $response = $this->source->createBid($dto);
 
         if (empty($response->data) || empty($response->data->bid->id ?? null)) {
@@ -61,5 +65,28 @@ class DealBidService
         $dealBidDto->response = $response->data;
 
         return $this->repository->create($dealBidDto);
+    }
+
+    /**
+     * @param int    $parentBidId
+     * @param int    $bidId
+     * @param string $bank
+     * @param int    $status
+     *
+     * @return CrmDealBidStatus|null
+     */
+    public function statusChange(int $parentBidId, int $bidId, string $bank, int $status): CrmDealBidStatus|null
+    {
+        $bid = $this->repository->getById($parentBidId);
+        if (!$bid) {
+            return null;
+        }
+
+        $dto = new DealBidStatusDto();
+        $dto->crm_bid_id = $bid->id;
+        $dto->bid_id = $bidId;
+        $dto->bank_slug = $bank;
+        $dto->status = $status;
+        return $this->statusRepository->create($dto);
     }
 }

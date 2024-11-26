@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
@@ -55,6 +56,7 @@ use Illuminate\Support\Collection;
  * @property-read Department $department
  * @property-read Collection<Task> $tasks
  * @property-read Collection<DocumentFile> $documents
+ * @property-read Collection<CrmDealBid> $bids
  */
 class CrmDeal extends Model implements EventableInterface
 {
@@ -108,6 +110,11 @@ class CrmDeal extends Model implements EventableInterface
     public function documents(): MorphMany
     {
         return $this->morphMany(DocumentFile::class, 'fileable');
+    }
+
+    public function bids(): HasMany
+    {
+        return $this->hasMany(CrmDealBid::class, 'crm_deal_id')->orderBy('created_at');
     }
 
     protected static function newFactory(): Factory

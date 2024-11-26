@@ -53,6 +53,7 @@ let AgentsShowProfileBasicInfo = () => import ('@app/Page/Agents/Show/page/Profi
 let AgentsShowActsByAgent = () => import ('@app/Page/Agents/Show/page/Acts.vue');
 let AgentsShowAnalytics = () => import ('@app/Page/Agents/Show/page/Analytics/Index.vue');
 
+const Properties = () => import('@app/Page/ProjectSettings/Properties/Index.vue')
 const Directories = () => import('@app/Page/ProjectSettings/Directories/Directories')
 const DirectorDepartments = () => import('@app/Page/ProjectSettings/Directories/Departments')
 const DirectoryTaskTypes = () => import('@app/Page/ProjectSettings/Directories/TaskTypes')
@@ -638,6 +639,15 @@ const router = new Router({
             component: UsersShowPermission
           },
         ]
+      },
+      {
+        name: "project-properties",
+        path: "/project/settings/properties",
+        component: Properties,
+        meta: {
+          title: "Настройки",
+          permissions: ["project-setting.read"],
+        },
       },
       {
         name: "project-directories",

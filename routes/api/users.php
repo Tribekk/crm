@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Statistics\Admin\UserStatisticController;
+use App\Http\Controllers\Api\Users\UserAccessController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Users\UserController;
 
@@ -52,6 +53,13 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                         });
 
                     Route::post('department', [UserController::class, 'attachToDepartment'])->name('department.update');
+
+                    Route::prefix('api-access')
+                        ->group(function () {
+                            Route::get('/', [UserAccessController::class, 'get']);
+                            Route::post('/', [UserAccessController::class, 'store']);
+                            Route::delete('/', [UserAccessController::class, 'delete']);
+                        });
                 });
         });
 });

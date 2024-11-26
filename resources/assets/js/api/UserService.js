@@ -98,4 +98,34 @@ export default class ApiUserService {
     return await Server.post('/users/' + id + '/department', {departmentId})
   }
 
+  static async getUserApiAccess(id) {
+    return await Server.get(`/users/${id}/api-access`)
+    .then(response => {
+      return Promise.resolve(response.data.data);
+    })
+    .catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
+  static async createUserApiAccess(id) {
+    return await Server.post(`/users/${id}/api-access`)
+    .then(response => {
+      return Promise.resolve(response.data.data);
+    })
+    .catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
+  static async deleteUserApiAccess(id) {
+    return await Server.delete(`/users/${id}/api-access`)
+    .then(response => {
+      return Promise.resolve(response.data.data);
+    })
+    .catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
 }

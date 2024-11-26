@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\AuthUserController;
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\SettingController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -25,6 +26,8 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::prefix('settings')->group(function () {
+    Route::get('/', [SettingController::class, 'index']);
+    Route::post('/', [SettingController::class, 'update']);
     Route::get('/notification', [NotificationController::class, 'getNotificationSettings']);
     Route::post('/notification', [NotificationController::class, 'update']);
 });

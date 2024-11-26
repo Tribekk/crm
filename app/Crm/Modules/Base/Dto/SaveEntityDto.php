@@ -11,5 +11,5 @@ class SaveEntityDto implements Arrayable
 
     public string $full_name;
     public string $inn;
-    public ?string $ogrn = null;
+    public string $ogrn;
 }

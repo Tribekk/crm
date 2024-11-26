@@ -32,6 +32,7 @@ const getDefaultState = () => {
       position: null,
     },
     dealAttachments: [],
+    dealBids: [],
   }
 }
 
@@ -50,6 +51,7 @@ export default {
     isNewDeal: state => state.deal.id === undefined,
     isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal),
     dealAttachments: state => state.dealAttachments,
+    dealBids: state => state.dealBids,
   },
   mutations: {
     fillDeal: (state, payload) => state.deal = payload,
@@ -75,6 +77,8 @@ export default {
     deleteEntityContactByIndex: (state, index) => state.deal.company.entity.contacts.splice(index, 1),
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
     fillDealAttachments: (state, payload) => state.dealAttachments = payload,
+    fillDealBids: (state, payload) => state.dealBids = payload,
+    pushDealBids: (state, payload) => state.dealBids.push(payload),
   },
   actions: {
     loadDeal({commit}, dealId) {
@@ -129,6 +133,16 @@ export default {
     },
     downloadDealAttachment({commit}, data) {
       return CrmService.downloadDealAttachment(data.dealId, data.attachment);
+    },
+    loadBids({commit}, dealId) {
+      return CrmService.getBids(dealId).then(bids => {
+        commit('fillDealBids', bids);
+      })
+    },
+    createBid({commit, state}, data) {
+      return CrmService.createBid(data.dealId, data).then(bid => {
+        commit('pushDealBids', bid);
+      })
     },
   }
 }

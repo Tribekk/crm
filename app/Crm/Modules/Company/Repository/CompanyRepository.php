@@ -25,10 +25,10 @@ class CompanyRepository extends AbstractRepository
         return $model;
     }
 
-    public function findBy(string $inn): ?CrmCompany
+    public function findBy(string $inn, string $ogrn): ?CrmCompany
     {
         /** @var CrmCompany $company */
-        $company = $this->findByCriteria(compact('inn'));
+        $company = $this->findByCriteria(compact('inn', 'ogrn'));
 
         return $company;
     }

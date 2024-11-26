@@ -5,12 +5,12 @@ namespace App\Crm\Modules\Bid\Http\Controllers;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Bid\Http\Requests\BidStatusChangeRequest;
 use App\Crm\Modules\Bid\Http\Requests\CreateBidRequest;
+use App\Crm\Modules\Bid\Http\Resources\DealBidResource;
 use App\Crm\Modules\Bid\Repository\DealBidRepository;
 use App\Crm\Modules\Bid\Service\DealBidService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Log;
 
 class DealBidController extends Controller
 {
@@ -22,7 +22,7 @@ class DealBidController extends Controller
      */
     public function get(CrmDeal $deal, DealBidRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->getByDeal($deal));
+        return ApiResponse::success(DealBidResource::collection($repository->getByDeal($deal)));
     }
 
     /**

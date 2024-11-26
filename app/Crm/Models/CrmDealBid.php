@@ -42,6 +42,6 @@ class CrmDealBid extends Model
 
     public function statuses(): HasMany
     {
-        return $this->hasMany(CrmDealBidStatus::class, 'id', 'crm_bid_id');
+        return $this->hasMany(CrmDealBidStatus::class, 'crm_bid_id');
     }
 }

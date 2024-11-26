@@ -225,11 +225,35 @@ html.dark, .dark body {
   width: 100%;
 }
 
-/*
-.content-wrapper {
-  margin-left: 1.5rem;
-  margin-right: 1.5rem;
+.timeline {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid rgb(var(--color-gray-200));
+
+  .timeline-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-left: -28px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: rgb(var(--color-white));
+    border: 1px solid rgb(var(--color-gray-200));
+    padding: 2px;
+    font-size: 8px;
+  }
+
+  .timeline-item-current {
+    font-weight: bold;
+    .timeline-item-icon {
+      border: 1px solid rgb(var(--color-success));
+      color: rgb(var(--color-success));
+      font-weight: bold;
+    }
+  }
 }
-*/
 
 @import "new-design/main";

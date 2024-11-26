@@ -50,6 +50,34 @@
                 </div>
               </a>
             </div>
+            <div class="flex mt-4 gap-4 border-t pt-4 items-center">
+              <div
+                v-for="(statuses, slug) in dealBid.banks"
+                class="cursor-pointer flex gap-2 items-center"
+                v-tooltip="{content: getBankName(slug) + ': подробнее'}"
+                @click="moreExpand(slug, statuses)"
+              >
+                <bank-logo :bank-slug="slug"/>
+                <label class="cursor-pointer">{{ statuses[statuses.length - 1].status_label }}</label>
+              </div>
+            </div>
+            <div v-if="bankStatusesMore" class="m-4 pl-4 gap-4 timeline">
+              <div
+                v-for="(status, i) in bankStatusesMore.statuses"
+                class="timeline-item flex items-start gap-4"
+                :class="{'timeline-item-current': i === (bankStatusesMore.statuses.length - 1) }"
+              >
+                <i class="timeline-item-icon pi pi-check"></i>
+                <div>
+                  <div class="text-sm text-gray-400">
+                    {{ status.created_at | dateTimeFormat }}
+                  </div>
+                  <div>
+                    {{ status.status_label }}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -105,16 +133,18 @@
 import {mapActions, mapGetters} from "vuex";
 import YoFile from "@app/components/_ui/YoFile.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
-import { ContractTypesEnum } from "@/js/api/Enums/ContractTypesEnum";
-import { BgTypesEnum } from "@/js/api/Enums/BgTypesEnum";
+import {ContractTypesEnum} from "@/js/api/Enums/ContractTypesEnum";
+import {BgTypesEnum} from "@/js/api/Enums/BgTypesEnum";
 import _ from "lodash";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import {format, parseISO} from "date-fns";
+import BankLogo from "@app/components/svg/banks/BankLogo.vue";
+import {getBankName} from "@/js/api/Enums/BankSlugEnum";
 
 export default {
   name: "YoFinSection",
-  components: {YoSelect, YoDatePicker, YoFile},
+  components: {BankLogo, YoSelect, YoDatePicker, YoFile},
   data() {
     return {
       bid: {
@@ -126,7 +156,8 @@ export default {
       },
       contractTypesEnum: ContractTypesEnum,
       bgTypesEnum: BgTypesEnum,
-      productList: _.map(Object.values(ContractTypesEnum), item => ({ label: item.fullTitle, value: item.id   }))
+      productList: _.map(Object.values(ContractTypesEnum), item => ({label: item.fullTitle, value: item.id})),
+      bankStatusesMore: null,
     };
   },
   filters: {
@@ -134,6 +165,10 @@ export default {
     dateFormat(v) {
       if (!v) return '-';
       return format(parseISO(v), 'dd.MM.yyyy');
+    },
+    dateTimeFormat(v) {
+      if (!v) return '-';
+      return format(parseISO(v), 'dd.MM.yyyy HH:ii:ss');
     },
     contractType(v) {
       if (v === undefined) return '-';
@@ -160,7 +195,7 @@ export default {
         return [];
       }
       return Object.values(BgTypesEnum).filter(t => t.contract_types.includes(this.bid.product)).map(type => {
-        return { label: type.name, value: type.value }
+        return {label: type.name, value: type.value}
       });
     },
   },
@@ -169,6 +204,7 @@ export default {
       loadBids: 'deal/loadBids',
       createBid: 'deal/createBid',
     }),
+    getBankName,
     async create() {
       this.$loader.show();
       await this.createBid({
@@ -176,6 +212,15 @@ export default {
       })
       this.$toast.success('Заявка создана на YoFin. Перейдите в заявку, что бы выбрать банки для подачи');
       this.$loader.hide();
+    },
+    moreExpand(bank, statuses) {
+      this.bankStatusesMore = {
+        bank,
+        statuses
+      };
+    },
+    moreCollapse(bank) {
+      this.bankStatusesMore = null;
     },
   },
   watch: {

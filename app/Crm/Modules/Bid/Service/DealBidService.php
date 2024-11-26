@@ -9,16 +9,22 @@ use App\Crm\Modules\Bid\Dto\DealBidDto;
 use App\Crm\Modules\Bid\Dto\DealBidStatusDto;
 use App\Crm\Modules\Bid\Repository\DealBidRepository;
 use App\Crm\Modules\Bid\Repository\DealBidStatusRepository;
+use App\Service\Broadcast\BroadcastCentrifugoService;
 use App\Source\YoFin\Dto\CreateBidDto;
 use App\Source\YoFin\YoFinSource;
 use Exception;
+use Illuminate\Support\Facades\Log;
+use Opekunov\Centrifugo\Centrifugo;
+use Opekunov\Centrifugo\Exceptions\CentrifugoConnectionException;
+use Opekunov\Centrifugo\Exceptions\CentrifugoException;
 
 class DealBidService
 {
     public function __construct(
         private readonly YoFinSource             $source,
         private readonly DealBidRepository       $repository,
-        private readonly DealBidStatusRepository $statusRepository
+        private readonly DealBidStatusRepository $statusRepository,
+        private readonly BroadcastCentrifugoService $centrifugoService,
     )
     {
     }
@@ -74,6 +80,8 @@ class DealBidService
      * @param int    $status
      *
      * @return CrmDealBidStatus|null
+     * @throws CentrifugoConnectionException
+     * @throws CentrifugoException
      */
     public function statusChange(int $parentBidId, int $bidId, string $bank, int $status): CrmDealBidStatus|null
     {
@@ -87,6 +95,22 @@ class DealBidService
         $dto->bid_id = $bidId;
         $dto->bank_slug = $bank;
         $dto->status = $status;
-        return $this->statusRepository->create($dto);
+
+        $result = $this->statusRepository->create($dto);
+
+        try {
+            $centrifugo = new Centrifugo();
+            $centrifugo->publish(
+                "yobox:deal-{$bid->crm_deal_id}",
+                ['action' => 'deal/loadBids']
+            );
+            Log::error("Отправлен ws: yobox:deal-{$bid->crm_deal_id}" . PHP_EOL);
+        } catch (\Throwable $exception) {
+            Log::error("Ошибка отправки ws: yobox:deal-{$bid->crm_deal_id}" . PHP_EOL . $exception->getMessage(), [
+                'exception' => $exception
+            ]);
+        }
+
+        return $result;
     }
 }

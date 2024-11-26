@@ -46,7 +46,6 @@ class BroadcastCentrifugoService
         ];
     }
 
-
     /**
      * Отправить приватное сообщение
      *

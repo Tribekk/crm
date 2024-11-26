@@ -134,8 +134,8 @@ export default {
     downloadDealAttachment({commit}, data) {
       return CrmService.downloadDealAttachment(data.dealId, data.attachment);
     },
-    loadBids({commit}, dealId) {
-      return CrmService.getBids(dealId).then(bids => {
+    loadBids({commit, state}) {
+      return CrmService.getBids(state.deal.id).then(bids => {
         commit('fillDealBids', bids);
       })
     },

@@ -5,8 +5,10 @@ namespace App\Crm\Modules\Deal\Http\Resources;
 use App\Crm\Models\CrmDeal;
 use App\Models\Department;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Opekunov\Centrifugo\Centrifugo;
 
 class DealFullResource extends JsonResource
 {
@@ -19,6 +21,7 @@ class DealFullResource extends JsonResource
 
     public function toArray(Request $request): array
     {
+        $token = $this->token($this->deal->id);
         return [
             'id' => $this->deal->id,
             'title' => $this->deal->title,
@@ -39,6 +42,18 @@ class DealFullResource extends JsonResource
             'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
             'manager' => new DealUserResource($this->deal->manager ?? new User()),
             'department' => new DepartmentResource($this->deal->department ?? new Department()),
+            'token_public' => $token['public'],
+            'token_private' => $token['private'],
+        ];
+    }
+
+    private function token($dealId)
+    {
+        $expire = Carbon::now()->addDay();
+        $centrifugo = new Centrifugo();
+        return [
+            'public' => $centrifugo->generateConnectionToken($dealId, $expire),
+            'private' => $centrifugo->generateSubscriptionToken($dealId, "yobox:deal-{$dealId}", $expire),
         ];
     }
 }

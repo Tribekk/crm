@@ -50,32 +50,46 @@
                 </div>
               </a>
             </div>
-            <div class="flex mt-4 gap-4 border-t pt-4 items-center">
+            <div class="flex mt-4 gap-6 border-t pt-4 items-center">
               <div
                 v-for="(statuses, slug) in dealBid.banks"
                 class="cursor-pointer flex gap-2 items-center"
                 v-tooltip="{content: getBankName(slug) + ': подробнее'}"
-                @click="moreExpand(slug, statuses)"
+                @click="moreExpand(dealBid.id, slug, statuses)"
               >
                 <bank-logo :bank-slug="slug"/>
-                <label class="cursor-pointer">{{ statuses[statuses.length - 1].status_label }}</label>
-              </div>
-            </div>
-            <div v-if="bankStatusesMore" class="m-4 pl-4 gap-4 timeline">
-              <div
-                v-for="(status, i) in bankStatusesMore.statuses"
-                class="timeline-item flex items-start gap-4"
-                :class="{'timeline-item-current': i === (bankStatusesMore.statuses.length - 1) }"
-              >
-                <i class="timeline-item-icon pi pi-check"></i>
-                <div>
-                  <div class="text-sm text-gray-400">
-                    {{ status.created_at | dateTimeFormat }}
+                <div class="ml-2 text-sm">
+                  <div class="text-gray-400">
+                    {{ statuses[statuses.length - 1].created_at | dateTimeFormat }}
                   </div>
                   <div>
-                    {{ status.status_label }}
+                    {{ statuses[statuses.length - 1].status_label }}
                   </div>
                 </div>
+              </div>
+            </div>
+            <div v-if="bankStatusesMore" class="mt-6 ml-4 pl-4 gap-4">
+              <div class="timeline gap-4 mt-4">
+                <div
+                  v-for="(status, i) in bankStatusesMore.statuses"
+                  class="timeline-item flex items-start gap-4"
+                  :class="{'timeline-item-current': i === (bankStatusesMore.statuses.length - 1) }"
+                >
+                  <i class="timeline-item-icon pi pi-check"></i>
+                  <div>
+                    <div class="text-sm text-gray-400">
+                      {{ status.created_at | dateTimeFormat }}
+                    </div>
+                    <div>
+                      {{ status.status_label }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-end gap-4">
+                <button @click="moreCollapse" class="btn btn-sm btn-link text-decoration-underline">
+                  Свернуть
+                </button>
               </div>
             </div>
           </div>
@@ -141,6 +155,7 @@ import {priceFilter} from "@app/util/filters";
 import {format, parseISO} from "date-fns";
 import BankLogo from "@app/components/svg/banks/BankLogo.vue";
 import {getBankName} from "@/js/api/Enums/BankSlugEnum";
+import {Centrifuge} from "centrifuge";
 
 export default {
   name: "YoFinSection",
@@ -213,14 +228,33 @@ export default {
       this.$toast.success('Заявка создана на YoFin. Перейдите в заявку, что бы выбрать банки для подачи');
       this.$loader.hide();
     },
-    moreExpand(bank, statuses) {
+    moreExpand(bidId, bank, statuses) {
+      if (this.bankStatusesMore && this.bankStatusesMore.bank === bank) {
+        this.moreCollapse();
+        return;
+      }
       this.bankStatusesMore = {
+        bidId,
         bank,
         statuses
       };
     },
-    moreCollapse(bank) {
+    moreCollapse() {
       this.bankStatusesMore = null;
+    },
+    centrifuge() {
+      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
+      const centrifuge = new Centrifuge(endpoint, {
+        token: this.deal.token_public
+      })
+      const privateChannel = centrifuge.newSubscription(`yobox:deal-${this.dealId}`, {
+        token: this.deal.token_private
+      })
+      privateChannel.subscribe()
+      privateChannel.on('publication', ({ data }) => {
+        this.$store.dispatch('broadcastProcess', data);
+      });
+      centrifuge.connect();
     },
   },
   watch: {
@@ -228,11 +262,29 @@ export default {
       immediate: true,
       handler(dealId) {
         if (!this.isNewDeal && dealId) {
-          this.loadBids(dealId);
+          this.loadBids();
           this.bid.sum = this.deal.execSum;
+          this.centrifuge();
         }
       }
-    }
+    },
+    dealBids: {
+      deep: true,
+      handler() {
+        if (this.bankStatusesMore === null) {
+          return;
+        }
+        const bid = this.dealBids.find(bid => bid.id === this.bankStatusesMore.bidId);
+        if (!bid) {
+          return;
+        }
+        this.bankStatusesMore = {
+          bidId: this.bankStatusesMore.bidId,
+          bank: this.bankStatusesMore.bank,
+          statuses: bid.banks[this.bankStatusesMore.bank]
+        };
+      }
+    },
   }
 }
 </script>

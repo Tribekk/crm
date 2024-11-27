@@ -37,7 +37,7 @@ export const BankSlugsEnum = {
   BANK_REJECTED: {
     slug: 'rejectedBank',
     logoslug: 'rejected',
-    title: 'Индивидуальное расмотрение',
+    title: 'YoFin Consulting',
   },
   BANK_FORDEWIND: {
     slug: 'fordewind',
@@ -88,6 +88,7 @@ export const BankSlugsEnum = {
     slug: 'mspbank',
     logoslug: 'mspbank',
     title: 'МСП Банк',
+    isBest: true,
   },
   BANK_SOVCOMBANK: {
     slug: 'sovcombank',
@@ -139,8 +140,18 @@ export const BankSlugsEnum = {
     logoslug: 'sberbank',
     title: 'СБЕР Банк',
   },
+  BANK_SBERBANK_DS: {
+    slug: 'sberbank_ds',
+    logoslug: 'sberbank',
+    title: 'Сбер',
+  },
   BANK_VTB: {
     slug: 'vtbbank',
+    logoslug: 'vtbbank',
+    title: 'ВТБ',
+  },
+  BANK_VTB_MANUAL: {
+    slug: 'vtbbank_manual',
     logoslug: 'vtbbank',
     title: 'ВТБ',
   },
@@ -159,10 +170,10 @@ export const BankSlugsEnum = {
     logoslug: 'peresvet',
     title: 'Пересвет',
   },
-  BANK_YOBOX: {
-    slug: 'YoBox',
-    logoslug: 'YoBox',
-    title: 'YoBox',
+  BANK_YOFIN: {
+    slug: 'yofin',
+    logoslug: 'yofin',
+    title: 'YoFin',
   },
   BANK_NOT_FOUND: {
     slug: 'not-found',
@@ -239,6 +250,11 @@ export const BankSlugsEnum = {
     logoslug: 'bankofkazan',
     title: 'Банк Казани',
   },
+  CROCUS: {
+    slug: 'crocus',
+    logoslug: 'crocus',
+    title: 'Крокус-Банк',
+  },
   BANK_TINKOFF: {
     slug: 'tinkoffbank',
     logoslug: 'tinkoffbank',
@@ -253,6 +269,11 @@ export const BankSlugsEnum = {
     slug: 'gazprombank',
     logoslug: 'gazprombank',
     title: 'Газпромбанк',
+  },
+  BANK_GAZPROMBANK_LEASING: {
+    slug: 'gazprombankLeasing',
+    logoslug: 'gazprombankleasing',
+    title: 'Газпромбанк Автолизинг',
   },
   BANK_MKB_INTEGRATION: {
     slug: 'mkbBank',
@@ -269,17 +290,202 @@ export const BankSlugsEnum = {
     logoslug: 'raiffeisen',
     title: 'Райффайзен Банк',
   },
+  BANK_LEFT: {
+    slug: 'leftbank',
+    logoslug: 'leftbank',
+    title: 'Левобережный',
+  },
+  BANK_UBRIR: {
+    slug: 'ubrir',
+    logoslug: 'ubrir',
+    title: 'УБРиР',
+  },
+  BANK_POTOK: {
+    slug: 'potok',
+    logoslug: 'potok',
+    title: 'Поток',
+  },
+  BANK_ROWI: {
+    slug: 'rowi',
+    logoslug: 'rowi',
+    title: 'Rowi',
+  },
+  BANK_MTS: {
+    slug: 'mtsbank',
+    logoslug: 'mtsbank',
+    title: 'МТС',
+  },
+  BANK_EXPOBANK: {
+    slug: 'expobank',
+    logoslug: 'expobank',
+    title: 'Экспобанк',
+  },
+  BANK_KAMCOM: {
+    slug: 'kamcom',
+    logoslug: 'kamcom',
+    title: 'КамКомБанк',
+  },
+  BANK_VDELO: {
+    slug: 'vdelo',
+    logoslug: 'vdelo',
+    title: 'ВДело',
+  },
+  BANK_LOCKO: {
+    slug: 'locko',
+    logoslug: 'locko',
+    title: 'ЛокоБанк',
+  },
+  BANK_DERZHAVA: {
+    slug: 'derzhava',
+    logoslug: 'derzhava',
+    title: 'Держава',
+  },
+  BANK_DVBANK: {
+    slug: 'dvbank',
+    logoslug: 'dvbank',
+    title: 'Дальневосточный банк ',
+  },
+  BANK_BSPB: {
+    slug: 'bspb',
+    logoslug: 'bspb',
+    title: 'Санкт-Петербург ',
+  },
+  BANK_RE_ALFABANK: {
+    slug: 're_alfabank',
+    logoslug: 'alfabank',
+    title: 'Альфа Банк',
+  },
+  BANK_RE_MTS: {
+    slug: 're_mtsbank',
+    logoslug: 'mtsbank',
+    title: 'МТС',
+  },
+  BANK_RE_MSPBANK: {
+    slug: 're_mspbank',
+    logoslug: 'mspbank',
+    title: 'МСП Банк',
+  },
+  BANK_RE_SOVCOMBANK: {
+    slug: 're_sovcombank',
+    logoslug: 'sovcombank',
+    title: 'Совкомбанк',
+  },
+  BANK_RE_SBERBANK: {
+    slug: 're_sberbank',
+    logoslug: 'sberbank',
+    title: 'СБЕР Банк',
+  },
+  BANK_RE_VTB: {
+    slug: 're_vtbbank',
+    logoslug: 'vtbbank',
+    title: 'ВТБ',
+  },
+  BANK_RE_REALIST: {
+    slug: 're_realistbank',
+    logoslug: 'realistbank',
+    title: 'Реалист',
+  },
+  BANK_RE_MKB: {
+    slug: 're_mkb',
+    logoslug: 'mkb',
+    title: 'Московский Кредитный Банк',
+  },
+  BANK_RE_TINKOFFBANK: {
+    slug: 're_tinkoffbank',
+    logoslug: 'tinkoffbank',
+    title: 'Тинькофф Банк',
+  },
+  BANK_RE_METALLINVESTBANK: {
+    slug: 're_metallinvestbank',
+    logoslug: 'metallinvestbank',
+    title: 'МЕТАЛЛИНВЕСТ',
+  },
+  BANK_RE_PSBANK: {
+    slug: 're_psbank',
+    logoslug: 'psbank',
+    title: 'ПСБ',
+  },
 }
 
 export const BankSlugsForFilterEnum = {
+  BANK_ZENIT: {
+    slug: 'zenit',
+    title: 'Зенит Банк',
+  },
+  BANK_KUBAN_CREDIT: {
+    slug: 'kubanCreditBank',
+    title: 'КубаньКредит',
+  },
+  BANK_ALEF: {
+    slug: 'alefbank',
+    title: 'Алеф-Банк',
+  },
+  BANKOFKAZAN: {
+    slug: 'bankofkazan',
+    logoslug: 'bankofkazan',
+    title: 'Банк Казани',
+  },
+  CROCUS: {
+    slug: 'crocus',
+    logoslug: 'crocus',
+    title: 'Крокус-Банк',
+  },
+  BANK_KAMCOM: {
+    slug: 'kamcom',
+    logoslug: 'kamcom',
+    title: 'КамКомБанк',
+  },
+  BANK_LOCKO: {
+    slug: 'locko',
+    logoslug: 'locko',
+    title: 'ЛокоБанк',
+  },
+  BANK_INBANK: {
+    slug: 'inbank',
+    title: 'Инбанк',
+  },
+  BANK_MOSCOMBANK: {
+    slug: 'moscombank',
+    title: 'Москомбанк',
+  },
+  BANK_SBERBANK: {
+    slug: 'sberbank',
+    logoslug: 'sberbank',
+    title: 'СБЕР Банк',
+  },
+  BANK_SBERBANK_DS: {
+    slug: 'sberbank_ds',
+    logoslug: 'sberbank',
+    title: 'Сбер',
+  },
+  BANK_PRIMSOTSBANK: {
+    slug: 'primsotsbank',
+    logoslug: 'primsotsbank',
+    title: 'ПримCоцБанк',
+  },
+  BANK_CAPITAL_KREDIT: {
+    slug: 'capitalKreditBank',
+    title: 'Столичный Кредит',
+  },
+  BANK_SOLIDBANK: {
+    slug: 'solidbank',
+    logoslug: 'solidbank',
+    title: 'СОЛИД',
+  },
+  BANK_ATB: {
+    slug: 'atb',
+    logoslug: 'atb',
+    title: 'АТБ',
+  },
   BANK_MODULE: {
     slug: 'modulebank',
     logoslug: 'modulebank',
     title: 'Модуль Банк',
   },
-  BANK_ALEF: {
-    slug: 'alefbank',
-    title: 'Алеф-Банк',
+  BANK_ROWI: {
+    slug: 'rowi',
+    logoslug: 'rowi',
+    title: 'Rowi',
   },
   BANK_REALIST: {
     slug: 'realistbank',
@@ -291,26 +497,14 @@ export const BankSlugsForFilterEnum = {
     logoslug: 'qiwi',
     title: 'QIWI',
   },
-  BANK_ZENIT: {
-    slug: 'zenit',
-    title: 'Зенит Банк',
-  },
-  BANK_KUBAN_CREDIT: {
-    slug: 'kubanCreditBank',
-    title: 'КубаньКредит',
-  },
-  BANK_PRIMSOTSBANK: {
-    slug: 'primsotsbank',
-    logoslug: 'primsotsbank',
-    title: 'ПримCоцБанк',
-  },
   BANK_REJECTED: {
     slug: 'rejectedBank',
-    title: 'Альтернативный банк',
+    title: 'YoFin Consulting',
   },
-  BANK_CREDIT_EUROPE: {
-    slug: 'creditEuropeBank',
-    title: 'КЕБ',
+  BANK_URAL_FD: {
+    slug: 'uralFd',
+    logoslug: 'uralfd',
+    title: 'Урал ФД',
   },
   BANK_ABSOLUT_BANK: {
     slug: 'absolutbank',
@@ -333,34 +527,6 @@ export const BankSlugsForFilterEnum = {
     slug: 'jetlend',
     title: 'Jetlend',
   },
-  BANK_INBANK: {
-    slug: 'inbank',
-    title: 'Инбанк',
-  },
-  BANK_PERESVET: {
-    slug: 'peresvet',
-    title: 'Пересвет',
-  },
-  BANK_RESO_CREDIT: {
-    slug: 'resoCreditBank',
-    title: 'РЕСО',
-  },
-  BANK_OTP_KIK: {
-    slug: 'otpBankKik',
-    title: 'ОТП Банк',
-  },
-  BANK_OTP_BG: {
-    slug: 'otpBankBg',
-    title: 'ОТП Банк',
-  },
-  BANK_CAPITAL_KREDIT: {
-    slug: 'capitalKreditBank',
-    title: 'Столичный Кредит',
-  },
-  BANK_MOSCOMBANK: {
-    slug: 'moscombank',
-    title: 'Москомбанк',
-  },
   BANK_URALSIB: {
     slug: 'uralsibbank',
     title: 'Уралсиб Банк',
@@ -374,6 +540,7 @@ export const BankSlugsForFilterEnum = {
     slug: 'mspbank',
     logoslug: 'mspbank',
     title: 'МСП Банк',
+    isBest: true,
   },
   BANK_SOVCOMBANK: {
     slug: 'sovcombank',
@@ -395,11 +562,6 @@ export const BankSlugsForFilterEnum = {
     logoslug: 'rusnarbank',
     title: 'РУСНАРБАНК',
   },
-  BANK_SOLIDBANK: {
-    slug: 'solidbank',
-    logoslug: 'solidbank',
-    title: 'СОЛИД',
-  },
   BANK_METCOM: {
     slug: 'metcom',
     logoslug: 'metcom',
@@ -420,13 +582,13 @@ export const BankSlugsForFilterEnum = {
     logoslug: 'smpbank',
     title: 'СМП Банк',
   },
-  BANK_SBERBANK: {
-    slug: 'sberbank',
-    logoslug: 'sberbank',
-    title: 'СБЕР Банк',
-  },
   BANK_VTB: {
     slug: 'vtbbank',
+    logoslug: 'vtbbank',
+    title: 'ВТБ',
+  },
+  BANK_VTB_MANUAL: {
+    slug: 'vtbbank_manual',
     logoslug: 'vtbbank',
     title: 'ВТБ',
   },
@@ -444,11 +606,6 @@ export const BankSlugsForFilterEnum = {
     slug: 'akbars',
     logoslug: 'akbars',
     title: 'Ак Барс',
-  },
-  BANK_ATB: {
-    slug: 'atb',
-    logoslug: 'atb',
-    title: 'АТБ',
   },
   BANK_ABR: {
     slug: 'abr',
@@ -470,16 +627,6 @@ export const BankSlugsForFilterEnum = {
     logoslug: 'solid',
     title: 'Солидарность',
   },
-  BANKOFKAZAN: {
-    slug: 'bankofkazan',
-    logoslug: 'bankofkazan',
-    title: 'Банк Казани',
-  },
-  BANK_URAL_FD: {
-    slug: 'uralFd',
-    logoslug: 'uralfd',
-    title: 'Урал ФД',
-  },
   BANK_TINKOFF: {
     slug: 'tinkoffbank',
     logoslug: 'tinkoffbank',
@@ -495,6 +642,11 @@ export const BankSlugsForFilterEnum = {
     logoslug: 'gazprombank',
     title: 'Газпромбанк',
   },
+  BANK_GAZPROMBANK_LEASING: {
+    slug: 'gazprombankLeasing',
+    logoslug: 'gazprombankleasing',
+    title: 'Газпромбанк Автолизинг',
+  },
   BANK_MKB_INTEGRATION: {
     slug: 'mkbBank',
     logoslug: 'mkb',
@@ -504,6 +656,101 @@ export const BankSlugsForFilterEnum = {
     slug: 'raiffeisen',
     logoslug: 'raiffeisen',
     title: 'Райффайзен Банк',
+  },
+  BANK_LEFT: {
+    slug: 'leftbank',
+    logoslug: 'leftbank',
+    title: 'Левобережный',
+  },
+  BANK_UBRIR: {
+    slug: 'ubrir',
+    logoslug: 'ubrir',
+    title: 'УБРиР',
+  },
+  BANK_POTOK: {
+    slug: 'potok',
+    logoslug: 'potok',
+    title: 'Поток',
+  },
+  BANK_MTS: {
+    slug: 'mtsbank',
+    logoslug: 'mtsbank',
+    title: 'МТС',
+  },
+  BANK_EXPOBANK: {
+    slug: 'expobank',
+    logoslug: 'expobank',
+    title: 'Экспобанк',
+  },
+  BANK_VDELO: {
+    slug: 'vdelo',
+    logoslug: 'vdelo',
+    title: 'ВДело',
+  },
+  BANK_PERESVET: {
+    slug: 'peresvet',
+    title: 'Пересвет',
+  },
+  BANK_RESO_CREDIT: {
+    slug: 'resoCreditBank',
+    title: 'РЕСО',
+  },
+  BANK_OTP_KIK: {
+    slug: 'otpBankKik',
+    title: 'ОТП Банк',
+  },
+  BANK_OTP_BG: {
+    slug: 'otpBankBg',
+    title: 'ОТП Банк',
+  },
+  BANK_CREDIT_EUROPE: {
+    slug: 'creditEuropeBank',
+    title: 'КЕБ',
+  },
+  BANK_RE_ALFABANK: {
+    slug: 're_alfabank',
+    title: 'Альфа-Consulting',
+  },
+  BANK_RE_MTS: {
+    slug: 're_mtsbank',
+    title: 'МТС-Consulting',
+  },
+  BANK_RE_MSPBANK: {
+    slug: 're_mspbank',
+    title: 'МСП-Consulting',
+  },
+  BANK_RE_SOVCOMBANK: {
+    slug: 're_sovcombank',
+    title: 'Совкомбанк',
+  },
+  BANK_RE_SBERBANK: {
+    slug: 're_sberbank',
+    title: 'СБЕР-Consulting',
+  },
+  BANK_RE_VTB: {
+    slug: 're_vtbbank',
+    title: 'ВТБ-Consulting',
+  },
+  BANK_RE_REALIST: {
+    slug: 're_realistbank',
+    title: 'Реалист-Consulting',
+  },
+  BANK_RE_MKB: {
+    slug: 're_mkb',
+    title: 'Московский Кредитный Банк',
+  },
+  BANK_RE_TINKOFFBANK: {
+    slug: 're_tinkoffbank',
+    title: 'Тинькофф Банк',
+  },
+  BANK_RE_METALLINVESTBANK: {
+    slug: 're_metallinvestbank',
+    title: 'МЕТАЛЛИНВЕСТ',
+  },
+  BANK_RE_PSBANK: {
+    slug: 're_psbank',
+    logoslug: 'psbank',
+    title: 'ПСБ',
   },
 }
 

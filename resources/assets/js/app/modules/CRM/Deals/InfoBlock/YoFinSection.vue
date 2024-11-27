@@ -55,12 +55,12 @@
                 <div
                   v-for="(statuses, slug) in dealBid.banks"
                   class="cursor-pointer"
-                  v-tooltip="{content: getBankName(slug) + ': подробнее'}"
-                  @click="moreExpand(dealBid.bid_id, slug, statuses)"
                 >
                   <div
                     class="flex p-2 gap-2 items-center bank-item"
                     :class="{current: isCurrentBank(dealBid.bid_id, slug)}"
+                    v-tooltip="{content: getBankName(slug) + ': подробнее'}"
+                    @click="moreExpand(dealBid.bid_id, slug, statuses)"
                   >
                     <bank-logo :bank-slug="slug"/>
                     <div class="ml-2 text-sm">

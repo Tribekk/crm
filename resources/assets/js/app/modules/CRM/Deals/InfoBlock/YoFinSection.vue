@@ -50,48 +50,51 @@
                 </div>
               </a>
             </div>
-            <div class="flex mt-4 gap-6 border-t pt-4 items-center">
-              <div
-                v-for="(statuses, slug) in dealBid.banks"
-                class="cursor-pointer flex gap-2 items-center"
-                v-tooltip="{content: getBankName(slug) + ': подробнее'}"
-                @click="moreExpand(dealBid.id, slug, statuses)"
-              >
-                <bank-logo :bank-slug="slug"/>
-                <div class="ml-2 text-sm">
-                  <div class="text-gray-400">
-                    {{ statuses[statuses.length - 1].created_at | dateTimeFormat }}
-                  </div>
-                  <div>
-                    {{ statuses[statuses.length - 1].status_label }}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div v-if="bankStatusesMore" class="mt-6 ml-4 pl-4 gap-4">
-              <div class="timeline gap-4 mt-4">
+            <template v-if="Object.values(dealBid.banks).length > 0">
+              <div class="mt-4 border-t pt-2">
                 <div
-                  v-for="(status, i) in bankStatusesMore.statuses"
-                  class="timeline-item flex items-start gap-4"
-                  :class="{'timeline-item-current': i === (bankStatusesMore.statuses.length - 1) }"
+                  v-for="(statuses, slug) in dealBid.banks"
+                  class="cursor-pointer flex gap-2 items-center p-2 bank-item"
+                  :class="{current: bankStatusesMore && bankStatusesMore.bidId === dealBid.bid_id && bankStatusesMore.bank === slug}"
+                  v-tooltip="{content: getBankName(slug) + ': подробнее'}"
+                  @click="moreExpand(dealBid.bid_id, slug, statuses)"
                 >
-                  <i class="timeline-item-icon pi pi-check"></i>
-                  <div>
-                    <div class="text-sm text-gray-400">
-                      {{ status.created_at | dateTimeFormat }}
+                  <bank-logo :bank-slug="slug"/>
+                  <div class="ml-2 text-sm">
+                    <div class="text-gray-400">
+                      {{ statuses[statuses.length - 1].created_at | dateTimeFormat }}
                     </div>
                     <div>
-                      {{ status.status_label }}
+                      {{ statuses[statuses.length - 1].status_label }}
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="flex justify-end gap-4">
-                <button @click="moreCollapse" class="btn btn-sm btn-link text-decoration-underline">
-                  Свернуть
-                </button>
+              <div v-if="bankStatusesMore && bankStatusesMore.bidId === dealBid.bid_id" class="ml-4 pl-4 gap-4">
+                <div class="timeline gap-4 mt-4">
+                  <div
+                    v-for="(status, i) in bankStatusesMore.statuses"
+                    class="timeline-item flex items-start gap-4"
+                    :class="{'timeline-item-current': i === (bankStatusesMore.statuses.length - 1) }"
+                  >
+                    <i class="timeline-item-icon pi pi-check"></i>
+                    <div>
+                      <div class="text-sm text-gray-400">
+                        {{ status.created_at | dateTimeFormat }}
+                      </div>
+                      <div>
+                        {{ status.status_label }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex justify-end gap-4">
+                  <button @click="moreCollapse" class="btn btn-sm btn-link text-decoration-underline">
+                    Свернуть
+                  </button>
+                </div>
               </div>
-            </div>
+            </template>
           </div>
         </div>
       </div>
@@ -290,5 +293,9 @@ export default {
 </script>
 
 <style scoped lang="scss">
-
+.bank-item {
+  &.current {
+    background: rgb(var(--color-gray-200));
+  }
+}
 </style>

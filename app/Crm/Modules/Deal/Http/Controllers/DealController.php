@@ -92,7 +92,6 @@ class DealController extends Controller
     public function getHistory(CrmDeal $deal, DealRepository $repository): JsonResponse
     {
         $history = $repository->getHistory($deal);
-
         return ApiResponse::success(HistoryRecordResource::collection($history));
     }
 

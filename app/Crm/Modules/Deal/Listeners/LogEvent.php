@@ -13,16 +13,18 @@ class LogEvent
     {
         $model = $event->getEventable();
 
-        $content = [];
-        $initialState = $this->prepareData($model->getOriginal());
+        $content = $event->getContent();
 
-        if (!empty($initialState)) {
-            $currentState = $this->prepareData($model->toArray());
-            $diff = Helper::diffResult($initialState, $currentState);
-            $content = $diff;
-
-            logger('foo', compact('initialState', 'currentState', 'diff'));
+        if (empty($content)) {
+            $initialState = $this->prepareData($model->getOriginal());
+            if (!empty($initialState)) {
+                $currentState = $this->prepareData($model->toArray());
+                $diff = Helper::diffResult($initialState, $currentState);
+                $content = $diff;
+                logger('foo', compact('initialState', 'currentState', 'diff'));
+            }
         }
+
 
         return ['event' => $event->getSlug(), 'user_id' => $event->userId, 'content' => $content];
     }

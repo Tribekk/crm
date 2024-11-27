@@ -225,6 +225,7 @@ export default {
     ...mapActions({
       loadBids: 'deal/loadBids',
       createBid: 'deal/createBid',
+      loadDealHistory: 'deal/loadDealHistory',
     }),
     getBankName,
     async create() {
@@ -234,6 +235,8 @@ export default {
       })
       this.$toast.success('Заявка создана на YoFin. Перейдите в заявку, что бы выбрать банки для подачи');
       this.$loader.hide();
+      this.loadBids();
+      this.loadDealHistory();
     },
     moreExpand(bidId, bank, statuses) {
       if (this.bankStatusesMore && this.bankStatusesMore.bank === bank) {

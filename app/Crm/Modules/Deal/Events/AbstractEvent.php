@@ -27,4 +27,9 @@ abstract class AbstractEvent implements LoggableEventInterface
     {
         return $this->eventable;
     }
+
+    public function getContent(): array
+    {
+        return [];
+    }
 }

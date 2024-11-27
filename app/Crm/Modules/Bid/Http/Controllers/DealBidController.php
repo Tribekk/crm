@@ -10,7 +10,10 @@ use App\Crm\Modules\Bid\Repository\DealBidRepository;
 use App\Crm\Modules\Bid\Service\DealBidService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Models\User;
+use Exception;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 
 class DealBidController extends Controller
 {
@@ -31,18 +34,22 @@ class DealBidController extends Controller
      * @param DealBidService   $service
      *
      * @return JsonResponse
-     * @throws \Exception
+     * @throws Exception
      */
     public function create(CrmDeal $deal, CreateBidRequest $request, DealBidService $service): JsonResponse
     {
-        return ApiResponse::success($service->create(
+        /** @var User $user */
+        $user = Auth::user();
+        $bid = $service->create(
             $deal,
             $request->purchase,
             $request->sum,
             $request->finishDate,
             $request->product,
-            $request->type
-        ));
+            $request->type,
+            $user
+        );
+        return ApiResponse::success($bid);
     }
 
     /**

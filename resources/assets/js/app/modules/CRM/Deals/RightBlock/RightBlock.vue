@@ -23,6 +23,27 @@
           :record="record"
         />
 
+        <div
+          v-if="record.event === 'bid-created'"
+          class="flex gap-1 p-2 flex-col"
+        >
+          <div class="flex gap-3">
+            <div class="text-gray-400">
+              {{ record.createdAt | dateTimeSeconds }}
+            </div>
+            <div>
+              Создана новая заявка на YoFin
+              <a
+                :href="record.content.link"
+                target="_blank"
+                class="text-decoration-underline text-black"
+              >
+                №{{ record.content.bidId }}
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div v-else class="flex gap-1 p-2 flex-col">
           <div class="flex gap-3">
             <div class="text-gray-400">

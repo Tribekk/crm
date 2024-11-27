@@ -78,7 +78,6 @@ export default {
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
     fillDealAttachments: (state, payload) => state.dealAttachments = payload,
     fillDealBids: (state, payload) => state.dealBids = payload,
-    pushDealBids: (state, payload) => state.dealBids.push(payload),
   },
   actions: {
     loadDeal({commit}, dealId) {

@@ -5,25 +5,24 @@ namespace App\Crm\Modules\Bid\Service;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealBid;
 use App\Crm\Models\CrmDealBidStatus;
-use App\Crm\Modules\Bid\Dto\DealBidDto;
 use App\Crm\Modules\Bid\Dto\DealBidStatusDto;
+use App\Crm\Modules\Bid\Events\BidCreated;
 use App\Crm\Modules\Bid\Repository\DealBidRepository;
 use App\Crm\Modules\Bid\Repository\DealBidStatusRepository;
+use App\Models\User;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use App\Source\YoFin\Dto\CreateBidDto;
 use App\Source\YoFin\YoFinSource;
 use Exception;
 use Illuminate\Support\Facades\Log;
 use Opekunov\Centrifugo\Centrifugo;
-use Opekunov\Centrifugo\Exceptions\CentrifugoConnectionException;
-use Opekunov\Centrifugo\Exceptions\CentrifugoException;
 
 class DealBidService
 {
     public function __construct(
-        private readonly YoFinSource             $source,
-        private readonly DealBidRepository       $repository,
-        private readonly DealBidStatusRepository $statusRepository,
+        private readonly YoFinSource                $source,
+        private readonly DealBidRepository          $repository,
+        private readonly DealBidStatusRepository    $statusRepository,
         private readonly BroadcastCentrifugoService $centrifugoService,
     )
     {
@@ -36,11 +35,20 @@ class DealBidService
      * @param string  $finishDate
      * @param int     $product
      * @param int     $type
+     * @param User    $user
      *
      * @return CrmDealBid|null
      * @throws Exception
      */
-    public function create(CrmDeal $deal, string $purchase, float $sum, string $finishDate, int $product, int $type): ?CrmDealBid
+    public function create(
+        CrmDeal $deal,
+        string  $purchase,
+        float   $sum,
+        string  $finishDate,
+        int     $product,
+        int     $type,
+        User    $user
+    ): ?CrmDealBid
     {
         $dto = new CreateBidDto();
         $dto->inn = $deal->company->inn;
@@ -57,20 +65,27 @@ class DealBidService
             return null;
         }
 
-        $dealBidDto = new DealBidDto();
-        $dealBidDto->crm_deal_id = $deal->id;
-        $dealBidDto->bid_id = $response->data->bid->id;
-        $dealBidDto->link = $response->data->bid->link;
-        $dealBidDto->inn = $dto->inn;
-        $dealBidDto->ogrn = $dto->ogrn;
-        $dealBidDto->sum = $dto->sum;
-        $dealBidDto->dateFinish = $dto->dateFinish;
-        $dealBidDto->purchase = $dto->purchase;
-        $dealBidDto->product = $dto->product;
-        $dealBidDto->type = $dto->type;
-        $dealBidDto->response = $response->data;
+        $bid = new CrmDealBid();
+        $bid->crm_deal_id = $deal->id;
+        $bid->bid_id = $response->data->bid->id;
+        $bid->link = $response->data->bid->link;
+        $bid->inn = $dto->inn;
+        $bid->ogrn = $dto->ogrn;
+        $bid->sum = $dto->sum;
+        $bid->dateFinish = $dto->dateFinish;
+        $bid->purchase = $dto->purchase;
+        $bid->product = $dto->product;
+        $bid->type = $dto->type;
+        $bid->response = $response->data;
+        $bid->stackEvent(new BidCreated(
+            $bid,
+            $user->id,
+            $response->data->bid->id,
+            $response->data->bid->link
+        ));
+        $bid->save();
 
-        return $this->repository->create($dealBidDto);
+        return $bid;
     }
 
     /**
@@ -80,8 +95,6 @@ class DealBidService
      * @param int    $status
      *
      * @return CrmDealBidStatus|null
-     * @throws CentrifugoConnectionException
-     * @throws CentrifugoException
      */
     public function statusChange(int $parentBidId, int $bidId, string $bank, int $status): CrmDealBidStatus|null
     {

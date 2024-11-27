@@ -4,8 +4,11 @@ namespace App\Crm\ServiceProviders;
 
 use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmDealBid;
 use App\Crm\Models\CrmEntity;
 use App\Crm\Modules\Base\Observers\CrmEntityObserver;
+use App\Crm\Modules\Bid\Events\BidCreated;
+use App\Crm\Modules\Bid\Observers\BidObserver;
 use App\Crm\Modules\Company\Observers\CompanyObserver;
 use App\Crm\Modules\Deal\Events\CompanyCreated;
 use App\Crm\Modules\Deal\Events\CompanyUpdated;
@@ -31,6 +34,9 @@ class CrmEventServiceProvider extends EventServiceProvider
         CompanyUpdated::class => [
             LogEvent::class,
         ],
+        BidCreated::class => [
+            LogEvent::class,
+        ],
     ];
 
     public function boot(): void
@@ -38,5 +44,6 @@ class CrmEventServiceProvider extends EventServiceProvider
         CrmDeal::observe(DealObserver::class);
         CrmCompany::observe(CompanyObserver::class);
         CrmEntity::observe(CrmEntityObserver::class);
+        CrmDealBid::observe(BidObserver::class);
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Crm\Models;
 
+use App\Crm\Modules\Base\Contracts\EventableInterface;
+use App\Crm\Modules\Base\Traits\Eventable;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -23,9 +25,11 @@ use Illuminate\Support\Collection;
  * @property ?object                           $response
  *
  * @property-read Collection<CrmDealBidStatus> $statuses
+ * @property-read Collection<CrmEvent>         $events
  */
-class CrmDealBid extends Model
+class CrmDealBid extends Model implements EventableInterface
 {
+    use Eventable;
     use HasUuids;
 
     protected $table = 'crm_deal_yofin_bids';

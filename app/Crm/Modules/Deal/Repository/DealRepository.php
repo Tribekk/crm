@@ -6,10 +6,7 @@ use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\CreateDealDto;
-use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Repository\TaskRepository;
-use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -52,7 +49,7 @@ class DealRepository extends AbstractRepository
     }
 
     /**
-     * @param array $filter
+     * @param array    $filter
      * @param int|null $page
      * @param int|null $limit
      *
@@ -85,8 +82,12 @@ class DealRepository extends AbstractRepository
         foreach ($tasks as $task) {
             $tasksComments = $tasksComments->merge($task->logs()->with(['task', 'user'])->get());
         }
-
         $events = $events->merge($tasksComments);
+
+        // Заявки
+        foreach ($deal->bids as $bid) {
+            $events = $events->merge($bid->events);
+        }
 
         return $events->sortBy('created_at');
     }
@@ -99,7 +100,7 @@ class DealRepository extends AbstractRepository
 
     /**
      * @param Builder $builder
-     * @param array $filter
+     * @param array   $filter
      *
      * @return Builder
      */

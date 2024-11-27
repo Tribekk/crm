@@ -11,5 +11,7 @@ interface LoggableEventInterface
 
     public function getSlug(): string;
 
+    public function getContent(): array;
+
     public function getEventable(): EventableInterface|Model;
 }

@@ -5,76 +5,10 @@
         v-for="record in history"
         class="flex gap-3 flex-col"
       >
-        <div
-          v-if="record.event === 'comment'"
-          class="flex flex-col border p-2 comment-block"
-        >
-          <div class="text-gray-400 flex gap-3">
-            <div>{{ record.createdAt | dateTimeSeconds }}</div>
-            <div>{{ record.user.fio }}</div>
-          </div>
-          <div>
-            {{ record.message }}
-          </div>
-        </div>
-
-        <task-log
-          v-else-if="record.event === 'task-log-record'"
-          :record="record"
-        />
-
-        <div
-          v-if="record.event === 'bid-created'"
-          class="flex gap-1 p-2 flex-col"
-        >
-          <div class="flex gap-3">
-            <div class="text-gray-400">
-              {{ record.createdAt | dateTimeSeconds }}
-            </div>
-            <div>
-              Создана новая заявка на YoFin
-              <a
-                :href="record.content.link"
-                target="_blank"
-                class="text-decoration-underline text-black"
-              >
-                №{{ record.content.bidId }}
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div v-else class="flex gap-1 p-2 flex-col">
-          <div class="flex gap-3">
-            <div class="text-gray-400">
-              {{ record.createdAt | dateTimeSeconds }}
-            </div>
-            <div>
-              {{ record.eventTitle }}
-            </div>
-            <div v-if="hasContent(record)">
-              <span
-                @click="toggleContent(record)"
-                class="text-gray-400 cursor-pointer text-decoration-underline"
-              >
-                {{ contentActionTitle(record) }}
-              </span>
-            </div>
-          </div>
-          <div
-            v-if="isExpanded(record)"
-            class="border border-gray-300 p-3"
-          >
-            <div v-for="(value, key) in record.content">
-              <div>Изменено поле: <b>{{ key }}</b></div>
-              <div class="mt-2">
-                <div><span class="text-gray-400">Было:</span> {{ parseValue(value[0]) }}</div>
-                <div><span class="text-gray-400">Стало:</span> {{ parseValue(value[1]) }}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
+        <comment-event v-if="record.event === 'comment'" :record="record" />
+        <task-log v-else-if="record.event === 'task-log-record'" :record="record"/>
+        <bid-created-event v-else-if="record.event === 'bid-created'" :record="record" />
+        <event v-else :record="record" />
       </div>
     </div>
     <div class="flex gap-2 flex-wrap">
@@ -143,10 +77,13 @@ import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import Task from './Task/Task.vue'
 import TaskLog from "@app/modules/CRM/Deals/RightBlock/Task/TaskLog.vue";
+import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/Bid/BidCreatedEvent.vue";
+import CommentEvent from "@app/modules/CRM/Deals/RightBlock/Comment/CommentEvent.vue";
+import Event from "@app/modules/CRM/Deals/RightBlock/Event.vue";
 
 export default {
   name: "RightBlock",
-  components: {TaskLog, YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText, Task},
+  components: {Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText, Task},
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')
@@ -191,7 +128,6 @@ export default {
   data() {
     return {
       comment: null,
-      expandedRecords: [],
       inputType: 'note',
       inputTypeList: [
         {value: 'task', label: 'Задача'},
@@ -217,23 +153,6 @@ export default {
     ...mapActions({
       loadDealHistory: 'deal/loadDealHistory',
     }),
-    hasContent(record) {
-      return Object.values(record.content).length > 0;
-    },
-    toggleContent(record) {
-      if (this.expandedRecords.includes(record.id)) {
-        const index = this.expandedRecords.findIndex(item => item === record.id)
-        this.expandedRecords.splice(index, 1)
-      } else {
-        this.expandedRecords.push(record.id);
-      }
-    },
-    contentActionTitle(record) {
-      return this.isExpanded(record) ? 'Свернуть' : 'Развернуть'
-    },
-    isExpanded(record) {
-      return this.expandedRecords.includes(record.id);
-    },
     addComment() {
       return CrmService.addDealComment(this.deal.id, this.comment).then(() => {
         this.loadDealHistory()
@@ -248,7 +167,6 @@ export default {
         plannedDate: format(this.task.plannedDate, 'yyyy-MM-dd HH:mm:ss'),
         typeId: this.task.typeId,
       }
-
       return CrmService.createTaskFromDeal(this.deal.id, data).then(() => {
         this.loadDealHistory()
         this.comment = null
@@ -258,21 +176,6 @@ export default {
           typeId: null,
         };
       })
-    },
-    parseValue(value) {
-      if (value === null || value === undefined) {
-        return 'Нет данных'
-      }
-      if (typeof value === 'boolean') {
-        return value ? 'Да' : 'Нет'
-      }
-      if (String(value).trim() === '') {
-        return 'Нет данных'
-      }
-      return value
-    },
-    onTaskAction() {
-      this.loadDealHistory()
     },
   }
 }

@@ -5,12 +5,10 @@ namespace App\Crm\Modules\Bid\Service;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealBid;
 use App\Crm\Models\CrmDealBidStatus;
-use App\Crm\Modules\Bid\Dto\DealBidStatusDto;
 use App\Crm\Modules\Bid\Events\BidCreated;
+use App\Crm\Modules\Bid\Events\BidStatusCreated;
 use App\Crm\Modules\Bid\Repository\DealBidRepository;
-use App\Crm\Modules\Bid\Repository\DealBidStatusRepository;
 use App\Models\User;
-use App\Service\Broadcast\BroadcastCentrifugoService;
 use App\Source\YoFin\Dto\CreateBidDto;
 use App\Source\YoFin\YoFinSource;
 use Exception;
@@ -20,10 +18,8 @@ use Opekunov\Centrifugo\Centrifugo;
 class DealBidService
 {
     public function __construct(
-        private readonly YoFinSource                $source,
-        private readonly DealBidRepository          $repository,
-        private readonly DealBidStatusRepository    $statusRepository,
-        private readonly BroadcastCentrifugoService $centrifugoService,
+        private readonly YoFinSource       $source,
+        private readonly DealBidRepository $repository
     )
     {
     }
@@ -93,30 +89,47 @@ class DealBidService
      * @param int    $bidId
      * @param string $bank
      * @param int    $status
+     * @param User   $user
      *
      * @return CrmDealBidStatus|null
      */
-    public function statusChange(int $parentBidId, int $bidId, string $bank, int $status): CrmDealBidStatus|null
+    public function statusChange(
+        int    $parentBidId,
+        int    $bidId,
+        string $bank,
+        int    $status,
+        User   $user
+    ): CrmDealBidStatus|null
     {
         $bid = $this->repository->getById($parentBidId);
         if (!$bid) {
             return null;
         }
 
-        $dto = new DealBidStatusDto();
-        $dto->crm_bid_id = $bid->id;
-        $dto->bid_id = $bidId;
-        $dto->bank_slug = $bank;
-        $dto->status = $status;
+        $beforeStatus = CrmDealBidStatus::where('crm_bid_id', $bid->id)
+            ->orderByDesc('created_at')
+            ->first();
 
-        $result = $this->statusRepository->create($dto);
+        $dealStatus = new CrmDealBidStatus();
+        $dealStatus->crm_bid_id = $bid->id;
+        $dealStatus->bid_id = $bidId;
+        $dealStatus->bank_slug = $bank;
+        $dealStatus->status = $status;
+        $dealStatus->stackEvent(new BidStatusCreated(
+            $bid,
+            $user->id,
+            $bid->bid_id,
+            $bid->link,
+            $bank,
+            $beforeStatus->status ?? null,
+            $status
+        ));
+        $dealStatus->save();
 
         try {
             $centrifugo = new Centrifugo();
-            $centrifugo->publish(
-                "yobox:deal-{$bid->crm_deal_id}",
-                ['action' => 'deal/loadBids']
-            );
+            $centrifugo->publish("yobox:deal-{$bid->crm_deal_id}", ['action' => 'deal/loadBids']);
+            $centrifugo->publish("yobox:deal-{$bid->crm_deal_id}", ['action' => 'deal/loadDealHistory']);
             Log::error("Отправлен ws: yobox:deal-{$bid->crm_deal_id}" . PHP_EOL);
         } catch (\Throwable $exception) {
             Log::error("Ошибка отправки ws: yobox:deal-{$bid->crm_deal_id}" . PHP_EOL . $exception->getMessage(), [
@@ -124,6 +137,6 @@ class DealBidService
             ]);
         }
 
-        return $result;
+        return $dealStatus;
     }
 }

@@ -60,8 +60,16 @@ class DealBidController extends Controller
      */
     public function statusChange(BidStatusChangeRequest $request, DealBidService $service): JsonResponse
     {
+        /** @var User $user */
+        $user = Auth::user();
         return ApiResponse::success(
-            $service->statusChange($request->parent_bid_id, $request->bid_id, $request->bank, $request->status)
+            $service->statusChange(
+                $request->parent_bid_id,
+                $request->bid_id,
+                $request->bank,
+                $request->status,
+                $user
+            )
         );
     }
 }

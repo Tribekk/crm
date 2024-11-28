@@ -755,21 +755,12 @@ export const BankSlugsForFilterEnum = {
 }
 
 export const getBankName = (slug) => {
-  if (!slug) return 'YoBox';
+  if (!slug) return '-';
   const bank = Object.values(BankSlugsEnum).find(item => item.slug === slug)
   if (bank) {
     return bank.title
   }
-  return 'YoBox'
-}
-
-export const getBankNameForFilter = (slug) => {
-  if (!slug) return 'YoBox';
-  const bank = Object.values(BankSlugsForFilterEnum).find(item => item.slug === slug)
-  if (bank) {
-    return bank.title
-  }
-  return 'YoBox'
+  return '-'
 }
 
 export const getBankBySlug = (slug) => {

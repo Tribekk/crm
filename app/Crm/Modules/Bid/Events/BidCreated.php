@@ -8,6 +8,13 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Queue\SerializesModels;
 
+/**
+ * Class BidCreated
+ *
+ * @package App\Crm\Modules\Bid\Events
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
 class BidCreated extends AbstractEvent
 {
     use Queueable, SerializesModels;

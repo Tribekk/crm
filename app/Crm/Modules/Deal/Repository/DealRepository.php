@@ -84,9 +84,12 @@ class DealRepository extends AbstractRepository
         }
         $events = $events->merge($tasksComments);
 
-        // Заявки
+        // Заявки и статусы заявок
         foreach ($deal->bids as $bid) {
             $events = $events->merge($bid->events);
+            foreach ($bid->statuses as $status) {
+                $events = $events->merge($status->events);
+            }
         }
 
         return $events->sortBy('created_at');

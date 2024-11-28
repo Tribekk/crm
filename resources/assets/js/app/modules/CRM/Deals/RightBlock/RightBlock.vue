@@ -8,6 +8,7 @@
         <comment-event v-if="record.event === 'comment'" :record="record" />
         <task-log v-else-if="record.event === 'task-log-record'" :record="record"/>
         <bid-created-event v-else-if="record.event === 'bid-created'" :record="record" />
+        <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record" />
         <event v-else :record="record" />
       </div>
     </div>
@@ -80,10 +81,13 @@ import TaskLog from "@app/modules/CRM/Deals/RightBlock/Task/TaskLog.vue";
 import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/Bid/BidCreatedEvent.vue";
 import CommentEvent from "@app/modules/CRM/Deals/RightBlock/Comment/CommentEvent.vue";
 import Event from "@app/modules/CRM/Deals/RightBlock/Event.vue";
+import BidStatusChangeEvent from "@app/modules/CRM/Deals/RightBlock/Bid/BidStatusChangeEvent.vue";
 
 export default {
   name: "RightBlock",
-  components: {Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText, Task},
+  components: {
+    BidStatusChangeEvent,
+    Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText, Task},
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')

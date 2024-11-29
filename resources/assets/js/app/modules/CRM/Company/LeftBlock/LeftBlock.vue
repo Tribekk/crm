@@ -34,6 +34,7 @@
       <!-- Основная информация -->
       <main-section v-if="section === 'main'"/>
 
+      <!-- Сделки -->
       <deals-section v-if="section === 'deals'"/>
 
     </div>

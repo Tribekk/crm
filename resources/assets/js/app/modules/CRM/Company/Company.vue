@@ -10,10 +10,7 @@
       class="no-padding"
     >
       <template v-slot:body>
-        <div
-          v-if="shouldDisplayCompany"
-          class="flex h-full"
-        >
+        <div v-if="shouldDisplayCompany" class="flex h-full">
           <left-block/>
           <right-block/>
         </div>

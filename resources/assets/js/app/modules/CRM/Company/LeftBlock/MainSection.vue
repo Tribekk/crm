@@ -6,14 +6,6 @@
       <div class="text-xl text-gray-400 col-span-3">
         Компания
       </div>
-      <div class="col-span-1 text-gray-400">Наименование</div>
-      <div class="col-span-2 relative">
-        <yo-input
-          v-model="company.entity.fullName"
-          placeholder="Введите наименование"
-          @change="searchCompany(company.entity.fullName)"
-        />
-      </div>
       <div class="col-span-1 text-gray-400">ИНН</div>
       <div class="col-span-2">
         <yo-inn
@@ -22,11 +14,41 @@
           @change="searchCompany(company.entity.inn)"
         />
       </div>
+      <template v-if="!isNewCompany">
+        <div class="col-span-1 text-gray-400">Наименование</div>
+        <div class="col-span-2 relative">
+          <yo-input
+            v-model="company.entity.fullName"
+            placeholder="Введите наименование"
+            :disabled="true"
+          />
+        </div>
+      </template>
+      <template v-else>
+        <div class="col-span-1 text-gray-400">Наименование</div>
+        <div class="col-span-2 relative">
+          <yo-select
+            v-if="companies.length > 1"
+            v-model="newCompanyData.title"
+            :list="companies"
+            value-key="id"
+            option-key="title"
+            class="col-span-2"
+            :disabled="companies.length === 0"
+          />
+          <yo-input
+            v-else
+            v-model="newCompanyData.title"
+            :disabled="true"
+          />
+        </div>
+      </template>
       <div class="col-span-1 text-gray-400">ОГРН</div>
       <div class="col-span-2">
         <yo-ogrn
           v-model="company.entity.ogrn"
           placeholder="Введите ОГРН"
+          disabled
         />
       </div>
       <div class="col-span-1 text-gray-400">Раб. тел</div>
@@ -34,6 +56,7 @@
         <yo-phone
           v-model="company.entity.contactPhone"
           placeholder="Введите номер телефона"
+          :disabled="!hasCompany"
         />
       </div>
       <div class="col-span-1 text-gray-400">Email</div>
@@ -42,6 +65,7 @@
           v-model="company.entity.contactEmail"
           type="email"
           placeholder="Введите email"
+          :disabled="!hasCompany"
         />
       </div>
       <div class="col-span-1 text-gray-400">Веб сайт</div>
@@ -49,6 +73,7 @@
         <yo-input
           v-model="company.entity.contactSite"
           placeholder="Введите сайт"
+          :disabled="!hasCompany"
         />
       </div>
     </div>
@@ -133,10 +158,7 @@
       </div>
     </template>
 
-    <div
-      v-if="shouldDisplayActions"
-      class="p-4 bg-primary absolute bottom-0 w-full flex gap-2"
-    >
+    <div v-if="shouldDisplayActions" class="p-4 bg-primary absolute bottom-0 w-full flex gap-2">
       <yo-button
         @click="performSave"
         label="Сохранить"
@@ -148,10 +170,7 @@
         class-list="btn-sm"
       />
     </div>
-    <div
-      v-if="duplicate"
-      class="p-4 bg-danger absolute bottom-0 w-full flex items-center justify-space-between gap-2 text-white"
-    >
+    <div v-if="duplicate" class="p-4 bg-danger absolute bottom-0 w-full flex items-center justify-space-between gap-2 text-white">
       <div>Данная компания уже существует!</div>
       <router-link
         :to="{name: 'crm-company', params: {id: duplicate.id}}"
@@ -166,19 +185,26 @@
 
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
+import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import SvgCirclePlus from "@app/components/svg/SvgCirclePlus.vue";
 import {handleRequestException} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
 
 export default {
   name: "MainSection",
-  components: {YoOgrn, SvgCirclePlus, SvgMoreHorizontal, ContactValues},
+  components: {YoSelect, YoOgrn, SvgCirclePlus, SvgMoreHorizontal, ContactValues},
   data() {
     return {
       duplicate: null,
+      companies: [],
+      newCompanyData: {
+        id: null,
+        title: null,
+      }
     };
   },
   computed: {
@@ -194,7 +220,12 @@ export default {
       return this.$route.name === 'crm-new-company'
     },
     shouldDisplayActions() {
-      return this.isCompanyModified && !this.duplicate;
+      return this.isCompanyModified && this.hasCompany
+    },
+    hasCompany() {
+      return !this.duplicate
+        && this.company.entity.inn
+        && this.company.entity.ogrn;
     },
   },
   methods: {
@@ -210,10 +241,46 @@ export default {
       deleteCompany: 'company/deleteCompany',
     }),
     async searchCompany(query) {
+      if (!query) {
+        return
+      }
+      this.$loader.show();
       this.duplicate = null;
       const result = await CrmCompanyService.searchCompanies(query);
       if (result && result.length > 0) {
         this.duplicate = result.find(item => item.id !== this.company.id);
+      }
+      this.$loader.hide();
+      if (!this.duplicate) {
+        this.brokerSearch(query);
+      }
+    },
+    async brokerSearch(inn) {
+      this.$loader.hide();
+      this.companies = [];
+      this.newCompanyData = {id: null, title: null};
+      const result = await BrokerCompanyService.find(inn);
+      if (Object.values(result).length === 0) {
+        return;
+      }
+      this.companies = Object.values(result).map(company => {
+        return {
+          id: company.id,
+          title: `${company.short_name}`,
+          full_name: company.full_name,
+          ogrn: company.ogrn,
+        }
+      });
+      this.newCompanyData = { ...this.companies[0] }
+      this.selectCompany(this.newCompanyData.id)
+      this.$loader.hide();
+    },
+    selectCompany(id) {
+      const brokerCompany = this.companies.find(c => c.id === id);
+      this.company.entity =  {
+        ...this.company.entity,
+        fullName: brokerCompany.full_name,
+        ogrn: brokerCompany.ogrn,
       }
     },
     addContact() {

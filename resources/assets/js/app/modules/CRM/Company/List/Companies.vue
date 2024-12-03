@@ -31,7 +31,14 @@
           />
         </div>
       </div>
-      <div class="col-6">
+      <div class="col-6 flex gap-1 items-center justify-end">
+        <yo-button
+          @click="onlyMyCompaniesFilterChange"
+          :class="{'btn-primary':onlyMyCompaniesFilter}"
+          class="btn btn-sm"
+          label="Только мои компании"
+          :disabled="loading"
+        />
         <smart-filter
           @change="filterChange"
           :list="filterList"
@@ -145,6 +152,7 @@ export default {
       companies: [],
       loading: false,
       filter: [],
+      onlyMyCompaniesFilter: false,
       searchFilter: null,
       sort: {
         direction: 'desc',
@@ -183,13 +191,16 @@ export default {
     if (localStorage.getItem('crm.companies.searchFilter')) {
       this.searchFilter = localStorage.getItem('crm.companies.searchFilter');
     }
+    if (localStorage.getItem('crm.companies.onlyMyCompaniesFilter')) {
+      this.onlyMyCompaniesFilter = localStorage.getItem('crm.companies.onlyMyCompaniesFilter') === 'true';
+    }
     await this.loadCompanies()
   },
   methods: {
     async loadCompanies() {
       this.loading = true;
       const response = await CrmCompanyService.companies(
-        { ...this.filter, search: this.searchFilter },
+        { ...this.filter, search: this.searchFilter, onlyMy: this.onlyMyCompaniesFilter },
         this.page,
         this.perPage,
         this.sort
@@ -200,6 +211,11 @@ export default {
         lastPage: response.lastPage
       };
       this.loading = false;
+    },
+    onlyMyCompaniesFilterChange(value) {
+      this.onlyMyCompaniesFilter = !this.onlyMyCompaniesFilter;
+      localStorage.setItem('crm.companies.onlyMyCompaniesFilter', this.onlyMyCompaniesFilter);
+      this.loadCompaniesDebounced();
     },
     pageChange(value) {
       this.loadCompaniesDebounced();

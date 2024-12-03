@@ -20,6 +20,8 @@ class CompanyFullResource extends JsonResource
         return [
             'id' => $this->company->id,
             'entity' => new EntityFullResource($this->company->entity),
+            'creatorUser' => new CompanyUserResource($this->company->creatorUser),
+            'responsibleUser' => new CompanyUserResource($this->company->responsibleUser),
         ];
     }
 }

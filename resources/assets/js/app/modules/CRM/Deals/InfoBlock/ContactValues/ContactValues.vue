@@ -3,17 +3,17 @@
     class="grid grid-cols-3 gap-2"
   >
     <template v-for="(item, index) in list">
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center gap-2 justify-space-between">
         {{ label }}
+        <span
+          v-if="shouldDisplayAddButton(index)"
+          @click="addEmptyValue(item)"
+          class="add-item-button"
+        >
+          <i class="pi pi-plus-circle text-lg mr-2" />
+        </span>
       </div>
       <div class="col-span-2 relative">
-      <span
-        v-if="shouldDisplayAddButton(index)"
-        @click="addEmptyValue(item)"
-        class="add-item-button"
-      >
-        <svg-circle-plus width="15"/>
-      </span>
         <span
           v-if="shouldDisplayDeleteButton(index)"
           @click="deleteValue(item, index)"
@@ -29,11 +29,10 @@
 <script>
 
 import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
-import SvgCirclePlus from "@app/components/svg/SvgCirclePlus.vue";
 
 export default {
   name: "ContactValues",
-  components: {SvgCirclePlus, SvgXCircle},
+  components: {SvgXCircle},
   props: {
     contact: {
       required: true,

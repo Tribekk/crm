@@ -34,6 +34,7 @@
       <!-- Основная информация -->
       <main-section v-if="section === 'main'"/>
 
+      <!-- Сделки -->
       <deals-section v-if="section === 'deals'"/>
 
     </div>
@@ -43,7 +44,6 @@
 <script>
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import SvgCirclePlus from "@app/components/svg/SvgCirclePlus.vue";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
@@ -61,7 +61,6 @@ export default {
     YoSelect,
     SvgShare,
     YoOgrn,
-    SvgCirclePlus,
     YoGroupedSelect,
     ContactValues
   },

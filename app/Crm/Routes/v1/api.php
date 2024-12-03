@@ -1,5 +1,6 @@
 <?php
 
+use App\Crm\Modules\Base\Http\Controllers\UserController;
 use App\Crm\Modules\Bid\Http\Controllers\DealBidController;
 use App\Crm\Modules\Company\Http\Controllers\CompanyController;
 use App\Crm\Modules\Deal\Http\Controllers\DealController;
@@ -7,6 +8,10 @@ use App\Crm\Modules\Boards\Http\Controllers\BoardController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => 'auth:sanctum'], static function () {
+
+    Route::prefix('user')->group(function () {
+        Route::get('assignable-users', [UserController::class, 'getDealAssignableUsers'])->name('crm.assignable-users');
+    });
 
     Route::prefix('companies')->group(function () {
         Route::get('/', [CompanyController::class, 'list'])->name('crm.companies.list');
@@ -41,7 +46,6 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
     Route::prefix('deals')->group(static function () {
         Route::post('', [DealController::class, 'list'])->name('crm.deals.list');
-        Route::get('assignable-users', [DealController::class, 'getDealAssignableUsers'])->name('crm.deals.assignable-users');
     });
 
     Route::prefix('deal')->name('crm.deal.')->group(static function () {

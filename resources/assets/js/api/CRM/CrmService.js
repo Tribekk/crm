@@ -3,6 +3,11 @@ import Server from '@app/util/Server';
 Server.Init();
 
 export default class CrmService {
+  static async getAssignableUsers() {
+    return await Server.get(`crm/v1/user/assignable-users`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 
   static async getBoards() {
     return await Server.get('crm/v1/boards').then((response) => {
@@ -24,12 +29,6 @@ export default class CrmService {
 
   static async getDeals(filter, page, limit) {
     return await Server.post('crm/v1/deals', {filter, page, limit}).then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
-  static async getAssignableUsers() {
-    return await Server.get(`crm/v1/deals/assignable-users`).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

@@ -12,7 +12,7 @@
         />
       </div>
       <div class="col-span-1 text-gray-400">
-        Отв-ный
+        Ответственный
       </div>
       <div class="col-span-2">
         <yo-grouped-select
@@ -139,104 +139,17 @@
       <hr>
     </div>
 
-    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="text-xl text-gray-400 col-span-3">
-        Компания
-      </div>
-      <div class="col-span-1 text-gray-400">Наименование</div>
-      <div class="col-span-2 relative">
-        <yo-input-drop-down-v2
-          v-model="deal.company"
-          :is-filterable="false"
-          :is-expandable-on-empty-result="false"
-          :remote-search="searchCompanies"
-          :has-arrow="false"
-          value-key="id"
-          label-key="entity.fullName"
-          placeholder="Введите наименование"
-        />
-
-        <v-dropdown
-          v-if="deal.company.id"
-          :placement="'bottom-end'"
-          class="inline-block absolute top-0 right-0"
-        >
-          <a class="dropdown-toggle w-5 h-5 block">
-            <svg-more-horizontal color="gray" width="14"/>
-          </a>
-          <template #popper>
-            <div class="dropdown-menu">
-              <div class="dropdown-content">
-                <router-link
-                  :to="{name: 'crm-company', params: {id: deal.company.id}}"
-                  class="dropdown-item company-link"
-                >
-                  Перейти к компании
-                </router-link>
-                <div
-                  @click="detachCompany"
-                  class="dropdown-item"
-                >
-                  Отсоединить компанию
-                </div>
-              </div>
-            </div>
-
-          </template>
-        </v-dropdown>
-      </div>
-      <div class="col-span-1 text-gray-400">ИНН</div>
-      <div class="col-span-2">
-        <yo-inn
-          v-model="deal.company.entity.inn"
-          placeholder="Введите ИНН"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">ОГРН</div>
-      <div class="col-span-2">
-        <yo-ogrn
-          v-model="deal.company.entity.ogrn"
-          placeholder="Введите ОГРН"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Раб. тел</div>
-      <div class="col-span-2">
-        <yo-phone
-          v-model="deal.company.entity.contactPhone"
-          placeholder="Введите номер телефона"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Email</div>
-      <div class="col-span-2">
-        <yo-input
-          v-model="deal.company.entity.contactEmail"
-          type="email"
-          placeholder="Введите email"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Веб сайт</div>
-      <div class="col-span-2">
-        <yo-input
-          v-model="deal.company.entity.contactSite"
-          placeholder="Введите сайт"
-        />
-      </div>
-    </div>
+    <search-company :value="deal.company.entity" @change="companyOnChange"/>
 
     <div class="p-4">
       <hr>
     </div>
 
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="text-xl text-gray-400 col-span-3">
+      <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Контакты
-      </div>
-      <div class="col-span-3">
-          <span
-            @click="addContact"
-            class="pointer"
-          >
-            <svg-circle-plus class="add-contact-button"/>
+        <span @click="addContact" class="pointer" v-tooltip="{content:'Создать новый контакт'}">
+            <i class="pi pi-plus-circle text-lg mr-2"/>
           </span>
       </div>
       <template
@@ -302,22 +215,22 @@ import {priceFilter} from "@app/util/filters";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import SvgCirclePlus from "@app/components/svg/SvgCirclePlus.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import SvgLink from "@app/components/svg/SvgLink.vue";
 import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
-import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
 
 export default {
   name: "MainSection",
   components: {
+    SearchCompany,
     YoInputDropDownV2,
     SvgShare,
-    ContactValues, SvgXCircle, SvgLink, SvgMoreHorizontal, SvgCirclePlus, YoGroupedSelect, YoOgrn, YoSelect
+    ContactValues, SvgXCircle, SvgLink, SvgMoreHorizontal, YoGroupedSelect, YoOgrn, YoSelect
   },
   filters: {
     priceFilter,
@@ -341,7 +254,7 @@ export default {
   },
   created() {
     if (this.isNewDeal && this.$route.params.company) {
-      this.deal.company = { ...this.$route.params.company };
+      this.deal.company = {...this.$route.params.company};
     }
     this.loadAssignableUsers();
   },
@@ -350,6 +263,7 @@ export default {
       DealClientType,
       DealSourceType,
       DealProductType,
+      companies: [],
     }
   },
   methods: {
@@ -365,17 +279,17 @@ export default {
       loadDealHistory: 'deal/loadDealHistory',
       deleteDeal: 'deal/deleteDeal',
     }),
+    companyOnChange(company) {
+      this.deal.company = {
+        ...this.deal.company,
+        entity: company
+      }
+    },
     addContact() {
       this.addContactFromBlueprint()
     },
     deleteContact(index) {
       this.deleteEntityContactByIndex(index)
-    },
-    searchCompanies(query) {
-      if (!String(query).trim()) {
-        return Promise.resolve([])
-      }
-      return CrmCompanyService.searchCompanies(query).then(list => list)
     },
     detachCompany() {
       this.resetCompany()

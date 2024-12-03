@@ -8,6 +8,7 @@ use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Casts\CastJsonArray;
 use App\Models\Traits\Taskable;
+use App\Models\User;
 use App\Modules\Tasks\Models\Task;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -23,7 +24,9 @@ use Illuminate\Support\Collection;
  * @property string                      $entity_id
  * @property string                      $inn
  * @property string                      $ogrn
- * @property array                       $warnings Проблемы
+ * @property array                       $warnings            Проблемы
+ * @property string                      $responsible_user_id Ответственный
+ * @property string                      $creator_user_id     Пользователь, создавший сделку
  * @property array                       $tags
  * @property Carbon                      $created_at
  *
@@ -32,6 +35,8 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmComment> $comments
  * @property-read Collection<Task>       $tasks
  * @property-read Collection<CrmDeal>    $deals
+ * @property-read User                   $responsibleUser
+ * @property-read User                   $creatorUser
  */
 class CrmCompany extends Model implements EventableInterface
 {
@@ -57,6 +62,16 @@ class CrmCompany extends Model implements EventableInterface
     public function deals(): HasMany
     {
         return $this->hasMany(CrmDeal::class, 'company_id');
+    }
+
+    public function responsibleUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'responsible_user_id');
+    }
+
+    public function creatorUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'creator_user_id');
     }
 
     protected static function newFactory(): Factory

@@ -98,6 +98,9 @@ class CompanyRepository extends AbstractRepository
         if (empty($filter)) {
             return $builder;
         }
+        if (($filter['onlyMy'] ?? false) && auth()->check()) {
+            $builder->where('responsible_user_id', auth()->user()->id ?? null);
+        }
         if (!empty($filter['search'])) {
             $builder->whereHas('entity', function (Builder $query) use ($filter) {
                 $query->where('full_name', 'ilike', "%{$filter['search']}%");

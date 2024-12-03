@@ -29,6 +29,7 @@ class SaveCompanyDto implements Arrayable
     public array $warnings = [];
     /** @var string[] */
     public array $tags = [];
+    public string $responsibleUserId;
 
     public string $currentUserId;
 }

@@ -34,6 +34,7 @@ class CompanyListRequest extends FormRequest
             'limit' => 'sometimes|numeric',
             'filter' => 'sometimes|array',
             'filter.search' => 'nullable|string',
+            'filter.onlyMy' => 'sometimes|boolean',
             'filter.name' => 'sometimes|string',
             'filter.inn' => 'sometimes|string',
             'filter.ogrn' => 'sometimes|string',
@@ -41,5 +42,19 @@ class CompanyListRequest extends FormRequest
             'sort.direction' => 'sometimes|string',
             'sort.column' => 'sometimes|string',
         ];
+    }
+
+    /**
+     * Prepare inputs for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'filter' => array_merge($this->filter, [
+                'onlyMy' => $this->filter['onlyMy'] === 'true'
+            ])
+        ]);
     }
 }

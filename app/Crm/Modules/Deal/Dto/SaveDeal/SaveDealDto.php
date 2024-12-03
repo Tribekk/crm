@@ -52,6 +52,7 @@ class SaveDealDto implements Arrayable
         $dto->contact_site = $this->company->entity->contact_site;
         $dto->contacts = $this->company->entity->contacts;
         $dto->currentUserId = $this->currentUser->id;
+        $dto->responsibleUserId = $this->responsibleUser->id;
 
         return $dto;
     }

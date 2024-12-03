@@ -27,15 +27,14 @@ class SaveCompanyRequest extends FormRequest
             'contacts.*.position' => ['nullable', 'string'],
             'warnings' => ['sometimes', 'array'],
             'tags' => ['sometimes', 'array'],
+            'responsibleUserId' => ['required', 'string'],
         ];
     }
 
     public function toSaveCompanyDto(): SaveCompanyDto
     {
         $dto = (new Hydrator())->create(SaveCompanyDto::class, $this->all());
-
         $dto->currentUserId = Yo::user()->id;
-
         return $dto;
     }
 }

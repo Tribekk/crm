@@ -5,7 +5,6 @@ namespace App\Crm\Modules\Deal\Http\Controllers;
 use App\Core\Http\Resources\ArrayBasedResource;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
-use App\Crm\Modules\Base\Repository\UserRepository;
 use App\Crm\Modules\Deal\Http\Requests\AddAttachmentsFromCloudRequest;
 use App\Crm\Modules\Deal\Http\Requests\AddAttachmentsRequest;
 use App\Crm\Modules\Deal\Http\Requests\AddCommentRequest;
@@ -13,7 +12,6 @@ use App\Crm\Modules\Deal\Http\Requests\ChangeStateRequest;
 use App\Crm\Modules\Deal\Http\Requests\DealListRequest;
 use App\Crm\Modules\Deal\Http\Requests\DeleteAttachmentsRequest;
 use App\Crm\Modules\Deal\Http\Requests\SaveDealRequest;
-use App\Crm\Modules\Deal\Http\Resources\AssignableUserResource;
 use App\Crm\Modules\Deal\Http\Resources\AttachmentResource;
 use App\Crm\Modules\Deal\Http\Resources\DealFullResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
@@ -48,11 +46,6 @@ class DealController extends Controller
         $deal = $dealService->update($deal, $request->toSaveDealDto());
 
         return ApiResponse::success(new DealFullResource($deal));
-    }
-
-    public function getDealAssignableUsers(UserRepository $repository): JsonResponse
-    {
-        return ApiResponse::success(AssignableUserResource::collection($repository->getAllEmployeesWithDepartments()));
     }
 
     public function list(DealListRequest $request, DealRepository $repository): JsonResponse

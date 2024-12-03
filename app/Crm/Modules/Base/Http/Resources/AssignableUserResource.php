@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Crm\Modules\Deal\Http\Resources;
+namespace App\Crm\Modules\Base\Http\Resources;
 
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

@@ -90,7 +90,10 @@ export default {
       return CrmCompanyService.createCompany(getters.company.entity)
     },
     async saveCompany({commit, getters}) {
-      await CrmCompanyService.updateCompany(getters.company.id, getters.company.entity)
+      await CrmCompanyService.updateCompany(getters.company.id, {
+        ...getters.company.entity,
+        responsibleUserId: getters.company.responsibleUser.id
+      })
       commit('fillOriginalCompany', _.cloneDeep(getters.company))
     },
     async deleteCompany({commit}, companyId) {

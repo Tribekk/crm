@@ -32,6 +32,8 @@ class CompanyService
         $company->ogrn = $companyDto->ogrn;
         $company->warnings = $companyDto->warnings;
         $company->tags = $companyDto->tags;
+        $company->creator_user_id = $companyDto->currentUserId;
+        $company->responsible_user_id = $companyDto->currentUserId;
 
         $company->save();
 
@@ -46,6 +48,7 @@ class CompanyService
         $company->ogrn = $companyDto->ogrn;
         $company->warnings = $companyDto->warnings;
         $company->tags = $companyDto->tags;
+        $company->responsible_user_id = $companyDto->responsibleUserId;
 
         $company->entity->stackEvent(new CompanyUpdated($company->entity, $companyDto->currentUserId));
         $this->updateEntity($company->entity, $companyDto);

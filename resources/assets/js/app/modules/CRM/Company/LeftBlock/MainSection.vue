@@ -76,6 +76,20 @@
           :disabled="!hasCompany"
         />
       </div>
+      <div class="col-span-1 text-gray-400">Ответственный</div>
+      <div class="col-span-2">
+        <yo-grouped-select
+          v-model="company.responsibleUser.id"
+          :list="assignableUsers"
+          group-by-path="department.id"
+          group-by-title-path="department.title"
+          value-key="id"
+          option-key="fio"
+          class="col-span-2"
+          placeholder="Выберите ответственного"
+          :disabled="!hasCompany"
+        />
+      </div>
     </div>
 
     <!-- Контактные данные -->
@@ -91,15 +105,10 @@
         <hr>
       </div>
       <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-        <div class="text-xl text-gray-400 col-span-3">
+        <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
           Контакты
-        </div>
-        <div class="col-span-3">
-          <span
-            @click="addContact"
-            class="pointer"
-          >
-            <svg-circle-plus class="add-contact-button"/>
+          <span @click="addContact" class="pointer" v-tooltip="{content:'Создать новый контакт'}">
+            <i class="pi pi-plus-circle text-lg mr-2" />
           </span>
         </div>
         <template
@@ -188,15 +197,15 @@ import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
-import SvgCirclePlus from "@app/components/svg/SvgCirclePlus.vue";
 import {handleRequestException} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 
 export default {
   name: "MainSection",
-  components: {YoSelect, YoOgrn, SvgCirclePlus, SvgMoreHorizontal, ContactValues},
+  components: {YoGroupedSelect, YoSelect, YoOgrn, SvgMoreHorizontal, ContactValues},
   data() {
     return {
       duplicate: null,
@@ -207,10 +216,14 @@ export default {
       }
     };
   },
+  created() {
+    this.loadAssignableUsers();
+  },
   computed: {
     ...mapGetters({
       company: 'company/company',
       isCompanyModified: 'company/isCompanyModified',
+      assignableUsers: 'company/assignableUsers',
     }),
     userRoleIsAdmin() {
       return this.$store.getters['user/role'].includes('admin')
@@ -239,6 +252,7 @@ export default {
       createCompany: 'company/createCompany',
       saveCompany: 'company/saveCompany',
       deleteCompany: 'company/deleteCompany',
+      loadAssignableUsers: 'company/loadAssignableUsers',
     }),
     async searchCompany(query) {
       if (!query) {

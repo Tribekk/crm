@@ -47,7 +47,6 @@
       <div class="col-span-2">
         <yo-ogrn
           v-model="company.entity.ogrn"
-          placeholder="Введите ОГРН"
           disabled
         />
       </div>
@@ -202,6 +201,7 @@ import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
+import {isIp} from "@app/util/helper";
 
 export default {
   name: "MainSection",
@@ -278,9 +278,11 @@ export default {
         return;
       }
       this.companies = Object.values(result).map(company => {
+        const ogrnLabel = isIp(inn) ? 'ОГРНИП' : 'ОГРН';
         return {
           id: company.id,
-          title: `${company.short_name}`,
+          title: company.short_name
+            + (company.ogrn ? ` (${ogrnLabel} ${company.ogrn})` : ''),
           full_name: company.full_name,
           ogrn: company.ogrn,
         }

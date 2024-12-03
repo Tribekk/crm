@@ -17,6 +17,7 @@
             :to="{name:'crm-deal-board', params: {id: board.id}}"
             class="box mt-4 py-4 px-8 cursor-pointer"
             tag="div"
+            :key="board.id"
           >
             <h2 class="font-medium text-base mr-auto">{{ board.title }}</h2>
           </router-link>

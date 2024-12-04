@@ -30,7 +30,7 @@ class StateManager
     {
         $status = TaskStatus::PAUSED;
 
-        return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
+        return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::EXECUTING)
             ->updateStatus($task, $status);
     }
 

@@ -118,7 +118,7 @@ export default {
     },
     targetStatusesList() {
       if (this.task.status === TaskStatus.NEW.id) {
-        return [TaskStatus.EXECUTING.shortPair()]
+        return [TaskStatus.EXECUTING.shortPair(), TaskStatus.PAUSED.shortPair()]
       }
 
       if (this.task.status === TaskStatus.EXECUTING.id) {

@@ -1,20 +1,17 @@
 <template>
   <div class="content">
+    <task-dashboards/>
     <smart-filter
       @change="filterChange"
       :list="filterList"
       :disabled="isTaskListLoading"
       ref="smartFilter"
       name="crm.tasks"
+      class="mt-4"
     />
     <div class="flex justify-space-between mt-2">
       <div class="flex gap-2">
         <div class="btn-group w-auto">
-<!--          <yo-button-->
-<!--            @click="changeListType('all')"-->
-<!--            :class-list="{'btn-primary' : listType === 'all'}"-->
-<!--            label="Все задачи"-->
-<!--          />-->
           <yo-button
             @click="changeListType('asResponsible')"
             :class-list="{'btn-primary' : listType === 'asResponsible'}"
@@ -49,20 +46,15 @@
     </div>
 
     <div class="mt-4">
-      <list
-        v-if="isListView"
-      />
-
-      <calendar-month
-        v-if="isMonthCalendarView"
-      />
+      <list v-if="isListView"/>
+      <calendar-month v-if="isMonthCalendarView"/>
     </div>
 
     <new-task ref="createTaskModal"/>
   </div>
 </template>
 <script>
-import {priceFilter, dateTimeFilter} from "@app/util/filters";
+import {dateTimeFilter, priceFilter} from "@app/util/filters";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
@@ -76,10 +68,13 @@ import {TaskStatus} from "@/js/api/Enums/EnumList";
 import List from "@app/modules/CRM/Tasks/Pages/List";
 import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth";
 import _ from 'lodash';
+import TaskDashboards from "@app/modules/CRM/Tasks/Pages/_components/TaskDashboards.vue";
+
 
 export default {
   name: "Tasks",
   components: {
+    TaskDashboards,
     CalendarMonth,
     List, Task, Modal, YoNumberItemsPerPage, YoPagination, SmartFilter, LineLoader, YoButton, NewTask
   },
@@ -167,13 +162,12 @@ export default {
     return {
       statuses: [],
       states: [],
-      loadTasksDebounced: _.debounce(this.loadTasks, 150, {trailing: true})
+      loadTasksDebounced: _.debounce(this.loadTasks, 150, {trailing: true}),
     }
   },
   async mounted() {
     this.fillViewType(this.$route.query?.viewType ?? 'list')
     this.fillListType(this.$route.query?.listType ?? 'asResponsible')
-
     await this.loadTypes()
     await this.loadTasks()
   },
@@ -222,3 +216,11 @@ export default {
   },
 }
 </script>
+
+<style scoped lang="scss">
+.dashboard {
+  .dashboard-item {
+    min-height: 300px;
+  }
+}
+</style>

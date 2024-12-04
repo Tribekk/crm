@@ -71,6 +71,10 @@ class RouteServiceProvider extends ServiceProvider
                 ->prefix('api/v1')
                 ->group(base_path('routes/api/file-cloud.php'));
 
+            Route::middleware('api')
+                ->prefix('api/v1')
+                ->group(base_path('routes/api/analytics.php'));
+
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
         });

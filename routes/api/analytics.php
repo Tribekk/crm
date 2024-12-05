@@ -8,6 +8,8 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         Route::get('/created-bids', [AnalyticsController::class, 'getCreatedBids'])->name('created-bids');
         Route::get('/created-bids/report', [AnalyticsController::class, 'getCreatedBidsReport'])->name('created-bids');
         Route::get('/issued-bg', [AnalyticsController::class, 'getIssuedBg'])->name('issued-bg');
+        Route::get('/issued-bg/report', [AnalyticsController::class, 'getIssuedBgReport'])->name('issued-bg');
         Route::get('/advertising-traffic', [AnalyticsController::class, 'getAdvertisingTraffic'])->name('advertising-traffic');
+        Route::get('/advertising-traffic/report', [AnalyticsController::class, 'getAdvertisingTrafficReport'])->name('advertising-traffic');
     });
 });

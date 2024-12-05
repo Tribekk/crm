@@ -23,4 +23,43 @@ export default class ApiAnalytics {
     return Server.downloadUrl('api/v1/analytics/created-bids/report', filter)
   }
 
+  /**
+   * Аналитика "Выданные гарантии"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getIssuedBg(filter) {
+    return await Server.getSerializer('v1/analytics/issued-bg', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Выданные гарантии"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getIssuedBgReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/issued-bg/report', filter)
+  }
+
+  /**
+   * Аналитика "Рекламный трафик"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getAdvertisingTraffic(filter) {
+    return await Server.getSerializer('v1/analytics/advertising-traffic', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Рекламный трафик"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getAdvertisingTrafficReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/advertising-traffic/report', filter)
+  }
 }

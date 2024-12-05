@@ -14,4 +14,13 @@ export default class ApiAnalytics {
     })
   }
 
+  /**
+   * Excel "Созданные заявки"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getCreatedBidsReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/created-bids/report', filter)
+  }
+
 }

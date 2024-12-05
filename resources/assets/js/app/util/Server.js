@@ -82,7 +82,9 @@ export default class Server {
       });
   }
 
-  static downloadUrl(endpoint) {
-    return endpoint;
+  static downloadUrl(endpoint, params) {
+    if (!params) return endpoint;
+    endpoint = !/^\//.test(endpoint) ? `/${endpoint}` : endpoint
+    return `${endpoint}?` + qs.stringify(params);
   }
 }

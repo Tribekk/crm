@@ -1,5 +1,5 @@
 <template>
-  <header class="app-header">
+  <header class="app-header no-print">
     <div class="app-header-wrapper">
       <div class="app-header-block">
         <div class="app-header-content">

@@ -20,10 +20,7 @@ class AnalyticsController extends Controller
      */
     public function getCreatedBids(CreatedBidsRequest $request, CreatedDealsRepository $repository): JsonResponse
     {
-        return ApiResponse::success([
-            'departments' => $repository->analyticsGroupByDepartments($request->transform()),
-            'total' => $repository->analyticsTotal($request->transform()),
-        ]);
+        return ApiResponse::success($repository->analyticsGroupByDepartments($request->transform()));
     }
 
     /**

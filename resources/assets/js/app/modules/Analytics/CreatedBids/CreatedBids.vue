@@ -1,5 +1,5 @@
 <template>
-  <div class="content">
+  <div class="content content_full-width">
     <div class="page-head-card">
       <return-route route="analytics" title="Аналитика"/>
       <h1 class="dashboard-title">
@@ -23,9 +23,10 @@
           {{ month.title }}
         </button>
       </div>
-      <div class="alert alert-secondary  mt-4">
+      <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
+      <created-bids-table v-else :data="data" />
     </div>
   </div>
 </template>
@@ -36,10 +37,11 @@ import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
+import CreatedBidsTable from "@app/modules/Analytics/CreatedBids/CreatedBidsTable.vue";
 
 export default {
   name: "CreatedBids",
-  components: {YoSelect, ReturnRoute},
+  components: {CreatedBidsTable, YoSelect, ReturnRoute},
   data() {
     return {
       filter: {
@@ -51,8 +53,8 @@ export default {
         2020, 2021, 2022, 2023, 2024
       ],
       data: {
-        departments: {}
-      }
+        items: [],
+      },
     };
   },
   created() {
@@ -61,11 +63,14 @@ export default {
     }
     this.getData();
   },
-  computed: {},
+  computed: {
+    isEmpty() {
+      return this.data.items.length === 0;
+    },
+  },
   methods: {
     async getData() {
       const response = await ApiAnalytics.getCreatedBids(this.filter);
-      console.log(response);
       this.data = { ...response };
     },
     changeYear() {

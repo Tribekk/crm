@@ -45,6 +45,7 @@ use Illuminate\Support\Collection;
  * @property boolean $has_been_in_analytics Была в отделе аналитики
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ * @property Carbon $paid_for
  *
  * @property-read CrmCompany $company
  * @property-read CrmBoard $board

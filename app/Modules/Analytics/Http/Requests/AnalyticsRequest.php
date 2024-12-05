@@ -5,7 +5,7 @@ namespace App\Modules\Analytics\Http\Requests;
 use App\Modules\Analytics\Dto\FilterDTO;
 use Illuminate\Foundation\Http\FormRequest;
 
-class CreatedBidsRequest extends FormRequest
+class AnalyticsRequest extends FormRequest
 {
     public function rules(): array
     {

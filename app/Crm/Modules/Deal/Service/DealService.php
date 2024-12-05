@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Deal\Service;
 
+use App\Crm\Enums\ActiveClientState;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Company\Service\CompanyService;
 use App\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
@@ -14,6 +15,7 @@ use App\Crm\Modules\Deal\Events\DealCreated;
 use App\Crm\Modules\Deal\Events\DealUpdated;
 use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Models\Documents\DocumentFile;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
@@ -40,7 +42,6 @@ class DealService
     public function update(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         $deal->stackEvent(new DealUpdated($deal, $dto->currentUser->id));
-
         return $this->performUpdate($deal, $dto);
     }
 
@@ -108,6 +109,12 @@ class DealService
     private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         $company = $this->companyService->updateOrCreate($dto->toSaveCompanyDto());
+
+        if ($dto->state !== $deal->state) {
+            if ($dto->state === ActiveClientState::PAID->value) {
+                $deal->paid_for = Carbon::now();
+            }
+        }
 
         $deal->title = $dto->title;
         $deal->exec_sum = $dto->exec_sum;

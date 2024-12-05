@@ -4,10 +4,11 @@ namespace App\Modules\Analytics\Http\Controllers;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Modules\Analytics\Http\Requests\CreatedBidsRequest;
+use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
 use App\Modules\Analytics\Repository\CreatedDealsRepository;
-use App\Modules\Analytics\Service\Report\AnalyticsReportService;
+use App\Modules\Analytics\Repository\PaidDealsRepository;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
 use Illuminate\Http\JsonResponse;
 use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
@@ -18,12 +19,12 @@ class AnalyticsController extends Controller
     /**
      * Аналитика: Созданные заявки
      *
-     * @param CreatedBidsRequest     $request
+     * @param AnalyticsRequest       $request
      * @param CreatedDealsRepository $repository
      *
      * @return JsonResponse
      */
-    public function getCreatedBids(CreatedBidsRequest $request, CreatedDealsRepository $repository): JsonResponse
+    public function getCreatedBids(AnalyticsRequest $request, CreatedDealsRepository $repository): JsonResponse
     {
         return ApiResponse::success($repository->analyticsGroupByDepartments($request->transform()));
     }
@@ -31,7 +32,7 @@ class AnalyticsController extends Controller
     /**
      * Отчет: Созданные заявки
      *
-     * @param CreatedBidsRequest                $request
+     * @param AnalyticsRequest                  $request
      * @param CreatedDealsRepository            $repository
      * @param CreatedBidsAnalyticsReportService $reportService
      *
@@ -40,8 +41,8 @@ class AnalyticsController extends Controller
      * @throws WriterNotOpenedException
      */
     public function getCreatedBidsReport(
-        CreatedBidsRequest $request,
-        CreatedDealsRepository $repository,
+        AnalyticsRequest                  $request,
+        CreatedDealsRepository            $repository,
         CreatedBidsAnalyticsReportService $reportService
     ): void
     {
@@ -54,11 +55,38 @@ class AnalyticsController extends Controller
     /**
      * Аналитика: Выданные заявки
      *
+     * @param AnalyticsRequest    $request
+     * @param PaidDealsRepository $repository
+     *
      * @return JsonResponse
      */
-    public function getIssuedBg(): JsonResponse
+    public function getIssuedBg(AnalyticsRequest $request, PaidDealsRepository $repository): JsonResponse
     {
-        return ApiResponse::success([]);
+        return ApiResponse::success($repository->analyticsGroupByDepartments($request->transform()));
+    }
+
+    /**
+     * Отчет: Выданные заявки
+     *
+     * @param AnalyticsRequest                  $request
+     * @param PaidDealsRepository               $repository
+     * @param CreatedBidsAnalyticsReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws InvalidArgumentException
+     * @throws WriterNotOpenedException
+     */
+    public function getIssuedBgReport(
+        AnalyticsRequest               $request,
+        PaidDealsRepository            $repository,
+        IssuedBgAnalyticsReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            collect($repository->analyticsGroupByDepartments($request->transform()))->toArray(),
+            'Выданные гарантии'
+        );
     }
 
     /**
@@ -69,5 +97,29 @@ class AnalyticsController extends Controller
     public function getAdvertisingTraffic(): JsonResponse
     {
         return ApiResponse::success([]);
+    }
+
+    /**
+     * Отчет: Рекламный трафик
+     *
+     * @param AnalyticsRequest                  $request
+     * @param CreatedDealsRepository            $repository
+     * @param CreatedBidsAnalyticsReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws InvalidArgumentException
+     * @throws WriterNotOpenedException
+     */
+    public function getAdvertisingTrafficReport(
+        AnalyticsRequest                  $request,
+        CreatedDealsRepository            $repository,
+        CreatedBidsAnalyticsReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            collect($repository->analyticsGroupByDepartments($request->transform()))->toArray(),
+            'Созданные заявки'
+        );
     }
 }

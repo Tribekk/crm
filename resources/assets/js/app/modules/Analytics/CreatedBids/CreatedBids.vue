@@ -73,8 +73,10 @@ export default {
   },
   methods: {
     async getData() {
+      this.$loader.show();
       const response = await ApiAnalytics.getCreatedBids(this.filter);
       this.data = {...response};
+      this.$loader.hide();
     },
     changeYear() {
       localStorage.setItem('analytics.created-bids.filter', JSON.stringify(this.filter));

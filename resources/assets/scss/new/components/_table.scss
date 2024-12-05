@@ -240,8 +240,25 @@
   border-collapse: collapse;
   td {
     padding: 4px 8px;
-    border: 1px solid rgb(var(--color-gray-300));
+    border-bottom-width: 0;
+    border-top: 1px solid rgb(var(--color-gray-300));
+    border-left: 1px solid rgb(var(--color-gray-300));
     white-space: nowrap;
+  }
+  tr {
+    &.interactive {
+      cursor: pointer;
+      background-color: rgb(var(--color-gray-200));
+      &:hover {
+        background-color: rgb(var(--color-gray-200) / .9);
+      }
+      &.even {
+        background-color: rgb(var(--color-gray-300));
+        &:hover {
+          background-color: rgb(var(--color-gray-300) / .8);
+        }
+      }
+    }
   }
 }
 

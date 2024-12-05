@@ -32,7 +32,7 @@
               <div
                 class=" image-fit rounded-md overflow-hidden before:block before:absolute before:w-full before:h-full before:top-0 before:left-0 before:z-10 before:bg-gradient-to-t before:from-black before:to-black/10"
               >
-                <img alt="Logo" class="rounded-md img-cover" :src="news.banners['256x256'].path">
+                <img alt="Logo" class="rounded-md" :src="news.banners['256x256'].path">
               </div>
               <div class="text-slate-600 dark:text-slate-500 mt-5">
                 <div class="flex items-center">

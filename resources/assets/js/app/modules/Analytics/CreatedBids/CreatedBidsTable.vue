@@ -4,85 +4,85 @@
       <thead>
       <tr>
         <td rowspan="3"></td>
-        <td colspan="4">Все заявки</td>
-        <td colspan="4">Была оплата</td>
-        <td colspan="4">Вернувшийся</td>
-        <td colspan="4">Новые клиенты</td>
-        <td colspan="10">Продукты</td>
-        <td colspan="12">Источник</td>
-        <td colspan="10">Диапазон продукта</td>
+        <td colspan="4" class="color-orange-50">Все заявки</td>
+        <td colspan="4" class="color-green-50">Была оплата</td>
+        <td colspan="4" class="color-orange-50">Вернувшийся</td>
+        <td colspan="4" class="color-green-50">Новые клиенты</td>
+        <td colspan="10" class="color-orange-50">Продукты</td>
+        <td colspan="12" class="color-green-50">Источник</td>
+        <td colspan="10" class="color-orange-50">Диапазон продукта</td>
       </tr>
       <tr>
-        <td rowspan="2">Кол-во</td>
-        <td rowspan="2">Сумма БГ</td>
-        <td rowspan="2">Сумма кредита</td>
-        <td rowspan="2">Бюджет</td>
-        <td rowspan="2">Кол-во</td>
-        <td rowspan="2">Сумма БГ</td>
-        <td rowspan="2">Сумма кредита</td>
-        <td rowspan="2">Бюджет</td>
-        <td rowspan="2">Кол-во</td>
-        <td rowspan="2">Сумма БГ</td>
-        <td rowspan="2">Сумма кредита</td>
-        <td rowspan="2">Бюджет</td>
-        <td rowspan="2">Кол-во</td>
-        <td rowspan="2">Сумма БГ</td>
-        <td rowspan="2">Сумма кредита</td>
-        <td rowspan="2">Бюджет</td>
-        <td colspan="2">44 ФЗ /615 ФЗ</td>
-        <td colspan="2">223 ФЗ</td>
-        <td colspan="2">КБГ</td>
-        <td colspan="2">Кредит</td>
-        <td colspan="2">ТЗ</td>
-        <td colspan="2">Агенты</td>
-        <td colspan="2">Рекомендация</td>
-        <td colspan="2">Холодный обзвон</td>
-        <td colspan="2">Прямой</td>
-        <td colspan="2">Вход</td>
-        <td colspan="2">ТС</td>
-        <td colspan="2">до 1 млн. руб</td>
-        <td colspan="2">от 1 до 10 млн. руб</td>
-        <td colspan="2">от 10 до 30 млн. руб</td>
-        <td colspan="2">от 30 до 50 млн. руб</td>
-        <td colspan="2">более 50 млн. руб</td>
+        <td rowspan="2" class="color-orange-20">Кол-во</td>
+        <td rowspan="2" class="color-orange-20">Сумма БГ</td>
+        <td rowspan="2" class="color-orange-20">Сумма кредита</td>
+        <td rowspan="2" class="color-orange-20">Бюджет</td>
+        <td rowspan="2" class="color-green-20">Кол-во</td>
+        <td rowspan="2" class="color-green-20">Сумма БГ</td>
+        <td rowspan="2" class="color-green-20">Сумма кредита</td>
+        <td rowspan="2" class="color-green-20">Бюджет</td>
+        <td rowspan="2" class="color-orange-20">Кол-во</td>
+        <td rowspan="2" class="color-orange-20">Сумма БГ</td>
+        <td rowspan="2" class="color-orange-20">Сумма кредита</td>
+        <td rowspan="2" class="color-orange-20">Бюджет</td>
+        <td rowspan="2" class="color-green-20">Кол-во</td>
+        <td rowspan="2" class="color-green-20">Сумма БГ</td>
+        <td rowspan="2" class="color-green-20">Сумма кредита</td>
+        <td rowspan="2" class="color-green-20">Бюджет</td>
+        <td colspan="2" class="color-orange-20">44 ФЗ /615 ФЗ</td>
+        <td colspan="2" class="color-orange-20">223 ФЗ</td>
+        <td colspan="2" class="color-orange-20">КБГ</td>
+        <td colspan="2" class="color-orange-20">Кредит</td>
+        <td colspan="2" class="color-orange-20">ТЗ</td>
+        <td colspan="2" class="color-green-20">Агенты</td>
+        <td colspan="2" class="color-green-20">Рекомендация</td>
+        <td colspan="2" class="color-green-20">Холодный обзвон</td>
+        <td colspan="2" class="color-green-20">Прямой</td>
+        <td colspan="2" class="color-green-20">Вход</td>
+        <td colspan="2" class="color-green-20">ТС</td>
+        <td colspan="2" class="color-orange-20">до 1 млн. руб</td>
+        <td colspan="2" class="color-orange-20">от 1 до 10 млн. руб</td>
+        <td colspan="2" class="color-orange-20">от 10 до 30 млн. руб</td>
+        <td colspan="2" class="color-orange-20">от 30 до 50 млн. руб</td>
+        <td colspan="2" class="color-orange-20">более 50 млн. руб</td>
       </tr>
       <tr>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
-        <td>Кол-во</td>
-        <td>Бюджет</td>
+        <td class="color-orange-20">Кол-во</td>
+        <td class="color-orange-20">Бюджет</td>
+        <td class="color-orange-20">Кол-во</td>
+        <td class="color-orange-20">Бюджет</td>
+        <td class="color-orange-20">Кол-во</td>
+        <td class="color-orange-20">Бюджет</td>
+        <td class="color-orange-20">Кол-во</td>
+        <td class="color-orange-20">Бюджет</td>
+        <td class="color-orange-20">Кол-во</td>
+        <td class="color-orange-20">Бюджет</td>
+        <td class="color-green-20">Кол-во</td>
+        <td class="color-green-20">Бюджет</td>
+        <td class="color-green-20">Кол-во</td>
+        <td class="color-green-20">Бюджет</td>
+        <td class="color-green-20">Кол-во</td>
+        <td class="color-green-20">Бюджет</td>
+        <td class="color-green-20">Кол-во</td>
+        <td class="color-green-20">Бюджет</td>
+        <td class="color-green-20">Кол-во</td>
+        <td class="color-green-20">Бюджет</td>
+        <td class="color-green-20">Кол-во</td>
+        <td class="color-green-20">Бюджет</td>
+        <td class="color-orange-20">Кол-во</td>
+        <td class="color-orange-20">Бюджет</td>
+        <td class="color-orange-20">Кол-во</td>
+        <td class="color-orange-20">Бюджет</td>
+        <td class="color-orange-20">Кол-во</td>
+        <td class="color-orange-20">Бюджет</td>
+        <td class="color-orange-20">Кол-во</td>
+        <td class="color-orange-20">Бюджет</td>
+        <td class="color-orange-20">Кол-во</td>
+        <td class="color-orange-20">Бюджет</td>
       </tr>
       </thead>
       <tbody>
-      <tr>
+      <tr class="bg-primary cursor-pointer">
         <td>ВСЕГО ПО КОМПАНИИ:</td>
         <td>{{ data.deals_count | priceFilter }}</td>
         <td>{{ data.deals_exec_sum | priceFilter }}</td>
@@ -134,11 +134,13 @@
         <td>{{ data.deals_more_than_50_m_budget_company | priceFilter }}</td>
       </tr>
       <template v-for="(department, i) in data.items">
-        <tr :key="i">
-          <td class="flex items-center gap-2">
-            <i class="pi pi-minus-circle cursor-pointer" v-if="isShow(department)" @click="hideDepartment(department)"/>
-            <i class="pi pi-plus-circle cursor-pointer" v-else @click="showDepartment(department)"/>
-            {{ department.title ?? 'Не указан' }}
+        <tr :key="i" class="bg-primary-80 cursor-pointer">
+          <td>
+            <div class="flex items-center gap-2">
+              <i class="pi pi-minus-circle cursor-pointer" v-if="isShow(department)" @click="hideDepartment(department)"/>
+              <i class="pi pi-plus-circle cursor-pointer" v-else @click="showDepartment(department)"/>
+              {{ department.title ?? 'Не указан' }}
+            </div>
           </td>
           <td>{{ department.deals_count | priceFilter }}</td>
           <td>{{ department.deals_exec_sum | priceFilter }}</td>
@@ -189,7 +191,12 @@
           <td>{{ department.deals_more_than_50_m_count | priceFilter }}</td>
           <td>{{ department.deals_more_than_50_m_budget_company | priceFilter }}</td>
         </tr>
-        <tr v-for="(manager, j) in department.items" v-show="isShow(department)">
+        <tr
+          v-for="(manager, j) in department.items"
+          v-show="isShow(department)"
+          class="interactive"
+          :class="{'even': (j % 2 === 0)}"
+        >
           <td>{{ manager.title ?? 'Не указан' }}</td>
           <td>{{ manager.deals_count | priceFilter }}</td>
           <td>{{ manager.deals_exec_sum | priceFilter }}</td>

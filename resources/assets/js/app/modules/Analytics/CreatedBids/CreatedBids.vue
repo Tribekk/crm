@@ -9,7 +9,7 @@
     <div class="mt-4">
       <div class="flex items-center justify-end no-print">
         <yo-select :list="years" v-model="filter.year" @change="changeYear"/>
-        <button class="btn ml-2"><i class="pi pi-download mr-2"></i>Excel</button>
+        <a class="btn ml-2" :href="excel"><i class="pi pi-download mr-2"></i>Excel</a>
         <button class="btn ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
       </div>
       <div class="flex items-center justify-end gap-1 mt-2 no-print">
@@ -26,7 +26,7 @@
       <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
-      <created-bids-table v-else :data="data" />
+      <created-bids-table v-else :data="data"/>
     </div>
   </div>
 </template>
@@ -67,11 +67,14 @@ export default {
     isEmpty() {
       return this.data.items.length === 0;
     },
+    excel() {
+      return ApiAnalytics.getCreatedBidsReport(this.filter);
+    },
   },
   methods: {
     async getData() {
       const response = await ApiAnalytics.getCreatedBids(this.filter);
-      this.data = { ...response };
+      this.data = {...response};
     },
     changeYear() {
       localStorage.setItem('analytics.created-bids.filter', JSON.stringify(this.filter));
@@ -92,7 +95,9 @@ export default {
 
 <style scoped lang="scss">
 @media print {
-  @page { size: landscape; }
+  @page {
+    size: landscape;
+  }
 }
 </style>
 

@@ -44,15 +44,6 @@ let CreateLeasing = () => import ('@app/Page/Bid/Create/CreateCredit/Leasing/Cre
 let CreateCraudCredit = () => import ('@app/Page/Bid/Create/CreateCredit/CraudCredit/CreateCredit.vue');
 let EntitiesIndex = () => import ('@app/modules/Base/Entities/Index.vue');
 let EntityDetails = () => import ('@app/modules/Base/Entities/EntityDashboard/Index.vue');
-
-let AgentsIndex = () => import ('@app/Page/Agents/List/Index.vue');
-let CreateAgentsIndex = () => import ('@app/Page/Agents/Create/Index.vue');
-let AgentsShow = () => import ('@app/Page/Agents/Show/Index.vue');
-let AgentsShowProfile = () => import ('@app/Page/Agents/Show/page/Profile/Index.vue');
-let AgentsShowProfileBasicInfo = () => import ('@app/Page/Agents/Show/page/Profile/BasicInfo.vue');
-let AgentsShowActsByAgent = () => import ('@app/Page/Agents/Show/page/Acts.vue');
-let AgentsShowAnalytics = () => import ('@app/Page/Agents/Show/page/Analytics/Index.vue');
-
 const Properties = () => import('@app/Page/ProjectSettings/Properties/Index.vue')
 const Directories = () => import('@app/Page/ProjectSettings/Directories/Directories')
 const DirectorDepartments = () => import('@app/Page/ProjectSettings/Directories/Departments')
@@ -113,6 +104,11 @@ const BrokerCompanySeller = () => import("@app/modules/Broker/Companies/CompanyS
 const BrokerCompanyScoring = () => import("@app/modules/Broker/Companies/CompanyScoring.vue");
 const BrokerWinners = () => import("@app/modules/Broker/Winners/Winners.vue");
 const BrokerWinner = () => import("@app/modules/Broker/Winners/Winner.vue");
+// Аналитика
+const Analytics = () => import('@app/modules/Analytics')
+const AnalyticsCreatedBids = () => import('@app/modules/Analytics/CreatedBids')
+const AnalyticsIssuedBg = () => import('@app/modules/Analytics/IssuedBg')
+const AnalyticsAdvertisingTraffic = () => import('@app/modules/Analytics/AdvertisingTraffic')
 
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
@@ -524,77 +520,6 @@ const router = new Router({
         meta: {
           title: "Клиенты"
         },
-      },
-      {
-        name: "agents-index",
-        path: "/agents",
-        component: AgentsIndex,
-        meta: {
-          auth: true,
-          title: "Агенты",
-          permissions: ["agents.read"]
-        }
-      },
-      {
-        name: "agents-create",
-        path: "/agents/create",
-        component: CreateAgentsIndex,
-        meta: {
-          auth: true,
-          title: "Создание агента",
-          permissions: ["agents.create"]
-        }
-      },
-      {
-        name: "agents-view",
-        path: "/agents/:id",
-        component: AgentsShow,
-        meta: {
-          auth: true,
-          title: "Агент",
-          permissions: ["agents.read"]
-        },
-        children: [
-          {
-            path: "",
-            redirect: {name: "agents-view-analytics"}
-          },
-          {
-            path: "/",
-            redirect: {name: "agents-view-analytics"}
-          },
-          {
-            path: "profile",
-            name: "agents-view-profile",
-            component: AgentsShowProfile,
-            children: [
-              {
-                path: "",
-                redirect: {name: "agents-view-profile-basic"}
-              },
-              {
-                path: "/",
-                redirect: {name: "agents-view-profile-basic"}
-              },
-              {
-                path: "basic",
-                name: "agents-view-profile-basic",
-                component: AgentsShowProfileBasicInfo,
-              },
-            ]
-          },
-          {
-            path: "acts",
-            name: "agents-view-act",
-            component: AgentsShowActsByAgent,
-            permissions: ["agent-acts.read"]
-          },
-          {
-            path: "analytics",
-            name: "agents-view-analytics",
-            component: AgentsShowAnalytics
-          },
-        ]
       },
       {
         name: "employees-index",
@@ -1032,6 +957,43 @@ const router = new Router({
           },
         ]
       },
+      // Аналитика
+      {
+        name: "analytics",
+        path: "/analytics",
+        component: Analytics,
+        meta: {
+          title: "Аналитика",
+        },
+      },
+      {
+        name: "analytics-created-bids",
+        path: "/analytics/created-bids",
+        component: AnalyticsCreatedBids,
+        meta: {
+          title: "Созданные заявки",
+          parents: ['analytics']
+        },
+      },
+      {
+        name: "analytics-issued-bg",
+        path: "/analytics/issued-bg",
+        component: AnalyticsIssuedBg,
+        meta: {
+          title: "Выданные гарантии",
+          parents: ['analytics']
+        },
+      },
+      {
+        name: "analytics-advertising-traffic",
+        path: "/analytics/advertising-traffic",
+        component: AnalyticsAdvertisingTraffic,
+        meta: {
+          title: "Рекламный трафик",
+          parents: ['analytics']
+        },
+      },
+
       {
         path: "/error/session-already-exists",
         component: ErrorSessionAlreadyExists,

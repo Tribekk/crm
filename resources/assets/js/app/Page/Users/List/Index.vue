@@ -177,18 +177,6 @@ export default {
   async created() {
     this.blockWatcher = true;
     this.loadRoleList();
-    /*const localFilter = JSON.parse(localStorage.getItem(this.cacheName + '.filter'));
-     const localSort = JSON.parse(localStorage.getItem(this.cacheName + '.sort'));
-
-     this.filter.email = localFilter?.email || this.filter.email;
-     this.filter.name = localFilter?.name || this.filter.name;
-     this.filter.hideBlock = localFilter?.hideBlock || this.filter.hideBlock;
-     this.filter.roles = localFilter?.roles || this.filter.roles;
-     this.filter.types = localFilter?.types || this.filter.types;
-
-     this.sort = localSort ? {...localSort} : {...this.defaultSort};
-
-     this.synchronizeQueryFilter();*/
     await this.loadItems()
     this.blockWatcher = false;
   },

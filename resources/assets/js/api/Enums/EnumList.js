@@ -1,6 +1,21 @@
 import AbstractEnum from './AbstractEnum';
 import UserTypes from './UserTypeEnum';
 
+class MonthsEnum extends AbstractEnum {
+  static JANUARY = new MonthsEnum(1, 'Январь');
+  static FEBRUARY = new MonthsEnum(2, 'Февраль');
+  static MARCH = new MonthsEnum(3, 'Март');
+  static APRIL = new MonthsEnum(4, 'Апрель');
+  static MAY = new MonthsEnum(5, 'Май');
+  static JUNE = new MonthsEnum(6, 'Июнь');
+  static JULY = new MonthsEnum(7, 'Июль');
+  static AUGUST = new MonthsEnum(8, 'Август');
+  static SEPTEMBER = new MonthsEnum(9, 'Сентябрь');
+  static OCTOBER = new MonthsEnum(10, 'Октябрь');
+  static NOVEMBER = new MonthsEnum(11, 'Ноябрь');
+  static DECEMBER = new MonthsEnum(12, 'Декабрь');
+}
+
 class DocumentTypeEnum extends AbstractEnum {
   static PASSPORT = new DocumentTypeEnum('PASSPORT', 'Паспорт');
   static MIGRATION = new DocumentTypeEnum('MIGRATION', 'Миграционная карта');
@@ -301,6 +316,7 @@ class TaskLogEventType extends AbstractEnum {
 }
 
 export {
+  MonthsEnum,
   DocumentTypeEnum,
   BidStatusEnum,
   BidTypeEnum,

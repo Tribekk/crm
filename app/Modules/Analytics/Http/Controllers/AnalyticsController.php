@@ -13,13 +13,17 @@ class AnalyticsController extends Controller
     /**
      * Аналитика: Созданные заявки
      *
-     * @param CreatedBidsRequest $request
+     * @param CreatedBidsRequest     $request
+     * @param CreatedDealsRepository $repository
      *
      * @return JsonResponse
      */
     public function getCreatedBids(CreatedBidsRequest $request, CreatedDealsRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success([
+            'departments' => $repository->analyticsGroupByDepartments($request->transform()),
+            'total' => $repository->analyticsTotal($request->transform()),
+        ]);
     }
 
     /**

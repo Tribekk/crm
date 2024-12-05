@@ -137,8 +137,8 @@
         <tr :key="i" class="bg-primary-80 cursor-pointer">
           <td>
             <div class="flex items-center gap-2">
-              <i class="pi pi-minus-circle cursor-pointer" v-if="isShow(department)" @click="hideDepartment(department)"/>
-              <i class="pi pi-plus-circle cursor-pointer" v-else @click="showDepartment(department)"/>
+              <i class="pi pi-minus-circle cursor-pointer no-print" v-if="isShow(department)" @click="hideDepartment(department)"/>
+              <i class="pi pi-plus-circle cursor-pointer no-print" v-else @click="showDepartment(department)"/>
               {{ department.title ?? 'Не указан' }}
             </div>
           </td>

@@ -1,18 +1,18 @@
 <template>
   <div class="content content_full-width">
     <div class="page-head-card">
-      <return-route route="analytics" title="Аналитика"/>
+      <return-route class="no-print" route="analytics" title="Аналитика"/>
       <h1 class="dashboard-title">
         Созданные заявки
       </h1>
     </div>
     <div class="mt-4">
-      <div class="flex items-center justify-end">
+      <div class="flex items-center justify-end no-print">
         <yo-select :list="years" v-model="filter.year" @change="changeYear"/>
         <button class="btn ml-2"><i class="pi pi-download mr-2"></i>Excel</button>
-        <button class="btn ml-2"><i class="pi pi-print mr-2"></i>Печать</button>
+        <button class="btn ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
       </div>
-      <div class="flex items-center justify-end gap-1 mt-2">
+      <div class="flex items-center justify-end gap-1 mt-2 no-print">
         <button
           v-for="month in months"
           :key="month.id"
@@ -83,6 +83,16 @@ export default {
       };
       localStorage.setItem('analytics.created-bids.filter', JSON.stringify(this.filter));
     },
+    print() {
+      window.print();
+    },
   },
 }
 </script>
+
+<style scoped lang="scss">
+@media print {
+  @page { size: landscape; }
+}
+</style>
+

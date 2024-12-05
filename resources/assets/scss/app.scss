@@ -256,4 +256,10 @@ html.dark, .dark body {
   }
 }
 
+@media print {
+  .no-print {
+    display: none;
+  }
+}
+
 @import "new-design/main";

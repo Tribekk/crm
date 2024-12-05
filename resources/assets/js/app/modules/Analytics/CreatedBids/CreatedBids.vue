@@ -78,6 +78,7 @@ export default {
     },
     changeYear() {
       localStorage.setItem('analytics.created-bids.filter', JSON.stringify(this.filter));
+      this.getData();
     },
     changeMonth(month) {
       this.filter = {
@@ -85,6 +86,7 @@ export default {
         month
       };
       localStorage.setItem('analytics.created-bids.filter', JSON.stringify(this.filter));
+      this.getData();
     },
     print() {
       window.print();

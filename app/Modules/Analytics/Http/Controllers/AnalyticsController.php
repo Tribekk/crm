@@ -6,7 +6,9 @@ use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
 use App\Modules\Analytics\Repository\CreatedDealsRepository;
+use App\Modules\Analytics\Repository\EntrySourceTypeDealsRepository;
 use App\Modules\Analytics\Repository\PaidDealsRepository;
+use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
 use Illuminate\Http\JsonResponse;
@@ -92,9 +94,12 @@ class AnalyticsController extends Controller
     /**
      * Аналитика: Рекламный трафик
      *
+     * @param AnalyticsRequest               $request
+     * @param EntrySourceTypeDealsRepository $repository
+     *
      * @return JsonResponse
      */
-    public function getAdvertisingTraffic(AnalyticsRequest $request, PaidDealsRepository $repository): JsonResponse
+    public function getAdvertisingTraffic(AnalyticsRequest $request, EntrySourceTypeDealsRepository $repository): JsonResponse
     {
         return ApiResponse::success($repository->analyticsGroupByDepartments($request->transform()));
     }
@@ -102,9 +107,9 @@ class AnalyticsController extends Controller
     /**
      * Отчет: Рекламный трафик
      *
-     * @param AnalyticsRequest                  $request
-     * @param CreatedDealsRepository            $repository
-     * @param CreatedBidsAnalyticsReportService $reportService
+     * @param AnalyticsRequest                         $request
+     * @param EntrySourceTypeDealsRepository           $repository
+     * @param AdvertisingTrafficAnalyticsReportService $reportService
      *
      * @return void
      * @throws IOException
@@ -112,9 +117,9 @@ class AnalyticsController extends Controller
      * @throws WriterNotOpenedException
      */
     public function getAdvertisingTrafficReport(
-        AnalyticsRequest                  $request,
-        CreatedDealsRepository            $repository,
-        CreatedBidsAnalyticsReportService $reportService
+        AnalyticsRequest                         $request,
+        EntrySourceTypeDealsRepository           $repository,
+        AdvertisingTrafficAnalyticsReportService $reportService
     ): void
     {
         $reportService->download(

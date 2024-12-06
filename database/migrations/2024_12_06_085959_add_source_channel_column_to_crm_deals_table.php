@@ -13,8 +13,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('crm_deals', function (Blueprint $table) {
-            $table->string('source_channel')->default('MANAGER')->nullable()->comment('Канал источника');
+            $table->string('source_channel')->nullable()->comment('Канал источника');
         });
+        DB::update("UPDATE crm_deals SET source_channel = 'MANAGER' WHERE source_type = 'ENTRY'");
     }
 
     /**

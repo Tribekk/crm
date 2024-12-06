@@ -81,12 +81,13 @@
           :list="DealSourceType.forSelect()"
           class="col-span-2"
           placeholder="Выберите источник"
+          @change="dealSourceTypeChange"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400">
         Канал источника
       </div>
-      <div class="col-span-2">
+      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-2">
         <yo-select
           v-model="deal.sourceChannel"
           :list="DealSourceChannel.forSelect()"
@@ -292,6 +293,9 @@ export default {
       loadDealHistory: 'deal/loadDealHistory',
       deleteDeal: 'deal/deleteDeal',
     }),
+    dealSourceTypeChange() {
+      this.deal.sourceChannel = this.deal.sourceType === DealSourceType.ENTRY.id ? DealSourceChannel.MANAGER.id : null;
+    },
     companyOnChange(company) {
       this.deal.company = {
         ...this.deal.company,

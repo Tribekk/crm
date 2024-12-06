@@ -11,41 +11,37 @@ class CreatedBidsAnalyticsReportService extends AbstractAnalyticsReportService
     protected array $width = [
         30,
         10, 20, 20, 20,
-        10, 20, 20, 20,
-        10, 20, 20, 20,
-        10, 20, 20, 20, // 17
-        10, 20, 10, 20, 10, 20, 10, 20, 10, 20, // 27
-        10, 20, 10, 20, 10, 20, 10, 20, 10, 20, 10, 20, // 39
-        10, 20, 10, 20, 10, 20, 10, 20, 10, 20, // 49
+        15, 20, 20, 20,
+        15, 20, 20, 20,
+        15, 20, 20, 20, // 17
+        22, 22, 15, 20, 15, 22, 15, 20, 15, 20, // 27
+        20, 20, 25, 25, 25, 25, 20, 25, 20, 25, 20, 25, // 39
+        15, 20, 15, 20, 15, 20, 15, 20, 20, 20, // 49
     ];
 
     protected array $headers = [
         [
-            null,
-            'Все заявки', null, null, null,
-            'Была оплата', null, null, null,
-            'Вернувшийся', null, null, null,
-            'Новые клиенты', null, null, null,
-            'Продукты', null, null, null, null, null, null, null, null, null,
-            'Источник', null, null, null, null, null, null, null, null, null, null, null,
-            'Диапазон продукта', null, null, null, null, null, null, null, null, null,
-        ],
-        [
-            null,
-            'Кол-во', 'Сумма БГ', 'Сумма кредита', 'Бюджет',
-            'Кол-во', 'Сумма БГ', 'Сумма кредита', 'Бюджет',
-            'Кол-во', 'Сумма БГ', 'Сумма кредита', 'Бюджет',
-            'Кол-во', 'Сумма БГ', 'Сумма кредита', 'Бюджет',
-            '44 ФЗ /615 ФЗ', null, '223 ФЗ', null, 'КБГ', null, 'Кредит', null, 'ТЗ', null,
-            'Агенты', null, 'Рекомендация', null, 'Холодный обзвон', null, 'Прямой', null, 'Вход', null, 'ТС', null,
-            'до 1 млн. руб', null, 'от 1 до 10 млн. руб', null, 'от 10 до 30 млн. руб', null, 'от 30 до 50 млн. руб', null, 'более 50 млн. руб', null,
-        ],
-        [
-            null,
-            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-            'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет',
-            'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет',
-            'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет', 'Кол-во', 'Бюджет',
+            "Подразделение / Менеджер",
+            "Все заявки,\nКол-во", "Все заявки,\nСумма БГ", "Все заявки,\nСумма кредита", "Все заявки,\nБюджет",
+            "Была оплата,\nКол-во", "Была оплата,\nСумма БГ", "Была оплата,\nСумма кредита", "Была оплата,\nБюджет",
+            "Вернувшийся,\nКол-во", "Вернувшийся,\nСумма БГ", "Вернувшийся,\nСумма кредита", "Вернувшийся,\nБюджет",
+            "Новые клиенты,\nКол-во", "Новые клиенты,\nСумма БГ", "Новые клиенты,\nСумма кредита", "Новые клиенты,\nБюджет",
+            "Продукт: 44 ФЗ / 615 ФЗ,\nКол-во", "Продукт: 44 ФЗ / 615 ФЗ,\nБюджет",
+            "Продукт: 223 ФЗ,\nКол-во", "Продукт: 223 ФЗ,\nБюджет",
+            "Продукт: КБГ,\nКол-во", "Продукт: КБГ,\nБюджет",
+            "Продукт: Кредит,\nКол-во", "Продукт: Кредит,\nБюджет",
+            "Продукт: ТЗ,\nКол-во", "Продукт: ТЗ,\nБюджет",
+            "Источник: Агенты,\nКол-во", "Источник: Агенты,\nБюджет",
+            "Источник: Рекомендация,\nКол-во", "Источник: Рекомендация,\nБюджет",
+            "Источник: Холодный обзвон,\nКол-во", "Источник: Холодный обзвон,\nБюджет",
+            "Источник: Прямой,\nКол-во", "Источник: Прямой,\nБюджет",
+            "Источник: Вход,\nКол-во", "Источник: Вход,\nБюджет",
+            "Источник: ТС,\nКол-во", "Источник: ТС,\nБюджет",
+            "До 1 млн. руб,\nКол-во", "До 1 млн. руб,\nБюджет",
+            "До 10 млн. руб,\nКол-во", "До 10 млн. руб,\nБюджет",
+            "До 30 млн. руб,\nКол-во", "До 30 млн. руб,\nБюджет",
+            "До 50 млн. руб,\nКол-во", "До 50 млн. руб,\nБюджет",
+            "Более 50 млн. руб,\nКол-во", "Более 50 млн. руб,\nБюджет",
         ],
     ];
 
@@ -61,9 +57,13 @@ class CreatedBidsAnalyticsReportService extends AbstractAnalyticsReportService
      */
     public function download(array $data, string $name): void
     {
-        $excelData = [];
+        $this->setFilename($name);
+        $this->writer->openToBrowser($this->filename);
+        $this->setColumnsWidth();
+        $this->addHead();
+
         foreach ($data['items'] as $department) {
-            $excelData[] = [
+            $row = [
                 $department['title'],
                 // все заявки
                 $department['deals_count'], $department['deals_exec_sum'], $department['deals_credit_sum'], $department['deals_budget_company'],
@@ -93,9 +93,11 @@ class CreatedBidsAnalyticsReportService extends AbstractAnalyticsReportService
                 $department['deals_up_to_50_m_count'], $department['deals_up_to_50_m_budget_company'],
                 $department['deals_more_than_50_m_count'], $department['deals_more_than_50_m_budget_company'], // 49
             ];
+            $this->addRow($row, $this->totalDepartmentStyle);
+
             foreach ($department['items'] as $manager) {
                 $manager = (array)$manager;
-                $excelData[] = [
+                $row = [
                     $manager['title'] ?? 'Менеджер не указан',
                     // все заявки
                     $manager['deals_count'], $manager['deals_exec_sum'], $manager['deals_credit_sum'], $manager['deals_budget_company'],
@@ -125,9 +127,10 @@ class CreatedBidsAnalyticsReportService extends AbstractAnalyticsReportService
                     $manager['deals_up_to_50_m_count'], $manager['deals_up_to_50_m_budget_company'],
                     $manager['deals_more_than_50_m_count'], $manager['deals_more_than_50_m_budget_company'], // 49
                 ];
+                $this->addRow($row, $this->bodyStyle);
             }
         }
-        $excelData[] = [
+        $row = [
             'ВСЕГО ПО КОМПАНИИ',
             // все заявки
             $data['deals_count'], $data['deals_exec_sum'], $data['deals_credit_sum'], $data['deals_budget_company'],
@@ -157,6 +160,8 @@ class CreatedBidsAnalyticsReportService extends AbstractAnalyticsReportService
             $data['deals_up_to_50_m_count'], $data['deals_up_to_50_m_budget_company'],
             $data['deals_more_than_50_m_count'], $data['deals_more_than_50_m_budget_company'], // 49
         ];
-        parent::download($excelData, $name);
+        $this->addRow($row, $this->totalStyle);
+
+        $this->writer->close();
     }
 }

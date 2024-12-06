@@ -4,13 +4,13 @@ namespace App\Crm\Database\Factories;
 
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealProductType;
+use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
-use App\Models\User;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
+use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 class DealFactory extends Factory
 {
@@ -44,6 +44,7 @@ class DealFactory extends Factory
             'client_type' => $this->faker->randomElement(DealClientType::plain()),
             'product_type' => $this->faker->randomElement(DealProductType::plain()),
             'source_type' => $this->faker->randomElement(DealSourceType::plain()),
+            'source_channel' => $this->faker->randomElement(DealSourceChannel::plain()),
             'state' => function (array $attributes) {
                 /** @var CrmBoard $board */
                 $board = CrmBoard::query()->find($attributes['board_id']);

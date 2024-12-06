@@ -81,6 +81,19 @@
           :list="DealSourceType.forSelect()"
           class="col-span-2"
           placeholder="Выберите источник"
+          @change="dealSourceTypeChange"
+        />
+      </div>
+      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400">
+        Канал источника
+      </div>
+      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-2">
+        <yo-select
+          v-model="deal.sourceChannel"
+          :list="DealSourceChannel.forSelect()"
+          class="col-span-2"
+          placeholder="Канал источника"
+          :disabled="true"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -213,7 +226,7 @@ import {mapActions, mapGetters, mapMutations} from "vuex";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
-import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
+import {DealClientType, DealProductType, DealSourceType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import SvgLink from "@app/components/svg/SvgLink.vue";
@@ -262,6 +275,7 @@ export default {
     return {
       DealClientType,
       DealSourceType,
+      DealSourceChannel,
       DealProductType,
       companies: [],
     }
@@ -279,6 +293,9 @@ export default {
       loadDealHistory: 'deal/loadDealHistory',
       deleteDeal: 'deal/deleteDeal',
     }),
+    dealSourceTypeChange() {
+      this.deal.sourceChannel = this.deal.sourceType === DealSourceType.ENTRY.id ? DealSourceChannel.MANAGER.id : null;
+    },
     companyOnChange(company) {
       this.deal.company = {
         ...this.deal.company,

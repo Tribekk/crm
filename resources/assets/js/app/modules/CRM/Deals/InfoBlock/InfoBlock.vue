@@ -61,7 +61,7 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import CrmService from "@/js/api/CRM/CrmService";
-import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
+import {DealClientType, DealProductType, DealSourceType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import {handleRequestException} from "@app/util/helper";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
@@ -137,6 +137,7 @@ export default {
       DealClientType,
       DealSourceType,
       DealProductType,
+      DealSourceChannel,
       section: localStorage.getItem('crm.deals.info-block') ?? 'main',
       state: null,
       boards: [],

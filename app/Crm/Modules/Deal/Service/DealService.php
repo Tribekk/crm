@@ -2,7 +2,6 @@
 
 namespace App\Crm\Modules\Deal\Service;
 
-use App\Crm\Enums\ActiveClientState;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Company\Service\CompanyService;
 use App\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
@@ -15,7 +14,6 @@ use App\Crm\Modules\Deal\Events\DealCreated;
 use App\Crm\Modules\Deal\Events\DealUpdated;
 use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Models\Documents\DocumentFile;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
@@ -56,6 +54,12 @@ class DealService
         $deal->comments()->create($dto->toArray());
     }
 
+    /**
+     * @param CrmDeal           $deal
+     * @param AddAttachmentsDto $dto
+     *
+     * @return void
+     */
     public function addAttachments(CrmDeal $deal, AddAttachmentsDto $dto): void
     {
         foreach ($dto->attachments as $attachment) {
@@ -72,7 +76,13 @@ class DealService
         }
     }
 
-    public function addAttachmentsFromCloud(CrmDeal $deal, AddAttachmentsFromCloudDto $dto): void
+    /**
+     * @param CrmDeal                    $deal
+     * @param AddAttachmentsFromCloudDto $dto
+     *
+     * @return void
+     */
+    function addAttachmentsFromCloud(CrmDeal $deal, AddAttachmentsFromCloudDto $dto): void
     {
         foreach ($dto->sourceLocations as $location) {
             $sourceLocation = 'file-cloud/company-based/' . $location;
@@ -91,6 +101,12 @@ class DealService
         }
     }
 
+    /**
+     * @param CrmDeal              $deal
+     * @param DeleteAttachmentsDto $dto
+     *
+     * @return void
+     */
     public function deleteAttachments(CrmDeal $deal, DeleteAttachmentsDto $dto): void
     {
         foreach ($dto->attachmentIds as $id) {
@@ -106,15 +122,17 @@ class DealService
         }
     }
 
+    /**
+     * @param CrmDeal     $deal
+     * @param SaveDealDto $dto
+     *
+     * @return CrmDeal
+     */
     private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         $company = $this->companyService->updateOrCreate($dto->toSaveCompanyDto());
 
-        if ($dto->state !== $deal->state) {
-            if ($dto->state === ActiveClientState::PAID->value) {
-                $deal->paid_for = Carbon::now();
-            }
-        }
+        $deal = DealStateService::stateUpdate($deal, $dto);
 
         $deal->title = $dto->title;
         $deal->exec_sum = $dto->exec_sum;
@@ -124,9 +142,9 @@ class DealService
         $deal->client_type = $dto->client_type;
         $deal->product_type = $dto->product_type;
         $deal->source_type = $dto->source_type;
+        $deal->source_channel = $dto->source_channel;
         $deal->refusal_reason = $dto->refusal_reason;
         $deal->board_id = $dto->board->id;
-        $deal->state = $dto->state;
         $deal->company_id = $company->id;
         $deal->responsible_user_id = $dto->responsibleUser->id;
         $deal->manager_user_id = $dto->manager->id ?? null;

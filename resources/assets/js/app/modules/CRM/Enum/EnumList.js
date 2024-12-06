@@ -24,8 +24,14 @@ class DealSourceType extends AbstractEnum {
   static TS = new DealProductType('TS', 'ТС')
 }
 
+class DealSourceChannel extends AbstractEnum {
+  static MANAGER = new DealSourceChannel('MANAGER', 'Создано менеджером')
+  static ROBOT = new DealSourceChannel('ROBOT', 'Создано роботом')
+}
+
 export {
   DealClientType,
   DealProductType,
   DealSourceType,
+  DealSourceChannel,
 }

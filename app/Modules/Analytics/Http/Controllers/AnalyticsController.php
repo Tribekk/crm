@@ -94,9 +94,9 @@ class AnalyticsController extends Controller
      *
      * @return JsonResponse
      */
-    public function getAdvertisingTraffic(): JsonResponse
+    public function getAdvertisingTraffic(AnalyticsRequest $request, PaidDealsRepository $repository): JsonResponse
     {
-        return ApiResponse::success([]);
+        return ApiResponse::success($repository->analyticsGroupByDepartments($request->transform()));
     }
 
     /**
@@ -119,7 +119,7 @@ class AnalyticsController extends Controller
     {
         $reportService->download(
             collect($repository->analyticsGroupByDepartments($request->transform()))->toArray(),
-            'Созданные заявки'
+            'Рекламный трафик'
         );
     }
 }

@@ -1,0 +1,459 @@
+<template>
+  <div class="py-4 pr-2 mt-6">
+    <table-management
+      :filterList="filterList"
+      :columnsList="columnsList"
+      :defaultColumnsList="columns"
+      :disabled="loading"
+      name="crm.deals"
+      @filter="filterChange"
+      @columns="columnsChange"
+      class="mb-1"
+      ref="dealsTableManagement"
+    />
+    <div class="row form-group items-center my-4">
+      <div class="col-6">
+        <div class="flex justify-space-between items-center">
+          <input
+            @input="searchFilterChange"
+            v-model="searchFilter"
+            class="form-control w-full box _md_small mr-2"
+            type="text"
+            autocomplete="off"
+            placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
+            :disabled="loading"
+          >
+          <yo-button
+            @click="searchFilterClear"
+            class="btn btn-sm mr-4"
+            label="Очистить"
+            :disabled="loading || !searchFilter"
+          />
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="flex justify-end items-center">
+          <yo-button
+            @click="onlyMyDealsFilterChange"
+            :class="{'btn-primary':onlyMyDealsFilter}"
+            class="btn btn-sm mr-4"
+            label="Только мои сделки"
+            :disabled="loading"
+          />
+          <yo-date-range
+            @input="createdAtFilterChange"
+            v-model="createdAtFilter"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+            :disabled="loading"
+          />
+        </div>
+      </div>
+    </div>
+
+    <template v-if="!loading">
+      <template v-if="isEmpty">
+        <div class="alert alert-secondary" v-if="isEmpty">
+          Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
+          <yo-button
+            @click="$emit('add')"
+            class="btn btn-sm mx-2"
+            label="добавить новую сделку"
+          />
+          или
+          <yo-button
+            @click="filterClear"
+            class="btn btn-sm mx-2"
+            label="очистить фильтр"
+          />
+        </div>
+      </template>
+      <template v-else>
+        <div class="overflow-x-auto px-2">
+          <table class="table table-report table-agents max-md:table-adaptive sm:mt-2">
+            <thead>
+            <tr>
+              <th v-for="column in columns">
+                {{ column.label }}
+              </th>
+              <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="(deal) in deals" @click="openDeal(deal)" class="cursor-pointer">
+              <td v-for="column in columns">
+                <span v-if="!!column.map" v-html="column.map(deal)"/>
+                <span v-else></span>
+              </td>
+              <td>
+                <div v-if="taskCount(deal)">
+                  <div class="badge badge-circle cursor-pointer" :class="taskStyle(deal)" v-tooltip="taskTooltip(deal)">
+                    {{ taskCount(deal) }}
+                  </div>
+                </div>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-space-between mb-2">
+          <yo-pagination
+            @input="pageChange"
+            v-model="page"
+            :pageCount="pagination.lastPage"
+            class="intro-y"
+          />
+          <yo-number-items-per-page
+            @input="perPageChange"
+            v-model="itemsPerPage"
+          />
+        </div>
+      </template>
+    </template>
+    <line-loader v-else/>
+  </div>
+</template>
+<script>
+
+import CrmService from "@/js/api/CRM/CrmService";
+import {priceFilter} from "@app/util/filters";
+import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
+import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
+import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
+import {mapGetters} from "vuex";
+import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
+import {DealClientType, DealProductType, DealSourceType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
+import YoDateRange from "@app/components/_ui/YoDateRange.vue";
+import moment from "moment";
+import _ from "lodash";
+
+export default {
+  name: "Deals",
+  components: {YoDateRange, TableManagement, LineLoader, YoPagination, YoNumberItemsPerPage},
+  data() {
+    return {
+      DealClientType,
+      deals: [],
+      loading: false,
+      states: [],
+      filter: {},
+      createdAtFilter: {
+        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
+        to: moment(new Date()).format('YYYY-MM-DD'),
+      },
+      onlyMyDealsFilter: false,
+      searchFilter: null,
+      filterList: {
+        states: {
+          label: 'Статусы',
+          value: 'states',
+          type: 'multiselect',
+          options: [],
+        },
+        title: {label: 'Наименование лида', value: 'title'},
+        inn: {label: 'ИНН компании', value: 'inn'},
+        ogrn: {label: 'ОГРН компании', value: 'ogrn'},
+        company_name: {label: 'Наименование компании', value: 'company_name'},
+        responsible: {label: 'Ответственный', value: 'responsible'},
+        sum_from: {
+          label: 'Сумма (руб.), от',
+          value: 'sum_from',
+          type: 'price',
+        },
+        sum_to: {
+          label: 'Сумма (руб.), до',
+          value: 'sum_to',
+          type: 'price',
+        },
+      },
+      columns: [
+        {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
+        {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company.entity.inn},
+        {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company.entity.ogrn},
+        {label: 'Ответственный по сделке', value: 'responsibleFio', map: deal => deal.responsibleUser.fio},
+      ],
+      availableColumns: {
+        title: {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
+        createdAt: {label: 'Дата и время', value: 'createdAt', map: deal => moment(deal.createdAt).format('DD.MM.YYYY H:m:s')},
+        responsibleFio: {
+          label: 'Ответственный по сделке',
+          value: 'responsibleFio',
+          map: deal => deal.responsibleUser.fio
+        },
+        responsibleEmail: {
+          label: 'Email ответственного',
+          value: 'responsibleEmail',
+          map: deal => deal.responsibleUser.email
+        },
+        budgetCompany: {
+          label: 'Бюджет на компанию',
+          value: 'budgetCompany',
+          map: deal => priceFilter(deal.budgetCompany)
+        },
+        budgetAgent: {label: 'Бюджет на агента', value: 'budgetAgent', map: deal => priceFilter(deal.budgetAgent)},
+        clientType: {label: 'Тип клиента', value: 'clientType', map: deal => DealClientType[deal.clientType].title},
+        execSum: {label: 'Сумма БГ', value: 'execSum', map: deal => priceFilter(deal.execSum)},
+        creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum)},
+        productType: {label: 'Вид БГ', value: 'productType', map: deal => DealProductType[deal.productType].title},
+        sourceType: {label: 'Источник', value: 'sourceType', map: deal => DealSourceType[deal.sourceType].title},
+        sourceChannel: {label: 'Канал источника', value: 'sourceChannel', map: deal => DealSourceChannel[deal.sourceChannel].title},
+        managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager.fio},
+        departmentTitle: {label: 'Отдел', value: 'departmentTitle', map: deal => deal.department.title},
+        hasBeenInAnalytics: {
+          label: 'Была в отделе аналитики',
+          value: 'hasBeenInAnalytics',
+          map: deal => deal.hasBeenInAnalytics ? 'Да' : 'Нет'
+        },
+        refusalReason: {label: 'Причина отказа', value: 'refusalReason', map: deal => deal.refusalReason},
+        entityFullName: {
+          label: 'Наименование организации',
+          value: 'entityFullName',
+          map: deal => deal.company.entity.fullName
+        },
+        entityInn: {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company.entity.inn},
+        entityOgrn: {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company.entity.ogrn},
+        entityEmail: {label: 'Email организации', value: 'entityEmail', map: deal => deal.company.entity.contactEmail},
+        entityPhone: {
+          label: 'Телефон организации',
+          value: 'entityPhone',
+          map: deal => deal.company.entity.contactPhone
+        },
+        entitySite: {label: 'Сайт организации', value: 'entitySite', map: deal => deal.company.entity.contactSite},
+        entityContactFio: {
+          label: 'ФИО контактного лица',
+          value: 'entityContactFio',
+          map: deal => deal.company.entity.contacts.length ? deal.company.entity.contacts[0].fio : ''
+        },
+        entityContactPhone: {
+          label: 'Раб. телефон контактного лица', value: 'entityContactPhone', map: deal => {
+            if (deal.company.entity.contacts.length === 0) {
+              return '';
+            }
+            if (deal.company.entity.contacts[0].phones.length === 0) {
+              return '';
+            }
+            return deal.company.entity.contacts[0].phones[0].value;
+          }
+        },
+        entityContactEmail: {
+          label: 'Email контактного лица',
+          value: 'entityContactEmail',
+          map: deal => {
+            if (deal.company.entity.contacts.length === 0) {
+              return '';
+            }
+            if (deal.company.entity.contacts[0].emails.length === 0) {
+              return '';
+            }
+            return deal.company.entity.contacts[0].emails[0].value;
+          }
+        },
+        state: {
+          label: 'Статус', value: 'state', map: deal => {
+            const state = this.states.find(s => s.id === deal.state);
+            return '<div class="deal-state deal-state__'
+              + (!!state ? state.color : 'blue') + '">'
+              + (!!state ? state.title : deal.state)
+              + '</div>';
+          }
+        },
+      },
+      page: 1,
+      itemsPerPage: 10,
+      defaultItemsPerPage: 10,
+      pagination: {
+        total: 0,
+        lastPage: 0
+      },
+      debounce: null,
+    }
+  },
+  async mounted() {
+    this.page = parseInt(localStorage.getItem('crm.deals.page') ?? this.page, 10);
+    this.perPage = parseInt(localStorage.getItem('crm.deals.perPage') ?? this.perPage, 10);
+    if (localStorage.getItem('crm.deals.createdAtFilter')) {
+      this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
+    }
+    if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
+      this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
+    }
+    if (localStorage.getItem('crm.deals.searchFilter')) {
+      this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
+    }
+    await this.loadStates();
+    await this.loadDeals();
+    this.debounce = _.debounce(this.loadDeals, 300, {trailing: true});
+  },
+  computed: {
+    ...mapGetters({
+      userId: 'user/id',
+    }),
+    columnsList() {
+      return Object.values(this.availableColumns).map(item => {
+        return {
+          label: item.label, value:
+          item.value
+        };
+      });
+    },
+    isEmpty() {
+      return !this.loading && this.deals.length === 0;
+    },
+  },
+  methods: {
+    filterClear() {
+      this.createdAtFilter = {
+        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
+        to: moment(new Date()).format('YYYY-MM-DD'),
+      };
+      this.onlyMyDealsFilter = false;
+      this.searchFilter = null;
+      this.page = 1;
+      this.itemsPerPage = 10;
+      this.$refs.dealsTableManagement.filterClear();
+      this.loadDeals();
+      localStorage.removeItem('crm.deals.createdAtFilter');
+      localStorage.removeItem('crm.deals.onlyMyDealsFilter');
+      localStorage.removeItem('crm.deals.searchFilter');
+      localStorage.removeItem('crm.deals.perPage');
+      localStorage.removeItem('crm.deals.page');
+    },
+    openDeal(lead) {
+      this.$router.push({name: 'crm-deal', params: { id: lead.id }})
+    },
+    async loadStates() {
+      const result = await CrmService.getAllStates();
+      this.states = result;
+      this.filterList.states.options = this.states.map(state => {
+        return {
+          label: state.title,
+          value: state.id,
+        };
+      });
+    },
+    async loadDeals() {
+      this.loading = true;
+      await CrmService.getDeals({
+        ...this.filter,
+        createdAt: this.createdAtFilter,
+        onlyMy: this.onlyMyDealsFilter,
+        search: this.searchFilter,
+      }, this.page, this.itemsPerPage).then((response) => {
+        this.deals = response.items;
+        this.pagination = {
+          total: response.total,
+          lastPage: response.lastPage
+        };
+      });
+      this.loading = false;
+    },
+    pageChange(value) {
+      this.debounce();
+      localStorage.setItem('crm.deals.page', value);
+    },
+    perPageChange(value) {
+      this.page = 1;
+      this.debounce();
+      localStorage.setItem('crm.deals.perPage', value);
+      localStorage.setItem('crm.deals.page', this.page);
+    },
+    filterChange(value) {
+      if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
+        return;
+      }
+      this.filter = {...value};
+      this.debounce();
+    },
+    searchFilterChange() {
+      localStorage.setItem('crm.deals.searchFilter', this.searchFilter);
+      this.debounce();
+    },
+    searchFilterClear() {
+      this.searchFilter = null;
+      localStorage.removeItem('crm.deals.searchFilter');
+      this.debounce();
+    },
+    onlyMyDealsFilterChange(value) {
+      this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
+      localStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
+      this.debounce();
+    },
+    createdAtFilterChange(value) {
+      localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));
+      this.debounce();
+    },
+    columnsChange(value) {
+      this.columns = Object.values(value).filter(item => !!this.availableColumns[item.value].map).map(item => {
+        return {
+          label: item.label,
+          value: item.value,
+          map: this.availableColumns[item.value].map
+        };
+      });
+    },
+    taskCount(deal) {
+      const count = deal.tasks.filter(task => task.responsible_id === this.userId).length;
+      return count >= 100 ? '99+' : count;
+    },
+    taskStyle(deal) {
+      const newTasks = deal.tasks.filter(task => task.responsible_id === this.userId);
+      return {
+        'badge-info': newTasks.length === 0,
+        'badge-primary': newTasks.length > 0,
+      };
+    },
+    taskTooltip(deal) {
+      const tasks = deal.tasks.filter(task => task.responsible_id === this.userId);
+      const newTasks = deal.tasks.filter(task => task.responsible_id === this.userId);
+      return {
+        content: 'Назначено задач: ' + tasks.length + (newTasks.length > 0 ? ('<br/>' + 'Новых: ' + newTasks.length) : ''),
+        html: true
+      }
+    },
+  },
+}
+</script>
+
+<style lang="scss">
+.deal-state {
+  &__blue {
+    color: #00b2ff;
+  }
+
+  &__green {
+    color: green;
+  }
+
+  &__red {
+    color: #ff0c0c;
+  }
+
+  &__yellow {
+    color: #ffd400;
+  }
+
+  &__yellow-light {
+    color: rgba(161, 136, 11, 0.4);
+  }
+
+  &__pink {
+    color: #ff3ac7;
+  }
+
+  &__purple {
+    color: #d200ff;
+  }
+
+  &__purple-light {
+    color: #e982ff;
+  }
+
+  &__orange {
+    color: #fda600;
+  }
+
+  &__gray {
+    color: #939393;
+  }
+}
+</style>

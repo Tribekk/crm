@@ -2,8 +2,13 @@
 
 namespace App\Crm\Enums;
 
-enum BoardType: string
+use App\Crm\Enums\Contracts\PlainValuesInterface;
+use App\Crm\Traits\EnumPlainValues;
+
+enum BoardType: string implements PlainValuesInterface
 {
+    use EnumPlainValues;
+
     case LEADS = 'LEADS';
     case ACTIVE_CLIENTS = 'ACTIVE_CLIENTS';
     case INACTIVE_CLIENTS = 'INACTIVE_CLIENTS';
@@ -28,6 +33,7 @@ enum BoardType: string
 
     /**
      * @param string ...$except
+     *
      * @return array
      */
     public function getPlainStates(...$except): array

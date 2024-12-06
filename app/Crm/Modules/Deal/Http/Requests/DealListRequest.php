@@ -32,7 +32,7 @@ class DealListRequest extends FormRequest
             'page' => 'sometimes|numeric',
             'limit' => 'sometimes|numeric',
             'filter' => 'sometimes|array',
-            'filter.board' => 'required|string',
+            'filter.board' => 'nullable|string',
             'filter.search' => 'nullable|string',
             'filter.onlyMy' => 'sometimes|boolean',
             'filter.createdAt' => 'sometimes|array',

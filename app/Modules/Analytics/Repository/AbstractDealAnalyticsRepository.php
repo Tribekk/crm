@@ -253,6 +253,57 @@ abstract class AbstractDealAnalyticsRepository
             LEFT JOIN deals_more_than_50_m ON deals_more_than_50_m.manager_id = deals.manager_id AND deals_more_than_50_m.department_id = deals.department_id
     ";
 
+    protected array $totalFields = [
+        'deals_count',
+        'deals_exec_sum',
+        'deals_credit_sum',
+        'deals_budget_company',
+        'deals_new_client_count',
+        'deals_new_client_exec_sum',
+        'deals_new_client_credit_sum',
+        'deals_new_client_budget_company',
+        'deals_returned_client_count',
+        'deals_returned_client_exec_sum',
+        'deals_returned_client_credit_sum',
+        'deals_returned_client_budget_company',
+        'deals_payment_performed_count',
+        'deals_payment_performed_exec_sum',
+        'deals_payment_performed_credit_sum',
+        'deals_payment_performed_budget_company',
+        'deals_fz_44_615_count',
+        'deals_fz_44_615_budget_company',
+        'deals_fz_223_count',
+        'deals_fz_223_budget_company',
+        'deals_kbg_count',
+        'deals_kbg_budget_company',
+        'deals_credit_count',
+        'deals_credit_budget_company',
+        'deals_tz_count',
+        'deals_tz_budget_company',
+        'deals_agents_count',
+        'deals_agents_budget_company',
+        'deals_direct_count',
+        'deals_direct_budget_company',
+        'deals_entry_count',
+        'deals_entry_budget_company',
+        'deals_cold_deal_count',
+        'deals_cold_deal_budget_company',
+        'deals_ts_count',
+        'deals_ts_budget_company',
+        'deals_recommendations_count',
+        'deals_recommendations_budget_company',
+        'deals_up_to_1_m_count',
+        'deals_up_to_1_m_budget_company',
+        'deals_up_to_10_m_count',
+        'deals_up_to_10_m_budget_company',
+        'deals_up_to_30_m_count',
+        'deals_up_to_30_m_budget_company',
+        'deals_up_to_50_m_count',
+        'deals_up_to_50_m_budget_company',
+        'deals_more_than_50_m_count',
+        'deals_more_than_50_m_budget_company',
+    ];
+
     /**
      * @param FilterDTO $filter
      *
@@ -282,55 +333,21 @@ abstract class AbstractDealAnalyticsRepository
      */
     protected function analyticsDepartmentsTotal($items): array
     {
-        return [
-            'deals_count' => $items->sum('deals_count'),
-            'deals_exec_sum' => $items->sum('deals_exec_sum'),
-            'deals_credit_sum' => $items->sum('deals_credit_sum'),
-            'deals_budget_company' => $items->sum('deals_budget_company'),
-            'deals_new_client_count' => $items->sum('deals_new_client_count'),
-            'deals_new_client_exec_sum' => $items->sum('deals_new_client_exec_sum'),
-            'deals_new_client_credit_sum' => $items->sum('deals_new_client_credit_sum'),
-            'deals_new_client_budget_company' => $items->sum('deals_new_client_budget_company'),
-            'deals_returned_client_count' => $items->sum('deals_returned_client_count'),
-            'deals_returned_client_exec_sum' => $items->sum('deals_returned_client_exec_sum'),
-            'deals_returned_client_credit_sum' => $items->sum('deals_returned_client_credit_sum'),
-            'deals_returned_client_budget_company' => $items->sum('deals_returned_client_budget_company'),
-            'deals_payment_performed_count' => $items->sum('deals_payment_performed_count'),
-            'deals_payment_performed_exec_sum' => $items->sum('deals_payment_performed_exec_sum'),
-            'deals_payment_performed_credit_sum' => $items->sum('deals_payment_performed_credit_sum'),
-            'deals_payment_performed_budget_company' => $items->sum('deals_payment_performed_budget_company'),
-            'deals_fz_44_615_count' => $items->sum('deals_fz_44_615_count'),
-            'deals_fz_44_615_budget_company' => $items->sum('deals_fz_44_615_budget_company'),
-            'deals_fz_223_count' => $items->sum('deals_fz_223_count'),
-            'deals_fz_223_budget_company' => $items->sum('deals_fz_223_budget_company'),
-            'deals_kbg_count' => $items->sum('deals_kbg_count'),
-            'deals_kbg_budget_company' => $items->sum('deals_kbg_budget_company'),
-            'deals_credit_count' => $items->sum('deals_credit_count'),
-            'deals_credit_budget_company' => $items->sum('deals_credit_budget_company'),
-            'deals_tz_count' => $items->sum('deals_tz_count'),
-            'deals_tz_budget_company' => $items->sum('deals_tz_budget_company'),
-            'deals_agents_count' => $items->sum('deals_agents_count'),
-            'deals_agents_budget_company' => $items->sum('deals_agents_budget_company'),
-            'deals_direct_count' => $items->sum('deals_direct_count'),
-            'deals_direct_budget_company' => $items->sum('deals_direct_budget_company'),
-            'deals_entry_count' => $items->sum('deals_entry_count'),
-            'deals_entry_budget_company' => $items->sum('deals_entry_budget_company'),
-            'deals_cold_deal_count' => $items->sum('deals_cold_deal_count'),
-            'deals_cold_deal_budget_company' => $items->sum('deals_cold_deal_budget_company'),
-            'deals_ts_count' => $items->sum('deals_ts_count'),
-            'deals_ts_budget_company' => $items->sum('deals_ts_budget_company'),
-            'deals_recommendations_count' => $items->sum('deals_recommendations_count'),
-            'deals_recommendations_budget_company' => $items->sum('deals_recommendations_budget_company'),
-            'deals_up_to_1_m_count' => $items->sum('deals_up_to_1_m_count'),
-            'deals_up_to_1_m_budget_company' => $items->sum('deals_up_to_1_m_budget_company'),
-            'deals_up_to_10_m_count' => $items->sum('deals_up_to_10_m_count'),
-            'deals_up_to_10_m_budget_company' => $items->sum('deals_up_to_10_m_budget_company'),
-            'deals_up_to_30_m_count' => $items->sum('deals_up_to_30_m_count'),
-            'deals_up_to_30_m_budget_company' => $items->sum('deals_up_to_30_m_budget_company'),
-            'deals_up_to_50_m_count' => $items->sum('deals_up_to_50_m_count'),
-            'deals_up_to_50_m_budget_company' => $items->sum('deals_up_to_50_m_budget_company'),
-            'deals_more_than_50_m_count' => $items->sum('deals_more_than_50_m_count'),
-            'deals_more_than_50_m_budget_company' => $items->sum('deals_more_than_50_m_budget_company'),
-        ];
+        $total = [];
+        foreach ($this->totalFields as $field) {
+            $total[$field] = $this->totalCalc($field, $items);
+        }
+        return $total;
+    }
+
+    /**
+     * @param string $field
+     * @param        $items
+     *
+     * @return int|float
+     */
+    protected function totalCalc(string $field, $items): int|float
+    {
+        return $items->sum($field);
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Modules\Analytics\Service\Report;
 
 use Carbon\Carbon;
-use Illuminate\Support\Collection;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Common\Entity\Style\CellAlignment;
 use OpenSpout\Common\Entity\Style\Color;
@@ -75,7 +74,8 @@ abstract class AbstractAnalyticsReportService
         $style = (new Style())
             ->setFontBold()
             ->setFontSize(11)
-            ->setBackgroundColor(Color::rgb(255, 165, 0))
+            ->setBackgroundColor(Color::rgb(220, 220, 220))
+            ->setShouldWrapText()
             ->setCellAlignment(CellAlignment::LEFT);
         foreach ($this->headers as $h) {
             $header = Row::fromValues($h, $style);

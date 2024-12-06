@@ -84,53 +84,53 @@
       <tbody>
       <tr class="bg-primary cursor-pointer">
         <td>ВСЕГО ПО КОМПАНИИ:</td>
-        <td>{{ data.deals_count | priceFilter }}</td>
+        <td>{{ data.deals_count | numberFilter }}</td>
         <td>{{ data.deals_exec_sum | priceFilter }}</td>
         <td>{{ data.deals_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_payment_performed_count | priceFilter }}</td>
+        <td>{{ data.deals_payment_performed_count | numberFilter }}</td>
         <td>{{ data.deals_payment_performed_exec_sum | priceFilter }}</td>
         <td>{{ data.deals_payment_performed_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_payment_performed_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_returned_client_count | priceFilter }}</td>
+        <td>{{ data.deals_returned_client_count | numberFilter }}</td>
         <td>{{ data.deals_returned_client_exec_sum | priceFilter }}</td>
         <td>{{ data.deals_returned_client_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_returned_client_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_new_client_count | priceFilter }}</td>
+        <td>{{ data.deals_new_client_count | numberFilter }}</td>
         <td>{{ data.deals_new_client_exec_sum | priceFilter }}</td>
         <td>{{ data.deals_new_client_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_new_client_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_fz_44_615_count | priceFilter }}</td>
+        <td>{{ data.deals_fz_44_615_count | numberFilter }}</td>
         <td>{{ data.deals_fz_44_615_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_fz_223_count | priceFilter }}</td>
+        <td>{{ data.deals_fz_223_count | numberFilter }}</td>
         <td>{{ data.deals_fz_223_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_kbg_count | priceFilter }}</td>
+        <td>{{ data.deals_kbg_count | numberFilter }}</td>
         <td>{{ data.deals_kbg_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_credit_count | priceFilter }}</td>
+        <td>{{ data.deals_credit_count | numberFilter }}</td>
         <td>{{ data.deals_credit_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_tz_count | priceFilter }}</td>
+        <td>{{ data.deals_tz_count | numberFilter }}</td>
         <td>{{ data.deals_tz_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_agents_count | priceFilter }}</td>
+        <td>{{ data.deals_agents_count | numberFilter }}</td>
         <td>{{ data.deals_agents_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_recommendations_count | priceFilter }}</td>
+        <td>{{ data.deals_recommendations_count | numberFilter }}</td>
         <td>{{ data.deals_recommendations_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_cold_deal_count | priceFilter }}</td>
+        <td>{{ data.deals_cold_deal_count | numberFilter }}</td>
         <td>{{ data.deals_cold_deal_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_direct_count | priceFilter }}</td>
+        <td>{{ data.deals_direct_count | numberFilter }}</td>
         <td>{{ data.deals_direct_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_entry_count | priceFilter }}</td>
+        <td>{{ data.deals_entry_count | numberFilter }}</td>
         <td>{{ data.deals_entry_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_ts_count | priceFilter }}</td>
+        <td>{{ data.deals_ts_count | numberFilter }}</td>
         <td>{{ data.deals_ts_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_up_to_1_m_count | priceFilter }}</td>
+        <td>{{ data.deals_up_to_1_m_count | numberFilter }}</td>
         <td>{{ data.deals_up_to_1_m_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_up_to_10_m_count | priceFilter }}</td>
+        <td>{{ data.deals_up_to_10_m_count | numberFilter }}</td>
         <td>{{ data.deals_up_to_10_m_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_up_to_30_m_count | priceFilter }}</td>
+        <td>{{ data.deals_up_to_30_m_count | numberFilter }}</td>
         <td>{{ data.deals_up_to_30_m_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_up_to_50_m_count | priceFilter }}</td>
+        <td>{{ data.deals_up_to_50_m_count | numberFilter }}</td>
         <td>{{ data.deals_up_to_50_m_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_more_than_50_m_count | priceFilter }}</td>
+        <td>{{ data.deals_more_than_50_m_count | numberFilter }}</td>
         <td>{{ data.deals_more_than_50_m_budget_company | priceFilter }}</td>
       </tr>
       <template v-for="(department, i) in data.items">
@@ -142,53 +142,53 @@
               {{ department.title ?? 'Не указан' }}
             </div>
           </td>
-          <td>{{ department.deals_count | priceFilter }}</td>
+          <td>{{ department.deals_count | numberFilter }}</td>
           <td>{{ department.deals_exec_sum | priceFilter }}</td>
           <td>{{ department.deals_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_payment_performed_count | priceFilter }}</td>
+          <td>{{ department.deals_payment_performed_count | numberFilter }}</td>
           <td>{{ department.deals_payment_performed_exec_sum | priceFilter }}</td>
           <td>{{ department.deals_payment_performed_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_payment_performed_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_returned_client_count | priceFilter }}</td>
+          <td>{{ department.deals_returned_client_count | numberFilter }}</td>
           <td>{{ department.deals_returned_client_exec_sum | priceFilter }}</td>
           <td>{{ department.deals_returned_client_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_returned_client_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_new_client_count | priceFilter }}</td>
+          <td>{{ department.deals_new_client_count | numberFilter }}</td>
           <td>{{ department.deals_new_client_exec_sum | priceFilter }}</td>
           <td>{{ department.deals_new_client_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_new_client_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_fz_44_615_count | priceFilter }}</td>
+          <td>{{ department.deals_fz_44_615_count | numberFilter }}</td>
           <td>{{ department.deals_fz_44_615_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_fz_223_count | priceFilter }}</td>
+          <td>{{ department.deals_fz_223_count | numberFilter }}</td>
           <td>{{ department.deals_fz_223_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_kbg_count | priceFilter }}</td>
+          <td>{{ department.deals_kbg_count | numberFilter }}</td>
           <td>{{ department.deals_kbg_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_credit_count | priceFilter }}</td>
+          <td>{{ department.deals_credit_count | numberFilter }}</td>
           <td>{{ department.deals_credit_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_tz_count | priceFilter }}</td>
+          <td>{{ department.deals_tz_count | numberFilter }}</td>
           <td>{{ department.deals_tz_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_agents_count | priceFilter }}</td>
+          <td>{{ department.deals_agents_count | numberFilter }}</td>
           <td>{{ department.deals_agents_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_recommendations_count | priceFilter }}</td>
+          <td>{{ department.deals_recommendations_count | numberFilter }}</td>
           <td>{{ department.deals_recommendations_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_cold_deal_count | priceFilter }}</td>
+          <td>{{ department.deals_cold_deal_count | numberFilter }}</td>
           <td>{{ department.deals_cold_deal_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_direct_count | priceFilter }}</td>
+          <td>{{ department.deals_direct_count | numberFilter }}</td>
           <td>{{ department.deals_direct_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_entry_count | priceFilter }}</td>
+          <td>{{ department.deals_entry_count | numberFilter }}</td>
           <td>{{ department.deals_entry_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_ts_count | priceFilter }}</td>
+          <td>{{ department.deals_ts_count | numberFilter }}</td>
           <td>{{ department.deals_ts_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_up_to_1_m_count | priceFilter }}</td>
+          <td>{{ department.deals_up_to_1_m_count | numberFilter }}</td>
           <td>{{ department.deals_up_to_1_m_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_up_to_10_m_count | priceFilter }}</td>
+          <td>{{ department.deals_up_to_10_m_count | numberFilter }}</td>
           <td>{{ department.deals_up_to_10_m_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_up_to_30_m_count | priceFilter }}</td>
+          <td>{{ department.deals_up_to_30_m_count | numberFilter }}</td>
           <td>{{ department.deals_up_to_30_m_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_up_to_50_m_count | priceFilter }}</td>
+          <td>{{ department.deals_up_to_50_m_count | numberFilter }}</td>
           <td>{{ department.deals_up_to_50_m_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_more_than_50_m_count | priceFilter }}</td>
+          <td>{{ department.deals_more_than_50_m_count | numberFilter }}</td>
           <td>{{ department.deals_more_than_50_m_budget_company | priceFilter }}</td>
         </tr>
         <tr
@@ -198,53 +198,53 @@
           :class="{'even': (j % 2 === 0)}"
         >
           <td>{{ manager.title ?? 'Не указан' }}</td>
-          <td>{{ manager.deals_count | priceFilter }}</td>
+          <td>{{ manager.deals_count | numberFilter }}</td>
           <td>{{ manager.deals_exec_sum | priceFilter }}</td>
           <td>{{ manager.deals_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_payment_performed_count | priceFilter }}</td>
+          <td>{{ manager.deals_payment_performed_count | numberFilter }}</td>
           <td>{{ manager.deals_payment_performed_exec_sum | priceFilter }}</td>
           <td>{{ manager.deals_payment_performed_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_payment_performed_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_returned_client_count | priceFilter }}</td>
+          <td>{{ manager.deals_returned_client_count | numberFilter }}</td>
           <td>{{ manager.deals_returned_client_exec_sum | priceFilter }}</td>
           <td>{{ manager.deals_returned_client_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_returned_client_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_new_client_count | priceFilter }}</td>
+          <td>{{ manager.deals_new_client_count | numberFilter }}</td>
           <td>{{ manager.deals_new_client_exec_sum | priceFilter }}</td>
           <td>{{ manager.deals_new_client_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_new_client_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_fz_44_615_count | priceFilter }}</td>
+          <td>{{ manager.deals_fz_44_615_count | numberFilter }}</td>
           <td>{{ manager.deals_fz_44_615_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_fz_223_count | priceFilter }}</td>
+          <td>{{ manager.deals_fz_223_count | numberFilter }}</td>
           <td>{{ manager.deals_fz_223_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_kbg_count | priceFilter }}</td>
+          <td>{{ manager.deals_kbg_count | numberFilter }}</td>
           <td>{{ manager.deals_kbg_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_credit_count | priceFilter }}</td>
+          <td>{{ manager.deals_credit_count | numberFilter }}</td>
           <td>{{ manager.deals_credit_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_tz_count | priceFilter }}</td>
+          <td>{{ manager.deals_tz_count | numberFilter }}</td>
           <td>{{ manager.deals_tz_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_agents_count | priceFilter }}</td>
+          <td>{{ manager.deals_agents_count | numberFilter }}</td>
           <td>{{ manager.deals_agents_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_recommendations_count | priceFilter }}</td>
+          <td>{{ manager.deals_recommendations_count | numberFilter }}</td>
           <td>{{ manager.deals_recommendations_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_cold_deal_count | priceFilter }}</td>
+          <td>{{ manager.deals_cold_deal_count | numberFilter }}</td>
           <td>{{ manager.deals_cold_deal_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_direct_count | priceFilter }}</td>
+          <td>{{ manager.deals_direct_count | numberFilter }}</td>
           <td>{{ manager.deals_direct_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_entry_count | priceFilter }}</td>
+          <td>{{ manager.deals_entry_count | numberFilter }}</td>
           <td>{{ manager.deals_entry_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_ts_count | priceFilter }}</td>
+          <td>{{ manager.deals_ts_count | numberFilter }}</td>
           <td>{{ manager.deals_ts_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_up_to_1_m_count | priceFilter }}</td>
+          <td>{{ manager.deals_up_to_1_m_count | numberFilter }}</td>
           <td>{{ manager.deals_up_to_1_m_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_up_to_10_m_count | priceFilter }}</td>
+          <td>{{ manager.deals_up_to_10_m_count | numberFilter }}</td>
           <td>{{ manager.deals_up_to_10_m_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_up_to_30_m_count | priceFilter }}</td>
+          <td>{{ manager.deals_up_to_30_m_count | numberFilter }}</td>
           <td>{{ manager.deals_up_to_30_m_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_up_to_50_m_count | priceFilter }}</td>
+          <td>{{ manager.deals_up_to_50_m_count | numberFilter }}</td>
           <td>{{ manager.deals_up_to_50_m_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_more_than_50_m_count | priceFilter }}</td>
+          <td>{{ manager.deals_more_than_50_m_count | numberFilter }}</td>
           <td>{{ manager.deals_more_than_50_m_budget_company | priceFilter }}</td>
         </tr>
       </template>
@@ -254,7 +254,7 @@
 </template>
 
 <script>
-import {priceFilter} from "@app/util/filters";
+import {numberFilter, priceFilter} from "@app/util/filters";
 
 export default {
   name: "CreatedBidsTable",
@@ -266,6 +266,7 @@ export default {
   },
   filters: {
     priceFilter,
+    numberFilter,
   },
   data() {
     return {

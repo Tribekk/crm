@@ -32,6 +32,7 @@ class DealResource extends JsonResource
             'clientType' => $this->deal->client_type,
             'productType' => $this->deal->product_type,
             'sourceType' => $this->deal->source_type,
+            'sourceChannel' => $this->deal->source_channel,
             'manager' => new DealUserResource($this->deal->manager ?? new User()),
             'department' => new DepartmentResource($this->deal->department ?? new Department()),
             'hasBeenInAnalytics' => $this->deal->has_been_in_analytics,

@@ -122,7 +122,7 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {mapGetters} from "vuex";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
-import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
+import {DealClientType, DealProductType, DealSourceType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
 import YoDateRange from "@app/components/_ui/YoDateRange.vue";
 import moment from "moment";
 import _ from "lodash";
@@ -196,6 +196,7 @@ export default {
         creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum)},
         productType: {label: 'Вид БГ', value: 'productType', map: deal => DealProductType[deal.productType].title},
         sourceType: {label: 'Источник', value: 'sourceType', map: deal => DealSourceType[deal.sourceType].title},
+        sourceChannel: {label: 'Канал источника', value: 'sourceChannel', map: deal => DealSourceChannel[deal.sourceChannel].title},
         managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager.fio},
         departmentTitle: {label: 'Отдел', value: 'departmentTitle', map: deal => deal.department.title},
         hasBeenInAnalytics: {

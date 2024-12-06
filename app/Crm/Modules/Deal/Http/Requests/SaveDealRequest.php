@@ -4,6 +4,7 @@ namespace App\Crm\Modules\Deal\Http\Requests;
 
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealProductType;
+use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
@@ -44,6 +45,7 @@ class SaveDealRequest extends FormRequest
             'clientType' => ['nullable', 'string', Rule::in(DealClientType::plain())],
             'productType' => ['nullable', 'string', Rule::in(DealProductType::plain())],
             'sourceType' => ['nullable', 'string', Rule::in(DealSourceType::plain())],
+            'sourceChannel' => ['nullable', 'string', Rule::in(DealSourceChannel::plain())],
             'refusalReason' => ['nullable', 'string'],
             'state' => ['required', 'string', Rule::in($allowedStates)],
             'board.id' => ['required', 'string', function (string $attribute, string $boardId, \Closure $fail) use ($board) {

@@ -32,6 +32,7 @@ class DealFullResource extends JsonResource
             'clientType' => $this->deal->client_type,
             'productType' => $this->deal->product_type,
             'sourceType' => $this->deal->source_type,
+            'sourceChannel' => $this->deal->source_channel,
             'refusalReason' => $this->deal->refusal_reason,
             'state' => $this->deal->state,
             'hasBeenInAnalytics' => $this->deal->has_been_in_analytics,

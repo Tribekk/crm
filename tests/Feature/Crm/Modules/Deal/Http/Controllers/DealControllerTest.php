@@ -6,6 +6,7 @@ use App\Crm\Database\Factories\CompanyFactory;
 use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealProductType;
+use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmCompany;
@@ -63,6 +64,7 @@ class DealControllerTest extends TestCase
             'client_type' => DealClientType::NEW_CLIENT->value,
             'product_type' => DealProductType::FZ_44->value,
             'source_type' => DealSourceType::RECOMMENDATIONS->value,
+            'source_channel' => DealSourceChannel::MANAGER->value,
             'state' => $board->type->getStates()[0]->value,
             'board' => [
                 'id' => $board->id,
@@ -201,6 +203,7 @@ class DealControllerTest extends TestCase
             'client_type' => DealClientType::NEW_CLIENT->value,
             'product_type' => DealProductType::FZ_44->value,
             'source_type' => DealSourceType::RECOMMENDATIONS->value,
+            'source_channel' => DealSourceChannel::MANAGER->value,
             'state' => $deal->board->type->getStates()[0]->value,
             'board' => [
                 'id' => $deal->board->id,

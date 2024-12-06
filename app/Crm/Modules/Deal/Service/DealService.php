@@ -142,6 +142,7 @@ class DealService
         $deal->client_type = $dto->client_type;
         $deal->product_type = $dto->product_type;
         $deal->source_type = $dto->source_type;
+        $deal->source_channel = $dto->source_channel;
         $deal->refusal_reason = $dto->refusal_reason;
         $deal->board_id = $dto->board->id;
         $deal->company_id = $company->id;

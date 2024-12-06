@@ -29,6 +29,9 @@ class SaveDealDto implements Arrayable
     #TODO: enum
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public ?string $source_type = null;
+    #TODO: enum
+    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
+    public ?string $source_channel = null;
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public ?string $refusal_reason = null;
     public string $state;

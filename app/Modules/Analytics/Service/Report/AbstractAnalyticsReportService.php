@@ -5,6 +5,7 @@ namespace App\Modules\Analytics\Service\Report;
 use Carbon\Carbon;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Common\Entity\Style\CellAlignment;
+use OpenSpout\Common\Entity\Style\CellVerticalAlignment;
 use OpenSpout\Common\Entity\Style\Color;
 use OpenSpout\Common\Entity\Style\Style;
 use OpenSpout\Common\Exception\InvalidArgumentException;
@@ -23,10 +24,31 @@ abstract class AbstractAnalyticsReportService
     protected array $headers = [];
     protected string $filename;
 
+    protected Style $headStyle;
+    protected Style $bodyStyle;
+    protected Style $totalStyle;
+    protected Style $totalDepartmentStyle;
+
+    /**
+     * @throws InvalidArgumentException
+     */
     public function __construct()
     {
         $this->options = new Options();
         $this->writer = new Writer($this->options);
+        $this->headStyle = (new Style())
+            ->setFontBold()
+            ->setFontSize(11)
+            ->setBackgroundColor(Color::rgb(220, 220, 220))
+            ->setShouldWrapText()
+            ->setCellVerticalAlignment(CellVerticalAlignment::CENTER);
+        $this->bodyStyle = (new Style())->setFontSize(11)->setFormat('0.00');
+        $this->totalStyle = (new Style())->setFontSize(11)->setFontBold()
+            ->setBackgroundColor(Color::rgb(220, 220, 220))
+            ->setFormat('0.00');
+        $this->totalDepartmentStyle = (new Style())->setFontSize(11)
+            ->setBackgroundColor(Color::rgb(240, 240, 240))
+            ->setFormat('0.00');
     }
 
     /**
@@ -71,14 +93,8 @@ abstract class AbstractAnalyticsReportService
      */
     protected function addHead(): void
     {
-        $style = (new Style())
-            ->setFontBold()
-            ->setFontSize(11)
-            ->setBackgroundColor(Color::rgb(220, 220, 220))
-            ->setShouldWrapText()
-            ->setCellAlignment(CellAlignment::LEFT);
         foreach ($this->headers as $h) {
-            $header = Row::fromValues($h, $style);
+            $header = Row::fromValues($h, $this->headStyle);
             $this->writer->addRow($header);
         }
     }
@@ -94,11 +110,25 @@ abstract class AbstractAnalyticsReportService
      */
     protected function addBody(array $data): void
     {
-        $style = (new Style())->setFontSize(11)->setFormat('0.00');
         foreach ($data as $item) {
-            $row = Row::fromValues($item, $style);
-            $this->writer->addRow($row);
+            $this->addRow($item, $this->bodyStyle);
         }
+    }
+
+    /**
+     * Добавляет строку таблицы
+     *
+     * @param array $item
+     * @param Style $style
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    protected function addRow(array $item, Style $style): void
+    {
+        $row = Row::fromValues($item, $style);
+        $this->writer->addRow($row);
     }
 
     /**

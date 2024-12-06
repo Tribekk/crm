@@ -2,6 +2,8 @@
 
 namespace App\Modules\Analytics\Service\Report;
 
+use OpenSpout\Common\Entity\Style\Color;
+use OpenSpout\Common\Entity\Style\Style;
 use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
 use OpenSpout\Writer\Exception\WriterNotOpenedException;
@@ -11,7 +13,7 @@ class AdvertisingTrafficAnalyticsReportService extends AbstractAnalyticsReportSe
     protected array $width = [
         30,
         15, 25, 20, 25, 25, 25,
-        10, 25, 25,
+        12, 25, 25,
         20, 25, 25, 25,
         20, 25, 25,
     ];
@@ -40,9 +42,13 @@ class AdvertisingTrafficAnalyticsReportService extends AbstractAnalyticsReportSe
      */
     public function download(array $data, string $name): void
     {
-        $excelData = [];
+        $this->setFilename($name);
+        $this->writer->openToBrowser($this->filename);
+        $this->setColumnsWidth();
+        $this->addHead();
+
         foreach ($data['items'] as $department) {
-            $excelData[] = [
+            $row = [
                 $department['title'],
                 // новые заявки
                 $department['deals_count'], $department['deals_exec_credit_sum'],
@@ -53,9 +59,11 @@ class AdvertisingTrafficAnalyticsReportService extends AbstractAnalyticsReportSe
                 $department['deals_paid_new_returned_client_count'], $department['deals_paid_new_returned_client_conversion'], $department['deals_paid_new_returned_client_exec_credit_sum'], $department['deals_paid_new_returned_client_budget_company'],
                 $department['deals_paid_payment_performed_count'], $department['deals_paid_payment_performed_exec_credit_sum'], $department['deals_paid_payment_performed_budget_company'],
             ];
+            $this->addRow($row, $this->totalDepartmentStyle);
+
             foreach ($department['items'] as $manager) {
                 $manager = (array)$manager;
-                $excelData[] = [
+                $row = [
                     $manager['title'] ?? 'Менеджер не указан',
                     // новые заявки
                     $manager['deals_count'], $manager['deals_exec_credit_sum'],
@@ -66,9 +74,11 @@ class AdvertisingTrafficAnalyticsReportService extends AbstractAnalyticsReportSe
                     $manager['deals_paid_new_returned_client_count'], $manager['deals_paid_new_returned_client_conversion'], $manager['deals_paid_new_returned_client_exec_credit_sum'], $manager['deals_paid_new_returned_client_budget_company'],
                     $manager['deals_paid_payment_performed_count'], $manager['deals_paid_payment_performed_exec_credit_sum'], $manager['deals_paid_payment_performed_budget_company'],
                 ];
+                $this->addRow($row, $this->bodyStyle);
             }
         }
-        $excelData[] = [
+
+        $row = [
             'ВСЕГО ПО КОМПАНИИ',
             // новые заявки
             $data['deals_count'], $data['deals_exec_credit_sum'],
@@ -79,6 +89,8 @@ class AdvertisingTrafficAnalyticsReportService extends AbstractAnalyticsReportSe
             $data['deals_paid_new_returned_client_count'], $data['deals_paid_new_returned_client_conversion'], $data['deals_paid_new_returned_client_exec_credit_sum'], $data['deals_paid_new_returned_client_budget_company'],
             $data['deals_paid_payment_performed_count'], $data['deals_paid_payment_performed_exec_credit_sum'], $data['deals_paid_payment_performed_budget_company'],
         ];
-        parent::download($excelData, $name);
+        $this->addRow($row, $this->totalStyle);
+
+        $this->writer->close();
     }
 }

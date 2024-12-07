@@ -172,6 +172,14 @@ export default {
             return {label: item.title, value: item.id};
           })
         },
+        source_channels: {
+          label: 'Канал источника',
+          value: 'source_channels',
+          type: 'multiselect',
+          options: Object.values(DealSourceChannel).map(item => {
+            return {label: item.title, value: item.id};
+          })
+        },
         budget_company_from: {label: 'Бюджет компании (руб.), от', value: 'budget_company_from', type: 'price'},
         budget_company_to: {label: 'Бюджет компании (руб.), до', value: 'budget_company_to', type: 'price'},
         title: {label: 'Наименование лида', value: 'title'},

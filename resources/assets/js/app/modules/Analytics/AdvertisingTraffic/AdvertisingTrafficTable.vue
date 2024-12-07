@@ -37,20 +37,48 @@
       <tbody>
       <tr class="bg-primary cursor-pointer">
         <td>ВСЕГО ПО КОМПАНИИ:</td>
-        <td>{{ data.deals_count | numberFilter }}</td>
+        <!-- Всего -->
+        <td>
+          <router-link :to="getRouteLink()" class="text-white text-underline">
+            {{ data.deals_count | numberFilter }}
+          </router-link></td>
         <td>{{ data.deals_exec_credit_sum | priceFilter }}</td>
-        <td>{{ data.deals_robot_count | numberFilter }}</td>
+        <!-- Создано роботом -->
+        <td>
+          <router-link :to="getRouteLink({source_channels: DealSourceChannel.ROBOT.id})" class="text-white text-underline">
+            {{ data.deals_robot_count | numberFilter }}
+          </router-link></td>
         <td>{{ data.deals_robot_exec_credit_sum | priceFilter }}</td>
-        <td>{{ data.deals_manager_count | numberFilter }}</td>
+        <!-- Создано менеджером -->
+        <td>
+          <router-link :to="getRouteLink({source_channels: DealSourceChannel.MANAGER.id})" class="text-white text-underline">
+            {{ data.deals_manager_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_manager_exec_credit_sum | priceFilter }}</td>
-        <td>{{ data.deals_paid_count | numberFilter }}</td>
+        <!-- Выданные -->
+        <td>
+          <router-link :to="getRouteLink({states: 'PAID'})" class="text-white text-underline">
+            {{ data.deals_paid_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_paid_exec_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_paid_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_paid_new_returned_client_count | numberFilter }}</td>
+        <!-- Первичная выдача -->
+        <td>
+          <router-link :to="getRouteLink({states: 'PAID', client_types: `${DealClientType.NEW_CLIENT.id},${DealClientType.RETURNED_CLIENT.id}`})" class="text-white text-underline">
+            {{ data.deals_paid_new_returned_client_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_paid_new_returned_client_conversion | priceFilter }}%</td>
         <td>{{ data.deals_paid_new_returned_client_exec_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_paid_new_returned_client_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_paid_payment_performed_count | numberFilter }}</td>
+        <!-- Повторная выдача -->
+        <td>
+          <router-link :to="getRouteLink({states: 'PAID', client_types: DealClientType.PAYMENT_PERFORMED.id})" class="text-white text-underline">
+            {{ data.deals_paid_payment_performed_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_paid_payment_performed_exec_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_paid_payment_performed_budget_company | priceFilter }}</td>
       </tr>
@@ -113,9 +141,18 @@
 
 <script>
 import {numberFilter, priceFilter} from "@app/util/filters";
+import {DealClientType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
 
 export default {
   name: "AdvertisingTrafficTable",
+  computed: {
+    DealClientType() {
+      return DealClientType
+    },
+    DealSourceChannel() {
+      return DealSourceChannel
+    }
+  },
   props: {
     data: {
       type: Object,
@@ -155,6 +192,16 @@ export default {
       }
       const i = this.show.indexOf(department.title);
       this.show.splice(i, 1);
+    },
+    getRouteLink(query = {}) {
+      return {
+        name: 'crm-deals',
+        query: { ...query,
+          from: this.from,
+          to: this.to,
+          source_types: 'ENTRY'
+        }
+      };
     },
   },
 }

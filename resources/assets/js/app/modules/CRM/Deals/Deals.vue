@@ -1,7 +1,6 @@
 <template>
   <div class="py-4 pr-2 mt-6">
     <table-management
-      v-show="loadingFilter"
       :filterList="filterList"
       :columnsList="columnsList"
       :defaultColumnsList="columns"
@@ -136,8 +135,7 @@ export default {
     return {
       DealClientType,
       deals: [],
-      loading: false,
-      loadingFilter: false,
+      loading: true,
       states: [],
       filter: {},
       createdAtFilter: {
@@ -171,6 +169,14 @@ export default {
           value: 'source_types',
           type: 'multiselect',
           options: Object.values(DealSourceType).map(item => {
+            return {label: item.title, value: item.id};
+          })
+        },
+        source_channels: {
+          label: 'Канал источника',
+          value: 'source_channels',
+          type: 'multiselect',
+          options: Object.values(DealSourceChannel).map(item => {
             return {label: item.title, value: item.id};
           })
         },
@@ -317,7 +323,7 @@ export default {
     await this.loadStates();
     await this.loadAssignableUsers();
     await this.loadDepartments();
-    this.loadingFilter = true;
+    this.loading = false;
 
     this.filterSetByQuery();
 
@@ -344,16 +350,9 @@ export default {
   },
   methods: {
     filterSetByQuery() {
-      if (!this.query) return;
-      const items = Object.keys(this.query).filter(key => !!this.filterList[key]).map(key => {
-        let value = this.query[key];
-        if (this.filterList[key].type === 'multiselect') {
-          value = this.filterList[key].options.filter(option => this.query[key].split(',').includes(option.value));
-        }
-        return {filter: key, value}
-      })
+      if (!this.query) return
       this.page = 1;
-      this.$refs.dealsTableManagement.filterSet(items);
+      this.$refs.dealsTableManagement.queryFilter(this.query);
     },
     filterClear() {
       this.createdAtFilter = {
@@ -394,7 +393,6 @@ export default {
       });
     },
     async loadDeals() {
-      this.loading = true;
       await CrmService.getDeals({
         ...this.filter,
         createdAt: this.createdAtFilter,
@@ -407,7 +405,6 @@ export default {
           lastPage: response.lastPage
         };
       });
-      this.loading = false;
     },
     pageChange(value) {
       this.debounce();

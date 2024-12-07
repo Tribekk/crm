@@ -44,6 +44,7 @@ class DealListRequest extends FormRequest
             'filter.client_types' => 'sometimes|array',
             'filter.product_types' => 'sometimes|array',
             'filter.source_types' => 'sometimes|array',
+            'filter.source_channels' => 'sometimes|array',
             'filter.budget_company_from' => 'sometimes|numeric',
             'filter.budget_company_to' => 'sometimes|numeric',
             'filter.responsible' => 'sometimes|string',

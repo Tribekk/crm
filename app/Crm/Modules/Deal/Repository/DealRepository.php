@@ -154,6 +154,9 @@ class DealRepository extends AbstractRepository
         if (!empty($filter['source_types'])) {
             $builder->whereIn('crm_deals.source_type', $filter['source_types']);
         }
+        if (!empty($filter['source_channels'])) {
+            $builder->whereIn('crm_deals.source_channel', $filter['source_channels']);
+        }
         if (!empty($filter['budget_company_from'])) {
             $builder->where('crm_deals.budget_company', '>', $filter['budget_company_from']);
         }

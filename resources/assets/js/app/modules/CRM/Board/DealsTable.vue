@@ -122,7 +122,7 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {mapGetters} from "vuex";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
-import {DealClientType, DealProductType, DealSourceType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
+import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoDateRange from "@app/components/_ui/YoDateRange.vue";
 import moment from "moment";
 import _ from "lodash";
@@ -148,6 +148,32 @@ export default {
         states: {label: 'Статусы', value: 'states', type: 'multiselect', options: [],},
         managers: {label: 'Менеджер', value: 'managers', type: 'multiselect', options: []},
         departments: {label: 'Отдел', value: 'departments', type: 'multiselect', options: []},
+        client_types: {
+          label: 'Тип клиента',
+          value: 'client_types',
+          type: 'multiselect',
+          options: Object.values(DealClientType).map(item => {
+            return {label: item.title, value: item.id};
+          })
+        },
+        product_types: {
+          label: 'Тип продукта',
+          value: 'product_types',
+          type: 'multiselect',
+          options: Object.values(DealProductType).map(item => {
+            return {label: item.title, value: item.id};
+          })
+        },
+        source_types: {
+          label: 'Источник',
+          value: 'source_types',
+          type: 'multiselect',
+          options: Object.values(DealSourceType).map(item => {
+            return {label: item.title, value: item.id};
+          })
+        },
+        budget_company_from: {label: 'Бюджет компании (руб.), от', value: 'budget_company_from', type: 'price'},
+        budget_company_to: {label: 'Бюджет компании (руб.), до', value: 'budget_company_to', type: 'price'},
         title: {label: 'Наименование лида', value: 'title'},
         inn: {label: 'ИНН компании', value: 'inn'},
         ogrn: {label: 'ОГРН компании', value: 'ogrn'},
@@ -172,7 +198,11 @@ export default {
       ],
       availableColumns: {
         title: {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
-        createdAt: {label: 'Дата и время', value: 'createdAt', map: deal => moment(deal.createdAt).format('DD.MM.YYYY H:m:s')},
+        createdAt: {
+          label: 'Дата и время',
+          value: 'createdAt',
+          map: deal => moment(deal.createdAt).format('DD.MM.YYYY H:m:s')
+        },
         responsibleFio: {
           label: 'Ответственный по сделке',
           value: 'responsibleFio',
@@ -194,7 +224,11 @@ export default {
         creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum)},
         productType: {label: 'Вид БГ', value: 'productType', map: deal => DealProductType[deal.productType].title},
         sourceType: {label: 'Источник', value: 'sourceType', map: deal => DealSourceType[deal.sourceType].title},
-        sourceChannel: {label: 'Канал источника', value: 'sourceChannel', map: deal => DealSourceChannel[deal.sourceChannel].title},
+        sourceChannel: {
+          label: 'Канал источника',
+          value: 'sourceChannel',
+          map: deal => DealSourceChannel[deal.sourceChannel].title
+        },
         managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager.fio},
         departmentTitle: {label: 'Отдел', value: 'departmentTitle', map: deal => deal.department.title},
         hasBeenInAnalytics: {
@@ -323,7 +357,7 @@ export default {
       localStorage.removeItem('crm.deals.page');
     },
     openDeal(lead) {
-      this.$router.push({name: 'crm-deal', params: { id: lead.id }})
+      this.$router.push({name: 'crm-deal', params: {id: lead.id}})
     },
     loadStates() {
       if (!this.board.states) {

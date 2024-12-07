@@ -8,8 +8,8 @@ class DealClientType extends AbstractEnum {
 
 class DealProductType extends AbstractEnum {
   static FZ_44 = new DealProductType('FZ_44', '44-ФЗ')
-  static FZ_615 = new DealProductType('FZ_615', '223-ФЗ')
-  static FZ_223 = new DealProductType('FZ_223', '615-ФЗ')
+  static FZ_223 = new DealProductType('FZ_223', '223-ФЗ')
+  static FZ_615 = new DealProductType('FZ_615', '615-ФЗ')
   static KBG = new DealProductType('KBG', 'КБГ')
   static CREDIT = new DealProductType('CREDIT', 'Кредит')
   static TZ = new DealProductType('TZ', 'ТЗ')

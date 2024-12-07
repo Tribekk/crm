@@ -10,6 +10,7 @@ use App\Modules\Tasks\Models\Task;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class DealRepository extends AbstractRepository
 {
@@ -144,11 +145,26 @@ class DealRepository extends AbstractRepository
         if (!empty($filter['departments'])) {
             $builder->whereIn('crm_deals.department_id', $filter['departments']);
         }
+        if (!empty($filter['client_types'])) {
+            $builder->whereIn('crm_deals.client_type', $filter['client_types']);
+        }
+        if (!empty($filter['product_types'])) {
+            $builder->whereIn('crm_deals.product_type', $filter['product_types']);
+        }
+        if (!empty($filter['source_types'])) {
+            $builder->whereIn('crm_deals.source_type', $filter['source_types']);
+        }
+        if (!empty($filter['budget_company_from'])) {
+            $builder->where('crm_deals.budget_company', '>', $filter['budget_company_from']);
+        }
+        if (!empty($filter['budget_company_to'])) {
+            $builder->where('crm_deals.budget_company', '<=', $filter['budget_company_to']);
+        }
         if (!empty($filter['sum_from'])) {
-            $builder->where('crm_deals.exec_sum', '>', $filter['sum_from']);
+            $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) > ?', [$filter['sum_from']]);
         }
         if (!empty($filter['sum_to'])) {
-            $builder->where('crm_deals.exec_sum', '<=', $filter['sum_to']);
+            $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) <= ?', [$filter['sum_to']]);
         }
         if (!empty($filter['title'])) {
             $builder->where('crm_deals.title', 'ilike', "%{$filter['title']}%");

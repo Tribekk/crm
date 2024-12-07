@@ -150,21 +150,39 @@ export default {
         states: {label: 'Статусы', value: 'states', type: 'multiselect', options: [],},
         managers: {label: 'Менеджер', value: 'managers', type: 'multiselect', options: []},
         departments: {label: 'Отдел', value: 'departments', type: 'multiselect', options: []},
+        client_types: {
+          label: 'Тип клиента',
+          value: 'client_types',
+          type: 'multiselect',
+          options: Object.values(DealClientType).map(item => {
+            return {label: item.title, value: item.id};
+          })
+        },
+        product_types: {
+          label: 'Тип продукта',
+          value: 'product_types',
+          type: 'multiselect',
+          options: Object.values(DealProductType).map(item => {
+            return {label: item.title, value: item.id};
+          })
+        },
+        source_types: {
+          label: 'Источник',
+          value: 'source_types',
+          type: 'multiselect',
+          options: Object.values(DealSourceType).map(item => {
+            return {label: item.title, value: item.id};
+          })
+        },
+        budget_company_from: {label: 'Бюджет компании (руб.), от', value: 'budget_company_from', type: 'price'},
+        budget_company_to: {label: 'Бюджет компании (руб.), до', value: 'budget_company_to', type: 'price'},
         title: {label: 'Наименование лида', value: 'title'},
         inn: {label: 'ИНН компании', value: 'inn'},
         ogrn: {label: 'ОГРН компании', value: 'ogrn'},
         company_name: {label: 'Наименование компании', value: 'company_name'},
         responsible: {label: 'Ответственный', value: 'responsible'},
-        sum_from: {
-          label: 'Сумма (руб.), от',
-          value: 'sum_from',
-          type: 'price',
-        },
-        sum_to: {
-          label: 'Сумма (руб.), до',
-          value: 'sum_to',
-          type: 'price',
-        },
+        sum_from: {label: 'Сумма (руб.), от', value: 'sum_from', type: 'price'},
+        sum_to: {label: 'Сумма (руб.), до', value: 'sum_to', type: 'price'},
       },
       columns: [
         {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
@@ -334,8 +352,8 @@ export default {
         }
         return {filter: key, value}
       })
-      console.log(items)
       if (items.length === 0) return;
+      this.page = 1;
       this.$refs.dealsTableManagement.filterSet(items);
     },
     filterClear() {

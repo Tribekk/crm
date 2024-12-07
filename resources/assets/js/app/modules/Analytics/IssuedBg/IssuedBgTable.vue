@@ -29,7 +29,7 @@
         <td rowspan="2" class="color-green-20">Сумма БГ</td>
         <td rowspan="2" class="color-green-20">Сумма кредита</td>
         <td rowspan="2" class="color-green-20">Бюджет</td>
-        <td colspan="2" class="color-orange-20">44 ФЗ /615 ФЗ</td>
+        <td colspan="2" class="color-orange-20">44 ФЗ / 615 ФЗ</td>
         <td colspan="2" class="color-orange-20">223 ФЗ</td>
         <td colspan="2" class="color-orange-20">КБГ</td>
         <td colspan="2" class="color-orange-20">Кредит</td>

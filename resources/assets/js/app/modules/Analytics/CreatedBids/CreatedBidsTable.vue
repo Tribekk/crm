@@ -1,5 +1,5 @@
 <template>
-  <div class="table-analytics-container  mt-4">
+  <div class="table-analytics-container mt-4">
     <table class="table table-analytics">
       <thead>
       <tr>

@@ -120,7 +120,15 @@ export default {
     data: {
       type: Object,
       required: true
-    }
+    },
+    from: {
+      type: String,
+      required: true
+    },
+    to: {
+      type: String,
+      required: true
+    },
   },
   filters: {
     priceFilter,

@@ -1,5 +1,5 @@
 <template>
-  <div class="table-analytics-container  mt-4">
+  <div class="table-analytics-container mt-4">
     <table class="table table-analytics">
       <thead>
       <tr>
@@ -84,111 +84,368 @@
       <tbody>
       <tr class="bg-primary cursor-pointer">
         <td>ВСЕГО ПО КОМПАНИИ:</td>
-        <td>{{ data.deals_count | numberFilter }}</td>
+        <!-- Все заявки -->
+        <td>
+          <router-link :to="getRouteLink()" class="text-white text-underline">
+            {{ data.deals_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_exec_sum | priceFilter }}</td>
         <td>{{ data.deals_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_payment_performed_count | numberFilter }}</td>
+        <!-- Была оплата -->
+        <td>
+          <router-link :to="getRouteLink({client_types: DealClientType.PAYMENT_PERFORMED.id})" class="text-white text-underline">
+            {{ data.deals_payment_performed_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_payment_performed_exec_sum | priceFilter }}</td>
         <td>{{ data.deals_payment_performed_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_payment_performed_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_returned_client_count | numberFilter }}</td>
+        <!-- Вернувшийся -->
+        <td>
+          <router-link :to="getRouteLink({client_types: DealClientType.RETURNED_CLIENT.id})" class="text-white text-underline">
+            {{ data.deals_returned_client_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_returned_client_exec_sum | priceFilter }}</td>
         <td>{{ data.deals_returned_client_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_returned_client_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_new_client_count | numberFilter }}</td>
+        <!-- Новые клиенты -->
+        <td>
+          <router-link :to="getRouteLink({client_types: DealClientType.NEW_CLIENT.id})" class="text-white text-underline">
+            {{ data.deals_new_client_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_new_client_exec_sum | priceFilter }}</td>
         <td>{{ data.deals_new_client_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_new_client_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_fz_44_615_count | numberFilter }}</td>
+        <!-- 44 ФЗ / 615 ФЗ -->
+        <td>
+          <router-link :to="getRouteLink({product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})" class="text-white text-underline">
+            {{ data.deals_fz_44_615_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_fz_44_615_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_fz_223_count | numberFilter }}</td>
+        <!-- 223 ФЗ -->
+        <td>
+          <router-link :to="getRouteLink({product_types: DealProductType.FZ_223.id})" class="text-white text-underline">
+            {{ data.deals_fz_223_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_fz_223_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_kbg_count | numberFilter }}</td>
+        <!-- КБГ -->
+        <td>
+          <router-link :to="getRouteLink({product_types: DealProductType.KBG.id})" class="text-white text-underline">
+            {{ data.deals_kbg_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_kbg_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_credit_count | numberFilter }}</td>
+        <!-- Кредит -->
+        <td>
+          <router-link :to="getRouteLink({product_types: DealProductType.CREDIT.id})" class="text-white text-underline">
+            {{ data.deals_credit_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_credit_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_tz_count | numberFilter }}</td>
+        <!-- ТЗ -->
+        <td>
+          <router-link :to="getRouteLink({product_types: DealProductType.TZ.id})" class="text-white text-underline">
+            {{ data.deals_tz_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_tz_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_agents_count | numberFilter }}</td>
+        <!-- Агенты -->
+        <td>
+          <router-link :to="getRouteLink({source_types: DealSourceType.AGENTS.id})" class="text-white text-underline">
+            {{ data.deals_agents_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_agents_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_recommendations_count | numberFilter }}</td>
+        <!-- Рекомендация -->
+        <td>
+          <router-link :to="getRouteLink({source_types: DealSourceType.RECOMMENDATIONS.id})" class="text-white text-underline">
+            {{ data.deals_recommendations_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_recommendations_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_cold_deal_count | numberFilter }}</td>
+        <!-- Холодный обзвон -->
+        <td>
+          <router-link :to="getRouteLink({source_types: DealSourceType.COLD_DIAL.id})" class="text-white text-underline">
+            {{ data.deals_cold_deal_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_cold_deal_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_direct_count | numberFilter }}</td>
+        <!-- Прямой -->
+        <td>
+          <router-link :to="getRouteLink({source_types: DealSourceType.DIRECT.id})" class="text-white text-underline">
+            {{ data.deals_direct_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_direct_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_entry_count | numberFilter }}</td>
+        <!-- Вход -->
+        <td>
+          <router-link :to="getRouteLink({source_types: DealSourceType.ENTRY.id})" class="text-white text-underline">
+            {{ data.deals_entry_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_entry_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_ts_count | numberFilter }}</td>
+        <!-- ТС -->
+        <td>
+          <router-link :to="getRouteLink({source_types: DealSourceType.TS.id})" class="text-white text-underline">
+            {{ data.deals_ts_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_ts_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_up_to_1_m_count | numberFilter }}</td>
+        <!-- до 1 млн. руб -->
+        <td>
+          <router-link :to="getRouteLink({sum_to: 1000000})" class="text-white text-underline">
+            {{ data.deals_up_to_1_m_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_up_to_1_m_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_up_to_10_m_count | numberFilter }}</td>
+        <!-- от 1 до 10 млн. руб -->
+        <td>
+          <router-link :to="getRouteLink({sum_from: 1000000, sum_to: 10000000})" class="text-white text-underline">
+            {{ data.deals_up_to_10_m_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_up_to_10_m_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_up_to_30_m_count | numberFilter }}</td>
+        <!-- от 10 до 30 млн. руб	 -->
+        <td>
+          <router-link :to="getRouteLink({sum_from: 10000000, sum_to: 30000000})" class="text-white text-underline">
+            {{ data.deals_up_to_30_m_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_up_to_30_m_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_up_to_50_m_count | numberFilter }}</td>
+        <!-- от 30 до 50 млн. руб	 -->
+        <td>
+          <router-link :to="getRouteLink({sum_from: 30000000, sum_to: 50000000})" class="text-white text-underline">
+            {{ data.deals_up_to_50_m_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_up_to_50_m_budget_company | priceFilter }}</td>
-        <td>{{ data.deals_more_than_50_m_count | numberFilter }}</td>
+        <!-- более 50 млн. руб -->
+        <td>
+          <router-link :to="getRouteLink({sum_from: 50000000})" class="text-white text-underline">
+            {{ data.deals_more_than_50_m_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_more_than_50_m_budget_company | priceFilter }}</td>
       </tr>
       <template v-for="(department, i) in data.items">
         <tr :key="i" class="bg-primary-80 cursor-pointer">
           <td>
             <div class="flex items-center gap-2">
-              <i class="pi pi-minus-circle cursor-pointer no-print" v-if="isShow(department)" @click="hideDepartment(department)"/>
+              <i class="pi pi-minus-circle cursor-pointer no-print" v-if="isShow(department)"
+                 @click="hideDepartment(department)"/>
               <i class="pi pi-plus-circle cursor-pointer no-print" v-else @click="showDepartment(department)"/>
               {{ department.title ?? 'Не указан' }}
             </div>
           </td>
-          <td>{{ department.deals_count | numberFilter }}</td>
+          <td>
+            <router-link :to="getRouteLink({departments: department.id})" class="text-white text-underline">
+              {{ department.deals_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_exec_sum | priceFilter }}</td>
           <td>{{ department.deals_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_payment_performed_count | numberFilter }}</td>
+          <!-- Была оплата -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, client_types: DealClientType.PAYMENT_PERFORMED.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_payment_performed_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_payment_performed_exec_sum | priceFilter }}</td>
           <td>{{ department.deals_payment_performed_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_payment_performed_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_returned_client_count | numberFilter }}</td>
+          <!-- Вернувшийся -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, client_types: DealClientType.RETURNED_CLIENT.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_returned_client_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_returned_client_exec_sum | priceFilter }}</td>
           <td>{{ department.deals_returned_client_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_returned_client_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_new_client_count | numberFilter }}</td>
+          <!-- Новые клиенты -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, client_types: DealClientType.NEW_CLIENT.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_new_client_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_new_client_exec_sum | priceFilter }}</td>
           <td>{{ department.deals_new_client_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_new_client_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_fz_44_615_count | numberFilter }}</td>
+          <!-- 44 ФЗ / 615 ФЗ -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_fz_44_615_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_fz_44_615_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_fz_223_count | numberFilter }}</td>
+          <!-- 223 ФЗ -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, product_types: DealProductType.FZ_223.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_fz_223_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_fz_223_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_kbg_count | numberFilter }}</td>
+          <!-- КБГ -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, product_types: DealProductType.KBG.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_kbg_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_kbg_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_credit_count | numberFilter }}</td>
+          <!-- Кредит -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, product_types: DealProductType.CREDIT.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_credit_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_credit_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_tz_count | numberFilter }}</td>
+          <!-- ТЗ -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, product_types: DealProductType.TZ.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_tz_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_tz_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_agents_count | numberFilter }}</td>
+          <!-- Агенты -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, source_types: DealSourceType.AGENTS.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_agents_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_agents_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_recommendations_count | numberFilter }}</td>
+          <!-- Рекомендация -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, source_types: DealSourceType.RECOMMENDATIONS.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_recommendations_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_recommendations_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_cold_deal_count | numberFilter }}</td>
+          <!-- Холодный обзвон -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, source_types: DealSourceType.COLD_DIAL.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_cold_deal_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_cold_deal_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_direct_count | numberFilter }}</td>
+          <!-- Прямой -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, source_types: DealSourceType.DIRECT.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_direct_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_direct_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_entry_count | numberFilter }}</td>
+          <!-- Вход -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, source_types: DealSourceType.ENTRY.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_entry_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_entry_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_ts_count | numberFilter }}</td>
+          <!-- ТС -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, source_types: DealSourceType.TS.id})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_ts_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_ts_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_up_to_1_m_count | numberFilter }}</td>
+          <!-- до 1 млн. руб -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, sum_to: 1000000})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_up_to_1_m_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_up_to_1_m_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_up_to_10_m_count | numberFilter }}</td>
+          <!-- от 1 до 10 млн. руб -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, sum_from: 1000000, sum_to: 10000000})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_up_to_10_m_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_up_to_10_m_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_up_to_30_m_count | numberFilter }}</td>
+          <!-- от 10 до 30 млн. руб	 -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, sum_from: 10000000, sum_to: 30000000})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_up_to_30_m_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_up_to_30_m_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_up_to_50_m_count | numberFilter }}</td>
+          <!-- от 30 до 50 млн. руб	 -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, sum_from: 30000000, sum_to: 50000000})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_up_to_50_m_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_up_to_50_m_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_more_than_50_m_count | numberFilter }}</td>
+          <!-- более 50 млн. руб -->
+          <td>
+            <router-link
+              :to="getRouteLink({departments: department.id, sum_from: 50000000})"
+              class="text-white text-underline"
+            >
+              {{ department.deals_more_than_50_m_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_more_than_50_m_budget_company | priceFilter }}</td>
         </tr>
         <tr
@@ -198,53 +455,209 @@
           :class="{'even': (j % 2 === 0)}"
         >
           <td>{{ manager.title ?? 'Не указан' }}</td>
-          <td>{{ manager.deals_count | numberFilter }}</td>
+          <td>
+            <router-link :to="getRouteLink({managers: manager.id, departments: department.id})" class="text-white text-underline">
+              {{ manager.deals_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_exec_sum | priceFilter }}</td>
           <td>{{ manager.deals_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_payment_performed_count | numberFilter }}</td>
+          <!-- Была оплата -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, client_types: DealClientType.PAYMENT_PERFORMED.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_payment_performed_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_payment_performed_exec_sum | priceFilter }}</td>
           <td>{{ manager.deals_payment_performed_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_payment_performed_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_returned_client_count | numberFilter }}</td>
+          <!-- Вернувшийся -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, client_types: DealClientType.RETURNED_CLIENT.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_returned_client_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_returned_client_exec_sum | priceFilter }}</td>
           <td>{{ manager.deals_returned_client_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_returned_client_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_new_client_count | numberFilter }}</td>
+          <!-- Новые клиенты -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, client_types: DealClientType.NEW_CLIENT.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_new_client_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_new_client_exec_sum | priceFilter }}</td>
           <td>{{ manager.deals_new_client_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_new_client_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_fz_44_615_count | numberFilter }}</td>
+          <!-- 44 ФЗ / 615 ФЗ -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_fz_44_615_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_fz_44_615_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_fz_223_count | numberFilter }}</td>
+          <!-- 223 ФЗ -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, product_types: DealProductType.FZ_223.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_fz_223_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_fz_223_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_kbg_count | numberFilter }}</td>
+          <!-- КБГ -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, product_types: DealProductType.KBG.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_kbg_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_kbg_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_credit_count | numberFilter }}</td>
+          <!-- Кредит -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, product_types: DealProductType.CREDIT.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_credit_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_credit_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_tz_count | numberFilter }}</td>
+          <!-- ТЗ -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, product_types: DealProductType.TZ.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_tz_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_tz_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_agents_count | numberFilter }}</td>
+          <!-- Агенты -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.AGENTS.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_agents_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_agents_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_recommendations_count | numberFilter }}</td>
+          <!-- Рекомендация -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.RECOMMENDATIONS.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_recommendations_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_recommendations_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_cold_deal_count | numberFilter }}</td>
+          <!-- Холодный обзвон -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.COLD_DIAL.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_cold_deal_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_cold_deal_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_direct_count | numberFilter }}</td>
+          <!-- Прямой -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.DIRECT.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_direct_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_direct_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_entry_count | numberFilter }}</td>
+          <!-- Вход -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.ENTRY.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_entry_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_entry_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_ts_count | numberFilter }}</td>
+          <!-- ТС -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.TS.id})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_ts_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_ts_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_up_to_1_m_count | numberFilter }}</td>
+          <!-- до 1 млн. руб -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, sum_to: 1000000})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_up_to_1_m_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_up_to_1_m_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_up_to_10_m_count | numberFilter }}</td>
+          <!-- от 1 до 10 млн. руб -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, sum_from: 1000000, sum_to: 10000000})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_up_to_10_m_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_up_to_10_m_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_up_to_30_m_count | numberFilter }}</td>
+          <!-- от 10 до 30 млн. руб	 -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, sum_from: 10000000, sum_to: 30000000})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_up_to_30_m_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_up_to_30_m_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_up_to_50_m_count | numberFilter }}</td>
+          <!-- от 30 до 50 млн. руб	 -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, sum_from: 30000000, sum_to: 50000000})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_up_to_50_m_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_up_to_50_m_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_more_than_50_m_count | numberFilter }}</td>
+          <!-- более 50 млн. руб -->
+          <td>
+            <router-link
+              :to="getRouteLink({managers: manager.id, departments: department.id, sum_from: 50000000})"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_more_than_50_m_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_more_than_50_m_budget_company | priceFilter }}</td>
         </tr>
       </template>
@@ -255,14 +668,34 @@
 
 <script>
 import {numberFilter, priceFilter} from "@app/util/filters";
+import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 
 export default {
   name: "IssuedBgTable",
+  computed: {
+    DealSourceType() {
+      return DealSourceType
+    },
+    DealProductType() {
+      return DealProductType
+    },
+    DealClientType() {
+      return DealClientType
+    }
+  },
   props: {
     data: {
       type: Object,
       required: true
-    }
+    },
+    from: {
+      type: String,
+      required: true
+    },
+    to: {
+      type: String,
+      required: true
+    },
   },
   filters: {
     priceFilter,
@@ -289,6 +722,16 @@ export default {
       }
       const i = this.show.indexOf(department.title);
       this.show.splice(i, 1);
+    },
+    getRouteLink(query = {}) {
+      return {
+        name: 'crm-deals',
+        query: { ...query,
+          from: this.from,
+          to: this.to,
+          states: ['PAID']
+        }
+      };
     },
   },
 }

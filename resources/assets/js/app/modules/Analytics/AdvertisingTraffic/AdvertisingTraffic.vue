@@ -26,7 +26,7 @@
       <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
-      <advertising-traffic-table v-else :data="data"/>
+      <advertising-traffic-table v-else :data="data" :from="from" :to="to"/>
     </div>
   </div>
 </template>
@@ -39,10 +39,11 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
+import CreatedBidsTable from "@app/modules/Analytics/CreatedBids/CreatedBidsTable.vue";
 
 export default {
   name: "AdvertisingTraffic",
-  components: {AdvertisingTrafficTable, YoSelect, ReturnRoute},
+  components: {CreatedBidsTable, AdvertisingTrafficTable, YoSelect, ReturnRoute},
   data() {
     return {
       filter: {
@@ -70,6 +71,12 @@ export default {
     },
     excel() {
       return ApiAnalytics.getAdvertisingTrafficReport(this.filter);
+    },
+    from() {
+      return `${this.filter.year}-${this.filter.month}-01`;
+    },
+    to() {
+      return moment(this.from).endOf('month').format('YYYY-MM-DD');
     },
   },
   methods: {

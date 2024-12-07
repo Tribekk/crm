@@ -348,11 +348,10 @@ export default {
       const items = Object.keys(this.query).filter(key => !!this.filterList[key]).map(key => {
         let value = this.query[key];
         if (this.filterList[key].type === 'multiselect') {
-          value = this.filterList[key].options.filter(option => option.value === this.query[key]);
+          value = this.filterList[key].options.filter(option => this.query[key].split(',').includes(option.value));
         }
         return {filter: key, value}
       })
-      if (items.length === 0) return;
       this.page = 1;
       this.$refs.dealsTableManagement.filterSet(items);
     },

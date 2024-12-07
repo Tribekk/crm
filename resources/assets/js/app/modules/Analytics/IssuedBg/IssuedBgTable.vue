@@ -729,7 +729,7 @@ export default {
         query: { ...query,
           from: this.from,
           to: this.to,
-          states: ['PAID']
+          states: 'PAID'
         }
       };
     },

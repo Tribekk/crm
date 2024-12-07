@@ -163,6 +163,7 @@ export default {
   },
   methods: {
     setFilter() {
+      console.log('setFilter')
       if (!this.canSetFilter) {
         this.$emit('change', {});
       }
@@ -189,9 +190,17 @@ export default {
       this.items = [];
       this.saveAndSetFilter();
     },
-    filterSet(items) {
-      this.items = items;
-      this.saveAndSetFilter();
+    queryFilter(query) {
+      this.items = Object.keys(query).filter(key => !!this.list[key]).map(key => {
+        let value = query[key];
+        if (this.list[key].type === 'multiselect') {
+          const options = value.split(',');
+          value = this.list[key].options.filter(option => options.includes(option.value));
+        }
+        return {filter: key, value}
+      });
+      console.log('queryFilter')
+      this.setFilter();
     },
   },
 };

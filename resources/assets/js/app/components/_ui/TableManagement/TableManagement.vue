@@ -104,8 +104,8 @@ export default {
     filterClear() {
       this.$refs.smartFilter.clearFilter();
     },
-    filterSet(items) {
-      this.$refs.smartFilter.filterSet(items);
+    queryFilter(items) {
+      this.$refs.smartFilter.queryFilter(items);
     },
   },
 };

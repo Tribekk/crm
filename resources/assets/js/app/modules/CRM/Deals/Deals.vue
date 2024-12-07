@@ -352,16 +352,9 @@ export default {
   },
   methods: {
     filterSetByQuery() {
-      if (!this.query) return;
-      const items = Object.keys(this.query).filter(key => !!this.filterList[key]).map(key => {
-        let value = this.query[key];
-        if (this.filterList[key].type === 'multiselect') {
-          value = this.filterList[key].options.filter(option => this.query[key].split(',').includes(option.value));
-        }
-        return {filter: key, value}
-      })
+      if (!this.query) return
       this.page = 1;
-      this.$refs.dealsTableManagement.filterSet(items);
+      this.$refs.dealsTableManagement.queryFilter(this.query);
     },
     filterClear() {
       this.createdAtFilter = {

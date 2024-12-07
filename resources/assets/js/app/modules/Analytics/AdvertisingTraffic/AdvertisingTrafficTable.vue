@@ -199,7 +199,7 @@ export default {
         query: { ...query,
           from: this.from,
           to: this.to,
-          source_types: ['ENTRY']
+          source_types: 'ENTRY'
         }
       };
     },

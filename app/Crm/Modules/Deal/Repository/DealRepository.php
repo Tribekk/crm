@@ -138,6 +138,12 @@ class DealRepository extends AbstractRepository
         if (!empty($filter['states'])) {
             $builder->whereIn('crm_deals.state', $filter['states']);
         }
+        if (!empty($filter['managers'])) {
+            $builder->whereIn('crm_deals.manager_user_id', $filter['managers']);
+        }
+        if (!empty($filter['departments'])) {
+            $builder->whereIn('crm_deals.department_id', $filter['departments']);
+        }
         if (!empty($filter['sum_from'])) {
             $builder->where('crm_deals.exec_sum', '>', $filter['sum_from']);
         }

@@ -84,7 +84,17 @@
       <tbody>
       <tr class="bg-primary cursor-pointer">
         <td>ВСЕГО ПО КОМПАНИИ:</td>
-        <td>{{ data.deals_count | numberFilter }}</td>
+        <td>
+          <router-link
+            :to="{name:'crm-deals', query: {
+              from: from,
+              to: to,
+            }}"
+            class="text-white text-underline"
+          >
+            {{ data.deals_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ data.deals_exec_sum | priceFilter }}</td>
         <td>{{ data.deals_credit_sum | priceFilter }}</td>
         <td>{{ data.deals_budget_company | priceFilter }}</td>
@@ -142,7 +152,18 @@
               {{ department.title ?? 'Не указан' }}
             </div>
           </td>
-          <td>{{ department.deals_count | numberFilter }}</td>
+          <td>
+            <router-link
+              :to="{name:'crm-deals', query: {
+              from: from,
+              to: to,
+              departments: department.id
+            }}"
+              class="text-white text-underline"
+            >
+              {{ department.deals_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_exec_sum | priceFilter }}</td>
           <td>{{ department.deals_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_budget_company | priceFilter }}</td>
@@ -198,7 +219,18 @@
           :class="{'even': (j % 2 === 0)}"
         >
           <td>{{ manager.title ?? 'Не указан' }}</td>
-          <td>{{ manager.deals_count | numberFilter }}</td>
+          <td>
+            <router-link
+              :to="{name:'crm-deals', query: {
+              from: from,
+              to: to,
+              managers: manager.id
+            }}"
+              class="text-white text-underline"
+            >
+              {{ manager.deals_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_exec_sum | priceFilter }}</td>
           <td>{{ manager.deals_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_budget_company | priceFilter }}</td>
@@ -262,7 +294,15 @@ export default {
     data: {
       type: Object,
       required: true
-    }
+    },
+    from: {
+      type: String,
+      required: true
+    },
+    to: {
+      type: String,
+      required: true
+    },
   },
   filters: {
     priceFilter,

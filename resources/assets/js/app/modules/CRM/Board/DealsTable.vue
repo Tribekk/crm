@@ -126,6 +126,7 @@ import {DealClientType, DealProductType, DealSourceType, DealSourceChannel} from
 import YoDateRange from "@app/components/_ui/YoDateRange.vue";
 import moment from "moment";
 import _ from "lodash";
+import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 
 export default {
   name: "DealsTable",
@@ -144,12 +145,9 @@ export default {
       onlyMyDealsFilter: false,
       searchFilter: null,
       filterList: {
-        states: {
-          label: 'Статусы',
-          value: 'states',
-          type: 'multiselect',
-          options: [],
-        },
+        states: {label: 'Статусы', value: 'states', type: 'multiselect', options: [],},
+        managers: {label: 'Менеджер', value: 'managers', type: 'multiselect', options: []},
+        departments: {label: 'Отдел', value: 'departments', type: 'multiselect', options: []},
         title: {label: 'Наименование лида', value: 'title'},
         inn: {label: 'ИНН компании', value: 'inn'},
         ogrn: {label: 'ОГРН компании', value: 'ogrn'},
@@ -280,7 +278,9 @@ export default {
     if (localStorage.getItem('crm.deals.searchFilter')) {
       this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
     }
-    await this.setStatuses();
+    await this.loadStates();
+    await this.loadAssignableUsers();
+    await this.loadDepartments();
     await this.loadDeals();
     this.debounce = _.debounce(this.loadDeals, 300, {trailing: true});
   },
@@ -325,7 +325,7 @@ export default {
     openDeal(lead) {
       this.$router.push({name: 'crm-deal', params: { id: lead.id }})
     },
-    setStatuses() {
+    loadStates() {
       if (!this.board.states) {
         return;
       }
@@ -335,6 +335,18 @@ export default {
           label: state.title,
           value: state.id,
         };
+      });
+    },
+    async loadAssignableUsers() {
+      const result = await CrmService.getAssignableUsers();
+      this.filterList.managers.options = result.map(state => {
+        return {label: state.fio, value: state.id};
+      });
+    },
+    async loadDepartments() {
+      const result = await ApiDepartmentService.getDepartments();
+      this.filterList.departments.options = result.map(state => {
+        return {label: state.title, value: state.id};
       });
     },
     async loadDeals() {
@@ -420,7 +432,7 @@ export default {
   },
   watch: {
     async board() {
-      await this.setStatuses();
+      await this.loadStates();
       this.debounce();
     },
   },

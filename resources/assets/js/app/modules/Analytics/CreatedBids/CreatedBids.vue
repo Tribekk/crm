@@ -26,7 +26,7 @@
       <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
-      <created-bids-table v-else :data="data"/>
+      <created-bids-table v-else :data="data" :from="from" :to="to"/>
     </div>
   </div>
 </template>
@@ -69,6 +69,12 @@ export default {
     },
     excel() {
       return ApiAnalytics.getCreatedBidsReport(this.filter);
+    },
+    from() {
+      return `${this.filter.year}-${this.filter.month}-01`;
+    },
+    to() {
+      return moment(this.from).endOf('month').format('YYYY-MM-DD');
     },
   },
   methods: {

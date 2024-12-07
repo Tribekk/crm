@@ -1,6 +1,7 @@
 <template>
   <div class="py-4 pr-2 mt-6">
     <table-management
+      v-show="loadingFilter"
       :filterList="filterList"
       :columnsList="columnsList"
       :defaultColumnsList="columns"
@@ -122,10 +123,11 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {mapGetters} from "vuex";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
-import {DealClientType, DealProductType, DealSourceType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
+import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoDateRange from "@app/components/_ui/YoDateRange.vue";
 import moment from "moment";
 import _ from "lodash";
+import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 
 export default {
   name: "Deals",
@@ -135,6 +137,7 @@ export default {
       DealClientType,
       deals: [],
       loading: false,
+      loadingFilter: false,
       states: [],
       filter: {},
       createdAtFilter: {
@@ -144,12 +147,9 @@ export default {
       onlyMyDealsFilter: false,
       searchFilter: null,
       filterList: {
-        states: {
-          label: 'Статусы',
-          value: 'states',
-          type: 'multiselect',
-          options: [],
-        },
+        states: {label: 'Статусы', value: 'states', type: 'multiselect', options: [],},
+        managers: {label: 'Менеджер', value: 'managers', type: 'multiselect', options: []},
+        departments: {label: 'Отдел', value: 'departments', type: 'multiselect', options: []},
         title: {label: 'Наименование лида', value: 'title'},
         inn: {label: 'ИНН компании', value: 'inn'},
         ogrn: {label: 'ОГРН компании', value: 'ogrn'},
@@ -174,7 +174,11 @@ export default {
       ],
       availableColumns: {
         title: {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
-        createdAt: {label: 'Дата и время', value: 'createdAt', map: deal => moment(deal.createdAt).format('DD.MM.YYYY H:m:s')},
+        createdAt: {
+          label: 'Дата и время',
+          value: 'createdAt',
+          map: deal => moment(deal.createdAt).format('DD.MM.YYYY H:m:s')
+        },
         responsibleFio: {
           label: 'Ответственный по сделке',
           value: 'responsibleFio',
@@ -196,7 +200,11 @@ export default {
         creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum)},
         productType: {label: 'Вид БГ', value: 'productType', map: deal => DealProductType[deal.productType].title},
         sourceType: {label: 'Источник', value: 'sourceType', map: deal => DealSourceType[deal.sourceType].title},
-        sourceChannel: {label: 'Канал источника', value: 'sourceChannel', map: deal => DealSourceChannel[deal.sourceChannel].title},
+        sourceChannel: {
+          label: 'Канал источника',
+          value: 'sourceChannel',
+          map: deal => DealSourceChannel[deal.sourceChannel].title
+        },
         managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager.fio},
         departmentTitle: {label: 'Отдел', value: 'departmentTitle', map: deal => deal.department.title},
         hasBeenInAnalytics: {
@@ -265,29 +273,45 @@ export default {
         total: 0,
         lastPage: 0
       },
-      debounce: null,
+      debounce: _.debounce(this.loadDeals, 300, {trailing: true}),
     }
   },
   async mounted() {
-    this.page = parseInt(localStorage.getItem('crm.deals.page') ?? this.page, 10);
-    this.perPage = parseInt(localStorage.getItem('crm.deals.perPage') ?? this.perPage, 10);
-    if (localStorage.getItem('crm.deals.createdAtFilter')) {
+    this.page = parseInt(this.query.page ?? localStorage.getItem('crm.deals.page') ?? this.page, 10);
+    this.perPage = parseInt(this.query.perPage ?? localStorage.getItem('crm.deals.perPage') ?? this.perPage, 10);
+
+    if (this.query.from && this.query.to) {
+      this.createdAtFilter = {
+        from: this.query.from,
+        to: this.query.to
+      }
+    } else if (localStorage.getItem('crm.deals.createdAtFilter')) {
       this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
     }
+
     if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
       this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
     }
     if (localStorage.getItem('crm.deals.searchFilter')) {
       this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
     }
+
     await this.loadStates();
+    await this.loadAssignableUsers();
+    await this.loadDepartments();
+    this.loadingFilter = true;
+
+    this.filterSetByQuery();
+
     await this.loadDeals();
-    this.debounce = _.debounce(this.loadDeals, 300, {trailing: true});
   },
   computed: {
     ...mapGetters({
       userId: 'user/id',
     }),
+    query() {
+      return this.$route.query ?? null;
+    },
     columnsList() {
       return Object.values(this.availableColumns).map(item => {
         return {
@@ -301,6 +325,19 @@ export default {
     },
   },
   methods: {
+    filterSetByQuery() {
+      if (!this.query) return;
+      const items = Object.keys(this.query).filter(key => !!this.filterList[key]).map(key => {
+        let value = this.query[key];
+        if (this.filterList[key].type === 'multiselect') {
+          value = this.filterList[key].options.filter(option => option.value === this.query[key]);
+        }
+        return {filter: key, value}
+      })
+      console.log(items)
+      if (items.length === 0) return;
+      this.$refs.dealsTableManagement.filterSet(items);
+    },
     filterClear() {
       this.createdAtFilter = {
         from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
@@ -319,16 +356,24 @@ export default {
       localStorage.removeItem('crm.deals.page');
     },
     openDeal(lead) {
-      this.$router.push({name: 'crm-deal', params: { id: lead.id }})
+      this.$router.push({name: 'crm-deal', params: {id: lead.id}})
     },
     async loadStates() {
-      const result = await CrmService.getAllStates();
-      this.states = result;
+      this.states = await CrmService.getAllStates();
       this.filterList.states.options = this.states.map(state => {
-        return {
-          label: state.title,
-          value: state.id,
-        };
+        return {label: state.title, value: state.id};
+      });
+    },
+    async loadAssignableUsers() {
+      const result = await CrmService.getAssignableUsers();
+      this.filterList.managers.options = result.map(state => {
+        return {label: state.fio, value: state.id};
+      });
+    },
+    async loadDepartments() {
+      const result = await ApiDepartmentService.getDepartments();
+      this.filterList.departments.options = result.map(state => {
+        return {label: state.title, value: state.id};
       });
     },
     async loadDeals() {

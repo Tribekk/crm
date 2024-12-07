@@ -178,6 +178,8 @@ abstract class AbstractDealAnalyticsRepository
     ";
 
     protected string $select = "SELECT users.fio as title,
+            users.id as id,
+            departments.id as department_id,
             departments.title as department,
             deals.count as deals_count,
             deals.exec_sum as deals_exec_sum,
@@ -315,9 +317,10 @@ abstract class AbstractDealAnalyticsRepository
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
         ]);
-        $departments = collect($result)->groupBy('department')->map(function ($managers, $department) {
+        $departments = collect($result)->groupBy('department_id')->map(function ($managers, $departmentId) {
             return array_merge($this->analyticsDepartmentsTotal($managers), [
-                'title' => empty($department) ? 'Не указан' : $department,
+                'id' => $departmentId,
+                'title' => $managers[0]->department,
                 'items' => $managers
             ]);
         })->values();

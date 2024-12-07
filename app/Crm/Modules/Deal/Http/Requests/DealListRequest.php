@@ -39,6 +39,8 @@ class DealListRequest extends FormRequest
             'filter.createdAt.from' => 'nullable|string',
             'filter.createdAt.to' => 'nullable|string',
             'filter.states' => 'sometimes|array',
+            'filter.managers' => 'sometimes|array',
+            'filter.departments' => 'sometimes|array',
             'filter.responsible' => 'sometimes|string',
             'filter.inn' => 'sometimes|string',
             'filter.ogrn' => 'sometimes|string',

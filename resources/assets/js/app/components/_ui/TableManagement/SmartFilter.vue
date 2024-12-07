@@ -13,7 +13,7 @@
           class="flex-1"
           :disabled="disabled"
         />
-        <template v-if="item.filter && list[item.filter].type">
+        <template v-if="item.filter && !!list[item.filter] && list[item.filter].type">
           <yo-select
             v-if="list[item.filter].type === 'select' || list[item.filter].type === 'select-checkbox'"
             :list="list[item.filter].options"
@@ -125,9 +125,10 @@ export default {
     };
   },
   created() {
-    if (localStorage.getItem(this.storageKeyItems)) {
+    if (this.items.length === 0 && localStorage.getItem(this.storageKeyItems)) {
       this.items = JSON.parse(localStorage.getItem(this.storageKeyItems));
     }
+    this.items = this.items.filter(item => !!this.list[item.filter])
     this.setFilter();
   },
   computed: {
@@ -171,10 +172,6 @@ export default {
       localStorage.setItem(this.storageKeyItems, JSON.stringify(this.items));
       this.setFilter();
     },
-    clearFilter() {
-      this.items = [];
-      this.saveAndSetFilter();
-    },
     addFilter() {
       this.items.push({filter: null, value: null});
     },
@@ -187,6 +184,14 @@ export default {
     filterTypes(type) {
       const used = this.items.filter(item => item.filter !== type).map(item => item.filter);
       return Object.values(this.list).filter(item => !used.includes(item.value));
+    },
+    clearFilter() {
+      this.items = [];
+      this.saveAndSetFilter();
+    },
+    filterSet(items) {
+      this.items = items;
+      this.saveAndSetFilter();
     },
   },
 };

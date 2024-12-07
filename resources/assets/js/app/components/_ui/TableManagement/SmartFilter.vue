@@ -163,6 +163,7 @@ export default {
   },
   methods: {
     setFilter() {
+      if (this.disabled) return
       console.log('setFilter')
       if (!this.canSetFilter) {
         this.$emit('change', {});
@@ -203,6 +204,11 @@ export default {
       this.setFilter();
     },
   },
+  watch: {
+    disabled: function () {
+      this.setFilter();
+    }
+  }
 };
 </script>
 

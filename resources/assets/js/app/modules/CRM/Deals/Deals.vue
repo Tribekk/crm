@@ -1,7 +1,6 @@
 <template>
   <div class="py-4 pr-2 mt-6">
     <table-management
-      v-show="loadingFilter"
       :filterList="filterList"
       :columnsList="columnsList"
       :defaultColumnsList="columns"
@@ -136,8 +135,7 @@ export default {
     return {
       DealClientType,
       deals: [],
-      loading: false,
-      loadingFilter: false,
+      loading: true,
       states: [],
       filter: {},
       createdAtFilter: {
@@ -325,7 +323,7 @@ export default {
     await this.loadStates();
     await this.loadAssignableUsers();
     await this.loadDepartments();
-    this.loadingFilter = true;
+    this.loading = false;
 
     this.filterSetByQuery();
 
@@ -395,7 +393,6 @@ export default {
       });
     },
     async loadDeals() {
-      this.loading = true;
       await CrmService.getDeals({
         ...this.filter,
         createdAt: this.createdAtFilter,
@@ -408,7 +405,6 @@ export default {
           lastPage: response.lastPage
         };
       });
-      this.loading = false;
     },
     pageChange(value) {
       this.debounce();

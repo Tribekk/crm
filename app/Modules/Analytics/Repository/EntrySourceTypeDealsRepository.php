@@ -59,23 +59,25 @@ class EntrySourceTypeDealsRepository extends AbstractDealAnalyticsRepository
     ";
 
     protected string $select = "SELECT users.fio as title,
-               departments.title as department,
-               deals.count as deals_count,
-               deals.exec_credit_sum as deals_exec_credit_sum,
-               deals_robot.count as deals_robot_count,
-               deals_robot.exec_credit_sum as deals_robot_exec_credit_sum,
-               deals_manager.count as deals_manager_count,
-               deals_manager.exec_credit_sum as deals_manager_exec_credit_sum,
-               deals_paid.count as deals_paid_count,
-               deals_paid.exec_credit_sum as deals_paid_exec_credit_sum,
-               deals_paid.budget_company as deals_paid_budget_company,
-               deals_paid_new_returned_client.count as deals_paid_new_returned_client_count,
-               (CASE WHEN deals.count::FLOAT = 0 THEN 0 ELSE (100 * (deals_paid_new_returned_client.count::FLOAT / deals.count::FLOAT)) END) as deals_paid_new_returned_client_conversion,
-               deals_paid_new_returned_client.exec_credit_sum as deals_paid_new_returned_client_exec_credit_sum,
-               deals_paid_new_returned_client.budget_company as deals_paid_new_returned_client_budget_company,
-               deals_paid_payment_performed.count as deals_paid_payment_performed_count,
-               deals_paid_payment_performed.exec_credit_sum as deals_paid_payment_performed_exec_credit_sum,
-               deals_paid_payment_performed.budget_company as deals_paid_payment_performed_budget_company
+            users.id as id,
+            departments.id as department_id,
+            departments.title as department,
+            deals.count as deals_count,
+            deals.exec_credit_sum as deals_exec_credit_sum,
+            deals_robot.count as deals_robot_count,
+            deals_robot.exec_credit_sum as deals_robot_exec_credit_sum,
+            deals_manager.count as deals_manager_count,
+            deals_manager.exec_credit_sum as deals_manager_exec_credit_sum,
+            deals_paid.count as deals_paid_count,
+            deals_paid.exec_credit_sum as deals_paid_exec_credit_sum,
+            deals_paid.budget_company as deals_paid_budget_company,
+            deals_paid_new_returned_client.count as deals_paid_new_returned_client_count,
+            (CASE WHEN deals.count::FLOAT = 0 THEN 0 ELSE (100 * (deals_paid_new_returned_client.count::FLOAT / deals.count::FLOAT)) END) as deals_paid_new_returned_client_conversion,
+            deals_paid_new_returned_client.exec_credit_sum as deals_paid_new_returned_client_exec_credit_sum,
+            deals_paid_new_returned_client.budget_company as deals_paid_new_returned_client_budget_company,
+            deals_paid_payment_performed.count as deals_paid_payment_performed_count,
+            deals_paid_payment_performed.exec_credit_sum as deals_paid_payment_performed_exec_credit_sum,
+            deals_paid_payment_performed.budget_company as deals_paid_payment_performed_budget_company
         FROM deals
     ";
 

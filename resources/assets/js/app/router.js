@@ -113,7 +113,7 @@ const AnalyticsAdvertisingTraffic = () => import('@app/modules/Analytics/Adverti
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
 
-const CrmBoards = () => import("@app/modules/CRM/Board/Boards.vue");
+const CrmDeals = () => import("@app/modules/CRM/Deals/Deals.vue");
 const CrmBoard = () => import("@app/modules/CRM/Board/Board.vue");
 const CrmDeal = () => import("@app/modules/CRM/Deals/Deal.vue");
 const CrmCompanies = () => import("@app/modules/CRM/Company/List/Companies.vue");
@@ -140,14 +140,14 @@ const router = new Router({
       },
       {
         path: "/",
-        redirect: {name: "crm-boards"}
+        redirect: {name: "crm-deals"}
       },
       {
         name: "index",
         path: "/",
-        component: CrmBoards,
+        component: CrmDeals,
         meta: {
-          title: "Воронки"
+          title: "Все сделки"
         }
       },
       {
@@ -725,12 +725,12 @@ const router = new Router({
       },
       // CRM
       {
-        name: 'crm-boards',
-        path: '/crm-boards',
-        component: CrmBoards,
+        name: 'crm-deals',
+        path: '/crm-deals',
+        component: CrmDeals,
         meta: {
           auth: true,
-          title: 'Доски',
+          title: 'Все сделки',
         },
       },
       {

@@ -104,6 +104,9 @@ export default {
     filterClear() {
       this.$refs.smartFilter.clearFilter();
     },
+    filterSet(items) {
+      this.$refs.smartFilter.filterSet(items);
+    },
   },
 };
 </script>

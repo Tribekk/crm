@@ -8,6 +8,11 @@ export default class CrmService {
       return Promise.resolve(response.data.data);
     })
   }
+  static async getAllStates() {
+    return await Server.get(`crm/v1/boards/states`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 
   static async getBoards() {
     return await Server.get('crm/v1/boards').then((response) => {

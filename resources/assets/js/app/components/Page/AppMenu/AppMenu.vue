@@ -8,7 +8,7 @@
         <!-- Сделки -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
-            <router-link :to="{name:'crm-boards'}" class="app-menu__navigation-list-item-button flex p-4">
+            <router-link :to="{name:'crm-deals'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-briefcase text-black mr-2"></i>
               <h4 class="app-menu__navigation-list-item-button__title">
                 Сделки

@@ -60,7 +60,7 @@ class AmoCrmSource
     public function getPipeline(int $pipelineId): mixed
     {
         return $this->sendGetRequests(
-            "/api/v4/leads/pipelines/${pipelineId}"
+            "/api/v4/leads/pipelines/{$pipelineId}"
         );
     }
 

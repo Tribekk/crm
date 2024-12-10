@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Api\Broker;
 
-use App\Http\Requests\Broker\BorderCompanyRequest;
-use App\Http\Requests\Broker\CompanyRequest;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Broker\BorderCompanyRequest;
+use App\Http\Requests\Broker\CompanyRequest;
 use App\Http\Requests\Broker\FederalMessageDocumentDownloadRequest;
 use App\Http\Requests\Broker\FiaCompanyRequest;
 use App\Service\Entity\DoubleEntityService;
@@ -13,7 +13,6 @@ use App\Service\ScoringFree\FreeScoring;
 use App\Source\Broker\BrokerSource;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
@@ -22,7 +21,7 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
  *
  * @package App\Http\Controllers\Broker
  *
- * @author leliaoff <leliaoff@ya.ru>
+ * @author  leliaoff <leliaoff@ya.ru>
  */
 class CompaniesController extends Controller
 {
@@ -33,6 +32,7 @@ class CompaniesController extends Controller
 
     /**
      * @param CompanyRequest $request
+     *
      * @return JsonResponse
      */
     public function index(CompanyRequest $request): JsonResponse
@@ -49,8 +49,9 @@ class CompaniesController extends Controller
     }
 
     /**
-     * @param string $inn
+     * @param string      $inn
      * @param string|null $ogrn
+     *
      * @return JsonResponse
      */
     public function find(string $inn, ?string $ogrn = null): JsonResponse
@@ -68,6 +69,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function get(string $id): JsonResponse
@@ -85,6 +87,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function balance(string $id): JsonResponse
@@ -102,7 +105,8 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
-     * @param int $year
+     * @param int    $year
+     *
      * @return BinaryFileResponse
      * @throws FileNotFoundException
      */
@@ -126,6 +130,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function tax(string $id): JsonResponse
@@ -143,6 +148,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function taxArrears(string $id): JsonResponse
@@ -160,6 +166,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function founders(string $id): JsonResponse
@@ -177,6 +184,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function licenses(string $id): JsonResponse
@@ -194,6 +202,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function contacts(string $id): JsonResponse
@@ -211,6 +220,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function contracts(string $id): JsonResponse
@@ -230,6 +240,7 @@ class CompaniesController extends Controller
      * Арбитражные дела
      *
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function legalCases(string $id): JsonResponse
@@ -249,6 +260,7 @@ class CompaniesController extends Controller
      * Приостановки по счетам
      *
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function accountSuspensions(string $id): JsonResponse
@@ -266,6 +278,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function employee(string $id): JsonResponse
@@ -283,6 +296,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function directors(string $id): JsonResponse
@@ -300,6 +314,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function bankRegistry(string $id): JsonResponse
@@ -317,6 +332,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function mspSupports(string $id): JsonResponse
@@ -334,6 +350,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function rnp(string $id): JsonResponse
@@ -351,6 +368,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function cbrBlackList(string $id): JsonResponse
@@ -368,6 +386,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function federalMessages(string $id): JsonResponse
@@ -387,6 +406,7 @@ class CompaniesController extends Controller
      * @param string $id
      * @param string $messageId
      * @param string $documentId
+     *
      * @return BinaryFileResponse
      * @throws FileNotFoundException
      */
@@ -405,7 +425,7 @@ class CompaniesController extends Controller
                 throw new FileNotFoundException("Документ не найден");
             }
             $location = "temp/federal-message-documents/{$document->name}";
-            Storage::put( $location, $content);
+            Storage::put($location, $content);
             return ApiResponse::download(Storage::path($location))->deleteFileAfterSend();
         } catch (\Throwable $exception) {
             throw new FileNotFoundException("Документ не найден");
@@ -414,6 +434,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function events(string $id): JsonResponse
@@ -431,6 +452,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function sanction(string $id): JsonResponse
@@ -448,6 +470,7 @@ class CompaniesController extends Controller
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function seller(string $id): JsonResponse
@@ -467,6 +490,7 @@ class CompaniesController extends Controller
      * Скоринг
      *
      * @param string $id
+     *
      * @return JsonResponse
      * @throws \Exception
      */

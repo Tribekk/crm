@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Crm\Enums;
+
+class AmoCrmMapper
+{
+    /**
+     * @param BoardType $type
+     * @param int       $amoCrmId
+     *
+     * @return ActiveClientState|InactiveClientState|LeadState|null
+     */
+    public static function getStatus(BoardType $type, int $amoCrmId): LeadState|ActiveClientState|InactiveClientState|null
+    {
+        return match ($type) {
+            BoardType::LEADS => match ($amoCrmId) {
+                61223742 => LeadState::UNSORTED,
+                61158326 => LeadState::CALLBACK,
+                61158330 => LeadState::INITIAL_DOCUMENTS_REQUEST,
+                142 => LeadState::HIGH_GRADE,
+                143 => LeadState::LOW_GRADE,
+                72380042 => LeadState::UPLOADING,
+            },
+            BoardType::ACTIVE_CLIENTS => match ($amoCrmId) {
+                37812307 => ActiveClientState::NEW_BID,
+                37812310 => ActiveClientState::DOCUMENTS_REQUESTED,
+                37812316 => ActiveClientState::DOCUMENTS_RECEIVED,
+                43802179 => ActiveClientState::ANALYZING_BID,
+                37818604 => ActiveClientState::SENT_TO_BANK,
+                37818607 => ActiveClientState::APPROVED,
+                142 => ActiveClientState::PAID,
+            },
+            BoardType::INACTIVE_CLIENTS => match ($amoCrmId) {
+                37818670 => InactiveClientState::FOR_REMOVAL,
+                38347099 => InactiveClientState::WITHOUT_DOCUMENTS,
+                37818526 => InactiveClientState::WITH_DOCUMENTS,
+                39863659 => InactiveClientState::ANALYTICS,
+                37818529 => InactiveClientState::WAS_APPROVED,
+                143 => InactiveClientState::FOR_CALLS,
+            },
+            default => null,
+        };
+    }
+
+    /**
+     * @param string|null $name
+     *
+     * @return DealClientType
+     */
+    public static function getClientType(?string $name): DealClientType|null
+    {
+        return match ($name) {
+            'Новый' => DealClientType::NEW_CLIENT,
+            'Была оплата' => DealClientType::PAYMENT_PERFORMED,
+            'Вернувшийся' => DealClientType::RETURNED_CLIENT,
+            default => null
+        };
+    }
+
+    /**
+     * @param string|null $name
+     *
+     * @return DealProductType
+     */
+    public static function getProductType(?string $name): DealProductType|null
+    {
+        return match ($name) {
+            '44 ФЗ /615 ФЗ' => DealProductType::FZ_44,
+            '223 ФЗ' => DealProductType::FZ_223,
+            'КБГ' => DealProductType::KBG,
+            'Кредит' => DealProductType::CREDIT,
+            'ТС' => DealProductType::TZ,
+            default => null
+        };
+    }
+
+    /**
+     * @param string|null $name
+     *
+     * @return DealSourceType
+     */
+    public static function getSourceType(?string $name): DealSourceType|null
+    {
+        return match ($name) {
+            'Агенты' => DealSourceType::AGENTS,
+            'Прямой' => DealSourceType::DIRECT,
+            'Вход' => DealSourceType::ENTRY,
+            'Холодный обзвон' => DealSourceType::COLD_DIAL,
+            'Рекомендация' => DealSourceType::RECOMMENDATIONS,
+            'ТС' => DealSourceType::TS,
+            default => null
+        };
+    }
+}

@@ -24,42 +24,43 @@ use Spatie\Permission\Traits\HasPermissions;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
- * @property string $id ID
- * @property string $fio ФИО @deprecated
- * @property string $last_name Фамилия
- * @property string $first_name Имя
- * @property string $middle_name Отчество
- * @property string $gender Пол
- * @property string $email Email
- * @property string|null $phone Номер телефона
- * @property string|null $type Тип пользователя
- * @property string $password Пароль
- * @property string $logo Логотип агента
- * @property bool $is_blocked Пользователь заблокирован
- * @property bool $receive_email Пользователь согласен получать email уведомления
- * @property bool $receive_email_sub Пользователь согласен получать email уведомления суб-агентов
- * @property bool $agree_stock Пользователь согласен участвовать в акции
- * @property bool $user_for_sign Пользователь для подписания
- * @property string|null $remember_token
- * @property int|null $wallet_id
- * @property string|null $referrer
- * @property object|array $notification_settings
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property Carbon|null $email_verified_at
- * @property string|null $invited_by_hash Реферальный хеш по которому регистрировался пользователь
- * @property string $birth_date Дата рождения
- * @property mixed $two_factor_type
- * @property mixed $two_factor_secret
- * @property mixed $two_factor_confirmed_at
- * @property string $timezone Часовой пояс
- * @property string $department_id Отдел
+ * @property string                      $id                ID
+ * @property string                      $fio               ФИО @deprecated
+ * @property string                      $last_name         Фамилия
+ * @property string                      $first_name        Имя
+ * @property string                      $middle_name       Отчество
+ * @property string                      $gender            Пол
+ * @property string                      $email             Email
+ * @property string|null                 $phone             Номер телефона
+ * @property string|null                 $type              Тип пользователя
+ * @property string                      $password          Пароль
+ * @property string                      $logo              Логотип агента
+ * @property bool                        $is_blocked        Пользователь заблокирован
+ * @property bool                        $receive_email     Пользователь согласен получать email уведомления
+ * @property bool                        $receive_email_sub Пользователь согласен получать email уведомления суб-агентов
+ * @property bool                        $agree_stock       Пользователь согласен участвовать в акции
+ * @property bool                        $user_for_sign     Пользователь для подписания
+ * @property string|null                 $remember_token
+ * @property int|null                    $wallet_id
+ * @property string|null                 $referrer
+ * @property object|array                $notification_settings
+ * @property Carbon|null                 $created_at
+ * @property Carbon|null                 $updated_at
+ * @property Carbon|null                 $email_verified_at
+ * @property string|null                 $invited_by_hash   Реферальный хеш по которому регистрировался пользователь
+ * @property string                      $birth_date        Дата рождения
+ * @property mixed                       $two_factor_type
+ * @property mixed                       $two_factor_secret
+ * @property mixed                       $two_factor_confirmed_at
+ * @property string                      $timezone          Часовой пояс
+ * @property string                      $department_id     Отдел
+ * @property int                         $amo_crm_id        ИД пользователя в АМО СРМ
  *
- * @property-read AgentUser|null $agent
- * @property-read EntityUser|null $entityUser
- * @property-read Collection|ModelNote[] $notes Заметки
- * @property-read Department $department Отдел
- * @property-read Collection<Model> $cloudRecords
+ * @property-read AgentUser|null         $agent
+ * @property-read EntityUser|null        $entityUser
+ * @property-read Collection|ModelNote[] $notes             Заметки
+ * @property-read Department             $department        Отдел
+ * @property-read Collection<Model>      $cloudRecords
  * @property-read Collection<CrmCompany> $crmCompaniesCloudRecords
  */
 class User extends Authenticatable

@@ -27,27 +27,29 @@ use Illuminate\Support\Collection;
 
 /**
  * @property string                        $id
- * @property string                        $company_id            Идентификатор компании
- * @property string                        $board_id              Воронка
- * @property string                        $responsible_user_id   Ответственный
- * @property string                        $creator_user_id       Пользователь, создавший сделку
- * @property ?string                       $manager_user_id       Менеджер
- * @property string                        $title                 Наименование сделки
- * @property string                        $state                 Статус в воронке
- * @property ?float                        $exec_sum              Сумма БГ
- * @property ?float                        $credit_sum            Сумма кредита
- * @property ?float                        $budget_company        Бюджет на компанию
- * @property ?float                        $budget_agent          Бюджет на агента
- * @property ?DealClientType               $client_type           Тип клиента
- * @property ?DealProductType              $product_type          Вид БГ
- * @property ?DealSourceType               $source_type           Источник
- * @property ?DealSourceChannel            $source_channel        Канал источника
- * @property ?string                       $refusal_reason        Причина отказа
- * @property ?string                       $department_id         Отдел
- * @property boolean                       $has_been_in_analytics Была в отделе аналитики
+ * @property string                        $company_id              Идентификатор компании
+ * @property string                        $board_id                Воронка
+ * @property string                        $responsible_user_id     Ответственный
+ * @property string                        $creator_user_id         Пользователь, создавший сделку
+ * @property ?string                       $manager_user_id         Менеджер
+ * @property string                        $title                   Наименование сделки
+ * @property string                        $state                   Статус в воронке
+ * @property ?string                       $purchase_number         Номер закупки
+ * @property ?float                        $exec_sum                Сумма БГ
+ * @property ?float                        $credit_sum              Сумма кредита
+ * @property ?float                        $budget_company          Бюджет на компанию
+ * @property ?float                        $budget_agent            Бюджет на агента
+ * @property ?DealClientType               $client_type             Тип клиента
+ * @property ?DealProductType              $product_type            Вид БГ
+ * @property ?DealSourceType               $source_type             Источник
+ * @property ?DealSourceChannel            $source_channel          Канал источника
+ * @property ?string                       $refusal_reason          Причина отказа
+ * @property ?string                       $department_id           Отдел
+ * @property boolean                       $has_been_in_analytics   Была в отделе аналитики
  * @property Carbon                        $created_at
  * @property Carbon                        $updated_at
  * @property Carbon                        $paid_for
+ * @property ?integer                      $amo_crm_id              ИД сделки в АМО СРМ
  *
  * @property-read CrmCompany               $company
  * @property-read CrmBoard                 $board

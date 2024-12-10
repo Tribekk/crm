@@ -24,11 +24,12 @@ use Illuminate\Support\Collection;
  * @property string                      $entity_id
  * @property string                      $inn
  * @property string                      $ogrn
- * @property array                       $warnings            Проблемы
- * @property string                      $responsible_user_id Ответственный
- * @property string                      $creator_user_id     Пользователь, создавший сделку
+ * @property array                       $warnings             Проблемы
+ * @property string                      $responsible_user_id  Ответственный
+ * @property string                      $creator_user_id      Пользователь, создавший сделку
  * @property array                       $tags
  * @property Carbon                      $created_at
+ * @property int                         $amo_crm_id           ИД компании в АМО СРМ
  *
  * @property-read CrmEntity              $entity
  * @property-read Collection<CrmEvent>   $events

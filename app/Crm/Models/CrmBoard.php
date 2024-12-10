@@ -13,9 +13,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property string    $id
- * @property string    $title    Наименование воронки
- * @property BoardType $type     Тип воронки
- * @property integer   $priority Приоритет
+ * @property string    $title      Наименование воронки
+ * @property BoardType $type       Тип воронки
+ * @property integer   $priority   Приоритет
+ * @property integer   $amo_crm_id ИД воронки в АМО СРМ
  *
  * @property-read Collection<CrmDeal>
  */

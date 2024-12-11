@@ -120,6 +120,12 @@ export default {
       this.getBoardsStat();
     },
     filterChange(value) {
+      if (!this.filter.from) {
+        this.filter = { ...this.filter, from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD') };
+      }
+      if (!this.filter.to) {
+        this.filter = { ...this.filter, to: moment(new Date()).format('YYYY-MM-DD') };
+      }
       localStorage.setItem('crm.desktop.filter', JSON.stringify(value));
       this.getBoardsStat();
     },

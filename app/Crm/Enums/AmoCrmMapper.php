@@ -20,6 +20,7 @@ class AmoCrmMapper
                 142 => LeadState::HIGH_GRADE,
                 143 => LeadState::LOW_GRADE,
                 72380042 => LeadState::UPLOADING,
+                default => null
             },
             BoardType::ACTIVE_CLIENTS => match ($amoCrmId) {
                 37812307 => ActiveClientState::NEW_BID,
@@ -29,6 +30,7 @@ class AmoCrmMapper
                 37818604 => ActiveClientState::SENT_TO_BANK,
                 37818607 => ActiveClientState::APPROVED,
                 142 => ActiveClientState::PAID,
+                default => null
             },
             BoardType::INACTIVE_CLIENTS => match ($amoCrmId) {
                 37818670 => InactiveClientState::FOR_REMOVAL,
@@ -37,6 +39,7 @@ class AmoCrmMapper
                 39863659 => InactiveClientState::ANALYTICS,
                 37818529 => InactiveClientState::WAS_APPROVED,
                 143 => InactiveClientState::FOR_CALLS,
+                default => null
             },
             default => null,
         };

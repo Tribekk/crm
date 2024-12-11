@@ -2,9 +2,10 @@
 
 namespace App\Console\Commands\AmoCrm;
 
+use App\Crm\Enums\ActiveClientState;
+use App\Crm\Enums\AmoCrmMapper;
 use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
-use App\Crm\Enums\AmoCrmMapper;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
@@ -64,11 +65,12 @@ class LeadSync extends Command
         $page = 1;
         do {
             $response = $this->source->getLeads([
-                'filter' => ['created_at' => ['from' => Carbon::parse('2024-12-10 00:00:00')->timestamp]],
+                'filter' => ['created_at' => ['from' => Carbon::parse('2024-12-01 00:00:00')->timestamp]],
                 'order' => ['created_at' => ['desc']],
                 'page' => $page
             ]);
             $leads = collect($response->_embedded->leads ?? []);
+            $this->line('СТРАНИЦА ' . $page . ' найдено ' . $leads->count() . PHP_EOL);
             $this->parseLeads(collect($response->_embedded->leads ?? []));
             $page += 1;
         } while ($leads->isNotEmpty());
@@ -82,20 +84,16 @@ class LeadSync extends Command
     private function parseLeads(Collection $leads): void
     {
         foreach ($leads as $lead) {
-            if (CrmDeal::where('amo_crm_id', $lead->id)->first()) {
-                continue;
-            }
-            Log::debug('[LEAD SYNC] Копируем сделку ' . $lead->name);
-            $this->line('Копируем сделку ' . $lead->name);
-            $company = $this->getOrCreateCompany($lead->_embedded->companies[0]->id ?? null);
+
+            $updatedAt = $lead->updated_at ? Carbon::parse($lead->updated_at) : Carbon::now();
+            $createdAt = $lead->created_at ? Carbon::parse($lead->created_at) : Carbon::now();
             $responsibleUser = $this->getOrCreateUser($lead->responsible_user_id);
             $creatorUser = $this->getOrCreateUser($lead->created_by);
             $board = $this->getOrCreateBoard($lead->pipeline_id);
             $status = AmoCrmMapper::getStatus($board->type, $lead->status_id);
 
-            if (!$company || !$responsibleUser || !$board || !$status) {
+            if (!$responsibleUser || !$board || !$status) {
                 Log::warning('[LEAD SYNC] не удалось выполнить импорт (не определено одно из полей)' . PHP_EOL, [
-                    'company' => $company,
                     'responsibleUser' => $responsibleUser,
                     'board' => $board,
                     'status' => $status,
@@ -104,8 +102,30 @@ class LeadSync extends Command
                 continue;
             }
 
-            $deal = new CrmDeal();
-            $deal->company_id = $company->id;
+            /** @var CrmDeal $deal */
+            $deal = CrmDeal::where('amo_crm_id', $lead->id)->first();
+
+            if (!$deal) {
+                $company = $this->getOrCreateCompany($lead->_embedded->companies[0]->id ?? null);
+                if (!$company) {
+                    Log::warning('[LEAD SYNC] не удалось выполнить импорт (нет данных о компании)' . PHP_EOL, [
+                        'company' => $company,
+                        'lead' => $lead
+                    ]);
+                    continue;
+                }
+                Log::debug("[LEAD SYNC] Создаем сделку ID = {$lead->id}: \"{$lead->name}\" от " . $createdAt->format('d.m.y H:i:s'));
+                $this->line("[LEAD SYNC] Создаем сделку ID = {$lead->id}: \"{$lead->name}\" от " . $createdAt->format('d.m.y H:i:s'));
+                $deal = new CrmDeal();
+                $deal->company_id = $company->id;
+            } else {
+                if ($deal->amo_crm_updated_at && $updatedAt->equalTo($deal->amo_crm_updated_at)) {
+                    continue;
+                }
+                Log::debug("[LEAD SYNC] Обновляем сделку ID = {$lead->id}: \"{$lead->name}\" от "  . $createdAt->format('d.m.y H:i:s'));
+                $this->line("[LEAD SYNC] Обновляем сделку ID = {$lead->id}: \"{$lead->name}\"от "  . $createdAt->format('d.m.y H:i:s'));
+            }
+
             $deal->board_id = $board->id;
             $deal->title = $lead->name;
             $deal->responsible_user_id = $responsibleUser->id;
@@ -124,16 +144,19 @@ class LeadSync extends Command
                     : DealSourceChannel::MANAGER->value;
             }
             $deal->state = $status->value;
+            if ($deal->state === ActiveClientState::PAID->value) {
+                $deal->paid_for = $lead->closed_at ? Carbon::parse($lead->closed_at) : null;
+            }
             $deal->refusal_reason = $this->getFieldValue($lead, 'Причина отказа');
-            $deal->created_at = Carbon::parse($lead->created_at);
-            $deal->updated_at = Carbon::parse($lead->updated_at);
+            $deal->created_at = $createdAt;
+            $deal->updated_at = $updatedAt;
             $deal->has_been_in_analytics = $this->getFieldValue($lead, 'Был в аналитике?') ?? false;
             $deal->manager_user_id = $this->getManagerUserId($lead);
             $deal->department_id = $this->getDepartmentId($lead);
             $deal->amo_crm_id = $lead->id;
+            $deal->amo_crm_updated_at = $updatedAt;
             $deal->save();
-            Log::debug('[LEAD SYNC] готово' . PHP_EOL);
-            $this->line('готово' . PHP_EOL);
+            $this->line(PHP_EOL);
         }
     }
 
@@ -162,7 +185,6 @@ class LeadSync extends Command
         }
 
         Log::debug('[LEAD SYNC] Копируем компанию' . $response->name);
-        $this->line('Копируем компанию ' . $response->name);
 
         $responsibleUser = $this->getOrCreateUser($response->responsible_user_id);
         $creatorUser = $this->getOrCreateUser($response->created_by);
@@ -176,7 +198,17 @@ class LeadSync extends Command
             return null;
         }
 
-        $brokerCompany = $this->brokerSource->findCompany($inn);
+        try {
+            $brokerCompany = $this->brokerSource->findCompany($inn);
+        } catch (\Exception $exception) {
+            Log::warning('[LEAD SYNC] не удалось создать компанию: ' . $exception->getMessage() . PHP_EOL, [
+                'inn' => $inn,
+                'company_amo_crm_id' => $amoCrmId,
+                'exception' => $exception,
+            ]);
+            return null;
+        }
+
         if (empty($brokerCompany) || empty($brokerCompany->data ?? null)) {
             Log::warning('[LEAD SYNC] не удалось создать компанию - не найдено в Брокере' . PHP_EOL, [
                 'inn' => $inn,

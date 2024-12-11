@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Analytics\Http\Controllers\AnalyticsController;
+use App\Modules\Analytics\Http\Controllers\DesktopController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => 'auth:sanctum'], static function () {
@@ -11,5 +12,8 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         Route::get('/issued-bg/report', [AnalyticsController::class, 'getIssuedBgReport'])->name('issued-bg');
         Route::get('/advertising-traffic', [AnalyticsController::class, 'getAdvertisingTraffic'])->name('advertising-traffic');
         Route::get('/advertising-traffic/report', [AnalyticsController::class, 'getAdvertisingTrafficReport'])->name('advertising-traffic');
+    });
+    Route::prefix('desktop')->name('desktop.')->group(function () {
+        Route::get('/boards-stat', [DesktopController::class, 'getBoardsStat'])->name('boards-stat');
     });
 });

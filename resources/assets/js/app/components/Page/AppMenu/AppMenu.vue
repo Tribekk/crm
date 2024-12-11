@@ -2,6 +2,20 @@
   <aside class="app-menu mr-4">
     <div class="app-menu__wrapper">
 
+      <!-- Рабочий стол -->
+      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+        <li class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name:'desktop'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-desktop text-black mr-2"></i>
+              <h4 class="app-menu__navigation-list-item-button__title">
+                Рабочий стол
+              </h4>
+            </router-link>
+          </div>
+        </li>
+      </ul>
+
       <!-- CRM -->
       <ul v-if="hasCrmBoards" class="app-menu__navigation-list app-menu__navigation-block mt-4"
       >

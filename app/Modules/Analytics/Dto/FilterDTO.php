@@ -9,6 +9,8 @@ class FilterDTO
     private string|null $from = null;
     private string|null $to = null;
 
+    private bool $onlyMy = false;
+
     public function __construct(?array $filter = null)
     {
         if (!empty($filter['year']) && !empty($filter['month'])) {
@@ -18,6 +20,9 @@ class FilterDTO
         if (!empty($filter['from']) && !empty($filter['to'])) {
             $this->from = Carbon::parse($filter['from'])->format('Y-m-d H:i:s');
             $this->to = Carbon::parse($filter['to'])->format('Y-m-d H:i:s');
+        }
+        if ($filter['onlyMy'] ?? false) {
+            $this->onlyMy = $filter['onlyMy'];
         }
     }
 
@@ -29,5 +34,10 @@ class FilterDTO
     public function getTo(): string|null
     {
         return $this->to;
+    }
+
+    public function onlyMy(): bool
+    {
+        return $this->onlyMy;
     }
 }

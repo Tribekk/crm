@@ -311,21 +311,49 @@ abstract class AbstractDealAnalyticsRepository
      *
      * @return array
      */
-    public function analyticsGroupByDepartments(FilterDTO $filter): array
+    public function analytics(FilterDTO $filter): array
     {
-        $result = DB::select("{$this->selectWith} {$this->select} {$this->join}", [
+        return DB::select("{$this->selectWith} {$this->select} {$this->join}", [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
         ]);
-        $departments = collect($result)->groupBy('department_id')->map(function ($managers, $departmentId) {
-            return array_merge($this->analyticsDepartmentsTotal($managers), [
+    }
+
+    /**
+     * @param FilterDTO $filter
+     *
+     * @return array
+     */
+    public function analyticsGroupByDepartments(FilterDTO $filter): array
+    {
+        $departments = collect($this->analytics($filter))->groupBy('department_id')->map(function ($managers, $departmentId) {
+            return array_merge($this->getTotal($managers), [
                 'id' => $departmentId,
                 'title' => $managers[0]->department,
                 'items' => $managers
             ]);
         })->values();
-        return array_merge($this->analyticsDepartmentsTotal($departments), [
+        return array_merge($this->getTotal($departments), [
             'items' => $departments
+        ]);
+    }
+
+    /**
+     * @param FilterDTO $filter
+     *
+     * @return array
+     */
+    public function analyticsGroupByBoards(FilterDTO $filter): array
+    {
+        $boards = collect($this->analytics($filter))->groupBy('board_id')->map(function ($states, $boardId) {
+            return array_merge($this->getTotal($states), [
+                'id' => $boardId,
+                'title' => $states[0]->board_title,
+                'items' => $states
+            ]);
+        })->values();
+        return array_merge($this->getTotal($boards), [
+            'items' => $boards
         ]);
     }
 
@@ -334,7 +362,7 @@ abstract class AbstractDealAnalyticsRepository
      *
      * @return array
      */
-    protected function analyticsDepartmentsTotal($items): array
+    protected function getTotal($items): array
     {
         $total = [];
         foreach ($this->totalFields as $field) {

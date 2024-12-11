@@ -65,7 +65,7 @@ class LeadSync extends Command
         $page = 1;
         do {
             $response = $this->source->getLeads([
-                'filter' => ['created_at' => ['from' => Carbon::parse('2024-12-01 00:00:00')->timestamp]],
+                'filter' => ['created_at' => ['from' => Carbon::now()->addMonths(-1)->timestamp]],
                 'order' => ['created_at' => ['desc']],
                 'page' => $page
             ]);
@@ -93,12 +93,6 @@ class LeadSync extends Command
             $status = AmoCrmMapper::getStatus($board->type, $lead->status_id);
 
             if (!$responsibleUser || !$board || !$status) {
-                Log::warning('[LEAD SYNC] не удалось выполнить импорт (не определено одно из полей)' . PHP_EOL, [
-                    'responsibleUser' => $responsibleUser,
-                    'board' => $board,
-                    'status' => $status,
-                    'lead' => $lead
-                ]);
                 continue;
             }
 
@@ -108,13 +102,8 @@ class LeadSync extends Command
             if (!$deal) {
                 $company = $this->getOrCreateCompany($lead->_embedded->companies[0]->id ?? null);
                 if (!$company) {
-                    Log::warning('[LEAD SYNC] не удалось выполнить импорт (нет данных о компании)' . PHP_EOL, [
-                        'company' => $company,
-                        'lead' => $lead
-                    ]);
                     continue;
                 }
-                Log::debug("[LEAD SYNC] Создаем сделку ID = {$lead->id}: \"{$lead->name}\" от " . $createdAt->format('d.m.y H:i:s'));
                 $this->line("[LEAD SYNC] Создаем сделку ID = {$lead->id}: \"{$lead->name}\" от " . $createdAt->format('d.m.y H:i:s'));
                 $deal = new CrmDeal();
                 $deal->company_id = $company->id;
@@ -122,7 +111,6 @@ class LeadSync extends Command
                 if ($deal->amo_crm_updated_at && $updatedAt->equalTo($deal->amo_crm_updated_at)) {
                     continue;
                 }
-                Log::debug("[LEAD SYNC] Обновляем сделку ID = {$lead->id}: \"{$lead->name}\" от "  . $createdAt->format('d.m.y H:i:s'));
                 $this->line("[LEAD SYNC] Обновляем сделку ID = {$lead->id}: \"{$lead->name}\"от "  . $createdAt->format('d.m.y H:i:s'));
             }
 
@@ -184,36 +172,20 @@ class LeadSync extends Command
             return $company;
         }
 
-        Log::debug('[LEAD SYNC] Копируем компанию' . $response->name);
-
         $responsibleUser = $this->getOrCreateUser($response->responsible_user_id);
         $creatorUser = $this->getOrCreateUser($response->created_by);
 
         if (!$responsibleUser || !$inn) {
-            Log::warning('[LEAD SYNC] не удалось создать компанию' . PHP_EOL, [
-                'responsibleUser' => $responsibleUser,
-                'inn' => $inn,
-                'company_amo_crm_id' => $amoCrmId
-            ]);
             return null;
         }
 
         try {
             $brokerCompany = $this->brokerSource->findCompany($inn);
         } catch (\Exception $exception) {
-            Log::warning('[LEAD SYNC] не удалось создать компанию: ' . $exception->getMessage() . PHP_EOL, [
-                'inn' => $inn,
-                'company_amo_crm_id' => $amoCrmId,
-                'exception' => $exception,
-            ]);
             return null;
         }
 
         if (empty($brokerCompany) || empty($brokerCompany->data ?? null)) {
-            Log::warning('[LEAD SYNC] не удалось создать компанию - не найдено в Брокере' . PHP_EOL, [
-                'inn' => $inn,
-                'company_amo_crm_id' => $amoCrmId
-            ]);
             return null;
         }
         $brokerCompany = $brokerCompany->data[0];
@@ -340,10 +312,6 @@ class LeadSync extends Command
     {
         $clientType = AmoCrmMapper::getClientType($this->getFieldValue($lead, 'Тип клиента'));
         if (!$clientType) {
-            Log::warning('[LEAD SYNC] не удалось определить тип клиента' . PHP_EOL, [
-                'field' => $this->getFieldValue($lead, 'Тип клиента'),
-                'lead' => $lead
-            ]);
             return null;
         }
         return $clientType->value;
@@ -358,10 +326,6 @@ class LeadSync extends Command
     {
         $productType = AmoCrmMapper::getProductType($this->getFieldValue($lead, 'Вид БГ'));
         if (!$productType) {
-            Log::warning('[LEAD SYNC] не удалось определить продукт' . PHP_EOL, [
-                'field' => $this->getFieldValue($lead, 'Вид БГ'),
-                'lead' => $lead
-            ]);
             return null;
         }
         return $productType->value;
@@ -376,10 +340,6 @@ class LeadSync extends Command
     {
         $sourceType = AmoCrmMapper::getSourceType($this->getFieldValue($lead, 'Источник'));
         if (!$sourceType) {
-            Log::warning('[LEAD SYNC] не удалось определить источник' . PHP_EOL, [
-                'field' => $this->getFieldValue($lead, 'Источник'),
-                'lead' => $lead
-            ]);
             return null;
         }
         return $sourceType->value ?? null;
@@ -394,10 +354,6 @@ class LeadSync extends Command
     {
         $value = $this->getFieldValue($lead, 'Менеджер');
         if (!$value) {
-            Log::warning('[LEAD SYNC] не удалось определить менеджера' . PHP_EOL, [
-                'field' => $this->getFieldValue($lead, 'Менеджер'),
-                'lead' => $lead
-            ]);
             return null;
         }
         $name = Helper::getFioClient($value);
@@ -425,10 +381,6 @@ class LeadSync extends Command
     {
         $value = $this->getFieldValue($lead, 'Отдел');
         if (!$value) {
-            Log::warning('[LEAD SYNC] не удалось определить отдел' . PHP_EOL, [
-                'field' => $this->getFieldValue($lead, 'Отдел'),
-                'lead' => $lead
-            ]);
             return null;
         }
         $department = Department::where('title', 'ilike', "%{$value}%")->first();

@@ -113,6 +113,8 @@ const AnalyticsAdvertisingTraffic = () => import('@app/modules/Analytics/Adverti
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
 
+const CrmDesktop = () => import("@app/modules/CRM/Desktop/Index.vue");
+
 const CrmDeals = () => import("@app/modules/CRM/Deals/Deals.vue");
 const CrmBoard = () => import("@app/modules/CRM/Board/Board.vue");
 const CrmDeal = () => import("@app/modules/CRM/Deals/Deal.vue");
@@ -140,11 +142,19 @@ const router = new Router({
       },
       {
         path: "/",
-        redirect: {name: "crm-deals"}
+        redirect: {name: "desktop"}
       },
       {
-        name: "index",
-        path: "/",
+        name: "desktop",
+        path: "/desktop",
+        component: CrmDesktop,
+        meta: {
+          title: "Рабочий стол"
+        }
+      },
+      {
+        name: "deals",
+        path: "/deals",
         component: CrmDeals,
         meta: {
           title: "Все сделки"

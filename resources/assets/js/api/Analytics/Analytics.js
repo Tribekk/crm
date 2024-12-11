@@ -62,4 +62,16 @@ export default class ApiAnalytics {
   static getAdvertisingTrafficReport(filter) {
     return Server.downloadUrl('api/v1/analytics/advertising-traffic/report', filter)
   }
+
+  /**
+   * Статистика по статусам и воронкам
+   *
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getBoardsStat(filter) {
+    return await Server.getSerializer('v1/desktop/boards-stat', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

@@ -3,6 +3,8 @@
 namespace App\Helpers;
 
 use App\Enums\GenderEnum;
+use App\Enums\PeriodsEnum;
+use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -432,5 +434,31 @@ class Helper
         }
 
         return $result;
+    }
+
+    /**
+     * Конвертировать период в даты
+     *
+     * @param PeriodsEnum $period
+     * @param Carbon|null $from
+     * @param Carbon|null $to
+     *
+     * @return array
+     */
+    public static function periodToDateConverter(PeriodsEnum $period, ?Carbon $from = null, ?Carbon $to): array
+    {
+        if ($period === PeriodsEnum::TODAY) {
+            return [Carbon::now()->startOfDay(), Carbon::now()->endOfDay()];
+        }
+        if ($period === PeriodsEnum::YESTERDAY) {
+            return [Carbon::now()->subDay()->startOfDay(), Carbon::now()->subDay()->endOfDay()];
+        }
+        if ($period === PeriodsEnum::WEEK) {
+            return [Carbon::now()->startOfWeek()->startOfDay(), Carbon::now()->endOfWeek()->endOfDay()];
+        }
+        if ($period === PeriodsEnum::MONTH) {
+            return [Carbon::now()->startOfMonth()->startOfDay(), Carbon::now()->endOfWeek()->endOfMonth()];
+        }
+        return [$from->startOfDay(), $to->endOfDay()];
     }
 }

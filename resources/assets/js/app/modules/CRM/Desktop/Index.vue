@@ -8,17 +8,17 @@
     <div class="row form-group items-center my-4">
       <div class="col-12">
         <div class="flex justify-end items-center">
-          <yo-button
-            @click="onlyMyDealsFilterChange"
-            :class="{'btn-primary':onlyMyDealsFilter}"
-            class="btn btn-sm mr-4"
-            label="Мои сделки"
-            :disabled="loading"
-          />
-          <date-range
+<!--          <yo-button-->
+<!--            @click="onlyMyDealsFilterChange"-->
+<!--            :class="{'btn-primary':onlyMyDealsFilter}"-->
+<!--            class="btn btn-sm mr-4"-->
+<!--            label="Мои сделки"-->
+<!--            :disabled="loading"-->
+<!--          />-->
+          <date-awesome-range
             @input="filterChange"
-            v-model="filter"
-            format="DD.MM.YYYY"
+            v-model="filter.period"
+            format="dd.mm.yy"
             placeholder="дд.мм.гггг"
             :disabled="loading"
           />
@@ -62,10 +62,13 @@ import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import moment from "moment";
 import CrmService from "@/js/api/CRM/CrmService";
 import DateRange from "@app/components/_ui/DateRange.vue";
+import DateAwesomeRange from "@app/components/_ui/DateAwesomeRange.vue";
+import _ from "lodash";
+import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "Index",
-  components: {DateRange, SmartFilter, YoNumberItemsPerPage, YoPagination, LineLoader},
+  components: {DateAwesomeRange, DateRange, SmartFilter, YoNumberItemsPerPage, YoPagination, LineLoader},
   filters: {
     priceFilter,
     numberFilter
@@ -73,38 +76,36 @@ export default {
   data() {
     return {
       filter: {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        period: {
+          from: moment(new Date()).add(-1, 'd').format('YYYY-MM-DD'),
+          to: moment(new Date()).format('YYYY-MM-DD'),
+          type: PeriodsEnum.TODAY.id,
+        },
+        managers: [],
       },
-      onlyMyDealsFilter: true,
       boards: [],
       boardsStat: [],
-      boardsLoading: false,
+      boardsStatDebounce: _.debounce(this.getBoardsStat, 300, {trailing: true}),
+      boardsStatLoading: false,
     }
   },
   mounted() {
     if (localStorage.getItem('crm.desktop.filter')) {
       this.filter = JSON.parse(localStorage.getItem('crm.desktop.filter'));
     }
-    if (localStorage.getItem('crm.desktop.onlyMyDealsFilter')) {
-      this.onlyMyDealsFilter = localStorage.getItem('crm.desktop.onlyMyDealsFilter') === 'true';
-    }
-    this.getBoardsStat();
+    this.boardsStatDebounce();
     this.getAllStates();
   },
   computed: {
     loading() {
-      return this.boardsLoading;
+      return this.boardsStatLoading;
     },
   },
   methods: {
     async getBoardsStat() {
-      this.boardsLoading = true;
-      this.boardsStat = await ApiAnalytics.getBoardsStat({
-        ...this.filter,
-        onlyMy: this.onlyMyDealsFilter,
-      });
-      this.boardsLoading = false;
+      this.boardsStatLoading = true;
+      this.boardsStat = await ApiAnalytics.getBoardsStat(this.filter);
+      this.boardsStatLoading = false;
     },
     async getAllStates() {
       this.boards = await CrmService.getBoardsVerbose();
@@ -114,20 +115,9 @@ export default {
         count: 0, sum: 0
       };
     },
-    onlyMyDealsFilterChange() {
-      this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
-      localStorage.setItem('crm.desktop.onlyMyDealsFilter', this.onlyMyDealsFilter);
-      this.getBoardsStat();
-    },
-    filterChange(value) {
-      if (!this.filter.from) {
-        this.filter = { ...this.filter, from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD') };
-      }
-      if (!this.filter.to) {
-        this.filter = { ...this.filter, to: moment(new Date()).format('YYYY-MM-DD') };
-      }
-      localStorage.setItem('crm.desktop.filter', JSON.stringify(value));
-      this.getBoardsStat();
+    filterChange() {
+      localStorage.setItem('crm.desktop.filter', JSON.stringify(this.filter));
+      this.boardsStatDebounce();
     },
   },
 }

@@ -2,16 +2,21 @@
 
 namespace App\Modules\Analytics\Http\Requests;
 
+use App\Enums\PeriodsEnum;
 use App\Modules\Analytics\Dto\FilterDTO;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class DesktopRequest extends FormRequest
 {
     public function rules(): array
     {
         return [
-            'from' => ['required', 'date'],
-            'to' => ['required', 'date'],
+            'period' => ['required', 'array'],
+            'period.from' => ['nullable', 'date'],
+            'period.to' => ['nullable', 'date'],
+            'period.type' => ['required', 'string', Rule::in(PeriodsEnum::plain())],
             'onlyMy' => ['nullable', 'boolean'],
         ];
     }
@@ -24,15 +29,18 @@ class DesktopRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge([
-            'onlyMy' => $this->onlyMy === 'true'
+            'period' => array_merge($this->period, [
+                'from' => $this->period['from'] ? Carbon::parse($this->period['from']) : null,
+                'to' => $this->period['to'] ? Carbon::parse($this->period['to']) : null,
+            ]),
+            // 'onlyMy' => $this->onlyMy === 'true'
         ]);
     }
 
     public function transform(): FilterDTO
     {
         return new FilterDTO([
-            'from' => $this->get('from'),
-            'to' => $this->get('to'),
+            'period' => $this->get('period'),
             'onlyMy' => $this->get('onlyMy'),
         ]);
     }

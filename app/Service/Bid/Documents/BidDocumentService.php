@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\Bid\Documents;
 
-use App\Enum\Document\DocumentPackageTypeEnum;
+use App\Enums\Document\DocumentPackageTypeEnum;
 use App\Enums\Documents\DocumentTypeEnum;
 use App\Models\Bids\Bid;
 use App\Models\Documents\BidDocument;

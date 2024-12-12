@@ -2,7 +2,7 @@
 
 namespace App\Models\Documents;
 
-use App\Enum\Document\DocumentPackageTypeEnum;
+use App\Enums\Document\DocumentPackageTypeEnum;
 use App\Models\Casts\Document\CastDocumentConditions;
 use App\Models\Casts\Document\CastDocumentPackageType;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;

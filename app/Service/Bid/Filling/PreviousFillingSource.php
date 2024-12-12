@@ -2,30 +2,28 @@
 
 namespace App\Service\Bid\Filling;
 
-use App\Enum\Document\DocumentPackageTypeEnum;
-use App\Repository\Bid\Documents\DTO\BidDocumentDTO;
-use App\Service\Bid\Documents\BidDocumentService;
-use Carbon\Carbon;
-use App\Models\Bids\Bid;
-use App\Models\Entity\Person;
-use App\Models\Entity\Entity;
 use App\Enums\BidStatusEnum;
-use App\Models\Entity\Shareholder;
-use App\Service\Bid\DTO\SignerDto;
-use App\Service\Bid\DTO\FullBidDto;
+use App\Enums\Document\DocumentPackageTypeEnum;
+use App\Models\Bids\Bid;
+use App\Models\Entity\Entity;
 use App\Models\Entity\EntityLicense;
-use ClassTransformer\Exceptions\ClassNotFoundException;
-use Illuminate\Support\Facades\Log;
-use App\Service\Bid\DTO\LicenseDto;
+use App\Models\Entity\Person;
+use App\Models\Entity\Shareholder;
 use App\Service\Bid\DTO\BalanceDto;
-use App\Service\Bid\DTO\DirectorDto;
-use App\Service\Bid\DTO\PrincipalDto;
-use ClassTransformer\ClassTransformer;
 use App\Service\Bid\DTO\BeneficiaryDto;
-use Illuminate\Database\Eloquent\Builder;
-use App\Service\Bid\DTO\PersonShareholderDto;
 use App\Service\Bid\DTO\CompanyShareholderDto;
+use App\Service\Bid\DTO\DirectorDto;
+use App\Service\Bid\DTO\FullBidDto;
+use App\Service\Bid\DTO\LicenseDto;
+use App\Service\Bid\DTO\PersonShareholderDto;
+use App\Service\Bid\DTO\PrincipalDto;
+use App\Service\Bid\DTO\SignerDto;
 use App\Source\Kontur\DTO\CompanyEGRDetails\ShareDTO;
+use Carbon\Carbon;
+use ClassTransformer\ClassTransformer;
+use ClassTransformer\Exceptions\ClassNotFoundException;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Log;
 
 class PreviousFillingSource implements FillingSourceInterface
 {

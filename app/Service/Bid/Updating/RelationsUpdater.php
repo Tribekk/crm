@@ -2,16 +2,16 @@
 
 namespace App\Service\Bid\Updating;
 
-use App\Enum\Bid\Documents\DocumentTypeEnum;
+use App\Enums\Bid\Documents\DocumentTypeEnum;
+use App\Enums\PersonTypeEnum;
+use App\Helpers\Helper;
 use App\Models\Bids\Bid;
 use App\Models\Entity\Entity;
-use App\Helpers\Helper;
 use App\Models\Entity\Person;
 use App\Models\Entity\Shareholder;
 use Exception;
-use Illuminate\Support\Str;
-use App\Enums\PersonTypeEnum;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class RelationsUpdater
 {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\News;
 
-use App\Enum\News\NewsEnum;
+use App\Enums\News\NewsEnum;
 use App\Models\News;
 use App\Service\News\DTO\CreateNewsDTO;
 

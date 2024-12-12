@@ -2,9 +2,9 @@
 
 namespace App\Models\Casts\Document;
 
-use App\Enum\Document\DocumentPackageTypeEnum;
-use Illuminate\Database\Eloquent\Model;
+use App\Enums\Document\DocumentPackageTypeEnum;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
+use Illuminate\Database\Eloquent\Model;
 
 class CastDocumentPackageType implements CastsAttributes
 {

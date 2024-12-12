@@ -2,28 +2,28 @@
 
 namespace App\Service\Bid\Updating;
 
-use App\Enum\Bid\Documents\DocumentTypeEnum;
+use App\Enums\AccountingTypeEnum;
+use App\Enums\Bid\Documents\DocumentTypeEnum;
 use App\Enums\DeliveryStateEnum;
 use App\Enums\DeliveryTypeEnum;
-use App\Enums\MaritalStatusEnum;
-use App\Models\Bids\Bid;
-use App\Helpers\Helper;
 use App\Enums\GenderEnum;
+use App\Enums\MaritalStatusEnum;
+use App\Enums\PersonTypeEnum;
+use App\Events\AfterQuestionnaireUpdateEvent;
+use App\Events\BeforeQuestionnaireUpdateEvent;
+use App\Helpers\Helper;
+use App\Models\Base\Address;
+use App\Models\Bids\Bid;
 use App\Models\Bids\Delivery;
 use App\Models\Entity\Entity;
 use App\Models\Entity\EntityPerson;
 use App\Models\Entity\FinancialData;
 use App\Models\Entity\Person;
 use App\Models\Entity\Shareholder;
-use App\Service\Bid\BidService;
-use Illuminate\Support\Str;
-use App\Models\Base\Address;
-use App\Enums\PersonTypeEnum;
-use App\Enums\AccountingTypeEnum;
-use Illuminate\Support\Facades\DB;
-use App\Events\AfterQuestionnaireUpdateEvent;
-use App\Events\BeforeQuestionnaireUpdateEvent;
 use App\Models\JSONStructures\Shareholder\Share;
+use App\Service\Bid\BidService;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class QuestionnaireBidUpdater
 {

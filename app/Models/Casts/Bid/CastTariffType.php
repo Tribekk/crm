@@ -2,7 +2,7 @@
 
 namespace App\Models\Casts\Bid;
 
-use App\Enum\Commission\TariffTypeEnum;
+use App\Enums\Commission\TariffTypeEnum;
 use App\Models\Casts\Contracts\AbstractCastEnum;
 
 class CastTariffType extends AbstractCastEnum

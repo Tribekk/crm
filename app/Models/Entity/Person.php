@@ -2,7 +2,7 @@
 
 namespace App\Models\Entity;
 
-use App\Enum\Bid\Documents\DocumentTypeEnum;
+use App\Enums\Bid\Documents\DocumentTypeEnum;
 use App\Enums\GenderEnum;
 use App\Enums\MaritalStatusEnum;
 use App\Enums\PersonTypeEnum;
@@ -10,7 +10,6 @@ use App\Models\Base\Address;
 use App\Models\Casts\CastJsonObject;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Person\CastDocumentType;
-use App\Models\Casts\Person\CastGender;
 use App\Models\Casts\Person\CastMaritalStatus;
 use App\Models\Casts\Person\CastPersonType;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;

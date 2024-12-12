@@ -2,7 +2,7 @@
 
 namespace App\Models\Casts\Person;
 
-use App\Enum\Bid\Documents\DocumentTypeEnum;
+use App\Enums\Bid\Documents\DocumentTypeEnum;
 use App\Models\Casts\Contracts\AbstractCastEnum;
 
 class CastDocumentType extends AbstractCastEnum

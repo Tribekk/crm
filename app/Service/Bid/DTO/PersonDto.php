@@ -2,7 +2,7 @@
 
 namespace App\Service\Bid\DTO;
 
-use App\Enum\Bid\Documents\DocumentTypeEnum;
+use App\Enums\Bid\Documents\DocumentTypeEnum;
 use App\Enums\GenderEnum;
 use App\Enums\MaritalStatusEnum;
 use App\Models\Base\Address;
@@ -87,7 +87,7 @@ class PersonDto
     /**
      * Тип документа удостоверяющего личность
      *
-     * @var \App\Enum\Bid\Documents\DocumentTypeEnum
+     * @var \App\Enums\Bid\Documents\DocumentTypeEnum
      */
     public DocumentTypeEnum $document_type;
     /**
@@ -269,7 +269,7 @@ class PersonDto
 
 
     /**
-     * @param \App\Enum\Bid\Documents\DocumentTypeEnum $value
+     * @param \App\Enums\Bid\Documents\DocumentTypeEnum $value
      *
      * @return void
      */

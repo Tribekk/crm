@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Enum\Bid\Documents;
+namespace App\Enums\Bid\Documents;
 
 enum DocumentTypeEnum:string
 {

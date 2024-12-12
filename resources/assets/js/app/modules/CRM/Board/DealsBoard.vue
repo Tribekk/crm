@@ -27,7 +27,7 @@
             class="btn btn-sm mr-4"
             label="Только мои сделки"
           />
-          <yo-date-range
+          <date-range
             @input="createdAtFilterChange"
             v-model="createdAtFilter"
             format="DD.MM.YYYY"
@@ -68,14 +68,14 @@
 import DealsColumn from "@app/modules/CRM/Board/DealsColumn.vue";
 import {mapActions, mapGetters} from "vuex";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
-import YoDateRange from "@app/components/_ui/YoDateRange.vue";
+import DateRange from "@app/components/_ui/DateRange.vue";
 import moment from "moment/moment";
 import _ from "lodash";
 
 export default {
   name: 'DealsBoard',
   components: {
-    YoDateRange,
+    DateRange,
     TableManagement,
     DealsColumn,
   },

@@ -27,7 +27,7 @@
         "postcss": "8.4.31",
         "primeflex": "3.3.0",
         "primeicons": "6.0.1",
-        "primevue": "3.26.0",
+        "primevue": "^2",
         "qs": "^6.11.1",
         "sass": "1.59.3",
         "sass-loader": "13.2.1",

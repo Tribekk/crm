@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\BidOffer;
 
-use App\Enum\Commission\TariffTypeEnum;
+use App\Enums\Commission\TariffTypeEnum;
 use App\Models\Bids\BidOffer;
 
 /**

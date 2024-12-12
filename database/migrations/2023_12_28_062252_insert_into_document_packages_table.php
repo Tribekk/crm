@@ -1,10 +1,8 @@
 <?php
 
-use App\Enum\Document\DocumentPackageTypeEnum;
-use App\Enums\Documents\DocumentTypeEnum;
+use App\Enums\Document\DocumentPackageTypeEnum;
 use App\Models\Documents\DocumentPackage;
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {

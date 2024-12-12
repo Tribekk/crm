@@ -1,8 +1,6 @@
 <?php
 
-namespace App\Enum\News;
-
-use App\Enums\AbstractEnum;
+namespace App\Enums\News;
 
 
 enum NewsEnum: int

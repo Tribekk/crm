@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\LogicalRule;
 
-use App\Enum\LogicalOperatorEnum;
+use App\Enums\LogicalOperatorEnum;
 use App\Models\Bids\Bid;
 use App\Models\DTO\LogicalRuleDTO;
 use App\Service\LogicalRule\RuleCalculates\AbstractRuleCalculate;

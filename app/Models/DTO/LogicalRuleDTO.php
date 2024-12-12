@@ -2,8 +2,8 @@
 
 namespace App\Models\DTO;
 
-use App\Enum\LogicalRuleEnum;
-use App\Enum\LogicalOperatorEnum;
+use App\Enums\LogicalOperatorEnum;
+use App\Enums\LogicalRuleEnum;
 
 /**
  * Class LogicalRuleDTO

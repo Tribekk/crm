@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\DocumentPackage;
 
-use App\Enum\Document\DocumentPackageTypeEnum;
+use App\Enums\Document\DocumentPackageTypeEnum;
 use App\Enums\Documents\QuestionnaireDocumentEnum;
 use App\Models\Documents\DocumentPackage;
 

@@ -1,5 +1,5 @@
 <template>
-  <div class="yo-control yo-date flex items-end">
+  <div class="flex items-end">
     <slot>
       <label v-if="labelFrom" v-html="labelFrom" class="mr-2"></label>
     </slot>
@@ -34,7 +34,7 @@ import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue"
 import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 
 export default {
-  name: "YoDateRange",
+  name: "DateRange",
   mixins: [slotMixin, propsMixin],
   components: {YoDatePicker},
   props: {

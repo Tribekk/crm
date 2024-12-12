@@ -16,6 +16,14 @@ class MonthsEnum extends AbstractEnum {
   static DECEMBER = new MonthsEnum(12, 'Декабрь');
 }
 
+class PeriodsEnum extends AbstractEnum {
+  static TODAY = new PeriodsEnum('TODAY', 'Сегодня');
+  static YESTERDAY = new PeriodsEnum('YESTERDAY', 'Вчера');
+  static WEEK = new PeriodsEnum('WEEK', 'Неделя');
+  static MONTH = new PeriodsEnum('MONTH', 'Месяц');
+  static CUSTOM = new PeriodsEnum('CUSTOM', 'Период');
+}
+
 class DocumentTypeEnum extends AbstractEnum {
   static PASSPORT = new DocumentTypeEnum('PASSPORT', 'Паспорт');
   static MIGRATION = new DocumentTypeEnum('MIGRATION', 'Миграционная карта');
@@ -317,6 +325,7 @@ class TaskLogEventType extends AbstractEnum {
 
 export {
   MonthsEnum,
+  PeriodsEnum,
   DocumentTypeEnum,
   BidStatusEnum,
   BidTypeEnum,

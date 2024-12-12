@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Enum;
+namespace App\Enums;
 
 use App\Service\LogicalRule\RuleCalculates\DefaultRuleCalculate;
 use App\Service\LogicalRule\RuleCalculates\LegalFormRuleCalculate;

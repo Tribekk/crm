@@ -1,6 +1,6 @@
 <?php
 
-use App\Enum\Commission\TariffTypeEnum;
+use App\Enums\Commission\TariffTypeEnum;
 use App\Models\Bids\BidOffer;
 use App\Models\Bids\Commission;
 use Illuminate\Database\Migrations\Migration;

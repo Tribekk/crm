@@ -7,6 +7,7 @@ namespace App\Repository\User;
 use App\Enums\UserTypeEnum;
 use App\Models\User;
 use App\Repository\BaseAbstract;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Spatie\Permission\Models\Role;
@@ -38,9 +39,9 @@ class UserRepository extends BaseAbstract
      *
      * @param array $request
      *
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     * @return LengthAwarePaginator
      */
-    public function allByFilter(array $request)
+    public function allByFilter(array $request): LengthAwarePaginator
     {
         $this->query->select('users.*');
         $this->query->addSelect(DB::raw('array_to_json(roles.roles)'));

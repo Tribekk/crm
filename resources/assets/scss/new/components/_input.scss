@@ -2,15 +2,17 @@
   display: block;
   width: 100%;
   padding: .5rem .75rem;
-  font-size: 1rem;
-  font-weight: 400;
+  font-size: .875rem;
+  line-height: 1.25rem;
   appearance: none;
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-  box-shadow: 0 3px 20px #0000000b;
+  box-shadow: var(--yo-ring-offset-shadow, 0 0 #0000), var(--yo-ring-shadow, 0 0 #0000), 0 1px 2px 0 rgb(0 0 0 / .05);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;
+  transition-duration: .2s;
+  transition-timing-function: cubic-bezier(.4, 0, .2, 1);
   background-color: #fff;
-  border-color: #6b7280;
+  border-radius: 0.375rem;
+  border-color: rgb(var(--color-gray-200));
   border-width: 1px;
-  border-radius: 0;
   height: 3rem;
 
   &:disabled {
@@ -42,8 +44,7 @@
 }
 
 .app {
-  input:-webkit-autofill,
-  input:-internal-autofill-selected {
+  input:-webkit-autofill {
     border-radius: 0.375rem;
     -webkit-box-shadow: 0 0 0 30px rgb(var(--color-white)) inset, 0 3px 20px #0000000b !important;
     -webkit-text-fill-color: rgb(var(--color-gray-700));

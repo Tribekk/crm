@@ -2,26 +2,25 @@
 
 namespace App\Http\Controllers\Api\Bids;
 
-use App\ActivityEvents\BidEvent;
-use App\Enum\Project\BidConsiderationEnum;
+use App\BPMS\Bid\BidBpmGateway;
+use App\Enums\Bid\BidStateEnum;
 use App\Enums\BidStatusEnum;
-use App\Models\User;
+use App\Enums\Project\BidConsiderationEnum;
 use App\Http\ApiResponse;
+use App\Http\Requests\Bid\BidStoreRequest;
+use App\Models\User;
 use App\Notifications\Events\ChangeBidStatusNotification;
 use App\Service\Bid\Anketa\Fields\AnketaFieldsService;
+use App\Service\Bid\BidService;
+use App\Service\Bid\DTO\Create\BidDTO;
 use App\Service\Bid\Filling\FillingSourceService;
 use App\Service\Broadcast\BroadcastNotificationService;
-use GuzzleHttp\Exception\GuzzleException;
-use Illuminate\Http\Request;
-use App\Enum\Bid\BidStateEnum;
-use ClassTransformer\Hydrator;
-use App\BPMS\Bid\BidBpmGateway;
-use App\Service\Bid\BidService;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Auth;
-use App\Service\Bid\DTO\Create\BidDTO;
-use App\Http\Requests\Bid\BidStoreRequest;
 use ClassTransformer\Exceptions\ClassNotFoundException;
+use ClassTransformer\Hydrator;
+use GuzzleHttp\Exception\GuzzleException;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use JsonException;
 use ReflectionException;
 

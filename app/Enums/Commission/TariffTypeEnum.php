@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Enum\Commission;
+namespace App\Enums\Commission;
 
 use MyCLabs\Enum\Enum;
 

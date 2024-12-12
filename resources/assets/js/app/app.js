@@ -16,10 +16,32 @@ import VueCurrencyInput from 'vue-currency-input'
 import Clipboard from 'v-clipboard';
 import {isMobile} from 'mobile-device-detect';
 
+import PrimeVue from 'primevue/config';
+Vue.use(PrimeVue, {
+  locale: {
+    clear: 'Очистить',
+    apply: 'Применить',
+    accept: 'Да',
+    reject: 'Нет',
+    choose: 'Выбрать',
+    upload: 'Загрузить',
+    cancel: 'Отмена',
+    dayNames: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
+    dayNamesShort: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+    dayNamesMin: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+    monthNames: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
+    monthNamesShort: ["Янв", "Фев", "Март", "Апр", "Май", "Июнь", "Июль", "Авг", "Сент", "Окт", "Нояб", "Дек"],
+    today: 'Сегодня',
+    firstDayOfWeek: 1,
+    dateFormat: 'dd-mm-yy',
+  }
+})
+import Calendar from 'primevue/calendar/calendar.common';
+import MultiSelect from 'primevue/multiselect/multiselect.common';
+Vue.component('Calendar', Calendar);
+Vue.component('MultiSelect', MultiSelect);
+
 import DropdownFloating from '@app/components/_ui/DropdownFloating/Dropdown.vue'
-import YoBreadcrumb from "@app/components/_ui/YoBreadcrumb/YoBreadcrumb.vue";
-import YoBreadcrumbItem from "@app/components/_ui/YoBreadcrumb/YoBreadcrumbItem.vue";
-import YoButtonSign from "@app/components/_ui/YoButton/YoButtonSign.vue";
 import YoButton from "@app/components/_ui/YoButton.vue";
 import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
 import YoDate from "@app/components/_ui/YoDate.vue";
@@ -58,7 +80,6 @@ window.axios = axios
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'
 axios.defaults.withCredentials = true
 
-Vue.component('YoButtonSign', YoButtonSign);
 Vue.component('YoButton', YoButton);
 Vue.component('YoDate', YoDate);
 Vue.component('YoInput', YoInput);
@@ -116,8 +137,6 @@ const pluginOptions = {
   }
 }
 
-Vue.component('YoBreadcrumb', YoBreadcrumb);
-Vue.component('YoBreadcrumbItem', YoBreadcrumbItem);
 Vue.use(Toast, options);
 Vue.use(Clipboard)
 Vue.use(VueCurrencyInput, pluginOptions)

@@ -1,0 +1,12 @@
+@import "primevue/resources/themes/lara-light-indigo/theme.css";
+@import "primevue/resources/primevue.min.css";
+@import "primeicons/primeicons.css";
+
+.p-multiselect {
+  &.form-control-sm {
+    padding: 0;
+    .p-multiselect-label {
+      padding: 0.375rem 0.5rem;
+    }
+  }
+}

@@ -1,0 +1,144 @@
+<template>
+  <div class="flex items-end items-start">
+    <button
+      class="btn ml-1 btn-sm"
+      :class="{ 'btn-primary': type === 'all', 'btn-outline-secondary': type !== 'all'}"
+      :disabled="disabled"
+      @click="selectType('all')"
+    >
+      Все
+    </button>
+    <button
+      class="btn ml-1 btn-sm"
+      :class="{ 'btn-primary': type === 'my', 'btn-outline-secondary': type !== 'my'}"
+      :disabled="disabled"
+      @click="selectType('my')"
+    >
+      Мои
+    </button>
+    <v-dropdown>
+      <button
+        class="btn ml-1 btn-sm"
+        :class="{ 'btn-primary': type === 'list', 'btn-outline-secondary': type !== 'list'}"
+        :disabled="disabled"
+      >
+        <span v-if="!selected.length">Выбрать</span>
+        <span v-else>Выбрано: {{ selected.length }}</span>
+      </button>
+      <template #popper>
+        <div class="dropdown-menu">
+          <div class="dropdown-content p-0">
+            <div class="p-2">
+              <input type="text" class="form-control" v-model="optionsQuery" placeholder="поиск">
+            </div>
+            <div class="property-list">
+              <div v-for="(department, i) in filterOptions" :key="i">
+                <div class="dropdown-group font-bold">{{ department.department }}</div>
+                <div v-for="(user, j) in department.users" :key="j" @click="select(user.id)">
+                  <div class="dropdown-item" :class="{selected:isSelected(user.id)}">{{ user.fio }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </v-dropdown>
+  </div>
+</template>
+
+<script>
+
+import MultiSelect from 'vue-multiselect';
+import ApiUserService from "@/js/api/UserService";
+import {mapGetters} from "vuex";
+
+export default {
+  name: "UserSelect",
+  components: {MultiSelect},
+  props: {
+    value: {
+      required: true
+    },
+    disabled: {
+      required: false,
+      default: false,
+    },
+  },
+  computed: {
+    ...mapGetters({
+      userId: 'user/id',
+    }),
+    filterOptions() {
+      return this.options.map((department) => {
+        return {
+          ...department,
+          users: department.users.filter(user => user.fio.toLowerCase().includes(this.optionsQuery.toLowerCase()))
+        };
+      }).filter((department) => {
+        return department.users.length !== 0;
+      });
+    },
+  },
+  data() {
+    return {
+      optionsQuery: '',
+      options: [],
+      selected: [],
+      type: 'all',
+    }
+  },
+  async created() {
+    this.options = await ApiUserService.getGroupByDepartment();
+    this.init();
+  },
+  methods: {
+    selectType(type) {
+      this.type = type;
+      if (this.type === 'list') {
+        return;
+      }
+      if (this.type === 'all') {
+        this.selected = [];
+      }
+      if (this.type === 'my') {
+        this.selected = [this.userId];
+      }
+      this.emit();
+    },
+    select(userId) {
+      const i = this.selected.indexOf(userId);
+      if (i === -1) {
+        this.selected.push(userId);
+      } else {
+        this.selected.splice(i, 1);
+      }
+      if (this.selected.length === 0) {
+        this.type = 'all';
+      } else if (this.selected.length === 1 && this.isSelected(userId)) {
+        this.type = 'my';
+      } else {
+        this.type = 'list';
+      }
+      this.emit();
+    },
+    isSelected(userId) {
+      return this.selected.includes(userId);
+    },
+    init() {
+      if (!this.value) {
+        return;
+      }
+      this.selected = this.value.selected ?? [];
+      this.type = this.value.type ?? 'all';
+    },
+    emit() {
+      this.$emit('input', { selected: this.selected, type: this.type });
+    },
+  },
+  watch: {
+    value() {
+      this.init();
+    },
+  }
+}
+</script>

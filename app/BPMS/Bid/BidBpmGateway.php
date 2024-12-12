@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\BPMS\Bid;
 
-use App\Enum\Project\BidConsiderationEnum;
-use App\Enum\Bid\BidStateEnum;
-use App\Enum\Project\QuestionnaireBidModeEnum;
+use App\Enums\Bid\BidStateEnum;
+use App\Enums\Project\BidConsiderationEnum;
+use App\Enums\Project\QuestionnaireBidModeEnum;
 
 /**
  * Class BidBpmGateway

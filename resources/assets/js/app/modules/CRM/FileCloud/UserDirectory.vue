@@ -20,7 +20,7 @@
 <script>
 
 import {mapActions, mapGetters, mapMutations} from "vuex";
-import YoContextMenu from "@app/components/_ui/YoContextMenu";
+import ContextMenu from "@app/components/_ui/ContextMenu";
 
 export default {
   name: "UserDirectory",
@@ -66,7 +66,7 @@ export default {
         return false
       }
       this.selectedDirectory = { ...directory };
-      YoContextMenu.show(
+      ContextMenu.show(
         event,
         [
           {label: 'Копировать себе', icon: 'file-import', handle: this.copyTo},
@@ -84,7 +84,7 @@ export default {
       if (this.isAllowedToPaste) {
         items.push({label: 'Вставить', icon: 'file-import', handle: this.paste})
       }
-      YoContextMenu.show(event, items);
+      ContextMenu.show(event, items);
     },
     async paste() {
       if (!this.isAllowedToPaste) {

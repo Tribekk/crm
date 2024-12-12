@@ -12,10 +12,10 @@
             @click="onlyMyDealsFilterChange"
             :class="{'btn-primary':onlyMyDealsFilter}"
             class="btn btn-sm mr-4"
-            label="Только мои сделки"
+            label="Мои сделки"
             :disabled="loading"
           />
-          <yo-date-range
+          <date-range
             @input="filterChange"
             v-model="filter"
             format="DD.MM.YYYY"
@@ -61,11 +61,11 @@ import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import moment from "moment";
 import CrmService from "@/js/api/CRM/CrmService";
-import YoDateRange from "@app/components/_ui/YoDateRange.vue";
+import DateRange from "@app/components/_ui/DateRange.vue";
 
 export default {
   name: "Index",
-  components: {YoDateRange, SmartFilter, YoNumberItemsPerPage, YoPagination, LineLoader},
+  components: {DateRange, SmartFilter, YoNumberItemsPerPage, YoPagination, LineLoader},
   filters: {
     priceFilter,
     numberFilter

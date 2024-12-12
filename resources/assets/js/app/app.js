@@ -17,9 +17,6 @@ import Clipboard from 'v-clipboard';
 import {isMobile} from 'mobile-device-detect';
 
 import DropdownFloating from '@app/components/_ui/DropdownFloating/Dropdown.vue'
-import YoBreadcrumb from "@app/components/_ui/YoBreadcrumb/YoBreadcrumb.vue";
-import YoBreadcrumbItem from "@app/components/_ui/YoBreadcrumb/YoBreadcrumbItem.vue";
-import YoButtonSign from "@app/components/_ui/YoButton/YoButtonSign.vue";
 import YoButton from "@app/components/_ui/YoButton.vue";
 import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
 import YoDate from "@app/components/_ui/YoDate.vue";
@@ -58,7 +55,6 @@ window.axios = axios
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'
 axios.defaults.withCredentials = true
 
-Vue.component('YoButtonSign', YoButtonSign);
 Vue.component('YoButton', YoButton);
 Vue.component('YoDate', YoDate);
 Vue.component('YoInput', YoInput);
@@ -116,8 +112,6 @@ const pluginOptions = {
   }
 }
 
-Vue.component('YoBreadcrumb', YoBreadcrumb);
-Vue.component('YoBreadcrumbItem', YoBreadcrumbItem);
 Vue.use(Toast, options);
 Vue.use(Clipboard)
 Vue.use(VueCurrencyInput, pluginOptions)

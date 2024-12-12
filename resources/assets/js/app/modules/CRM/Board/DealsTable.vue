@@ -40,7 +40,7 @@
             label="Только мои сделки"
             :disabled="loading"
           />
-          <yo-date-range
+          <date-range
             @input="createdAtFilterChange"
             v-model="createdAtFilter"
             format="DD.MM.YYYY"
@@ -123,14 +123,14 @@ import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {mapGetters} from "vuex";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
-import YoDateRange from "@app/components/_ui/YoDateRange.vue";
+import DateRange from "@app/components/_ui/DateRange.vue";
 import moment from "moment";
 import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 
 export default {
   name: "DealsTable",
-  components: {YoDateRange, TableManagement, LineLoader, YoPagination, YoNumberItemsPerPage},
+  components: {DateRange, TableManagement, LineLoader, YoPagination, YoNumberItemsPerPage},
   data() {
     return {
       DealClientType,

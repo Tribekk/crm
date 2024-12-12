@@ -55,7 +55,7 @@
             class="mb-2"
             :disabled="disabled"
           />
-          <yo-date-range
+          <date-range
             v-if="list[item.filter].type === 'date-range'"
             v-model="item.value"
             format="DD.MM.YYYY"
@@ -101,12 +101,12 @@ import YoField from "@app/components/_ui/YoField.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
-import YoDateRange from "@app/components/_ui/YoDateRange.vue";
+import DateRange from "@app/components/_ui/DateRange.vue";
 
 export default {
   name: 'SmartFilter',
   components: {
-    YoDateRange,
+    DateRange,
     YoDatePicker,
     YoMultiSelect,
     YoSelect,

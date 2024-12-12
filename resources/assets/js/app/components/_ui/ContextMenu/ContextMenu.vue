@@ -24,7 +24,7 @@
 <script>
 
 export default {
-  name: "YoContextMenu",
+  name: "ContextMenu",
   props: {},
   computed: {},
   data() {

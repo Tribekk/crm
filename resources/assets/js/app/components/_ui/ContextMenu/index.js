@@ -1,5 +1,5 @@
 import Vue from 'vue';
-import YoContextMenu from './YoContextMenu.vue'
+import ContextMenu from './ContextMenu.vue'
 
 export default {
   component: null,
@@ -9,7 +9,7 @@ export default {
       left: `${event.clientX}px`,
     };
     if (!document.getElementById('yo-context-menu')) {
-      const YoContextMenuComponent = Vue.extend(YoContextMenu);
+      const YoContextMenuComponent = Vue.extend(ContextMenu);
       this.component = new YoContextMenuComponent({
         el: document.createElement('div'),
       });

@@ -93,7 +93,7 @@
 
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import FileIcon from "@app/modules/CRM/FileCloud/FileIcon.vue";
-import YoContextMenu from "@app/components/_ui/YoContextMenu";
+import ContextMenu from "@app/components/_ui/ContextMenu";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
@@ -223,14 +223,14 @@ export default {
         return;
       }
       this.selectedFiles = [file];
-      YoContextMenu.show(event, this.actions);
+      ContextMenu.show(event, this.actions);
     },
     showDocumentMenu(event, file) {
       if (this.readonly) {
         return;
       }
       this.selectedFiles = [file];
-      YoContextMenu.show(event, this.actions);
+      ContextMenu.show(event, this.actions);
     },
     searchCompanies(query) {
       if (!String(query).trim()) {
@@ -356,7 +356,7 @@ export default {
       if (this.isAllowedToPaste) {
         items.push({label: 'Вставить', icon: 'file-import', handle: this.paste})
       }
-      YoContextMenu.show(event, items);
+      ContextMenu.show(event, items);
     },
     async selectCompany() {
       await this.copyFiles({

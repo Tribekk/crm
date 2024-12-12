@@ -8,13 +8,13 @@
     <div class="row form-group items-center my-4">
       <div class="col-12">
         <div class="flex justify-end items-center">
-<!--          <yo-button-->
-<!--            @click="onlyMyDealsFilterChange"-->
-<!--            :class="{'btn-primary':onlyMyDealsFilter}"-->
-<!--            class="btn btn-sm mr-4"-->
-<!--            label="Мои сделки"-->
-<!--            :disabled="loading"-->
-<!--          />-->
+          <span class="border-r pr-3 mr-2">
+            <user-select
+              @input="filterChange"
+              v-model="filter.managers"
+              :disabled="loading"
+            />
+          </span>
           <date-awesome-range
             @input="filterChange"
             v-model="filter.period"
@@ -65,10 +65,11 @@ import DateRange from "@app/components/_ui/DateRange.vue";
 import DateAwesomeRange from "@app/components/_ui/DateAwesomeRange.vue";
 import _ from "lodash";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
+import UserSelect from "@app/components/_ui/UserSelect.vue";
 
 export default {
   name: "Index",
-  components: {DateAwesomeRange, DateRange, SmartFilter, YoNumberItemsPerPage, YoPagination, LineLoader},
+  components: {UserSelect, DateAwesomeRange, DateRange, SmartFilter, YoNumberItemsPerPage, YoPagination, LineLoader},
   filters: {
     priceFilter,
     numberFilter

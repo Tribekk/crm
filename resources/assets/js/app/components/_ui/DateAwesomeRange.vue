@@ -6,6 +6,7 @@
       :key="period.id"
       class="btn ml-1 btn-sm"
       :class="{ 'btn-primary': period.id === type, 'btn-outline-secondary': period.id !== type}"
+      :disabled="disabled"
       @click="selectPeriod(period)"
     >
       {{ period.title }}

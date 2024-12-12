@@ -14,6 +14,14 @@ export default class ApiUserService {
       })
   }
 
+  static async getGroupByDepartment(data) {
+    return await Server.get('/users/get-group-by-department').then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch(() => {
+      return false;
+    })
+  }
+
   static async getUser(id) {
     return await Server.get('/users/' + id)
       .then(response => {

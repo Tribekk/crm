@@ -17,7 +17,9 @@ class DesktopRequest extends FormRequest
             'period.from' => ['nullable', 'date'],
             'period.to' => ['nullable', 'date'],
             'period.type' => ['required', 'string', Rule::in(PeriodsEnum::plain())],
-            'onlyMy' => ['nullable', 'boolean'],
+            'managers' => ['nullable', 'array'],
+            'managers.selected' => ['nullable', 'array'],
+            'managers.type' => ['nullable', 'string', Rule::in('all', 'my', 'list')],
         ];
     }
 
@@ -33,7 +35,6 @@ class DesktopRequest extends FormRequest
                 'from' => $this->period['from'] ? Carbon::parse($this->period['from']) : null,
                 'to' => $this->period['to'] ? Carbon::parse($this->period['to']) : null,
             ]),
-            // 'onlyMy' => $this->onlyMy === 'true'
         ]);
     }
 
@@ -41,7 +42,7 @@ class DesktopRequest extends FormRequest
     {
         return new FilterDTO([
             'period' => $this->get('period'),
-            'onlyMy' => $this->get('onlyMy'),
+            'managers' => $this->get('managers'),
         ]);
     }
 }

@@ -1,5 +1,5 @@
 <template>
-  <div class="yo-control yo-date flex items-end">
+  <div class="flex items-end">
     <slot>
       <label v-if="labelFrom" v-html="labelFrom" class="mr-2"></label>
     </slot>

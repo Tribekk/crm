@@ -37,7 +37,9 @@ Vue.use(PrimeVue, {
   }
 })
 import Calendar from 'primevue/calendar/calendar.common';
+import MultiSelect from 'primevue/multiselect/multiselect.common';
 Vue.component('Calendar', Calendar);
+Vue.component('MultiSelect', MultiSelect);
 
 import DropdownFloating from '@app/components/_ui/DropdownFloating/Dropdown.vue'
 import YoButton from "@app/components/_ui/YoButton.vue";

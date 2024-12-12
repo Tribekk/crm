@@ -445,7 +445,7 @@ class Helper
      *
      * @return array
      */
-    public static function periodToDateConverter(PeriodsEnum $period, ?Carbon $from = null, ?Carbon $to): array
+    public static function periodToDateConverter(PeriodsEnum $period, ?Carbon $from = null, ?Carbon $to = null): array
     {
         if ($period === PeriodsEnum::TODAY) {
             return [Carbon::now()->startOfDay(), Carbon::now()->endOfDay()];

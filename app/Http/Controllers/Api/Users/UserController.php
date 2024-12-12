@@ -44,9 +44,11 @@ final class UserController
     /**
      * Получить список пользователей
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @param Request $request
+     *
+     * @return JsonResponse
      */
-    public function index(Request $request)
+    public function index(Request $request): JsonResponse
     {
         $data = $this->userRepository->allByFilter($request->all());
 
@@ -54,11 +56,28 @@ final class UserController
     }
 
     /**
+     * Получить список пользователей, сгруппированных по отделам
+     *
+     * @return JsonResponse
+     */
+    public function getGroupByDepartment(): JsonResponse
+    {
+        $data = $this->userRepository->getAllEmployeesWithDepartments()->groupBy('department_id')->map(function ($users, $departmentId) {
+            return [
+                'department' => $users[0]->department_name ?? 'Не указан',
+                'users' => $users
+            ];
+        })->values();
+
+        return ApiResponse::success($data);
+    }
+
+    /**
      * Получить информацию об пользователе
      *
      * @param User $user
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function show(User $user): JsonResponse
     {
@@ -70,7 +89,7 @@ final class UserController
      *
      * @param \App\Models\User $user
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getAuthToken(User $user, AuthService $authService): JsonResponse
     {
@@ -85,7 +104,7 @@ final class UserController
      * @param \App\Models\User $user
      * @param \App\Http\Requests\User\UpdateUserRequest $updateUserRequest
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      * @throws \ClassTransformer\Exceptions\ClassNotFoundException
      * @throws \ReflectionException
      */
@@ -103,7 +122,7 @@ final class UserController
      * @param \App\Models\User $user
      *
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      * @throws \ClassTransformer\Exceptions\ClassNotFoundException
      * @throws \ReflectionException
      */
@@ -119,7 +138,7 @@ final class UserController
      *
      * @param \App\Models\User $user
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function toggleBlock(User $user): JsonResponse
     {

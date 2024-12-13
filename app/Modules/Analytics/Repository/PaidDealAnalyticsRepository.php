@@ -14,7 +14,7 @@ class PaidDealAnalyticsRepository
        crm_deals.paid_for,
        'БАНК'                                       as issued_type, -- Банк/Портал выдачи
        'ЛК'                                         as profile_type, -- ЛК выдачи
-       (crm_deals.exec_sum + crm_deals.credit_sum)  as sum,
+       (crm_deals.exec_sum + crm_deals.credit_sum)::float  as sum,
        10000                                        as issued_rate, -- Тариф на банк/портал
        1000                                         as commission, --Сумма комиссионного вознаграждения
        crm_deals.source_type,

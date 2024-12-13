@@ -2,6 +2,10 @@
 
 namespace App\Modules\Analytics\Service\Report;
 
+use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealProductType;
+use App\Crm\Enums\DealSourceType;
+use Carbon\Carbon;
 use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
 use OpenSpout\Writer\Exception\WriterNotOpenedException;
@@ -9,22 +13,20 @@ use OpenSpout\Writer\Exception\WriterNotOpenedException;
 class PLAnalyticsReportService extends AbstractAnalyticsReportService
 {
     protected array $width = [
-        30,
-        15, 25, 20, 25, 25, 25,
-        12, 25, 25,
-        20, 25, 25, 25,
-        20, 25, 25,
+        20, 30, 20,
+        15, 15, 15, 15, 15, 20,
+        20, 20, 20, 20, 25, 15,
+        20, 20, 20, 20, 20, 20
     ];
 
     protected array $headers = [
         [
-            'Подразделение / Менеджер',
-            "Новые заявки,\nКол-во", "Новые заявки,\nСумма БГ + сумма кредита",
-            "Созданные роботом,\nКол-во", "Созданные роботом,\nСумма БГ + сумма кредита",
-            "Созданные менеджером,\nКол-во", "Созданные менеджером,\nСумма БГ + сумма кредита",
-            "Выданные,\nКол-во", "Выданные,\nСумма БГ + сумма кредита", "Выданные,\nСумма бюджета",
-            "Первичная выдача,\nКол-во", "Первичная выдача,\nКонверсия", "Первичная выдача,\nСумма БГ + сумма кредита", "Первичная выдача,\nСумма бюджета",
-            "Повторная выдача,\nКол-во", "Повторная выдача,\nСумма БГ + сумма кредита", "Повторная выдача,\nСумма бюджета",
+            "Период", "Компания", "ИНН",
+            "Продукт", "Дата выдачи продукта", "Банк/портал", "ЛК выдачи", "Сумма, руб.", "Тариф на банк/портал, руб.",
+            "Сумма комиссионного вознаграждения, руб.", "Источник поступления заявки", "Наименование агента/клиента",
+            "Первичная/повторная сделка", "Комиссионное вознаграждение агента/клиента, руб.",
+            "Статус оплаты агенту/клиенту",
+            "Доход ФКЦ, руб.", "ФИО Менеджера", "ЗП Менеджера, руб.", "ФИО Руководителя", "ЗП РОП, руб.", "Доходы компании, руб."
         ],
     ];
 
@@ -45,50 +47,31 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
         $this->setColumnsWidth();
         $this->addHead();
 
-        foreach ($data['items'] as $department) {
-            $row = [
-                $department['title'],
-                // новые заявки
-                $department['deals_count'], $department['deals_exec_credit_sum'],
-                $department['deals_robot_count'], $department['deals_robot_exec_credit_sum'],
-                $department['deals_manager_count'], $department['deals_manager_exec_credit_sum'],
-                // выданные
-                $department['deals_paid_count'], $department['deals_paid_exec_credit_sum'], $department['deals_paid_budget_company'],
-                $department['deals_paid_new_returned_client_count'], $department['deals_paid_new_returned_client_conversion'], $department['deals_paid_new_returned_client_exec_credit_sum'], $department['deals_paid_new_returned_client_budget_company'],
-                $department['deals_paid_payment_performed_count'], $department['deals_paid_payment_performed_exec_credit_sum'], $department['deals_paid_payment_performed_budget_company'],
-            ];
-            $this->addRow($row, $this->totalDepartmentStyle);
-
-            foreach ($department['items'] as $manager) {
-                $manager = (array)$manager;
-                $row = [
-                    $manager['title'] ?? 'Менеджер не указан',
-                    // новые заявки
-                    $manager['deals_count'], $manager['deals_exec_credit_sum'],
-                    $manager['deals_robot_count'], $manager['deals_robot_exec_credit_sum'],
-                    $manager['deals_manager_count'], $manager['deals_manager_exec_credit_sum'],
-                    // выданные
-                    $manager['deals_paid_count'], $manager['deals_paid_exec_credit_sum'], $manager['deals_paid_budget_company'],
-                    $manager['deals_paid_new_returned_client_count'], $manager['deals_paid_new_returned_client_conversion'], $manager['deals_paid_new_returned_client_exec_credit_sum'], $manager['deals_paid_new_returned_client_budget_company'],
-                    $manager['deals_paid_payment_performed_count'], $manager['deals_paid_payment_performed_exec_credit_sum'], $manager['deals_paid_payment_performed_budget_company'],
-                ];
-                $this->addRow($row, $this->bodyStyle);
-            }
+        foreach ($data as $item) {
+            $this->addRow([
+                Carbon::parse($item->period)->format('m.Y'),
+                $item->full_name,
+                $item->inn,
+                $item->product_type ? DealProductType::from($item->product_type)->getTitle() : '-',
+                Carbon::parse($item->paid_for)->format('d.m.Y'),
+                $item->issued_type,
+                $item->profile_type,
+                $item->sum,
+                $item->issued_rate,
+                $item->commission,
+                $item->source_type ? DealSourceType::from($item->source_type)->getTitle() : '-',
+                $item->agent_fio,
+                $item->client_type === DealClientType::PAYMENT_PERFORMED ? 'повтор' : '',
+                $item->manager_commission,
+                $item->paid_state,
+                $item->income,
+                $item->manager_fio,
+                $item->manager_income,
+                $item->leader_fio,
+                $item->leader_income,
+                $item->company_income
+            ], $this->bodyStyle);
         }
-
-        $row = [
-            'ВСЕГО ПО КОМПАНИИ',
-            // новые заявки
-            $data['deals_count'], $data['deals_exec_credit_sum'],
-            $data['deals_robot_count'], $data['deals_robot_exec_credit_sum'],
-            $data['deals_manager_count'], $data['deals_manager_exec_credit_sum'],
-            // выданные
-            $data['deals_paid_count'], $data['deals_paid_exec_credit_sum'], $data['deals_paid_budget_company'],
-            $data['deals_paid_new_returned_client_count'], $data['deals_paid_new_returned_client_conversion'], $data['deals_paid_new_returned_client_exec_credit_sum'], $data['deals_paid_new_returned_client_budget_company'],
-            $data['deals_paid_payment_performed_count'], $data['deals_paid_payment_performed_exec_credit_sum'], $data['deals_paid_payment_performed_budget_company'],
-        ];
-        $this->addRow($row, $this->totalStyle);
-
         $this->writer->close();
     }
 }

@@ -233,7 +233,7 @@ export default {
         white-space: nowrap;
 
         &-green {
-          color: rgb(var(--color-green-500));
+          color: rgb(var(--bg-third-20));
         }
 
         &-red {
@@ -325,7 +325,7 @@ export default {
           margin-left: 20px;
 
           &-green {
-            color: rgb(var(--color-green-500));
+            color: rgb(var(--bg-third-20));
           }
 
           &-red {

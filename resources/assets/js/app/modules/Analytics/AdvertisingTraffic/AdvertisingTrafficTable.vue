@@ -4,61 +4,61 @@
       <thead>
       <tr>
         <td rowspan="3"></td>
-        <td colspan="6" class="color-orange-50">Новые заявки</td>
-        <td colspan="10" class="color-green-50">Выданные</td>
+        <td colspan="6" class="bg-second-0">Новые заявки</td>
+        <td colspan="10" class="bg-third-2">Выданные</td>
       </tr>
       <tr>
-        <td colspan="2" class="color-orange-20">Всего</td>
-        <td colspan="2" class="color-orange-20">Создано роботом</td>
-        <td colspan="2" class="color-orange-20">Создано менеджером</td>
-        <td colspan="3" class="color-green-20">Всего</td>
-        <td colspan="4" class="color-green-20">Первичная выдача</td>
-        <td colspan="3" class="color-green-20">Повторная выдача</td>
+        <td colspan="2" class="bg-second-1">Всего</td>
+        <td colspan="2" class="bg-second-1">Создано роботом</td>
+        <td colspan="2" class="bg-second-1">Создано менеджером</td>
+        <td colspan="3" class="bg-third-1">Всего</td>
+        <td colspan="4" class="bg-third-1">Первичная выдача</td>
+        <td colspan="3" class="bg-third-1">Повторная выдача</td>
       </tr>
       <tr>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Сумма БГ + Сумма Кредита</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Сумма БГ + Сумма Кредита</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Сумма БГ + Сумма Кредита</td>
-        <td class="color-green-20">Кол-во</td>
-        <td class="color-green-20">Сумма БГ + Сумма Кредита</td>
-        <td class="color-green-20">Сумма бюджета</td>
-        <td class="color-green-20">Кол-во</td>
-        <td class="color-green-20">Конверсия</td>
-        <td class="color-green-20">Сумма БГ + Сумма Кредита</td>
-        <td class="color-green-20">Сумма бюджета</td>
-        <td class="color-green-20">Кол-во</td>
-        <td class="color-green-20">Сумма БГ + Сумма Кредита</td>
-        <td class="color-green-20">Сумма бюджета</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Сумма БГ + Сумма Кредита</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Сумма БГ + Сумма Кредита</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Сумма БГ + Сумма Кредита</td>
+        <td class="bg-third-1">Кол-во</td>
+        <td class="bg-third-1">Сумма БГ + Сумма Кредита</td>
+        <td class="bg-third-1">Сумма бюджета</td>
+        <td class="bg-third-1">Кол-во</td>
+        <td class="bg-third-1">Конверсия</td>
+        <td class="bg-third-1">Сумма БГ + Сумма Кредита</td>
+        <td class="bg-third-1">Сумма бюджета</td>
+        <td class="bg-third-1">Кол-во</td>
+        <td class="bg-third-1">Сумма БГ + Сумма Кредита</td>
+        <td class="bg-third-1">Сумма бюджета</td>
       </tr>
       </thead>
       <tbody>
-      <tr class="bg-primary cursor-pointer">
+      <tr class="total-0 cursor-pointer">
         <td>ВСЕГО ПО КОМПАНИИ:</td>
         <!-- Всего -->
         <td>
-          <router-link :to="getRouteLink()" class="text-white text-underline">
+          <router-link :to="getRouteLink()" class="text-underline text-black">
             {{ data.deals_count | numberFilter }}
           </router-link></td>
         <td>{{ data.deals_exec_credit_sum | priceFilter }}</td>
         <!-- Создано роботом -->
         <td>
-          <router-link :to="getRouteLink({source_channels: DealSourceChannel.ROBOT.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({source_channels: DealSourceChannel.ROBOT.id})" class="text-underline text-black">
             {{ data.deals_robot_count | numberFilter }}
           </router-link></td>
         <td>{{ data.deals_robot_exec_credit_sum | priceFilter }}</td>
         <!-- Создано менеджером -->
         <td>
-          <router-link :to="getRouteLink({source_channels: DealSourceChannel.MANAGER.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({source_channels: DealSourceChannel.MANAGER.id})" class="text-underline text-black">
             {{ data.deals_manager_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_manager_exec_credit_sum | priceFilter }}</td>
         <!-- Выданные -->
         <td>
-          <router-link :to="getRouteLink({states: 'PAID'})" class="text-white text-underline">
+          <router-link :to="getRouteLink({states: 'PAID'})" class="text-underline text-black">
             {{ data.deals_paid_count | numberFilter }}
           </router-link>
         </td>
@@ -66,7 +66,7 @@
         <td>{{ data.deals_paid_budget_company | priceFilter }}</td>
         <!-- Первичная выдача -->
         <td>
-          <router-link :to="getRouteLink({states: 'PAID', client_types: `${DealClientType.NEW_CLIENT.id},${DealClientType.RETURNED_CLIENT.id}`})" class="text-white text-underline">
+          <router-link :to="getRouteLink({states: 'PAID', client_types: `${DealClientType.NEW_CLIENT.id},${DealClientType.RETURNED_CLIENT.id}`})" class="text-underline text-black">
             {{ data.deals_paid_new_returned_client_count | numberFilter }}
           </router-link>
         </td>
@@ -75,7 +75,7 @@
         <td>{{ data.deals_paid_new_returned_client_budget_company | priceFilter }}</td>
         <!-- Повторная выдача -->
         <td>
-          <router-link :to="getRouteLink({states: 'PAID', client_types: DealClientType.PAYMENT_PERFORMED.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({states: 'PAID', client_types: DealClientType.PAYMENT_PERFORMED.id})" class="text-underline text-black">
             {{ data.deals_paid_payment_performed_count | numberFilter }}
           </router-link>
         </td>
@@ -83,7 +83,7 @@
         <td>{{ data.deals_paid_payment_performed_budget_company | priceFilter }}</td>
       </tr>
       <template v-for="(department, i) in data.items">
-        <tr :key="i" class="bg-primary-80 cursor-pointer">
+        <tr :key="i" class="total-1 cursor-pointer">
           <td>
             <div class="flex items-center gap-2">
               <i class="pi pi-minus-circle cursor-pointer no-print" v-if="isShow(department)"

@@ -4,89 +4,89 @@
       <thead>
       <tr>
         <td rowspan="3"></td>
-        <td colspan="4" class="color-orange-50">Все заявки</td>
-        <td colspan="4" class="color-green-50">Была оплата</td>
-        <td colspan="4" class="color-orange-50">Вернувшийся</td>
-        <td colspan="4" class="color-green-50">Новые клиенты</td>
-        <td colspan="10" class="color-orange-50">Продукты</td>
-        <td colspan="12" class="color-green-50">Источник</td>
-        <td colspan="10" class="color-orange-50">Диапазон продукта</td>
+        <td colspan="4" class="bg-second-0">Все заявки</td>
+        <td colspan="4" class="bg-third-2">Была оплата</td>
+        <td colspan="4" class="bg-second-0">Вернувшийся</td>
+        <td colspan="4" class="bg-third-2">Новые клиенты</td>
+        <td colspan="10" class="bg-second-0">Продукты</td>
+        <td colspan="12" class="bg-third-2">Источник</td>
+        <td colspan="10" class="bg-second-0">Диапазон продукта</td>
       </tr>
       <tr>
-        <td rowspan="2" class="color-orange-20">Кол-во</td>
-        <td rowspan="2" class="color-orange-20">Сумма БГ</td>
-        <td rowspan="2" class="color-orange-20">Сумма кредита</td>
-        <td rowspan="2" class="color-orange-20">Бюджет</td>
-        <td rowspan="2" class="color-green-20">Кол-во</td>
-        <td rowspan="2" class="color-green-20">Сумма БГ</td>
-        <td rowspan="2" class="color-green-20">Сумма кредита</td>
-        <td rowspan="2" class="color-green-20">Бюджет</td>
-        <td rowspan="2" class="color-orange-20">Кол-во</td>
-        <td rowspan="2" class="color-orange-20">Сумма БГ</td>
-        <td rowspan="2" class="color-orange-20">Сумма кредита</td>
-        <td rowspan="2" class="color-orange-20">Бюджет</td>
-        <td rowspan="2" class="color-green-20">Кол-во</td>
-        <td rowspan="2" class="color-green-20">Сумма БГ</td>
-        <td rowspan="2" class="color-green-20">Сумма кредита</td>
-        <td rowspan="2" class="color-green-20">Бюджет</td>
-        <td colspan="2" class="color-orange-20">44 ФЗ / 615 ФЗ</td>
-        <td colspan="2" class="color-orange-20">223 ФЗ</td>
-        <td colspan="2" class="color-orange-20">КБГ</td>
-        <td colspan="2" class="color-orange-20">Кредит</td>
-        <td colspan="2" class="color-orange-20">ТЗ</td>
-        <td colspan="2" class="color-green-20">Агенты</td>
-        <td colspan="2" class="color-green-20">Рекомендация</td>
-        <td colspan="2" class="color-green-20">Холодный обзвон</td>
-        <td colspan="2" class="color-green-20">Прямой</td>
-        <td colspan="2" class="color-green-20">Вход</td>
-        <td colspan="2" class="color-green-20">ТС</td>
-        <td colspan="2" class="color-orange-20">до 1 млн. руб</td>
-        <td colspan="2" class="color-orange-20">от 1 до 10 млн. руб</td>
-        <td colspan="2" class="color-orange-20">от 10 до 30 млн. руб</td>
-        <td colspan="2" class="color-orange-20">от 30 до 50 млн. руб</td>
-        <td colspan="2" class="color-orange-20">более 50 млн. руб</td>
+        <td rowspan="2" class="bg-second-1">Кол-во</td>
+        <td rowspan="2" class="bg-second-1">Сумма БГ</td>
+        <td rowspan="2" class="bg-second-1">Сумма кредита</td>
+        <td rowspan="2" class="bg-second-1">Бюджет</td>
+        <td rowspan="2" class="bg-third-1">Кол-во</td>
+        <td rowspan="2" class="bg-third-1">Сумма БГ</td>
+        <td rowspan="2" class="bg-third-1">Сумма кредита</td>
+        <td rowspan="2" class="bg-third-1">Бюджет</td>
+        <td rowspan="2" class="bg-second-1">Кол-во</td>
+        <td rowspan="2" class="bg-second-1">Сумма БГ</td>
+        <td rowspan="2" class="bg-second-1">Сумма кредита</td>
+        <td rowspan="2" class="bg-second-1">Бюджет</td>
+        <td rowspan="2" class="bg-third-1">Кол-во</td>
+        <td rowspan="2" class="bg-third-1">Сумма БГ</td>
+        <td rowspan="2" class="bg-third-1">Сумма кредита</td>
+        <td rowspan="2" class="bg-third-1">Бюджет</td>
+        <td colspan="2" class="bg-second-1">44 ФЗ / 615 ФЗ</td>
+        <td colspan="2" class="bg-second-1">223 ФЗ</td>
+        <td colspan="2" class="bg-second-1">КБГ</td>
+        <td colspan="2" class="bg-second-1">Кредит</td>
+        <td colspan="2" class="bg-second-1">ТЗ</td>
+        <td colspan="2" class="bg-third-1">Агенты</td>
+        <td colspan="2" class="bg-third-1">Рекомендация</td>
+        <td colspan="2" class="bg-third-1">Холодный обзвон</td>
+        <td colspan="2" class="bg-third-1">Прямой</td>
+        <td colspan="2" class="bg-third-1">Вход</td>
+        <td colspan="2" class="bg-third-1">ТС</td>
+        <td colspan="2" class="bg-second-1">до 1 млн. руб</td>
+        <td colspan="2" class="bg-second-1">от 1 до 10 млн. руб</td>
+        <td colspan="2" class="bg-second-1">от 10 до 30 млн. руб</td>
+        <td colspan="2" class="bg-second-1">от 30 до 50 млн. руб</td>
+        <td colspan="2" class="bg-second-1">более 50 млн. руб</td>
       </tr>
       <tr>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Бюджет</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Бюджет</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Бюджет</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Бюджет</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Бюджет</td>
-        <td class="color-green-20">Кол-во</td>
-        <td class="color-green-20">Бюджет</td>
-        <td class="color-green-20">Кол-во</td>
-        <td class="color-green-20">Бюджет</td>
-        <td class="color-green-20">Кол-во</td>
-        <td class="color-green-20">Бюджет</td>
-        <td class="color-green-20">Кол-во</td>
-        <td class="color-green-20">Бюджет</td>
-        <td class="color-green-20">Кол-во</td>
-        <td class="color-green-20">Бюджет</td>
-        <td class="color-green-20">Кол-во</td>
-        <td class="color-green-20">Бюджет</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Бюджет</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Бюджет</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Бюджет</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Бюджет</td>
-        <td class="color-orange-20">Кол-во</td>
-        <td class="color-orange-20">Бюджет</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Бюджет</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Бюджет</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Бюджет</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Бюджет</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Бюджет</td>
+        <td class="bg-third-1">Кол-во</td>
+        <td class="bg-third-1">Бюджет</td>
+        <td class="bg-third-1">Кол-во</td>
+        <td class="bg-third-1">Бюджет</td>
+        <td class="bg-third-1">Кол-во</td>
+        <td class="bg-third-1">Бюджет</td>
+        <td class="bg-third-1">Кол-во</td>
+        <td class="bg-third-1">Бюджет</td>
+        <td class="bg-third-1">Кол-во</td>
+        <td class="bg-third-1">Бюджет</td>
+        <td class="bg-third-1">Кол-во</td>
+        <td class="bg-third-1">Бюджет</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Бюджет</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Бюджет</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Бюджет</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Бюджет</td>
+        <td class="bg-second-1">Кол-во</td>
+        <td class="bg-second-1">Бюджет</td>
       </tr>
       </thead>
       <tbody>
-      <tr class="bg-primary cursor-pointer">
+      <tr class="total-0 cursor-pointer">
         <td>ВСЕГО ПО КОМПАНИИ:</td>
         <!-- Все заявки -->
         <td>
-          <router-link :to="getRouteLink()" class="text-white text-underline">
+          <router-link :to="getRouteLink()" class="text-underline text-black">
             {{ data.deals_count | numberFilter }}
           </router-link>
         </td>
@@ -95,7 +95,7 @@
         <td>{{ data.deals_budget_company | priceFilter }}</td>
         <!-- Была оплата -->
         <td>
-          <router-link :to="getRouteLink({client_types: DealClientType.PAYMENT_PERFORMED.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({client_types: DealClientType.PAYMENT_PERFORMED.id})" class="text-underline text-black">
             {{ data.deals_payment_performed_count | numberFilter }}
           </router-link>
         </td>
@@ -104,7 +104,7 @@
         <td>{{ data.deals_payment_performed_budget_company | priceFilter }}</td>
         <!-- Вернувшийся -->
         <td>
-          <router-link :to="getRouteLink({client_types: DealClientType.RETURNED_CLIENT.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({client_types: DealClientType.RETURNED_CLIENT.id})" class="text-underline text-black">
             {{ data.deals_returned_client_count | numberFilter }}
           </router-link>
         </td>
@@ -113,7 +113,7 @@
         <td>{{ data.deals_returned_client_budget_company | priceFilter }}</td>
         <!-- Новые клиенты -->
         <td>
-          <router-link :to="getRouteLink({client_types: DealClientType.NEW_CLIENT.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({client_types: DealClientType.NEW_CLIENT.id})" class="text-underline text-black">
             {{ data.deals_new_client_count | numberFilter }}
           </router-link>
         </td>
@@ -122,119 +122,119 @@
         <td>{{ data.deals_new_client_budget_company | priceFilter }}</td>
         <!-- 44 ФЗ / 615 ФЗ -->
         <td>
-          <router-link :to="getRouteLink({product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})" class="text-white text-underline">
+          <router-link :to="getRouteLink({product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})" class="text-underline text-black">
             {{ data.deals_fz_44_615_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_fz_44_615_budget_company | priceFilter }}</td>
         <!-- 223 ФЗ -->
         <td>
-          <router-link :to="getRouteLink({product_types: DealProductType.FZ_223.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({product_types: DealProductType.FZ_223.id})" class="text-underline text-black">
             {{ data.deals_fz_223_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_fz_223_budget_company | priceFilter }}</td>
         <!-- КБГ -->
         <td>
-          <router-link :to="getRouteLink({product_types: DealProductType.KBG.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({product_types: DealProductType.KBG.id})" class="text-underline text-black">
             {{ data.deals_kbg_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_kbg_budget_company | priceFilter }}</td>
         <!-- Кредит -->
         <td>
-          <router-link :to="getRouteLink({product_types: DealProductType.CREDIT.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({product_types: DealProductType.CREDIT.id})" class="text-underline text-black">
             {{ data.deals_credit_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_credit_budget_company | priceFilter }}</td>
         <!-- ТЗ -->
         <td>
-          <router-link :to="getRouteLink({product_types: DealProductType.TZ.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({product_types: DealProductType.TZ.id})" class="text-underline text-black">
             {{ data.deals_tz_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_tz_budget_company | priceFilter }}</td>
         <!-- Агенты -->
         <td>
-          <router-link :to="getRouteLink({source_types: DealSourceType.AGENTS.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({source_types: DealSourceType.AGENTS.id})" class="text-underline text-black">
             {{ data.deals_agents_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_agents_budget_company | priceFilter }}</td>
         <!-- Рекомендация -->
         <td>
-          <router-link :to="getRouteLink({source_types: DealSourceType.RECOMMENDATIONS.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({source_types: DealSourceType.RECOMMENDATIONS.id})" class="text-underline text-black">
             {{ data.deals_recommendations_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_recommendations_budget_company | priceFilter }}</td>
         <!-- Холодный обзвон -->
         <td>
-          <router-link :to="getRouteLink({source_types: DealSourceType.COLD_DIAL.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({source_types: DealSourceType.COLD_DIAL.id})" class="text-underline text-black">
             {{ data.deals_cold_deal_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_cold_deal_budget_company | priceFilter }}</td>
         <!-- Прямой -->
         <td>
-          <router-link :to="getRouteLink({source_types: DealSourceType.DIRECT.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({source_types: DealSourceType.DIRECT.id})" class="text-underline text-black">
             {{ data.deals_direct_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_direct_budget_company | priceFilter }}</td>
         <!-- Вход -->
         <td>
-          <router-link :to="getRouteLink({source_types: DealSourceType.ENTRY.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({source_types: DealSourceType.ENTRY.id})" class="text-underline text-black">
             {{ data.deals_entry_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_entry_budget_company | priceFilter }}</td>
         <!-- ТС -->
         <td>
-          <router-link :to="getRouteLink({source_types: DealSourceType.TS.id})" class="text-white text-underline">
+          <router-link :to="getRouteLink({source_types: DealSourceType.TS.id})" class="text-underline text-black">
             {{ data.deals_ts_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_ts_budget_company | priceFilter }}</td>
         <!-- до 1 млн. руб -->
         <td>
-          <router-link :to="getRouteLink({sum_to: 1000000})" class="text-white text-underline">
+          <router-link :to="getRouteLink({sum_to: 1000000})" class="text-underline text-black">
             {{ data.deals_up_to_1_m_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_up_to_1_m_budget_company | priceFilter }}</td>
         <!-- от 1 до 10 млн. руб -->
         <td>
-          <router-link :to="getRouteLink({sum_from: 1000000, sum_to: 10000000})" class="text-white text-underline">
+          <router-link :to="getRouteLink({sum_from: 1000000, sum_to: 10000000})" class="text-underline text-black">
             {{ data.deals_up_to_10_m_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_up_to_10_m_budget_company | priceFilter }}</td>
         <!-- от 10 до 30 млн. руб	 -->
         <td>
-          <router-link :to="getRouteLink({sum_from: 10000000, sum_to: 30000000})" class="text-white text-underline">
+          <router-link :to="getRouteLink({sum_from: 10000000, sum_to: 30000000})" class="text-underline text-black">
             {{ data.deals_up_to_30_m_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_up_to_30_m_budget_company | priceFilter }}</td>
         <!-- от 30 до 50 млн. руб	 -->
         <td>
-          <router-link :to="getRouteLink({sum_from: 30000000, sum_to: 50000000})" class="text-white text-underline">
+          <router-link :to="getRouteLink({sum_from: 30000000, sum_to: 50000000})" class="text-underline text-black">
             {{ data.deals_up_to_50_m_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_up_to_50_m_budget_company | priceFilter }}</td>
         <!-- более 50 млн. руб -->
         <td>
-          <router-link :to="getRouteLink({sum_from: 50000000})" class="text-white text-underline">
+          <router-link :to="getRouteLink({sum_from: 50000000})" class="text-underline text-black">
             {{ data.deals_more_than_50_m_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_more_than_50_m_budget_company | priceFilter }}</td>
       </tr>
       <template v-for="(department, i) in data.items">
-        <tr :key="i" class="bg-primary-80 cursor-pointer">
+        <tr :key="i" class="total-1 cursor-pointer">
           <td>
             <div class="flex items-center gap-2">
               <i class="pi pi-minus-circle cursor-pointer no-print" v-if="isShow(department)"
@@ -244,7 +244,7 @@
             </div>
           </td>
           <td>
-            <router-link :to="getRouteLink({departments: department.id})" class="text-white text-underline">
+            <router-link :to="getRouteLink({departments: department.id})" class="text-underline text-black">
               {{ department.deals_count | numberFilter }}
             </router-link>
           </td>
@@ -255,7 +255,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, client_types: DealClientType.PAYMENT_PERFORMED.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_payment_performed_count | numberFilter }}
             </router-link>
@@ -267,7 +267,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, client_types: DealClientType.RETURNED_CLIENT.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_returned_client_count | numberFilter }}
             </router-link>
@@ -279,7 +279,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, client_types: DealClientType.NEW_CLIENT.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_new_client_count | numberFilter }}
             </router-link>
@@ -291,7 +291,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_fz_44_615_count | numberFilter }}
             </router-link>
@@ -301,7 +301,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, product_types: DealProductType.FZ_223.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_fz_223_count | numberFilter }}
             </router-link>
@@ -311,7 +311,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, product_types: DealProductType.KBG.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_kbg_count | numberFilter }}
             </router-link>
@@ -321,7 +321,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, product_types: DealProductType.CREDIT.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_credit_count | numberFilter }}
             </router-link>
@@ -331,7 +331,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, product_types: DealProductType.TZ.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_tz_count | numberFilter }}
             </router-link>
@@ -341,7 +341,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, source_types: DealSourceType.AGENTS.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_agents_count | numberFilter }}
             </router-link>
@@ -351,7 +351,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, source_types: DealSourceType.RECOMMENDATIONS.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_recommendations_count | numberFilter }}
             </router-link>
@@ -361,7 +361,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, source_types: DealSourceType.COLD_DIAL.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_cold_deal_count | numberFilter }}
             </router-link>
@@ -371,7 +371,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, source_types: DealSourceType.DIRECT.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_direct_count | numberFilter }}
             </router-link>
@@ -381,7 +381,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, source_types: DealSourceType.ENTRY.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_entry_count | numberFilter }}
             </router-link>
@@ -391,7 +391,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, source_types: DealSourceType.TS.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_ts_count | numberFilter }}
             </router-link>
@@ -401,7 +401,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, sum_to: 1000000})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_up_to_1_m_count | numberFilter }}
             </router-link>
@@ -411,7 +411,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, sum_from: 1000000, sum_to: 10000000})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_up_to_10_m_count | numberFilter }}
             </router-link>
@@ -421,7 +421,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, sum_from: 10000000, sum_to: 30000000})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_up_to_30_m_count | numberFilter }}
             </router-link>
@@ -431,7 +431,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, sum_from: 30000000, sum_to: 50000000})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_up_to_50_m_count | numberFilter }}
             </router-link>
@@ -441,7 +441,7 @@
           <td>
             <router-link
               :to="getRouteLink({departments: department.id, sum_from: 50000000})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ department.deals_more_than_50_m_count | numberFilter }}
             </router-link>
@@ -456,7 +456,7 @@
         >
           <td>{{ manager.title ?? 'Не указан' }}</td>
           <td>
-            <router-link :to="getRouteLink({managers: manager.id, departments: department.id})" class="text-white text-underline">
+            <router-link :to="getRouteLink({managers: manager.id, departments: department.id})" class="text-underline text-black">
               {{ manager.deals_count | numberFilter }}
             </router-link>
           </td>
@@ -467,7 +467,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, client_types: DealClientType.PAYMENT_PERFORMED.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_payment_performed_count | numberFilter }}
             </router-link>
@@ -479,7 +479,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, client_types: DealClientType.RETURNED_CLIENT.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_returned_client_count | numberFilter }}
             </router-link>
@@ -491,7 +491,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, client_types: DealClientType.NEW_CLIENT.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_new_client_count | numberFilter }}
             </router-link>
@@ -503,7 +503,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_fz_44_615_count | numberFilter }}
             </router-link>
@@ -513,7 +513,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, product_types: DealProductType.FZ_223.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_fz_223_count | numberFilter }}
             </router-link>
@@ -523,7 +523,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, product_types: DealProductType.KBG.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_kbg_count | numberFilter }}
             </router-link>
@@ -533,7 +533,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, product_types: DealProductType.CREDIT.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_credit_count | numberFilter }}
             </router-link>
@@ -543,7 +543,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, product_types: DealProductType.TZ.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_tz_count | numberFilter }}
             </router-link>
@@ -553,7 +553,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.AGENTS.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_agents_count | numberFilter }}
             </router-link>
@@ -563,7 +563,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.RECOMMENDATIONS.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_recommendations_count | numberFilter }}
             </router-link>
@@ -573,7 +573,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.COLD_DIAL.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_cold_deal_count | numberFilter }}
             </router-link>
@@ -583,7 +583,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.DIRECT.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_direct_count | numberFilter }}
             </router-link>
@@ -593,7 +593,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.ENTRY.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_entry_count | numberFilter }}
             </router-link>
@@ -603,7 +603,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, source_types: DealSourceType.TS.id})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_ts_count | numberFilter }}
             </router-link>
@@ -613,7 +613,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, sum_to: 1000000})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_up_to_1_m_count | numberFilter }}
             </router-link>
@@ -623,7 +623,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, sum_from: 1000000, sum_to: 10000000})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_up_to_10_m_count | numberFilter }}
             </router-link>
@@ -633,7 +633,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, sum_from: 10000000, sum_to: 30000000})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_up_to_30_m_count | numberFilter }}
             </router-link>
@@ -643,7 +643,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, sum_from: 30000000, sum_to: 50000000})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_up_to_50_m_count | numberFilter }}
             </router-link>
@@ -653,7 +653,7 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id, sum_from: 50000000})"
-              class="text-white text-underline"
+              class="text-underline text-black"
             >
               {{ manager.deals_more_than_50_m_count | numberFilter }}
             </router-link>

@@ -18,26 +18,64 @@
   }
 }
 
-.bg-primary-80 {
-  --yo-bg-opacity: 0.8;
-  background-color: rgb(var(--color-primary) / var(--yo-bg-opacity));
-  color: rgb(var(--text-primary));
-  border: none;
-
-  &:hover {
-    background-color: rgb(var(--color-primary) / .64);
-  }
+.bg-primary-0 {
+  background-color: var(--color-primary-0);
 }
 
-.bg-primary-50 {
-  --yo-bg-opacity: 0.5;
-  background-color: rgb(var(--color-primary) / var(--yo-bg-opacity));
-  color: rgb(var(--text-primary));
-  border: none;
+.bg-primary-1 {
+  background-color: var(--color-primary-1);
+}
 
-  &:hover {
-    background-color: rgb(var(--color-primary) / .4);
-  }
+.bg-primary-2 {
+  background-color: var(--color-primary-2);
+}
+
+.bg-primary-3 {
+  background-color: var(--color-primary-3);
+}
+
+.bg-primary-4 {
+  background-color: var(--color-primary-4);
+}
+
+.bg-second-0 {
+  background-color: var(--color-second-0);
+}
+
+.bg-second-1 {
+  background-color: var(--color-second-1);
+}
+
+.bg-second-2 {
+  background-color: var(--color-second-2);
+}
+
+.bg-second-3 {
+  background-color: var(--color-second-3);
+}
+
+.bg-second-4 {
+  background-color: var(--color-second-4);
+}
+
+.bg-third-0 {
+  background-color: var(--color-third-0);
+}
+
+.bg-third-1 {
+  background-color: var(--color-third-1);
+}
+
+.bg-third-2 {
+  background-color: var(--color-third-2);
+}
+
+.bg-third-3 {
+  background-color: var(--color-third-3);
+}
+
+.bg-third-4 {
+  background-color: var(--color-third-4);
 }
 
 .bg-danger {
@@ -52,32 +90,4 @@
 
 .bg-gray {
   background-color: rgb(var(--color-gray-100));
-}
-
-.color-orange {
-  background-color: rgb(var(--color-orange));
-}
-
-.color-orange-50 {
-  --yo-bg-opacity: 0.50;
-  background-color: rgb(var(--color-orange) / var(--yo-bg-opacity));
-}
-
-.color-orange-20 {
-  --yo-bg-opacity: 0.20;
-  background-color: rgb(var(--color-orange) / var(--yo-bg-opacity));
-}
-
-.color-green {
-  background-color: rgb(var(--color-success));
-}
-
-.color-green-50 {
-  --yo-bg-opacity: 0.50;
-  background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
-}
-
-.color-green-20 {
-  --yo-bg-opacity: 0.20;
-  background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
 }

@@ -59,8 +59,8 @@ export default {
     };
   },
   created() {
-    if (localStorage.getItem('analytics.issued-bg.filter')) {
-      this.filter = JSON.parse(localStorage.getItem('analytics.issued-bg.filter'));
+    if (localStorage.getItem('analytics.filter')) {
+      this.filter = JSON.parse(localStorage.getItem('analytics.filter'));
     }
     this.getData();
   },
@@ -86,7 +86,7 @@ export default {
       this.$loader.hide();
     },
     changeYear() {
-      localStorage.setItem('analytics.issued-bg.filter', JSON.stringify(this.filter));
+      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
       this.getData();
     },
     changeMonth(month) {
@@ -94,7 +94,7 @@ export default {
         ...this.filter,
         month
       };
-      localStorage.setItem('analytics.issued-bg.filter', JSON.stringify(this.filter));
+      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
       this.getData();
     },
     print() {

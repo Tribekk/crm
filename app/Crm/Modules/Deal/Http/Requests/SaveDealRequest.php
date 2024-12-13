@@ -3,19 +3,23 @@
 namespace App\Crm\Modules\Deal\Http\Requests;
 
 use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Enums\DealProductType;
+use App\Crm\Enums\DealProfileType;
 use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
+use App\Enums\BankEnum;
+use App\Enums\PortalEnum;
 use App\Enums\UserTypeEnum;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
 use ClassTransformer\Hydrator;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Illuminate\Database\Query\Builder;
 
 class SaveDealRequest extends FormRequest
 {
@@ -61,7 +65,14 @@ class SaveDealRequest extends FormRequest
             })],
             'department.id' => ['nullable', 'string', 'exists:departments,id'],
             'hasBeenInAnalytics' => ['boolean'],
-
+            'issuedChannel' => ['nullable', 'string', Rule::in(DealIssuedChannel::plain())],
+            'issuedBank' => ['nullable', 'string', Rule::in(BankEnum::plain())],
+            'issuedPortal' => ['nullable', 'string', Rule::in(PortalEnum::plain())],
+            'profileType' => ['nullable', 'string', Rule::in(DealProfileType::plain())],
+            'rate' => ['nullable', 'numeric'],
+            'commission' => ['nullable', 'numeric'],
+            'income' => ['nullable', 'numeric'],
+            'companyIncome' => ['nullable', 'numeric'],
             'company.entity.inn' => ['required', 'string', new InnRule()],
             'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
             'company.entity.fullName' => ['required', 'string'],
@@ -79,7 +90,6 @@ class SaveDealRequest extends FormRequest
     public function toSaveDealDto(): SaveDealDto
     {
         $dto = (new Hydrator())->create(SaveDealDto::class, $this->all());
-
         $currentUser = new CurrentUser();
         $currentUser->id = $this->user()->id;
         $dto->currentUser = $currentUser;

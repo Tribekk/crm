@@ -4,12 +4,15 @@ namespace App\Crm\Models;
 
 use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
+use App\Enums\BankEnum;
+use App\Enums\PortalEnum;
 use App\Models\Department;
 use App\Models\Documents\DocumentFile;
 use App\Models\Traits\Taskable;
@@ -51,6 +54,14 @@ use Illuminate\Support\Collection;
  * @property Carbon                        $paid_for
  * @property ?integer                      $amo_crm_id               ИД сделки в АМО СРМ
  * @property ?Carbon                       $amo_crm_updated_at       Дата обновления из АМО СРМ
+ * @property ?string                       $issued_channel           Канал выдачи выдачи
+ * @property ?string                       $issued_bank              Банк выдачи
+ * @property ?string                       $issued_portal            Портал выдачи
+ * @property ?string                       $profile_type             ЛК выдачи
+ * @property ?float                        $rate                     Тариф на банк/портал
+ * @property ?float                        $commission               Сумма комиссионного вознаграждения
+ * @property ?float                        $income                   Доход
+ * @property ?float                        $company_income           Доход компании
  *
  * @property-read CrmCompany               $company
  * @property-read CrmBoard                 $board
@@ -82,6 +93,13 @@ class CrmDeal extends Model implements EventableInterface
         'product_type' => DealProductType::class,
         'source_type' => DealSourceType::class,
         'source_channel' => DealSourceChannel::class,
+        'issued_channel' => DealIssuedChannel::class,
+        'issued_bank' => BankEnum::class,
+        'issued_portal' => PortalEnum::class,
+        'rate' => 'float',
+        'commission' => 'float',
+        'income' => 'float',
+        'company_income' => 'float',
     ];
 
     public function responsibleUser(): BelongsTo

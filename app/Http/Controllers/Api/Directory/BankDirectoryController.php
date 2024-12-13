@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Directory;
 
+use App\Enums\BankEnum;
 use App\Http\ApiResponse;
 use App\Models\Directories\DirectoryBank;
 use Illuminate\Http\JsonResponse;
@@ -21,6 +22,7 @@ class BankDirectoryController extends Controller
      */
     public function index(): JsonResponse
     {
-        return ApiResponse::success(DirectoryBank::get());
+        return ApiResponse::success(BankEnum::list());
+        // return ApiResponse::success(DirectoryBank::get());
     }
 }

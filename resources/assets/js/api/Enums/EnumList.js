@@ -24,6 +24,10 @@ class PeriodsEnum extends AbstractEnum {
   static CUSTOM = new PeriodsEnum('CUSTOM', 'Период');
 }
 
+class IssuedPortal extends AbstractEnum {
+  static YOFIN = new IssuedPortal('yofin', 'YoFin');
+}
+
 class DocumentTypeEnum extends AbstractEnum {
   static PASSPORT = new DocumentTypeEnum('PASSPORT', 'Паспорт');
   static MIGRATION = new DocumentTypeEnum('MIGRATION', 'Миграционная карта');
@@ -326,6 +330,7 @@ class TaskLogEventType extends AbstractEnum {
 export {
   MonthsEnum,
   PeriodsEnum,
+  IssuedPortal,
   DocumentTypeEnum,
   BidStatusEnum,
   BidTypeEnum,

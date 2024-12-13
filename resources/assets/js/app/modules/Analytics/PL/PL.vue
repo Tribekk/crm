@@ -80,7 +80,7 @@ export default {
   methods: {
     async getData() {
       this.$loader.show();
-      this.items = await ApiAnalytics.getPL(this.filter);
+      this.items = await ApiAnalytics.getPL(this.filter) ?? [];
       this.$loader.hide();
     },
     changeYear() {

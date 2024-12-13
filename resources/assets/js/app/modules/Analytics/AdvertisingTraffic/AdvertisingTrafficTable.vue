@@ -41,13 +41,15 @@
         <td>
           <router-link :to="getRouteLink()" class="text-underline text-black">
             {{ data.deals_count | numberFilter }}
-          </router-link></td>
+          </router-link>
+        </td>
         <td>{{ data.deals_exec_credit_sum | priceFilter }}</td>
         <!-- Создано роботом -->
         <td>
           <router-link :to="getRouteLink({source_channels: DealSourceChannel.ROBOT.id})" class="text-underline text-black">
             {{ data.deals_robot_count | numberFilter }}
-          </router-link></td>
+          </router-link>
+        </td>
         <td>{{ data.deals_robot_exec_credit_sum | priceFilter }}</td>
         <!-- Создано менеджером -->
         <td>
@@ -92,20 +94,50 @@
               {{ department.title ?? 'Не указан' }}
             </div>
           </td>
-          <td>{{ department.deals_count | numberFilter }}</td>
+          <!-- Всего -->
+          <td>
+            <router-link :to="getRouteLink({departments: department.id})" class="text-underline text-black">
+              {{ department.deals_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_exec_credit_sum | priceFilter }}</td>
-          <td>{{ department.deals_robot_count | numberFilter }}</td>
+          <!-- Создано роботом -->
+          <td>
+            <router-link :to="getRouteLink({departments: department.id, source_channels: DealSourceChannel.ROBOT.id})" class="text-underline text-black">
+              {{ department.deals_robot_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_robot_exec_credit_sum | priceFilter }}</td>
-          <td>{{ department.deals_manager_count | numberFilter }}</td>
+          <!-- Создано менеджером -->
+          <td>
+            <router-link :to="getRouteLink({departments: department.id, source_channels: DealSourceChannel.MANAGER.id})" class="text-underline text-black">
+              {{ department.deals_manager_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_manager_exec_credit_sum | priceFilter }}</td>
-          <td>{{ department.deals_paid_count | numberFilter }}</td>
+          <!-- Выданные -->
+          <td>
+            <router-link :to="getRouteLink({departments: department.id, states: 'PAID'})" class="text-underline text-black">
+              {{ department.deals_paid_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_paid_exec_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_paid_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_paid_new_returned_client_count | numberFilter }}</td>
+          <!-- Первичная выдача -->
+          <td>
+            <router-link :to="getRouteLink({departments: department.id, states: 'PAID', client_types: `${DealClientType.NEW_CLIENT.id},${DealClientType.RETURNED_CLIENT.id}`})" class="text-underline text-black">
+              {{ department.deals_paid_new_returned_client_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_paid_new_returned_client_conversion | priceFilter }}%</td>
           <td>{{ department.deals_paid_new_returned_client_exec_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_paid_new_returned_client_budget_company | priceFilter }}</td>
-          <td>{{ department.deals_paid_payment_performed_count | numberFilter }}</td>
+          <!-- Повторная выдача -->
+          <td>
+            <router-link :to="getRouteLink({departments: department.id, states: 'PAID', client_types: DealClientType.PAYMENT_PERFORMED.id})" class="text-underline text-black">
+              {{ department.deals_paid_payment_performed_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ department.deals_paid_payment_performed_exec_credit_sum | priceFilter }}</td>
           <td>{{ department.deals_paid_payment_performed_budget_company | priceFilter }}</td>
         </tr>
@@ -116,20 +148,50 @@
           :class="{'even': (j % 2 === 0)}"
         >
           <td>{{ manager.title ?? 'Не указан' }}</td>
-          <td>{{ manager.deals_count | numberFilter }}</td>
+          <!-- Всего -->
+          <td>
+            <router-link :to="getRouteLink({managers: manager.id, departments: department.id})" class="text-underline text-black">
+              {{ manager.deals_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_exec_credit_sum | priceFilter }}</td>
-          <td>{{ manager.deals_robot_count | numberFilter }}</td>
+          <!-- Создано роботом -->
+          <td>
+            <router-link :to="getRouteLink({managers: manager.id, departments: department.id,source_channels: DealSourceChannel.ROBOT.id})" class="text-underline text-black">
+              {{ manager.deals_robot_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_robot_exec_credit_sum | priceFilter }}</td>
-          <td>{{ manager.deals_manager_count | numberFilter }}</td>
+          <!-- Создано менеджером -->
+          <td>
+            <router-link :to="getRouteLink({managers: manager.id, departments: department.id,source_channels: DealSourceChannel.MANAGER.id})" class="text-underline text-black">
+              {{ manager.deals_manager_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_manager_exec_credit_sum | priceFilter }}</td>
-          <td>{{ manager.deals_paid_count | numberFilter }}</td>
+          <!-- Выданные -->
+          <td>
+            <router-link :to="getRouteLink({managers: manager.id, departments: department.id,states: 'PAID'})" class="text-underline text-black">
+              {{ manager.deals_paid_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_paid_exec_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_paid_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_paid_new_returned_client_count | numberFilter }}</td>
+          <!-- Первичная выдача -->
+          <td>
+            <router-link :to="getRouteLink({managers: manager.id, departments: department.id,states: 'PAID', client_types: `${DealClientType.NEW_CLIENT.id},${DealClientType.RETURNED_CLIENT.id}`})" class="text-underline text-black">
+              {{ manager.deals_paid_new_returned_client_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_paid_new_returned_client_conversion | priceFilter }}%</td>
           <td>{{ manager.deals_paid_new_returned_client_exec_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_paid_new_returned_client_budget_company | priceFilter }}</td>
-          <td>{{ manager.deals_paid_payment_performed_count | numberFilter }}</td>
+          <!-- Повторная выдача -->
+          <td>
+            <router-link :to="getRouteLink({managers: manager.id, departments: department.id,states: 'PAID', client_types: DealClientType.PAYMENT_PERFORMED.id})" class="text-underline text-black">
+              {{ manager.deals_paid_payment_performed_count | numberFilter }}
+            </router-link>
+          </td>
           <td>{{ manager.deals_paid_payment_performed_exec_credit_sum | priceFilter }}</td>
           <td>{{ manager.deals_paid_payment_performed_budget_company | priceFilter }}</td>
         </tr>

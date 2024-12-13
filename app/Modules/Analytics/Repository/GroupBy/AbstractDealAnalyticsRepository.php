@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Analytics\Repository;
+namespace App\Modules\Analytics\Repository\GroupBy;
 
 use App\Modules\Analytics\Dto\FilterDTO;
 use Illuminate\Support\Facades\DB;
@@ -335,25 +335,6 @@ abstract class AbstractDealAnalyticsRepository
         })->values();
         return array_merge($this->getTotal($departments), [
             'items' => $departments
-        ]);
-    }
-
-    /**
-     * @param FilterDTO $filter
-     *
-     * @return array
-     */
-    public function analyticsGroupByBoards(FilterDTO $filter): array
-    {
-        $boards = collect($this->analytics($filter))->groupBy('board_id')->map(function ($states, $boardId) {
-            return array_merge($this->getTotal($states), [
-                'id' => $boardId,
-                'title' => $states[0]->board_title,
-                'items' => $states
-            ]);
-        })->values();
-        return array_merge($this->getTotal($boards), [
-            'items' => $boards
         ]);
     }
 

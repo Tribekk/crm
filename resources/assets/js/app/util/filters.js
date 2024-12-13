@@ -92,6 +92,11 @@ export function phoneFilter(phone) {
   return phone.replace(/(\d)(\d\d\d)(\d\d\d)(\d\d)(\d\d)/, "$1 ($2) $3-$4-$5");
 }
 
+export function dateFormat(date) {
+  if (!date) return '-';
+  return moment(date).format('DD.MM.YYYY');
+}
+
 export function dateTimeFilter(date) {
   if (!date) return '-';
   return moment(date).format('DD.MM.YYYY HH:mm:ss');

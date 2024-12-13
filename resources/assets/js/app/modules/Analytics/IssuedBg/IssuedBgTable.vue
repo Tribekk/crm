@@ -736,3 +736,7 @@ export default {
   },
 }
 </script>
+
+<style scoped lang="scss">
+@media print{@page {size: landscape}}
+</style>

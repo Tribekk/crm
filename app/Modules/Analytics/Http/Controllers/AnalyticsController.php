@@ -5,12 +5,14 @@ namespace App\Modules\Analytics\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
-use App\Modules\Analytics\Repository\CreatedDealsRepository;
-use App\Modules\Analytics\Repository\EntrySourceTypeDealsRepository;
-use App\Modules\Analytics\Repository\PaidDealsRepository;
+use App\Modules\Analytics\Repository\GroupBy\CreatedDealsRepository;
+use App\Modules\Analytics\Repository\GroupBy\EntrySourceTypeDealsRepository;
+use App\Modules\Analytics\Repository\GroupBy\PaidDealsRepository;
+use App\Modules\Analytics\Repository\PaidDealAnalyticsRepository as PLRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\PLAnalyticsReportService;
 use Illuminate\Http\JsonResponse;
 use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
@@ -125,6 +127,43 @@ class AnalyticsController extends Controller
         $reportService->download(
             collect($repository->analyticsGroupByDepartments($request->transform()))->toArray(),
             'Рекламный трафик'
+        );
+    }
+
+    /**
+     * Аналитика: P&L
+     *
+     * @param AnalyticsRequest $request
+     * @param PLRepository     $repository
+     *
+     * @return JsonResponse
+     */
+    public function getPL(AnalyticsRequest $request, PLRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->transform()));
+    }
+
+    /**
+     * Отчет: P&L
+     *
+     * @param AnalyticsRequest         $request
+     * @param PLRepository             $repository
+     * @param PLAnalyticsReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws InvalidArgumentException
+     * @throws WriterNotOpenedException
+     */
+    public function getPLReport(
+        AnalyticsRequest         $request,
+        PLRepository             $repository,
+        PLAnalyticsReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            collect($repository->analytics($request->transform()))->toArray(),
+            'P&L'
         );
     }
 }

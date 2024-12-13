@@ -64,6 +64,26 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "Рекламный трафик"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getPL(filter) {
+    return await Server.getSerializer('v1/analytics/pl', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Рекламный трафик"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getPLReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/pl/report', filter)
+  }
+
+  /**
    * Статистика по статусам и воронкам
    *
    * @returns {Promise<*>}

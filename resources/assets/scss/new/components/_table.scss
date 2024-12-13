@@ -244,6 +244,11 @@
       border-left: 1px solid rgb(var(--color-gray-300));
       white-space: nowrap;
     }
+    .break-spaces {
+      td {
+        white-space: break-spaces;
+      }
+    }
     tr {
       &.interactive {
         cursor: pointer;

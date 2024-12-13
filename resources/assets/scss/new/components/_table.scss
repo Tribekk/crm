@@ -247,16 +247,23 @@
     tr {
       &.interactive {
         cursor: pointer;
-        background-color: rgb(var(--color-gray-200));
+        background-color: rgb(var(--color-white));
         &:hover {
-          background-color: rgb(var(--color-gray-200) / .9);
+          background-color: rgb(var(--color-primary) / .1);
         }
         &.even {
-          background-color: rgb(var(--color-gray-300));
+          background-color: rgb(var(--color-gray-50));
           &:hover {
-            background-color: rgb(var(--color-gray-300) / .8);
+            background-color: rgb(var(--color-primary) / .1);
           }
         }
+      }
+      &.total-0 {
+        background-color: rgb(var(--color-white));
+        font-weight: bold;
+      }
+      &.total-1 {
+        background-color: rgb(var(--color-gray-200));
       }
     }
   }

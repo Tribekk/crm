@@ -97,6 +97,51 @@
         />
       </div>
       <div class="col-span-1 text-gray-400">
+        Канал выдачи
+      </div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.issuedChannel"
+          :list="DealIssuedChannel.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите канал"
+        />
+      </div>
+      <div v-if="deal.issuedChannel === DealIssuedChannel.BANK.id" class="col-span-1 text-gray-400">
+        Банк
+      </div>
+      <div v-if="deal.issuedChannel === DealIssuedChannel.BANK.id" class="col-span-2">
+        <yo-select
+          v-model="deal.issuedBank"
+          :list="directoryBanks"
+          class="col-span-2"
+          placeholder="Выберите банк"
+          option-key="title"
+        />
+      </div>
+      <div v-if="deal.issuedChannel === DealIssuedChannel.PORTAL.id" class="col-span-1 text-gray-400">
+        Портал
+      </div>
+      <div v-if="deal.issuedChannel === DealIssuedChannel.PORTAL.id" class="col-span-2">
+        <yo-select
+          v-model="deal.issuedPortal"
+          :list="IssuedPortal.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите портал"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        ЛК выдачи
+      </div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.profileType"
+          :list="DealProfileType.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите ЛК"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
         Менеджер
       </div>
       <div class="col-span-2">
@@ -137,6 +182,36 @@
         <yo-input
           v-model="deal.refusalReason"
           placeholder="Введите причину отказа"
+        />
+      </div>
+    </div>
+
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+      <div class="text-xl text-gray-400 col-span-3">
+        Комиссия
+      </div>
+      <div class="col-span-1 text-gray-400">Тариф на банк/портал</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.rate"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Сумма комиссионного вознаграждения</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.commission"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Доход</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.income"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Доход компании</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.companyIncome"
         />
       </div>
     </div>
@@ -226,7 +301,8 @@ import {mapActions, mapGetters, mapMutations} from "vuex";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
-import {DealClientType, DealProductType, DealSourceType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
+import {IssuedPortal} from "@/js/api/Enums/EnumList";
+import {DealClientType, DealProductType, DealSourceType, DealSourceChannel, DealIssuedChannel, DealProfileType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import SvgLink from "@app/components/svg/SvgLink.vue";
@@ -236,6 +312,7 @@ import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
+import BanksDirectoryService from "@/js/api/Directories/BanksDirectoryService";
 
 export default {
   name: "MainSection",
@@ -265,7 +342,8 @@ export default {
       return this.$route.name === 'crm-new-deal'
     },
   },
-  created() {
+  async created() {
+    await this.loadDirectoryBanks();
     if (this.isNewDeal && this.$route.params.company) {
       this.deal.company = {...this.$route.params.company};
     }
@@ -276,8 +354,12 @@ export default {
       DealClientType,
       DealSourceType,
       DealSourceChannel,
+      DealIssuedChannel,
+      DealProfileType,
       DealProductType,
+      IssuedPortal,
       companies: [],
+      directoryBanks: [],
     }
   },
   methods: {
@@ -293,6 +375,9 @@ export default {
       loadDealHistory: 'deal/loadDealHistory',
       deleteDeal: 'deal/deleteDeal',
     }),
+    async loadDirectoryBanks() {
+      this.directoryBanks = await BanksDirectoryService.index();
+    },
     dealSourceTypeChange() {
       this.deal.sourceChannel = this.deal.sourceType === DealSourceType.ENTRY.id ? DealSourceChannel.MANAGER.id : null;
     },

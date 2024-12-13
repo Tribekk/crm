@@ -57,7 +57,7 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
                 $item->issued_type,
                 $item->profile_type,
                 $item->sum,
-                $item->issued_rate,
+                $item->rate,
                 $item->commission,
                 $item->source_type ? DealSourceType::from($item->source_type)->getTitle() : '-',
                 $item->agent_fio,

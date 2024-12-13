@@ -24,14 +24,30 @@ class DealSourceType extends AbstractEnum {
   static TS = new DealProductType('TS', 'ТС')
 }
 
+class DealIssuedChannel extends AbstractEnum {
+  static AGENT = new DealIssuedChannel('AGENT', 'Платеж на агента')
+  static BANK = new DealIssuedChannel('BANK', 'Банк')
+  static PORTAL = new DealIssuedChannel('PORTAL', 'Портал')
+}
+
 class DealSourceChannel extends AbstractEnum {
   static MANAGER = new DealSourceChannel('MANAGER', 'Создано менеджером')
   static ROBOT = new DealSourceChannel('ROBOT', 'Создано роботом')
+}
+
+class DealProfileType extends AbstractEnum {
+  static SAMORUKOVA = new DealProfileType('SAMORUKOVA', 'ИП Саморукова')
+  static BR = new DealProfileType('BR', 'БР')
+  static FKC = new DealProfileType('FKC', 'ФКЦ')
+  static GB = new DealProfileType('GB', 'ГБ')
+  static RALNIKOVA = new DealProfileType('RALNIKOVA', 'ИП Ральникова')
 }
 
 export {
   DealClientType,
   DealProductType,
   DealSourceType,
+  DealIssuedChannel,
   DealSourceChannel,
+  DealProfileType,
 }

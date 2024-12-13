@@ -15,8 +15,8 @@ class PaidDealAnalyticsRepository
        'БАНК'                                       as issued_type, -- Банк/Портал выдачи
        'ЛК'                                         as profile_type, -- ЛК выдачи
        (crm_deals.exec_sum + crm_deals.credit_sum)::float  as sum,
-       10000                                        as issued_rate, -- Тариф на банк/портал
-       1000                                         as commission, --Сумма комиссионного вознаграждения
+       10000                                        as rate, -- Тариф на банк/портал
+       1000                                         as commission, -- Сумма комиссионного вознаграждения
        crm_deals.source_type,
        'Иванов Иван'                                as agent_fio, -- ФИО Агента
        crm_deals.client_type,

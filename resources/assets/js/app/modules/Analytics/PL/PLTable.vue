@@ -40,7 +40,7 @@
         <td>{{ item.issued_type }}</td>
         <td>{{ item.profile_type }}</td>
         <td>{{ item.sum | priceFilter }}</td>
-        <td>{{ item.issued_rate | priceFilter }}</td>
+        <td>{{ item.rate | priceFilter }}</td>
         <td>{{ item.commission | priceFilter }}</td>
         <td>{{ item.source_type | sourceTypeFilter }}</td>
         <td>{{ item.agent_fio }}</td>

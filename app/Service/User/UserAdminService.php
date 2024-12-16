@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Service\User;
 
-use App\Models\User;
 use App\Enums\UserTypeEnum;
+use App\Models\User;
+use App\Service\User\DTO\CreateAdminUser;
 use App\Service\User\DTO\CreateUser;
 use ClassTransformer\ClassTransformer;
-use App\Service\User\DTO\CreateAdminUser;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Spatie\Permission\Models\Role;
 
 /**
@@ -21,12 +22,11 @@ class UserAdminService
     /**
      * Создать пользователя администратора
      *
-     * @param \App\Service\User\DTO\CreateAdminUser $data
+     * @param CreateAdminUser $data
      *
-     * @return \App\Models\User
+     * @return User
      *
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
      */
     public function create(CreateAdminUser $data): User
     {
@@ -50,10 +50,10 @@ class UserAdminService
     public static function notify($notification): void
     {
         Role::findByName('super-admin', 'web')->users->each(function (User $user) use ($notification) {
-           $user->notify($notification);
+            $user->notify($notification);
         });
         Role::findByName('admin', 'web')->users->each(function (User $user) use ($notification) {
-           $user->notify($notification);
+            $user->notify($notification);
         });
     }
 }

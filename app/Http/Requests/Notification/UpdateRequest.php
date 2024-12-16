@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 /**
  * Class UpdateRequest
  * @property-read string $field
- * @property-read bool $value
+ * @property-read bool   $value
  *
  * @package App\Http\Requests\Device
  */
@@ -35,7 +35,7 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'field' => ['required', 'string', 'max:255', Rule::in(['receive_email','new_message','statuses','document_request','agent_registered'])],
+            'field' => ['required', 'string', 'max:255', Rule::in(['new_message', 'statuses', 'document_request', 'agent_registered'])],
             'value' => ['required', new BoolOrArrayRule()],
         ];
     }

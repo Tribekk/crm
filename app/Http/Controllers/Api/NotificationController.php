@@ -84,16 +84,9 @@ class NotificationController extends Controller
     public function update(UpdateRequest $request): JsonResponse
     {
         $user = Auth::user();
-
-        if ($request->field === 'receive_email') {
-            $user->receive_email = $request->value;
-        } elseif ($request->field === 'receive_email_sub') {
-            $user->receive_email_sub = $request->value;
-        } else {
-            $data = $user->notification_settings;
-            $data[$request->field] = $request->value;
-            $user->notification_settings = $data;
-        }
+        $data = $user->notification_settings;
+        $data[$request->field] = $request->value;
+        $user->notification_settings = $data;
         $user->save();
 
         return ApiResponse::success();

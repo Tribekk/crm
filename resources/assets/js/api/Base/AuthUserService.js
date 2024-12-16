@@ -27,16 +27,6 @@ export default class AuthUserService {
     });
   }
 
-  static async changeReceive(receiveEmail) {
-    return await Server.post('/auth/email/receive', {receiveEmail})
-      .then(response => {
-        return response.status === 200
-      })
-      .catch((error) => {
-        return error.response ?? null;
-      })
-  }
-
   static async changePassword(data) {
     return await Server.post('/auth/password/change', data)
       .then(response => {
@@ -74,16 +64,6 @@ export default class AuthUserService {
     return await Server.delete('/auth/sessions/active/' + id)
       .then(response => {
         return response.data.data
-      })
-      .catch((error) => {
-        return error.response ?? null;
-      })
-  }
-
-  static async sendUtm() {
-    return await Server.post('/auth/utm')
-      .then(response => {
-        return response.status === 200
       })
       .catch((error) => {
         return error.response ?? null;

@@ -2,10 +2,8 @@
   <div class="content">
     <div class="content-wrapper">
       <div class="content-head">
-        <h2 class="content-head_title">Создание администратора</h2>
+        <h2 class="content-head_title">Новый пользователь</h2>
       </div>
-
-
         <div class="box">
           <div class="flex items-center px-5 py-5 sm:py-3 border-b">
             <h2 class="font-medium text-base mr-auto">
@@ -54,6 +52,7 @@ export default {
   data() {
     return {
       user: {
+        type: UserTypeEnum.TYPE_EMPLOYEE.key,
         roles: [],
         permissions: [],
       },
@@ -73,7 +72,7 @@ export default {
       if (data) {
         if (data.id) {
           this.$toast.success('Пользователь создан')
-          this.$router.push({name: 'employees-view', params: {id: data.id}})
+          this.$router.push({name: 'users-view', params: {id: data.id}})
         }
       }
     }

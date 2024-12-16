@@ -46,7 +46,6 @@ class BidFullResource extends JsonResource
 
         $result['extended'] = $bid->extended;
         $result['user'] = $bid->user;
-        $result['agreeStock'] = $bid->user->agree_stock;
         $result['principal'] = EntityFullResource::make($bid->principal);
         $result['customer'] = $bid->customer;
         $result['chatMessages'] = new ChatMessagesResourceCollection($bid->chatMessages);

@@ -3,31 +3,27 @@
 namespace App\Http\Controllers\Api;
 
 use App\Helpers\FileHelper;
-use App\Http\Requests\Auth\UploadRequest;
-use App\Models\User;
-use App\Models\Utm;
 use App\Http\ApiResponse;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
-use Illuminate\Http\Request;
-use App\Service\Utm\UtmService;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Auth\Events\PasswordReset;
-use App\Http\Requests\Auth\UpdateRequest;
-use App\Http\Resources\Auth\AuthUserResources;
-use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Http\Requests\Auth\ForgotPasswordRequest;
-use App\Http\Requests\Auth\ChangeReceiveEmailRequest;
-
+use App\Http\Requests\Auth\ResetPasswordRequest;
+use App\Http\Requests\Auth\UpdateRequest;
+use App\Http\Requests\Auth\UploadRequest;
+use App\Http\Resources\Auth\AuthUserResources;
+use App\Models\User;
+use App\Models\Utm;
+use App\Service\Utm\UtmService;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Modules\Telegram\Logger\Template\DiagnosticsNotificationTemplate;
 use Modules\Telegram\Logger\Template\Sales\AgentJoinedStockTemplate;
 use function event;
@@ -135,24 +131,6 @@ class AuthUserController extends Controller
         }
 
         $user->logo = null;
-        $user->save();
-
-        return ApiResponse::success();
-    }
-
-    /**
-     * Смена Email'а
-     *
-     * @param ChangeReceiveEmailRequest $request
-     *
-     * @return JsonResponse
-     */
-    public function changeReceive(ChangeReceiveEmailRequest $request): JsonResponse
-    {
-        /** @var User $user */
-        $user = $request->user();
-
-        $user->receive_email = $request->input('receiveEmail');
         $user->save();
 
         return ApiResponse::success();

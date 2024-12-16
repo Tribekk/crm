@@ -3,22 +3,32 @@
     <ValidationObserver ref="editUserForm">
       <div class="grid grid-cols-12 gap-x-5">
 
-        <div class="col-span-12 sm:col-span-6">
+        <div class="col-span-12">
           <div class="form-group">
-            <label for="shortName">ФИО</label>
-            <input v-model="user.fio" type="text" class="form-control" id="shortName" autocomplete="off">
+            <label>ФИО</label>
+            <input
+              v-model="user.fio"
+              type="text"
+              class="form-control"
+              autocomplete="off"
+            >
           </div>
         </div>
         <div class="col-span-12 sm:col-span-6">
           <div class="form-group">
-            <label for="inn">Телефон</label>
-            <input v-model="user.phone" type="text" class="form-control" id="inn" autocomplete="off">
+            <label>Телефон</label>
+            <input v-model="user.phone" type="text" class="form-control" autocomplete="off">
           </div>
         </div>
         <div class="col-span-12 sm:col-span-6">
           <div class="form-group">
-            <label for="kpp">Email</label>
-            <input v-model="user.email" type="text" id="kpp" class="form-control" autocomplete="off">
+            <label>Email</label>
+            <input
+              v-model="user.email"
+              type="text"
+              class="form-control"
+              autocomplete="off"
+            >
           </div>
         </div>
         <div class="col-span-12 sm:col-span-6">

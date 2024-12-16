@@ -3,7 +3,7 @@
     <ValidationObserver ref="editUserForm">
       <div class="row">
 
-        <div class="col-12 col-md-6 ">
+        <div class="col-12 col-md-4">
           <div class="form-group">
             <label for="lastName">Фамилия</label>
             <validation-provider name="firstName" rules="required" v-slot="v">
@@ -21,7 +21,7 @@
             </validation-provider>
           </div>
         </div>
-        <div class="col-12 col-md-6 ">
+        <div class="col-12 col-md-4">
           <div class="form-group">
             <label for="firstName">Имя</label>
             <validation-provider name="firstName" rules="required" v-slot="v">
@@ -39,7 +39,7 @@
             </validation-provider>
           </div>
         </div>
-        <div class="col-12 col-md-6 ">
+        <div class="col-12 col-md-4">
           <div class="form-group">
             <label for="middleName">Отчество</label>
             <input
@@ -52,16 +52,7 @@
             >
           </div>
         </div>
-        <div class="col-12 col-md-3">
-          <div class="form-group">
-            <label for="gender">Пол</label>
-            <yo-gender-select
-              v-model="user.gender"
-              id="gender"
-            />
-          </div>
-        </div>
-        <div class="col-12 col-md-3">
+        <div class="col-12 col-md-6">
           <div class="form-group">
             <label for="phone">Телефон</label>
             <input
@@ -74,7 +65,7 @@
             >
           </div>
         </div>
-        <div class="col-12 col-md-3">
+        <div class="col-12 col-md-6">
           <div class="form-group">
             <label for="email">Email</label>
             <validation-provider name="email" rules="required" v-slot="v">
@@ -89,17 +80,6 @@
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
-          </div>
-        </div>
-        <div class="col-12 col-md-3">
-          <div class="form-group">
-            <yo-multi-select
-              v-model="user.timezone"
-              label="Часовой пояс"
-              option-key="title"
-              value-key="timezone"
-              :options="timezones"
-            />
           </div>
         </div>
         <div class="row">

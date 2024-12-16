@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\User;
 
+use App\Enums\UserTypeEnum;
 use App\Models\User;
 use App\Helpers\Helper;
 use App\Enums\BidStatusEnum;
@@ -22,7 +23,7 @@ class UserService
     /**
      * Заблокировать/разблокировать пользователя
      *
-     * @param \App\Models\User $user
+     * @param User $user
      */
     public function toggleBlock(User $user): void
     {
@@ -33,7 +34,7 @@ class UserService
     /**
      * Удалить пользователя
      *
-     * @param \App\Models\User $user
+     * @param User $user
      *
      * @throws \Exception
      */
@@ -45,7 +46,7 @@ class UserService
     /**
      * Обновить информацию о пользователе
      *
-     * @param \App\Models\User                 $user
+     * @param User                             $user
      * @param \App\Service\User\DTO\UpdateUser $data
      *
      * @return User
@@ -71,9 +72,9 @@ class UserService
     }
 
     /**
-     * @param \App\Service\User\DTO\CreateUser $data
+     * @param CreateUser $data
      *
-     * @return \App\Models\User
+     * @return User
      */
     public function create(CreateUser $data): User
     {
@@ -87,13 +88,6 @@ class UserService
         $user->email = strtolower($data->email);
         $user->password = Hash::make($data->password);
         $user->type = $data->type;
-        $user->utm = $data->utm;
-        $user->referrer = $data->referrer;
-        $user->invited_by_hash = $data->ref;
-        //$user->phone_verify_at = $data->phone_verify_at ?? null;
-        $user->phone_verify_at = null;
-
-        $user->user_for_sign = $data->user_for_sign;
         $user->notification_settings = [
             'statuses' => [
                 BidStatusEnum::PASSED_TO_BANK => false,
@@ -112,6 +106,10 @@ class UserService
             'new_message' => true,
         ];
         $user->save();
+
+        if ($user->type === UserTypeEnum::TYPE_EMPLOYEE) {
+            $user->syncRoles($data->roles);
+        }
 
         return $user;
     }

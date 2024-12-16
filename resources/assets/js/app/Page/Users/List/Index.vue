@@ -1,26 +1,20 @@
 <template>
   <div class="content">
-
-    <div class="content-wrapper">
-      <div class="content-head">
-        <div class="content-head_actions">
-          <router-link
-            v-if=" $store.getters['user/hasPermission'](['users.create'])"
-            :to="{name:'employees-create'}"
-            class="btn _outline-secondary _md_padding _hide_md_text"
-          >
-            <svg-user-plus class="_icon mr-2"/>
-            Администратор
-          </router-link>
-        </div>
+    <div class="flex justify-space-between">
+      <div>
+        <h1 class="inline-block vertical-align-middle">Пользователи</h1>
       </div>
-
+      <div class="text-right">
+        <router-link v-if=" $store.getters['user/hasPermission'](['users.create'])" :to="{name:'user-create'}" class="btn _outline-secondary _md_padding _hide_md_text">
+          <i class="pi pi-user-plus mr-2" />
+          Пользователь
+        </router-link>
+      </div>
+    </div>
+    <div class="py-4 pr-2 mt-6">
       <div class="row">
         <div class="col-12">
-          <user-filter-block
-            :filter="filter"
-            :roles="roles"
-          />
+          <user-filter-block :filter="filter" :roles="roles"/>
         </div>
       </div>
       <div>
@@ -28,9 +22,7 @@
           <thead>
           <tr>
             <th>ФИО</th>
-            <th
-              v-if="$store.getters['user/hasPermission']('users.role-read')"
-            >
+            <th v-if="$store.getters['user/hasPermission']('users.role-read')">
               Роль
             </th>
             <th>Контакты</th>
@@ -39,10 +31,7 @@
           </tr>
           </thead>
           <tbody>
-          <tr
-            v-for="user in items"
-            :key="user.email"
-          >
+          <tr v-for="user in items" :key="user.email">
             <td data-col-name="fio">
               <div>
                 {{ user.fio }}
@@ -66,8 +55,8 @@
             </td>
             <td @click.prevent data-col-name="contacts" class="nowrap">
               <div class="flex items-center clipboard-block text-sm text-gray-700">
-                <svg-mail class="lucide w-4 h-4 mr-2"/>
-                <a :href="'mailto:'+user.email" class="text-inherit">
+                <i class="pi pi-envelope mr-2" />
+                <a :href="'mailto:'+user.email" class="text-inherit mr-2">
                   {{ user.email }}
                 </a>
                 <i
@@ -78,11 +67,11 @@
                 />
               </div>
               <div @click.prevent="" class="mt-2 flex items-center text-sm clipboard-block">
-                <a :href="'tel:'+user.phone" class="text-inherit">
-                  <svg-phone class="lucide w-4 h-4 mr-2"/>
+                <a v-if="user.phone" :href="'tel:'+user.phone" class="text-inherit">
+                  <i class="pi pi-phone mr-2" />
                   {{ user.phone | phoneFormat }}
                   <i
-                    class="pi pi-copy text-gray-400 cursor-pointer"
+                    class="pi pi-copy text-gray-400 cursor-pointer ml-2"
                     v-if="user.phone"
                     v-tooltip="{content:'Скопировать'}"
                     v-clipboard="() => user.phone"
@@ -97,7 +86,7 @@
             <td>
               <div class="flex items-center">
                 <router-link
-                  :to="{name:'employees-view-profile', params:{id:user.id}}"
+                  :to="{name:'users-view-profile', params:{id:user.id}}"
                   class="btn btn-outline-primary "
                 >
                   Открыть
@@ -128,8 +117,6 @@
 import {phoneFilter} from "@app/util/filters";
 import {format, parseISO} from 'date-fns'
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
-import SvgUserX from "@app/components/svg/SvgUserX.vue";
-import SvgUserPlus from "@app/components/svg/SvgUserPlus.vue";
 import UserFilterBlock from "./UserFilterBlock.vue";
 import ApiUserService from "@/js/api/UserService";
 import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
@@ -137,19 +124,13 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import tableFilterMixin from "@app/mixins/table-filter";
 import ApiPermissionService from "@/js/api/PermissionService";
-import SvgMail from "@app/components/svg/SvgMail.vue";
-import SvgPhone from "@app/components/svg/SvgPhone.vue";
-import SvgUser from "@app/components/svg/SvgUser.vue";
-import SvgMoreVertical from "@app/components/svg/SvgMoreVertical.vue";
-import SvgCalendar from "@app/components/svg/SvgCalendar.vue";
+import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 
 export default {
   name: 'Index',
   components: {
-    SvgCalendar, SvgMoreVertical, SvgUser,
-    SvgPhone,
-    SvgMail,
-    YoPagination, YoTableResultNotFound, UserFilterBlock, SvgUserPlus, SvgUserX, LineLoader
+    ViewStyle,
+    YoPagination, YoTableResultNotFound, UserFilterBlock, LineLoader
   },
   mixins: [tableFilterMixin],
   data() {

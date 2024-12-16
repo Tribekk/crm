@@ -163,10 +163,10 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
     Route::get('departments', [DepartmentController::class, 'index'])->name('departments.index');
     Route::prefix('department')->name('department.')->group(function () {
-        Route::post('', [DepartmentController::class, 'create'])->name('create');
+        Route::post('/', [DepartmentController::class, 'create'])->name('create');
         Route::prefix('{department}')->group(function () {
-            Route::patch('', [DepartmentController::class, 'update'])->name('update');
-            Route::delete('', [DepartmentController::class, 'delete'])->name('delete');
+            Route::patch('/', [DepartmentController::class, 'update'])->name('update');
+            Route::delete('/', [DepartmentController::class, 'delete'])->name('delete');
         });
     });
 

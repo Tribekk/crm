@@ -20,4 +20,12 @@ export default class ApiDepartmentService {
       return Promise.resolve(response.data.data);
     })
   }
+
+  static async setDepartmentLeader(id, userId) {
+    return await Server.patch(`/department/${id}`, {
+      leaderId: userId
+    }).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

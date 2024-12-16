@@ -79,7 +79,6 @@
               value-key="timezone"
               :options="timezones"
               @input="timezoneOnChange"
-              autocomplete="off"
             />
           </div>
 

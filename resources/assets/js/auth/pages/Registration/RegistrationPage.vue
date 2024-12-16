@@ -167,12 +167,6 @@ export default {
       },
     };
   },
-  created() {
-    if (window.location.search) {
-      Cookies.set('utm', window.location.search, {SameSite:'LAX'});
-    }
-    Cookies.set('referrer', document.referrer);
-  },
   computed: {
 
     agentType() {

@@ -12,7 +12,6 @@ class NotificationSettingsResource extends JsonResource
         /** @var User $user */
         $user = $this->resource;
         return [
-            'receive_email' => $user->receive_email,
             'document_request' => $user->notification_settings['document_request'] ?? false,
             'statuses' => $user->notification_settings['statuses'] ?? [],
             'new_message' => $user->notification_settings['new_message'] ?? false,

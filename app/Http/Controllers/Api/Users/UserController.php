@@ -1,10 +1,11 @@
 <?php
+
 namespace App\Http\Controllers\Api\Users;
 
 use App\ActivityEvents\UserEvent;
 use App\Http\ApiResponse;
 use App\Http\Requests\User\AttachToDepartmentRequest;
-use App\Http\Requests\User\CreateAdminUserRequest;
+use App\Http\Requests\User\CreateUserRequest;
 use App\Http\Requests\User\UpdateUserPermissionRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Resources\User\UserListResources;
@@ -12,9 +13,8 @@ use App\Http\Resources\User\UserWithRoleResources;
 use App\Models\User;
 use App\Repository\User\UserRepository;
 use App\Service\Auth\AuthService;
-use App\Service\User\DTO\CreateAdminUser;
+use App\Service\User\DTO\CreateUser;
 use App\Service\User\DTO\UpdateUser;
-use App\Service\User\UserAdminService;
 use App\Service\User\UserService;
 use ClassTransformer\ClassTransformer;
 use ClassTransformer\Exceptions\ClassNotFoundException;
@@ -32,7 +32,7 @@ final class UserController
      * UserController constructor.
      *
      * @param \App\Repository\User\UserRepository $userRepository
-     * @param \App\Service\User\UserService $userService
+     * @param \App\Service\User\UserService       $userService
      */
     public function __construct(
         private UserRepository $userRepository,
@@ -101,7 +101,7 @@ final class UserController
     /**
      * Изменить информацию о пользователе
      *
-     * @param \App\Models\User $user
+     * @param \App\Models\User                          $user
      * @param \App\Http\Requests\User\UpdateUserRequest $updateUserRequest
      *
      * @return JsonResponse
@@ -166,7 +166,7 @@ final class UserController
     /**
      * Изменить права доступа у пользователя
      *
-     * @param User $user
+     * @param User                        $user
      * @param UpdateUserPermissionRequest $request
      *
      * @return JsonResponse
@@ -183,18 +183,18 @@ final class UserController
     }
 
     /**
-     * Создать пользователя администратора
+     * Создать пользователя
      *
-     * @param \App\Http\Requests\User\CreateAdminUserRequest $createUserRequest
+     * @param CreateUserRequest $createUserRequest
+     * @param UserService       $userService
      *
      * @return JsonResponse
      * @throws ClassNotFoundException
-     * @throws \ReflectionException
      */
-    public function createAdmin(CreateAdminUserRequest $createUserRequest, UserAdminService $userAdminService): JsonResponse
+    public function create(CreateUserRequest $createUserRequest, UserService $userService): JsonResponse
     {
-        $dto = ClassTransformer::transform(CreateAdminUser::class, $createUserRequest->toArray());
-        $user = $userAdminService->create($dto);
+        $dto = ClassTransformer::transform(CreateUser::class, $createUserRequest->toArray());
+        $user = $userService->create($dto);
 
         return ApiResponse::success(UserWithRoleResources::make($user));
     }

@@ -4,16 +4,10 @@
       <basic-info v-if="user" :user="user" @update="onUpdate"/>
       <additional-info v-if="user.admin" :admin="user.admin"/>
     </div>
-    <div
-      v-if="user && hasAdminRole"
-      class="box p-5 mt-5"
-    >
+    <div v-if="user && isEmployee && hasAdminRole" class="box p-5 mt-5">
       <department-info :user="user" @update="onUpdate"/>
     </div>
-    <div
-      v-if="user"
-      class="box p-5 mt-5"
-    >
+    <div v-if="user && isEmployee && hasAdminRole" class="box p-5 mt-5">
       <integration-setting :user="user" />
     </div>
   </div>
@@ -45,7 +39,10 @@ export default {
     },
     hasAdminRole() {
       return this.hasRole('admin') || this.hasRole('super-admin')
-    }
+    },
+    isEmployee() {
+      return this.user.type === UserTypeEnum.TYPE_EMPLOYEE.key;
+    },
   },
   methods: {
     onUpdate(user) {

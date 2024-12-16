@@ -16,6 +16,7 @@ use App\Service\Auth\DTO\RegisterDTO;
 use App\Service\Broadcast\BroadcastNotificationService;
 use App\Service\User\UserAdminService;
 use ClassTransformer\ClassTransformer;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
@@ -78,32 +79,20 @@ final class AuthController
      * @param RegisterUserRequest $request
      *
      * @return JsonResponse
+     * @throws ClassNotFoundException
+     * @throws \Throwable
      */
     public function register(RegisterUserRequest $request): JsonResponse
     {
-        $clearPhone = preg_replace("/[^0-9]/", '', $request->phone);
-
         $registerDTO = ClassTransformer::transform(RegisterDTO::class, $request->toArray());
-
-        $registerDTO->utm = $_COOKIE['utm'] ?? Cookie::get('utm');
-        $registerDTO->ref = $_COOKIE['ref'] ?? Cookie::get('ref');
-        $registerDTO->referrer = $_COOKIE['referrer'] ?? Cookie::get('referrer');
-
-
-        $registerDTO->phone_verify_at = $cachePhone['phone_verify_at'] ?? null;
         $registerDTO->email_verify_at = $cacheEmail['email_verify_at'] ?? null;
-
         $user = $this->authService->register($registerDTO);
-
         UserAdminService::notify(
             new AgentRegisteredNotification($user->agent)
         );
-
         Auth::login($user);
         UserEvent::auth(Auth::user());
-
         $request->session()->regenerate();
-
         return ApiResponse::success();
     }
 

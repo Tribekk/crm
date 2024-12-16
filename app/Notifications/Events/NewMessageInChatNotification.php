@@ -169,9 +169,6 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
      */
     private function shouldSendMail(mixed $notifiable): bool
     {
-        if (!($notifiable->receive_email ?? false)) {
-            return false;
-        }
         return $notifiable->notification_settings['new_message'] ?? false;
     }
 }

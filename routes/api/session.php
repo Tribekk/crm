@@ -7,7 +7,6 @@ use App\Http\Controllers\Api\SettingController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
-    Route::post('utm', [AuthUserController::class, 'setUtm']);
     Route::post('ab/click', [AuthUserController::class, 'abClick']);
     Route::post('diagnostics/send', [AuthUserController::class, 'diagnosticSend']);
     Route::get('session', [AuthUserController::class, 'session']);
@@ -16,7 +15,6 @@ Route::prefix('auth')->group(function () {
         Route::post('/change', [AuthUserController::class, 'changePassword']);
         Route::post('/confirm', [AuthUserController::class, 'confirmPassword']);
     });
-    Route::post('email/receive', [AuthUserController::class, 'changeReceive']);
 
     Route::prefix('profile')->group(function () {
         Route::post('update', [AuthUserController::class, 'update']);

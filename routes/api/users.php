@@ -12,10 +12,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         ->group(static function () {
             Route::get('/', [UserController::class, 'index']);
             Route::get('/get-group-by-department', [UserController::class, 'getGroupByDepartment']);
-
-            // employee
-            Route::post('/create', [UserController::class, 'createAdmin'])->middleware(['can:users.create']);
-
+            Route::post('/create', [UserController::class, 'create'])->middleware(['can:users.create']);
             Route::prefix('{user}')
                 ->name('user.')
                 /*->middleware(['can:users.read'])*/

@@ -80,12 +80,6 @@ export default {
       url: null,
     };
   },
-  created() {
-    if (window.location.search) {
-      Cookies.set('utm', window.location.search, {SameSite: 'LAX'});
-    }
-    Cookies.set('referrer', document.referrer);
-  },
   methods: {
     async login() {
       this.loading = true;

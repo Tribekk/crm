@@ -5,6 +5,7 @@
       v-model="model"
       v-bind="$attrs"
       v-on="$listeners"
+      onFocus={handleFocus}
       :placeholder="placeholder"
       :id="fieldId"
       :track-by="valueKey"
@@ -12,7 +13,7 @@
       selectLabel=""
       selectedLabel=""
       deselectLabel=""
-      class="mt-2"
+      autocomplete="off"
     />
   </div>
 </template>
@@ -64,6 +65,12 @@ export default {
       }
     },
 
+  },
+
+  methods: {
+    handleFocus(e) {
+      e.target.setAttribute("autocomplete", "nope");
+    }
   }
 }
 </script>

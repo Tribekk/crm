@@ -43,7 +43,7 @@
         <ul class="nav nav-link-tabs flex-col sm:flex-row justify-center lg:justify-start text-center" role="tablist">
           <li class="nav-item">
             <router-link
-              :to="{name:'employees-view-profile'}"
+              :to="{name:'users-view-profile'}"
               :activeClass="'active'"
               class="nav-link py-4 flex items-center cursor-pointer"
             >
@@ -56,7 +56,7 @@
             class="nav-item"
           >
             <router-link
-              :to="{name:'employees-view-permissions'}"
+              :to="{name:'users-view-permissions'}"
               :activeClass="'active'"
               class="nav-link py-4 flex items-center cursor-pointer"
             >

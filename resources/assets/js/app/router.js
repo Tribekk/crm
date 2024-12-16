@@ -533,16 +533,16 @@ const router = new Router({
         },
       },
       {
-        name: "employees-index",
-        path: "/employees",
+        name: "users-index",
+        path: "/users",
         component: UsersList,
         meta: {
           title: "Сотрудники"
         }
       },
       {
-        name: "employees-create",
-        path: "/employees/create",
+        name: "user-create",
+        path: "/user/create",
         component: UsersCreate,
         meta: {
           auth: true,
@@ -551,8 +551,8 @@ const router = new Router({
         }
       },
       {
-        name: "employees-view",
-        path: "/employees/:id",
+        name: "users-view",
+        path: "/users/:id",
         component: UsersShow,
         meta: {
           auth: true,
@@ -562,16 +562,16 @@ const router = new Router({
         children: [
           {
             path: "/",
-            redirect: {name: "employees-view-profile"}
+            redirect: {name: "users-view-profile"}
           },
           {
             path: "profile",
-            name: "employees-view-profile",
+            name: "users-view-profile",
             component: UsersShowProfile
           },
           {
             path: "permissions",
-            name: "employees-view-permissions",
+            name: "users-view-permissions",
             component: UsersShowPermission
           },
         ]

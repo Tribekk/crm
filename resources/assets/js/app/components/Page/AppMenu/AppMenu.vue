@@ -181,13 +181,13 @@
       </ul>
 
       <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
-        <!-- Сотрудники -->
+        <!-- Пользователи -->
         <li v-if="$store.getters['user/hasPermission']('users.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
-            <router-link :to="{name:'employees-index'}" class="app-menu__navigation-list-item-button flex p-4">
+            <router-link :to="{name:'users-index'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-users text-black mr-2"></i>
               <h4 class="app-menu__navigation-list-item-button__title">
-                Сотрудники
+                Пользователи
               </h4>
             </router-link>
           </div>

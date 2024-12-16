@@ -2,17 +2,13 @@
 
 namespace App\Models;
 
-use App\Crm\Models\CrmCompany;
 use App\Enums\UserTypeEnum;
 use App\Models\Entity\EntityUser;
-use App\Modules\FileCloud\Models\FileCloudRecord;
 use App\Notifications\Events\ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -25,7 +21,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 /**
  * @property string                      $id                ID
- * @property string                      $fio               ФИО @deprecated
+ * @property string                      $fio               ФИО
  * @property string                      $last_name         Фамилия
  * @property string                      $first_name        Имя
  * @property string                      $middle_name       Отчество
@@ -37,21 +33,11 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string                      $logo              Логотип агента
  * @property bool                        $is_blocked        Пользователь заблокирован
  * @property bool                        $receive_email     Пользователь согласен получать email уведомления
- * @property bool                        $receive_email_sub Пользователь согласен получать email уведомления суб-агентов
- * @property bool                        $agree_stock       Пользователь согласен участвовать в акции
- * @property bool                        $user_for_sign     Пользователь для подписания
  * @property string|null                 $remember_token
- * @property int|null                    $wallet_id
- * @property string|null                 $referrer
  * @property object|array                $notification_settings
  * @property Carbon|null                 $created_at
  * @property Carbon|null                 $updated_at
- * @property Carbon|null                 $email_verified_at
- * @property string|null                 $invited_by_hash   Реферальный хеш по которому регистрировался пользователь
  * @property string                      $birth_date        Дата рождения
- * @property mixed                       $two_factor_type
- * @property mixed                       $two_factor_secret
- * @property mixed                       $two_factor_confirmed_at
  * @property string                      $timezone          Часовой пояс
  * @property string                      $department_id     Отдел
  * @property int                         $amo_crm_id        ИД пользователя в АМО СРМ
@@ -60,8 +46,6 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read EntityUser|null        $entityUser
  * @property-read Collection|ModelNote[] $notes             Заметки
  * @property-read Department             $department        Отдел
- * @property-read Collection<Model>      $cloudRecords
- * @property-read Collection<CrmCompany> $crmCompaniesCloudRecords
  */
 class User extends Authenticatable
 {
@@ -104,12 +88,8 @@ class User extends Authenticatable
      */
     protected $casts = [
         'password' => 'hashed',
-        'receive_email' => 'boolean',
-        'receive_email_sub' => 'boolean',
-        'user_for_sign' => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
-        'email_verified_at' => 'datetime',
         'notification_settings' => 'array',
     ];
 
@@ -199,15 +179,5 @@ class User extends Authenticatable
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);
-    }
-
-    public function cloudRecords(): HasMany
-    {
-        return $this->hasMany(FileCloudRecord::class);
-    }
-
-    public function crmCompaniesCloudRecords(): HasMany
-    {
-        return $this->cloudRecords()->where('storagable_type', CrmCompany::class);
     }
 }

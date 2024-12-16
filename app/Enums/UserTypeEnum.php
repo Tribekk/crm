@@ -18,11 +18,8 @@ use MyCLabs\Enum\Enum;
  */
 class UserTypeEnum extends Enum
 {
-    /** Администратор */
     public const TYPE_EMPLOYEE = 'employee';
     public const TYPE_AGENT = 'agent';
-
-    /** Принципал */
     public const TYPE_ENTITY = 'entity';
 
     protected static array $titles = [

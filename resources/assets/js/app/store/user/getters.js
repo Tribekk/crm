@@ -29,7 +29,6 @@ export default {
   isEmployee: state => state.type === UserTypeEnum.TYPE_EMPLOYEE.key,
   departmentId: state => state.departmentId,
   departmentName: state => state.departmentName,
-
   todayBirthday: state => {
     if (state.birthDate) {
       let now = new Date();
@@ -38,15 +37,6 @@ export default {
     }
     return false;
   },
-
-  hasUserType: state => userType => {
-    if (!state.type || !userType) return false
-    if (typeof userType === "string") {
-      return state.type === userType
-    }
-    return userType.filter(x => x === state.type).length > 0;
-  },
-
   hasRole: state => role => {
     if (!state.role || !role) return false
     if (typeof role === "string") {
@@ -54,7 +44,6 @@ export default {
     }
     return state.role.filter(x => role.includes(x)).length > 0;
   },
-
   hasPermission: state => permission => {
     if (!state.permissions || !permission) return false
     if (typeof permission === "string") {

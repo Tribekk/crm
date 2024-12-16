@@ -15,6 +15,11 @@ class DepartmentRepository extends BaseAbstract
         parent::__construct($department);
     }
 
+    public function all(): Collection
+    {
+        return $this->model->load('leader')->all();
+    }
+
     public function create(CreateDepartmentDto $dto): Department
     {
         $department = new Department();
@@ -27,7 +32,8 @@ class DepartmentRepository extends BaseAbstract
 
     public function update(Department $department, UpdateDepartmentDto $dto): Department
     {
-        $department->title = $dto->title;
+        $department->title = $dto->title ?? $department->title;
+        $department->leader_user_id = $dto->leaderId ?? $department->leader_user_id;
         $department->save();
 
         return $department;

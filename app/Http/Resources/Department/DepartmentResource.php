@@ -20,6 +20,8 @@ class DepartmentResource extends JsonResource
         return [
             'id' => $this->department->id,
             'title' => $this->department->title,
+            'leader_fio' => $this->department->leader->fio ?? null,
+            'leader_user_id' => $this->department->leader_user_id,
         ];
     }
 }

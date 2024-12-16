@@ -3,8 +3,12 @@
 namespace App\Modules\Analytics\Service\Report;
 
 use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Enums\DealProductType;
+use App\Crm\Enums\DealProfileType;
 use App\Crm\Enums\DealSourceType;
+use App\Enums\BankEnum;
+use App\Enums\PortalEnum;
 use Carbon\Carbon;
 use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
@@ -54,15 +58,15 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
                 $item->inn,
                 $item->product_type ? DealProductType::from($item->product_type)->getTitle() : '-',
                 Carbon::parse($item->paid_for)->format('d.m.Y'),
-                $item->issued_type,
-                $item->profile_type,
+                $item->issued_channel ? DealIssuedChannel::from($item->issued_channel)->getTitle() : '-',
+                $item->profile_type ? DealProfileType::from($item->profile_type)->getTitle() : '-',
                 $item->sum,
                 $item->rate,
                 $item->commission,
                 $item->source_type ? DealSourceType::from($item->source_type)->getTitle() : '-',
                 $item->agent_fio,
                 $item->client_type === DealClientType::PAYMENT_PERFORMED ? 'повтор' : '',
-                $item->manager_commission,
+                $item->agent_commission,
                 $item->paid_state,
                 $item->income,
                 $item->manager_fio,

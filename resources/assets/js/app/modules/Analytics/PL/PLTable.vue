@@ -35,17 +35,17 @@
         <td>{{ item.period | periodFilter }}</td>
         <td>{{ item.full_name }}</td>
         <td>{{ item.inn }}</td>
-        <td>{{ item.product_type | productTypeFilter }}</td>
+        <td>{{ item.product_type }}</td>
         <td>{{ item.paid_for | dateFormat }}</td>
         <td>{{ item.issued_type }}</td>
         <td>{{ item.profile_type }}</td>
         <td>{{ item.sum | priceFilter }}</td>
         <td>{{ item.rate | priceFilter }}</td>
         <td>{{ item.commission | priceFilter }}</td>
-        <td>{{ item.source_type | sourceTypeFilter }}</td>
+        <td>{{ item.source_type }}</td>
         <td>{{ item.agent_fio }}</td>
-        <td>{{ item.client_type | clientTypeFilter }}</td>
-        <td>{{ item.manager_commission | priceFilter }}</td>
+        <td>{{ item.client_type }}</td>
+        <td>{{ item.agent_commission | priceFilter }}</td>
         <td>{{ item.paid_state }}</td>
         <td>{{ item.income | priceFilter }}</td>
         <td>{{ item.manager_fio }}</td>
@@ -61,7 +61,7 @@
 
 <script>
 import {numberFilter, priceFilter, dateFormat} from "@app/util/filters";
-import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
+import {DealClientType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 
@@ -96,18 +96,6 @@ export default {
     periodFilter(period) {
       const months = Object.values(MonthsEnum).map(m => m.title);
       return months[moment(period).format('M') - 1] + ', ' + moment(period).format('Y');
-    },
-    productTypeFilter(type) {
-      if (!type) return '-';
-      return DealProductType[type].title ?? '-';
-    },
-    sourceTypeFilter(type) {
-      if (!type) return '-';
-      return DealSourceType[type].title ?? '-';
-    },
-    clientTypeFilter(type) {
-      if (!type) return '-';
-      return type === DealClientType.PAYMENT_PERFORMED ? 'повтор' : '';
     },
   },
   data() {

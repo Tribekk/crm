@@ -9,5 +9,6 @@ class UpdateDepartmentDto implements Arrayable
 {
     use ArrayableDTO;
 
-    public string $title;
+    public string|null $title;
+    public string|null $leaderId;
 }

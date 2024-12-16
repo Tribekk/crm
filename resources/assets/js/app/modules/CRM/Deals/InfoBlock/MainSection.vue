@@ -97,7 +97,7 @@
         />
       </div>
       <div class="col-span-1 text-gray-400">
-        Канал выдачи
+        Банк/портал выдачи
       </div>
       <div class="col-span-2">
         <yo-select
@@ -105,29 +105,6 @@
           :list="DealIssuedChannel.forSelect()"
           class="col-span-2"
           placeholder="Выберите канал"
-        />
-      </div>
-      <div v-if="deal.issuedChannel === DealIssuedChannel.BANK.id" class="col-span-1 text-gray-400">
-        Банк
-      </div>
-      <div v-if="deal.issuedChannel === DealIssuedChannel.BANK.id" class="col-span-2">
-        <yo-select
-          v-model="deal.issuedBank"
-          :list="directoryBanks"
-          class="col-span-2"
-          placeholder="Выберите банк"
-          option-key="title"
-        />
-      </div>
-      <div v-if="deal.issuedChannel === DealIssuedChannel.PORTAL.id" class="col-span-1 text-gray-400">
-        Портал
-      </div>
-      <div v-if="deal.issuedChannel === DealIssuedChannel.PORTAL.id" class="col-span-2">
-        <yo-select
-          v-model="deal.issuedPortal"
-          :list="IssuedPortal.forSelect()"
-          class="col-span-2"
-          placeholder="Выберите портал"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -200,18 +177,6 @@
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.commission"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Доход</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.income"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Доход компании</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.companyIncome"
         />
       </div>
     </div>

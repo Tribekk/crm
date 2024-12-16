@@ -144,8 +144,6 @@ class DealService
         $deal->source_type = $dto->source_type;
         $deal->source_channel = $dto->source_channel;
         $deal->issued_channel = $dto->issued_channel;
-        $deal->issued_bank = $dto->issued_bank;
-        $deal->issued_portal = $dto->issued_portal;
         $deal->profile_type = $dto->profile_type;
         $deal->refusal_reason = $dto->refusal_reason;
         $deal->board_id = $dto->board->id;
@@ -156,8 +154,6 @@ class DealService
         $deal->has_been_in_analytics = $dto->hasBeenInAnalytics;
         $deal->rate = $dto->rate;
         $deal->commission = $dto->commission;
-        $deal->income = $dto->income;
-        $deal->company_income = $dto->company_income;
 
         $deal->save();
 

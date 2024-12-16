@@ -43,13 +43,9 @@ class DealFullResource extends JsonResource
             'manager' => new DealUserResource($this->deal->manager ?? new User()),
             'department' => new DepartmentResource($this->deal->department ?? new Department()),
             'issuedChannel' => $this->deal->issued_channel,
-            'issuedBank' => $this->deal->issued_bank,
-            'issuedPortal' => $this->deal->issued_portal,
             'profileType' => $this->deal->profile_type,
             'rate' => round($this->deal->rate, 2),
             'commission' => round($this->deal->commission, 2),
-            'income' => round($this->deal->income, 2),
-            'companyIncome' => round($this->deal->company_income, 2),
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

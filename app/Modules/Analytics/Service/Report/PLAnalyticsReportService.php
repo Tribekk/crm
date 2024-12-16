@@ -3,8 +3,12 @@
 namespace App\Modules\Analytics\Service\Report;
 
 use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Enums\DealProductType;
+use App\Crm\Enums\DealProfileType;
 use App\Crm\Enums\DealSourceType;
+use App\Enums\BankEnum;
+use App\Enums\PortalEnum;
 use Carbon\Carbon;
 use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
@@ -54,8 +58,8 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
                 $item->inn,
                 $item->product_type ? DealProductType::from($item->product_type)->getTitle() : '-',
                 Carbon::parse($item->paid_for)->format('d.m.Y'),
-                $item->issued_type,
-                $item->profile_type,
+                $this->getIssued($item),
+                $item->profile_type ? DealProfileType::from($item->profile_type)->getTitle() : '-',
                 $item->sum,
                 $item->rate,
                 $item->commission,
@@ -73,5 +77,20 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
             ], $this->bodyStyle);
         }
         $this->writer->close();
+    }
+
+    /**
+     * @param $item
+     *
+     * @return string
+     */
+    private function getIssued($item): string
+    {
+        return match ($item->issued_channel) {
+            DealIssuedChannel::AGENT->value => DealIssuedChannel::AGENT->getTitle(),
+            DealIssuedChannel::BANK->value => ($item->issued_bank ? BankEnum::from($item->issued_bank)->title() : '-'),
+            DealIssuedChannel::PORTAL->value => ($item->issued_portal ? PortalEnum::from($item->issued_portal)->title() : '-'),
+            default => '-',
+        };
     }
 }

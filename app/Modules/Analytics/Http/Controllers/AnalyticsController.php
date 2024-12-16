@@ -5,6 +5,7 @@ namespace App\Modules\Analytics\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
+use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
 use App\Modules\Analytics\Repository\GroupBy\CreatedDealsRepository;
 use App\Modules\Analytics\Repository\GroupBy\EntrySourceTypeDealsRepository;
 use App\Modules\Analytics\Repository\GroupBy\PaidDealsRepository;
@@ -140,7 +141,7 @@ class AnalyticsController extends Controller
      */
     public function getPL(AnalyticsRequest $request, PLRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success(PLAnalyticsResource::collection($repository->analytics($request->transform())));
     }
 
     /**

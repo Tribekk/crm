@@ -179,18 +179,6 @@
           v-model="deal.commission"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Доход</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.income"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Доход компании</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.companyIncome"
-        />
-      </div>
     </div>
 
     <div v-if="userRoleIsAdmin" class="mt-2 text-right">

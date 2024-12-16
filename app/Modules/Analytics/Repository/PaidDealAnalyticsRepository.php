@@ -15,19 +15,19 @@ class PaidDealAnalyticsRepository
        crm_deals.issued_channel,
        crm_deals.profile_type,
        (crm_deals.exec_sum + crm_deals.credit_sum)::float  as sum,
-       crm_deals.rate::float,
-       crm_deals.commission::float,
+       crm_deals.rate::float, -- Тариф на банк/портал
+       crm_deals.commission::float, -- Сумма комиссионного вознаграждения
        crm_deals.source_type,
-       'Иванов Иван'                                as agent_fio, -- ФИО Агента
+       'Иванов Иван'                                        as agent_fio, -- ФИО Агента
        crm_deals.client_type,
-       1000                                         as manager_commission, -- Комиссионное вознаграждение агента/клиента
-       'ОПЛАЧЕН'                                    as paid_state, -- Статус оплаты агенту/клиенту
-       crm_deals.income::float,
-       managers.fio                                 as manager_fio,
-       1000                                         as manager_income, -- ЗП Менеджера
-       'Иванов Иван'                                as leader_fio, -- ФИО Руководителя
-       1000                                         as leader_income, -- ЗП РОП
-       crm_deals.company_income::float
+       1000                                                 as agent_commission, -- Комиссионное вознаграждение агента/клиента
+       'ОПЛАЧЕН'                                            as paid_state, -- Статус оплаты агенту/клиенту
+       (crm_deals.commission - 1000)::float                 as income, -- Доход ФКЦ (commission - agent_commission)
+       managers.fio                                         as manager_fio,
+       500                                                  as manager_income, -- ЗП Менеджера
+       'Иванов Иван'                                        as leader_fio, -- ФИО Руководителя
+       500                                                  as leader_income, -- ЗП РОП
+       ((crm_deals.commission - 1000) - 500 - 500)::float   as company_income -- Доходы компании ((commission - agent_commission) - manager_income - leader_income)
 FROM crm_deals
          JOIN crm_companies ON crm_companies.id = crm_deals.company_id
          JOIN entities ON entities.id = crm_companies.entity_id

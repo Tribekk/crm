@@ -69,8 +69,6 @@ class SaveDealRequest extends FormRequest
             'profileType' => ['nullable', 'string', Rule::in(DealProfileType::plain())],
             'rate' => ['nullable', 'numeric'],
             'commission' => ['nullable', 'numeric'],
-            'income' => ['nullable', 'numeric'],
-            'companyIncome' => ['nullable', 'numeric'],
             'company.entity.inn' => ['required', 'string', new InnRule()],
             'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
             'company.entity.fullName' => ['required', 'string'],

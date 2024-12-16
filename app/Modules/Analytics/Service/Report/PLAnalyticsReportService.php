@@ -66,7 +66,7 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
                 $item->source_type ? DealSourceType::from($item->source_type)->getTitle() : '-',
                 $item->agent_fio,
                 $item->client_type === DealClientType::PAYMENT_PERFORMED ? 'повтор' : '',
-                $item->manager_commission,
+                $item->agent_commission,
                 $item->paid_state,
                 $item->income,
                 $item->manager_fio,

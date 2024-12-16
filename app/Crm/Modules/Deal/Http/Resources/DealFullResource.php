@@ -46,8 +46,6 @@ class DealFullResource extends JsonResource
             'profileType' => $this->deal->profile_type,
             'rate' => round($this->deal->rate, 2),
             'commission' => round($this->deal->commission, 2),
-            'income' => round($this->deal->income, 2),
-            'companyIncome' => round($this->deal->company_income, 2),
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

@@ -58,8 +58,6 @@ use Illuminate\Support\Collection;
  * @property ?string                       $profile_type             ЛК выдачи
  * @property ?float                        $rate                     Тариф на банк/портал
  * @property ?float                        $commission               Сумма комиссионного вознаграждения
- * @property ?float                        $income                   Доход
- * @property ?float                        $company_income           Доход компании
  *
  * @property-read CrmCompany               $company
  * @property-read CrmBoard                 $board
@@ -94,8 +92,6 @@ class CrmDeal extends Model implements EventableInterface
         'issued_channel' => DealIssuedChannel::class,
         'rate' => 'float',
         'commission' => 'float',
-        'income' => 'float',
-        'company_income' => 'float',
     ];
 
     public function responsibleUser(): BelongsTo

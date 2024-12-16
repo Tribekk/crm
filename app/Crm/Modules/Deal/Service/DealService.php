@@ -154,8 +154,6 @@ class DealService
         $deal->has_been_in_analytics = $dto->hasBeenInAnalytics;
         $deal->rate = $dto->rate;
         $deal->commission = $dto->commission;
-        $deal->income = $dto->income;
-        $deal->company_income = $dto->company_income;
 
         $deal->save();
 

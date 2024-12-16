@@ -44,7 +44,7 @@ class PLAnalyticsResource extends JsonResource
             'source_type' => $this->source_type ? DealSourceType::from($this->source_type)->getTitle() : '-',
             'agent_fio' => $this->agent_fio,
             'client_type' => $this->client_type ? DealClientType::from($this->client_type)->getTitle() : '-',
-            'manager_commission' => $this->manager_commission,
+            'agent_commission' => $this->agent_commission,
             'paid_state' => $this->paid_state,
             'income' => $this->income,
             'manager_fio' => $this->manager_fio,

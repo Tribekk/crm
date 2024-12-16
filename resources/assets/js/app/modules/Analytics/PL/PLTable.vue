@@ -45,7 +45,7 @@
         <td>{{ item.source_type }}</td>
         <td>{{ item.agent_fio }}</td>
         <td>{{ item.client_type }}</td>
-        <td>{{ item.manager_commission | priceFilter }}</td>
+        <td>{{ item.agent_commission | priceFilter }}</td>
         <td>{{ item.paid_state }}</td>
         <td>{{ item.income | priceFilter }}</td>
         <td>{{ item.manager_fio }}</td>

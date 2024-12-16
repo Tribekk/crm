@@ -41,9 +41,6 @@ class SaveDealDto implements Arrayable
     public ?string $refusal_reason = null;
     public ?float $rate = null;
     public ?float $commission = null;
-    public ?float $income = null;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?float $company_income = null;
     public string $state;
     public Board $board;
     public Company $company;

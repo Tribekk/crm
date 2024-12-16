@@ -66,8 +66,6 @@ class SaveDealRequest extends FormRequest
             'department.id' => ['nullable', 'string', 'exists:departments,id'],
             'hasBeenInAnalytics' => ['boolean'],
             'issuedChannel' => ['nullable', 'string', Rule::in(DealIssuedChannel::plain())],
-            'issuedBank' => ['nullable', 'string', Rule::in(BankEnum::plain())],
-            'issuedPortal' => ['nullable', 'string', Rule::in(PortalEnum::plain())],
             'profileType' => ['nullable', 'string', Rule::in(DealProfileType::plain())],
             'rate' => ['nullable', 'numeric'],
             'commission' => ['nullable', 'numeric'],

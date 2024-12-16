@@ -11,11 +11,6 @@ use App\Crm\Enums\DealProfileType;
 use App\Crm\Enums\DealSourceType;
 use App\Enums\BankEnum;
 use App\Enums\PortalEnum;
-use App\Helpers\Helper;
-use App\Http\Resources\Entity\LicenseResource;
-use App\Http\Resources\Entity\PersonFullResource;
-use App\Http\Resources\Entity\Shareholder\Raw\ShareholderResource;
-use App\Models\Entity\FinancialData;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -41,7 +36,7 @@ class PLAnalyticsResource extends JsonResource
             'inn' => $this->inn,
             'product_type' => $this->product_type ? DealProductType::from($this->product_type)->getTitle() : '-',
             'paid_for' => $this->paid_for,
-            'issued_type' => $this->getIssued($this),
+            'issued_type' => $this->issued_channel ? DealIssuedChannel::from($this->issued_channel)->getTitle() : '-',
             'profile_type' => $this->profile_type ? DealProfileType::from($this->profile_type)->getTitle() : '-',
             'sum' => $this->sum,
             'rate' => $this->rate,
@@ -59,20 +54,4 @@ class PLAnalyticsResource extends JsonResource
             'company_income' => $this->company_income,
         ];
     }
-
-    /**
-     * @param $item
-     *
-     * @return string
-     */
-    private function getIssued($item): string
-    {
-        return match ($item->issued_channel) {
-            DealIssuedChannel::AGENT->value => DealIssuedChannel::AGENT->getTitle(),
-            DealIssuedChannel::BANK->value => ($item->issued_bank ? BankEnum::from($item->issued_bank)->title() : '-'),
-            DealIssuedChannel::PORTAL->value => ($item->issued_portal ? PortalEnum::from($item->issued_portal)->title() : '-'),
-            default => '-',
-        };
-    }
-
 }

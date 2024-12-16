@@ -13,8 +13,6 @@ class PaidDealAnalyticsRepository
        crm_deals.product_type,
        crm_deals.paid_for,
        crm_deals.issued_channel,
-       crm_deals.issued_bank,
-       crm_deals.issued_portal,
        crm_deals.profile_type,
        (crm_deals.exec_sum + crm_deals.credit_sum)::float  as sum,
        crm_deals.rate::float,

@@ -35,12 +35,6 @@ class SaveDealDto implements Arrayable
     #TODO: enum
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public ?string $issued_channel = null;
-    #TODO: enum
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $issued_bank = null;
-    #TODO: enum
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $issued_portal = null;
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public ?string $profile_type = null;
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]

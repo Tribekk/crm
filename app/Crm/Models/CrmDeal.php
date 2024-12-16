@@ -55,8 +55,6 @@ use Illuminate\Support\Collection;
  * @property ?integer                      $amo_crm_id               ИД сделки в АМО СРМ
  * @property ?Carbon                       $amo_crm_updated_at       Дата обновления из АМО СРМ
  * @property ?string                       $issued_channel           Канал выдачи выдачи
- * @property ?string                       $issued_bank              Банк выдачи
- * @property ?string                       $issued_portal            Портал выдачи
  * @property ?string                       $profile_type             ЛК выдачи
  * @property ?float                        $rate                     Тариф на банк/портал
  * @property ?float                        $commission               Сумма комиссионного вознаграждения
@@ -94,8 +92,6 @@ class CrmDeal extends Model implements EventableInterface
         'source_type' => DealSourceType::class,
         'source_channel' => DealSourceChannel::class,
         'issued_channel' => DealIssuedChannel::class,
-        'issued_bank' => BankEnum::class,
-        'issued_portal' => PortalEnum::class,
         'rate' => 'float',
         'commission' => 'float',
         'income' => 'float',

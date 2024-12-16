@@ -58,7 +58,7 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
                 $item->inn,
                 $item->product_type ? DealProductType::from($item->product_type)->getTitle() : '-',
                 Carbon::parse($item->paid_for)->format('d.m.Y'),
-                $this->getIssued($item),
+                $item->issued_channel ? DealIssuedChannel::from($item->issued_channel)->getTitle() : '-',
                 $item->profile_type ? DealProfileType::from($item->profile_type)->getTitle() : '-',
                 $item->sum,
                 $item->rate,
@@ -77,20 +77,5 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
             ], $this->bodyStyle);
         }
         $this->writer->close();
-    }
-
-    /**
-     * @param $item
-     *
-     * @return string
-     */
-    private function getIssued($item): string
-    {
-        return match ($item->issued_channel) {
-            DealIssuedChannel::AGENT->value => DealIssuedChannel::AGENT->getTitle(),
-            DealIssuedChannel::BANK->value => ($item->issued_bank ? BankEnum::from($item->issued_bank)->title() : '-'),
-            DealIssuedChannel::PORTAL->value => ($item->issued_portal ? PortalEnum::from($item->issued_portal)->title() : '-'),
-            default => '-',
-        };
     }
 }

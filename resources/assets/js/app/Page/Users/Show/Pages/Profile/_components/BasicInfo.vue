@@ -99,7 +99,6 @@
               option-key="title"
               value-key="timezone"
               :options="timezones"
-              autocomplete="off"
             />
           </div>
         </div>

@@ -25,13 +25,15 @@ class PaidDealAnalyticsRepository
        (crm_deals.commission - 1000)::float                 as income, -- Доход ФКЦ (commission - agent_commission)
        managers.fio                                         as manager_fio,
        500                                                  as manager_income, -- ЗП Менеджера
-       'Иванов Иван'                                        as leader_fio, -- ФИО Руководителя
+       leader.fio                                           as leader_fio, -- ФИО Руководителя
        500                                                  as leader_income, -- ЗП РОП
        ((crm_deals.commission - 1000) - 500 - 500)::float   as company_income -- Доходы компании ((commission - agent_commission) - manager_income - leader_income)
 FROM crm_deals
          JOIN crm_companies ON crm_companies.id = crm_deals.company_id
          JOIN entities ON entities.id = crm_companies.entity_id
          JOIN users as managers ON managers.id = crm_deals.manager_user_id
+         LEFT JOIN departments ON departments.id = managers.department_id
+         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
 WHERE crm_deals.state = 'PAID' AND crm_deals.paid_for >= :from AND crm_deals.paid_for <= :to
     ";
 

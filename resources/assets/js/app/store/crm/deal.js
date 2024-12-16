@@ -1,13 +1,16 @@
 import CrmService from "../../../api/CRM/CrmService";
 import _ from 'lodash';
+import {DealAgentPaymentStatus} from "@app/modules/CRM/Enum/EnumList";
 
 const getDefaultState = () => {
   return {
     deal: {},
     originalDeal: {},
     dealHistory: [],
+    dealAgents: [],
     board: {},
     assignableUsers: [],
+    agentUsers: [],
     dealBlueprint: {
       title: null,
       state: null,
@@ -31,6 +34,11 @@ const getDefaultState = () => {
       emails: [{value: null}],
       position: null,
     },
+    agentBlueprint: {
+      agent_id: null,
+      commission: 0,
+      payment_status: DealAgentPaymentStatus.PAID.id,
+    },
     dealAttachments: [],
     dealBids: [],
   }
@@ -44,10 +52,12 @@ export default {
   getters: {
     deal: state => state.deal,
     dealHistory: state => state.dealHistory,
+    dealAgents: state => state.dealAgents,
     board: state => state.board,
     isDealLoaded: state => Object.values(state.deal).length > 0,
     isBoardLoaded: state => state.board.id !== undefined,
     assignableUsers: state => state.assignableUsers,
+    agentUsers: state => state.agentUsers,
     isNewDeal: state => state.deal.id === undefined,
     isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal),
     dealAttachments: state => state.dealAttachments,
@@ -57,8 +67,10 @@ export default {
     fillDeal: (state, payload) => state.deal = payload,
     fillOriginalDeal: (state, payload) => state.originalDeal = payload,
     fillDealHistory: (state, payload) => state.dealHistory = payload,
+    fillDealAgents: (state, payload) => state.dealAgents = payload,
     fillBoard: (state, payload) => state.board = payload,
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
+    fillAgentUsers: (state, payload) => state.agentUsers = payload,
     fillDealFromBlueprint: state => {
       state.deal = _.cloneDeep(state.dealBlueprint)
       state.deal.state = state.board.states[0].id
@@ -73,6 +85,10 @@ export default {
     addContactFromBlueprint: state => {
       const contact = _.cloneDeep(state.contactBlueprint)
       state.deal.company.entity.contacts.push(contact)
+    },
+    addAgentFromBlueprint: state => {
+      const agent = _.cloneDeep(state.agentBlueprint)
+      state.dealAgents.push(agent)
     },
     deleteEntityContactByIndex: (state, index) => state.deal.company.entity.contacts.splice(index, 1),
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
@@ -89,12 +105,19 @@ export default {
     loadAssignableUsers({commit}) {
       return CrmService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
     },
+    loadAgentUsers({commit}) {
+      return CrmService.getAgentUsers().then(users => commit('fillAgentUsers', users));
+    },
     loadBoard({commit}, boardId) {
       return CrmService.getBoard(boardId).then(boards => commit('fillBoard', boards))
     },
     loadDealHistory({getters, commit}) {
       if (!getters.deal.id) return
       return CrmService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));
+    },
+    async loadDealAgents({getters, commit}) {
+      if (!getters.deal.id) return
+      return CrmService.getDealAgents(getters.deal.id).then(agents => commit('fillDealAgents', agents));
     },
     async saveDeal({commit, getters}) {
       let deal = null

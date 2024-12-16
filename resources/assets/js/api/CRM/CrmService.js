@@ -8,6 +8,11 @@ export default class CrmService {
       return Promise.resolve(response.data.data);
     })
   }
+  static async getAgentUsers() {
+    return await Server.get(`crm/v1/user/agent-users`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
   static async getAllStates() {
     return await Server.get(`crm/v1/boards/states`).then((response) => {
       return Promise.resolve(response.data.data);
@@ -127,6 +132,12 @@ export default class CrmService {
 
   static async createBid(dealId, data) {
     return await Server.post(`crm/v1/deal/${dealId}/bids`, data).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getDealAgents(dealId) {
+    return await Server.get(`crm/v1/deal/${dealId}/agents`).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

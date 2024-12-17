@@ -14,4 +14,6 @@ class UpdateUser
     public ?string $timezone;
     public ?string $phone;
     public ?string $password = null;
+    public ?string $departmentId = null;
+    public ?bool $isSeniority = false;
 }

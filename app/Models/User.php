@@ -41,6 +41,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string                      $timezone          Часовой пояс
  * @property string                      $department_id     Отдел
  * @property int                         $amo_crm_id        ИД пользователя в АМО СРМ
+ * @property boolean|null                $is_seniority      Признак: есть надбавка за выслугу
  *
  * @property-read AgentUser|null         $agent
  * @property-read EntityUser|null        $entityUser
@@ -69,6 +70,8 @@ class User extends Authenticatable
         'password',
         'notification_settings',
         'timezone',
+        'department_id',
+        'is_seniority',
     ];
 
     /**
@@ -91,6 +94,7 @@ class User extends Authenticatable
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'notification_settings' => 'array',
+        'is_seniority' => 'boolean',
     ];
 
     /**

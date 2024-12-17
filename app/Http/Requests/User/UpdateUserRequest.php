@@ -50,6 +50,8 @@ class UpdateUserRequest extends FormRequest
             'timezone' => ['nullable', 'timezone'],
             'password' => ['sometimes', 'nullable', 'string', 'min:6'],
             'passwordConfirmation' => ['required_with:password', 'nullable', 'string', 'min:6', 'same:password'],
+            'departmentId' => 'nullable|string',
+            'isSeniority' => 'nullable|boolean',
         ];
     }
 }

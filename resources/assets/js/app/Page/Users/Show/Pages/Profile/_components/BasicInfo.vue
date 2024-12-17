@@ -2,13 +2,12 @@
   <div class="w-100">
     <ValidationObserver ref="editUserForm">
       <div class="row">
-
         <div class="col-12 col-md-4">
           <div class="form-group">
             <label for="lastName">Фамилия</label>
             <validation-provider name="firstName" rules="required" v-slot="v">
               <input
-                v-model="user.lastName"
+                v-model="value.lastName"
                 :class="{_error:v.failed}"
                 :disabled="!isEditable"
                 rules="required"
@@ -26,7 +25,7 @@
             <label for="firstName">Имя</label>
             <validation-provider name="firstName" rules="required" v-slot="v">
               <input
-                v-model="user.firstName"
+                v-model="value.firstName"
                 :class="{_error:v.failed}"
                 :disabled="!isEditable"
                 rules="required"
@@ -43,7 +42,7 @@
           <div class="form-group">
             <label for="middleName">Отчество</label>
             <input
-              v-model="user.middleName"
+              v-model="value.middleName"
               :disabled="!isEditable"
               type="text"
               class="form-control"
@@ -56,7 +55,7 @@
           <div class="form-group">
             <label for="phone">Телефон</label>
             <input
-              v-model="user.phone"
+              v-model="value.phone"
               :disabled="!isEditable"
               type="text"
               class="form-control"
@@ -70,7 +69,7 @@
             <label for="email">Email</label>
             <validation-provider name="email" rules="required" v-slot="v">
               <input
-                v-model="user.email"
+                v-model="value.email"
                 :class="{_error:v.failed}"
                 :disabled="!isEditable"
                 id="email"
@@ -86,10 +85,11 @@
           <div class="col-12 col-md-6">
             <div class="form-group">
               <label>Пароль</label>
-              <validation-provider name="password" :rules='{ passwordSymbols: true, passwordLength: { min: 8, max: 20 } }' v-slot="v">
+              <validation-provider name="password"
+                                   :rules='{ passwordSymbols: true, passwordLength: { min: 8, max: 20 } }' v-slot="v">
                 <div class="input-group">
                   <input
-                    v-model="user.password"
+                    v-model="value.password"
                     :class="{_error:v.failed}"
                     class="form-control"
                     type="password"
@@ -103,10 +103,11 @@
           <div class="col-12 col-md-6">
             <div class="form-group">
               <label>Подтверждение пароля</label>
-              <validation-provider name="passwordConfirmation" :rules='{ passwordConfirmation: { password: user.password } }' v-slot="v">
+              <validation-provider name="passwordConfirmation"
+                                   :rules='{ passwordConfirmation: { password: value.password } }' v-slot="v">
                 <div class="input-group">
                   <input
-                    v-model="user.passwordConfirmation"
+                    v-model="value.passwordConfirmation"
                     :class="{_error:v.failed}"
                     type="password"
                     autocomplete="off"
@@ -118,20 +119,14 @@
             </div>
           </div>
         </div>
-        <div v-if="isEditable" class="flex gap-2 mt-4">
-            <button @click="saveMainInfo" class="btn btn-primary">Сохранить</button>
-            <button @click="resetForm" class="btn">Отмена</button>
-        </div>
       </div>
     </ValidationObserver>
   </div>
 </template>
 
 <script>
-import ApiUserService from "@/js/api/UserService";
-import { extend, localize } from 'vee-validate';
-import { ValidationProvider, ValidationObserver } from 'vee-validate';
-import { required } from 'vee-validate/dist/rules';
+import {extend, localize, ValidationObserver, ValidationProvider} from 'vee-validate';
+import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";
 import {passwordConfirmation, passwordLength, passwordSymbols} from "@app/util/validate/custom-rules";
@@ -146,7 +141,7 @@ extend('passwordSymbols', passwordSymbols);
 export default {
   name: 'BasicInfo',
   props: {
-    user: {
+    value: {
       required: true
     }
   },
@@ -156,64 +151,10 @@ export default {
     ValidationProvider,
     ValidationObserver
   },
-  data() {
-    return {
-      originUser: {},
-    }
-  },
-  created() {
-    this.originUser = {...this.user};
-  },
-  computed:{
-    isEditable(){
+  computed: {
+    isEditable() {
       return this.$store.getters['user/hasPermission'](['users.update'])
     },
-    timezones() {
-      let timezones = Intl.supportedValuesOf('timeZone');
-      return timezones.map((timezone) => {
-        return {
-          timezone: timezone,
-          gmt: this.getGMT(timezone),
-          title: `${timezone} - (${this.getGMT(timezone)})`,
-        }
-      })
-    },
-  },
-  methods: {
-    // получает GMT смещение, не уверен, что работает правильно
-    getGMT(timezone) {
-      return Intl.DateTimeFormat('ru', {
-        timeZoneName: "short",
-        timeZone: timezone,
-      })
-        .formatToParts()
-        .find((i) => i.type === "timeZoneName").value;
-    },
-    async saveMainInfo() {
-
-      const validationPassed = await this.$refs.editUserForm.validate();
-      if (!validationPassed) {
-        return;
-      }
-
-      this.$loader.show();
-      try {
-        const result = await ApiUserService.update(this.user.id, this.user);
-        if (result) {
-          this.originuser = { ...this.user, ...result };
-          this.$toast.success('Изменения сохранены');
-          this.$emit('update', this.originuser);
-        }
-      } catch(e) {
-        console.error(e);
-        this.$toast.error('Произошла ошибка');
-      }
-      this.$loader.hide();
-
-    },
-    async resetForm() {
-      this.user = {...this.originuser};
-    }
   },
 };
 </script>

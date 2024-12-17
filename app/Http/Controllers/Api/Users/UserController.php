@@ -87,7 +87,7 @@ final class UserController
     /**
      * Получить токен для авторизации
      *
-     * @param \App\Models\User $user
+     * @param User $user
      *
      * @return JsonResponse
      */
@@ -101,12 +101,11 @@ final class UserController
     /**
      * Изменить информацию о пользователе
      *
-     * @param \App\Models\User                          $user
-     * @param \App\Http\Requests\User\UpdateUserRequest $updateUserRequest
+     * @param User              $user
+     * @param UpdateUserRequest $updateUserRequest
      *
      * @return JsonResponse
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
      */
     public function update(User $user, UpdateUserRequest $updateUserRequest): JsonResponse
     {
@@ -119,11 +118,11 @@ final class UserController
     /**
      * Удалить пользователя
      *
-     * @param \App\Models\User $user
+     * @param User $user
      *
      *
      * @return JsonResponse
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      * @throws \ReflectionException
      */
     public function delete(User $user): JsonResponse
@@ -136,7 +135,7 @@ final class UserController
     /**
      * Заблокировать/разблокировать пользователя
      *
-     * @param \App\Models\User $user
+     * @param User $user
      *
      * @return JsonResponse
      */

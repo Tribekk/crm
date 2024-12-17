@@ -2,6 +2,7 @@
 
 namespace App\Modules\Analytics\Service\Report;
 
+use App\Crm\Enums\DealAgentPaymentStatus;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Enums\DealProductType;
@@ -67,7 +68,7 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
                 $item->agent_fio,
                 $item->client_type === DealClientType::PAYMENT_PERFORMED ? 'повтор' : '',
                 $item->agent_commission,
-                $item->paid_state,
+                $item->payment_status ? DealAgentPaymentStatus::from($item->payment_status)->getTitle() : '-',
                 $item->income,
                 $item->manager_fio,
                 $item->manager_income,

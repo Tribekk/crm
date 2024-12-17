@@ -1,5 +1,6 @@
 import CrmService from "../../../api/CRM/CrmService";
 import _ from 'lodash';
+import {DealAgentPaymentStatus} from "@app/modules/CRM/Enum/EnumList";
 
 const getDefaultState = () => {
   return {
@@ -8,6 +9,7 @@ const getDefaultState = () => {
     dealHistory: [],
     board: {},
     assignableUsers: [],
+    agentUsers: [],
     dealBlueprint: {
       title: null,
       state: null,
@@ -31,6 +33,11 @@ const getDefaultState = () => {
       emails: [{value: null}],
       position: null,
     },
+    agentBlueprint: {
+      agent_id: null,
+      commission: 0,
+      payment_status: DealAgentPaymentStatus.PAID.id,
+    },
     dealAttachments: [],
     dealBids: [],
   }
@@ -48,6 +55,7 @@ export default {
     isDealLoaded: state => Object.values(state.deal).length > 0,
     isBoardLoaded: state => state.board.id !== undefined,
     assignableUsers: state => state.assignableUsers,
+    agentUsers: state => state.agentUsers,
     isNewDeal: state => state.deal.id === undefined,
     isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal),
     dealAttachments: state => state.dealAttachments,
@@ -59,6 +67,7 @@ export default {
     fillDealHistory: (state, payload) => state.dealHistory = payload,
     fillBoard: (state, payload) => state.board = payload,
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
+    fillAgentUsers: (state, payload) => state.agentUsers = payload,
     fillDealFromBlueprint: state => {
       state.deal = _.cloneDeep(state.dealBlueprint)
       state.deal.state = state.board.states[0].id
@@ -74,6 +83,10 @@ export default {
       const contact = _.cloneDeep(state.contactBlueprint)
       state.deal.company.entity.contacts.push(contact)
     },
+    addAgentFromBlueprint: state => {
+      const agent = _.cloneDeep(state.agentBlueprint)
+      state.deal.agents.push(agent)
+    },
     deleteEntityContactByIndex: (state, index) => state.deal.company.entity.contacts.splice(index, 1),
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
     fillDealAttachments: (state, payload) => state.dealAttachments = payload,
@@ -88,6 +101,9 @@ export default {
     },
     loadAssignableUsers({commit}) {
       return CrmService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
+    },
+    loadAgentUsers({commit}) {
+      return CrmService.getAgentUsers().then(users => commit('fillAgentUsers', users));
     },
     loadBoard({commit}, boardId) {
       return CrmService.getBoard(boardId).then(boards => commit('fillBoard', boards))
@@ -142,6 +158,10 @@ export default {
       return CrmService.createBid(data.dealId, data).then(bid => {
         commit('pushDealBids', bid);
       })
+    },
+    toggleRemovableAgent: ({state}, agent) => {
+      const i = state.deal.agents.findIndex(a => a.agent_id === agent.agent_id);
+      state.deal.agents.splice(i, 1, { ...agent, removable: !agent.removable})
     },
   }
 }

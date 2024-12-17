@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Base\Http\Controllers;
 
+use App\Crm\Modules\Base\Http\Resources\AgentUserResource;
 use App\Crm\Modules\Base\Repository\UserRepository;
 use App\Crm\Modules\Base\Http\Resources\AssignableUserResource;
 use App\Http\ApiResponse;
@@ -13,5 +14,9 @@ class UserController extends Controller
     public function getDealAssignableUsers(UserRepository $repository): JsonResponse
     {
         return ApiResponse::success(AssignableUserResource::collection($repository->getAllEmployeesWithDepartments()));
+    }
+    public function getDealAgentUsers(UserRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(AgentUserResource::collection($repository->getAllAgents()));
     }
 }

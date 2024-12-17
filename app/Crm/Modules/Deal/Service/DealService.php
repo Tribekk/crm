@@ -3,6 +3,7 @@
 namespace App\Crm\Modules\Deal\Service;
 
 use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmDealAgent;
 use App\Crm\Modules\Company\Service\CompanyService;
 use App\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
 use App\Crm\Modules\Deal\Dto\AddAttachmentsFromCloud\AddAttachmentsDto as AddAttachmentsFromCloudDto;
@@ -156,6 +157,8 @@ class DealService
         $deal->commission = $dto->commission;
 
         $deal->save();
+
+        (new DealAgentService($deal))->sync($dto->agents);
 
         return $deal;
     }

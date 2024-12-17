@@ -43,6 +43,12 @@ class DealProfileType extends AbstractEnum {
   static RALNIKOVA = new DealProfileType('RALNIKOVA', 'ИП Ральникова')
 }
 
+class DealAgentPaymentStatus extends AbstractEnum {
+  static PAID = new DealAgentPaymentStatus('PAID', 'Оплачен')
+  static PART = new DealAgentPaymentStatus('PART', 'Частично оплачен')
+  static NOT = new DealAgentPaymentStatus('NOT', 'Не оплачен')
+}
+
 export {
   DealClientType,
   DealProductType,
@@ -50,4 +56,5 @@ export {
   DealIssuedChannel,
   DealSourceChannel,
   DealProfileType,
+  DealAgentPaymentStatus,
 }

@@ -11,8 +11,6 @@ use App\Crm\Enums\DealSourceType;
 use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
-use App\Enums\BankEnum;
-use App\Enums\PortalEnum;
 use App\Models\Department;
 use App\Models\Documents\DocumentFile;
 use App\Models\Traits\Taskable;
@@ -70,6 +68,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<Task>         $tasks
  * @property-read Collection<DocumentFile> $documents
  * @property-read Collection<CrmDealBid>   $bids
+ * @property-read Collection<CrmDealAgent> $dealAgents
  */
 class CrmDeal extends Model implements EventableInterface
 {
@@ -132,6 +131,11 @@ class CrmDeal extends Model implements EventableInterface
     public function bids(): HasMany
     {
         return $this->hasMany(CrmDealBid::class, 'crm_deal_id')->orderBy('created_at');
+    }
+
+    public function dealAgents(): HasMany
+    {
+        return $this->hasMany(CrmDealAgent::class, 'deal_id')->orderBy('created_at');
     }
 
     protected static function newFactory(): Factory

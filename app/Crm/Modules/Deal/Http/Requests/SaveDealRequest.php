@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Deal\Http\Requests;
 
+use App\Crm\Enums\DealAgentPaymentStatus;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Enums\DealProductType;
@@ -80,6 +81,12 @@ class SaveDealRequest extends FormRequest
             'company.entity.contacts.*.phones.*.value' => ['nullable', 'string'],
             'company.entity.contacts.*.emails.*.value' => ['nullable', 'string', 'email'],
             'company.entity.contacts.*.position' => ['nullable', 'string'],
+            'agents' => ['nullable', 'array'],
+            'agents.*.id' => ['nullable', 'string'],
+            'agents.*.agent_id' => ['nullable', 'string'],
+            'agents.*.commission' => ['nullable', 'numeric'],
+            'agents.*.payment_status' => ['nullable', 'string', Rule::in(DealAgentPaymentStatus::plain())],
+            'agents.*.removable' => ['nullable', 'boolean'],
         ];
     }
 
@@ -89,7 +96,6 @@ class SaveDealRequest extends FormRequest
         $currentUser = new CurrentUser();
         $currentUser->id = $this->user()->id;
         $dto->currentUser = $currentUser;
-
         return $dto;
     }
 

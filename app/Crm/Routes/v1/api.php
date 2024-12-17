@@ -11,6 +11,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
     Route::prefix('user')->group(function () {
         Route::get('assignable-users', [UserController::class, 'getDealAssignableUsers'])->name('crm.assignable-users');
+        Route::get('agent-users', [UserController::class, 'getDealAgentUsers'])->name('crm.agent-users');
     });
 
     Route::prefix('companies')->group(function () {
@@ -46,13 +47,13 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
     });
 
     Route::prefix('deals')->group(static function () {
-        Route::post('', [DealController::class, 'list'])->name('crm.deals.list');
+        Route::post('/', [DealController::class, 'list'])->name('crm.deals.list');
     });
 
     Route::prefix('deal')->name('crm.deal.')->group(static function () {
-        Route::post('', [DealController::class, 'createDeal'])->name('store');
+        Route::post('/', [DealController::class, 'createDeal'])->name('store');
         Route::prefix('{deal}')->group(static function () {
-            Route::get('', [DealController::class, 'show'])->name('show');
+            Route::get('/', [DealController::class, 'show'])->name('show');
             Route::get('history', [DealController::class, 'getHistory'])->name('history');
             Route::post('state', [DealController::class, 'changeState'])->name('change-state');
             Route::post('comment', [DealController::class, 'addComment'])->name('add-comment');
@@ -64,8 +65,8 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
                 Route::post('delete', [DealController::class, 'deleteAttachments'])->name('delete');
                 Route::get('{attachment}', [DealController::class, 'download'])->name('download');
             });
-            Route::delete('', [DealController::class, 'deleteDeal'])->name('destroy');
-            Route::patch('', [DealController::class, 'updateDeal'])->name('update');
+            Route::delete('/', [DealController::class, 'deleteDeal'])->name('destroy');
+            Route::patch('/', [DealController::class, 'updateDeal'])->name('update');
             Route::get('bids', [DealBidController::class, 'get'])->name('bids.get');
             Route::post('bids', [DealBidController::class, 'create'])->name('bids.create');
         });

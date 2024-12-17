@@ -23,4 +23,13 @@ class UserRepository extends AbstractRepository
             ->orderBy('users.created_at')
             ->get();
     }
+
+    public function getAllAgents(): Collection
+    {
+        return $this->getQuery()
+            ->select(['users.id', 'fio'])
+            ->where('users.type', UserTypeEnum::TYPE_AGENT)
+            ->orderBy('users.created_at')
+            ->get();
+    }
 }

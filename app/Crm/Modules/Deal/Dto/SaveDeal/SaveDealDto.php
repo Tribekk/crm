@@ -6,6 +6,7 @@ use App\Crm\Modules\Company\Dto\SaveCompanyDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use ClassTransformer\Attributes\WritingStyle;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 class SaveDealDto implements Arrayable
 {
@@ -49,6 +50,7 @@ class SaveDealDto implements Arrayable
     public ?DealUser $manager = null;
     public ?Department $department = null;
     public bool $hasBeenInAnalytics = false;
+    public array $agents;
 
     public function toSaveCompanyDto(): SaveCompanyDto
     {

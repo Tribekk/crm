@@ -5,7 +5,6 @@ use App\Crm\Modules\Bid\Http\Controllers\DealBidController;
 use App\Crm\Modules\Company\Http\Controllers\CompanyController;
 use App\Crm\Modules\Deal\Http\Controllers\DealController;
 use App\Crm\Modules\Boards\Http\Controllers\BoardController;
-use App\Crm\Modules\DealAgent\Http\Controllers\DealAgentController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => 'auth:sanctum'], static function () {
@@ -70,7 +69,6 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
             Route::patch('/', [DealController::class, 'updateDeal'])->name('update');
             Route::get('bids', [DealBidController::class, 'get'])->name('bids.get');
             Route::post('bids', [DealBidController::class, 'create'])->name('bids.create');
-            Route::get('agents', [DealAgentController::class, 'get'])->name('deal-agent.get');
         });
     });
 

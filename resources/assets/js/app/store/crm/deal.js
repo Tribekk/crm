@@ -7,7 +7,6 @@ const getDefaultState = () => {
     deal: {},
     originalDeal: {},
     dealHistory: [],
-    dealAgents: [],
     board: {},
     assignableUsers: [],
     agentUsers: [],
@@ -52,7 +51,6 @@ export default {
   getters: {
     deal: state => state.deal,
     dealHistory: state => state.dealHistory,
-    dealAgents: state => state.dealAgents,
     board: state => state.board,
     isDealLoaded: state => Object.values(state.deal).length > 0,
     isBoardLoaded: state => state.board.id !== undefined,
@@ -67,7 +65,6 @@ export default {
     fillDeal: (state, payload) => state.deal = payload,
     fillOriginalDeal: (state, payload) => state.originalDeal = payload,
     fillDealHistory: (state, payload) => state.dealHistory = payload,
-    fillDealAgents: (state, payload) => state.dealAgents = payload,
     fillBoard: (state, payload) => state.board = payload,
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
     fillAgentUsers: (state, payload) => state.agentUsers = payload,
@@ -88,7 +85,7 @@ export default {
     },
     addAgentFromBlueprint: state => {
       const agent = _.cloneDeep(state.agentBlueprint)
-      state.dealAgents.push(agent)
+      state.deal.agents.push(agent)
     },
     deleteEntityContactByIndex: (state, index) => state.deal.company.entity.contacts.splice(index, 1),
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
@@ -114,10 +111,6 @@ export default {
     loadDealHistory({getters, commit}) {
       if (!getters.deal.id) return
       return CrmService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));
-    },
-    async loadDealAgents({getters, commit}) {
-      if (!getters.deal.id) return
-      return CrmService.getDealAgents(getters.deal.id).then(agents => commit('fillDealAgents', agents));
     },
     async saveDeal({commit, getters}) {
       let deal = null
@@ -165,6 +158,10 @@ export default {
       return CrmService.createBid(data.dealId, data).then(bid => {
         commit('pushDealBids', bid);
       })
+    },
+    toggleRemovableAgent: ({state}, agent) => {
+      const i = state.deal.agents.findIndex(a => a.agent_id === agent.agent_id);
+      state.deal.agents.splice(i, 1, { ...agent, removable: !agent.removable})
     },
   }
 }

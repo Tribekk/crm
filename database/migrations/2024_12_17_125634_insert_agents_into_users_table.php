@@ -198,7 +198,6 @@ return new class extends Migration
             'Яковлев Антон Сергеевич',
         ];
         foreach ($agents as $i => $fio) {
-            $name = Helper::getFioClient($fio);
             $user = new User();
             $user->fio = $fio;
             $user->type = UserTypeEnum::TYPE_AGENT;

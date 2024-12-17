@@ -15,7 +15,7 @@
       </div>
       <div class="col-12">
         <div class="form-group">
-          <label for="position">Надбавка</label>
+          <label for="position">Надбавки</label>
           <yo-checkbox
             v-model="value.isSeniority"
             class="mt-5"

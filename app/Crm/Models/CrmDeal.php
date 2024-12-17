@@ -138,6 +138,11 @@ class CrmDeal extends Model implements EventableInterface
         return $this->hasMany(CrmDealAgent::class, 'deal_id')->orderBy('created_at');
     }
 
+    public function commission(): HasOne
+    {
+        return $this->hasOne(CrmDealCommission::class, 'deal_id');
+    }
+
     protected static function newFactory(): Factory
     {
         return DealFactory::new();

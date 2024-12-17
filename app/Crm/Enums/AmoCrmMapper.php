@@ -80,7 +80,7 @@ class AmoCrmMapper
     /**
      * @param string|null $name
      *
-     * @return DealSourceType
+     * @return DealSourceType|null
      */
     public static function getSourceType(?string $name): DealSourceType|null
     {

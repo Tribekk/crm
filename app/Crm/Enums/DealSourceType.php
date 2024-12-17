@@ -16,6 +16,10 @@ enum DealSourceType: string implements HasTitleInterface, PlainValuesInterface
     case COLD_DIAL = 'COLD_DIAL';
     case RECOMMENDATIONS = 'RECOMMENDATIONS';
     case TS = 'TS';
+    case AGENTS_ROP = 'AGENTS_ROP';
+    case TS_ROP = 'TS_ROP';
+    case RECOMMENDATIONS_ROP = 'RECOMMENDATIONS_ROP';
+    case DIRECT_ROP = 'DIRECT_ROP';
 
     public function getTitle(): string
     {
@@ -26,6 +30,10 @@ enum DealSourceType: string implements HasTitleInterface, PlainValuesInterface
             DealSourceType::COLD_DIAL => 'Холодный обзвон',
             DealSourceType::RECOMMENDATIONS => 'Рекомендации',
             DealSourceType::TS => 'ТС',
+            DealSourceType::AGENTS_ROP => 'Агент РОП',
+            DealSourceType::TS_ROP => 'ТС РОП',
+            DealSourceType::RECOMMENDATIONS_ROP => 'Рекомендации РОП',
+            DealSourceType::DIRECT_ROP => 'Прямой РОП',
         };
     }
 }

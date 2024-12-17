@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Analytics\Http\Resources;
 
+use App\Crm\Enums\DealAgentPaymentStatus;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Enums\DealProductType;
@@ -45,7 +46,7 @@ class PLAnalyticsResource extends JsonResource
             'agent_fio' => $this->agent_fio,
             'client_type' => $this->client_type ? DealClientType::from($this->client_type)->getTitle() : '-',
             'agent_commission' => $this->agent_commission,
-            'paid_state' => $this->paid_state,
+            'payment_status' => $this->payment_status ? DealAgentPaymentStatus::from($this->payment_status)->getTitle() : '-',
             'income' => $this->income,
             'manager_fio' => $this->manager_fio,
             'manager_income' => $this->manager_income,

@@ -16,6 +16,7 @@ enum DealProductType: string implements HasTitleInterface, PlainValuesInterface
     case KBG = 'KBG';
     case CREDIT = 'CREDIT';
     case TZ = 'TZ';
+    case INSURANCE = 'INSURANCE';
 
     public function getTitle(): string
     {
@@ -26,6 +27,7 @@ enum DealProductType: string implements HasTitleInterface, PlainValuesInterface
             DealProductType::KBG => 'КБГ',
             DealProductType::CREDIT => 'Кредит',
             DealProductType::TZ => 'ТЗ',
+            DealProductType::INSURANCE => 'Страховка',
         };
     }
 }

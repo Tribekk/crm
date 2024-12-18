@@ -42,11 +42,7 @@ class DealFullResource extends JsonResource
             'department' => new DepartmentResource($this->deal->department ?? new Department()),
             'issuedChannel' => $this->deal->issued_channel,
             'profileType' => $this->deal->profile_type,
-            'commission' => [
-                'rate' => round($this->deal->commission->rate, 2),
-                'commission' => round($this->deal->commission->commission, 2),
-                'budgetCompany' => round($this->deal->commission->budget_company, 2),
-            ],
+            'commission' => new CommissionResource($this->deal->commission),
             'agents' => DealAgentResource::collection($this->deal->dealAgents),
             // Для сокетов
             'tokenPublic' => $token['public'],

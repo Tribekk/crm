@@ -12,4 +12,6 @@ class CommissionDto implements Arrayable
     public ?float $budgetCompany = null;
     public ?float $rate = null;
     public ?float $commission = null;
+    public ?float $budget = null;
+    public string $budgetPaymentStatus;
 }

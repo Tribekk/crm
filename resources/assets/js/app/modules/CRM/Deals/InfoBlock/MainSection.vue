@@ -222,22 +222,37 @@
       <div class="text-xl text-gray-400 col-span-3">
         Комиссия
       </div>
-      <div class="col-span-3 text-gray-400">Тариф на банк/портал</div>
-      <div class="col-span-1">
+      <div class="col-span-2 text-gray-400">Тариф на банк/портал</div>
+      <div class="col-span-2">
         <yo-currency-input
           v-model="deal.commission.rate"
         />
       </div>
-      <div class="col-span-3 text-gray-400">Сумма комиссионного вознаграждения</div>
-      <div class="col-span-1">
+      <div class="col-span-2 text-gray-400">Сумма комиссионного вознаграждения</div>
+      <div class="col-span-2">
         <yo-currency-input
           v-model="deal.commission.commission"
         />
       </div>
-      <div class="col-span-3 text-gray-400">Бюджет на компанию</div>
-      <div class="col-span-1">
+      <div class="col-span-2 text-gray-400">Бюджет на компанию</div>
+      <div class="col-span-2">
         <yo-currency-input
           v-model="deal.commission.budgetCompany"
+        />
+      </div>
+      <div class="col-span-2 text-gray-400">Ананас</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.commission.budget"
+        />
+      </div>
+      <div class="col-span-2 text-gray-400">Статус оплаты ананаса</div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.commission.budgetPaymentStatus"
+          :list="DealBudgetPaymentStatus.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите статус"
         />
       </div>
     </div>
@@ -320,7 +335,8 @@ import {
   DealSourceChannel,
   DealIssuedChannel,
   DealProfileType,
-  DealAgentPaymentStatus
+  DealAgentPaymentStatus,
+  DealBudgetPaymentStatus
 } from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
@@ -378,6 +394,7 @@ export default {
       DealIssuedChannel,
       DealProfileType,
       DealAgentPaymentStatus,
+      DealBudgetPaymentStatus,
       DealProductType,
       IssuedPortal,
       companies: [],

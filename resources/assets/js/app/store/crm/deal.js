@@ -1,6 +1,6 @@
 import CrmService from "../../../api/CRM/CrmService";
 import _ from 'lodash';
-import {DealAgentPaymentStatus} from "@app/modules/CRM/Enum/EnumList";
+import {DealAgentPaymentStatus, DealBudgetPaymentStatus} from "@app/modules/CRM/Enum/EnumList";
 
 const getDefaultState = () => {
   return {
@@ -27,6 +27,8 @@ const getDefaultState = () => {
         rate: null,
         commission: null,
         budgetCompany: null,
+        budget: null,
+        budgetPaymentStatus: DealBudgetPaymentStatus.PAID.id,
       },
       responsibleUser: {id: null},
       manager: {id: null},

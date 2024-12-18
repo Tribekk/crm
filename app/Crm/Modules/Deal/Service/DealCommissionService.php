@@ -66,7 +66,7 @@ class DealCommissionService
      */
     private function getIncome(): float
     {
-        return max($this->commission->commission - $this->commission->agents_commission, 0);
+        return $this->commission->commission - $this->commission->agents_commission;
     }
 
     /**

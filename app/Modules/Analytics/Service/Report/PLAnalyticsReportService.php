@@ -71,9 +71,9 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
                 $item->payment_status ? DealAgentPaymentStatus::from($item->payment_status)->getTitle() : '-',
                 $item->income,
                 $item->manager_fio,
-                $item->manager_income,
+                $item->income_manager,
                 $item->leader_fio,
-                $item->leader_income,
+                $item->income_leader,
                 $item->company_income
             ], $this->bodyStyle);
         }

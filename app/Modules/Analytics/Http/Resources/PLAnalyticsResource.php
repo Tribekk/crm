@@ -49,9 +49,9 @@ class PLAnalyticsResource extends JsonResource
             'payment_status' => $this->payment_status ? DealAgentPaymentStatus::from($this->payment_status)->getTitle() : '-',
             'income' => $this->income,
             'manager_fio' => $this->manager_fio,
-            'manager_income' => $this->manager_income,
+            'income_manager' => $this->income_manager,
             'leader_fio' => $this->leader_fio,
-            'leader_income' => $this->leader_income,
+            'income_leader' => $this->income_leader,
             'company_income' => $this->company_income,
         ];
     }

@@ -20,14 +20,14 @@ class PaidDealAnalyticsRepository
        crm_deals.source_type,
        agent.fio as agent_fio, -- ФИО Агента
        crm_deals.client_type,
-       da.commission::float as agent_commission, -- Комиссионное вознаграждение агента/клиента
-       da.payment_status, -- Статус оплаты агенту/клиенту
-       (crm_deal_commissions.commission - da.commission)::float as income, -- Доход ФКЦ (commission - agent_commission)
+       crm_deal_agents.commission::float as agent_commission, -- Комиссионное вознаграждение агента/клиента
+       crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
+       crm_deal_commissions.income::float as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
        managers.fio as manager_fio,
-       500 as manager_income, -- ЗП Менеджера
+       crm_deal_commissions.income_manager, -- ЗП Менеджера
        leader.fio as leader_fio, -- ФИО Руководителя
-       500 as leader_income, -- ЗП РОП
-       ((crm_deal_commissions.commission - da.commission) - 500 - 500)::float as company_income -- Доходы компании ((commission - agent_commission) - manager_income - leader_income)
+       crm_deal_commissions.income_leader, -- ЗП РОП
+       crm_deal_commissions.net_income::float as company_income -- Доходы компании (income - income_manager - income_leader)
 FROM crm_deals
          JOIN crm_companies ON crm_companies.id = crm_deals.company_id
          JOIN entities ON entities.id = crm_companies.entity_id
@@ -35,8 +35,8 @@ FROM crm_deals
          LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
          LEFT JOIN departments ON departments.id = managers.department_id
          LEFT JOIN users as leader ON leader.id = departments.leader_user_id
-         LEFT JOIN crm_deal_agents as da ON da.deal_id = crm_deals.id
-         LEFT JOIN users as agent ON agent.id = da.agent_id
+         LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
+         LEFT JOIN users as agent ON agent.id = crm_deal_agents.agent_id
 WHERE crm_deals.state = 'PAID' AND crm_deals.paid_for >= :from AND crm_deals.paid_for <= :to
     ";
 

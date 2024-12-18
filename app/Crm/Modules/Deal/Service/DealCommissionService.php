@@ -2,17 +2,23 @@
 
 namespace App\Crm\Modules\Deal\Service;
 
+use App\Crm\Enums\ActiveClientState;
+use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealCommission;
 use App\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
+use Illuminate\Contracts\Database\Query\Builder;
+use Illuminate\Support\Collection;
 
 class DealCommissionService
 {
     private CrmDealCommission $commission;
 
-    private CONST MANAGER_PERCENT = 10;
-    private CONST SENIORITY_MANAGER_PERCENT = 25;
-    private CONST LEADER_PERCENT = 8;
+    private const MANAGER_PERCENT = 10;
+    private const SENIORITY_MANAGER_PERCENT = 25;
+    private const SENIORITY_MANAGER_INCREASED_PERCENT = 30;
+    private const LEADER_PERCENT = 8;
+    private const LEADER_INCREASED_PERCENT = 13;
 
     public function __construct(
         private readonly CrmDeal $deal
@@ -74,7 +80,71 @@ class DealCommissionService
         if (!($this->deal->manager->is_seniority ?? false)) {
             return $this->commission->income * (self::MANAGER_PERCENT / 100);
         }
-        return $this->commission->income * (self::SENIORITY_MANAGER_PERCENT / 100);
+        return $this->isIncreasedPercent()
+            ? $this->commission->income * (self::SENIORITY_MANAGER_INCREASED_PERCENT / 100)
+            : $this->commission->income * (self::SENIORITY_MANAGER_PERCENT / 100);
+    }
+
+    /**
+     * Есть ли по сделке повышенный процент
+     *
+     * @return bool
+     */
+    private function isIncreasedPercent(): bool
+    {
+        // Если источник: любой из РОП
+        if (in_array($this->deal->source_type, [
+                DealSourceType::AGENTS_ROP,
+                DealSourceType::DIRECT_ROP,
+                DealSourceType::RECOMMENDATIONS_ROP,
+                DealSourceType::TS_ROP,
+            ])) {
+            return false;
+        }
+        // Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии,
+        // что не было выплат агенту
+        if (in_array($this->deal->source_type, [
+                DealSourceType::DIRECT,
+                DealSourceType::RECOMMENDATIONS,
+                DealSourceType::COLD_DIAL,
+                DealSourceType::TS,
+                DealSourceType::ENTRY_22,
+            ]) && empty($this->commission->agents_commission)) {
+            return true;
+        }
+        // Если для данного агента первая сделка по клиенту уже была и агент ничего себе не взял
+        if ($this->isEmptyAgentCommissionForFirstDeal()) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Ищем первую сделку для этого агента/агентов по данному клиенту
+     * и проверяем, взял ли он/они себе комиссию
+     *
+     * @return bool
+     */
+    private function isEmptyAgentCommissionForFirstDeal(): bool
+    {
+        foreach ($this->deal->dealAgents as $agent)
+        {
+            /** @var CrmDeal $firstDeal */
+            $firstDeal = $agent->deal()
+                ->with(['company'])
+                ->where('state', ActiveClientState::PAID->value)
+                ->whereHas('company', function (Builder $query) {
+                    $query->where('inn', $this->deal->company->inn);
+                    $query->where('ogrn', $this->deal->company->ogrn);
+                })
+                ->whereNot('id', $this->deal->id)
+                ->orderBy('paid_for')
+                ->first();
+            if (!$firstDeal || !empty($firstDeal->commission->agents_commission)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -83,6 +153,15 @@ class DealCommissionService
      */
     private function getIncomeLeader(): float
     {
+        // Если источник: любой из РОП
+        if (in_array($this->deal->source_type, [
+            DealSourceType::AGENTS_ROP,
+            DealSourceType::DIRECT_ROP,
+            DealSourceType::RECOMMENDATIONS_ROP,
+            DealSourceType::TS_ROP,
+        ])) {
+            return $this->commission->income * (self::LEADER_INCREASED_PERCENT / 100);
+        }
         return $this->commission->income * (self::LEADER_PERCENT / 100);
     }
 

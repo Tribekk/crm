@@ -20,9 +20,14 @@ class DealSourceType extends AbstractEnum {
   static AGENTS = new DealProductType('AGENTS', 'Агенты')
   static DIRECT = new DealProductType('DIRECT', 'Прямой')
   static ENTRY = new DealProductType('ENTRY', 'Вход')
+  static ENTRY_22 = new DealProductType('ENTRY_22', 'Вход до 2022')
   static COLD_DIAL = new DealProductType('COLD_DIAL', 'Холодный обзвон')
   static RECOMMENDATIONS = new DealProductType('RECOMMENDATIONS', 'Рекомендации')
   static TS = new DealProductType('TS', 'ТС')
+  static AGENTS_ROP = new DealProductType('AGENTS_ROP', 'Агент РОП')
+  static TS_ROP = new DealProductType('TS_ROP', 'ТС РОП')
+  static RECOMMENDATIONS_ROP = new DealProductType('RECOMMENDATIONS_ROP', 'Рекомендации РОП')
+  static DIRECT_ROP = new DealProductType('DIRECT_ROP', 'Прямой РОП')
 }
 
 class DealIssuedChannel extends AbstractEnum {

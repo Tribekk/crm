@@ -21,8 +21,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property ?float                   $commission                  Сумма комиссионного вознаграждения
  * @property ?float                   $budget                      Бюджет на нас - "ананас"
  * @property ?DealBudgetPaymentStatus $budget_payment_status       Статус оплаты "ананаса"
+ * @property ?float                   $income                      Доход
  * @property ?float                   $income_manager              Доход менеджера
  * @property ?float                   $income_leader               Доход руководителя
+ * @property ?float                   $net_income                  Чистый доход
  *
  * @property-read CrmDeal             $deal
  */
@@ -41,8 +43,10 @@ class CrmDealCommission extends Model implements EventableInterface
         'commission' => 'float',
         'budget' => 'float',
         'budget_payment_status' => DealBudgetPaymentStatus::class,
+        'income' => 'float',
         'income_manager' => 'float',
         'income_leader' => 'float',
+        'net_income' => 'float',
     ];
 
     public function deal(): BelongsTo

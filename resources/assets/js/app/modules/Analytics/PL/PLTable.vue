@@ -49,9 +49,9 @@
         <td>{{ item.payment_status }}</td>
         <td>{{ item.income | priceFilter }}</td>
         <td>{{ item.manager_fio }}</td>
-        <td>{{ item.manager_income | priceFilter }}</td>
+        <td>{{ item.income_manager | priceFilter }}</td>
         <td>{{ item.leader_fio }}</td>
-        <td>{{ item.leader_income | priceFilter }}</td>
+        <td>{{ item.income_leader | priceFilter }}</td>
         <td>{{ item.company_income | priceFilter }}</td>
       </tr>
       </tbody>

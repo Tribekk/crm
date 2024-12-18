@@ -8,7 +8,6 @@ use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealCommission;
 use App\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
 use Illuminate\Contracts\Database\Query\Builder;
-use Illuminate\Support\Collection;
 
 class DealCommissionService
 {

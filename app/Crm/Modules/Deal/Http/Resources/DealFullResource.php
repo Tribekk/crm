@@ -27,8 +27,6 @@ class DealFullResource extends JsonResource
             'title' => $this->deal->title,
             'execSum' => round($this->deal->exec_sum, 2),
             'creditSum' => round($this->deal->credit_sum, 2),
-            'budgetCompany' => round($this->deal->budget_company, 2),
-            'budgetAgent' => round($this->deal->budget_agent, 2),
             'clientType' => $this->deal->client_type,
             'productType' => $this->deal->product_type,
             'sourceType' => $this->deal->source_type,
@@ -44,8 +42,11 @@ class DealFullResource extends JsonResource
             'department' => new DepartmentResource($this->deal->department ?? new Department()),
             'issuedChannel' => $this->deal->issued_channel,
             'profileType' => $this->deal->profile_type,
-            'rate' => round($this->deal->rate, 2),
-            'commission' => round($this->deal->commission, 2),
+            'commission' => [
+                'rate' => round($this->deal->commission->rate, 2),
+                'commission' => round($this->deal->commission->commission, 2),
+                'budgetCompany' => round($this->deal->commission->budget_company, 2),
+            ],
             'agents' => DealAgentResource::collection($this->deal->dealAgents),
             // Для сокетов
             'tokenPublic' => $token['public'],

@@ -99,7 +99,7 @@ class DealRepository extends AbstractRepository
     private function getAllWithRelationsBuilder(): Builder
     {
         return $this->getQuery()
-            ->with(['company.entity', 'board', 'responsibleUser']);
+            ->with(['company.entity', 'board', 'responsibleUser', 'commission']);
     }
 
     /**
@@ -158,10 +158,14 @@ class DealRepository extends AbstractRepository
             $builder->whereIn('crm_deals.source_channel', $filter['source_channels']);
         }
         if (!empty($filter['budget_company_from'])) {
-            $builder->where('crm_deals.budget_company', '>', $filter['budget_company_from']);
+            $builder->whereHas('commission', function (Builder $query) use ($filter) {
+                $query->where('budget_company', '>', $filter['budget_company_from']);
+            });
         }
         if (!empty($filter['budget_company_to'])) {
-            $builder->where('crm_deals.budget_company', '<=', $filter['budget_company_to']);
+            $builder->whereHas('commission', function (Builder $query) use ($filter) {
+                $query->where('budget_company', '<=', $filter['budget_company_from']);
+            });
         }
         if (!empty($filter['sum_from'])) {
             $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) > ?', [$filter['sum_from']]);

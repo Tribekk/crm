@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
@@ -38,8 +39,6 @@ use Illuminate\Support\Collection;
  * @property ?string                       $purchase_number          Номер закупки
  * @property ?float                        $exec_sum                 Сумма БГ
  * @property ?float                        $credit_sum               Сумма кредита
- * @property ?float                        $budget_company           Бюджет на компанию
- * @property ?float                        $budget_agent             Бюджет на агента
  * @property ?DealClientType               $client_type              Тип клиента
  * @property ?DealProductType              $product_type             Вид БГ
  * @property ?DealSourceType               $source_type              Источник
@@ -54,8 +53,6 @@ use Illuminate\Support\Collection;
  * @property ?Carbon                       $amo_crm_updated_at       Дата обновления из АМО СРМ
  * @property ?string                       $issued_channel           Канал выдачи выдачи
  * @property ?string                       $profile_type             ЛК выдачи
- * @property ?float                        $rate                     Тариф на банк/портал
- * @property ?float                        $commission               Сумма комиссионного вознаграждения
  *
  * @property-read CrmCompany               $company
  * @property-read CrmBoard                 $board
@@ -69,6 +66,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<DocumentFile> $documents
  * @property-read Collection<CrmDealBid>   $bids
  * @property-read Collection<CrmDealAgent> $dealAgents
+ * @property-read CrmDealCommission        $commission
  */
 class CrmDeal extends Model implements EventableInterface
 {
@@ -82,15 +80,11 @@ class CrmDeal extends Model implements EventableInterface
     protected $casts = [
         'exec_sum' => 'float',
         'credit_sum' => 'float',
-        'budget_company' => 'float',
-        'budget_agent' => 'float',
         'client_type' => DealClientType::class,
         'product_type' => DealProductType::class,
         'source_type' => DealSourceType::class,
         'source_channel' => DealSourceChannel::class,
         'issued_channel' => DealIssuedChannel::class,
-        'rate' => 'float',
-        'commission' => 'float',
     ];
 
     public function responsibleUser(): BelongsTo

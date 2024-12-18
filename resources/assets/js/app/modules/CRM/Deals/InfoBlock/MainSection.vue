@@ -33,18 +33,6 @@
           placeholder="Выберите ответственного"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Бюджет на компанию</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.budgetCompany"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Бюджет на агента</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.budgetAgent"
-        />
-      </div>
       <div class="col-span-1 text-gray-400">
         Тип клиента
       </div>
@@ -177,13 +165,19 @@
       <div class="col-span-1 text-gray-400">Тариф на банк/портал</div>
       <div class="col-span-2">
         <yo-currency-input
-          v-model="deal.rate"
+          v-model="deal.commission.rate"
         />
       </div>
       <div class="col-span-1 text-gray-400">Сумма комиссионного вознаграждения</div>
       <div class="col-span-2">
         <yo-currency-input
-          v-model="deal.commission"
+          v-model="deal.commission.commission"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Бюджет на компанию</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.commission.budgetCompany"
         />
       </div>
     </div>

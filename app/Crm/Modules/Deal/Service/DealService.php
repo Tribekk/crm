@@ -138,8 +138,6 @@ class DealService
         $deal->title = $dto->title;
         $deal->exec_sum = $dto->exec_sum;
         $deal->credit_sum = $dto->credit_sum;
-        $deal->budget_company = $dto->budget_company;
-        $deal->budget_agent = $dto->budget_agent;
         $deal->client_type = $dto->client_type;
         $deal->product_type = $dto->product_type;
         $deal->source_type = $dto->source_type;
@@ -153,10 +151,14 @@ class DealService
         $deal->manager_user_id = $dto->manager->id ?? null;
         $deal->department_id = $dto->department->id ?? null;
         $deal->has_been_in_analytics = $dto->hasBeenInAnalytics;
-        $deal->rate = $dto->rate;
-        $deal->commission = $dto->commission;
 
         $deal->save();
+
+        // комиссия
+        $deal->commission->rate = $dto->commission->rate;
+        $deal->commission->commission = $dto->commission->commission;
+        $deal->commission->budget_company = $dto->commission->budgetCompany;
+        $deal->commission->save();
 
         (new DealAgentService($deal))->sync($dto->agents);
 

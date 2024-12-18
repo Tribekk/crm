@@ -17,10 +17,6 @@ class SaveDealDto implements Arrayable
     public ?float $exec_sum = null;
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public ?float $credit_sum = null;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?float $budget_company = null;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?float $budget_agent = null;
     #TODO: enum
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public ?string $client_type = null;
@@ -40,8 +36,6 @@ class SaveDealDto implements Arrayable
     public ?string $profile_type = null;
     #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
     public ?string $refusal_reason = null;
-    public ?float $rate = null;
-    public ?float $commission = null;
     public string $state;
     public Board $board;
     public Company $company;
@@ -51,6 +45,7 @@ class SaveDealDto implements Arrayable
     public ?Department $department = null;
     public bool $hasBeenInAnalytics = false;
     public array $agents;
+    public Commission $commission;
 
     public function toSaveCompanyDto(): SaveCompanyDto
     {

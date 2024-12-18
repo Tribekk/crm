@@ -12,8 +12,6 @@ use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
-use App\Enums\BankEnum;
-use App\Enums\PortalEnum;
 use App\Enums\UserTypeEnum;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
@@ -46,7 +44,6 @@ class SaveDealRequest extends FormRequest
             'execSum' => ['nullable', 'numeric'],
             'creditSum' => ['nullable', 'numeric'],
             'budgetCompany' => ['nullable', 'numeric'],
-            'budgetAgent' => ['nullable', 'numeric'],
             'clientType' => ['nullable', 'string', Rule::in(DealClientType::plain())],
             'productType' => ['nullable', 'string', Rule::in(DealProductType::plain())],
             'sourceType' => ['nullable', 'string', Rule::in(DealSourceType::plain())],
@@ -68,8 +65,10 @@ class SaveDealRequest extends FormRequest
             'hasBeenInAnalytics' => ['boolean'],
             'issuedChannel' => ['nullable', 'string', Rule::in(DealIssuedChannel::plain())],
             'profileType' => ['nullable', 'string', Rule::in(DealProfileType::plain())],
-            'rate' => ['nullable', 'numeric'],
-            'commission' => ['nullable', 'numeric'],
+            'commission' => ['required', 'array'],
+            'commission.rate' => ['nullable', 'numeric'],
+            'commission.commission' => ['nullable', 'numeric'],
+            'commission.budgetCompany' => ['nullable', 'numeric'],
             'company.entity.inn' => ['required', 'string', new InnRule()],
             'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
             'company.entity.fullName' => ['required', 'string'],

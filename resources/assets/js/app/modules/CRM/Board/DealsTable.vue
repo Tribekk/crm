@@ -226,7 +226,6 @@ export default {
           value: 'budgetCompany',
           map: deal => priceFilter(deal.budgetCompany)
         },
-        budgetAgent: {label: 'Бюджет на агента', value: 'budgetAgent', map: deal => priceFilter(deal.budgetAgent)},
         clientType: {label: 'Тип клиента', value: 'clientType', map: deal => DealClientType[deal.clientType].title},
         execSum: {label: 'Сумма БГ', value: 'execSum', map: deal => priceFilter(deal.execSum)},
         creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum)},

@@ -27,8 +27,6 @@ class DealResource extends JsonResource
             'title' => $this->deal->title,
             'execSum' => round($this->deal->exec_sum, 2),
             'creditSum' => round($this->deal->credit_sum, 2),
-            'budgetCompany' => round($this->deal->budget_company, 2),
-            'budgetAgent' => round($this->deal->budget_agent, 2),
             'clientType' => $this->deal->client_type,
             'productType' => $this->deal->product_type,
             'sourceType' => $this->deal->source_type,
@@ -42,6 +40,9 @@ class DealResource extends JsonResource
             'board' => new BoardResource($this->deal->board),
             'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
             'tasks' => DealTaskResource::collection($this->deal->tasks),
+            'rate' => round($this->deal->commission->rate, 2),
+            'commission' => round($this->deal->commission->commission, 2),
+            'budgetCompany' => round($this->deal->commission->budget_company, 2),
         ];
     }
 }

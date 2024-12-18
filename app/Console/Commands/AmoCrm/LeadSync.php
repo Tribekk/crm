@@ -9,6 +9,7 @@ use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmDealCommission;
 use App\Crm\Models\CrmEntity;
 use App\Enums\UserTypeEnum;
 use App\Helpers\Helper;
@@ -118,8 +119,6 @@ class LeadSync extends Command
             $deal->title = $lead->name;
             $deal->responsible_user_id = $responsibleUser->id;
             $deal->creator_user_id = $creatorUser->id ?? $responsibleUser->id;
-            $deal->budget_company = $lead->price;
-            $deal->budget_agent = $lead->price;
             $deal->client_type = $this->getClientType($lead);
             $deal->purchase_number = $this->getFieldValue($lead, 'Номер закупки');
             $deal->exec_sum = $this->getFieldValue($lead, 'Сумма банковской гарантии');
@@ -144,6 +143,16 @@ class LeadSync extends Command
             $deal->amo_crm_id = $lead->id;
             $deal->amo_crm_updated_at = $updatedAt;
             $deal->save();
+
+            $commission = $deal->commission;
+            if (!$commission) {
+                $commission = CrmDealCommission::create([
+                    'deal_id' => $deal->id
+                ]);
+            }
+            $commission->budget_company = $lead->price;
+            $commission->save();
+
             $this->line(PHP_EOL);
         }
     }

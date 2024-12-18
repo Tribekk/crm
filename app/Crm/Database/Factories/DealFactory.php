@@ -39,8 +39,6 @@ class DealFactory extends Factory
             'title' => $this->faker->randomElement($titles),
             'exec_sum' => $execSum,
             'credit_sum' => $creditSum,
-            'budget_company' => $this->faker->randomFloat(10_000, 1_000_000),
-            'budget_agent' => $this->faker->randomFloat(10_000, 1_000_000),
             'client_type' => $this->faker->randomElement(DealClientType::plain()),
             'product_type' => $this->faker->randomElement(DealProductType::plain()),
             'source_type' => $this->faker->randomElement(DealSourceType::plain()),

@@ -33,8 +33,9 @@ class EntrySourceTypeDealsRepository extends AbstractDealAnalyticsRepository
                    (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum,
-                   SUM(crm_deals.budget_company) as budget_company
+                   SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
+            LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             WHERE source_type = 'ENTRY' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID'
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_paid_new_returned_client as (
@@ -42,8 +43,9 @@ class EntrySourceTypeDealsRepository extends AbstractDealAnalyticsRepository
                    (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum,
-                   SUM(crm_deals.budget_company) as budget_company
+                   SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
+            LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             WHERE source_type = 'ENTRY' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID' AND client_type IN ('NEW_CLIENT', 'RETURNED_CLIENT')
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_paid_payment_performed as (
@@ -51,8 +53,9 @@ class EntrySourceTypeDealsRepository extends AbstractDealAnalyticsRepository
                    (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum,
-                   SUM(crm_deals.budget_company) as budget_company
+                   SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
+            LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             WHERE source_type = 'ENTRY' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID' AND client_type = 'PAYMENT_PERFORMED'
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         )

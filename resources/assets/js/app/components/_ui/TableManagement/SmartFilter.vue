@@ -164,7 +164,6 @@ export default {
   methods: {
     setFilter() {
       if (this.disabled) return
-      console.log('setFilter')
       if (!this.canSetFilter) {
         this.$emit('change', {});
       }
@@ -200,7 +199,6 @@ export default {
         }
         return {filter: key, value}
       });
-      console.log('queryFilter')
       this.setFilter();
     },
   },

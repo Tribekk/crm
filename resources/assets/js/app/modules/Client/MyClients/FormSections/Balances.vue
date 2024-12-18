@@ -179,7 +179,6 @@ export default {
             ) {
               this.fields[quarterKey].verified = true
               value = this.prefillBalances[quarter.year][`code_${field.code}`]
-              console.log(value)
             }
 
             this.$set(this.fields[quarterKey], field.code, value)

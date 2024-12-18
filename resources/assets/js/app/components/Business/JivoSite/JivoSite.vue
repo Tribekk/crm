@@ -40,12 +40,6 @@ export default {
   },
   created() {
     this.telegramBot = window.jivo_config?.joint?.tg?.botname ?? null
-    /*window.jivo_onMessageReceived = (res = null) => {
-      console.log('jivo_onMessageReceived');
-    }
-    window.jivo_onAccept = (res = null) => {
-      console.log('jivo_onAccept');
-    }*/
   },
   methods: {
     openChat() {

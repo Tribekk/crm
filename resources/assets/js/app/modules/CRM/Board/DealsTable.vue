@@ -304,7 +304,7 @@ export default {
         total: 0,
         lastPage: 0
       },
-      debounce: null,
+      debounce: _.debounce(this.loadDeals, 300, {trailing: true}),
     }
   },
   async mounted() {
@@ -323,7 +323,6 @@ export default {
     await this.loadAssignableUsers();
     await this.loadDepartments();
     await this.loadDeals();
-    this.debounce = _.debounce(this.loadDeals, 300, {trailing: true});
   },
   computed: {
     ...mapGetters({

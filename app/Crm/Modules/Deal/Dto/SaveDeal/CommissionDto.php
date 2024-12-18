@@ -5,7 +5,7 @@ namespace App\Crm\Modules\Deal\Dto\SaveDeal;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
 
-class Commission implements Arrayable
+class CommissionDto implements Arrayable
 {
     use ArrayableDTO;
 

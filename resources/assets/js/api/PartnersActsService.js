@@ -30,7 +30,6 @@ export default class ApiPartnersActsService {
    * @returns {*}
    */
   static savePartnerActConfigForMonth(config) {
-    console.log(config)
     return Server.post(`/reports/release/month-config/${config.reportMonth}`, config)
       .then(response => response.data.data);
   }

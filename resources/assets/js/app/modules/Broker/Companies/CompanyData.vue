@@ -318,7 +318,6 @@ export default {
             return;
           }
           if (this.company.taxes[0][item] && this.company.taxes[0][item] > 0) {
-            console.log(item + ' - ' + this.company.taxes[0][item]);
             sum += parseFloat(this.company.taxes[0][item]);
           }
         })

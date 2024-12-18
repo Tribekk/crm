@@ -124,8 +124,6 @@ export default {
       let result = []
       let prevStatus = null;
       this.history.forEach((item, key) => {
-        console.log(item, key);
-
         if (item.event !== 'change-bid-status') {
           result.push(item)
           return;

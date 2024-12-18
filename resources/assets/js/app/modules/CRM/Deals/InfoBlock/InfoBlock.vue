@@ -5,7 +5,7 @@
   >
     <div class="overflow-y-auto inputs-section h-full">
       <div class="p-4 bg-primary">
-        <div class="text-xl">{{ deal.title }}</div>
+        <div class="text-xl">{{ deal.title ?? 'Новая сделка' }}</div>
         <div
           v-if="deal.id"
           class="mt-2"

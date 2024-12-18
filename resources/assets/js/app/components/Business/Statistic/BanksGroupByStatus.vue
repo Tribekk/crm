@@ -108,7 +108,6 @@ export default {
             }
           )
         })
-      console.log(Object.keys(this.statistic).length);
       let height = Object.keys(this.statistic).length * 110;
       this.charHeight = height + 'px'
       this.show = true;

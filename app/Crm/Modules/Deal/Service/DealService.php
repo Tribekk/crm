@@ -151,16 +151,12 @@ class DealService
         $deal->manager_user_id = $dto->manager->id ?? null;
         $deal->department_id = $dto->department->id ?? null;
         $deal->has_been_in_analytics = $dto->hasBeenInAnalytics;
-
         $deal->save();
 
-        // комиссия
-        $deal->commission->rate = $dto->commission->rate;
-        $deal->commission->commission = $dto->commission->commission;
-        $deal->commission->budget_company = $dto->commission->budgetCompany;
-        $deal->commission->save();
-
         (new DealAgentService($deal))->sync($dto->agents);
+        (new DealCommissionService($deal))->calc($dto->commission);
+
+        $deal->refresh();
 
         return $deal;
     }

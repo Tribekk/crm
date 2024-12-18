@@ -349,7 +349,6 @@ export default {
       return count > 100 ? '99+' : count;
     },
     taxCountStyle() {
-      console.log(this.companyData.scoring);
       const taxArrearsCheck = (this.companyData.scoring).find(check => check.name === 'TaxArrearsCheck');
       if (!taxArrearsCheck) {
         return 'badge badge-secondary  item-count';

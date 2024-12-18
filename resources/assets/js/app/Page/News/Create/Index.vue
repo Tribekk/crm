@@ -121,7 +121,6 @@ export default {
 
       ApiNewsService.store(form)
         .then(result => {
-          console.log(result);
           this.$toast.success('Новость добавлена');
           this.$router.push({'name': 'news-index'})
         })

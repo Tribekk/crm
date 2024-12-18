@@ -320,7 +320,6 @@ window.onload = function() {
           window.ui.layoutActions.scrollToElement(document.getElementById('operations-tag-'+key))
         };
         Object.keys(opperations[key].operations).forEach(item=>{
-          console.log('tag'+key+opperations[key].operations[item].operation.operationId);
           document.getElementById('tag'+key+opperations[key].operations[item].operation.operationId).onclick=()=>{
             window.ui.layoutActions.show(["operations", key,opperations[key].operations[item].operation.operationId],true)
             window.ui.layoutActions.scrollToElement( document.getElementById('operations-'+key+'-'+opperations[key].operations[item].operation.operationId))

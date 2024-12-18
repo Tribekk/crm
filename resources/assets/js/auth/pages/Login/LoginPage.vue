@@ -86,7 +86,6 @@ export default {
       AuthorizationService.loginUser(this.client.email, this.client.password).then((result) => {
         window.location.href = '/'
       }).catch(error => {
-        console.log(error);
         if (error.status === 400) {
           const message = error.data?.errors?.message
             ?? error.data?.data?.message

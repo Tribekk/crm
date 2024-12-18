@@ -66,7 +66,7 @@
           </tbody>
         </table>
       </div>
-      
+
       <div v-if="activeTab === 2" class="full-data-table">
         <h5>Body</h5>
         <table>
@@ -84,7 +84,7 @@
           </tbody>
         </table>
       </div>
-      
+
       <div v-if="activeTab === 3" class="full-data-table">
         <h5>Form params</h5>
         <table>
@@ -102,7 +102,7 @@
           </tbody>
         </table>
       </div>
-      
+
       <div v-if="activeTab === 4" class="full-data-table">
         <h5>Response</h5>
         <table>
@@ -127,7 +127,7 @@
         />
       </div>
     </div>
-  
+
   </div>
 </template>
 
@@ -143,9 +143,6 @@ export default {
       activeTab: 0,
     };
   },
-  created() {
-    console.log(this.node);
-  }
 };
 </script>
 
@@ -153,21 +150,21 @@ export default {
 table {
   width: 100%;
   border: 1px solid black;
-  
+
   td {
     padding: 10px 15px;
   }
-  
+
   thead tr {
     background: #445688;
   }
-  
+
   tbody tr {
-    
+
     &:nth-child(even) {
       background-color: #292a31;
     }
-    
+
   }
 }
 </style>

@@ -94,7 +94,6 @@ export default {
 
     getEntity() {
       this.$server.get(`/entity/${ this.entityId }`).then((response) => {
-        console.log(response)
         this.entity = {...response.data.data};
       }).catch((error) => {
         console.warn(error);

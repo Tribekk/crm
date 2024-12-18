@@ -159,30 +159,6 @@
     </div>
 
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="text-xl text-gray-400 col-span-3">
-        Комиссия
-      </div>
-      <div class="col-span-1 text-gray-400">Тариф на банк/портал</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.commission.rate"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Сумма комиссионного вознаграждения</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.commission.commission"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Бюджет на компанию</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.commission.budgetCompany"
-        />
-      </div>
-    </div>
-
-    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Агенты
         <span @click="addAgent" class="pointer" v-tooltip="{content:'Добавить агента к сделке'}">
@@ -240,6 +216,30 @@
           </span>
         </div>
       </template>
+    </div>
+
+    <div class="p-4 mt-2 grid grid-cols-4 gap-2">
+      <div class="text-xl text-gray-400 col-span-3">
+        Комиссия
+      </div>
+      <div class="col-span-3 text-gray-400">Тариф на банк/портал</div>
+      <div class="col-span-1">
+        <yo-currency-input
+          v-model="deal.commission.rate"
+        />
+      </div>
+      <div class="col-span-3 text-gray-400">Сумма комиссионного вознаграждения</div>
+      <div class="col-span-1">
+        <yo-currency-input
+          v-model="deal.commission.commission"
+        />
+      </div>
+      <div class="col-span-3 text-gray-400">Бюджет на компанию</div>
+      <div class="col-span-1">
+        <yo-currency-input
+          v-model="deal.commission.budgetCompany"
+        />
+      </div>
     </div>
 
     <search-company :value="deal.company.entity" @change="companyOnChange"/>

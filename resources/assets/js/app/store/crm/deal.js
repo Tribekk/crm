@@ -23,9 +23,15 @@ const getDefaultState = () => {
           contacts: [],
         },
       },
+      commission: {
+        rate: null,
+        commission: null,
+        budgetCompany: null,
+      },
       responsibleUser: {id: null},
       manager: {id: null},
       department: {id: null},
+      agents: [],
     },
     contactBlueprint: {
       fio: null,

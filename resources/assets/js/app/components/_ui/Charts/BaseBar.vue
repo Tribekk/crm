@@ -2,7 +2,7 @@
   <v-chart
     :option="option"
   />
- 
+
 </template>
 
 <script>
@@ -83,9 +83,6 @@ export default {
   created() {
     this.getChart();
   },
-  mounted() {
-    console.log(this.option.series[0]);
-  }
 }
 </script>
 

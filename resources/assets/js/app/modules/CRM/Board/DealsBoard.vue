@@ -100,12 +100,11 @@ export default {
       },
       onlyMyDealsFilter: false,
       searchFilter: null,
-      debounce: null,
+      debounce: _.debounce(this.reload, 300, {trailing: true}),
     };
   },
   async mounted() {
     this.init();
-    this.debounce = _.debounce(this.reload, 300, {trailing: true});
   },
   methods: {
     ...mapActions({

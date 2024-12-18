@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string                   $id
  * @property string                   $deal_id                     ИД сделки
  * @property ?float                   $budget_company              Бюджет на компанию
+ * @property ?float                   $agents_commission           Суммарная комиссия агентов
  * @property ?float                   $rate                        Тариф на банк/портал
  * @property ?float                   $commission                  Сумма комиссионного вознаграждения
  * @property ?float                   $budget                      Бюджет на нас - "ананас"

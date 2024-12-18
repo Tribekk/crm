@@ -45,7 +45,7 @@ class SaveDealDto implements Arrayable
     public ?Department $department = null;
     public bool $hasBeenInAnalytics = false;
     public array $agents;
-    public Commission $commission;
+    public CommissionDto $commission;
 
     public function toSaveCompanyDto(): SaveCompanyDto
     {

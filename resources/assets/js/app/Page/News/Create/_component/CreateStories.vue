@@ -168,9 +168,7 @@ export default {
   props: ['news'],
   methods: {
     onFileChange256(e) {
-      console.log('onFileChange256');
       const file = e.target.files[0];
-      console.log(file);
       let image = URL.createObjectURL(file);
       this.news.banners.size_256x256 = {
         blob: image,
@@ -179,7 +177,6 @@ export default {
       };
     },
     onFileChangeBackground(e) {
-      console.log('onFileChangeBackground');
       const file = e.target.files[0];
       let image = URL.createObjectURL(file);
       this.news.banners.background = {

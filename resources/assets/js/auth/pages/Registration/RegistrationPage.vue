@@ -182,8 +182,6 @@ export default {
           window.location.href = '/'
         })
         .catch(error => {
-          console.log('error');
-          console.log(error);
           if (error.response.data.errors) {
             this.$refs.registrationForm.setErrors(error.response.data.errors);
           } else if (error.response.data.message) {

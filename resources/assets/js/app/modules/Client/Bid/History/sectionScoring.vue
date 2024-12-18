@@ -136,7 +136,6 @@ export default {
     },
 
     getPrescoringHeaderClass(row) {
-      console.log(row)
       if (!row.failed_factors || !row.failed_factors.length) {
         return 'bg-success';
       }

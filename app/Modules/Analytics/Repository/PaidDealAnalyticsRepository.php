@@ -51,7 +51,24 @@ WHERE crm_deals.state = 'PAID'
      */
     public function analytics(FilterDTO $filter): array
     {
-        $result = DB::select($this->select, [
+        $query = $this->select;
+        if (!empty($filter->getManagers())) {
+            $managers = $filter->getImplodeManagers();
+            $query .= "AND crm_deals.manager_user_id IN ($managers)";
+        }
+        if (!empty($filter->getLeaders())) {
+            $leaders = $filter->getImplodeLeaders();
+            $query .= "AND leader.id IN ($leaders)";
+        }
+        if (!empty($filter->getProfileTypes())) {
+            $types = $filter->getImplodeProfileTypes();
+            $query .= "AND crm_deals.profile_type IN ($types)";
+        }
+        if (!empty($filter->getIssuedTypes())) {
+            $types = $filter->getImplodeIssuedTypes();
+            $query .= "AND crm_deals.issued_channel IN ($types)";
+        }
+        $result = DB::select($query, [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
         ]);

@@ -9,33 +9,18 @@ use Kreait\Firebase\Contract\Auth;
 
 class FilterDTO
 {
-    private string|null $from = null;
-    private string|null $to = null;
+    protected string|null $from = null;
+    protected string|null $to = null;
 
-    private array $managers = [];
+    protected array $managers = [];
+
+    protected array $leaders = [];
+    protected array $profileTypes = [];
+    protected array $issuedTypes = [];
 
     public function __construct(?array $filter = null)
     {
-        if (!empty($filter['year']) && !empty($filter['month'])) {
-            $this->from = "{$filter['year']}-{$filter['month']}-01 00:00:00";
-            $this->to = Carbon::parse($this->from)->endOfMonth()->format('Y-m-d H:i:s');
-        } elseif (!empty($filter['period'])) {
-            $period = Helper::periodToDateConverter(
-                PeriodsEnum::from($filter['period']['type']),
-                $filter['period']['from'],
-                $filter['period']['to']
-            );
-            $this->from = $period[0]->format('Y-m-d H:i:s');
-            $this->to = $period[1]->format('Y-m-d H:i:s');;
-        }
-        if (!empty($filter['managers'] ?? null)) {
-            $this->managers = $filter['managers']['selected'] ?? [];
-            if ($filter['managers']['type'] === 'all') {
-                $this->managers = [];
-            } elseif ($filter['managers']['type'] === 'my') {
-                $this->managers = auth()->user() ? [auth()->user()->id] : [];
-            }
-        }
+
     }
 
     public function getFrom(): string|null
@@ -53,8 +38,38 @@ class FilterDTO
         return $this->managers;
     }
 
+    public function getLeaders(): array
+    {
+        return $this->leaders;
+    }
+
+    public function getProfileTypes(): array
+    {
+        return $this->profileTypes;
+    }
+
+    public function getIssuedTypes(): array
+    {
+        return $this->issuedTypes;
+    }
+
     public function getImplodeManagers(): string
     {
         return implode(',', array_map(fn($item) => "'$item'", $this->managers));
+    }
+
+    public function getImplodeLeaders(): string
+    {
+        return implode(',', array_map(fn($item) => "'$item'", $this->leaders));
+    }
+
+    public function getImplodeProfileTypes(): string
+    {
+        return implode(',', array_map(fn($item) => "'$item'", $this->profileTypes));
+    }
+
+    public function getImplodeIssuedTypes(): string
+    {
+        return implode(',', array_map(fn($item) => "'$item'", $this->issuedTypes));
     }
 }

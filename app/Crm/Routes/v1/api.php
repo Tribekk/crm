@@ -11,6 +11,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
     Route::prefix('user')->group(function () {
         Route::get('assignable-users', [UserController::class, 'getDealAssignableUsers'])->name('crm.assignable-users');
+        Route::get('leader-users', [UserController::class, 'getLeaderUsers'])->name('leader-users');
         Route::get('agent-users', [UserController::class, 'getDealAgentUsers'])->name('crm.agent-users');
     });
 

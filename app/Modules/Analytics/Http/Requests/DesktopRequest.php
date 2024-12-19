@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Http\Requests;
 
 use App\Enums\PeriodsEnum;
+use App\Modules\Analytics\Dto\DesktopFilterDTO;
 use App\Modules\Analytics\Dto\FilterDTO;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
@@ -38,9 +39,9 @@ class DesktopRequest extends FormRequest
         ]);
     }
 
-    public function transform(): FilterDTO
+    public function transform(): DesktopFilterDTO
     {
-        return new FilterDTO([
+        return new DesktopFilterDTO([
             'period' => $this->get('period'),
             'managers' => $this->get('managers'),
         ]);

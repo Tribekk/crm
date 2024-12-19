@@ -20,7 +20,7 @@
           class="flex-1"
           :disabled="disabled"
         />
-        <template v-if="item.filter && list[item.filter].type">
+        <template v-if="item.filter && !!list[item.filter]">
           <yo-select
             v-if="list[item.filter].type === 'select' || list[item.filter].type === 'select-checkbox'"
             :list="list[item.filter].options"
@@ -146,7 +146,7 @@ export default {
     },
     filter() {
       let filter = {};
-      this.items.filter(item => item.value !== null && String(item.value).trim() !== '').forEach((item) => {
+      this.items.filter(item => item.value !== null && String(item.value).trim() !== '' && !!this.list[item.filter]).forEach((item) => {
         if (this.list[item.filter].type === 'select-checkbox') {
           filter[item.value] = true;
           return 1;

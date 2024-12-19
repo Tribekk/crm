@@ -113,34 +113,6 @@ export default {
       show: [],
     };
   },
-  methods: {
-    isShow(department) {
-      return this.show.includes(department.title);
-    },
-    showDepartment(department) {
-      if (this.isShow(department)) {
-        return;
-      }
-      this.show.push(department.title);
-    },
-    hideDepartment(department) {
-      if (!this.isShow(department)) {
-        return;
-      }
-      const i = this.show.indexOf(department.title);
-      this.show.splice(i, 1);
-    },
-    getRouteLink(query = {}) {
-      return {
-        name: 'crm-deals',
-        query: { ...query,
-          from: this.from,
-          to: this.to,
-          source_types: 'ENTRY'
-        }
-      };
-    },
-  },
 }
 </script>
 

@@ -8,6 +8,11 @@ export default class CrmService {
       return Promise.resolve(response.data.data);
     })
   }
+  static async getLeaderUsers() {
+    return await Server.get(`crm/v1/user/leader-users`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
   static async getAgentUsers() {
     return await Server.get(`crm/v1/user/agent-users`).then((response) => {
       return Promise.resolve(response.data.data);

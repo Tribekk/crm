@@ -15,6 +15,12 @@ class UserController extends Controller
     {
         return ApiResponse::success(AssignableUserResource::collection($repository->getAllEmployeesWithDepartments()));
     }
+
+
+    public function getLeaderUsers(UserRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(AssignableUserResource::collection($repository->getAllLeaderWithDepartments()));
+    }
     public function getDealAgentUsers(UserRepository $repository): JsonResponse
     {
         return ApiResponse::success(AgentUserResource::collection($repository->getAllAgents()));

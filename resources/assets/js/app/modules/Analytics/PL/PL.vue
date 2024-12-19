@@ -23,6 +23,16 @@
           {{ month.title }}
         </button>
       </div>
+      <div class="mt text-right">
+        <smart-filter
+          @change="filterChange"
+          :list="filterList"
+          :disabled="loading"
+          ref="smartFilter"
+          name="crm.tasks"
+          class="mt-4"
+        />
+      </div>
       <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
@@ -37,13 +47,16 @@ import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
 import PLTable from "@app/modules/Analytics/PL/PLTable.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";
-import {MonthsEnum} from "@/js/api/Enums/EnumList";
+import {MonthsEnum, TaskStatus} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import CreatedBidsTable from "@app/modules/Analytics/CreatedBids/CreatedBidsTable.vue";
+import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
+import {DealProfileType, DealIssuedChannel} from "@app/modules/CRM/Enum/EnumList";
+import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "PL",
-  components: {CreatedBidsTable, PLTable, YoSelect, ReturnRoute},
+  components: {SmartFilter, CreatedBidsTable, PLTable, YoSelect, ReturnRoute},
   data() {
     return {
       filter: {
@@ -54,14 +67,19 @@ export default {
       years: [
         2023, 2024, 2025
       ],
+      loading: false,
       items: [],
+      managersList: [],
+      leadersList: [],
     };
   },
-  created() {
+  async created() {
     if (localStorage.getItem('analytics.filter')) {
       this.filter = JSON.parse(localStorage.getItem('analytics.filter'));
     }
     this.getData();
+    this.managersList = await CrmService.getAssignableUsers();
+    this.leadersList = await CrmService.getLeaderUsers();
   },
   computed: {
     isEmpty() {
@@ -76,12 +94,47 @@ export default {
     to() {
       return moment(this.from).endOf('month').format('YYYY-MM-DD');
     },
+    filterList() {
+      return {
+        // по менеджеру, по РОП, по ЛК выдачи и по Банк/портал
+        managers: {
+          label: 'Менеджер',
+          value: 'managers',
+          type: 'multiselect',
+          options: Object.values(this.managersList).map(user => {
+            return { value: user.id, label: user.fio };
+          }),
+        },
+        leaders: {
+          label: 'РОП',
+          value: 'leaders',
+          type: 'multiselect',
+          options: Object.values(this.leadersList).map(user => {
+            return { value: user.id, label: user.fio };
+          }),
+        },
+        profileTypes: {
+          label: 'ЛК выдачи',
+          value: 'profileTypes',
+          type: 'multiselect',
+          options: DealProfileType.forSelect(),
+        },
+        issuedTypes: {
+          label: 'Банк/портал',
+          value: 'issuedTypes',
+          type: 'multiselect',
+          options: DealIssuedChannel.forSelect(),
+        },
+      };
+    },
   },
   methods: {
     async getData() {
+      this.loading = true;
       this.$loader.show();
       this.items = await ApiAnalytics.getPL(this.filter) ?? [];
       this.$loader.hide();
+      this.loading = false;
     },
     changeYear() {
       localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
@@ -92,6 +145,11 @@ export default {
         ...this.filter,
         month
       };
+      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
+      this.getData();
+    },
+    filterChange(value) {
+      this.filter = {...value, year: this.filter.year, month: this.filter.month };
       localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
       this.getData();
     },

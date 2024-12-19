@@ -3,27 +3,32 @@
     <table class="table table-analytics">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <td>Период</td>
-        <td>Компания</td>
-        <td>ИНН</td>
-        <td>Продукт</td>
-        <td>Дата выдачи продукта</td>
-        <td>Банк/портал</td>
-        <td>ЛК выдачи</td>
-        <td>Сумма, руб.</td>
-        <td>Тариф на банк/портал, руб.</td>
-        <td>Сумма комиссионного вознаграждения, руб.</td>
-        <td>Источник поступления заявки</td>
-        <td>Наименование агента/клиента</td>
-        <td>Первичная/повторная сделка</td>
-        <td>Комиссионное вознаграждение агента/клиента, руб.</td>
-        <td>Статус оплаты агенту/клиенту</td>
-        <td>Доход ФКЦ, руб.</td>
-        <td>ФИО Менеджера</td>
-        <td>ЗП Менеджера, руб.</td>
-        <td>ФИО Руководителя</td>
-        <td>ЗП РОП, руб.</td>
-        <td>Доходы компании, руб.</td>
+        <td rowspan="2">Период</td>
+        <td rowspan="2">Компания</td>
+        <td rowspan="2">ИНН</td>
+        <td rowspan="2">Продукт</td>
+        <td rowspan="2">Дата выдачи продукта</td>
+        <td rowspan="2">Банк/портал</td>
+        <td rowspan="2">ЛК выдачи</td>
+        <td rowspan="2">Сумма, руб.</td>
+        <td rowspan="2">Тариф на банк/портал, руб.</td>
+        <td rowspan="2">Сумма комиссионного вознаграждения, руб.</td>
+        <td rowspan="2">Источник поступления заявки</td>
+        <td rowspan="2">Первичная/повторная сделка</td>
+        <td :colspan="maxAgentsCount * 3">Агенты</td>
+        <td rowspan="2">Доход ФКЦ, руб.</td>
+        <td rowspan="2">ФИО Менеджера</td>
+        <td rowspan="2">ЗП Менеджера, руб.</td>
+        <td rowspan="2">ФИО Руководителя</td>
+        <td rowspan="2">ЗП РОП, руб.</td>
+        <td rowspan="2">Доходы компании, руб.</td>
+      </tr>
+      <tr class="bg-second-0">
+        <template v-for="i in maxAgentsCount">
+          <td>ФИО агента/клиента</td>
+          <td>Комиссионное вознаграждение, руб.</td>
+          <td>Статус оплаты, руб.</td>
+        </template>
       </tr>
       </thead>
       <tbody>
@@ -43,10 +48,12 @@
         <td>{{ item.rate | priceFilter }}</td>
         <td>{{ item.commission | priceFilter }}</td>
         <td>{{ item.source_type }}</td>
-        <td>{{ item.agent_fio }}</td>
         <td>{{ item.client_type }}</td>
-        <td>{{ item.agent_commission | priceFilter }}</td>
-        <td>{{ item.payment_status }}</td>
+        <template v-for="i in maxAgentsCount">
+          <td>{{ item.agents[i - 1]?.agent_fio ?? '' }}</td>
+          <td>{{ (item.agents[i - 1]?.agent_commission ?? '') | priceFilter }}</td>
+          <td>{{ item.agents[i - 1]?.payment_status ?? '' }}</td>
+        </template>
         <td>{{ item.income | priceFilter }}</td>
         <td>{{ item.manager_fio }}</td>
         <td>{{ item.income_manager | priceFilter }}</td>
@@ -73,7 +80,10 @@ export default {
     },
     DealSourceChannel() {
       return DealSourceChannel
-    }
+    },
+    maxAgentsCount() {
+      return Math.max(...this.items.map(item => item.agents_count));
+    },
   },
   props: {
     items: {

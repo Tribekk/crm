@@ -7,27 +7,28 @@ use Illuminate\Support\Facades\DB;
 
 class PaidDealAnalyticsRepository
 {
-    protected string $select = "SELECT TO_CHAR(crm_deals.paid_for, 'YYYY-MM-01') as period,
+    protected string $select = "SELECT crm_deals.id,
+       TO_CHAR(crm_deals.paid_for, 'YYYY-MM-01') as period,
        entities.full_name,
        entities.inn,
        crm_deals.product_type,
        crm_deals.paid_for,
        crm_deals.issued_channel,
        crm_deals.profile_type,
-       (crm_deals.exec_sum + crm_deals.credit_sum)::float as sum,
-       crm_deal_commissions.rate::float, -- Тариф на банк/портал
-       crm_deal_commissions.commission::float, -- Сумма комиссионного вознаграждения
+       (crm_deals.exec_sum + crm_deals.credit_sum) as sum,
+       crm_deal_commissions.rate, -- Тариф на банк/портал
+       crm_deal_commissions.commission, -- Сумма комиссионного вознаграждения
        crm_deals.source_type,
-       agent.fio as agent_fio, -- ФИО Агента
        crm_deals.client_type,
-       crm_deal_agents.commission::float as agent_commission, -- Комиссионное вознаграждение агента/клиента
+       agent.fio as agent_fio, -- ФИО Агента
+       crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
        crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
-       crm_deal_commissions.income::float as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
+       crm_deal_commissions.income as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
        managers.fio as manager_fio,
        crm_deal_commissions.income_manager, -- ЗП Менеджера
        leader.fio as leader_fio, -- ФИО Руководителя
        crm_deal_commissions.income_leader, -- ЗП РОП
-       crm_deal_commissions.net_income::float as company_income -- Доходы компании (income - income_manager - income_leader)
+       crm_deal_commissions.net_income as company_income -- Доходы компании (income - income_manager - income_leader)
 FROM crm_deals
          JOIN crm_companies ON crm_companies.id = crm_deals.company_id
          JOIN entities ON entities.id = crm_companies.entity_id
@@ -50,9 +51,39 @@ WHERE crm_deals.state = 'PAID'
      */
     public function analytics(FilterDTO $filter): array
     {
-        return DB::select($this->select, [
+        $result = DB::select($this->select, [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
         ]);
+        return collect($result)->groupBy(['id'])->map(function($items) {
+            return [
+                'id' => $items[0]->id,
+                'period' => $items[0]->period,
+                'full_name' => $items[0]->full_name,
+                'inn' => $items[0]->inn,
+                'product_type' => $items[0]->product_type,
+                'paid_for' => $items[0]->paid_for,
+                'issued_channel' => $items[0]->issued_channel,
+                'profile_type' => $items[0]->profile_type,
+                'sum' => $items[0]->sum,
+                'rate' => $items[0]->rate,
+                'commission' => $items[0]->commission,
+                'source_type' => $items[0]->source_type,
+                'client_type' => $items[0]->client_type,
+                'income' => $items[0]->income,
+                'manager_fio' => $items[0]->manager_fio,
+                'income_manager' => $items[0]->income_manager,
+                'leader_fio' => $items[0]->leader_fio,
+                'income_leader' => $items[0]->income_leader,
+                'company_income' => $items[0]->company_income,
+                'agents' => collect($items)->map(function ($item) {
+                    return [
+                        'agent_fio' => $item->agent_fio,
+                        'agent_commission' => $item->agent_commission,
+                        'payment_status' => $item->payment_status,
+                    ];
+                })->toArray()
+            ];
+        })->values()->toArray();
     }
 }

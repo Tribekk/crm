@@ -153,7 +153,6 @@ class AnalyticsController extends Controller
      *
      * @return void
      * @throws IOException
-     * @throws InvalidArgumentException
      * @throws WriterNotOpenedException
      */
     public function getPLReport(
@@ -163,7 +162,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            collect($repository->analytics($request->transform()))->toArray(),
+            $repository->analytics($request->transform()),
             'P&L'
         );
     }

@@ -8,32 +8,15 @@ use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealProfileType;
 use App\Crm\Enums\DealSourceType;
-use App\Enums\BankEnum;
-use App\Enums\PortalEnum;
 use Carbon\Carbon;
-use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
 use OpenSpout\Writer\Exception\WriterNotOpenedException;
 
 class PLAnalyticsReportService extends AbstractAnalyticsReportService
 {
-    protected array $width = [
-        20, 30, 20,
-        15, 15, 15, 15, 15, 20,
-        20, 20, 20, 20, 25, 15,
-        20, 20, 20, 20, 20, 20
-    ];
+    protected array $width = [];
 
-    protected array $headers = [
-        [
-            "Период", "Компания", "ИНН",
-            "Продукт", "Дата выдачи продукта", "Банк/портал", "ЛК выдачи", "Сумма, руб.", "Тариф на банк/портал, руб.",
-            "Сумма комиссионного вознаграждения, руб.", "Источник поступления заявки", "Наименование агента/клиента",
-            "Первичная/повторная сделка", "Комиссионное вознаграждение агента/клиента, руб.",
-            "Статус оплаты агенту/клиенту",
-            "Доход ФКЦ, руб.", "ФИО Менеджера", "ЗП Менеджера, руб.", "ФИО Руководителя", "ЗП РОП, руб.", "Доходы компании, руб."
-        ],
-    ];
+    protected array $headers = [];
 
     /**
      * Скачать отчет
@@ -42,41 +25,115 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
      * @param string $name
      *
      * @throws IOException
-     * @throws InvalidArgumentException
      * @throws WriterNotOpenedException
      */
     public function download(array $data, string $name): void
     {
         $this->setFilename($name);
         $this->writer->openToBrowser($this->filename);
+
+        $maxAgentCount = $this->maxAgentsCount($data);
+
+        $this->columnsWidth($maxAgentCount);
         $this->setColumnsWidth();
+
+        $this->setHeader($maxAgentCount);
         $this->addHead();
 
         foreach ($data as $item) {
-            $this->addRow([
-                Carbon::parse($item->period)->format('m.Y'),
-                $item->full_name,
-                $item->inn,
-                $item->product_type ? DealProductType::from($item->product_type)->getTitle() : '-',
-                Carbon::parse($item->paid_for)->format('d.m.Y'),
-                $item->issued_channel ? DealIssuedChannel::from($item->issued_channel)->getTitle() : '-',
-                $item->profile_type ? DealProfileType::from($item->profile_type)->getTitle() : '-',
-                $item->sum,
-                $item->rate,
-                $item->commission,
-                $item->source_type ? DealSourceType::from($item->source_type)->getTitle() : '-',
-                $item->agent_fio,
-                $item->client_type === DealClientType::PAYMENT_PERFORMED ? 'повтор' : '',
-                $item->agent_commission,
-                $item->payment_status ? DealAgentPaymentStatus::from($item->payment_status)->getTitle() : '-',
-                $item->income,
-                $item->manager_fio,
-                $item->income_manager,
-                $item->leader_fio,
-                $item->income_leader,
-                $item->company_income
-            ], $this->bodyStyle);
+            $row = $this->getRow($item, $maxAgentCount);
+            $this->addRow($row, $this->bodyStyle);
         }
         $this->writer->close();
+    }
+
+    /**
+     * Добавляет строку таблицы
+     *
+     * @param array $item
+     * @param int   $maxAgentCount
+     *
+     * @return array
+     */
+    private function getRow(array $item, int $maxAgentCount): array
+    {
+        $row = [
+            Carbon::parse($item['period'])->format('m.Y'),
+            $item['full_name'],
+            $item['inn'],
+            $item['product_type'] ? DealProductType::from($item['product_type'])->getTitle() : '-',
+            Carbon::parse($item['paid_for'])->format('d.m.Y'),
+            $item['issued_channel'] ? DealIssuedChannel::from($item['issued_channel'])->getTitle() : '-',
+            $item['profile_type'] ? DealProfileType::from($item['profile_type'])->getTitle() : '-',
+            $item['sum'],
+            $item['rate'],
+            $item['commission'],
+            $item['source_type'] ? DealSourceType::from($item['source_type'])->getTitle() : '-',
+            $item['client_type'] === DealClientType::PAYMENT_PERFORMED->value ? 'повтор' : '',
+        ];
+        for ($i = 0; $i < $maxAgentCount; $i++) {
+            $row = array_merge($row, [
+                $item['agents'][$i]['agent_fio'] ?? '',
+                $item['agents'][$i]['agent_commission'] ?? '',
+                !empty($item['agents'][$i]['payment_status'] ?? null) ? DealAgentPaymentStatus::from($item['agents'][$i]['payment_status'])->getTitle() : '',
+            ]);
+        }
+        return array_merge($row, [
+            $item['income'],
+            $item['manager_fio'],
+            $item['income_manager'],
+            $item['leader_fio'],
+            $item['income_leader'],
+            $item['company_income']
+        ]);
+    }
+
+    /**
+     * @param int $maxAgentCount
+     *
+     * @return void
+     */
+    private function setHeader(int $maxAgentCount): void
+    {
+        $header = [
+            "Период", "Компания", "ИНН",
+            "Продукт", "Дата выдачи продукта", "Банк/портал", "ЛК выдачи", "Сумма, руб.", "Тариф на банк/портал, руб.",
+            "Сумма комиссионного вознаграждения, руб.", "Источник поступления заявки", "Первичная/повторная сделка",
+        ];
+        for ($i = 0; $i < $maxAgentCount; $i++) {
+            $header = array_merge($header, [
+                "Наименование агента/клиента", "Комиссионное вознаграждение агента/клиента, руб.", "Статус оплаты агенту/клиенту",
+            ]);
+        }
+        $header = array_merge($header, [
+            "Доход ФКЦ, руб.", "ФИО Менеджера", "ЗП Менеджера, руб.", "ФИО Руководителя", "ЗП РОП, руб.", "Доходы компании, руб."
+        ]);
+        $this->headers = [$header];
+    }
+
+    /**
+     * @param int $maxAgentCount
+     *
+     * @return void
+     */
+    private function columnsWidth(int $maxAgentCount): void
+    {
+        $this->width = [
+            20, 30, 20, 15, 15, 15,
+            15, 15, 20, 20, 20, 25
+        ];
+        for ($i = 0; $i < $maxAgentCount; $i++) {
+            $this->width = array_merge($this->width, [
+                20, 20, 20
+            ]);
+        }
+        $this->width = array_merge($this->width, [
+            20, 20, 20, 20, 20, 20
+        ]);
+    }
+
+    private function maxAgentsCount(array $data)
+    {
+        return max(collect($data)->map(fn($item) => count($item['agents']))->toArray());
     }
 }

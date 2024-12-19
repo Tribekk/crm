@@ -87,7 +87,6 @@ abstract class AbstractAnalyticsReportService
      * Добавляет заголовок таблицы
      *
      * @return void
-     * @throws InvalidArgumentException
      * @throws IOException
      * @throws WriterNotOpenedException
      */

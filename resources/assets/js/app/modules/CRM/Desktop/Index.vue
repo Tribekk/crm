@@ -25,51 +25,25 @@
         </div>
       </div>
     </div>
-    <div class="row form-group items-center my-4">
-      <template v-for="board in boards">
-        <div class="col-12 mt-6">
-          <router-link :to="{name:'crm-deal-board', params: {id: board.id}}" class="text-xl text-black text-underline">
-            <b>
-              {{ board.title }}
-            </b>
-          </router-link>
-        </div>
-        <div class="flex gap-2 mt-2 stat-container pb-1">
-          <div v-for="state in board.states" class="box stat-item p-4 text-center">
-            <div class="text-3xl font-bold mt-4">
-              {{ getStat(board.id, state.id).count | numberFilter }}
-            </div>
-            <div class="mt-1">
-              {{ getStat(board.id, state.id).sum | priceFilter }} ₽
-            </div>
-            <div class="text-sm text-gray-400 mt-4">
-              {{ state.title }}
-            </div>
-          </div>
-        </div>
-      </template>
-    </div>
+    <dashboard-statuses v-bind:filter="filter" ref="dashboardStatuses"/>
   </div>
 </template>
 <script>
 
-import { numberFilter, priceFilter } from "@app/util/filters";
-import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
-import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
-import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
-import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
-import ApiAnalytics from "@/js/api/Analytics/Analytics";
+import {numberFilter, priceFilter} from "@app/util/filters";
 import moment from "moment";
-import CrmService from "@/js/api/CRM/CrmService";
-import DateRange from "@app/components/_ui/DateRange.vue";
 import DateAwesomeRange from "@app/components/_ui/DateAwesomeRange.vue";
-import _ from "lodash";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import UserSelect from "@app/components/_ui/UserSelect.vue";
+import DashboardStatuses from "@app/modules/CRM/Desktop/DashboardStatuses.vue";
 
 export default {
   name: "Index",
-  components: {UserSelect, DateAwesomeRange, DateRange, SmartFilter, YoNumberItemsPerPage, YoPagination, LineLoader},
+  components: {
+    DashboardStatuses,
+    UserSelect,
+    DateAwesomeRange,
+  },
   filters: {
     priceFilter,
     numberFilter
@@ -84,41 +58,24 @@ export default {
         },
         managers: [],
       },
-      boards: [],
-      boardsStat: [],
-      boardsStatDebounce: _.debounce(this.getBoardsStat, 300, {trailing: true}),
-      boardsStatLoading: false,
+      loading: false,
     }
   },
   mounted() {
     if (localStorage.getItem('crm.desktop.filter')) {
       this.filter = JSON.parse(localStorage.getItem('crm.desktop.filter'));
     }
-    this.boardsStatDebounce();
-    this.getAllStates();
-  },
-  computed: {
-    loading() {
-      return this.boardsStatLoading;
-    },
+    this.refresh();
   },
   methods: {
-    async getBoardsStat() {
-      this.boardsStatLoading = true;
-      this.boardsStat = await ApiAnalytics.getBoardsStat(this.filter);
-      this.boardsStatLoading = false;
-    },
-    async getAllStates() {
-      this.boards = await CrmService.getBoardsVerbose();
-    },
-    getStat(boardId, stateId) {
-      return this.boardsStat.find(stat => stat.board_id === boardId && stat.state === stateId) ?? {
-        count: 0, sum: 0
-      };
+    async refresh() {
+      this.loading = true;
+      await this.$refs.dashboardStatuses.refresh();
+      this.loading = false;
     },
     filterChange() {
       localStorage.setItem('crm.desktop.filter', JSON.stringify(this.filter));
-      this.boardsStatDebounce();
+      this.refresh();
     },
   },
 }
@@ -127,6 +84,7 @@ export default {
 <style scoped lang="scss">
 .stat-container {
   overflow-y: auto;
+
   .stat-item {
     min-width: 200px;
   }

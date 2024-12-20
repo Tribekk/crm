@@ -232,18 +232,21 @@
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.commission.commission"
-        />
-      </div>
-      <div class="col-span-2 text-gray-400">Бюджет на компанию</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.commission.budgetCompany"
+          @change="commissionOnChange"
         />
       </div>
       <div class="col-span-2 text-gray-400">Ананас</div>
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.commission.budget"
+          @change="commissionOnChange"
+        />
+      </div>
+      <div class="col-span-2 text-gray-400">Бюджет на компанию</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.commission.budgetCompany"
+          :disabled="true"
         />
       </div>
       <div class="col-span-2 text-gray-400">Статус оплаты ананаса</div>
@@ -434,6 +437,12 @@ export default {
         ...this.deal.company,
         entity: company
       }
+    },
+    commissionOnChange() {
+      this.deal.commission = {
+        ...this.deal.commission,
+        budgetCompany: this.deal.commission.commission + this.deal.commission.budget
+      };
     },
     addContact() {
       this.addContactFromBlueprint()

@@ -9,7 +9,6 @@ class CommissionDto implements Arrayable
 {
     use ArrayableDTO;
 
-    public ?float $budgetCompany = null;
     public ?float $rate = null;
     public ?float $commission = null;
     public ?float $budget = null;

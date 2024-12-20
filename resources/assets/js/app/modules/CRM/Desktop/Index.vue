@@ -25,7 +25,19 @@
         </div>
       </div>
     </div>
-    <dashboard-statuses v-bind:filter="filter" ref="dashboardStatuses"/>
+
+    <div class="grid grid-cols-2 gap-2 mt-4">
+      <div class="col-span-2">
+        <dashboard-statuses v-bind:filter="filter" ref="dashboardStatuses"/>
+      </div>
+      <div class="col-span-1 mt-4">
+        <statistics-active-statuses v-bind:filter="filter" ref="statisticsActiveStatuses"/>
+      </div>
+      <div class="col-span-1 mt-4">
+
+      </div>
+    </div>
+
   </div>
 </template>
 <script>
@@ -36,10 +48,12 @@ import DateAwesomeRange from "@app/components/_ui/DateAwesomeRange.vue";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import UserSelect from "@app/components/_ui/UserSelect.vue";
 import DashboardStatuses from "@app/modules/CRM/Desktop/DashboardStatuses.vue";
+import StatisticsActiveStatuses from "@app/modules/CRM/Desktop/StatisticsActiveStatuses.vue";
 
 export default {
   name: "Index",
   components: {
+    StatisticsActiveStatuses,
     DashboardStatuses,
     UserSelect,
     DateAwesomeRange,
@@ -71,6 +85,7 @@ export default {
     async refresh() {
       this.loading = true;
       await this.$refs.dashboardStatuses.refresh();
+      await this.$refs.statisticsActiveStatuses.refresh();
       this.loading = false;
     },
     filterChange() {

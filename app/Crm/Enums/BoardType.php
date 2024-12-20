@@ -22,6 +22,15 @@ enum BoardType: string implements PlainValuesInterface
         };
     }
 
+    public function getStateTitle($state)
+    {
+        return match ($this) {
+            BoardType::LEADS => LeadState::from($state)->getTitle(),
+            BoardType::ACTIVE_CLIENTS => ActiveClientState::from($state)->getTitle(),
+            BoardType::INACTIVE_CLIENTS => InactiveClientState::from($state)->getTitle(),
+        };
+    }
+
     public function getStates(): array
     {
         return match ($this) {

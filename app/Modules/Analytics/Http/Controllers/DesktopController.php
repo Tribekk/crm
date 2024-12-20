@@ -18,7 +18,7 @@ class DesktopController extends Controller
      *
      * @return JsonResponse
      */
-    public function getBoardsStat(DesktopRequest $request, DesktopRepository $repository): JsonResponse
+    public function getBoardsStatistics(DesktopRequest $request, DesktopRepository $repository): JsonResponse
     {
         return ApiResponse::success($repository->analytics($request->transform()));
     }

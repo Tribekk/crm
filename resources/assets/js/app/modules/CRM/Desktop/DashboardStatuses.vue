@@ -1,27 +1,21 @@
 <template>
-  <div class="row form-group items-center my-4">
-    <template v-for="board in boards">
+  <div>
+    <template v-for="board in data">
       <div class="col-12 mt-6">
-        <router-link
-          :to="{name:'crm-deal-board', params: {id: board.id}}"
-          class="text-xl text-black text-underline"
-        >
-          <b>{{ board.title }}</b>
+        <router-link :to="{name:'crm-deal-board', params: {id: board.board_id}}" class="text-xl text-black text-underline">
+          <b>{{ board.board_title }}</b>
         </router-link>
       </div>
       <div class="flex gap-2 mt-2 stat-container pb-1">
-        <div v-for="state in board.states" class="box stat-item p-4 text-center">
+        <div v-for="item in board.items" class="box stat-item p-4 text-center">
           <div class="text-2xl font-bold">
-            {{ getStat(board.id, state.id).count | numberFilter }}
+            {{ item.count | numberFilter }}
           </div>
           <div>
-            {{ getStat(board.id, state.id).sum | priceFilter }} ₽
+            {{ item.sum | priceFilter }} ₽
           </div>
-          <router-link
-            :to="getRouteLink({states: state.id})"
-            class="text-sm text-gray-400"
-          >
-            {{ state.title }}
+          <router-link :to="getRouteLink({ states: item.state })" class="text-sm text-gray-400">
+            {{ item.state_title }}
           </router-link>
         </div>
       </div>
@@ -50,27 +44,26 @@ export default {
   },
   data() {
     return {
-      boards: [],
-      boardsStat: [],
-      boardsStatDebounce: _.debounce(this.getBoardsStat, 300, {trailing: true}),
+      data: [],
+      debounce: _.debounce(this.getData, 300, {trailing: true}),
     }
   },
   mounted() {
-    this.boardsStatDebounce();
+    this.debounce();
     this.getAllStates();
   },
   methods: {
     async refresh() {
-      this.boardsStatDebounce();
+      this.debounce();
     },
-    async getBoardsStat() {
-      this.boardsStat = await ApiAnalytics.getBoardsStat(this.filter);
+    async getData() {
+      this.data = await ApiAnalytics.getBoardsStatistics(this.filter);
     },
     async getAllStates() {
       this.boards = await CrmService.getBoardsVerbose();
     },
     getStat(boardId, stateId) {
-      return this.boardsStat.find(stat => stat.board_id === boardId && stat.state === stateId) ?? {
+      return this.data.find(stat => stat.board_id === boardId && stat.state === stateId) ?? {
         count: 0, sum: 0
       };
     },

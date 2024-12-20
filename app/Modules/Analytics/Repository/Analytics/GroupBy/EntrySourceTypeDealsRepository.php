@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Analytics\Repository\GroupBy;
+namespace App\Modules\Analytics\Repository\Analytics\GroupBy;
 
 class EntrySourceTypeDealsRepository extends AbstractDealAnalyticsRepository
 {

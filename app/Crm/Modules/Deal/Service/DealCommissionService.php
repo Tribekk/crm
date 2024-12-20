@@ -39,7 +39,6 @@ class DealCommissionService
     {
         $this->commission->rate = $dto->rate;
         $this->commission->commission = $dto->commission;
-        $this->commission->budget_company = $dto->budgetCompany;
         $this->commission->budget = $dto->budget;
         $this->commission->budget_payment_status = $dto->budgetPaymentStatus;
         $this->recalculate();
@@ -53,6 +52,7 @@ class DealCommissionService
         if ($this->deal->dealAgents->isNotEmpty()) {
             $this->commission->agents_commission = $this->deal->dealAgents->sum('commission');
         }
+        $this->commission->budget_company = $this->commission->commission + $this->commission->budget;
         $this->commission->income = $this->getIncome();
         $this->commission->income_manager = $this->getIncomeManager();
         $this->commission->income_leader = $this->getIncomeLeader();

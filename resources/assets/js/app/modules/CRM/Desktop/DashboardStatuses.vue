@@ -2,7 +2,7 @@
   <div>
     <template v-for="board in data">
       <div class="col-12 mt-6">
-        <router-link :to="{name:'crm-deal-board', params: {id: board.board_id}}" class="text-xl text-black text-underline">
+        <router-link :to="{name:'crm-deal-board', params: {id: board.board_id}}" class="text-black text-underline">
           <b>{{ board.board_title }}</b>
         </router-link>
       </div>
@@ -50,7 +50,6 @@ export default {
   },
   mounted() {
     this.debounce();
-    this.getAllStates();
   },
   methods: {
     async refresh() {
@@ -58,14 +57,6 @@ export default {
     },
     async getData() {
       this.data = await ApiAnalytics.getBoardsStatistics(this.filter);
-    },
-    async getAllStates() {
-      this.boards = await CrmService.getBoardsVerbose();
-    },
-    getStat(boardId, stateId) {
-      return this.data.find(stat => stat.board_id === boardId && stat.state === stateId) ?? {
-        count: 0, sum: 0
-      };
     },
     getRouteLink(query = {}) {
       const period = PeriodsEnum.from(this.filter.period.type);

@@ -1,40 +1,13 @@
 <?php
 
-namespace App\Modules\Analytics\Repository;
+namespace App\Modules\Analytics\Repository\Desktop;
 
 use App\Crm\Modules\Boards\Repository\BoardRepository;
 use App\Modules\Analytics\Dto\FilterDTO;
 use Illuminate\Support\Facades\DB;
-use function Clue\StreamFilter\fun;
 
-class DesktopRepository
+class BoardsRepository
 {
-    protected string $selectWith = "WITH stat as (SELECT
-                    COUNT(*) as count,
-                    SUM(exec_sum + credit_sum) as sum,
-                    board_id,
-                    state
-              FROM crm_deals
-              WHERE crm_deals.created_at >= :from
-                AND crm_deals.created_at <= :to
-              GROUP BY board_id, state)
-    ";
-
-    protected string $select = "SELECT crm_boards.id as board_id,
-            crm_boards.title as board_title,
-            stat.state as state,
-            stat.count as count,
-            stat.sum as sum
-        FROM crm_boards
-    ";
-
-    protected string $join = "LEFT JOIN stat ON stat.board_id = crm_boards.id";
-
-    protected array $totalFields = [
-        'count',
-        'sum',
-    ];
-
     /**
      * @param FilterDTO $filter
      *
@@ -42,16 +15,28 @@ class DesktopRepository
      */
     public function analytics(FilterDTO $filter): array
     {
-        $params = ['from' => $filter->getFrom(), 'to' => $filter->getTo()];
-        $selectWith = "WITH stat as (SELECT COUNT(*) as count, SUM(exec_sum + credit_sum) as sum, board_id, state
+        $select = "WITH stat as (SELECT COUNT(*) as count, SUM(exec_sum + credit_sum) as sum, board_id, state
             FROM crm_deals
-            WHERE crm_deals.created_at >= :from AND crm_deals.created_at <= :to AND state IS NOT NULL ";
+            WHERE crm_deals.created_at >= :from AND crm_deals.created_at <= :to ";
         if (!empty($filter->getManagers())) {
             $managers = $filter->getImplodeManagers();
-            $selectWith .= "AND crm_deals.manager_user_id IN ($managers)";
+            $select .= "AND crm_deals.manager_user_id IN ($managers)";
         }
-        $selectWith .= "GROUP BY board_id, state)";
-        return $this->prepare(DB::select("{$selectWith} {$this->select} {$this->join}", $params));
+        $select .= "GROUP BY board_id, state)";
+        $select .= "SELECT crm_boards.id as board_id,
+            crm_boards.title as board_title,
+            stat.state as state,
+            stat.count as count,
+            stat.sum as sum
+        FROM crm_boards
+        LEFT JOIN stat ON stat.board_id = crm_boards.id";
+
+        return $this->prepare(
+            DB::select($select, [
+                'from' => $filter->getFrom(),
+                'to' => $filter->getTo()
+            ])
+        );
     }
 
     private function prepare(array $result): array

@@ -1,6 +1,35 @@
 <template>
-  <div>
-
+  <div class="pr-2">
+    <div class="col-12 mt-6">
+      <b>Текущее кол-во сделок в активных статусах</b>
+    </div>
+    <div class="col-12 mt-1">
+      <b>Клиенты в активной работе</b>
+    </div>
+    <div class="col-12 mt-4">
+      <table class="table text-sm">
+        <thead>
+        <tr>
+          <th>Статус</th>
+          <th>Кол-во</th>
+          <th>Сумма</th>
+          <th>Бюджет</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="item in data">
+          <td>{{ item.state_title }}</td>
+          <td>
+            <router-link :to="getRouteLink({ states: item.state })" class="text-black text-underline">
+              {{ item.count | numberFilter }}
+            </router-link>
+          </td>
+          <td>{{ item.sum | priceFilter }}</td>
+          <td>{{ item.budget_company | priceFilter }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>
 <script>
@@ -8,6 +37,7 @@
 import {numberFilter, priceFilter} from "@app/util/filters";
 import _ from "lodash";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
+import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "StatisticsActiveStatuses",
@@ -35,30 +65,27 @@ export default {
       this.debounce();
     },
     async getStatistics() {
-      this.data = await ApiAnalytics.getStatistics(this.filter);
+      this.data = await ApiAnalytics.getActiveClientsStatusesStatistics(this.filter);
     },
-    // getRouteLink(query = {}) {
-    //   const period = PeriodsEnum.from(this.filter.period.type);
-    //   query = {
-    //     ...query,
-    //     ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to)
-    //   };
-    //   if ((this.filter.managers.selected?.length ?? 0) !== 0) {
-    //     query.managers = this.filter.managers.selected.join();
-    //   }
-    //   return {name: 'crm-deals', query};
-    // },
+    getRouteLink(query = {}) {
+      const period = PeriodsEnum.from(this.filter.period.type);
+      query = {
+        ...query,
+        ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to)
+      };
+      if ((this.filter.managers.selected?.length ?? 0) !== 0) {
+        query.managers = this.filter.managers.selected.join();
+      }
+      return {name: 'crm-deals', query};
+    },
   },
 }
 </script>
 
 <style scoped lang="scss">
-.stat-container {
-  overflow-y: auto;
-
-  .stat-item {
-    max-width: 150px;
-    min-width: 150px;
+.table {
+  td {
+    padding: 0.25rem;
   }
 }
 </style>

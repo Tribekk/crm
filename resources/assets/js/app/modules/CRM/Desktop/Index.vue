@@ -34,7 +34,7 @@
         <statistics-active-statuses v-bind:filter="filter" ref="statisticsActiveStatuses"/>
       </div>
       <div class="col-span-1 mt-4">
-
+        <statistics-active-sources v-bind:filter="filter" ref="statisticsActiveSources"/>
       </div>
     </div>
 
@@ -49,10 +49,12 @@ import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import UserSelect from "@app/components/_ui/UserSelect.vue";
 import DashboardStatuses from "@app/modules/CRM/Desktop/DashboardStatuses.vue";
 import StatisticsActiveStatuses from "@app/modules/CRM/Desktop/StatisticsActiveStatuses.vue";
+import StatisticsActiveSources from "@app/modules/CRM/Desktop/StatisticsActiveSources.vue";
 
 export default {
   name: "Index",
   components: {
+    StatisticsActiveSources,
     StatisticsActiveStatuses,
     DashboardStatuses,
     UserSelect,

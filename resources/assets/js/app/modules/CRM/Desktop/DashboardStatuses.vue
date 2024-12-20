@@ -94,6 +94,7 @@ export default {
   overflow-y: auto;
 
   .stat-item {
+    max-width: 150px;
     min-width: 150px;
   }
 }

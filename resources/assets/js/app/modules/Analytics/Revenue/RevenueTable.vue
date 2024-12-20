@@ -19,7 +19,7 @@
         <td>{{ item.month_income | priceFilter }}</td>
         <td>{{ item.avg_three_months_income | priceFilter }}</td>
         <td>{{ item.left_net_income | priceFilter }}</td>
-        <td>{{ item.percent | numberFilter }}%</td>
+        <td>{{ item.percent | priceFilter }}%</td>
         <td>{{ item.half_year_net_income | priceFilter }}</td>
       </tr>
       </tbody>

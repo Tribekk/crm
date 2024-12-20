@@ -47,11 +47,11 @@ import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
 import PLTable from "@app/modules/Analytics/PL/PLTable.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";
-import {MonthsEnum, TaskStatus} from "@/js/api/Enums/EnumList";
+import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import CreatedBidsTable from "@app/modules/Analytics/CreatedBids/CreatedBidsTable.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
-import {DealProfileType, DealIssuedChannel} from "@app/modules/CRM/Enum/EnumList";
+import {DealIssuedChannel, DealProfileType} from "@app/modules/CRM/Enum/EnumList";
 import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
@@ -102,7 +102,7 @@ export default {
           value: 'managers',
           type: 'multiselect',
           options: Object.values(this.managersList).map(user => {
-            return { value: user.id, label: user.fio };
+            return {value: user.id, label: user.fio};
           }),
         },
         leaders: {
@@ -110,7 +110,7 @@ export default {
           value: 'leaders',
           type: 'multiselect',
           options: Object.values(this.leadersList).map(user => {
-            return { value: user.id, label: user.fio };
+            return {value: user.id, label: user.fio};
           }),
         },
         profileTypes: {
@@ -149,7 +149,7 @@ export default {
       this.getData();
     },
     filterChange(value) {
-      this.filter = {...value, year: this.filter.year, month: this.filter.month };
+      this.filter = {...value, year: this.filter.year, month: this.filter.month};
       localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
       this.getData();
     },

@@ -67,8 +67,8 @@
 </template>
 
 <script>
-import {numberFilter, priceFilter, dateFormat} from "@app/util/filters";
-import {DealClientType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
+import {dateFormat, numberFilter, priceFilter} from "@app/util/filters";
+import {DealClientType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 
@@ -117,5 +117,9 @@ export default {
 </script>
 
 <style scoped lang="scss">
-@media print{@page {size: landscape}}
+@media print {
+  @page {
+    size: landscape
+  }
+}
 </style>

@@ -95,7 +95,8 @@
         <td>{{ data.deals_budget_company | priceFilter }}</td>
         <!-- Была оплата -->
         <td>
-          <router-link :to="getRouteLink({client_types: DealClientType.PAYMENT_PERFORMED.id})" class="text-underline text-black">
+          <router-link :to="getRouteLink({client_types: DealClientType.PAYMENT_PERFORMED.id})"
+                       class="text-underline text-black">
             {{ data.deals_payment_performed_count | numberFilter }}
           </router-link>
         </td>
@@ -104,7 +105,8 @@
         <td>{{ data.deals_payment_performed_budget_company | priceFilter }}</td>
         <!-- Вернувшийся -->
         <td>
-          <router-link :to="getRouteLink({client_types: DealClientType.RETURNED_CLIENT.id})" class="text-underline text-black">
+          <router-link :to="getRouteLink({client_types: DealClientType.RETURNED_CLIENT.id})"
+                       class="text-underline text-black">
             {{ data.deals_returned_client_count | numberFilter }}
           </router-link>
         </td>
@@ -113,7 +115,8 @@
         <td>{{ data.deals_returned_client_budget_company | priceFilter }}</td>
         <!-- Новые клиенты -->
         <td>
-          <router-link :to="getRouteLink({client_types: DealClientType.NEW_CLIENT.id})" class="text-underline text-black">
+          <router-link :to="getRouteLink({client_types: DealClientType.NEW_CLIENT.id})"
+                       class="text-underline text-black">
             {{ data.deals_new_client_count | numberFilter }}
           </router-link>
         </td>
@@ -122,7 +125,8 @@
         <td>{{ data.deals_new_client_budget_company | priceFilter }}</td>
         <!-- 44 ФЗ / 615 ФЗ -->
         <td>
-          <router-link :to="getRouteLink({product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})" class="text-underline text-black">
+          <router-link :to="getRouteLink({product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
+                       class="text-underline text-black">
             {{ data.deals_fz_44_615_count | numberFilter }}
           </router-link>
         </td>
@@ -164,14 +168,16 @@
         <td>{{ data.deals_agents_budget_company | priceFilter }}</td>
         <!-- Рекомендация -->
         <td>
-          <router-link :to="getRouteLink({source_types: DealSourceType.RECOMMENDATIONS.id})" class="text-underline text-black">
+          <router-link :to="getRouteLink({source_types: DealSourceType.RECOMMENDATIONS.id})"
+                       class="text-underline text-black">
             {{ data.deals_recommendations_count | numberFilter }}
           </router-link>
         </td>
         <td>{{ data.deals_recommendations_budget_company | priceFilter }}</td>
         <!-- Холодный обзвон -->
         <td>
-          <router-link :to="getRouteLink({source_types: DealSourceType.COLD_DIAL.id})" class="text-underline text-black">
+          <router-link :to="getRouteLink({source_types: DealSourceType.COLD_DIAL.id})"
+                       class="text-underline text-black">
             {{ data.deals_cold_deal_count | numberFilter }}
           </router-link>
         </td>
@@ -456,7 +462,8 @@
         >
           <td>{{ manager.title ?? 'Не указан' }}</td>
           <td>
-            <router-link :to="getRouteLink({managers: manager.id, departments: department.id})" class="text-underline text-black">
+            <router-link :to="getRouteLink({managers: manager.id, departments: department.id})"
+                         class="text-underline text-black">
               {{ manager.deals_count | numberFilter }}
             </router-link>
           </td>
@@ -726,7 +733,8 @@ export default {
     getRouteLink(query = {}) {
       return {
         name: 'crm-deals',
-        query: { ...query,
+        query: {
+          ...query,
           from: this.from,
           to: this.to,
         }
@@ -737,5 +745,9 @@ export default {
 </script>
 
 <style scoped lang="scss">
-@media print{@page {size: landscape}}
+@media print {
+  @page {
+    size: landscape
+  }
+}
 </style>

@@ -13,16 +13,19 @@
           </div>
         </div>
       </div>
-      <div class="col-12">
+      <div class="col-12 mt-5">
         <div class="form-group">
           <label for="position">Надбавки</label>
           <yo-checkbox
             v-model="value.isSeniority"
-            class="mt-5"
+            class="mt-2"
             v-tooltip="{content:'Выслуга'}"
             label="Выслуга"
           />
         </div>
+      </div>
+      <div class="col-12 mt-5 text-right text-sm text-gray-400">
+        Начальный баланс: {{ value.balance | priceFilter }}
       </div>
       <div v-if="isEditable" class="flex gap-2 mt-4">
         <button v-if="selectedDepartment && selectedDepartment.leader_user_id !== this.value.id" @click="setLeader"
@@ -38,6 +41,7 @@
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {mapMutations} from "vuex";
+import {priceFilter} from "@app/util/filters";
 
 export default {
   name: "DepartmentInfo",
@@ -46,6 +50,9 @@ export default {
     value: {
       required: true
     }
+  },
+  filters: {
+    priceFilter,
   },
   computed: {
     isEditable() {

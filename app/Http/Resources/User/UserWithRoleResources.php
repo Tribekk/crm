@@ -44,6 +44,7 @@ class UserWithRoleResources extends JsonResource
             'roles' => $this->roles->pluck('name'),
             'departmentId' => $this->department_id,
             'isSeniority' => $this->is_seniority,
+            'balance' => $this->balance,
         ];
 
 

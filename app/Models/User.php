@@ -42,6 +42,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string                      $department_id     Отдел
  * @property int                         $amo_crm_id        ИД пользователя в АМО СРМ
  * @property boolean|null                $is_seniority      Признак: есть надбавка за выслугу
+ * @property boolean                     $is_leader         Признак: является РОП
+ * @property float                       $balance           Начальный баланс сотрудника (при переносе)
  *
  * @property-read AgentUser|null         $agent
  * @property-read EntityUser|null        $entityUser
@@ -72,6 +74,7 @@ class User extends Authenticatable
         'timezone',
         'department_id',
         'is_seniority',
+        'is_leader',
     ];
 
     /**

@@ -7,17 +7,19 @@ use Illuminate\Support\Facades\Route;
 Route::group(['middleware' => 'auth:sanctum'], static function () {
     Route::prefix('analytics')->name('analytics.')->group(function () {
         Route::get('/created-bids', [AnalyticsController::class, 'getCreatedBids'])->name('created-bids');
-        Route::get('/created-bids/report', [AnalyticsController::class, 'getCreatedBidsReport'])->name('created-bids');
+        Route::get('/created-bids/report', [AnalyticsController::class, 'getCreatedBidsReport'])->name('created-bids.report');
         Route::get('/issued-bg', [AnalyticsController::class, 'getIssuedBg'])->name('issued-bg');
-        Route::get('/issued-bg/report', [AnalyticsController::class, 'getIssuedBgReport'])->name('issued-bg');
+        Route::get('/issued-bg/report', [AnalyticsController::class, 'getIssuedBgReport'])->name('issued-bg.report');
         Route::get('/advertising-traffic', [AnalyticsController::class, 'getAdvertisingTraffic'])->name('advertising-traffic');
-        Route::get('/advertising-traffic/report', [AnalyticsController::class, 'getAdvertisingTrafficReport'])->name('advertising-traffic');
+        Route::get('/advertising-traffic/report', [AnalyticsController::class, 'getAdvertisingTrafficReport'])->name('advertising-traffic.report');
         Route::get('/pl', [AnalyticsController::class, 'getPL'])->name('pl');
-        Route::get('/pl/report', [AnalyticsController::class, 'getPLReport'])->name('pl');
+        Route::get('/pl/report', [AnalyticsController::class, 'getPLReport'])->name('pl.report');
+        Route::get('/revenue', [AnalyticsController::class, 'getRevenue'])->name('revenue');
+        Route::get('/revenue/report', [AnalyticsController::class, 'getRevenueReportReport'])->name('revenue.report');
     });
     Route::prefix('desktop')->name('desktop.')->group(function () {
         Route::get('/boards-statistics', [DesktopController::class, 'getBoardsStatistics'])->name('boards-statistics');
         Route::get('/active-clients-statistics/statuses', [DesktopController::class, 'getActiveClientsStatusesStatistics'])->name('active-clients-statistics-statuses');
-        Route::get('/active-clients-statistics/sources', [DesktopController::class, 'getActiveClientsSourcesStatistics'])->name('active-clients-statistics-statuses');
+        Route::get('/active-clients-statistics/sources', [DesktopController::class, 'getActiveClientsSourcesStatistics'])->name('active-clients-statistics-sources');
     });
 });

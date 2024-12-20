@@ -6,14 +6,16 @@ use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
-use App\Modules\Analytics\Repository\GroupBy\CreatedDealsRepository;
-use App\Modules\Analytics\Repository\GroupBy\EntrySourceTypeDealsRepository;
-use App\Modules\Analytics\Repository\GroupBy\PaidDealsRepository;
-use App\Modules\Analytics\Repository\PaidDealAnalyticsRepository as PLRepository;
+use App\Modules\Analytics\Repository\Analytics\GroupBy\CreatedDealsRepository;
+use App\Modules\Analytics\Repository\Analytics\GroupBy\EntrySourceTypeDealsRepository;
+use App\Modules\Analytics\Repository\Analytics\GroupBy\PaidDealsRepository;
+use App\Modules\Analytics\Repository\Analytics\PaidDealAnalyticsRepository as PLRepository;
+use App\Modules\Analytics\Repository\Analytics\RevenueAnalyticsRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\PLAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\RevenueAnalyticsReportService;
 use Illuminate\Http\JsonResponse;
 use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
@@ -164,6 +166,42 @@ class AnalyticsController extends Controller
         $reportService->download(
             $repository->analytics($request->transform()),
             'P&L'
+        );
+    }
+
+    /**
+     * Аналитика: Еженедельный отчет по выручке
+     *
+     * @param AnalyticsRequest           $request
+     * @param RevenueAnalyticsRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getRevenue(AnalyticsRequest $request, RevenueAnalyticsRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->transform()));
+    }
+
+    /**
+     * Отчет: Еженедельный отчет по выручке
+     *
+     * @param AnalyticsRequest              $request
+     * @param RevenueAnalyticsRepository    $repository
+     * @param RevenueAnalyticsReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getRevenueReportReport(
+        AnalyticsRequest              $request,
+        RevenueAnalyticsRepository    $repository,
+        RevenueAnalyticsReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->transform()),
+            'Еженедельный отчет по выручке'
         );
     }
 }

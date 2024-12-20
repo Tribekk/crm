@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Service\User;
 
-use App\Enums\UserTypeEnum;
-use App\Models\User;
-use App\Helpers\Helper;
 use App\Enums\BidStatusEnum;
-use App\Service\User\DTO\UpdateUser;
-use App\Service\User\DTO\CreateUser;
-use Illuminate\Support\Facades\Hash;
+use App\Enums\UserTypeEnum;
+use App\Helpers\Helper;
 use App\Http\Dto\User\AttachToDepartmentDto;
+use App\Models\User;
+use App\Service\User\DTO\CreateUser;
+use App\Service\User\DTO\UpdateUser;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * Class UserService
@@ -28,6 +28,19 @@ class UserService
     public function toggleBlock(User $user): void
     {
         $user->is_blocked = !$user->is_blocked;
+        $user->save();
+    }
+
+    /**
+     * Снять/поставить признак: РОП
+     *
+     * @param string $userId
+     * @param bool   $isLeader
+     */
+    public function setLeader(string $userId, bool $isLeader): void
+    {
+        $user = User::find($userId);
+        $user->is_leader = $isLeader;
         $user->save();
     }
 
@@ -86,7 +99,7 @@ class UserService
         $user->first_name = $fio['firstName'] ?? null;
         $user->middle_name = $fio['middleName'] ?? null;
         $user->fio = Helper::uniteFio($fio['firstName'] ?? null, $fio['lastName'] ?? null, $fio['middleName'] ?? null);
-        $user->phone = $data->phone!== null ? preg_replace("/[^0-9]/", '', $data->phone) : null;
+        $user->phone = $data->phone !== null ? preg_replace("/[^0-9]/", '', $data->phone) : null;
         $user->email = strtolower($data->email);
         $user->password = Hash::make($data->password);
         $user->type = $data->type;

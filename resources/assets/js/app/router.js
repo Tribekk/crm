@@ -110,6 +110,7 @@ const AnalyticsCreatedBids = () => import('@app/modules/Analytics/CreatedBids')
 const AnalyticsIssuedBg = () => import('@app/modules/Analytics/IssuedBg')
 const AnalyticsAdvertisingTraffic = () => import('@app/modules/Analytics/AdvertisingTraffic')
 const AnalyticsPL = () => import('@app/modules/Analytics/PL')
+const AnalyticsRevenue = () => import('@app/modules/Analytics/Revenue')
 
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
@@ -1010,6 +1011,15 @@ const router = new Router({
         component: AnalyticsPL,
         meta: {
           title: "P&L",
+          parents: ['analytics']
+        },
+      },
+      {
+        name: "analytics-revenue",
+        path: "/analytics/revenue",
+        component: AnalyticsRevenue,
+        meta: {
+          title: "Еженедельный отчет по выручке",
           parents: ['analytics']
         },
       },

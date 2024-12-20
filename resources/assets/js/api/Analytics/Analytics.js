@@ -64,7 +64,7 @@ export default class ApiAnalytics {
   }
 
   /**
-   * Аналитика "Рекламный трафик"
+   * Аналитика "P&L"
    * @returns {Promise<*>}
    * @param filter
    */
@@ -75,12 +75,32 @@ export default class ApiAnalytics {
   }
 
   /**
-   * Excel "Рекламный трафик"
+   * Excel "P&L"
    * @returns {Promise<*>}
    * @param filter
    */
   static getPLReport(filter) {
     return Server.downloadUrl('api/v1/analytics/pl/report', filter)
+  }
+
+  /**
+   * Аналитика "Еженедельный отчет по выручке"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getRevenue(filter) {
+    return await Server.getSerializer('v1/analytics/revenue', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Еженедельный отчет по выручке"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getRevenueReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/revenue/report', filter)
   }
 
   /**

@@ -89,8 +89,34 @@ export default class ApiAnalytics {
    * @returns {Promise<*>}
    * @param filter
    */
-  static async getBoardsStat(filter) {
-    return await Server.getSerializer('v1/desktop/boards-stat', filter).then(response => {
+  static async getBoardsStatistics(filter) {
+    return await Server.getSerializer('v1/desktop/boards-statistics', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Статистика по статусам для воронки
+   * "Клиенты в активной работе"
+   *
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getActiveClientsStatusesStatistics(filter) {
+    return await Server.getSerializer('v1/desktop/active-clients-statistics/statuses', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Статистика по источникам для воронки
+   * "Клиенты в активной работе"
+   *
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getActiveClientsSourcesStatistics(filter) {
+    return await Server.getSerializer('v1/desktop/active-clients-statistics/sources', filter).then(response => {
       return Promise.resolve(response.data.data);
     })
   }

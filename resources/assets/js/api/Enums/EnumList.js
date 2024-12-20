@@ -1,5 +1,6 @@
 import AbstractEnum from './AbstractEnum';
 import UserTypes from './UserTypeEnum';
+import moment from "moment";
 
 class MonthsEnum extends AbstractEnum {
   static JANUARY = new MonthsEnum(1, 'Январь');
@@ -22,6 +23,32 @@ class PeriodsEnum extends AbstractEnum {
   static WEEK = new PeriodsEnum('WEEK', 'Неделя');
   static MONTH = new PeriodsEnum('MONTH', 'Месяц');
   static CUSTOM = new PeriodsEnum('CUSTOM', 'Период');
+
+  getFromAndToDate(from, to) {
+    switch (this.id) {
+      case 'TODAY':
+        return {
+          from: moment(new Date()).add(-1, 'd').format('YYYY-MM-DD'),
+          to: moment(new Date()).format('YYYY-MM-DD'),
+        };
+      case 'YESTERDAY':
+        return {
+          from: moment(new Date()).add(-2, 'd').format('YYYY-MM-DD'),
+          to: moment(new Date()).add(-1, 'd').format('YYYY-MM-DD'),
+        };
+      case 'WEEK':
+        return {
+          from: moment(new Date()).startOf('week').add(1, 'd').format('YYYY-MM-DD'),
+          to: moment(new Date()).endOf('week').add(1, 'd').format('YYYY-MM-DD'),
+        };
+      case 'MONTH':
+        return {
+          from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
+          to: moment(new Date()).endOf('month').format('YYYY-MM-DD'),
+        };
+    }
+    return {from, to};
+  }
 }
 
 class IssuedPortal extends AbstractEnum {
@@ -89,7 +116,7 @@ class TariffTypeEnum extends AbstractEnum {
    * @returns {string|*}
    */
   getShortTitle() {
-    switch(this.id) {
+    switch (this.id) {
       case 'PPA':
         return 'от суммы';
       case 'PPY':
@@ -104,7 +131,7 @@ class TariffTypeEnum extends AbstractEnum {
    * @returns {string}
    */
   getUnit() {
-    switch(this.id) {
+    switch (this.id) {
       case 'RUB':
         return '₽';
       case 'MIN':
@@ -217,6 +244,7 @@ class DiscountRequestStatusEnum extends AbstractEnum {
   static APPROVED = new DiscountRequestStatusEnum('APPROVED', 'Скидка согласована');
   static DECLINED = new DiscountRequestStatusEnum('DECLINED', 'Скидка отклонена');
 }
+
 /**
  * Семейное положение
  */

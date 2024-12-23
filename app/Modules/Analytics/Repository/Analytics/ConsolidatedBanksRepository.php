@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Analytics\Repository\Analytics\GroupBy;
+namespace App\Modules\Analytics\Repository\Analytics;
 
 use App\Modules\Analytics\Dto\FilterDTO;
 use Illuminate\Support\Facades\DB;

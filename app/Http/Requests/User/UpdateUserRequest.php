@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\User;
 
+use Carbon\Carbon;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Foundation\Http\FormRequest;
@@ -52,6 +53,19 @@ class UpdateUserRequest extends FormRequest
             'passwordConfirmation' => ['required_with:password', 'nullable', 'string', 'min:6', 'same:password'],
             'departmentId' => 'nullable|string',
             'isSeniority' => 'nullable|boolean',
+            'dateEmployment' => 'nullable|date',
         ];
+    }
+
+    /**
+     * Prepare inputs for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'dateEmployment' => $this->dateEmployment ? Carbon::parse($this->dateEmployment)->format('Y-m-d') : null,
+        ]);
     }
 }

@@ -13,6 +13,14 @@
           </div>
         </div>
       </div>
+      <div class="col-12 col-md-6">
+        <div class="form-group">
+          <label for="position">Дата приема на работу</label>
+          <div>
+            <Calendar v-model="value.dateEmployment" dateFormat="dd.mm.yy" @date-select="changeDate($event)" />
+          </div>
+        </div>
+      </div>
       <div class="col-12 mt-5">
         <div class="form-group">
           <label for="position">Надбавки</label>
@@ -42,10 +50,11 @@ import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {mapMutations} from "vuex";
 import {priceFilter} from "@app/util/filters";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "DepartmentInfo",
-  components: {YoSelect},
+  components: {YoDatePicker, YoSelect},
   props: {
     value: {
       required: true
@@ -79,6 +88,12 @@ export default {
     }),
     loadDepartments() {
       return ApiDepartmentService.getDepartments().then(list => this.rawDepartments = list)
+    },
+    changeDate(date) {
+      if (date) {
+        this.value.dateEmployment = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+      }
+      console.log(this.value.dateEmployment);
     },
     async setLeader() {
       this.$loader.show();

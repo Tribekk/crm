@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Modules\Analytics\Repository\Analytics\GroupBy;
+namespace App\Modules\Analytics\Repository\Analytics;
 
-class PaidDealsRepository extends AbstractDealAnalyticsRepository
+class PaidDealsRepository extends GroupByDepartmentsRepository
 {
     protected string $selectWith = "WITH deals as (
     SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,

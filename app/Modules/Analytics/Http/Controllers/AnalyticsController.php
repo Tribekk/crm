@@ -7,11 +7,11 @@ use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
 use App\Modules\Analytics\Http\Resources\ConsolidatedBanksAnalyticsResource;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
-use App\Modules\Analytics\Repository\Analytics\GroupBy\ConsolidatedBanksRepository;
-use App\Modules\Analytics\Repository\Analytics\GroupBy\CreatedDealsRepository;
-use App\Modules\Analytics\Repository\Analytics\GroupBy\EntrySourceTypeDealsRepository;
-use App\Modules\Analytics\Repository\Analytics\GroupBy\PaidDealsRepository;
+use App\Modules\Analytics\Repository\Analytics\ConsolidatedBanksRepository;
+use App\Modules\Analytics\Repository\Analytics\CreatedDealsRepository;
+use App\Modules\Analytics\Repository\Analytics\EntrySourceTypeDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\PaidDealAnalyticsRepository as PLRepository;
+use App\Modules\Analytics\Repository\Analytics\PaidDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\RevenueAnalyticsRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
@@ -36,7 +36,7 @@ class AnalyticsController extends Controller
      */
     public function getCreatedBids(AnalyticsRequest $request, CreatedDealsRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analyticsGroupByDepartments($request->transform()));
+        return ApiResponse::success($repository->analytics($request->transform()));
     }
 
     /**
@@ -57,7 +57,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            collect($repository->analyticsGroupByDepartments($request->transform()))->toArray(),
+            collect($repository->analytics($request->transform()))->toArray(),
             'Созданные заявки'
         );
     }
@@ -72,7 +72,7 @@ class AnalyticsController extends Controller
      */
     public function getIssuedBg(AnalyticsRequest $request, PaidDealsRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analyticsGroupByDepartments($request->transform()));
+        return ApiResponse::success($repository->analytics($request->transform()));
     }
 
     /**
@@ -109,7 +109,7 @@ class AnalyticsController extends Controller
      */
     public function getAdvertisingTraffic(AnalyticsRequest $request, EntrySourceTypeDealsRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analyticsGroupByDepartments($request->transform()));
+        return ApiResponse::success($repository->analytics($request->transform()));
     }
 
     /**
@@ -131,7 +131,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            collect($repository->analyticsGroupByDepartments($request->transform()))->toArray(),
+            collect($repository->analytics($request->transform()))->toArray(),
             'Рекламный трафик'
         );
     }

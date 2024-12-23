@@ -5,7 +5,7 @@ namespace App\Modules\Analytics\Repository\Analytics;
 use App\Modules\Analytics\Dto\FilterDTO;
 use Illuminate\Support\Facades\DB;
 
-class PaidDealAnalyticsRepository
+class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
 {
     protected string $select = "SELECT crm_deals.id,
        TO_CHAR(crm_deals.paid_for, 'YYYY-MM-01') as period,

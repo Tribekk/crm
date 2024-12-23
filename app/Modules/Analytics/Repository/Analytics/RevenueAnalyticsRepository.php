@@ -6,7 +6,7 @@ use App\Modules\Analytics\Dto\FilterDTO;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
-class RevenueAnalyticsRepository
+class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
 {
     protected string $select = "WITH month_stat as (SELECT users.id,
        COUNT(crm_deals.id) as count,

@@ -1,12 +1,11 @@
 <?php
 
-namespace App\Modules\Analytics\Repository\Analytics\GroupBy;
+namespace App\Modules\Analytics\Repository\Analytics;
 
 use App\Modules\Analytics\Dto\FilterDTO;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-abstract class AbstractDealAnalyticsRepository
+class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
 {
     protected string $selectWith = "WITH deals as (
             SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
@@ -334,20 +333,11 @@ abstract class AbstractDealAnalyticsRepository
      */
     public function analytics(FilterDTO $filter): array
     {
-        return DB::select("{$this->selectWith} {$this->select} {$this->join}", [
+        $result = DB::select("{$this->selectWith} {$this->select} {$this->join}", [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
         ]);
-    }
-
-    /**
-     * @param FilterDTO $filter
-     *
-     * @return array
-     */
-    public function analyticsGroupByDepartments(FilterDTO $filter): array
-    {
-        $departments = collect($this->analytics($filter))->groupBy('department_id')->map(function ($managers, $departmentId) {
+        $departments = collect($result)->groupBy('department_id')->map(function ($managers, $departmentId) {
             return array_merge($this->getTotal($managers), [
                 'id' => $departmentId,
                 'title' => $managers[0]->department,
@@ -357,30 +347,5 @@ abstract class AbstractDealAnalyticsRepository
         return array_merge($this->getTotal($departments), [
             'items' => $departments
         ]);
-    }
-
-    /**
-     * @param Collection $items
-     *
-     * @return array
-     */
-    protected function getTotal(Collection $items): array
-    {
-        $total = [];
-        foreach ($this->totalFields as $field) {
-            $total[$field] = $this->totalCalc($field, $items);
-        }
-        return $total;
-    }
-
-    /**
-     * @param string     $field
-     * @param Collection $items
-     *
-     * @return int|float
-     */
-    protected function totalCalc(string $field, Collection $items): int|float
-    {
-        return $items->sum($field);
     }
 }

@@ -13,8 +13,8 @@ class RevenueAnalyticsRepository
        SUM (crm_deal_commissions.income) as income,
        SUM (crm_deals.exec_sum + crm_deals.credit_sum) as sum
 FROM users
+JOIN crm_deals ON crm_deals.manager_user_id = users.id
 JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-LEFT JOIN crm_deals ON crm_deals.manager_user_id = users.id
 WHERE crm_deals.state = 'PAID'
   AND crm_deal_commissions.budget_payment_status = 'PAID'
   AND crm_deals.paid_for >= :from
@@ -22,8 +22,8 @@ WHERE crm_deals.state = 'PAID'
 GROUP BY users.id),
 three_months_stat as (SELECT users.id, SUM (crm_deal_commissions.income) as income
 FROM users
+JOIN crm_deals ON crm_deals.manager_user_id = users.id
 JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-LEFT JOIN crm_deals ON crm_deals.manager_user_id = users.id
 WHERE crm_deals.state = 'PAID'
   AND crm_deal_commissions.budget_payment_status = 'PAID'
   AND crm_deals.paid_for >= :threeMonthsFrom
@@ -31,8 +31,8 @@ WHERE crm_deals.state = 'PAID'
 GROUP BY users.id),
 half_year_stat as (SELECT users.id, SUM (crm_deal_commissions.net_income) as net_income
 FROM users
+JOIN crm_deals ON crm_deals.manager_user_id = users.id
 JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-LEFT JOIN crm_deals ON crm_deals.manager_user_id = users.id
 WHERE crm_deals.state = 'PAID'
 AND crm_deal_commissions.budget_payment_status = 'PAID'
   AND crm_deals.paid_for >= :halfYearFrom
@@ -40,8 +40,8 @@ AND crm_deal_commissions.budget_payment_status = 'PAID'
 GROUP BY users.id),
 stat as (SELECT users.id, SUM (crm_deal_commissions.net_income) as net_income
 FROM users
+JOIN crm_deals ON crm_deals.manager_user_id = users.id
 JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-LEFT JOIN crm_deals ON crm_deals.manager_user_id = users.id
 WHERE crm_deals.state = 'PAID'
 AND crm_deal_commissions.budget_payment_status = 'PAID'
 GROUP BY users.id)

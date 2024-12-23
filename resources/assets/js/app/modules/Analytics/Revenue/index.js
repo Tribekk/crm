@@ -1,3 +1,3 @@
-import PL from './Revenue.vue'
+import Revenue from './Revenue.vue'
 
-export default PL
+export default Revenue

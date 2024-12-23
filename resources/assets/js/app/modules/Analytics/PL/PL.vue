@@ -49,14 +49,13 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import CreatedBidsTable from "@app/modules/Analytics/CreatedBids/CreatedBidsTable.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import {DealIssuedChannel, DealProfileType} from "@app/modules/CRM/Enum/EnumList";
 import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "PL",
-  components: {SmartFilter, CreatedBidsTable, PLTable, YoSelect, ReturnRoute},
+  components: {SmartFilter, PLTable, YoSelect, ReturnRoute},
   data() {
     return {
       filter: {

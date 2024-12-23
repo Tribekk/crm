@@ -27,6 +27,16 @@ class DealRepository extends AbstractRepository
         return $model;
     }
 
+    /**
+     * Список годов, за которые были созданы сделки
+     *
+     * @return Collection
+     */
+    public function getGroupByYear(): Collection
+    {
+        return collect(DB::select("SELECT TO_CHAR(crm_deals.created_at, 'YYYY') as year FROM crm_deals GROUP BY TO_CHAR(crm_deals.created_at, 'YYYY')"));
+    }
+
     public function getAllWithRelationsByBoardId(string $boarId, array $filter = []): Collection
     {
         $builder = $this->getAllWithRelationsBuilder()

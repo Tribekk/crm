@@ -5,13 +5,16 @@ namespace App\Modules\Analytics\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
+use App\Modules\Analytics\Http\Resources\ConsolidatedBanksAnalyticsResource;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
+use App\Modules\Analytics\Repository\Analytics\GroupBy\ConsolidatedBanksRepository;
 use App\Modules\Analytics\Repository\Analytics\GroupBy\CreatedDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\GroupBy\EntrySourceTypeDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\GroupBy\PaidDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\PaidDealAnalyticsRepository as PLRepository;
 use App\Modules\Analytics\Repository\Analytics\RevenueAnalyticsRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\PLAnalyticsReportService;
@@ -202,6 +205,47 @@ class AnalyticsController extends Controller
         $reportService->download(
             $repository->analytics($request->transform()),
             'Еженедельный отчет по выручке'
+        );
+    }
+
+    /**
+     * Аналитика: Сводный отчет по банкам
+     *
+     * @param AnalyticsRequest            $request
+     * @param ConsolidatedBanksRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getConsolidatedBanks(AnalyticsRequest $request, ConsolidatedBanksRepository $repository): JsonResponse
+    {
+        $analytics = $repository->analytics($request->transform());
+        return ApiResponse::success([
+            'rate' => $analytics['rate'],
+            'commission' => $analytics['commission'],
+            'items' => ConsolidatedBanksAnalyticsResource::collection($analytics['items'])
+        ]);
+    }
+
+    /**
+     * Отчет: Сводный отчет по банкам
+     *
+     * @param AnalyticsRequest               $request
+     * @param ConsolidatedBanksRepository    $repository
+     * @param ConsolidatedBanksReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getConsolidatedBanksReport(
+        AnalyticsRequest               $request,
+        ConsolidatedBanksRepository    $repository,
+        ConsolidatedBanksReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->transform()),
+            'Сводный отчет по банкам'
         );
     }
 }

@@ -8,6 +8,8 @@ export let common = {
     /** Количество заявок, направленных менеджеру */
     bidPassedCount: -1,
     nonViewedTasks: [],
+    /** Года, за которые есть сделки */
+    dealYears: [],
   },
   getters,
   mutations,

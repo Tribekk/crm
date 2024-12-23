@@ -34,19 +34,17 @@
 <script>
 
 import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
-import PLTable from "@app/modules/Analytics/Revenue/RevenueTable.vue";
 import RevenueTable from "@app/modules/Analytics/Revenue/RevenueTable.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import CreatedBidsTable from "@app/modules/Analytics/CreatedBids/CreatedBidsTable.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "Revenue",
-  components: {RevenueTable, SmartFilter, CreatedBidsTable, PLTable, YoSelect, ReturnRoute},
+  components: {RevenueTable, SmartFilter, YoSelect, ReturnRoute},
   data() {
     return {
       filter: {
@@ -59,8 +57,6 @@ export default {
       ],
       loading: false,
       items: [],
-      managersList: [],
-      leadersList: [],
     };
   },
   async created() {
@@ -68,8 +64,6 @@ export default {
       this.filter = JSON.parse(localStorage.getItem('analytics.filter'));
     }
     this.getData();
-    this.managersList = await CrmService.getAssignableUsers();
-    this.leadersList = await CrmService.getLeaderUsers();
   },
   computed: {
     isEmpty() {

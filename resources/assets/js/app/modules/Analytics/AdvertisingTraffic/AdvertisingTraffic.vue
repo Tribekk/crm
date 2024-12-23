@@ -39,11 +39,10 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import CreatedBidsTable from "@app/modules/Analytics/CreatedBids/CreatedBidsTable.vue";
 
 export default {
   name: "AdvertisingTraffic",
-  components: {CreatedBidsTable, AdvertisingTrafficTable, YoSelect, ReturnRoute},
+  components: {AdvertisingTrafficTable, YoSelect, ReturnRoute},
   data() {
     return {
       filter: {

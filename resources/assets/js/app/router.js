@@ -111,6 +111,7 @@ const AnalyticsIssuedBg = () => import('@app/modules/Analytics/IssuedBg')
 const AnalyticsAdvertisingTraffic = () => import('@app/modules/Analytics/AdvertisingTraffic')
 const AnalyticsPL = () => import('@app/modules/Analytics/PL')
 const AnalyticsRevenue = () => import('@app/modules/Analytics/Revenue')
+const ConsolidatedBanks = () => import('@app/modules/Analytics/ConsolidatedBanks')
 
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
@@ -1020,6 +1021,15 @@ const router = new Router({
         component: AnalyticsRevenue,
         meta: {
           title: "Еженедельный отчет по выручке",
+          parents: ['analytics']
+        },
+      },
+      {
+        name: "consolidated-banks",
+        path: "/analytics/consolidated-banks",
+        component: ConsolidatedBanks,
+        meta: {
+          title: "Сводный отчет по банкам",
           parents: ['analytics']
         },
       },

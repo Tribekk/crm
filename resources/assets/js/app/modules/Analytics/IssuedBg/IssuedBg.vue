@@ -38,11 +38,10 @@ import IssuedBgTable from "@app/modules/Analytics/IssuedBg/IssuedBgTable.vue";
 import moment from "moment/moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import CreatedBidsTable from "@app/modules/Analytics/CreatedBids/CreatedBidsTable.vue";
 
 export default {
   name: "IssuedBg",
-  components: {CreatedBidsTable, IssuedBgTable, ReturnRoute, YoSelect},
+  components: {IssuedBgTable, ReturnRoute, YoSelect},
   data() {
     return {
       filter: {

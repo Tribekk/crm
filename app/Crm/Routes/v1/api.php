@@ -49,6 +49,7 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
 
     Route::prefix('deals')->group(static function () {
         Route::post('/', [DealController::class, 'list'])->name('crm.deals.list');
+        Route::get('/years', [DealController::class, 'years'])->name('crm.deals.years');
     });
 
     Route::prefix('deal')->name('crm.deal.')->group(static function () {

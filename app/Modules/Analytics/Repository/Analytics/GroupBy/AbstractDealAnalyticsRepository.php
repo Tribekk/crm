@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Repository\Analytics\GroupBy;
 
 use App\Modules\Analytics\Dto\FilterDTO;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 abstract class AbstractDealAnalyticsRepository
@@ -359,11 +360,11 @@ abstract class AbstractDealAnalyticsRepository
     }
 
     /**
-     * @param $items
+     * @param Collection $items
      *
      * @return array
      */
-    protected function getTotal($items): array
+    protected function getTotal(Collection $items): array
     {
         $total = [];
         foreach ($this->totalFields as $field) {
@@ -373,12 +374,12 @@ abstract class AbstractDealAnalyticsRepository
     }
 
     /**
-     * @param string $field
-     * @param        $items
+     * @param string     $field
+     * @param Collection $items
      *
      * @return int|float
      */
-    protected function totalCalc(string $field, $items): int|float
+    protected function totalCalc(string $field, Collection $items): int|float
     {
         return $items->sum($field);
     }

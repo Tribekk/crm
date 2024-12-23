@@ -64,6 +64,18 @@ class DealController extends Controller
         ]);
     }
 
+    /**
+     * Года, за которые были сделки
+     *
+     * @param DealRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function years(DealRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->getGroupByYear()->pluck('year'));
+    }
+
     public function changeState(
         CrmDeal            $deal,
         ChangeStateRequest $request,

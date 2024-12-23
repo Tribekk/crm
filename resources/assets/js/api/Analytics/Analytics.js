@@ -104,6 +104,26 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "Сводный отчет по банкам"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getConsolidatedBanks(filter) {
+    return await Server.getSerializer('v1/analytics/consolidated-banks', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Сводный отчет по банкам"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getConsolidatedBanksReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/consolidated-banks/report', filter)
+  }
+
+  /**
    * Статистика по статусам и воронкам
    *
    * @returns {Promise<*>}

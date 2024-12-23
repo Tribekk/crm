@@ -33,7 +33,7 @@ FROM crm_deals
          JOIN crm_companies ON crm_companies.id = crm_deals.company_id
          JOIN entities ON entities.id = crm_companies.entity_id
          JOIN users as managers ON managers.id = crm_deals.manager_user_id
-         LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+         JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
          LEFT JOIN departments ON departments.id = managers.department_id
          LEFT JOIN users as leader ON leader.id = departments.leader_user_id
          LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id

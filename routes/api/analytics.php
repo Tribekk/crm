@@ -16,6 +16,8 @@ Route::group(['middleware' => 'auth:sanctum'], static function () {
         Route::get('/pl/report', [AnalyticsController::class, 'getPLReport'])->name('pl.report');
         Route::get('/revenue', [AnalyticsController::class, 'getRevenue'])->name('revenue');
         Route::get('/revenue/report', [AnalyticsController::class, 'getRevenueReportReport'])->name('revenue.report');
+        Route::get('/consolidated-banks', [AnalyticsController::class, 'getConsolidatedBanks'])->name('consolidated-banks');
+        Route::get('/consolidated-banks/report', [AnalyticsController::class, 'getConsolidatedBanksReport'])->name('consolidated-banks.report');
     });
     Route::prefix('desktop')->name('desktop.')->group(function () {
         Route::get('/boards-statistics', [DesktopController::class, 'getBoardsStatistics'])->name('boards-statistics');

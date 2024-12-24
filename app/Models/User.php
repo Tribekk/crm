@@ -44,6 +44,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property boolean|null                $is_seniority      Признак: есть надбавка за выслугу
  * @property boolean                     $is_leader         Признак: является РОП
  * @property float                       $balance           Начальный баланс сотрудника (при переносе)
+ * @property Carbon|null                 $date_employment   Дата приема на работу
  *
  * @property-read AgentUser|null         $agent
  * @property-read EntityUser|null        $entityUser
@@ -75,6 +76,7 @@ class User extends Authenticatable
         'department_id',
         'is_seniority',
         'is_leader',
+        'date_employment',
     ];
 
     /**
@@ -98,6 +100,7 @@ class User extends Authenticatable
         'updated_at' => 'datetime',
         'notification_settings' => 'array',
         'is_seniority' => 'boolean',
+        'date_employment' => 'datetime:Y-m-d',
     ];
 
     /**

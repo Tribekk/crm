@@ -77,6 +77,7 @@ class UserService
             'timezone' => $data->timezone,
             'department_id' => $data->departmentId,
             'is_seniority' => $data->isSeniority,
+            'date_employment' => $data->dateEmployment,
         ];
         if (!empty($data->password)) {
             $newUserData['password'] = Hash::make($data->password);

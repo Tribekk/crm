@@ -124,6 +124,26 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "Эффективность работников на этапе стажировки"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getInternshipEffectiveness(filter) {
+    return await Server.getSerializer('v1/analytics/internship-effectiveness', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Эффективность работников на этапе стажировки"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getInternshipEffectivenessReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/internship-effectiveness/report', filter)
+  }
+
+  /**
    * Статистика по статусам и воронкам
    *
    * @returns {Promise<*>}

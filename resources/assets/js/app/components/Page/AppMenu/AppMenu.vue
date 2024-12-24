@@ -183,9 +183,9 @@
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'consolidated-banks'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'internship-effectiveness'}" class="sub-menu__item__button flex p-4 pl-14">
                   <h5 class="sub-menu__item__button__title">
-                    Сводный отчет по банкам
+                    Эффективность стажировки
                   </h5>
                 </router-link>
               </li>

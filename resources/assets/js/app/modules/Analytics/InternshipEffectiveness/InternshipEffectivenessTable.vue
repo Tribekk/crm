@@ -1,0 +1,73 @@
+<template>
+  <div class="table-analytics-container  mt-4">
+    <table class="table table-analytics">
+      <thead class="break-spaces">
+      <tr class="bg-second-0">
+        <td>ФИО</td>
+        <td>Кол-во месяцев</td>
+        <td>Общ. доход</td>
+        <td>Средняя</td>
+        <td v-for="period in periods">
+          {{ period.title }}
+        </td>
+      </tr>
+      </thead>
+      <tbody>
+      <tr v-for="(manager, i) in managers" class="interactive" :class="{'even': (i % 2 === 0)}">
+        <td>{{ manager.fio }}</td>
+        <td>{{ manager.months | numberFilter }}</td>
+        <td>{{ manager.netIncomeTotal | priceFilter }}</td>
+        <td>{{ manager.netIncomeAvg | priceFilter }}</td>
+        <td v-for="period in periods">
+          {{ manager.items[period.period].isWorked ? (manager.items[period.period].netIncome | priceFilter) : '-' }}
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</template>
+
+<script>
+import {priceFilter, numberFilter} from "@app/util/filters";
+
+export default {
+  name: "InternshipEffectivenessTable",
+  props: {
+    managers: {
+      type: Array,
+      required: true
+    },
+    periods: {
+      type: Array,
+      required: true
+    },
+    from: {
+      type: String,
+      required: true
+    },
+    to: {
+      type: String,
+      required: true
+    },
+  },
+  filters: {
+    priceFilter,
+    numberFilter,
+  },
+  data() {
+    return {
+      show: [],
+    };
+  },
+  methods: {
+  },
+}
+</script>
+
+<style scoped lang="scss">
+@media print {
+  @page {
+    size: landscape
+  }
+}
+</style>

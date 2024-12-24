@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service\User\DTO;
 
+use Carbon\Carbon;
+
 class UpdateUser
 {
     public string $lastName;
@@ -16,4 +18,5 @@ class UpdateUser
     public ?string $password = null;
     public ?string $departmentId = null;
     public ?bool $isSeniority = false;
+    public string|null $dateEmployment = null;
 }

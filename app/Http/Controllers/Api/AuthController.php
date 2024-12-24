@@ -10,6 +10,7 @@ use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Http\Requests\Auth\ResetPasswordRequest;
+use App\Models\User;
 use App\Notifications\Events\AgentRegisteredNotification;
 use App\Service\Auth\AuthService;
 use App\Service\Auth\DTO\RegisterDTO;
@@ -49,8 +50,15 @@ final class AuthController
     public function login(LoginRequest $request): JsonResponse
     {
         if (Auth::attempt(['email' => $request->email, 'password' => $request->password], $request->remember)) {
-            UserEvent::auth(Auth::user());
-            BroadcastNotificationService::notificationsNotify(Auth::user());
+            /** @var User $user */
+            $user = Auth::user();
+            if ($user->is_blocked) {
+                return ApiResponse::badRequest([
+                    'message' => 'Пользователь не найден',
+                ]);
+            }
+            UserEvent::auth($user);
+            BroadcastNotificationService::notificationsNotify($user);
             $request->session()->regenerate();
 
             return ApiResponse::success();

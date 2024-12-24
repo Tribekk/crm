@@ -87,14 +87,13 @@
             </td>
             <td>
               <div class="flex items-center">
-                <router-link
-                  :to="{name:'users-view-profile', params:{id:user.id}}"
-                  class="btn btn-outline-primary "
-                >
+                <router-link :to="{name:'users-view-profile', params:{id:user.id}}" class="btn btn-outline-primary ">
                   Открыть
                 </router-link>
+                <button @click="toggleBlocked(user)" class="btn ml-1 btn-outline-secondary">
+                  {{ user.blocked ? 'Разблокировать' : 'Заблокировать' }}
+                </button>
               </div>
-
             </td>
           </tr>
           </tbody>
@@ -191,7 +190,7 @@ export default {
       if (result) {
         user.blocked = !user.blocked;
         if (user.blocked) {
-          this.$toast.warning(user.fio + ' заблокирован');
+          this.$toast.success(user.fio + ' заблокирован');
         } else {
           this.$toast.success(user.fio + ' разблокирован');
         }

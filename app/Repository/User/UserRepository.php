@@ -74,6 +74,8 @@ class UserRepository extends BaseAbstract
             $this->query->where('users.email', '!=', 'super-admin@yofin.ru');
         }
 
+        $this->query->orderBy('created_at');
+
         return $this->query->paginate($request['itemsPerPage'] ?? 20, ['*'], 'page', $request['page'] ?? 1);
     }
 

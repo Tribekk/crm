@@ -18,8 +18,10 @@ use App\Service\User\DTO\UpdateUser;
 use App\Service\User\UserService;
 use ClassTransformer\ClassTransformer;
 use ClassTransformer\Exceptions\ClassNotFoundException;
+use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use ReflectionException;
 
 /**
  * Class UserController
@@ -31,8 +33,8 @@ final class UserController
     /**
      * UserController constructor.
      *
-     * @param \App\Repository\User\UserRepository $userRepository
-     * @param \App\Service\User\UserService       $userService
+     * @param UserRepository $userRepository
+     * @param UserService    $userService
      */
     public function __construct(
         private UserRepository $userRepository,
@@ -87,7 +89,8 @@ final class UserController
     /**
      * Получить токен для авторизации
      *
-     * @param User $user
+     * @param User        $user
+     * @param AuthService $authService
      *
      * @return JsonResponse
      */
@@ -123,7 +126,7 @@ final class UserController
      *
      * @return JsonResponse
      * @throws ClassNotFoundException
-     * @throws \ReflectionException
+     * @throws ReflectionException|Exception
      */
     public function delete(User $user): JsonResponse
     {

@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Modules\FileCloud\Http\Controllers\CompanyBasedController;
 
-Route::group(['middleware' => 'auth:sanctum'], static function () {
+Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
     Route::prefix('cloud')->name('cloud.')->group(function () {
         Route::prefix('company-based')->name('company-based.')->group(function () {
             Route::prefix('{department?}/{user?}/{company?}')->group(function () {

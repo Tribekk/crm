@@ -7,7 +7,7 @@ use App\Crm\Modules\Deal\Http\Controllers\DealController;
 use App\Crm\Modules\Boards\Http\Controllers\BoardController;
 use Illuminate\Support\Facades\Route;
 
-Route::group(['middleware' => 'auth:sanctum'], static function () {
+Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
 
     Route::prefix('user')->group(function () {
         Route::get('assignable-users', [UserController::class, 'getDealAssignableUsers'])->name('crm.assignable-users');

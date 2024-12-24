@@ -17,7 +17,7 @@ use App\Service\HttpUserAgent\Facades\HttpUserAgent;
 class UserEvent
 {
     /**
-     * @param \App\Models\User $user
+     * @param User $user
      */
     public static function getAuthLinkEvent(User $user): void
     {
@@ -41,7 +41,7 @@ class UserEvent
     }
 
     /**
-     * @param \App\Models\User $user
+     * @param User $user
      */
     public static function auth(User $user): void
     {
@@ -52,7 +52,7 @@ class UserEvent
     }
 
     /**
-     * @param \App\Models\User $user
+     * @param User $user
      */
     public static function connectTelegramClient(User $user): void
     {
@@ -71,7 +71,7 @@ class UserEvent
     }
 
     /**
-     * @param \App\Models\User $user
+     * @param User $user
      */
     public static function logout(User $user): void
     {
@@ -84,7 +84,7 @@ class UserEvent
     /**
      * @param                       $email
      * @param                       $password
-     * @param null|\App\Models\User $user
+     * @param null|User             $user
      */
     public static function authFailed($email, $password, User $user = null): void
     {

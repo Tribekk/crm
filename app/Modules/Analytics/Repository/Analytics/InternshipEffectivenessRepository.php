@@ -103,15 +103,22 @@ LEFT JOIN effectiveness ON effectiveness.id = users.id
             });
         $workingPeriods = $this->getManagerPeriods($effectiveness[0], $to);
         $month = (int)$effectiveness[0]->months;
+        $unitePeriods = $this->unitePeriods($periods, $workingPeriods, $items->toArray());
+        $stage2 = collect($unitePeriods)->slice(0, 2);
+        $stage3 = collect($unitePeriods)->slice(2, 6);
+        $stage4 = collect($unitePeriods)->slice(8, 4);
         return [
             'id' => $effectiveness[0]->id,
             'fio' => $effectiveness[0]->fio,
             'dateEmployment' => $effectiveness[0]->date_employment,
             'hasIncompleteMonth' => $effectiveness[0]->has_incomplete_month,
             'months' => $month,
-            'items' => $this->unitePeriods($periods, $workingPeriods, $items->toArray()),
+            'items' => $unitePeriods,
             'netIncomeTotal' => $items->sum('net_income'),
             'netIncomeAvg' => $month !== 0 ? ($items->sum('net_income') / $month) : 0,
+            'stage2' => $stage2->avg('netIncome'),
+            'stage3' => $stage3->avg('netIncome'),
+            'stage4' => $stage4->avg('netIncome'),
         ];
     }
 

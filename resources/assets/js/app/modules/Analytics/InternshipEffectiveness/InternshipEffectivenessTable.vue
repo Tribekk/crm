@@ -4,6 +4,7 @@
       <thead class="break-spaces">
       <tr class="bg-second-0">
         <td>ФИО</td>
+        <td>Дата приема на работу</td>
         <td>Кол-во месяцев</td>
         <td>Общ. доход, руб.</td>
         <td>Средняя, руб.</td>
@@ -18,6 +19,7 @@
       <tbody>
       <tr v-for="(manager, i) in managers" class="interactive" :class="{'even': (i % 2 === 0)}">
         <td>{{ manager.fio }}</td>
+        <td>{{ manager.dateEmployment | dateFormat }}</td>
         <td>{{ manager.months | numberFilter }}</td>
         <td>{{ manager.netIncomeTotal | priceFilter }}</td>
         <td>{{ manager.netIncomeAvg | priceFilter }}</td>
@@ -34,7 +36,7 @@
 </template>
 
 <script>
-import {priceFilter, numberFilter} from "@app/util/filters";
+import {priceFilter, numberFilter, dateFormat} from "@app/util/filters";
 
 export default {
   name: "InternshipEffectivenessTable",
@@ -59,6 +61,7 @@ export default {
   filters: {
     priceFilter,
     numberFilter,
+    dateFormat,
   },
   data() {
     return {

@@ -112,6 +112,7 @@ const AnalyticsAdvertisingTraffic = () => import('@app/modules/Analytics/Adverti
 const AnalyticsPL = () => import('@app/modules/Analytics/PL')
 const AnalyticsRevenue = () => import('@app/modules/Analytics/Revenue')
 const ConsolidatedBanks = () => import('@app/modules/Analytics/ConsolidatedBanks')
+const InternshipEffectiveness = () => import('@app/modules/Analytics/InternshipEffectiveness')
 
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
@@ -1030,6 +1031,15 @@ const router = new Router({
         component: ConsolidatedBanks,
         meta: {
           title: "Сводный отчет по банкам",
+          parents: ['analytics']
+        },
+      },
+      {
+        name: "internship-effectiveness",
+        path: "/analytics/internship-effectiveness",
+        component: InternshipEffectiveness,
+        meta: {
+          title: "Эффективность стажировки",
           parents: ['analytics']
         },
       },

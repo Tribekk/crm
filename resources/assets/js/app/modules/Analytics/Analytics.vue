@@ -78,6 +78,18 @@
           </div>
         </div>
       </router-link>
+      <router-link :to="{name:'internship-effectiveness'}" class="col-span-12 sm:col-span-3">
+        <div class="product-card">
+          <div class="product-card__content">
+            <h4 class="product-card__title">
+              Эффективность стажировки
+            </h4>
+            <div class="product-card__description">
+              <p>Эффективность работы менеджеров в первый год</p>
+            </div>
+          </div>
+        </div>
+      </router-link>
     </div>
   </div>
 </template>

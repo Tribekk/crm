@@ -6,16 +6,19 @@ use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
 use App\Modules\Analytics\Http\Resources\ConsolidatedBanksAnalyticsResource;
+use App\Modules\Analytics\Http\Resources\InternshipEffectivenessResource;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
 use App\Modules\Analytics\Repository\Analytics\ConsolidatedBanksRepository;
 use App\Modules\Analytics\Repository\Analytics\CreatedDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\EntrySourceTypeDealsRepository;
+use App\Modules\Analytics\Repository\Analytics\InternshipEffectivenessRepository;
 use App\Modules\Analytics\Repository\Analytics\PaidDealAnalyticsRepository as PLRepository;
 use App\Modules\Analytics\Repository\Analytics\PaidDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\RevenueAnalyticsRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\InternshipEffectivenessReportService;
 use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\PLAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\RevenueAnalyticsReportService;
@@ -246,6 +249,42 @@ class AnalyticsController extends Controller
         $reportService->download(
             $repository->analytics($request->transform()),
             'Сводный отчет по банкам'
+        );
+    }
+
+    /**
+     * Аналитика: Эффективность работников на этапе стажировки
+     *
+     * @param AnalyticsRequest                  $request
+     * @param InternshipEffectivenessRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getInternshipEffectiveness(AnalyticsRequest $request, InternshipEffectivenessRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->transform()));
+    }
+
+    /**
+     * Отчет: Эффективность работников на этапе стажировки
+     *
+     * @param AnalyticsRequest                     $request
+     * @param InternshipEffectivenessRepository    $repository
+     * @param InternshipEffectivenessReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getInternshipEffectivenessReport(
+        AnalyticsRequest                     $request,
+        InternshipEffectivenessRepository    $repository,
+        InternshipEffectivenessReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->transform()),
+            'Годовая эффективность менеджеров'
         );
     }
 }

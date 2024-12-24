@@ -53,7 +53,9 @@ export default {
       },
       months: Object.values(MonthsEnum),
       loading: false,
-      data: {},
+      data: {
+        items: [],
+      },
     };
   },
   created() {
@@ -68,7 +70,7 @@ export default {
       years: 'common/dealYears',
     }),
     isEmpty() {
-      return this.data.length === 0;
+      return this.data.items.length === 0;
     },
     excel() {
       return ApiAnalytics.getConsolidatedBanksReport(this.filter);

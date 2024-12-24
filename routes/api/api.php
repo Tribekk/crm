@@ -20,7 +20,7 @@ use App\Http\Controllers\Api\Users\PermissionController;
 use App\Modules\Tasks\Http\Controllers\TasksController;
 use Illuminate\Support\Facades\Route;
 
-Route::group(['middleware' => 'auth:sanctum'], static function () {
+Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
     Route::get('entity/load', [EntityController::class, 'getEntityShortInfo']);
     Route::get('purchase/load', [PurchaseController::class, 'getPurchase']);
     Route::get('bik/load', [EntityController::class, 'getBankInformationByBik']);

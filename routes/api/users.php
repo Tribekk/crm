@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Users\UserController;
 
 
-Route::group(['middleware' => 'auth:sanctum'], static function () {
+Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
     // region Работа с пользователями
     Route::prefix('users')
         ->group(static function () {

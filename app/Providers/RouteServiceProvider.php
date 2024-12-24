@@ -27,51 +27,51 @@ class RouteServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
 
         $this->routes(function () {
-            Route::middleware('api')
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api')
                 ->group(base_path('routes/api.php'));
 
-            Route::middleware('api')
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api')
                 ->group(base_path('routes/api/bids.php'));
 
-            Route::middleware(['api'])
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api')
                 ->group(base_path('routes/api/users.php'));
 
-            Route::middleware(['api'])
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api')
                 ->group(base_path('routes/api/agents.php'));
 
-            Route::middleware(['api'])
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api')
                 ->group(base_path('routes/api/acts.php'));
 
-            Route::middleware(['api'])
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api')
                 ->group(base_path('routes/api/guest.php'));
 
-            Route::middleware('api')
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api')
                 ->group(base_path('routes/api/api.php'));
 
-            Route::middleware('api')
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api')
                 ->group(base_path('routes/api/session.php'));
 
-            Route::middleware('api')
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api')
                 ->group(base_path('routes/api/project.php'));
 
-            Route::middleware('api')
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api')
                 ->group(base_path('routes/api/admin.php'));
 
-            Route::middleware('api')
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api/v1')
                 ->group(base_path('routes/api/file-cloud.php'));
 
-            Route::middleware('api')
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api/v1')
                 ->group(base_path('routes/api/analytics.php'));
 

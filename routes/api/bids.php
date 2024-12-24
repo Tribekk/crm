@@ -14,7 +14,7 @@ use App\Http\Controllers\Api\Bids\SectionsController;
 use App\Http\Controllers\Api\Bids\AnketaSchemaController;
 
 
-Route::group(['middleware' => 'auth:sanctum'], static function () {
+Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
     Route::prefix('bids')
         ->group(static function () {
             Route::post('/', [BidController::class, 'index']);

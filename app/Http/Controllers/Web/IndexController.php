@@ -4,20 +4,16 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Web;
 
-use App\ActivityEvents\UserEvent;
 use App\Http\ApiResponse;
 use App\Models\User;
-use App\Notifications\Events\AgentRegisteredNotification;
 use App\Service\Auth\AuthService;
-use App\Service\User\UserAdminService;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 
 final class IndexController
 {
@@ -46,27 +42,30 @@ final class IndexController
      */
     public function login(): View|Factory|RedirectResponse|Application
     {
-        if (auth()->check()) {
+        if (auth()->check() && !auth()->user()->is_blocked) {
             return redirect('/app');
         }
         return view('auth.login');
     }
 
     /**
-     * @param string      $hash
+     * @param string      $token
      * @param AuthService $authService
      *
      * @return Application|\Illuminate\Foundation\Application|JsonResponse|RedirectResponse|Redirector
      */
-    public function token(string $token, AuthService $authService)
+    public function token(string $token, AuthService $authService): \Illuminate\Foundation\Application|JsonResponse|Redirector|RedirectResponse|Application
     {
-        // http://localhost/auth/token/nuDS4IFKb0E4wap7
         $userId = $authService->getUserIdByHash($token);
-        if ($userId !== null) {
-            Auth::loginUsingId($userId);
-            return redirect('/');
+        if (empty($userId)) {
+            return ApiResponse::notFound();
         }
-        return ApiResponse::notFound();
+        $user = User::where('id', $userId)->first();
+        if ($user->is_blocked) {
+            return ApiResponse::notFound();
+        }
+        Auth::loginUsingId($userId);
+        return redirect('/');
     }
 
     /**

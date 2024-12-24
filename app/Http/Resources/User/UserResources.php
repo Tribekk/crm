@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\User;
 
-use App\Http\Resources\AdminUser\AdminUserResource;
-use App\Http\Resources\AgentShortResources;
-use App\Http\Resources\Wallet\WalletResources;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -36,7 +33,6 @@ class UserResources extends JsonResource
             'phone' => $this->phone,
             'blocked' => $this->is_blocked,
             'createdAt' => $this->created_at,
-            'wallet' => $this->wallet ? WalletResources::make($this->wallet) : null,
         ];
 
         return $data;

@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\User;
 
-use App\Http\Resources\AdminUser\AdminUserResource;
-use App\Http\Resources\AgentShortResources;
-use App\Http\Resources\Wallet\WalletResources;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**

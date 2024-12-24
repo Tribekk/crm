@@ -18,14 +18,15 @@
         </div>
       </div>
       <div>
-        <table class="table table-report max-md:table-adaptive table-users">
+        <table class="table table-report max-md:table-adaptive table-users text-sm">
           <thead>
           <tr>
             <th>ФИО</th>
+            <th>Подразделение</th>
             <th v-if="$store.getters['user/hasPermission']('users.role-read')">
               Роль
             </th>
-            <th>Контакты</th>
+            <th>Email</th>
             <th>Зарегистрирован</th>
             <th></th>
           </tr>
@@ -33,12 +34,13 @@
           <tbody>
           <tr v-for="user in items" :key="user.email">
             <td data-col-name="fio">
-              <div>
-                {{ user.fio }}
-              </div>
+              <div>{{ user.fio }}</div>
               <div class="tag tag-sm bg-primary mt-1">
                 {{ getUserTypeName(user.type) }}
               </div>
+            </td>
+            <td>
+              <div>{{ user.departmentTitle }}</div>
             </td>
             <td v-if="$store.getters['user/hasPermission']('users.role-read')" data-col-name="role">
               <template v-if="user.roles">

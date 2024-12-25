@@ -5,15 +5,16 @@ namespace App\Modules\Tasks\Service;
 use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Comments\AddCommentDto;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Dto\Request\ReturnTask\ReturnTaskDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskCommentAdded;
 use App\Modules\Tasks\Events\TaskCreated;
+use App\Modules\Tasks\Events\TaskEstimateChanged;
 use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskReturned;
-use App\Modules\Tasks\Events\TaskReturnedBack;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Events\TaskTypeChanged;
 use App\Modules\Tasks\Models\Task;
@@ -49,7 +50,7 @@ class TasksService
         $this->sendNotifications($task);
     }
 
-    public function pauseTask(Task $task, string $userId, string $message): void
+    public function pauseTask(Task $task, string $userId, ?string $message = null): void
     {
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->pause($task);
@@ -57,7 +58,7 @@ class TasksService
         $this->sendNotifications($task);
     }
 
-    public function finishTask(Task $task, string $userId, string $message): void
+    public function finishTask(Task $task, string $userId, ?string $message = null): void
     {
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->finish($task);
@@ -88,9 +89,17 @@ class TasksService
 
     public function changeResponsibleUser(Task $task, ChangeResponsibleDto $dto): void
     {
-        $task->stackEvent(new TaskResponsibleChanged($task, $dto, $dto->message));
+        $task->stackEvent(new TaskResponsibleChanged($task, $dto));
 
         $this->taskRepository->changeResponsible($task, $dto);
+        $this->sendNotifications($task);
+    }
+
+    public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
+    {
+        $task->stackEvent(new TaskEstimateChanged($task, $dto));
+
+        $this->taskRepository->changeEstimate($task, $dto);
         $this->sendNotifications($task);
     }
 

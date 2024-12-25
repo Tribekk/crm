@@ -31,7 +31,7 @@
         </div>
         <div class="col-span-1 text-gray-400">Тип задачи</div>
         <div class="col-span-2">
-          <div class="inline-text w-full">
+          <div class="w-full">
             <yo-select
               v-model="task.type.id"
               :list="taskTypes"
@@ -40,10 +40,23 @@
             />
           </div>
         </div>
-        <div class="mt-4 col-span-3"></div>
+        <div class="col-span-3"></div>
         <div class="col-span-1 text-gray-400">Исполнитель</div>
         <div class="col-span-2">
-          <div class="inline-text w-full">
+          <div v-if="task.estimateString" class="w-full">
+            <yo-grouped-select
+              v-model="responsibleUserId"
+              :list="assignableUsers"
+              group-by-path="department.id"
+              group-by-title-path="department.title"
+              value-key="id"
+              option-key="fio"
+              class="col-span-2"
+              placeholder="Выберите ответственного"
+              @change="responsibleUserOnChange"
+            />
+          </div>
+          <div v-else class="inline-text w-full">
             {{ task.responsibleUser.fio }}
           </div>
         </div>
@@ -72,11 +85,8 @@
           <div class="col-span-2">
             <div class="inline-text w-full relative">
               {{ task.target.title }}
-              <router-link
-                :to="{name: `crm-${task.target.type}`, params: {id: task.target.id}}"
-                class="absolute top-0 right-0 target-link"
-              >
-                <svg-share/>
+              <router-link :to="{name: `crm-${task.target.type}`, params: {id: task.target.id}}" class="absolute top-0 right-0 target-link">
+                <i class="pi pi-arrow-circle-right"/>
               </router-link>
             </div>
           </div>
@@ -87,10 +97,22 @@
             {{ TaskStatus.from(task.status).getTitle() }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Оценка</div>
+        <div class="col-span-1" :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}">
+          Оценка
+        </div>
         <div class="col-span-2">
-          <div class="inline-text w-full">
-            {{ task.estimateString || '-' }}
+          <div class="w-full border-b-0">
+            <yo-select
+              :hasErrors="!task.estimateString"
+              v-model="task.estimateString"
+              :list="estimateStringList"
+              value-key="value"
+              option-key="title"
+              @change="estimateStringOnChange"
+            />
+            <div v-if="!task.estimateString" class="error_text text-right">
+              Необходимо оценить задачу
+            </div>
           </div>
         </div>
         <div class="col-span-1 text-gray-400">Затраченное время</div>
@@ -107,7 +129,6 @@
 import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
-import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
@@ -115,7 +136,7 @@ import {handleRequestException} from "@app/util/helper";
 
 export default {
   name: "LeftBlock",
-  components: {YoSelect, YoGroupedSelect, SvgShare},
+  components: {YoSelect, YoGroupedSelect},
   filters: {
     dateTimeSeconds(value) {
       if (!value) {
@@ -131,12 +152,14 @@ export default {
     },
   },
   mounted() {
+    this.responsibleUserId = this.task.responsibleUser.id
     this.loadTaskTypes();
   },
   computed: {
     ...mapGetters({
       task: 'task/task',
       taskTypes: 'tasks/types',
+      assignableUsers: 'tasks/assignableUsers',
     }),
   },
   methods: {
@@ -152,10 +175,47 @@ export default {
         handleRequestException(e, this.$toast, true)
       })
     },
+    estimateStringOnChange() {
+      return TaskService.changeEstimate(this.task.id, { estimateString: this.task.estimateString }).then(() => {
+        this.$emit('change')
+      }).catch(e => {
+        handleRequestException(e, this.$toast, true)
+      })
+    },
+    responsibleUserOnChange() {
+      const data = {
+        responsibleUser: {
+          id: this.responsibleUserId,
+        }
+      }
+      return TaskService.changeResponsible(this.task.id, data).then(() => {
+        this.$emit('change')
+      }).catch(e => {
+        handleRequestException(e, this.$toast, true)
+      })
+    },
   },
   data() {
     return {
       TaskStatus,
+      estimateStringList: [
+        {value: '15м', title: '15 минут'},
+        {value: '30м', title: '30 минут'},
+        {value: '1ч', title: '1 час'},
+        {value: '1ч 30м', title: '1 час 30 минут'},
+        {value: '2ч', title: '2 часа'},
+        {value: '3ч', title: '3 часа'},
+        {value: '4ч', title: '4 часа'},
+        {value: '5ч', title: '5 часов'},
+        {value: '6ч', title: '6 часов'},
+        {value: '7ч', title: '7 часов'},
+        {value: '8ч', title: '8 часов'},
+        {value: '9ч', title: '9 часов'},
+        {value: '12ч', title: '12 часов'},
+        {value: '15ч', title: '15 часов'},
+        {value: '18ч', title: '18 часов'},
+      ],
+      responsibleUserId: null,
     }
   },
   watch: {

@@ -5,7 +5,6 @@ namespace App\Modules\Tasks\Http\Requests;
 use App\Core\Http\Requests\TransformableRequest;
 use App\Helpers\Yo;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
-use App\Modules\Tasks\Service\EstimateParser;
 
 class ChangeResponsibleUserRequest extends TransformableRequest
 {
@@ -18,8 +17,6 @@ class ChangeResponsibleUserRequest extends TransformableRequest
     {
         return [
             'responsibleUser.id' => ['required', 'string', 'exists:users,id'],
-            'estimateString' => ['required', 'string'],
-            'message' => ['nullable', 'string'],
         ];
     }
 
@@ -32,10 +29,7 @@ class ChangeResponsibleUserRequest extends TransformableRequest
     {
         /** @var ChangeResponsibleDto $dto */
         $dto = parent::transform();
-
-        $dto->estimateInMinutes = (new EstimateParser())->toMinutes($this->get('estimateString'));
         $dto->userId = Yo::user()->id;
-
         return $dto;
     }
 }

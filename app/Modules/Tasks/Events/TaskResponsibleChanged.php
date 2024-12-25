@@ -21,8 +21,7 @@ class TaskResponsibleChanged implements ModelEventInterface
 
     public function __construct(
         public readonly Task                 $task,
-        public readonly ChangeResponsibleDto $dto,
-        public readonly ?string              $message = null,
+        public readonly ChangeResponsibleDto $dto
     )
     {
     }

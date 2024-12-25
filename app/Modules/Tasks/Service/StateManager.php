@@ -56,7 +56,7 @@ class StateManager
     {
         $status = TaskStatus::RETURNED;
 
-        return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
+        return $this->assertStatus($task, $status, TaskStatus::EXECUTING, TaskStatus::PAUSED)
             ->updateStatus($task, $status);
     }
 
@@ -84,9 +84,9 @@ class StateManager
         $task->status = $status;
 
         if ($status === TaskStatus::EXECUTING) {
-            $task->start_date = now();
+            $task->start_date = $task->start_date ?? now();
         } else if ($status === TaskStatus::FINISHED) {
-            $task->finish_date = now();
+            $task->finish_date = $task->finish_date ?? now();
         }
 
         $task->save();

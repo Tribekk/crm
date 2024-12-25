@@ -2,12 +2,12 @@
 
 namespace App\Modules\Tasks\Http\Controllers;
 
-use App\Core\Http\Resources\ArrayBasedResource;
 use App\Helpers\Yo;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
+use App\Modules\Tasks\Http\Requests\ChangeEstimateRequest;
 use App\Modules\Tasks\Http\Requests\ChangeResponsibleUserRequest;
 use App\Modules\Tasks\Http\Requests\ChangeTaskTypeRequest;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
@@ -130,6 +130,17 @@ class TasksController extends Controller
     ): JsonResponse
     {
         $service->changeResponsibleUser($task, $request->transform());
+
+        return ApiResponse::success();
+    }
+
+    public function changeEstimate(
+        Task                  $task,
+        TasksService          $service,
+        ChangeEstimateRequest $request,
+    ): JsonResponse
+    {
+        $service->changeEstimate($task, $request->transform());
 
         return ApiResponse::success();
     }

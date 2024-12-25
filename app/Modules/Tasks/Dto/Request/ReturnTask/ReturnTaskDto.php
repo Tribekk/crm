@@ -9,7 +9,7 @@ class ReturnTaskDto implements Arrayable
 {
     use ArrayableDTO;
 
-    public string $message;
+    public ?string $message = null;
     public string $targetUserId;
     public string $causerUserId;
 }

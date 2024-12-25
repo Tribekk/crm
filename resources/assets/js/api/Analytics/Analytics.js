@@ -144,6 +144,26 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "Мониторинг времени выполнения задач"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getMonitoringTaskExecutionTime(filter) {
+    return await Server.getSerializer('v1/analytics/monitoring-task-execution-time', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Мониторинг времени выполнения задач"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getMonitoringTaskExecutionTimeReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/monitoring-task-execution-time/report', filter)
+  }
+
+  /**
    * Статистика по статусам и воронкам
    *
    * @returns {Promise<*>}

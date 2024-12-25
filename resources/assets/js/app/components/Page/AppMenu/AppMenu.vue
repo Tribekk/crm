@@ -189,6 +189,13 @@
                   </h5>
                 </router-link>
               </li>
+              <li class="sub-menu__item">
+                <router-link :to="{name:'monitoring-task-execution-time'}" class="sub-menu__item__button flex p-4 pl-14">
+                  <h5 class="sub-menu__item__button__title">
+                    Мониторинг времени выполнения задач
+                  </h5>
+                </router-link>
+              </li>
             </ul>
           </div>
         </li>

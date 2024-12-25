@@ -63,11 +63,6 @@ export default {
     numberFilter,
     dateFormat,
   },
-  data() {
-    return {
-      show: [],
-    };
-  },
   methods: {
   },
 }

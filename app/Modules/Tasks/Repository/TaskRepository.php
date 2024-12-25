@@ -49,6 +49,10 @@ class TaskRepository extends BaseAbstract
         $task->responsible_id = $dto->responsibleUser->id;
         $task->user_chain = $chain;
 
+        if ($task->estimate_in_minutes) {
+            $task->responsible_date = now();
+        }
+
         $task->save();
     }
 

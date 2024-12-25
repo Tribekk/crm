@@ -5,13 +5,14 @@ namespace App\Modules\Analytics\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
+use App\Modules\Analytics\Http\Requests\PeriodsAnalyticsRequest;
 use App\Modules\Analytics\Http\Resources\ConsolidatedBanksAnalyticsResource;
-use App\Modules\Analytics\Http\Resources\InternshipEffectivenessResource;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
 use App\Modules\Analytics\Repository\Analytics\ConsolidatedBanksRepository;
 use App\Modules\Analytics\Repository\Analytics\CreatedDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\EntrySourceTypeDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\InternshipEffectivenessRepository;
+use App\Modules\Analytics\Repository\Analytics\MonitoringTaskExecutionTimeRepository;
 use App\Modules\Analytics\Repository\Analytics\PaidDealAnalyticsRepository as PLRepository;
 use App\Modules\Analytics\Repository\Analytics\PaidDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\RevenueAnalyticsRepository;
@@ -20,6 +21,7 @@ use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\InternshipEffectivenessReportService;
 use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\MonitoringTaskExecutionTimeReportService;
 use App\Modules\Analytics\Service\Report\PLAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\RevenueAnalyticsReportService;
 use Illuminate\Http\JsonResponse;
@@ -81,9 +83,9 @@ class AnalyticsController extends Controller
     /**
      * Отчет: Выданные заявки
      *
-     * @param AnalyticsRequest                  $request
-     * @param PaidDealsRepository               $repository
-     * @param CreatedBidsAnalyticsReportService $reportService
+     * @param AnalyticsRequest               $request
+     * @param PaidDealsRepository            $repository
+     * @param IssuedBgAnalyticsReportService $reportService
      *
      * @return void
      * @throws IOException
@@ -97,7 +99,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            collect($repository->analyticsGroupByDepartments($request->transform()))->toArray(),
+            collect($repository->analytics($request->transform()))->toArray(),
             'Выданные гарантии'
         );
     }
@@ -285,6 +287,45 @@ class AnalyticsController extends Controller
         $reportService->download(
             $repository->analytics($request->transform()),
             'Годовая эффективность менеджеров'
+        );
+    }
+
+    /**
+     * Аналитика: Мониторинг времени выполнения задач
+     *
+     * @param PeriodsAnalyticsRequest               $request
+     * @param MonitoringTaskExecutionTimeRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getMonitoringTaskExecutionTime(
+        PeriodsAnalyticsRequest $request,
+        MonitoringTaskExecutionTimeRepository $repository
+    ): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->transform()));
+    }
+
+    /**
+     * Отчет: Мониторинг времени выполнения задач
+     *
+     * @param PeriodsAnalyticsRequest                  $request
+     * @param MonitoringTaskExecutionTimeRepository    $repository
+     * @param MonitoringTaskExecutionTimeReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getMonitoringTaskExecutionTimeReport(
+        PeriodsAnalyticsRequest                      $request,
+        MonitoringTaskExecutionTimeRepository $repository,
+        MonitoringTaskExecutionTimeReportService  $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->transform()),
+            'Мониторинг времени выполнения задач'
         );
     }
 }

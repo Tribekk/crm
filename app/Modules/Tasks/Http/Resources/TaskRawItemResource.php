@@ -15,7 +15,7 @@ class TaskRawItemResource extends JsonResource
 
         if (array_key_exists('timeSpentInSeconds', $resource)) {
             $resource['timeSpentInSeconds'] = (int)$resource['timeSpentInSeconds'];
-            $resource['timeSpentString'] = (new EstimateParser())->toString($resource['timeSpentInSeconds'] / 60);
+            $resource['timeSpentString'] = (new EstimateParser())->toString($resource['timeSpentInSeconds']);
         }
 
         return $resource;

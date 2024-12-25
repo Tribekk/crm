@@ -221,7 +221,10 @@ export default {
   watch: {
     'task.type.id': function () {
       this.changeTaskType();
-    }
+    },
+    'task.responsibleUser.id': function () {
+      this.responsibleUserId = this.task.responsibleUser.id
+    },
   },
 }
 </script>

@@ -37,7 +37,7 @@ class TaskResource extends JsonResource
             'plannedDate' => $this->task->planned_date,
             'status' => $this->task->status,
             'timeSpentInMinutes' => $timeSpentInMinutes,
-            'timeSpentString' => (new EstimateParser())->toString($timeSpentInMinutes),
+            'timeSpentString' => (new EstimateParser())->toString($timeSpentInMinutes * 60),
         ];
     }
 }

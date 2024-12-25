@@ -7,8 +7,7 @@
 
     <controls
       :task="task"
-      @onCommentAdded="onCommentAdded"
-      @onActionPerformed="onActionPerformed"
+      @change="reload"
     />
 
   </div>
@@ -49,14 +48,6 @@ export default {
       loadTask: "task/loadTask",
       loadTaskHistory: "task/loadTaskHistory",
     }),
-    onCommentAdded() {
-      this.loadTaskHistory(this.task.id)
-    },
-    onActionPerformed() {
-      this.loadTask(this.task.id)
-      this.loadTaskHistory(this.task.id)
-      this.loadTasks()
-    },
     reload() {
       this.loadTask(this.task.id)
       this.loadTaskHistory(this.task.id)

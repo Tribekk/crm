@@ -1,55 +1,45 @@
 <template>
   <div class="flex flex-col w-full gap-2">
-    <div class="flex gap-2 flex-wrap">
-      <yo-select
-        v-model="inputType"
-        :list="inputTypeList"
-      />
-      <template
-        v-if="isStatusInputType"
-      >
-        <yo-select
-          v-model="targetStatus"
-          :list="targetStatusesList"
-          value-key="id"
-          option-key="title"
-        />
-        <template v-if="targetStatus === TaskStatus.RETURNED.id">
-          <yo-grouped-select
-            v-model="returnableUserId"
-            :list="returnableUsers"
-            group-by-path="department.id"
-            group-by-title-path="department.title"
-            value-key="id"
-            option-key="fio"
-            class="col-span-2"
-            placeholder="Выберите ответственного"
-          />
-        </template>
-      </template>
-    </div>
-
+    <template v-if="canPerform">
+      <div class="status-change-container">
+        <button
+          v-if="canExecuting"
+          @click="startTask"
+          class="btn btn-primary btn-sm"
+          v-tooltip="{content:'Взять задачу в исполнение'}"
+        >
+          Старт <i class="pi pi-caret-right ml-2 text-sm"/>
+        </button>
+        <button
+          v-if="canPaused"
+          @click="pauseTask"
+          class="btn btn-secondary btn-sm ml-2"
+          v-tooltip="{content:'Поставить исполнение задачи на паузу'}"
+        >
+          На паузу <i class="pi pi-pause ml-2 text-sm"/>
+        </button>
+        <button
+          v-if="canFinished"
+          @click="finishTask"
+          class="btn btn-secondary btn-sm ml-2"
+          v-tooltip="{content:'Завершить выполнение задачи'}"
+        >
+          Выполнить <i class="pi pi-check-circle ml-2 text-sm"/>
+        </button>
+        <button
+          v-if="canReturned"
+          @click="returnTask"
+          class="btn btn-secondary btn-sm ml-2"
+          v-tooltip="{content:`Вернуть задачу на доработку пользователю: ${lastChainUser.fio}`}"
+        >
+          Вернуть <i class="pi pi-replay ml-2 text-sm"/>
+        </button>
+      </div>
+    </template>
     <div class="input-block flex gap-3">
-      <yo-text
-        v-model="comment"
-        placeholder="Введите комментарий"
-        class="flex-grow-2"
-      />
-      <yo-button
-        v-if="this.isStatusInputType"
-        @click="performAction"
-        :label="actionButtonLabel"
-        :disabled="isActionButtonDisabled"
-        class-list="action-button"
-      />
-      <yo-button
-        @click="addComment"
-        v-if="inputType === 'note'"
-        class-list="action-button"
-        label="Добавить"
-      />
+      <yo-text v-model="comment" placeholder="Введите комментарий" class="flex-grow-2"/>
+      <yo-button @click="addComment" class-list="action-button" label="Добавить"/>
     </div>
-
   </div>
 </template>
 <script>
@@ -75,84 +65,30 @@ export default {
       assignableUsers: 'tasks/assignableUsers',
       currentUserId: "user/id",
     }),
-    actionButtonLabel() {
-      if (this.isStatusInputType && this.targetStatus) {
-        return TaskStatus.from(this.targetStatus).getShortTitle()
-      } else {
-        return 'Добавить'
-      }
+    canExecuting() {
+      return [TaskStatus.NEW.id, TaskStatus.PAUSED.id].includes(this.task.status)
+        || (this.task.status === TaskStatus.RETURNED.id && this.task.lastUserIdInChain === this.currentUserId)
     },
-    targetStatusesList() {
-      if (this.task.status === TaskStatus.NEW.id) {
-        return [TaskStatus.EXECUTING.shortPair(), TaskStatus.PAUSED.shortPair()]
-      }
-
-      if (this.task.status === TaskStatus.EXECUTING.id) {
-        return [
-          TaskStatus.FINISHED.shortPair(),
-          TaskStatus.PAUSED.shortPair(),
-          TaskStatus.RETURNED.shortPair(),
-        ];
-      }
-
-      if (this.task.status === TaskStatus.PAUSED.id) {
-        return [
-          TaskStatus.EXECUTING.shortPair(),
-        ];
-      }
-
-      if (this.task.status === TaskStatus.RETURNED.id) {
-        if (this.task.lastUserIdInChain === this.currentUserId) {
-          return [
-            TaskStatus.EXECUTING.shortPair(),
-            TaskStatus.RETURNED.shortPair(),
-          ];
-        } else {
-          return [
-            TaskStatus.RETURNED.shortPair(),
-          ];
-        }
-      }
-
-      return []
+    canPaused() {
+      return [TaskStatus.NEW.id, TaskStatus.EXECUTING.id].includes(this.task.status)
     },
-    inputTypeList() {
-      const list = []
-
-      if (this.isAbleToChangeStatus) {
-        list.push({value: 'status', label: 'Действие'})
-      }
-
-      list.push({value: 'note', label: 'Примечание'})
-
-      return list
+    canFinished() {
+      return [TaskStatus.EXECUTING.id].includes(this.task.status)
+    },
+    canReturned() {
+      return [TaskStatus.EXECUTING.id, TaskStatus.RETURNED.id, TaskStatus.PAUSED.id].includes(this.task.status)
+        && !!this.lastChainUser
     },
     lastChainUser() {
       return _.last(this.returnableUsers);
     },
     returnableUsers() {
-      return this.assignableUsers
-        .filter(user => this.task.userChain.includes(user.id) && user.id !== this.currentUserId)
+      return this.assignableUsers.filter(user => this.task.userChain.includes(user.id) && user.id !== this.currentUserId)
     },
-    isAbleToChangeStatus() {
-      return this.targetStatusesList.length > 0
+    canPerform() {
+      return (this.canExecuting || this.canPaused || this.canFinished || this.canReturned)
         && this.currentUserId === this.task.responsibleUser.id
         && !!this.task.estimateString
-    },
-    isStatusInputType() {
-      return this.inputType === 'status'
-    },
-    isActionButtonDisabled() {
-      if (this.isStatusInputType) {
-        if (this.task.status === TaskStatus.NEW.id) {
-          return false
-        }
-        if (this.targetStatus === TaskStatus.EXECUTING.id) {
-          return false
-        }
-      }
-
-      return !this.comment
     },
   },
   data() {
@@ -160,60 +96,35 @@ export default {
       TaskStatus,
       comment: null,
       targetStatus: null,
-      inputType: 'status',
-      returnableUserId: null,
     }
   },
   methods: {
     addComment() {
       return TaskService.addComment(this.task.id, this.comment).then(() => {
         this.comment = null
-        this.$emit('onCommentAdded')
+        this.$emit('change')
       })
     },
-    performAction() {
-      let action = null
-
-      if (this.targetStatus === TaskStatus.EXECUTING.id) {
-        action = TaskService.startTask(this.task.id, {message: this.comment})
-      } else if (this.targetStatus === TaskStatus.FINISHED.id) {
-        action = TaskService.finishTask(this.task.id, {message: this.comment})
-      } else if (this.targetStatus === TaskStatus.PAUSED.id) {
-        action = TaskService.pauseTask(this.task.id, {message: this.comment})
-      } else if (this.targetStatus === TaskStatus.RETURNED.id) {
-        action = TaskService.returnTask(this.task.id, {message: this.comment, targetUserId: this.returnableUserId})
-      }
-
-      if (action === null) {
-        return
-      }
-
-      action.then(() => {
-        this.comment = null
-        this.$emit('onActionPerformed')
+    startTask() {
+      TaskService.startTask(this.task.id).then(() => {
+        this.$emit('change')
+      })
+    },
+    finishTask() {
+      TaskService.finishTask(this.task.id).then(() => {
+        this.$emit('change')
+      })
+    },
+    pauseTask() {
+      TaskService.pauseTask(this.task.id).then(() => {
+        this.$emit('change')
+      })
+    },
+    returnTask() {
+      TaskService.returnTask(this.task.id, {targetUserId: this.lastChainUser.id}).then(() => {
+        this.$emit('change')
       })
     },
   },
-  watch: {
-    'task.status': {
-      immediate: true,
-      handler() {
-        if (!!this.task.estimateString && this.isAbleToChangeStatus) {
-          this.inputType = 'status'
-        } else {
-          this.inputType = this.inputTypeList[0].value
-        }
-
-        if (this.inputType === 'status') {
-          this.targetStatus = this.targetStatusesList[0]?.id ?? null
-        }
-      },
-    },
-    'lastChainUser.id'(value) {
-      if (value) {
-        this.returnableUserId = value
-      }
-    }
-  }
 }
 </script>

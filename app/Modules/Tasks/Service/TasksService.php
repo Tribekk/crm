@@ -50,7 +50,7 @@ class TasksService
         $this->sendNotifications($task);
     }
 
-    public function pauseTask(Task $task, string $userId, string $message): void
+    public function pauseTask(Task $task, string $userId, ?string $message = null): void
     {
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->pause($task);
@@ -58,7 +58,7 @@ class TasksService
         $this->sendNotifications($task);
     }
 
-    public function finishTask(Task $task, string $userId, string $message): void
+    public function finishTask(Task $task, string $userId, ?string $message = null): void
     {
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->finish($task);

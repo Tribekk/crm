@@ -13,7 +13,7 @@ class ReturnTaskRequest extends TaskActionRequest
     {
         return [
             'targetUserId' => ['required', 'exists:users,id'],
-            'message' => ['required', 'string'],
+            'message' => ['nullable', 'string'],
         ];
     }
 

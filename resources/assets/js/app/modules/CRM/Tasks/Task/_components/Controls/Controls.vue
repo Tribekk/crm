@@ -1,40 +1,55 @@
 <template>
   <div class="flex flex-col w-full gap-2">
     <template v-if="canPerform">
-      <div class="status-change-container">
-        <button
-          v-if="canExecuting"
-          @click="startTask"
-          class="btn btn-primary btn-sm"
-          v-tooltip="{content:'Взять задачу в исполнение'}"
+      <div class="flex items-center justify-space-between">
+        <div class="status-change-container">
+          <button
+            v-if="canExecuting"
+            @click="startTask"
+            class="btn btn-primary btn-sm"
+            v-tooltip="{content:'Взять задачу в исполнение'}"
+          >
+            Старт <i class="pi pi-caret-right ml-2 text-sm"/>
+          </button>
+          <button
+            v-if="canPaused"
+            @click="pauseTask"
+            class="btn btn-secondary btn-sm ml-2"
+            v-tooltip="{content:'Поставить исполнение задачи на паузу'}"
+          >
+            На паузу <i class="pi pi-pause ml-2 text-sm"/>
+          </button>
+          <button
+            v-if="canFinished"
+            @click="finishTask"
+            class="btn btn-secondary btn-sm ml-2"
+            v-tooltip="{content:'Завершить выполнение задачи'}"
+          >
+            Выполнить <i class="pi pi-check-circle ml-2 text-sm"/>
+          </button>
+          <button
+            v-if="canReturned"
+            @click="returnTask"
+            class="btn btn-secondary btn-sm ml-2"
+            v-tooltip="{content:`Вернуть задачу на доработку пользователю: ${lastChainUser.fio}`}"
+          >
+            Вернуть <i class="pi pi-replay ml-2 text-sm"/>
+          </button>
+        </div>
+        <div
+          v-if="task.status === TaskStatus.PAUSED.id || task.status === TaskStatus.EXECUTING.id"
+          class="flex items-center gap-2"
+          :class="{
+            'text-gray-300': task.status === TaskStatus.PAUSED.id,
+            'text-success': task.status === TaskStatus.EXECUTING.id,
+            'font-bold': task.status === TaskStatus.EXECUTING.id,
+          }"
         >
-          Старт <i class="pi pi-caret-right ml-2 text-sm"/>
-        </button>
-        <button
-          v-if="canPaused"
-          @click="pauseTask"
-          class="btn btn-secondary btn-sm ml-2"
-          v-tooltip="{content:'Поставить исполнение задачи на паузу'}"
-        >
-          На паузу <i class="pi pi-pause ml-2 text-sm"/>
-        </button>
-        <button
-          v-if="canFinished"
-          @click="finishTask"
-          class="btn btn-secondary btn-sm ml-2"
-          v-tooltip="{content:'Завершить выполнение задачи'}"
-        >
-          Выполнить <i class="pi pi-check-circle ml-2 text-sm"/>
-        </button>
-        <button
-          v-if="canReturned"
-          @click="returnTask"
-          class="btn btn-secondary btn-sm ml-2"
-          v-tooltip="{content:`Вернуть задачу на доработку пользователю: ${lastChainUser.fio}`}"
-        >
-          Вернуть <i class="pi pi-replay ml-2 text-sm"/>
-        </button>
+          <i class="pi pi-stopwatch" />
+          <p>{{ timeSpentInSeconds | stopwatch }}</p>
+        </div>
       </div>
+
     </template>
     <div class="input-block flex gap-3">
       <yo-text v-model="comment" placeholder="Введите комментарий" class="flex-grow-2"/>
@@ -50,6 +65,7 @@ import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import YoText from "@app/components/_ui/YoText.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
+import {stopwatch} from "@app/util/filters";
 
 export default {
   name: "Controls",
@@ -59,6 +75,12 @@ export default {
       type: Object,
       required: true,
     },
+  },
+  created() {
+    this.timeSpentInSeconds = this.task.timeSpentInSeconds
+  },
+  filters: {
+    stopwatch
   },
   computed: {
     ...mapGetters({
@@ -96,6 +118,7 @@ export default {
       TaskStatus,
       comment: null,
       targetStatus: null,
+      timeSpentInSeconds: 0,
     }
   },
   methods: {
@@ -108,6 +131,7 @@ export default {
     startTask() {
       TaskService.startTask(this.task.id).then(() => {
         this.$emit('change')
+        setTimeout(this.tick, 1000)
       })
     },
     finishTask() {
@@ -125,6 +149,18 @@ export default {
         this.$emit('change')
       })
     },
+    tick() {
+      if (this.task.status !== TaskStatus.EXECUTING.id) {
+        return;
+      }
+      this.timeSpentInSeconds++;
+      setTimeout(this.tick, 1000)
+    },
+  },
+  watch: {
+    'task.timeSpentInSeconds': function () {
+      this.timeSpentInSeconds = this.task.timeSpentInSeconds;
+    }
   },
 }
 </script>

@@ -37,6 +37,24 @@ class EstimateParser
         return implode(' ', $partials);
     }
 
+    public function stopwatch(?int $seconds): string
+    {
+        $seconds = is_null($seconds) ? 0 : $seconds;
+        $days = intdiv($seconds, (24 * 60 * 60));
+        $hours = intdiv(($seconds - ($days * 24 * 60 * 60)), 60 * 60);
+        $minutes = intdiv(($seconds - ($days * 24 * 60 * 60) - ($hours * 60 * 60)), 60);
+        $seconds = $seconds - ($days * 24 * 60 * 60) - ($hours * 60 * 60) - ($minutes * 60);
+
+        $partials = array_filter([
+            $days ? sprintf('%dд ', $days) : '',
+            $hours ? sprintf('%02d:', $hours) : '',
+            sprintf('%02d:', $minutes),
+            sprintf('%02d', $seconds),
+        ]);
+
+        return implode('', $partials);
+    }
+
     private function getRegexp(): string
     {
         return '/\s*(?:(\d+)д\s*)?(?:(\d+)ч\s*)?(?:(\d+)м\s*)?/ui';

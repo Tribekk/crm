@@ -12,7 +12,5 @@ class ChangeResponsibleDto implements Arrayable
 
     public User $responsibleUser;
     public string $message;
-    public string $estimateString;
-    public int $estimateInMinutes;
     public string $userId;
 }

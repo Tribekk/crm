@@ -21,6 +21,12 @@ export default class TaskService {
     })
   }
 
+  static async changeEstimate(taskId, data) {
+    return await Server.patch(`task/${taskId}/estimate`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async changeType(taskId, data) {
     return await Server.patch(`task/${taskId}/type`, data).then(response => {
       return Promise.resolve(response.data.data);

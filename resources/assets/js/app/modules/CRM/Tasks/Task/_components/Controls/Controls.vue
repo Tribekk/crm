@@ -264,17 +264,15 @@ export default {
         responsibleUser: {
           id: this.responsibleUserId,
         },
-        message: this.comment,
-        estimateString: this.task.estimateString,
+        // message: this.comment,
+        // estimateString: this.task.estimateString,
       }
-      return TaskService.changeResponsible(this.task.id, data)
-        .then(() => {
-          this.comment = null
-          this.$emit('onResponsibleChanged')
-        })
-        .catch(e => {
-          handleRequestException(e, this.$toast, true)
-        })
+      return TaskService.changeResponsible(this.task.id, data).then(() => {
+        this.comment = null
+        this.$emit('onResponsibleChanged')
+      }).catch(e => {
+        handleRequestException(e, this.$toast, true)
+      })
     },
   },
   watch: {

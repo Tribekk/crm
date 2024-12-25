@@ -43,4 +43,9 @@ class TaskPolicy
     {
         return $task->status === TaskStatus::NEW;
     }
+
+    public function changeEstimate(User $user, Task $task): bool
+    {
+        return $task->status === TaskStatus::NEW;
+    }
 }

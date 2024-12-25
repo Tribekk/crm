@@ -4,9 +4,9 @@ namespace App\Modules\Tasks\Repository;
 
 use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
-use App\Modules\Tasks\Dto\Request\ReturnTask\ReturnTaskDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use App\Repository\BaseAbstract;
@@ -47,9 +47,14 @@ class TaskRepository extends BaseAbstract
         $chain[] = $dto->responsibleUser->id;
 
         $task->responsible_id = $dto->responsibleUser->id;
-        $task->estimate_in_minutes = $dto->estimateInMinutes;
         $task->user_chain = $chain;
 
+        $task->save();
+    }
+
+    public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
+    {
+        $task->estimate_in_minutes = $dto->estimateInMinutes;
         $task->save();
     }
 

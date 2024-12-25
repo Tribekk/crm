@@ -27,6 +27,9 @@ class PeriodsAnalyticsRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
+        if (!$this->period ?? null) {
+            return;
+        }
         $this->merge([
             'period' => array_merge($this->period, [
                 'from' => $this->period['from'] ? Carbon::parse($this->period['from']) : null,

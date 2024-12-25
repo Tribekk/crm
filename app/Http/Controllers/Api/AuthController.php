@@ -107,12 +107,17 @@ final class AuthController
     /**
      * Отправить ссылку для сброса пароля
      *
-     * @param \App\Http\Requests\Auth\ForgotPasswordRequest $request
+     * @param ForgotPasswordRequest $request
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
     {
+        $user = User::where('email', $request->only('email'))->first();
+        if ($user && $user->is_blocked) {
+            return ApiResponse::badRequest(['message' => __('Невозможно восстановить доступ')]);
+        }
+
         $status = Password::sendResetLink(
             $request->only('email')
         );
@@ -129,7 +134,7 @@ final class AuthController
      *
      * @param \App\Http\Requests\Auth\ResetPasswordRequest $request
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function resetPassword(ResetPasswordRequest $request): JsonResponse
     {

@@ -41,7 +41,9 @@
           class="flex items-center gap-2"
           :class="{
             'text-gray-300': task.status === TaskStatus.PAUSED.id,
-            'text-success': task.status === TaskStatus.EXECUTING.id,
+            'text-success': task.status === TaskStatus.EXECUTING.id && !isOverdue && !isLittle,
+            'text-warning': task.status === TaskStatus.EXECUTING.id && isLittle,
+            'text-danger': task.status === TaskStatus.EXECUTING.id && isOverdue,
             'font-bold': task.status === TaskStatus.EXECUTING.id,
           }"
         >
@@ -111,6 +113,15 @@ export default {
       return (this.canExecuting || this.canPaused || this.canFinished || this.canReturned)
         && this.currentUserId === this.task.responsibleUser.id
         && !!this.task.estimateString
+    },
+    isLittle() {
+      if (this.isOverdue) {
+        return false;
+      }
+      return (this.timeSpentInSeconds / (this.task.estimateInMinutes * 60)) > 0.9;
+    },
+    isOverdue() {
+      return this.task.estimateInMinutes * 60 < this.timeSpentInSeconds;
     },
   },
   data() {

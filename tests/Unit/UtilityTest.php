@@ -17,7 +17,7 @@ class UtilityTest extends TestCase
         $this->assertEquals(12 * 60 + 56, $parser->toMinutes('12ч56м'));
         $this->assertEquals(3 * 24 * 60 + 12 * 60 + 56, $parser->toMinutes('3д12ч56м'));
 
-        $this->assertEquals('12ч 56м', $parser->toString(12 * 60 + 56));
-        $this->assertEquals('3д 12ч 56м', $parser->toString(3 * 24 * 60 + 12 * 60 + 56));
+        $this->assertEquals('12ч 56м', $parser->toString((12 * 60 + 56) * 60));
+        $this->assertEquals('3д 12ч 56м', $parser->toString((3 * 24 * 60 + 12 * 60 + 56) * 60));
     }
 }

@@ -15,17 +15,19 @@ class EstimateParser
         return ($days * 24 * 60) + ($hours * 60) + ($minutes);
     }
 
-    public function toString(?int $minutes): string
+    public function toString(?int $seconds): string
     {
-        $minutes = is_null($minutes) ? 0 : $minutes;
-        $days = intdiv($minutes, (24 * 60));
-        $hours = intdiv(($minutes - ($days * 24 * 60)), 60);
-        $minutes = $minutes - ($days * 24 * 60) - ($hours * 60);
+        $seconds = is_null($seconds) ? 0 : $seconds;
+        $days = intdiv($seconds, (24 * 60 * 60));
+        $hours = intdiv(($seconds - ($days * 24 * 60 * 60)), 60 * 60);
+        $minutes = intdiv(($seconds - ($days * 24 * 60 * 60) - ($hours * 60 * 60)), 60);
+        $seconds = $seconds - ($days * 24 * 60 * 60) - ($hours * 60 * 60) - ($minutes * 60);
 
         $partials = array_filter([
             $days ? sprintf('%dд', $days) : '',
             $hours ? sprintf('%dч', $hours) : '',
             $minutes ? sprintf('%dм', $minutes) : '',
+            $seconds ? sprintf('%dс', $seconds) : '',
         ]);
 
         if (empty($partials)) {
@@ -33,6 +35,24 @@ class EstimateParser
         }
 
         return implode(' ', $partials);
+    }
+
+    public function stopwatch(?int $seconds): string
+    {
+        $seconds = is_null($seconds) ? 0 : $seconds;
+        $days = intdiv($seconds, (24 * 60 * 60));
+        $hours = intdiv(($seconds - ($days * 24 * 60 * 60)), 60 * 60);
+        $minutes = intdiv(($seconds - ($days * 24 * 60 * 60) - ($hours * 60 * 60)), 60);
+        $seconds = $seconds - ($days * 24 * 60 * 60) - ($hours * 60 * 60) - ($minutes * 60);
+
+        $partials = array_filter([
+            $days ? sprintf('%dд ', $days) : '',
+            $hours ? sprintf('%02d:', $hours) : '',
+            sprintf('%02d:', $minutes),
+            sprintf('%02d', $seconds),
+        ]);
+
+        return implode('', $partials);
     }
 
     private function getRegexp(): string

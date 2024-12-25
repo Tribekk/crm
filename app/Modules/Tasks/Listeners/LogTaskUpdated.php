@@ -32,9 +32,9 @@ class LogTaskUpdated
 
         if ($task->isDirty('estimate_in_minutes')) {
             $oldRecord['estimate_in_minutes'] = $task->getOriginal('estimate_in_minutes');
-            $oldRecord['estimate_string'] = $parser->toString($task->getOriginal('estimate_in_minutes') ?? 0);
+            $oldRecord['estimate_string'] = $parser->toString(($task->getOriginal('estimate_in_minutes') ?? 0) * 60);
             $newRecord['estimate_in_minutes'] = $task->estimate_in_minutes;
-            $newRecord['estimate_string'] = $parser->toString($task->estimate_in_minutes ?? 0);
+            $newRecord['estimate_string'] = $parser->toString(($task->estimate_in_minutes ?? 0) * 60);
         }
 
         if ($task->isDirty('responsible_id')) {

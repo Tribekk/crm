@@ -14,7 +14,7 @@ class TaskRawResource extends JsonResource
         $resource = ArrayDotBasedConverter::convertItem($this->resource);
 
         if (array_key_exists('estimateInMinutes', $resource)) {
-            $resource['estimateString'] = (new EstimateParser())->toString((int)$resource['estimateInMinutes']);
+            $resource['estimateString'] = (new EstimateParser())->toString((int)$resource['estimateInMinutes'] * 60);
         }
 
         if (array_key_exists('userChain', $resource)) {
@@ -24,7 +24,8 @@ class TaskRawResource extends JsonResource
 
         if (array_key_exists('timeSpentInSeconds', $resource)) {
             $resource['timeSpentInSeconds'] = (int)$resource['timeSpentInSeconds'];
-            $resource['timeSpentString'] = (new EstimateParser())->toString($resource['timeSpentInSeconds'] / 60);
+            $resource['timeSpentString'] = (new EstimateParser())->toString($resource['timeSpentInSeconds']);
+            $resource['stopwatch'] = (new EstimateParser())->stopwatch($resource['timeSpentInSeconds']);
         }
 
         return $resource;

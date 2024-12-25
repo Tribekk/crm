@@ -45,11 +45,6 @@ export default {
   filters: {
     priceFilter
   },
-  data() {
-    return {
-      show: [],
-    };
-  },
 }
 </script>
 

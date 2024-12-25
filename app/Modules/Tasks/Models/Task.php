@@ -34,6 +34,7 @@ use Illuminate\Support\Collection;
  * @property Carbon $planned_date Запланированные дата и время задачи
  * @property ?Carbon $finish_date Дата и время выполнения задачи
  * @property ?Carbon $start_date Дата и время начала работы
+ * @property ?Carbon $responsible_date Дата и время, когда задача была поставлена конкретному исполнителю
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property ?int $estimate_in_minutes Оценка задачи в минутах
@@ -63,6 +64,7 @@ class Task extends Model implements HistoryRecordInterface
         'planned_date' => 'datetime',
         'finish_date' => 'datetime',
         'start_date' => 'datetime',
+        'responsible_date' => 'datetime',
         'user_chain' => 'array',
     ];
 

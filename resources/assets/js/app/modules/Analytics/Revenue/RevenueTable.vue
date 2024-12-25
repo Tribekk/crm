@@ -69,11 +69,6 @@ export default {
       return months[moment(period).format('M') - 1] + ', ' + moment(period).format('Y');
     },
   },
-  data() {
-    return {
-      show: [],
-    };
-  },
 }
 </script>
 

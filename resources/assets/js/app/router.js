@@ -113,6 +113,7 @@ const AnalyticsPL = () => import('@app/modules/Analytics/PL')
 const AnalyticsRevenue = () => import('@app/modules/Analytics/Revenue')
 const ConsolidatedBanks = () => import('@app/modules/Analytics/ConsolidatedBanks')
 const InternshipEffectiveness = () => import('@app/modules/Analytics/InternshipEffectiveness')
+const MonitoringTaskExecutionTime = () => import('@app/modules/Analytics/MonitoringTaskExecutionTime')
 
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
@@ -1040,6 +1041,15 @@ const router = new Router({
         component: InternshipEffectiveness,
         meta: {
           title: "Эффективность стажировки",
+          parents: ['analytics']
+        },
+      },
+      {
+        name: "monitoring-task-execution-time",
+        path: "/analytics/monitoring-task-execution-time",
+        component: MonitoringTaskExecutionTime,
+        meta: {
+          title: "Мониторинг времени выполнения задач",
           parents: ['analytics']
         },
       },

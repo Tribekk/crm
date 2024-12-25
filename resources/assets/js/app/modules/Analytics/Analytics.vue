@@ -90,6 +90,18 @@
           </div>
         </div>
       </router-link>
+      <router-link :to="{name:'monitoring-task-execution-time'}" class="col-span-12 sm:col-span-4">
+        <div class="box p-4">
+          <div>
+            <h4 class="text-black text-lg font-bold">
+              Мониторинг времени выполнения задач
+            </h4>
+            <div class="text-black text-sm text-gray-400 mt-2">
+              <p>Контроль времени, затраченного аналитиками на выполнение задач</p>
+            </div>
+          </div>
+        </div>
+      </router-link>
     </div>
   </div>
 </template>

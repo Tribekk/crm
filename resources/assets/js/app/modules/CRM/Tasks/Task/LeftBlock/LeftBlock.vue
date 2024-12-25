@@ -31,7 +31,7 @@
         </div>
         <div class="col-span-1 text-gray-400">Тип задачи</div>
         <div class="col-span-2">
-          <div class="inline-text w-full">
+          <div class="w-full">
             <yo-select
               v-model="task.type.id"
               :list="taskTypes"
@@ -40,10 +40,23 @@
             />
           </div>
         </div>
-        <div class="mt-4 col-span-3"></div>
+        <div class="col-span-3"></div>
         <div class="col-span-1 text-gray-400">Исполнитель</div>
         <div class="col-span-2">
-          <div class="inline-text w-full">
+          <div v-if="task.estimateString" class="w-full">
+            <yo-grouped-select
+              v-model="responsibleUserId"
+              :list="assignableUsers"
+              group-by-path="department.id"
+              group-by-title-path="department.title"
+              value-key="id"
+              option-key="fio"
+              class="col-span-2"
+              placeholder="Выберите ответственного"
+              @change="responsibleUserOnChange"
+            />
+          </div>
+          <div v-else class="inline-text w-full">
             {{ task.responsibleUser.fio }}
           </div>
         </div>
@@ -139,12 +152,14 @@ export default {
     },
   },
   mounted() {
+    this.responsibleUserId = this.task.responsibleUser.id
     this.loadTaskTypes();
   },
   computed: {
     ...mapGetters({
       task: 'task/task',
       taskTypes: 'tasks/types',
+      assignableUsers: 'tasks/assignableUsers',
     }),
   },
   methods: {
@@ -161,7 +176,23 @@ export default {
       })
     },
     estimateStringOnChange() {
-      return TaskService.changeEstimate(this.task.id, { estimateString: this.task.estimateString })
+      return TaskService.changeEstimate(this.task.id, { estimateString: this.task.estimateString }).then(() => {
+        this.$emit('change')
+      }).catch(e => {
+        handleRequestException(e, this.$toast, true)
+      })
+    },
+    responsibleUserOnChange() {
+      const data = {
+        responsibleUser: {
+          id: this.responsibleUserId,
+        }
+      }
+      return TaskService.changeResponsible(this.task.id, data).then(() => {
+        this.$emit('change')
+      }).catch(e => {
+        handleRequestException(e, this.$toast, true)
+      })
     },
   },
   data() {
@@ -184,6 +215,7 @@ export default {
         {value: '15ч', title: '15 часов'},
         {value: '18ч', title: '18 часов'},
       ],
+      responsibleUserId: null,
     }
   },
   watch: {

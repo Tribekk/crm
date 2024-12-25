@@ -17,7 +17,6 @@ class ChangeResponsibleUserRequest extends TransformableRequest
     {
         return [
             'responsibleUser.id' => ['required', 'string', 'exists:users,id'],
-            'message' => ['nullable', 'string'],
         ];
     }
 

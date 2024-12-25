@@ -14,8 +14,8 @@
           v-if="isTaskLoaded"
           class="flex h-full"
         >
-          <left-block/>
-          <right-block/>
+          <left-block @change="onChange"/>
+          <right-block ref="rightBlock"/>
         </div>
       </div>
     </template>
@@ -74,6 +74,9 @@ export default {
       } else {
         this.$router.push({name: 'tasks'})
       }
+    },
+    onChange() {
+      this.$refs.rightBlock.reload();
     }
   },
   beforeDestroy() {

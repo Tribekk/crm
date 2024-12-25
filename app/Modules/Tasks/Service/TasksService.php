@@ -89,7 +89,7 @@ class TasksService
 
     public function changeResponsibleUser(Task $task, ChangeResponsibleDto $dto): void
     {
-        $task->stackEvent(new TaskResponsibleChanged($task, $dto, $dto->message));
+        $task->stackEvent(new TaskResponsibleChanged($task, $dto));
 
         $this->taskRepository->changeResponsible($task, $dto);
         $this->sendNotifications($task);

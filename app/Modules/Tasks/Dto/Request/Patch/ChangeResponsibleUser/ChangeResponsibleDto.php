@@ -11,6 +11,5 @@ class ChangeResponsibleDto implements Arrayable
     use ArrayableDTO;
 
     public User $responsibleUser;
-    public string $message;
     public string $userId;
 }

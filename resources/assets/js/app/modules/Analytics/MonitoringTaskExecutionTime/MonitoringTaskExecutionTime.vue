@@ -59,7 +59,10 @@ export default {
   },
   created() {
     if (localStorage.getItem('analytics.filter')) {
-      this.filter = JSON.parse(localStorage.getItem('analytics.filter'));
+      this.filter = {
+        ...this.filter,
+        ...JSON.parse(localStorage.getItem('analytics.filter'))
+      };
     }
     this.getData();
   },

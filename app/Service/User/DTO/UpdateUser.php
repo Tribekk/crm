@@ -19,4 +19,5 @@ class UpdateUser
     public ?string $departmentId = null;
     public ?bool $isSeniority = false;
     public string|null $dateEmployment = null;
+    public string|null $curatorId = null;
 }

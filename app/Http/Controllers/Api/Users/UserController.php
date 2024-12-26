@@ -23,7 +23,10 @@ use ClassTransformer\Exceptions\ClassNotFoundException;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Psr\Container\ContainerExceptionInterface;
+use Psr\Container\NotFoundExceptionInterface;
 use ReflectionException;
+use function request;
 
 /**
  * Class UserController
@@ -65,10 +68,14 @@ final class UserController
      * @param Department $department
      *
      * @return JsonResponse
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
      */
     public function getUsersByDepartment(Department $department): JsonResponse
     {
-        return ApiResponse::success(UserShortResources::collection($department->users));
+        $curators = (request()->get('curator') ?? false) === 'true';
+        $users = $curators ? $department->curators : $department->users;
+        return ApiResponse::success(UserShortResources::collection($users));
     }
 
     /**

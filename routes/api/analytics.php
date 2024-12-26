@@ -24,6 +24,12 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/monitoring-task-execution-time/report', [AnalyticsController::class, 'getMonitoringTaskExecutionTimeReport'])->name('monitoring-task-execution-time.report');
         Route::get('/monitoring-closed-task', [AnalyticsController::class, 'getMonitoringClosedTask'])->name('monitoring-closed-task');
         Route::get('/monitoring-closed-task/report', [AnalyticsController::class, 'getMonitoringClosedTaskReport'])->name('monitoring-closed-task.report');
+        Route::get('/plan-fact', [AnalyticsController::class, 'getPlanFact'])->name('plan-fact');
+        Route::get('/plan-fact/report', [AnalyticsController::class, 'getPlanFactReport'])->name('plan-fact.report');
+        Route::get('/production-standard-hours', [AnalyticsController::class, 'getProductionStandardHours'])->name('production-standard-hours');
+        Route::get('/production-standard-hours/report', [AnalyticsController::class, 'getProductionStandardHoursReport'])->name('production-standard-hours.report');
+        Route::get('/task-efficiency', [AnalyticsController::class, 'getTaskEfficiency'])->name('task-efficiency');
+        Route::get('/task-efficiency/report', [AnalyticsController::class, 'getTaskEfficiencyReport'])->name('task-efficiency.report');
     });
     Route::prefix('desktop')->name('desktop.')->group(function () {
         Route::get('/boards-statistics', [DesktopController::class, 'getBoardsStatistics'])->name('boards-statistics');

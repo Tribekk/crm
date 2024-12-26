@@ -184,6 +184,66 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "План/факт"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getPlanFact(filter) {
+    return await Server.getSerializer('v1/analytics/plan-fact', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "План/факт"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getPlanFactReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/plan-fact/report', filter)
+  }
+
+  /**
+   * Аналитика "Выработка нормы часов за месяц"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getProductionStandardHours(filter) {
+    return await Server.getSerializer('v1/analytics/production-standard-hours', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Выработка нормы часов за месяц"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getProductionStandardHoursReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/production-standard-hours/report', filter)
+  }
+
+  /**
+   * Аналитика "Эффективность задач, поставленных ОП в ОА"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getTaskEfficiency(filter) {
+    return await Server.getSerializer('v1/analytics/task-efficiency', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Эффективность задач, поставленных ОП в ОА"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getTaskEfficiencyReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/task-efficiency/report', filter)
+  }
+
+  /**
    * Статистика по статусам и воронкам
    *
    * @returns {Promise<*>}

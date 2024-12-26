@@ -115,6 +115,9 @@ const ConsolidatedBanks = () => import('@app/modules/Analytics/ConsolidatedBanks
 const InternshipEffectiveness = () => import('@app/modules/Analytics/InternshipEffectiveness')
 const MonitoringTaskExecutionTime = () => import('@app/modules/Analytics/MonitoringTaskExecutionTime')
 const MonitoringClosedTask = () => import('@app/modules/Analytics/MonitoringClosedTask')
+const PlanFact = () => import('@app/modules/Analytics/PlanFact')
+const ProductionStandardHours = () => import('@app/modules/Analytics/ProductionStandardHours')
+const TaskEfficiency = () => import('@app/modules/Analytics/TaskEfficiency')
 
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
@@ -1060,6 +1063,33 @@ const router = new Router({
         component: MonitoringClosedTask,
         meta: {
           title: "Контроль закрытых аналитиком задач",
+          parents: ['analytics']
+        },
+      },
+      {
+        name: "plan-fact",
+        path: "/analytics/plan-fact",
+        component: PlanFact,
+        meta: {
+          title: "План/факт",
+          parents: ['analytics']
+        },
+      },
+      {
+        name: "production-standard-hours",
+        path: "/analytics/production-standard-hours",
+        component: ProductionStandardHours,
+        meta: {
+          title: "Выработка нормы часов за месяц",
+          parents: ['analytics']
+        },
+      },
+      {
+        name: "task-efficiency",
+        path: "/analytics/task-efficiency",
+        component: TaskEfficiency,
+        meta: {
+          title: "Эффективность задач, поставленных ОП в ОА",
           parents: ['analytics']
         },
       },

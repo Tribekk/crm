@@ -34,11 +34,14 @@ class UserService
     /**
      * Снять/поставить признак: РОП
      *
-     * @param string $userId
-     * @param bool   $isLeader
+     * @param string|null $userId
+     * @param bool        $isLeader
      */
-    public function setLeader(string $userId, bool $isLeader): void
+    public function setLeader(?string $userId, bool $isLeader): void
     {
+        if (empty($userId)) {
+            return;
+        }
         $user = User::find($userId);
         $user->is_leader = $isLeader;
         $user->save();
@@ -78,6 +81,7 @@ class UserService
             'department_id' => $data->departmentId,
             'is_seniority' => $data->isSeniority,
             'date_employment' => $data->dateEmployment,
+            'curator_id' => $data->curatorId,
         ];
         if (!empty($data->password)) {
             $newUserData['password'] = Hash::make($data->password);

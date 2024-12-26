@@ -1,7 +1,7 @@
 <template>
   <div class="w-100">
     <div class="row">
-      <div class="col-12 col-md-6">
+      <div class="col-12 col-md-4">
         <div class="form-group">
           <label for="position">Отдел</label>
           <yo-select
@@ -13,7 +13,18 @@
           </div>
         </div>
       </div>
-      <div class="col-12 col-md-6">
+      <div v-if="curators.length !== 0" class="col-12 col-md-4">
+        <div class="form-group">
+          <label for="position">Куратор</label>
+          <yo-select
+            v-model="value.curatorId"
+            :list="curators"
+            option-key="fio"
+            value-key="id"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
         <div class="form-group">
           <label for="position">Дата приема на работу</label>
           <div>
@@ -51,6 +62,7 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {mapMutations} from "vuex";
 import {priceFilter} from "@app/util/filters";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "DepartmentInfo",
@@ -77,10 +89,12 @@ export default {
   data() {
     return {
       rawDepartments: [],
+      curators: [],
     }
   },
   created() {
     this.loadDepartments()
+    this.loadCurators()
   },
   methods: {
     ...mapMutations({
@@ -89,11 +103,14 @@ export default {
     loadDepartments() {
       return ApiDepartmentService.getDepartments().then(list => this.rawDepartments = list)
     },
+    loadCurators() {
+      if (!this.value.departmentId) return
+      return ApiUserService.getCuratorsByDepartment(this.value.departmentId).then(list => this.curators = (list ?? []))
+    },
     changeDate(date) {
       if (date) {
         this.value.dateEmployment = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
       }
-      console.log(this.value.dateEmployment);
     },
     async setLeader() {
       this.$loader.show();
@@ -102,5 +119,10 @@ export default {
       this.$loader.hide();
     }
   },
+  watch: {
+    'value.departmentId': function () {
+      this.loadCurators()
+    }
+  }
 }
 </script>

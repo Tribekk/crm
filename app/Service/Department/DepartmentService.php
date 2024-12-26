@@ -23,12 +23,13 @@ class DepartmentService
         return $this->departmentRepository->create($dto);
     }
 
-    public function update(Department $department, UpdateDepartmentDto $dto): Department
+    public function update(Department $department, array $data): Department
     {
-        # TODO: логирование
-        $this->userService->setLeader($department->leader_user_id, false);
-        $this->userService->setLeader($dto->leaderId, true);
-        return $this->departmentRepository->update($department, $dto);
+        if (!empty($data['leaderId'] ?? null)) {
+            $this->userService->setLeader($department->leader_user_id, false);
+            $this->userService->setLeader($data['leaderId'], true);
+        }
+        return $this->departmentRepository->update($department, $data);
     }
 
     public function delete(Department $department): void

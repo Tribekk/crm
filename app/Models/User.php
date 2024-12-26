@@ -45,11 +45,13 @@ use Spatie\Permission\Traits\HasRoles;
  * @property boolean                     $is_leader         Признак: является РОП
  * @property float                       $balance           Начальный баланс сотрудника (при переносе)
  * @property Carbon|null                 $date_employment   Дата приема на работу
+ * @property string|null                 $curator_id        Куратор пользователя
  *
  * @property-read AgentUser|null         $agent
  * @property-read EntityUser|null        $entityUser
  * @property-read Collection|ModelNote[] $notes             Заметки
  * @property-read Department             $department        Отдел
+ * @property-read User                   $curator           Куратор
  */
 class User extends Authenticatable
 {
@@ -77,6 +79,7 @@ class User extends Authenticatable
         'is_seniority',
         'is_leader',
         'date_employment',
+        'curator_id',
     ];
 
     /**
@@ -189,5 +192,10 @@ class User extends Authenticatable
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);
+    }
+
+    public function curator(): HasOne
+    {
+            return $this->hasOne(User::class, 'curator_id', 'id');
     }
 }

@@ -9,7 +9,7 @@
         </div>
       </div>
     </div>
-    <div class="content-wrapper">
+    <div v-if="!loading" class="content-wrapper">
       <table v-if="hasDepartments" class="table table-report table-bid-logs max-md:table-adaptive">
         <thead>
         <tr>
@@ -20,12 +20,15 @@
         <tr v-for="department in departments">
           <td class="w-full">{{ department.title }}</td>
           <td>
-            <yo-button @click="showConfirmRemoval(department)" label="Удалить"/>
+            <div class="flex items-center">
+              <yo-button @click="showEditDepartmentModal(department)" label="Изменить" class="mr-2"/>
+              <yo-button @click="showConfirmRemoval(department)" label="Удалить"/>
+            </div>
           </td>
         </tr>
         </tbody>
       </table>
-      <div v-else class="alert alert-warning">
+      <div class="alert alert-secondary mt-4" v-else>
         Справочник отделов пуст.
         <span class="text-underline cursor-pointer" @click="showAddDepartmentModal">
           Добавить отдел
@@ -39,6 +42,11 @@
         />
       </div>
     </div>
+    <single-department
+      ref="singleDepartment"
+      :department="singleDepartment"
+      @update="loadDepartments"
+    />
   </div>
 </template>
 <script>
@@ -48,10 +56,11 @@ import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import SingleDepartment from "@app/Page/ProjectSettings/Directories/Departments/SingleDepartment.vue";
 
 export default {
   name: "Departments",
-  components: {ReturnRoute, CreateProductHeader},
+  components: {SingleDepartment, ReturnRoute, CreateProductHeader},
   computed: {
     hasDepartments() {
       return this.departments.length > 0
@@ -59,33 +68,37 @@ export default {
   },
   data() {
     return {
+      loading: false,
       departments: [],
+      singleDepartment: {
+        id: null,
+        title: null,
+        leader_user_id: null,
+      },
     }
   },
   created() {
     this.loadDepartments()
   },
   methods: {
-    loadDepartments() {
-      return ApiDepartmentService.getDepartments().then(list => this.departments = list)
+    async loadDepartments() {
+      this.loading = true;
+      await ApiDepartmentService.getDepartments().then(list => this.departments = list)
+      this.loading = false;
+    },
+    showEditDepartmentModal(department) {
+      this.singleDepartment = {
+        ...department
+      };
+      this.$refs.singleDepartment.show();
     },
     showAddDepartmentModal() {
-      return PromptModal.show({
-        title: 'Добавление отдела',
-        message: 'Введите наименование отдела',
-        allowSendOnEmpty: false,
-        declineText: 'Отмена',
-        isString: true,
-        confirmHandler: async title => {
-          await this.createDepartment(title)
-          this.$toast.success('Успешно')
-          PromptModal.hide()
-        },
-        clickOutside: false,
-      });
-    },
-    createDepartment(title) {
-      return ApiDepartmentService.createDepartment({title}).then(() => this.loadDepartments())
+      this.singleDepartment = {
+        id: null,
+        title: null,
+        leader_user_id: null,
+      };
+      this.$refs.singleDepartment.show();
     },
     showConfirmRemoval(department) {
       return ConfirmModal.show({

@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\User;
 
-use App\Enums\UserTypeEnum;
-use App\Http\Resources\AdminUser\AdminUserResource;
-use App\Http\Resources\AgentShortResources;
-use App\Http\Resources\Wallet\WalletResources;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -46,6 +42,8 @@ class UserWithRoleResources extends JsonResource
             'isSeniority' => $this->is_seniority,
             'dateEmployment' => $this->date_employment ? $this->date_employment->format('d.m.Y') : null,
             'balance' => $this->balance,
+            'curatorId' => $this->curator_id,
+            'curator' => $this->curator,
         ];
 
 

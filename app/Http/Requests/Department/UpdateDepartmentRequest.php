@@ -2,8 +2,6 @@
 
 namespace App\Http\Requests\Department;
 
-use App\Http\Dto\Department\UpdateDepartmentDto;
-use ClassTransformer\Hydrator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateDepartmentRequest extends FormRequest
@@ -13,11 +11,7 @@ class UpdateDepartmentRequest extends FormRequest
         return [
             'title' => ['nullable', 'string'],
             'leaderId' => ['nullable', 'string'],
+            'curators' => ['nullable', 'array'],
         ];
-    }
-
-    public function toUpdateDepartmentDto(): UpdateDepartmentDto
-    {
-        return (new Hydrator())->create(UpdateDepartmentDto::class, $this->all());
     }
 }

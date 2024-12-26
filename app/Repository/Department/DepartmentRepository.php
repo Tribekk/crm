@@ -17,7 +17,10 @@ class DepartmentRepository extends BaseAbstract
 
     public function all(): Collection
     {
-        return $this->model->load('leader')->all();
+        return $this->model
+            ->load(['leader', 'curators'])
+            ->orderBy('created_at')
+            ->get();
     }
 
     public function create(CreateDepartmentDto $dto): Department
@@ -30,10 +33,15 @@ class DepartmentRepository extends BaseAbstract
         return $department;
     }
 
-    public function update(Department $department, UpdateDepartmentDto $dto): Department
+    public function update(Department $department, array $data): Department
     {
-        $department->title = $dto->title ?? $department->title;
-        $department->leader_user_id = $dto->leaderId ?? $department->leader_user_id;
+        $department->title = $data['title'] ?? $department->title;
+        if (array_key_exists('leaderId', $data)) {
+            $department->leader_user_id = $data['leaderId'];
+        }
+        if (array_key_exists('curators', $data)) {
+            $department->curators()->sync(collect($data['curators'] ?? [])->pluck('id')->toArray());
+        }
         $department->save();
 
         return $department;

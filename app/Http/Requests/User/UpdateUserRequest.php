@@ -54,6 +54,7 @@ class UpdateUserRequest extends FormRequest
             'departmentId' => 'nullable|string',
             'isSeniority' => 'nullable|boolean',
             'dateEmployment' => 'nullable|date',
+            'curatorId' => 'nullable|string',
         ];
     }
 

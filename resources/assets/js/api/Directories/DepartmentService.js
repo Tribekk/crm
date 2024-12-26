@@ -15,6 +15,12 @@ export default class ApiDepartmentService {
     })
   }
 
+  static async updateDepartment(id, data) {
+    return await Server.patch(`/department/${id}`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async deleteDepartment(id) {
     return await Server.delete(`/department/${id}`).then(response => {
       return Promise.resolve(response.data.data);

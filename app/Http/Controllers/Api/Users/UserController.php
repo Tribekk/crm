@@ -9,7 +9,9 @@ use App\Http\Requests\User\CreateUserRequest;
 use App\Http\Requests\User\UpdateUserPermissionRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Resources\User\UserListResources;
+use App\Http\Resources\User\UserShortResources;
 use App\Http\Resources\User\UserWithRoleResources;
+use App\Models\Department;
 use App\Models\User;
 use App\Repository\User\UserRepository;
 use App\Service\Auth\AuthService;
@@ -21,7 +23,10 @@ use ClassTransformer\Exceptions\ClassNotFoundException;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Psr\Container\ContainerExceptionInterface;
+use Psr\Container\NotFoundExceptionInterface;
 use ReflectionException;
+use function request;
 
 /**
  * Class UserController
@@ -55,6 +60,22 @@ final class UserController
         $data = $this->userRepository->allByFilter($request->all());
 
         return ApiResponse::success(new UserListResources($data));
+    }
+
+    /**
+     * Получить список пользователей для отдела
+     *
+     * @param Department $department
+     *
+     * @return JsonResponse
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    public function getUsersByDepartment(Department $department): JsonResponse
+    {
+        $curators = (request()->get('curator') ?? false) === 'true';
+        $users = $curators ? $department->curators : $department->users;
+        return ApiResponse::success(UserShortResources::collection($users));
     }
 
     /**

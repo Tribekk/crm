@@ -14,6 +14,22 @@ export default class ApiUserService {
       })
   }
 
+  static async getUsersByDepartment(departmentId) {
+    return await Server.get(`/users/department/${departmentId}`).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch(() => {
+      return false;
+    })
+  }
+
+  static async getCuratorsByDepartment(departmentId) {
+    return await Server.get(`/users/department/${departmentId}?curator=true`).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch(() => {
+      return false;
+    })
+  }
+
   static async getGroupByDepartment(data) {
     return await Server.get('/users/get-group-by-department').then((response) => {
       return Promise.resolve(response.data.data);

@@ -26,11 +26,19 @@
             {{ item.deal_title }}
           </router-link>
         </td>
-        <td>{{ item.full_name }}</td>
-        <td>{{ item.inn }}</td>
+        <td>
+          <router-link :to="{name:'crm-company', params: {id: item.company_id}}" class="text-black text-decoration-underline">
+            {{ item.full_name }}
+          </router-link>
+        </td>
+        <td>
+          <router-link :to="{name:'crm-company', params: {id: item.company_id}}" class="text-black text-decoration-underline">
+            {{ item.inn }}
+          </router-link>
+        </td>
         <td>{{ item.authors_fio }}</td>
         <td>{{ item.author_leaders_fio }}</td>
-        <td>{{ item.responsible_leaders_fio }}</td>
+        <td>{{ item.responsible_curators_fio }}</td>
         <td>{{ item.responsible_fio }}</td>
         <td>{{ item.task_types_title }}</td>
         <td>{{ item.created_at | dateTimeFilter }}</td>

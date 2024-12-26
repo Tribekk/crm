@@ -13,12 +13,13 @@ class MonitoringTaskExecutionTimeRepository
     tasks.id as id,
     crm_deals.id as deal_id,
     crm_deals.title as deal_title,
+    crm_deals.company_id as company_id,
     entities.full_name,
     entities.inn,
     authors.fio as authors_fio,
     author_leaders.fio as author_leaders_fio,
     responsibles.fio as responsible_fio,
-    responsible_leaders.fio as responsible_leaders_fio,
+    responsible_curators.fio as responsible_curators_fio,
     task_types.id as task_types_id,
     task_types.title as task_types_title,
     tasks.estimate_in_minutes * 60 as estimate,
@@ -38,12 +39,11 @@ JOIN entities ON entities.id = crm_companies.entity_id
 JOIN task_types ON task_types.id = tasks.type_id
 -- автор задачи и его руководитель
 JOIN users as authors ON authors.id = tasks.author_id
-JOIN departments as author_departments ON author_departments.id = authors.department_id
-JOIN users as author_leaders ON author_leaders.id = author_departments.leader_user_id
--- исполнитель задачи и его руководитель
+LEFT JOIN departments as author_departments ON author_departments.id = authors.department_id
+LEFT JOIN users as author_leaders ON author_leaders.id = author_departments.leader_user_id
+-- исполнитель задачи и его куратор
 JOIN users as responsibles ON responsibles.id = tasks.responsible_id
-JOIN departments as responsible_departments ON responsible_departments.id = responsibles.department_id
-JOIN users as responsible_leaders ON responsible_leaders.id = responsible_departments.leader_user_id
+LEFT JOIN users as responsible_curators ON responsible_curators.id = responsibles.curator_id
 WHERE tasks.taskable_type = 'App\Crm\Models\CrmDeal'
   AND tasks.status = 'FINISHED'
   AND tasks.created_at >= :from

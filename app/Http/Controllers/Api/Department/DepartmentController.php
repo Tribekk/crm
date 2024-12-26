@@ -30,7 +30,7 @@ class DepartmentController extends Controller
 
     public function update(Department $department, UpdateDepartmentRequest $request, DepartmentService $departmentService): JsonResponse
     {
-        $department = $departmentService->update($department, $request->toUpdateDepartmentDto());
+        $department = $departmentService->update($department, $request->all());
 
         return ApiResponse::success(new DepartmentResource($department));
     }

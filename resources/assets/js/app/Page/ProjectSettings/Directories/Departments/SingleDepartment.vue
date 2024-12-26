@@ -1,0 +1,93 @@
+<template>
+  <modal ref="singleDepartment">
+    <template v-slot:title>
+      {{ department.id ? `Редактирование отдела "${department.title}"` : 'Создание нового отдела' }}
+    </template>
+    <template v-slot:body>
+      <div class="row form-group">
+        <div class="col-12 mt-4">
+          <yo-input v-model="department.title" label="Наименование отдела"/>
+        </div>
+        <div v-if="users.length !== 0" class="col-12 mt-4">
+          <label>Руководитель отдела</label>
+          <yo-select
+            v-model="department.leader_user_id"
+            :list="users"
+            class="flex-1"
+            option-key="fio"
+            value-key="id"
+          />
+        </div>
+      </div>
+    </template>
+    <template v-slot:footer>
+      <button @click="hide" class="btn _sm _primary">Отменить</button>
+      <button @click="save" :disabled="!department.title" class="btn _sm btn-primary ml-2">
+        {{ department.id ? 'Сохранить' : 'Создать' }}
+      </button>
+    </template>
+  </modal>
+</template>
+<script>
+
+import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
+import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
+import ApiUserService from "@/js/api/UserService";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
+
+export default {
+  name: "SingleDepartment",
+  props: {
+    department: {
+      type: Object,
+      required: true
+    }
+  },
+  data() {
+    return {
+      users: [],
+    }
+  },
+  components: {YoSelect, Modal},
+  computed: {},
+  methods: {
+    async loadUsers() {
+      if (!this.department.id) return
+      const result = await ApiUserService.getUsersByDepartment(this.department.id) ?? [];
+      this.users = result.map(user => {
+        return {
+          fio: user.fio,
+          id: user.id
+        }
+      })
+      this.users.unshift({
+        fio: 'Нет руководителя',
+        id: null
+      })
+    },
+    show() {
+      this.$refs.singleDepartment.show();
+    },
+    hide() {
+      this.$refs.singleDepartment.hide();
+    },
+    save() {
+      if (this.department.id) {
+        ApiDepartmentService.updateDepartment(this.department.id, {
+          title: this.department.title,
+          leaderId: this.department.leader_user_id,
+        }).then(() => this.$emit('update')).finally(() => this.hide())
+        return
+      }
+      ApiDepartmentService.createDepartment({
+        title: this.department.title
+      }).then(() => this.$emit('update')).finally(() => this.hide())
+    },
+  },
+  watch: {
+    'department.id': function () {
+      this.loadUsers()
+    }
+  }
+}
+</script>

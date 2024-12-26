@@ -11,6 +11,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::prefix('users')
         ->group(static function () {
             Route::get('/', [UserController::class, 'index']);
+            Route::get('/department/{department}', [UserController::class, 'getUsersByDepartment']);
             Route::get('/get-group-by-department', [UserController::class, 'getGroupByDepartment']);
             Route::post('/create', [UserController::class, 'create'])->middleware(['can:users.create']);
             Route::prefix('{user}')

@@ -10,9 +10,7 @@ use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
-use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 /**
  * Class UserRepository
@@ -47,28 +45,28 @@ class UserRepository extends BaseAbstract
         $this->query->addSelect(DB::raw('array_to_json(roles.roles)'));
         $this->query->leftJoin(DB::raw('(SELECT model_id as user_id, ARRAY_AGG(role_id) as roles FROM model_has_roles GROUP BY model_id) as roles'), 'roles.user_id', '=', 'users.id');
         $this->query->whereNull('users.deleted_at');
-        if (!empty($request['filter']['roles']) && $request['filter']['roles']) {
+        if (!empty($request['filter']['roles'] ?? null)) {
             $roles = $request['filter']['roles'];
             $this->query->where(function (Builder $query) use ($roles) {
                 foreach ($roles as $role) {
                     $query->orWhereRaw('\'' . $role . '\' in (select * from unnest(roles.roles))');
                 }
             });
-
-            //$this->query->whereIn('roles');
         }
-
         if (!empty($request['filter']['hideBlock']) && $request['filter']['hideBlock'] == 'true') {
             $this->query->where('users.is_blocked', false);
         }
-        if (!empty($request['filter']['email'])) {
-            $this->query->where('users.email', 'ILIKE', '%' . $request['filter']['email'] . '%');
-        }
-        if (!empty($request['filter']['fio'])) {
-            $this->query->where('users.fio', 'ILIKE', '%' . $request['filter']['fio'] . '%');
+        if (!empty($request['filter']['search'])) {
+            $this->query->where(function (Builder $query) use ($request) {
+                $query->where('users.email', 'ILIKE', '%' . $request['filter']['search'] . '%');
+                $query->orWhere('users.fio', 'ILIKE', '%' . $request['filter']['search'] . '%');
+            });
         }
         if (!empty($request['filter']['types'])) {
             $this->query->whereIn('users.type', $request['filter']['types']);
+        }
+        if (!empty($request['filter']['departments'])) {
+            $this->query->whereIn('users.department_id', $request['filter']['departments']);
         }
         if (!\Auth::user()->hasRole('super-admin')) {
             $this->query->where('users.email', '!=', 'super-admin@yofin.ru');

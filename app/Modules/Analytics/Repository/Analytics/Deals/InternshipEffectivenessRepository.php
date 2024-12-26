@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Analytics\Repository\Analytics;
+namespace App\Modules\Analytics\Repository\Analytics\Deals;
 
 use App\Modules\Analytics\Dto\FilterDTO;
 use Carbon\Carbon;

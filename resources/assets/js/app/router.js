@@ -114,6 +114,7 @@ const AnalyticsRevenue = () => import('@app/modules/Analytics/Revenue')
 const ConsolidatedBanks = () => import('@app/modules/Analytics/ConsolidatedBanks')
 const InternshipEffectiveness = () => import('@app/modules/Analytics/InternshipEffectiveness')
 const MonitoringTaskExecutionTime = () => import('@app/modules/Analytics/MonitoringTaskExecutionTime')
+const MonitoringClosedTask = () => import('@app/modules/Analytics/MonitoringClosedTask')
 
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
@@ -1050,6 +1051,15 @@ const router = new Router({
         component: MonitoringTaskExecutionTime,
         meta: {
           title: "Мониторинг времени выполнения задач",
+          parents: ['analytics']
+        },
+      },
+      {
+        name: "monitoring-closed-task",
+        path: "/analytics/monitoring-closed-task",
+        component: MonitoringClosedTask,
+        meta: {
+          title: "Контроль закрытых аналитиком задач",
           parents: ['analytics']
         },
       },

@@ -1,10 +1,8 @@
 <?php
 
-namespace App\Modules\Analytics\Repository\Analytics;
+namespace App\Modules\Analytics\Repository\Analytics\Tasks;
 
 use App\Modules\Analytics\Dto\FilterDTO;
-use Carbon\Carbon;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class MonitoringTaskExecutionTimeRepository

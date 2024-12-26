@@ -8,19 +8,21 @@ use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
 use App\Modules\Analytics\Http\Requests\PeriodsAnalyticsRequest;
 use App\Modules\Analytics\Http\Resources\ConsolidatedBanksAnalyticsResource;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
-use App\Modules\Analytics\Repository\Analytics\ConsolidatedBanksRepository;
-use App\Modules\Analytics\Repository\Analytics\CreatedDealsRepository;
-use App\Modules\Analytics\Repository\Analytics\EntrySourceTypeDealsRepository;
-use App\Modules\Analytics\Repository\Analytics\InternshipEffectivenessRepository;
-use App\Modules\Analytics\Repository\Analytics\MonitoringTaskExecutionTimeRepository;
-use App\Modules\Analytics\Repository\Analytics\PaidDealAnalyticsRepository as PLRepository;
-use App\Modules\Analytics\Repository\Analytics\PaidDealsRepository;
-use App\Modules\Analytics\Repository\Analytics\RevenueAnalyticsRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\ConsolidatedBanksRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\CreatedDealsRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\EntrySourceTypeDealsRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\InternshipEffectivenessRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealAnalyticsRepository as PLRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealsRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\RevenueAnalyticsRepository;
+use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringClosedTaskRepository;
+use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringTaskExecutionTimeRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\InternshipEffectivenessReportService;
 use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\MonitoringClosedTaskReportService;
 use App\Modules\Analytics\Service\Report\MonitoringTaskExecutionTimeReportService;
 use App\Modules\Analytics\Service\Report\PLAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\RevenueAnalyticsReportService;
@@ -299,7 +301,7 @@ class AnalyticsController extends Controller
      * @return JsonResponse
      */
     public function getMonitoringTaskExecutionTime(
-        PeriodsAnalyticsRequest $request,
+        PeriodsAnalyticsRequest               $request,
         MonitoringTaskExecutionTimeRepository $repository
     ): JsonResponse
     {
@@ -318,14 +320,53 @@ class AnalyticsController extends Controller
      * @throws WriterNotOpenedException
      */
     public function getMonitoringTaskExecutionTimeReport(
-        PeriodsAnalyticsRequest                      $request,
-        MonitoringTaskExecutionTimeRepository $repository,
-        MonitoringTaskExecutionTimeReportService  $reportService
+        PeriodsAnalyticsRequest                  $request,
+        MonitoringTaskExecutionTimeRepository    $repository,
+        MonitoringTaskExecutionTimeReportService $reportService
     ): void
     {
         $reportService->download(
             $repository->analytics($request->transform()),
             'Мониторинг времени выполнения задач'
+        );
+    }
+
+    /**
+     * Аналитика: Контроль закрытых аналитиком задач
+     *
+     * @param PeriodsAnalyticsRequest        $request
+     * @param MonitoringClosedTaskRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getMonitoringClosedTask(
+        PeriodsAnalyticsRequest        $request,
+        MonitoringClosedTaskRepository $repository
+    ): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->transform()));
+    }
+
+    /**
+     * Отчет: Контроль закрытых аналитиком задач
+     *
+     * @param PeriodsAnalyticsRequest           $request
+     * @param MonitoringClosedTaskRepository    $repository
+     * @param MonitoringClosedTaskReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getMonitoringClosedTaskReport(
+        PeriodsAnalyticsRequest           $request,
+        MonitoringClosedTaskRepository    $repository,
+        MonitoringClosedTaskReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->transform()),
+            'Контроль закрытых аналитиком задач'
         );
     }
 }

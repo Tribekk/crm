@@ -21,6 +21,7 @@ class TaskRawRepository extends RawAbstract
                     tasks.planned_date as "plannedDate",
                     tasks.finish_date as "finishDate",
                     tasks.start_date as "startDate",
+                    tasks.responsible_date as "responsibleDate",
                     tasks.estimate_in_minutes as "estimateInMinutes",
                     tasks.user_chain as "userChain",
 

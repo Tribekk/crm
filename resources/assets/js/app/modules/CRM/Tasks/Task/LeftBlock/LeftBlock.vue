@@ -66,6 +66,12 @@
             {{ task.plannedDate | dateTime }}
           </div>
         </div>
+        <div class="col-span-1 text-gray-400">Задача поставлена</div>
+        <div class="col-span-2">
+          <div class="inline-text w-full">
+            {{ task.responsibleDate | dateTimeSeconds }}
+          </div>
+        </div>
         <div class="col-span-1 text-gray-400">Взята в работу</div>
         <div class="col-span-2">
           <div class="inline-text w-full">

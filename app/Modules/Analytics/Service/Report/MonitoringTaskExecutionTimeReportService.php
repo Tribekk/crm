@@ -59,7 +59,7 @@ class MonitoringTaskExecutionTimeReportService extends AbstractAnalyticsReportSe
                 $item->responsible_curators_fio,
                 $item->responsible_fio,
                 $item->task_types_title,
-                $item->created_at ? Carbon::parse($item->created_at)->format('d.m.Y H:i:s') : '',
+                $item->responsible_date ? Carbon::parse($item->responsible_date)->format('d.m.Y H:i:s') : '',
                 $item->start_date ? Carbon::parse($item->start_date)->format('d.m.Y H:i:s') : '',
                 $item->finish_date ? Carbon::parse($item->finish_date)->format('d.m.Y H:i:s') : '',
                 $item->lead_time ? (new EstimateParser())->toString($item->lead_time) : '',

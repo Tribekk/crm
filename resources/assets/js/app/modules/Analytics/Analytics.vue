@@ -102,6 +102,18 @@
           </div>
         </div>
       </router-link>
+      <router-link :to="{name:'monitoring-closed-task'}" class="col-span-12 sm:col-span-4">
+        <div class="box p-4">
+          <div>
+            <h4 class="text-black text-lg font-bold">
+              Контроль закрытых аналитиком задач
+            </h4>
+            <div class="text-black text-sm text-gray-400 mt-2">
+              <p>Контроль закрытых аналитиками задач с момента постановки менеджерами за 24 часа</p>
+            </div>
+          </div>
+        </div>
+      </router-link>
     </div>
   </div>
 </template>

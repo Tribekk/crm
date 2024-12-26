@@ -22,6 +22,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/internship-effectiveness/report', [AnalyticsController::class, 'getInternshipEffectivenessReport'])->name('internship-effectiveness.report');
         Route::get('/monitoring-task-execution-time', [AnalyticsController::class, 'getMonitoringTaskExecutionTime'])->name('monitoring-task-execution-time');
         Route::get('/monitoring-task-execution-time/report', [AnalyticsController::class, 'getMonitoringTaskExecutionTimeReport'])->name('monitoring-task-execution-time.report');
+        Route::get('/monitoring-closed-task', [AnalyticsController::class, 'getMonitoringClosedTask'])->name('monitoring-closed-task');
+        Route::get('/monitoring-closed-task/report', [AnalyticsController::class, 'getMonitoringClosedTaskReport'])->name('monitoring-closed-task.report');
     });
     Route::prefix('desktop')->name('desktop.')->group(function () {
         Route::get('/boards-statistics', [DesktopController::class, 'getBoardsStatistics'])->name('boards-statistics');

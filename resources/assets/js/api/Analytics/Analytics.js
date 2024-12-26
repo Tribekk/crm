@@ -164,6 +164,26 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "Контроль закрытых аналитиком задач"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getMonitoringClosedTask(filter) {
+    return await Server.getSerializer('v1/analytics/monitoring-closed-task', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Контроль закрытых аналитиком задач"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getMonitoringClosedTaskReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/monitoring-closed-task/report', filter)
+  }
+
+  /**
    * Статистика по статусам и воронкам
    *
    * @returns {Promise<*>}

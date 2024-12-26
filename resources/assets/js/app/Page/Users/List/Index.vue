@@ -5,8 +5,9 @@
         <h1 class="inline-block vertical-align-middle">Пользователи</h1>
       </div>
       <div class="text-right">
-        <router-link v-if=" $store.getters['user/hasPermission'](['users.create'])" :to="{name:'user-create'}" class="btn _outline-secondary _md_padding _hide_md_text">
-          <i class="pi pi-user-plus mr-2" />
+        <router-link v-if=" $store.getters['user/hasPermission'](['users.create'])" :to="{name:'user-create'}"
+                     class="btn _outline-secondary _md_padding _hide_md_text">
+          <i class="pi pi-user-plus mr-2"/>
           Пользователь
         </router-link>
       </div>
@@ -14,11 +15,19 @@
     <div class="py-4 pr-2 mt-6">
       <div class="row">
         <div class="col-12">
-          <user-filter-block :filter="filter" :roles="roles"/>
+          <user-filter-block
+            ref="userFilterBlock"
+            :filter="filter"
+            :roles="roles"
+            :departments="departments"
+          />
         </div>
       </div>
       <div>
-        <table class="table table-report max-md:table-adaptive table-users text-sm">
+        <template v-if="loading">
+          <line-loader/>
+        </template>
+        <table v-else-if="items.length !== 0" class="table table-report max-md:table-adaptive table-users text-sm">
           <thead>
           <tr>
             <th>ФИО</th>
@@ -57,7 +66,7 @@
             </td>
             <td @click.prevent data-col-name="contacts" class="nowrap">
               <div class="flex items-center clipboard-block text-sm text-gray-700">
-                <i class="pi pi-envelope mr-2" />
+                <i class="pi pi-envelope mr-2"/>
                 <a :href="'mailto:'+user.email" class="text-inherit mr-2">
                   {{ user.email }}
                 </a>
@@ -70,7 +79,7 @@
               </div>
               <div @click.prevent="" class="mt-2 flex items-center text-sm clipboard-block">
                 <a v-if="user.phone" :href="'tel:'+user.phone" class="text-inherit">
-                  <i class="pi pi-phone mr-2" />
+                  <i class="pi pi-phone mr-2"/>
                   {{ user.phone | phoneFormat }}
                   <i
                     class="pi pi-copy text-gray-400 cursor-pointer ml-2"
@@ -98,12 +107,14 @@
           </tr>
           </tbody>
         </table>
-        <template v-if="loading">
-          <line-loader/>
-        </template>
-        <template v-if="!loading && items.length === 0">
-          <yo-table-result-not-found/>
-        </template>
+        <div class="alert alert-secondary mt-4" v-else>
+          Не найдено ни одного пользователя для заданных параметров фильтрации. Вы можете
+          <yo-button
+            @click="filterClear"
+            class="btn btn-sm mx-2"
+            label="очистить фильтр"
+          />
+        </div>
       </div>
       <yo-pagination
         v-if="items.length !== 0"
@@ -126,6 +137,7 @@ import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import tableFilterMixin from "@app/mixins/table-filter";
 import ApiPermissionService from "@/js/api/PermissionService";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
+import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 
 export default {
   name: 'Index',
@@ -137,14 +149,14 @@ export default {
   data() {
     return {
       filter: {
-        email: null,
-        name: null,
+        search: null,
         hideBlock: false,
         roles: [],
         types: [],
+        departments: [],
       },
-      cacheName: 'users-list',
-      roles: []
+      roles: [],
+      departments: [],
     }
   },
   filters: {
@@ -157,16 +169,22 @@ export default {
     },
   },
   async created() {
+    if (localStorage.getItem('users.filter')) {
+      this.filter = {
+        ...this.filter,
+        ...JSON.parse(localStorage.getItem('users.filter'))
+      }
+    }
     this.blockWatcher = true;
     this.loadRoleList();
+    this.loadDepartments();
     await this.loadItems()
     this.blockWatcher = false;
   },
   methods: {
     async loadItems() {
+      localStorage.setItem('users.filter', JSON.stringify(this.filter));
       this.$loader.show();
-      localStorage.setItem(this.cacheName + '.filter', JSON.stringify(this.filter));
-
       const result = await ApiUserService.getList({
         page: this.page,
         itemsPerPage: this.itemsPerPage,
@@ -184,7 +202,6 @@ export default {
       this.loading = false;
       this.$loader.hide();
     },
-
     async toggleBlocked(user) {
       const result = await ApiUserService.toggleBlocked(user.id)
       if (result) {
@@ -199,18 +216,20 @@ export default {
       }
     },
     async loadRoleList() {
-      const data = await ApiPermissionService.getRoleList();
-      if (data) {
-        this.roles = data
-      }
+      this.roles = await ApiPermissionService.getRoleList() ?? [];
     },
-
+    async loadDepartments() {
+      this.departments = await ApiDepartmentService.getDepartments() ?? [];
+    },
     getUserTypeName(slug) {
       return Object.values(UserTypeEnum).find(item => item.key === slug)?.title || '-';
     },
-
     getRoleTitle(role) {
       return Object.values(this.roles).find(item => item.id === role)?.title || 'Не определена';
+    },
+    filterClear() {
+      localStorage.removeItem('users.filter');
+      this.$refs.userFilterBlock.filterClear();
     },
   },
 
@@ -221,10 +240,7 @@ export default {
     page() {
       this.loadItems();
     },
-    'filter.fio'() {
-      this.delayedSearchResult()
-    },
-    'filter.email'() {
+    'filter.search'() {
       this.delayedSearchResult()
     },
     'filter.hideBlock'() {
@@ -234,6 +250,9 @@ export default {
       this.resetPageAndLoadItems()
     },
     'filter.roles'() {
+      this.resetPageAndLoadItems()
+    },
+    'filter.departments'() {
       this.resetPageAndLoadItems()
     },
   }

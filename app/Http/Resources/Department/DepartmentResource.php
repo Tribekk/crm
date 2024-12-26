@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Department;
 
+use App\Http\Resources\User\UserShortResources;
 use App\Models\Department;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -22,6 +23,7 @@ class DepartmentResource extends JsonResource
             'title' => $this->department->title,
             'leader_fio' => $this->department->leader->fio ?? null,
             'leader_user_id' => $this->department->leader_user_id,
+            'curators' => UserShortResources::collection($this->department->curators),
         ];
     }
 }

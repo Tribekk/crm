@@ -8,16 +8,18 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
 /**
- * @property string $id                     ИД подразделения
- * @property string $title                  Наименование подразделения
- * @property ?string $leader_user_id        ИД руководителя подразделения
+ * @property string                $id                     ИД подразделения
+ * @property string                $title                  Наименование подразделения
+ * @property ?string               $leader_user_id         ИД руководителя подразделения
  *
- * @property-read Collection<User> $users   Сотрудники подразделения
- * @property-read User $leader              Руководитель
+ * @property-read Collection<User> $users                  Сотрудники подразделения
+ * @property-read User             $leader                 Руководитель
+ * @property-read Collection<User> $curators               Кураторы подразделения
  */
 class Department extends Model
 {
@@ -25,12 +27,16 @@ class Department extends Model
 
     /**
      * Сотрудники подразделения
-
      * @return HasMany
      */
     public function users(): HasMany
     {
         return $this->hasMany(User::class);
+    }
+
+    public function curators(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'department_curators');
     }
 
     /**

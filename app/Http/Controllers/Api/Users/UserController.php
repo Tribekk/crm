@@ -8,8 +8,8 @@ use App\Http\Requests\User\AttachToDepartmentRequest;
 use App\Http\Requests\User\CreateUserRequest;
 use App\Http\Requests\User\UpdateUserPermissionRequest;
 use App\Http\Requests\User\UpdateUserRequest;
-use App\Http\Resources\User\UserListItemResources;
 use App\Http\Resources\User\UserListResources;
+use App\Http\Resources\User\UserShortResources;
 use App\Http\Resources\User\UserWithRoleResources;
 use App\Models\Department;
 use App\Models\User;
@@ -68,7 +68,7 @@ final class UserController
      */
     public function getUsersByDepartment(Department $department): JsonResponse
     {
-        return ApiResponse::success(UserListItemResources::collection($department->users));
+        return ApiResponse::success(UserShortResources::collection($department->users));
     }
 
     /**

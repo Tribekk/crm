@@ -17,6 +17,9 @@ use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\RevenueAnalyticsRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringClosedTaskRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringTaskExecutionTimeRepository;
+use App\Modules\Analytics\Repository\Analytics\Tasks\PlanFactRepository;
+use App\Modules\Analytics\Repository\Analytics\Tasks\ProductionStandardHoursRepository;
+use App\Modules\Analytics\Repository\Analytics\Tasks\TaskEfficiencyRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
@@ -25,7 +28,10 @@ use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\MonitoringClosedTaskReportService;
 use App\Modules\Analytics\Service\Report\MonitoringTaskExecutionTimeReportService;
 use App\Modules\Analytics\Service\Report\PLAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\PlanFactReportService;
+use App\Modules\Analytics\Service\Report\ProductionStandardHoursReportService;
 use App\Modules\Analytics\Service\Report\RevenueAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\TaskEfficiencyReportService;
 use Illuminate\Http\JsonResponse;
 use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
@@ -367,6 +373,123 @@ class AnalyticsController extends Controller
         $reportService->download(
             $repository->analytics($request->transform()),
             'Контроль закрытых аналитиком задач'
+        );
+    }
+
+    /**
+     * Аналитика: План/факт
+     *
+     * @param PeriodsAnalyticsRequest $request
+     * @param PlanFactRepository      $repository
+     *
+     * @return JsonResponse
+     */
+    public function getPlanFact(
+        PeriodsAnalyticsRequest $request,
+        PlanFactRepository      $repository
+    ): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->transform()));
+    }
+
+    /**
+     * Отчет: План/факт
+     *
+     * @param PeriodsAnalyticsRequest $request
+     * @param PlanFactRepository      $repository
+     * @param PlanFactReportService   $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getPlanFactReport(
+        PeriodsAnalyticsRequest $request,
+        PlanFactRepository      $repository,
+        PlanFactReportService   $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->transform()),
+            'План, факт'
+        );
+    }
+
+    /**
+     * Аналитика: Выработка нормы часов за месяц
+     *
+     * @param PeriodsAnalyticsRequest           $request
+     * @param ProductionStandardHoursRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getProductionStandardHours(
+        PeriodsAnalyticsRequest           $request,
+        ProductionStandardHoursRepository $repository
+    ): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->transform()));
+    }
+
+    /**
+     * Отчет: Выработка нормы часов за месяц
+     *
+     * @param PeriodsAnalyticsRequest              $request
+     * @param ProductionStandardHoursRepository    $repository
+     * @param ProductionStandardHoursReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getProductionStandardHoursReport(
+        PeriodsAnalyticsRequest              $request,
+        ProductionStandardHoursRepository    $repository,
+        ProductionStandardHoursReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->transform()),
+            'Выработка нормы часов за месяц'
+        );
+    }
+
+    /**
+     * Аналитика: Эффективность задач, поставленных ОП в ОА
+     *
+     * @param PeriodsAnalyticsRequest  $request
+     * @param TaskEfficiencyRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getTaskEfficiency(
+        PeriodsAnalyticsRequest  $request,
+        TaskEfficiencyRepository $repository
+    ): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->transform()));
+    }
+
+    /**
+     * Отчет: Эффективность задач, поставленных ОП в ОА
+     *
+     * @param PeriodsAnalyticsRequest     $request
+     * @param TaskEfficiencyRepository    $repository
+     * @param TaskEfficiencyReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getTaskEfficiencyReport(
+        PeriodsAnalyticsRequest     $request,
+        TaskEfficiencyRepository    $repository,
+        TaskEfficiencyReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->transform()),
+            'Эффективность задач, поставленных ОП в ОА'
         );
     }
 }

@@ -102,6 +102,26 @@ export function dateTimeFilter(date) {
   return moment(date).format('DD.MM.YYYY HH:mm:ss');
 }
 
+export function timeDeviation(seconds) {
+  if (!seconds || seconds === 0) return '';
+
+  const days = Math.floor(seconds / (24 * 60 * 60));
+  const hours = Math.floor((seconds - (days * 24 * 60 * 60)) / (60 * 60));
+  const minutes = Math.floor((seconds - (days * 24 * 60 * 60) - (hours * 60 * 60)) / (60));
+  seconds = seconds - (days * 24 * 60 * 60) - (hours * 60 * 60) - (minutes * 60);
+
+  const partials = [
+    days ? `${days}д` : null,
+    hours ? `${hours}ч` : null,
+    minutes ? `${minutes}м` : null,
+    seconds ? `${seconds}с` : null,
+  ].filter(item => !!item);
+
+  if (partials.length === 0) return '';
+
+  return partials.join(' ');
+}
+
 export function stopwatch(seconds) {
   if (!seconds || seconds === 0) return '00:00';
 

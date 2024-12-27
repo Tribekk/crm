@@ -148,58 +148,79 @@
           <div v-if="isShow('analytics')" class="navigation-list-item__menu">
             <ul class="app-menu__navigation-list sub-menu">
               <li class="sub-menu__item">
-                <router-link :to="{name:'analytics-created-bids'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'analytics-created-bids'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Созданные заявки
                   </h5>
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'analytics-issued-bg'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'analytics-issued-bg'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Выданные гарантии
                   </h5>
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'analytics-advertising-traffic'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'analytics-advertising-traffic'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Рекламный трафик
                   </h5>
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'analytics-pl'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'analytics-pl'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     P&L
                   </h5>
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'analytics-revenue'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'analytics-revenue'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Еженедельный отчет по выручке
                   </h5>
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'internship-effectiveness'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'internship-effectiveness'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Эффективность стажировки
                   </h5>
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'monitoring-task-execution-time'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'monitoring-task-execution-time'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Мониторинг времени выполнения задач
                   </h5>
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'monitoring-closed-task'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'monitoring-closed-task'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Контроль закрытых аналитиком задач
+                  </h5>
+                </router-link>
+              </li>
+              <li class="sub-menu__item">
+                <router-link :to="{name:'plan-fact'}" class="sub-menu__item__button flex p-3 pl-14">
+                  <h5 class="sub-menu__item__button__title">
+                    План/факт
+                  </h5>
+                </router-link>
+              </li>
+              <li class="sub-menu__item">
+                <router-link :to="{name:'production-standard-hours'}" class="sub-menu__item__button flex p-3 pl-14">
+                  <h5 class="sub-menu__item__button__title">
+                    Выработка нормы часов за месяц
+                  </h5>
+                </router-link>
+              </li>
+              <li class="sub-menu__item">
+                <router-link :to="{name:'task-efficiency'}" class="sub-menu__item__button flex p-3 pl-14">
+                  <h5 class="sub-menu__item__button__title">
+                    Эффективность задач, поставленных ОП в ОА
                   </h5>
                 </router-link>
               </li>
@@ -245,14 +266,14 @@
           <div v-if="isShow('project-directories')" class="navigation-list-item__menu">
             <ul class="app-menu__navigation-list sub-menu">
               <li class="sub-menu__item">
-                <router-link :to="{name:'project-directories-departments'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'project-directories-departments'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Отделы
                   </h5>
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'project-directories-task-types'}" class="sub-menu__item__button flex p-4 pl-14">
+                <router-link :to="{name:'project-directories-task-types'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Типы задач
                   </h5>

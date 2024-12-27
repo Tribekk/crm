@@ -1,0 +1,79 @@
+<template>
+  <div class="table-analytics-container  mt-4">
+    <table class="table table-analytics">
+      <thead class="break-spaces">
+      <tr class="bg-second-0">
+        <th>Куратор отдела аналитики</th>
+        <th>Аналитик</th>
+        <th>Кол-во закрытых задач</th>
+        <th>Время плановое, итого</th>
+        <th>Время фактическое, итого</th>
+        <th>Отклонение, ч.</th>
+        <th>Отклонение, %</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
+        <td>{{ item.curator_fio }}</td>
+        <td>{{ item.user_fio }}</td>
+        <td>{{ item.count | priceFilter }}</td>
+        <td>{{ item.estimate | stopwatch }}</td>
+        <td>{{ item.lead_time | stopwatch }}</td>
+        <td>
+          <span v-tooltip="getDeviationTooltip(item)" :class="getDeviationStyle(item)">
+            {{ item.deviation_in_hours | deviationFilter }}
+          </span>
+        </td>
+        <td>
+          <span v-tooltip="getDeviationTooltip(item)" :class="getDeviationStyle(item)">
+            {{ item.deviation_percent | deviationFilter }}%
+          </span>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</template>
+
+<script>
+import {priceFilter, stopwatch, timeDeviation} from "@app/util/filters";
+
+export default {
+  name: "PlanFactTable",
+  props: {
+    items: {
+      type: Array,
+      required: true
+    },
+  },
+  filters: {
+    priceFilter,
+    stopwatch,
+    timeDeviation,
+    deviationFilter(v) {
+      v = Math.abs(v);
+      return priceFilter(v);
+    }
+  },
+  methods: {
+    getDeviationStyle(item) {
+      return item.is_positive
+        ? 'text-success font-bold'
+        : 'text-danger font-bold';
+    },
+    getDeviationTooltip(item) {
+      return item.is_positive
+        ? 'Выполнено быстрее на ' + timeDeviation(Math.abs(item.deviation))
+        : 'Просрочено на ' + timeDeviation(Math.abs(item.deviation));
+    },
+  },
+}
+</script>
+
+<style scoped lang="scss">
+@media print {
+  @page {
+    size: landscape
+  }
+}
+</style>

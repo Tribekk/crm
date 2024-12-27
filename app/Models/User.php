@@ -3,12 +3,12 @@
 namespace App\Models;
 
 use App\Enums\UserTypeEnum;
-use App\Models\Entity\EntityUser;
 use App\Notifications\Events\ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -20,38 +20,37 @@ use Spatie\Permission\Traits\HasPermissions;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
- * @property string                      $id                ID
- * @property string                      $fio               ФИО
- * @property string                      $last_name         Фамилия
- * @property string                      $first_name        Имя
- * @property string                      $middle_name       Отчество
- * @property string                      $gender            Пол
- * @property string                      $email             Email
- * @property string|null                 $phone             Номер телефона
- * @property string|null                 $type              Тип пользователя
- * @property string                      $password          Пароль
- * @property string                      $logo              Логотип агента
- * @property bool                        $is_blocked        Пользователь заблокирован
- * @property bool                        $receive_email     Пользователь согласен получать email уведомления
- * @property string|null                 $remember_token
- * @property object|array                $notification_settings
- * @property Carbon|null                 $created_at
- * @property Carbon|null                 $updated_at
- * @property string                      $birth_date        Дата рождения
- * @property string                      $timezone          Часовой пояс
- * @property string                      $department_id     Отдел
- * @property int                         $amo_crm_id        ИД пользователя в АМО СРМ
- * @property boolean|null                $is_seniority      Признак: есть надбавка за выслугу
- * @property boolean                     $is_leader         Признак: является РОП
- * @property float                       $balance           Начальный баланс сотрудника (при переносе)
- * @property Carbon|null                 $date_employment   Дата приема на работу
- * @property string|null                 $curator_id        Куратор пользователя
+ * @property string                              $id                ID
+ * @property string                              $fio               ФИО
+ * @property string                              $last_name         Фамилия
+ * @property string                              $first_name        Имя
+ * @property string                              $middle_name       Отчество
+ * @property string                              $gender            Пол
+ * @property string                              $email             Email
+ * @property string|null                         $phone             Номер телефона
+ * @property string|null                         $type              Тип пользователя
+ * @property string                              $password          Пароль
+ * @property string                              $logo              Логотип агента
+ * @property bool                                $is_blocked        Пользователь заблокирован
+ * @property bool                                $receive_email     Пользователь согласен получать email уведомления
+ * @property string|null                         $remember_token
+ * @property object|array                        $notification_settings
+ * @property Carbon|null                         $created_at
+ * @property Carbon|null                         $updated_at
+ * @property string                              $birth_date        Дата рождения
+ * @property string                              $timezone          Часовой пояс
+ * @property string                              $department_id     Отдел
+ * @property int                                 $amo_crm_id        ИД пользователя в АМО СРМ
+ * @property boolean|null                        $is_seniority      Признак: есть надбавка за выслугу
+ * @property boolean                             $is_leader         Признак: является РОП
+ * @property float                               $balance           Начальный баланс сотрудника (при переносе)
+ * @property Carbon|null                         $date_employment   Дата приема на работу
+ * @property string|null                         $curator_id        Куратор пользователя
  *
- * @property-read AgentUser|null         $agent
- * @property-read EntityUser|null        $entityUser
- * @property-read Collection|ModelNote[] $notes             Заметки
- * @property-read Department             $department        Отдел
- * @property-read User                   $curator           Куратор
+ * @property-read AgentUser|null                 $agent
+ * @property-read Department                     $department        Отдел
+ * @property-read User                           $curator           Куратор
+ * @property-read Collection<UserProductionRate> $productionRates   Нормативы выработки
  */
 class User extends Authenticatable
 {
@@ -196,6 +195,11 @@ class User extends Authenticatable
 
     public function curator(): HasOne
     {
-            return $this->hasOne(User::class, 'curator_id', 'id');
+        return $this->hasOne(User::class, 'curator_id', 'id');
+    }
+
+    public function productionRates(): HasMany
+    {
+        return $this->hasMany(UserProductionRate::class)->orderBy('year')->orderBy('month');
     }
 }

@@ -5,9 +5,6 @@
       <additional-info v-if="user.admin" :admin="user.admin"/>
     </div>
     <div v-if="user && isEmployee && hasAdminRole" class="box p-5 mt-5">
-      <department-info v-model="user" @update="onUpdate"/>
-    </div>
-    <div v-if="user && isEmployee && hasAdminRole" class="box p-5 mt-5">
       <integration-setting :user="user"/>
     </div>
     <div v-if="isEditable" class="flex gap-2 mt-4 justify-end">
@@ -22,13 +19,12 @@ import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import BasicInfo from "./_components/BasicInfo.vue";
 import AdditionalInfo from "./_components/AdditionalInfo.vue";
 import {mapGetters} from "vuex";
-import DepartmentInfo from "@app/Page/Users/Show/Pages/Profile/_components/DepartmentInfo.vue";
 import IntegrationSetting from "@app/Page/Users/Show/Pages/Profile/_components/IntegrationSetting.vue";
 import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "Profile",
-  components: {DepartmentInfo, IntegrationSetting, AdditionalInfo, BasicInfo},
+  components: {IntegrationSetting, AdditionalInfo, BasicInfo},
   props: ['user'],
   data() {
     return {

@@ -19,7 +19,7 @@
 
             <v-dropdown :placement="'bottom-end'">
               <a class="dropdown-toggle w-5 h-5 block">
-                <svg-more-vertical class="lucide w-5 h-5 text-slate-500 cursor-pointer"/>
+                <i class="pi pi-ellipsis-v" />
               </a>
               <template #popper>
                 <div class="dropdown-menu">
@@ -29,10 +29,8 @@
                       @click.prevent="getUserToken"
                       class="dropdown-item cursor-pointer"
                     >
-                      <svg-link class="lucide w-4 h-4 mr-2"/>
                       Ссылка для авторизации
                     </div>
-
                   </div>
                 </div>
 
@@ -47,8 +45,19 @@
               :activeClass="'active'"
               class="nav-link py-4 flex items-center cursor-pointer"
             >
-              <svg-profile class="lucide w-4 h-4 mr-2"/>
               Профиль
+            </router-link>
+          </li>
+          <li
+            v-if="user.type === userTypeEnum.TYPE_EMPLOYEE.key"
+            class="nav-item"
+          >
+            <router-link
+              :to="{name:'users-view-employee'}"
+              :activeClass="'active'"
+              class="nav-link py-4 flex items-center cursor-pointer"
+            >
+              Сотрудник
             </router-link>
           </li>
           <li
@@ -60,22 +69,17 @@
               :activeClass="'active'"
               class="nav-link py-4 flex items-center cursor-pointer"
             >
-              <svg-lock class="lucide mr-2 h-4 w-4"/>
               Права доступа
             </router-link>
           </li>
         </ul>
       </div>
-
       <template v-if="user">
-
         <router-view
           :user="user"
           @update="onUpdate"
         />
-
       </template>
-
     </div>
   </div>
 </template>
@@ -83,21 +87,9 @@
 <script>
 import ApiUserService from "@/js/api/UserService";
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
-import SvgLock from "@app/components/svg/SvgLock.vue";
-import SvgMoreVertical from "@app/components/svg/SvgMoreVertical.vue";
-import SvgProfile from "@app/components/svg/SvgProfile.vue";
-import SvgUser from "@app/components/svg/SvgUser.vue";
-import SvgLink from "@app/components/svg/SvgLink.vue";
 
 export default {
   name: "Index",
-  components: {
-    SvgLink,
-    SvgUser,
-    SvgProfile,
-    SvgMoreVertical,
-    SvgLock,
-  },
   data() {
     return {
       user: null,
@@ -135,6 +127,3 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped>
-
-</style>

@@ -461,4 +461,18 @@ class Helper
         }
         return [$from->startOfDay(), $to->endOfDay()];
     }
+
+    /**
+     * @param Carbon $value
+     *
+     * @return int
+     */
+    public static function numberOfWorkingDays(Carbon $value): int
+    {
+        $from = $value->clone()->startOfMonth();
+        $to = $value->clone()->endOfMonth();
+        return $from->daysInMonth - $from->diffInDaysFiltered(function(Carbon $date) {
+            return $date->isWeekend();
+        }, $to);
+    }
 }

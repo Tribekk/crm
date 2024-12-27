@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Statistics\Admin\UserStatisticController;
 use App\Http\Controllers\Api\Users\UserAccessController;
+use App\Http\Controllers\Api\Users\UserProductionRateController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Users\UserController;
 
@@ -18,7 +19,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 ->name('user.')
                 /*->middleware(['can:users.read'])*/
                 ->group(function () {
-                    Route::get('/', [UserController::class, 'show']);//->middleware([]);
+                    Route::get('/', [UserController::class, 'show']);
                     Route::post('/', [UserController::class, 'update']);//->middleware(['can:users.update']);
                     Route::delete('/', [UserController::class, 'delete']);//->middleware(['can:users.delete']);
                     Route::post('/blocked', [UserController::class, 'toggleBlock']);//->middleware(['can:users.update']);
@@ -50,6 +51,10 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                             Route::get('income', [UserStatisticController::class, 'income']);
                             Route::get('main', [UserStatisticController::class, 'main']);
                         });
+
+                    Route::get('/production-rates', [UserProductionRateController::class, 'get']);
+                    Route::post('/production-rates', [UserProductionRateController::class, 'addYear']);
+                    Route::patch('/production-rates', [UserProductionRateController::class, 'update']);
 
                     Route::post('department', [UserController::class, 'attachToDepartment'])->name('department.update');
 

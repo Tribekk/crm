@@ -39,13 +39,35 @@ export default class ApiUserService {
   }
 
   static async getUser(id) {
-    return await Server.get('/users/' + id)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.get('/users/' + id).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
+  static async getUserProductionRates(id) {
+    return await Server.get(`/users/${id}/production-rates`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
+  static async addYearUserProductionRate(id, year) {
+    return await Server.post(`/users/${id}/production-rates`, { year }).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
+  static async updateProductionRate(id, data) {
+    return await Server.patch(`/users/${id}/production-rates`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async delete(id) {

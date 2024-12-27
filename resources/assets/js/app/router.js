@@ -31,6 +31,7 @@ let UsersList = () => import ('@app/Page/Users/List/Index.vue');
 let UsersShow = () => import ('@app/Page/Users/Show/Index.vue');
 let UsersShowProfile = () => import ('@app/Page/Users/Show/Pages/Profile/Profile.vue');
 let UsersShowPermission = () => import ('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
+let UsersShowEmployee = () => import ('@app/Page/Users/Show/Pages/Employee/Employee.vue');
 let SelectNewProduct = () => import ('@app/Page/Bid/SelectProduct/SelectNewProduct.vue');
 let CreateBg = () => import ('@app/Page/Bid/Create/CreateBg/CreateBg.vue');
 let CreateBgClassic = () => import ('@app/Page/Bid/Create/CreateBg/Classic/CreateBg.vue');
@@ -581,6 +582,11 @@ const router = new Router({
             path: "permissions",
             name: "users-view-permissions",
             component: UsersShowPermission
+          },
+          {
+            path: "employee",
+            name: "users-view-employee",
+            component: UsersShowEmployee
           },
         ]
       },

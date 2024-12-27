@@ -210,13 +210,13 @@
                   </h5>
                 </router-link>
               </li>
-              <li class="sub-menu__item">
-                <router-link :to="{name:'production-standard-hours'}" class="sub-menu__item__button flex p-3 pl-14">
-                  <h5 class="sub-menu__item__button__title">
-                    Выработка нормы часов за месяц
-                  </h5>
-                </router-link>
-              </li>
+<!--              <li class="sub-menu__item">-->
+<!--                <router-link :to="{name:'production-standard-hours'}" class="sub-menu__item__button flex p-3 pl-14">-->
+<!--                  <h5 class="sub-menu__item__button__title">-->
+<!--                    Выработка нормы часов за месяц-->
+<!--                  </h5>-->
+<!--                </router-link>-->
+<!--              </li>-->
               <li class="sub-menu__item">
                 <router-link :to="{name:'task-efficiency'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">

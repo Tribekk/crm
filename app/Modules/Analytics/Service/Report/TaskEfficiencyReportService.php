@@ -8,14 +8,18 @@ use OpenSpout\Writer\Exception\WriterNotOpenedException;
 class TaskEfficiencyReportService extends AbstractAnalyticsReportService
 {
     protected array $width = [
-        30, 20, 20, 20,
+        30, 30, 20, 20, 20, 20, 20, 20,
     ];
 
     protected array $headers = [[
-        'ФИО куратора',
-        'Кол-во закрытых задач',
-        'Кол-во закрытых задач за 24 часа',
-        'Доля закрытых за 24 часа задач, %',
+        'РОП',
+        'МОП',
+        'Кол-во сделок',
+        'Кол-во часов',
+        'Кол-во сделок выданных',
+        'Кол-во часов для выданных сделок',
+        'Кол-во сделок не выданных',
+        'Кол-во часов для не выданных сделок',
     ]];
 
     /**
@@ -36,10 +40,14 @@ class TaskEfficiencyReportService extends AbstractAnalyticsReportService
 
         foreach ($data as $item) {
             $this->addRow([
-                $item->curators_fio,
-                $item->closed_tasks_count ?? 0,
-                $item->closed_tasks_24_count ?? 0,
-                $item->closed_tasks_percent ?? 0,
+                $item->leader_fio,
+                $item->user_fio,
+                $item->deals_count ?? 0,
+                round($item->lead_time_in_hours ?? 0, 2),
+                $item->deals_paid_count ?? 0,
+                round($item->lead_time_paid_in_hours ?? 0, 2),
+                $item->deals_work_count ?? 0,
+                round($item->lead_time_work_in_hours ?? 0, 2),
             ], $this->bodyStyle);
         }
 

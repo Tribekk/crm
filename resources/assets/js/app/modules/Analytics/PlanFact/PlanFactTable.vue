@@ -3,18 +3,32 @@
     <table class="table table-analytics">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th>ФИО куратора</th>
+        <th>Куратор отдела аналитики</th>
+        <th>Аналитик</th>
         <th>Кол-во закрытых задач</th>
-        <th>Кол-во закрытых задач за 24 часа</th>
-        <th>Доля закрытых за 24 часа задач, %</th>
+        <th>Время плановое, итого</th>
+        <th>Время фактическое, итого</th>
+        <th>Отклонение, ч.</th>
+        <th>Отклонение, %</th>
       </tr>
       </thead>
       <tbody>
       <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
-        <td>{{ item.curators_fio }}</td>
-        <td>{{ item.closed_tasks_count | numberFilter }}</td>
-        <td>{{ item.closed_tasks_24_count | numberFilter }}</td>
-        <td>{{ item.closed_tasks_percent | numberFilter }}</td>
+        <td>{{ item.curator_fio }}</td>
+        <td>{{ item.user_fio }}</td>
+        <td>{{ item.count | priceFilter }}</td>
+        <td>{{ item.estimate | stopwatch }}</td>
+        <td>{{ item.lead_time | stopwatch }}</td>
+        <td>
+          <span v-tooltip="getDeviationTooltip(item)" :class="getDeviationStyle(item)">
+            {{ item.deviation_in_hours | deviationFilter }}
+          </span>
+        </td>
+        <td>
+          <span v-tooltip="getDeviationTooltip(item)" :class="getDeviationStyle(item)">
+            {{ item.deviation_percent | deviationFilter }}%
+          </span>
+        </td>
       </tr>
       </tbody>
     </table>
@@ -22,7 +36,7 @@
 </template>
 
 <script>
-import {numberFilter} from "@app/util/filters";
+import {priceFilter, stopwatch, timeDeviation} from "@app/util/filters";
 
 export default {
   name: "PlanFactTable",
@@ -33,7 +47,25 @@ export default {
     },
   },
   filters: {
-    numberFilter,
+    priceFilter,
+    stopwatch,
+    timeDeviation,
+    deviationFilter(v) {
+      v = Math.abs(v);
+      return priceFilter(v);
+    }
+  },
+  methods: {
+    getDeviationStyle(item) {
+      return item.is_positive
+        ? 'text-success font-bold'
+        : 'text-danger font-bold';
+    },
+    getDeviationTooltip(item) {
+      return item.is_positive
+        ? 'Выполнено быстрее на ' + timeDeviation(Math.abs(item.deviation))
+        : 'Просрочено на ' + timeDeviation(Math.abs(item.deviation));
+    },
   },
 }
 </script>

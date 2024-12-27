@@ -3,18 +3,38 @@
     <table class="table table-analytics">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th>ФИО куратора</th>
-        <th>Кол-во закрытых задач</th>
-        <th>Кол-во закрытых задач за 24 часа</th>
-        <th>Доля закрытых за 24 часа задач, %</th>
+        <th>РОП</th>
+        <th>МОП</th>
+        <th>Кол-во сделок</th>
+        <th>Кол-во часов</th>
+        <th>Кол-во сделок выданных</th>
+        <th>Кол-во часов для выданных сделок</th>
+        <th>Кол-во сделок не выданных</th>
+        <th>Кол-во часов для не выданных сделок</th>
       </tr>
       </thead>
       <tbody>
       <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
-        <td>{{ item.curators_fio }}</td>
-        <td>{{ item.closed_tasks_count | numberFilter }}</td>
-        <td>{{ item.closed_tasks_24_count | numberFilter }}</td>
-        <td>{{ item.closed_tasks_percent | numberFilter }}</td>
+        <td>{{ item.leader_fio }}</td>
+        <td>{{ item.user_fio }}</td>
+        <td>{{ item.deals_count | numberFilter }}</td>
+        <td>
+          <span v-tooltip="getDeviationTooltip(item.lead_time)">
+            {{ item.lead_time_in_hours | priceFilter }}
+          </span>
+        </td>
+        <td>{{ item.deals_paid_count | numberFilter }}</td>
+        <td>
+          <span v-tooltip="getDeviationTooltip(item.lead_time_paid)">
+            {{ item.lead_time_paid_in_hours | priceFilter }}
+          </span>
+        </td>
+        <td>{{ item.deals_work_count | numberFilter }}</td>
+        <td>
+          <span v-tooltip="getDeviationTooltip(item.lead_time_work)">
+            {{ item.lead_time_work_in_hours | priceFilter }}
+          </span>
+        </td>
       </tr>
       </tbody>
     </table>
@@ -22,7 +42,7 @@
 </template>
 
 <script>
-import {numberFilter} from "@app/util/filters";
+import {numberFilter, priceFilter, timeDeviation} from "@app/util/filters";
 
 export default {
   name: "TaskEfficiencyTable",
@@ -34,7 +54,13 @@ export default {
   },
   filters: {
     numberFilter,
+    priceFilter
   },
+  methods: {
+    getDeviationTooltip(deviation) {
+      return timeDeviation(Math.abs(deviation))
+    },
+  }
 }
 </script>
 

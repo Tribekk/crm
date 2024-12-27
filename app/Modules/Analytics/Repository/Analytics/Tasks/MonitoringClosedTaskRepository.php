@@ -43,7 +43,7 @@ class MonitoringClosedTaskRepository
     JOIN users as curators ON curators.id = department_curators.user_id
     LEFT JOIN curators_closed_tasks ON curators_closed_tasks.curator_id = department_curators.user_id
     LEFT JOIN curators_closed_tasks_24 ON curators_closed_tasks_24.curator_id = department_curators.user_id
-    WHERE departments.title = 'Аналитика'
+    WHERE departments.title = 'Отдел Аналитики'
 ";
 
     /**

@@ -31,6 +31,16 @@ class UserProductionRateService
     }
 
     /**
+     * @param array $userIds
+     *
+     * @return Collection
+     */
+    public function getByUsers(array $userIds): Collection
+    {
+        return UserProductionRate::whereIn('user_id', $userIds)->get();
+    }
+
+    /**
      * @param User $user
      * @param int  $year
      *

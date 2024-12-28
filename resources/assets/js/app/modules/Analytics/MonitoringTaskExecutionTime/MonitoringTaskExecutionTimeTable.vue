@@ -38,7 +38,7 @@
         </td>
         <td>{{ item.authors_fio }}</td>
         <td>{{ item.author_leaders_fio }}</td>
-        <td>{{ item.responsible_curators_fio }}</td>
+        <td>{{ item.responsible_curator_fio }}</td>
         <td>{{ item.responsible_fio }}</td>
         <td>{{ item.task_types_title }}</td>
         <td>{{ item.responsible_date | dateTimeFilter }}</td>

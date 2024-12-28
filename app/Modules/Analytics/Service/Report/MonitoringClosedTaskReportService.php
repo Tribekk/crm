@@ -36,7 +36,7 @@ class MonitoringClosedTaskReportService extends AbstractAnalyticsReportService
 
         foreach ($data as $item) {
             $this->addRow([
-                $item->curators_fio,
+                $item->curator_fio,
                 $item->closed_tasks_count ?? 0,
                 $item->closed_tasks_24_count ?? 0,
                 $item->closed_tasks_percent ?? 0,

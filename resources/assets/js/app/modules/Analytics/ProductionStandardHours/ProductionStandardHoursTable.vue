@@ -3,18 +3,30 @@
     <table class="table table-analytics">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th>ФИО куратора</th>
-        <th>Кол-во закрытых задач</th>
-        <th>Кол-во закрытых задач за 24 часа</th>
-        <th>Доля закрытых за 24 часа задач, %</th>
+        <th>Куратор</th>
+        <th>Аналитик</th>
+        <th>Норма часов</th>
+        <th>Отработанное время</th>
+        <th>Отклонение, ч</th>
+        <th>Отклонение, %</th>
       </tr>
       </thead>
       <tbody>
       <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
-        <td>{{ item.curators_fio }}</td>
-        <td>{{ item.closed_tasks_count | numberFilter }}</td>
-        <td>{{ item.closed_tasks_24_count | numberFilter }}</td>
-        <td>{{ item.closed_tasks_percent | numberFilter }}</td>
+        <td>{{ item.curator_fio }}</td>
+        <td>{{ item.user_fio }}</td>
+        <td>{{ item.rate_time_in_hours | priceFilter }}</td>
+        <td>{{ item.lead_time_in_hours | priceFilter }}</td>
+        <td>
+          <span :class="getDeviationStyle(item)" v-tooltip="getDeviationTooltip(item)">
+          {{ item.deviation_in_hours | deviationFilter }}
+          </span>
+        </td>
+        <td>
+          <span :class="getDeviationStyle(item)" v-tooltip="getDeviationTooltip(item)">
+            {{ item.deviation_in_percent | deviationFilter }}%
+          </span>
+        </td>
       </tr>
       </tbody>
     </table>
@@ -22,7 +34,7 @@
 </template>
 
 <script>
-import {numberFilter} from "@app/util/filters";
+import {numberFilter, priceFilter, timeDeviation} from "@app/util/filters";
 
 export default {
   name: "ProductionStandardHoursTable",
@@ -34,6 +46,23 @@ export default {
   },
   filters: {
     numberFilter,
+    priceFilter,
+    deviationFilter(v) {
+      v = Math.abs(v);
+      return priceFilter(v);
+    }
+  },
+  methods: {
+    getDeviationStyle(item) {
+      return item.deviation < 0
+        ? 'text-success font-bold'
+        : 'text-danger font-bold';
+    },
+    getDeviationTooltip(item) {
+      return item.deviation < 0
+        ? 'Превышено на ' + timeDeviation(Math.abs(item.deviation))
+        : 'Меньше на ' + timeDeviation(Math.abs(item.deviation));
+    },
   },
 }
 </script>

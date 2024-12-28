@@ -11,7 +11,7 @@
       </thead>
       <tbody>
       <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
-        <td>{{ item.curators_fio }}</td>
+        <td>{{ item.curator_fio }}</td>
         <td>{{ item.closed_tasks_count | numberFilter }}</td>
         <td>{{ item.closed_tasks_24_count | numberFilter }}</td>
         <td>{{ item.closed_tasks_percent | numberFilter }}</td>

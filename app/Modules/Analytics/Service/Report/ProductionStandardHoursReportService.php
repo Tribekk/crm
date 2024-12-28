@@ -8,14 +8,16 @@ use OpenSpout\Writer\Exception\WriterNotOpenedException;
 class ProductionStandardHoursReportService extends AbstractAnalyticsReportService
 {
     protected array $width = [
-        30, 20, 20, 20,
+        30, 30, 20, 20, 20, 20
     ];
 
     protected array $headers = [[
-        'ФИО куратора',
-        'Кол-во закрытых задач',
-        'Кол-во закрытых задач за 24 часа',
-        'Доля закрытых за 24 часа задач, %',
+        'Куратор',
+        'Аналитик',
+        'Норма часов',
+        'Отработанное время',
+        'Отклонение, ч',
+        'Отклонение, %',
     ]];
 
     /**
@@ -36,10 +38,12 @@ class ProductionStandardHoursReportService extends AbstractAnalyticsReportServic
 
         foreach ($data as $item) {
             $this->addRow([
-                $item->curators_fio,
-                $item->closed_tasks_count ?? 0,
-                $item->closed_tasks_24_count ?? 0,
-                $item->closed_tasks_percent ?? 0,
+                $item['curator_fio'],
+                $item['user_fio'],
+                $item['rate_time_in_hours'],
+                $item['lead_time_in_hours'],
+                $item['deviation_in_hours'],
+                $item['deviation_in_percent']
             ], $this->bodyStyle);
         }
 

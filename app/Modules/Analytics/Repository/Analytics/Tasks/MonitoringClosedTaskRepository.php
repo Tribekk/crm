@@ -32,7 +32,7 @@ class MonitoringClosedTaskRepository
     )
 
     SELECT
-        curators.fio as curators_fio,
+        curators.fio as curator_fio,
         curators_closed_tasks.count as closed_tasks_count,
         curators_closed_tasks_24.count as closed_tasks_24_count,
         CASE WHEN curators_closed_tasks.count = 0 THEN 0

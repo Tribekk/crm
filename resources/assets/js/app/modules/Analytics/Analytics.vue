@@ -126,21 +126,21 @@
           </div>
         </div>
       </router-link>
-<!--      <router-link :to="{name:'production-standard-hours'}" class="col-span-12 sm:col-span-4">-->
-<!--        <div class="box p-4">-->
-<!--          <div>-->
-<!--            <h4 class="text-black text-lg font-bold">-->
-<!--              Выработка нормы часов за месяц-->
-<!--            </h4>-->
-<!--            <div class="text-black text-sm text-gray-400 mt-2">-->
-<!--              <p>-->
-<!--                Контроль загруженности рабочего времени аналитика исходя из количества рабочего времени в соответствии-->
-<!--                с производственным календарём (регулярный восьмичасовой рабочий день)-->
-<!--              </p>-->
-<!--            </div>-->
-<!--          </div>-->
-<!--        </div>-->
-<!--      </router-link>-->
+      <router-link :to="{name:'production-standard-hours'}" class="col-span-12 sm:col-span-4">
+        <div class="box p-4">
+          <div>
+            <h4 class="text-black text-lg font-bold">
+              Выработка нормы часов за месяц
+            </h4>
+            <div class="text-black text-sm text-gray-400 mt-2">
+              <p>
+                Контроль загруженности рабочего времени аналитика исходя из количества рабочего времени в соответствии
+                с производственным календарём (регулярный восьмичасовой рабочий день)
+              </p>
+            </div>
+          </div>
+        </div>
+      </router-link>
       <router-link :to="{name:'task-efficiency'}" class="col-span-12 sm:col-span-4">
         <div class="box p-4">
           <div>

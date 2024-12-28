@@ -17,7 +17,7 @@ class MonitoringTaskExecutionTimeRepository
     authors.fio as authors_fio,
     author_leaders.fio as author_leaders_fio,
     responsibles.fio as responsible_fio,
-    responsible_curators.fio as responsible_curators_fio,
+    responsible_curators.fio as responsible_curator_fio,
     task_types.id as task_types_id,
     task_types.title as task_types_title,
     tasks.estimate_in_minutes * 60 as estimate,

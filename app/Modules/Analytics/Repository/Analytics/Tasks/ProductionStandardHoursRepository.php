@@ -2,47 +2,39 @@
 
 namespace App\Modules\Analytics\Repository\Analytics\Tasks;
 
+use App\Models\UserProductionRate;
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Service\User\UserProductionRateService;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class ProductionStandardHoursRepository
 {
-    protected string $select = "WITH curators_closed_tasks as (
-        SELECT responsibles.curator_id, COUNT(*)
-        FROM tasks
-        JOIN users as responsibles ON responsibles.id = tasks.responsible_id
-        WHERE tasks.status = 'FINISHED'
-            AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
-            AND tasks.finish_date >= :from
-            AND tasks.finish_date <= :to
-        GROUP BY responsibles.curator_id
-    ),
+    protected string $select = "WITH stat as (SELECT tasks.responsible_id as responsible_id,
+       SUM(tasks_lead_times.lead_time) AS lead_time
+FROM tasks
+LEFT JOIN (
+    SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
+    FROM tasks
+             JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+    GROUP BY tasks.id
+) as tasks_lead_times ON tasks_lead_times.id = tasks.id
+WHERE tasks.status = 'FINISHED'
+  AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+  AND tasks.finish_date >= :from
+  AND tasks.finish_date <= :to
+GROUP BY tasks.responsible_id)
 
-    curators_closed_tasks_24 as (
-        SELECT responsibles.curator_id, COUNT(*)
-        FROM tasks
-        JOIN users as responsibles ON responsibles.id = tasks.responsible_id
-        WHERE tasks.status = 'FINISHED'
-            AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
-            AND tasks.finish_date >= :from
-            AND tasks.finish_date <= :to
-            AND ((EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60))) < 24
-        GROUP BY responsibles.curator_id
-    )
-
-    SELECT
-        curators.fio as curators_fio,
-        curators_closed_tasks.count as closed_tasks_count,
-        curators_closed_tasks_24.count as closed_tasks_24_count,
-        CASE WHEN curators_closed_tasks.count = 0 THEN 0
-             ELSE ((curators_closed_tasks_24.count * 100) / curators_closed_tasks.count)
-        END closed_tasks_percent
-    FROM department_curators
-    JOIN departments ON departments.id = department_curators.department_id
-    JOIN users as curators ON curators.id = department_curators.user_id
-    LEFT JOIN curators_closed_tasks ON curators_closed_tasks.curator_id = department_curators.user_id
-    LEFT JOIN curators_closed_tasks_24 ON curators_closed_tasks_24.curator_id = department_curators.user_id
-    WHERE departments.title = 'Отдел Аналитики'
+SELECT
+    users.id as user_id,
+    curators.fio as curator_fio,
+    users.fio as user_fio,
+    stat.lead_time as lead_time
+FROM users
+JOIN departments ON departments.id = users.department_id
+JOIN users as curators ON curators.id = users.curator_id
+LEFT JOIN stat ON stat.responsible_id = users.id
+WHERE departments.title = 'Отдел Аналитики'
 ";
 
     /**
@@ -52,9 +44,84 @@ class ProductionStandardHoursRepository
      */
     public function analytics(FilterDTO $filter): array
     {
-        return DB::select($this->select, [
+
+        $result = DB::select($this->select, [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
         ]);
+
+        $periods = $this->getPeriods($filter);
+        $userIds = collect($result)->pluck('user_id')->toArray();
+        $rates = $this->calculateUserProductionRates($userIds, $periods);
+
+        return collect($result)->map(function ($item) use ($rates) {
+            $leadTime = $item->lead_time ?? 0;
+            $rateTime = round(($rates[$item->user_id] ?? 0) * 60 * 60);
+            $deviation = $rateTime - $leadTime;
+            return [
+                'user_id' => $item->user_id,
+                'user_fio' => $item->user_fio,
+                'curator_fio' => $item->curator_fio,
+                'lead_time' => $leadTime,
+                'lead_time_in_hours' => round($leadTime / (60 * 60), 2),
+                'rate_time' => $rateTime,
+                'rate_time_in_hours' => round($rateTime / (60 * 60), 2),
+                'deviation' => $deviation,
+                'deviation_in_hours' => round($deviation / (60 * 60), 2),
+                'deviation_in_percent' => round(empty($rateTime) ? 0 : (($deviation / $rateTime) * 100), 2),
+            ];
+        })->toArray();
+    }
+
+    /**
+     * @param FilterDTO $filter
+     *
+     * @return array
+     */
+    private function getPeriods(FilterDTO $filter): array
+    {
+        $from = Carbon::parse($filter->getFrom());
+        $to = Carbon::parse($filter->getTo());
+
+        $periods = [];
+        while ($from < $to) {
+            $end = $from->clone()->endOfMonth();
+            if ($end > $to) {
+                $end = $to->clone();
+            }
+            $start = $from->clone();
+            $periods[$start->year . '-' . $start->month] = [
+                'percent' => ($end->diff($start)->days + 1) / $start->daysInMonth
+            ];
+            $from->addMonth()->startOfMonth();
+        }
+
+        return $periods;
+    }
+
+    /**
+     * @param array $userIds
+     * @param array $periods
+     *
+     * @return array
+     */
+    private function calculateUserProductionRates(array $userIds, array $periods): array
+    {
+        return (new UserProductionRateService())
+            ->getByUsers($userIds)
+            ->filter(function (UserProductionRate $rate) use ($periods) {
+                return !empty($periods["{$rate->year}-{$rate->month}"]);
+            })
+            ->map(function (UserProductionRate $rate) use ($periods) {
+                return [
+                    'user_id' => $rate->user_id,
+                    'value' => $rate->value * $periods["{$rate->year}-{$rate->month}"]['percent'],
+                ];
+            })
+            ->groupBy('user_id')
+            ->map(function ($rates) {
+                return collect($rates)->sum('value');
+            })
+            ->toArray();
     }
 }

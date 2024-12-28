@@ -150,15 +150,15 @@ html.dark, .dark body {
 
 
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 10px;
+  height: 10px;
   background-color: var(--color-info);
-  border-radius: 5px;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgb(var(--color-primary));
-  border-radius: 5px;
+  background-color: rgb(var(--color-gray-300));
+  border-radius: 3px;
   color: rgb(var(--text-primary));
 }
 

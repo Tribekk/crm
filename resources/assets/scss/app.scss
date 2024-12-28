@@ -152,14 +152,19 @@ html.dark, .dark body {
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
-  background-color: var(--color-info);
+  background-color: var(--color-gray-200);
   border-radius: 3px;
+  cursor: pointer;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgb(var(--color-gray-300));
+  background-color: rgb(var(--color-gray-200));
   border-radius: 3px;
   color: rgb(var(--text-primary));
+  cursor: pointer;
+  &:hover {
+    background-color: rgb(var(--color-gray-300));
+  }
 }
 
 @keyframes rotation {

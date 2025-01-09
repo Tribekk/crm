@@ -42,6 +42,12 @@ class DepartmentRepository extends BaseAbstract
         if (array_key_exists('curators', $data)) {
             $department->curators()->sync(collect($data['curators'] ?? [])->pluck('id')->toArray());
         }
+        if (array_key_exists('isManagers', $data)) {
+            $department->is_managers = $data['isManagers'];
+        }
+        if (array_key_exists('isAnalysts', $data)) {
+            $department->is_analysts = $data['isAnalysts'];
+        }
         $department->save();
 
         return $department;

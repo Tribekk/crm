@@ -15,7 +15,14 @@
       <tbody>
       <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
         <td>{{ item.fio }}</td>
-        <td>{{ item.month_count | numberFilter }}</td>
+        <td>
+          <router-link
+            :to="getRouteLink({managers: item.id, states: 'PAID'})"
+            class="text-underline text-black"
+          >
+            {{ item.month_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ item.month_income | priceFilter }}</td>
         <td>{{ item.avg_three_months_income | priceFilter }}</td>
         <td>{{ item.left_net_income | priceFilter }}</td>
@@ -69,6 +76,18 @@ export default {
       return months[moment(period).format('M') - 1] + ', ' + moment(period).format('Y');
     },
   },
+  methods: {
+    getRouteLink(query = {}) {
+      return {
+        name: 'crm-deals',
+        query: {
+          ...query,
+          from: this.from,
+          to: this.to
+        }
+      };
+    },
+  }
 }
 </script>
 

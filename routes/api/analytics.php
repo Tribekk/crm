@@ -35,5 +35,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/boards-statistics', [DesktopController::class, 'getBoardsStatistics'])->name('boards-statistics');
         Route::get('/active-clients-statistics/statuses', [DesktopController::class, 'getActiveClientsStatusesStatistics'])->name('active-clients-statistics-statuses');
         Route::get('/active-clients-statistics/sources', [DesktopController::class, 'getActiveClientsSourcesStatistics'])->name('active-clients-statistics-sources');
+        Route::get('/active-clients-statistics/created/managers', [DesktopController::class, 'getActiveClientsCreatedManagersStatistics'])->name('active-clients-created-statistics-managers');
+        Route::get('/active-clients-statistics/paid/managers', [DesktopController::class, 'getActiveClientsPaidManagersStatistics'])->name('active-clients-paid-statistics-managers');
     });
 });

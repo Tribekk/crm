@@ -39,7 +39,7 @@ FROM users
 JOIN departments ON departments.id = users.department_id
 JOIN users as curators ON curators.id = users.curator_id
 JOIN stat ON users.id = stat.responsible_id
-WHERE departments.title = 'Отдел Аналитики'
+WHERE departments.is_analysts = true
 ";
 
     /**

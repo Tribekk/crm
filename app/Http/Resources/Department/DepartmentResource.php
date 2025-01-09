@@ -23,6 +23,8 @@ class DepartmentResource extends JsonResource
             'title' => $this->department->title,
             'leader_fio' => $this->department->leader->fio ?? null,
             'leader_user_id' => $this->department->leader_user_id,
+            'is_managers' => $this->department->is_managers,
+            'is_analysts' => $this->department->is_analysts,
             'curators' => UserShortResources::collection($this->department->curators),
         ];
     }

@@ -34,7 +34,7 @@ FROM users
 JOIN departments ON departments.id = users.department_id
 JOIN users as curators ON curators.id = users.curator_id
 LEFT JOIN stat ON stat.responsible_id = users.id
-WHERE departments.title = 'Отдел Аналитики'
+WHERE departments.is_analysts = true
 ";
 
     /**

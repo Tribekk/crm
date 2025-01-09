@@ -210,7 +210,8 @@
           <td>
             <router-link
               :to="getRouteLink({managers: manager.id, departments: department.id,states: 'PAID', client_types: DealClientType.PAYMENT_PERFORMED.id})"
-              class="text-underline text-black">
+              class="text-underline text-black"
+            >
               {{ manager.deals_paid_payment_performed_count | numberFilter }}
             </router-link>
           </td>

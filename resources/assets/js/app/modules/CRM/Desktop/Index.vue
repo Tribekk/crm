@@ -36,6 +36,12 @@
       <div class="col-span-1 mt-4">
         <statistics-active-sources v-bind:filter="filter" ref="statisticsActiveSources"/>
       </div>
+      <div class="col-span-1 mt-4">
+        <statistics-active-created-managers v-bind:filter="filter" ref="statisticsActiveCreatedManagers"/>
+      </div>
+      <div class="col-span-1 mt-4">
+        <statistics-active-paid-managers v-bind:filter="filter" ref="statisticsActivePaidManagers"/>
+      </div>
     </div>
 
   </div>
@@ -50,10 +56,14 @@ import UserSelect from "@app/components/_ui/UserSelect.vue";
 import DashboardStatuses from "@app/modules/CRM/Desktop/DashboardStatuses.vue";
 import StatisticsActiveStatuses from "@app/modules/CRM/Desktop/StatisticsActiveStatuses.vue";
 import StatisticsActiveSources from "@app/modules/CRM/Desktop/StatisticsActiveSources.vue";
+import StatisticsActiveCreatedManagers from "@app/modules/CRM/Desktop/StatisticsActiveCreatedManagers.vue";
+import StatisticsActivePaidManagers from "@app/modules/CRM/Desktop/StatisticsActivePaidManagers.vue";
 
 export default {
   name: "Index",
   components: {
+    StatisticsActivePaidManagers,
+    StatisticsActiveCreatedManagers,
     StatisticsActiveSources,
     StatisticsActiveStatuses,
     DashboardStatuses,
@@ -89,6 +99,8 @@ export default {
       await this.$refs.dashboardStatuses.refresh();
       await this.$refs.statisticsActiveStatuses.refresh();
       await this.$refs.statisticsActiveSources.refresh();
+      await this.$refs.statisticsActiveCreatedManagers.refresh();
+      await this.$refs.statisticsActivePaidManagers.refresh();
       this.loading = false;
     },
     filterChange() {

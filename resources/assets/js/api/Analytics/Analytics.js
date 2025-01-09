@@ -280,4 +280,30 @@ export default class ApiAnalytics {
       return Promise.resolve(response.data.data);
     })
   }
+
+  /**
+   * Статистика созданных сделок по менеджерам
+   * "Клиенты в активной работе"
+   *
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getActiveClientsCreatedManagersStatistics(filter) {
+    return await Server.getSerializer('v1/desktop/active-clients-statistics/created/managers', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Статистика оплаченных сделок по менеджерам
+   * "Клиенты в активной работе"
+   *
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getActiveClientsPaidManagersStatistics(filter) {
+    return await Server.getSerializer('v1/desktop/active-clients-statistics/paid/managers', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

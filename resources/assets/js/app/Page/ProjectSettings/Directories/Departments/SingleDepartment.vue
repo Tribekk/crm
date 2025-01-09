@@ -29,6 +29,18 @@
             value-key="id"
           />
         </div>
+        <div class="col-6 mt-4">
+          <yo-checkbox
+            v-model="department.is_managers"
+            label="Менеджеры"
+          />
+        </div>
+        <div class="col-6 mt-4">
+          <yo-checkbox
+            v-model="department.is_analysts"
+            label="Аналитический отдел"
+          />
+        </div>
       </div>
     </template>
     <template v-slot:footer>
@@ -86,6 +98,8 @@ export default {
           title: this.department.title,
           leaderId: this.department.leader_user_id,
           curators: this.department.curators,
+          isManagers: this.department.is_managers,
+          isAnalysts: this.department.is_analysts,
         }).then(() => this.$emit('update')).finally(() => this.hide())
         return
       }

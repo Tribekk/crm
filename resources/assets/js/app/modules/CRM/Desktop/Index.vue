@@ -88,6 +88,7 @@ export default {
       this.loading = true;
       await this.$refs.dashboardStatuses.refresh();
       await this.$refs.statisticsActiveStatuses.refresh();
+      await this.$refs.statisticsActiveSources.refresh();
       this.loading = false;
     },
     filterChange() {

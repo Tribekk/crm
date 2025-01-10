@@ -2,6 +2,7 @@
 
 namespace App\Modules\Tasks\Repository;
 
+use App\Enums\SellingTaskStatusEnum;
 use App\Modules\Tasks\Dto\Request\List\CriteriaDto;
 use App\Repository\RawAbstract;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -17,6 +18,10 @@ class TaskListRepository extends RawAbstract
             })
             ->when($criteria->authorId, function (Builder $builder) use ($criteria) {
                 $builder->where('authors.id', $criteria->authorId);
+            })
+            ->when($criteria->filter->closed24 ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.status', SellingTaskStatusEnum::FINISHED);
+                $builder->whereRaw('((EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60))) < 24');
             })
             ->when($criteria->filter->status ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.status', $criteria->filter->status);

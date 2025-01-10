@@ -17,7 +17,11 @@
             {{ item.closed_tasks_count | numberFilter }}
           </router-link>
         </td>
-        <td>{{ item.closed_tasks_24_count | numberFilter }}</td>
+        <td>
+          <router-link :to="getRouteLink({curator: item.curator_id, closed24: true})" class="text-underline text-black">
+            {{ item.closed_tasks_24_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ item.closed_tasks_percent | numberFilter }}</td>
       </tr>
       </tbody>

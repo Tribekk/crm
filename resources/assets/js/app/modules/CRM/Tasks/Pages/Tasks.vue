@@ -13,6 +13,11 @@
       <div class="flex gap-2">
         <div class="btn-group w-auto">
           <yo-button
+            @click="changeListType('all')"
+            :class-list="{'btn-primary' : listType === 'all'}"
+            label="Все"
+          />
+          <yo-button
             @click="changeListType('asResponsible')"
             :class-list="{'btn-primary' : listType === 'asResponsible'}"
             label="Я исполнитель"
@@ -114,6 +119,11 @@ export default {
           label: 'Текст задачи',
           value: 'text'
         },
+        closed24: {
+          label: 'Закрытые за 24 часа',
+          value: 'closed24',
+          type: 'checkbox',
+        },
       }
 
       if (this.listType === 'all' || this.listType === 'asAuthor') {
@@ -208,6 +218,7 @@ export default {
     }),
     filterSetByQuery() {
       if (!this.query) return
+      this.changeListType('all')
       this.$refs.smartFilter.queryFilter(this.query);
     },
     async loadUsers() {

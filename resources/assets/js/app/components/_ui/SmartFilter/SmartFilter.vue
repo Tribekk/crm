@@ -28,7 +28,7 @@
             :disabled="disabled"
           />
           <yo-multi-select
-            v-if="list[item.filter].type === 'multiselect'"
+            v-else-if="list[item.filter].type === 'multiselect'"
             v-model="item.value"
             :options="list[item.filter].options"
             option-key="label"
@@ -38,30 +38,31 @@
             :disabled="disabled"
           />
           <yo-date-picker
-            v-if="list[item.filter].type === 'date'"
+            v-else-if="list[item.filter].type === 'date'"
             v-model="item.value"
             format="DD.MM.YYYY"
             placeholder="дд.мм.гггг"
             :disabled="disabled"
           />
           <yo-currency-input
-            v-if="list[item.filter].type === 'price'"
+            v-else-if="list[item.filter].type === 'price'"
             v-model="item.value"
             :disabled="disabled"
           />
           <yo-checkbox
-            v-if="list[item.filter].type === 'checkbox'"
+            v-else-if="list[item.filter].type === 'checkbox'"
             v-model="item.value"
             class="mb-2"
             :disabled="disabled"
           />
           <date-range
-            v-if="list[item.filter].type === 'date-range'"
+            v-else-if="list[item.filter].type === 'date-range'"
             v-model="item.value"
             format="DD.MM.YYYY"
             placeholder="дд.мм.гггг"
             :disabled="disabled"
           />
+          <yo-input v-else v-model="item.value" :disabled="disabled"/>
         </template>
         <yo-input v-else v-model="item.value" :disabled="disabled"/>
         <button
@@ -204,6 +205,24 @@ export default {
     filterTypes(type) {
       const used = this.items.filter(item => item.filter !== type).map(item => item.filter);
       return Object.values(this.list).filter(item => !used.includes(item.value));
+    },
+    queryFilter(query) {
+      this.items = Object.keys(query).filter(key => !!this.list[key]).map(key => {
+        let value = query[key];
+        if (this.list[key].type === 'multiselect') {
+          const options = value.split(',');
+          value = this.list[key].options.filter(option => options.includes(option.value));
+        }
+        if (this.list[key].type === 'date-range') {
+          const options = value.split(';');
+          value = {
+            from: options[0] ?? null,
+            to: options[1] ?? null
+          }
+        }
+        return {filter: key, value}
+      });
+      this.setFilter();
     },
   },
 };

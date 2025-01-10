@@ -1,6 +1,6 @@
 import TaskService from "../../../api/Tasks/TaskService"
 import _ from 'lodash'
-import CrmService from "@/js/api/CRM/CrmService";
+import ApiUserService from "@/js/api/UserService";
 
 const getDefaultState = () => {
   return {
@@ -43,7 +43,7 @@ export default {
       return TaskService.getTaskHistory(id).then(data => commit('fillTaskHistory', data))
     },
     loadAssignableUsers({commit}) {
-      return CrmService.getAssignableUsers()
+      return ApiUserService.getAssignableUsers()
         .then(users => commit('fillAssignableUsers', users));
     },
   }

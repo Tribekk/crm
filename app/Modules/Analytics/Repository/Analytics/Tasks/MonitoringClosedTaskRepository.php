@@ -9,29 +9,28 @@ use Illuminate\Support\Facades\DB;
 class MonitoringClosedTaskRepository
 {
     protected string $select = "WITH curators_closed_tasks as (
-        SELECT responsibles.curator_id, COUNT(*)
+        SELECT tasks.responsible_curator_id as curator_id, COUNT(*)
         FROM tasks
-        JOIN users as responsibles ON responsibles.id = tasks.responsible_id
         WHERE tasks.status = 'FINISHED'
             AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
             AND tasks.finish_date >= :from
             AND tasks.finish_date <= :to
-        GROUP BY responsibles.curator_id
+        GROUP BY tasks.responsible_curator_id
     ),
 
     curators_closed_tasks_24 as (
-        SELECT responsibles.curator_id, COUNT(*)
+        SELECT tasks.responsible_curator_id as curator_id, COUNT(*)
         FROM tasks
-        JOIN users as responsibles ON responsibles.id = tasks.responsible_id
         WHERE tasks.status = 'FINISHED'
             AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
             AND tasks.finish_date >= :from
             AND tasks.finish_date <= :to
             AND ((EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60))) < 24
-        GROUP BY responsibles.curator_id
+        GROUP BY tasks.responsible_curator_id
     )
 
     SELECT
+        curators.id as curator_id,
         curators.fio as curator_fio,
         curators_closed_tasks.count as closed_tasks_count,
         curators_closed_tasks_24.count as closed_tasks_24_count,

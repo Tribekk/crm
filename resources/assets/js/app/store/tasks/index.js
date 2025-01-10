@@ -1,4 +1,5 @@
 import TaskService from "../../../api/Tasks/TaskService"
+import ApiUserService from "@/js/api/UserService";
 import _ from 'lodash'
 
 const getDefaultState = () => {
@@ -87,7 +88,7 @@ export default {
       return TaskService.getTypes().then(list => commit('fillTypes', list))
     },
     loadAssignableUsers({commit}) {
-      return TaskService.getAssignableUsers().then(users => commit('fillAssignableUsers', users))
+      return ApiUserService.getAssignableUsers().then(users => commit('fillAssignableUsers', users))
     },
     loadTasks({commit, getters, dispatch}) {
       commit('prepareCriteriaForListType', getters.listType)

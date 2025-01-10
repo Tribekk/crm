@@ -21,34 +21,36 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
 
 /**
- * @property string $id
- * @property TaskStatus $status Статус задачи
- * @property string $type_id Идентификатор типа задачи
- * @property string $title Заголовок задачи
- * @property string $message Сообщение/Описание задачи
- * @property string $author_id Автор задачи
- * @property string $responsible_id Ответственный по задаче
- * @property bool $is_viewed_by_responsible_user Была просмотрена исполнителем
- * @property bool $is_viewed_by_author Была просмотрена автором
+ * @property string                       $id
+ * @property TaskStatus                   $status                        Статус задачи
+ * @property string                       $type_id                       Идентификатор типа задачи
+ * @property string                       $title                         Заголовок задачи
+ * @property string                       $message                       Сообщение/Описание задачи
+ * @property string                       $author_id                     Автор задачи
+ * @property string                       $responsible_id                Ответственный по задаче
+ * @property string                       $responsible_curator_id        Куратор ответственного по задаче
+ * @property bool                         $is_viewed_by_responsible_user Была просмотрена исполнителем
+ * @property bool                         $is_viewed_by_author           Была просмотрена автором
  *
- * @property Carbon $planned_date Запланированные дата и время задачи
- * @property ?Carbon $finish_date Дата и время выполнения задачи
- * @property ?Carbon $start_date Дата и время начала работы
- * @property ?Carbon $responsible_date Дата и время, когда задача была поставлена конкретному исполнителю
- * @property Carbon $created_at
- * @property Carbon $updated_at
- * @property ?int $estimate_in_minutes Оценка задачи в минутах
- * @property array $user_chain Пользователи, которые участвуют в работе с задачей
+ * @property Carbon                       $planned_date                  Запланированные дата и время задачи
+ * @property ?Carbon                      $finish_date                   Дата и время выполнения задачи
+ * @property ?Carbon                      $start_date                    Дата и время начала работы
+ * @property ?Carbon                      $responsible_date              Дата и время, когда задача была поставлена конкретному исполнителю
+ * @property Carbon                       $created_at
+ * @property Carbon                       $updated_at
+ * @property ?int                         $estimate_in_minutes           Оценка задачи в минутах
+ * @property array                        $user_chain                    Пользователи, которые участвуют в работе с задачей
  *
- * @property string $taskable_id
- * @property string $taskable_type
+ * @property string                       $taskable_id
+ * @property string                       $taskable_type
  *
- * @property-read User $author
- * @property-read User $responsibleUser
- * @property-read TaskType $type
- * @property-read Model $taskable
- * @property-read Collection<TaskLog> $logs
- * @property-read Collection<CrmComment> $comments
+ * @property-read User                    $author
+ * @property-read User                    $responsibleUser
+ * @property-read User                    $responsibleCuratorUser
+ * @property-read TaskType                $type
+ * @property-read Model                   $taskable
+ * @property-read Collection<TaskLog>     $logs
+ * @property-read Collection<CrmComment>  $comments
  * @property-read Collection<TaskWorkLog> $workLogs
  */
 class Task extends Model implements HistoryRecordInterface
@@ -76,6 +78,11 @@ class Task extends Model implements HistoryRecordInterface
     public function responsibleUser(): BelongsTo
     {
         return $this->belongsTo(User::class, 'responsible_id');
+    }
+
+    public function responsibleCuratorUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'responsible_curator_id');
     }
 
     public function type(): BelongsTo

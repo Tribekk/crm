@@ -10,8 +10,10 @@ class Filter implements Arrayable
 {
     use ArrayableDTO;
 
-    public ?string $responsibleFio = null;
-    public ?string $authorFio = null;
+    public ?array $responsible = null;
+    public ?array $author = null;
+    public ?array $curator = null;
+    public bool $closed24 = false;
     public ?TaskStatus $status = null;
     public ?DateRange $createdAt = null;
     public ?DateRange $startDate = null;

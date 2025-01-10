@@ -8,8 +8,10 @@ use App\Http\Requests\User\AttachToDepartmentRequest;
 use App\Http\Requests\User\CreateUserRequest;
 use App\Http\Requests\User\UpdateUserPermissionRequest;
 use App\Http\Requests\User\UpdateUserRequest;
+use App\Http\Resources\User\AgentUserResource;
 use App\Http\Resources\User\UserListResources;
 use App\Http\Resources\User\UserShortResources;
+use App\Http\Resources\User\UserWithDepartmentResources;
 use App\Http\Resources\User\UserWithRoleResources;
 use App\Models\Department;
 use App\Models\User;
@@ -60,6 +62,54 @@ final class UserController
         $data = $this->userRepository->allByFilter($request->all());
 
         return ApiResponse::success(new UserListResources($data));
+    }
+
+    /**
+     * Получить всех сотрудник и их подразделения
+     *
+     * @param UserRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getEmployeesUsers(UserRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(UserWithDepartmentResources::collection($repository->getAllEmployeesWithDepartments()));
+    }
+
+    /**
+     * Получить всех руководителей подразделений
+     *
+     * @param UserRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getLeadersUsers(UserRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(UserWithDepartmentResources::collection($repository->getAllLeaderWithDepartments()));
+    }
+
+    /**
+     * Получить всех кураторов
+     *
+     * @param UserRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getCuratorsUsers(UserRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(UserShortResources::collection($repository->getAllCurator()));
+    }
+
+    /**
+     * Получить всех пользователей-агентов
+     *
+     * @param UserRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getAgentsUsers(UserRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(AgentUserResource::collection($repository->getAllAgents()));
     }
 
     /**

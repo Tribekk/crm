@@ -35,6 +35,7 @@ class TaskRepository extends BaseAbstract
         $task->taskable_id = is_null($model) ? $dto->responsibleId : $model->getAttribute('id');
         $task->is_viewed_by_responsible_user = $dto->authorId === $dto->responsibleId;
         $task->user_chain = [$dto->authorId, $dto->responsibleId];
+        $task->responsible_curator_id = $task->responsibleUser->curator_id ?? null;
 
         $task->save();
 
@@ -47,6 +48,7 @@ class TaskRepository extends BaseAbstract
         $chain[] = $dto->responsibleUser->id;
 
         $task->responsible_id = $dto->responsibleUser->id;
+        $task->responsible_curator_id = $task->responsibleUser->curator_id ?? null;
         $task->user_chain = $chain;
 
         if ($task->estimate_in_minutes) {
@@ -71,6 +73,7 @@ class TaskRepository extends BaseAbstract
     public function setResponsible(Task $task, string $userId): void
     {
         $task->responsible_id = $userId;
+        $task->responsible_curator_id = $task->responsibleUser->curator_id ?? null;
         $task->save();
     }
 

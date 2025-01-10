@@ -1,12 +1,29 @@
 <?php
 
-namespace App\Crm\Modules\Base\Http\Resources;
+declare(strict_types=1);
 
+namespace App\Http\Resources\User;
+
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class AssignableUserResource extends JsonResource
+/**
+ * Class UserWithDepartmentResources
+
+ *
+ * @mixin User
+ *
+ * @package App\Http\Resources\User
+ * @author  yzen.dev
+ */
+class UserWithDepartmentResources extends JsonResource
 {
+    /**
+     * @param Request $request
+     *
+     * @return array
+     */
     public function toArray(Request $request): array
     {
         return [
@@ -19,4 +36,5 @@ class AssignableUserResource extends JsonResource
             ],
         ];
     }
+
 }

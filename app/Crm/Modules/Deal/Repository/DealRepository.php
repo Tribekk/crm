@@ -6,6 +6,7 @@ use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\CreateDealDto;
+use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -109,7 +110,7 @@ class DealRepository extends AbstractRepository
     private function getAllWithRelationsBuilder(): Builder
     {
         return $this->getQuery()
-            ->with(['company.entity', 'board', 'responsibleUser', 'commission']);
+            ->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
     }
 
     /**
@@ -149,11 +150,30 @@ class DealRepository extends AbstractRepository
         if (!empty($filter['states'])) {
             $builder->whereIn('crm_deals.state', $filter['states']);
         }
+        if (!empty($filter['states_not'])) {
+            $builder->whereNotIn('crm_deals.state', $filter['states_not']);
+        }
         if (!empty($filter['managers'])) {
             $builder->whereIn('crm_deals.manager_user_id', $filter['managers']);
         }
         if (!empty($filter['departments'])) {
             $builder->whereIn('crm_deals.department_id', $filter['departments']);
+        }
+        if (!empty($filter['task_closed_at']['from'] ?? null)) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                $query->whereDate('finish_date', '>=', $filter['task_closed_at']['from']);
+            });
+        }
+        if (!empty($filter['task_closed_at']['to'] ?? null)) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                $query->whereDate('finish_date', '<=', $filter['task_closed_at']['to']);
+            });
+        }
+        if (!empty($filter['task_author'] ?? [])) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                $query->where('status', TaskStatus::FINISHED);
+                $query->whereIn('author_id', $filter['task_author'] );
+            });
         }
         if (!empty($filter['client_types'])) {
             $builder->whereIn('crm_deals.client_type', $filter['client_types']);

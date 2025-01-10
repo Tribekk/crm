@@ -51,7 +51,7 @@ import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import {DealIssuedChannel, DealProfileType} from "@app/modules/CRM/Enum/EnumList";
-import CrmService from "@/js/api/CRM/CrmService";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "PL",
@@ -77,8 +77,8 @@ export default {
       this.filter = JSON.parse(localStorage.getItem('analytics.filter'));
     }
     this.getData();
-    this.managersList = await CrmService.getAssignableUsers();
-    this.leadersList = await CrmService.getLeaderUsers();
+    this.managersList = await ApiUserService.getAssignableUsers();
+    this.leadersList = await ApiUserService.getLeaderUsers();
   },
   computed: {
     isEmpty() {

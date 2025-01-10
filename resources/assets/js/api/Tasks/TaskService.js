@@ -57,12 +57,6 @@ export default class TaskService {
     })
   }
 
-  static async getAssignableUsers() {
-    return await Server.get(`tasks/assignable-users`).then(response => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
   static async startTask(taskId, data) {
     return await Server.post(`/task/${taskId}/start`, data).then(response => {
       return Promise.resolve(response.data.data);

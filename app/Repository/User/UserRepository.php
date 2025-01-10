@@ -106,4 +106,34 @@ class UserRepository extends BaseAbstract
             ->orderBy('users.created_at')
             ->get();
     }
+
+    public function getAllLeaderWithDepartments(): Collection
+    {
+        return $this->query
+            ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
+            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
+            ->join('departments', 'departments.leader_user_id', '=', 'users.id')
+            ->orderBy('departments.created_at')
+            ->orderBy('users.created_at')
+            ->get();
+    }
+
+    public function getAllCurator(): Collection
+    {
+        return $this->query
+            ->select(['users.id', 'email', 'fio'])
+            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
+            ->join('department_curators', 'department_curators.user_id', '=', 'users.id')
+            ->orderBy('users.created_at')
+            ->get();
+    }
+
+    public function getAllAgents(): Collection
+    {
+        return $this->query
+            ->select(['users.id', 'fio'])
+            ->where('users.type', UserTypeEnum::TYPE_AGENT)
+            ->orderBy('users.created_at')
+            ->get();
+    }
 }

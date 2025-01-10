@@ -1,4 +1,5 @@
 import CrmService from "../../../api/CRM/CrmService";
+import ApiUserService from "@/js/api/UserService";
 import _ from 'lodash';
 import {DealAgentPaymentStatus, DealBudgetPaymentStatus} from "@app/modules/CRM/Enum/EnumList";
 
@@ -108,10 +109,10 @@ export default {
       })
     },
     loadAssignableUsers({commit}) {
-      return CrmService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
+      return ApiUserService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
     },
     loadAgentUsers({commit}) {
-      return CrmService.getAgentUsers().then(users => commit('fillAgentUsers', users));
+      return ApiUserService.getAgentUsers().then(users => commit('fillAgentUsers', users));
     },
     loadBoard({commit}, boardId) {
       return CrmService.getBoard(boardId).then(boards => commit('fillBoard', boards))

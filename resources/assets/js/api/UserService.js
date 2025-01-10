@@ -5,13 +5,35 @@ Server.Init();
 export default class ApiUserService {
 
   static async getList(data) {
-    return await Server.getSerializer('/users', data)
-      .then((response) => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch(() => {
-        return false;
-      })
+    return await Server.getSerializer('/users', data).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch(() => {
+      return false;
+    })
+  }
+
+  static async getAssignableUsers() {
+    return await Server.get('users/employees').then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getLeaderUsers() {
+    return await Server.get('users/leaders').then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getCuratorsUsers() {
+    return await Server.get('users/curators').then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getAgentUsers() {
+    return await Server.get('users/agents').then((response) => {
+      return Promise.resolve(response.data.data);
+    })
   }
 
   static async getUsersByDepartment(departmentId) {
@@ -55,7 +77,7 @@ export default class ApiUserService {
   }
 
   static async addYearUserProductionRate(id, year) {
-    return await Server.post(`/users/${id}/production-rates`, { year }).then(response => {
+    return await Server.post(`/users/${id}/production-rates`, {year}).then(response => {
       return Promise.resolve(response.data.data);
     }).catch((error) => {
       return Promise.reject(error.response ?? null);
@@ -71,73 +93,59 @@ export default class ApiUserService {
   }
 
   static async delete(id) {
-    return await Server.delete('/users/' + id)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.delete('/users/' + id).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async getUserToken(id) {
-    return await Server.get(`/users/${id}/auth/token`)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.get(`/users/${id}/auth/token`).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async create(data) {
-    return await Server.post(`/users/create`, data)
-      .then((response) => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post(`/users/create`, data).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async update(id, data) {
-    return await Server.post(`/users/${id}`, data)
-      .then((response) => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post(`/users/${id}`, data).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async toggleBlocked(id) {
-    return await Server.post('/users/' + id + '/blocked')
-      .then((response) => {
-        return response.status === 200;
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/users/' + id + '/blocked').then((response) => {
+      return response.status === 200;
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async getUserAccess(id) {
-    return await Server.get('/users/' + id + '/access')
-      .then((response) => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.get('/users/' + id + '/access').then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async updatePermissionUser(id, permissions) {
-    return await Server.post('/users/' + id + '/access/save', permissions)
-      .then((response) => {
-        return response.status === 200;
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/users/' + id + '/access/save', permissions).then((response) => {
+      return response.status === 200;
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async attachToDepartment(id, departmentId) {
@@ -145,31 +153,25 @@ export default class ApiUserService {
   }
 
   static async getUserApiAccess(id) {
-    return await Server.get(`/users/${id}/api-access`)
-    .then(response => {
+    return await Server.get(`/users/${id}/api-access`).then(response => {
       return Promise.resolve(response.data.data);
-    })
-    .catch((error) => {
+    }).catch((error) => {
       return Promise.reject(error.response ?? null);
     })
   }
 
   static async createUserApiAccess(id) {
-    return await Server.post(`/users/${id}/api-access`)
-    .then(response => {
+    return await Server.post(`/users/${id}/api-access`).then(response => {
       return Promise.resolve(response.data.data);
-    })
-    .catch((error) => {
+    }).catch((error) => {
       return Promise.reject(error.response ?? null);
     })
   }
 
   static async deleteUserApiAccess(id) {
-    return await Server.delete(`/users/${id}/api-access`)
-    .then(response => {
+    return await Server.delete(`/users/${id}/api-access`).then(response => {
       return Promise.resolve(response.data.data);
-    })
-    .catch((error) => {
+    }).catch((error) => {
       return Promise.reject(error.response ?? null);
     })
   }

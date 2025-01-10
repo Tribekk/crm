@@ -127,6 +127,7 @@ import DateRange from "@app/components/_ui/DateRange.vue";
 import moment from "moment";
 import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "DealsTable",
@@ -146,6 +147,7 @@ export default {
       searchFilter: null,
       filterList: {
         states: {label: 'Статусы', value: 'states', type: 'multiselect', options: [],},
+        states_not: {label: 'Все статусы, кроме', value: 'states_not', type: 'multiselect', options: [],},
         managers: {label: 'Менеджер', value: 'managers', type: 'multiselect', options: []},
         departments: {label: 'Отдел', value: 'departments', type: 'multiselect', options: []},
         client_types: {
@@ -197,6 +199,8 @@ export default {
           value: 'sum_to',
           type: 'price',
         },
+        task_closed_at: {label: 'Задача закрыта', value: 'task_closed_at', type: 'date-range'},
+        task_author: {label: 'Менеджер по задаче', value: 'task_author', type: 'multiselect', options: []},
       },
       columns: [
         {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
@@ -376,10 +380,19 @@ export default {
           value: state.id,
         };
       });
+      this.filterList.states_not.options = this.board.states.map(state => {
+        return {
+          label: state.title,
+          value: state.id,
+        };
+      });
     },
     async loadAssignableUsers() {
-      const result = await CrmService.getAssignableUsers();
+      const result = await ApiUserService.getAssignableUsers();
       this.filterList.managers.options = result.map(state => {
+        return {label: state.fio, value: state.id};
+      });
+      this.filterList.task_author.options = result.map(state => {
         return {label: state.fio, value: state.id};
       });
     },

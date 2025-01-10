@@ -13,6 +13,11 @@
       <div class="flex gap-2">
         <div class="btn-group w-auto">
           <yo-button
+            @click="changeListType('all')"
+            :class-list="{'btn-primary' : listType === 'all'}"
+            label="Все"
+          />
+          <yo-button
             @click="changeListType('asResponsible')"
             :class-list="{'btn-primary' : listType === 'asResponsible'}"
             label="Я исполнитель"
@@ -69,6 +74,7 @@ import List from "@app/modules/CRM/Tasks/Pages/List";
 import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth";
 import _ from 'lodash';
 import TaskDashboards from "@app/modules/CRM/Tasks/Pages/_components/TaskDashboards.vue";
+import ApiUserService from "@/js/api/UserService";
 
 
 export default {
@@ -92,6 +98,9 @@ export default {
       viewType: 'tasks/viewType',
       listType: 'tasks/listType',
     }),
+    query() {
+      return this.$route.query
+    },
     filterList() {
       let list = {
         status: {
@@ -110,19 +119,28 @@ export default {
           label: 'Текст задачи',
           value: 'text'
         },
+        closed24: {
+          label: 'Закрытые за 24 часа',
+          value: 'closed24',
+          type: 'checkbox',
+        },
       }
 
       if (this.listType === 'all' || this.listType === 'asAuthor') {
-        list.responsibleFio = {
+        list.responsible = {
           label: 'Исполнитель',
-          value: 'responsibleFio'
+          value: 'responsible',
+          type: 'multiselect',
+          options: this.assignableUsers,
         }
       }
 
       if (this.listType === 'all' || this.listType === 'asResponsible') {
-        list.authorFio = {
+        list.author = {
           label: 'Автор',
-          value: 'authorFio'
+          value: 'author',
+          type: 'multiselect',
+          options: this.assignableUsers,
         }
       }
 
@@ -130,6 +148,12 @@ export default {
         list = {
           ...list,
           ...{
+            curator: {
+              label: 'Куратор',
+              value: 'curator',
+              type: 'multiselect',
+              options: this.curatorsUsers,
+            },
             createdAt: {
               label: 'Дата создания',
               value: 'createdAt',
@@ -163,11 +187,15 @@ export default {
       statuses: [],
       states: [],
       loadTasksDebounced: _.debounce(this.loadTasks, 150, {trailing: true}),
+      assignableUsers: [],
+      curatorsUsers: [],
     }
   },
   async mounted() {
-    this.fillViewType(this.$route.query?.viewType ?? 'list')
-    this.fillListType(this.$route.query?.listType ?? 'asResponsible')
+    this.fillViewType(this.query.viewType ?? 'list')
+    this.fillListType(this.query.listType ?? 'asResponsible')
+    await this.loadUsers()
+    this.filterSetByQuery()
     await this.loadTypes()
     await this.loadTasks()
   },
@@ -188,6 +216,19 @@ export default {
       loadTasksAsResponsible: 'tasks/loadTasksAsResponsible',
       loadTasksAsAuthor: 'tasks/loadTasksAsAuthor',
     }),
+    filterSetByQuery() {
+      if (Object.values(this.query).length === 0) return
+      this.changeListType('all')
+      this.$refs.smartFilter.queryFilter(this.query);
+    },
+    async loadUsers() {
+      this.assignableUsers = (await ApiUserService.getAssignableUsers()).map(state => {
+        return {label: state.fio, value: state.id};
+      });
+      this.curatorsUsers = (await ApiUserService.getCuratorsUsers()).map(state => {
+        return {label: state.fio, value: state.id};
+      });
+    },
     loadTasksWithDebounce() {
       this.loadTasksDebounced()
     },

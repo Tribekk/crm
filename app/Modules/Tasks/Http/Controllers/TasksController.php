@@ -54,11 +54,6 @@ class TasksController extends Controller
         return ApiResponse::success(new TaskListCollection($list));
     }
 
-    public function getAssignableUsers(UserRepository $repository): JsonResponse
-    {
-        return ApiResponse::success(AssignableUserResource::collection($repository->getAllEmployeesWithDepartments()));
-    }
-
     public function show(Task $task, TasksService $service, TaskRawRepository $repository): JsonResponse
     {
         $service->markAsViewed($task, Yo::user());

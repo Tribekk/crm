@@ -24,6 +24,12 @@ export default class ApiUserService {
     })
   }
 
+  static async getCuratorsUsers() {
+    return await Server.get('users/curators').then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async getAgentUsers() {
     return await Server.get('users/agents').then((response) => {
       return Promise.resolve(response.data.data);

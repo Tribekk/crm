@@ -69,6 +69,7 @@ import List from "@app/modules/CRM/Tasks/Pages/List";
 import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth";
 import _ from 'lodash';
 import TaskDashboards from "@app/modules/CRM/Tasks/Pages/_components/TaskDashboards.vue";
+import ApiUserService from "@/js/api/UserService";
 
 
 export default {
@@ -113,16 +114,20 @@ export default {
       }
 
       if (this.listType === 'all' || this.listType === 'asAuthor') {
-        list.responsibleFio = {
+        list.responsible = {
           label: 'Исполнитель',
-          value: 'responsibleFio'
+          value: 'responsible',
+          type: 'multiselect',
+          options: this.assignableUsers,
         }
       }
 
       if (this.listType === 'all' || this.listType === 'asResponsible') {
-        list.authorFio = {
+        list.author = {
           label: 'Автор',
-          value: 'authorFio'
+          value: 'author',
+          type: 'multiselect',
+          options: this.assignableUsers,
         }
       }
 
@@ -130,6 +135,12 @@ export default {
         list = {
           ...list,
           ...{
+            curator: {
+              label: 'Куратор',
+              value: 'curator',
+              type: 'multiselect',
+              options: this.curatorsUsers,
+            },
             createdAt: {
               label: 'Дата создания',
               value: 'createdAt',
@@ -163,11 +174,14 @@ export default {
       statuses: [],
       states: [],
       loadTasksDebounced: _.debounce(this.loadTasks, 150, {trailing: true}),
+      assignableUsers: [],
+      curatorsUsers: [],
     }
   },
   async mounted() {
     this.fillViewType(this.$route.query?.viewType ?? 'list')
     this.fillListType(this.$route.query?.listType ?? 'asResponsible')
+    await this.loadUsers()
     await this.loadTypes()
     await this.loadTasks()
   },
@@ -188,6 +202,14 @@ export default {
       loadTasksAsResponsible: 'tasks/loadTasksAsResponsible',
       loadTasksAsAuthor: 'tasks/loadTasksAsAuthor',
     }),
+    async loadUsers() {
+      this.assignableUsers = (await ApiUserService.getAssignableUsers()).map(state => {
+        return {label: state.fio, value: state.id};
+      });
+      this.curatorsUsers = (await ApiUserService.getCuratorsUsers()).map(state => {
+        return {label: state.fio, value: state.id};
+      });
+    },
     loadTasksWithDebounce() {
       this.loadTasksDebounced()
     },

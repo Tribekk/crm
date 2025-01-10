@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\User;
 
+use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -11,7 +13,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Сокращенная информация о пользователе
  *
- * @mixin \App\Models\User
+ * @mixin User
  *
  * @package App\Http\Resources\User
  * @author  yzen.dev
@@ -19,18 +21,16 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserShortResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
-    public function toArray($request): array
+    public function toArray(Request $request): array
     {
-        $data = [
+        return [
             'id' => $this->id ?? $this['id'],
             'fio' => $this->fio ?? $this['fio'],
         ];
-
-        return $data;
     }
 
 }

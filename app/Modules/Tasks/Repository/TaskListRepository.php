@@ -45,11 +45,14 @@ class TaskListRepository extends RawAbstract
             ->when($criteria->filter->startDate->to ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.start_date', '<=', $criteria->filter->startDate->to . ' 23:59:59');
             })
-            ->when($criteria->filter->responsibleFio ?? false, function (Builder $builder) use ($criteria) {
-                $builder->whereRaw("responsible_users.fio ilike ?", ['%' . $criteria->filter->responsibleFio . '%']);
+            ->when(!empty($criteria->filter->responsible ?? []), function (Builder $builder) use ($criteria) {
+                $builder->whereIn('tasks.responsible_id', $criteria->filter->responsible);
             })
-            ->when($criteria->filter->authorFio ?? false, function (Builder $builder) use ($criteria) {
-                $builder->whereRaw("authors.fio ilike ?", ['%' . $criteria->filter->authorFio . '%']);
+            ->when(!empty($criteria->filter->author ?? []), function (Builder $builder) use ($criteria) {
+                $builder->whereIn('tasks.author_id', $criteria->filter->author);
+            })
+            ->when(!empty($criteria->filter->curator ?? []), function (Builder $builder) use ($criteria) {
+                $builder->whereIn('tasks.responsible_curator_id', $criteria->filter->curator);
             })
             ->when($criteria->filter->text ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where(function (Builder $query) use ($criteria) {

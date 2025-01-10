@@ -14,6 +14,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('/', [UserController::class, 'index']);
             Route::get('employees', [UserController::class, 'getEmployeesUsers']);
             Route::get('leaders', [UserController::class, 'getLeadersUsers']);
+            Route::get('curators', [UserController::class, 'getCuratorsUsers']);
             Route::get('agents', [UserController::class, 'getAgentsUsers']);
             Route::get('department/{department}', [UserController::class, 'getUsersByDepartment']);
             Route::get('get-group-by-department', [UserController::class, 'getGroupByDepartment']);

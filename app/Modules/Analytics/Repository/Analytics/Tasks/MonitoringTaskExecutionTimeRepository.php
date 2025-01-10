@@ -41,7 +41,7 @@ LEFT JOIN departments as author_departments ON author_departments.id = authors.d
 LEFT JOIN users as author_leaders ON author_leaders.id = author_departments.leader_user_id
 -- исполнитель задачи и его куратор
 JOIN users as responsibles ON responsibles.id = tasks.responsible_id
-LEFT JOIN users as responsible_curators ON responsible_curators.id = responsibles.curator_id
+LEFT JOIN users as responsible_curators ON responsible_curators.id = tasks.responsible_curator_id
 WHERE tasks.taskable_type = 'App\Crm\Models\CrmDeal'
   AND tasks.status = 'FINISHED'
   AND tasks.created_at >= :from

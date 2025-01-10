@@ -89,6 +89,18 @@ final class UserController
     }
 
     /**
+     * Получить всех кураторов
+     *
+     * @param UserRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getCuratorsUsers(UserRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(UserShortResources::collection($repository->getAllCurator()));
+    }
+
+    /**
      * Получить всех пользователей-агентов
      *
      * @param UserRepository $repository

@@ -11,19 +11,20 @@ use Illuminate\Support\Facades\DB;
 class ProductionStandardHoursRepository
 {
     protected string $select = "WITH stat as (SELECT tasks.responsible_id as responsible_id,
+       tasks.responsible_curator_id as curator_id,
        SUM(tasks_lead_times.lead_time) AS lead_time
-FROM tasks
-LEFT JOIN (
-    SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
     FROM tasks
-             JOIN task_work_logs ON task_work_logs.task_id = tasks.id
-    GROUP BY tasks.id
-) as tasks_lead_times ON tasks_lead_times.id = tasks.id
-WHERE tasks.status = 'FINISHED'
-  AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
-  AND tasks.finish_date >= :from
-  AND tasks.finish_date <= :to
-GROUP BY tasks.responsible_id)
+    LEFT JOIN (
+        SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
+        FROM tasks
+                 JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+        GROUP BY tasks.id
+    ) as tasks_lead_times ON tasks_lead_times.id = tasks.id
+    WHERE tasks.status = 'FINISHED'
+      AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+      AND tasks.finish_date >= :from
+      AND tasks.finish_date <= :to
+    GROUP BY tasks.responsible_id, tasks.responsible_curator_id)
 
 SELECT
     users.id as user_id,
@@ -32,8 +33,8 @@ SELECT
     stat.lead_time as lead_time
 FROM users
 JOIN departments ON departments.id = users.department_id
-JOIN users as curators ON curators.id = users.curator_id
 LEFT JOIN stat ON stat.responsible_id = users.id
+LEFT JOIN users as curators ON curators.id = stat.curator_id
 WHERE departments.is_analysts = true
 ";
 

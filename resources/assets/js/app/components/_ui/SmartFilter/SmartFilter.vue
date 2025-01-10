@@ -206,6 +206,17 @@ export default {
       const used = this.items.filter(item => item.filter !== type).map(item => item.filter);
       return Object.values(this.list).filter(item => !used.includes(item.value));
     },
+    queryFilter(query) {
+      this.items = Object.keys(query).filter(key => !!this.list[key]).map(key => {
+        let value = query[key];
+        if (this.list[key].type === 'multiselect') {
+          const options = value.split(',');
+          value = this.list[key].options.filter(option => options.includes(option.value));
+        }
+        return {filter: key, value}
+      });
+      this.setFilter();
+    },
   },
 };
 </script>

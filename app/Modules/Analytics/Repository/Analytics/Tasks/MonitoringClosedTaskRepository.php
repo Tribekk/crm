@@ -30,6 +30,7 @@ class MonitoringClosedTaskRepository
     )
 
     SELECT
+        curators.id as curator_id,
         curators.fio as curator_fio,
         curators_closed_tasks.count as closed_tasks_count,
         curators_closed_tasks_24.count as closed_tasks_24_count,

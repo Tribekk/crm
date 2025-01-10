@@ -93,6 +93,9 @@ export default {
       viewType: 'tasks/viewType',
       listType: 'tasks/listType',
     }),
+    query() {
+      return this.$route.query ?? null;
+    },
     filterList() {
       let list = {
         status: {
@@ -179,9 +182,10 @@ export default {
     }
   },
   async mounted() {
-    this.fillViewType(this.$route.query?.viewType ?? 'list')
-    this.fillListType(this.$route.query?.listType ?? 'asResponsible')
+    this.fillViewType(this.query.viewType ?? 'list')
+    this.fillListType(this.query.listType ?? 'asResponsible')
     await this.loadUsers()
+    this.filterSetByQuery()
     await this.loadTypes()
     await this.loadTasks()
   },
@@ -202,6 +206,10 @@ export default {
       loadTasksAsResponsible: 'tasks/loadTasksAsResponsible',
       loadTasksAsAuthor: 'tasks/loadTasksAsAuthor',
     }),
+    filterSetByQuery() {
+      if (!this.query) return
+      this.$refs.smartFilter.queryFilter(this.query);
+    },
     async loadUsers() {
       this.assignableUsers = (await ApiUserService.getAssignableUsers()).map(state => {
         return {label: state.fio, value: state.id};

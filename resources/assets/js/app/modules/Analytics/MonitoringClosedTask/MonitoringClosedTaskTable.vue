@@ -12,7 +12,11 @@
       <tbody>
       <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
         <td>{{ item.curator_fio }}</td>
-        <td>{{ item.closed_tasks_count | numberFilter }}</td>
+        <td>
+          <router-link :to="getRouteLink({curator: item.curator_id})" class="text-underline text-black">
+            {{ item.closed_tasks_count | numberFilter }}
+          </router-link>
+        </td>
         <td>{{ item.closed_tasks_24_count | numberFilter }}</td>
         <td>{{ item.closed_tasks_percent | numberFilter }}</td>
       </tr>
@@ -34,6 +38,18 @@ export default {
   },
   filters: {
     numberFilter,
+  },
+  methods: {
+    getRouteLink(query = {}) {
+      return {
+        name: 'tasks',
+        query: {
+          ...query,
+          from: this.from,
+          to: this.to,
+        }
+      };
+    },
   },
 }
 </script>

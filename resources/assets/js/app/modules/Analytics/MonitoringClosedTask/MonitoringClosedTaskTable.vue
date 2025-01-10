@@ -35,6 +35,14 @@ export default {
       type: Array,
       required: true
     },
+    from: {
+      type: String,
+      required: true
+    },
+    to: {
+      type: String,
+      required: true
+    },
   },
   filters: {
     numberFilter,
@@ -45,8 +53,7 @@ export default {
         name: 'tasks',
         query: {
           ...query,
-          from: this.from,
-          to: this.to,
+          createdAt: `${this.from};${this.to}`,
         }
       };
     },

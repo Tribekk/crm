@@ -213,6 +213,13 @@ export default {
           const options = value.split(',');
           value = this.list[key].options.filter(option => options.includes(option.value));
         }
+        if (this.list[key].type === 'date-range') {
+          const options = value.split(';');
+          value = {
+            from: options[0] ?? null,
+            to: options[1] ?? null
+          }
+        }
         return {filter: key, value}
       });
       this.setFilter();

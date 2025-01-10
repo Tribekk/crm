@@ -23,7 +23,7 @@
       <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
-      <monitoring-closed-task-table v-else :items="items" />
+      <monitoring-closed-task-table v-else :items="items" :from="from" :to="to"/>
     </div>
   </div>
 </template>
@@ -39,10 +39,18 @@ import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import MonitoringClosedTaskTable from "@app/modules/Analytics/MonitoringClosedTask/MonitoringClosedTaskTable.vue";
 import DateAwesomeRange from "@app/components/_ui/DateAwesomeRange.vue";
 import _ from "lodash";
+import AdvertisingTrafficTable from "@app/modules/Analytics/AdvertisingTraffic/AdvertisingTrafficTable.vue";
 
 export default {
   name: "MonitoringClosedTask",
-  components: {DateAwesomeRange, MonitoringClosedTaskTable, SmartFilter, YoSelect, ReturnRoute},
+  components: {
+    AdvertisingTrafficTable,
+    DateAwesomeRange,
+    MonitoringClosedTaskTable,
+    SmartFilter,
+    YoSelect,
+    ReturnRoute
+  },
   data() {
     return {
       filter: {
@@ -72,6 +80,12 @@ export default {
     },
     excel() {
       return ApiAnalytics.getMonitoringClosedTaskReport(this.filter);
+    },
+    from() {
+      return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).from;
+    },
+    to() {
+      return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).to;
     },
   },
   methods: {

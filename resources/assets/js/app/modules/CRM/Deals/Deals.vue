@@ -116,6 +116,7 @@
 <script>
 
 import CrmService from "@/js/api/CRM/CrmService";
+import ApiUserService from "@/js/api/UserService";
 import {priceFilter} from "@app/util/filters";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
@@ -380,7 +381,7 @@ export default {
       });
     },
     async loadAssignableUsers() {
-      const result = await CrmService.getAssignableUsers();
+      const result = await ApiUserService.getAssignableUsers();
       this.filterList.managers.options = result.map(state => {
         return {label: state.fio, value: state.id};
       });

@@ -127,6 +127,7 @@ import DateRange from "@app/components/_ui/DateRange.vue";
 import moment from "moment";
 import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "DealsTable",
@@ -378,7 +379,7 @@ export default {
       });
     },
     async loadAssignableUsers() {
-      const result = await CrmService.getAssignableUsers();
+      const result = await ApiUserService.getAssignableUsers();
       this.filterList.managers.options = result.map(state => {
         return {label: state.fio, value: state.id};
       });

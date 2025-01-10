@@ -3,21 +3,6 @@ import Server from '@app/util/Server';
 Server.Init();
 
 export default class CrmService {
-  static async getAssignableUsers() {
-    return await Server.get(`crm/v1/user/assignable-users`).then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-  static async getLeaderUsers() {
-    return await Server.get(`crm/v1/user/leader-users`).then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-  static async getAgentUsers() {
-    return await Server.get(`crm/v1/user/agent-users`).then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
   static async getDealYears() {
     return await Server.get(`crm/v1/deals/years`).then((response) => {
       return Promise.resolve(response.data.data);

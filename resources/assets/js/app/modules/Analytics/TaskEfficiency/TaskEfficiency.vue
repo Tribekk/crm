@@ -23,7 +23,7 @@
       <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
-      <task-efficiency-table v-else :items="items"/>
+      <task-efficiency-table v-else :items="items" :from="from" :to="to"/>
     </div>
   </div>
 </template>
@@ -39,10 +39,11 @@ import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import TaskEfficiencyTable from "@app/modules/Analytics/TaskEfficiency/TaskEfficiencyTable.vue";
 import DateAwesomeRange from "@app/components/_ui/DateAwesomeRange.vue";
 import _ from "lodash";
+import RevenueTable from "@app/modules/Analytics/Revenue/RevenueTable.vue";
 
 export default {
   name: "TaskEfficiency",
-  components: {DateAwesomeRange, TaskEfficiencyTable, SmartFilter, YoSelect, ReturnRoute},
+  components: {RevenueTable, DateAwesomeRange, TaskEfficiencyTable, SmartFilter, YoSelect, ReturnRoute},
   data() {
     return {
       filter: {
@@ -72,6 +73,12 @@ export default {
     },
     excel() {
       return ApiAnalytics.getTaskEfficiencyReport(this.filter);
+    },
+    from() {
+      return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).from;
+    },
+    to() {
+      return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).to;
     },
   },
   methods: {

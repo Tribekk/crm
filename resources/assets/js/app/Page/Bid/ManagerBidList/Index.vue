@@ -316,7 +316,7 @@ export default {
       return isMobile;
     },
     query() {
-      return this.$route.query;
+      return this.$route.query
     },
   },
   async created() {

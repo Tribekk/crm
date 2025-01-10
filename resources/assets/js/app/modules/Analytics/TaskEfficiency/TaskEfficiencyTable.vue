@@ -17,19 +17,40 @@
       <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
         <td>{{ item.leader_fio }}</td>
         <td>{{ item.user_fio }}</td>
-        <td>{{ item.deals_count | numberFilter }}</td>
+        <td>
+          <router-link
+            :to="getRouteLink({task_author: item.user_id})"
+            class="text-underline text-black"
+          >
+            {{ item.deals_count | numberFilter }}
+          </router-link>
+        </td>
         <td>
           <span v-tooltip="getDeviationTooltip(item.lead_time)">
             {{ item.lead_time_in_hours | priceFilter }}
           </span>
         </td>
-        <td>{{ item.deals_paid_count | numberFilter }}</td>
+        <td>
+          <router-link
+            :to="getRouteLink({task_author: item.user_id, states: 'PAID'})"
+            class="text-underline text-black"
+          >
+            {{ item.deals_paid_count | numberFilter }}
+          </router-link>
+        </td>
         <td>
           <span v-tooltip="getDeviationTooltip(item.lead_time_paid)">
             {{ item.lead_time_paid_in_hours | priceFilter }}
           </span>
         </td>
-        <td>{{ item.deals_work_count | numberFilter }}</td>
+        <td>
+          <router-link
+            :to="getRouteLink({task_author: item.user_id, states_not: 'PAID'})"
+            class="text-underline text-black"
+          >
+            {{ item.deals_work_count | numberFilter }}
+          </router-link>
+        </td>
         <td>
           <span v-tooltip="getDeviationTooltip(item.lead_time_work)">
             {{ item.lead_time_work_in_hours | priceFilter }}
@@ -51,6 +72,14 @@ export default {
       type: Array,
       required: true
     },
+    from: {
+      type: String,
+      required: true
+    },
+    to: {
+      type: String,
+      required: true
+    },
   },
   filters: {
     numberFilter,
@@ -59,6 +88,17 @@ export default {
   methods: {
     getDeviationTooltip(deviation) {
       return timeDeviation(Math.abs(deviation))
+    },
+    getRouteLink(query = {}) {
+      return {
+        name: 'crm-deals',
+        query: {
+          ...query,
+          from: null,
+          to: null,
+          task_closed_at: `${this.from};${this.to}`,
+        }
+      };
     },
   }
 }

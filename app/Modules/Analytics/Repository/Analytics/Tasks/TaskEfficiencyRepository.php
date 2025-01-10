@@ -66,6 +66,7 @@ stat_work as (
 )
 
 SELECT leaders.fio as leader_fio,
+       users.id as user_id,
        users.fio as user_fio,
        stat.tasks_count as tasks_count,
        stat.deals_count as deals_count,

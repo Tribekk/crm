@@ -99,7 +99,7 @@ export default {
       listType: 'tasks/listType',
     }),
     query() {
-      return this.$route.query ?? null;
+      return this.$route.query
     },
     filterList() {
       let list = {
@@ -217,7 +217,7 @@ export default {
       loadTasksAsAuthor: 'tasks/loadTasksAsAuthor',
     }),
     filterSetByQuery() {
-      if (!this.query) return
+      if (Object.values(this.query).length === 0) return
       this.changeListType('all')
       this.$refs.smartFilter.queryFilter(this.query);
     },

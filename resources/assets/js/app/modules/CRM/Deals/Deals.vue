@@ -147,6 +147,7 @@ export default {
       searchFilter: null,
       filterList: {
         states: {label: 'Статусы', value: 'states', type: 'multiselect', options: [],},
+        states_not: {label: 'Все статусы, кроме', value: 'states_not', type: 'multiselect', options: [],},
         managers: {label: 'Менеджер', value: 'managers', type: 'multiselect', options: []},
         departments: {label: 'Отдел', value: 'departments', type: 'multiselect', options: []},
         client_types: {
@@ -190,6 +191,8 @@ export default {
         responsible: {label: 'Ответственный', value: 'responsible'},
         sum_from: {label: 'Сумма (руб.), от', value: 'sum_from', type: 'price'},
         sum_to: {label: 'Сумма (руб.), до', value: 'sum_to', type: 'price'},
+        task_closed_at: {label: 'Задача закрыта', value: 'task_closed_at', type: 'date-range'},
+        task_author: {label: 'Менеджер по задаче', value: 'task_author', type: 'multiselect', options: []},
       },
       columns: [
         {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
@@ -334,7 +337,7 @@ export default {
       userId: 'user/id',
     }),
     query() {
-      return this.$route.query ?? null;
+      return this.$route.query
     },
     columnsList() {
       return Object.values(this.availableColumns).map(item => {
@@ -350,8 +353,12 @@ export default {
   },
   methods: {
     filterSetByQuery() {
-      if (!this.query) return
+      if (Object.values(this.query).length === 0) return
       this.page = 1;
+      this.createdAtFilter = {
+        from: this.query.from ?? null,
+        to: this.query.to ?? null,
+      }
       this.$refs.dealsTableManagement.queryFilter(this.query);
     },
     filterClear() {
@@ -379,10 +386,16 @@ export default {
       this.filterList.states.options = this.states.map(state => {
         return {label: state.title, value: state.id};
       });
+      this.filterList.states_not.options = this.states.map(state => {
+        return {label: state.title, value: state.id};
+      });
     },
     async loadAssignableUsers() {
       const result = await ApiUserService.getAssignableUsers();
       this.filterList.managers.options = result.map(state => {
+        return {label: state.fio, value: state.id};
+      });
+      this.filterList.task_author.options = result.map(state => {
         return {label: state.fio, value: state.id};
       });
     },

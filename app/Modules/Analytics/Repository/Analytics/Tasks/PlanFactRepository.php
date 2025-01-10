@@ -27,7 +27,9 @@ class PlanFactRepository
         GROUP BY tasks.responsible_id, tasks.responsible_curator_id)
 
 SELECT
+    curators.id as curator_id,
     curators.fio as curator_fio,
+    users.id as user_id,
     users.fio as user_fio,
     stat.count as count,
     stat.estimate as estimate,

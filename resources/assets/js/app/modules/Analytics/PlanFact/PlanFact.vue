@@ -23,7 +23,7 @@
       <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
-      <plan-fact-table v-else :items="items" />
+      <plan-fact-table v-else :items="items" :from="from" :to="to"/>
     </div>
   </div>
 </template>
@@ -39,10 +39,11 @@ import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import PlanFactTable from "@app/modules/Analytics/PlanFact/PlanFactTable.vue";
 import DateAwesomeRange from "@app/components/_ui/DateAwesomeRange.vue";
 import _ from "lodash";
+import MonitoringClosedTaskTable from "@app/modules/Analytics/MonitoringClosedTask/MonitoringClosedTaskTable.vue";
 
 export default {
   name: "PlanFact",
-  components: {DateAwesomeRange, PlanFactTable, SmartFilter, YoSelect, ReturnRoute},
+  components: {MonitoringClosedTaskTable, DateAwesomeRange, PlanFactTable, SmartFilter, YoSelect, ReturnRoute},
   data() {
     return {
       filter: {
@@ -72,6 +73,12 @@ export default {
     },
     excel() {
       return ApiAnalytics.getPlanFactReport(this.filter);
+    },
+    from() {
+      return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).from;
+    },
+    to() {
+      return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).to;
     },
   },
   methods: {

@@ -16,7 +16,11 @@
       <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
         <td>{{ item.curator_fio }}</td>
         <td>{{ item.user_fio }}</td>
-        <td>{{ item.count | priceFilter }}</td>
+        <td>
+          <router-link :to="getRouteLink({curator: item.curator_id, responsible: item.user_id })" class="text-underline text-black">
+            {{ item.count | priceFilter }}
+          </router-link>
+        </td>
         <td>{{ item.estimate | stopwatch }}</td>
         <td>{{ item.lead_time | stopwatch }}</td>
         <td>
@@ -45,6 +49,14 @@ export default {
       type: Array,
       required: true
     },
+    from: {
+      type: String,
+      required: true
+    },
+    to: {
+      type: String,
+      required: true
+    },
   },
   filters: {
     priceFilter,
@@ -65,6 +77,15 @@ export default {
       return item.is_positive
         ? 'Выполнено быстрее на ' + timeDeviation(Math.abs(item.deviation))
         : 'Просрочено на ' + timeDeviation(Math.abs(item.deviation));
+    },
+    getRouteLink(query = {}) {
+      return {
+        name: 'tasks',
+        query: {
+          ...query,
+          createdAt: `${this.from};${this.to}`,
+        }
+      };
     },
   },
 }

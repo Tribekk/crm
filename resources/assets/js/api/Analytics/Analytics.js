@@ -306,4 +306,26 @@ export default class ApiAnalytics {
       return Promise.resolve(response.data.data);
     })
   }
+
+  /**
+   * Статистика: кол-во задач в работе у аналитиков
+   *
+   * @returns {Promise<*>}
+   */
+  static async getExecutingTaskAnalyticsStatistics() {
+    return await Server.getSerializer('v1/desktop/executing-tasks/analytics').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Статистика: кол-во задач в работе по типам
+   *
+   * @returns {Promise<*>}
+   */
+  static async getExecutingTaskTypesStatistics() {
+    return await Server.getSerializer('v1/desktop/executing-tasks/types').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

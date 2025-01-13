@@ -42,6 +42,12 @@
       <div class="col-span-1 mt-4">
         <statistics-active-paid-managers v-bind:filter="filter" ref="statisticsActivePaidManagers"/>
       </div>
+      <div class="col-span-1 mt-4">
+        <statistics-task-analytics v-bind:filter="filter" ref="statisticsTaskAnalytics"/>
+      </div>
+      <div class="col-span-1 mt-4">
+        <statistics-task-types v-bind:filter="filter" ref="statisticsTaskTypes"/>
+      </div>
     </div>
 
   </div>
@@ -58,6 +64,8 @@ import StatisticsActiveStatuses from "@app/modules/CRM/Desktop/StatisticsActiveS
 import StatisticsActiveSources from "@app/modules/CRM/Desktop/StatisticsActiveSources.vue";
 import StatisticsActiveCreatedManagers from "@app/modules/CRM/Desktop/StatisticsActiveCreatedManagers.vue";
 import StatisticsActivePaidManagers from "@app/modules/CRM/Desktop/StatisticsActivePaidManagers.vue";
+import StatisticsTaskAnalytics from "@app/modules/CRM/Desktop/StatisticsTaskAnalytics.vue";
+import StatisticsTaskTypes from "@app/modules/CRM/Desktop/StatisticsTaskTypes.vue";
 
 export default {
   name: "Index",
@@ -66,6 +74,8 @@ export default {
     StatisticsActiveCreatedManagers,
     StatisticsActiveSources,
     StatisticsActiveStatuses,
+    StatisticsTaskAnalytics,
+    StatisticsTaskTypes,
     DashboardStatuses,
     UserSelect,
     DateAwesomeRange,
@@ -101,6 +111,8 @@ export default {
       await this.$refs.statisticsActiveSources.refresh();
       await this.$refs.statisticsActiveCreatedManagers.refresh();
       await this.$refs.statisticsActivePaidManagers.refresh();
+      await this.$refs.statisticsTaskAnalytics.refresh();
+      await this.$refs.statisticsTaskTypes.refresh();
       this.loading = false;
     },
     filterChange() {
@@ -116,7 +128,7 @@ export default {
   overflow-y: auto;
 
   .stat-item {
-    min-width: 200px;
+    min-width: 180px;
   }
 }
 </style>

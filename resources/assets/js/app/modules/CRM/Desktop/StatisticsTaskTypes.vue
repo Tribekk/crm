@@ -1,7 +1,7 @@
 <template>
   <div class="pr-2">
     <div class="col-12 mt-6">
-      <b>Задачи аналитиков</b>
+      <b>Задачи аналитиков (типы)</b>
     </div>
     <div class="col-12 mt-4" :style="`height: ${height}px;`">
       <v-chart

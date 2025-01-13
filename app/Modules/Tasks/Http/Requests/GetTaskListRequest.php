@@ -36,7 +36,7 @@ class GetTaskListRequest extends TransformableRequest
     protected function prepareForValidation(): void
     {
         $this->merge([
-            'filter' => array_merge($this->filter, [
+            'filter' => array_merge($this->filter ?? [], [
                 'closed24' => ($this->filter['closed24'] ?? null) === 'true'
             ])
         ]);

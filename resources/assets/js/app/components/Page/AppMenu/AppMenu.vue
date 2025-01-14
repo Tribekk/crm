@@ -241,6 +241,17 @@
             </router-link>
           </div>
         </li>
+        <!-- Роли -->
+        <li class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name:'roles'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-id-card text-black mr-2"></i>
+              <h4 class="app-menu__navigation-list-item-button__title">
+                Роли
+              </h4>
+            </router-link>
+          </div>
+        </li>
         <!-- Профиль -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
@@ -329,8 +340,8 @@ export default {
       return this.crmBoards.length > 0;
     },
     isAdmin() {
-      return this.$store.getters['user/hasRole']('super-admin')
-        || this.$store.getters['user/hasRole']('admin');
+      return this.$store.getters['user/hasRole']('Администратор +')
+        || this.$store.getters['user/hasRole']('Администратор');
     },
   },
   mounted() {

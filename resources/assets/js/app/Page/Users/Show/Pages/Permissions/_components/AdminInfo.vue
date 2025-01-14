@@ -3,7 +3,7 @@
     <div v-if="roles && $store.getters['user/hasPermission']('users.role-read')" class="col-12">
       <h5>Роли пользователя</h5>
       <div
-        v-if="$store.getters['user/hasRole'](['super-admin']) ||
+        v-if="$store.getters['user/hasRole'](['Администратор +']) ||
           ($store.getters['user/hasPermission']('users.role-update') && user.id !== $store.getters['user/id'])
         "
         class="row"

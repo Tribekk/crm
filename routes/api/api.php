@@ -28,7 +28,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::prefix('access')->group(function () {
         Route::get('/roles', [PermissionController::class, 'roleList']);
         Route::get('/permissions', [PermissionController::class, 'permissionList']);
-        Route::get('/feature', [PermissionController::class, 'featureList']);
     });
 
     Route::prefix('documents')

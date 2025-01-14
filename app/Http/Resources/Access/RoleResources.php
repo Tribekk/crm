@@ -4,33 +4,32 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Access;
 
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Spatie\Permission\Models\Role;
 
 /**
  * Class RoleResources
  *
  * Сокращенная информация о роли
  *
- * @mixin \Spatie\Permission\Models\Role
+ * @mixin Role
  *
  * @package App\Http\Resources\API
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class RoleResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
-    public function toArray($request): array
+    public function toArray(Request $request): array
     {
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'title' => trans('role.' . $this->name),
         ];
-
     }
-
 }

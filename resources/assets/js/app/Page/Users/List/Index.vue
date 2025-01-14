@@ -95,7 +95,7 @@
               {{ user.createdAt | dateFormat }}
             </td>
             <td>
-              <div class="flex items-center">
+              <div class="flex items-center justify-end">
                 <router-link :to="{name:'users-view-profile', params:{id:user.id}}" class="btn btn-outline-primary ">
                   Открыть
                 </router-link>
@@ -131,7 +131,6 @@ import {format, parseISO} from 'date-fns'
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import UserFilterBlock from "./UserFilterBlock.vue";
 import ApiUserService from "@/js/api/UserService";
-import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import tableFilterMixin from "@app/mixins/table-filter";
@@ -143,7 +142,9 @@ export default {
   name: 'Index',
   components: {
     ViewStyle,
-    YoPagination, YoTableResultNotFound, UserFilterBlock, LineLoader
+    YoPagination,
+    UserFilterBlock,
+    LineLoader
   },
   mixins: [tableFilterMixin],
   data() {

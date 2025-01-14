@@ -374,8 +374,8 @@ export default {
       departments: 'departments',
     }),
     userRoleIsAdmin() {
-      return this.$store.getters['user/role'].includes('admin')
-        || this.$store.getters['user/role'].includes('super-admin');
+      return this.$store.getters['user/role'].includes('Администратор')
+        || this.$store.getters['user/role'].includes('Администратор +');
     },
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'

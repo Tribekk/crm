@@ -46,7 +46,7 @@ export default {
       return UserTypeEnum;
     },
     hasAdminRole() {
-      return this.hasRole('admin') || this.hasRole('super-admin')
+      return this.hasRole('Администратор') || this.hasRole('Администратор +')
     },
     isEmployee() {
       return this.user.type === UserTypeEnum.TYPE_EMPLOYEE.key;

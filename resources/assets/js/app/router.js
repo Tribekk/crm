@@ -29,6 +29,7 @@ let NewsUpdate = () => import ('@app/Page/News/Update/Index.vue');
 let UsersCreate = () => import ('@app/Page/Users/Create/Index.vue');
 let UsersList = () => import ('@app/Page/Users/List/Index.vue');
 let UsersShow = () => import ('@app/Page/Users/Show/Index.vue');
+let Roles = () => import ('@app/Page/Roles/Index.vue');
 let UsersShowProfile = () => import ('@app/Page/Users/Show/Pages/Profile/Profile.vue');
 let UsersShowPermission = () => import ('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
 let UsersShowEmployee = () => import ('@app/Page/Users/Show/Pages/Employee/Employee.vue');
@@ -546,7 +547,7 @@ const router = new Router({
         path: "/users",
         component: UsersList,
         meta: {
-          title: "Сотрудники"
+          title: "Пользователи"
         }
       },
       {
@@ -589,6 +590,14 @@ const router = new Router({
             component: UsersShowEmployee
           },
         ]
+      },
+      {
+        name: "roles",
+        path: "/roles",
+        component: Roles,
+        meta: {
+          title: "Роли"
+        }
       },
       {
         name: "project-properties",

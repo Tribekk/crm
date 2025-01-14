@@ -16,24 +16,24 @@ class UserSeeder extends Seeder
         $this->createAdmin();
     }
 
-    private function createAdmin()
+    private function createAdmin(): void
     {
         $superAdmin = User::updateOrCreate(
             [
-                'email' => 'admin@yofin.ru',
+                'email' => 'admin@fkcbg.ru',
             ],
             [
-                'fio' => 'Яценко Андрей Владимирович',
-                'last_name' => 'Яценко',
-                'first_name' => 'Андрей',
-                'middle_name' => 'Владимирович',
-                'gender' => GenderEnum::MALE,
-                'phone' => '79000000000',
-                'email' => 'admin@yofin.ru',
+                'fio' => 'Полукова Елена Игоревна',
+                'last_name' => 'Полукова',
+                'first_name' => 'Елена',
+                'middle_name' => 'Игоревна',
+                'gender' => GenderEnum::FEMALE,
+                'phone' => '+79608554569',
+                'email' => 'admin@fkcbg.ru',
                 'type' => 'employee',
                 'password' => '1123443255',
             ]
         );
-        $superAdmin->assignRole('super-admin');
+        $superAdmin->assignRole('Администратор +');
     }
 }

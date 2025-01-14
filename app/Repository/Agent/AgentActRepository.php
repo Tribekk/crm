@@ -60,21 +60,6 @@ class AgentActRepository extends BaseAbstract
             );
         }
 
-        /** Показывать акты только своих агентов */
-        // TODO Вернуть
-        /* if (
-            Auth::user()->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue() &&
-            !Auth::user()->hasPermissionTo('agents.read-all') &&
-            Auth::user()->hasRole('manager')
-        ) {
-            $this->query->whereHas(
-                'agent',
-                static function ($query) {
-                    $query->where('manager_id', '=', Auth::user()->id);
-                }
-            );
-        } */
-
         // если выданных БГ нет
         $this->query->where('count', '>', 0);
 
@@ -132,20 +117,6 @@ class AgentActRepository extends BaseAbstract
         if ($user->isAgent()) {
             $this->query->where('agent_id', $user->agent->id);
         }
-
-        /** Показывать акты только своих агентов */
-        /*if (
-            Auth::user()->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue() &&
-            !Auth::user()->hasPermissionTo('agents.read-all') &&
-            Auth::user()->hasRole('manager')
-        ) {
-            $this->query->whereHas(
-                'agent',
-                static function ($query) {
-                    $query->where('manager_id', '=', Auth::user()->id);
-                }
-            );
-        }*/
 
         // вывод за год
         if (isset($filter['year'])) {

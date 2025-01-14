@@ -43,10 +43,10 @@ class BroadcastNotificationService
        }
 
        // Обновить у администраторов
-       Role::findByName('super-admin', 'web')->users->each(function (User $user) use ($service, $data) {
+       Role::findByName('Администратор +', 'web')->users->each(function (User $user) use ($service, $data) {
            $service->sendPrivateToFront($user->id, $data);
        });
-       Role::findByName('admin', 'web')->users->each(function (User $user) use ($service, $data) {
+       Role::findByName('Администратор', 'web')->users->each(function (User $user) use ($service, $data) {
            $service->sendPrivateToFront($user->id, $data);
        });
    }

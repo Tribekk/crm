@@ -2,14 +2,19 @@
 
 namespace App\Http\Requests\Role;
 
+use App\Http\Dto\Role\UpdateRoleDto;
+use ClassTransformer\Hydrator;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Class UpdateUserPermissionRequest
+ * Class UpdateRoleRequest
  *
- * @property-read array $permissions
+ * @property-read string $name
+ * @property-read array  $permissions
  *
- * @package App\Http\Requests\Access
+ * @package App\Http\Requests\Role
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
  */
 class UpdateRoleRequest extends FormRequest
 {
@@ -18,7 +23,7 @@ class UpdateRoleRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
+    public function authorize(): bool
     {
         return true;
     }
@@ -28,11 +33,16 @@ class UpdateRoleRequest extends FormRequest
      *
      * @return array
      */
-    public function rules()
+    public function rules(): array
     {
         return [
+            'name' => 'required|string',
             'permissions' => 'sometimes|array',
         ];
     }
-    
+
+    public function toDto(): UpdateRoleDto
+    {
+        return (new Hydrator())->create(UpdateRoleDto::class, $this->all());
+    }
 }

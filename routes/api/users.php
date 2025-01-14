@@ -2,10 +2,9 @@
 
 use App\Http\Controllers\Api\Statistics\Admin\UserStatisticController;
 use App\Http\Controllers\Api\Users\UserAccessController;
+use App\Http\Controllers\Api\Users\UserController;
 use App\Http\Controllers\Api\Users\UserProductionRateController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\Users\UserController;
-
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
     // region Работа с пользователями

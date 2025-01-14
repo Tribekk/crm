@@ -20,7 +20,7 @@ class DirectoriesController extends Controller
     public function index(): JsonResponse
     {
         return ApiResponse::success([
-            'managers' =>  User::role('manager')->get(),
+            'managers' =>  User::role('Менеджер по заявке')->get(),
             'agents' => User::where('type', 'agent')->get(),
         ]);
     }

@@ -29,7 +29,8 @@ let NewsUpdate = () => import ('@app/Page/News/Update/Index.vue');
 let UsersCreate = () => import ('@app/Page/Users/Create/Index.vue');
 let UsersList = () => import ('@app/Page/Users/List/Index.vue');
 let UsersShow = () => import ('@app/Page/Users/Show/Index.vue');
-let Roles = () => import ('@app/Page/Roles/Index.vue');
+let Roles = () => import ('@app/Page/Roles/Roles.vue');
+let SingleRole = () => import ('@app/Page/Roles/SingleRole.vue');
 let UsersShowProfile = () => import ('@app/Page/Users/Show/Pages/Profile/Profile.vue');
 let UsersShowPermission = () => import ('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
 let UsersShowEmployee = () => import ('@app/Page/Users/Show/Pages/Employee/Employee.vue');
@@ -597,6 +598,22 @@ const router = new Router({
         component: Roles,
         meta: {
           title: "Роли"
+        }
+      },
+      {
+        name: "role-create",
+        path: "/roles/create",
+        component: SingleRole,
+        meta: {
+          title: "Создание новой роли"
+        }
+      },
+      {
+        name: "single-role",
+        path: "/roles/:id",
+        component: SingleRole,
+        meta: {
+          title: "Редактирование роли"
         }
       },
       {

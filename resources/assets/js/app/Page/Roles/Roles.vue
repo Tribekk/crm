@@ -5,8 +5,10 @@
         <h1 class="inline-block vertical-align-middle">Роли</h1>
       </div>
       <div class="text-right">
-        <i class="pi pi-user-plus mr-2"/>
-        Роль
+        <router-link :to="{name:'role-create'}" class="btn btn-outline-primary ">
+          <i class="pi pi-user-plus mr-2"/>
+          Роль
+        </router-link>
       </div>
     </div>
     <div class="py-4 pr-2 mt-6">
@@ -48,13 +50,10 @@
                 </td>
                 <td>
                   <div class="flex items-center justify-end">
-                    <!--                    <router-link :to="{name:'users-view-profile', params:{id:user.id}}" class="btn btn-outline-primary ">-->
-                    <!--                      Редактировать-->
-                    <!--                    </router-link>-->
-                    <button class="btn ml-1 btn-outline-secondary">
+                    <router-link :to="{name: 'single-role', params: {id: role.id} }" class="btn btn-outline-primary ">
                       Изменить
-                    </button>
-                    <button class="btn ml-1 btn-outline-secondary">
+                    </router-link>
+                    <button @click="confirmDelete(role)" class="btn ml-1 btn-outline-secondary">
                       Удалить
                     </button>
                   </div>
@@ -62,8 +61,15 @@
               </tr>
               </tbody>
             </table>
+            <div class="flex justify-space-between items-center">
+              <yo-pagination
+                v-model="page"
+                :pageCount="pagination.lastPage"
+              />
+              <yo-number-items-per-page v-model="limit"/>
+            </div>
           </template>
-          <div v-else class="alert alert-secondary mt-4" v-else>
+          <div v-else class="alert alert-secondary mt-4">
             Не найдено ни одной роли для заданных параметров фильтрации. Вы можете
             <yo-button
               @click="searchFilterClear"
@@ -82,21 +88,38 @@
 import ApiPermissionService from "@/js/api/PermissionService";
 import _ from "lodash";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
+import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 
 export default {
-  name: 'Index',
+  name: 'Roles',
   data() {
     return {
       loading: false,
       roles: [],
       searchFilter: null,
+      page: 1,
+      limit: 10,
+      pagination: {
+        total: 0,
+        lastPage: 0
+      },
       debounce: _.debounce(this.reload, 300, {trailing: true}),
     }
   },
   components: {
+    YoNumberItemsPerPage,
+    YoPagination,
     LineLoader
   },
   mounted() {
+    if (localStorage.getItem('roles.page')) {
+      this.page = parseInt(localStorage.getItem('roles.page'), 10);
+    }
+    if (localStorage.getItem('roles.limit')) {
+      this.limit = parseInt(localStorage.getItem('roles.limit'), 10);
+    }
     if (localStorage.getItem('roles.searchFilter')) {
       this.searchFilter = localStorage.getItem('roles.searchFilter');
     }
@@ -110,23 +133,55 @@ export default {
   methods: {
     async reload() {
       this.loading = true;
-      this.roles = await ApiPermissionService.getRoleList({
+      const response = await ApiPermissionService.getRoleList({
         filter: {
           search: this.searchFilter
-        }
-      }) ?? [];
+        },
+        page: this.page,
+        limit: this.limit,
+      });
       this.loading = false
+      this.roles = response.items ?? [];
+      this.pagination = {
+        total: response.total,
+        itemsPerPage: response.itemsPerPage,
+        lastPage: response.lastPage,
+      };
+    },
+    confirmDelete(role) {
+      return ConfirmModal.show({
+        title: 'Удаление роли',
+        message: `Вы уверены, что хотите удалить роль "<b>${role.name}</b>"? Данная роль будет удалена для всех пользователей`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          await ApiPermissionService.deleteRole(role.id);
+          this.reload();
+          ConfirmModal.hide()
+        },
+      })
     },
     searchFilterChange() {
       localStorage.setItem('roles.searchFilter', this.searchFilter);
+      this.page = 1;
       this.debounce();
     },
     searchFilterClear() {
+      this.page = 1;
       this.searchFilter = null;
       localStorage.removeItem('roles.searchFilter');
-      this.reload();
+      this.debounce();
     },
   },
+  watch: {
+    page: function () {
+      localStorage.setItem('roles.page', this.page);
+      this.debounce();
+    },
+    limit: function () {
+      localStorage.setItem('roles.limit', this.limit);
+      this.debounce();
+    },
+  }
 };
 </script>
 

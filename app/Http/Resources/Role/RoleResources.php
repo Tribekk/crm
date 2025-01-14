@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Resources\Access;
+namespace App\Http\Resources\Role;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Spatie\Permission\Models\Role;
 
 /**
  * Class RoleResources
  *
- * Сокращенная информация о роли
+ * @package App\Http\Resources\Role
  *
  * @mixin Role
  *
- * @package App\Http\Resources\API
- * @author  yzen.dev
+ * @author  leliaoff <leliaoff@ya.ru>
  */
 class RoleResources extends JsonResource
 {
@@ -30,6 +30,8 @@ class RoleResources extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            'permissions' => collect($this->permissions)->pluck('id')
         ];
     }
+
 }

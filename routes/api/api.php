@@ -17,18 +17,29 @@ use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\News\NewsController;
 use App\Http\Controllers\Api\TaskTypes\TaskTypesController;
 use App\Http\Controllers\Api\Users\PermissionController;
+use App\Http\Controllers\Api\Users\RoleController;
 use App\Modules\Tasks\Http\Controllers\TasksController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
+
+    Route::prefix('roles')
+        ->group(static function () {
+            Route::get('/', [RoleController::class, 'index']);
+            Route::post('/', [RoleController::class, 'store']);
+            Route::prefix('{role}')->name('role.')->group(function () {
+                Route::get('/', [RoleController::class, 'get'])->name('get');
+                Route::put('/', [RoleController::class, 'update'])->name('update');
+                Route::delete('/', [RoleController::class, 'destroy'])->name('destroy');
+            });
+        });
+
     Route::get('entity/load', [EntityController::class, 'getEntityShortInfo']);
     Route::get('purchase/load', [PurchaseController::class, 'getPurchase']);
     Route::get('bik/load', [EntityController::class, 'getBankInformationByBik']);
 
     Route::prefix('access')->group(function () {
-        Route::get('/roles', [PermissionController::class, 'roleList']);
         Route::get('/permissions', [PermissionController::class, 'permissionList']);
-        Route::get('/feature', [PermissionController::class, 'featureList']);
     });
 
     Route::prefix('documents')

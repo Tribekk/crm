@@ -168,10 +168,6 @@ class AgentUserRepository extends BaseAbstract
             $this->query->where('created', '<=', $request['filter']['activeAgentDateEnd']);
         }
 
-        if ($request->boolean('filter.myAgents', false) && $user->hasRole('curator')) {
-            $this->query->where('agent.manager_id', '=', $user->id);
-        }
-
         if (!empty($request['sort']['order_by'])) {
             $sortDirection = $request['sort']['direction'];
             if ($request['sort']['order_by'] === 'extended_bids.released' || $request['sort']['order_by'] === 'bids.active') {

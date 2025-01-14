@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Access;
 
+use App\Models\Permission;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -11,7 +13,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Сокращенная информация о доступе
  *
- * @mixin \Spatie\Permission\Models\Role
+ * @mixin Permission
  *
  * @package App\Http\Resources\API
  * @author yzen.dev
@@ -19,7 +21,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class PermissionResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
@@ -29,8 +31,9 @@ class PermissionResources extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'title' => trans('permission.' . $this->name),
+            'section' => $this->section,
         ];
-    
+
     }
 
 }

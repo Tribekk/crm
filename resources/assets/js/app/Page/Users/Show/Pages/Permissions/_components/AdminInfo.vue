@@ -3,8 +3,9 @@
     <div v-if="roles && $store.getters['user/hasPermission']('users.role-read')" class="col-12">
       <h5>Роли пользователя</h5>
       <div
-        v-if="$store.getters['user/hasRole'](['super-admin']) ||
-          ($store.getters['user/hasPermission']('users.role-update') && user.id !== $store.getters['user/id'])
+        v-if="$store.getters['user/hasRole'](['Администратор +']) ||
+          ($store.getters['user/hasPermission']('users.role-update')
+          && user.id !== $store.getters['user/id'])
         "
         class="row"
       >
@@ -16,14 +17,7 @@
             type="checkbox"
             class="switch"
           >
-          <label :for="'role-' + role.name">{{ role.title }}</label>
-        </div>
-      </div>
-      <div v-else-if="$store.getters['user/hasPermission']('users.role-read')">
-        <div v-if="userAccess.roles.length > 0" class="tag-list">
-          <div v-for="role in userAccess.roles" :key="'user-'+role" class="tag-item">
-            {{ getRoleTitle(role) }}
-          </div>
+          <label :for="'role-' + role.name">{{ role.name }}</label>
         </div>
       </div>
     </div>
@@ -43,12 +37,10 @@
 
 <script>
 import ApiPermissionService from "@/js/api/PermissionService";
-import Permissions from "@app/components/Business/Access/Permissions.vue";
 import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: 'AdminInfo',
-  components: {Permissions},
   props: {
     user: {
       required: true
@@ -58,28 +50,20 @@ export default {
     return {
       userAccess: {
         roles: [],
-        permissions: [],
       },
       roles: [],
-      permissions: [],
     }
   },
   created() {
     this.loadRoleList();
-    this.loadPermissionList();
     this.loadUserAccess();
   },
   methods: {
     isEditable(){
       return this.$store.getters['user/hasPermission'](['users.update'])
     },
-
     getRoleTitle(role) {
       return Object.values(this.roles).find(item => item.name === role).title || 'Не определена';
-    },
-    getPermissionTitle(permission) {
-      const p = Object.values(this.permissions).find(item => item.name === permission)
-      return p ? p.title : permission;
     },
     async loadUserAccess() {
       const data = await ApiUserService.getUserAccess(this.user.id);
@@ -89,15 +73,7 @@ export default {
     },
     async loadRoleList() {
       const data = await ApiPermissionService.getRoleList();
-      if (data) {
-        this.roles = data
-      }
-    },
-    async loadPermissionList() {
-      const data = await ApiPermissionService.getPermissionList();
-      if (data) {
-        this.permissions = data
-      }
+      this.roles = data.items ?? [];
     },
     async updatePermissionUser() {
       const data = await ApiUserService.updatePermissionUser(this.user.id, this.userAccess);

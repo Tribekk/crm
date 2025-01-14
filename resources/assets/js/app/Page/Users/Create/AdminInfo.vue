@@ -22,7 +22,7 @@
             type="checkbox"
             class="switch"
           >
-          <label :for="'role-' + role.name">{{ role.title }}</label>
+          <label :for="'role-' + role.name">{{ role.name }}</label>
         </div>
       </div>
     </div>
@@ -46,33 +46,20 @@ export default {
   data() {
     return {
       roles: [],
-      permissions: [],
       userTypeList: Object.values(UserTypeEnum),
       userTypeEnum: UserTypeEnum,
     }
   },
   created() {
     this.loadRoleList();
-    this.loadPermissionList();
   },
   methods: {
     getRoleTitle(role) {
       return Object.values(this.roles).find(item => item.name === role).title || 'Не определена';
     },
-    getPermissionTitle(permission) {
-      return Object.values(this.permissions).find(item => item.name === permission).title || 'Не определена';
-    },
     async loadRoleList() {
       const data = await ApiPermissionService.getRoleList();
-      if (data) {
-        this.roles = data
-      }
-    },
-    async loadPermissionList() {
-      const data = await ApiPermissionService.getPermissionList();
-      if (data) {
-        this.permissions = data
-      }
+      this.roles = data.items ?? [];
     },
   },
 };

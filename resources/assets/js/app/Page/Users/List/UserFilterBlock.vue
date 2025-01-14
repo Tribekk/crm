@@ -30,7 +30,7 @@
                     </div>
                     <div v-for="role in roles" :key="'role'+role.id" class="form-group mt-2">
                       <input v-model="filter.roles" :id="'role'+role.id" type="checkbox" :value="role.id">
-                      <label :for="'role'+role.id">{{ role.title }}</label>
+                      <label :for="'role'+role.id">{{ role.name }}</label>
                     </div>
                   </div>
                 </div>

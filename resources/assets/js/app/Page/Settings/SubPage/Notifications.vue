@@ -111,8 +111,8 @@ export default {
       return Object.values(BidStatusesForNotificationEnum);
     },
     isAdmin() {
-      return this.$store.getters['user/hasRole']('super-admin')
-        || this.$store.getters['user/hasRole']('admin');
+      return this.$store.getters['user/hasRole']('Администратор +')
+        || this.$store.getters['user/hasRole']('Администратор');
     },
   },
   methods: {

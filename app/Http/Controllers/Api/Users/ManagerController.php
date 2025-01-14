@@ -34,7 +34,7 @@ class ManagerController extends Controller
      */
     public function index(): JsonResponse
     {
-        $data = User::role('manager')->get();
+        $data = User::role('Менеджер по заявке')->get();
         return ApiResponse::success(ManagerResources::collection($data));
     }
 

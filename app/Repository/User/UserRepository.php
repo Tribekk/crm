@@ -10,6 +10,7 @@ use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -67,9 +68,6 @@ class UserRepository extends BaseAbstract
         }
         if (!empty($request['filter']['departments'])) {
             $this->query->whereIn('users.department_id', $request['filter']['departments']);
-        }
-        if (!\Auth::user()->hasRole('super-admin')) {
-            $this->query->where('users.email', '!=', 'super-admin@yofin.ru');
         }
 
         $this->query->orderBy('created_at');

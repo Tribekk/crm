@@ -475,7 +475,7 @@ export default {
     },
 
     getButtonTooltip(task) {
-      if (this.$store.getters['user/hasRole'](['super-admin'])) {
+      if (this.$store.getters['user/hasRole'](['Администратор +'])) {
         return '';
       }
       if (task.responsible_id !== this.$store.getters['user/id']) {
@@ -485,7 +485,7 @@ export default {
     },
 
     taskButtonDisabled(task) {
-      if (this.$store.getters['user/hasRole'](['super-admin'])) {
+      if (this.$store.getters['user/hasRole'](['Администратор +'])) {
         return false;
       }
       return task.responsible_id !== this.$store.getters['user/id'];

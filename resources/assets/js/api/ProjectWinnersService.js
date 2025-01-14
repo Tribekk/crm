@@ -44,16 +44,6 @@ export default class ApiPermissionService {
       })
   }
 
-  static async getRoleListStat() {
-    return await Server.get('/roles/stat')
-      .then((response) => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch(() => {
-        return false;
-      })
-  }
-
   static async getRoleList() {
     return await Server.get('/access/roles')
       .then((response) => {
@@ -66,16 +56,6 @@ export default class ApiPermissionService {
 
   static async getPermissionList() {
     return await Server.get('/access/permissions')
-      .then((response) => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch(() => {
-        return false;
-      })
-  }
-
-  static async getFeatureList() {
-    return await Server.get('/access/feature')
       .then((response) => {
         return Promise.resolve(response.data.data);
       })

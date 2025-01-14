@@ -226,8 +226,8 @@ export default {
       assignableUsers: 'company/assignableUsers',
     }),
     userRoleIsAdmin() {
-      return this.$store.getters['user/role'].includes('admin')
-        || this.$store.getters['user/role'].includes('super-admin');
+      return this.$store.getters['user/role'].includes('Администратор')
+        || this.$store.getters['user/role'].includes('Администратор +');
     },
     isNewCompany() {
       return this.$route.name === 'crm-new-company'

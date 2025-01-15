@@ -1,0 +1,102 @@
+<?php
+
+namespace App\Jobs;
+
+use App\Crm\Models\CrmCompany;
+use App\Enums\PersonTypeEnum;
+use App\Models\Entity\Entity;
+use App\Models\Entity\EntityPerson;
+use App\Models\Entity\Person;
+use App\Source\Broker\BrokerSource;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
+
+class CompanyFullData implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    /**
+     * Create a new job instance.
+     */
+    public function __construct(private readonly CrmCompany $company)
+    {
+    }
+
+    /**
+     * Execute the job.
+     */
+    public function handle(): void
+    {
+        $source = new BrokerSource();
+
+        $response = $source->findCompany($this->company->inn, $this->company->ogrn);
+        if (empty($response) || empty($response->data ?? null)) {
+            Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: не удалось получить данные");
+            return;
+        }
+        $data = $response->data[0];
+
+        $entity = $this->company->entity;
+        $entity->egrul_status = $data->egrul_status ?? null;
+        $entity->egrul_status_name = $data->egrul_status_name ?? null;
+        $entity->date_end = $data->date_end ?? null;
+        $entity->short_name = $data->short_name ?? $data->full_name ?? null;
+        $entity->kpp = $data->kpp ?? null;
+        // $entity->legal_address = $data->address ?? null;
+        // $entity->post_address = $data->address ?? null;
+        $entity->legal_form = $data->okopf_name ?? null;
+        $entity->registration_date = $data->date_reg ?? null;
+        $entity->okpo = $data->okpo ?? null;
+        $entity->okato = $data->okato ?? null;
+        $entity->okopf = $data->okopf ?? null;
+        $entity->oktmo = $data->oktmo ?? null;
+        $entity->okved = $data->okved->code ?? null;
+        $entity->okved_description = $data->okved->description ?? null;
+        $entity->save();
+        Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: данные получены");
+
+        $response = $source->getCompanyDirectors($data->id);
+        if (empty($response) || empty($response->data ?? null)) {
+            Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: не удалось получить данные о директоре");
+            return;
+        }
+
+        $data = $response->data[0];
+        if ($data->type === 'PERSON' && !empty($data->person ?? null)) {
+            $this->directorPersonUpdate($entity, $data);
+        }
+    }
+
+    /**
+     * @param Entity $entity
+     * @param mixed  $data
+     *
+     * @return void
+     */
+    private function directorPersonUpdate(Entity $entity, mixed $data): void
+    {
+        $director = $entity->director;
+        if (!$director) {
+            $director = new Person();
+            $director->type = PersonTypeEnum::DIRECTOR();
+        }
+        $director->first_name = $data->person->first_name ?? null;
+        $director->last_name = $data->person->last_name ?? null;
+        $director->middle_name = $data->person->middle_name ?? null;
+        $director->inn = $data->person->inn ?? null;
+        $director->position = $data->position ?? null;
+        $director->share = $data->share_percent ?? null;
+        $director->save();
+
+        if ($director->wasRecentlyCreated) {
+            $entityPerson = new EntityPerson();
+            $entityPerson->entity_id = $entity->id;
+            $entityPerson->person_id = $director->id;
+            $entityPerson->save();
+        }
+    }
+}

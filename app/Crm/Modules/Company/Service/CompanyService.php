@@ -9,6 +9,8 @@ use App\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Crm\Modules\Deal\Dto\SaveDeal\Contact as ContactDto;
 use App\Crm\Modules\Deal\Events\CompanyCreated;
 use App\Crm\Modules\Deal\Events\CompanyUpdated;
+use App\Jobs\CompanyFullData;
+use App\Jobs\CompanyFullDataJobold;
 use App\Models\Contact;
 use App\Crm\Models\CrmEntity as Entity;
 
@@ -58,6 +60,11 @@ class CompanyService
         return $company;
     }
 
+    /**
+     * @param SaveCompanyDto $companyDto
+     *
+     * @return CrmCompany
+     */
     public function updateOrCreate(SaveCompanyDto $companyDto): CrmCompany
     {
         $company = $this->companyRepository->findBy($companyDto->inn, $companyDto->ogrn);
@@ -67,6 +74,8 @@ class CompanyService
         } else {
             $company = $this->update($company, $companyDto);
         }
+
+        CompanyFullData::dispatch($company);
 
         return $company;
     }

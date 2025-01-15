@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\ApiResponse;
-use App\Models\User;
-use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
 
 /**
  * Class DirectoriesController
@@ -20,8 +19,8 @@ class DirectoriesController extends Controller
     public function index(): JsonResponse
     {
         return ApiResponse::success([
-            'managers' =>  User::role('Менеджер по заявке')->get(),
-            'agents' => User::where('type', 'agent')->get(),
+            'managers' => [],
+            'agents' => [],
         ]);
     }
 }

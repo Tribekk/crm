@@ -468,19 +468,10 @@ export default {
     },
 
     getButtonTooltip(task) {
-      if (this.$store.getters['user/hasRole'](['Администратор +'])) {
-        return '';
-      }
-      if (task.responsible_id !== this.$store.getters['user/id']) {
-        return 'Вы не являетесь исполнителем'
-      }
-      return '';
+      return task.responsible_id !== this.$store.getters['user/id'] ? 'Вы не являетесь исполнителем' : '';
     },
 
     taskButtonDisabled(task) {
-      if (this.$store.getters['user/hasRole'](['Администратор +'])) {
-        return false;
-      }
       return task.responsible_id !== this.$store.getters['user/id'];
     },
   },

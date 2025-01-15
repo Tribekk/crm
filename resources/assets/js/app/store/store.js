@@ -20,10 +20,6 @@ const store = new Vuex.Store({
     showMenu: true,
     purchaseData: {},
     banksConfigs: {},
-    directories: {
-      managers: [],
-      agents: [],
-    },
     crmBoards: [],
     departments: [],
     previousPage: null,

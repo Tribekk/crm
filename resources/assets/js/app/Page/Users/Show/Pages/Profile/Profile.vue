@@ -4,7 +4,7 @@
       <basic-info v-if="user" v-model="user" @update="onUpdate"/>
       <additional-info v-if="user.admin" :admin="user.admin"/>
     </div>
-    <div v-if="user && isEmployee && hasAdminRole" class="box p-5 mt-5">
+    <div v-if="isEditable" class="box p-5 mt-5">
       <integration-setting :user="user"/>
     </div>
     <div v-if="isEditable" class="flex gap-2 mt-4 justify-end">
@@ -36,20 +36,11 @@ export default {
     this.originUser = { ...this.user };
   },
   computed: {
-    ...mapGetters({
-      hasRole: 'user/hasRole',
-    }),
     isEditable() {
       return this.$store.getters['user/hasPermission'](['user.write'])
     },
     userTypeEnum() {
       return UserTypeEnum;
-    },
-    hasAdminRole() {
-      return this.hasRole('Администратор') || this.hasRole('Администратор +')
-    },
-    isEmployee() {
-      return this.user.type === UserTypeEnum.TYPE_EMPLOYEE.key;
     },
   },
   methods: {

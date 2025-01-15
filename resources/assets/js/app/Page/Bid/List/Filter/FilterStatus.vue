@@ -52,10 +52,7 @@ export default {
   computed: {
     /** Список статусов */
     statusList() {
-      if (this.$store.getters['user/hasRole'](['Администратор +'])) {
-        return Object.values(BidStatusesEnum)
-      }
-      return Object.values(BidStatusesForFilterEnum)
+      return Object.values(BidStatusesEnum)
     },
     selectedAllStatus() {
       return this.propModel.length === this.statusList.length

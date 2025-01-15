@@ -92,16 +92,14 @@ class BidRepository extends BaseAbstract
                 $query->orWhere('bid_principal_users.user_id', '=', $user->id);
             });
         } elseif ($user->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue()) {
-            if (!$user->hasRole('Администратор +') && !$user->hasRole('Администратор')) {
-                $this->query->join('agent_users', 'bids.user_id', '=', 'agent_users.user_id');
-                $this->query->where(function (EloquentBuilder $query) use ($user) {
-                    $query->where('bids.manager_id', '=', $user->id);
-                    $query->orWhere(function (EloquentBuilder $subQuery) use ($user) {
-                        $subQuery->whereNull('bids.manager_id');
-                        $subQuery->where('agent_users.manager_id', '=', $user->id);
-                    });
+            $this->query->join('agent_users', 'bids.user_id', '=', 'agent_users.user_id');
+            $this->query->where(function (EloquentBuilder $query) use ($user) {
+                $query->where('bids.manager_id', '=', $user->id);
+                $query->orWhere(function (EloquentBuilder $subQuery) use ($user) {
+                    $subQuery->whereNull('bids.manager_id');
+                    $subQuery->where('agent_users.manager_id', '=', $user->id);
                 });
-            }
+            });
         }
 
         $this->query->select(

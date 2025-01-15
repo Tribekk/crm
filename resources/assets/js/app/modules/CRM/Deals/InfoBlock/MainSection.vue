@@ -3,7 +3,7 @@
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Сделка
-        <div v-if="userRoleIsAdmin" class="mt-2 text-right">
+        <div class="mt-2 text-right">
           <yo-button
             @click="deleteDealConfirm"
             label="Удалить сделку"
@@ -373,10 +373,6 @@ export default {
       isDealModified: 'deal/isDealModified',
       departments: 'departments',
     }),
-    userRoleIsAdmin() {
-      return this.$store.getters['user/role'].includes('Администратор')
-        || this.$store.getters['user/role'].includes('Администратор +');
-    },
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
     },

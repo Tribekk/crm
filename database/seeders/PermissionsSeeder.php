@@ -20,6 +20,7 @@ class PermissionsSeeder extends Seeder
 
         Permission::firstOrCreate(['name' => 'user.read', 'section' => 'Пользователи']);
         Permission::firstOrCreate(['name' => 'user.write', 'section' => 'Пользователи']);
+        Permission::firstOrCreate(['name' => 'user.auth', 'section' => 'Пользователи']);
 
         $role = Role::firstOrCreate(['name' => 'Администратор']);
         $role->givePermissionTo(Permission::all());

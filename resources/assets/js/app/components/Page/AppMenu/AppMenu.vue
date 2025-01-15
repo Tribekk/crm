@@ -135,7 +135,7 @@
       <!-- Аналитика -->
       <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- Аналитика -->
-        <li v-if="isAdmin" class="app-menu__navigation-list-item">
+        <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'analytics'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-chart-line text-black mr-2"></i>
@@ -264,7 +264,7 @@
           </div>
         </li>
         <!-- Справочники -->
-        <li v-if="isAdmin" class="app-menu__navigation-list-item">
+        <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'project-directories'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-book text-black mr-2"></i>
@@ -294,7 +294,7 @@
           </div>
         </li>
         <!-- Настройки -->
-        <li v-if="isAdmin" class="app-menu__navigation-list-item">
+        <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'project-properties'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-cog text-black mr-2"></i>
@@ -338,10 +338,6 @@ export default {
     }),
     hasCrmBoards() {
       return this.crmBoards.length > 0;
-    },
-    isAdmin() {
-      return this.$store.getters['user/hasRole']('Администратор +')
-        || this.$store.getters['user/hasRole']('Администратор');
     },
   },
   mounted() {

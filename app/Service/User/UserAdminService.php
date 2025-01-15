@@ -49,11 +49,5 @@ class UserAdminService
      */
     public static function notify($notification): void
     {
-        Role::findByName('Администратор +', 'web')->users->each(function (User $user) use ($notification) {
-            $user->notify($notification);
-        });
-        Role::findByName('Администратор', 'web')->users->each(function (User $user) use ($notification) {
-            $user->notify($notification);
-        });
     }
 }

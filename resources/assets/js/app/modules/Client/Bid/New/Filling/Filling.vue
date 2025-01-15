@@ -13,7 +13,7 @@
         <tr>
           <th>Банк</th>
           <th>Статус</th>
-          <th v-if="$store.getters['user/hasPermission'](['bids.change-bank'])"></th>
+          <th></th>
         </tr>
         </thead>
         <tbody>
@@ -39,10 +39,7 @@
               </div>
             </td>
             <td data-col-name="status">{{ filingStatusesTitle(log.status) }}</td>
-            <td
-              v-if="$store.getters['user/hasPermission'](['bids.change-bank'])"
-              data-col-name="action"
-            >
+            <td data-col-name="action">
               <button
                 v-if="log.response.external_id"
                 @click="changeBank(log.id)"

@@ -1,12 +1,6 @@
 <template>
   <div class="box p-5 mt-5">
-    <div
-      v-if="user.type === userTypeEnum.TYPE_EMPLOYEE.key &&
-          ($store.getters['user/hasPermission']('users.permission-read') ||
-          $store.getters['user/hasPermission']('users.role-read'))"
-    >
-      <admin-info v-if="user" :user="user"/>
-    </div>
+    <admin-info v-if="user" :user="user"/>
   </div>
 </template>
 

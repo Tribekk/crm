@@ -92,7 +92,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::prefix('logs')
         ->group(static function () {
-            Route::get('/activity/users', [LogActivityUserController::class, 'index'])->middleware(['can:log-activity.read']);
+            Route::get('/activity/users', [LogActivityUserController::class, 'index']);
         });
 
     Route::prefix('directory')

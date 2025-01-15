@@ -558,7 +558,7 @@ const router = new Router({
         meta: {
           auth: true,
           title: "Создание пользователя",
-          permissions: ["users.create"]
+          permissions: ["user.write"]
         }
       },
       {
@@ -568,7 +568,7 @@ const router = new Router({
         meta: {
           auth: true,
           title: "Пользователь",
-          permissions: ["users.read"]
+          permissions: ["user.read"]
         },
         children: [
           {
@@ -733,7 +733,6 @@ const router = new Router({
         component: ActivityUserIndex,
         meta: {
           title: "Активность пользователей",
-          permissions: ["log-activity.read"],
         }
       },
       {

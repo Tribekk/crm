@@ -6,11 +6,7 @@
           Новости
         </h2>
         <div class="content-head_actions flex">
-          <router-link
-            v-if=" $store.getters['user/hasPermission'](['users.create'])"
-            :to="{name:'news-create'}"
-            class="btn  btn-outline-primary _hide_sm_text"
-          >
+          <router-link :to="{name:'news-create'}" class="btn  btn-outline-primary _hide_sm_text">
             <svg-plus class="lucide w-4 h-4 mr-2"/>
             Добавить новость
           </router-link>

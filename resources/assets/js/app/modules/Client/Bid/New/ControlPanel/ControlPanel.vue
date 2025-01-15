@@ -15,7 +15,6 @@
             v-model="bidData.status"
             @change="confirmStatusChange"
             :list="BidStatusEnum.array()"
-            :disabled="bidStatusChangeDisabled"
             label="Статус"
             option-key="title"
             value-key="id"
@@ -26,7 +25,6 @@
             v-model="bidData.contract_type"
             @change="confirmContractTypeChange"
             :list="ContractTypeEnum.array()"
-            :disabled="contractTypeChangeDisabled"
             label="Тип продукта"
             option-key="title"
             value-key="id"
@@ -37,7 +35,6 @@
             v-model="bidData.bg_type"
             @change="confirmBgTypeChange"
             :list="BidTypeEnum.array()"
-            :disabled="bidTypeChangeDisabled"
             label="Тип заявки"
             option-key="title"
             value-key="id"
@@ -48,7 +45,6 @@
             v-model="bidData.bidding_law"
             @change="confirmBiddingLawChange"
             :list="BiddingLawEnum.array()"
-            :disabled="biddingLawChangeDisabled"
             label="ФЗ"
             option-key="title"
             value-key="id"
@@ -85,10 +81,7 @@
 
     </section>
 
-    <section
-      v-if="canClearCache"
-      class="box p-5 mt-4"
-    >
+    <section class="box p-5 mt-4">
       <h3 class="text-lg font-medium">Управление кешем</h3>
       <yo-button
         @click="confirmClearCache"
@@ -105,10 +98,7 @@
       />
     </section>
 
-    <section
-      class="box p-5 mt-4"
-      v-if="canGetIntegrationData"
-    >
+    <section class="box p-5 mt-4">
       <h3 class="text-lg font-medium">Интеграция с банком</h3>
       <div class="row mt-2">
         <div class="col-sm-3">
@@ -139,7 +129,6 @@
         class="mt-2"
         class-list="btn-primary"
         label="Применить"
-        :disabled="!canChangeIntegrationData"
       />
     </section>
 
@@ -178,15 +167,11 @@
     </section>
 
     <documents-section
-      v-if="canSendDocumentsToBank"
       @on-send="confirmDocumentsSending"
       class="box p-5 mt-5"
     />
 
-    <section
-      v-if="canResetProcessingStatus"
-      class="box p-5 mt-4"
-    >
+    <section class="box p-5 mt-4">
       <h3 class="text-lg font-medium">Статус отправки запроса в банк</h3>
       <div class="mt-2">
 
@@ -287,39 +272,6 @@ export default {
     ...mapGetters({
       bid: 'bid/bid',
     }),
-
-    bidStatusChangeDisabled() {
-      return !this.$store.getters['user/hasPermission'](['bid-control-panel.status.change']);
-    },
-
-    contractTypeChangeDisabled() {
-      return !this.$store.getters['user/hasPermission'](['bid-control-panel.contract_type.change']);
-    },
-
-    bidTypeChangeDisabled() {
-      return !this.$store.getters['user/hasPermission'](['bid-control-panel.bg_type.change']);
-    },
-
-    biddingLawChangeDisabled() {
-      return !this.$store.getters['user/hasPermission'](['bid-control-panel.bidding_law.change']);
-    },
-
-    canClearCache() {
-      return this.$store.getters['user/hasPermission'](['bid-control-panel.cache.clear']);
-    },
-
-    canGetIntegrationData() {
-      return this.$store.getters['user/hasPermission'](['bid-control-panel.integration_data.get']);
-    },
-
-    canChangeIntegrationData() {
-      return this.$store.getters['user/hasPermission'](['bid-control-panel.integration_data.update']);
-    },
-
-    canSendDocumentsToBank() {
-      return this.$store.getters['user/hasPermission'](['bid-control-panel.documents.send-to-bank']);
-    },
-
     applyAgentButtonDisabled() {
       return this.info.user_id === this.currentAgentUserId
         || this.currentAgentUserId === null;
@@ -334,8 +286,7 @@ export default {
     },
 
     isMultiBidGroupInputDisabled() {
-      return !(this.$store.getters['user/hasPermission'](['bid-control-panel.multibid_group.change'])
-        && this.bid.multi_bank_parent_id === null);
+      return this.bid.multi_bank_parent_id !== null;
     },
 
     shouldDisplayMultiBankParentIdInput() {
@@ -343,14 +294,8 @@ export default {
     },
 
     isMultiBankParentIdInputDisabled() {
-      return !(this.$store.getters['user/hasPermission'](['bid-control-panel.multi-bank-parent-id.change'])
-        && this.bid.multibid_group === null);
+      return this.bid.multibid_group !== null;
     },
-
-    canResetProcessingStatus() {
-      return this.$store.getters['user/hasPermission'](['bid-control-panel.reset-processing-status']);
-    },
-
     shouldDisplayResetProcessingStatusButton() {
       if (!BidProcessingStatusEnum.from(this.bid.processing_status).equals(BidProcessingStatusEnum.WAITING_FOR_BANK)) {
         return false;
@@ -376,10 +321,7 @@ export default {
         this.currentAgentUserId = currentAgent.user_id;
       }
     }).finally(() => this.dataLoaded = true);
-
-    if (this.canGetIntegrationData) {
-      this.fillIntegrationData()
-    }
+    this.fillIntegrationData()
   },
   methods: {
 

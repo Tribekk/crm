@@ -1,12 +1,9 @@
 <template>
   <div class="row">
-    <div v-if="roles && $store.getters['user/hasPermission']('users.role-read')" class="col-12">
+    <div v-if="roles" class="col-12">
       <h5>Роли пользователя</h5>
       <div
-        v-if="$store.getters['user/hasRole'](['Администратор +']) ||
-          ($store.getters['user/hasPermission']('users.role-update')
-          && user.id !== $store.getters['user/id'])
-        "
+        v-if="$store.getters['user/hasPermission']('user.write')"
         class="row"
       >
         <div v-for="role in roles" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
@@ -23,7 +20,7 @@
     </div>
 
     <div
-      v-if="$store.getters['user/hasPermission']('users.permission-update') || $store.getters['user/hasPermission']('users.role-update')"
+      v-if="$store.getters['user/hasPermission']('user.write')"
       class="row mt-4">
       <div class="col-12">
         <button @click="updatePermissionUser" class="btn btn-primary mr-2">Сохранить</button>
@@ -60,7 +57,7 @@ export default {
   },
   methods: {
     isEditable(){
-      return this.$store.getters['user/hasPermission'](['users.update'])
+      return this.$store.getters['user/hasPermission'](['user.write'])
     },
     getRoleTitle(role) {
       return Object.values(this.roles).find(item => item.name === role).title || 'Не определена';

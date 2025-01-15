@@ -40,7 +40,7 @@ export default {
       hasRole: 'user/hasRole',
     }),
     isEditable() {
-      return this.$store.getters['user/hasPermission'](['users.update'])
+      return this.$store.getters['user/hasPermission'](['user.write'])
     },
     userTypeEnum() {
       return UserTypeEnum;

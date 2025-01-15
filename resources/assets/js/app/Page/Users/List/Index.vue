@@ -5,8 +5,11 @@
         <h1 class="inline-block vertical-align-middle">Пользователи</h1>
       </div>
       <div class="text-right">
-        <router-link v-if=" $store.getters['user/hasPermission'](['users.create'])" :to="{name:'user-create'}"
-                     class="btn _outline-secondary _md_padding _hide_md_text">
+        <router-link
+          v-if="$store.getters['user/hasPermission'](['user.write'])"
+          :to="{name:'user-create'}"
+          class="btn _outline-secondary _md_padding _hide_md_text"
+        >
           <i class="pi pi-user-plus mr-2"/>
           Пользователь
         </router-link>
@@ -32,9 +35,7 @@
           <tr>
             <th>ФИО</th>
             <th>Подразделение</th>
-            <th v-if="$store.getters['user/hasPermission']('users.role-read')">
-              Роль
-            </th>
+            <th>Роль</th>
             <th>Email</th>
             <th>Зарегистрирован</th>
             <th></th>
@@ -51,7 +52,7 @@
             <td>
               <div>{{ user.departmentTitle }}</div>
             </td>
-            <td v-if="$store.getters['user/hasPermission']('users.role-read')" data-col-name="role">
+            <td data-col-name="role">
               <template v-if="user.roles">
                 <div v-if="user.roles.length > 0" class="tag-list">
                   <div v-for="role in user.roles" :key="'user-'+user.id +'-' + role.id"

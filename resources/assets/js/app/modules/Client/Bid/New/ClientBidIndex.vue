@@ -412,7 +412,7 @@ export default {
      * @returns {any}
      */
     showHistory() {
-      return this.$store.getters['user/isAgent'] || this.$store.getters['user/hasPermission'](['bids.history'])
+      return this.$store.getters['user/isAgent']
     },
     showMenu() {
       return (

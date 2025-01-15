@@ -212,7 +212,6 @@
               </div>
               <yo-select
                 class="w-full"
-                v-if="canAssign"
                 v-model="assignResponsible"
                 :list="assignListItems"
                 @input="onAssignResponsible"
@@ -363,12 +362,6 @@ export default {
       assignResponsible: null,
       assignListItems: []
     };
-  },
-
-  computed: {
-    canAssign() {
-      return this.$store.getters['user/hasPermission']('tasks.assign');
-    }
   },
 
   created() {

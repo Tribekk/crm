@@ -23,7 +23,7 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-Route::prefix('settings')->group(function () {
+Route::prefix('settings')->middleware(['can:setting'])->group(function () {
     Route::get('/', [SettingController::class, 'index']);
     Route::post('/', [SettingController::class, 'update']);
     Route::get('/notification', [NotificationController::class, 'getNotificationSettings']);

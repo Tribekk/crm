@@ -107,7 +107,7 @@
       </ul>
 
       <!-- Базы -->
-      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul v-if="$store.getters['user/hasPermission']('broker.read')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- База компаний -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
@@ -133,7 +133,7 @@
       </ul>
 
       <!-- Аналитика -->
-      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul v-if="$store.getters['user/hasPermission']('analytic.read')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- Аналитика -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
@@ -242,7 +242,7 @@
           </div>
         </li>
         <!-- Роли -->
-        <li class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('role.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'roles'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-id-card text-black mr-2"></i>
@@ -264,7 +264,7 @@
           </div>
         </li>
         <!-- Справочники -->
-        <li class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('directory.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'project-directories'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-book text-black mr-2"></i>
@@ -294,7 +294,7 @@
           </div>
         </li>
         <!-- Настройки -->
-        <li class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('setting')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'project-properties'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-cog text-black mr-2"></i>
@@ -305,7 +305,7 @@
           </div>
         </li>
         <!-- Активность -->
-        <li class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('history')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'activity-user-index'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-history text-black mr-2"></i>

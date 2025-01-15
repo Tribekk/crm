@@ -475,7 +475,8 @@ const router = new Router({
         component: SettingsIndex,
         redirect: {name: "settings-view-profile"},
         meta: {
-          title: "Настройки"
+          title: "Настройки",
+          permissions: ["setting"]
         },
         children: [
           {
@@ -597,7 +598,8 @@ const router = new Router({
         path: "/roles",
         component: Roles,
         meta: {
-          title: "Роли"
+          title: "Роли",
+          permissions: ["role.read"]
         }
       },
       {
@@ -605,7 +607,8 @@ const router = new Router({
         path: "/roles/create",
         component: SingleRole,
         meta: {
-          title: "Создание новой роли"
+          title: "Создание новой роли",
+          permissions: ["role.write"]
         }
       },
       {
@@ -613,7 +616,8 @@ const router = new Router({
         path: "/roles/:id",
         component: SingleRole,
         meta: {
-          title: "Редактирование роли"
+          title: "Редактирование роли",
+          permissions: ["role.write"]
         }
       },
       {
@@ -622,7 +626,7 @@ const router = new Router({
         component: Properties,
         meta: {
           title: "Настройки",
-          permissions: ["project-setting.read"],
+          permissions: ["setting"]
         },
       },
       {
@@ -631,7 +635,7 @@ const router = new Router({
         component: Directories,
         meta: {
           title: "Справочники",
-          permissions: ["project-setting.read"],
+          permissions: ["directory.read"]
         },
       },
       {
@@ -640,8 +644,8 @@ const router = new Router({
         component: DirectorDepartments,
         meta: {
           title: "Отделы",
-          permissions: ["project-setting.read"],
-          parents: ['project-directories']
+          parents: ['project-directories'],
+          permissions: ["directory.read"]
         },
       },
       {
@@ -650,8 +654,8 @@ const router = new Router({
         component: DirectoryTaskTypes,
         meta: {
           title: "Типы задач",
-          permissions: ["project-setting.read"],
-          parents: ['project-directories']
+          parents: ['project-directories'],
+          permissions: ["directory.read"]
         },
       },
       {
@@ -733,6 +737,7 @@ const router = new Router({
         component: ActivityUserIndex,
         meta: {
           title: "Активность пользователей",
+          permissions: ["history"]
         }
       },
       {
@@ -850,6 +855,7 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'Организации',
+          permissions: ["broker.read"]
         },
       },
       {
@@ -860,6 +866,7 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'Данные организации',
+          permissions: ["broker.read"]
         },
         children: [
           {
@@ -983,6 +990,7 @@ const router = new Router({
         meta: {
           auth: true,
           title: "Победители",
+          permissions: ["broker.read"]
         }
       },
       {
@@ -993,6 +1001,7 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'Данные по победе',
+          permissions: ["broker.read"]
         },
         children: [
           {
@@ -1014,6 +1023,7 @@ const router = new Router({
         component: Analytics,
         meta: {
           title: "Аналитика",
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1022,7 +1032,8 @@ const router = new Router({
         component: AnalyticsCreatedBids,
         meta: {
           title: "Созданные заявки",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1031,7 +1042,8 @@ const router = new Router({
         component: AnalyticsIssuedBg,
         meta: {
           title: "Выданные гарантии",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1040,7 +1052,8 @@ const router = new Router({
         component: AnalyticsAdvertisingTraffic,
         meta: {
           title: "Рекламный трафик",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1049,7 +1062,8 @@ const router = new Router({
         component: AnalyticsPL,
         meta: {
           title: "P&L",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1058,7 +1072,8 @@ const router = new Router({
         component: AnalyticsRevenue,
         meta: {
           title: "Еженедельный отчет по выручке",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1067,7 +1082,8 @@ const router = new Router({
         component: ConsolidatedBanks,
         meta: {
           title: "Сводный отчет по банкам",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1076,7 +1092,8 @@ const router = new Router({
         component: InternshipEffectiveness,
         meta: {
           title: "Эффективность стажировки",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1085,7 +1102,8 @@ const router = new Router({
         component: MonitoringTaskExecutionTime,
         meta: {
           title: "Мониторинг времени выполнения задач",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1094,7 +1112,8 @@ const router = new Router({
         component: MonitoringClosedTask,
         meta: {
           title: "Контроль закрытых аналитиком задач",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1103,7 +1122,8 @@ const router = new Router({
         component: PlanFact,
         meta: {
           title: "План/факт",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1112,7 +1132,8 @@ const router = new Router({
         component: ProductionStandardHours,
         meta: {
           title: "Выработка нормы часов за месяц",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
       {
@@ -1121,7 +1142,8 @@ const router = new Router({
         component: TaskEfficiency,
         meta: {
           title: "Эффективность задач, поставленных ОП в ОА",
-          parents: ['analytics']
+          parents: ['analytics'],
+          permissions: ["analytic.read"]
         },
       },
 

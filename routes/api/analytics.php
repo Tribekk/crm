@@ -5,7 +5,7 @@ use App\Modules\Analytics\Http\Controllers\DesktopController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
-    Route::prefix('analytics')->name('analytics.')->group(function () {
+    Route::prefix('analytics')->middleware(['can:analytic.read'])->name('analytics.')->group(function () {
         Route::get('/created-bids', [AnalyticsController::class, 'getCreatedBids'])->name('created-bids');
         Route::get('/created-bids/report', [AnalyticsController::class, 'getCreatedBidsReport'])->name('created-bids.report');
         Route::get('/issued-bg', [AnalyticsController::class, 'getIssuedBg'])->name('issued-bg');

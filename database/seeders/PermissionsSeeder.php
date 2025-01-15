@@ -18,9 +18,17 @@ class PermissionsSeeder extends Seeder
     {
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
+        Permission::firstOrCreate(['name' => 'broker.read', 'section' => 'Интеграции']);
+        Permission::firstOrCreate(['name' => 'analytic.read', 'section' => 'Аналитика']);
         Permission::firstOrCreate(['name' => 'user.read', 'section' => 'Пользователи']);
         Permission::firstOrCreate(['name' => 'user.write', 'section' => 'Пользователи']);
         Permission::firstOrCreate(['name' => 'user.auth', 'section' => 'Пользователи']);
+        Permission::firstOrCreate(['name' => 'role.read', 'section' => 'Роли и привилегии']);
+        Permission::firstOrCreate(['name' => 'role.write', 'section' => 'Роли и привилегии']);
+        Permission::firstOrCreate(['name' => 'directory.read', 'section' => 'Справочники']);
+        Permission::firstOrCreate(['name' => 'directory.write', 'section' => 'Справочники']);
+        Permission::firstOrCreate(['name' => 'setting', 'section' => 'Настройки']);
+        Permission::firstOrCreate(['name' => 'history', 'section' => 'Логи']);
 
         $role = Role::firstOrCreate(['name' => 'Администратор']);
         $role->givePermissionTo(Permission::all());

@@ -20,19 +20,20 @@
         <tr v-for="type in types">
           <td class="w-full">{{ type.title }}</td>
           <td>
-            <yo-button @click="showConfirmRemoval(type)" label="Удалить"/>
+            <yo-button v-if="$store.getters['user/hasPermission']('directory.write')" @click="showConfirmRemoval(type)" label="Удалить"/>
           </td>
         </tr>
         </tbody>
       </table>
       <div v-else class="alert alert-warning">
         Справочник типов задач пуст.
-        <span class="text-underline cursor-pointer" @click="showAddTaskTypeModal">
+        <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer" @click="showAddTaskTypeModal">
           Добавить тип задачи
         </span>
       </div>
       <div class="text-right">
         <yo-button
+          v-if="$store.getters['user/hasPermission']('directory.write')"
           @click="showAddTaskTypeModal"
           class-list="btn-primary"
           label="Добавить новый тип задачи"

@@ -6,7 +6,6 @@
       </label>
       <template>
         <button
-          v-if="userRoleIsAdmin"
           class="flex btn btn-sm btn-light mt-1"
           v-tooltip="{content: bid.managerFio ? 'Изменить менеджера' : 'Назначить менеджера'}"
           @click="selectManager()"
@@ -24,7 +23,6 @@
       </label>
       <template>
         <button
-          v-if="userRoleIsAdmin"
           class="flex btn btn-sm btn-light mt-1"
           v-tooltip="{content:'Изменить агента'}"
           @click="selectAgent()"
@@ -57,28 +55,6 @@ export default {
       },
     },
   },
-  computed: {
-    userRoleIsAdmin() {
-      return this.$store.getters['user/role'].includes('Администратор')
-        || this.$store.getters['user/role'].includes('Администратор +');
-    },
-    managers() {
-      return this.$store.getters['managersDirectory'].map(item => {
-        return {
-          value: item.id,
-          title: item.fio,
-        };
-      });
-    },
-    agents() {
-      return this.$store.getters['agentsDirectory'].map(item => {
-        return {
-          value: item.id,
-          title: item.fio,
-        };
-      });
-    },
-  },
   data() {
     return {
       showModal: false,
@@ -91,7 +67,7 @@ export default {
         message: 'Выберите менеджера заявки',
         confirmText: 'Сохранить',
         declineText: 'Отменить',
-        options: this.managers,
+        options: [],
         value: this.bid.manager_id,
         confirmHandler: (managerId) => {
           ApiManagerService.changeBidManager(this.bid.id, managerId);
@@ -100,7 +76,7 @@ export default {
           this.$store.commit('bid/fillBid', {
             ...this.$store.getters['bid/bid'],
             manager_id: managerId,
-            managerFio: this.managerFio(managerId),
+            managerFio: managerId,
           });
         },
       });
@@ -111,7 +87,7 @@ export default {
         message: 'Выберите агента заявки',
         confirmText: 'Сохранить',
         declineText: 'Отменить',
-        options: this.agents,
+        options: [],
         value: this.bid.user_id,
         confirmHandler: (agentId) => {
           ApiManagerService.changeBidAgent(this.bid.id, agentId);
@@ -120,18 +96,10 @@ export default {
           this.$store.commit('bid/fillBid', {
             ...this.$store.getters['bid/bid'],
             user_id: agentId,
-            userFio: this.agentFio(agentId),
+            userFio: agentId,
           });
         },
       });
-    },
-    managerFio(id) {
-      const manager = this.$store.getters['managersDirectory'].find(item => item.id === id);
-      return manager ? manager.fio : null;
-    },
-    agentFio(id) {
-      const agent = this.$store.getters['agentsDirectory'].find(item => item.id === id);
-      return agent ? agent.fio : null;
     },
   },
 }

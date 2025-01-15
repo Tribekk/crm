@@ -4,7 +4,7 @@
       <div>
         <h1 class="inline-block vertical-align-middle">Роли</h1>
       </div>
-      <div class="text-right">
+      <div v-if="$store.getters['user/hasPermission']('role.write')" class="text-right">
         <router-link :to="{name:'role-create'}" class="btn btn-outline-primary ">
           <i class="pi pi-user-plus mr-2"/>
           Роль
@@ -49,7 +49,7 @@
                   <div>{{ role.name }}</div>
                 </td>
                 <td>
-                  <div class="flex items-center justify-end">
+                  <div v-if="$store.getters['user/hasPermission']('role.write')" class="flex items-center justify-end">
                     <router-link :to="{name: 'single-role', params: {id: role.id} }" class="btn btn-outline-primary ">
                       Изменить
                     </router-link>

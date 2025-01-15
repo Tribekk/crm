@@ -8,6 +8,8 @@ use App\Enums\GenderEnum;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class UserSeeder extends Seeder
 {
@@ -18,6 +20,9 @@ class UserSeeder extends Seeder
 
     private function createAdmin(): void
     {
+        $role = Role::firstOrCreate(['name' => 'Администратор']);
+        $role->givePermissionTo(Permission::all());
+
         $superAdmin = User::updateOrCreate(
             [
                 'email' => 'admin@fkcbg.ru',
@@ -34,6 +39,6 @@ class UserSeeder extends Seeder
                 'password' => '1123443255',
             ]
         );
-        $superAdmin->assignRole('Администратор +');
+        $superAdmin->assignRole($role);
     }
 }

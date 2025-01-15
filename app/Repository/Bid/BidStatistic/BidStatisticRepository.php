@@ -62,16 +62,14 @@ class BidStatisticRepository extends BaseAbstract
                 $query->orWhere('bid_principal_users.user_id', '=', $this->user->id);
             });
         } elseif ($this->user->type === UserTypeEnum::TYPE_EMPLOYEE()->getValue()) {
-            if (!$this->user->hasRole('Администратор +') && !$this->user->hasRole('Администратор')) {
-                $this->query->join('agent_users', 'bids.user_id', '=', 'agent_users.user_id');
-                $this->query->where(function (EloquentBuilder $query) {
-                    $query->where('bids.manager_id', '=', $this->user->id);
-                    $query->orWhere(function (EloquentBuilder $subQuery) {
-                        $subQuery->whereNull('bids.manager_id');
-                        $subQuery->where('agent_users.manager_id', '=', $this->user->id);
-                    });
+            $this->query->join('agent_users', 'bids.user_id', '=', 'agent_users.user_id');
+            $this->query->where(function (EloquentBuilder $query) {
+                $query->where('bids.manager_id', '=', $this->user->id);
+                $query->orWhere(function (EloquentBuilder $subQuery) {
+                    $subQuery->whereNull('bids.manager_id');
+                    $subQuery->where('agent_users.manager_id', '=', $this->user->id);
                 });
-            }
+            });
         }
 
         return $this;

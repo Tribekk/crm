@@ -20,7 +20,7 @@
         <tr v-for="department in departments">
           <td class="w-full">{{ department.title }}</td>
           <td>
-            <div class="flex items-center">
+            <div v-if="$store.getters['user/hasPermission']('directory.write')" class="flex items-center">
               <yo-button @click="showEditDepartmentModal(department)" label="Изменить" class="mr-2"/>
               <yo-button @click="showConfirmRemoval(department)" label="Удалить"/>
             </div>
@@ -30,11 +30,11 @@
       </table>
       <div class="alert alert-secondary mt-4" v-else>
         Справочник отделов пуст.
-        <span class="text-underline cursor-pointer" @click="showAddDepartmentModal">
+        <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer" @click="showAddDepartmentModal">
           Добавить отдел
         </span>
       </div>
-      <div class="text-right">
+      <div v-if="$store.getters['user/hasPermission']('directory.write')" class="text-right">
         <yo-button
           @click="showAddDepartmentModal"
           class-list="btn-primary"

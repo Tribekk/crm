@@ -37,13 +37,6 @@ export default {
     }
     return false;
   },
-  hasRole: state => role => {
-    if (!state.role || !role) return false
-    if (typeof role === "string") {
-      return state.role.indexOf(role) !== -1
-    }
-    return state.role.filter(x => role.includes(x)).length > 0;
-  },
   hasPermission: state => permission => {
     if (!state.permissions || !permission) return false
     if (typeof permission === "string") {

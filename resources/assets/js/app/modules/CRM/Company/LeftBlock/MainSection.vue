@@ -93,7 +93,7 @@
 
     <!-- Контактные данные -->
     <template v-if="!isNewCompany">
-      <div v-if="userRoleIsAdmin" class="mt-2 text-right p-2">
+      <div class="mt-2 text-right p-2">
         <yo-button
           @click="deleteCrmCompany"
           label="Удалить компанию"
@@ -225,10 +225,6 @@ export default {
       isCompanyModified: 'company/isCompanyModified',
       assignableUsers: 'company/assignableUsers',
     }),
-    userRoleIsAdmin() {
-      return this.$store.getters['user/role'].includes('Администратор')
-        || this.$store.getters['user/role'].includes('Администратор +');
-    },
     isNewCompany() {
       return this.$route.name === 'crm-new-company'
     },

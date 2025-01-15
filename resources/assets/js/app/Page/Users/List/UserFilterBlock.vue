@@ -14,7 +14,7 @@
       </div>
       <div class="col-8">
         <div class="flex items-center justify-end flex-wrap gap-3">
-          <v-dropdown v-if="$store.getters['user/hasPermission']('users.role-read')">
+          <v-dropdown>
             <div class="filter-button filter-tag" :class="{'_active-filter':filter.roles.length > 0}">
               Роль <i class="pi pi-angle-down ml-2"/>
             </div>

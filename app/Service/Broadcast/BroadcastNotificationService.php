@@ -41,14 +41,6 @@ class BroadcastNotificationService
        if ($manager = $bid->getManager()) {
            $service->sendPrivateToFront($manager->id, $data);
        }
-
-       // Обновить у администраторов
-       Role::findByName('Администратор +', 'web')->users->each(function (User $user) use ($service, $data) {
-           $service->sendPrivateToFront($user->id, $data);
-       });
-       Role::findByName('Администратор', 'web')->users->each(function (User $user) use ($service, $data) {
-           $service->sendPrivateToFront($user->id, $data);
-       });
    }
 
     /**

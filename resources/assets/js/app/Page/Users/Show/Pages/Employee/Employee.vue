@@ -130,7 +130,7 @@ export default {
   },
   computed: {
     isEditable() {
-      return this.$store.getters['user/hasPermission'](['users.update'])
+      return this.$store.getters['user/hasPermission'](['user.write'])
     },
     departments() {
       return this.rawDepartments.map(item => ({label: item.title, value: item.id}))

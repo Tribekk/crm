@@ -64,7 +64,6 @@
     <div class="items-center border-t p-5">
       <div>
         <input
-          v-if="canChangePaidStatus"
           v-model="act.is_accepted"
           @change="toggleAcceptedStatus(key)"
           type="checkbox"
@@ -78,7 +77,6 @@
       </div>
       <div class="mt-2">
         <input
-          v-if="canChangePaidStatus"
           v-model="act.is_paid"
           @change="togglePaidStatus(key)"
           type="checkbox"
@@ -123,9 +121,6 @@ export default {
     ...mapGetters('user', ['hasPermission']),
     download() {
       return AgentActsService.download(this.act.id);
-    },
-    canChangePaidStatus() {
-      return this.hasPermission('agent-acts.update-paid');
     },
   },
   methods: {

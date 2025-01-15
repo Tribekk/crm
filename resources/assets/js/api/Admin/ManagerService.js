@@ -30,16 +30,4 @@ export default class ManagerService {
       return Promise.reject(error.response ?? null);
     });
   }
-
-  /**
-   * Получить всех кураторов
-   * @returns {Promise<unknown>}
-   */
-  static async getAll() {
-    return await Server.get('/managers').then(response => {
-      return Promise.resolve(response.data.data);
-    }).catch((error) => {
-      return Promise.reject(error.response ?? null);
-    });
-  }
 }

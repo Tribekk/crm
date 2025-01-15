@@ -33,11 +33,5 @@ export default {
       showModal: false,
     };
   },
-  methods: {
-    managerFio(id) {
-      const manager = this.$store.getters['managersDirectory'].find(item => item.id === id);
-      return manager ? manager.fio : null;
-    },
-  },
 }
 </script>

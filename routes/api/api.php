@@ -23,14 +23,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
 
-    Route::prefix('roles')
+    Route::prefix('roles')->middleware(['can:role.read'])
         ->group(static function () {
             Route::get('/', [RoleController::class, 'index']);
-            Route::post('/', [RoleController::class, 'store']);
+            Route::post('/', [RoleController::class, 'store'])->middleware(['can:role.write']);
             Route::prefix('{role}')->name('role.')->group(function () {
                 Route::get('/', [RoleController::class, 'get'])->name('get');
-                Route::put('/', [RoleController::class, 'update'])->name('update');
-                Route::delete('/', [RoleController::class, 'destroy'])->name('destroy');
+                Route::put('/', [RoleController::class, 'update'])->name('update')->middleware(['can:role.write']);
+                Route::delete('/', [RoleController::class, 'destroy'])->name('destroy')->middleware(['can:role.write']);
             });
         });
 
@@ -90,9 +90,9 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             });
         });
 
-    Route::prefix('logs')
+    Route::prefix('logs')->middleware(['can:history'])
         ->group(static function () {
-            Route::get('/activity/users', [LogActivityUserController::class, 'index'])->middleware(['can:log-activity.read']);
+            Route::get('/activity/users', [LogActivityUserController::class, 'index']);
         });
 
     Route::prefix('directory')
@@ -134,7 +134,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             });
     });
 
-    Route::prefix('broker')->group(function () {
+    Route::prefix('broker')->middleware(['can:broker.read'])->group(function () {
         Route::post('companies', [CompaniesController::class, 'index']);
         Route::get('company/find/{inn}/{ogrn?}', [CompaniesController::class, 'find']);
         Route::prefix('company')
@@ -174,19 +174,19 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::get('departments', [DepartmentController::class, 'index'])->name('departments.index');
     Route::prefix('department')->name('department.')->group(function () {
-        Route::post('/', [DepartmentController::class, 'create'])->name('create');
+        Route::post('/', [DepartmentController::class, 'create'])->name('create')->middleware(['can:directory.write']);
         Route::prefix('{department}')->group(function () {
-            Route::patch('/', [DepartmentController::class, 'update'])->name('update');
-            Route::delete('/', [DepartmentController::class, 'delete'])->name('delete');
+            Route::patch('/', [DepartmentController::class, 'update'])->name('update')->middleware(['can:directory.write']);
+            Route::delete('/', [DepartmentController::class, 'delete'])->name('delete')->middleware(['can:directory.write']);
         });
     });
 
     Route::get('task-types', [TaskTypesController::class, 'index'])->name('task-types.index');
     Route::prefix('task-type')->name('task-type.')->group(function () {
-        Route::post('', [TaskTypesController::class, 'create'])->name('create');
+        Route::post('', [TaskTypesController::class, 'create'])->name('create')->middleware(['can:directory.write']);
         Route::prefix('{taskType}')->group(function () {
-            Route::patch('', [TaskTypesController::class, 'update'])->name('update');
-            Route::delete('', [TaskTypesController::class, 'delete'])->name('delete');
+            Route::patch('', [TaskTypesController::class, 'update'])->name('update')->middleware(['can:directory.write']);
+            Route::delete('', [TaskTypesController::class, 'delete'])->name('delete')->middleware(['can:directory.write']);
         });
     });
 

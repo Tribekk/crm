@@ -50,17 +50,6 @@
                 class="switch warning_background"
             >
           </div>
-          <div v-if="isAdmin" class="p-5  flex items-center">
-            <div class="mr-auto">
-              Регистрация нового агента
-            </div>
-            <input
-                v-model="notifications.agent_registered"
-                @change="update('agent_registered', notifications.agent_registered)"
-                type="checkbox"
-                class="switch warning_background"
-            >
-          </div>
         </template>
 
         <modal ref="setStatusNotification">
@@ -109,10 +98,6 @@ export default {
   computed: {
     statusList() {
       return Object.values(BidStatusesForNotificationEnum);
-    },
-    isAdmin() {
-      return this.$store.getters['user/hasRole']('Администратор +')
-        || this.$store.getters['user/hasRole']('Администратор');
     },
   },
   methods: {

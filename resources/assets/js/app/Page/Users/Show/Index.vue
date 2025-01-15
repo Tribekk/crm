@@ -25,7 +25,7 @@
                 <div class="dropdown-menu">
                   <div class="dropdown-content">
                     <div
-                      v-if="$store.getters['user/hasPermission']('users.auth')"
+                      v-if="$store.getters['user/hasPermission']('user.auth')"
                       @click.prevent="getUserToken"
                       class="dropdown-item cursor-pointer"
                     >
@@ -61,7 +61,7 @@
             </router-link>
           </li>
           <li
-            v-if="user.type === userTypeEnum.TYPE_EMPLOYEE.key && ($store.getters['user/hasPermission']('users.permission-read') || $store.getters['user/hasPermission']('users.role-read'))"
+            v-if="user.type === userTypeEnum.TYPE_EMPLOYEE.key"
             class="nav-item"
           >
             <router-link

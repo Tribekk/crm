@@ -107,7 +107,7 @@
       </ul>
 
       <!-- Базы -->
-      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul v-if="$store.getters['user/hasPermission']('broker.read')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- База компаний -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
@@ -133,9 +133,9 @@
       </ul>
 
       <!-- Аналитика -->
-      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul v-if="$store.getters['user/hasPermission']('analytic.read')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- Аналитика -->
-        <li v-if="isAdmin" class="app-menu__navigation-list-item">
+        <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'analytics'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-chart-line text-black mr-2"></i>
@@ -231,7 +231,7 @@
 
       <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- Пользователи -->
-        <li v-if="$store.getters['user/hasPermission']('users.read')" class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('user.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'users-index'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-users text-black mr-2"></i>
@@ -242,7 +242,7 @@
           </div>
         </li>
         <!-- Роли -->
-        <li class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('role.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'roles'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-id-card text-black mr-2"></i>
@@ -264,7 +264,7 @@
           </div>
         </li>
         <!-- Справочники -->
-        <li v-if="isAdmin" class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('directory.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'project-directories'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-book text-black mr-2"></i>
@@ -294,7 +294,7 @@
           </div>
         </li>
         <!-- Настройки -->
-        <li v-if="isAdmin" class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('setting')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'project-properties'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-cog text-black mr-2"></i>
@@ -305,7 +305,7 @@
           </div>
         </li>
         <!-- Активность -->
-        <li class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('history')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'activity-user-index'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-history text-black mr-2"></i>
@@ -338,10 +338,6 @@ export default {
     }),
     hasCrmBoards() {
       return this.crmBoards.length > 0;
-    },
-    isAdmin() {
-      return this.$store.getters['user/hasRole']('Администратор +')
-        || this.$store.getters['user/hasRole']('Администратор');
     },
   },
   mounted() {

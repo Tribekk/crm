@@ -2,32 +2,30 @@
 
 namespace App\Models\Entity;
 
-use App\Helpers\Helper;
+use App\Enums\AccountingTypeEnum;
 use App\Enums\PersonTypeEnum;
+use App\Enums\PledgeTypeEnum;
+use App\Enums\TaxationSystemEnum;
+use App\Helpers\Helper;
+use App\Models\Base\Address;
 use App\Models\Bids\Bid;
-use App\Models\Contact;
-use App\Models\Traits\Contactable;
-use App\Models\User;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Model;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Person\CastAccountingType;
-use App\Models\Casts\Person\CastTaxationSystem;
-use App\Enums\TaxationSystemEnum;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\Base\Address;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasOneThrough;
-use App\Enums\AccountingTypeEnum;
-use App\Enums\PledgeTypeEnum;
 use App\Models\Casts\Person\CastExtraPledgeType;
-use Ramsey\Uuid\Uuid;
+use App\Models\Casts\Person\CastTaxationSystem;
+use App\Models\User;
 use Database\Factories\EntityFactory;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasOneThrough;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Ramsey\Uuid\Uuid;
 
 /**
  * Принципал
@@ -39,7 +37,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  * @property string|null                    $inn
  * @property string|null                    $kpp
  * @property string|null                    $type
- * @property string|null                    $addresss                                 TODO: Использовать legal_address
+ * @property string|null                    $address                                  TODO: Использовать legal_address
+ * @property string|null                    $egrul_status
  * @property string|null                    $egrul_status_name
  * @property string|null                    $status
  * @property string|null                    $date_end

@@ -1,6 +1,5 @@
 ## Стандартная установка
 
-
 ```shell
 cp .env.example .env
 ```

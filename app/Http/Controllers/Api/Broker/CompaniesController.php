@@ -4,12 +4,7 @@ namespace App\Http\Controllers\Api\Broker;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Broker\BorderCompanyRequest;
 use App\Http\Requests\Broker\CompanyRequest;
-use App\Http\Requests\Broker\FederalMessageDocumentDownloadRequest;
-use App\Http\Requests\Broker\FiaCompanyRequest;
-use App\Service\Entity\DoubleEntityService;
-use App\Service\ScoringFree\FreeScoring;
 use App\Source\Broker\BrokerSource;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;

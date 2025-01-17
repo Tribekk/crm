@@ -23,7 +23,6 @@ use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 
 /**
  * Class SendingMessages
@@ -41,6 +40,9 @@ class LeadSync extends Command
      */
     protected $signature = 'amo-crm-lead-sync';
 
+    private AmoCrmSource $source;
+    private BrokerSource $brokerSource;
+
     /**
      * The console command description.
      *
@@ -48,21 +50,18 @@ class LeadSync extends Command
      */
     protected $description = 'Синхронизация лидов, компаний, задач с АМО СРМ';
 
-    public function __construct(
-        private AmoCrmSource $source,
-        private BrokerSource $brokerSource
-    )
-    {
-        $this->source = new AmoCrmSource();
-        $this->brokerSource = new BrokerSource();
-        parent::__construct();
-    }
-
     /**
      * Execute the console command.
      */
     public function handle()
     {
+        try {
+            $this->source = new AmoCrmSource();
+            $this->brokerSource = new BrokerSource();
+        } catch (\Exception $exception) {
+            return;
+        }
+
         $page = 1;
         do {
             $response = $this->source->getLeads([
@@ -112,7 +111,7 @@ class LeadSync extends Command
                 if ($deal->amo_crm_updated_at && $updatedAt->equalTo($deal->amo_crm_updated_at)) {
                     continue;
                 }
-                $this->line("[LEAD SYNC] Обновляем сделку ID = {$lead->id}: \"{$lead->name}\"от "  . $createdAt->format('d.m.y H:i:s'));
+                $this->line("[LEAD SYNC] Обновляем сделку ID = {$lead->id}: \"{$lead->name}\"от " . $createdAt->format('d.m.y H:i:s'));
             }
 
             $deal->board_id = $board->id;

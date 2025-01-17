@@ -26,13 +26,14 @@ return new class extends Migration
                 creator_user_id = crm_deals.creator_user_id
             FROM crm_deals
             WHERE crm_deals.company_id = crm_companies.id");
-        $user = User::where('email', 'leliaoff@ya.ru')->first();
-        DB::update("UPDATE crm_companies SET responsible_user_id = ? WHERE responsible_user_id IS NULL", [
-            $user->id
-        ]);
-        DB::update("UPDATE crm_companies SET creator_user_id = ? WHERE creator_user_id IS NULL", [
-            $user->id
-        ]);
+        if ($user = User::where('email', 'leliaoff@ya.ru')->first()) {
+            DB::update("UPDATE crm_companies SET responsible_user_id = ? WHERE responsible_user_id IS NULL", [
+                $user->id
+            ]);
+            DB::update("UPDATE crm_companies SET creator_user_id = ? WHERE creator_user_id IS NULL", [
+                $user->id
+            ]);
+        }
         Schema::table('crm_companies', function (Blueprint $table) {
             $table->uuid('responsible_user_id')->comment('Ответственный за компанию')->change();
             $table->uuid('creator_user_id')->comment('Пользователь, создавший компанию')->change();

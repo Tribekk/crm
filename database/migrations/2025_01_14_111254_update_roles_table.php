@@ -27,6 +27,9 @@ return new class extends Migration
     {
         $roles = Role::all();
         foreach ($roles as $role) {
+            if (empty(self::RU[$role->name] ?? null)) {
+                continue;
+            }
             $role->name = self::RU[$role->name];
             $role->save();
         }
@@ -39,6 +42,9 @@ return new class extends Migration
     {
         $roles = Role::all();
         foreach ($roles as $role) {
+            if (empty(self::EN[$role->name] ?? null)) {
+                continue;
+            }
             $role->name = self::EN[$role->name];
             $role->save();
         }

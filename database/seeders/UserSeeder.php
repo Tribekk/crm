@@ -25,7 +25,7 @@ class UserSeeder extends Seeder
 
         $superAdmin = User::updateOrCreate(
             [
-                'email' => 'admin@fkcbg.ru',
+                'email' => 'leliaoff@ya.ru',
             ],
             [
                 'fio' => 'Полукова Елена Игоревна',
@@ -34,7 +34,7 @@ class UserSeeder extends Seeder
                 'middle_name' => 'Игоревна',
                 'gender' => GenderEnum::FEMALE,
                 'phone' => '+79608554569',
-                'email' => 'admin@fkcbg.ru',
+                'email' => 'leliaoff@ya.ru',
                 'type' => 'employee',
                 'password' => '1123443255',
             ]

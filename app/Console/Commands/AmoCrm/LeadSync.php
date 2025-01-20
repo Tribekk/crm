@@ -41,7 +41,7 @@ class LeadSync extends Command
      *
      * @var string
      */
-    protected $signature = 'amo-crm-lead-sync';
+    protected $signature = 'amo-crm-lead-sync {from} {to}';
 
     private AmoCrmSource $source;
     private BrokerSource $brokerSource;
@@ -75,7 +75,7 @@ class LeadSync extends Command
     /**
      * Execute the console command.
      */
-    public function handle()
+    public function handle(): void
     {
         try {
             $this->source = new AmoCrmSource();
@@ -84,10 +84,13 @@ class LeadSync extends Command
             return;
         }
 
+        $from = $this->argument('from') ? Carbon::parse($this->argument('from')) : Carbon::now()->addMonths(-1);
+        $to = $this->argument('to') ? Carbon::parse($this->argument('to')) : Carbon::now();
+
         $page = 1;
         do {
             $response = $this->source->getLeads([
-                'filter' => ['created_at' => ['from' => Carbon::now()->addMonths(-1)->timestamp]],
+                'filter' => ['created_at' => ['from' => $from->timestamp, 'to' => $to->timestamp]],
                 'order' => ['created_at' => ['desc']],
                 'page' => $page
             ]);

@@ -36,7 +36,7 @@ class UserSeeder extends Seeder
                 'phone' => '+79608554569',
                 'email' => 'leliaoff@ya.ru',
                 'type' => 'employee',
-                'password' => '1123443255',
+                'password' => 'pHl?k9U1!f4A',
             ]
         );
         $superAdmin->assignRole($role);

@@ -273,8 +273,9 @@ class LeadSync extends Command
         $user->first_name = $name['firstName'];
         $user->email = $response->email;
         $user->type = UserTypeEnum::TYPE_EMPLOYEE;
-        $user->password = Hash::make('1123443255');
+        $user->password = Hash::make('pHl?k9U1!f4A');
         $user->amo_crm_id = $amoCrmId;
+        $user->is_blocked = true;
         $user->save();
 
         return $user;
@@ -374,7 +375,7 @@ class LeadSync extends Command
             $user->first_name = $name['firstName'];
             $user->email = "user-{$count}@temp.ru";
             $user->type = UserTypeEnum::TYPE_EMPLOYEE;
-            $user->password = Hash::make('1123443255');
+            $user->password = Hash::make('pHl?k9U1!f4A');
             $user->save();
         }
         return $user->id;

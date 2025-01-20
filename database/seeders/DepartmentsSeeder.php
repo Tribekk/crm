@@ -13,22 +13,22 @@ class DepartmentsSeeder extends Seeder
     public function run(): void
     {
         $data = [
-            'Руководитель',
-            'Отдел Аналитики',
-            'Отдел Тани Боровковой',
-            'Отдел Дарьина Паши',
-            'Отдел Долговой Алины',
-            'Отдел Шпортало Анастасии',
-            'Отдел Лосевой Юлии',
-            'Отдел Ральниковой Дарьи',
+            ['title' => 'Руководитель', 'is_analysts' => false, 'is_managers' => false],
+            ['title' => 'Отдел Аналитики', 'is_analysts' => false, 'is_managers' => false],
+            ['title' => 'Отдел Тани Боровковой', 'is_analysts' => false, 'is_managers' => false],
+            ['title' => 'Отдел Дарьина Паши', 'is_analysts' => false, 'is_managers' => false],
+            ['title' => 'Отдел Долговой Алины', 'is_analysts' => false, 'is_managers' => false],
+            ['title' => 'Отдел Шпортало Анастасии', 'is_analysts' => false, 'is_managers' => false],
+            ['title' => 'Отдел Лосевой Юлии', 'is_analysts' => false, 'is_managers' => false],
+            ['title' => 'Отдел Ральниковой Дарьи', 'is_analysts' => false, 'is_managers' => false],
+            ['title' => 'Отдел Кашкаровой Натальи', 'is_analysts' => false, 'is_managers' => false],
         ];
 
-        foreach ($data as $title) {
-            if (Department::query()->where('title', $title)->exists()) {
+        foreach ($data as $item) {
+            if (Department::query()->where('title', $item['title'])->exists()) {
                 continue;
             }
-
-            (new DepartmentFactory())->create(['title' => $title]);
+            (new DepartmentFactory())->create($item);
         }
     }
 }

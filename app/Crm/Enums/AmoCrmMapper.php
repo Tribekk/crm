@@ -48,7 +48,7 @@ class AmoCrmMapper
     /**
      * @param string|null $name
      *
-     * @return DealClientType
+     * @return DealClientType|null
      */
     public static function getClientType(?string $name): DealClientType|null
     {

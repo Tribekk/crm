@@ -53,6 +53,7 @@ use Illuminate\Support\Collection;
  * @property ?Carbon                       $amo_crm_updated_at       Дата обновления из АМО СРМ
  * @property ?string                       $issued_channel           Канал выдачи выдачи
  * @property ?string                       $profile_type             ЛК выдачи
+ * @property ?string                       $note                     Примечание клиента
  *
  * @property-read CrmCompany               $company
  * @property-read CrmBoard                 $board

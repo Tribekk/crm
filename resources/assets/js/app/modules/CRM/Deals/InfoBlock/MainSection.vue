@@ -18,6 +18,10 @@
           placeholder="Введите наименование"
         />
       </div>
+      <div class="col-span-1 text-gray-400" v-if="!!deal.note">Примечание</div>
+      <div class="col-span-2" v-if="!!deal.note">
+        <span class="text-sm text-gray-400">{{ deal.note }}</span>
+      </div>
       <div class="col-span-1 text-gray-400">
         Ответственный
       </div>

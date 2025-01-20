@@ -10,7 +10,6 @@ use App\Crm\Modules\Deal\Dto\SaveDeal\Contact as ContactDto;
 use App\Crm\Modules\Deal\Events\CompanyCreated;
 use App\Crm\Modules\Deal\Events\CompanyUpdated;
 use App\Jobs\CompanyFullData;
-use App\Jobs\CompanyFullDataJobold;
 use App\Models\Contact;
 use App\Crm\Models\CrmEntity as Entity;
 

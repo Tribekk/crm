@@ -7,12 +7,14 @@ use App\Crm\Enums\AmoCrmMapper;
 use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
+use App\Crm\Models\CrmComment;
 use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealCommission;
 use App\Crm\Models\CrmEntity;
 use App\Enums\UserTypeEnum;
 use App\Helpers\Helper;
+use App\Jobs\CompanyFullData;
 use App\Models\Contact;
 use App\Models\Department;
 use App\Models\Entity\Entity;
@@ -23,6 +25,7 @@ use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Class SendingMessages
@@ -50,6 +53,25 @@ class LeadSync extends Command
      */
     protected $description = 'Синхронизация лидов, компаний, задач с АМО СРМ';
 
+    private array $fields = [
+        'Номер закупки',
+        'Сумма банковской гарантии',
+        'Сумма кредита',
+        'Причина отказа',
+        'Был в аналитике?',
+        'Примечание',
+        'ИНН компании',
+        'ИНН',
+        'Телефон',
+        'Email',
+        'Тип клиента',
+        'Вид БГ',
+        'Источник',
+        'Менеджер',
+        'Отдел',
+    ];
+    private array $unusedFields = [];
+
     /**
      * Execute the console command.
      */
@@ -74,6 +96,8 @@ class LeadSync extends Command
             $this->parseLeads(collect($response->_embedded->leads ?? []));
             $page += 1;
         } while ($leads->isNotEmpty());
+
+        Log::debug('Есть еще такие поля: ' . PHP_EOL, $this->unusedFields);
     }
 
     /**
@@ -84,6 +108,9 @@ class LeadSync extends Command
     private function parseLeads(Collection $leads): void
     {
         foreach ($leads as $lead) {
+
+            // База-Лиды не переносим вообще
+            if ($lead->pipeline_id === 7350194) continue;
 
             $updatedAt = $lead->updated_at ? Carbon::parse($lead->updated_at) : Carbon::now();
             $createdAt = $lead->created_at ? Carbon::parse($lead->created_at) : Carbon::now();
@@ -152,6 +179,31 @@ class LeadSync extends Command
             $commission->budget_company = $lead->price;
             $commission->save();
 
+            $comments = $this->getFieldValues($lead, 'Примечание');
+            if (!$comments->isEmpty()) {
+                foreach ($comments as $comment) {
+                    $value = collect($comment->values ?? [])->first();
+                    if (empty($value->value ?? null)) {
+                        continue;
+                    }
+                    CrmComment::create([
+                        'user_id' => $responsibleUser->id,
+                        'message' => $value->value,
+                        'commentable_type' => CrmDeal::class,
+                        'commentable_id' => $deal->id,
+                    ]);
+                }
+            }
+
+            // Неиспользуемые поля
+            $unused = collect($lead->custom_fields_values)
+                ->filter(fn($field) => !in_array($field->field_name, $this->fields) && !in_array($field->field_name, $this->unusedFields))
+                ->pluck('field_name')
+                ->toArray();
+            if (!empty($unused)) {
+                $this->unusedFields = array_merge($this->unusedFields, $unused);
+            }
+
             $this->line(PHP_EOL);
         }
     }
@@ -172,11 +224,15 @@ class LeadSync extends Command
         }
 
         $inn = $this->getFieldValue($response, 'ИНН компании');
+        if (empty($inn)) {
+            $inn = $this->getFieldValue($response, 'ИНН');
+        }
 
         $company = CrmCompany::where('inn', $inn)->first();
         if ($company) {
             $company->amo_crm_id = $amoCrmId;
             $company->save();
+            CompanyFullData::dispatch($company);
             return $company;
         }
 
@@ -232,6 +288,7 @@ class LeadSync extends Command
         $company->creator_user_id = $creatorUser->id ?? $responsibleUser->id;
         $company->amo_crm_id = $amoCrmId;
         $company->save();
+        CompanyFullData::dispatch($company);
 
         return $company;
     }
@@ -402,12 +459,23 @@ class LeadSync extends Command
     }
 
     /**
-     * @param $lead
-     * @param $fieldName
+     * @param $item
+     * @param string $fieldName
+     *
+     * @return Collection
+     */
+    private function getFieldValues($item, string $fieldName): Collection
+    {
+        return collect($item->custom_fields_values)->filter(fn($field) => $field->field_name === $fieldName);
+    }
+
+    /**
+     * @param $item
+     * @param string $fieldName
      *
      * @return string|null
      */
-    private function getFieldValue($item, $fieldName): ?string
+    private function getFieldValue($item, string $fieldName): ?string
     {
         $field = collect($item->custom_fields_values)->first(fn($field) => $field->field_name === $fieldName);
         $value = collect($field->values ?? [])->first();

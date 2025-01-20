@@ -238,7 +238,8 @@ class LeadSync extends Command
         if (empty($inn)) {
             $inn = $this->getFieldValue($response, 'ИНН');
         }
-        $inn = $inn[0];
+        $inn = explode("/", $inn);
+        $inn = $inn[0] ?? '';
 
         if (!(strlen($inn) === 10 || strlen($inn) === 12)) {
             return null;

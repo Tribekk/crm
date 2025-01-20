@@ -4,6 +4,7 @@ namespace App\Console\Commands\AmoCrm;
 
 use App\Crm\Enums\ActiveClientState;
 use App\Crm\Enums\AmoCrmMapper;
+use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
@@ -59,12 +60,15 @@ class LeadSync extends Command
         'Сумма кредита',
         'Причина отказа',
         'Был в аналитике?',
+        'Заявка в отделе аналитики',
         'Примечание',
+        'Данные опросника',
         'ИНН компании',
         'ИНН',
         'Телефон',
         'Email',
         'Тип клиента',
+        'Была оплата?',
         'Вид БГ',
         'Источник',
         'Менеджер',
@@ -166,11 +170,15 @@ class LeadSync extends Command
             $deal->refusal_reason = $this->getFieldValue($lead, 'Причина отказа');
             $deal->created_at = $createdAt;
             $deal->updated_at = $updatedAt;
-            $deal->has_been_in_analytics = $this->getFieldValue($lead, 'Был в аналитике?') ?? false;
+            $deal->has_been_in_analytics =
+                $this->getFieldValue($lead, 'Был в аналитике?')
+                ?? $this->getFieldValue($lead, 'Заявка в отделе аналитики')
+                ?? false;
             $deal->manager_user_id = $this->getManagerUserId($lead);
             $deal->department_id = $this->getDepartmentId($lead);
             $deal->amo_crm_id = $lead->id;
             $deal->amo_crm_updated_at = $updatedAt;
+            $deal->note = $this->getFieldValue($lead, 'Данные опросника') ?? null;
             $deal->save();
 
             $commission = $deal->commission;
@@ -229,6 +237,11 @@ class LeadSync extends Command
         $inn = $this->getFieldValue($response, 'ИНН компании');
         if (empty($inn)) {
             $inn = $this->getFieldValue($response, 'ИНН');
+        }
+        $inn = $inn[0];
+
+        if (!(strlen($inn) === 10 || strlen($inn) === 12)) {
+            return null;
         }
 
         $company = CrmCompany::where('inn', $inn)->first();
@@ -381,7 +394,8 @@ class LeadSync extends Command
     {
         $clientType = AmoCrmMapper::getClientType($this->getFieldValue($lead, 'Тип клиента'));
         if (!$clientType) {
-            return null;
+            $value = $this->getFieldValue($lead, 'Была оплата?') ?? false;
+            $clientType = $value ? DealClientType::PAYMENT_PERFORMED : DealClientType::NEW_CLIENT;
         }
         return $clientType->value;
     }

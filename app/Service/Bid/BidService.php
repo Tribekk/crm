@@ -5,28 +5,26 @@ declare(strict_types=1);
 namespace App\Service\Bid;
 
 use App\Enums\BidProcessingStatusEnum;
+use App\Enums\BidStatusEnum;
+use App\Enums\BidTagsEnum;
+use App\Enums\ContractTypeEnum;
 use App\Events\BidCreateEvent;
+use App\Http\Dto\Entity\CreateEntityDto;
 use App\Models\Bids\Bid;
-use App\Service\Bid\DataSpread\DataSpreader;
-use App\Service\Bid\Documents\BidDocumentService;
-use App\Service\Bid\Documents\BidOfferDocumentService;
-use App\Service\Bid\Updating\QuestionnaireBidUpdater;
-use App\Service\BidOffer\CommissionCalculateService;
-use Carbon\Carbon;
-use App\Models\User;
 use App\Models\Bids\Commission;
 use App\Models\Bids\ExtendedBid;
-use App\Enums\BidTagsEnum;
-use App\Enums\BidStatusEnum;
-use App\Enums\EntityTypeEnum;
-use App\Enums\ContractTypeEnum;
+use App\Models\User;
+use App\Service\Bid\Documents\BidDocumentService;
+use App\Service\Bid\Documents\BidOfferDocumentService;
+use App\Service\Bid\DTO\Base\BidSmallDTO;
+use App\Service\Bid\DTO\Create\BidDTO;
+use App\Service\Bid\Updating\QuestionnaireBidUpdater;
+use App\Service\BidOffer\CommissionCalculateService;
+use App\Service\Entity\EntityService;
+use Carbon\Carbon;
+use ClassTransformer\ClassTransformer;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Support\Facades\Log;
-use App\Service\Entity\EntityService;
-use ClassTransformer\ClassTransformer;
-use App\Service\Bid\DTO\Create\BidDTO;
-use App\Service\Entity\DTO\CreateEntity;
-use App\Service\Bid\DTO\Base\BidSmallDTO;
 use Modules\BidLogger\BidLog;
 use Throwable;
 
@@ -92,8 +90,7 @@ class BidService
         $bid = new Bid();
 
         $bid->user()->associate($user);
-        $principalData = ClassTransformer::transform(CreateEntity::class, $bidDTO->entity);
-        $principalData->type = EntityTypeEnum::TYPE_PRINCIPAL()->getValue();
+        $principalData = ClassTransformer::transform(CreateEntityDto::class, $bidDTO->entity);
         $principalEntity = (new EntityService())->create($principalData);
         $bid->principal()->associate($principalEntity);
 
@@ -111,8 +108,7 @@ class BidService
         );
 
         if ($this->bidCanHaveCustomer($smallDTO->contractType, $smallDTO->bidType)) {
-            $customerData = ClassTransformer::transform(CreateEntity::class, $bidDTO->customer);
-            $customerData->type = EntityTypeEnum::TYPE_CUSTOMER()->getValue();
+            $customerData = ClassTransformer::transform(CreateEntityDto::class, $bidDTO->customer);
             $customerEntity = (new EntityService())->create($customerData);
             $bid->customer()->associate($customerEntity);
         }

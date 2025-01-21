@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Service\Entity\DTO;
+namespace App\Http\Dto\Entity;
 
-use App\Enums\EntityTypeEnum;
-
-class CreateEntity
+class CreateEntityDto
 {
     public string $inn;
     public ?string $kpp;
@@ -14,6 +12,6 @@ class CreateEntity
     public ?string $phone = null;
     public ?string $fullName = null;
     public ?string $shortName = null;
-    public string $type;
     public ?string $regionCode;
+    public ?string $address;
 }

@@ -1,7 +1,19 @@
 <template>
   <div class="content">
     <div class="grid grid-cols-12 gap-6 mt-5">
-      <router-link :to="{name:'project-directories-departments'}" class="col-span-12 sm:col-span-6">
+      <router-link :to="{name:'directory-organizations'}" class="col-span-12 sm:col-span-6">
+        <div class="product-card">
+          <div class="product-card__content">
+            <h4 class="product-card__title">
+              Организации
+            </h4>
+            <div class="product-card__description">
+              <p>Настройте список ЮЛ и ИП</p>
+            </div>
+          </div>
+        </div>
+      </router-link>
+      <router-link :to="{name:'directory-departments'}" class="col-span-12 sm:col-span-6">
         <div class="product-card">
           <div class="product-card__content">
             <h4 class="product-card__title">
@@ -11,15 +23,9 @@
               <p>Настройте свой список отделов</p>
             </div>
           </div>
-          <img
-            src="@/images/illustrations/fill-profile.png"
-            alt=""
-            role="presentation"
-            class="product-card__image"
-          >
         </div>
       </router-link>
-      <router-link :to="{name:'project-directories-task-types'}" class="col-span-12 sm:col-span-6">
+      <router-link :to="{name:'directory-task-types'}" class="col-span-12 sm:col-span-6">
         <div class="product-card">
           <div class="product-card__content">
             <h4 class="product-card__title">
@@ -29,12 +35,6 @@
               <p>Список возможных типов задач</p>
             </div>
           </div>
-          <img
-            src="@/images/illustrations/bids.png"
-            alt=""
-            role="presentation"
-            class="product-card__image"
-          >
         </div>
       </router-link>
     </div>

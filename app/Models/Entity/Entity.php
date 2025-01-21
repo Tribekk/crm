@@ -30,7 +30,7 @@ use Ramsey\Uuid\Uuid;
 /**
  * Принципал
  *
- * @property integer                        $id                                       ID
+ * @property string                         $id                                       ID
  * @property string|null                    $full_name                                Полное наименование организации
  * @property string|null                    $short_name                               Сокращенное наименование организации
  * @property string|null                    $ogrn

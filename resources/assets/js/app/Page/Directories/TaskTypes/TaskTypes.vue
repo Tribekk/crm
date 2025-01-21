@@ -4,7 +4,7 @@
       <div class="full-width__inner">
         <div class="create-bid-dashboard">
           <div class="create-bid-dashboard-content">
-            <return-route route="project-directories" title="Список справочников"/>
+            <return-route route="directories" title="Список справочников"/>
           </div>
         </div>
       </div>

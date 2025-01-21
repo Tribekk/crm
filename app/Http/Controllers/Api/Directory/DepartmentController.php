@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\Department;
+namespace App\Http\Controllers\Api\Directory;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;

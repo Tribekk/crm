@@ -4,7 +4,7 @@
       <div class="full-width__inner">
         <div class="create-bid-dashboard">
           <div class="create-bid-dashboard-content">
-            <return-route route="project-directories"  title="Список справочников"/>
+            <return-route route="directories" title="Список справочников"/>
           </div>
         </div>
       </div>
@@ -30,7 +30,8 @@
       </table>
       <div class="alert alert-secondary mt-4" v-else>
         Справочник отделов пуст.
-        <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer" @click="showAddDepartmentModal">
+        <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer"
+              @click="showAddDepartmentModal">
           Добавить отдел
         </span>
       </div>
@@ -51,16 +52,14 @@
 </template>
 <script>
 
-import CreateProductHeader from "@app/Page/Bid/Create/_components/CreateProductHeader.vue";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
-import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
-import SingleDepartment from "@app/Page/ProjectSettings/Directories/Departments/SingleDepartment.vue";
+import SingleDepartment from "@app/Page/Directories/Departments/SingleDepartment.vue";
 
 export default {
   name: "Departments",
-  components: {SingleDepartment, ReturnRoute, CreateProductHeader},
+  components: {SingleDepartment, ReturnRoute},
   computed: {
     hasDepartments() {
       return this.departments.length > 0

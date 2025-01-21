@@ -381,7 +381,6 @@ export default {
     },
   },
   async created() {
-    await this.loadDirectoryBanks();
     if (this.isNewDeal && this.$route.params.company) {
       this.deal.company = {...this.$route.params.company};
     }
@@ -400,7 +399,6 @@ export default {
       DealProductType,
       IssuedPortal,
       companies: [],
-      directoryBanks: [],
     }
   },
   methods: {
@@ -418,9 +416,6 @@ export default {
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
-    async loadDirectoryBanks() {
-      this.directoryBanks = [];
-    },
     availableAgentUsers(agentId) {
       const selectedAgents = this.deal.agents.filter(a => !!a.agent_id && a.agent_id !== agentId).map(a => a.agent_id);
       return this.agentUsers.filter(a => !selectedAgents.includes(a.id));

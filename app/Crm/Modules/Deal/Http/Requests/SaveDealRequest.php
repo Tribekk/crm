@@ -89,6 +89,7 @@ class SaveDealRequest extends FormRequest
             'agents.*.commission' => ['nullable', 'numeric'],
             'agents.*.payment_status' => ['nullable', 'string', Rule::in(DealAgentPaymentStatus::plain())],
             'agents.*.removable' => ['nullable', 'boolean'],
+            'organizationId' => ['sometimes', 'string'],
         ];
     }
 

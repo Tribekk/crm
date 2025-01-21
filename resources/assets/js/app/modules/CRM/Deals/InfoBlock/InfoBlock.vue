@@ -34,6 +34,9 @@
       <!-- Основная информация -->
       <main-section v-if="section === 'main'"/>
 
+      <!-- Бухгалтерские документы -->
+      <accounting-documents-section v-if="section === 'accounting-documents'"/>
+
       <!-- Список файлов -->
       <files-section v-if="section === 'files'"/>
 
@@ -75,10 +78,12 @@ import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vue";
 import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
+import AccountingDocumentsSection from "@app/modules/CRM/Deals/InfoBlock/AccountingDocumentsSection.vue";
 
 export default {
   name: "InfoBlock",
   components: {
+    AccountingDocumentsSection,
     YoFinSection,
     DealStateSelect,
     FilesSection,
@@ -117,13 +122,17 @@ export default {
           title: 'Основная информация'
         },
         {
+          name: 'accounting-documents',
+          title: 'Бух. документы'
+        },
+        {
           name: 'files',
           title: 'Файлы: ' + this.dealAttachments.length
         },
-        {
-          name: 'yofin',
-          title: 'YoFin: ' + this.dealBids.length
-        },
+        // {
+        //   name: 'yofin',
+        //   title: 'YoFin: ' + this.dealBids.length
+        // },
       ];
     },
   },

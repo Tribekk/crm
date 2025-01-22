@@ -9,8 +9,7 @@ use App\Enums\DocumentTypeEnum;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Storage;
-use Modules\DocumentGenerator\CrmDealInvoiceDocxGenerator;
+use Modules\DocumentGenerator\CrmDeal\CrmDealInvoiceDocxGenerator;
 
 class DocumentsSeeder extends Seeder
 {
@@ -66,16 +65,16 @@ class DocumentsSeeder extends Seeder
             'type' => DocumentTypeEnum::INVOICE,
             'title' => 'Счет-фактура'
         ]);
-//        DocumentGenerator::updateOrCreate([
-//            'document_id' => $document->id,
-//            'template' => 'templates/invoice.docx',
-//            'generator' => CrmDealInvoiceDocxGenerator::class,
-//        ], [
-//            'document_id' => $document->id,
-//            'template' => 'templates/invoice.docx',
-//            'title' => 'Счет-фактура в формате .docx',
-//            'generator' => CrmDealInvoiceDocxGenerator::class,
-//            'extension' => 'docx',
-//        ]);
+        DocumentGenerator::updateOrCreate([
+            'document_id' => $document->id,
+            'template' => 'templates/invoice.docx',
+            'generator' => CrmDealInvoiceDocxGenerator::class,
+        ], [
+            'document_id' => $document->id,
+            'template' => 'templates/invoice.docx',
+            'title' => 'Счет-фактура в формате .docx',
+            'generator' => CrmDealInvoiceDocxGenerator::class,
+            'extension' => 'docx',
+        ]);
     }
 }

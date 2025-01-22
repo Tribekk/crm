@@ -1,11 +1,12 @@
 <?php
 
-namespace Modules\DocumentGenerator;
+namespace Modules\DocumentGenerator\CrmDeal;
 
 use App\Crm\Models\CrmDeal;
 use App\Models\DocumentGenerator;
+use Modules\DocumentGenerator\BaseDocxGenerator;
 
-class CrmDealInvoiceDocxGenerator extends BaseDocxGenerator
+class BaseCrmDealDocxGenerator extends BaseDocxGenerator
 {
     public function __construct(
         protected DocumentGenerator $template,
@@ -13,5 +14,6 @@ class CrmDealInvoiceDocxGenerator extends BaseDocxGenerator
     )
     {
         parent::__construct($template);
+        $this->fieldMapper = new FieldMapper($deal);
     }
 }

@@ -94,14 +94,14 @@ class Helper
         $fio = self::getFioClient($fullName);
 
         $str = '';
+        if ($fio['lastName']) {
+            $str .= sprintf('%s ', $fio['lastName']);
+        }
         if ($fio['firstName']) {
             $str .= mb_substr($fio['firstName'], 0, 1) . ".";
         }
         if ($fio['middleName']) {
             $str .= mb_substr($fio['middleName'], 0, 1) . ".";
-        }
-        if ($fio['lastName']) {
-            $str .= sprintf(' %s', $fio['lastName']);
         }
         return trim($str);
     }

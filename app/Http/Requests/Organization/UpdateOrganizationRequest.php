@@ -38,22 +38,23 @@ class UpdateOrganizationRequest extends CreateOrganizationRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string'],
-            'fullName' => ['required', 'string'],
-            'shortName' => ['nullable', 'string'],
-            'inn' => ['required', 'string', new InnRule()],
-            'ogrn' => ['required', 'string', new OgrnRule()],
+            'title' => ['sometimes', 'string'],
+            'fullName' => ['sometimes', 'string'],
+            'shortName' => ['sometimes', 'string'],
+            'inn' => ['sometimes', 'string', new InnRule()],
+            'kpp' => ['sometimes', 'string'],
+            'ogrn' => ['sometimes', 'string', new OgrnRule()],
             'address' => ['sometimes', 'string'],
-            'bankName' => ['nullable', 'string'],
-            'bankBik' => ['nullable', 'string'],
-            'bankAccountNumber' => ['nullable', 'string'],
-            'bankCorrespondentAccount' => ['nullable', 'string'],
-            'directorFirstName' => ['nullable', 'string'],
-            'directorLastName' => ['nullable', 'string'],
-            'directorMiddleName' => ['nullable', 'string'],
-            'directorInn' => ['nullable', 'string'],
-            'directorPosition' => ['nullable', 'string'],
-            'directorPowerDocumentName' => ['nullable', 'string'],
+            'bankName' => ['sometimes', 'string'],
+            'bankBik' => ['sometimes', 'string'],
+            'bankAccountNumber' => ['sometimes', 'string'],
+            'bankCorrespondentAccount' => ['sometimes', 'string'],
+            'directorFirstName' => ['sometimes', 'string'],
+            'directorLastName' => ['sometimes', 'string'],
+            'directorMiddleName' => ['sometimes', 'string'],
+            'directorInn' => ['sometimes', 'string'],
+            'directorPosition' => ['sometimes', 'string'],
+            'directorPowerDocumentName' => ['sometimes', 'string'],
         ];
     }
 }

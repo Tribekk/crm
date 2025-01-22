@@ -42,6 +42,7 @@ class CreateOrganizationRequest extends FormRequest
             'fullName' => ['required', 'string'],
             'shortName' => ['nullable', 'string'],
             'inn' => ['required', 'string', new InnRule()],
+            'kpp' => ['nullable', 'string'],
             'ogrn' => ['required', 'string', new OgrnRule()],
             'address' => ['nullable', 'string'],
             'bankName' => ['nullable', 'string'],

@@ -6,14 +6,13 @@ use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAccountingDocument;
 use App\Crm\Modules\Deal\Http\Requests\DealAccountingDocument\UploadRequest;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
-use App\Models\Document;
 use App\Models\DocumentGenerator;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Modules\DocumentGenerator\CrmDealInvoiceDocxGenerator;
+use Modules\DocumentGenerator\CrmDeal\CrmDealInvoiceDocxGenerator;
 
 class DealAccountingDocumentService
 {

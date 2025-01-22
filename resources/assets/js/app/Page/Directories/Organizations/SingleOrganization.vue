@@ -35,6 +35,11 @@
               class="mt-2"
             />
             <yo-input
+              label="КПП"
+              v-model="organization.kpp"
+              class="mt-2"
+            />
+            <yo-input
               label="ОГРН"
               v-model="organization.ogrn"
               class="mt-2"
@@ -184,6 +189,7 @@ export default {
         brokerId: company.id,
         title: company.short_name ?? company.full_name,
         ogrn: company.ogrn,
+        kpp: company.kpp,
         fullName: company.full_name ?? company.short_name,
         shortName: company.short_name ?? company.full_name,
         address: company.address?.str ?? null,

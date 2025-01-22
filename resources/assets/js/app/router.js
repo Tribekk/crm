@@ -48,9 +48,10 @@ let CreateCraudCredit = () => import ('@app/Page/Bid/Create/CreateCredit/CraudCr
 let EntitiesIndex = () => import ('@app/modules/Base/Entities/Index.vue');
 let EntityDetails = () => import ('@app/modules/Base/Entities/EntityDashboard/Index.vue');
 const Properties = () => import('@app/Page/ProjectSettings/Properties/Index.vue')
-const Directories = () => import('@app/Page/ProjectSettings/Directories/Directories')
-const DirectorDepartments = () => import('@app/Page/ProjectSettings/Directories/Departments')
-const DirectoryTaskTypes = () => import('@app/Page/ProjectSettings/Directories/TaskTypes')
+const Directories = () => import('@app/Page/Directories/Directories')
+const DirectoryOrganizations = () => import('@app/Page/Directories/Organizations')
+const DirectoryDepartments = () => import('@app/Page/Directories/Departments')
+const DirectoryTaskTypes = () => import('@app/Page/Directories/TaskTypes')
 
 let AgentsActShowActs = () => import("@app/Page/AgentAct/Index.vue");
 let AdminAgentsActShowActs = () => import("@app/Page/Admin/AgentActs/List/Index.vue");
@@ -630,8 +631,8 @@ const router = new Router({
         },
       },
       {
-        name: "project-directories",
-        path: "/project/settings/directories",
+        name: "directories",
+        path: "/directories",
         component: Directories,
         meta: {
           title: "Справочники",
@@ -639,22 +640,32 @@ const router = new Router({
         },
       },
       {
-        name: "project-directories-departments",
-        path: "/project/settings/directories/departments",
-        component: DirectorDepartments,
+        name: "directory-organizations",
+        path: "/directories/organizations",
+        component: DirectoryOrganizations,
         meta: {
-          title: "Отделы",
-          parents: ['project-directories'],
+          title: "Организации",
+          parents: ['directories'],
           permissions: ["directory.read"]
         },
       },
       {
-        name: "project-directories-task-types",
-        path: "/project/settings/directories/task/types",
+        name: "directory-departments",
+        path: "/directories/departments",
+        component: DirectoryDepartments,
+        meta: {
+          title: "Отделы",
+          parents: ['directories'],
+          permissions: ["directory.read"]
+        },
+      },
+      {
+        name: "directory-task-types",
+        path: "/directories/task-types",
         component: DirectoryTaskTypes,
         meta: {
           title: "Типы задач",
-          parents: ['project-directories'],
+          parents: ['directories'],
           permissions: ["directory.read"]
         },
       },

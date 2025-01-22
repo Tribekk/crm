@@ -36,7 +36,6 @@ import Accordion from "@app/components/Business/Bid/_components/Accordion.vue";
 import SingleOffer from "@app/modules/Client/Bid/New/SingleOffer.vue";
 import ApiBidOfferService from "@/js/api/Bid/BidOfferService";
 import DirectoryModal from "@app/components/_ui/Modals/DirectoryModal";
-import BanksDirectoryService from "@/js/api/Directories/BanksDirectoryService";
 
 export default {
   name: "BidOffers",
@@ -71,7 +70,7 @@ export default {
      * @returns {Promise<void>}
      */
     async loadBanks() {
-      this.banks = await BanksDirectoryService.index();
+      this.banks = [];
     },
     /**
      * Список предложений

@@ -12,6 +12,9 @@ const getDefaultState = () => {
         ogrn: null,
         contacts: [],
       },
+      responsibleUser: {
+        id: null,
+      }
     },
     originalCompany: {},
     companyHistory: [],
@@ -67,6 +70,9 @@ export default {
           ogrn: null,
           contacts: [],
         },
+        responsibleUser: {
+          id: null
+        }
       };
       commit('fillCompany', emptyCompany)
       commit('fillOriginalCompany', _.cloneDeep(emptyCompany))

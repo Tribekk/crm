@@ -2,9 +2,8 @@
 
 namespace App\Repository\Department;
 
-use App\Http\Dto\Department\CreateDepartmentDto;
-use App\Http\Dto\Department\UpdateDepartmentDto;
 use App\Models\Department;
+use App\Http\Dto\Department\CreateDepartmentDto;
 use App\Repository\BaseAbstract;
 use Illuminate\Support\Collection;
 

@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Crm\Modules\Deal\Http\Controllers;
+
+use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmDealAccountingDocument;
+use App\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsRequest;
+use App\Crm\Modules\Deal\Http\Requests\DealAccountingDocument\UploadRequest;
+use App\Crm\Modules\Deal\Service\DealAccountingDocumentService;
+use App\Http\ApiResponse;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+
+class DealAccountingDocumentController extends Controller
+{
+    public function __construct(private readonly DealAccountingDocumentService $service)
+    {
+
+    }
+
+    /**
+     * @param CrmDeal $deal
+     *
+     * @return JsonResponse
+     */
+    public function index(CrmDeal $deal): JsonResponse
+    {
+        return ApiResponse::success($this->service->allByDeal($deal));
+    }
+
+    public function upload(CrmDeal $deal, UploadRequest $request): JsonResponse
+    {
+        $this->service->upload($deal, $request);
+        return ApiResponse::success();
+    }
+
+    public function generate(CrmDeal $deal, CrmDealAccountingDocument $document): JsonResponse
+    {
+        $this->service->generate($deal, $document->documentGenerator);
+        return ApiResponse::success();
+    }
+
+    /**
+     * @param CrmDeal                   $deal
+     * @param CrmDealAccountingDocument $document
+     *
+     * @return BinaryFileResponse
+     */
+    public function download(CrmDeal $deal, CrmDealAccountingDocument $document): BinaryFileResponse
+    {
+        return ApiResponse::download(Storage::disk('local')->path($document->path));
+    }
+
+    /**
+     * @param CrmDeal                   $deal
+     * @param CrmDealAccountingDocument $document
+     *
+     * @return JsonResponse
+     */
+    public function delete(CrmDeal $deal, CrmDealAccountingDocument $document): JsonResponse
+    {
+        $this->service->delete($document);
+        return ApiResponse::success();
+    }
+}

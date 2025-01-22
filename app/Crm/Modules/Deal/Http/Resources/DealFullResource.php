@@ -45,6 +45,7 @@ class DealFullResource extends JsonResource
             'commission' => new CommissionResource($this->deal->commission),
             'agents' => DealAgentResource::collection($this->deal->dealAgents),
             'note' => $this->deal->note,
+            'organizationId' => $this->deal->organization_id,
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

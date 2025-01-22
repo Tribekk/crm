@@ -151,6 +151,7 @@ class DealService
         $deal->manager_user_id = $dto->manager->id ?? null;
         $deal->department_id = $dto->department->id ?? null;
         $deal->has_been_in_analytics = $dto->hasBeenInAnalytics;
+        $deal->organization_id = $dto->organizationId;
         $deal->save();
 
         (new DealAgentService($deal))->sync($dto->agents);

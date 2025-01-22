@@ -4,20 +4,19 @@ declare(strict_types=1);
 
 namespace App\Service\Auth;
 
-use App\Enums\EntityTypeEnum;
+use App\Enums\UserTypeEnum;
+use App\Http\Dto\Entity\CreateEntityDto;
 use App\Models\Entity\EntityUser;
 use App\Models\User;
-use App\Enums\UserTypeEnum;
 use App\Service\Agent\AgentService;
 use App\Service\Auth\DTO\RegisterDTO;
-use App\Service\Entity\DTO\CreateEntity;
 use App\Service\Entity\EntityService;
+use App\Service\User\DTO\CreateUser;
 use App\Service\User\UserService;
 use ClassTransformer\ClassTransformer;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use App\Service\User\DTO\CreateUser;
-use Illuminate\Support\Facades\Cache;
 
 /**
  * Class AuthService
@@ -66,17 +65,15 @@ class AuthService
                 $userService = new UserService();
                 $dto = ClassTransformer::transform(CreateUser::class, $data);
 
-                $entityDto = ClassTransformer::transform(CreateEntity::class, $data);
+                $entityDto = ClassTransformer::transform(CreateEntityDto::class, $data);
                 if ($data->type === UserTypeEnum::TYPE_AGENT()->getValue()) {
                     $user = $userService->create($dto);
-                    $entityDto->type = EntityTypeEnum::TYPE_AGENT;
                     $entity = (new EntityService())->create($entityDto);
 
                     $agentService = new AgentService();
                     $agentService->create(['user_id' => $user->id, 'entity_id' => $entity->id, 'fio' => $data->fio,]);
                 } elseif ($data->type === UserTypeEnum::TYPE_ENTITY) {
                     $user = $userService->create($dto);
-                    $entityDto->type = EntityTypeEnum::TYPE_CLIENT;
                     $entity = (new EntityService())->create($entityDto);
 
                     EntityUser::create(['user_id' => $user->id, 'entity_id' => $entity->id,]);

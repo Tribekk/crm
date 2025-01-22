@@ -13,6 +13,7 @@ use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Department;
 use App\Models\Documents\DocumentFile;
+use App\Models\Organization;
 use App\Models\Traits\Taskable;
 use App\Models\User;
 use App\Modules\Tasks\Models\Task;
@@ -54,6 +55,7 @@ use Illuminate\Support\Collection;
  * @property ?string                       $issued_channel           Канал выдачи выдачи
  * @property ?string                       $profile_type             ЛК выдачи
  * @property ?string                       $note                     Примечание клиента
+ * @property ?string                       $organization_id          Организация, через которую осуществляется деятельность
  *
  * @property-read CrmCompany               $company
  * @property-read CrmBoard                 $board
@@ -68,6 +70,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmDealBid>   $bids
  * @property-read Collection<CrmDealAgent> $dealAgents
  * @property-read CrmDealCommission        $commission
+ * @property-read Organization             $organization
  */
 class CrmDeal extends Model implements EventableInterface
 {
@@ -136,6 +139,11 @@ class CrmDeal extends Model implements EventableInterface
     public function commission(): HasOne
     {
         return $this->hasOne(CrmDealCommission::class, 'deal_id');
+    }
+
+    public function organization(): HasOne
+    {
+        return $this->hasOne(Organization::class, 'id', 'organization_id');
     }
 
     protected static function newFactory(): Factory

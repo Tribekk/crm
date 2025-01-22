@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Crm\Modules\Deal\Http\Requests;
+namespace App\Crm\Modules\Deal\Http\Requests\Deal;
 
 use Illuminate\Foundation\Http\FormRequest;
 

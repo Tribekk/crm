@@ -16,6 +16,7 @@ return new class extends Migration
             $table->uuid('document_id')->comment('Документ');
             $table->string('title')->comment('Наименование генератора');
             $table->string('generator')->comment('Класс-генератор документа');
+            $table->string('extension')->comment('Расширение');
             $table->string('template')->nullable()->comment('Пусть к шаблону');
             $table->foreign('document_id')->references('id')->on('documents');
             $table->timestamps();

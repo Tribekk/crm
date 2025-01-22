@@ -2,23 +2,25 @@
 
 namespace App\Models;
 
-use App\Models\Bids\Bid;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class DocumentTemplate
+ * Class DocumentGenerator
  *
  * @property string      $id
+ * @property string      $title
  * @property string      $document_id
  * @property string      $generator
- * @property string      $path
- * @property string      $title
+ * @property string      $extension
+ * @property string|null $template
  * @property Carbon      $created_at
  * @property Carbon      $updated_at
+ *
+ * @property-read Document $document
  *
  * @package App\Models
  *
@@ -36,4 +38,9 @@ class DocumentGenerator extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
+
+    public function document(): BelongsTo
+    {
+        return $this->belongsTo(Document::class, 'document_id');
+    }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Crm\Modules\Deal\Http\Requests;
+namespace App\Crm\Modules\Deal\Http\Requests\Deal;
 
 use App\Core\Http\Requests\TransformableRequest;
 use App\Crm\Modules\Deal\Dto\AddAttachmentsFromCloud\AddAttachmentsDto;

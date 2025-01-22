@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Crm\Modules\Deal\Http\Requests;
+namespace App\Crm\Modules\Deal\Http\Requests\Deal;
 
 use App\Crm\Modules\Deal\Dto\AddCommentDto;
-use Illuminate\Foundation\Http\FormRequest;
 use App\Helpers\Yo;
+use Illuminate\Foundation\Http\FormRequest;
 
 class AddCommentRequest extends FormRequest
 {

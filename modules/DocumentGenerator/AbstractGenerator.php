@@ -11,7 +11,7 @@ abstract class AbstractGenerator
 
     }
 
-    abstract public function generate();
+    abstract public function generate(): static;
 
     abstract public function save(string $path);
 }

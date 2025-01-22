@@ -3,6 +3,7 @@
 namespace Modules\DocumentGenerator;
 
 use App\Models\DocumentGenerator;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpWord\Exception\CopyFileException;
 use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
@@ -17,18 +18,20 @@ class BaseDocxGenerator extends AbstractGenerator
      * @throws CreateTemporaryFileException
      */
     public function __construct(
-        protected DocumentGenerator $template
+        protected DocumentGenerator $documentGenerator
     )
     {
-        parent::__construct($template);
-        $this->templateProcessor = new CustomerTemplateProcessor($template->path);
+        parent::__construct($documentGenerator);
+        $this->templateProcessor = new CustomerTemplateProcessor(Storage::disk('local')->path($documentGenerator->template));
     }
 
     /**
-     * @return void
+     * @return self
      */
-    public function generate()
-    { }
+    public function generate(): static
+    {
+        return $this;
+    }
 
     /**
      * @param string $path
@@ -37,6 +40,7 @@ class BaseDocxGenerator extends AbstractGenerator
      */
     public function save(string $path): void
     {
+        Storage::disk('local')->makeDirectory(File::dirname($path));
         $this->templateProcessor->saveAs(Storage::disk('local')->path($path));
     }
 }

@@ -66,15 +66,16 @@ class DocumentsSeeder extends Seeder
             'type' => DocumentTypeEnum::INVOICE,
             'title' => 'Счет-фактура'
         ]);
-        DocumentGenerator::updateOrCreate([
-            'document_id' => $document->id,
-            'template' => Storage::disk('local')->path('templates/invoice.docx'),
-            'generator' => CrmDealInvoiceDocxGenerator::class,
-        ], [
-            'document_id' => $document->id,
-            'template' => Storage::disk('local')->path('templates/invoice.docx'),
-            'title' => 'Счет-фактура в формате .docx',
-            'generator' => CrmDealInvoiceDocxGenerator::class,
-        ]);
+//        DocumentGenerator::updateOrCreate([
+//            'document_id' => $document->id,
+//            'template' => 'templates/invoice.docx',
+//            'generator' => CrmDealInvoiceDocxGenerator::class,
+//        ], [
+//            'document_id' => $document->id,
+//            'template' => 'templates/invoice.docx',
+//            'title' => 'Счет-фактура в формате .docx',
+//            'generator' => CrmDealInvoiceDocxGenerator::class,
+//            'extension' => 'docx',
+//        ]);
     }
 }

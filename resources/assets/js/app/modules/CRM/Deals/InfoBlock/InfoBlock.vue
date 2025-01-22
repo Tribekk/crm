@@ -23,6 +23,7 @@
       <div class="flex">
         <div
           v-for="s in sections"
+          v-if="(s.isShow ?? true)"
           :key="s.name"
           @click="section = s.name"
           class="p-2 px-4 cursor-pointer text-xs"
@@ -110,44 +111,55 @@ export default {
     shouldDisplayActions() {
       return this.isDealModified
     },
+    showAccountingDocuments() {
+      return this.state === 'APPROVED'
+        || this.state === 'PAID';
+    },
     leftBlockClasses() {
       return {
         'left-block__is-modified': this.isDealModified,
       }
     },
     sections() {
-      return [
-        {
+      return {
+        main: {
           name: 'main',
           title: 'Основная информация'
         },
-        {
+        'accounting-documents': {
           name: 'accounting-documents',
-          title: 'Бух. документы'
+          title: 'Бух. документы',
+          isShow: this.showAccountingDocuments,
         },
-        {
+        files: {
           name: 'files',
           title: 'Файлы: ' + this.dealAttachments.length
         },
-        // {
+        // yofin: {
         //   name: 'yofin',
         //   title: 'YoFin: ' + this.dealBids.length
         // },
-      ];
+      };
     },
   },
   created() {
     this.state = this.deal.state;
+    if (localStorage.getItem('crm.deals.info-block')) {
+      this.section = (this.sections[localStorage.getItem('crm.deals.info-block')].isShow ?? true)
+        ? localStorage.getItem('crm.deals.info-block')
+        : 'main';
+    }
     this.loadAssignableUsers();
     this.loadBoards();
   },
   data() {
+
     return {
       DealClientType,
       DealSourceType,
       DealProductType,
       DealSourceChannel,
-      section: localStorage.getItem('crm.deals.info-block') ?? 'main',
+      section: 'main',
       state: null,
       boards: [],
     }

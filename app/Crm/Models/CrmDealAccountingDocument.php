@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property string                      $id
+ * @property int                         $number
  * @property string                      $crm_deal_id
  * @property string                      $document_id
  * @property string|null                 $document_generator_id

@@ -36,7 +36,7 @@
       <main-section v-if="section === 'main'"/>
 
       <!-- Бухгалтерские документы -->
-      <accounting-documents-section v-if="section === 'accounting-documents'"/>
+      <accounting-documents-section v-if="section === 'accounting-documents'" ref="accountingDocumentsSection"/>
 
       <!-- Список файлов -->
       <files-section v-if="section === 'files'"/>
@@ -201,6 +201,7 @@ export default {
         return handleRequestException(e, this.$toast, true)
       }
       this.$toast.success('Успешно')
+      this.$refs.accountingDocumentsSection.loadDocuments();
       await this.loadDealHistory();
     },
     performReset() {

@@ -39,56 +39,6 @@ class Helper
     }
 
     /**
-     * Разбиение ФИО клиента
-     *
-     * @param string $fio ФИО Клиента
-     *
-     * @return array{firstName: ?string, lastName: ?string, middleName: ?string}
-     *
-     */
-    public static function getFioClient(string $fio): array
-    {
-        $resultFIO = explode(' ', $fio);
-        $object = [
-            'lastName' => $resultFIO[0] ?? null,
-            'firstName' => $resultFIO[1] ?? null,
-            'middleName' => $resultFIO[2] ?? null,
-        ];
-        if (isset($resultFIO[3])) {
-            $object['middleName'] .= ' ' . $resultFIO[3];
-        }
-        return $object;
-    }
-
-    /**
-     * Конвертирует Иванов Иван Иванович в И.И. Иванов
-     *
-     * @param null|string $fullName
-     *
-     * @return string
-     */
-    public static function shortenFullName(?string $fullName): string
-    {
-        if ($fullName === null) {
-            return '';
-        }
-        $fio = self::getFioClient($fullName);
-
-        $str = '';
-        if ($fio['lastName']) {
-            $str .= sprintf('%s ', $fio['lastName']);
-        }
-        if ($fio['firstName']) {
-            $str .= mb_substr($fio['firstName'], 0, 1) . ".";
-        }
-        if ($fio['middleName']) {
-            $str .= mb_substr($fio['middleName'], 0, 1) . ".";
-        }
-        return trim($str);
-    }
-
-
-    /**
      * Преобразует объект в массив
      *
      * @param object|array $object

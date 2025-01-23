@@ -5,8 +5,10 @@ namespace App\Crm\Modules\Deal\Repository;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAccountingDocument;
 use App\Crm\Modules\Base\Repository\AbstractRepository;
+use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
+use App\Service\Document\DocumentNumberService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -67,21 +69,41 @@ class DealAccountingDocumentRepository extends AbstractRepository
     }
 
     /**
-     * @param CrmDeal     $deal
-     * @param string      $documentId
-     * @param string      $path
-     * @param string|null $documentGeneratorId
+     * @param AccountingDocumentDto $dto
      *
      * @return void
      */
-    public function create(CrmDeal $deal, string $documentId, string $path, ?string $documentGeneratorId = null): void
+    public function create(AccountingDocumentDto $dto): void
     {
-        CrmDealAccountingDocument::create([
-            'crm_deal_id' => $deal->id,
-            'document_id' => $documentId,
-            'document_generator_id' => $documentGeneratorId,
-            'path' => $path,
-            'creator_user_id' => Auth::user()->id ?? null,
-        ]);
+        $document = new CrmDealAccountingDocument();
+        $document->crm_deal_id = $dto->dealId;
+        $document->document_id = $dto->documentId;
+        $document->document_generator_id = $dto->documentGeneratorId;
+        $document->path = $dto->path;
+        $document->creator_user_id = Auth::user()->id ?? null;
+        $this->getNumber($document);
+        $document->number = $dto->number ?? $this->getNumber($document);
+        $document->save();
+    }
+
+    /**
+     * @param CrmDealAccountingDocument $accountingDocument
+     *
+     * @return int
+     */
+    public function getNumber(CrmDealAccountingDocument $accountingDocument): int
+    {
+        /** @var CrmDealAccountingDocument $rows */
+        $rows = CrmDealAccountingDocument::where('crm_deal_id', $accountingDocument->crm_deal_id)
+            ->where('document_id', $accountingDocument->document_id)
+            ->whereNotNull('number')
+            ->first();
+        if ($rows) {
+            return $rows->number;
+        }
+        $number = CrmDealAccountingDocument::where('document_id', $accountingDocument->document_id)
+            ->whereNotNull('number')
+            ->max('number');
+        return $number ? ($number + 1) : 1;
     }
 }

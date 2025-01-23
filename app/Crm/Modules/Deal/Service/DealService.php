@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Deal\Service;
 
+use App\Crm\Enums\ActiveClientState;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAgent;
 use App\Crm\Modules\Company\Service\CompanyService;
@@ -13,6 +14,7 @@ use App\Crm\Modules\Deal\Dto\DeleteAttachmentsDto;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Crm\Modules\Deal\Events\DealCreated;
 use App\Crm\Modules\Deal\Events\DealUpdated;
+use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Models\Documents\DocumentFile;
 use Illuminate\Support\Facades\File;
@@ -41,7 +43,27 @@ class DealService
     public function update(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         $deal->stackEvent(new DealUpdated($deal, $dto->currentUser->id));
-        return $this->performUpdate($deal, $dto);
+        $result = $this->performUpdate($deal, $dto);
+        $this->generateAllDocuments($deal);
+        return $result;
+    }
+
+    /**
+     * @param CrmDeal $deal
+     *
+     * @return void
+     */
+    public function generateAllDocuments(CrmDeal $deal)
+    {
+        if (
+            $deal->state === ActiveClientState::APPROVED->value
+            || $deal->state === ActiveClientState::PAID->value
+        ) {
+            $dealAccountingDocumentService = new DealAccountingDocumentService(
+                new DealAccountingDocumentRepository()
+            );
+            $dealAccountingDocumentService->generateAllByDeal($deal, true);
+        }
     }
 
     public function changeState(CrmDeal $deal, ChangeStateDto $dto): void

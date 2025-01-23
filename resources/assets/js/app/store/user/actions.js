@@ -1,6 +1,5 @@
 import Server from "@app/util/Server";
 import ApiNotificationService from "@/js/api/NotificationService";
-import WalletService from "@/js/api/WalletService";
 
 Server.Init();
 
@@ -10,10 +9,5 @@ export default {
       .then((result) => {
         commit('setNotifications', result);
       });
-  },
-  loadWallet({commit}) {
-    return WalletService.getWallet().then(wallet => {
-        commit('setWallets', wallet);
-      })
   },
 };

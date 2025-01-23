@@ -4,6 +4,7 @@ namespace App\Http\Requests\Organization;
 
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
+use App\Repository\Entity\Dto\EntityAccountantDto;
 use App\Repository\Entity\Dto\EntityDirectorDto;
 use App\Repository\Entity\Dto\EntityDto;
 use App\Repository\Organization\Dto\OrganizationDto;
@@ -27,7 +28,11 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read   string|null $directorMiddleName
  * @property-read   string|null $directorInn
  * @property-read   string|null $directorPosition
- * @property-read   string|null $directorPowerDocumentName
+ * @property-read   string|null $directorPowerDocument
+ * @property-read   string|null $accountantFirstName
+ * @property-read   string|null $accountantLastName
+ * @property-read   string|null $accountantMiddleName
+ * @property-read   string|null $accountantPosition
  *
  * @package App\Http\Requests\Organization
  *
@@ -54,7 +59,11 @@ class CreateOrganizationRequest extends FormRequest
             'directorMiddleName' => ['nullable', 'string'],
             'directorInn' => ['nullable', 'string'],
             'directorPosition' => ['nullable', 'string'],
-            'directorPowerDocumentName' => ['nullable', 'string'],
+            'directorPowerDocument' => ['nullable', 'string'],
+            'accountantFirstName' => ['nullable', 'string'],
+            'accountantLastName' => ['nullable', 'string'],
+            'accountantMiddleName' => ['nullable', 'string'],
+            'accountantPosition' => ['nullable', 'string'],
         ];
     }
 
@@ -85,7 +94,12 @@ class CreateOrganizationRequest extends FormRequest
         $dto->director->middleName = $this->directorMiddleName;
         $dto->director->inn = $this->directorInn;
         $dto->director->position = $this->directorPosition;
-        $dto->director->powerDocumentName = $this->directorPowerDocumentName;
+        $dto->director->powerDocument = $this->directorPowerDocument;
+        $dto->accountant = new EntityAccountantDto();
+        $dto->accountant->firstName = $this->accountantFirstName;
+        $dto->accountant->lastName = $this->accountantLastName;
+        $dto->accountant->middleName = $this->accountantMiddleName;
+        $dto->accountant->position = $this->accountantPosition;
         return $dto;
     }
 }

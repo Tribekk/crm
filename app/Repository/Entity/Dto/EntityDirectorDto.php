@@ -11,5 +11,5 @@ class EntityDirectorDto
     public ?string $middleName = null;
     public ?string $inn = null;
     public ?string $position = null;
-    public ?string $powerDocumentName = null;
+    public ?string $powerDocument = null;
 }

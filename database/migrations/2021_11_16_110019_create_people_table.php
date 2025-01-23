@@ -16,7 +16,6 @@ class CreatePeopleTable extends Migration
     {
         Schema::create('people', function (Blueprint $table) {
             $table->uuid('id')->primary();
-
             $table->string('first_name')->nullable()->comment('Имя');
             $table->string('last_name')->nullable()->comment('Фамилия');
             $table->string('middle_name')->nullable()->comment('Отчество');

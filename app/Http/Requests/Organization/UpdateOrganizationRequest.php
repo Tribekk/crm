@@ -27,7 +27,11 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read   string|null $directorMiddleName
  * @property-read   string|null $directorInn
  * @property-read   string|null $directorPosition
- * @property-read   string|null $directorPowerDocumentName
+ * @property-read   string|null $directorPowerDocument
+ * @property-read   string|null $accountantFirstName
+ * @property-read   string|null $accountantLastName
+ * @property-read   string|null $accountantMiddleName
+ * @property-read   string|null $accountantPosition
  *
  * @package App\Http\Requests\Organization
  *
@@ -54,7 +58,11 @@ class UpdateOrganizationRequest extends CreateOrganizationRequest
             'directorMiddleName' => ['sometimes', 'string'],
             'directorInn' => ['sometimes', 'string'],
             'directorPosition' => ['sometimes', 'string'],
-            'directorPowerDocumentName' => ['sometimes', 'string'],
+            'directorPowerDocument' => ['sometimes', 'string'],
+            'accountantFirstName' => ['nullable', 'string'],
+            'accountantLastName' => ['nullable', 'string'],
+            'accountantMiddleName' => ['nullable', 'string'],
+            'accountantPosition' => ['nullable', 'string'],
         ];
     }
 }

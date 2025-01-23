@@ -68,6 +68,54 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('entities', function (Blueprint $table) {
+            $table->string('type')->nullable();
+            $table->string('egrul_status')->nullable();
+            $table->string('number_employees')->nullable();
+            $table->string('number_employees_int')->nullable();
+            $table->string('affiliates')->nullable();
+            $table->string('is_long_debt_workers')->nullable();
+            $table->string('is_strategy_fz_213')->nullable();
+            $table->string('is_license_activity')->nullable();
+            $table->string('is_process_liquid')->nullable();
+            $table->string('is_debt_debit')->nullable();
+            $table->string('is_dept_budget_rf')->nullable();
+            $table->string('is_usa_org_reg')->nullable();
+            $table->string('is_usa_org_resident')->nullable();
+            $table->string('is_usa_org_boss_fiz')->nullable();
+            $table->string('is_usa_org_boss_ur')->nullable();
+            $table->string('is_public_authority')->nullable();
+            $table->string('is_international')->nullable();
+            $table->string('is_emitter')->nullable();
+            $table->string('is_foreign')->nullable();
+            $table->string('is_foreign_structure')->nullable();
+            $table->string('is_non_resident')->nullable();
+            $table->string('is_empty_pledge')->nullable();
+            $table->string('is_patent_used')->nullable();
+            $table->string('is_management_approval')->nullable();
+            $table->string('is_real_address_equals_legal')->nullable();
+            $table->string('is_post_address_equals_real')->nullable();
+            $table->string('has_active_credits')->nullable();
+            $table->string('has_bank_file_cabinet')->nullable();
+            $table->string('has_completed_similar_contracts')->nullable();
+            $table->string('has_entity_surety')->nullable();
+            $table->string('has_property_availability')->nullable();
+            $table->string('has_bank_file_cabinet_debt')->nullable();
+            $table->string('has_less_hundred_employees')->nullable();
+            $table->string('has_extra_pledge')->nullable();
+            $table->string('extra_pledge_type')->nullable();
+            $table->string('accounting_type')->nullable();
+            $table->string('wage_fund_amount')->nullable();
+            $table->string('branch_number')->nullable();
+            $table->string('supreme_governing_body')->nullable();
+            $table->string('has_board_of_directors')->nullable();
+            $table->string('has_other_employees')->nullable();
+            $table->string('registration_address')->nullable();
+            $table->string('salary_fund')->nullable();
+            $table->string('has_claim_from_customer')->nullable();
+            $table->string('tax_declaration')->nullable();
+            $table->string('book_of_accounts')->nullable();
+            $table->string('bank_statement')->nullable();
+            $table->string('registration_authority_inn')->nullable();
         });
     }
 };

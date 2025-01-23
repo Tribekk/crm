@@ -69,6 +69,7 @@ use Ramsey\Uuid\Uuid;
  * @property-read User                      $user
  * @property-read Shareholder               $shareholder                              Если ЮЛ является акционером для другого ЮЛ
  * @property-read null|Person               $director                                 ЕИО
+ * @property-read null|Person               $accountant                               Главный бухгалтер
  * @property-read null|Person               $signer                                   Подписант клиента
  * @property-read Collection<Shareholder>   $shareholders                             Акционеры ЮЛ
  * @property-read Collection<Person>        $beneficiaries                            Бенефициарные владельцы
@@ -146,6 +147,16 @@ class Entity extends Model
     {
         return $this->hasOneThrough(Person::class, EntityPerson::class, 'entity_id', 'id', 'id', 'person_id')
             ->where('people.type', PersonTypeEnum::DIRECTOR())
+            ->latest();
+    }
+
+    /**
+     * @return HasOneThrough
+     */
+    public function accountant(): HasOneThrough
+    {
+        return $this->hasOneThrough(Person::class, EntityPerson::class, 'entity_id', 'id', 'id', 'person_id')
+            ->where('people.type', PersonTypeEnum::ACCOUNTANT())
             ->latest();
     }
 

@@ -89,7 +89,6 @@ class CompanyFullData implements ShouldQueue
         $director->middle_name = $data->person->middle_name ?? null;
         $director->inn = $data->person->inn ?? null;
         $director->position = $data->position ?? null;
-        $director->share = $data->share_percent ?? null;
         $director->save();
 
         if ($director->wasRecentlyCreated) {

@@ -1,107 +1,170 @@
 <template>
-  <modal ref="singleOrganization" :historyMode="false" :click-outside="false">
+  <modal ref="singleOrganization" :historyMode="false" :click-outside="false" size="full">
     <template v-slot:title>
       {{ organization.id ? `Редактирование организации "${organization.title}"` : 'Создание новой организации' }}
     </template>
     <template v-slot:body>
       <div class="row form-group">
-        <div class="col-12 mt-4">
+        <div class="mt-4" :class="{'col-4':!!organization.inn,'col-12':!organization.inn}">
           <yo-inn label="ИНН" v-model="organization.inn" @change="searchCompany(organization.inn)"/>
         </div>
         <template v-if="!!organization.inn">
-          <div class="col-12 mt-4">
+          <div class="col-4 mt-4">
+            <yo-input
+                label="КПП"
+                v-model="organization.kpp"
+                class="mt-2"
+            />
+          </div>
+          <div class="col-4 mt-4">
+            <yo-input
+                label="ОГРН"
+                v-model="organization.ogrn"
+                class="mt-2"
+            />
+          </div>
+          <div class="col-4 mt-4">
             <yo-select
-              v-if="companiesList.length > 1"
-              v-model="organization.brokerId"
-              :list="companiesList"
-              value-key="id"
-              option-key="title"
-              class="col-span-2"
-              @change="selectCompanyChange"
+                v-if="companiesList.length > 1"
+                v-model="organization.brokerId"
+                :list="companiesList"
+                value-key="id"
+                option-key="title"
+                class="col-span-2"
+                @change="selectCompanyChange"
             />
             <yo-input
-              label="Полное наименование"
-              v-else
-              v-model="organization.fullName"
+                label="Полное наименование"
+                v-else
+                v-model="organization.fullName"
             />
+          </div>
+          <div class="col-4 mt-4">
             <yo-input
-              label="Наименование в списке"
-              v-model="organization.title"
-              class="mt-2"
+                label="Наименование в списке"
+                v-model="organization.title"
+                class="mt-2"
             />
+          </div>
+          <div class="col-4 mt-4">
             <yo-input
-              label="Краткое наименование"
-              v-model="organization.shortName"
-              class="mt-2"
+                label="Краткое наименование"
+                v-model="organization.shortName"
+                class="mt-2"
             />
+          </div>
+          <div class="col-12 mt-4">
             <yo-input
-              label="КПП"
-              v-model="organization.kpp"
-              class="mt-2"
+                label="Адрес"
+                v-model="organization.address"
+                class="mt-2"
             />
+          </div>
+          <div class="col-3 mt-4">
             <yo-input
-              label="ОГРН"
-              v-model="organization.ogrn"
-              class="mt-2"
+                label="БИК"
+                v-model="organization.bankBik"
+                class="mt-2"
+                @change="loadBankByBik"
             />
+          </div>
+          <div class="col-3 mt-4">
             <yo-input
-              label="Адрес"
-              v-model="organization.address"
-              class="mt-2"
+                label="Расчетный счет"
+                v-model="organization.bankAccountNumber"
+                class="mt-2"
             />
+          </div>
+          <div class="col-3 mt-4">
             <yo-input
-              label="БИК"
-              v-model="organization.bankBik"
-              class="mt-2"
-              @change="loadBankByBik"
+                label="Банк"
+                v-model="organization.bankName"
+                class="mt-2"
+                :disabled="true"
             />
+          </div>
+          <div class="col-3 mt-4">
             <yo-input
-              label="Банк"
-              v-model="organization.bankName"
-              class="mt-2"
-              :disabled="true"
+                label="Корреспондентский счет"
+                v-model="organization.bankCorrespondentAccount"
+                class="mt-2"
+                :disabled="true"
             />
-            <yo-input
-              label="Расчетный счет"
-              v-model="organization.bankAccountNumber"
-              class="mt-2"
-            />
-            <yo-input
-              label="Корреспондентский счет"
-              v-model="organization.bankCorrespondentAccount"
-              class="mt-2"
-              :disabled="true"
-            />
+          </div>
+          <div class="col-12 mt-4">
             <h2 class="mt-4 font-bold">Данные подписанта</h2>
+          </div>
+          <div class="col-4 mt-4">
             <yo-input
-              label="Фамилия"
-              v-model="organization.directorLastName"
-              class="mt-2"
+                label="Фамилия"
+                v-model="organization.directorLastName"
+                class="mt-2"
             />
+          </div>
+          <div class="col-4 mt-4">
             <yo-input
-              label="Имя"
-              v-model="organization.directorFirstName"
-              class="mt-2"
+                label="Имя"
+                v-model="organization.directorFirstName"
+                class="mt-2"
             />
+          </div>
+          <div class="col-4 mt-4">
             <yo-input
-              label="Отчество"
-              v-model="organization.directorMiddleName"
-              class="mt-2"
+                label="Отчество"
+                v-model="organization.directorMiddleName"
+                class="mt-2"
             />
+          </div>
+          <div class="col-4 mt-4">
             <yo-input
-              label="ИНН"
-              v-model="organization.directorInn"
-              class="mt-2"
+                label="ИНН"
+                v-model="organization.directorInn"
+                class="mt-2"
             />
+          </div>
+          <div class="col-4 mt-4">
             <yo-input
-              label="Должность"
-              v-model="organization.directorPosition"
-              class="mt-2"
+                label="Должность"
+                v-model="organization.directorPosition"
+                class="mt-2"
             />
+          </div>
+          <div class="col-4 mt-4">
             <yo-input
-              label="Документ, подтверждающий полномочия"
-              v-model="organization.directorPowerDocumentName"
-              class="mt-2"
+                label="Документ, подтверждающий полномочия"
+                v-model="organization.directorPowerDocument"
+                class="mt-2"
+            />
+          </div>
+          <div class="col-12 mt-4">
+            <h2 class="mt-4 font-bold">Данные главного бухгалтера</h2>
+          </div>
+          <div class="col-3 mt-4">
+            <yo-input
+                label="Фамилия"
+                v-model="organization.accountantLastName"
+                class="mt-2"
+            />
+          </div>
+          <div class="col-3 mt-4">
+            <yo-input
+                label="Имя"
+                v-model="organization.accountantFirstName"
+                class="mt-2"
+            />
+          </div>
+          <div class="col-3 mt-4">
+            <yo-input
+                label="Отчество"
+                v-model="organization.accountantMiddleName"
+                class="mt-2"
+            />
+          </div>
+          <div class="col-3 mt-4">
+            <yo-input
+                label="Должность"
+                v-model="organization.accountantPosition"
+                class="mt-2"
             />
           </div>
         </template>
@@ -208,7 +271,7 @@ export default {
         directorMiddleName: directors[0]?.person?.middle_name ?? null,
         directorInn: directors[0]?.person?.inn ?? null,
         directorPosition: directors[0]?.position ?? null,
-        directorPowerDocumentName: 'Устав',
+        directorPowerDocument: 'Устав',
       }
       this.$loader.hide();
     },

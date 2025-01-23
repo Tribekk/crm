@@ -6,9 +6,6 @@ use App\Enums\GenderEnum;
 use App\Enums\PeriodsEnum;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 
 /**
  * Class Helper
@@ -61,22 +58,6 @@ class Helper
             $object['middleName'] .= ' ' . $resultFIO[3];
         }
         return $object;
-    }
-
-    /**
-     * Разбиение ФИО ИП клиента
-     *
-     * @param string $fio
-     *
-     * @return array
-     * @example Индивидуальный предприниматель Васин Вася
-     *
-     */
-    public static function parseFioIpClient(string $fio): array
-    {
-        $resultFIO = str_replace('Индивидуальный предприниматель ', '', $fio);
-
-        return self::getFioClient($resultFIO);
     }
 
     /**
@@ -149,39 +130,6 @@ class Helper
         return (float)str_replace(' ', '', (str_replace(',', '.', $val)));
     }
 
-
-    /**
-     * Переводит интервал дат в строчный формат
-     *
-     * @param \DateInterval $dateInterval
-     *
-     * @return string
-     */
-    public static function dateIntervalFormat(\DateInterval $dateInterval): string
-    {
-        $resultText = '';
-
-        if ($dateInterval->d) {
-            $resultText .= $dateInterval->d . ' д. ';
-        }
-
-        if ($dateInterval->h) {
-            $resultText .= $dateInterval->h . ' ч. ';
-        }
-
-        if ($dateInterval->i) {
-            $resultText .= $dateInterval->i . ' мин. ';
-        }
-        if ($dateInterval->s) {
-            $resultText .= $dateInterval->s . ' сек. ';
-        }
-        if ($dateInterval->f) {
-            $resultText .= sprintf('%.4f', $dateInterval->f) . ' мс. ';
-        }
-
-        return $resultText;
-    }
-
     /**
      * Определить, принадлежит ли ИНН Юр. лицу
      *
@@ -195,38 +143,6 @@ class Helper
     }
 
     /**
-     * Генерация хэша по строке
-     *
-     * @param int|string $string $string
-     * @param int        $length
-     *
-     * @return string
-     */
-    public static function generateHash(int|string $string, int $length = 10): string
-    {
-        return preg_replace('/[^\w]/', '0', substr(Hash::make($string), -$length));
-    }
-
-    /**
-     * Убрать символы из текста, которые являются причиной ошибок при открытии сгенерированного файла
-     *
-     * @param null|string $value
-     *
-     * @return null|string
-     */
-    public static function sanitizeTextForDocument(?string $value): ?string
-    {
-        if (empty($value)) {
-            return $value;
-        }
-        $string = str_replace('<<', '"', $value);
-        $string = str_replace('>>', '"', $string);
-        $string = str_replace('<', '', $string);
-        $string = str_replace('>', '', $string);
-        return str_replace('  ', '', $string);
-    }
-
-    /**
      * Если ИП
      *
      * @param string $inn
@@ -236,41 +152,6 @@ class Helper
     public static function isIP(string $inn): bool
     {
         return \strlen($inn) === 12;
-    }
-
-    /**
-     * Приведение формата телефона
-     *
-     * @param null|string $phone
-     *
-     * @return null|string
-     */
-    public static function convertPhone(?string $phone = null): ?string
-    {
-        if (empty($phone)) {
-            return $phone;
-        }
-        $str = preg_replace('/[\s\W_]+/', '', $phone);
-        return preg_replace('/^8(.+)/', '7$1', $str);
-    }
-
-    /**
-     * Кастомный конвертер в snake_case
-     * тк Illuminate\Support\Str::snake не добавляет разделитель перед числительными: из hasOver25PercentShare получается has_over25_percent_share
-     *
-     * Текущей метод добавит разделитель: hasOver25PercentShare получится has_over_25_percent_share
-     *
-     * @param string $value
-     *
-     * @return string
-     */
-    public static function customSnake(string $value): string
-    {
-        $string = Str::of($value)->snake();
-        if ($string->match('/\d/')->length()) {
-            return (string)$string->replaceMatches('/(\d+)/', '_$1');
-        }
-        return (string)$string;
     }
 
     /**
@@ -304,76 +185,6 @@ class Helper
     public static function compressString(string $str): string
     {
         return str_replace("\r", '', mb_strtolower($str));
-    }
-
-    /**
-     * @param mixed $value
-     *
-     * @return float
-     */
-    public static function delSpaceAndDot(mixed $value)
-    {
-        if (empty($value)) {
-            return 0.0;
-        }
-
-        $value = str_replace([" ", ","], ["", "."], $value);
-
-        return (float)$value;
-    }
-
-    /**
-     * Сайт компании
-     * Без 'http://', 'https://' и слеша в конце
-     * Русские домены - русскими буквами
-     *
-     * @param null|string $site
-     *
-     * @return null|string
-     */
-    public static function getSite(?string $site): ?string
-    {
-        return empty($site) ? null : idn_to_utf8(rtrim(preg_replace('#^https?://#', '', $site), '\/'));
-    }
-
-    /**
-     * @param string $string
-     * @param int    $limit
-     * @param string $appendWith
-     *
-     * @return string
-     */
-    public static function shortenWithEllipsis(string $string, int $limit = 200, string $appendWith = '...')
-    {
-        $length = mb_strlen($string);
-
-        if ($length > $limit) {
-            return Str::of($string)->substr(0, $limit) . $appendWith;
-        }
-
-        return $string;
-    }
-
-    /**
-     * Форматировать числовой тип данных
-     *
-     * @param     $number
-     * @param int $decimals
-     *
-     * @return string
-     */
-    public static function formatSum($number, int $decimals = 2): string
-    {
-        try {
-            if (is_string($number)) {
-                $number = str_replace(',', '.', $number);
-            }
-
-            return number_format((float)$number, $decimals, ',', ' ');
-        } catch (\Exception $exception) {
-            Log::error('Ошибка formatSum: ' . $exception->getMessage(), ['number' => $number, 'decimals' => $decimals]);
-        }
-        return '';
     }
 
     /**
@@ -471,8 +282,8 @@ class Helper
     {
         $from = $value->clone()->startOfMonth();
         $to = $value->clone()->endOfMonth();
-        return $from->daysInMonth - $from->diffInDaysFiltered(function(Carbon $date) {
-            return $date->isWeekend();
-        }, $to);
+        return $from->daysInMonth - $from->diffInDaysFiltered(function (Carbon $date) {
+                return $date->isWeekend();
+            }, $to);
     }
 }

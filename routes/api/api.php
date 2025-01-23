@@ -9,10 +9,7 @@ use App\Http\Controllers\Api\Bids\Documents\OfferDocumentController;
 use App\Http\Controllers\Api\Bids\PurchaseController;
 use App\Http\Controllers\Api\Broker\CompaniesController;
 use App\Http\Controllers\Api\Broker\WinnersController;
-use App\Http\Controllers\Api\Directory\DepartmentController;
-use App\Http\Controllers\Api\Directory\OrganizationController;
-use App\Http\Controllers\Api\Directory\TaskTypesController;
-use App\Http\Controllers\Api\Entity\EntityController;
+use App\Http\Controllers\Api\EntityController;
 use App\Http\Controllers\Api\GosBaseWinnersController;
 use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\News\NewsController;
@@ -35,7 +32,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         });
 
     Route::get('entity/load', [EntityController::class, 'getEntityShortInfo']);
-    Route::get('purchase/load', [PurchaseController::class, 'getPurchase']);
     Route::get('bik/load', [EntityController::class, 'getBankInformationByBik']);
 
     Route::prefix('access')->group(function () {
@@ -65,42 +61,10 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 });
         });
 
-    Route::prefix('offer')->name('offer.')->group(function () {
-        Route::get('/{bid}', [BidOfferController::class, 'index'])->name('get-offers');
-        Route::put('/{bid}', [BidOfferController::class, 'store'])->name('create-offers');
-        Route::prefix('{offer}')
-            ->group(function () {
-                Route::post('/toggle', [BidOfferController::class, 'toggle'])->name('toggle-bank-offer');
-                Route::post('/bank', [BidOfferController::class, 'updateBank'])->name('update-bank-offer');
-                Route::post('/tariff-value', [BidOfferController::class, 'updateTariffValue'])->name('update-tariff-value-offer');
-                Route::post('/reward-percent', [BidOfferController::class, 'updateRewardPercent'])->name('update-reward-percent-offer');
-                Route::delete('/', [BidOfferController::class, 'remove'])->name('remove-offer');
-                Route::post('/desired/tariff-value', [BidOfferController::class, 'updateDesiredTariffValue'])->name('update-desired-tariff-value-offer');
-                Route::post('/desired/reward-percent', [BidOfferController::class, 'updateDesiredRewardPercent'])->name('update-desired-reward-percent-offer');
-                Route::delete('/desired', [BidOfferController::class, 'removeDesired'])->name('remove-desired-offer');
-                Route::get('/desired/approve', [BidOfferController::class, 'approveDesired'])->name('remove-desired-approve');
-            });
-    });
-
-    Route::prefix('statistic')
-        ->group(static function () {
-            Route::prefix('bids')->group(function () {
-                Route::post('last-released', [BidStatisticController::class, 'lastReleasedBids']);
-                Route::post('statuses-count', [BidStatisticController::class, 'statusesCount']);
-            });
-        });
-
     Route::prefix('logs')->middleware(['can:history'])
         ->group(static function () {
             Route::get('/activity/users', [LogActivityUserController::class, 'index']);
         });
-
-    // region Работа с логами активности
-    Route::prefix('winners')
-        ->group(static function () {
-            Route::get('/', [GosBaseWinnersController::class, 'get']);
-        });
-    // endregion
 
     // region работа с новостями
     Route::prefix('news')

@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\Api\Entity;
+namespace App\Http\Controllers\Api;
 
 use App\Http\ApiResponse;
-use App\Http\Requests\Entity\InnRequest;
-use App\Source\Tagim\TagimSource;
-use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Entity\InnRequest;
 use App\Service\Entity\EntityService;
 use App\Source\DigitalFaceService\DigitalFaceService;
+use App\Source\Tagim\TagimSource;
+use Illuminate\Http\JsonResponse;
 
 /**
  *

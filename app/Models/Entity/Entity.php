@@ -36,7 +36,6 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $ogrn
  * @property string|null                    $inn
  * @property string|null                    $kpp
- * @property string|null                    $type
  * @property string|null                    $address                                  TODO: Использовать legal_address
  * @property string|null                    $egrul_status
  * @property string|null                    $egrul_status_name
@@ -64,8 +63,6 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $bank_bik                                 БИК банка
  * @property string|null                    $bank_account_number                      Расчетный счет
  * @property string|null                    $bank_correspondent_account               Корреспондентский счет
- * @property string|null                    $share_largest_buyer                      Доля крупнейшего покупателя
- * @property string|null                    $term_work_with_bank                      Срок работы с Банком
  * @property string|null                    $number_employees                         Штат сотрудников (до 10 / от 10 до 50 / от 50')
  * @property int|null                       $number_employees_int                     Штат сотрудников числом
  * @property TaxationSystemEnum             $taxation_system                          Система налогообложения

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\Project;
+namespace App\Http\Controllers\Api;
 
 use App\Http\ApiResponse;
 use GuzzleHttp\Client;

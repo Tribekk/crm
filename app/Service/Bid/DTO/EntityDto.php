@@ -206,18 +206,6 @@ class EntityDto
      */
     public ?string $bank_correspondent_account = null;
     /**
-     * Доля крупнешйего покупателя
-     *
-     * @var null|string
-     */
-    public ?string $share_largest_buyer = null;
-    /**
-     * Срок работы с Банком
-     *
-     * @var null|string
-     */
-    public ?string $term_work_with_bank = null;
-    /**
      * Имеет просроченную задолженность перед работниками по ЗП
      *
      * @var null|bool

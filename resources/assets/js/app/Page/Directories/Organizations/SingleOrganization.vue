@@ -6,7 +6,7 @@
     <template v-slot:body>
       <div class="row form-group">
         <div class="col-12 mt-4">
-          <yo-inn v-model="organization.inn" @change="searchCompany(organization.inn)"/>
+          <yo-inn label="ИНН" v-model="organization.inn" @change="searchCompany(organization.inn)"/>
         </div>
         <template v-if="!!organization.inn">
           <div class="col-12 mt-4">
@@ -72,6 +72,7 @@
               class="mt-2"
               :disabled="true"
             />
+            <h2 class="mt-4 font-bold">Данные подписанта</h2>
             <yo-input
               label="Фамилия"
               v-model="organization.directorLastName"

@@ -10,7 +10,7 @@ class AccountingDocumentDto
     public function __construct(
         public string $dealId,
         public string $documentId,
-        public string $path
+        public string $path = ''
     )
     {
     }

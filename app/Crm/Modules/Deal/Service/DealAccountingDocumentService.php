@@ -88,6 +88,13 @@ readonly class DealAccountingDocumentService
             $this->delete($document);
         }
         try {
+            // Создаем элемент в БД, для генерации номера документа
+            $dto = new AccountingDocumentDto($deal->id, $documentGenerator->document_id);
+            $dto->documentGeneratorId = $documentGenerator->id;
+            $dto->number = $number ?? null;
+            $document = $this->repository->create($dto);
+
+            // Генерируем документ
             /** @var CrmDealInvoiceDocxGenerator $generator */
             $generator = new ($documentGenerator->generator)($documentGenerator, $deal);
             $dt = Carbon::now()->format('Y-m-d H-i-s');
@@ -96,10 +103,10 @@ readonly class DealAccountingDocumentService
                 "{$documentGenerator->document->title} {$dt}.{$documentGenerator->extension}"
             );
             $generator->generate()->save($path);
-            $dto = new AccountingDocumentDto($deal->id, $documentGenerator->document_id, $path);
-            $dto->documentGeneratorId = $documentGenerator->id;
-            $dto->number = $number ?? null;
-            $this->repository->create($dto);
+
+            // Сохраняем путь к файлу
+            $document->path = $path;
+            $document->save();
         } catch (\Throwable $throwable) {
             Log::error("При генерации документа произошла ошибка: " . $throwable->getMessage() . PHP_EOL, [
                 'deal' => $deal->id,

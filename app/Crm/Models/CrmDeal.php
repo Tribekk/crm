@@ -29,48 +29,49 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
 /**
- * @property string                        $id
- * @property string                        $company_id               Идентификатор компании
- * @property string                        $board_id                 Воронка
- * @property string                        $responsible_user_id      Ответственный
- * @property string                        $creator_user_id          Пользователь, создавший сделку
- * @property ?string                       $manager_user_id          Менеджер
- * @property string                        $title                    Наименование сделки
- * @property string                        $state                    Статус в воронке
- * @property ?string                       $purchase_number          Номер закупки
- * @property ?float                        $exec_sum                 Сумма БГ
- * @property ?float                        $credit_sum               Сумма кредита
- * @property ?DealClientType               $client_type              Тип клиента
- * @property ?DealProductType              $product_type             Вид БГ
- * @property ?DealSourceType               $source_type              Источник
- * @property ?DealSourceChannel            $source_channel           Канал источника
- * @property ?string                       $refusal_reason           Причина отказа
- * @property ?string                       $department_id            Отдел
- * @property boolean                       $has_been_in_analytics    Была в отделе аналитики
- * @property Carbon                        $created_at
- * @property Carbon                        $updated_at
- * @property Carbon                        $paid_for
- * @property ?integer                      $amo_crm_id               ИД сделки в АМО СРМ
- * @property ?Carbon                       $amo_crm_updated_at       Дата обновления из АМО СРМ
- * @property ?string                       $issued_channel           Канал выдачи выдачи
- * @property ?string                       $profile_type             ЛК выдачи
- * @property ?string                       $note                     Примечание клиента
- * @property ?string                       $organization_id          Организация, через которую осуществляется деятельность
+ * @property string                                     $id
+ * @property string                                     $company_id               Идентификатор компании
+ * @property string                                     $board_id                 Воронка
+ * @property string                                     $responsible_user_id      Ответственный
+ * @property string                                     $creator_user_id          Пользователь, создавший сделку
+ * @property ?string                                    $manager_user_id          Менеджер
+ * @property string                                     $title                    Наименование сделки
+ * @property string                                     $state                    Статус в воронке
+ * @property ?string                                    $purchase_number          Номер закупки
+ * @property ?float                                     $exec_sum                 Сумма БГ
+ * @property ?float                                     $credit_sum               Сумма кредита
+ * @property ?DealClientType                            $client_type              Тип клиента
+ * @property ?DealProductType                           $product_type             Вид БГ
+ * @property ?DealSourceType                            $source_type              Источник
+ * @property ?DealSourceChannel                         $source_channel           Канал источника
+ * @property ?string                                    $refusal_reason           Причина отказа
+ * @property ?string                                    $department_id            Отдел
+ * @property boolean                                    $has_been_in_analytics    Была в отделе аналитики
+ * @property Carbon                                     $created_at
+ * @property Carbon                                     $updated_at
+ * @property Carbon                                     $paid_for
+ * @property ?integer                                   $amo_crm_id               ИД сделки в АМО СРМ
+ * @property ?Carbon                                    $amo_crm_updated_at       Дата обновления из АМО СРМ
+ * @property ?string                                    $issued_channel           Канал выдачи выдачи
+ * @property ?string                                    $profile_type             ЛК выдачи
+ * @property ?string                                    $note                     Примечание клиента
+ * @property ?string                                    $organization_id          Организация, через которую осуществляется деятельность
  *
- * @property-read CrmCompany               $company
- * @property-read CrmBoard                 $board
- * @property-read User                     $responsibleUser
- * @property-read User                     $manager
- * @property-read User                     $creatorUser
- * @property-read Collection<CrmEvent>     $events
- * @property-read Collection<CrmComment>   $comments
- * @property-read Department               $department
- * @property-read Collection<Task>         $tasks
- * @property-read Collection<DocumentFile> $documents
- * @property-read Collection<CrmDealBid>   $bids
- * @property-read Collection<CrmDealAgent> $dealAgents
- * @property-read CrmDealCommission        $commission
- * @property-read Organization             $organization
+ * @property-read CrmCompany                            $company
+ * @property-read CrmBoard                              $board
+ * @property-read User                                  $responsibleUser
+ * @property-read User                                  $manager
+ * @property-read User                                  $creatorUser
+ * @property-read Collection<CrmEvent>                  $events
+ * @property-read Collection<CrmComment>                $comments
+ * @property-read Department                            $department
+ * @property-read Collection<Task>                      $tasks
+ * @property-read Collection<DocumentFile>              $documents
+ * @property-read Collection<CrmDealBid>                $bids
+ * @property-read Collection<CrmDealAgent>              $dealAgents
+ * @property-read CrmDealCommission                     $commission
+ * @property-read Organization                          $organization
+ * @property-read Collection<CrmDealAccountingDocument> $accountingDocuments
  */
 class CrmDeal extends Model implements EventableInterface
 {
@@ -144,6 +145,11 @@ class CrmDeal extends Model implements EventableInterface
     public function organization(): HasOne
     {
         return $this->hasOne(Organization::class, 'id', 'organization_id');
+    }
+
+    public function accountingDocuments(): HasMany
+    {
+        return $this->hasMany(CrmDealAccountingDocument::class, 'crm_deal_id')->orderBy('created_at');
     }
 
     protected static function newFactory(): Factory

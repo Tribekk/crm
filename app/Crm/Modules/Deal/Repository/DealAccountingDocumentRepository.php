@@ -71,9 +71,9 @@ class DealAccountingDocumentRepository extends AbstractRepository
     /**
      * @param AccountingDocumentDto $dto
      *
-     * @return void
+     * @return CrmDealAccountingDocument
      */
-    public function create(AccountingDocumentDto $dto): void
+    public function create(AccountingDocumentDto $dto): CrmDealAccountingDocument
     {
         $document = new CrmDealAccountingDocument();
         $document->crm_deal_id = $dto->dealId;
@@ -84,6 +84,7 @@ class DealAccountingDocumentRepository extends AbstractRepository
         $this->getNumber($document);
         $document->number = $dto->number ?? $this->getNumber($document);
         $document->save();
+        return $document;
     }
 
     /**

@@ -37,4 +37,10 @@ enum FieldEnum: string implements PlainValuesInterface
     case DEAL_COMMISSION_VAT = 'deal_commission_vat';
     case DEAL_COMMISSION_VAT_SUM = 'deal_commission_vat_sum';
     case DEAL_COMMISSION_PRICE = 'deal_commission_price';
+    case CONTRACT_NUMBER = 'contract_number';
+    case CONTRACT_DATE = 'contract_date';
+    case CONTRACT_DATE_FULL_TEXT = 'contract_date_full_text';
+    case INVOICE_NUMBER = 'invoice_number';
+    case INVOICE_DATE = 'invoice_date';
+    case INVOICE_DATE_FULL_TEXT = 'invoice_date_full_text';
 }

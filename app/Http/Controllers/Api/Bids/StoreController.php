@@ -68,8 +68,6 @@ final class StoreController
         }
         if ($nextProcess === BidStateEnum::CONSIDERATION) {
             $bid->updateStatus(BidStatusEnum::PASSED_TO_BANK);
-            // Сокет: количество направленных заявок
-            BroadcastNotificationService::bidPassedCountNotify($bid);
         }
         $bid->notify(new ChangeBidStatusNotification($bid));
 

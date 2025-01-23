@@ -156,8 +156,6 @@ class QuestionnaireBidUpdater
         $bid->principal->has_bank_file_cabinet_debt = $data['has_bank_file_cabinet_debt'] ?? false;
         $bid->principal->has_less_hundred_employees = $data['has_less_hundred_employees'] ?? true;
         $bid->principal->number_employees = $data['number_employees'] ?? null;
-        $bid->principal->share_largest_buyer = $data['share_largest_buyer'] ?? null;
-        $bid->principal->term_work_with_bank = $data['term_work_with_bank'] ?? null;
         $bid->principal->accounting_type = $data['accounting_type'] ?? AccountingTypeEnum::HEAD_BUH();
         $bid->principal->has_completed_similar_contracts = $data['has_completed_similar_contracts'] ?? null;
         $bid->principal->has_entity_surety = $data['has_entity_surety'] ?? null;

@@ -50,7 +50,9 @@
         <line-loader/>
       </template>
       <template v-if="!loading && logs.length === 0">
-        <yo-table-result-not-found/>
+        <div class="alert alert-secondary">
+          Нет данных
+        </div>
       </template>
 
       <yo-pagination
@@ -68,7 +70,6 @@
 
 <script>
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
-import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
 import { format, parseISO } from "date-fns";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import { priceFilter } from "@app/util/filters";
@@ -78,7 +79,7 @@ import ChangeModal from "./ChangeModal.vue";
 
 export default {
   name: "Index",
-  components: {ChangeModal, YoPagination, YoTableResultNotFound, LineLoader, FilterBlock},
+  components: {ChangeModal, YoPagination, LineLoader, FilterBlock},
   data() {
     return {
       logs: [],

@@ -67,11 +67,11 @@ class SaveDealRequest extends FormRequest
             'issuedChannel' => ['nullable', 'string', Rule::in(DealIssuedChannel::plain())],
             'profileType' => ['nullable', 'string', Rule::in(DealProfileType::plain())],
             'commission' => ['required', 'array'],
-            'commission.rate' => ['nullable', 'numeric'],
-            'commission.commission' => ['nullable', 'numeric'],
-            'commission.budgetCompany' => ['nullable', 'numeric'],
-            'commission.budget' => ['nullable', 'numeric'],
-            'commission.budgetPaymentStatus' => ['required', 'string', Rule::in(DealBudgetPaymentStatus::plain())],
+            'commission.rate' => ['sometimes', 'numeric'],
+            'commission.commission' => ['sometimes', 'numeric'],
+            'commission.budgetCompany' => ['sometimes', 'numeric'],
+            'commission.budget' => ['sometimes', 'numeric'],
+            'commission.budgetPaymentStatus' => ['sometimes', 'string', Rule::in(DealBudgetPaymentStatus::plain())],
             'company.entity.inn' => ['required', 'string', new InnRule()],
             'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
             'company.entity.fullName' => ['required', 'string'],
@@ -89,7 +89,7 @@ class SaveDealRequest extends FormRequest
             'agents.*.commission' => ['nullable', 'numeric'],
             'agents.*.payment_status' => ['nullable', 'string', Rule::in(DealAgentPaymentStatus::plain())],
             'agents.*.removable' => ['nullable', 'boolean'],
-            'organizationId' => ['sometimes', 'string'],
+            'organizationId' => ['sometimes', 'nullable', 'string'],
         ];
     }
 

@@ -10,7 +10,6 @@ use App\Helpers\Helper;
 use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
-use Modules\Telegram\Logger\Template\IntegrationNotificationTemplate;
 
 /**
  * Class TagimSource
@@ -24,13 +23,13 @@ class TagimSource
      * Префикс к данным из Redis
      */
     private const REDIS_PREFIX = 'tagim_';
-    
+
     /**
      * Время хранения данных в Redis
      * 20 минут
      */
     private const REDIS_TIMEOUT = 20 * 60;
-    
+
     /**
      * Выполнение GET запроса к api.tagim
      *
@@ -46,11 +45,11 @@ class TagimSource
         $redisKey = self::REDIS_PREFIX . $method . '_' . $uniqueHash;
         $redisResult = Cache::get($redisKey);
         $redisResult = json_decode((string)$redisResult, false);
-        
+
         if (!empty($redisResult)) {
             return $redisResult;
         }
-        
+
         $client = new Client();
         $uri = config('tagim.url') . $method;
         $body = ['http_errors' => false, 'allow_redirects' => true];
@@ -59,17 +58,16 @@ class TagimSource
             $result = json_decode($res->getBody()->getContents(), false);
         } catch (\Exception $exception) {
             Log::alert('Ошибка вызова TagimService' . PHP_EOL . $exception);
-            IntegrationNotificationTemplate::handle('Ошибка вызова TagimService: ' . $uri);
             $result = null;
         }
-        
+
         if ($result) {
             Cache::put($redisKey, json_encode($result, JSON_UNESCAPED_UNICODE), self::REDIS_TIMEOUT);
         }
-        
+
         return $result;
     }
-    
+
     /**
      * Выполнение запроса к api.tagim
      *
@@ -86,11 +84,11 @@ class TagimSource
         $redisKey = self::REDIS_PREFIX . $method . '_' . $uniqueHash;
         $redisResult = Cache::get($redisKey);
         $redisResult = json_decode((string)$redisResult, false);
-        
+
         if (!empty($redisResult)) {
             return $redisResult;
         }
-        
+
         $client = new Client();
         $uri = config('tagim.url') . $method;
         $body = array_merge($data, ['http_errors' => false, 'allow_redirects' => true]);
@@ -101,11 +99,11 @@ class TagimSource
             Log::alert('Ошибка вызова TagimService' . PHP_EOL . $exception);
             $result = null;
         }
-        
+
         if ($result) {
             Cache::put($redisKey, json_encode($result, JSON_UNESCAPED_UNICODE), self::REDIS_TIMEOUT);
         }
-        
+
         return $result;
     }
 
@@ -140,15 +138,15 @@ class TagimSource
                 ]
             );
         }
-        
+
         if (is_null($tagimData)) {
             $tagimData = new \stdClass();
             $tagimData->error = true;
         }
-        
+
         return $assoc ? Helper::objectToArray($tagimData) : $tagimData;
     }
-    
+
     /**
      * Поиск банка по БИК
      *
@@ -160,7 +158,7 @@ class TagimSource
     {
         return self::makeGetRequest(config('tagim.method_bik') . $bik, $bik);
     }
-    
+
     /**
      * Поиск информации о клиенте
      *
@@ -174,17 +172,17 @@ class TagimSource
     {
         $params = ['inn' => $inn];
         if ($spz) $params = ['spz' => $spz];
-        
+
         $tagimData = self::makePostRequest(
             config('tagim.method_find_organization'),
             [
                 'query' => $params,
             ]
         );
-        
+
         return $assoc ? Helper::objectToArray($tagimData) : $tagimData;
     }
-    
+
     /**
      * Проверка пользователя по {name} в списке экстремистов
      *
@@ -199,13 +197,13 @@ class TagimSource
             return false;
         }
         $tagimData = self::makePostRequest(config('tagim.method_terror'), ['query' => ['name' => $name]]);
-        
+
         if (!empty($tagimData->status ?? null) && !empty($date)) {
             $result = $tagimData->status === 200 && Carbon::parse($date)->equalTo(Carbon::parse($tagimData->data->birthday));
         } else {
             $result = !empty($tagimData->status) && $tagimData->status === 200;
         }
-        
+
         return $result;
     }
 

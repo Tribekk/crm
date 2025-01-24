@@ -8,13 +8,12 @@ use App\Crm\Modules\Deal\Http\Requests\DealAccountingDocument\UploadRequest;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
 use App\Models\DocumentGenerator;
-use App\Service\Document\DocumentNumberService;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Modules\DocumentGenerator\CrmDeal\CrmDealInvoiceDocxGenerator;
+use Modules\DocumentGenerator\CrmDeal\CrmDealDocxGenerator;
 
 readonly class DealAccountingDocumentService
 {
@@ -83,19 +82,20 @@ readonly class DealAccountingDocumentService
         if (empty($documentGenerator)) {
             return;
         }
-        if ($document = $this->repository->getDocumentByGenerator($deal, $documentGenerator)) {
-            $number = $document->number;
-            $this->delete($document);
-        }
         try {
-            // Создаем элемент в БД, для генерации номера документа
-            $dto = new AccountingDocumentDto($deal->id, $documentGenerator->document_id);
-            $dto->documentGeneratorId = $documentGenerator->id;
-            $dto->number = $number ?? null;
-            $document = $this->repository->create($dto);
+            $document = $this->repository->getDocumentByGenerator($deal, $documentGenerator);
+            if (!$document) {
+                // Создаем элемент в БД, для генерации номера документа
+                $dto = new AccountingDocumentDto($deal->id, $documentGenerator->document_id);
+                $dto->documentGeneratorId = $documentGenerator->id;
+                $dto->number = $number ?? null;
+                $document = $this->repository->create($dto);
+            } else {
+                Storage::disk('local')->delete($document->path);
+            }
 
             // Генерируем документ
-            /** @var CrmDealInvoiceDocxGenerator $generator */
+            /** @var CrmDealDocxGenerator $generator */
             $generator = new ($documentGenerator->generator)($documentGenerator, $deal);
             $dt = Carbon::now()->format('Y-m-d H-i-s');
             $path = $this->getDocumentLocation(

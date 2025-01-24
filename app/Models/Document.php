@@ -16,6 +16,7 @@ use Illuminate\Support\Collection;
  * @property string                             $object
  * @property string                             $type
  * @property string                             $title
+ * @property int                                $priority
  * @property Carbon                             $created_at
  * @property Carbon                             $updated_at
  *

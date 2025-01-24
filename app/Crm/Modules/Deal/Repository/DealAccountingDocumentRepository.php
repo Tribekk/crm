@@ -65,6 +65,8 @@ class DealAccountingDocumentRepository extends AbstractRepository
             })
             ->leftJoin('crm_deal_accounting_documents as ad', 'ad.document_id', '=', 'documents.id')
             ->leftJoin('document_generators', 'document_generators.id', '=', 'ad.document_generator_id')
+            ->orderBy('documents.priority')
+            ->orderBy('document_generators.priority')
             ->get();
     }
 

@@ -11,14 +11,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * Class DocumentGenerator
  *
- * @property string      $id
- * @property string      $title
- * @property string      $document_id
- * @property string      $generator
- * @property string      $extension
- * @property string|null $template
- * @property Carbon      $created_at
- * @property Carbon      $updated_at
+ * @property string        $id
+ * @property string        $title
+ * @property string        $document_id
+ * @property string        $generator
+ * @property string        $extension
+ * @property string|null   $template
+ * @property int           $priority
+ * @property Carbon        $created_at
+ * @property Carbon        $updated_at
  *
  * @property-read Document $document
  *

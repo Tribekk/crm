@@ -9,9 +9,12 @@ use App\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Crm\Modules\Deal\Dto\SaveDeal\Contact as ContactDto;
 use App\Crm\Modules\Deal\Events\CompanyCreated;
 use App\Crm\Modules\Deal\Events\CompanyUpdated;
+use App\Enums\PersonTypeEnum;
 use App\Jobs\CompanyFullData;
 use App\Models\Contact;
 use App\Crm\Models\CrmEntity as Entity;
+use App\Models\Entity\EntityPerson;
+use App\Models\Entity\Person;
 
 class CompanyService
 {
@@ -92,7 +95,31 @@ class CompanyService
         $entity->contact_phone = $dto->contact_phone;
         $entity->contact_email = $dto->contact_email;
         $entity->contact_site = $dto->contact_site;
+        $entity->bank_bik = $dto->bank_bik;
+        $entity->bank_account_number = $dto->bank_account_number;
+        $entity->bank_name = $dto->bank_name;
+        $entity->bank_correspondent_account = $dto->bank_correspondent_account;
         $entity->save();
+
+        $director = $entity->director;
+        if (!$director) {
+            $director = new Person();
+            $director->type = PersonTypeEnum::DIRECTOR();
+        }
+
+        $director->first_name = $dto->director->first_name ?? null;
+        $director->last_name =$dto->director->last_name ?? null;
+        $director->middle_name = $dto->director->middle_name ?? null;
+        $director->position = $dto->director->position ?? null;
+        $director->power_document = $dto->director->power_document ?? null;
+        $director->save();
+
+        if ($director->wasRecentlyCreated) {
+            $entityPerson = new EntityPerson();
+            $entityPerson->entity_id = $entity->id;
+            $entityPerson->person_id = $director->id;
+            $entityPerson->save();
+        }
 
         $contactIds = [];
         /** @var ContactDto $contactDto */

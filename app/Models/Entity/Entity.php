@@ -37,7 +37,6 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $inn
  * @property string|null                    $kpp
  * @property string|null                    $address                                  TODO: Использовать legal_address
- * @property string|null                    $egrul_status
  * @property string|null                    $egrul_status_name
  * @property string|null                    $status
  * @property string|null                    $date_end

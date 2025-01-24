@@ -93,13 +93,13 @@ export default {
     },
     confirmClick() {
       AuthUserService.confirmPassword({password: this.password})
-        .then(() => {
-          this.$refs.confirmPasswordModal.hide();
-          this.confirmed();
-        })
-        .catch(()=>{
-          this.$refs.confirmForm.setErrors({'password': 'Введеный пароль не совпадает с текущим'})
-        })
+      .then(() => {
+        this.$refs.confirmPasswordModal.hide();
+        this.confirmed();
+      })
+      .catch(()=>{
+        this.$refs.confirmForm.setErrors({'password': 'Введеный пароль не совпадает с текущим'})
+      })
     },
     show() {
       this.$refs.confirmPasswordModal.show();

@@ -41,12 +41,8 @@ class ShareholderResource extends JsonResource
             'is_resident' => $shareholder->is_resident,
             'address' => $unit->address,
             'real_address' => $unit->real_address,
-            'contact_phone' => $unit->contact_phone,
-            'contact_email' => $unit->contact_email,
             'citizenship' => $unit->citizenship,
-            //'gender' => $unit->gender ?? null,
             'gender' => null,
-            'is_real_address_equals_address' => $unit->is_real_address_equals_address,
         ];
     }
 }

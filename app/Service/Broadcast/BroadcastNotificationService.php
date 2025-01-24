@@ -19,31 +19,6 @@ use Spatie\Permission\Models\Role;
 class BroadcastNotificationService
 {
     /**
-     * Сокет: количество направленных заявок
-     *
-     * @param Bid $bid
-     *
-     * @return void
-     */
-   public static function bidPassedCountNotify(Bid $bid): void
-   {
-       $statisticRepository = new BidStatusesStatisticRepository();
-       $item = $statisticRepository->filter($request->filter ?? [])->getAll()
-            ->first(fn ($item) => $item['status'] === BidStatusEnum::PASSED_TO_BANK()->getValue());
-
-       $service = new BroadcastCentrifugoService();
-       $data = [
-           'mutation' => 'common/setBidPassedCount',
-           'data' => $item->amount ?? 0,
-       ];
-
-       // Обновить у менеджера
-       if ($manager = $bid->getManager()) {
-           $service->sendPrivateToFront($manager->id, $data);
-       }
-   }
-
-    /**
      * Сокет: уведомления пользователя
      *
      * @param User $user

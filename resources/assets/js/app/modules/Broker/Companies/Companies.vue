@@ -100,7 +100,9 @@
           <yo-number-items-per-page v-model="perPage" class="mt-2"/>
         </div>
       </div>
-      <yo-table-result-not-found v-else/>
+      <div class="alert alert-secondary" v-else>
+        Не найдено ни одной компании для заданных параметров фильтрации.
+      </div>
     </template>
   </div>
 </template>
@@ -112,14 +114,12 @@ import SvgUserPlus from "@app/components/svg/SvgUserPlus.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
-import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 
 export default {
   name: 'Companies',
   components: {
     SmartFilter,
-    YoTableResultNotFound,
     YoNumberItemsPerPage,
     YoCursorPagination,
     LineLoader,

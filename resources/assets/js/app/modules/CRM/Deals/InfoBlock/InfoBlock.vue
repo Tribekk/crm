@@ -23,6 +23,7 @@
       <div class="flex">
         <div
           v-for="s in sections"
+          v-if="(s.isShow ?? true)"
           :key="s.name"
           @click="section = s.name"
           class="p-2 px-4 cursor-pointer text-xs"
@@ -33,6 +34,9 @@
 
       <!-- Основная информация -->
       <main-section v-if="section === 'main'"/>
+
+      <!-- Бухгалтерские документы -->
+      <accounting-documents-section v-if="section === 'accounting-documents'" ref="accountingDocumentsSection"/>
 
       <!-- Список файлов -->
       <files-section v-if="section === 'files'"/>
@@ -75,10 +79,12 @@ import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vue";
 import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
+import AccountingDocumentsSection from "@app/modules/CRM/Deals/InfoBlock/AccountingDocumentsSection.vue";
 
 export default {
   name: "InfoBlock",
   components: {
+    AccountingDocumentsSection,
     YoFinSection,
     DealStateSelect,
     FilesSection,
@@ -105,40 +111,55 @@ export default {
     shouldDisplayActions() {
       return this.isDealModified
     },
+    showAccountingDocuments() {
+      return this.state === 'APPROVED'
+        || this.state === 'PAID';
+    },
     leftBlockClasses() {
       return {
         'left-block__is-modified': this.isDealModified,
       }
     },
     sections() {
-      return [
-        {
+      return {
+        main: {
           name: 'main',
           title: 'Основная информация'
         },
-        {
+        'accounting-documents': {
+          name: 'accounting-documents',
+          title: 'Бух. документы',
+          isShow: this.showAccountingDocuments,
+        },
+        files: {
           name: 'files',
           title: 'Файлы: ' + this.dealAttachments.length
         },
-        {
-          name: 'yofin',
-          title: 'YoFin: ' + this.dealBids.length
-        },
-      ];
+        // yofin: {
+        //   name: 'yofin',
+        //   title: 'YoFin: ' + this.dealBids.length
+        // },
+      };
     },
   },
   created() {
     this.state = this.deal.state;
+    if (localStorage.getItem('crm.deals.info-block')) {
+      this.section = (this.sections[localStorage.getItem('crm.deals.info-block')].isShow ?? true)
+        ? localStorage.getItem('crm.deals.info-block')
+        : 'main';
+    }
     this.loadAssignableUsers();
     this.loadBoards();
   },
   data() {
+
     return {
       DealClientType,
       DealSourceType,
       DealProductType,
       DealSourceChannel,
-      section: localStorage.getItem('crm.deals.info-block') ?? 'main',
+      section: 'main',
       state: null,
       boards: [],
     }
@@ -180,6 +201,7 @@ export default {
         return handleRequestException(e, this.$toast, true)
       }
       this.$toast.success('Успешно')
+      this.$refs.accountingDocumentsSection.loadDocuments();
       await this.loadDealHistory();
     },
     performReset() {

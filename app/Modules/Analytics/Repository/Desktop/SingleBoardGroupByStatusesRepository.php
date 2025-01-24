@@ -15,6 +15,9 @@ class SingleBoardGroupByStatusesRepository extends AbstractSingleBoardRepository
      */
     public function analytics(FilterDTO $filter): array
     {
+        if (empty($this->board)) {
+            return [];
+        }
         $select = "SELECT COUNT(*) as count,
                 SUM(exec_sum + credit_sum) as sum,
                 SUM(crm_deal_commissions.budget_company) budget_company,

@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Http\Controllers\Api\Department;
 
-use App\Http\Controllers\Api\Department\DepartmentController;
 use App\Models\Department;
 use Database\Factories\DepartmentFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;

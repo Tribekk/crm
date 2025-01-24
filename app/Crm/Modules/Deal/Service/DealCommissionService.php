@@ -18,6 +18,7 @@ class DealCommissionService
     private const SENIORITY_MANAGER_INCREASED_PERCENT = 30;
     private const LEADER_PERCENT = 8;
     private const LEADER_INCREASED_PERCENT = 13;
+    private const VAT = 5;
 
     public function __construct(
         private readonly CrmDeal $deal
@@ -57,6 +58,9 @@ class DealCommissionService
         $this->commission->income_manager = $this->getIncomeManager();
         $this->commission->income_leader = $this->getIncomeLeader();
         $this->commission->net_income = $this->getNetIncome();
+        $this->commission->vat = $this->getVat();
+        $this->commission->price = $this->getPrice();
+        $this->commission->vat_sum = $this->getVatSum();
         $this->commission->save();
     }
 
@@ -172,5 +176,35 @@ class DealCommissionService
     private function getNetIncome(): float
     {
         return $this->commission->income - $this->commission->income_manager - $this->commission->income_leader;
+    }
+
+    /**
+     * Размер НДС, %
+     *
+     * @return float
+     */
+    private function getVat(): float
+    {
+        return self::VAT;
+    }
+
+    /**
+     * Размер НДС, руб.
+     *
+     * @return float
+     */
+    private function getVatSum(): float
+    {
+        return $this->commission->price * ($this->commission->vat / 100);
+    }
+
+    /**
+     * Стоимость услуг, без учета НДС
+     *
+     * @return float
+     */
+    private function getPrice(): float
+    {
+        return $this->commission->budget / (1 + ($this->commission->vat / 100));
     }
 }

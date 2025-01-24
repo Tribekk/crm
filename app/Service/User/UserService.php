@@ -6,6 +6,7 @@ namespace App\Service\User;
 
 use App\Enums\BidStatusEnum;
 use App\Enums\UserTypeEnum;
+use App\Helpers\FormatterHelper;
 use App\Helpers\Helper;
 use App\Http\Dto\User\AttachToDepartmentDto;
 use App\Models\User;
@@ -99,7 +100,7 @@ class UserService
     public function create(CreateUser $data): User
     {
         $user = new User();
-        $fio = Helper::getFioClient($data->fio ?? '');
+        $fio = FormatterHelper::getFioClient($data->fio ?? '');
         $user->last_name = $fio['lastName'] ?? null;
         $user->first_name = $fio['firstName'] ?? null;
         $user->middle_name = $fio['middleName'] ?? null;

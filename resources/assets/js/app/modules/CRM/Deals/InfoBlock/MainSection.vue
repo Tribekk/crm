@@ -18,6 +18,10 @@
           placeholder="Введите наименование"
         />
       </div>
+      <div class="col-span-1 text-gray-400" v-if="!!deal.note">Примечание</div>
+      <div class="col-span-2" v-if="!!deal.note">
+        <span class="text-sm text-gray-400">{{ deal.note }}</span>
+      </div>
       <div class="col-span-1 text-gray-400">
         Ответственный
       </div>
@@ -350,7 +354,6 @@ import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
-import BanksDirectoryService from "@/js/api/Directories/BanksDirectoryService";
 
 export default {
   name: "MainSection",
@@ -378,7 +381,6 @@ export default {
     },
   },
   async created() {
-    await this.loadDirectoryBanks();
     if (this.isNewDeal && this.$route.params.company) {
       this.deal.company = {...this.$route.params.company};
     }
@@ -397,7 +399,6 @@ export default {
       DealProductType,
       IssuedPortal,
       companies: [],
-      directoryBanks: [],
     }
   },
   methods: {
@@ -415,9 +416,6 @@ export default {
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
-    async loadDirectoryBanks() {
-      this.directoryBanks = await BanksDirectoryService.index();
-    },
     availableAgentUsers(agentId) {
       const selectedAgents = this.deal.agents.filter(a => !!a.agent_id && a.agent_id !== agentId).map(a => a.agent_id);
       return this.agentUsers.filter(a => !selectedAgents.includes(a.id));

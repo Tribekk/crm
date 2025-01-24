@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Service\Entity;
 
+use App\Http\Dto\Entity\CreateEntityDto;
 use App\Models\Entity\Entity;
 use App\Source\Kontur\KonturSource;
 use Illuminate\Support\Facades\Log;
-use App\Service\Entity\DTO\CreateEntity;
 
 class EntityService
 {
@@ -52,11 +52,11 @@ class EntityService
     /**
      * Создать Клиента
      *
-     * @param \App\Service\Entity\DTO\CreateEntity $data
+     * @param CreateEntityDto $data
      *
-     * @return \App\Models\Entity
+     * @return Entity
      */
-    public function create(CreateEntity $data): Entity
+    public function create(CreateEntityDto $data): Entity
     {
         $entity = new Entity();
         $entity->inn = $data->inn ?? null;
@@ -65,7 +65,6 @@ class EntityService
         $entity->full_name = $data->fullName ?? null;
         $entity->contact_phone = $data->phone ?? null;
         $entity->short_name = $data->shortName ?? null;
-        $entity->type = $data->type;
         $entity->region_code = isset($data->regionCode) ? (int)$data->regionCode : null;
         $entity->save();
         return $entity;

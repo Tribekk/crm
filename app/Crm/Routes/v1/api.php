@@ -2,6 +2,7 @@
 
 use App\Crm\Modules\Bid\Http\Controllers\DealBidController;
 use App\Crm\Modules\Company\Http\Controllers\CompanyController;
+use App\Crm\Modules\Deal\Http\Controllers\DealAccountingDocumentController;
 use App\Crm\Modules\Deal\Http\Controllers\DealController;
 use App\Crm\Modules\Boards\Http\Controllers\BoardController;
 use Illuminate\Support\Facades\Route;
@@ -54,11 +55,18 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::post('comment', [DealController::class, 'addComment'])->name('add-comment');
             Route::post('task', [DealController::class, 'createTask'])->name('create-task');
             Route::prefix('attachments')->name('attachments.')->group(static function () {
-                Route::get('', [DealController::class, 'getAttachments'])->name('get');
-                Route::post('', [DealController::class, 'addAttachments'])->name('add');
+                Route::get('/', [DealController::class, 'getAttachments'])->name('get');
+                Route::post('/', [DealController::class, 'addAttachments'])->name('add');
                 Route::post('from-cloud', [DealController::class, 'addAttachmentFromCloud'])->name('add.from-cloud');
                 Route::post('delete', [DealController::class, 'deleteAttachments'])->name('delete');
                 Route::get('{attachment}', [DealController::class, 'download'])->name('download');
+            });
+            Route::prefix('account-documents')->name('account-documents.')->group(static function () {
+                Route::get('/', [DealAccountingDocumentController::class, 'index'])->name('list');
+                Route::post('/', [DealAccountingDocumentController::class, 'upload'])->name('upload');
+                Route::get('{document}', [DealAccountingDocumentController::class, 'download'])->name('download');
+                Route::put('{document}', [DealAccountingDocumentController::class, 'generate'])->name('generate');
+                Route::delete('{document}', [DealAccountingDocumentController::class, 'delete'])->name('delete');
             });
             Route::delete('/', [DealController::class, 'deleteDeal'])->name('destroy');
             Route::patch('/', [DealController::class, 'updateDeal'])->name('update');

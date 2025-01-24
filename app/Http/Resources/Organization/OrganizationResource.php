@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Http\Resources\Organization;
+
+use App\Http\Resources\User\UserShortResources;
+use App\Models\Department;
+use App\Models\Organization;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class OrganizationResource extends JsonResource
+{
+    public function __construct(
+        private readonly Organization $organization
+    )
+    {
+        parent::__construct($organization);
+    }
+
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->organization->id,
+            'title' => $this->organization->title,
+            'inn' => $this->organization->inn,
+            'ogrn' => $this->organization->ogrn,
+            'fullName' => $this->organization->entity->full_name ?? null,
+            'shortName' => $this->organization->entity->short_name ?? null,
+            'address' => $this->organization->entity->address ?? null,
+            'bankName' => $this->organization->entity->bank_name ?? null,
+            'bankBik' => $this->organization->entity->bank_bik ?? null,
+            'bankAccountNumber' => $this->organization->entity->bank_account_number ?? null,
+            'bankCorrespondentAccount' => $this->organization->entity->bank_correspondent_account ?? null,
+            'directorFirstName' => $this->organization->entity->director->first_name ?? null,
+            'directorLastName' => $this->organization->entity->director->last_name ?? null,
+            'directorMiddleName' => $this->organization->entity->director->middle_name ?? null,
+            'directorInn' => $this->organization->entity->director->inn ?? null,
+            'directorPosition' => $this->organization->entity->director->position ?? null,
+            'directorPowerDocument' => $this->organization->entity->director->power_document ?? null,
+            'accountantFirstName' => $this->organization->entity->accountant->first_name ?? null,
+            'accountantLastName' => $this->organization->entity->accountant->last_name ?? null,
+            'accountantMiddleName' => $this->organization->entity->accountant->middle_name ?? null,
+            'accountantPosition' => $this->organization->entity->accountant->position ?? null,
+        ];
+    }
+}

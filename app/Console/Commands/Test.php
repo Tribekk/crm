@@ -2,11 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Models\Bids\Bid;
-use App\Models\Bids\BidOffer;
-use App\Repository\Bid\Documents\DocumentPackageRepository;
+use App\Jobs\TestJob;
 use Illuminate\Console\Command;
-use App\Service\Bid\Documents\BidDocumentService;
 
 class Test extends Command
 {
@@ -22,9 +19,6 @@ class Test extends Command
      */
     public function handle()
     {
-        /** @var Bid $bid */
-        $bid = Bid::firstWhere('number_request', '=', '000158/24');
-        /** @var BidOffer $offer */
-        $offer = $bid->offers->first();
+        TestJob::dispatch();
     }
 }

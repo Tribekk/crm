@@ -20,14 +20,16 @@
         <tr v-for="type in types">
           <td class="w-full">{{ type.title }}</td>
           <td>
-            <yo-button v-if="$store.getters['user/hasPermission']('directory.write')" @click="showConfirmRemoval(type)" label="Удалить"/>
+            <yo-button v-if="$store.getters['user/hasPermission']('directory.write')" @click="showConfirmRemoval(type)"
+                       label="Удалить"/>
           </td>
         </tr>
         </tbody>
       </table>
       <div v-else class="alert alert-warning">
         Справочник типов задач пуст.
-        <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer" @click="showAddTaskTypeModal">
+        <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer"
+              @click="showAddTaskTypeModal">
           Добавить тип задачи
         </span>
       </div>
@@ -44,7 +46,6 @@
 </template>
 <script>
 
-import CreateProductHeader from "@app/Page/Bid/Create/_components/CreateProductHeader.vue";
 import ApiTaskTypeService from "@/js/api/Directories/TaskTypeService";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
@@ -52,7 +53,7 @@ import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
 
 export default {
   name: "TaskTypes",
-  components: {ReturnRoute, CreateProductHeader},
+  components: {ReturnRoute},
   computed: {
     hasTypes() {
       return this.types.length > 0

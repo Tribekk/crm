@@ -338,7 +338,6 @@ export default {
   name: 'AppMenu',
   computed: {
     ...mapGetters('user', ['hasPermission']),
-    ...mapGetters('common', ['bidPassedCount']),
     ...mapGetters({
       crmBoards: 'crmBoards',
       nonViewedTasksCount: 'common/nonViewedTasksCount',
@@ -347,16 +346,7 @@ export default {
       return this.crmBoards.length > 0;
     },
   },
-  mounted() {
-    this.loadBidStatusesCount();
-  },
   methods: {
-    loadBidStatusesCount() {
-      ApiStatisticsService.bidsStatusesCount().then(result => {
-        const item = result.find(item => item.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id)
-        this.$store.commit('common/setBidPassedCount', !!item ? item.amount : 0);
-      });
-    },
     isShow(name) {
       return this.$route.name === name
         || (!!this.$route.meta.parents && this.$route.meta.parents.includes(name));

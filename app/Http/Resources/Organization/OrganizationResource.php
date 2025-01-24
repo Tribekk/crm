@@ -36,7 +36,11 @@ class OrganizationResource extends JsonResource
             'directorMiddleName' => $this->organization->entity->director->middle_name ?? null,
             'directorInn' => $this->organization->entity->director->inn ?? null,
             'directorPosition' => $this->organization->entity->director->position ?? null,
-            'directorPowerDocumentName' => $this->organization->entity->director->power_document->name ?? null,
+            'directorPowerDocument' => $this->organization->entity->director->power_document ?? null,
+            'accountantFirstName' => $this->organization->entity->accountant->first_name ?? null,
+            'accountantLastName' => $this->organization->entity->accountant->last_name ?? null,
+            'accountantMiddleName' => $this->organization->entity->accountant->middle_name ?? null,
+            'accountantPosition' => $this->organization->entity->accountant->position ?? null,
         ];
     }
 }

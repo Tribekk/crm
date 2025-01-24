@@ -31,43 +31,51 @@ class CompanyFullData implements ShouldQueue
      */
     public function handle(): void
     {
-        $source = new BrokerSource();
+        try {
+            $source = new BrokerSource();
 
-        $response = $source->findCompany($this->company->inn, $this->company->ogrn);
-        if (empty($response) || empty($response->data ?? null)) {
-            Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: не удалось получить данные");
-            return;
-        }
-        $data = $response->data[0];
+            $response = $source->findCompany($this->company->inn, $this->company->ogrn);
+            if (empty($response) || empty($response->data ?? null)) {
+                Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: не удалось получить данные");
+                return;
+            }
+            $data = $response->data[0];
 
-        $entity = $this->company->entity;
-        $entity->egrul_status = $data->egrul_status ?? null;
-        $entity->egrul_status_name = $data->egrul_status_name ?? null;
-        $entity->date_end = $data->date_end ?? null;
-        $entity->short_name = $data->short_name ?? $data->full_name ?? null;
-        $entity->kpp = $data->kpp ?? null;
-        // $entity->legal_address = $data->address ?? null;
-        // $entity->post_address = $data->address ?? null;
-        $entity->legal_form = $data->okopf_name ?? null;
-        $entity->registration_date = $data->date_reg ?? null;
-        $entity->okpo = $data->okpo ?? null;
-        $entity->okato = $data->okato ?? null;
-        $entity->okopf = $data->okopf ?? null;
-        $entity->oktmo = $data->oktmo ?? null;
-        $entity->okved = $data->okved->code ?? null;
-        $entity->okved_description = $data->okved->description ?? null;
-        $entity->save();
-        Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: данные получены");
+            $entity = $this->company->entity;
+            $entity->status = $data->status ?? null;
+            $entity->egrul_status_name = $data->egrul_status_name ?? null;
+            $entity->date_end = $data->date_end ?? null;
+            $entity->short_name = $data->short_name ?? $data->full_name ?? null;
+            $entity->kpp = $data->kpp ?? null;
+            $entity->address = $data->address->str ?? null;
+            // $entity->legal_address = $data->address ?? null;
+            // $entity->post_address = $data->address ?? null;
+            $entity->legal_form = $data->okopf_name ?? null;
+            $entity->registration_date = $data->date_reg ?? null;
+            $entity->okpo = $data->okpo ?? null;
+            $entity->okato = $data->okato ?? null;
+            $entity->okopf = $data->okopf ?? null;
+            $entity->oktmo = $data->oktmo ?? null;
+            $entity->okved = $data->okved->code ?? null;
+            $entity->okved_description = $data->okved->description ?? null;
+            $entity->region_code = $data->region_code ?? null;
+            $entity->save();
+            Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: данные получены");
 
-        $response = $source->getCompanyDirectors($data->id);
-        if (empty($response) || empty($response->data ?? null)) {
-            Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: не удалось получить данные о директоре");
-            return;
-        }
+            $response = $source->getCompanyDirectors($data->id);
+            if (empty($response) || empty($response->data ?? null)) {
+                Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: не удалось получить данные о директоре");
+                return;
+            }
 
-        $data = $response->data[0];
-        if ($data->type === 'PERSON' && !empty($data->person ?? null)) {
-            $this->directorPersonUpdate($entity, $data);
+            $data = $response->data[0];
+            if ($data->type === 'PERSON' && !empty($data->person ?? null)) {
+                $this->directorPersonUpdate($entity, $data);
+            }
+        } catch (\Throwable $e) {
+            Log::error($e->getMessage() . PHP_EOL, [
+                'e' => $e
+            ]);
         }
     }
 
@@ -89,7 +97,6 @@ class CompanyFullData implements ShouldQueue
         $director->middle_name = $data->person->middle_name ?? null;
         $director->inn = $data->person->inn ?? null;
         $director->position = $data->position ?? null;
-        $director->share = $data->share_percent ?? null;
         $director->save();
 
         if ($director->wasRecentlyCreated) {
@@ -98,5 +105,12 @@ class CompanyFullData implements ShouldQueue
             $entityPerson->person_id = $director->id;
             $entityPerson->save();
         }
+    }
+
+    public function failed(\Exception $e = null)
+    {
+        Log::error($e->getMessage() . PHP_EOL, [
+            'e' => $e
+        ]);
     }
 }

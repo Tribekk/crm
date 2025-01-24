@@ -8,6 +8,7 @@ namespace App\Enums;
  * @method static PersonTypeEnum SHAREHOLDER()
  * @method static PersonTypeEnum BENEFICIARY()
  * @method static PersonTypeEnum FL()
+ * @method static PersonTypeEnum ACCOUNTANT()
  */
 class PersonTypeEnum extends AbstractEnum
 {
@@ -16,12 +17,14 @@ class PersonTypeEnum extends AbstractEnum
     public const SHAREHOLDER = 'SHAREHOLDER';
     public const BENEFICIARY = 'BENEFICIARY';
     public const FL = 'FL';
-    
+    public const ACCOUNTANT = 'accountant';
+
     protected static array $texts = [
         self::DIRECTOR => 'ЕИО',
         self::SIGNER => 'Подписант клиента',
         self::SHAREHOLDER => 'Акционер',
-        self::BENEFICIARY => 'Берефициар',
+        self::BENEFICIARY => 'Бенефициарный владелец',
         self::FL => 'Физическое лицо',
+        self::ACCOUNTANT => 'Главный бухгалтер',
     ];
 }

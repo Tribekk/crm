@@ -14,6 +14,7 @@ use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealCommission;
 use App\Crm\Models\CrmEntity;
 use App\Enums\UserTypeEnum;
+use App\Helpers\FormatterHelper;
 use App\Helpers\Helper;
 use App\Jobs\CompanyFullData;
 use App\Models\Contact;
@@ -328,7 +329,7 @@ class LeadSync extends Command
         if (!$response || !($response->name ?? null)) {
             return null;
         }
-        $name = Helper::getFioClient($response->name);
+        $name = FormatterHelper::getFioClient($response->name);
         $user = User::where('last_name', $name['lastName'])->where('first_name', $name['firstName'])->first();
         if ($user) {
             $user->amo_crm_id = $amoCrmId;
@@ -440,7 +441,7 @@ class LeadSync extends Command
         if (!$value) {
             return null;
         }
-        $name = Helper::getFioClient($value);
+        $name = FormatterHelper::getFioClient($value);
         $user = User::where('last_name', $name['lastName'])->where('first_name', $name['firstName'])->first();
         if (!$user) {
             $count = User::count() + 1;

@@ -1,11 +1,5 @@
 <template>
   <div class="page">
-    <!--    <warning-notification/>-->
-    <birthday-notification v-if="$store.getters['user/todayBirthday']"/>
-    <!--    <notification v-if="$store.getters['user/isAgent'] && $store.getters['user/agent/isNew']"/>-->
-    <!--    <stock-notification v-if="$store.getters['user/isAgent'] && !$store.getters['user/agreeStock']"/>-->
-
-
     <app-header/>
     <main class="page-body">
       <app-menu/>
@@ -19,8 +13,6 @@
       </div>
     </main>
 
-    <bitrix-widget/>
-
     <overlay />
 
   </div>
@@ -29,16 +21,12 @@
 <script>
 import AppHeader from "@app/components/Page/AppHeader.vue";
 import AppMenu from "@app/components/Page/AppMenu";
-import BirthdayNotification from "@app/components/Business/Notification/BirthdayNotification.vue";
-import BitrixWidget from "@app/components/BitrixWidget.vue";
 import Overlay from "@app/Overlay.vue";
 
 export default {
   name: 'BasePage',
   components: {
     Overlay,
-    BitrixWidget,
-    BirthdayNotification,
     AppMenu,
     AppHeader,
   },

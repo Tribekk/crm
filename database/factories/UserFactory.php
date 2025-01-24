@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\UserTypeEnum;
+use App\Helpers\FormatterHelper;
 use App\Helpers\Helper;
 use App\Models\Department;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -21,7 +22,7 @@ class UserFactory extends Factory
     public function definition(): array
     {
         $fio = $this->faker->name();
-        $partials = Helper::getFioClient($fio);
+        $partials = FormatterHelper::getFioClient($fio);
 
         $domains = ['mail.ru', 'yandex.ru', 'google.com', 'yofin.ru', 'yorobot.ru'];
         $email = mb_strtolower(Str::match('/[\w_]+/', Str::transliterate($partials['lastName'] . '_' . $partials['firstName']))) . '@' . $domains[array_rand($domains)];

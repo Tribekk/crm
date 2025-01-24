@@ -1,13 +1,11 @@
 import axios from 'axios'
 import 'floating-vue/dist/style.css'
 import "vue-toastification/dist/index.css";
-import './bitrix'
 import Vue from 'vue';
 import router from '@app/router';
 import App from '@app/App.vue';
 import Server from '@app/util/Server';
 import {applyTheme} from '@app/util/ThemeProvider';
-import Support from './components/Business/Support';
 import store from '@app/store/store';
 import {VTooltip} from 'floating-vue'
 import GlobalBrandLoaderCircle from '@app/components/_ui/Loaders/GlobalBrandLoaderCircle/index'
@@ -61,7 +59,6 @@ import YoPledgeTypeSelect from "@app/components/_ui/Specific/YoPledgeTypeSelect.
 import YoEmployeesAmount from "@app/components/_ui/Specific/YoEmployeesAmount.vue";
 import YoShareLargestBuyer from "@app/components/_ui/Specific/YoShareLargestBuyer.vue";
 import YoTermWorkWithBank from "@app/components/_ui/Specific/YoTermWorkWithBank.vue";
-import YoAccountingTypeSelect from "@app/components/_ui/Specific/YoAccountingTypeSelect.vue";
 import YoYesNoRadio from "@app/components/_ui/Specific/YoYesNoRadio.vue";
 import YoSnils from "@app/components/_ui/Specific/YoSnils.vue";
 import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";
@@ -99,7 +96,6 @@ Vue.component('YoPledgeTypeSelect', YoPledgeTypeSelect);
 Vue.component('YoEmployeesAmount', YoEmployeesAmount);
 Vue.component('YoShareLargestBuyer', YoShareLargestBuyer);
 Vue.component('YoTermWorkWithBank', YoTermWorkWithBank);
-Vue.component('YoAccountingTypeSelect', YoAccountingTypeSelect);
 Vue.component('YoYesNoRadio', YoYesNoRadio);
 Vue.component('YoSnils', YoSnils);
 Vue.component('YoGenderSelect', YoGenderSelect);
@@ -161,7 +157,6 @@ Vue.directive('click-outside', {
 Vue.prototype.$server = Server;
 Vue.prototype.$loader = GlobalBrandLoaderCircle;
 
-Vue.prototype.$support = Support;
 Vue.prototype.$isMobile = isMobile;
 
 new Vue({

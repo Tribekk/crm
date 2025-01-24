@@ -198,7 +198,9 @@
           />
         </div>
       </div>
-      <yo-table-result-not-found v-else/>
+      <div class="alert alert-secondary" v-else>
+        Не найдено ни одного победителя для заданных параметров фильтрации.
+      </div>
     </template>
   </div>
 </template>
@@ -212,12 +214,10 @@ import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
-import YoTableResultNotFound from "@app/components/_ui/YoTable/YoTableResultNotFound.vue";
 
 export default {
   name: 'Winners',
   components: {
-    YoTableResultNotFound,
     YoNumberItemsPerPage,
     YoCursorPagination,
     LineLoader,

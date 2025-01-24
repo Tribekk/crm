@@ -38,35 +38,11 @@ use Ramsey\Uuid\Uuid;
  * @property string|null           $document_issued                   Место, где выдали документ, подтверждающий право пребывания в РФ
  * @property string|null           $position                          Должность
  * @property PersonTypeEnum        $type                              Тип ФЛ
- * @property float                 $share                             Доля %
  * @property Address               $address                           Адрес прописки
  * @property Address               $real_address                      Фактический адрес
  * @property string|null           $real_address_status               Статус проживания по указанному адресу
  * @property ?GenderEnum           $gender                            Пол
- * @property boolean               $has_over_25_percent_share         Имеет долю более 25%
- * @property boolean               $can_control                       Имеет возможность контролировать любые действия организации
- * @property boolean               $can_decide                        Имеет возможность оказывать существенное влияние на решения, принимаемые организацией
- * @property boolean               $can_influence_profit              Имеет возможность оказывать существенное влияние на величину дохода организации
- * @property boolean               $can_influence_decisions           Имеет возможность воздействовать на принимаемые организацией решения об осуществлении
- *           сделок (в том числе несущих кредитный риск (выдача кредитов, гарантий и т.д.), а также финансовых операций
- * @property string|null           $contact_info                      Контактная информация
- * @property string|null           $contact_phone                     Контактная информация (Телефон)
- * @property string|null           $contact_phone_secondary           Контактная информация (Доп. контактный телефон)
- * @property string|null           $contact_email                     Контактная информация (Email)
- * @property string|null           $contact_site                      Контактная информация (Сайт)
- * @property boolean               $is_public_person                  Является ли публичным должностным лицом
- * @property boolean               $is_relative_to_public_person      Является ли родственником по отношению к публичным должностным лицам
- * @property boolean               $is_signer                         Является подписантом
- * @property boolean               $is_guarantor                      Является поручителем
- * @property string|null           $basis_of_authority                Основание полномочий
- * @property string|null           $eio_protocol_date                 Дата протокола ЕИО
- * @property string|null           $eio_protocol_number               Номер протокола ЕИО
- * @property string|null           $snils                             СНИЛС
- * @property object                $power_document                    Данные о доверенности (ключи: number, issue_date, end_date, name)
- * @property object                $executive                         Данные дожностного лица (ключи: fio, position, relationship)
- * @property boolean|null          $other_boards_of_directors         Участие в Совете директоров в других организациях
- * @property MaritalStatusEnum     $marital_status                    Семейное положение
- * @property boolean               $is_real_address_equals_address    Фактический адрес совпадает с адресом прописки
+ * @property string|null           $power_document                    Документ, подтверждающий полномочия
  *
  * @property-read string           $full_name                         Полное ФИО человека
  * @property-read Shareholder      $shareholder                       Если ФЛ является акционером для другого ЮЛ
@@ -82,16 +58,12 @@ class Person extends Model
     protected $guarded = ['id', 'created_at'];
 
     protected $casts = [
-        'share' => 'float',
         'document_type' => CastDocumentType::class,
         'type' => CastPersonType::class,
         'gender' => GenderEnum::class,
         'birth_place' => CastAddress::class,
         'address' => CastAddress::class,
         'real_address' => CastAddress::class,
-        'power_document' => CastJsonObject::class,
-        'executive' => CastJsonObject::class,
-        'marital_status' => CastMaritalStatus::class,
     ];
 
     /**

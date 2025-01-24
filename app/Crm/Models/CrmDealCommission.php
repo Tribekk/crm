@@ -19,7 +19,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property ?float                   $agents_commission           Суммарная комиссия агентов
  * @property ?float                   $rate                        Тариф на банк/портал
  * @property ?float                   $commission                  Сумма комиссионного вознаграждения
- * @property ?float                   $budget                      Бюджет на нас - "ананас"
+ * @property ?float                   $price                       Стоимость услуг, без учета НДС
+ * @property ?float                   $vat                         НДС, %
+ * @property ?float                   $vat_sum                     НДС, руб.
+ * @property ?float                   $budget                      Бюджет на нас - "ананас" (стоимость услуг, с учетом НДС)
  * @property ?DealBudgetPaymentStatus $budget_payment_status       Статус оплаты "ананаса"
  * @property ?float                   $income                      Доход
  * @property ?float                   $income_manager              Доход менеджера
@@ -41,6 +44,9 @@ class CrmDealCommission extends Model implements EventableInterface
         'budget_company' => 'float',
         'rate' => 'float',
         'commission' => 'float',
+        'price' => 'float',
+        'vat' => 'float',
+        'vat_sum' => 'float',
         'budget' => 'float',
         'budget_payment_status' => DealBudgetPaymentStatus::class,
         'income' => 'float',

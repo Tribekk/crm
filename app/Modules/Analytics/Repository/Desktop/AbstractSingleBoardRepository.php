@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 abstract class AbstractSingleBoardRepository
 {
-    protected CrmBoard $board;
+    protected CrmBoard|null $board;
 
     public function __construct(string $name)
     {

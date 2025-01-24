@@ -17,7 +17,6 @@ Route::prefix('agents')
         Route::post('/', [AgentController::class, 'create']);
         Route::get('/upcoming-birthdays', [AgentController::class, 'getUpcomingBirthdays']);
         Route::get('/group-by-status', [AgentController::class, 'groupByStatus']);
-        Route::post('/statistics', [AgentStatisticController::class, 'getStatistics']);
 
         Route::prefix('{agent}')
             ->group(function () {

@@ -100,7 +100,7 @@
           class-list="btn-danger btn-sm"
         />
       </div>
-      <div v-else class="p-4">
+      <div class="p-4">
         <hr>
       </div>
       <div class="p-4 mt-2 grid grid-cols-3 gap-2">

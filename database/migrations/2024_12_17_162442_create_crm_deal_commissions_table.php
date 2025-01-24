@@ -37,7 +37,7 @@ return new class extends Migration
         $user->fio = 'Тестовый Агент';
         $user->type = UserTypeEnum::TYPE_AGENT;
         $user->email = "agent@temp.ru";
-        $user->password = Hash::make('1123443255');
+        $user->password = Hash::make('pHl?k9U1!f4A');
         $user->save();
 
         $deals = CrmDeal::all();

@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Repository\Entity\Dto;
+
+class EntityDto
+{
+    public ?string $inn = null;
+    public ?string $kpp = null;
+    public ?string $ogrn = null;
+    public ?string $fullName = null;
+    public ?string $shortName = null;
+    public ?string $address = null;
+    public ?string $bankName = null;
+    public ?string $bankBik = null;
+    public ?string $bankAccountNumber = null;
+    public ?string $bankCorrespondentAccount = null;
+    public EntityDirectorDto $director;
+    public EntityAccountantDto $accountant;
+}

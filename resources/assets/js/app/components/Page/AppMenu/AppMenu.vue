@@ -266,7 +266,7 @@
         <!-- Справочники -->
         <li v-if="$store.getters['user/hasPermission']('directory.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
-            <router-link :to="{name:'project-directories'}" class="app-menu__navigation-list-item-button flex p-4">
+            <router-link :to="{name:'directories'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-book text-black mr-2"></i>
               <h5 class="app-menu__navigation-list-item-button__title">
                 Справочники
@@ -274,17 +274,24 @@
               <i class="pi pi-angle-down text-gray-400 ml-1"/>
             </router-link>
           </div>
-          <div v-if="isShow('project-directories')" class="navigation-list-item__menu">
+          <div v-if="isShow('directories')" class="navigation-list-item__menu">
             <ul class="app-menu__navigation-list sub-menu">
               <li class="sub-menu__item">
-                <router-link :to="{name:'project-directories-departments'}" class="sub-menu__item__button flex p-3 pl-14">
+                <router-link :to="{name:'directory-organizations'}" class="sub-menu__item__button flex p-3 pl-14">
+                  <h5 class="sub-menu__item__button__title">
+                    Организации
+                  </h5>
+                </router-link>
+              </li>
+              <li class="sub-menu__item">
+                <router-link :to="{name:'directory-departments'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Отделы
                   </h5>
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'project-directories-task-types'}" class="sub-menu__item__button flex p-3 pl-14">
+                <router-link :to="{name:'directory-task-types'}" class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Типы задач
                   </h5>
@@ -331,7 +338,6 @@ export default {
   name: 'AppMenu',
   computed: {
     ...mapGetters('user', ['hasPermission']),
-    ...mapGetters('common', ['bidPassedCount']),
     ...mapGetters({
       crmBoards: 'crmBoards',
       nonViewedTasksCount: 'common/nonViewedTasksCount',
@@ -340,16 +346,7 @@ export default {
       return this.crmBoards.length > 0;
     },
   },
-  mounted() {
-    this.loadBidStatusesCount();
-  },
   methods: {
-    loadBidStatusesCount() {
-      ApiStatisticsService.bidsStatusesCount().then(result => {
-        const item = result.find(item => item.status === BidStatusEnum.STATUS_PASSED_TO_BANK.id)
-        this.$store.commit('common/setBidPassedCount', !!item ? item.amount : 0);
-      });
-    },
     isShow(name) {
       return this.$route.name === name
         || (!!this.$route.meta.parents && this.$route.meta.parents.includes(name));

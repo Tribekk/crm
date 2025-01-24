@@ -102,6 +102,17 @@ export function dateTimeFilter(date) {
   return moment(date).format('DD.MM.YYYY HH:mm:ss');
 }
 
+export function dateTimeFilterAwesome(date) {
+  if (!date) return '-';
+  if (moment(new Date()).format('DD.MM.YYYY') === moment(date).format('DD.MM.YYYY')) {
+    return 'сегодня в ' + moment(date).format('HH:mm')
+  }
+  if (moment(new Date()).add(-1, 'd').format('DD.MM.YYYY') === moment(date).format('DD.MM.YYYY')) {
+    return 'вчера в ' + moment(date).format('HH:mm')
+  }
+  return moment(date).format('DD.MM.YYYY в HH:mm');
+}
+
 export function timeDeviation(seconds) {
   if (!seconds || seconds === 0) return '';
 

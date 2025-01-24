@@ -91,4 +91,25 @@ class FormatterHelper
     {
         return number_format($number, $decimals, ',', ' ');
     }
+
+    /**
+     * Сумма текстом
+     *
+     * @param float  $sum
+     * @param string $currency
+     *
+     * @return string
+     */
+    public static function sumToText(float $sum, string $currency = 'рубль'): string
+    {
+        if (function_exists('morpher_spell')) {
+            $sum = (float)number_format($sum, 2, '.', '');
+            $str = morpher_spell($sum, $currency);
+            if (preg_match('/^(.+)\s(\d{2}.+)$/', $str, $matches) && isset($matches[1]) && isset($matches[2])) {
+                $str = "($matches[1]) $matches[2]";
+            }
+            return $str;
+        }
+        return "({$sum} руб.)";
+    }
 }

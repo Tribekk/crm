@@ -34,13 +34,6 @@
               >
                 {{ item.filename }}
               </span>
-              <span
-                v-if="!!item.generator"
-                class="badge badge-info cursor-pointer"
-                v-tooltip='`Сгенерирован по шаблону: "${item.generator}"`'
-              >
-                А
-              </span>
             </div>
             <div class="col-span-1 text-right">
               <button @click="download(item)" class="btn btn-sm mr-1" v-tooltip="'Скачать документ'">
@@ -54,7 +47,11 @@
               </button>
             </div>
             <div class="col-span-3 text-sm text-gray-400">
-              {{ item.generator ? 'сгенерирован' : 'загружен' }} {{ item.created_at | dateTimeFilterAwesome }}
+              {{ item.generator ? 'сгенерирован' : 'загружен' }}
+              {{ item.created_at | dateTimeFilterAwesome }}
+            </div>
+            <div v-if="!!item.generator" class="col-span-3 text-sm text-gray-400">
+              по шаблону "{{ item.generator }}"
             </div>
           </div>
         </div>

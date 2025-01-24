@@ -16,6 +16,7 @@ services:
             - ./_docker/app/php.ini:/usr/local/etc/php/php.ini
             - ./:/var/www
             - ./_docker/app/.bashrc:/home/yofin-box/.bashrc
+            - ./_docker/app/modules/morpher.so:/usr/local/lib/php/extensions/no-debug-non-zts-20220829/morpher.so
 
         networks:
             - yobox-box

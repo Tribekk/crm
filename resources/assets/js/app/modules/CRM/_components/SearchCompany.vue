@@ -102,6 +102,7 @@ export default {
             contactPhone: null,
             contactEmail: null,
             contactSite: null,
+            director: null,
           }
         }
       }
@@ -132,6 +133,7 @@ export default {
         id: this.companies[0].id,
         ogrn: this.companies[0].ogrn,
         fullName: this.companies[0].full_name,
+        director: this.companies[0].director,
       }
     },
     async crmSearch(inn) {
@@ -144,6 +146,10 @@ export default {
             + (company.entity.ogrn ? ` (${ogrnLabel} ${company.entity.ogrn})` : ''),
           full_name: company.entity.fullName,
           ogrn: company.entity.ogrn,
+          director: {
+            ...company.entity.director,
+            power_document: 'Устав',
+          },
           source: 'crm',
         }
       });
@@ -158,17 +164,34 @@ export default {
             + (company.ogrn ? ` (${ogrnLabel} ${company.ogrn})` : ''),
           full_name: company.full_name ?? company.short_name,
           ogrn: company.ogrn,
+          director: null,
           source: 'broker',
         }
       }));
     },
-    selectCompanyChange() {
+    async selectCompanyChange() {
       const company = this.companies.find(c => c.id === this.company.id);
       this.company = {
         ...this.company,
         id: company.id,
         ogrn: company.ogrn,
         fullName: company.full_name,
+        director: company.director,
+      }
+      if (!company.director && company.source === 'broker' && !!company.id) {
+        this.$loader.show();
+        const directors = await BrokerCompanyService.directors(company.id);
+        this.company = {
+          ...this.company,
+          director: {
+            first_name: directors[0]?.person?.first_name ?? null,
+            last_name: directors[0]?.person?.last_name ?? null,
+            middle_name: directors[0]?.person?.middle_name ?? null,
+            position: directors[0]?.position ?? null,
+            power_document: 'Устав',
+          },
+        }
+        this.$loader.hide();
       }
     },
     clearCompany() {
@@ -180,6 +203,7 @@ export default {
         contactPhone: null,
         contactEmail: null,
         contactSite: null,
+        director: null,
       };
     },
   },

@@ -6,11 +6,11 @@ use App\Crm\Models\CrmDeal;
 use App\Models\DocumentGenerator;
 use Modules\DocumentGenerator\BaseDocxGenerator;
 
-class BaseCrmDealDocxGenerator extends BaseDocxGenerator
+class CrmDealDocxGenerator extends BaseDocxGenerator
 {
     public function __construct(
         protected DocumentGenerator $template,
-        private CrmDeal             $deal
+        protected CrmDeal           $deal
     )
     {
         parent::__construct($template);

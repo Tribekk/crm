@@ -36,6 +36,8 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::ORGANIZATION_ADDRESS->value => $this->deal->organization->entity->address ?? '',
             FieldEnum::ORGANIZATION_INN->value => $this->deal->organization->entity->inn ?? '',
             FieldEnum::ORGANIZATION_KPP->value => $this->deal->organization->entity->kpp ?? '',
+            FieldEnum::ORGANIZATION_OGRN->value => $this->deal->organization->entity->ogrn ?? '',
+            FieldEnum::ORGANIZATION_DIRECTOR_POSITION->value => $this->deal->organization->entity->director->position ?? '',
             FieldEnum::ORGANIZATION_DIRECTOR_FIO->value => $this->deal->organization->entity->director->getFullNameAttribute() ?? '',
             FieldEnum::ORGANIZATION_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
                 ($this->deal->organization->entity->director ?? null) ?
@@ -48,14 +50,36 @@ class FieldMapper extends BaseFieldMapper
                     $this->deal->organization->entity->accountant->getFullNameAttribute()
                     : ''
             ),
+            FieldEnum::ORGANIZATION_EMAIL->value => $this->deal->organization->entity->contact_email ?? '',
+            FieldEnum::ORGANIZATION_PHONE->value => $this->deal->organization->entity->contact_phone ?? '',
+            FieldEnum::ORGANIZATION_BANK_BIK->value => $this->deal->organization->entity->bank_bik ?? '',
+            FieldEnum::ORGANIZATION_BANK_NAME->value => $this->deal->organization->entity->bank_name ?? '',
+            FieldEnum::ORGANIZATION_BANK_ACCOUNT_NUMBER->value => $this->deal->organization->entity->bank_account_number ?? '',
+            FieldEnum::ORGANIZATION_BANK_CORRESPONDENT_ACCOUNT->value => $this->deal->organization->entity->bank_correspondent_account ?? '',
             FieldEnum::CLIENT_FULL_NAME->value => $this->deal->company->entity->full_name ?? '',
             FieldEnum::CLIENT_SHORT_NAME->value => $this->deal->company->entity->short_name ?? '',
             FieldEnum::CLIENT_ADDRESS->value => $this->deal->company->entity->address ?? '',
             FieldEnum::CLIENT_INN->value => $this->deal->company->entity->inn ?? '',
+            FieldEnum::CLIENT_OGRN->value => $this->deal->company->entity->ogrn ?? '',
             FieldEnum::CLIENT_KPP->value => $this->deal->company->entity->kpp ?? '',
+            FieldEnum::CLIENT_DIRECTOR_POSITION->value => $this->deal->company->entity->director->position ?? '',
+            FieldEnum::CLIENT_DIRECTOR_FIO->value => $this->deal->company->entity->director->getFullNameAttribute() ?? '',
+            FieldEnum::CLIENT_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
+                ($this->deal->company->entity->director ?? null) ?
+                    $this->deal->company->entity->director->getFullNameAttribute()
+                    : ''
+            ),
+            FieldEnum::CLIENT_EMAIL->value => $this->deal->company->entity->contact_email ?? '',
+            FieldEnum::CLIENT_PHONE->value => $this->deal->company->entity->contact_phone ?? '',
+            FieldEnum::CLIENT_BANK_BIK->value => $this->deal->company->entity->bank_bik ?? '',
+            FieldEnum::CLIENT_BANK_NAME->value => $this->deal->company->entity->bank_name ?? '',
+            FieldEnum::CLIENT_BANK_ACCOUNT_NUMBER->value => $this->deal->company->entity->bank_account_number ?? '',
+            FieldEnum::CLIENT_BANK_CORRESPONDENT_ACCOUNT->value => $this->deal->company->entity->bank_correspondent_account ?? '',
             FieldEnum::DEAL_COMMISSION_BUDGET->value => $this->deal->commission->budget ? number_format($this->deal->commission->budget, 2, '.', '') : '',
+            FieldEnum::DEAL_COMMISSION_BUDGET_TEXT->value => $this->deal->commission->budget ? FormatterHelper::sumToText($this->deal->commission->budget) : '',
             FieldEnum::DEAL_COMMISSION_VAT->value => $this->deal->commission->vat ? number_format($this->deal->commission->vat, 0, '.', '') : '',
             FieldEnum::DEAL_COMMISSION_VAT_SUM->value => $this->deal->commission->vat_sum ? number_format($this->deal->commission->vat_sum, 2, '.', '') : '',
+            FieldEnum::DEAL_COMMISSION_VAT_SUM_TEXT->value => $this->deal->commission->vat_sum ? FormatterHelper::sumToText($this->deal->commission->vat_sum) : '',
             FieldEnum::DEAL_COMMISSION_PRICE->value => $this->deal->commission->price ? number_format($this->deal->commission->price, 2, '.', '') : '',
             FieldEnum::CONTRACT_NUMBER->value => $this->getDocumentNumber(DocumentTypeEnum::CONTRACT) ?? '',
             FieldEnum::CONTRACT_DATE->value => $this->getDocumentDate(DocumentTypeEnum::CONTRACT) ?? '',

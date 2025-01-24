@@ -26,7 +26,7 @@ class TestJob implements ShouldQueue
      */
     public function handle(): void
     {
-        Log::debug('TEST JOB START');
+        Log::debug('TEST JOB START!!!');
     }
 
     public function failed(\Exception $e = null)

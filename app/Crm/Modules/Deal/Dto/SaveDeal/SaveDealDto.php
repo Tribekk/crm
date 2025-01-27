@@ -48,6 +48,14 @@ class SaveDealDto implements Arrayable
     public array $agents;
     public CommissionDto $commission;
     public string|null $organizationId = null;
+    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
+    public ?string $warranty_end_date = null;
+    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
+    public ?string $purchase_number = null;
+    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
+    public ?string $procurement_object = null;
+    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
+    public ?string $beneficiary_inn = null;
 
     public function toSaveCompanyDto(): SaveCompanyDto
     {

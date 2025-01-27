@@ -48,6 +48,20 @@
           placeholder="Выберите тип клиента"
         />
       </div>
+      <div class="col-span-1 text-gray-400">Номер закупки</div>
+      <div class="col-span-2">
+        <yo-input
+          v-model="deal.purchaseNumber"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Срок продукта</div>
+      <div class="col-span-2">
+        <yo-date-picker
+          v-model="deal.warrantyEndDate"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+        />
+      </div>
       <div class="col-span-1 text-gray-400">Сумма БГ</div>
       <div class="col-span-2">
         <yo-currency-input
@@ -59,6 +73,14 @@
         <yo-currency-input
           v-model="deal.creditSum"
         />
+      </div>
+      <div class="col-span-1 text-gray-400">ИНН бенефициара</div>
+      <div class="col-span-2">
+        <yo-inn v-model="deal.beneficiaryInn" />
+      </div>
+      <div class="col-span-1 text-gray-400">Объект закупки</div>
+      <div class="col-span-2">
+        <yo-input v-model="deal.procurementObject" />
       </div>
       <div class="col-span-1 text-gray-400">
         Вид БГ
@@ -290,10 +312,12 @@ import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "MainSection",
   components: {
+    YoDatePicker,
     SearchCompany,
     YoInputDropDownV2,
     SvgShare,

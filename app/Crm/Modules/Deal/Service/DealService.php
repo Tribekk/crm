@@ -5,6 +5,7 @@ namespace App\Crm\Modules\Deal\Service;
 use App\Crm\Enums\ActiveClientState;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAgent;
+use App\Crm\Modules\Company\Service\BeneficiaryService;
 use App\Crm\Modules\Company\Service\CompanyService;
 use App\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
 use App\Crm\Modules\Deal\Dto\AddAttachmentsFromCloud\AddAttachmentsDto as AddAttachmentsFromCloudDto;
@@ -20,12 +21,13 @@ use App\Models\Documents\DocumentFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
-class DealService
+readonly class DealService
 {
     public function __construct(
-        private readonly DealRepository $dealRepository,
-        private readonly CompanyService $companyService,
-        private readonly DealStorage    $storage,
+        private DealRepository     $dealRepository,
+        private CompanyService     $companyService,
+        private BeneficiaryService $beneficiaryService,
+        private DealStorage        $storage,
     )
     {
     }
@@ -169,11 +171,18 @@ class DealService
         $deal->refusal_reason = $dto->refusal_reason;
         $deal->board_id = $dto->board->id;
         $deal->company_id = $company->id;
+        if ($dto->beneficiary_inn !== ($deal->beneficiary->inn ?? null)) {
+            $beneficiary = $this->beneficiaryService->create($dto->beneficiary_inn);
+            $deal->beneficiary_id = $beneficiary->id;
+        }
         $deal->responsible_user_id = $dto->responsibleUser->id;
         $deal->manager_user_id = $dto->manager->id ?? null;
         $deal->department_id = $dto->department->id ?? null;
         $deal->has_been_in_analytics = $dto->hasBeenInAnalytics;
         $deal->organization_id = $dto->organizationId;
+        $deal->warranty_end_date = $dto->warranty_end_date;
+        $deal->procurement_object = $dto->procurement_object;
+        $deal->purchase_number = $dto->purchase_number;
         $deal->save();
 
         (new DealAgentService($deal))->sync($dto->agents);

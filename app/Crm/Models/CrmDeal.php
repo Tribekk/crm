@@ -11,6 +11,7 @@ use App\Crm\Enums\DealSourceType;
 use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
+use App\Crm\Modules\Deal\Dto\SaveDeal\Entity;
 use App\Models\Department;
 use App\Models\Documents\DocumentFile;
 use App\Models\Organization;
@@ -56,6 +57,9 @@ use Illuminate\Support\Collection;
  * @property ?string                                    $profile_type             ЛК выдачи
  * @property ?string                                    $note                     Примечание клиента
  * @property ?string                                    $organization_id          Организация, через которую осуществляется деятельность
+ * @property ?Carbon                                    $warranty_end_date        Срок продукта
+ * @property ?string                                    $beneficiary_id           ИД бенефициара по закупке
+ * @property ?string                                    $procurement_object       Объект закупки
  *
  * @property-read CrmCompany                            $company
  * @property-read CrmBoard                              $board
@@ -71,6 +75,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmDealAgent>              $dealAgents
  * @property-read CrmDealCommission                     $commission
  * @property-read Organization                          $organization
+ * @property-read \App\Models\Entity\Entity             $beneficiary
  * @property-read Collection<CrmDealAccountingDocument> $accountingDocuments
  */
 class CrmDeal extends Model implements EventableInterface
@@ -90,6 +95,7 @@ class CrmDeal extends Model implements EventableInterface
         'source_type' => DealSourceType::class,
         'source_channel' => DealSourceChannel::class,
         'issued_channel' => DealIssuedChannel::class,
+        'warranty_end_date' => 'datetime:Y-m-d',
     ];
 
     public function responsibleUser(): BelongsTo
@@ -102,9 +108,24 @@ class CrmDeal extends Model implements EventableInterface
         return $this->belongsTo(User::class, 'creator_user_id');
     }
 
+    /**
+     * Клиент
+     *
+     * @return BelongsTo
+     */
     public function company(): BelongsTo
     {
         return $this->belongsTo(CrmCompany::class, 'company_id');
+    }
+
+    /**
+     * Бенефициар по закупке
+     *
+     * @return HasOne
+     */
+    public function beneficiary(): HasOne
+    {
+        return $this->hasOne(\App\Models\Entity\Entity::class, 'id', 'beneficiary_id');
     }
 
     public function board(): BelongsTo

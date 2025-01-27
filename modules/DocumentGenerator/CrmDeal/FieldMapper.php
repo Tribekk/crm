@@ -37,8 +37,12 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::ORGANIZATION_INN->value => $this->deal->organization->entity->inn ?? '',
             FieldEnum::ORGANIZATION_KPP->value => $this->deal->organization->entity->kpp ?? '',
             FieldEnum::ORGANIZATION_OGRN->value => $this->deal->organization->entity->ogrn ?? '',
+            FieldEnum::ORGANIZATION_DIRECTOR_POWER_DOCUMENT->value => $this->deal->organization->entity->director->power_document ?? '',
+            FieldEnum::ORGANIZATION_DIRECTOR_POWER_DOCUMENT_ROD->value => FormatterHelper::inflect($this->deal->organization->entity->director->power_document ?? ''),
             FieldEnum::ORGANIZATION_DIRECTOR_POSITION->value => $this->deal->organization->entity->director->position ?? '',
+            FieldEnum::ORGANIZATION_DIRECTOR_POSITION_ROD->value => FormatterHelper::inflect($this->deal->organization->entity->director->position ?? ''),
             FieldEnum::ORGANIZATION_DIRECTOR_FIO->value => $this->deal->organization->entity->director->getFullNameAttribute() ?? '',
+            FieldEnum::ORGANIZATION_DIRECTOR_FIO_ROD->value => FormatterHelper::inflect($this->deal->organization->entity->director->getFullNameAttribute() ?? ''),
             FieldEnum::ORGANIZATION_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
                 ($this->deal->organization->entity->director ?? null) ?
                     $this->deal->organization->entity->director->getFullNameAttribute()
@@ -63,7 +67,9 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::CLIENT_OGRN->value => $this->deal->company->entity->ogrn ?? '',
             FieldEnum::CLIENT_KPP->value => $this->deal->company->entity->kpp ?? '',
             FieldEnum::CLIENT_DIRECTOR_POSITION->value => $this->deal->company->entity->director->position ?? '',
+            FieldEnum::CLIENT_DIRECTOR_POSITION_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->position ?? ''),
             FieldEnum::CLIENT_DIRECTOR_FIO->value => $this->deal->company->entity->director->getFullNameAttribute() ?? '',
+            FieldEnum::CLIENT_DIRECTOR_FIO_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->getFullNameAttribute() ?? ''),
             FieldEnum::CLIENT_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
                 ($this->deal->company->entity->director ?? null) ?
                     $this->deal->company->entity->director->getFullNameAttribute()

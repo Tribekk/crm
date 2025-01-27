@@ -31,6 +31,8 @@ class EntityRepository extends BaseAbstract
         $entity->bank_account_number = $dto->bankAccountNumber;
         $entity->bank_correspondent_account = $dto->bankCorrespondentAccount;
         $entity->address = $dto->address;
+        $entity->contact_email = $dto->contactEmail;
+        $entity->contact_phone = $dto->contactPhone;
         $entity->save();
 
         // Директор
@@ -78,6 +80,8 @@ class EntityRepository extends BaseAbstract
         $entity->bank_account_number = $dto->bankAccountNumber ?? $entity->bank_account_number;
         $entity->bank_correspondent_account = $dto->bankCorrespondentAccount ?? $entity->bank_correspondent_account;
         $entity->address = $dto->address ?? $entity->address;
+        $entity->contact_email = $dto->contactEmail ?? $entity->contact_email;
+        $entity->contact_phone = $dto->contactPhone ?? $entity->contact_phone;
         $entity->save();
 
         $director = $entity->director;

@@ -17,12 +17,15 @@
         <div class="col-span-1 font-bold mb-4">
           {{ document.title }}
         </div>
-        <div class="col-span-2 text-right mb-4">
+        <div class="col-span-2 text-right mb-4 flex justify-end">
           <yo-file
             @input="(file) => upload(document.document_id, file)"
             label="загрузить"
             classList="btn btn-sm mr-1"
           />
+          <button @click="generateByDocument(document)" class="btn btn-sm mr-1" v-tooltip="'Генерировать все'">
+            <i class="pi pi-refresh" />
+          </button>
         </div>
         <div class="col-span-3" v-for="item in document.documents">
           <div class="grid grid-cols-3 items-center">
@@ -32,7 +35,7 @@
                 v-tooltip="'Скачать документ'"
                 class="text-decoration-underline cursor-pointer"
               >
-                {{ item.filename }}
+                {{ item.title }} №{{ item.number }} от {{ item.date | dateFormat }}
               </span>
             </div>
             <div class="col-span-1 text-right">
@@ -42,7 +45,7 @@
               <button v-if="!item.generator" @click="remove(item)" class="btn btn-sm mr-1" v-tooltip="'Удалить документ'">
                 <i class="pi pi-trash" />
               </button>
-              <button v-if="!!item.generator" @click="generate(item)" class="btn btn-sm mr-1" v-tooltip="'Заново генерировать документ'">
+              <button v-if="!!item.generator" @click="generate(item)" class="btn btn-sm mr-1" v-tooltip="'Заново генерировать по шаблону'">
                 <i class="pi pi-refresh" />
               </button>
             </div>
@@ -65,7 +68,7 @@ import {mapGetters} from "vuex";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
 import CrmDocumentService from "@/js/api/CRM/CrmDocumentService";
-import {dateTimeFilterAwesome} from "@app/util/filters";
+import {dateFormat, dateTimeFilterAwesome} from "@app/util/filters";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoFile from "@app/components/_ui/YoFile.vue";
 
@@ -81,6 +84,7 @@ export default {
     }),
   },
   filters: {
+    dateFormat,
     dateTimeFilterAwesome
   },
   created() {
@@ -94,6 +98,7 @@ export default {
     }
   },
   methods: {
+    dateFormat,
     async loadOrganizations() {
       this.organizations = await ApiOrganizationService.all() ?? [];
     },
@@ -115,6 +120,20 @@ export default {
           ConfirmModal.hide();
           this.$loader.show();
           await CrmDocumentService.generateAccountDocument(this.deal.id, document.id);
+          this.$loader.hide();
+          this.loadDocuments();
+        }
+      });
+    },
+    async generateByDocument(document) {
+      ConfirmModal.show({
+        title: `${document.title}`,
+        message: `Вы уверены, что хотите заново сгенерировать документ "${document.title}" для всех шаблонов?`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          ConfirmModal.hide();
+          this.$loader.show();
+          await CrmDocumentService.generateAccountDocumentByDocument(this.deal.id, document.document_id);
           this.$loader.hide();
           this.loadDocuments();
         }

@@ -129,7 +129,7 @@ class FieldMapper extends BaseFieldMapper
      */
     private function getDocumentDate(DocumentTypeEnum $type): string|null
     {
-        $date = $this->getDocument($type)->created_at ?? null;
+        $date = $this->getDocument($type)->date ?? null;
         return empty($date) ? null : Carbon::parse($date)->format('d.m.Y');
     }
 
@@ -140,7 +140,7 @@ class FieldMapper extends BaseFieldMapper
      */
     private function getDocumentDateFullText(DocumentTypeEnum $type): string|null
     {
-        $date = $this->getDocument($type)->created_at ?? null;
+        $date = $this->getDocument($type)->date ?? null;
         return empty($date) ? null : FormatterHelper::fullTextDate($date);
     }
 }

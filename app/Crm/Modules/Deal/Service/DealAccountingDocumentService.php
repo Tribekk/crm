@@ -7,6 +7,7 @@ use App\Crm\Models\CrmDealAccountingDocument;
 use App\Crm\Modules\Deal\Http\Requests\DealAccountingDocument\UploadRequest;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
+use App\Models\Document;
 use App\Models\DocumentGenerator;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -42,6 +43,8 @@ readonly class DealAccountingDocumentService
                         return [
                             'id' => $item->id,
                             'created_at' => $item->created_at,
+                            'number' => $item->number,
+                            'date' => $item->date,
                             'generator' => $item->generator,
                             'title' => $item->title,
                             'filename' => $item->generator
@@ -88,7 +91,6 @@ readonly class DealAccountingDocumentService
                 // Создаем элемент в БД, для генерации номера документа
                 $dto = new AccountingDocumentDto($deal->id, $documentGenerator->document_id);
                 $dto->documentGeneratorId = $documentGenerator->id;
-                $dto->number = $number ?? null;
                 $document = $this->repository->create($dto);
             } else {
                 Storage::disk('local')->delete($document->path);
@@ -106,6 +108,7 @@ readonly class DealAccountingDocumentService
 
             // Сохраняем путь к файлу
             $document->path = $path;
+            $document->date = Carbon::now();
             $document->save();
         } catch (\Throwable $throwable) {
             Log::error("При генерации документа произошла ошибка: " . $throwable->getMessage() . PHP_EOL, [
@@ -113,6 +116,20 @@ readonly class DealAccountingDocumentService
                 'documentGenerator' => $documentGenerator,
                 'throwable' => $throwable,
             ]);
+        }
+    }
+
+    /**
+     * @param CrmDeal  $deal
+     * @param Document $document
+     *
+     * @return void
+     */
+    public function generateByDocument(CrmDeal $deal, Document $document): void
+    {
+        /** @var DocumentGenerator $documentGenerator */
+        foreach ($document->generators as $documentGenerator) {
+            $this->generate($deal, $documentGenerator);
         }
     }
 

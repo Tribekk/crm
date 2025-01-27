@@ -10,6 +10,7 @@ use App\Models\Document;
 use App\Models\DocumentGenerator;
 use Illuminate\Database\Seeder;
 use Modules\DocumentGenerator\CrmDeal\CrmDealDocxGenerator;
+use Modules\DocumentGenerator\CrmDeal\InvoiceXmlGenerator;
 
 class DocumentsSeeder extends Seeder
 {
@@ -140,6 +141,17 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 0,
+        ]);
+        DocumentGenerator::updateOrCreate([
+            'document_id' => $document->id,
+            'template' => null,
+        ], [
+            'document_id' => $document->id,
+            'template' => null,
+            'title' => 'Счет-фактура в формате .xml',
+            'generator' => InvoiceXmlGenerator::class,
+            'extension' => 'xml',
+            'priority' => 1,
         ]);
     }
 }

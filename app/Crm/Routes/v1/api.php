@@ -66,6 +66,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 Route::post('/', [DealAccountingDocumentController::class, 'upload'])->name('upload');
                 Route::get('{document}', [DealAccountingDocumentController::class, 'download'])->name('download');
                 Route::put('{document}', [DealAccountingDocumentController::class, 'generate'])->name('generate');
+                Route::put('document/{document}', [DealAccountingDocumentController::class, 'generateByDocument'])->name('generate');
                 Route::delete('{document}', [DealAccountingDocumentController::class, 'delete'])->name('delete');
             });
             Route::delete('/', [DealController::class, 'deleteDeal'])->name('destroy');

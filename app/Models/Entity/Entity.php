@@ -56,7 +56,6 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $contact_name                             Контактная информация (ФИО)
  * @property string|null                    $contact_phone                            Контактная информация (Телефон)
  * @property string|null                    $contact_email                            Контактная информация (Email)
- * @property string|null                    $contact_position                         Название должности
  * @property string|null                    $contact_site                             Контактная информация (Сайт)
  * @property string|null                    $bank_name                                Банк
  * @property string|null                    $bank_bik                                 БИК банка

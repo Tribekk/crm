@@ -23,6 +23,7 @@ class OrganizationResource extends JsonResource
             'id' => $this->organization->id,
             'title' => $this->organization->title,
             'inn' => $this->organization->inn,
+            'kpp' => $this->organization->entity->kpp,
             'ogrn' => $this->organization->ogrn,
             'fullName' => $this->organization->entity->full_name ?? null,
             'shortName' => $this->organization->entity->short_name ?? null,

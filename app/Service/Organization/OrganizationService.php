@@ -6,6 +6,7 @@ namespace App\Service\Organization;
 
 use App\Http\Requests\Organization\CreateOrganizationRequest;
 use App\Http\Requests\Organization\UpdateOrganizationRequest;
+use App\Jobs\EntityFullData\OrganizationFullData;
 use App\Models\Organization;
 use App\Repository\Entity\EntityRepository;
 use App\Repository\Organization\OrganizationRepository;
@@ -36,7 +37,7 @@ readonly class OrganizationService
     public function create(CreateOrganizationRequest $request): Organization
     {
         $entity = $this->entityRepository->create($request->toEntityDto());
-
+        OrganizationFullData::dispatch($entity);
         $dto = $request->toOrganizationDto();
         $dto->entityId = $entity->id;
         return $this->repository->create($dto);
@@ -51,6 +52,7 @@ readonly class OrganizationService
     public function update(Organization $organization, UpdateOrganizationRequest $request): Organization
     {
         $this->entityRepository->update($organization->entity, $request->toEntityDto());
+        OrganizationFullData::dispatch($organization->entity);
         return $this->repository->update($organization, $request->toOrganizationDto());
     }
 

@@ -16,6 +16,7 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read   string      $fullName
  * @property-read   string|null $shortName
  * @property-read   string      $inn
+ * @property-read   string|null $kpp
  * @property-read   string      $ogrn
  * @property-read   string|null $address
  * @property-read   string|null $bankName

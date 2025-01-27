@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Jobs;
+namespace App\Jobs\EntityFullData;
 
-use App\Crm\Models\CrmCompany;
 use App\Enums\PersonTypeEnum;
 use App\Models\Entity\Entity;
 use App\Models\Entity\EntityPerson;
@@ -15,14 +14,14 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
-class CompanyFullData implements ShouldQueue
+class CrmCompanyFullData implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     /**
      * Create a new job instance.
      */
-    public function __construct(private readonly CrmCompany $company)
+    public function __construct(private readonly Entity $entity)
     {
     }
 
@@ -34,43 +33,42 @@ class CompanyFullData implements ShouldQueue
         try {
             $source = new BrokerSource();
 
-            $response = $source->findCompany($this->company->inn, $this->company->ogrn);
+            $response = $source->findCompany($this->entity->inn, $this->entity->ogrn);
             if (empty($response) || empty($response->data ?? null)) {
-                Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: не удалось получить данные");
+                Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: не удалось получить данные");
                 return;
             }
             $data = $response->data[0];
 
-            $entity = $this->company->entity;
-            $entity->status = $data->status ?? null;
-            $entity->egrul_status_name = $data->egrul_status_name ?? null;
-            $entity->date_end = $data->date_end ?? null;
-            $entity->short_name = $data->short_name ?? $data->full_name ?? null;
-            $entity->kpp = $data->kpp ?? null;
-            $entity->address = $data->address->str ?? null;
-            // $entity->legal_address = $data->address ?? null;
-            // $entity->post_address = $data->address ?? null;
-            $entity->legal_form = $data->okopf_name ?? null;
-            $entity->registration_date = $data->date_reg ?? null;
-            $entity->okpo = $data->okpo ?? null;
-            $entity->okato = $data->okato ?? null;
-            $entity->okopf = $data->okopf ?? null;
-            $entity->oktmo = $data->oktmo ?? null;
-            $entity->okved = $data->okved->code ?? null;
-            $entity->okved_description = $data->okved->description ?? null;
-            $entity->region_code = $data->region_code ?? null;
-            $entity->save();
-            Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: данные получены");
+            $this->entity->status = $data->status ?? null;
+            $this->entity->egrul_status_name = $data->egrul_status_name ?? null;
+            $this->entity->date_end = $data->date_end ?? null;
+            $this->entity->short_name = $data->short_name ?? $data->full_name ?? null;
+            $this->entity->kpp = $data->kpp ?? null;
+            $this->entity->address = $data->address->str ?? null;
+            // $this->entity->legal_address = $data->address ?? null;
+            // $this->entity->post_address = $data->address ?? null;
+            $this->entity->legal_form = $data->okopf_name ?? null;
+            $this->entity->registration_date = $data->date_reg ?? null;
+            $this->entity->okpo = $data->okpo ?? null;
+            $this->entity->okato = $data->okato ?? null;
+            $this->entity->okopf = $data->okopf ?? null;
+            $this->entity->oktmo = $data->oktmo ?? null;
+            $this->entity->okved = $data->okved->code ?? null;
+            $this->entity->okved_description = $data->okved->description ?? null;
+            $this->entity->region_code = $data->region_code ?? null;
+            $this->entity->save();
+            Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: данные получены");
 
             $response = $source->getCompanyDirectors($data->id);
             if (empty($response) || empty($response->data ?? null)) {
-                Log::debug("Загрузка данных по компании ИНН {$this->company->inn} ОГРН {$this->company->ogrn}: не удалось получить данные о директоре");
+                Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: не удалось получить данные о директоре");
                 return;
             }
 
             $data = $response->data[0];
             if ($data->type === 'PERSON' && !empty($data->person ?? null)) {
-                $this->directorPersonUpdate($entity, $data);
+                $this->directorPersonUpdate($this->entity, $data);
             }
         } catch (\Throwable $e) {
             Log::error($e->getMessage() . PHP_EOL, [

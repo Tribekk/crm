@@ -17,6 +17,7 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read   string      $fullName
  * @property-read   string|null $shortName
  * @property-read   string      $inn
+ * @property-read   string|null $kpp
  * @property-read   string      $ogrn
  * @property-read   string|null $address
  * @property-read   string|null $bankName
@@ -80,6 +81,7 @@ class CreateOrganizationRequest extends FormRequest
     {
         $dto = new EntityDto();
         $dto->inn = $this->inn;
+        $dto->kpp = $this->kpp;
         $dto->ogrn = $this->ogrn;
         $dto->fullName = $this->fullName;
         $dto->shortName = $this->shortName;

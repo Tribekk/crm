@@ -15,8 +15,7 @@ use App\Crm\Models\CrmDealCommission;
 use App\Crm\Models\CrmEntity;
 use App\Enums\UserTypeEnum;
 use App\Helpers\FormatterHelper;
-use App\Helpers\Helper;
-use App\Jobs\CompanyFullData;
+use App\Jobs\EntityFullData\CrmCompanyFullData;
 use App\Models\Contact;
 use App\Models\Department;
 use App\Models\Entity\Entity;
@@ -27,7 +26,6 @@ use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 
 /**
  * Class SendingMessages
@@ -246,7 +244,7 @@ class LeadSync extends Command
         if ($company) {
             $company->amo_crm_id = $amoCrmId;
             $company->save();
-            CompanyFullData::dispatch($company);
+            CrmCompanyFullData::dispatch($company->entity);
             return $company;
         }
 
@@ -302,7 +300,7 @@ class LeadSync extends Command
         $company->creator_user_id = $creatorUser->id ?? $responsibleUser->id;
         $company->amo_crm_id = $amoCrmId;
         $company->save();
-        CompanyFullData::dispatch($company);
+        CrmCompanyFullData::dispatch($company->entity);
 
         return $company;
     }
@@ -474,7 +472,7 @@ class LeadSync extends Command
     }
 
     /**
-     * @param $item
+     * @param        $item
      * @param string $fieldName
      *
      * @return Collection
@@ -485,7 +483,7 @@ class LeadSync extends Command
     }
 
     /**
-     * @param $item
+     * @param        $item
      * @param string $fieldName
      *
      * @return string|null

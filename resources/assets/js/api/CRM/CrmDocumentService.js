@@ -23,6 +23,12 @@ export default class CrmDocumentService {
     })
   }
 
+  static async generateAccountDocumentByDocument(dealId, documentId) {
+    return await Server.put(`crm/v1/deal/${dealId}/account-documents/document/${documentId}`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async generateAccountDocument(dealId, documentId) {
     return await Server.put(`crm/v1/deal/${dealId}/account-documents/${documentId}`).then((response) => {
       return Promise.resolve(response.data.data);

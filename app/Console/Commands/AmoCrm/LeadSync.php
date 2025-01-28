@@ -15,8 +15,7 @@ use App\Crm\Models\CrmDealCommission;
 use App\Crm\Models\CrmEntity;
 use App\Enums\UserTypeEnum;
 use App\Helpers\FormatterHelper;
-use App\Helpers\Helper;
-use App\Jobs\CompanyFullData;
+use App\Jobs\EntityFullData\CrmCompanyFullData;
 use App\Models\Contact;
 use App\Models\Department;
 use App\Models\Entity\Entity;
@@ -27,7 +26,6 @@ use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 
 /**
  * Class SendingMessages
@@ -43,7 +41,7 @@ class LeadSync extends Command
      *
      * @var string
      */
-    protected $signature = 'amo-crm-lead-sync {from} {to}';
+    protected $signature = 'amo-crm-lead-sync {from?} {to?}';
 
     private AmoCrmSource $source;
     private BrokerSource $brokerSource;
@@ -100,12 +98,10 @@ class LeadSync extends Command
                 'page' => $page
             ]);
             $leads = collect($response->_embedded->leads ?? []);
-            $this->line('СТРАНИЦА ' . $page . ' найдено ' . $leads->count() . PHP_EOL);
+            // $this->line('СТРАНИЦА ' . $page . ' найдено ' . $leads->count() . PHP_EOL);
             $this->parseLeads(collect($response->_embedded->leads ?? []));
             $page += 1;
         } while ($leads->isNotEmpty());
-
-        Log::debug('Есть еще такие поля: ' . PHP_EOL, $this->unusedFields);
     }
 
     /**
@@ -139,14 +135,14 @@ class LeadSync extends Command
                 if (!$company) {
                     continue;
                 }
-                $this->line("[LEAD SYNC] Создаем сделку ID = {$lead->id}: \"{$lead->name}\" от " . $createdAt->format('d.m.y H:i:s'));
+                // $this->line("[LEAD SYNC] Создаем сделку ID = {$lead->id}: \"{$lead->name}\" от " . $createdAt->format('d.m.y H:i:s'));
                 $deal = new CrmDeal();
                 $deal->company_id = $company->id;
             } else {
                 if ($deal->amo_crm_updated_at && $updatedAt->equalTo($deal->amo_crm_updated_at)) {
                     continue;
                 }
-                $this->line("[LEAD SYNC] Обновляем сделку ID = {$lead->id}: \"{$lead->name}\"от " . $createdAt->format('d.m.y H:i:s'));
+                // $this->line("[LEAD SYNC] Обновляем сделку ID = {$lead->id}: \"{$lead->name}\"от " . $createdAt->format('d.m.y H:i:s'));
             }
 
             $deal->board_id = $board->id;
@@ -215,8 +211,6 @@ class LeadSync extends Command
             if (!empty($unused)) {
                 $this->unusedFields = array_merge($this->unusedFields, $unused);
             }
-
-            $this->line(PHP_EOL);
         }
     }
 
@@ -250,7 +244,7 @@ class LeadSync extends Command
         if ($company) {
             $company->amo_crm_id = $amoCrmId;
             $company->save();
-            CompanyFullData::dispatch($company);
+            CrmCompanyFullData::dispatch($company->entity);
             return $company;
         }
 
@@ -306,7 +300,7 @@ class LeadSync extends Command
         $company->creator_user_id = $creatorUser->id ?? $responsibleUser->id;
         $company->amo_crm_id = $amoCrmId;
         $company->save();
-        CompanyFullData::dispatch($company);
+        CrmCompanyFullData::dispatch($company->entity);
 
         return $company;
     }
@@ -478,7 +472,7 @@ class LeadSync extends Command
     }
 
     /**
-     * @param $item
+     * @param        $item
      * @param string $fieldName
      *
      * @return Collection
@@ -489,7 +483,7 @@ class LeadSync extends Command
     }
 
     /**
-     * @param $item
+     * @param        $item
      * @param string $fieldName
      *
      * @return string|null

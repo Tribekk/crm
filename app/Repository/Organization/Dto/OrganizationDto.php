@@ -10,4 +10,5 @@ class OrganizationDto
     public string $inn;
     public string $ogrn;
     public string|null $entityId = null;
+    public int $vat = 0;
 }

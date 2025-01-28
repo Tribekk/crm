@@ -48,6 +48,21 @@
           placeholder="Выберите тип клиента"
         />
       </div>
+      <div class="col-span-1 text-gray-400">Номер закупки</div>
+      <div class="col-span-2">
+        <yo-input
+          v-model="deal.purchaseNumber"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Срок продукта</div>
+      <div class="col-span-2">
+        <yo-date-picker
+          v-model="deal.warrantyEndDate"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+        />
+      </div>
       <div class="col-span-1 text-gray-400">Сумма БГ</div>
       <div class="col-span-2">
         <yo-currency-input
@@ -59,6 +74,14 @@
         <yo-currency-input
           v-model="deal.creditSum"
         />
+      </div>
+      <div class="col-span-1 text-gray-400">ИНН бенефициара</div>
+      <div class="col-span-2">
+        <yo-inn v-model="deal.beneficiaryInn" />
+      </div>
+      <div class="col-span-1 text-gray-400">Объект закупки</div>
+      <div class="col-span-2">
+        <yo-input v-model="deal.procurementObject" />
       </div>
       <div class="col-span-1 text-gray-400">
         Вид БГ
@@ -263,70 +286,6 @@
         />
       </div>
     </div>
-
-    <search-company :value="deal.company.entity" @change="companyOnChange"/>
-
-    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
-        Контакты
-        <span @click="addContact" class="pointer" v-tooltip="{content:'Создать новый контакт'}">
-          <i class="pi pi-plus-circle text-lg mr-2"/>
-        </span>
-      </div>
-      <template
-        v-for="(contact, index) in deal.company.entity.contacts"
-      >
-        <div class="col-span-3 text-right">
-          <v-dropdown :placement="'bottom-end'" class="inline-block">
-            <a class="dropdown-toggle w-5 h-5 block">
-              <svg-more-horizontal color="gray" width="14"/>
-            </a>
-            <template #popper>
-              <div class="dropdown-menu">
-                <div class="dropdown-content">
-                  <div
-                    @click="deleteContact(index)"
-                    class="dropdown-item cursor-pointer"
-                  >
-                    Удалить контакт
-                  </div>
-                </div>
-              </div>
-
-            </template>
-          </v-dropdown>
-        </div>
-        <div class="col-span-1 text-gray-400">
-          ФИО
-        </div>
-        <div class="col-span-2">
-          <yo-input
-            v-model="contact.fio"
-          />
-        </div>
-        <contact-values
-          :contact="contact"
-          :collection-name="'phones'"
-          class="col-span-3"
-          label="Раб. тел"
-        >
-          <template v-slot="props">
-            <yo-phone v-model="props.item.value"/>
-          </template>
-        </contact-values>
-        <contact-values
-          :contact="contact"
-          :collection-name="'emails'"
-          class="col-span-3"
-          label="Email"
-        >
-          <template v-slot="props">
-            <yo-input v-model="props.item.value" type="email"/>
-          </template>
-        </contact-values>
-        <hr class="col-span-3 my-3">
-      </template>
-    </div>
   </div>
 </template>
 <script>
@@ -354,10 +313,12 @@ import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "MainSection",
   components: {
+    YoDatePicker,
     SearchCompany,
     YoInputDropDownV2,
     SvgShare,

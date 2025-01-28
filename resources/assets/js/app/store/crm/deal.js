@@ -22,6 +22,13 @@ const getDefaultState = () => {
           inn: null,
           ogrn: null,
           contacts: [],
+          director: {
+            first_name: null,
+            last_name: null,
+            middle_name: null,
+            position: null,
+            power_document: null,
+          },
         },
       },
       commission: {

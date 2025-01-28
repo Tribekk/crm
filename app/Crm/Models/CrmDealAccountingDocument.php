@@ -6,6 +6,7 @@ use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property string                      $id
  * @property int                         $number
+ * @property Carbon                      $date
  * @property string                      $crm_deal_id
  * @property string                      $document_id
  * @property string|null                 $document_generator_id
@@ -31,6 +33,10 @@ class CrmDealAccountingDocument extends Model implements EventableInterface
     protected $table = 'crm_deal_accounting_documents';
 
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'date' => 'datetime:Y-m-d',
+    ];
 
     public function deal(): BelongsTo
     {

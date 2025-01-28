@@ -21,6 +21,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property Carbon        $created_at
  * @property Carbon        $updated_at
  *
+ * @property string|null   $rule_legal_form     Правило: организационно правовая форма
+ *
  * @property-read Document $document
  *
  * @package App\Models

@@ -179,6 +179,16 @@ class Entity extends Model
     }
 
     /**
+     * Это ЮЛ
+     *
+     * @return bool
+     */
+    public function isUL(): bool
+    {
+        return Helper::isUL($this->inn);
+    }
+
+    /**
      * Это акционерное общество
      *
      * @return bool

@@ -8,9 +8,12 @@ use App\Enums\DocumentTypeEnum;
 use App\Models\DocumentGenerator;
 use Carbon\Carbon;
 use Modules\DocumentGenerator\BaseXmlGenerator;
+use Ramsey\Uuid\Uuid;
 
 class InvoiceXmlGenerator extends BaseXmlGenerator
 {
+    private const SENDER_ID = '2BM-9701169724-770101001-202102160956081242837';
+    private const RECIPIENT_ID = '2BM-9702013818-770201001-202002100826112767679';
     public function __construct(
         protected DocumentGenerator $template,
         protected CrmDeal           $deal
@@ -25,11 +28,10 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     public function generate(): static
     {
         $this->content = '<?xml version="1.0" encoding="windows-1251" ?>
-<Файл ВерсПрог="1.0" ВерсФорм="5.01" ИдФайл="ON_NSCHFDOPPR_2BE96282c64a96f11e18e0d5cf4fc3234f3_2BM1bafca86a13451e1aec15cf3fc3369f1_20160715_615d4da7-6f90-8c35-3cf0-5a2234wedba8">
-  <СвУчДокОбор ИдОтпр="2BE96282c64a96f11e18e0d5cf4fc3234f3" ИдПол="2BM1bafca86a13451e1aec15cf3fc3369f1">
-    <СвОЭДОтпр ИННЮЛ="7605016030" ИдЭДО="2BE" НаимОрг="ООО &quot;Компания &quot;Тензор&quot;"/>
+<Файл ВерсПрог="1.0" ВерсФорм="5.01" ИдФайл="' . $this->getId() . '">
+  <СвУчДокОбор ИдОтпр="' . $this->getSenderId() . '" ИдПол="' . $this->getRecipientId() . '">
+    <СвОЭДОтпр ИННЮЛ="6663003127" ИдЭДО="2BM" НаимОрг="АО &quot;ПФ &quot;СКБ Контур&quot;"/>
   </СвУчДокОбор>
-
   <Документ ВремИнфПр="' . $this->getCurrentTime() . '" ДатаИнфПр="' . $this->getCurrentDate() . '" КНД="1115131" НаимЭконСубСост="' . $this->getOrganizationFullName() . '" Функция="СЧФ">
     <СвСчФакт ДатаСчФ="' . $this->getDocumentDate(DocumentTypeEnum::INVOICE) . '" КодОКВ="643" НомерСчФ="' . $this->getDocumentNumber(DocumentTypeEnum::INVOICE) . '">
       <СвПрод>
@@ -60,6 +62,8 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
           <АдрРФ КодРегион="' . $this->getClientRegionCode() . '"/>
         </Адрес>
       </СвПокуп>
+      <ДопСвФХЖ1 НаимОКВ="Российский рубль"/>
+      <ДокПодтвОтгр НаимДокОтгр="акт" НомДокОтгр="' . $this->getDocumentNumber(DocumentTypeEnum::ACT) . '" ДатаДокОтгр="' . $this->getDocumentDate(DocumentTypeEnum::ACT) . '"/>
     </СвСчФакт>
     <ТаблСчФакт>
       <СведТов КолТов="1.000" НаимТов="' . $this->getName() . '" НалСт="' . $this->getDealCommissionVat() . '%" НомСтр="1" ОКЕИ_Тов="796" СтТовБезНДС="' . $this->getDealCommissionPrice() . '" СтТовУчНал="' . $this->getDealCommissionBudget() . '" ЦенаТов="' . $this->getDealCommissionPrice() . '">
@@ -76,7 +80,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
         </СумНалВсего>
       </ВсегоОпл>
     </ТаблСчФакт>
-    <Подписант ОблПолн="2" ОснПолн="Должностные обязанности" Статус="1">
+    <Подписант ОблПолн="1" ОснПолн="Должностные обязанности" Статус="1">
       <ЮЛ Должн="' . $this->getOrganizationDirectorPosition() . '" ИННЮЛ="' . $this->getOrganizationInn() . '" НаимОрг="' . $this->getOrganizationShortName() . '">
         <ФИО Имя="' . $this->getOrganizationDirectorFirstname() . '" Отчество="' . $this->getOrganizationDirectorMiddlename() . '" Фамилия="' . $this->getOrganizationDirectorLastname() . '"/>
       </ЮЛ>
@@ -92,6 +96,39 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     {
         $this->content = iconv('utf-8', 'windows-1251', $this->content);
         parent::save($path);
+    }
+
+    /**
+     * ИД отправителя
+     *
+     * @return string
+     */
+    private function getSenderId(): string
+    {
+        return self::SENDER_ID;
+    }
+
+    /**
+     * ИД получателя
+     *
+     * @return string
+     */
+    private function getRecipientId(): string
+    {
+        return self::RECIPIENT_ID;
+    }
+
+    /**
+     * ИД документа
+     *
+     * @return string
+     */
+    private function getId(): string
+    {
+        return 'ON_NSCHFDOPPR_' . $this->getRecipientId()
+            . '_' . $this->getSenderId()
+            . '_' . Carbon::now()->format('Ymd')
+            . '_' . Uuid::uuid7()->toString();
     }
 
     /**

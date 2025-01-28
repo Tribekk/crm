@@ -40,7 +40,7 @@ class DealCommissionService
         $this->commission->rate = $dto->rate;
         $this->commission->commission = $dto->commission;
         $this->commission->budget = $dto->budget;
-        $this->commission->budget_payment_status = $dto->budgetPaymentStatus;
+        $this->commission->budget_payment_status = $dto->budgetPaymentStatus ?? null;
         $this->recalculate();
     }
 

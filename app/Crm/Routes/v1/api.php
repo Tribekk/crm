@@ -61,11 +61,12 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 Route::post('delete', [DealController::class, 'deleteAttachments'])->name('delete');
                 Route::get('{attachment}', [DealController::class, 'download'])->name('download');
             });
-            Route::prefix('account-documents')->name('account-documents.')->group(static function () {
+            Route::prefix('accounting-documents')->name('accounting-documents.')->group(static function () {
                 Route::get('/', [DealAccountingDocumentController::class, 'index'])->name('list');
                 Route::post('/', [DealAccountingDocumentController::class, 'upload'])->name('upload');
                 Route::get('{document}', [DealAccountingDocumentController::class, 'download'])->name('download');
                 Route::put('{document}', [DealAccountingDocumentController::class, 'generate'])->name('generate');
+                Route::put('document/{document}', [DealAccountingDocumentController::class, 'generateByDocument'])->name('generate');
                 Route::delete('{document}', [DealAccountingDocumentController::class, 'delete'])->name('delete');
             });
             Route::delete('/', [DealController::class, 'deleteDeal'])->name('destroy');

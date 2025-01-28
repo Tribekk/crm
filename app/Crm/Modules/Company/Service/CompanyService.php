@@ -3,6 +3,7 @@
 namespace App\Crm\Modules\Company\Service;
 
 use App\Crm\Models\CrmCompany;
+use App\Crm\Models\CrmEntity as Entity;
 use App\Crm\Modules\Company\Dto\AddCommentDto;
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
 use App\Crm\Modules\Company\Repository\CompanyRepository;
@@ -10,9 +11,8 @@ use App\Crm\Modules\Deal\Dto\SaveDeal\Contact as ContactDto;
 use App\Crm\Modules\Deal\Events\CompanyCreated;
 use App\Crm\Modules\Deal\Events\CompanyUpdated;
 use App\Enums\PersonTypeEnum;
-use App\Jobs\CompanyFullData;
+use App\Jobs\EntityFullData\CrmCompanyFullData;
 use App\Models\Contact;
-use App\Crm\Models\CrmEntity as Entity;
 use App\Models\Entity\EntityPerson;
 use App\Models\Entity\Person;
 
@@ -77,7 +77,7 @@ class CompanyService
             $company = $this->update($company, $companyDto);
         }
 
-        CompanyFullData::dispatch($company);
+        CrmCompanyFullData::dispatch($company->entity);
 
         return $company;
     }

@@ -7,6 +7,7 @@ use App\Crm\Models\CrmDealAccountingDocument;
 use App\Crm\Modules\Deal\Http\Requests\DealAccountingDocument\UploadRequest;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
+use App\Models\Document;
 use App\Models\DocumentGenerator;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -42,11 +43,11 @@ readonly class DealAccountingDocumentService
                         return [
                             'id' => $item->id,
                             'created_at' => $item->created_at,
+                            'number' => $item->number,
+                            'date' => $item->date,
                             'generator' => $item->generator,
                             'title' => $item->title,
-                            'filename' => $item->generator
-                                ? $item->title . '.' . File::extension(Storage::path($item->path))
-                                : File::basename(Storage::path($item->path)),
+                            'filename' => File::basename(Storage::path($item->path)),
                             'type' => $item->type,
                         ];
                     })
@@ -88,7 +89,6 @@ readonly class DealAccountingDocumentService
                 // Создаем элемент в БД, для генерации номера документа
                 $dto = new AccountingDocumentDto($deal->id, $documentGenerator->document_id);
                 $dto->documentGeneratorId = $documentGenerator->id;
-                $dto->number = $number ?? null;
                 $document = $this->repository->create($dto);
             } else {
                 Storage::disk('local')->delete($document->path);
@@ -97,15 +97,12 @@ readonly class DealAccountingDocumentService
             // Генерируем документ
             /** @var CrmDealDocxGenerator $generator */
             $generator = new ($documentGenerator->generator)($documentGenerator, $deal);
-            $dt = Carbon::now()->format('Y-m-d H-i-s');
-            $path = $this->getDocumentLocation(
-                $deal,
-                "{$documentGenerator->document->title} {$dt}.{$documentGenerator->extension}"
-            );
-            $generator->generate()->save($path);
+            $directory = $this->getDocumentLocation($deal);
+            $generator->generate()->save($directory);
 
             // Сохраняем путь к файлу
-            $document->path = $path;
+            $document->path = $generator->getPath();
+            $document->date = Carbon::now();
             $document->save();
         } catch (\Throwable $throwable) {
             Log::error("При генерации документа произошла ошибка: " . $throwable->getMessage() . PHP_EOL, [
@@ -113,6 +110,20 @@ readonly class DealAccountingDocumentService
                 'documentGenerator' => $documentGenerator,
                 'throwable' => $throwable,
             ]);
+        }
+    }
+
+    /**
+     * @param CrmDeal  $deal
+     * @param Document $document
+     *
+     * @return void
+     */
+    public function generateByDocument(CrmDeal $deal, Document $document): void
+    {
+        /** @var DocumentGenerator $documentGenerator */
+        foreach ($document->generators as $documentGenerator) {
+            $this->generate($deal, $documentGenerator);
         }
     }
 

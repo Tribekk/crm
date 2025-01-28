@@ -46,7 +46,7 @@
             placeholder="Месяц"
             label="label"
             track-by="code"
-            class="datepicker-month-select border-r-0 rounded-r-none w-auto"
+            class="datepicker-month-select border-r-0 rounded-r-none w-auto mr-1"
           />
           <multi-select
             v-model="activeYear"
@@ -112,11 +112,11 @@
 
 <script>
 import _ from "lodash";
-import { mask } from 'vue-the-mask'
+import {mask} from 'vue-the-mask'
 import SvgCalendar from "@app/components/svg/SvgCalendar.vue";
 import SvgArrowLeft from "@app/components/svg/SvgArrowLeft.vue";
 import SvgArrowRight from "@app/components/svg/SvgArrowRight.vue";
-import { isMobile } from "mobile-device-detect";
+import {isMobile} from "mobile-device-detect";
 import MultiSelect from 'vue-multiselect';
 
 export default {
@@ -136,29 +136,18 @@ export default {
       default: false,
     },
     value: {
-      // eslint-disable-next-line
       type: String | Date,
       default: '',
     },
-    /**
-     * Минимально возможная дата
-     */
     minDate: {
-      // eslint-disable-next-line
       type: String | Date,
       default: '',
     },
-
-    /**
-     * Максимально возможная дата
-     */
     maxDate: {
-      // eslint-disable-next-line
       type: String | Date,
       default: '',
     },
     customClass: {
-      // eslint-disable-next-line
       type: String | Object | Array,
       default: 'form-control',
     },
@@ -166,25 +155,14 @@ export default {
       type: String,
       default: 'Выберите дату',
     },
-
-    /**
-     * Формат даты
-     */
     format: {
       type: String,
       default: 'YYYY-MM-DD',
     },
-
-    /**
-     * Формат хранимого значения
-     */
     valueFormat: {
       type: String,
       default: 'YYYY-MM-DD',
     },
-    /**
-     * HTML аттрибут для input поля
-     */
     id: {
       required: false,
     },
@@ -192,25 +170,32 @@ export default {
       type: String,
       default: '',
     },
-    /**
-     * Допустимая дата для выбора, отосительно текущей
-     *
-     * При 2 указание 5 дней, для выбора будут доступны даты -5 дней от текущей и +5 в другую сторону
-     */
     range: {
       type: Number,
       default: null,
     },
-    // событие на click
     onClick: {
       type: Function,
+    },
+    position: {
+      type: String,
+      default: 'auto',
     },
   },
   data() {
     return {
       show: false,
       days: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
-      months: [ { label:'Январь', code: 0 }, { label:'Февраль', code: 1 }, { label:'Март', code: 2 }, { label:'Апрель', code: 3 }, { label:'Май', code: 4 }, { label:'Июнь', code: 5 }, { label:'Июль', code: 6 }, { label:'Август', code: 7 }, { label:'Сентябрь', code: 8 }, { label:'Октябрь', code: 9 }, { label:'Ноябрь', code: 10 }, { label:'Декабрь', code: 11 } ],
+      months: [{label: 'Январь', code: 0}, {label: 'Февраль', code: 1}, {label: 'Март', code: 2}, {
+        label: 'Апрель',
+        code: 3
+      }, {label: 'Май', code: 4}, {label: 'Июнь', code: 5}, {label: 'Июль', code: 6}, {
+        label: 'Август',
+        code: 7
+      }, {label: 'Сентябрь', code: 8}, {label: 'Октябрь', code: 9}, {label: 'Ноябрь', code: 10}, {
+        label: 'Декабрь',
+        code: 11
+      }],
       years: [],
       date: [],
       currentDate: '',
@@ -262,7 +247,7 @@ export default {
       this.picker = new Date();
       this.displayValue = '';
     }
-    this.activeMonth = { label: this.months[this.picker.getMonth()].label, code: this.picker.getMonth() };
+    this.activeMonth = {label: this.months[this.picker.getMonth()].label, code: this.picker.getMonth()};
     this.activeYear = this.picker.getFullYear();
 
     this.generateYears();
@@ -280,20 +265,15 @@ export default {
       }
       this.$emit('onClick');
     },
-
     isValidDate(d) {
       return d instanceof Date && !isNaN(d);
     },
-    /**
-     * Изменение даты
-     */
     changeInputPicker() {
       if (this.currentDate !== '') {
         this.displayValue = this.stringify();
       }
       this.$emit('change', this.stringify(this.currentDate, this.valueFormat));
     },
-
     inputDate() {
       if (this.currentDate !== '') {
         try {
@@ -307,19 +287,9 @@ export default {
         }
       }
     },
-
-    /**
-     * Определения индекса даты
-     * @param week Неделя
-     * @param day День недели
-     * @return number
-     */
     defineDayIndex(week, day) {
       return (week - 1) * 7 + day;
     },
-    /**
-     * Формирование календаря на месяц
-     */
     update() {
       const arr = [];
       const now = new Date();
@@ -370,76 +340,37 @@ export default {
         this.years = _.range(new Date().getFullYear() + 10, this.activeYear - 80);
       }
     },
-
     updateActiveSelect() {
-      this.activeMonth = { label: this.months[this.picker.getMonth()].label, code: this.picker.getMonth() };
+      this.activeMonth = {label: this.months[this.picker.getMonth()].label, code: this.picker.getMonth()};
       this.activeYear = this.picker.getFullYear();
       this.generateYears();
     },
-
-    /**
-     * Смена года
-     */
-    yearClick(flag) {
-      this.picker.setFullYear(this.picker.getFullYear() + flag);
-      this.picker = new Date(this.picker);
-      this.updateActiveSelect();
-    },
-
-    /**
-     * Смена месяца
-     */
     monthClick(flag) {
       this.picker.setMonth(this.picker.getMonth() + flag);
       this.picker = new Date(this.picker);
       this.updateActiveSelect();
     },
-
-    /**
-     * Смена месяца
-     */
     setMonth() {
       this.picker.setMonth(this.activeMonth.code);
       this.picker = new Date(this.picker);
     },
-
-    /**
-     * Смена года
-     */
     setYear() {
       this.picker.setYear(this.activeYear);
       this.picker = new Date(this.picker);
       this.generateYears();
     },
-
-    /**
-     * Выбор даты
-     */
     pickDate(index) {
       this.show = false;
       this.currentDate = new Date(this.date[index].time);
       this.picker = new Date(this.date[index].time);
       this.displayValue = this.stringify();
       this.$emit('input', this.stringify(this.currentDate, this.valueFormat));
-
       this.$emit('change', this.stringify(this.currentDate, this.valueFormat));
     },
-
-    /**
-     * Получение даты
-     * @param str
-     */
     parse(str) {
       const time = new Date(str);
       return isNaN(time.getTime()) ? null : time;
     },
-
-    /**
-     * Приведение даты в нужному формату
-     * @param time
-     * @param format
-     * @return {string|void | string}
-     */
     stringify(time = this.currentDate, format = this.format) {
       if (typeof time !== 'object') return '';
       const year = time.getFullYear();
@@ -449,9 +380,9 @@ export default {
       const map = {
         YYYY: year,
         MMM: monthName,
-        MM: `0${ month }`.slice(-2),
+        MM: `0${month}`.slice(-2),
         M: month,
-        DD: `0${ date }`.slice(-2),
+        DD: `0${date}`.slice(-2),
         D: date,
       };
       return format.replace(/Y+|M+|D+/g, str => map[str]);
@@ -502,7 +433,22 @@ export default {
     },
     checkElementPosition() {
       let datepickerInput = document.getElementById('datepickerInput');
-
+      if (this.position === 'right') {
+        if (datepickerInput.getBoundingClientRect().top + 300 < document.documentElement.clientHeight) {
+          this.elementPosition = {top: datepickerInput.offsetHeight + 10 + 'px', right: '0px'}
+        } else {
+          this.elementPosition = {bottom: datepickerInput.offsetHeight + 10 + 'px', right: '0px'}
+        }
+        return;
+      }
+      if (this.position === 'left') {
+        if (datepickerInput.getBoundingClientRect().top + 300 < document.documentElement.clientHeight) {
+          this.elementPosition = {top: datepickerInput.offsetHeight + 10 + 'px', left: '0px'}
+        } else {
+          this.elementPosition = {bottom: datepickerInput.offsetHeight + 10 + 'px', left: '0px'}
+        }
+        return;
+      }
       if (datepickerInput.getBoundingClientRect().top + 300 < document.documentElement.clientHeight) {
         if (datepickerInput.getBoundingClientRect().left + 250 < document.documentElement.clientWidth) {
           this.elementPosition = {top: datepickerInput.offsetHeight + 10 + 'px', left: '0px'}
@@ -515,9 +461,7 @@ export default {
         } else {
           this.elementPosition = {bottom: datepickerInput.offsetHeight + 10 + 'px', right: '0px'}
         }
-
       }
-
     }
   },
 };

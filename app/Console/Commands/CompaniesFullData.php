@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Crm\Models\CrmCompany;
-use App\Jobs\CompanyFullData;
+use App\Jobs\EntityFullData\CrmCompanyFullData;
 use Illuminate\Console\Command;
 
 class CompaniesFullData extends Command
@@ -26,7 +26,7 @@ class CompaniesFullData extends Command
             if ($company->entity->status) {
                 continue;
             }
-            CompanyFullData::dispatch($company);
+            CrmCompanyFullData::dispatch($company->entity);
         }
     }
 }

@@ -18,7 +18,6 @@ class DealCommissionService
     private const SENIORITY_MANAGER_INCREASED_PERCENT = 30;
     private const LEADER_PERCENT = 8;
     private const LEADER_INCREASED_PERCENT = 13;
-    private const VAT = 5;
 
     public function __construct(
         private readonly CrmDeal $deal
@@ -185,7 +184,7 @@ class DealCommissionService
      */
     private function getVat(): float
     {
-        return self::VAT;
+        return $this->deal->organization->vat ?? 0;
     }
 
     /**

@@ -91,8 +91,7 @@ export default {
     }
   },
   methods: {
-    setParentBeforeEach() {
-      // eslint-disable-next-line prefer-destructuring
+    setParentBeforeEach() { prefer-destructuring
       this.parentBeforeEach = this.$router.beforeHooks[0];
     },
     setParentRoute() {
@@ -116,7 +115,7 @@ export default {
         });
       }
     },
-    
+
     onClickOutsideModal() {
       if (this.clickOutside) {
         this.hide();

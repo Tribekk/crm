@@ -2,6 +2,7 @@
 
 namespace Modules\DocumentGenerator\CrmDeal;
 
+use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAccountingDocument;
 use App\Enums\DocumentTypeEnum;
@@ -37,8 +38,12 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::ORGANIZATION_INN->value => $this->deal->organization->entity->inn ?? '',
             FieldEnum::ORGANIZATION_KPP->value => $this->deal->organization->entity->kpp ?? '',
             FieldEnum::ORGANIZATION_OGRN->value => $this->deal->organization->entity->ogrn ?? '',
+            FieldEnum::ORGANIZATION_DIRECTOR_POWER_DOCUMENT->value => $this->deal->organization->entity->director->power_document ?? '',
+            FieldEnum::ORGANIZATION_DIRECTOR_POWER_DOCUMENT_ROD->value => FormatterHelper::inflect($this->deal->organization->entity->director->power_document ?? ''),
             FieldEnum::ORGANIZATION_DIRECTOR_POSITION->value => $this->deal->organization->entity->director->position ?? '',
+            FieldEnum::ORGANIZATION_DIRECTOR_POSITION_ROD->value => FormatterHelper::inflect($this->deal->organization->entity->director->position ?? ''),
             FieldEnum::ORGANIZATION_DIRECTOR_FIO->value => $this->deal->organization->entity->director->getFullNameAttribute() ?? '',
+            FieldEnum::ORGANIZATION_DIRECTOR_FIO_ROD->value => FormatterHelper::inflect($this->deal->organization->entity->director->getFullNameAttribute() ?? ''),
             FieldEnum::ORGANIZATION_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
                 ($this->deal->organization->entity->director ?? null) ?
                     $this->deal->organization->entity->director->getFullNameAttribute()
@@ -63,7 +68,9 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::CLIENT_OGRN->value => $this->deal->company->entity->ogrn ?? '',
             FieldEnum::CLIENT_KPP->value => $this->deal->company->entity->kpp ?? '',
             FieldEnum::CLIENT_DIRECTOR_POSITION->value => $this->deal->company->entity->director->position ?? '',
+            FieldEnum::CLIENT_DIRECTOR_POSITION_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->position ?? ''),
             FieldEnum::CLIENT_DIRECTOR_FIO->value => $this->deal->company->entity->director->getFullNameAttribute() ?? '',
+            FieldEnum::CLIENT_DIRECTOR_FIO_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->getFullNameAttribute() ?? ''),
             FieldEnum::CLIENT_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
                 ($this->deal->company->entity->director ?? null) ?
                     $this->deal->company->entity->director->getFullNameAttribute()
@@ -81,12 +88,23 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::DEAL_COMMISSION_VAT_SUM->value => $this->deal->commission->vat_sum ? number_format($this->deal->commission->vat_sum, 2, '.', '') : '',
             FieldEnum::DEAL_COMMISSION_VAT_SUM_TEXT->value => $this->deal->commission->vat_sum ? FormatterHelper::sumToText($this->deal->commission->vat_sum) : '',
             FieldEnum::DEAL_COMMISSION_PRICE->value => $this->deal->commission->price ? number_format($this->deal->commission->price, 2, '.', '') : '',
+            FieldEnum::EXEC_SUM->value => $this->deal->exec_sum ? number_format($this->deal->exec_sum, 2, '.', '') : '',
+            FieldEnum::EXEC_SUM_TEXT->value => $this->deal->exec_sum ? FormatterHelper::sumToText($this->deal->exec_sum) : '',
+            FieldEnum::WARRANTY_END_DATE->value => $this->deal->warranty_end_date ? $this->deal->warranty_end_date->format('d.m.Y') : '',
+            FieldEnum::PROCUREMENT_OBJECT->value => $this->deal->procurement_object ?? '',
+            FieldEnum::PURCHASE_NUMBER->value => $this->deal->purchase_number ?? '',
+            FieldEnum::BENEFICIARY_FULL_NAME->value => $this->deal->beneficiary->full_name ?? '',
+            FieldEnum::BENEFICIARY_SHORT_NAME->value => $this->deal->beneficiary->short_name ?? '',
+            FieldEnum::ISSUED_CHANNEL->value => $this->deal->issued_channel ? $this->deal->issued_channel->getTitle() : '',
+            FieldEnum::PRODUCT_TYPE->value => $this->deal->product_type ? $this->deal->product_type->getTitle() : '',
             FieldEnum::CONTRACT_NUMBER->value => $this->getDocumentNumber(DocumentTypeEnum::CONTRACT) ?? '',
             FieldEnum::CONTRACT_DATE->value => $this->getDocumentDate(DocumentTypeEnum::CONTRACT) ?? '',
             FieldEnum::CONTRACT_DATE_FULL_TEXT->value => $this->getDocumentDateFullText(DocumentTypeEnum::CONTRACT) ?? '',
             FieldEnum::INVOICE_NUMBER->value => $this->getDocumentNumber(DocumentTypeEnum::INVOICE) ?? '',
             FieldEnum::INVOICE_DATE->value => $this->getDocumentDate(DocumentTypeEnum::INVOICE) ?? '',
             FieldEnum::INVOICE_DATE_FULL_TEXT->value => $this->getDocumentDateFullText(DocumentTypeEnum::INVOICE) ?? '',
+            FieldEnum::ACT_NUMBER->value => $this->getDocumentNumber(DocumentTypeEnum::ACT) ?? '',
+            FieldEnum::ACT_DATE->value => $this->getDocumentDate(DocumentTypeEnum::ACT) ?? '',
             default => '',
         };
     }
@@ -129,7 +147,7 @@ class FieldMapper extends BaseFieldMapper
      */
     private function getDocumentDate(DocumentTypeEnum $type): string|null
     {
-        $date = $this->getDocument($type)->created_at ?? null;
+        $date = $this->getDocument($type)->date ?? null;
         return empty($date) ? null : Carbon::parse($date)->format('d.m.Y');
     }
 
@@ -140,7 +158,7 @@ class FieldMapper extends BaseFieldMapper
      */
     private function getDocumentDateFullText(DocumentTypeEnum $type): string|null
     {
-        $date = $this->getDocument($type)->created_at ?? null;
+        $date = $this->getDocument($type)->date ?? null;
         return empty($date) ? null : FormatterHelper::fullTextDate($date);
     }
 }

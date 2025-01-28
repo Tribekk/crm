@@ -8,7 +8,7 @@ use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
-use App\Service\Document\DocumentNumberService;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -55,7 +55,7 @@ class DealAccountingDocumentRepository extends AbstractRepository
     {
         return Document::select([
             'documents.id as document_id', 'documents.type', 'documents.title',
-            'ad.id', 'ad.path', 'ad.created_at',
+            'ad.id', 'ad.number', 'ad.date', 'ad.path', 'ad.created_at',
             'document_generators.title as generator'
         ])
             ->where('object', CrmDealAccountingDocument::class)
@@ -83,7 +83,6 @@ class DealAccountingDocumentRepository extends AbstractRepository
         $document->document_generator_id = $dto->documentGeneratorId;
         $document->path = $dto->path;
         $document->creator_user_id = Auth::user()->id ?? null;
-        $this->getNumber($document);
         $document->number = $dto->number ?? $this->getNumber($document);
         $document->save();
         return $document;

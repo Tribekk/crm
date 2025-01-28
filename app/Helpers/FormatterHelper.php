@@ -3,11 +3,41 @@
 namespace App\Helpers;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 
 class FormatterHelper
 {
     private const MONTHS_ROD = ['Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня', 'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря'];
 
+    /**
+     * Склонение фразы в необходимый падеж
+     * Пример: Доверенность -> Доверенности
+     *
+     * @link https://morpher.ru/php/extension/
+     *
+     * @param string $string - фраза для склонения
+     * @param string $type   - падеж ['im', 'rod', 'dat', 'vin', 'tvor', 'predl', 'predl-o']
+     *
+     * @return string
+     */
+    public static function inflect(string $string = '', string $type = 'rod'): string
+    {
+        if (empty($string)) {
+            return '';
+        }
+        if (!function_exists('morpher_inflect')) {
+            return $string;
+        }
+        $inflectString = morpher_inflect($string, $type);
+        if (!empty(strripos($inflectString, 'error'))) {
+            return $string;
+        }
+        if ($type === 'dat') {
+            // Исключение для: "БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ ХАНТЫ-МАНСИЙСКОГО АВТОНОМНОГО ОКРУГА - ЮГРЫ "РАДУЖНИНСКАЯ ГОРОДСКАЯ БОЛЬНИЦА""
+            $inflectString = preg_replace('/\sЮГРАМ\s/iu', ' ЮГРЫ ', $inflectString);
+        }
+        return $inflectString;
+    }
     /**
      * Разбиение ФИО клиента
      *

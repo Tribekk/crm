@@ -50,14 +50,16 @@ class BaseDocxGenerator extends AbstractGenerator
     }
 
     /**
-     * @param string $path
+     * @param string $directory
      *
-     * @return void
+     * @return $this
      */
-    public function save(string $path): void
+    public function save(string $directory): static
     {
-        Storage::disk('local')->makeDirectory(File::dirname($path));
-        $this->templateProcessor->saveAs(Storage::disk('local')->path($path));
+        $this->path = $directory . '/' . $this->filename();
+        Storage::disk('local')->makeDirectory($directory);
+        $this->templateProcessor->saveAs(Storage::disk('local')->path($this->path));
+        return $this;
     }
 
     /**

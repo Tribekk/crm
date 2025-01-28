@@ -144,11 +144,22 @@ class DocumentsSeeder extends Seeder
             'title' => 'Счет',
             'priority' => 2,
         ]);
-//        DocumentGenerator::create([
-//            'document_id' => $document->id,
-//            'template' => Storage::disk('local')->path('templates/crm-deal-accounting-documents/account.docx'),
-//            'title' => 'Акт ООО и ФКЦ с НДС',
-//        ]);
+        DocumentGenerator::create([
+            'document_id' => $document->id,
+            'template' => 'templates/crm-deal-accounting-documents/счет_ИП_и_ФКЦ_с_НДС.docx',
+            'title' => 'Счет ИП и ФКЦ с НДС',
+            'generator' => CrmDealDocxGenerator::class,
+            'extension' => 'docx',
+            'priority' => 0,
+        ]);
+        DocumentGenerator::create([
+            'document_id' => $document->id,
+            'template' => 'templates/crm-deal-accounting-documents/шаблон_счет_ООО_и_ФКЦ_с_НДС.docx',
+            'title' => 'Счет ООО и ФКЦ с НДС',
+            'generator' => CrmDealDocxGenerator::class,
+            'extension' => 'docx',
+            'priority' => 1,
+        ]);
         $document = Document::updateOrCreate([
             'object' => CrmDealAccountingDocument::class,
             'type' => DocumentTypeEnum::INVOICE,

@@ -67,6 +67,8 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::CLIENT_INN->value => $this->deal->company->entity->inn ?? '',
             FieldEnum::CLIENT_OGRN->value => $this->deal->company->entity->ogrn ?? '',
             FieldEnum::CLIENT_KPP->value => $this->deal->company->entity->kpp ?? '',
+            FieldEnum::CLIENT_DIRECTOR_POWER_DOCUMENT->value => $this->deal->company->entity->director->power_document ?? '',
+            FieldEnum::CLIENT_DIRECTOR_POWER_DOCUMENT_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->power_document ?? ''),
             FieldEnum::CLIENT_DIRECTOR_POSITION->value => $this->deal->company->entity->director->position ?? '',
             FieldEnum::CLIENT_DIRECTOR_POSITION_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->position ?? ''),
             FieldEnum::CLIENT_DIRECTOR_FIO->value => $this->deal->company->entity->director->getFullNameAttribute() ?? '',
@@ -105,6 +107,8 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::INVOICE_DATE_FULL_TEXT->value => $this->getDocumentDateFullText(DocumentTypeEnum::INVOICE) ?? '',
             FieldEnum::ACT_NUMBER->value => $this->getDocumentNumber(DocumentTypeEnum::ACT) ?? '',
             FieldEnum::ACT_DATE->value => $this->getDocumentDate(DocumentTypeEnum::ACT) ?? '',
+            FieldEnum::ACCOUNT_NUMBER->value => $this->getDocumentNumber(DocumentTypeEnum::ACCOUNT) ?? '',
+            FieldEnum::ACCOUNT_DATE->value => $this->getDocumentDate(DocumentTypeEnum::ACCOUNT) ?? '',
             default => '',
         };
     }

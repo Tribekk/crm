@@ -46,6 +46,9 @@ enum FieldEnum: string implements PlainValuesInterface
     case CLIENT_INN = 'client_inn';
     case CLIENT_KPP = 'client_kpp';
     case CLIENT_OGRN = 'client_ogrn';
+
+    case CLIENT_DIRECTOR_POWER_DOCUMENT = 'client_director_power_document';
+    case CLIENT_DIRECTOR_POWER_DOCUMENT_ROD = 'client_director_power_document_rod';
     case CLIENT_DIRECTOR_POSITION = 'client_director_position';
     case CLIENT_DIRECTOR_POSITION_ROD = 'client_director_position_rod';
     case CLIENT_DIRECTOR_FIO = 'client_director_fio';

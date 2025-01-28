@@ -60,6 +60,7 @@
           v-model="deal.warrantyEndDate"
           format="DD.MM.YYYY"
           placeholder="дд.мм.гггг"
+          position="right"
         />
       </div>
       <div class="col-span-1 text-gray-400">Сумма БГ</div>

@@ -83,4 +83,6 @@ enum FieldEnum: string implements PlainValuesInterface
     case INVOICE_DATE_FULL_TEXT = 'invoice_date_full_text';
     case ACT_NUMBER = 'act_number';
     case ACT_DATE = 'act_date';
+    case ACCOUNT_NUMBER = 'account_number';
+    case ACCOUNT_DATE = 'account_date';
 }

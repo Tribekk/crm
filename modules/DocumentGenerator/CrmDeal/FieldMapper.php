@@ -2,6 +2,7 @@
 
 namespace Modules\DocumentGenerator\CrmDeal;
 
+use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAccountingDocument;
 use App\Enums\DocumentTypeEnum;
@@ -87,6 +88,15 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::DEAL_COMMISSION_VAT_SUM->value => $this->deal->commission->vat_sum ? number_format($this->deal->commission->vat_sum, 2, '.', '') : '',
             FieldEnum::DEAL_COMMISSION_VAT_SUM_TEXT->value => $this->deal->commission->vat_sum ? FormatterHelper::sumToText($this->deal->commission->vat_sum) : '',
             FieldEnum::DEAL_COMMISSION_PRICE->value => $this->deal->commission->price ? number_format($this->deal->commission->price, 2, '.', '') : '',
+            FieldEnum::EXEC_SUM->value => $this->deal->exec_sum ? number_format($this->deal->exec_sum, 2, '.', '') : '',
+            FieldEnum::EXEC_SUM_TEXT->value => $this->deal->exec_sum ? FormatterHelper::sumToText($this->deal->exec_sum) : '',
+            FieldEnum::WARRANTY_END_DATE->value => $this->deal->warranty_end_date ? $this->deal->warranty_end_date->format('d.m.Y') : '',
+            FieldEnum::PROCUREMENT_OBJECT->value => $this->deal->procurement_object ?? '',
+            FieldEnum::PURCHASE_NUMBER->value => $this->deal->purchase_number ?? '',
+            FieldEnum::BENEFICIARY_FULL_NAME->value => $this->deal->beneficiary->full_name ?? '',
+            FieldEnum::BENEFICIARY_SHORT_NAME->value => $this->deal->beneficiary->short_name ?? '',
+            FieldEnum::ISSUED_CHANNEL->value => $this->deal->issued_channel ? $this->deal->issued_channel->getTitle() : '',
+            FieldEnum::PRODUCT_TYPE->value => $this->deal->product_type ? $this->deal->product_type->getTitle() : '',
             FieldEnum::CONTRACT_NUMBER->value => $this->getDocumentNumber(DocumentTypeEnum::CONTRACT) ?? '',
             FieldEnum::CONTRACT_DATE->value => $this->getDocumentDate(DocumentTypeEnum::CONTRACT) ?? '',
             FieldEnum::CONTRACT_DATE_FULL_TEXT->value => $this->getDocumentDateFullText(DocumentTypeEnum::CONTRACT) ?? '',

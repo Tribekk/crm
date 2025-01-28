@@ -63,6 +63,15 @@ enum FieldEnum: string implements PlainValuesInterface
     case DEAL_COMMISSION_VAT_SUM = 'deal_commission_vat_sum';
     case DEAL_COMMISSION_VAT_SUM_TEXT = 'deal_commission_vat_sum_text';
     case DEAL_COMMISSION_PRICE = 'deal_commission_price';
+    case EXEC_SUM = 'exec_sum';
+    case EXEC_SUM_TEXT = 'exec_sum_text';
+    case WARRANTY_END_DATE = 'warranty_end_date';
+    case PROCUREMENT_OBJECT = 'procurement_object';
+    case PURCHASE_NUMBER = 'purchase_number';
+    case BENEFICIARY_FULL_NAME = 'beneficiary_full_name';
+    case BENEFICIARY_SHORT_NAME = 'beneficiary_short_name';
+    case ISSUED_CHANNEL = 'issued_channel';
+    case PRODUCT_TYPE = 'product_type';
     case CONTRACT_NUMBER = 'contract_number';
     case CONTRACT_DATE = 'contract_date';
     case CONTRACT_DATE_FULL_TEXT = 'contract_date_full_text';

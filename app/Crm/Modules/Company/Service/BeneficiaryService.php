@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Company\Service;
 
+use App\Jobs\EntityFullData\CrmCompanyFullData;
 use App\Models\Entity\Entity;
 use Exception;
 
@@ -18,6 +19,7 @@ readonly class BeneficiaryService
         $entity = new Entity();
         $entity->inn = $inn;
         $entity->save();
+        CrmCompanyFullData::dispatch($entity);
         return $entity;
     }
 }

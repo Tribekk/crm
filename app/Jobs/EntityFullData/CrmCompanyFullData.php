@@ -33,7 +33,9 @@ class CrmCompanyFullData implements ShouldQueue
         try {
             $source = new BrokerSource();
 
-            $response = $source->findCompany($this->entity->inn, $this->entity->ogrn);
+            $response = $this->entity->ogrn
+                ? $source->findCompany($this->entity->inn, $this->entity->ogrn)
+                : $source->findCompany($this->entity->inn);
             if (empty($response) || empty($response->data ?? null)) {
                 Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: не удалось получить данные");
                 return;
@@ -44,6 +46,7 @@ class CrmCompanyFullData implements ShouldQueue
             $this->entity->egrul_status_name = $data->egrul_status_name ?? null;
             $this->entity->date_end = $data->date_end ?? null;
             $this->entity->short_name = $data->short_name ?? $data->full_name ?? null;
+            $this->entity->full_name = $this->entity->full_name ?? $data->full_name ?? $data->short_name ?? null;
             $this->entity->kpp = $data->kpp ?? null;
             $this->entity->address = $data->address->str ?? null;
             // $this->entity->legal_address = $data->address ?? null;

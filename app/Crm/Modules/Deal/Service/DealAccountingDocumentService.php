@@ -14,6 +14,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Modules\DocumentGenerator\AbstractGenerator;
 use Modules\DocumentGenerator\CrmDeal\CrmDealDocxGenerator;
 
 readonly class DealAccountingDocumentService
@@ -83,7 +84,13 @@ readonly class DealAccountingDocumentService
         if (empty($documentGenerator)) {
             return;
         }
+        if (!$this->needGenerate($deal, $documentGenerator)) {
+            return;
+        }
         try {
+            /** @var AbstractGenerator $generator */
+            $generator = new ($documentGenerator->generator)($documentGenerator, $deal);
+
             $document = $this->repository->getDocumentByGenerator($deal, $documentGenerator);
             if (!$document) {
                 // Создаем элемент в БД, для генерации номера документа
@@ -95,8 +102,6 @@ readonly class DealAccountingDocumentService
             }
 
             // Генерируем документ
-            /** @var CrmDealDocxGenerator $generator */
-            $generator = new ($documentGenerator->generator)($documentGenerator, $deal);
             $directory = $this->getDocumentLocation($deal);
             $generator->generate()->save($directory);
 
@@ -169,5 +174,25 @@ readonly class DealAccountingDocumentService
         return $filename
             ? "deals/{$deal->id}/accounting-documents/{$filename}"
             : "deals/{$deal->id}/accounting-documents";
+    }
+
+    /**
+     * @param CrmDeal           $deal
+     * @param DocumentGenerator $documentGenerator
+     *
+     * @return bool
+     */
+    private function needGenerate(CrmDeal $deal, DocumentGenerator $documentGenerator): bool
+    {
+        if (empty($documentGenerator->rule_legal_form)) {
+            return true;
+        }
+        if ($documentGenerator->rule_legal_form === 'ИП' && $deal->company->entity->isIp()) {
+            return true;
+        }
+        if ($documentGenerator->rule_legal_form === 'ЮЛ' && $deal->company->entity->isUL()) {
+            return true;
+        }
+        return false;
     }
 }

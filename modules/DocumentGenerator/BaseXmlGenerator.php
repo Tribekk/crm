@@ -3,6 +3,7 @@
 namespace Modules\DocumentGenerator;
 
 use App\Models\DocumentGenerator;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpWord\Exception\CopyFileException;
@@ -32,13 +33,15 @@ class BaseXmlGenerator extends AbstractGenerator
     }
 
     /**
-     * @param string $path
+     * @param string $directory
      *
-     * @return void
+     * @return $this
      */
-    public function save(string $path): void
+    public function save(string $directory): static
     {
-        Storage::disk('local')->makeDirectory(File::dirname($path));
-        Storage::disk('local')->put($path, $this->content);
+        $this->path = $directory . '/' . $this->filename();
+        Storage::disk('local')->makeDirectory($directory);
+        Storage::disk('local')->put($this->path, $this->content);
+        return $this;
     }
 }

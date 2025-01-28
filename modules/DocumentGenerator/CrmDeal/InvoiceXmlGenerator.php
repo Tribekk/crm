@@ -12,6 +12,7 @@ use Ramsey\Uuid\Uuid;
 
 class InvoiceXmlGenerator extends BaseXmlGenerator
 {
+    private const PREFIX = 'ON_NSCHFDOPPR';
     private const SENDER_ID = '2BM-9701169724-770101001-202102160956081242837';
     private const RECIPIENT_ID = '2BM-9702013818-770201001-202002100826112767679';
     public function __construct(
@@ -66,7 +67,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
       <ДокПодтвОтгр НаимДокОтгр="акт" НомДокОтгр="' . $this->getDocumentNumber(DocumentTypeEnum::ACT) . '" ДатаДокОтгр="' . $this->getDocumentDate(DocumentTypeEnum::ACT) . '"/>
     </СвСчФакт>
     <ТаблСчФакт>
-      <СведТов КолТов="1.000" НаимТов="' . $this->getName() . '" НалСт="' . $this->getDealCommissionVat() . '%" НомСтр="1" ОКЕИ_Тов="796" СтТовБезНДС="' . $this->getDealCommissionPrice() . '" СтТовУчНал="' . $this->getDealCommissionBudget() . '" ЦенаТов="' . $this->getDealCommissionPrice() . '">
+      <СведТов НомСтр="1" НаимТов="' . $this->getName() . '" ДефОКЕИ_Тов="-" СтТовБезНДС="' . $this->getDealCommissionPrice() . '" НалСт="' . $this->getDealCommissionVat() . '%" СтТовУчНал="' . $this->getDealCommissionBudget() . '">
         <Акциз>
           <БезАкциз>без акциза</БезАкциз>
         </Акциз>
@@ -92,10 +93,26 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
         return $this;
     }
 
-    public function save(string $path): void
+    /**
+     * @return string
+     */
+    public function filename(): string
+    {
+        return self::PREFIX .
+            '_' . $this->getRecipientId() .
+            '_' . $this->getSenderId() .
+            '.' . $this->documentGenerator->extension;
+    }
+
+    /**
+     * @param string $directory
+     *
+     * @return $this
+     */
+    public function save(string $directory): static
     {
         $this->content = iconv('utf-8', 'windows-1251', $this->content);
-        parent::save($path);
+        return parent::save($directory);
     }
 
     /**

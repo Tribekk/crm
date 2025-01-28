@@ -103,6 +103,8 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::INVOICE_NUMBER->value => $this->getDocumentNumber(DocumentTypeEnum::INVOICE) ?? '',
             FieldEnum::INVOICE_DATE->value => $this->getDocumentDate(DocumentTypeEnum::INVOICE) ?? '',
             FieldEnum::INVOICE_DATE_FULL_TEXT->value => $this->getDocumentDateFullText(DocumentTypeEnum::INVOICE) ?? '',
+            FieldEnum::ACT_NUMBER->value => $this->getDocumentNumber(DocumentTypeEnum::ACT) ?? '',
+            FieldEnum::ACT_DATE->value => $this->getDocumentDate(DocumentTypeEnum::ACT) ?? '',
             default => '',
         };
     }

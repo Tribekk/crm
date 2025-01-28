@@ -47,9 +47,7 @@ readonly class DealAccountingDocumentService
                             'date' => $item->date,
                             'generator' => $item->generator,
                             'title' => $item->title,
-                            'filename' => $item->generator
-                                ? $item->title . '.' . File::extension(Storage::path($item->path))
-                                : File::basename(Storage::path($item->path)),
+                            'filename' => File::basename(Storage::path($item->path)),
                             'type' => $item->type,
                         ];
                     })
@@ -99,15 +97,11 @@ readonly class DealAccountingDocumentService
             // Генерируем документ
             /** @var CrmDealDocxGenerator $generator */
             $generator = new ($documentGenerator->generator)($documentGenerator, $deal);
-            $dt = Carbon::now()->format('Y-m-d H-i-s');
-            $path = $this->getDocumentLocation(
-                $deal,
-                "{$documentGenerator->document->title} {$dt}.{$documentGenerator->extension}"
-            );
-            $generator->generate()->save($path);
+            $directory = $this->getDocumentLocation($deal);
+            $generator->generate()->save($directory);
 
             // Сохраняем путь к файлу
-            $document->path = $path;
+            $document->path = $generator->getPath();
             $document->date = Carbon::now();
             $document->save();
         } catch (\Throwable $throwable) {

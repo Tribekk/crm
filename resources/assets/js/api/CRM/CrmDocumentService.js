@@ -4,13 +4,13 @@ Server.Init();
 
 export default class CrmDocumentService {
   static async getAccountDocuments(dealId) {
-    return await Server.get(`crm/v1/deal/${dealId}/account-documents`).then((response) => {
+    return await Server.get(`crm/v1/deal/${dealId}/accounting-documents`).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }
 
   static async downloadAccountDocument(dealId, document) {
-    const url = `crm/v1/deal/${dealId}/account-documents/${document.id}?t=${Date.now()}`;
+    const url = `crm/v1/deal/${dealId}/accounting-documents/${document.id}?t=${Date.now()}`;
     return Server.download(url, document.filename);
   }
 
@@ -18,25 +18,25 @@ export default class CrmDocumentService {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('documentId', documentId);
-    return await Server.post(`crm/v1/deal/${dealId}/account-documents`, formData).then((response) => {
+    return await Server.post(`crm/v1/deal/${dealId}/accounting-documents`, formData).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }
 
   static async generateAccountDocumentByDocument(dealId, documentId) {
-    return await Server.put(`crm/v1/deal/${dealId}/account-documents/document/${documentId}`).then((response) => {
+    return await Server.put(`crm/v1/deal/${dealId}/accounting-documents/document/${documentId}`).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }
 
   static async generateAccountDocument(dealId, documentId) {
-    return await Server.put(`crm/v1/deal/${dealId}/account-documents/${documentId}`).then((response) => {
+    return await Server.put(`crm/v1/deal/${dealId}/accounting-documents/${documentId}`).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }
 
   static async deleteAccountDocument(dealId, document) {
-    return await Server.delete(`crm/v1/deal/${dealId}/account-documents/${document.id}`).then((response) => {
+    return await Server.delete(`crm/v1/deal/${dealId}/accounting-documents/${document.id}`).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

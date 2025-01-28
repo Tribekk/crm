@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Crm\Models\CrmCompany;
+use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -26,7 +27,7 @@ class TestJob implements ShouldQueue
      */
     public function handle(): void
     {
-        Log::debug('TEST JOB START!!!');
+        Log::debug('NOW: ' . Carbon::now()->format('d.m.Y H:i:s'));
     }
 
     public function failed(\Exception $e = null)

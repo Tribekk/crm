@@ -12,6 +12,8 @@ class EntityDto
     public ?string $fullName = null;
     public ?string $shortName = null;
     public ?string $address = null;
+    public ?string $contactEmail = null;
+    public ?string $contactPhone = null;
     public ?string $bankName = null;
     public ?string $bankBik = null;
     public ?string $bankAccountNumber = null;

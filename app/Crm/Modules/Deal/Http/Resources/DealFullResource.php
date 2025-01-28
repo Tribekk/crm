@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Deal\Http\Resources;
 
+use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
 use App\Models\Department;
 use App\Models\User;
@@ -46,6 +47,10 @@ class DealFullResource extends JsonResource
             'agents' => DealAgentResource::collection($this->deal->dealAgents),
             'note' => $this->deal->note,
             'organizationId' => $this->deal->organization_id,
+            'warrantyEndDate' => $this->deal->warranty_end_date,
+            'purchaseNumber' => $this->deal->purchase_number,
+            'beneficiaryInn' => $this->deal->beneficiary->inn ?? null,
+            'procurementObject' => $this->deal->procurement_object,
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

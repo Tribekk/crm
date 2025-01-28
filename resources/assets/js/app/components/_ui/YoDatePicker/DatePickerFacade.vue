@@ -52,7 +52,6 @@ export default {
       default: false,
     },
     value: {
-      // eslint-disable-next-line
       type: String | Date,
       default: '',
     },
@@ -60,7 +59,6 @@ export default {
      * Минимально возможная дата
      */
     minDate: {
-      // eslint-disable-next-line
       type: String | Date,
       default: '',
     },
@@ -69,12 +67,10 @@ export default {
      * Максимально возможная дата
      */
     maxDate: {
-      // eslint-disable-next-line
       type: String | Date,
       default: '',
     },
     customClass: {
-      // eslint-disable-next-line
       type: String | Object | Array,
       default: 'form-control',
     },

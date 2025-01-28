@@ -3,6 +3,7 @@
 namespace App\Crm\Modules\Deal\Dto\SaveDeal;
 
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
+use App\Crm\Modules\Company\Dto\SaveDirectorDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use ClassTransformer\Attributes\WritingStyle;
 use Illuminate\Contracts\Support\Arrayable;
@@ -47,6 +48,14 @@ class SaveDealDto implements Arrayable
     public array $agents;
     public CommissionDto $commission;
     public string|null $organizationId = null;
+    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
+    public ?string $warranty_end_date = null;
+    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
+    public ?string $purchase_number = null;
+    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
+    public ?string $procurement_object = null;
+    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
+    public ?string $beneficiary_inn = null;
 
     public function toSaveCompanyDto(): SaveCompanyDto
     {
@@ -61,6 +70,16 @@ class SaveDealDto implements Arrayable
         $dto->contacts = $this->company->entity->contacts;
         $dto->currentUserId = $this->currentUser->id;
         $dto->responsibleUserId = $this->responsibleUser->id;
+        $dto->bank_bik = $this->company->entity->bank_bik;
+        $dto->bank_account_number = $this->company->entity->bank_account_number;
+        $dto->bank_name = $this->company->entity->bank_name;
+        $dto->bank_correspondent_account = $this->company->entity->bank_correspondent_account;
+        $dto->director = new SaveDirectorDto();
+        $dto->director->first_name = $this->company->entity->director->first_name;
+        $dto->director->last_name = $this->company->entity->director->last_name;
+        $dto->director->middle_name = $this->company->entity->director->middle_name;
+        $dto->director->position = $this->company->entity->director->position;
+        $dto->director->power_document = $this->company->entity->director->power_document;
 
         return $dto;
     }

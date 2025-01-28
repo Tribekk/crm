@@ -30,6 +30,11 @@ class SaveCompanyDto implements Arrayable
     /** @var string[] */
     public array $tags = [];
     public string $responsibleUserId;
+    public ?string $bank_bik = null;
+    public ?string $bank_account_number = null;
+    public ?string $bank_name = null;
+    public ?string $bank_correspondent_account = null;
 
     public string $currentUserId;
+    public SaveDirectorDto $director;
 }

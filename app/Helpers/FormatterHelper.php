@@ -3,11 +3,41 @@
 namespace App\Helpers;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 
 class FormatterHelper
 {
     private const MONTHS_ROD = ['Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня', 'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря'];
 
+    /**
+     * Склонение фразы в необходимый падеж
+     * Пример: Доверенность -> Доверенности
+     *
+     * @link https://morpher.ru/php/extension/
+     *
+     * @param string $string - фраза для склонения
+     * @param string $type   - падеж ['im', 'rod', 'dat', 'vin', 'tvor', 'predl', 'predl-o']
+     *
+     * @return string
+     */
+    public static function inflect(string $string = '', string $type = 'rod'): string
+    {
+        if (empty($string)) {
+            return '';
+        }
+        if (!function_exists('morpher_inflect')) {
+            return $string;
+        }
+        $inflectString = morpher_inflect($string, $type);
+        if (!empty(strripos($inflectString, 'error'))) {
+            return $string;
+        }
+        if ($type === 'dat') {
+            // Исключение для: "БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ ХАНТЫ-МАНСИЙСКОГО АВТОНОМНОГО ОКРУГА - ЮГРЫ "РАДУЖНИНСКАЯ ГОРОДСКАЯ БОЛЬНИЦА""
+            $inflectString = preg_replace('/\sЮГРАМ\s/iu', ' ЮГРЫ ', $inflectString);
+        }
+        return $inflectString;
+    }
     /**
      * Разбиение ФИО клиента
      *
@@ -90,5 +120,26 @@ class FormatterHelper
     public static function sum(float|int $number, int $decimals = 2): string
     {
         return number_format($number, $decimals, ',', ' ');
+    }
+
+    /**
+     * Сумма текстом
+     *
+     * @param float  $sum
+     * @param string $currency
+     *
+     * @return string
+     */
+    public static function sumToText(float $sum, string $currency = 'рубль'): string
+    {
+        if (function_exists('morpher_spell')) {
+            $sum = (float)number_format($sum, 2, '.', '');
+            $str = morpher_spell($sum, $currency);
+            if (preg_match('/^(.+)\s(\d{2}.+)$/', $str, $matches) && isset($matches[1]) && isset($matches[2])) {
+                $str = "($matches[1]) $matches[2]";
+            }
+            return $str;
+        }
+        return "({$sum} руб.)";
     }
 }

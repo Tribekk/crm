@@ -12,9 +12,9 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-//        $schedule->command('amo-crm-lead-sync')
-//            ->withoutOverlapping()
-//            ->everyMinute();
+        $schedule->command('amo-crm-lead-sync')
+            ->withoutOverlapping()
+            ->everyTenMinutes();
     }
 
     /**

@@ -35,6 +35,9 @@
       <!-- Основная информация -->
       <main-section v-if="section === 'main'"/>
 
+      <!-- Компания -->
+      <company-section v-if="section === 'company'"/>
+
       <!-- Бухгалтерские документы -->
       <accounting-documents-section v-if="section === 'accounting-documents'" ref="accountingDocumentsSection"/>
 
@@ -80,10 +83,12 @@ import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vue";
 import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
 import AccountingDocumentsSection from "@app/modules/CRM/Deals/InfoBlock/AccountingDocumentsSection.vue";
+import CompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection.vue";
 
 export default {
   name: "InfoBlock",
   components: {
+    CompanySection,
     AccountingDocumentsSection,
     YoFinSection,
     DealStateSelect,
@@ -125,6 +130,10 @@ export default {
         main: {
           name: 'main',
           title: 'Основная информация'
+        },
+        company: {
+          name: 'company',
+          title: 'Клиент'
         },
         'accounting-documents': {
           name: 'accounting-documents',

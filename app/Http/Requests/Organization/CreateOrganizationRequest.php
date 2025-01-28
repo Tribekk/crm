@@ -13,26 +13,30 @@ use Illuminate\Foundation\Http\FormRequest;
 /**
  * Class CreateOrganizationRequest
  *
- * @property-read   string      $title
- * @property-read   string      $fullName
- * @property-read   string|null $shortName
- * @property-read   string      $inn
- * @property-read   string      $ogrn
- * @property-read   string|null $address
- * @property-read   string|null $bankName
- * @property-read   string|null $bankBik
- * @property-read   string|null $bankAccountNumber
- * @property-read   string|null $bankCorrespondentAccount
- * @property-read   string|null $directorFirstName
- * @property-read   string|null $directorLastName
- * @property-read   string|null $directorMiddleName
- * @property-read   string|null $directorInn
- * @property-read   string|null $directorPosition
- * @property-read   string|null $directorPowerDocument
- * @property-read   string|null $accountantFirstName
- * @property-read   string|null $accountantLastName
- * @property-read   string|null $accountantMiddleName
- * @property-read   string|null $accountantPosition
+ * @property-read   string       $title
+ * @property-read   string       $fullName
+ * @property-read   string|null  $shortName
+ * @property-read   string       $inn
+ * @property-read   string|null  $kpp
+ * @property-read   string       $ogrn
+ * @property-read   integer|null $vat
+ * @property-read   string|null  $address
+ * @property-read   string|null  $contactEmail
+ * @property-read   string|null  $contactPhone
+ * @property-read   string|null  $bankName
+ * @property-read   string|null  $bankBik
+ * @property-read   string|null  $bankAccountNumber
+ * @property-read   string|null  $bankCorrespondentAccount
+ * @property-read   string|null  $directorFirstName
+ * @property-read   string|null  $directorLastName
+ * @property-read   string|null  $directorMiddleName
+ * @property-read   string|null  $directorInn
+ * @property-read   string|null  $directorPosition
+ * @property-read   string|null  $directorPowerDocument
+ * @property-read   string|null  $accountantFirstName
+ * @property-read   string|null  $accountantLastName
+ * @property-read   string|null  $accountantMiddleName
+ * @property-read   string|null  $accountantPosition
  *
  * @package App\Http\Requests\Organization
  *
@@ -49,7 +53,10 @@ class CreateOrganizationRequest extends FormRequest
             'inn' => ['required', 'string', new InnRule()],
             'kpp' => ['nullable', 'string'],
             'ogrn' => ['required', 'string', new OgrnRule()],
+            'vat' => ['nullable', 'numeric'],
             'address' => ['nullable', 'string'],
+            'contactEmail' => ['nullable', 'string'],
+            'contactPhone' => ['nullable', 'string'],
             'bankName' => ['nullable', 'string'],
             'bankBik' => ['nullable', 'string'],
             'bankAccountNumber' => ['nullable', 'string'],
@@ -73,6 +80,7 @@ class CreateOrganizationRequest extends FormRequest
         $dto->title = $this->title;
         $dto->inn = $this->inn;
         $dto->ogrn = $this->ogrn;
+        $dto->vat = $this->vat ?? 0;
         return $dto;
     }
 
@@ -80,10 +88,13 @@ class CreateOrganizationRequest extends FormRequest
     {
         $dto = new EntityDto();
         $dto->inn = $this->inn;
+        $dto->kpp = $this->kpp;
         $dto->ogrn = $this->ogrn;
         $dto->fullName = $this->fullName;
         $dto->shortName = $this->shortName;
         $dto->address = $this->address;
+        $dto->contactEmail = $this->contactEmail;
+        $dto->contactPhone = $this->contactPhone;
         $dto->bankName = $this->bankName;
         $dto->bankBik = $this->bankBik;
         $dto->bankAccountNumber = $this->bankAccountNumber;

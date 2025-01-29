@@ -4,15 +4,15 @@
       <label v-if="label" :for="fieldId" v-html="label"></label>
     </slot>
     <select
+      :id="fieldId"
       v-model="model"
       v-tooltip="tooltip"
+      :class="[selectClass, this.hasErrors ? '_error' : '', 'form-control']"
+      :disabled="disabled"
+      class="form-select"
+      @blur="$emit('blur')"
       @change="change"
       @focus="$emit('focus')"
-      @blur="$emit('blur')"
-      :id="fieldId"
-      :class="[selectClass, this.hasErrors ? '_error' : '', 'form-control']"
-      class="form-select"
-      :disabled="disabled"
     >
       <optgroup
         v-for="group in groupedList"
@@ -20,9 +20,9 @@
       >
         <option
           v-for="item in group"
-          :value="item[valueKey]"
           :key="item[valueKey]"
           :selected="item[valueKey] === model"
+          :value="item[valueKey]"
         >
           {{ item[optionKey] }}
         </option>
@@ -34,7 +34,7 @@
 
 <script>
 
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 import _ from 'lodash';
 
 export default {
@@ -104,7 +104,7 @@ export default {
   }
 }
 </script>
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .yo-select select {
   color: black;
 }

@@ -36,7 +36,7 @@
           <td data-col-name="subject_type">{{ log.subjectTypeTitle }}</td>
           <td data-col-name="subject_id">{{ log.subjectId }}</td>
           <td v-if="log.properties && log.properties.length > 0" data-col-name="properties">
-            <button @click="openChanges(log.properties)" class="btn  btn-primary">
+            <button class="btn  btn-primary" @click="openChanges(log.properties)">
               Изменения
             </button>
           </td>
@@ -70,9 +70,9 @@
 
 <script>
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
-import { format, parseISO } from "date-fns";
+import {format, parseISO} from "date-fns";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
-import { priceFilter } from "@app/util/filters";
+import {priceFilter} from "@app/util/filters";
 import ApiLogActivityUserService from "@/js/api/LogActivityUserService";
 import FilterBlock from "./FilterBlock.vue";
 import ChangeModal from "./ChangeModal.vue";

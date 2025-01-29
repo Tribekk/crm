@@ -2,9 +2,10 @@
 
 namespace App\Models\Entity;
 
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int         $id
@@ -42,7 +43,7 @@ class EntityPerson extends Model
 
     /**
      * @return null|bool
-     * @throws \Exception
+     * @throws Exception
      */
     public function delete(): ?bool
     {

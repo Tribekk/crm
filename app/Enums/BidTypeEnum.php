@@ -35,7 +35,7 @@ class BidTypeEnum extends Enum
     public const CREDIT_NON_RENEWABLE = 9;
     public const CREDIT_RENEWABLE = 10;
     public const CREDIT_FOR_CONTRACT = 11;
-    
+
     private static array $titles = [
         self::CONTRACT => 'Исполнение обязательств по контракту',
         self::TENDER => 'Тендерная гарантия',
@@ -50,7 +50,7 @@ class BidTypeEnum extends Enum
         self::CREDIT_RENEWABLE => 'Возобновляемая кредитная линия',
         self::CREDIT_FOR_CONTRACT => 'Кредит на исполнение контракта',
     ];
-    
+
     /**
      * Список всех значений типов заявки: ключ - id типа, значение - текстовое представление типа
      *
@@ -59,18 +59,28 @@ class BidTypeEnum extends Enum
     public static function plainList(): array
     {
         $result = [];
-    
+
         foreach (static::values() as $enum) {
             $result[$enum->getValue()] = $enum->getTitle();
         }
-        
+
         return $result;
     }
-    
+
+    /**
+     * Получить наименование типа продукта
+     *
+     * @return null|string
+     */
+    public function getTitle(): ?string
+    {
+        return self::$titles[$this->getValue()] ?? null;
+    }
+
     /**
      * @param mixed $value
      *
-     * @return \App\Enums\BidTypeEnum
+     * @return BidTypeEnum
      */
     public static function from($value): BidTypeEnum
     {
@@ -79,7 +89,7 @@ class BidTypeEnum extends Enum
         }
         return parent::from($value);
     }
-    
+
     /**
      * @param mixed $value
      *
@@ -91,15 +101,5 @@ class BidTypeEnum extends Enum
             $value = (int)$value;
         }
         return parent::isValid($value);
-    }
-    
-    /**
-     * Получить наименование типа продукта
-     *
-     * @return null|string
-     */
-    public function getTitle(): ?string
-    {
-        return self::$titles[$this->getValue()] ?? null;
     }
 }

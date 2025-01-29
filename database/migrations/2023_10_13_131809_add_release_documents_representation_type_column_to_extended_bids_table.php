@@ -1,9 +1,9 @@
 <?php
 
+use App\Enums\ReleaseDocumentsRepresentationTypeEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use App\Enums\ReleaseDocumentsRepresentationTypeEnum;
 
 return new class extends Migration {
     /**
@@ -12,7 +12,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('extended_bids', function (Blueprint $table) {
-            $table->enum('release_documents_representation_type', ReleaseDocumentsRepresentationTypeEnum::toArray())->nullable()->comment('В каком виде должны быть предоставлены финальные документы');
+            $table->string('release_documents_representation_type')->nullable()->comment('В каком виде должны быть предоставлены финальные документы');
             $table->text('arbitrage_location')->nullable()->comment('Место рассмотрения споров (арбитраж) по гарантии');
             $table->json('currencies_list')->default('[]')->comment('Список валют');
             $table->string('purchase_lot')->nullable()->comment('Номер лота');

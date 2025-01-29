@@ -5,16 +5,10 @@
 </template>
 
 <script>
-import { use } from "echarts/core";
-import { CanvasRenderer } from "echarts/renderers";
-import { FunnelChart  } from "echarts/charts";
-import {
-  GridComponent,
-  TitleComponent,
-  TooltipComponent,
-  ToolboxComponent,
-  LegendComponent,
-} from "echarts/components";
+import {use} from "echarts/core";
+import {CanvasRenderer} from "echarts/renderers";
+import {FunnelChart} from "echarts/charts";
+import {GridComponent, LegendComponent, TitleComponent, ToolboxComponent, TooltipComponent,} from "echarts/components";
 import VChart from "vue-echarts";
 
 use([
@@ -30,7 +24,7 @@ use([
 export default {
   name: "Funnel",
   components: {VChart},
-  props:{
+  props: {
     title: {
       required: true,
       type: String,
@@ -39,7 +33,7 @@ export default {
       required: true,
       type: String,
     },
-    graph:{
+    graph: {
       required: true,
     }
   },

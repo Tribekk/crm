@@ -3,20 +3,22 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\ApiResponse;
-use App\Http\Requests\Address\CleanRequest;
-use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
-use App\Service\Address\AddressService;
-use App\Http\Requests\Address\SuggestionsRequest;
+use App\Http\Requests\Address\CleanRequest;
 use App\Http\Requests\Address\FormatDaDataAddressRequest;
+use App\Http\Requests\Address\SuggestionsRequest;
+use App\Service\Address\AddressService;
+use GuzzleHttp\Exception\GuzzleException;
+use Illuminate\Http\JsonResponse;
+use ReflectionException;
 
 class AddressController extends Controller
 {
     /**
-     * @param \App\Service\Address\AddressService $service
-     * @param \App\Http\Requests\Address\FormatDaDataAddressRequest $request
+     * @param AddressService             $service
+     * @param FormatDaDataAddressRequest $request
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function formatDaDataAddress(AddressService $service, FormatDaDataAddressRequest $request): JsonResponse
     {
@@ -26,10 +28,10 @@ class AddressController extends Controller
     }
 
     /**
-     * @param \App\Service\Address\AddressService $service
-     * @param \App\Http\Requests\Address\SuggestionsRequest $request
+     * @param AddressService     $service
+     * @param SuggestionsRequest $request
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getAddressSuggestions(AddressService $service, SuggestionsRequest $request): JsonResponse
     {
@@ -37,10 +39,10 @@ class AddressController extends Controller
     }
 
     /**
-     * @param \App\Service\Address\AddressService $service
-     * @param \App\Http\Requests\Address\SuggestionsRequest $request
+     * @param AddressService     $service
+     * @param SuggestionsRequest $request
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getFmsUnitSuggestions(AddressService $service, SuggestionsRequest $request): JsonResponse
     {
@@ -49,10 +51,11 @@ class AddressController extends Controller
 
     /**
      * @param AddressService $service
-     * @param CleanRequest $request
+     * @param CleanRequest   $request
+     *
      * @return JsonResponse
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \ReflectionException
+     * @throws GuzzleException
+     * @throws ReflectionException
      */
     public function getCleanAddress(AddressService $service, CleanRequest $request): JsonResponse
     {

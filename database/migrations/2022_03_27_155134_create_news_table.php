@@ -16,8 +16,8 @@ class CreateNewsTable extends Migration
         Schema::create('news', function (Blueprint $table) {
             $table->id();
             $table->uuid('user_id')->comment('Кто создал новость');
-            $table->string('type',20)->comment('Тип новости');
-            $table->string('title',100)->nullable()->comment('Заголовок новости');
+            $table->string('type', 20)->comment('Тип новости');
+            $table->string('title', 100)->nullable()->comment('Заголовок новости');
             $table->json('background')->nullable()->comment('Цвет подложки');
             $table->json('banners')->nullable()->comment('Изображения новости');
             $table->float('delay')->default(10)->comment('Длина показа новости');

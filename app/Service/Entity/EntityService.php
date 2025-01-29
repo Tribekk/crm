@@ -6,49 +6,9 @@ namespace App\Service\Entity;
 
 use App\Http\Dto\Entity\CreateEntityDto;
 use App\Models\Entity\Entity;
-use App\Source\Kontur\KonturSource;
-use Illuminate\Support\Facades\Log;
 
 class EntityService
 {
-    /**
-     *  Метод для получения базовой информации о клиенте
-     *
-     * @param string $inn
-     *
-     * @return null|array
-     */
-    public function getShortInfoByEntity(string $inn): ?array
-    {
-        try {
-            $company = KonturSource::getReq($inn);
-
-            if ($company === null) {
-                return null;
-            }
-
-            $data = collect(
-                [
-                    'inn' => $company->inn,
-                    'kpp' => $company->kpp,
-                    'status' => $company->status,
-                    'fullName' => $company->fullName,
-                    'shortName' => $company->shortName,
-                    'ogrn' => $company->ogrn,
-                    'headFio' => $company->individual->fio,
-                    'regionCode' => $company->regionCode,
-                ]
-            )
-                ->filter()
-                ->toArray();
-
-            return $data;
-        } catch (\Throwable $exception) {
-            Log::error('Контур:' . $exception->getMessage() . PHP_EOL, ['error' => $exception]);
-            return null;
-        }
-    }
-
     /**
      * Создать Клиента
      *
@@ -69,5 +29,4 @@ class EntityService
         $entity->save();
         return $entity;
     }
-
 }

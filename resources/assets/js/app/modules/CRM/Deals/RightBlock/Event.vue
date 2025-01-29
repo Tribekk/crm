@@ -9,8 +9,8 @@
       </div>
       <div v-if="hasContent(record)">
         <span
-          @click="toggleContent(record)"
           class="text-gray-400 cursor-pointer text-decoration-underline"
+          @click="toggleContent(record)"
         >
           {{ contentActionTitle(record) }}
         </span>

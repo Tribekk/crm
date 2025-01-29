@@ -13,11 +13,12 @@
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
+      <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
         <td>{{ item.curator_fio }}</td>
         <td>{{ item.user_fio }}</td>
         <td>
-          <router-link :to="getRouteLink({curator: item.curator_id, responsible: item.user_id })" class="text-underline text-black">
+          <router-link :to="getRouteLink({curator: item.curator_id, responsible: item.user_id })"
+                       class="text-underline text-black">
             {{ item.count | priceFilter }}
           </router-link>
         </td>
@@ -91,7 +92,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @media print {
   @page {
     size: landscape

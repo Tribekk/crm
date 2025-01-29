@@ -70,16 +70,15 @@ export default class Server {
   }
 
   static download(url, filename = null) {
-    this.axios.get(url, {responseType: 'blob'})
-      .then(response => {
-        const url = window.URL.createObjectURL(new Blob([response.data]));
-        const link = document.createElement('a');
-        link.href = url;
-        const name = filename !== null ? filename : response.headers["content-disposition"].split("filename=")[1]
-        link.setAttribute('download', name);
-        document.body.appendChild(link);
-        link.click();
-      });
+    this.axios.get(url, {responseType: 'blob'}).then(response => {
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      const name = filename !== null ? filename : response.headers["content-disposition"].split("filename=")[1]
+      link.setAttribute('download', name);
+      document.body.appendChild(link);
+      link.click();
+    });
   }
 
   static downloadUrl(endpoint, params) {

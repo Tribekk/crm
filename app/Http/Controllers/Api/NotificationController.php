@@ -3,18 +3,14 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\ApiResponse;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Notification\IndexRequest;
+use App\Http\Requests\Notification\UpdateRequest;
 use App\Http\Resources\Notification\NotificationSettingsResource;
-use App\Models\Bids\Bid;
 use App\Models\User;
 use App\Service\Notification\NotificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\Controller;
-use App\Http\Requests\Notification\IndexRequest;
-use App\Http\Requests\Notification\UpdateRequest;
-use App\Notifications\Events\ChangeBidStatusNotification;
-
-use function request;
 
 /**
  * Class NotificationController
@@ -23,17 +19,6 @@ use function request;
  */
 class NotificationController extends Controller
 {
-    /**
-     * @return JsonResponse
-     */
-    public function create(): JsonResponse
-    {
-        // TODO: метод для тестов
-        $bid = Bid::find(request()->bidId);
-        $bid->notify(new ChangeBidStatusNotification($bid));
-        return ApiResponse::success();
-    }
-
     /**
      * Получить настройки уведомлений пользователя
      *
@@ -48,7 +33,8 @@ class NotificationController extends Controller
     /**
      * Получить уведомления пользователя
      *
-     * @param IndexRequest $request
+     * @param IndexRequest        $request
+     * @param NotificationService $service
      *
      * @return JsonResponse
      */
@@ -69,15 +55,14 @@ class NotificationController extends Controller
             $user,
             $request->count ?? 20,
             $request->offset ?? 0,
-            $request->search,
-            $request->tag
+            $request->search
         ));
     }
 
     /**
      * Обновить настройки уведомлений
      *
-     * @param \App\Http\Requests\Notification\UpdateRequest $request
+     * @param UpdateRequest $request
      *
      * @return JsonResponse
      */

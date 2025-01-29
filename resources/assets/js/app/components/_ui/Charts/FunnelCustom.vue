@@ -8,18 +8,12 @@
 </template>
 
 <script>
-import { use } from "echarts/core";
-import { CanvasRenderer } from "echarts/renderers";
-import { FunnelChart } from "echarts/charts";
-import {
-  GridComponent,
-  TitleComponent,
-  TooltipComponent,
-  ToolboxComponent,
-  LegendComponent,
-} from "echarts/components";
+import {use} from "echarts/core";
+import {CanvasRenderer} from "echarts/renderers";
+import {FunnelChart} from "echarts/charts";
+import {GridComponent, LegendComponent, TitleComponent, ToolboxComponent, TooltipComponent,} from "echarts/components";
 import VChart from "vue-echarts";
-import { priceFilter, priceStringFilter } from "@app/util/filters";
+import {priceFilter, priceStringFilter} from "@app/util/filters";
 
 use([
   FunnelChart,
@@ -58,9 +52,9 @@ export default {
           text: this.title
         },
         /*tooltip: {
-          trigger: 'item',
-          formatter: '{a} <br/>{b} : {c}'
-        },*/
+         trigger: 'item',
+         formatter: '{a} <br/>{b} : {c}'
+         },*/
         tooltip: {
           trigger: 'item',
           formatter: (params) => {
@@ -102,7 +96,7 @@ export default {
               formatter: (params) => {
                 return this.formattedSum ? this.priceStringFilter(params.value) : params.value;
               },
-              shadowBlur:0
+              shadowBlur: 0
             },
             itemStyle: {
               opacity: 0.8,

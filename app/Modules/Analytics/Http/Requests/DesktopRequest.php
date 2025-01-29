@@ -4,7 +4,6 @@ namespace App\Modules\Analytics\Http\Requests;
 
 use App\Enums\PeriodsEnum;
 use App\Modules\Analytics\Dto\DesktopFilterDTO;
-use App\Modules\Analytics\Dto\FilterDTO;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -24,6 +23,14 @@ class DesktopRequest extends FormRequest
         ];
     }
 
+    public function transform(): DesktopFilterDTO
+    {
+        return new DesktopFilterDTO([
+            'period' => $this->get('period'),
+            'managers' => $this->get('managers'),
+        ]);
+    }
+
     /**
      * Prepare inputs for validation.
      *
@@ -36,14 +43,6 @@ class DesktopRequest extends FormRequest
                 'from' => $this->period['from'] ? Carbon::parse($this->period['from']) : null,
                 'to' => $this->period['to'] ? Carbon::parse($this->period['to']) : null,
             ]),
-        ]);
-    }
-
-    public function transform(): DesktopFilterDTO
-    {
-        return new DesktopFilterDTO([
-            'period' => $this->get('period'),
-            'managers' => $this->get('managers'),
         ]);
     }
 }

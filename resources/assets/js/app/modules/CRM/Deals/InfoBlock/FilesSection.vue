@@ -2,21 +2,21 @@
   <div class="p-4 mt-2">
     <div class="flex items-center justify-end w-100 mb-4">
       <yo-file
-        @input="upload"
-        label="Загрузить файлы"
         :multiple="true"
         classList="btn btn-sm cursor-pointer btn-primary inline-block mr-2"
+        label="Загрузить файлы"
+        @input="upload"
       />
-      <button @click="$refs.fileCloudModal.show()" class="btn btn-primary btn-sm inline-block">
+      <button class="btn btn-primary btn-sm inline-block" @click="$refs.fileCloudModal.show()">
         <i class="pi pi-plus-circle mr-2"/>
         Прикрепить файлы
       </button>
     </div>
     <div
-      class="file-form p-4"
       :class="{'file-form-dragging': isDragging}"
-      @dragover="dragover"
+      class="file-form p-4"
       @dragleave="dragleave"
+      @dragover="dragover"
       @drop="drop"
     >
       <div
@@ -28,10 +28,10 @@
           {{ attachment.title }}
         </div>
         <div class="text-right">
-          <button @click.prevent="download(attachment)" class="btn btn-sm inline-block mr-2" v-tooltip="'Скачать'">
+          <button v-tooltip="'Скачать'" class="btn btn-sm inline-block mr-2" @click.prevent="download(attachment)">
             <i class="pi pi-download"/>
           </button>
-          <button @click="deleteAttachment(attachment)" class="btn btn-sm inline-block" v-tooltip="'Удалить'">
+          <button v-tooltip="'Удалить'" class="btn btn-sm inline-block" @click="deleteAttachment(attachment)">
             <i class="pi pi-trash"/>
           </button>
         </div>
@@ -42,10 +42,10 @@
         <file-cloud :readonly="true" @select="selectFiles"/>
       </template>
       <template v-slot:footer>
-        <button @click="applySelectedFiles" class="btn _sm btn-primary mr-2">
+        <button class="btn _sm btn-primary mr-2" @click="applySelectedFiles">
           Прикрепить
         </button>
-        <button @click="hideFileCloudModal" class="btn _sm _primary">
+        <button class="btn _sm _primary" @click="hideFileCloudModal">
           Отменить
         </button>
       </template>
@@ -154,7 +154,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 
 
 .file-form {

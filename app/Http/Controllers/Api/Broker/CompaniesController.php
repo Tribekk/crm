@@ -6,10 +6,12 @@ use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Broker\CompanyRequest;
 use App\Source\Broker\BrokerSource;
+use Exception;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Throwable;
 
 /**
  * Class CompaniesController
@@ -38,7 +40,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -57,7 +59,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -75,7 +77,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -93,7 +95,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -118,7 +120,7 @@ class CompaniesController extends Controller
                 Storage::path($location),
                 "Бухгалтерский баланс на 31 декабря {$year} г.pdf"
             )->deleteFileAfterSend();
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             throw new FileNotFoundException("Документ не найден");
         }
     }
@@ -136,7 +138,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -154,7 +156,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -172,7 +174,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -190,7 +192,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -208,7 +210,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -226,7 +228,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -246,7 +248,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -266,7 +268,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -284,7 +286,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -302,7 +304,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -320,7 +322,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -338,7 +340,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -356,7 +358,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -374,7 +376,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -392,7 +394,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -422,7 +424,7 @@ class CompaniesController extends Controller
             $location = "temp/federal-message-documents/{$document->name}";
             Storage::put($location, $content);
             return ApiResponse::download(Storage::path($location))->deleteFileAfterSend();
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             throw new FileNotFoundException("Документ не найден");
         }
     }
@@ -440,7 +442,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -458,7 +460,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -476,7 +478,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
@@ -487,7 +489,7 @@ class CompaniesController extends Controller
      * @param string $id
      *
      * @return JsonResponse
-     * @throws \Exception
+     * @throws Exception
      */
     public function scoring(string $id): JsonResponse
     {
@@ -497,7 +499,7 @@ class CompaniesController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }

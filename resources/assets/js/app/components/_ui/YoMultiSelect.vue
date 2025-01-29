@@ -1,19 +1,19 @@
 <template>
-  <div class="yo-control yo-input" :class="wrapperClasses">
+  <div :class="wrapperClasses" class="yo-control yo-input">
     <label v-if="label" :for="fieldId" v-html="label"></label>
     <multi-select
-      v-model="model"
-      v-bind="$attrs"
-      v-on="$listeners"
-      onFocus={handleFocus}
-      :placeholder="placeholder"
       :id="fieldId"
-      :track-by="valueKey"
+      v-model="model"
       :label="optionKey"
+      :placeholder="placeholder"
+      :track-by="valueKey"
+      autocomplete="off"
+      deselectLabel=""
+      onFocus={handleFocus}
       selectLabel=""
       selectedLabel=""
-      deselectLabel=""
-      autocomplete="off"
+      v-bind="$attrs"
+      v-on="$listeners"
     />
   </div>
 </template>

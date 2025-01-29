@@ -2,7 +2,9 @@
 
 namespace App\Modules\Tasks\Service\Exceptions;
 
-class UnacceptableStatusException extends \Exception
+use Exception;
+
+class UnacceptableStatusException extends Exception
 {
 
 }

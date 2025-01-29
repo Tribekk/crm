@@ -4,19 +4,19 @@
       <div class="app-header-block">
         <div class="app-header-content">
           <div class="top-navbar-burger">
-            <div @click="toggleMenu" id="burger-menu">
+            <div id="burger-menu" @click="toggleMenu">
               <span></span>
               <span></span>
               <span></span>
             </div>
           </div>
-          <a title="Главная страница" class="app-header__logo" id="link-main" href="/app">
-            <img src="@/images/logo/logo.png" alt=""/>
+          <a id="link-main" class="app-header__logo" href="/app" title="Главная страница">
+            <img alt="" src="@/images/logo/logo.png"/>
           </a>
-          <div style="margin-left: auto"  class="ml-auto user-logo mr-2 ml-4 pointer">
+          <div class="ml-auto user-logo mr-2 ml-4 pointer" style="margin-left: auto">
             <router-link :to="{ name: 'setting-index' }">
               <img v-if="logo" :src="logo" alt=""/>
-              <img v-else src="@/images/agent/default.png" alt=""/>
+              <img v-else alt="" src="@/images/agent/default.png"/>
             </router-link>
           </div>
           <div class="pointer">
@@ -28,11 +28,11 @@
             <user-notification/>
           </div>
           <button
-            class="ml-6 cursor-pointer"
             v-tooltip="'Выйти из системы'"
+            class="ml-6 cursor-pointer"
             @click="logout()"
           >
-            <i class="pi pi-sign-out" />
+            <i class="pi pi-sign-out"/>
           </button>
 
         </div>
@@ -86,7 +86,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .app-header {
   &-wrapper {
     margin-bottom: 96px;
@@ -137,6 +137,7 @@ export default {
     height: 32px;
     border-radius: 50%;
     overflow: hidden;
+
     img {
       width: 100%;
     }

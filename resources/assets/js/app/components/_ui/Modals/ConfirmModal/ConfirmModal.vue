@@ -6,17 +6,17 @@
     <div slot="body" v-html="message"></div>
     <template v-slot:footer>
       <button
-        @click="confirmClick"
-        type="button"
         class="btn btn-primary _sm mr-2"
+        type="button"
+        @click="confirmClick"
       >
         {{ confirmText }}
       </button>
       <button
-        @click="declineClick"
-        type="button"
         class="btn _primary _sm "
         data-dismiss="modal"
+        type="button"
+        @click="declineClick"
       >
         {{ declineText }}
       </button>

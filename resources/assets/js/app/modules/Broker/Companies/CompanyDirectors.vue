@@ -7,7 +7,7 @@
       <div v-if="isEmpty" class="alert alert-secondary">
         Для данной организации информация отсутствует
       </div>
-      <div v-else v-for="(founder, i) in directors" :key="i" class="box mt-4">
+      <div v-for="(founder, i) in directors" v-else :key="i" class="box mt-4">
         <template v-if="founder.type === 'ORGANIZATION'">
           <div class="flex items-center px-5 py-5 sm:py-3 border-b">
             <b>Управляющая компания</b>

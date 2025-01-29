@@ -2,7 +2,6 @@
 
 namespace App\Models\Casts\Person;
 
-use App\Enums\PledgeTypeEnum;
 use App\Enums\TaxationSystemEnum;
 use App\Models\Casts\Contracts\AbstractCastEnum;
 

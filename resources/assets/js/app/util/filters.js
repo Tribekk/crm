@@ -1,15 +1,16 @@
 import moment from "moment/moment";
 
 export function numberFilter(value) {
-  if(!value) return '0'
+  if (!value) return '0'
 
   return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ")
 }
+
 export function priceFilter(value, round = true) {
-  if(!value) return '0,00'
-  let val = (value/1).toFixed(2).replace('.', ',')
-  val= val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
-  if (round){
+  if (!value) return '0,00'
+  let val = (value / 1).toFixed(2).replace('.', ',')
+  val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+  if (round) {
     return val.replace(',00', '')
   }
   return val
@@ -18,21 +19,21 @@ export function priceFilter(value, round = true) {
 export function shortFio(value) {
   let array = value.split(' ');
   let fio = ''
-  if (array[0]){
+  if (array[0]) {
     fio = array[0] + ' ';
   }
-  if (array[1]){
-    fio += array[1][0] + '. ' ;
+  if (array[1]) {
+    fio += array[1][0] + '. ';
   }
-  if (array[2]){
-    fio += array[2][0] + '. ' ;
+  if (array[2]) {
+    fio += array[2][0] + '. ';
   }
   return fio;
 }
 
 export function priceStringFilter(value) {
   if (!value) return '0,00'
-  if (value >= 100000 && value < 1000000 ) {
+  if (value >= 100000 && value < 1000000) {
     let val = (value / 1000).toFixed(0)
     return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + ' тыс+'
   }
@@ -50,7 +51,7 @@ export function priceStringFilter(value) {
 
 export function humanPriceStringFilter(value) {
   if (!value) return '0,00'
-  if (value >= 100000 && value < 1000000 ) {
+  if (value >= 100000 && value < 1000000) {
     let val = (value / 1000).toFixed(0)
     return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + ' тыс.'
   }

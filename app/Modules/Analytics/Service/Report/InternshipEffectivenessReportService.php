@@ -2,16 +2,9 @@
 
 namespace App\Modules\Analytics\Service\Report;
 
-use App\Crm\Enums\DealIssuedChannel;
 use Carbon\Carbon;
-use OpenSpout\Common\Entity\Style\CellVerticalAlignment;
-use OpenSpout\Common\Entity\Style\Color;
-use OpenSpout\Common\Entity\Style\Style;
-use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
 use OpenSpout\Writer\Exception\WriterNotOpenedException;
-use OpenSpout\Writer\XLSX\Options;
-use OpenSpout\Writer\XLSX\Writer;
 
 class InternshipEffectivenessReportService extends AbstractAnalyticsReportService
 {

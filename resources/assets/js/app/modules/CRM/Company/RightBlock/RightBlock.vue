@@ -46,8 +46,8 @@
             </div>
             <div v-if="hasContent(record)">
             <span
-              @click="toggleContent(record)"
               class="text-gray-400 cursor-pointer text-decoration-underline"
+              @click="toggleContent(record)"
             >
               {{ contentActionTitle(record) }}
             </span>
@@ -72,8 +72,8 @@
     <div class="flex gap-2 flex-wrap">
       <yo-select
         v-model="inputType"
-        :list="inputTypeList"
         :disabled="isNewCompany"
+        :list="inputTypeList"
       />
       <template v-if="isTaskAction">
         <span>на</span>
@@ -84,18 +84,18 @@
         <yo-grouped-select
           v-model="task.responsibleId"
           :list="assignableUsers"
+          class="col-span-2"
           group-by-path="department.id"
           group-by-title-path="department.title"
-          value-key="id"
           option-key="fio"
-          class="col-span-2"
           placeholder="Выберите ответственного"
+          value-key="id"
         />
         <yo-select
           v-model="task.typeId"
           :list="taskTypes"
-          value-key="id"
           option-key="title"
+          value-key="id"
         />
       </template>
     </div>
@@ -107,17 +107,17 @@
       />
       <button
         v-if="isTaskAction"
-        @click="createTask"
         :disabled="isActionButtonDisabled"
         class="btn action-button"
+        @click="createTask"
       >
         Поставить
       </button>
       <button
         v-else
-        @click="addComment"
         :disabled="isActionButtonDisabled"
         class="btn action-button"
+        @click="addComment"
       >
         Добавить
       </button>
@@ -129,7 +129,6 @@ import YoText from "@app/components/_ui/YoText.vue";
 import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
 import SvgSend from "@app/components/svg/SvgSend.vue";
-import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
@@ -256,7 +255,7 @@ export default {
   }
 }
 </script>
-<style scoped lang="scss">
+<style lang="scss" scoped>
 ::v-deep(.calendar-selector) {
   input[type=text].form-control {
     height: 1.6rem;

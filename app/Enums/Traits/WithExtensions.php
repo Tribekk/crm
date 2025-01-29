@@ -2,8 +2,10 @@
 
 namespace App\Enums\Traits;
 
+use BackedEnum;
+
 /**
- * @mixin \BackedEnum
+ * @mixin BackedEnum
  */
 trait WithExtensions
 {

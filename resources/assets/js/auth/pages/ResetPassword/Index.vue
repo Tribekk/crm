@@ -10,16 +10,16 @@
         <div class="intro-x mt-8">
           <div>
             <label for="email">Введите email</label>
-            <validation-provider name="email" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="email" rules="required">
               <input
-                  v-model="email"
-                  class="intro-x login__input form-control py-3 px-4 block"
-                  type="email"
-                  name="email"
-                  id="email"
-                  :class="{'_error-bottom':v.failed}"
-                  placeholder="Email"
-                  autocomplete="false"
+                id="email"
+                v-model="email"
+                :class="{'_error-bottom':v.failed}"
+                autocomplete="false"
+                class="intro-x login__input form-control py-3 px-4 block"
+                name="email"
+                placeholder="Email"
+                type="email"
               >
               <span v-if="!!error" class="error_text text-right">{{ error }}</span>
             </validation-provider>
@@ -29,8 +29,8 @@
       </ValidationObserver>
       <div class="mt-6">
         <button
-            @click="sendResetPasswordLink"
-            class="btn btn-primary mr-2"
+          class="btn btn-primary mr-2"
+          @click="sendResetPasswordLink"
         >
           Восстановить
         </button>
@@ -44,7 +44,7 @@
         Сообщение для сброса пароля отправлено!
       </div>
       <div class="text-right">
-        <router-link :to="{name:'login-page'}" tag="button" class="btn btn-primary">
+        <router-link :to="{name:'login-page'}" class="btn btn-primary" tag="button">
           На главную
         </router-link>
       </div>
@@ -54,8 +54,7 @@
 
 <script>
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
-import {extend, localize} from 'vee-validate';
-import {ValidationProvider, ValidationObserver} from 'vee-validate';
+import {extend, localize, ValidationObserver, ValidationProvider} from 'vee-validate';
 import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 import AuthorizationService from "@/js/api/Base/AuthorizationService";

@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Requests\Agent;
 
 use App\Enums\AgentActivityEnum;
-use App\Enums\AgentStatusEnum;
-use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * Class UpdateAgentActivity
@@ -26,7 +25,7 @@ class UpdateAgentActivity extends FormRequest
     {
         return true;
     }
-    
+
     /**
      * Get the validation rules that apply to the request.
      *

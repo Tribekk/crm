@@ -1,6 +1,6 @@
 <template>
-  <v-dropdown :placement="'bottom-end'" ref="notificationPopup">
-    <div @click="markRead" class="notification cursor-pointer">
+  <v-dropdown ref="notificationPopup" :placement="'bottom-end'">
+    <div class="notification cursor-pointer" @click="markRead">
       <svg-notification class="lucide notification__icon"/>
       <div v-if="$store.getters['user/notifications'].unreadCount > 0" class="notification-amount">
         <div v-if="$store.getters['user/notifications'].unreadCount < 100">
@@ -21,10 +21,10 @@
           <div v-if="$store.getters['user/notifications'].list.length > 0" class="notification-list">
             <button
               v-for="notification in $store.getters['user/notifications'].list"
-              @click="notificationCheck(notification)"
               :key="notification.id"
               :class="{ '__no-read': !notification.readAt }"
               class="notification-item text-left"
+              @click="notificationCheck(notification)"
             >
               <div class="notify_icon">
                 <svg-info :height="20" :weight="20"/>
@@ -49,9 +49,9 @@
         </div>
         <div class="text-center p-2">
           <router-link
-            tag="button"
-            class="btn   btn-outline-secondary btn-sm"
             :to="{name:'notification-index'}"
+            class="btn   btn-outline-secondary btn-sm"
+            tag="button"
           >
             Открыть все
           </router-link>
@@ -65,7 +65,7 @@
 import SvgNotification from "@app/components/svg/SvgNotification.vue";
 import SvgInfo from "@app/components/svg/SvgInfo.vue";
 import ApiNotificationService from "@/js/api/NotificationService";
-import { format, parseISO } from "date-fns";
+import {format, parseISO} from "date-fns";
 
 export default {
   name: "UserNotification",
@@ -82,7 +82,7 @@ export default {
     notificationCheck(notification) {
       this.$refs.notificationPopup.hide();
       if (!!notification.action && this.$route.path !== notification.action) {
-        this.$router.push({ path: notification.action });
+        this.$router.push({path: notification.action});
       }
       this.$store.dispatch('user/loadNotifications');
     },
@@ -127,6 +127,7 @@ export default {
     &.__no-read {
       background: rgb(var(--color-primary));
       color: rgb(var(--text-primary));
+
       .notify_content .notify_message {
         color: rgb(var(--color-gray-200));
       }
@@ -140,6 +141,7 @@ export default {
     .notify_content .notify_title .notify_date {
       color: rgb(var(--color-gray-200));
     }
+
     .notify_content .notify_message {
       color: rgb(var(--color-gray-400));
     }
@@ -232,6 +234,7 @@ export default {
         &.__no-read, &:hover {
           background: rgb(var(--color-primary));
           color: rgb(var(--text-primary));
+
           .notify_message {
             color: rgb(var(--text-primary));
           }

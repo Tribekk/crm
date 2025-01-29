@@ -6,15 +6,15 @@
 </template>
 
 <script>
-import { use } from "echarts/core";
-import { CanvasRenderer } from "echarts/renderers";
-import { BarChart } from "echarts/charts";
+import {use} from "echarts/core";
+import {CanvasRenderer} from "echarts/renderers";
+import {BarChart} from "echarts/charts";
 import {
+  DataZoomComponent,
   GridComponent,
-  TooltipComponent,
-  ToolboxComponent,
   LegendComponent,
-  DataZoomComponent
+  ToolboxComponent,
+  TooltipComponent
 } from "echarts/components";
 import VChart from "vue-echarts";
 import _ from "lodash";
@@ -32,8 +32,8 @@ use([
 export default {
   name: "BaseBar",
   components: {VChart},
-  props:{
-    statistic:{
+  props: {
+    statistic: {
       required: true,
       default: {}
     }
@@ -68,7 +68,7 @@ export default {
         series: [
           {
             data: null,
-            barMinHeight:'10',
+            barMinHeight: '10',
             type: 'bar'
           }
         ],
@@ -77,7 +77,7 @@ export default {
   },
   methods: {
     getChart() {
-      this.$set( this.option.series[0], 'data', _.map(this.statistic, 'sum'))
+      this.$set(this.option.series[0], 'data', _.map(this.statistic, 'sum'))
     }
   },
   created() {

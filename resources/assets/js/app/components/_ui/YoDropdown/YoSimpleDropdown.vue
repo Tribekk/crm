@@ -3,17 +3,17 @@
 
     <simple-drop-down-list
       v-if="direction === 'top' && listExpanded"
-      @itemSelected="itemSelected"
       :items="items"
       :styles="getListStyle()"
       direction="top"
+      @itemSelected="itemSelected"
     />
 
     <template v-if="hasDefaultSlot">
       <yo-button
-        @click="buttonClick"
-        :disabled="disabled"
         :class-list="btnClass"
+        :disabled="disabled"
+        @click="buttonClick"
       >
         <slot></slot>
         <span class="yo-simple-dropdown__arrow">
@@ -24,9 +24,9 @@
 
     <template v-else>
       <yo-button
-        @click="buttonClick"
-        :disabled="disabled"
         :class-list="btnClass"
+        :disabled="disabled"
+        @click="buttonClick"
       >
         <span v-html="label"></span>
         <span class="yo-simple-dropdown__arrow">
@@ -37,17 +37,17 @@
 
     <simple-drop-down-list
       v-if="direction === 'bottom' && listExpanded"
-      @itemSelected="itemSelected"
       :items="items"
       :styles="getListStyle()"
       direction="bottom"
+      @itemSelected="itemSelected"
     />
 
   </div>
 </template>
 
 <script>
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 import SimpleDropDownList from "@app/components/_ui/YoDropdown/Partials/SimpleDropdownList.vue";
 import YoButton from "@app/components/_ui/YoButton.vue";

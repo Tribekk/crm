@@ -13,13 +13,11 @@ export default class AuthorizationService {
 
     await Server.get('/csrf-cookie')
 
-    return await Server.post('/auth/login', {email, password})
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/auth/login', {email, password}).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
 
   }
 
@@ -29,13 +27,11 @@ export default class AuthorizationService {
    * @param hash
    */
   static async loginByHash(hash) {
-    return await Server.post('/auth/by-hash/' + hash)
-      .then(response => {
-        return response.data.data;
-      })
-      .catch(() => {
-        return false;
-      })
+    return await Server.post('/auth/by-hash/' + hash).then(response => {
+      return response.data.data;
+    }).catch(() => {
+      return false;
+    })
   }
 
   /**
@@ -44,13 +40,11 @@ export default class AuthorizationService {
    * @param data
    */
   static async confirm2faCode(data) {
-    return await Server.post('/auth/two-factor/challenge', data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/auth/two-factor/challenge', data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   /**
@@ -59,13 +53,11 @@ export default class AuthorizationService {
    * @returns {Promise<*>}
    */
   static async sendResetPasswordLink(email) {
-    return await Server.post('/auth/forgot-password', {email})
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/auth/forgot-password', {email}).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   /**
@@ -75,13 +67,11 @@ export default class AuthorizationService {
    * @returns {Promise<*>}
    */
   static async sendVerifyCode(phone, email = null) {
-    return await Server.post('/auth/verify-code/send', {phone, email})
-      .then(response => {
-        return response.status === 200;
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/auth/verify-code/send', {phone, email}).then(response => {
+      return response.status === 200;
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   /**
@@ -90,13 +80,11 @@ export default class AuthorizationService {
    * @returns {Promise<*>}
    */
   static async confirmVerifyCode(phone, code) {
-    return await Server.post('/auth/verify-code/confirm', {phone, code})
-      .then(response => {
-        return response.status === 200;
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/auth/verify-code/confirm', {phone, code}).then(response => {
+      return response.status === 200;
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   /**
@@ -105,13 +93,11 @@ export default class AuthorizationService {
    * @returns {Promise<*>}
    */
   static async resetPassword(data) {
-    return await Server.post('/auth/reset-password', data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/auth/reset-password', data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   /**
@@ -119,22 +105,18 @@ export default class AuthorizationService {
    * @returns {Promise<*>}
    */
   static async logout() {
-    return await Server.post('/auth/logout')
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post('/auth/logout').then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   static async registerUser(data) {
-    return await Server.post('/auth/register', data)
-      .then(response => {
-        return Promise.resolve(response.data.data);
-      })
-      .catch((error) => {
-        return Promise.reject(error ?? null);
-      })
+    return await Server.post('/auth/register', data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error ?? null);
+    })
   }
 }

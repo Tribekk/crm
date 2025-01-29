@@ -1,8 +1,8 @@
 <template>
   <div>
     <button
-      class="btn btn-sm cursor-pointer ml-2 mb-2"
       :disabled="isRootDirectory"
+      class="btn btn-sm cursor-pointer ml-2 mb-2"
       @click="selectRoot"
     >
       Файловое хранилище
@@ -10,8 +10,8 @@
     <template v-if="!isRootDirectory">
       <span class="ml-2 mb-2">/</span>
       <button
-        class="ml-2 mb-2 btn btn-sm cursor-pointer"
         :disabled="isDepartmentDirectory"
+        class="ml-2 mb-2 btn btn-sm cursor-pointer"
         @click="selectDepartment(department)"
       >
         {{ department.name }}
@@ -20,8 +20,8 @@
     <template v-if="isUserDirectory || isCompanyDirectory || isCompanyFolderDirectory">
       <span class="ml-2 mb-2">/</span>
       <button
-        class="ml-2 mb-2 btn btn-sm cursor-pointer"
         :disabled="isUserDirectory"
+        class="ml-2 mb-2 btn btn-sm cursor-pointer"
         @click="selectUser(user)"
       >
         {{ user.name }}
@@ -30,8 +30,8 @@
     <template v-if="isCompanyDirectory || isCompanyFolderDirectory">
       <span class="ml-2 mb-2">/</span>
       <button
-        class="ml-2 mb-2 btn btn-sm cursor-pointer"
         :disabled="isCompanyDirectory"
+        class="ml-2 mb-2 btn btn-sm cursor-pointer"
         @click="selectCompany(company)"
       >
         {{ company.name }}
@@ -41,8 +41,8 @@
       <template v-for="(item, i) in folders">
         <span class="ml-2 mb-2">/</span>
         <button
-          class="ml-2 mb-2 btn btn-sm cursor-pointer"
           :disabled="i === folders.length - 1"
+          class="ml-2 mb-2 btn btn-sm cursor-pointer"
           @click="selectFolder(item)"
         >
           {{ item.name }}

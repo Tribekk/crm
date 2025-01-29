@@ -8,19 +8,19 @@
       class="input-group"
     >
       <input
-        v-bind="$attrs"
-        @input="input"
-        @focus="() => $emit('focus')"
-        @blur="() => $emit('blur')"
-        @change="value => $emit('change', value)"
         :id="fieldId"
         :class="{'_error' : this.hasErrors}"
-        :name="name"
-        :value="value"
-        :placeholder="finalPlaceholder"
         :disabled="disabled"
+        :name="name"
+        :placeholder="finalPlaceholder"
         :type="type"
+        :value="value"
         class="form-control"
+        v-bind="$attrs"
+        @blur="() => $emit('blur')"
+        @change="value => $emit('change', value)"
+        @focus="() => $emit('focus')"
+        @input="input"
       >
       <loader v-if="loading" background="true" height="30" width="30"/>
     </div>
@@ -28,7 +28,7 @@
 </template>
 
 <script>
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 
 export default {

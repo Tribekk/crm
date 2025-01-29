@@ -1,7 +1,7 @@
 <template>
   <div class="dashboard grid grid-cols-2 mt-4 gap-2">
     <task-status-dashboard/>
-    <task-create-finished-dashboard />
+    <task-create-finished-dashboard/>
   </div>
 </template>
 <script>
@@ -17,7 +17,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .dashboard {
   .dashboard-item {
     min-height: 300px;

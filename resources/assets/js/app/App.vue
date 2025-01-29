@@ -1,12 +1,12 @@
 <template>
-  <div  class="app">
+  <div class="app">
     <base-page/>
   </div>
 </template>
 
 <script>
 import BasePage from "@app/BasePage.vue";
-import { Centrifuge } from "centrifuge";
+import {Centrifuge} from "centrifuge";
 
 export default {
   name: 'App',
@@ -33,7 +33,7 @@ export default {
         token: user.broadcastPrivateToken
       })
       privateChannel.subscribe()
-      privateChannel.on('publication', ({ data }) => {
+      privateChannel.on('publication', ({data}) => {
         this.$store.dispatch('broadcastProcess', data);
       });
       centrifuge.connect();

@@ -10,6 +10,7 @@ class PauseTaskRequest extends TaskActionRequest
             'message' => ['nullable', 'string'],
         ];
     }
+
     protected function getActionName(): string
     {
         return 'pause';

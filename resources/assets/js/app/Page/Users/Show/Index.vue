@@ -19,15 +19,15 @@
 
             <v-dropdown :placement="'bottom-end'">
               <a class="dropdown-toggle w-5 h-5 block">
-                <i class="pi pi-ellipsis-v" />
+                <i class="pi pi-ellipsis-v"/>
               </a>
               <template #popper>
                 <div class="dropdown-menu">
                   <div class="dropdown-content">
                     <div
                       v-if="$store.getters['user/hasPermission']('user.auth')"
-                      @click.prevent="getUserToken"
                       class="dropdown-item cursor-pointer"
+                      @click.prevent="getUserToken"
                     >
                       Ссылка для авторизации
                     </div>
@@ -41,8 +41,8 @@
         <ul class="nav nav-link-tabs flex-col sm:flex-row justify-center lg:justify-start text-center" role="tablist">
           <li class="nav-item">
             <router-link
-              :to="{name:'users-view-profile'}"
               :activeClass="'active'"
+              :to="{name:'users-view-profile'}"
               class="nav-link py-4 flex items-center cursor-pointer"
             >
               Профиль
@@ -53,8 +53,8 @@
             class="nav-item"
           >
             <router-link
-              :to="{name:'users-view-employee'}"
               :activeClass="'active'"
+              :to="{name:'users-view-employee'}"
               class="nav-link py-4 flex items-center cursor-pointer"
             >
               Сотрудник
@@ -65,8 +65,8 @@
             class="nav-item"
           >
             <router-link
-              :to="{name:'users-view-permissions'}"
               :activeClass="'active'"
+              :to="{name:'users-view-permissions'}"
               class="nav-link py-4 flex items-center cursor-pointer"
             >
               Права доступа
@@ -114,14 +114,13 @@ export default {
       return Object.values(UserTypeEnum).find(item => item.key === slug)?.title || '-';
     },
     async getUserToken() {
-      ApiUserService.getUserToken(this.$route.params.id)
-        .then(response => {
-          this.$clipboard(window.location.origin + '/auth/token/' + response.hash)
-          this.$toast.success('Ссылка скопирована!')
-        })
+      ApiUserService.getUserToken(this.$route.params.id).then(response => {
+        this.$clipboard(window.location.origin + '/auth/token/' + response.hash)
+        this.$toast.success('Ссылка скопирована!')
+      })
     },
     onUpdate(user) {
-      this.user = { ...user };
+      this.user = {...user};
     },
   },
 }

@@ -41,7 +41,7 @@ class UpdateAgentRequest extends FormRequest
     public function rules()
     {
         return [
-            'inn' => ['sometimes','string','regex:/^([\d]{10})$|^([\d]{12})$/i','max:12'],
+            'inn' => ['sometimes', 'string', 'regex:/^([\d]{10})$|^([\d]{12})$/i', 'max:12'],
             'kpp' => 'sometimes|nullable|string|max:30',
             'shortName' => 'sometimes|nullable|string|max:300',
             'fullName' => 'sometimes|nullable|string|max:500',

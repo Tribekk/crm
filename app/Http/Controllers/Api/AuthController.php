@@ -21,10 +21,10 @@ use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Throwable;
 
 /**
  * Class ApiAuthController
@@ -34,39 +34,12 @@ final class AuthController
     /**
      * AuthController constructor.
      *
-     * @param \App\Service\Auth\AuthService $authService
+     * @param AuthService $authService
      */
     public function __construct(
         private AuthService $authService
     )
     {
-    }
-
-    /**
-     * @param LoginRequest $request
-     *
-     * @return JsonResponse
-     */
-    public function login(LoginRequest $request): JsonResponse
-    {
-        if (Auth::attempt(['email' => $request->email, 'password' => $request->password], $request->remember)) {
-            /** @var User $user */
-            $user = Auth::user();
-            if ($user->is_blocked) {
-                return ApiResponse::badRequest([
-                    'message' => 'Пользователь не найден',
-                ]);
-            }
-            UserEvent::auth($user);
-            BroadcastNotificationService::notificationsNotify($user);
-            $request->session()->regenerate();
-
-            return ApiResponse::success();
-        }
-
-        return ApiResponse::badRequest([
-            'message' => 'Неверно указан логин или пароль',
-        ]);
     }
 
     /**
@@ -88,7 +61,7 @@ final class AuthController
      *
      * @return JsonResponse
      * @throws ClassNotFoundException
-     * @throws \Throwable
+     * @throws Throwable
      */
     public function register(RegisterUserRequest $request): JsonResponse
     {
@@ -102,6 +75,32 @@ final class AuthController
         UserEvent::auth(Auth::user());
         $request->session()->regenerate();
         return ApiResponse::success();
+    }
+
+    /**
+     * @param LoginRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function login(LoginRequest $request): JsonResponse
+    {
+        if (Auth::attempt(['email' => $request->email, 'password' => $request->password], $request->remember)) {
+            /** @var User $user */
+            $user = Auth::user();
+            if ($user->is_blocked) {
+                return ApiResponse::badRequest([
+                    'message' => 'Пользователь не найден',
+                ]);
+            }
+            UserEvent::auth($user);
+            $request->session()->regenerate();
+
+            return ApiResponse::success();
+        }
+
+        return ApiResponse::badRequest([
+            'message' => 'Неверно указан логин или пароль',
+        ]);
     }
 
     /**
@@ -132,7 +131,7 @@ final class AuthController
     /**
      * Сохранение нового пароля
      *
-     * @param \App\Http\Requests\Auth\ResetPasswordRequest $request
+     * @param ResetPasswordRequest $request
      *
      * @return JsonResponse
      */

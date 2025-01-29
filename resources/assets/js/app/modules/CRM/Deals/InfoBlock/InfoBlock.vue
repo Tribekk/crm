@@ -1,7 +1,7 @@
 <template>
   <div
-    class="left-block flex flex-col overflow-y-auto relative"
     :class="leftBlockClasses"
+    class="left-block flex flex-col overflow-y-auto relative"
   >
     <div class="overflow-y-auto inputs-section h-full">
       <div class="p-4 bg-primary">
@@ -16,7 +16,7 @@
           {{ deal.board.title }}
         </div>
         <div>
-          <deal-state-select v-model="state" :boards="boards" @change="onStateChange" />
+          <deal-state-select v-model="state" :boards="boards" @change="onStateChange"/>
         </div>
       </div>
 
@@ -25,9 +25,9 @@
           v-for="s in sections"
           v-if="(s.isShow ?? true)"
           :key="s.name"
-          @click="section = s.name"
-          class="p-2 px-4 cursor-pointer text-xs"
           :class="{'bg-primary': section === s.name}"
+          class="p-2 px-4 cursor-pointer text-xs"
+          @click="section = s.name"
           v-html="s.title"
         />
       </div>
@@ -50,14 +50,14 @@
     </div>
     <div v-if="shouldDisplayActions" class="p-4 bg-primary absolute bottom-0 w-full flex gap-2">
       <yo-button
-        @click="performSave"
-        label="Сохранить"
         class-list="btn-sm bg-white text-black"
+        label="Сохранить"
+        @click="performSave"
       />
       <yo-button
-        @click="performReset"
-        label="Отмена"
         class-list="btn-sm"
+        label="Отмена"
+        @click="performReset"
       />
     </div>
   </div>
@@ -68,7 +68,7 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import CrmService from "@/js/api/CRM/CrmService";
-import {DealClientType, DealProductType, DealSourceType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
+import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import {handleRequestException} from "@app/util/helper";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
@@ -239,7 +239,7 @@ export default {
   },
 }
 </script>
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .add-contact-button {
   color: rgb(var(--color-gray-400));
 }

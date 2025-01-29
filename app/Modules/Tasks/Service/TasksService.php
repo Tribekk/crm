@@ -42,6 +42,13 @@ class TasksService
         return $task;
     }
 
+    private function sendNotifications(Task $task): void
+    {
+        foreach ($task->user_chain as $userId) {
+            $this->centrifugoService->sendPrivateToFront($userId, ['action' => 'deal/loadDealHistory']);
+        }
+    }
+
     public function startTask(Task $task, string $userId, ?string $message = null): void
     {
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
@@ -133,12 +140,5 @@ class TasksService
             $this->centrifugoService->sendPrivateToFront($user->id, ['action' => 'common/loadNonViewedTasks']);
         }
         $this->sendNotifications($task);
-    }
-
-    private function sendNotifications(Task $task): void
-    {
-        foreach ($task->user_chain as $userId) {
-            $this->centrifugoService->sendPrivateToFront($userId, ['action' => 'deal/loadDealHistory']);
-        }
     }
 }

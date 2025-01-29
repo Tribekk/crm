@@ -4,21 +4,14 @@ namespace App\Crm\Modules\Boards\Repository;
 
 use App\Crm\Models\CrmBoard;
 use App\Crm\Modules\Base\Repository\AbstractRepository;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 use Illuminate\Contracts\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 class BoardRepository extends AbstractRepository
 {
     public function getModelClass(): string
     {
         return CrmBoard::class;
-    }
-
-    public function getQuery(): Builder
-    {
-        $query = parent::getQuery();
-        return $query->orderBy('priority');
     }
 
     public function getDealsWithRelations(string $boardId): Collection
@@ -32,5 +25,11 @@ class BoardRepository extends AbstractRepository
     {
         return $this->getQuery()
             ->with(['deals.company.entity', 'deals.responsibleUser']);
+    }
+
+    public function getQuery(): Builder
+    {
+        $query = parent::getQuery();
+        return $query->orderBy('priority');
     }
 }

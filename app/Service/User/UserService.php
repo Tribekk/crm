@@ -12,6 +12,7 @@ use App\Http\Dto\User\AttachToDepartmentDto;
 use App\Models\User;
 use App\Service\User\DTO\CreateUser;
 use App\Service\User\DTO\UpdateUser;
+use Exception;
 use Illuminate\Support\Facades\Hash;
 
 /**
@@ -53,7 +54,7 @@ class UserService
      *
      * @param User $user
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function delete(User $user): void
     {
@@ -63,8 +64,8 @@ class UserService
     /**
      * Обновить информацию о пользователе
      *
-     * @param User                             $user
-     * @param \App\Service\User\DTO\UpdateUser $data
+     * @param User       $user
+     * @param UpdateUser $data
      *
      * @return User
      */

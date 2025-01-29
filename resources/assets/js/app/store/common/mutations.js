@@ -1,4 +1,3 @@
-
 export default {
   fillNonViewedTasks(state, payload) {
     state.nonViewedTasks = payload

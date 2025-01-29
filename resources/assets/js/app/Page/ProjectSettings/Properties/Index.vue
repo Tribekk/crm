@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="box" id="agentProfileSetting">
+    <div id="agentProfileSetting" class="box">
       <div class="flex items-center px-5 py-5 sm:py-3 border-b">
         <h2 class="font-medium text-base mr-auto">
           Интеграция YoFin API
@@ -25,7 +25,7 @@
         </div>
       </div>
     </div>
-    <div class="box mt-4" id="agentProfileSetting">
+    <div id="agentProfileSetting" class="box mt-4">
       <div class="flex items-center px-5 py-5 sm:py-3 border-b">
         <h2 class="font-medium text-base mr-auto">
           Интеграция AMO CRM
@@ -79,7 +79,7 @@ export default {
   methods: {
     async getSettings() {
       const response = await SettingService.getSettings();
-      this.settings = { ...this.settings, ...response };
+      this.settings = {...this.settings, ...response};
     },
     async save(name, value) {
       await SettingService.updateSetting(name, value);

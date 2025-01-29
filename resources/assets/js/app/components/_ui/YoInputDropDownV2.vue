@@ -7,20 +7,20 @@
 
     <div class="yo-input-dropdown__input-wrapper">
       <yo-input
-        v-model="model"
-        v-bind="$attrs"
-        @input="onInput"
         :id="fieldId"
+        v-model="model"
         :class="{'_error' : this.hasErrors}"
+        :disabled="disabled"
         :name="name"
         :placeholder="placeholder"
-        :disabled="disabled"
+        v-bind="$attrs"
+        @input="onInput"
       />
 
       <span
         v-if="hasArrow"
-        @click="toggleExpand"
-        class="yo-input-dropdown__arrow">
+        class="yo-input-dropdown__arrow"
+        @click="toggleExpand">
         <svg-arrow-down v-if="!expanded"/>
         <svg-arrow-up v-else/>
       </span>
@@ -28,12 +28,12 @@
 
     <simple-drop-down-list
       v-if="expanded"
-      @itemSelected="itemSelected"
       :items="filteredItems"
-      :styles="getListStyle()"
       :label-key="labelKey"
+      :styles="getListStyle()"
       :value-key="valueKey"
       direction="bottom"
+      @itemSelected="itemSelected"
     />
 
   </div>
@@ -121,8 +121,7 @@ export default {
       if (!this.isFilterable) {
         return this.items
       }
-      return this.items
-        .filter(item => new RegExp(this.model, 'ui').test(_.get(item, this.labelKey)))
+      return this.items.filter(item => new RegExp(this.model, 'ui').test(_.get(item, this.labelKey)))
     },
     isRemoteSearch() {
       return this.remoteSearch !== undefined
@@ -186,9 +185,7 @@ export default {
     },
     search() {
       this.items.splice(0)
-      return this.remoteSearch(this.model)
-        .then(items => this.items.splice(0, this.items.length, ...items))
-        .then(() => this.handleExpanding())
+      return this.remoteSearch(this.model).then(items => this.items.splice(0, this.items.length, ...items)).then(() => this.handleExpanding())
     },
   }
 }

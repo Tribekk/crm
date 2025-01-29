@@ -177,7 +177,7 @@ export default {
     },
     toggleRemovableAgent: ({state}, agent) => {
       const i = state.deal.agents.findIndex(a => a.agent_id === agent.agent_id);
-      state.deal.agents.splice(i, 1, { ...agent, removable: !agent.removable})
+      state.deal.agents.splice(i, 1, {...agent, removable: !agent.removable})
     },
   }
 }

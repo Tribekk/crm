@@ -2,9 +2,9 @@
 
 namespace App\Modules\Tasks\Http\Requests;
 
-use App\Helpers\Yo;
 use App\Modules\Tasks\Dto\Request\ReturnTask\ReturnTaskDto;
 use ClassTransformer\Hydrator;
+use Illuminate\Support\Facades\Auth;
 
 class ReturnTaskRequest extends TaskActionRequest
 {
@@ -20,7 +20,7 @@ class ReturnTaskRequest extends TaskActionRequest
     public function transform(): ReturnTaskDto
     {
         $dto = (new Hydrator())->create(ReturnTaskDto::class, $this->all());
-        $dto->causerUserId = Yo::user()->id;
+        $dto->causerUserId = Auth::user()->id;
 
         return $dto;
     }

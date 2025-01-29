@@ -5,25 +5,25 @@
     </slot>
     <div class="input-group">
       <textarea
-        v-bind="$attrs"
-        v-tooltip="tooltip"
-        @input="input"
-        @focus="() => $emit('focus')"
-        @blur="() => $emit('blur')"
         :id="fieldId"
+        v-tooltip="tooltip"
         :class="{'_error' : this.hasErrors}"
+        :disabled="disabled"
         :name="name"
+        :placeholder="finalPlaceholder"
         :value="value"
         class="form-control"
-        :placeholder="finalPlaceholder"
-        :disabled="disabled"
+        v-bind="$attrs"
+        @blur="() => $emit('blur')"
+        @focus="() => $emit('focus')"
+        @input="input"
       />
     </div>
   </div>
 </template>
 
 <script>
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 
 export default {
   name: "YoText",

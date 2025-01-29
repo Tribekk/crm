@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\ApiResponse;
-use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Bid\BidListRequest;
-use App\Repository\LogActivityUserRepository;
+use App\Http\Requests\LogActivityUser\ListRequest;
 use App\Http\Resources\LogActivityUser\LogActivityUserListResources;
+use App\Repository\LogActivityUserRepository;
+use Illuminate\Http\JsonResponse;
 
 /**
  * Class LogActivityUserController
@@ -19,24 +19,24 @@ class LogActivityUserController extends Controller
     /**
      * LogFilingsController constructor.
      *
-     * @param \App\Repository\LogActivityUserRepository $logRepository
+     * @param LogActivityUserRepository $logRepository
      */
     public function __construct(
         private LogActivityUserRepository $logRepository
-    ) {
+    )
+    {
     }
 
     /**
      * Получение списка заявок
      *
-     * @param BidListRequest $requestIndex
+     * @param ListRequest $request
      *
      * @return JsonResponse
      */
-    public function index(BidListRequest $requestIndex): JsonResponse
+    public function index(ListRequest $request): JsonResponse
     {
-        $filter = $requestIndex->toArray();
-        $data = $this->logRepository->allByFilter($filter);
+        $data = $this->logRepository->allByFilter($request->toArray());
         return ApiResponse::success(new LogActivityUserListResources($data));
     }
 

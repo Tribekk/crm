@@ -8,15 +8,15 @@
     <div class="radio-wrapper">
       <yo-radio
         v-model="model"
-        v-bind="$attrs"
         :val="true"
         label="Да"
+        v-bind="$attrs"
       />
       <yo-radio
         v-model="model"
-        v-bind="$attrs"
         :val="false"
         label="Нет"
+        v-bind="$attrs"
       />
     </div>
   </div>

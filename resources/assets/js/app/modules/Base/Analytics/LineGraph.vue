@@ -1,23 +1,23 @@
 <template>
   <div v-if="show">
     <v-chart
-      class="chart"
       :autoresize="autoresize"
-      :option="optionConfig"
       :initOptions="initOptions"
+      :option="optionConfig"
+      class="chart"
     />
   </div>
 </template>
 
 <script>
-import { use } from "echarts/core";
-import { SVGRenderer } from "echarts/renderers";
-import { LineChart } from "echarts/charts";
+import {use} from "echarts/core";
+import {SVGRenderer} from "echarts/renderers";
+import {LineChart} from "echarts/charts";
 import VChart from "vue-echarts";
 import * as echarts from "echarts";
-import { TooltipComponent } from "echarts/components";
-import { format, parseISO } from "date-fns";
-import { ru } from "date-fns/locale";
+import {TooltipComponent} from "echarts/components";
+import {format, parseISO} from "date-fns";
+import {ru} from "date-fns/locale";
 
 use([
   SVGRenderer,
@@ -225,7 +225,7 @@ export default {
         if (this.$isMobile) {
           this.fullSizeOption.yAxis[0].show = false
         }
-        
+
         if (this.itemsKey) {
           this.fullSizeOption.series[0].data = this.items.map(item => item[this.itemsKey]);
         } else {

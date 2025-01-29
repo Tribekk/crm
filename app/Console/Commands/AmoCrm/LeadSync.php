@@ -23,6 +23,7 @@ use App\Models\User;
 use App\Source\AmoCrm\AmoCrmSource;
 use App\Source\Broker\BrokerSource;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
@@ -42,17 +43,14 @@ class LeadSync extends Command
      * @var string
      */
     protected $signature = 'amo-crm-lead-sync {from?} {to?}';
-
-    private AmoCrmSource $source;
-    private BrokerSource $brokerSource;
-
     /**
      * The console command description.
      *
      * @var string
      */
     protected $description = 'Синхронизация лидов, компаний, задач с АМО СРМ';
-
+    private AmoCrmSource $source;
+    private BrokerSource $brokerSource;
     private array $fields = [
         'Номер закупки',
         'Сумма банковской гарантии',
@@ -83,7 +81,7 @@ class LeadSync extends Command
         try {
             $this->source = new AmoCrmSource();
             $this->brokerSource = new BrokerSource();
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return;
         }
 
@@ -214,97 +212,6 @@ class LeadSync extends Command
         }
     }
 
-    private function getOrCreateCompany(?int $amoCrmId): ?CrmCompany
-    {
-        if (!$amoCrmId) {
-            return null;
-        }
-        $company = CrmCompany::where('amo_crm_id', $amoCrmId)->first();
-        if ($company) {
-            return $company;
-        }
-
-        $response = $this->source->getCompanyById($amoCrmId);
-        if (!$response || !($response->name ?? null)) {
-            return null;
-        }
-
-        $inn = $this->getFieldValue($response, 'ИНН компании');
-        if (empty($inn)) {
-            $inn = $this->getFieldValue($response, 'ИНН');
-        }
-        $inn = explode("/", $inn);
-        $inn = $inn[0] ?? '';
-
-        if (!(strlen($inn) === 10 || strlen($inn) === 12)) {
-            return null;
-        }
-
-        $company = CrmCompany::where('inn', $inn)->first();
-        if ($company) {
-            $company->amo_crm_id = $amoCrmId;
-            $company->save();
-            CrmCompanyFullData::dispatch($company->entity);
-            return $company;
-        }
-
-        $responsibleUser = $this->getOrCreateUser($response->responsible_user_id);
-        $creatorUser = $this->getOrCreateUser($response->created_by);
-
-        if (!$responsibleUser || !$inn) {
-            return null;
-        }
-
-        try {
-            $brokerCompany = $this->brokerSource->findCompany($inn);
-        } catch (\Exception $exception) {
-            return null;
-        }
-
-        if (empty($brokerCompany) || empty($brokerCompany->data ?? null)) {
-            return null;
-        }
-        $brokerCompany = $brokerCompany->data[0];
-
-        $entity = new Entity();
-        $entity->full_name = $response->name;
-        $entity->short_name = $response->name;
-        $entity->inn = $inn;
-        $entity->ogrn = $brokerCompany->ogrn;
-        $entity->save();
-
-        $phone = $this->getFieldValue($response, 'Телефон');
-        $email = $this->getFieldValue($response, 'Email');
-        if ($phone || $email) {
-            $contact = new Contact();
-            $contact->contactable_type = CrmEntity::class;
-            $contact->contactable_id = $entity->id;
-            if ($phone) {
-                $contact->phones = [
-                    'value' => $phone
-                ];
-            }
-            if ($email) {
-                $contact->emails = [
-                    'value' => $email
-                ];
-            }
-            $contact->save();
-        }
-
-        $company = new CrmCompany();
-        $company->entity_id = $entity->id;
-        $company->inn = $entity->inn;
-        $company->ogrn = $entity->ogrn;
-        $company->responsible_user_id = $responsibleUser->id;
-        $company->creator_user_id = $creatorUser->id ?? $responsibleUser->id;
-        $company->amo_crm_id = $amoCrmId;
-        $company->save();
-        CrmCompanyFullData::dispatch($company->entity);
-
-        return $company;
-    }
-
     /**
      * @param int $amoCrmId
      *
@@ -379,6 +286,110 @@ class LeadSync extends Command
             'Клиенты без активных сделок' => CrmBoard::where('type', 'INACTIVE_CLIENTS')->first(),
             default => null
         };
+    }
+
+    private function getOrCreateCompany(?int $amoCrmId): ?CrmCompany
+    {
+        if (!$amoCrmId) {
+            return null;
+        }
+        $company = CrmCompany::where('amo_crm_id', $amoCrmId)->first();
+        if ($company) {
+            return $company;
+        }
+
+        $response = $this->source->getCompanyById($amoCrmId);
+        if (!$response || !($response->name ?? null)) {
+            return null;
+        }
+
+        $inn = $this->getFieldValue($response, 'ИНН компании');
+        if (empty($inn)) {
+            $inn = $this->getFieldValue($response, 'ИНН');
+        }
+        $inn = explode("/", $inn);
+        $inn = $inn[0] ?? '';
+
+        if (!(strlen($inn) === 10 || strlen($inn) === 12)) {
+            return null;
+        }
+
+        $company = CrmCompany::where('inn', $inn)->first();
+        if ($company) {
+            $company->amo_crm_id = $amoCrmId;
+            $company->save();
+            CrmCompanyFullData::dispatch($company->entity);
+            return $company;
+        }
+
+        $responsibleUser = $this->getOrCreateUser($response->responsible_user_id);
+        $creatorUser = $this->getOrCreateUser($response->created_by);
+
+        if (!$responsibleUser || !$inn) {
+            return null;
+        }
+
+        try {
+            $brokerCompany = $this->brokerSource->findCompany($inn);
+        } catch (Exception $exception) {
+            return null;
+        }
+
+        if (empty($brokerCompany) || empty($brokerCompany->data ?? null)) {
+            return null;
+        }
+        $brokerCompany = $brokerCompany->data[0];
+
+        $entity = new Entity();
+        $entity->full_name = $response->name;
+        $entity->short_name = $response->name;
+        $entity->inn = $inn;
+        $entity->ogrn = $brokerCompany->ogrn;
+        $entity->save();
+
+        $phone = $this->getFieldValue($response, 'Телефон');
+        $email = $this->getFieldValue($response, 'Email');
+        if ($phone || $email) {
+            $contact = new Contact();
+            $contact->contactable_type = CrmEntity::class;
+            $contact->contactable_id = $entity->id;
+            if ($phone) {
+                $contact->phones = [
+                    'value' => $phone
+                ];
+            }
+            if ($email) {
+                $contact->emails = [
+                    'value' => $email
+                ];
+            }
+            $contact->save();
+        }
+
+        $company = new CrmCompany();
+        $company->entity_id = $entity->id;
+        $company->inn = $entity->inn;
+        $company->ogrn = $entity->ogrn;
+        $company->responsible_user_id = $responsibleUser->id;
+        $company->creator_user_id = $creatorUser->id ?? $responsibleUser->id;
+        $company->amo_crm_id = $amoCrmId;
+        $company->save();
+        CrmCompanyFullData::dispatch($company->entity);
+
+        return $company;
+    }
+
+    /**
+     * @param        $item
+     * @param string $fieldName
+     *
+     * @return string|null
+     */
+    private function getFieldValue($item, string $fieldName): ?string
+    {
+        $field = collect($item->custom_fields_values)->first(fn($field) => $field->field_name === $fieldName);
+        $value = collect($field->values ?? [])->first();
+        return $value->value ?? null;
     }
 
     /**
@@ -480,18 +491,5 @@ class LeadSync extends Command
     private function getFieldValues($item, string $fieldName): Collection
     {
         return collect($item->custom_fields_values)->filter(fn($field) => $field->field_name === $fieldName);
-    }
-
-    /**
-     * @param        $item
-     * @param string $fieldName
-     *
-     * @return string|null
-     */
-    private function getFieldValue($item, string $fieldName): ?string
-    {
-        $field = collect($item->custom_fields_values)->first(fn($field) => $field->field_name === $fieldName);
-        $value = collect($field->values ?? [])->first();
-        return $value->value ?? null;
     }
 }

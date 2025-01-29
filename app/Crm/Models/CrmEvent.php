@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property string $id
  * @property string $user_id
  * @property string $event
- * @property array $content
+ * @property array  $content
  * @property string $eventable_type
  * @property string $eventable_id
  * @property Carbon $created_at

@@ -9,8 +9,8 @@
         <w:anchorlock></w:anchorlock>
         <center class="mso-button-text">
             {{$text}}
-        </center>
-    </v:roundrect>
+</center>
+</v:roundrect>
 </a>
 <![endif]-->
 <!--[if !mso]><!-- -->

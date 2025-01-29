@@ -35,8 +35,8 @@
             <yo-select
               v-model="task.type.id"
               :list="taskTypes"
-              value-key="id"
               option-key="title"
+              value-key="id"
             />
           </div>
         </div>
@@ -47,12 +47,12 @@
             <yo-grouped-select
               v-model="responsibleUserId"
               :list="assignableUsers"
+              class="col-span-2"
               group-by-path="department.id"
               group-by-title-path="department.title"
-              value-key="id"
               option-key="fio"
-              class="col-span-2"
               placeholder="Выберите ответственного"
+              value-key="id"
               @change="responsibleUserOnChange"
             />
           </div>
@@ -91,7 +91,8 @@
           <div class="col-span-2">
             <div class="inline-text w-full relative">
               {{ task.target.title }}
-              <router-link :to="{name: `crm-${task.target.type}`, params: {id: task.target.id}}" class="absolute top-0 right-0 target-link">
+              <router-link :to="{name: `crm-${task.target.type}`, params: {id: task.target.id}}"
+                           class="absolute top-0 right-0 target-link">
                 <i class="pi pi-arrow-circle-right"/>
               </router-link>
             </div>
@@ -103,17 +104,17 @@
             {{ TaskStatus.from(task.status).getTitle() }}
           </div>
         </div>
-        <div class="col-span-1" :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}">
+        <div :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}" class="col-span-1">
           Оценка
         </div>
         <div class="col-span-2">
           <div class="w-full border-b-0">
             <yo-select
-              :hasErrors="!task.estimateString"
               v-model="task.estimateString"
+              :hasErrors="!task.estimateString"
               :list="estimateStringList"
-              value-key="value"
               option-key="title"
+              value-key="value"
               @change="estimateStringOnChange"
             />
             <div v-if="!task.estimateString" class="error_text text-right">
@@ -182,7 +183,7 @@ export default {
       })
     },
     estimateStringOnChange() {
-      return TaskService.changeEstimate(this.task.id, { estimateString: this.task.estimateString }).then(() => {
+      return TaskService.changeEstimate(this.task.id, {estimateString: this.task.estimateString}).then(() => {
         this.$emit('change')
       }).catch(e => {
         handleRequestException(e, this.$toast, true)

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Models\Base;
 
-use ReflectionClass;
-use ClassTransformer\ClassTransformer;
 use App\Models\Base\Traits\ArrayableDTO;
+use ClassTransformer\ClassTransformer;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Contracts\Support\Arrayable;
-
+use ReflectionClass;
+use ReflectionException;
+use ReflectionNamedType;
 use function is_array;
 use function is_object;
 
@@ -21,7 +23,7 @@ use function is_object;
 class Address implements Arrayable
 {
     use ArrayableDTO;
-    
+
     /**
      * Оригинальная строка
      *
@@ -40,14 +42,14 @@ class Address implements Arrayable
      * @var null|string
      */
     public ?string $str = null;
-    
+
     /**
      * ОКАТО
      *
      * @var null|string
      */
     public ?string $okato = null;
-    
+
     /**
      * Страна
      *
@@ -114,7 +116,7 @@ class Address implements Arrayable
      * @var null|AddressPoint
      */
     public ?AddressPoint $flat = null;
-    
+
     /**
      * Маркер того, является ли адрес верифицированным (не введенным вручную).
      * По-умолчанию флаг выставляем в true
@@ -125,34 +127,34 @@ class Address implements Arrayable
      * @var bool
      */
     public bool $isVerified = true;
-    
+
     /**
      * @param mixed $data
      *
      * @return void
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
+     * @throws ReflectionException
      */
     public function transform(mixed $data): void
     {
         if (is_object($data)) {
             $this->isVerified = $data->isVerified ?? true;
         }
-        
+
         if (is_array($data)) {
             $this->isVerified = $data['isVerified'] ?? true;
         }
-        
+
         $refInstance = new ReflectionClass(self::class);
-        
+
         foreach ($data as $key => $value) {
             if (!$refInstance->hasProperty($key)) {
                 continue;
             }
             $propertyClass = $refInstance->getProperty($key);
-            /** @var \ReflectionNamedType $propertyClassType */
+            /** @var ReflectionNamedType $propertyClassType */
             $propertyClassType = $propertyClass->getType();
-            
+
             if (in_array($propertyClassType->getName(), ['int', 'float', 'string', 'bool'])) {
                 $this->{$key} = $value;
             } else {
@@ -164,13 +166,13 @@ class Address implements Arrayable
             }
         }
     }
-    
+
     /**
      * @return string
      */
     public function __toString(): string
     {
-        return $this->str ? : $this->strOrigin ? : $this->strKLADRFormat ? : '';
+        return $this->str ?: $this->strOrigin ?: $this->strKLADRFormat ?: '';
     }
-    
+
 }

@@ -1,10 +1,10 @@
 <template>
   <smart-filter
-    @change="filterChange"
-    :list="filterList"
-    :disabled="isLoading"
     ref="smartFilter"
+    :disabled="isLoading"
+    :list="filterList"
     name="crm.tasks"
+    @change="filterChange"
   />
 </template>
 
@@ -77,6 +77,6 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 
 </style>

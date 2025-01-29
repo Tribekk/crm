@@ -1,7 +1,7 @@
 <template>
-  <div class="spinner-block" :class="[backgroundTheme, mode]">
-    <svg class="spinner" :width="width" :height="height" viewBox="0 0 50 50">
-      <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+  <div :class="[backgroundTheme, mode]" class="spinner-block">
+    <svg :height="height" :width="width" class="spinner" viewBox="0 0 50 50">
+      <circle class="path" cx="25" cy="25" fill="none" r="20" stroke-width="5"></circle>
     </svg>
   </div>
 </template>
@@ -48,16 +48,19 @@ export default {
   &.mode_block {
     position: relative;
   }
+
   &._background_none {
   }
-  
+
   &._background_default {
   }
+
   &._background_white {
     background: rgba(255, 255, 255, .8);
   }
 }
-input~.spinner-block{
+
+input ~ .spinner-block {
   border-radius: 0.25rem;
 }
 

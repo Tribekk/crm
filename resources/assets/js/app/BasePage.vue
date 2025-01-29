@@ -4,8 +4,8 @@
     <main class="page-body">
       <app-menu/>
       <div
-        class="page-content"
         :class="classes"
+        class="page-content"
       >
         <transition name="fade">
           <router-view></router-view>
@@ -13,7 +13,7 @@
       </div>
     </main>
 
-    <overlay />
+    <overlay/>
 
   </div>
 </template>

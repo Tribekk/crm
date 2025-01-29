@@ -4,16 +4,16 @@
       <thead>
       <tr>
         <td rowspan="3"></td>
-        <td colspan="6" class="bg-second-0">Новые заявки</td>
-        <td colspan="10" class="bg-third-2">Выданные</td>
+        <td class="bg-second-0" colspan="6">Новые заявки</td>
+        <td class="bg-third-2" colspan="10">Выданные</td>
       </tr>
       <tr>
-        <td colspan="2" class="bg-second-1">Всего</td>
-        <td colspan="2" class="bg-second-1">Создано роботом</td>
-        <td colspan="2" class="bg-second-1">Создано менеджером</td>
-        <td colspan="3" class="bg-third-1">Всего</td>
-        <td colspan="4" class="bg-third-1">Первичная выдача</td>
-        <td colspan="3" class="bg-third-1">Повторная выдача</td>
+        <td class="bg-second-1" colspan="2">Всего</td>
+        <td class="bg-second-1" colspan="2">Создано роботом</td>
+        <td class="bg-second-1" colspan="2">Создано менеджером</td>
+        <td class="bg-third-1" colspan="3">Всего</td>
+        <td class="bg-third-1" colspan="4">Первичная выдача</td>
+        <td class="bg-third-1" colspan="3">Повторная выдача</td>
       </tr>
       <tr>
         <td class="bg-second-1">Кол-во</td>
@@ -93,9 +93,9 @@
         <tr :key="i" class="total-1 cursor-pointer">
           <td>
             <div class="flex items-center gap-2">
-              <i class="pi pi-minus-circle cursor-pointer no-print" v-if="isShow(department)"
+              <i v-if="isShow(department)" class="pi pi-minus-circle cursor-pointer no-print"
                  @click="hideDepartment(department)"/>
-              <i class="pi pi-plus-circle cursor-pointer no-print" v-else @click="showDepartment(department)"/>
+              <i v-else class="pi pi-plus-circle cursor-pointer no-print" @click="showDepartment(department)"/>
               {{ department.title ?? 'Не указан' }}
             </div>
           </td>
@@ -156,8 +156,8 @@
         <tr
           v-for="(manager, j) in department.items"
           v-show="isShow(department)"
-          class="interactive"
           :class="{'even': (j % 2 === 0)}"
+          class="interactive"
         >
           <td>{{ manager.title ?? 'Не указан' }}</td>
           <!-- Всего -->
@@ -293,7 +293,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @media print {
   @page {
     size: landscape

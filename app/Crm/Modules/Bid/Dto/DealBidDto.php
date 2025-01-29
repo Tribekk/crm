@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Crm\Modules\Bid\Dto;
 
-use App\Enums\AddressTypeEnum;
-
 /**
  * Class CreateBidDto
  *
@@ -15,27 +13,27 @@ use App\Enums\AddressTypeEnum;
  */
 final class DealBidDto
 {
-    /** @var string  */
+    /** @var string */
     public string $crm_deal_id;
-    /** @var int  */
+    /** @var int */
     public int $bid_id;
-    /** @var string  */
+    /** @var string */
     public string $link;
-    /** @var string  */
+    /** @var string */
     public string $inn;
-    /** @var string  */
+    /** @var string */
     public string $ogrn;
-    /** @var float  */
+    /** @var float */
     public float $sum;
-    /** @var string  */
+    /** @var string */
     public string $dateFinish;
-    /** @var string|null  */
+    /** @var string|null */
     public string|null $purchase;
-    /** @var int  */
+    /** @var int */
     public int $product;
-    /** @var int  */
+    /** @var int */
     public int $type;
-    /** @var object  */
+    /** @var object */
     public object $response;
 
     /**

@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Service\Agent;
 
 use App\Enums\AgentActivityEnum;
+use App\Enums\AgentStatusEnum;
 use App\Helpers\Helper;
 use App\Models\AgentUser;
-use App\Enums\AgentStatusEnum;
-use Illuminate\Database\Eloquent\Builder;
 use App\Repository\Agent\DTO\UpdateAgent;
+use Illuminate\Database\Eloquent\Builder;
 
 /**
  * Class AgentService

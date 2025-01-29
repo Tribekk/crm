@@ -1,14 +1,14 @@
 <template>
   <div
-    @contextmenu.prevent="e => showDirectoryContextMenu(e)"
     class="content px-4 disk-content flex flex-wrap my-8"
+    @contextmenu.prevent="e => showDirectoryContextMenu(e)"
   >
     <div
       v-for="item in files"
       :key="item.id"
-      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
-      :class="{'selected': (!!selectedDirectory && selectedDirectory.id === item.id) }"
       v-tooltip="'Перейти в папку компании'"
+      :class="{'selected': (!!selectedDirectory && selectedDirectory.id === item.id) }"
+      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
       @dblclick="selectCompany(item)"
       @contextmenu.prevent.stop="(event) => showMenu(event, item)"
     >
@@ -65,7 +65,7 @@ export default {
       if (this.userId === this.user.id) {
         return false
       }
-      this.selectedDirectory = { ...directory };
+      this.selectedDirectory = {...directory};
       ContextMenu.show(
         event,
         [

@@ -23,7 +23,7 @@ class CreateCommissionsTable extends Migration
             $table->float('reward_excess')->default(0)->comment('КВ агента в рублях от превышения комиссии по тарифу');
             $table->float('final_reward')->nullable()->comment('Итоговое КВ агента в рублях');
             $table->float('tariff_value')->nullable()->comment('Значение тарифа из таблицы тарифов (рубли либо проценты) на момент расчета');
-            $table->string('tariff_type',15)->nullable()->comment('Тип тарифа');
+            $table->string('tariff_type', 15)->nullable()->comment('Тип тарифа');
             $table->float('discount')->default(0)->comment('Скидка на комиссию, %');
             $table->json('note')->nullable()->comment('Примечания к расчету');
             $table->float('reward_percent')->default(0)->comment('КВ агента в процентах. Синхронизируется с agent_request_rewards.bg_reward_percent из assist24');

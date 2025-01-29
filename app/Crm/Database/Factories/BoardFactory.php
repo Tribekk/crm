@@ -2,9 +2,9 @@
 
 namespace App\Crm\Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Crm\Enums\BoardType;
 use App\Crm\Models\CrmBoard;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 class BoardFactory extends Factory
 {

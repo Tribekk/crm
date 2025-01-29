@@ -19,7 +19,7 @@ use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Crm\Modules\Deal\Service\DealService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Models\Documents\DocumentFile;
+use App\Models\File;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
 use App\Modules\Tasks\Repository\TaskRawRepository;
 use App\Modules\Tasks\Service\TasksService;
@@ -121,7 +121,7 @@ class DealController extends Controller
 
     public function getAttachments(CrmDeal $deal): JsonResponse
     {
-        return ApiResponse::success(AttachmentResource::collection($deal->documents));
+        return ApiResponse::success(AttachmentResource::collection($deal->files));
     }
 
     public function addAttachments(CrmDeal $deal, AddAttachmentsRequest $request, DealService $service): JsonResponse
@@ -149,7 +149,7 @@ class DealController extends Controller
         return ApiResponse::success();
     }
 
-    public function download(CrmDeal $deal, DocumentFile $attachment)
+    public function download(CrmDeal $deal, File $attachment)
     {
         return ApiResponse::download(Storage::disk('local')->path($attachment->path));
     }

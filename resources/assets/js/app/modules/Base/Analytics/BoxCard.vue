@@ -31,7 +31,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .analytic-box {
   height: 160px;
   overflow: hidden;

@@ -20,10 +20,12 @@ textarea {
   }
 
 }
+
 textarea::placeholder {
   opacity: 1;
   color: #9ca3af;
 }
+
 .resize-none {
   resize: none;
 }

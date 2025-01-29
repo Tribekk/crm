@@ -205,25 +205,25 @@
         <div class="col-span-12 lg:col-span-4">
           <box-card-back-line
             v-if="lastBalance"
-            :title="priceStringFilter(lastBalance.code_2110 * 1000)"
-            :subtitle="'Выручка'"
-            :itemsKey="'code_2110'"
             :items="company.balances"
+            :itemsKey="'code_2110'"
+            :subtitle="'Выручка'"
+            :title="priceStringFilter(lastBalance.code_2110 * 1000)"
           />
         </div>
         <div class="col-span-12 lg:col-span-4">
           <box-card-back-line
             v-if="lastBalance"
-            :title="priceStringFilter(lastBalance.code_2400 * 1000)"
-            :subtitle="'Прибыль'"
-            :itemsKey="'code_2400'"
             :items="company.balances"
+            :itemsKey="'code_2400'"
+            :subtitle="'Прибыль'"
+            :title="priceStringFilter(lastBalance.code_2400 * 1000)"
           />
         </div>
         <div class="col-span-12 lg:col-span-4">
           <box-card
-            :title="priceStringFilter(sumTax)"
             :subtitle="'Налогов'"
+            :title="priceStringFilter(sumTax)"
           />
         </div>
       </div>

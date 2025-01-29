@@ -13,12 +13,12 @@ use App\Enums\Traits\ExtendedEnum;
 class AccountingTypeEnum extends AbstractEnum
 {
     use ExtendedEnum;
-    
+
     public const PERSONAL = 'PERSONAL';
     public const HEAD_BUH = 'HEAD_BUH';
     public const THIRD_PARTY_COMPANY = 'THIRD_PARTY_COMPANY';
     public const THIRD_PARTY_PERSONAL = 'THIRD_PARTY_PERSONAL';
-    
+
     /**
      * @var array|string[]
      */
@@ -28,5 +28,5 @@ class AccountingTypeEnum extends AbstractEnum
         self::THIRD_PARTY_COMPANY => 'Ведение бухгалтерского учета передано на договорных началах специализированной организации (аудиторской фирме)',
         self::THIRD_PARTY_PERSONAL => 'Ведение бухгалтерского учета передано на договорных началах бухгалтеру-специалисту (индивидуальному аудитору)',
     ];
-    
+
 }

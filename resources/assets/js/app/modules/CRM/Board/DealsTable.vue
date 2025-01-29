@@ -1,51 +1,51 @@
 <template>
   <div class="py-4 pr-2 mt-6">
     <table-management
-      :filterList="filterList"
+      ref="dealsTableManagement"
       :columnsList="columnsList"
       :defaultColumnsList="columns"
       :disabled="loading"
-      name="crm.deals"
-      @filter="filterChange"
-      @columns="columnsChange"
+      :filterList="filterList"
       class="mb-1"
-      ref="dealsTableManagement"
+      name="crm.deals"
+      @columns="columnsChange"
+      @filter="filterChange"
     />
     <div class="row form-group items-center my-4">
       <div class="col-6">
         <div class="flex justify-space-between items-center">
           <input
-            @input="searchFilterChange"
             v-model="searchFilter"
-            class="form-control w-full box _md_small mr-2"
-            type="text"
-            autocomplete="off"
-            placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
             :disabled="loading"
+            autocomplete="off"
+            class="form-control w-full box _md_small mr-2"
+            placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
+            type="text"
+            @input="searchFilterChange"
           >
           <yo-button
-            @click="searchFilterClear"
+            :disabled="loading || !searchFilter"
             class="btn btn-sm mr-4"
             label="Очистить"
-            :disabled="loading || !searchFilter"
+            @click="searchFilterClear"
           />
         </div>
       </div>
       <div class="col-6">
         <div class="flex justify-end items-center">
           <yo-button
-            @click="onlyMyDealsFilterChange"
             :class="{'btn-primary':onlyMyDealsFilter}"
+            :disabled="loading"
             class="btn btn-sm mr-4"
             label="Только мои сделки"
-            :disabled="loading"
+            @click="onlyMyDealsFilterChange"
           />
           <date-range
-            @input="createdAtFilterChange"
             v-model="createdAtFilter"
+            :disabled="loading"
             format="DD.MM.YYYY"
             placeholder="дд.мм.гггг"
-            :disabled="loading"
+            @input="createdAtFilterChange"
           />
         </div>
       </div>
@@ -53,18 +53,18 @@
 
     <template v-if="!loading">
       <template v-if="isEmpty">
-        <div class="alert alert-secondary" v-if="isEmpty">
+        <div v-if="isEmpty" class="alert alert-secondary">
           Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
           <yo-button
-            @click="$emit('add')"
             class="btn btn-sm mx-2"
             label="добавить новую сделку"
+            @click="$emit('add')"
           />
           или
           <yo-button
-            @click="filterClear"
             class="btn btn-sm mx-2"
             label="очистить фильтр"
+            @click="filterClear"
           />
         </div>
       </template>
@@ -80,14 +80,14 @@
             </tr>
             </thead>
             <tbody>
-            <tr v-for="(deal) in deals" @click="openDeal(deal)" class="cursor-pointer">
+            <tr v-for="(deal) in deals" class="cursor-pointer" @click="openDeal(deal)">
               <td v-for="column in columns">
                 <span v-if="!!column.map" v-html="column.map(deal)"/>
                 <span v-else></span>
               </td>
               <td>
                 <div v-if="taskCount(deal)">
-                  <div class="badge badge-circle cursor-pointer" :class="taskStyle(deal)" v-tooltip="taskTooltip(deal)">
+                  <div v-tooltip="taskTooltip(deal)" :class="taskStyle(deal)" class="badge badge-circle cursor-pointer">
                     {{ taskCount(deal) }}
                   </div>
                 </div>
@@ -98,14 +98,14 @@
         </div>
         <div class="flex flex-col sm:flex-row justify-space-between mb-2">
           <yo-pagination
-            @input="pageChange"
             v-model="page"
             :pageCount="pagination.lastPage"
             class="intro-y"
+            @input="pageChange"
           />
           <yo-number-items-per-page
-            @input="perPageChange"
             v-model="itemsPerPage"
+            @input="perPageChange"
           />
         </div>
       </template>

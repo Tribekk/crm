@@ -70,6 +70,16 @@ class CompanyRepository extends AbstractRepository
         return $this->getAllWithRelationsBuilder()->get();
     }
 
+    private function getAllWithRelationsBuilder(): Builder
+    {
+        return $this->getQuery()
+            ->select([
+                'crm_companies.*',
+            ])
+            ->join('entities', 'entities.id', '=', 'crm_companies.entity_id')
+            ->with('entity');
+    }
+
     public function paginateAllWithRelations(
         ?array $filter = [],
         ?array $sort = [],
@@ -81,16 +91,6 @@ class CompanyRepository extends AbstractRepository
         $builder = $this->filter($builder, $filter);
         $builder = $this->sort($builder, $sort);
         return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
-    }
-
-    private function getAllWithRelationsBuilder(): Builder
-    {
-        return $this->getQuery()
-            ->select([
-                'crm_companies.*',
-            ])
-            ->join('entities', 'entities.id', '=', 'crm_companies.entity_id')
-            ->with('entity');
     }
 
     private function filter(Builder $builder, ?array $filter = []): Builder

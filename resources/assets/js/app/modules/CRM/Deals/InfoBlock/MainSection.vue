@@ -5,9 +5,9 @@
         Сделка
         <div class="mt-2 text-right">
           <yo-button
-            @click="deleteDealConfirm"
-            label="Удалить сделку"
             class-list="btn-danger btn-sm"
+            label="Удалить сделку"
+            @click="deleteDealConfirm"
           />
         </div>
       </div>
@@ -18,8 +18,8 @@
           placeholder="Введите наименование"
         />
       </div>
-      <div class="col-span-1 text-gray-400" v-if="!!deal.note">Примечание</div>
-      <div class="col-span-2" v-if="!!deal.note">
+      <div v-if="!!deal.note" class="col-span-1 text-gray-400">Примечание</div>
+      <div v-if="!!deal.note" class="col-span-2">
         <span class="text-sm text-gray-400">{{ deal.note }}</span>
       </div>
       <div class="col-span-1 text-gray-400">
@@ -29,12 +29,12 @@
         <yo-grouped-select
           v-model="deal.responsibleUser.id"
           :list="assignableUsers"
+          class="col-span-2"
           group-by-path="department.id"
           group-by-title-path="department.title"
-          value-key="id"
           option-key="fio"
-          class="col-span-2"
           placeholder="Выберите ответственного"
+          value-key="id"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -77,11 +77,11 @@
       </div>
       <div class="col-span-1 text-gray-400">ИНН бенефициара</div>
       <div class="col-span-2">
-        <yo-inn v-model="deal.beneficiaryInn" />
+        <yo-inn v-model="deal.beneficiaryInn"/>
       </div>
       <div class="col-span-1 text-gray-400">Объект закупки</div>
       <div class="col-span-2">
-        <yo-input v-model="deal.procurementObject" />
+        <yo-input v-model="deal.procurementObject"/>
       </div>
       <div class="col-span-1 text-gray-400">
         Вид БГ
@@ -112,10 +112,10 @@
       <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-2">
         <yo-select
           v-model="deal.sourceChannel"
+          :disabled="true"
           :list="DealSourceChannel.forSelect()"
           class="col-span-2"
           placeholder="Канал источника"
-          :disabled="true"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -147,12 +147,12 @@
         <yo-grouped-select
           v-model="deal.manager.id"
           :list="assignableUsers"
+          class="col-span-2"
           group-by-path="department.id"
           group-by-title-path="department.title"
-          value-key="id"
           option-key="fio"
-          class="col-span-2"
           placeholder="Выберите менеджера"
+          value-key="id"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -162,10 +162,10 @@
         <yo-select
           v-model="deal.department.id"
           :list="departments"
-          value-key="id"
-          option-key="title"
           class="col-span-2"
+          option-key="title"
           placeholder="Выберите отдел"
+          value-key="id"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -188,14 +188,14 @@
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Агенты
-        <span @click="addAgent" class="pointer" v-tooltip="{content:'Добавить агента к сделке'}">
+        <span v-tooltip="{content:'Добавить агента к сделке'}" class="pointer" @click="addAgent">
           <i class="pi pi-plus-circle text-lg mr-2"/>
         </span>
       </div>
       <template v-for="(agent, i) in deal.agents">
         <div
-          class="col-span-3 grid grid-cols-3 gap-2"
           :class="{'opacity-25': !!agent.removable}"
+          class="col-span-3 grid grid-cols-3 gap-2"
         >
           <hr v-if="i !== 0" class="col-span-3 my-3">
           <div class="col-span-1 text-gray-400">Агент</div>
@@ -204,9 +204,9 @@
               v-model="agent.agent_id"
               :list="availableAgentUsers(agent.agent_id)"
               class="col-span-2"
+              option-key="fio"
               placeholder="Выберите агента"
               value-key="id"
-              option-key="fio"
             />
           </div>
           <div class="col-span-1 text-gray-400">Комиссия</div>
@@ -229,16 +229,16 @@
         <div class="col-span-2 text-right">
           <span v-if="!agent.removable" v-tooltip="{content:'Удалить агента из сделки'}">
             <yo-button
-              @click="toggleRemovableAgent(agent)"
-              label="Удалить"
               class-list="btn btn-sm btn-outline-danger"
+              label="Удалить"
+              @click="toggleRemovableAgent(agent)"
             />
           </span>
           <span v-else v-tooltip="{content:'Восстановить агента'}">
             <yo-button
-              @click="toggleRemovableAgent(agent)"
-              label="Восстановить"
               class-list="btn btn-sm btn-outline-danger"
+              label="Восстановить"
+              @click="toggleRemovableAgent(agent)"
             />
           </span>
         </div>
@@ -295,14 +295,14 @@ import {priceFilter} from "@app/util/filters";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import {IssuedPortal} from "@/js/api/Enums/EnumList";
 import {
-  DealClientType,
-  DealProductType,
-  DealSourceType,
-  DealSourceChannel,
-  DealIssuedChannel,
-  DealProfileType,
   DealAgentPaymentStatus,
-  DealBudgetPaymentStatus
+  DealBudgetPaymentStatus,
+  DealClientType,
+  DealIssuedChannel,
+  DealProductType,
+  DealProfileType,
+  DealSourceChannel,
+  DealSourceType
 } from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
@@ -427,7 +427,7 @@ export default {
   },
 }
 </script>
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .add-contact-button {
   color: rgb(var(--color-gray-400));
 }

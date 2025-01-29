@@ -30,5 +30,5 @@ class ResetPasswordRequest extends FormRequest
             'passwordConfirmation' => 'required|same:password',
         ];
     }
-    
+
 }

@@ -2,7 +2,6 @@
 
 namespace App\Crm\Modules\Bid\Http\Resources;
 
-use App\Crm\Models\CrmDealBid;
 use App\Crm\Models\CrmDealBidStatus;
 use App\Enums\BidStatusEnum;
 use Illuminate\Http\Request;

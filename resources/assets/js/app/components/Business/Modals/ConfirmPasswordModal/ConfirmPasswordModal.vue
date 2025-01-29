@@ -8,16 +8,16 @@
         Для вашей безопасности, пожалуйста, подтвердите свой пароль, чтобы продолжить.
       </p>
       <ValidationObserver ref="confirmForm">
-        <validation-provider name="password" rules="required" v-slot="v">
+        <validation-provider v-slot="v" name="password" rules="required">
           <div class="form-group mt-3 mb-2">
             <label for="password">Пароль</label>
             <input
+              id="password"
               v-model="password"
               :class="{_error:v.failed}"
-              type="password"
-              id="password"
               autocomplete="off"
               class="form-control"
+              type="password"
             >
           </div>
           <span class="error_text">{{ v.errors[0] }}</span>
@@ -26,17 +26,17 @@
     </div>
     <template v-slot:footer>
       <button
-        @click="confirmClick"
-        type="button"
         class="btn btn-primary _sm "
+        type="button"
+        @click="confirmClick"
       >
         Подтвердить
       </button>
       <button
-        @click="declineClick"
-        type="button"
         class="btn _primary _sm "
         data-dismiss="modal"
+        type="button"
+        @click="declineClick"
       >
         Отмена
       </button>
@@ -47,15 +47,15 @@
 <script>
 import Modal from '@app/components/_ui/Modals/Modal/Modal.vue';
 import AuthUserService from "@/js/api/Base/AuthUserService";
-import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
-import { required } from 'vee-validate/dist/rules';
+import {extend, ValidationObserver, ValidationProvider} from 'vee-validate';
+import {required} from 'vee-validate/dist/rules';
 
 extend('required', required);
 
 export default {
   name: "ConfirmPasswordModal",
   components: {Modal, ValidationProvider, ValidationObserver},
-  props:{
+  props: {
     confirmed: {
       required: false,
       type: Function,
@@ -92,12 +92,10 @@ export default {
       this.decline();
     },
     confirmClick() {
-      AuthUserService.confirmPassword({password: this.password})
-      .then(() => {
+      AuthUserService.confirmPassword({password: this.password}).then(() => {
         this.$refs.confirmPasswordModal.hide();
         this.confirmed();
-      })
-      .catch(()=>{
+      }).catch(() => {
         this.$refs.confirmForm.setErrors({'password': 'Введеный пароль не совпадает с текущим'})
       })
     },

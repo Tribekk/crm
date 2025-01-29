@@ -1,5 +1,5 @@
 <template>
-  <svg viewBox="0 0 91 91" width="24" height="24" xml:space="preserve" fill="currentColor"
+  <svg fill="currentColor" height="24" viewBox="0 0 91 91" width="24" xml:space="preserve"
        xmlns="http://www.w3.org/2000/svg">
       <path
         d="M52.7,19.1H19.9v53.2h32.8V19.1z M34.7,62.2h-3.4v-6.2h3.4V62.2z M34.7,49.7h-3.4v-6.2h3.4V49.7z M34.7,37.3h-3.4v-6.2h3.4   V37.3z M45,62.2h-3.4v-6.2H45V62.2z M45,49.7h-3.4v-6.2H45V49.7z M45,37.3h-3.4v-6.2H45V37.3z"/>

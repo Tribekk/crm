@@ -54,8 +54,8 @@
             </div>
           </div>
           <div v-if="isEditable" class="flex gap-2 mt-6">
-            <button v-if="selectedDepartment && selectedDepartment.leader_user_id !== user.id" @click="setLeader"
-                    class="btn btn-warning">
+            <button v-if="selectedDepartment && selectedDepartment.leader_user_id !== user.id" class="btn btn-warning"
+                    @click="setLeader">
               <i class="pi pi-star-fill mr-2"/>
               Назначить руководителем отдела
             </button>
@@ -64,8 +64,8 @@
       </div>
     </div>
     <div v-if="isEditable" class="flex gap-2 mt-4 justify-end">
-      <button @click="save" class="btn btn-primary">Сохранить</button>
-      <button @click="reset" class="btn">Отмена</button>
+      <button class="btn btn-primary" @click="save">Сохранить</button>
+      <button class="btn" @click="reset">Отмена</button>
     </div>
     <div class="box p-5 mt-5">
       <div class="w-100">
@@ -80,13 +80,13 @@
       <div class="mt-4">
         <button
           v-for="year in productionRatesYears"
-          @click="currentYear = year"
-          class="btn btn-sm mr-2"
           :class="{'btn-primary': currentYear===year, 'btn-secondary': currentYear!==year}"
+          class="btn btn-sm mr-2"
+          @click="currentYear = year"
         >
           {{ year }}
         </button>
-        <button @click="addYear" class="btn btn-sm btn-outline-primary">
+        <button class="btn btn-sm btn-outline-primary" @click="addYear">
           +
         </button>
       </div>
@@ -95,11 +95,11 @@
           <div class="form-group">
             <label for="lastName">{{ month.title }}</label>
             <input
-              type="text"
-              v-mask="['###']"
               v-model="productionRatesByYear[month.id].value"
-              @change="onChangeProductionRate(month.id)"
+              v-mask="['###']"
               class="form-control form-control-sm"
+              type="text"
+              @change="onChangeProductionRate(month.id)"
             />
           </div>
         </div>
@@ -160,7 +160,7 @@ export default {
     }
   },
   created() {
-    this.originUser = { ...this.user };
+    this.originUser = {...this.user};
     this.loadDepartments()
     this.loadCurators()
     this.loadProductionRates()
@@ -218,7 +218,7 @@ export default {
       this.$loader.hide();
     },
     reset() {
-      this.user = { ...this.originUser };
+      this.user = {...this.originUser};
     },
   },
   watch: {

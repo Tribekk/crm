@@ -10,13 +10,14 @@ use App\Source\Broker\BrokerSource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Throwable;
 
 /**
  * Class WinnersController
  *
  * @package App\Http\Controllers\Broker
  *
- * @author leliaoff <leliaoff@ya.ru>
+ * @author  leliaoff <leliaoff@ya.ru>
  */
 class WinnersController extends Controller
 {
@@ -27,6 +28,7 @@ class WinnersController extends Controller
 
     /**
      * @param WinnerRequest $request
+     *
      * @return JsonResponse
      */
     public function index(WinnerRequest $request): JsonResponse
@@ -37,13 +39,14 @@ class WinnersController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
 
     /**
      * @param string $id
+     *
      * @return JsonResponse
      */
     public function get(string $id): JsonResponse
@@ -54,13 +57,14 @@ class WinnersController extends Controller
                 return ApiResponse::noContent();
             }
             return ApiResponse::success($response->data);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::badRequest($exception->getMessage());
         }
     }
 
     /**
      * @param WinnerExcelRequest $request
+     *
      * @return BinaryFileResponse|null
      */
     public function excel(WinnerExcelRequest $request): ?BinaryFileResponse
@@ -68,7 +72,7 @@ class WinnersController extends Controller
         try {
             $path = $this->source->getWinnersToExcel($request->all());
             return response()->download(Storage::path($path))->deleteFileAfterSend();
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return null;
         }
     }

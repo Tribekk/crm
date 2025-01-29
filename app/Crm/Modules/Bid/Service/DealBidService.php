@@ -14,6 +14,7 @@ use App\Source\YoFin\YoFinSource;
 use Exception;
 use Illuminate\Support\Facades\Log;
 use Opekunov\Centrifugo\Centrifugo;
+use Throwable;
 
 class DealBidService
 {
@@ -131,7 +132,7 @@ class DealBidService
             $centrifugo->publish("yobox:deal-{$bid->crm_deal_id}", ['action' => 'deal/loadBids']);
             $centrifugo->publish("yobox:deal-{$bid->crm_deal_id}", ['action' => 'deal/loadDealHistory']);
             Log::error("Отправлен ws: yobox:deal-{$bid->crm_deal_id}" . PHP_EOL);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             Log::error("Ошибка отправки ws: yobox:deal-{$bid->crm_deal_id}" . PHP_EOL . $exception->getMessage(), [
                 'exception' => $exception
             ]);

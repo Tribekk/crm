@@ -20,9 +20,9 @@
         <div class="col-12">
           <user-filter-block
             ref="userFilterBlock"
+            :departments="departments"
             :filter="filter"
             :roles="roles"
-            :departments="departments"
           />
         </div>
       </div>
@@ -65,29 +65,29 @@
                 -
               </template>
             </td>
-            <td @click.prevent data-col-name="contacts" class="nowrap">
+            <td class="nowrap" data-col-name="contacts" @click.prevent>
               <div class="flex items-center clipboard-block text-sm text-gray-700">
                 <i class="pi pi-envelope mr-2"/>
                 <a :href="'mailto:'+user.email" class="text-inherit mr-2">
                   {{ user.email }}
                 </a>
                 <i
-                  class="pi pi-copy text-gray-400 cursor-pointer"
-                  v-tooltip="{content:'Скопировать'}"
                   v-clipboard="() => user.email"
                   v-clipboard:success="()=>{$toast.success('Email скопирован')}"
+                  v-tooltip="{content:'Скопировать'}"
+                  class="pi pi-copy text-gray-400 cursor-pointer"
                 />
               </div>
-              <div @click.prevent="" class="mt-2 flex items-center text-sm clipboard-block">
+              <div class="mt-2 flex items-center text-sm clipboard-block" @click.prevent="">
                 <a v-if="user.phone" :href="'tel:'+user.phone" class="text-inherit">
                   <i class="pi pi-phone mr-2"/>
                   {{ user.phone | phoneFormat }}
                   <i
-                    class="pi pi-copy text-gray-400 cursor-pointer ml-2"
                     v-if="user.phone"
-                    v-tooltip="{content:'Скопировать'}"
                     v-clipboard="() => user.phone"
                     v-clipboard:success="()=>{$toast.success('Номер телефона скопирован')}"
+                    v-tooltip="{content:'Скопировать'}"
+                    class="pi pi-copy text-gray-400 cursor-pointer ml-2"
                   />
                 </a>
               </div>
@@ -100,7 +100,7 @@
                 <router-link :to="{name:'users-view-profile', params:{id:user.id}}" class="btn btn-outline-primary ">
                   Открыть
                 </router-link>
-                <button @click="toggleBlocked(user)" class="btn ml-1 btn-outline-secondary">
+                <button class="btn ml-1 btn-outline-secondary" @click="toggleBlocked(user)">
                   {{ user.blocked ? 'Разблокировать' : 'Заблокировать' }}
                 </button>
               </div>
@@ -108,12 +108,12 @@
           </tr>
           </tbody>
         </table>
-        <div class="alert alert-secondary mt-4" v-else>
+        <div v-else class="alert alert-secondary mt-4">
           Не найдено ни одного пользователя для заданных параметров фильтрации. Вы можете
           <yo-button
-            @click="filterClear"
             class="btn btn-sm mx-2"
             label="очистить фильтр"
+            @click="filterClear"
           />
         </div>
       </div>

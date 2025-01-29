@@ -7,12 +7,14 @@ use App\Models\Entity\Entity;
 use App\Models\Entity\EntityPerson;
 use App\Models\Entity\Person;
 use App\Source\Broker\BrokerSource;
+use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class OrganizationFullData implements ShouldQueue
 {
@@ -70,7 +72,7 @@ class OrganizationFullData implements ShouldQueue
             if ($data->type === 'PERSON' && !empty($data->person ?? null)) {
                 $this->directorPersonUpdate($this->entity, $data);
             }
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             Log::error($e->getMessage() . PHP_EOL, [
                 'e' => $e
             ]);
@@ -105,7 +107,7 @@ class OrganizationFullData implements ShouldQueue
         }
     }
 
-    public function failed(\Exception $e = null)
+    public function failed(Exception $e = null)
     {
         Log::error($e->getMessage() . PHP_EOL, [
             'e' => $e

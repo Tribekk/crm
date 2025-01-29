@@ -1,8 +1,8 @@
 <template>
   <div class="yo-control yo-checkbox">
     <input
-      v-model="model"
       :id="fieldId"
+      v-model="model"
       :class="{'_error' : this.hasErrors}"
       :disabled="disabled"
       :value="val"
@@ -23,7 +23,7 @@
 </template>
 
 <script>
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 
 export default {
   name: "YoCheckbox",

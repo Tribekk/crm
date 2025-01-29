@@ -5,6 +5,8 @@ namespace App\Crm\Modules\Deal\Http\Requests\Deal;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
+use BackedEnum;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -22,23 +24,31 @@ class ChangeStateRequest extends FormRequest
         }
 
         if ($board) {
-            $allowedStates = collect($board->type->getStates())->map(function (\BackedEnum $state) {
+            $allowedStates = collect($board->type->getStates())->map(function (BackedEnum $state) {
                 return $state->value;
             });
         }
 
         return [
-            'boardId' => ['required', 'string', function (string $attribute, string $boardId, \Closure $fail) use ($board) {
+            'boardId' => ['required', 'string', function (string $attribute, string $boardId, Closure $fail) use ($board) {
                 if (!$board) {
                     $fail(__('Воронка не найдена'));
                 }
             }],
-            'state' => ['required', 'string', Rule::in($allowedStates), function ($attribute, string $state, \Closure $fail) use ($board) {
+            'state' => ['required', 'string', Rule::in($allowedStates), function ($attribute, string $state, Closure $fail) use ($board) {
                 if ($board?->id === $this->getDeal()->board_id && $state === $this->getDeal()->state) {
                     $fail(__('Уже находится в указанном статусе'));
                 }
             }],
         ];
+    }
+
+    private function getDeal(): ?CrmDeal
+    {
+        /** @var CrmDeal $deal */
+        $deal = $this->route('deal');
+
+        return $deal;
     }
 
     public function toChangeStateDto(): ChangeStateDto
@@ -50,13 +60,5 @@ class ChangeStateRequest extends FormRequest
         $dto->state = $this->input('state');
 
         return $dto;
-    }
-
-    private function getDeal(): ?CrmDeal
-    {
-        /** @var CrmDeal $deal */
-        $deal = $this->route('deal');
-
-        return $deal;
     }
 }

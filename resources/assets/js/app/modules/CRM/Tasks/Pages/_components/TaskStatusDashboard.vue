@@ -12,7 +12,6 @@ import {CanvasRenderer, SVGRenderer} from "echarts/renderers";
 import {BarChart, LineChart} from "echarts/charts";
 import {GridComponent, LegendComponent, TooltipComponent} from "echarts/components";
 import VChart from "vue-echarts";
-import * as echarts from "echarts";
 
 import {mapGetters} from "vuex";
 import {TaskStatus} from "@/js/api/Enums/EnumList";

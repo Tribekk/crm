@@ -6,9 +6,9 @@
         Победа по закупке № {{ winnerNumber }}
         <span
           v-if="!!winner.link"
-          @click.prevent="toWinner(winner)"
-          class="ml-2 text-success text-decoration-underline cursor-pointer"
           v-tooltip="'Перейти к закупке'"
+          class="ml-2 text-success text-decoration-underline cursor-pointer"
+          @click.prevent="toWinner(winner)"
         >
           <i class="pi pi-link"/>
         </span>
@@ -123,10 +123,10 @@
                 </div>
                 <div class="text-right">
                   <router-link
+                    v-tooltip="'Перейти в карточку компании'"
                     :to="{name: 'broker-company', params: {id: winner.company_id}}"
                     class="btn btn-success cursor-pointer"
                     tag="button"
-                    v-tooltip="'Перейти в карточку компании'"
                   >
                     Подробнее
                   </router-link>
@@ -254,7 +254,7 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .dashboard-title {
   text-align: left;
   margin: 0;

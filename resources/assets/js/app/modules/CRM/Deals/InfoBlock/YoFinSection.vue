@@ -15,10 +15,10 @@
           <div class="flex flex-col border p-2 comment-block">
             <div class="flex justify-space-between gap-3">
               <a
-                :href="dealBid.link"
-                target="_blank"
-                class="flex gap-4 text-black text-decoration-none"
                 v-tooltip="{content: 'Перейти в заявку'}"
+                :href="dealBid.link"
+                class="flex gap-4 text-black text-decoration-none"
+                target="_blank"
               >
                 <b class="text-decoration-underline">Заявка №{{ dealBid.bid_id }}</b>
                 <div class="text-gray-400">₽ {{ dealBid.sum | priceFilter }}</div>
@@ -27,20 +27,20 @@
             </div>
             <div class="flex justify-end gap-3 mt-2">
               <a
-                :href="`https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=${dealBid.purchase}`"
-                target="_blank"
-                class="flex gap-4 text-black text-decoration-underline cursor-pointer"
                 v-tooltip="{content: 'Перейти в закупку'}"
+                :href="`https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=${dealBid.purchase}`"
+                class="flex gap-4 text-black text-decoration-underline cursor-pointer"
+                target="_blank"
               >
                 Закупка №{{ dealBid.purchase }}
               </a>
             </div>
             <div class="flex mt-4">
               <a
-                :href="dealBid.link"
-                target="_blank"
-                class="flex text-black text-decoration-none"
                 v-tooltip="{content: 'Перейти в заявку'}"
+                :href="dealBid.link"
+                class="flex text-black text-decoration-none"
+                target="_blank"
               >
                 <div class="badge badge-pimary">
                   {{ dealBid.product | contractType }}
@@ -57,9 +57,9 @@
                   class="cursor-pointer"
                 >
                   <div
-                    class="flex p-2 gap-2 items-center bank-item"
-                    :class="{current: isCurrentBank(dealBid.bid_id, slug)}"
                     v-tooltip="{content: getBankName(slug) + ': подробнее'}"
+                    :class="{current: isCurrentBank(dealBid.bid_id, slug)}"
+                    class="flex p-2 gap-2 items-center bank-item"
                     @click="moreExpand(dealBid.bid_id, slug, statuses)"
                   >
                     <bank-logo :bank-slug="slug"/>
@@ -76,8 +76,8 @@
                     <div class="timeline gap-4 mt-4">
                       <div
                         v-for="(status, i) in bankStatusesMore.statuses"
-                        class="timeline-item flex items-start gap-4"
                         :class="{'timeline-item-current': i === (bankStatusesMore.statuses.length - 1) }"
+                        class="timeline-item flex items-start gap-4"
                       >
                         <i class="timeline-item-icon pi pi-check"></i>
                         <div>
@@ -91,7 +91,7 @@
                       </div>
                     </div>
                     <div class="flex justify-end gap-4">
-                      <button @click="moreCollapse" class="btn btn-sm btn-link text-decoration-underline">
+                      <button class="btn btn-sm btn-link text-decoration-underline" @click="moreCollapse">
                         Свернуть
                       </button>
                     </div>
@@ -141,7 +141,7 @@
         />
       </div>
       <div class="flex items-center justify-end w-100 mb-4 mt-2">
-        <button @click="create" class="btn btn-primary btn-sm inline-block items-center flex">
+        <button class="btn btn-primary btn-sm inline-block items-center flex" @click="create">
           <i class="pi pi-plus-circle mr-2"/>
           Создать заявку
         </button>
@@ -266,7 +266,7 @@ export default {
         token: this.deal.tokenPrivate
       })
       privateChannel.subscribe()
-      privateChannel.on('publication', ({ data }) => {
+      privateChannel.on('publication', ({data}) => {
         this.$store.dispatch('broadcastProcess', data);
       });
       centrifuge.connect();
@@ -304,7 +304,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .bank-item {
   &.current {
     background: rgb(var(--color-gray-200));

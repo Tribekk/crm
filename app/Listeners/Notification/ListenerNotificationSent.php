@@ -3,10 +3,7 @@
 namespace App\Listeners\Notification;
 
 use App\Models\User;
-use App\Notifications\Events\ChangeBidStatusNotification;
-use App\Service\Broadcast\BroadcastCentrifugoService;
 use App\Service\Broadcast\BroadcastNotificationService;
-use App\Service\Notification\NotificationService;
 use Illuminate\Notifications\Events\NotificationSent;
 use Illuminate\Support\Facades\Log;
 

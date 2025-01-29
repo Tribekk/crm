@@ -17,7 +17,7 @@
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(manager, i) in managers" class="interactive" :class="{'even': (i % 2 === 0)}">
+      <tr v-for="(manager, i) in managers" :class="{'even': (i % 2 === 0)}" class="interactive">
         <td>{{ manager.fio }}</td>
         <td>{{ manager.dateEmployment | dateFormat }}</td>
         <td>{{ manager.months | numberFilter }}</td>
@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import {priceFilter, numberFilter, dateFormat} from "@app/util/filters";
+import {dateFormat, numberFilter, priceFilter} from "@app/util/filters";
 
 export default {
   name: "InternshipEffectivenessTable",
@@ -63,12 +63,11 @@ export default {
     numberFilter,
     dateFormat,
   },
-  methods: {
-  },
+  methods: {},
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @media print {
   @page {
     size: landscape

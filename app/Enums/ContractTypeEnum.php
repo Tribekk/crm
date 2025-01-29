@@ -2,8 +2,8 @@
 
 namespace App\Enums;
 
-use MyCLabs\Enum\Enum;
 use App\Enums\Traits\ExtendedEnum;
+use MyCLabs\Enum\Enum;
 
 /**
  * Class ContractTypeEnum
@@ -21,31 +21,31 @@ use App\Enums\Traits\ExtendedEnum;
 class ContractTypeEnum extends Enum
 {
     use ExtendedEnum;
-    
+
     /** Тип контракта Государственный */
     public const CONTRACT_TYPE_PUBLIC = 0;
-    
+
     /** Тип контракта КИК-Банк */
     public const CONTRACT_TYPE_KIK = 7;
-    
+
     /** Тип продукта Кредит на пополнение оборотных средств */
     public const CONTRACT_TYPE_CREDIT_FOR_FUNDS_REFILL = 11;
-    
+
     /** Тип контракта Коммерческая гарантия */
     public const CONTRACT_TYPE_KG = 13;
-    
+
     /** Тип продукта Корпоративная банковская гарантия */
     public const CONTRACT_TYPE_CORPORATE = 17;
-    
+
     /** Тип контракта "Корпоративный кредит" */
     public const CONTRACT_TYPE_CORPORATE_CREDIT = 18;
-   
+
     /** Тип контракта "Лизинг" */
     public const CONTRACT_TYPE_LEASING = 19;
 
     /** Тип контракта "Крауд кредит" */
     public const CONTRACT_TYPE_CRAUD_CREDIT = 21;
-    
+
     protected static array $titles = [
         self::CONTRACT_TYPE_PUBLIC => 'Государственный контракт',
         self::CONTRACT_TYPE_KIK => 'Кредит на исполнение контракта',
@@ -56,7 +56,7 @@ class ContractTypeEnum extends Enum
         self::CONTRACT_TYPE_LEASING => 'Лизинг',
         self::CONTRACT_TYPE_CRAUD_CREDIT => 'Крауд кредит',
     ];
-    
+
     protected static array $shortTitles = [
         self::CONTRACT_TYPE_PUBLIC => 'БГ',
         self::CONTRACT_TYPE_KIK => 'КИК',
@@ -67,24 +67,6 @@ class ContractTypeEnum extends Enum
         self::CONTRACT_TYPE_LEASING => 'Лизинг',
         self::CONTRACT_TYPE_CRAUD_CREDIT => 'КраудКредит',
     ];
-    
-    /**
-     * Список всех значений типов заявки: ключ - id типа, значение - текстовое представление типа
-     *
-     * @return array
-     */
-    public static function plainList(): array
-    {
-        $result = [];
-        
-        /** @var BidTypeEnum $enum */
-        foreach (static::values() as $enum) {
-            $result[$enum->getValue()] = $enum->getTitle();
-        }
-        
-        return $result;
-    }
-    
     /**
      * Маппинг типов заявки с типом контракта
      *
@@ -131,7 +113,32 @@ class ContractTypeEnum extends Enum
             BidTypeEnum::CREDIT_NON_RENEWABLE,
         ],
     ];
-    
+
+    /**
+     * Список всех значений типов заявки: ключ - id типа, значение - текстовое представление типа
+     *
+     * @return array
+     */
+    public static function plainList(): array
+    {
+        $result = [];
+
+        /** @var BidTypeEnum $enum */
+        foreach (static::values() as $enum) {
+            $result[$enum->getValue()] = $enum->getTitle();
+        }
+
+        return $result;
+    }
+
+    /**
+     * @return null|string
+     */
+    public function getTitle(): ?string
+    {
+        return self::$titles[$this->getValue()] ?? null;
+    }
+
     /**
      * @param mixed $value
      *
@@ -144,15 +151,7 @@ class ContractTypeEnum extends Enum
         }
         return parent::from($value);
     }
-    
-    /**
-     * @return null|string
-     */
-    public function getTitle(): ?string
-    {
-        return self::$titles[$this->getValue()] ?? null;
-    }
-    
+
     /**
      * @return null|string
      */
@@ -160,7 +159,7 @@ class ContractTypeEnum extends Enum
     {
         return self::$shortTitles[$this->getValue()] ?? null;
     }
-    
+
     /**
      * Получить возможные типы заявки для типа контракта
      *

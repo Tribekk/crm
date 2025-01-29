@@ -3,23 +3,6 @@ import Server from '@app/util/Server';
 Server.Init();
 
 export default class ApiAgentService {
-
-  static async getAuthAgent() {
-    return await Server.get('/auth/agent').then(response => {
-      return Promise.resolve(response.data.data);
-    }).catch((error) => {
-      return Promise.reject(error.response ?? null);
-    })
-  }
-
-  static async updateAuth(data) {
-    return await Server.post('/auth/agent/update', data).then((response) => {
-      return response.status === 200
-    }).catch((error) => {
-      return Promise.reject(error.response ?? null);
-    })
-  }
-
   static async create(data) {
     return await Server.post(`/agents/`, data).then((response) => {
       return Promise.resolve(response.data.data);

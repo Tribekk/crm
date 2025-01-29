@@ -27,5 +27,5 @@ class ForgotPasswordRequest extends FormRequest
             'email' => 'required|string|exists:users,email',
         ];
     }
-    
+
 }

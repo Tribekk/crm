@@ -1,13 +1,13 @@
 <template>
   <div class="h-full">
     <modal
-      @hide="onHideDeal"
+      ref="dealModal"
       :clickOutside="false"
       :leftClose="true"
-      ref="dealModal"
+      class="no-padding"
       position="right"
       size="full"
-      class="no-padding"
+      @hide="onHideDeal"
     >
       <template v-slot:body>
         <div
@@ -105,6 +105,6 @@ export default {
   }
 }
 </script>
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @import "@app/modules/CRM/_styles/overlay-modal";
 </style>

@@ -3,14 +3,14 @@
 namespace App\Modules\Tasks\Http\Requests;
 
 use App\Core\Http\Requests\TransformableRequest;
-use App\Helpers\Yo;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
+use Illuminate\Support\Facades\Auth;
 
 class ChangeTaskTypeRequest extends TransformableRequest
 {
     public function authorize(): bool
     {
-        return Yo::user()->can('changeTaskType', $this->route('task'));
+        return Auth::user()->can('changeTaskType', $this->route('task'));
     }
 
     public function rules(): array
@@ -30,7 +30,7 @@ class ChangeTaskTypeRequest extends TransformableRequest
         /** @var ChangeTypeDto $dto */
         $dto = parent::transform();
 
-        $dto->userId = Yo::user()->id;
+        $dto->userId = Auth::user()->id;
 
         return $dto;
     }

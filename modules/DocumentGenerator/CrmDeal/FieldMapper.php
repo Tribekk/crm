@@ -2,7 +2,6 @@
 
 namespace Modules\DocumentGenerator\CrmDeal;
 
-use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAccountingDocument;
 use App\Enums\DocumentTypeEnum;
@@ -114,13 +113,13 @@ class FieldMapper extends BaseFieldMapper
     }
 
     /**
-     * @param string $block
+     * @param DocumentTypeEnum $type
      *
-     * @return array|null
+     * @return int|null
      */
-    public function getBlock(string $block): ?array
+    private function getDocumentNumber(DocumentTypeEnum $type): int|null
     {
-        return parent::getBlock($block);
+        return $this->getDocument($type)->number ?? null;
     }
 
     /**
@@ -132,16 +131,6 @@ class FieldMapper extends BaseFieldMapper
     {
         return $this->deal->accountingDocuments
             ->first(fn(CrmDealAccountingDocument $document) => $document->document->type === $type->value);
-    }
-
-    /**
-     * @param DocumentTypeEnum $type
-     *
-     * @return int|null
-     */
-    private function getDocumentNumber(DocumentTypeEnum $type): int|null
-    {
-        return $this->getDocument($type)->number ?? null;
     }
 
     /**
@@ -164,5 +153,15 @@ class FieldMapper extends BaseFieldMapper
     {
         $date = $this->getDocument($type)->date ?? null;
         return empty($date) ? null : FormatterHelper::fullTextDate($date);
+    }
+
+    /**
+     * @param string $block
+     *
+     * @return array|null
+     */
+    public function getBlock(string $block): ?array
+    {
+        return parent::getBlock($block);
     }
 }

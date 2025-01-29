@@ -24,16 +24,16 @@
       <div class="col-span-2">
         <yo-input
           v-model="deal.company.entity.bank_name"
-          placeholder="Банк"
           :disabled="true"
+          placeholder="Банк"
         />
       </div>
       <div class="col-span-1 text-gray-400">Корреспондентский счет</div>
       <div class="col-span-2">
         <yo-input
           v-model="deal.company.entity.bank_correspondent_account"
-          placeholder="Корреспондентский счет"
           :disabled="true"
+          placeholder="Корреспондентский счет"
         />
       </div>
     </div>
@@ -80,7 +80,7 @@
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Контакты
-        <span @click="addContact" class="pointer" v-tooltip="{content:'Создать новый контакт'}">
+        <span v-tooltip="{content:'Создать новый контакт'}" class="pointer" @click="addContact">
           <i class="pi pi-plus-circle text-lg mr-2"/>
         </span>
       </div>
@@ -96,8 +96,8 @@
               <div class="dropdown-menu">
                 <div class="dropdown-content">
                   <div
-                    @click="deleteContact(index)"
                     class="dropdown-item cursor-pointer"
+                    @click="deleteContact(index)"
                   >
                     Удалить контакт
                   </div>
@@ -116,8 +116,8 @@
           />
         </div>
         <contact-values
-          :contact="contact"
           :collection-name="'phones'"
+          :contact="contact"
           class="col-span-3"
           label="Раб. тел"
         >
@@ -126,8 +126,8 @@
           </template>
         </contact-values>
         <contact-values
-          :contact="contact"
           :collection-name="'emails'"
+          :contact="contact"
           class="col-span-3"
           label="Email"
         >
@@ -229,7 +229,7 @@ export default {
   },
 }
 </script>
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .add-contact-button {
   color: rgb(var(--color-gray-400));
 }

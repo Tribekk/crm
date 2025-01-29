@@ -22,29 +22,29 @@
             <img
               v-if="avatar.blob"
               :src="avatar.blob"
-              class="upload-image-preview"
-              alt=""/>
+              alt=""
+              class="upload-image-preview"/>
             <img
               v-else
-              src="@/images/agent/default.png"
-              class="upload-image-preview"
               alt=""
+              class="upload-image-preview"
+              src="@/images/agent/default.png"
             />
             <div>
               <input
-                type="file"
-                class="file-input"
                 ref="imageUpload"
-                @change="upload"
                 accept="jpg,jpeg,png"
+                class="file-input"
+                type="file"
+                @change="upload"
               />
               <div class="upload-image-preview-form">
-                <button @click="$refs.imageUpload.click()" class="btn btn-primary">
+                <button class="btn btn-primary" @click="$refs.imageUpload.click()">
                   <svg-refresh/>
                 </button>
               </div>
-              <div class="remove-image-preview-form absolute top-1 right-1" v-tooltip="{content:'Удалить изображение'}">
-                <button @click="remove()" class="btn btn-primary btn-sm">
+              <div v-tooltip="{content:'Удалить изображение'}" class="remove-image-preview-form absolute top-1 right-1">
+                <button class="btn btn-primary btn-sm" @click="remove()">
                   <svg-trash class="w-4 h-4"/>
                 </button>
               </div>
@@ -59,34 +59,19 @@
         <router-link
           :to="{name:'settings-view-profile'}"
           class="nav-link py-4 cursor-pointer"
-          exact-active-class="active"
           exact
+          exact-active-class="active"
         >
           <svg-edit class="lucide w-4 h-4 mr-2"/>
           Анкета
-        </router-link>
-      </li>
-      <li
-        v-if="$store.getters['user/isClient'] || $store.getters['user/isAgent']"
-        class="nav-item"
-      >
-        <router-link
-          v-if="$store.getters['user/isAgent'] || $store.getters['user/isClient']"
-          :to="{name:'settings-view-entity'}"
-          class="nav-link py-4 cursor-pointer"
-          exact-active-class="active"
-          exact
-        >
-          <svg-briefcase class="lucide mr-2 h-4 w-4"/>
-          Организация
         </router-link>
       </li>
       <li class="nav-item">
         <router-link
           :to="{name:'settings-view-notifications'}"
           class="nav-link py-4 cursor-pointer"
-          exact-active-class="active"
           exact
+          exact-active-class="active"
         >
           <svg-notification class="lucide mr-2 h-4 w-4"/>
           Уведомления
@@ -96,8 +81,8 @@
         <router-link
           :to="{name:'settings-view-security'}"
           class="nav-link py-4 cursor-pointer"
-          exact-active-class="active"
           exact
+          exact-active-class="active"
         >
           <svg-lock class="lucide mr-2 h-4 w-4"/>
           Безопасность

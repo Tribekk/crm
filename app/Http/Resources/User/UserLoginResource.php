@@ -9,13 +9,13 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * Class UserLoginResource
  *
- * @property-read int $id
+ * @property-read int    $id
  * @property-read string $name
  * @property-read string $phone
  * @property-read string $email
- * @property-read int $role
+ * @property-read int    $role
  * @property-read string $roleName
- * @property-read bool $isAdmin
+ * @property-read bool   $isAdmin
  */
 class UserLoginResource extends JsonResource
 {

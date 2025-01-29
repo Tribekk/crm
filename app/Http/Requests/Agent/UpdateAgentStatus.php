@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Requests\Agent;
 
 use App\Enums\AgentStatusEnum;
-use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * Class UpdateAgentStatus
@@ -25,7 +25,7 @@ class UpdateAgentStatus extends FormRequest
     {
         return true;
     }
-    
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -34,7 +34,7 @@ class UpdateAgentStatus extends FormRequest
     public function rules()
     {
         return [
-            'status' => ['required','int',Rule::in(AgentStatusEnum::values())],
+            'status' => ['required', 'int', Rule::in(AgentStatusEnum::values())],
         ];
     }
 }

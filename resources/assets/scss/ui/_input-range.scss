@@ -11,11 +11,11 @@ input[type="range"] {
   color: var(--color-gray-700);
   border: 1px solid;
   border-color: var(--color-gray-100);
-  
+
   &:disabled {
     background-color: var(--color-gray-100);
     opacity: .5;
     cursor: not-allowed;
   }
-  
+
 }

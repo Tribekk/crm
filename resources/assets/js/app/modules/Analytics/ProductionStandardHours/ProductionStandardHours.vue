@@ -8,22 +8,22 @@
     </div>
     <div class="mt-4">
       <div class="flex items-center justify-end no-print">
-        <a class="btn ml-2" :href="excel"><i class="pi pi-download mr-2"></i>Excel</a>
+        <a :href="excel" class="btn ml-2"><i class="pi pi-download mr-2"></i>Excel</a>
         <button class="btn ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
       </div>
       <div class="flex items-center justify-end gap-1 mt-2 no-print">
         <date-awesome-range
-          @input="filterChange"
           v-model="filter.period"
+          :disabled="loading"
           format="dd.mm.yy"
           placeholder="дд.мм.гггг"
-          :disabled="loading"
+          @input="filterChange"
         />
       </div>
       <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
-      <production-standard-hours-table v-else :items="items" />
+      <production-standard-hours-table v-else :items="items"/>
     </div>
   </div>
 </template>
@@ -36,7 +36,8 @@ import moment from "moment";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
-import ProductionStandardHoursTable from "@app/modules/Analytics/ProductionStandardHours/ProductionStandardHoursTable.vue";
+import ProductionStandardHoursTable
+  from "@app/modules/Analytics/ProductionStandardHours/ProductionStandardHoursTable.vue";
 import DateAwesomeRange from "@app/components/_ui/DateAwesomeRange.vue";
 import _ from "lodash";
 

@@ -2,11 +2,10 @@
 
 namespace App\Listeners\Auth;
 
-use App\Events\BidSync;
 use App\ActivityEvents\UserEvent;
+use App\Events\BidSync;
 use App\Models\User;
 use Illuminate\Auth\Events\Failed;
-use Illuminate\Support\Facades\Log;
 use Modules\Telegram\Logger\Template\CriticalTgTemplate;
 use Modules\Telegram\Logger\Template\Sales\AuthBlockedAgentTemplate;
 

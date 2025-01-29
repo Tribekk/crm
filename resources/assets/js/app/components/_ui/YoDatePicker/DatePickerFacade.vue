@@ -2,42 +2,42 @@
   <yo-date-picker
     v-if="!isMobile"
     v-model="currentDate"
-    @focus="() => $emit('focus')"
-    @blur="() => $emit('blur')"
-    :name="name"
-    :minDate="minDate"
-    :maxDate="maxDate"
-    :editable="editable"
-    :readonly="readonly"
-    :disabled="disabled"
-    :placeholder="placeholder"
     :customClass="customClass"
+    :disabled="disabled"
+    :editable="editable"
     :format="format"
+    :maxDate="maxDate"
+    :minDate="minDate"
+    :name="name"
+    :placeholder="placeholder"
     :range="range"
+    :readonly="readonly"
+    @blur="() => $emit('blur')"
+    @focus="() => $emit('focus')"
   />
   <input
     v-else
     v-model="currentDate"
-    @focus="() => $emit('focus')"
-    @blur="() => $emit('blur')"
-    :name="name"
-    :readonly="!editable || readonly"
-    :disabled="disabled"
-    :placeholder="placeholder"
     :class="customClass"
-    :min="minDate"
+    :disabled="disabled"
     :max="maxDate"
+    :min="minDate"
+    :name="name"
+    :placeholder="placeholder"
+    :readonly="!editable || readonly"
     class="form-control"
     type="date"
+    @blur="() => $emit('blur')"
+    @focus="() => $emit('focus')"
   >
 </template>
 
 <script>
-import { isMobile } from 'mobile-device-detect';
+import {isMobile} from 'mobile-device-detect';
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
-  components: { YoDatePicker },
+  components: {YoDatePicker},
   props: {
     readonly: {
       type: Boolean,
@@ -142,6 +142,6 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @import "style";
 </style>

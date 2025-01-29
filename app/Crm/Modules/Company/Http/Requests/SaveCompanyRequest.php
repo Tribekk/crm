@@ -3,11 +3,11 @@
 namespace App\Crm\Modules\Company\Http\Requests;
 
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
-use App\Helpers\Yo;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
 use ClassTransformer\Hydrator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 class SaveCompanyRequest extends FormRequest
 {
@@ -34,7 +34,7 @@ class SaveCompanyRequest extends FormRequest
     public function toSaveCompanyDto(): SaveCompanyDto
     {
         $dto = (new Hydrator())->create(SaveCompanyDto::class, $this->all());
-        $dto->currentUserId = Yo::user()->id;
+        $dto->currentUserId = Auth::user()->id;
         return $dto;
     }
 }

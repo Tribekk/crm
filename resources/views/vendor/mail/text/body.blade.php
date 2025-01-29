@@ -2,22 +2,22 @@
 {{$greeting ?? 'Здравствуйте'}}
 
 @foreach ($introLines as $line)
-{{$line}}
+    {{$line}}
 @endforeach
 
 {{$slot ?? ''}}
 
 @foreach ($outroLines as $line)
-{{$line}}
+    {{$line}}
 @endforeach
 
 @isset($actionText)
-@component('mail::button')
-@slot('url')
-{{$actionUrl}}
-@endslot
-@slot('text')
-{{$actionText}}
-@endslot
-@endcomponent
+    @component('mail::button')
+        @slot('url')
+            {{$actionUrl}}
+        @endslot
+        @slot('text')
+            {{$actionText}}
+        @endslot
+    @endcomponent
 @endisset

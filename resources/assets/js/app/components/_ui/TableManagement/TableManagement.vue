@@ -2,29 +2,29 @@
   <div>
     <div class="row mb-1">
       <div class="col-12 text-right">
-        <button @click="toggleShowFilter" class="btn btn-sm mr-1" :class="{ 'btn-info': isShowFilter }">
+        <button :class="{ 'btn-info': isShowFilter }" class="btn btn-sm mr-1" @click="toggleShowFilter">
           <i class="pi pi-search text-black text-sm mx-1"></i>
         </button>
-        <button @click="toggleShowColumns" class="btn btn-sm" :class="{ 'btn-info': isShowColumns }">
+        <button :class="{ 'btn-info': isShowColumns }" class="btn btn-sm" @click="toggleShowColumns">
           <i class="pi pi-wrench text-black text-sm mx-1"></i>
         </button>
       </div>
     </div>
     <smart-filter
       v-show="isShowFilter"
+      ref="smartFilter"
+      :disabled="disabled"
       :list="filterList"
       :name="name"
-      :disabled="disabled"
       @change="filterChange"
       @hide="toggleShowFilter"
-      ref="smartFilter"
     />
     <columns-manager
       v-show="isShowColumns"
-      :list="columnsList"
       :default="defaultColumnsList"
-      :name="name"
       :disabled="disabled"
+      :list="columnsList"
+      :name="name"
       @change="columnsChange"
       @hide="toggleShowColumns"
     />

@@ -2,7 +2,6 @@
 
 namespace App\Crm\Modules\Deal\Http\Resources;
 
-use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
 use App\Models\Department;
 use App\Models\User;

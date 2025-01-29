@@ -9,11 +9,11 @@ use App\Crm\Modules\Company\Http\Requests\AddCommentRequest;
 use App\Crm\Modules\Company\Http\Requests\CompanyListRequest;
 use App\Crm\Modules\Company\Http\Requests\SaveCompanyRequest;
 use App\Crm\Modules\Company\Http\Requests\SearchCompanyRequest;
+use App\Crm\Modules\Company\Http\Resources\CompanyFullResource;
 use App\Crm\Modules\Company\Http\Resources\CompanyResource;
 use App\Crm\Modules\Company\Http\Resources\CreateCompanyResource;
 use App\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Crm\Modules\Company\Service\CompanyService;
-use App\Crm\Modules\Company\Http\Resources\CompanyFullResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
@@ -21,6 +21,7 @@ use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
 use App\Modules\Tasks\Repository\TaskRawRepository;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
+use Throwable;
 
 class CompanyController extends Controller
 {
@@ -81,7 +82,7 @@ class CompanyController extends Controller
     {
         try {
             $repository->performDeleteById($company->id);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return ApiResponse::success('Невозможно удалить компанию, т.к. для неё создана одна или несколько сделок');
         }
         return ApiResponse::success();

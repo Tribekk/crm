@@ -2,8 +2,8 @@
   <div>
     <div
       v-if="fullSize"
-      @click="openBox"
       class="box analytic-box"
+      @click="openBox"
     >
       <div class="absolute left-0 right-0 top-0">
         <line-loader v-if="loading"/>
@@ -16,8 +16,8 @@
           {{ title }}
           <div
             v-if="previousValue"
-            class="analytic-box-title-text-diff-percent"
             :class="{ 'analytic-box-title-text-diff-percent-red': previousValue > currentValue, 'analytic-box-title-text-diff-percent-green': previousValue < currentValue,}"
+            class="analytic-box-title-text-diff-percent"
           >
             <template v-if="previousValue > currentValue">
               -
@@ -35,9 +35,9 @@
       </div>
 
       <line-graph
-        class="line-graph"
         :items="items"
         :itemsKey="itemsKey"
+        class="line-graph"
       />
     </div>
 
@@ -49,10 +49,10 @@
           </div>
           <div
             v-if="fullSize"
-            @click="closeBox"
             class="card-action"
+            @click="closeBox"
           >
-            <i class="pi pi-times" />
+            <i class="pi pi-times"/>
           </div>
 
           <div class="analytic-box-title-header">
@@ -62,8 +62,8 @@
                 {{ title }}
                 <div
                   v-if="previousValue"
-                  class="analytic-box-title-text-diff-percent"
                   :class="{ 'analytic-box-title-text-diff-percent-red': previousValue > currentValue, 'analytic-box-title-text-diff-percent-green': previousValue < currentValue,}"
+                  class="analytic-box-title-text-diff-percent"
                 >
                   <template v-if="previousValue > currentValue">
                     -
@@ -91,14 +91,14 @@
           </div>
 
           <line-graph
+            :currentPeriod="currentPeriod"
+            :dateKey="'date'"
+            :full-size="fullSize"
+            :height="'400px'"
             :items="items"
             :itemsKey="itemsKey"
-            :full-size="fullSize"
-            :currentPeriod="currentPeriod"
-            :previousPeriod="previousPeriod"
             :previousItems="previousItems"
-            :dateKey="'date'"
-            :height="'400px'"
+            :previousPeriod="previousPeriod"
             class="line-graph"
           />
         </div>
@@ -179,7 +179,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 
 .analytic-box {
   height: 160px;

@@ -6,7 +6,8 @@
       </div>
       <div v-if="record.content.status_before">
         Заявка YoFin
-        <a :href="record.content.link" target="_blank" class="text-decoration-underline text-black">№{{record.content.bidId}}</a> изменила статус
+        <a :href="record.content.link" class="text-decoration-underline text-black"
+           target="_blank">№{{ record.content.bidId }}</a> изменила статус
         <br>Банк "{{ record.content.bank | bankName }}"
         <br>
         <div class="flex items-center">
@@ -17,7 +18,8 @@
       </div>
       <div v-else>
         Заявка YoFin
-        <a :href="record.content.link" target="_blank" class="text-decoration-underline text-black">№{{record.content.bidId}}</a>
+        <a :href="record.content.link" class="text-decoration-underline text-black"
+           target="_blank">№{{ record.content.bidId }}</a>
         получила статус <b>"{{ record.content.status | statusTitle }}"</b>
         <br>Банк "{{ record.content.bank | bankName }}"
       </div>

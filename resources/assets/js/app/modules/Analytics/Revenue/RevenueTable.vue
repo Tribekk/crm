@@ -13,7 +13,7 @@
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
+      <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
         <td>{{ item.fio }}</td>
         <td>
           <router-link
@@ -91,7 +91,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @media print {
   @page {
     size: landscape

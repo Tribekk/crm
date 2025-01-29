@@ -32,5 +32,5 @@ class SendVerifyCodeRequest extends FormRequest
             'email' => 'required|email',
         ];
     }
-    
+
 }

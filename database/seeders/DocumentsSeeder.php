@@ -37,6 +37,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 0,
+            'rule_legal_form' => 'ИП',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -45,6 +46,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 1,
+            'rule_legal_form' => 'ИП',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -53,6 +55,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 2,
+            'rule_legal_form' => 'ЮЛ',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -61,6 +64,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 3,
+            'rule_legal_form' => 'ЮЛ',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -69,6 +73,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 4,
+            'rule_legal_form' => 'ИП',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -77,6 +82,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 5,
+            'rule_legal_form' => 'ЮЛ',
         ]);
         $document = Document::updateOrCreate([
             'object' => CrmDealAccountingDocument::class,
@@ -94,6 +100,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 0,
+            'rule_legal_form' => 'ЮЛ',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -102,6 +109,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 1,
+            'rule_legal_form' => 'ИП',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -110,6 +118,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 2,
+            'rule_legal_form' => 'ИП',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -118,6 +127,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 3,
+            'rule_legal_form' => 'ЮЛ',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -126,6 +136,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 4,
+            'rule_legal_form' => 'ИП',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -134,6 +145,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 5,
+            'rule_legal_form' => 'ЮЛ',
         ]);
         $document = Document::updateOrCreate([
             'object' => CrmDealAccountingDocument::class,
@@ -151,6 +163,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 0,
+            'rule_legal_form' => 'ИП',
         ]);
         DocumentGenerator::create([
             'document_id' => $document->id,
@@ -159,6 +172,7 @@ class DocumentsSeeder extends Seeder
             'generator' => CrmDealDocxGenerator::class,
             'extension' => 'docx',
             'priority' => 1,
+            'rule_legal_form' => 'ЮЛ',
         ]);
         $document = Document::updateOrCreate([
             'object' => CrmDealAccountingDocument::class,

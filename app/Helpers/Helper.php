@@ -6,6 +6,7 @@ use App\Enums\GenderEnum;
 use App\Enums\PeriodsEnum;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use function strlen;
 
 /**
  * Class Helper
@@ -101,7 +102,7 @@ class Helper
      */
     public static function isIP(string $inn): bool
     {
-        return \strlen($inn) === 12;
+        return strlen($inn) === 12;
     }
 
     /**
@@ -163,6 +164,21 @@ class Helper
         return $merged;
     }
 
+    public static function diffResult(array $array1, array $array2): array
+    {
+        $diff = static::diffRecursive($array1, $array2);
+
+        $result = [];
+        foreach (Arr::dot($diff) as $key => $value) {
+            $result[$key] = [
+                Arr::get($array1, $key),
+                Arr::get($array2, $key),
+            ];
+        }
+
+        return $result;
+    }
+
     public static function diffRecursive(array $array1, array $array2): array
     {
         $difference = array();
@@ -180,21 +196,6 @@ class Helper
             }
         }
         return $difference;
-    }
-
-    public static function diffResult(array $array1, array $array2): array
-    {
-        $diff = static::diffRecursive($array1, $array2);
-
-        $result = [];
-        foreach (Arr::dot($diff) as $key => $value) {
-            $result[$key] = [
-                Arr::get($array1, $key),
-                Arr::get($array2, $key),
-            ];
-        }
-
-        return $result;
     }
 
     /**

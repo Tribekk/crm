@@ -16,9 +16,8 @@ class TaskType extends Model
 {
     use HasFactory, HasUuids;
 
-    protected $guarded = ['id'];
-
     public $timestamps = false;
+    protected $guarded = ['id'];
 
     protected static function newFactory(): Factory
     {

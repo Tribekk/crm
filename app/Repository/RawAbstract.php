@@ -11,14 +11,14 @@ use Illuminate\Support\Facades\DB;
 abstract class RawAbstract
 {
 
-    public function getQuery(): Builder
-    {
-        return DB::table($this->getTable());
-    }
-
     public function all(): Collection
     {
         return $this->getQuery()->get();
+    }
+
+    public function getQuery(): Builder
+    {
+        return DB::table($this->getTable());
     }
 
     abstract protected function getTable(): string;

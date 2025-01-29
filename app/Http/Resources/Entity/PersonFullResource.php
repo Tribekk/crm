@@ -2,18 +2,20 @@
 
 namespace App\Http\Resources\Entity;
 
+use App\Models\Entity\Person;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class PersonFullResource extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
     public function toArray($request): array
     {
-        /** @var \App\Models\Entity\Person $person */
+        /** @var Person $person */
         $person = $this->resource;
 
         if ($person === null) {

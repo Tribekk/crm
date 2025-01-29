@@ -47,6 +47,18 @@ class BroadcastCentrifugoService
     }
 
     /**
+     * Наименование канала
+     *
+     * @param string $userId
+     *
+     * @return string
+     */
+    private function getPrivateChannelName(string $userId): string
+    {
+        return self::BROADCAST_NAMESPACE . ":user-{$userId}";
+    }
+
+    /**
      * Отправить приватное сообщение
      *
      * @param string $userId
@@ -65,24 +77,11 @@ class BroadcastCentrifugoService
                 'Сообщение успешно отправлено через WS: ' . $this->getPrivateChannelName($userId),
                 $data
             );
-        } catch (CentrifugoConnectionException | CentrifugoException $exception) {
+        } catch (CentrifugoConnectionException|CentrifugoException $exception) {
             Log::error(
                 'Ошибка отправки сообщения через WS: ' . $exception->getMessage(),
                 ['data' => $exception]
             );
         }
-    }
-
-
-    /**
-     * Наименование канала
-     *
-     * @param string $userId
-     *
-     * @return string
-     */
-    private function getPrivateChannelName(string $userId): string
-    {
-        return self::BROADCAST_NAMESPACE . ":user-{$userId}";
     }
 }

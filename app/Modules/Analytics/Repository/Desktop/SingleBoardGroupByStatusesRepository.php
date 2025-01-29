@@ -2,7 +2,6 @@
 
 namespace App\Modules\Analytics\Repository\Desktop;
 
-use App\Crm\Models\CrmBoard;
 use App\Modules\Analytics\Dto\FilterDTO;
 use Illuminate\Support\Facades\DB;
 

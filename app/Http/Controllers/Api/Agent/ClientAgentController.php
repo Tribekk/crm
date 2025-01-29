@@ -3,19 +3,17 @@
 namespace App\Http\Controllers\Api\Agent;
 
 use App\Http\ApiResponse;
-use App\Http\Requests\Client\UpdateClientRequest;
-use App\Http\Resources\Client\ClientEntityResource;
-use App\Models\User;
-use ClassTransformer\Exceptions\ClassNotFoundException;
-use Illuminate\Http\Request;
-use Illuminate\Http\JsonResponse;
-use App\Service\Agent\AgentService;
 use App\Http\Controllers\Controller;
-use ClassTransformer\ClassTransformer;
-use App\Repository\Agent\DTO\UpdateAgent;
-use App\Http\Resources\Agent\AgentResources;
 use App\Http\Requests\Agent\UpdateAgentRequest;
+use App\Http\Resources\Agent\AgentResources;
+use App\Models\User;
 use App\Notifications\Events\ChangeAgentDataNotification;
+use App\Repository\Agent\DTO\UpdateAgent;
+use App\Service\Agent\AgentService;
+use ClassTransformer\ClassTransformer;
+use ClassTransformer\Exceptions\ClassNotFoundException;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -28,17 +26,18 @@ class ClientAgentController extends Controller
     /**
      * AgentDocumentsController constructor.
      *
-     * @param \App\Service\Agent\AgentService $agentService
+     * @param AgentService $agentService
      */
     public function __construct(
         private AgentService $agentService
-    ) {
+    )
+    {
     }
 
     /**
      * Получить информацию об авторизованном агенте
      *
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return JsonResponse
      */
@@ -65,43 +64,6 @@ class ClientAgentController extends Controller
         if (!empty($agent->curator)) {
             $agent->curator->notify(new ChangeAgentDataNotification($agent));
         }
-
-        return ApiResponse::success();
-    }
-
-    /**
-     * Получить информацию об авторизованном клиенте
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
-     */
-    public function showClient(Request $request): JsonResponse
-    {
-        $data = ClientEntityResource::make(
-            $request
-                ->user()
-                ->load(['entityUser', 'entityUser.entity'])
-        );
-
-        return ApiResponse::success($data);
-    }
-
-    /**
-     * Изменить информацию об авторизованном клиенте
-     *
-     * @param UpdateClientRequest $request
-     * @return JsonResponse
-     */
-    public function updateClient(UpdateClientRequest $request): JsonResponse
-    {
-        // если это вся информация о клиенте, то смысла создавать отдельный сервис не вижу
-        /** @var User $client */
-        $client = $request->user();
-        $entity = $client->entityUser->entity;
-        $entity->inn = $request->get('inn');
-        $entity->full_name = $request->get('fullName');
-        $entity->save();
 
         return ApiResponse::success();
     }

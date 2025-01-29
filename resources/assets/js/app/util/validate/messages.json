@@ -39,7 +39,6 @@
     "validSnils": "Поле {_field_} имеет ошибочный формат",
     "is_not": "Недопустимое значение для поля {_field_}",
     "notEmptyShare": "Недопустимое значение доли в поле {_field_}",
-    "shareholdersShareSumValid": "Недопустимое значение доли в поле {_field_}",
     "greaterThanZero": "Значение в поле {_field_} должно быть больше нуля",
     "validAssetsAndObligations": "Разница полей 1600 и 1700 не должна превышать 2",
     "phoneWithoutMultiRepetitions": "Поле {_field_} имеет ошибочный формат",

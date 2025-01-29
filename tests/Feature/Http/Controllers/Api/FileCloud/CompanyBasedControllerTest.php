@@ -4,18 +4,17 @@ namespace Tests\Feature\Http\Controllers\Api\FileCloud;
 
 use App\Crm\Database\Factories\CompanyFactory;
 use App\Crm\Models\CrmCompany;
-use App\Helpers\Yo;
 use App\Models\User;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\UploadFileDto;
 use App\Modules\FileCloud\Service\CompanyBasedStorage;
 use Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 use Tests\Traits\UserTrait;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 
 class CompanyBasedControllerTest extends TestCase
 {
@@ -124,8 +123,8 @@ class CompanyBasedControllerTest extends TestCase
     public function testCopyFiles(): void
     {
         Storage::fake();
-        
-        $storage = Yo::make(CompanyBasedStorage::class);
+
+        $storage = app()->make(CompanyBasedStorage::class);
 
         /** @var User $employee */
         $employee = (new UserFactory())->create();
@@ -166,7 +165,7 @@ class CompanyBasedControllerTest extends TestCase
     {
         Storage::fake();
 
-        $storage = Yo::make(CompanyBasedStorage::class);
+        $storage = app()->make(CompanyBasedStorage::class);
 
         /** @var User $employee */
         $employee = (new UserFactory())->create();
@@ -203,7 +202,7 @@ class CompanyBasedControllerTest extends TestCase
     {
         Storage::fake();
 
-        $storage = Yo::make(CompanyBasedStorage::class);
+        $storage = app()->make(CompanyBasedStorage::class);
 
         /** @var User $employee */
         $employee = (new UserFactory())->create();

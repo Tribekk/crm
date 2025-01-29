@@ -4,24 +4,16 @@ declare(strict_types=1);
 
 namespace App\Repository\Agent;
 
-use Carbon\Carbon;
-use App\Models\Bids\Bid;
-use App\Models\User;
-use App\Models\AgentUser;
-use App\Enums\BidTagsEnum;
-use App\Enums\UserTypeEnum;
-use App\Enums\BidStatusEnum;
-use Illuminate\Http\Request;
 use App\Enums\AgentStatusEnum;
+use App\Models\AgentUser;
+use App\Models\User;
 use App\Repository\BaseAbstract;
-use App\Helpers\StatisticHelper;
-use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
-use App\Repository\Agent\DTO\UpdateAgent;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Query\Builder as QueryBuilder;
-use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class AgentRepository
@@ -44,29 +36,36 @@ class AgentUserRepository extends BaseAbstract
     }
 
     /**
-     * @param int $curatorId
+     * Получение списка агентов
      *
-     * @return \Illuminate\Database\Eloquent\Builder[]|\Illuminate\Database\Eloquent\Collection|\Illuminate\Database\Query\Builder[]|\Illuminate\Support\Collection
+     * @param Request $request
+     *
+     * @return AgentUserRepository
      */
-    public function getAllByCurator(int $curatorId)
+    public function filterForAgentList(Request $request): self
     {
-        $this->query = DB::table('agent_users AS agent');
-        $this->query->join('users', 'users.id', '=', 'agent.user_id');
-        $this->query->leftJoin('users as curator', 'curator.id', '=', 'agent.manager_id');
-        $this->query->join('entities', 'entities.id', '=', 'agent.entity_id');
-        $this->query->where('agent.manager_id', '=', $curatorId);
-        $this->query->select(['agent.id', 'entities.short_name', 'entities.full_name', 'users.fio']);
-        return $this->query->get();
+        $this->filterAll($request);
+
+        $this->query->select(
+            [
+                'agent.id', 'entities.inn', 'entities.short_name', 'entities.full_name', 'agent.status', 'agent.activity',
+                'users.fio', 'users.email', 'users.phone', 'users.created_at', 'users.is_blocked', 'users.birth_date',
+                'curator.id as manager_id', 'curator.fio as curator_fio',
+                DB::raw('(SELECT bids.created_at as created FROM bids where user_id = agent.user_id Order by bids.id desc limit 1)')
+            ]
+        );
+
+        return $this;
     }
 
     /**
      * @param array $request
      *
-     * @return \App\Repository\Agent\AgentUserRepository
+     * @return AgentUserRepository
      */
     public function filterAll(Request $request): self
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = Auth::user();
 
         $this->query = DB::table('agent_users AS agent');
@@ -88,25 +87,6 @@ class AgentUserRepository extends BaseAbstract
                 'agent.user_id'
             );
         }
-
-        if (!empty($request['filter']['releasedAgentDateStart']) || !empty($request['filter']['releasedAgentDateEnd'])) {
-            $this->query->leftjoin(
-                DB::raw(
-                    '(
-                    SELECT eb.release_date as released, bids.user_id
-                    FROM extended_bids as eb
-                    LEFT JOIN bids ON (eb.bid_id = bids.id)
-                    inner join agent_users on (agent_users.user_id = bids.user_id)
-                    WHERE eb.bid_id = bids.id AND bids.user_id = agent_users.user_id AND bids.status = 7
-                    ORDER BY eb.release_date DESC LIMIT 1
-                ) as extended_bids'
-                ),
-                'extended_bids.user_id',
-                '=',
-                'agent.user_id'
-            );
-        }
-
 
         $this->query->whereNull('users.deleted_at');
         if ($request->boolean('filter.hideBlock', false)) {
@@ -170,51 +150,14 @@ class AgentUserRepository extends BaseAbstract
 
         if (!empty($request['sort']['order_by'])) {
             $sortDirection = $request['sort']['direction'];
-            if ($request['sort']['order_by'] === 'extended_bids.released' || $request['sort']['order_by'] === 'bids.active') {
-                if ($request['sort']['direction'] === 'desc') {
-                    $sortDirection = $request['sort']['direction'] . ' NULLS LAST';
-                }
-            }
-
-            if ($request['sort']['order_by'] === 'extended_bids.released') {
-                $this->query->orderByRaw('released ' . $sortDirection);
+            if ($request['sort']['order_by'] === 'bids.active') {
+                $this->query->orderByRaw('created ' . $sortDirection);
             } else {
-                if ($request['sort']['order_by'] === 'bids.active') {
-                    $this->query->orderByRaw('created ' . $sortDirection);
-                } else {
-                    $this->query->orderBy($request['sort']['order_by'], $sortDirection);
-                }
+                $this->query->orderBy($request['sort']['order_by'], $sortDirection);
             }
         } else {
             $this->query->orderBy('agent.id', 'desc');
         }
-
-        return $this;
-    }
-
-    /**
-     * Получение списка агентов
-     *
-     * @param \Illuminate\Http\Request $request
-     *
-     * @return \App\Repository\Agent\AgentUserRepository
-     */
-    public function filterForAgentList(\Illuminate\Http\Request $request): self
-    {
-        $this->filterAll($request);
-
-        $this->query->select(
-            [
-                'agent.id', 'entities.inn',  'entities.short_name', 'entities.full_name', 'agent.status', 'agent.activity',
-                'users.fio', 'users.email', 'users.phone', 'users.created_at', 'users.is_blocked', 'users.birth_date',
-                'curator.id as manager_id', 'curator.fio as curator_fio',
-                DB::raw('(SELECT bids.created_at as created FROM bids where user_id = agent.user_id Order by bids.id desc limit 1)'),
-                DB::raw(
-                    '(SELECT extended_bids.release_date FROM extended_bids WHERE extended_bids.bid_id = (
-                SELECT bids.id FROM bids LEFT JOIN extended_bids eb ON (eb.bid_id = bids.id) WHERE bids.user_id = agent.user_id AND bids.status = 7 ORDER BY eb.release_date DESC LIMIT 1)) AS released'
-                ),
-            ]
-        );
 
         return $this;
     }
@@ -247,35 +190,9 @@ class AgentUserRepository extends BaseAbstract
     }
 
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
-     * @return \App\Repository\Agent\AgentUserRepository
-     */
-    public function filterForExcel(\Illuminate\Http\Request $request): self
-    {
-        $this->filterAll($request);
-
-        $this->query->select(
-            [
-                'agent.id', 'entities.short_name', 'entities.full_name', 'agent.status', 'users.fio',
-                'users.email', 'users.phone', 'users.birth_date',
-                'users.created_at', 'users.is_blocked',
-                'curator.id as manager_id', 'curator.fio as curator_fio',
-                DB::raw('(SELECT bids.created_at as created FROM bids where user_id = agent.user_id Order by bids.id desc limit 1)'),
-                DB::raw(
-                    '(SELECT extended_bids.release_date FROM extended_bids WHERE extended_bids.bid_id = (
-                SELECT bids.id FROM bids WHERE bids.user_id = agent.user_id AND bids.status = 7 LIMIT 1)) AS released'
-                ),
-            ]
-        );
-
-        return $this;
-    }
-
-    /**
-     * @param \Illuminate\Http\Request $request
-     *
-     * @return \Illuminate\Pagination\LengthAwarePaginator
+     * @return LengthAwarePaginator
      */
     public function paginate(Request $request): LengthAwarePaginator
     {
@@ -283,7 +200,7 @@ class AgentUserRepository extends BaseAbstract
     }
 
     /**
-     * @return \Illuminate\Support\Collection|array
+     * @return Collection|array
      */
     public function getAll(): Collection|array
     {
@@ -293,63 +210,13 @@ class AgentUserRepository extends BaseAbstract
     /**
      * Получить количество агентов по каждому статусу (Новый, Документы подписаны, Активный)
      *
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
-    public function groupByStatus(): \Illuminate\Support\Collection
+    public function groupByStatus(): Collection
     {
         return DB::table('agent_users AS agent')
             ->selectRaw('agent.status, count(*)')
             ->groupBy('status')
             ->get();
     }
-
-    /**
-     * Общая статистика по агентам
-     *
-     * @param \Illuminate\Http\Request $request
-     *
-     * @return \Illuminate\Support\Collection
-     */
-    public function getStatistics(Request $request): Collection
-    {
-        $this->filterAll($request);
-
-        $this->query
-            ->where('users.is_blocked', '=', false)
-            ->select(['agent.id']);
-
-        $effectiveAgentsQuery = clone $this->query;
-        $effectiveAgentsQuery
-            ->whereExists(function (QueryBuilder $query) {
-                $query->select('bids.id')->from('bids')
-                    ->whereColumn('bids.user_id', 'agent.user_id')
-                    ->join('extended_bids', 'extended_bids.bid_id', '=', 'bids.id')
-                    ->where('extended_bids.release_date', '>=', now()->subDays(90)->format('Y-m-d'));
-            })->where('users.is_blocked', '=', false);
-
-        $newAgentsQuery = clone $this->query;
-        $newAgentsQuery->where('agent.status', AgentStatusEnum::NEW())->where('users.is_blocked', '=', false);
-
-        $activeAgentsQuery = clone $this->query;
-        $activeAgentsQuery
-            ->whereExists(function (QueryBuilder $query) {
-                $query->select('bids.id')->from('bids')
-                    ->whereColumn('bids.user_id', 'agent.user_id')
-                    ->where('bids.created_at', '>=', now()->subDays(90));
-            })->where('users.is_blocked', '=', false);
-
-        $result = [
-            # Всего агентов
-            'total' => $this->query->count(),
-            # Эффективные (Кол-во агентов, которые за последние 90 дней выдали хотя бы 1 заявку)
-            'effective' => $effectiveAgentsQuery->count(),
-            # Активные (Кол-во агентов, которые за последние 90 дней создал минимум 1 заявку)
-            'active' => $activeAgentsQuery->count(),
-            # Новые агенты (со статусом 0)
-            'new' => $newAgentsQuery->count(),
-        ];
-
-        return collect($result);
-    }
-
 }

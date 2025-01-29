@@ -1,26 +1,26 @@
 <template>
   <div class="flex items-end items-start">
     <button
-      class="btn ml-1 btn-sm"
       :class="{ 'btn-primary': type === 'all', 'btn-outline-secondary': type !== 'all'}"
       :disabled="disabled"
+      class="btn ml-1 btn-sm"
       @click="selectType('all')"
     >
       Все
     </button>
     <button
-      class="btn ml-1 btn-sm"
       :class="{ 'btn-primary': type === 'my', 'btn-outline-secondary': type !== 'my'}"
       :disabled="disabled"
+      class="btn ml-1 btn-sm"
       @click="selectType('my')"
     >
       Мои
     </button>
     <v-dropdown>
       <button
-        class="btn ml-1 btn-sm"
         :class="{ 'btn-primary': type === 'list', 'btn-outline-secondary': type !== 'list'}"
         :disabled="disabled"
+        class="btn ml-1 btn-sm"
       >
         <span v-if="!selected.length">Выбрать</span>
         <span v-else>Выбрано: {{ selected.length }}</span>
@@ -29,13 +29,13 @@
         <div class="dropdown-menu">
           <div class="dropdown-content p-0">
             <div class="p-2">
-              <input type="text" class="form-control" v-model="optionsQuery" placeholder="поиск">
+              <input v-model="optionsQuery" class="form-control" placeholder="поиск" type="text">
             </div>
             <div class="property-list">
               <div v-for="(department, i) in filterOptions" :key="i">
                 <div class="dropdown-group font-bold">{{ department.department }}</div>
                 <div v-for="(user, j) in department.users" :key="j" @click="select(user.id)">
-                  <div class="dropdown-item" :class="{selected:isSelected(user.id)}">{{ user.fio }}</div>
+                  <div :class="{selected:isSelected(user.id)}" class="dropdown-item">{{ user.fio }}</div>
                 </div>
               </div>
             </div>
@@ -132,7 +132,7 @@ export default {
       this.type = this.value.type ?? 'all';
     },
     emit() {
-      this.$emit('input', { selected: this.selected, type: this.type });
+      this.$emit('input', {selected: this.selected, type: this.type});
     },
   },
   watch: {

@@ -11,20 +11,12 @@ use MyCLabs\Enum\Enum;
 abstract class AbstractEnum extends Enum
 {
     public const UNKNOWN = null;
-    
+
     /**
      * @var array
      */
     protected static array $texts = [];
-    
-    /**
-     * @return null|string
-     */
-    public function getText(): ?string
-    {
-        return static::$texts[$this->getValue()] ?? null;
-    }
-    
+
     /**
      * @param mixed $value
      *
@@ -37,7 +29,7 @@ abstract class AbstractEnum extends Enum
         }
         return parent::from($value);
     }
-    
+
     /**
      * @param $value
      *
@@ -45,26 +37,34 @@ abstract class AbstractEnum extends Enum
      */
     public static function fromText($value): self
     {
-        foreach(static::$texts as $key => $text) {
+        foreach (static::$texts as $key => $text) {
             if ($value === $text) {
                 return static::$key();
             }
         }
         return static::UNKNOWN();
     }
-    
+
     /**
      * @return static
      */
     public static function fromLowerCaseText($value): self
     {
         $value = mb_strtolower($value);
-       
-        foreach(static::$texts as $key => $text) {
-           if ($value === mb_strtolower($text)) {
-               return static::$key();
-           }
+
+        foreach (static::$texts as $key => $text) {
+            if ($value === mb_strtolower($text)) {
+                return static::$key();
+            }
         }
         return static::UNKNOWN();
+    }
+
+    /**
+     * @return null|string
+     */
+    public function getText(): ?string
+    {
+        return static::$texts[$this->getValue()] ?? null;
     }
 }

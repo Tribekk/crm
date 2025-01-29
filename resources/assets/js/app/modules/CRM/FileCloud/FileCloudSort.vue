@@ -3,23 +3,24 @@
     <v-dropdown ref="dropdown">
       <div class="filter-button filter-tag">
         <button class="ml-4 btn btn-sm cursor-pointer">
-          <i v-if="sort.direction === 'asc'" class="pi pi-sort-amount-down-alt mr-2" />
-          <i v-else class="pi pi-sort-amount-down mr-2" />
+          <i v-if="sort.direction === 'asc'" class="pi pi-sort-amount-down-alt mr-2"/>
+          <i v-else class="pi pi-sort-amount-down mr-2"/>
           {{ sortByList[sort.sortBy].title }}
-          <i class="pi pi-angle-down ml-2" />
+          <i class="pi pi-angle-down ml-2"/>
         </button>
       </div>
 
       <template #popper>
         <div class="dropdown-menu">
           <div class="dropdown-content">
-            <div v-for="sortBy in sortByList" @click="sortByChange(sortBy.value)" class="dropdown-item">
-              <i v-if="sortBy.value === sort.sortBy" class="pi pi-chevron-down mr-2" />
+            <div v-for="sortBy in sortByList" class="dropdown-item" @click="sortByChange(sortBy.value)">
+              <i v-if="sortBy.value === sort.sortBy" class="pi pi-chevron-down mr-2"/>
               {{ sortBy.title }}
             </div>
             <hr class="my-2"/>
-            <div v-for="sortDirection in sortDirectionList" @click="directionChange(sortDirection.value)" class="dropdown-item">
-              <i v-if="sortDirection.value === sort.direction" class="pi pi-chevron-down mr-2" />
+            <div v-for="sortDirection in sortDirectionList" class="dropdown-item"
+                 @click="directionChange(sortDirection.value)">
+              <i v-if="sortDirection.value === sort.direction" class="pi pi-chevron-down mr-2"/>
               {{ sortDirection.title }}
             </div>
           </div>

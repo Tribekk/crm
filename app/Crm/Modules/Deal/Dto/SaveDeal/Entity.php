@@ -3,9 +3,9 @@
 namespace App\Crm\Modules\Deal\Dto\SaveDeal;
 
 use App\Models\Base\Traits\ArrayableDTO;
-use Illuminate\Contracts\Support\Arrayable;
-use ClassTransformer\Attributes\WritingStyle;
 use ClassTransformer\Attributes\ConvertArray;
+use ClassTransformer\Attributes\WritingStyle;
+use Illuminate\Contracts\Support\Arrayable;
 
 class Entity implements Arrayable
 {

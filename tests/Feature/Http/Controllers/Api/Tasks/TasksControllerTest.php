@@ -4,7 +4,6 @@ namespace Tests\Feature\Http\Controllers\Api\Tasks;
 
 use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Models\CrmDeal;
-use App\Helpers\Yo;
 use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Enums\TaskStatus;
@@ -267,7 +266,7 @@ class TasksControllerTest extends TestCase
         ];
 
         $dto = (new Hydrator())->create(CreateTaskDto::class, $data);
-        Yo::make(TasksService::class)->createTask($dto);
+        app()->make(TasksService::class)->createTask($dto);
 
         $response = $this->get(route('tasks.show.non-viewed'));
         $response->assertSuccessful();

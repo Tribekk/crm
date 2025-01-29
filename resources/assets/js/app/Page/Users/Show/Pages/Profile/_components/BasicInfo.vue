@@ -5,16 +5,16 @@
         <div class="col-12 col-md-4">
           <div class="form-group">
             <label for="lastName">Фамилия</label>
-            <validation-provider name="firstName" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="firstName" rules="required">
               <input
+                id="lastName"
                 v-model="value.lastName"
                 :class="{_error:v.failed}"
                 :disabled="!isEditable"
+                autocomplete="off"
+                class="form-control"
                 rules="required"
                 type="text"
-                class="form-control"
-                id="lastName"
-                autocomplete="off"
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
@@ -23,16 +23,16 @@
         <div class="col-12 col-md-4">
           <div class="form-group">
             <label for="firstName">Имя</label>
-            <validation-provider name="firstName" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="firstName" rules="required">
               <input
+                id="firstName"
                 v-model="value.firstName"
                 :class="{_error:v.failed}"
                 :disabled="!isEditable"
+                autocomplete="off"
+                class="form-control"
                 rules="required"
                 type="text"
-                class="form-control"
-                id="firstName"
-                autocomplete="off"
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
@@ -42,12 +42,12 @@
           <div class="form-group">
             <label for="middleName">Отчество</label>
             <input
+              id="middleName"
               v-model="value.middleName"
               :disabled="!isEditable"
-              type="text"
-              class="form-control"
-              id="middleName"
               autocomplete="off"
+              class="form-control"
+              type="text"
             >
           </div>
         </div>
@@ -55,27 +55,27 @@
           <div class="form-group">
             <label for="phone">Телефон</label>
             <input
+              id="phone"
               v-model="value.phone"
               :disabled="!isEditable"
-              type="text"
-              class="form-control"
-              id="phone"
               autocomplete="off"
+              class="form-control"
+              type="text"
             >
           </div>
         </div>
         <div class="col-12 col-md-6">
           <div class="form-group">
             <label for="email">Email</label>
-            <validation-provider name="email" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="email" rules="required">
               <input
+                id="email"
                 v-model="value.email"
                 :class="{_error:v.failed}"
                 :disabled="!isEditable"
-                id="email"
-                type="text"
-                class="form-control"
                 autocomplete="off"
+                class="form-control"
+                type="text"
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
@@ -85,15 +85,16 @@
           <div class="col-12 col-md-6">
             <div class="form-group">
               <label>Пароль</label>
-              <validation-provider name="password"
-                                   :rules='{ passwordSymbols: true, passwordLength: { min: 8, max: 20 } }' v-slot="v">
+              <validation-provider v-slot="v"
+                                   :rules='{ passwordSymbols: true, passwordLength: { min: 8, max: 20 } }'
+                                   name="password">
                 <div class="input-group">
                   <input
                     v-model="value.password"
                     :class="{_error:v.failed}"
+                    autocomplete="off"
                     class="form-control"
                     type="password"
-                    autocomplete="off"
                   >
                 </div>
                 <span class="error_text">{{ v.errors[0] }}</span>
@@ -103,15 +104,16 @@
           <div class="col-12 col-md-6">
             <div class="form-group">
               <label>Подтверждение пароля</label>
-              <validation-provider name="passwordConfirmation"
-                                   :rules='{ passwordConfirmation: { password: value.password } }' v-slot="v">
+              <validation-provider v-slot="v"
+                                   :rules='{ passwordConfirmation: { password: value.password } }'
+                                   name="passwordConfirmation">
                 <div class="input-group">
                   <input
                     v-model="value.passwordConfirmation"
                     :class="{_error:v.failed}"
-                    type="password"
                     autocomplete="off"
                     class="form-control"
+                    type="password"
                   >
                 </div>
                 <span class="error_text">{{ v.errors[0] }}</span>

@@ -47,6 +47,55 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
         $this->writer->close();
     }
 
+    private function maxAgentsCount(array $data)
+    {
+        return max(collect($data)->map(fn($item) => count($item['agents']))->toArray());
+    }
+
+    /**
+     * @param int $maxAgentCount
+     *
+     * @return void
+     */
+    private function columnsWidth(int $maxAgentCount): void
+    {
+        $this->width = [
+            20, 30, 20, 15, 15, 15,
+            15, 15, 20, 20, 20, 25
+        ];
+        for ($i = 0; $i < $maxAgentCount; $i++) {
+            $this->width = array_merge($this->width, [
+                20, 20, 20
+            ]);
+        }
+        $this->width = array_merge($this->width, [
+            20, 20, 20, 20, 20, 20
+        ]);
+    }
+
+    /**
+     * @param int $maxAgentCount
+     *
+     * @return void
+     */
+    private function setHeader(int $maxAgentCount): void
+    {
+        $header = [
+            "Период", "Компания", "ИНН",
+            "Продукт", "Дата выдачи продукта", "Банк/портал", "ЛК выдачи", "Сумма, руб.", "Тариф на банк/портал, руб.",
+            "Сумма комиссионного вознаграждения, руб.", "Источник поступления заявки", "Первичная/повторная сделка",
+        ];
+        for ($i = 0; $i < $maxAgentCount; $i++) {
+            $header = array_merge($header, [
+                "Наименование агента/клиента", "Комиссионное вознаграждение агента/клиента, руб.", "Статус оплаты агенту/клиенту",
+            ]);
+        }
+        $header = array_merge($header, [
+            "Доход ФКЦ, руб.", "ФИО Менеджера", "ЗП Менеджера, руб.", "ФИО Руководителя", "ЗП РОП, руб.", "Доходы компании, руб."
+        ]);
+        $this->headers = [$header];
+    }
+
     /**
      * Добавляет строку таблицы
      *
@@ -86,54 +135,5 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
             $item['income_leader'],
             $item['company_income']
         ]);
-    }
-
-    /**
-     * @param int $maxAgentCount
-     *
-     * @return void
-     */
-    private function setHeader(int $maxAgentCount): void
-    {
-        $header = [
-            "Период", "Компания", "ИНН",
-            "Продукт", "Дата выдачи продукта", "Банк/портал", "ЛК выдачи", "Сумма, руб.", "Тариф на банк/портал, руб.",
-            "Сумма комиссионного вознаграждения, руб.", "Источник поступления заявки", "Первичная/повторная сделка",
-        ];
-        for ($i = 0; $i < $maxAgentCount; $i++) {
-            $header = array_merge($header, [
-                "Наименование агента/клиента", "Комиссионное вознаграждение агента/клиента, руб.", "Статус оплаты агенту/клиенту",
-            ]);
-        }
-        $header = array_merge($header, [
-            "Доход ФКЦ, руб.", "ФИО Менеджера", "ЗП Менеджера, руб.", "ФИО Руководителя", "ЗП РОП, руб.", "Доходы компании, руб."
-        ]);
-        $this->headers = [$header];
-    }
-
-    /**
-     * @param int $maxAgentCount
-     *
-     * @return void
-     */
-    private function columnsWidth(int $maxAgentCount): void
-    {
-        $this->width = [
-            20, 30, 20, 15, 15, 15,
-            15, 15, 20, 20, 20, 25
-        ];
-        for ($i = 0; $i < $maxAgentCount; $i++) {
-            $this->width = array_merge($this->width, [
-                20, 20, 20
-            ]);
-        }
-        $this->width = array_merge($this->width, [
-            20, 20, 20, 20, 20, 20
-        ]);
-    }
-
-    private function maxAgentsCount(array $data)
-    {
-        return max(collect($data)->map(fn($item) => count($item['agents']))->toArray());
     }
 }

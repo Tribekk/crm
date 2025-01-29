@@ -52,8 +52,8 @@
               <div class="box p-5">
               <span class="absolute top-4 right-4">
                 <i
-                  class="pi pi-question-circle text-gray-400"
                   v-tooltip="'Налог, взимаемый в связи с применением упрощенной системы налогообложения'"
+                  class="pi pi-question-circle text-gray-400"
                 />
               </span>
                 <div class="font-medium text-3xl">
@@ -72,14 +72,14 @@
               <div class="box p-5">
               <span class="absolute top-4 right-4">
                 <i
-                  class="pi pi-question-circle text-gray-400"
                   v-tooltip="'Страховые взносы на обязательное медицинское страхование работающего населения, зачисляемые в  бюджет Федерального фонда обязательного медицинского страхования'"
+                  class="pi pi-question-circle text-gray-400"
                 />
               </span>
 
                 <div
-                  class="font-medium text-3xl"
                   v-tooltip="priceFilter(tax.health_premiums_tax) + ' рублей'"
+                  class="font-medium text-3xl"
                 >
                   {{ tax.health_premiums_tax | priceFilter }}
                 </div>
@@ -96,8 +96,8 @@
               <div class="box p-5">
               <span class="absolute top-4 right-4">
                 <i
-                  class="pi pi-question-circle text-gray-400"
                   v-tooltip="'Страховые взносы на обязательное медицинское страхование работающего населения, зачисляемые в  бюджет Федерального фонда обязательного медицинского страхования'"
+                  class="pi pi-question-circle text-gray-400"
                 />
               </span>
                 <div class="font-medium text-3xl">{{ tax.social_insurance_tax | priceFilter }}</div>
@@ -112,8 +112,8 @@
               <div class="box p-5">
               <span class="absolute top-4 right-4">
                 <i
-                  class="pi pi-question-circle text-gray-400"
                   v-tooltip="'Страховые и другие взносы на обязательное пенсионное страхование, зачисляемые в Пенсионный фонд Российской Федерации'"
+                  class="pi pi-question-circle text-gray-400"
                 />
               </span>
                 <div class="font-medium text-3xl">{{ tax.pension_insurance_tax | priceFilter }}</div>
@@ -354,16 +354,16 @@
           <ul class="nav nav-tabs" role="tablist">
             <li v-for="(arrearYear, i) in arrearYears" :key="i" class="nav-item" role="presentation">
               <div
-                @click="year = arrearYear"
-                class="nav-link"
                 :class="{active: year === arrearYear}"
+                class="nav-link"
                 role="presentation"
+                @click="year = arrearYear"
               >
                 {{ arrearYear }}г.
               </div>
             </li>
           </ul>
-          <div class="mt-6" v-for="(title, month) in months" :key="month">
+          <div v-for="(title, month) in months" :key="month" class="mt-6">
             <template v-if="getArrearsByMonth(month + 1).length !== 0">
               <div class="text-center mt-2 border-b-1 pb-2">
                 <b>Данные на 10 {{ title }}</b>

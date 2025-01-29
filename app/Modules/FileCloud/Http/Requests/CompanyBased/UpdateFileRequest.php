@@ -2,11 +2,8 @@
 
 namespace App\Modules\FileCloud\Http\Requests\CompanyBased;
 
-use App\Helpers\Yo;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\UpdateFileDto;
-use App\Modules\FileCloud\Dto\CompanyBased\Request\UploadFileDto;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\UploadedFile;
 
 /**
  * @property-read String $name

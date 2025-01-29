@@ -1,10 +1,10 @@
 <template>
   <yo-input
-    v-bind="$attrs"
     v-mask="mask"
-    v-on="$listeners"
-    :value="value"
     :placeholder="placeholder"
+    :value="value"
+    v-bind="$attrs"
+    v-on="$listeners"
   />
 </template>
 

@@ -42,7 +42,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    'debug' => (bool)env('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------
@@ -171,8 +171,6 @@ return [
         App\Providers\RouteServiceProvider::class,
 
         App\Service\HttpUserAgent\ServiceProvider::class,
-        Modules\BidLogger\ServiceProvider::class,
-        App\Source\GIRBO\GIRBOServiceProvider::class,
         App\Crm\ServiceProviders\CrmServiceProvider::class,
         App\Modules\Tasks\ServiceProvider\ServiceProvider::class,
     ])->toArray(),

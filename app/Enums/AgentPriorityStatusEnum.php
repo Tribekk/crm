@@ -11,11 +11,11 @@ use MyCLabs\Enum\Enum;
  * @method static AgentPriorityStatusEnum BASIC()
  * @method static AgentPriorityStatusEnum PREMIUM()
  * @method static AgentPriorityStatusEnum GOLD()
- * 
+ *
  * @method static AgentPriorityStatusEnum from($value)
  *
  * @template T
- * @extends \MyCLabs\Enum\Enum<T>
+ * @extends Enum<T>
  *
  * @package App\Enums
  */

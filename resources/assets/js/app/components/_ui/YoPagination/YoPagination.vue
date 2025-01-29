@@ -1,15 +1,15 @@
 <template>
   <paginate
     v-model="page"
-    @input="updatePage"
-    :pageCount="pageCount"
     :containerClass="'pagination mt-4'"
+    :nextLinkClass="'page-link next'"
+    :nextText="nextText"
     :pageClass="'page-item'"
+    :pageCount="pageCount"
     :pageLinkClass="'page-link'"
     :prevLinkClass="'page-link prev'"
-    :nextLinkClass="'page-link next'"
     :prevText="prevText"
-    :nextText="nextText"
+    @input="updatePage"
   />
 
 </template>

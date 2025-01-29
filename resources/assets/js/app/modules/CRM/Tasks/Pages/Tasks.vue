@@ -2,51 +2,51 @@
   <div class="content">
     <task-dashboards/>
     <smart-filter
-      @change="filterChange"
-      :list="filterList"
-      :disabled="isTaskListLoading"
       ref="smartFilter"
-      name="crm.tasks"
+      :disabled="isTaskListLoading"
+      :list="filterList"
       class="mt-4"
+      name="crm.tasks"
+      @change="filterChange"
     />
     <div class="flex justify-space-between mt-2">
       <div class="flex gap-2">
         <div class="btn-group w-auto">
           <yo-button
-            @click="changeListType('all')"
             :class-list="{'btn-primary' : listType === 'all'}"
             label="Все"
+            @click="changeListType('all')"
           />
           <yo-button
-            @click="changeListType('asResponsible')"
             :class-list="{'btn-primary' : listType === 'asResponsible'}"
             label="Я исполнитель"
+            @click="changeListType('asResponsible')"
           />
           <yo-button
-            @click="changeListType('asAuthor')"
             :class-list="{'btn-primary' : listType === 'asAuthor'}"
             label="Я автор"
+            @click="changeListType('asAuthor')"
           />
         </div>
         <div>
           <div class="btn-group w-auto">
             <yo-button
-              @click="changeViewType('list')"
               :class-list="{'btn-primary' : isListView}"
               label="Список"
+              @click="changeViewType('list')"
             />
             <yo-button
-              @click="changeViewType('calendar-month')"
               :class-list="{'btn-primary' : isMonthCalendarView}"
               label="Месяц"
+              @click="changeViewType('calendar-month')"
             />
           </div>
         </div>
       </div>
 
       <yo-button
-        @click="showAddTaskModal"
         label="Добавить задачу"
+        @click="showAddTaskModal"
       />
     </div>
 
@@ -258,7 +258,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .dashboard {
   .dashboard-item {
     min-height: 300px;

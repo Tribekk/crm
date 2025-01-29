@@ -2,6 +2,7 @@
 
 namespace App\Models\Casts\Contracts;
 
+use BackedEnum;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Database\Eloquent\Model;
 use MyCLabs\Enum\Enum;
@@ -16,10 +17,10 @@ class AbstractCastEnum implements CastsAttributes
     protected string $castClass;
 
     /**
-     * @param Model $model
-     * @param string                              $key
-     * @param mixed                               $value
-     * @param array                               $attributes
+     * @param Model  $model
+     * @param string $key
+     * @param mixed  $value
+     * @param array  $attributes
      *
      * @return mixed
      */
@@ -33,20 +34,20 @@ class AbstractCastEnum implements CastsAttributes
     }
 
     /**
-     * @param Model $model
-     * @param string                              $key
-     * @param mixed                               $value
-     * @param array                               $attributes
+     * @param Model  $model
+     * @param string $key
+     * @param mixed  $value
+     * @param array  $attributes
      *
      * @return mixed
      */
     public function set($model, string $key, $value, array $attributes): mixed
     {
         if ($value instanceof $this->castClass) {
-            if (is_a($value, Enum::class)){
+            if (is_a($value, Enum::class)) {
                 return $value->getValue();
             }
-            if (is_a($value,\BackedEnum::class)){
+            if (is_a($value, BackedEnum::class)) {
                 return $value->value;
             }
         }

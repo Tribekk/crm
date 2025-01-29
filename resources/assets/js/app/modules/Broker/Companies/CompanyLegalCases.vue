@@ -66,17 +66,17 @@
         <div>
           <div class="radio-group-switch">
             <div class="radio-group">
-              <input v-model="filter.role" value="all" type="radio" id="option-all"
-                     name="selector">
-              <label for="option-all" class="radio-group-switch-label">Все дела</label>
+              <input id="option-all" v-model="filter.role" name="selector" type="radio"
+                     value="all">
+              <label class="radio-group-switch-label" for="option-all">Все дела</label>
 
-              <input v-model="filter.role" value="defendant" type="radio" id="option-defendant"
-                     name="selector">
-              <label for="option-defendant" class="radio-group-switch-label">Ответчик</label>
+              <input id="option-defendant" v-model="filter.role" name="selector" type="radio"
+                     value="defendant">
+              <label class="radio-group-switch-label" for="option-defendant">Ответчик</label>
 
-              <input v-model="filter.role" value="plaintiff" type="radio" id="option-plaintiff"
-                     name="selector">
-              <label for="option-plaintiff" class="radio-group-switch-label">Истец</label>
+              <input id="option-plaintiff" v-model="filter.role" name="selector" type="radio"
+                     value="plaintiff">
+              <label class="radio-group-switch-label" for="option-plaintiff">Истец</label>
             </div>
           </div>
         </div>
@@ -112,7 +112,7 @@
               <tr :key="i">
                 <td>
                   <div>
-                    <a :href="item.link" target="_blank" class="text-warning">{{ item.number }}</a>
+                    <a :href="item.link" class="text-warning" target="_blank">{{ item.number }}</a>
                   </div>
                   <div class="my-2">от {{ item.date | dateFormat }}</div>
                   <div class="font-light text-base text-gray-700 mt-2">

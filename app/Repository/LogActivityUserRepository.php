@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use App\Models\User;
 use App\Models\LogFiling;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Spatie\Activitylog\Models\Activity;
-use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * Class LogActivityUserRepository
@@ -20,7 +18,7 @@ class LogActivityUserRepository extends BaseAbstract
     /**
      * AgentRepository constructor.
      *
-     * @param null|\Spatie\Activitylog\Models\Activity $logFiling
+     * @param null|Activity $logFiling
      */
     public function __construct(Activity $logFiling = null)
     {
@@ -29,19 +27,19 @@ class LogActivityUserRepository extends BaseAbstract
         }
         parent::__construct($logFiling);
     }
-    
-    
+
+
     /**
      * Получение списка заявок для клиента/агента
      *
      * @param array $request
      *
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     * @return LengthAwarePaginator
      */
     public function allByFilter(array $request)
     {
         $this->query->with('causer');
-        
+
         //$this->query->leftJoin('users', 'users.id', '=', 'activity_log.causer_id');
         if (!empty($request['filter']['causerId'])) {
             $this->query->where('activity_log.causer_id', $request['filter']['causerId']);
@@ -54,7 +52,7 @@ class LogActivityUserRepository extends BaseAbstract
                 }
             );
         }
-        
+
         if (!empty($request['filter']['subjectId'])) {
             $this->query->where('activity_log.subject_id', $request['filter']['subjectId']);
         }
@@ -72,7 +70,7 @@ class LogActivityUserRepository extends BaseAbstract
         } else {
             $this->query->orderBy('id', 'desc');
         }
-        
+
         return $this->query->paginate($request['itemsPerPage'] ?? 10, ['*'], 'page', $request['page'] ?? 1);
     }
 }

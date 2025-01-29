@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Entity;
 
-use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -23,7 +22,7 @@ class InnRequest extends FormRequest
     {
         return true;
     }
-    
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -32,8 +31,8 @@ class InnRequest extends FormRequest
     public function rules()
     {
         return [
-            'inn' => ['required','string','regex:/^([\d]{10})$|^([\d]{12})$/i'],
+            'inn' => ['required', 'string', 'regex:/^([\d]{10})$|^([\d]{12})$/i'],
         ];
     }
-    
+
 }

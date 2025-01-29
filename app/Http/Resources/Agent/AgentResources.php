@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Agent;
 
-use App\Http\Resources\User\UserResources;
 use App\Http\Resources\Manager\ManagerResources;
+use App\Http\Resources\User\UserResources;
+use App\Models\AgentUser;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -13,7 +15,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Информация о агенте
  *
- * @mixin \App\Models\AgentUser
+ * @mixin AgentUser
  *
  * @package App\Http\Resources\Agent
  * @author  yzen.dev
@@ -21,7 +23,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class AgentResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
@@ -41,9 +43,9 @@ class AgentResources extends JsonResource
             'address' => $this->entity->address,
             'bankBik' => $this->bank_bik,
             'bankName' => $this->bank_name,
-            'accountNumber' => $this->account_number ,
+            'accountNumber' => $this->account_number,
             'bankAccountNumber' => $this->bank_account_number,
-            'taxationSystem' => $this->taxation_system ,
+            'taxationSystem' => $this->taxation_system,
             'fio' => $this->fio,
             'firstName' => $this->first_name,
             'lastName' => $this->last_name,

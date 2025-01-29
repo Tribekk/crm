@@ -13,15 +13,6 @@ class AmoCrmMapper
     public static function getStatus(BoardType $type, int $amoCrmId): LeadState|ActiveClientState|InactiveClientState|null
     {
         return match ($type) {
-            BoardType::LEADS => match ($amoCrmId) {
-                61223742 => LeadState::UNSORTED,
-                61158326 => LeadState::CALLBACK,
-                61158330 => LeadState::INITIAL_DOCUMENTS_REQUEST,
-                142 => LeadState::HIGH_GRADE,
-                143 => LeadState::LOW_GRADE,
-                72380042 => LeadState::UPLOADING,
-                default => null
-            },
             BoardType::ACTIVE_CLIENTS => match ($amoCrmId) {
                 37812307 => ActiveClientState::NEW_BID,
                 37812310 => ActiveClientState::DOCUMENTS_REQUESTED,

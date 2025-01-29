@@ -13,7 +13,7 @@ class BoardFactory extends Factory
 
     public function definition(): array
     {
-        $list = [BoardType::ACTIVE_CLIENTS->value, BoardType::LEADS->value, BoardType::INACTIVE_CLIENTS->value];
+        $list = [BoardType::ACTIVE_CLIENTS->value, BoardType::INACTIVE_CLIENTS->value];
         return [
             'title' => $this->faker->company(),
             'type' => $list[array_rand($list)],

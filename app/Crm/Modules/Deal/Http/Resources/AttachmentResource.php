@@ -2,14 +2,14 @@
 
 namespace App\Crm\Modules\Deal\Http\Resources;
 
-use App\Models\Documents\DocumentFile;
+use App\Models\File;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class AttachmentResource extends JsonResource
 {
     public function __construct(
-        private readonly DocumentFile $document
+        private readonly File $document
     )
     {
         parent::__construct($document);

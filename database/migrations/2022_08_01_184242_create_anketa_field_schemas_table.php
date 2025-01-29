@@ -21,7 +21,6 @@ class CreateAnketaFieldSchemasTable extends Migration
             $table->string('bidding_law');
             $table->json('fields')->default('{}');
             $table->json('documents')->default('{}');
-            /** @see \App\Enums\BalancePeriodsEnum */
             $table->json('balance_periods')->default('[]');
             $table->timestamps();
 

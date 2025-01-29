@@ -4,7 +4,6 @@ namespace App\Crm\Enums;
 
 enum ActiveClientState: string implements DealState
 {
-    case NEW_BID = 'NEW_BID';
     case DOCUMENTS_REQUESTED = 'DOCUMENTS_REQUESTED';
     case DOCUMENTS_RECEIVED = 'DOCUMENTS_RECEIVED';
     case ANALYZING_BID = 'ANALYZING_BID';

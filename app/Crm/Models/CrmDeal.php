@@ -12,8 +12,8 @@ use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Department;
-use App\Models\Documents\DocumentFile;
 use App\Models\Entity\Entity;
+use App\Models\File;
 use App\Models\Organization;
 use App\Models\Traits\Taskable;
 use App\Models\User;
@@ -70,7 +70,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmComment>                $comments
  * @property-read Department                            $department
  * @property-read Collection<Task>                      $tasks
- * @property-read Collection<DocumentFile>              $documents
+ * @property-read Collection<File>                      $files
  * @property-read Collection<CrmDealBid>                $bids
  * @property-read Collection<CrmDealAgent>              $dealAgents
  * @property-read CrmDealCommission                     $commission
@@ -148,9 +148,9 @@ class CrmDeal extends Model implements EventableInterface
         return $this->belongsTo(Department::class, 'department_id');
     }
 
-    public function documents(): MorphMany
+    public function files(): MorphMany
     {
-        return $this->morphMany(DocumentFile::class, 'fileable');
+        return $this->morphMany(File::class, 'fileable');
     }
 
     public function bids(): HasMany

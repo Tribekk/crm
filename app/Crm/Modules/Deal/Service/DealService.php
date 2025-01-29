@@ -16,8 +16,8 @@ use App\Crm\Modules\Deal\Events\DealCreated;
 use App\Crm\Modules\Deal\Events\DealUpdated;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\DealRepository;
-use App\Models\Documents\DocumentFile;
-use Illuminate\Support\Facades\File;
+use App\Models\File;
+use Illuminate\Support\Facades\File as SupportFile;
 use Illuminate\Support\Facades\Storage;
 
 readonly class DealService
@@ -135,9 +135,9 @@ readonly class DealService
         foreach ($dto->attachments as $attachment) {
             $location = $this->storage->put($deal->id, $attachment->originalBaseName, $attachment->content);
 
-            $document = new DocumentFile();
+            $document = new File();
             $document->hash = md5(Storage::path($location));
-            $document->name = File::name($location);
+            $document->name = SupportFile::name($location);
             $document->title = $attachment->originalBaseName;
             $document->path = $location;
 
@@ -156,13 +156,13 @@ readonly class DealService
     {
         foreach ($dto->sourceLocations as $location) {
             $sourceLocation = 'file-cloud/company-based/' . $location;
-            $originalBaseName = File::basename($sourceLocation);
+            $originalBaseName = SupportFile::basename($sourceLocation);
 
             $targetLocation = $this->storage->put($deal->id, $originalBaseName, Storage::get($sourceLocation));
 
-            $document = new DocumentFile();
+            $document = new File();
             $document->hash = md5(Storage::path($targetLocation));
-            $document->name = File::name($targetLocation);
+            $document->name = SupportFile::name($targetLocation);
             $document->title = $originalBaseName;
             $document->path = $targetLocation;
 
@@ -181,8 +181,8 @@ readonly class DealService
     {
         foreach ($dto->attachmentIds as $id) {
 
-            /** @var DocumentFile $document */
-            $document = $deal->documents()->find($id);
+            /** @var File $document */
+            $document = $deal->files()->find($id);
 
             if (!$document) {
                 continue;

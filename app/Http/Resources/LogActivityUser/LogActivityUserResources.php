@@ -4,21 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\LogActivityUser;
 
-use App\Enums\BankSlugEnum;
-use App\Enums\BidStatusTitleEnum;
-use App\Models\Bids\Bid;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Class LogActivityUserResources
  *
- * Лог подачи
+ * @package App\Http\Resources\LogActivityUser
  *
- * @mixin \App\Models\Bid
- *
- * @package App\Http\Resources
- * @author  yzen.dev
+ * @author  leliaoff <leliaoff@ya.ru>
  */
 class LogActivityUserResources extends JsonResource
 {
@@ -38,9 +32,6 @@ class LogActivityUserResources extends JsonResource
         }
         if ($this['subject_type'] === 'App\Models\User') {
             $subjectTypeTitle = 'Пользователь';
-        }
-        if ($this['subject_type'] === 'App\Models\Bid') {
-            $subjectTypeTitle = 'Заявка';
         }
         $properties = [];
         if (isset($this['properties']['attributes'])) {
@@ -79,23 +70,14 @@ class LogActivityUserResources extends JsonResource
     /**
      * Получить нормализованное значение
      *
-     * @param string       $key   Ключ атрибута
-     * @param mixed        $value Значение
-     * @param class-string $class Класс
+     * @param string      $key   Ключ атрибута
+     * @param mixed       $value Значение
+     * @param string|null $class Класс
      *
      * @return string
      */
     public function getValue($key, mixed $value, ?string $class): string
     {
-        if ($class === Bid::class) {
-            if ($key === 'status') {
-                return BidStatusTitleEnum::STATUS_MAP[$value] ?? '-';
-            }
-            if ($key === 'bank_slug') {
-                return BankSlugEnum::from($value)->getTitle() ?? '-';
-            }
-        }
-
         if (is_bool($value)) {
             return $value ? 'Да' : 'Нет';
         }

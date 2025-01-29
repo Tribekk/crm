@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\BidProcessingStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -53,7 +52,7 @@ class CreateBidsTable extends Migration
             $table->json('misc')->default('{}')->comment('Различные данные по заявке');
             $table->json('tags')->default('[]')->comment('Тэги');
             $table->json('settings')->default('{}')->comment('Персональные настройки по заявке');
-            $table->enum('processing_status', BidProcessingStatusEnum::toArray())->nullable()->comment('Статус обработки заявки до момента передачи в банк');
+            $table->string('processing_status')->nullable()->comment('Статус обработки заявки до момента передачи в банк');
             $table->boolean('is_multi_bank_master_bid')->default(false)->comment('Является ли заявка мультибанк мастер заявкой');
             $table->boolean('is_detached_from_multi_bank')->default(false)->comment('Была ли заявка отделена от мультибанк мастер заявки');
             $table->tinyInteger('agent_activity')->unsigned()->nullable()->comment('Признак активности агента на момент создания заявки');

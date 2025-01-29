@@ -17,7 +17,7 @@ use App\Crm\Modules\Deal\Dto\SaveDeal\Department;
 use App\Crm\Modules\Deal\Service\DealService;
 use App\Helpers\Yo;
 use App\Models\Contact;
-use App\Models\Documents\DocumentFile;
+use App\Models\File;
 use App\Models\TaskType;
 use App\Models\User;
 use App\Modules\Tasks\Enums\TaskStatus;
@@ -339,11 +339,11 @@ class DealControllerTest extends TestCase
 
         $this->post(route('crm.deal.attachments.add', ['deal' => $deal->id]), $data);
 
-        /** @var DocumentFile $documentFile */
-        $documentFile = DocumentFile::query()->firstWhere('title', 'scan.png');
-        $this->assertNotNull($documentFile);
+        /** @var File $file */
+        $file = File::query()->firstWhere('title', 'scan.png');
+        $this->assertNotNull($file);
 
-        Storage::assertExists(sprintf('deals/%s/%s', $deal->id, $documentFile->basename()));
+        Storage::assertExists(sprintf('deals/%s/%s', $deal->id, $file->basename()));
     }
 
     public function testAddAttachmentsFromCloud(): void
@@ -366,8 +366,8 @@ class DealControllerTest extends TestCase
         $files = Storage::files('deals/' . $deal->id);
         $this->assertNotEmpty($files);
 
-        /** @var Collection<DocumentFile> $documents */
-        $documents = DocumentFile::query()->get();
+        /** @var Collection<File> $documents */
+        $documents = File::query()->get();
         $this->assertTrue($documents->isNotEmpty());
 
         $this->assertDatabaseHas('document_files', ['path' => $files[0]]);
@@ -413,8 +413,8 @@ class DealControllerTest extends TestCase
         $files = Storage::files('deals/' . $deal->id);
         $this->assertNotEmpty($files);
 
-        /** @var Collection<DocumentFile> $documents */
-        $documents = DocumentFile::query()->get();
+        /** @var Collection<File> $documents */
+        $documents = File::query()->get();
         $this->assertTrue($documents->isNotEmpty());
 
         $this->delete(route('crm.deal.attachments.delete', ['deal' => $deal->id]), ['attachmentIds' => $documents->pluck('id')->toArray()]);
@@ -422,8 +422,8 @@ class DealControllerTest extends TestCase
         $files = Storage::files('deals/' . $deal->id);
         $this->assertEmpty($files);
 
-        /** @var Collection<DocumentFile> $documents */
-        $documents = DocumentFile::query()->get();
+        /** @var Collection<File> $documents */
+        $documents = File::query()->get();
         $this->assertTrue($documents->isEmpty());
     }
 }

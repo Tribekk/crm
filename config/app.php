@@ -172,7 +172,6 @@ return [
 
         App\Service\HttpUserAgent\ServiceProvider::class,
         Modules\BidLogger\ServiceProvider::class,
-        App\Source\GIRBO\GIRBOServiceProvider::class,
         App\Crm\ServiceProviders\CrmServiceProvider::class,
         App\Modules\Tasks\ServiceProvider\ServiceProvider::class,
     ])->toArray(),

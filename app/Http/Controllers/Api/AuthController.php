@@ -93,7 +93,6 @@ final class AuthController
                 ]);
             }
             UserEvent::auth($user);
-            BroadcastNotificationService::notificationsNotify($user);
             $request->session()->regenerate();
 
             return ApiResponse::success();

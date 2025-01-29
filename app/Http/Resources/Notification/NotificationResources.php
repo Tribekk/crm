@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Resources\Notification;
 
 use App\Enums\NotificationTagEnum;
-use App\Models\DatabaseNotification;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -15,7 +14,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Информация о уведомление
  *
- * @mixin DatabaseNotification
  * @package App\Http\Resources\Notification
  * @author  yzen.dev
  */
@@ -36,7 +34,6 @@ class NotificationResources extends JsonResource
             'type' => $this->data['type'] ?? null,
             'action' => $this->data['action'] ?? null,
             'meta' => $this->data['meta'] ?? null,
-            'tag' => NotificationTagEnum::getTagByNotification($this->type),
             'createdAt' => Carbon::parse($this->created_at)->format('Y-m-d H:i:s'),
             'readAt' => $this->read_at,
         ];

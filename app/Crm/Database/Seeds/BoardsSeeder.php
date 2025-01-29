@@ -12,7 +12,6 @@ class BoardsSeeder extends Seeder
     public function run(): void
     {
         $data = [
-            ['type' => BoardType::LEADS, 'title' => BoardType::LEADS->getTitle()],
             ['type' => BoardType::ACTIVE_CLIENTS, 'title' => BoardType::ACTIVE_CLIENTS->getTitle()],
             ['type' => BoardType::INACTIVE_CLIENTS, 'title' => BoardType::INACTIVE_CLIENTS->getTitle()],
         ];

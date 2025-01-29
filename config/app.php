@@ -171,7 +171,6 @@ return [
         App\Providers\RouteServiceProvider::class,
 
         App\Service\HttpUserAgent\ServiceProvider::class,
-        Modules\BidLogger\ServiceProvider::class,
         App\Crm\ServiceProviders\CrmServiceProvider::class,
         App\Modules\Tasks\ServiceProvider\ServiceProvider::class,
     ])->toArray(),

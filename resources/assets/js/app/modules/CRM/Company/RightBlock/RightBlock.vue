@@ -128,7 +128,6 @@
 import YoText from "@app/components/_ui/YoText.vue";
 import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
-import SvgSend from "@app/components/svg/SvgSend.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
@@ -136,7 +135,7 @@ import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 
 export default {
   name: "RightBlock",
-  components: {YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText},
+  components: {YoGroupedSelect, DateTime, YoSelect, YoText},
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')

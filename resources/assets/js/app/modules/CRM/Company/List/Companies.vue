@@ -142,7 +142,6 @@ import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
-import SvgUserPlus from "@app/components/svg/SvgUserPlus.vue";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 
 export default {
@@ -175,7 +174,6 @@ export default {
   },
   components: {
     ViewStyle,
-    SvgUserPlus,
     SmartFilter,
     YoNumberItemsPerPage, YoPagination, LineLoader
   },

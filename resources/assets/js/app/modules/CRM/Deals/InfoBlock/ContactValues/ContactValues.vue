@@ -28,11 +28,8 @@
 </template>
 <script>
 
-import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
-
 export default {
   name: "ContactValues",
-  components: {SvgXCircle},
   props: {
     contact: {
       required: true,

@@ -45,9 +45,7 @@
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
-import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
-import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import {mapGetters} from "vuex";
 import MainSection from "@app/modules/CRM/Company/LeftBlock/MainSection.vue";
 import DealsSection from "@app/modules/CRM/Company/LeftBlock/DealsSection.vue";
@@ -57,9 +55,7 @@ export default {
   components: {
     DealsSection,
     MainSection,
-    SvgMoreHorizontal,
     YoSelect,
-    SvgShare,
     YoOgrn,
     YoGroupedSelect,
     ContactValues

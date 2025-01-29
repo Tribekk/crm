@@ -41,11 +41,10 @@
 import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 import _ from 'lodash';
-import SvgUpload from "@app/components/svg/SvgUpload.vue";
 
 export default {
   name: "YoFile",
-  components: {SvgUpload, Loader},
+  components: {Loader},
   mixins: [propsMixin, slotMixin],
   props: {
     value: {

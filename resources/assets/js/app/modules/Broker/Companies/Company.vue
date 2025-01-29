@@ -12,237 +12,237 @@
           <div class="box flex flex-col">
             <div class="xl:flex flex-col p-3">
               <router-link
-                :to="{name:'broker-company-data'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.main, 'cursor-default': loading.main}"
+                :to="{name:'broker-company-data'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-home mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-home mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Главная</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.main"/>
+                  <i v-if="loading.main" class="pi pi-refresh"/>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-balance'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.balance, 'cursor-default': loading.balance}"
+                :to="{name:'broker-company-balance'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-money-bill mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-money-bill mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Финансы</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.balance"/>
+                  <i v-if="loading.balance" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ balancesCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-tax'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.tax, 'cursor-default': loading.tax}"
+                :to="{name:'broker-company-tax'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-wallet mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-wallet mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Налоги</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.tax"/>
+                  <i v-if="loading.tax" class="pi pi-refresh"/>
                   <span v-else :class="taxCountStyle">
                     {{ taxCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-founders'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.founders, 'cursor-default': loading.founders}"
+                :to="{name:'broker-company-founders'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-users mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-users mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Учредители</div>
                 <div class=" ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.founders"/>
+                  <i v-if="loading.founders" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ foundersCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-licenses'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.licenses, 'cursor-default': loading.licenses}"
+                :to="{name:'broker-company-licenses'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-briefcase mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-briefcase mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Лицензии</div>
                 <div class=" ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.licenses"/>
+                  <i v-if="loading.licenses" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ licensesCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-okved'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.main, 'cursor-default': loading.main}"
+                :to="{name:'broker-company-okved'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-building mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-building mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Виды деятельности</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.main"/>
+                  <i v-if="loading.main" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ additionalOkvedCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-contacts'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.contacts, 'cursor-default': loading.contacts}"
+                :to="{name:'broker-company-contacts'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-id-card mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-id-card mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Контакты</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.contacts"/>
+                  <i v-if="loading.contacts" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ contactsCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-directors'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.directors, 'cursor-default': loading.directors}"
+                :to="{name:'broker-company-directors'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-user mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-user mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Исполнительный орган</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.directors"/>
+                  <i v-if="loading.directors" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ directorsCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-contracts'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.contracts, 'cursor-default': loading.contracts}"
+                :to="{name:'broker-company-contracts'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-file mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-file mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Контракты</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.contracts"/>
+                  <i v-if="loading.contracts" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ contractsCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-bank-registry'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.bankRegistry, 'cursor-default': loading.bankRegistry}"
+                :to="{name:'broker-company-bank-registry'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-info-circle mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-info-circle mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Реестр БГ и кредитов</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.bankRegistry"/>
+                  <i v-if="loading.bankRegistry" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ bankRegistryCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-msp-supports'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.mspSupports, 'cursor-default': loading.mspSupports}"
+                :to="{name:'broker-company-msp-supports'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-heart mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-heart mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Поддержка МСП</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.mspSupports"/>
+                  <i v-if="loading.mspSupports" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ supportsCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-rnp'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.rnp, 'cursor-default': loading.rnp}"
+                :to="{name:'broker-company-rnp'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-thumbs-down mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-thumbs-down mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">РНП</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.rnp"/>
+                  <i v-if="loading.rnp" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ rnpRegistryCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-legal-cases'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.legalCases, 'cursor-default': loading.legalCases}"
+                :to="{name:'broker-company-legal-cases'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-verified mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-verified mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Арбитражные дела</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.legalCases"/>
+                  <i v-if="loading.legalCases" class="pi pi-refresh"/>
                   <span v-else :class="legalCasesStyle">
                     {{ legalCasesCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-account-suspensions'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.accountSuspensions, 'cursor-default': loading.accountSuspensions}"
+                :to="{name:'broker-company-account-suspensions'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-times-circle mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-times-circle mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Приостановки по счетам</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.accountSuspensions"/>
+                  <i v-if="loading.accountSuspensions" class="pi pi-refresh"/>
                   <span v-else :class="accountSuspensionsStyle">
                     {{ accountSuspensionsCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-federal-messages'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.federalMessages, 'cursor-default': loading.federalMessages}"
+                :to="{name:'broker-company-federal-messages'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-paperclip mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-paperclip mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Сообщения Федресурса</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.federalMessages"/>
+                  <i v-if="loading.federalMessages" class="pi pi-refresh"/>
                   <span v-else :class="federalMessagesStyle">
                     {{ federalMessagesCount }}
                   </span>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-events'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.events, 'cursor-default': loading.events}"
+                :to="{name:'broker-company-events'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-book mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-book mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">История изменений</div>
                 <div class="ml-2  mt-1 inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.events"/>
+                  <i v-if="loading.events" class="pi pi-refresh"/>
                   <span v-else class="badge badge-secondary  item-count">
                     {{ eventsCount }}
                   </span>
@@ -250,27 +250,27 @@
               </router-link>
               <router-link
                 v-if="companyData.seller.wildberries"
-                :to="{name:'broker-company-seller'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.sellers, 'cursor-default': loading.sellers}"
+                :to="{name:'broker-company-seller'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-credit-card mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-credit-card mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Селлер</div>
                 <div class="ml-2  mt-1 inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.sellers"/>
+                  <i v-if="loading.sellers" class="pi pi-refresh"/>
                 </div>
               </router-link>
               <router-link
-                :to="{name:'broker-company-scoring'}"
                 :activeClass="'box-active-menu-item'"
-                class="px-3 py-2 text-black nowrap"
                 :class="{'text-gray-300': loading.scoring, 'cursor-default': loading.scoring}"
+                :to="{name:'broker-company-scoring'}"
+                class="px-3 py-2 text-black nowrap"
               >
-                <i class="pi pi-shield mr-2 inline-block vertical-align-middle" />
+                <i class="pi pi-shield mr-2 inline-block vertical-align-middle"/>
                 <div class="mt-1 inline-block vertical-align-middle">Скоринг</div>
                 <div class="ml-2  inline-block vertical-align-middle">
-                  <i class="pi pi-refresh" v-if="loading.scoring"/>
+                  <i v-if="loading.scoring" class="pi pi-refresh"/>
                   <span v-else :class="scoringCountStyle">
                     {{ scoringCount }}
                   </span>
@@ -279,7 +279,7 @@
             </div>
           </div>
           <div class="mt-4 text-right">
-            <button @click="toCreateBid" class="button-shaking btn btn-success text-2xl font-medium">
+            <button class="button-shaking btn btn-success text-2xl font-medium" @click="toCreateBid">
               Создать заявку
             </button>
           </div>
@@ -303,7 +303,7 @@
               </div>
             </div>
           </div>
-          <router-view :loading="loading" :company="companyData"/>
+          <router-view :company="companyData" :loading="loading"/>
         </div>
       </div>
     </div>
@@ -673,7 +673,7 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .dashboard-title {
   text-align: left;
   margin: 0;
@@ -692,6 +692,7 @@ export default {
   animation-timing-function: linear;
   animation-direction: reverse;
 }
+
 .item-count {
   display: inline-block;
   width: 24px;

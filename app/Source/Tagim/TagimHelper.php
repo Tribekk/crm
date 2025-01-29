@@ -15,6 +15,7 @@ class TagimHelper
 {
     /**
      * Относится ли заявка к ФКР
+     *
      * @param string $numberPurchase
      *
      * @return bool
@@ -23,7 +24,7 @@ class TagimHelper
     {
         return stripos($numberPurchase, 'fkr') !== false;
     }
-    
+
     /**
      * Получение номера закупки
      *
@@ -37,12 +38,12 @@ class TagimHelper
     {
         // Если есть параметр regNumber, вернем его значение
         if (strpos($string, 'regNumber=') != 0) return Str::between($string, 'regNumber=', '&');
-        
+
         // Иначе если есть - вернем номер из 8 и более символов
         $matches = [];
         preg_match('/\d{8,}/', $string, $matches);
         if (count($matches) > 0) return $matches[0];
-        
+
         return null;
     }
 }

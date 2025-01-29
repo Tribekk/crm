@@ -7,7 +7,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Source+Code+Pro:300,600|Titillium+Web:400,600,700" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Source+Code+Pro:300,600|Titillium+Web:400,600,700"
+        rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{{ l5_swagger_asset($documentation, 'swagger-ui.css') }}">
     <style>
         html {
@@ -261,77 +263,77 @@
 <script src="{{ l5_swagger_asset($documentation, 'swagger-ui-bundle.js') }}"></script>
 <script src="{{ l5_swagger_asset($documentation, 'swagger-ui-standalone-preset.js') }}"></script>
 <script>
-window.onload = function() {
-  // Build a system
-  const ui = SwaggerUIBundle({
-    dom_id: '#swagger-ui',
+    window.onload = function () {
+        // Build a system
+        const ui = SwaggerUIBundle({
+            dom_id: '#swagger-ui',
 
-    url: "{!! $urlToDocs !!}",
-    operationsSorter: {!! isset($operationsSorter) ? '"' . $operationsSorter . '"' : 'null' !!},
-    configUrl: {!! isset($configUrl) ? '"' . $configUrl . '"' : 'null' !!},
-    validatorUrl: {!! isset($validatorUrl) ? '"' . $validatorUrl . '"' : 'null' !!},
+            url: "{!! $urlToDocs !!}",
+            operationsSorter: {!! isset($operationsSorter) ? '"' . $operationsSorter . '"' : 'null' !!},
+            configUrl: {!! isset($configUrl) ? '"' . $configUrl . '"' : 'null' !!},
+            validatorUrl: {!! isset($validatorUrl) ? '"' . $validatorUrl . '"' : 'null' !!},
 
-    requestInterceptor: function(request) {
-      request.headers['X-CSRF-TOKEN'] = '{{ csrf_token() }}';
-      return request;
-    },
+            requestInterceptor: function (request) {
+                request.headers['X-CSRF-TOKEN'] = '{{ csrf_token() }}';
+                return request;
+            },
 
-    presets: [
-      SwaggerUIBundle.presets.apis,
-      SwaggerUIStandalonePreset,
-    ],
+            presets: [
+                SwaggerUIBundle.presets.apis,
+                SwaggerUIStandalonePreset,
+            ],
 
-    plugins: [
-      SwaggerUIBundle.plugins.DownloadUrl,
-    ],
-    layout: 'BaseLayout',
+            plugins: [
+                SwaggerUIBundle.plugins.DownloadUrl,
+            ],
+            layout: 'BaseLayout',
 
-    withCredentials: true, // Включение CORS
-    //docExpansion: 'none', // Подефолту все разделы свернуты
-    deepLinking: true, // Привязка раздела к роуту.
-    displayOperationId: true, // Отображение наименования метода
-    filter: true,
-    showCommonExtensions: true,
-    requestSnippetsEnabled: true,
-    syntaxHighlight: {
-      activate: true,
-      theme: 'tomorrow-night',
-    },
+            withCredentials: true, // Включение CORS
+            //docExpansion: 'none', // Подефолту все разделы свернуты
+            deepLinking: true, // Привязка раздела к роуту.
+            displayOperationId: true, // Отображение наименования метода
+            filter: true,
+            showCommonExtensions: true,
+            requestSnippetsEnabled: true,
+            syntaxHighlight: {
+                activate: true,
+                theme: 'tomorrow-night',
+            },
 
-    onComplete: (swaggerApi, swaggerUi) => {
-      const opperations = ui.specSelectors.taggedOperations().toJS()
-      let menu='';
-      Object.keys(opperations).forEach(key=>{
-        let subLinks='';
-        Object.keys(opperations[key].operations).forEach(item=>{
-          subLinks +='<li id="tag'+key+opperations[key].operations[item].operation.operationId+'"><a>'+opperations[key].operations[item].operation.summary+'</a></li>'
-        })
-        menu += '<li class="sub-menu" id="tag'+key+'"><a>'+key+'</a> <ul>'+subLinks+'</ul></li>'
+            onComplete: (swaggerApi, swaggerUi) => {
+                const opperations = ui.specSelectors.taggedOperations().toJS()
+                let menu = '';
+                Object.keys(opperations).forEach(key => {
+                    let subLinks = '';
+                    Object.keys(opperations[key].operations).forEach(item => {
+                        subLinks += '<li id="tag' + key + opperations[key].operations[item].operation.operationId + '"><a>' + opperations[key].operations[item].operation.summary + '</a></li>'
+                    })
+                    menu += '<li class="sub-menu" id="tag' + key + '"><a>' + key + '</a> <ul>' + subLinks + '</ul></li>'
 
-      })
+                })
 
-      document.getElementById('menuList').innerHTML = menu;
+                document.getElementById('menuList').innerHTML = menu;
 
-      Object.keys(opperations).forEach(key=>{
-        document.getElementById('tag'+key).onclick=()=>{
-          //document.getElementById('menuList').classList.ha('active');
-          document.getElementById('tag'+key).classList.add('active');
-          window.ui.layoutActions.show(["operations-tag", key],true)
-          window.ui.layoutActions.scrollToElement(document.getElementById('operations-tag-'+key))
-        };
-        Object.keys(opperations[key].operations).forEach(item=>{
-          document.getElementById('tag'+key+opperations[key].operations[item].operation.operationId).onclick=()=>{
-            window.ui.layoutActions.show(["operations", key,opperations[key].operations[item].operation.operationId],true)
-            window.ui.layoutActions.scrollToElement( document.getElementById('operations-'+key+'-'+opperations[key].operations[item].operation.operationId))
-          };
-        })
-      })
-    },
-  });
+                Object.keys(opperations).forEach(key => {
+                    document.getElementById('tag' + key).onclick = () => {
+                        //document.getElementById('menuList').classList.ha('active');
+                        document.getElementById('tag' + key).classList.add('active');
+                        window.ui.layoutActions.show(["operations-tag", key], true)
+                        window.ui.layoutActions.scrollToElement(document.getElementById('operations-tag-' + key))
+                    };
+                    Object.keys(opperations[key].operations).forEach(item => {
+                        document.getElementById('tag' + key + opperations[key].operations[item].operation.operationId).onclick = () => {
+                            window.ui.layoutActions.show(["operations", key, opperations[key].operations[item].operation.operationId], true)
+                            window.ui.layoutActions.scrollToElement(document.getElementById('operations-' + key + '-' + opperations[key].operations[item].operation.operationId))
+                        };
+                    })
+                })
+            },
+        });
 
-  window.ui = ui;
+        window.ui = ui;
 
-};
+    };
 </script>
 </body>
 

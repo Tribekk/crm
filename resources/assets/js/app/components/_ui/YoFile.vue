@@ -5,40 +5,40 @@
   >
     <button
       v-if="!loading"
-      @click="choose"
       :class="resultClass"
       class="btn"
+      @click="choose"
     >
-      <i class="pi pi-upload mr-3" />
+      <i class="pi pi-upload mr-3"/>
       <slot>
         {{ label }}
       </slot>
       <input
-        v-bind="$attrs"
+        ref="fileInput"
         v-tooltip="tooltip"
-        @change="change"
+        :accept="accept"
         :disabled="isDisabled"
         :multiple="multiple"
-        :accept="accept"
-        ref="fileInput"
-        type="file"
         class="hidden"
+        type="file"
+        v-bind="$attrs"
+        @change="change"
       >
     </button>
     <label
       v-else
-      @click="$emit('click')"
       :class="resultClass"
       class="btn"
+      @click="$emit('click')"
     >
-      <loader mode="mode_block" height="25" width="25" class="mr-2"/>
+      <loader class="mr-2" height="25" mode="mode_block" width="25"/>
       Загрузка
     </label>
   </div>
 </template>
 
 <script>
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 import _ from 'lodash';
 import SvgUpload from "@app/components/svg/SvgUpload.vue";

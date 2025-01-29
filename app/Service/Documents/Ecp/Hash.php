@@ -2,10 +2,10 @@
 
 namespace App\Service\Documents\Ecp;
 
-use Illuminate\Support\Facades\Log;
-use RuntimeException;
 use App\Service\Ecp\DTO\ExecResult;
-use ClassTransformer\ClassTransformer;
+use ClassTransformer\Exceptions\ClassNotFoundException;
+use ReflectionException;
+use RuntimeException;
 
 /**
  * Class Hash
@@ -43,8 +43,8 @@ class Hash
      * @param string $algorithm
      *
      * @return string
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
+     * @throws ReflectionException
      */
     public function make(string $content, string $algorithm = self::GR3411_2012_256): string
     {
@@ -69,12 +69,41 @@ class Hash
     }
 
     /**
+     * Проверка пути к cpverify
+     */
+    private function validateCpVerifyExists(): void
+    {
+        if (empty($this->cpVerifyPath)) {
+            throw new RuntimeException('Не задан путь до cpverify');
+        }
+    }
+
+    /**
+     * @param string $cmd
+     *
+     * @return ExecResult
+     * @throws ClassNotFoundException
+     * @throws ReflectionException
+     */
+    private function executeCmd(string $cmd): ExecResult
+    {
+        ob_start();
+        exec($cmd, $output, $exitCode);
+        ob_end_clean();
+
+        $result = new ExecResult();
+        $result->output = $output;
+        $result->exitCode = $exitCode;
+        return $result;
+    }
+
+    /**
      * @param string $path - абсолютный путь
      * @param string $algorithm
      *
      * @return string
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
+     * @throws ReflectionException
      */
     public function makeFromFile(string $path, string $algorithm = self::GR3411_2012_256): string
     {
@@ -96,34 +125,5 @@ class Hash
 
         # Если выполнено успешно, хеш будет первым элементом массива
         return $execResult->output[0];
-    }
-
-    /**
-     * Проверка пути к cpverify
-     */
-    private function validateCpVerifyExists(): void
-    {
-        if (empty($this->cpVerifyPath)) {
-            throw new RuntimeException('Не задан путь до cpverify');
-        }
-    }
-
-    /**
-     * @param string $cmd
-     *
-     * @return \App\Service\Ecp\DTO\ExecResult
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
-     */
-    private function executeCmd(string $cmd): ExecResult
-    {
-        ob_start();
-        exec($cmd, $output, $exitCode);
-        ob_end_clean();
-
-        $result = new ExecResult();
-        $result->output = $output;
-        $result->exitCode = $exitCode;
-        return $result;
     }
 }

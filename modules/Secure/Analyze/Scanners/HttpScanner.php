@@ -2,16 +2,21 @@
 
 namespace Modules\Secure\Analyze\Scanners;
 
-use Throwable;
+use Exception;
 use GuzzleHttp\Client;
+use GuzzleHttp\Excep;
+use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Promise\Utils;
 use GuzzleHttp\TransferStats;
-use Modules\Secure\Analyze\ScannedRoute;
-use Modules\Secure\Analyze\Dto\UploadFile;
+use Illuminate\Config\Repository;
+use Illuminate\Contracts\Foundation\Application;
+use JsonException;
 use Modules\Secure\Analyze\Dto\RequestState;
+use Modules\Secure\Analyze\ScannedRoute;
 use Modules\Secure\Analyze\ScannedRouteCollection;
 use Modules\Secure\Analyze\Scanners\HttpFaker\HttpFaker;
 use Modules\Secure\Analyze\Scanners\HttpFaker\RequestFake;
+use Throwable;
 
 /**
  * Class HttpScanner
@@ -21,7 +26,7 @@ use Modules\Secure\Analyze\Scanners\HttpFaker\RequestFake;
 class HttpScanner
 {
     /**
-     * @var null|string|\Illuminate\Config\Repository|\Illuminate\Contracts\Foundation\Application|mixed
+     * @var null|string|Repository|Application|mixed
      */
     private ?string $host;
     /**
@@ -29,20 +34,20 @@ class HttpScanner
      */
     private array $tokens;
     /**
-     * @var array|\Illuminate\Config\Repository|\Illuminate\Contracts\Foundation\Application|mixed
+     * @var array|Repository|Application|mixed
      */
     private array $users;
-    
+
     /**
      * @var int
      */
     private int $index = 0;
-    
+
     /**
-     * @var \Modules\Secure\Analyze\Scanners\HttpFaker\HttpFaker
+     * @var HttpFaker
      */
     private HttpFaker $httpFaker;
-    
+
     /**
      *
      */
@@ -52,49 +57,12 @@ class HttpScanner
         $this->host = config('scanner.host');
         $this->users = config('scanner.users') ?? [];
     }
-    
+
     /**
-     * @return void
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \JsonException
-     */
-    protected function setUp(): void
-    {
-        if (empty($this->users)) {
-            return;
-        }
-        
-        $loginKey = config('scanner.credentials_keys.login') ?? 'login';
-        $passwordKey = config('scanner.credentials_keys.password') ?? 'password';
-        
-        foreach ($this->users as $slug => $credentials) {
-            if (isset($credentials['guest'])) {
-                $this->tokens[$slug] = null;
-                continue;
-            }
-            
-            $client = new Client();
-            $request = $client->request('POST', $this->host . 'api/v1/auth/login', [
-                'exceptions' => false, 'http_errors' => false,
-                'json' => [
-                    $loginKey => $credentials['login'],
-                    $passwordKey => $credentials['password'],
-                ],
-            ]);
-            $response = json_decode($request->getBody()->getContents(), false, 512, JSON_THROW_ON_ERROR);
-            
-            $this->tokens[$slug] = $response->data->token;
-        }
-        
-        dump('Credentials: ');
-        dump($this->tokens);
-    }
-    
-    /**
-     * @param \Modules\Secure\Analyze\ScannedRouteCollection $routeCollection
+     * @param ScannedRouteCollection $routeCollection
      *
-     * @return \Modules\Secure\Analyze\ScannedRouteCollection
-     * @throws \GuzzleHttp\Excep]tion\GuzzleException|\JsonException
+     * @return ScannedRouteCollection
+     * @throws Excep]tion\GuzzleException|\JsonException
      */
     public function scan(ScannedRouteCollection $routeCollection): ScannedRouteCollection
     {
@@ -104,52 +72,89 @@ class HttpScanner
         return $routeCollection
             ->map(fn($route) => $this->secure($route));
     }
-    
+
+    /**
+     * @return void
+     * @throws GuzzleException
+     * @throws JsonException
+     */
+    protected function setUp(): void
+    {
+        if (empty($this->users)) {
+            return;
+        }
+
+        $loginKey = config('scanner.credentials_keys.login') ?? 'login';
+        $passwordKey = config('scanner.credentials_keys.password') ?? 'password';
+
+        foreach ($this->users as $slug => $credentials) {
+            if (isset($credentials['guest'])) {
+                $this->tokens[$slug] = null;
+                continue;
+            }
+
+            $client = new Client();
+            $request = $client->request('POST', $this->host . 'api/v1/auth/login', [
+                'exceptions' => false, 'http_errors' => false,
+                'json' => [
+                    $loginKey => $credentials['login'],
+                    $passwordKey => $credentials['password'],
+                ],
+            ]);
+            $response = json_decode($request->getBody()->getContents(), false, 512, JSON_THROW_ON_ERROR);
+
+            $this->tokens[$slug] = $response->data->token;
+        }
+
+        dump('Credentials: ');
+        dump($this->tokens);
+    }
+
     /**
      * asd
      *
      * @param ScannedRoute $route
      *
      * @return ScannedRoute|null
-     * @throws \Exception
+     * @throws Exception
      */
     protected function secure(ScannedRoute $route): ?ScannedRoute
     {
         if (empty($this->tokens)) {
             return $route;
         }
-        
+
         $request = $this->httpFaker->prepareFakeData($route);
-        
+
         $route->withHttp = true;
         try {
             $this->sendRequests($route, $request);
             sleep(1);
-        } catch (Throwable  $e){
+        } catch (Throwable  $e) {
             dump('-----------------------');
             dump($route->finalUri);
             dump($e->getMessage());
             dump('-----------------------');
         }
-        
+
         return $route;
     }
-    
+
     /**
-     * @param \Modules\Secure\Analyze\ScannedRoute $route
-     * @param \Modules\Secure\Analyze\Scanners\HttpFaker\RequestFake $request
+     * @param ScannedRoute $route
+     * @param RequestFake  $request
      *
      * @return void
-     * @throws \JsonException
+     * @throws JsonException
      */
     private function sendRequests(ScannedRoute $route, RequestFake $request): void
     {
         $route->finalUri = $this->host . $request->uri;
         $route->sendData = json_encode($request->body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         dump(++$this->index . ') ' . $route->getTypeRequest() . ': ' . $route->uri . ' -> ' . $route->finalUri);
-        
+
         $client = new Client(['base_uri' => $this->host]);
-        
+
         $times = [];
         $promises = [];
         foreach ($this->tokens as $slug => $token) {
@@ -161,20 +166,20 @@ class HttpScanner
                     $times[$slug] = $stats->getTransferTime();
                 },
             ];
-            
+
             if ($token) {
                 $header['headers'] = ['Authorization' => 'Bearer ' . $token];
             }
-            
+
             $promises[$slug] = $client->requestAsync(
                 $route->getTypeRequest(),
                 $route->finalUri,
                 $header
             );
         }
-        
+
         $responses = Utils::settle($promises)->wait();
-        
+
         foreach ($this->tokens as $slug => $token) {
             dump($slug . ' - code ' . $responses[$slug]['value']->getStatusCode());
             $route->requests[$slug] = new RequestState(
@@ -183,7 +188,7 @@ class HttpScanner
                 $responses[$slug]['state'] === 'fulfilled' ? $responses[$slug]['value']->getBody()->getContents() : 'empty'
             );
         }
-        
+
         // validate status response by role
         foreach ($route->requests as $slug => $response) {
             if (empty($route->action->roles)) {

@@ -2,8 +2,8 @@
 
 namespace App\Service\Bid\Periods;
 
-use Carbon\Carbon;
 use App\Enums\BalancePeriodsEnum;
+use Carbon\Carbon;
 use Symfony\Component\Console\Exception\RuntimeException;
 
 /**
@@ -12,7 +12,7 @@ use Symfony\Component\Console\Exception\RuntimeException;
 class PeriodManager
 {
     /**
-     * @param null|\Carbon\Carbon|string $date
+     * @param null|Carbon|string $date
      */
     public function __construct(private Carbon|string|null $date = null)
     {
@@ -45,6 +45,89 @@ class PeriodManager
             BalancePeriodsEnum::LAST_YEAR_SUB_3 => $this->subYears(3),
             BalancePeriodsEnum::LAST_YEAR_SUB_4 => $this->subYears(4),
         };
+    }
+
+    /**
+     * @return \App\Helpers\Periods\Period
+     */
+    public function getPossibleLastQuarter(): Period
+    {
+        $previousPeriod = $this->subQuarters(0);
+        if ($previousPeriod->quarter === 3 && $previousPeriod->year + 1 === $this->date->year) {
+            return new Period($previousPeriod->year, 4);
+        }
+
+        throw new \RuntimeException(
+            sprintf('Попытка получить прошлогодний возможно доступный квартал для недопустимой даты %s', $this->date->format('Y-m-d'))
+        );
+    }
+
+    /**
+     * @param int $subAmount
+     *
+     * @return Period
+     */
+    public function subQuarters(int $subAmount): Period
+    {
+        $referenceQuarters = QuarterPeriod::getQuarters($this->date->format('Y-m-d'));
+
+        $prevYear = $referenceQuarters['prevQuarter']['year'];
+        $prevQuarter = $referenceQuarters['prevQuarter']['quarter'];
+
+        $period = new Period($prevYear, $prevQuarter);
+
+        $period->subQuarters($subAmount);
+
+        return $period;
+    }
+
+    /**
+     * Получить предыдущий отчетный квартал
+     *
+     * @return Period
+     */
+    public function getPreviousQuarter(): Period
+    {
+        return $this->subQuarters(0);
+    }
+
+    /**
+     * Получить предыдущий отчетный год
+     *
+     * @return Period
+     */
+    public function getPreviousYear(): Period
+    {
+        return $this->subYears(0);
+    }
+
+    /**
+     * @param int $subAmount
+     *
+     * @return Period
+     */
+    public function subYears(int $subAmount): Period
+    {
+        $referenceQuarters = QuarterPeriod::getQuarters($this->date->format('Y-m-d'));
+
+        $lastYear = $referenceQuarters['lastYear']['year'];
+
+        $period = new Period($lastYear, 4);
+
+        $period->subYears($subAmount);
+
+        return $period;
+    }
+
+    /**
+     * @param string $quarterString Строковое преставление квартала e.g 2022_4
+     *
+     * @return BalancePeriodsEnum
+     */
+    public function toEnumFromString(string $quarterString): BalancePeriodsEnum
+    {
+        $parts = explode('_', $quarterString);
+        return $this->toEnum((int)$parts[0], (int)$parts[1]);
     }
 
     /**
@@ -94,87 +177,5 @@ class PeriodManager
         }
 
         return $enum;
-    }
-
-    /**
-     * @param string $quarterString Строковое преставление квартала e.g 2022_4
-     *
-     * @return BalancePeriodsEnum
-     */
-    public function toEnumFromString(string $quarterString): BalancePeriodsEnum
-    {
-        $parts = explode('_', $quarterString);
-        return $this->toEnum((int)$parts[0], (int)$parts[1]);
-    }
-
-    /**
-     * Получить предыдущий отчетный квартал
-     *
-     * @return Period
-     */
-    public function getPreviousQuarter(): Period
-    {
-        return $this->subQuarters(0);
-    }
-
-    /**
-     * @return \App\Helpers\Periods\Period
-     */
-    public function getPossibleLastQuarter(): Period
-    {
-        $previousPeriod = $this->subQuarters(0);
-        if ($previousPeriod->quarter === 3 && $previousPeriod->year + 1 === $this->date->year) {
-            return new Period($previousPeriod->year, 4);
-        }
-
-        throw new \RuntimeException(
-            sprintf('Попытка получить прошлогодний возможно доступный квартал для недопустимой даты %s', $this->date->format('Y-m-d'))
-        );
-    }
-
-    /**
-     * Получить предыдущий отчетный год
-     *
-     * @return Period
-     */
-    public function getPreviousYear(): Period
-    {
-        return $this->subYears(0);
-    }
-
-    /**
-     * @param int $subAmount
-     * @return Period
-     */
-    public function subQuarters(int $subAmount): Period
-    {
-        $referenceQuarters = QuarterPeriod::getQuarters($this->date->format('Y-m-d'));
-
-        $prevYear = $referenceQuarters['prevQuarter']['year'];
-        $prevQuarter = $referenceQuarters['prevQuarter']['quarter'];
-
-        $period = new Period($prevYear, $prevQuarter);
-
-        $period->subQuarters($subAmount);
-
-        return $period;
-    }
-
-    /**
-     * @param int $subAmount
-     *
-     * @return Period
-     */
-    public function subYears(int $subAmount): Period
-    {
-        $referenceQuarters = QuarterPeriod::getQuarters($this->date->format('Y-m-d'));
-
-        $lastYear = $referenceQuarters['lastYear']['year'];
-
-        $period = new Period($lastYear, 4);
-
-        $period->subYears($subAmount);
-
-        return $period;
     }
 }

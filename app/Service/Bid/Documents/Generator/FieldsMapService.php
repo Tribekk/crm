@@ -12,14 +12,12 @@ use Carbon\Carbon;
 
 class FieldsMapService
 {
-    /** @var Bid Заявка */
-    protected Bid $bid;
-
     /** @var string */
     protected const CHECKBOX_ON = '☒';
-
     /** @var string */
     protected const CHECKBOX_OFF = '☐';
+    /** @var Bid Заявка */
+    protected Bid $bid;
 
     /**
      * @param Bid $bid

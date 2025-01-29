@@ -2,8 +2,8 @@
 
 namespace Modules\Monitoring\Service\Handlers;
 
-use Carbon\Carbon;
 use App\Models\BankConfig;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Lang;
 
 /**
@@ -16,7 +16,7 @@ class CertificateCheck
     public static function handle()
     {
         $results = [];
-        
+
         $hosts = BankConfig::enabled()->get()->pluck('host')->toArray();
         $hosts = array_merge(
             [
@@ -30,7 +30,7 @@ class CertificateCheck
         $items = [];
         foreach ($hosts as $host) {
             $ssl = self::checkDomain($host);
-            
+
             if ($ssl['status'] === ServiceStateEnum::STATUS_ERROR) {
                 $status = ServiceStateEnum::STATUS_ERROR;
             }
@@ -40,14 +40,14 @@ class CertificateCheck
                 'description' => 'Истекает через ' . $ssl['diff'] . ' ' . Lang::choice('messages.days', $ssl['diff']),
             ];
         }
-        
+
         return [
             'title' => 'SSL Сертификаты',
             'status' => $status,
             'items' => $items,
         ];
     }
-    
+
     public static function checkDomain($domain)
     {
         $ssl = self::getSsl($domain);
@@ -61,7 +61,7 @@ class CertificateCheck
             'diff' => $diff,
         ];
     }
-    
+
     public static function getSsl($domain)
     {
         $orignal_parse = parse_url($domain, PHP_URL_HOST);

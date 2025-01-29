@@ -4,11 +4,13 @@ namespace Modules\Profiler\Service;
 
 use Closure;
 use Exception;
-use Illuminate\Http\Request;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class HttpInject
 {
@@ -18,15 +20,15 @@ class HttpInject
      * @var Container
      */
     protected $container;
-    
-    
+
+
     /**
      * The URIs that should be excluded.
      *
      * @var array
      */
     protected $except = [];
-    
+
     /**
      * Create a new middleware instance.
      *
@@ -36,45 +38,45 @@ class HttpInject
     {
         $this->container = $container;
     }
-    
+
     /**
      * Handle an incoming request.
      *
      * @param JsonResponse $request
-     * @param Closure $next
+     * @param Closure      $next
      *
      * @return mixed
      */
     public function handle($request, Closure $next)
     {
         Analyze::getInstance()->setRequest($request);
-        
+
         try {
-            /** @var \Illuminate\Http\Response $response */
+            /** @var Response $response */
             $response = $next($request);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $response = $this->handleException($request, $e);
         }
-        
-        if ($response instanceof \Symfony\Component\HttpFoundation\JsonResponse){
+
+        if ($response instanceof \Symfony\Component\HttpFoundation\JsonResponse) {
 
             try {
                 Analyze::getInstance()->setRouteResolver($request->getRouteResolver()());
-            } catch (\Throwable $e){
+            } catch (Throwable $e) {
                 Log::error('setRouteResolver', [$e]);
             }
-            
+
             $content = $response->getContent();
             if (is_string($content) && !empty($content)) {
                 $content = json_decode($content);
-                if (is_object($content)){
-                    if (isset($content->exception) && is_string($content->exception)){
+                if (is_object($content)) {
+                    if (isset($content->exception) && is_string($content->exception)) {
                         $content->exception = [
-                            'error'=>$content->exception,
-                            'file'=>$content->file,
-                            'line'=>$content->line,
-                            'message'=>$content->message,
-                            'trace'=>$content->trace,
+                            'error' => $content->exception,
+                            'file' => $content->file,
+                            'line' => $content->line,
+                            'message' => $content->message,
+                            'trace' => $content->trace,
                         ];
                         unset($content->file);
                         unset($content->line);
@@ -82,36 +84,37 @@ class HttpInject
                         unset($content->trace);
                     }
                     $content->debug = Analyze::getInstance()->getAnalyze();
-            
+
                     $response->setData($content);
                 }
             }
         }
-        
-        
+
+
         return $response;
     }
-    
+
     /**
      * Handle the given exception.
      *
      * (Copy from Illuminate\Routing\Pipeline by Taylor Otwell)
      *
-     * @param $passable
+     * @param           $passable
      * @param Exception $e
      *
      * @return mixed
      * @throws Exception
      */
-    protected function handleException($passable, Exception $e) {
+    protected function handleException($passable, Exception $e)
+    {
         if (!$this->container->bound(ExceptionHandler::class) || !$passable instanceof Request) {
             throw $e;
         }
-        
+
         $handler = $this->container->make(ExceptionHandler::class);
-        
+
         $handler->report($e);
-        
+
         return $handler->render($passable, $e);
     }
 }

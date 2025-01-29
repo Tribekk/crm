@@ -16,7 +16,7 @@ class MemoryProcessor
         $usage = memory_get_peak_usage(true);
         return self::formatBytes($usage);
     }
-    
+
     /**
      * @param int $bytes
      *
@@ -24,7 +24,7 @@ class MemoryProcessor
      */
     public static function formatBytes(int $bytes): string
     {
-        if ($bytes === 0){
+        if ($bytes === 0) {
             return '0 b';
         }
         $unit = ['b', 'kb', 'mb', 'gb', 'tb', 'pb'];

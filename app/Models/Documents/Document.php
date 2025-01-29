@@ -2,44 +2,43 @@
 
 namespace App\Models\Documents;
 
-use App\Models\Bids\Bid;
 use App\Models\Traits\Taggable;
+use Carbon\Carbon;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 /**
- * @property int                          $id                      Служебное наименование документа
- * @property string                       $name                    Служебное наименование документа
- * @property string                       $hash                    Хэш наименования документа
- * @property ?string                      $path                    Расположение файла относительно local storage
- * @property string                       $original_file_name      Название файла документа с которым его загрузил пользователь
- * @property string                       $title                   Полное текстовое наименование документа
- * @property string                       $type                    Тип документа
- * @property string                       $formed_at               Дата формирования документа
- * @property string                       $foreign_identifier      Внешний идентификатор документа
- * @property int                          $documentable_id         id записи таблицы связанной через полиморфную связь
- * @property string                       $documentable_type       Полиморфная модель с которой связан документ
- * @property array                        $tags                    Тэги для документа
- * @property array                        $files                   Список файлов (если документ содержит несколько файлов)
- * @property string|null                  $comment                 Комментарий к документу
- * @property int|null                     $document_package_id     ИД документа-шаблона из пакета
- * @property Carbon                       $created_at
- * @property Carbon                       $updated_at
+ * @property int                                $id                            Служебное наименование документа
+ * @property string                             $name                          Служебное наименование документа
+ * @property string                             $hash                          Хэш наименования документа
+ * @property ?string                            $path                          Расположение файла относительно local storage
+ * @property string                             $original_file_name            Название файла документа с которым его загрузил пользователь
+ * @property string                             $title                         Полное текстовое наименование документа
+ * @property string                             $type                          Тип документа
+ * @property string                             $formed_at                     Дата формирования документа
+ * @property string                             $foreign_identifier            Внешний идентификатор документа
+ * @property int                                $documentable_id               id записи таблицы связанной через полиморфную связь
+ * @property string                             $documentable_type             Полиморфная модель с которой связан документ
+ * @property array                              $tags                          Тэги для документа
+ * @property array                              $files                         Список файлов (если документ содержит несколько файлов)
+ * @property string|null                        $comment                       Комментарий к документу
+ * @property int|null                           $document_package_id           ИД документа-шаблона из пакета
+ * @property Carbon                             $created_at
+ * @property Carbon                             $updated_at
  *
  * @property-read bool                          $uploaded                      Существует ли документ на диске
  * @property-read Collection<DocumentSignature> $signatures
  * @property-read Collection<DocumentSignature> $clientSignatures
  * @property-read Collection<DocumentSignature> $bankSignatures
- * @property-read DocumentPackage           $documentPackage
+ * @property-read DocumentPackage               $documentPackage
  *
  */
 class Document extends Model
@@ -88,28 +87,6 @@ class Document extends Model
     }
 
     /**
-     * @param string      $path
-     * @param string      $content
-     * @param null|string $originalName
-     *
-     * @return $this
-     */
-    public function put(string $path, string $content, ?string $originalName = null): self
-    {
-        $this->path = $path;
-        $this->formed_at = now();
-        $this->original_file_name = $originalName ? : $this->original_file_name;
-        $this->hash = md5($content);
-
-        $storage = Storage::disk('local');
-        $storage->makeDirectory($this->folder());
-
-        $storage->put($path, $content);
-
-        return $this;
-    }
-
-    /**
      * @param string       $path
      * @param UploadedFile $file
      *
@@ -123,13 +100,24 @@ class Document extends Model
     }
 
     /**
-     * @param string|null $comment
+     * @param string      $path
+     * @param string      $content
+     * @param null|string $originalName
      *
      * @return $this
      */
-    public function setComment(?string $comment = null): Document
+    public function put(string $path, string $content, ?string $originalName = null): self
     {
-        $this->comment = $comment;
+        $this->path = $path;
+        $this->formed_at = now();
+        $this->original_file_name = $originalName ?: $this->original_file_name;
+        $this->hash = md5($content);
+
+        $storage = Storage::disk('local');
+        $storage->makeDirectory($this->folder());
+
+        $storage->put($path, $content);
+
         return $this;
     }
 
@@ -139,6 +127,17 @@ class Document extends Model
     public function folder(): string
     {
         return File::dirname($this->path);
+    }
+
+    /**
+     * @param string|null $comment
+     *
+     * @return $this
+     */
+    public function setComment(?string $comment = null): Document
+    {
+        $this->comment = $comment;
+        return $this;
     }
 
     /**
@@ -167,21 +166,6 @@ class Document extends Model
             return null;
         }
         return base64_encode(Storage::disk('local')->get($this->path));
-    }
-
-    /**
-     * Удалить файл с диска
-     *
-     * @return Document
-     */
-    public function remove(): Document
-    {
-        if ($this->path !== null) {
-            Storage::disk('local')->delete($this->path);
-            $this->path = null;
-        }
-
-        return $this;
     }
 
     /**
@@ -250,21 +234,6 @@ class Document extends Model
     }
 
     /**
-     * Удалить подписи и сертификаты клиента по документу
-     *
-     * @return Document
-     */
-    public function unsignClient(): Document
-    {
-        return $this;
-        /** @var \App\Models\DocumentSignature $signature */
-        foreach ($this->clientSignatures as $signature) {
-            $signature->remove();
-        }
-        return $this;
-    }
-
-    /**
      * Удалить подписи и сертификаты банка по документу
      *
      * @return Document
@@ -274,6 +243,36 @@ class Document extends Model
         return $this;
         /** @var \App\Models\DocumentSignature $signature */
         foreach ($this->bankSignatures as $signature) {
+            $signature->remove();
+        }
+        return $this;
+    }
+
+    /**
+     * Удалить файл с диска
+     *
+     * @return Document
+     */
+    public function remove(): Document
+    {
+        if ($this->path !== null) {
+            Storage::disk('local')->delete($this->path);
+            $this->path = null;
+        }
+
+        return $this;
+    }
+
+    /**
+     * Удалить подписи и сертификаты клиента по документу
+     *
+     * @return Document
+     */
+    public function unsignClient(): Document
+    {
+        return $this;
+        /** @var \App\Models\DocumentSignature $signature */
+        foreach ($this->clientSignatures as $signature) {
             $signature->remove();
         }
         return $this;

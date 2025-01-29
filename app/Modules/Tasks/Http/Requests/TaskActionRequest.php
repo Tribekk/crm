@@ -3,7 +3,6 @@
 namespace App\Modules\Tasks\Http\Requests;
 
 use App\Helpers\Yo;
-use App\Models\User;
 use App\Modules\Tasks\Models\Task;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -19,12 +18,7 @@ abstract class TaskActionRequest extends FormRequest
         return Yo::user()->can($this->getActionName(), $this->getTask());
     }
 
-    public function rules(): array
-    {
-        return [
-            'message' => ['required', 'string'],
-        ];
-    }
+    abstract protected function getActionName(): string;
 
     public function getTask(): Task
     {
@@ -35,10 +29,15 @@ abstract class TaskActionRequest extends FormRequest
         return $this->task;
     }
 
+    public function rules(): array
+    {
+        return [
+            'message' => ['required', 'string'],
+        ];
+    }
+
     public function getUserId(): string
     {
         return Yo::user()->id;
     }
-
-    abstract protected function getActionName(): string;
 }

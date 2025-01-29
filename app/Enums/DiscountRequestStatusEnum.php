@@ -2,9 +2,9 @@
 
 namespace App\Enums;
 
-use MyCLabs\Enum\Enum;
-use App\Enums\Traits\WithTitle;
 use App\Enums\Contracts\HasTitle;
+use App\Enums\Traits\WithTitle;
+use MyCLabs\Enum\Enum;
 
 /**
  * @method static DiscountRequestStatusEnum REQUESTED() - скидка запрошена
@@ -13,12 +13,12 @@ use App\Enums\Contracts\HasTitle;
  */
 class DiscountRequestStatusEnum extends Enum implements HasTitle
 {
-   use WithTitle;
-    
+    use WithTitle;
+
     public const REQUESTED = 'REQUESTED';
     public const APPROVED = 'APPROVED';
     public const DECLINED = 'DECLINED';
-    
+
     /**
      * @var string[]
      */
@@ -27,5 +27,5 @@ class DiscountRequestStatusEnum extends Enum implements HasTitle
         self::APPROVED => 'Скидка согласована',
         self::DECLINED => 'Скидка отклонена',
     ];
-    
+
 }

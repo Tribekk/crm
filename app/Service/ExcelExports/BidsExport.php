@@ -22,10 +22,10 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 class BidsExport implements FromView, WithColumnFormatting, WithColumnWidths, WithStyles, ShouldAutoSize
 {
     use Exportable;
-    
-    /** @var array|\Illuminate\Support\Collection */
+
+    /** @var array|Collection */
     private array|Collection $data;
-    
+
     /**
      * MyRequestsExport constructor.
      *
@@ -35,16 +35,16 @@ class BidsExport implements FromView, WithColumnFormatting, WithColumnWidths, Wi
     {
         $this->data = $data;
     }
-    
-    
+
+
     /**
-     * @return \Illuminate\Contracts\View\View
+     * @return View
      */
     public function view(): View
     {
         return view('exports.bid-list', ['bids' => $this->data]);
     }
-    
+
     /**
      * Формат данных в колонках
      *
@@ -61,7 +61,7 @@ class BidsExport implements FromView, WithColumnFormatting, WithColumnWidths, Wi
             'O' => '#,##0.00_-"₽"',
         ];
     }
-    
+
     /**
      * Получить ширину колонок
      *
@@ -79,11 +79,11 @@ class BidsExport implements FromView, WithColumnFormatting, WithColumnWidths, Wi
             'T' => 80,
         ];
     }
-    
+
     /**
      * Стили для таблицы
      *
-     * @param \PhpOffice\PhpSpreadsheet\Worksheet\Worksheet $sheet
+     * @param Worksheet $sheet
      *
      * @return array[][]
      */

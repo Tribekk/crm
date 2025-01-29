@@ -19,8 +19,8 @@
         <div class="col-span-2 relative">
           <yo-input
             v-model="company.entity.fullName"
-            placeholder="Введите наименование"
             :disabled="true"
+            placeholder="Введите наименование"
           />
         </div>
       </template>
@@ -30,11 +30,11 @@
           <yo-select
             v-if="companies.length > 1"
             v-model="newCompanyData.title"
-            :list="companies"
-            value-key="id"
-            option-key="title"
-            class="col-span-2"
             :disabled="companies.length === 0"
+            :list="companies"
+            class="col-span-2"
+            option-key="title"
+            value-key="id"
           />
           <yo-input
             v-else
@@ -54,39 +54,39 @@
       <div class="col-span-2">
         <yo-phone
           v-model="company.entity.contactPhone"
-          placeholder="Введите номер телефона"
           :disabled="!hasCompany"
+          placeholder="Введите номер телефона"
         />
       </div>
       <div class="col-span-1 text-gray-400">Email</div>
       <div class="col-span-2">
         <yo-input
           v-model="company.entity.contactEmail"
-          type="email"
-          placeholder="Введите email"
           :disabled="!hasCompany"
+          placeholder="Введите email"
+          type="email"
         />
       </div>
       <div class="col-span-1 text-gray-400">Веб сайт</div>
       <div class="col-span-2">
         <yo-input
           v-model="company.entity.contactSite"
-          placeholder="Введите сайт"
           :disabled="!hasCompany"
+          placeholder="Введите сайт"
         />
       </div>
       <div class="col-span-1 text-gray-400">Ответственный</div>
       <div class="col-span-2">
         <yo-grouped-select
           v-model="company.responsibleUser.id"
+          :disabled="!hasCompany"
           :list="assignableUsers"
+          class="col-span-2"
           group-by-path="department.id"
           group-by-title-path="department.title"
-          value-key="id"
           option-key="fio"
-          class="col-span-2"
           placeholder="Выберите ответственного"
-          :disabled="!hasCompany"
+          value-key="id"
         />
       </div>
     </div>
@@ -95,9 +95,9 @@
     <template v-if="!isNewCompany">
       <div class="mt-2 text-right p-2">
         <yo-button
-          @click="deleteCrmCompany"
-          label="Удалить компанию"
           class-list="btn-danger btn-sm"
+          label="Удалить компанию"
+          @click="deleteCrmCompany"
         />
       </div>
       <div class="p-4">
@@ -106,8 +106,8 @@
       <div class="p-4 mt-2 grid grid-cols-3 gap-2">
         <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
           Контакты
-          <span @click="addContact" class="pointer" v-tooltip="{content:'Создать новый контакт'}">
-            <i class="pi pi-plus-circle text-lg mr-2" />
+          <span v-tooltip="{content:'Создать новый контакт'}" class="pointer" @click="addContact">
+            <i class="pi pi-plus-circle text-lg mr-2"/>
           </span>
         </div>
         <template
@@ -122,8 +122,8 @@
                 <div class="dropdown-menu">
                   <div class="dropdown-content">
                     <div
-                      @click="deleteContact(index)"
                       class="dropdown-item cursor-pointer"
+                      @click="deleteContact(index)"
                     >
                       Удалить контакт
                     </div>
@@ -142,8 +142,8 @@
             />
           </div>
           <contact-values
-            :contact="contact"
             :collection-name="'phones'"
+            :contact="contact"
             class="col-span-3"
             label="Раб. тел"
           >
@@ -152,8 +152,8 @@
             </template>
           </contact-values>
           <contact-values
-            :contact="contact"
             :collection-name="'emails'"
+            :contact="contact"
             class="col-span-3"
             label="Email"
           >
@@ -168,17 +168,18 @@
 
     <div v-if="shouldDisplayActions" class="p-4 bg-primary absolute bottom-0 w-full flex gap-2">
       <yo-button
-        @click="performSave"
-        label="Сохранить"
         class-list="btn-sm bg-white text-black"
+        label="Сохранить"
+        @click="performSave"
       />
       <yo-button
-        @click="performReset"
-        label="Отмена"
         class-list="btn-sm"
+        label="Отмена"
+        @click="performReset"
       />
     </div>
-    <div v-if="duplicate" class="p-4 bg-danger absolute bottom-0 w-full flex items-center justify-space-between gap-2 text-white">
+    <div v-if="duplicate"
+         class="p-4 bg-danger absolute bottom-0 w-full flex items-center justify-space-between gap-2 text-white">
       <div>Данная компания уже существует!</div>
       <router-link
         :to="{name: 'crm-company', params: {id: duplicate.id}}"
@@ -196,12 +197,11 @@ import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
-import {handleRequestException} from "@app/util/helper";
+import {handleRequestException, isIp} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import {isIp} from "@app/util/helper";
 
 export default {
   name: "MainSection",
@@ -283,13 +283,13 @@ export default {
           ogrn: company.ogrn,
         }
       });
-      this.newCompanyData = { ...this.companies[0] }
+      this.newCompanyData = {...this.companies[0]}
       this.selectCompany(this.newCompanyData.id)
       this.$loader.hide();
     },
     selectCompany(id) {
       const brokerCompany = this.companies.find(c => c.id === id);
-      this.company.entity =  {
+      this.company.entity = {
         ...this.company.entity,
         fullName: brokerCompany.full_name,
         ogrn: brokerCompany.ogrn,

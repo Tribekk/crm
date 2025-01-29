@@ -29,46 +29,6 @@ use App\Models\Base\Anonymous;
 class KonturData extends Anonymous
 {
     /**
-     * Получение сокращение наименования
-     *
-     * @return string
-     */
-    public function getShortName(): string
-    {
-        if (isset($this->req->data->legalName->short)) {
-            return $this->req->data->legalName->short;
-        }
-
-        if (isset($this->req->data->legalName->readable)) {
-            return $this->req->data->legalName->readable;
-        }
-
-        if (isset($this->req->data->fio)) {
-            return $this->req->data->fio;
-        }
-
-        return '';
-
-    }
-
-    /**
-     * Получение сокращение наименования
-     *
-     * @return string
-     */
-    public function getFullName(): string
-    {
-        if (isset($this->req->data->legalName->full)) {
-            return $this->req->data->legalName->full;
-        }
-        if (isset($this->req->data->fio)) {
-            return $this->req->data->fio;
-        }
-        return '';
-
-    }
-
-    /**
      * Преобразовать данные во внутренний формат
      *
      * @return array
@@ -112,6 +72,46 @@ class KonturData extends Anonymous
         }
 
         return $data;
+
+    }
+
+    /**
+     * Получение сокращение наименования
+     *
+     * @return string
+     */
+    public function getFullName(): string
+    {
+        if (isset($this->req->data->legalName->full)) {
+            return $this->req->data->legalName->full;
+        }
+        if (isset($this->req->data->fio)) {
+            return $this->req->data->fio;
+        }
+        return '';
+
+    }
+
+    /**
+     * Получение сокращение наименования
+     *
+     * @return string
+     */
+    public function getShortName(): string
+    {
+        if (isset($this->req->data->legalName->short)) {
+            return $this->req->data->legalName->short;
+        }
+
+        if (isset($this->req->data->legalName->readable)) {
+            return $this->req->data->legalName->readable;
+        }
+
+        if (isset($this->req->data->fio)) {
+            return $this->req->data->fio;
+        }
+
+        return '';
 
     }
 

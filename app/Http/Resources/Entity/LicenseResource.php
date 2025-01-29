@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Http\Resources\Entity;
 
 use App\Models\Entity\EntityLicense;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class LicenseResource extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */

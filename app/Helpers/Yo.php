@@ -19,7 +19,7 @@ class Yo
      * @template T
      *
      * @param class-string<T> $abstract
-     * @param array $parameters
+     * @param array           $parameters
      *
      * @return T
      * @throws BindingResolutionException

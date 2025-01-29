@@ -2,7 +2,7 @@
 
 namespace App\Enums\Bid\Documents;
 
-enum DocumentTypeEnum:string
+enum DocumentTypeEnum: string
 {
     case PASSPORT = 'PASSPORT';
     case MIGRATION = 'MIGRATION';
@@ -15,7 +15,7 @@ enum DocumentTypeEnum:string
      */
     public function getCode(): int
     {
-        return match($this) {
+        return match ($this) {
             self::PASSPORT => 21,
             self::MIGRATION => 62,
             self::RESIDENCE => 12,
@@ -26,7 +26,7 @@ enum DocumentTypeEnum:string
 
     public function getTitle(): string
     {
-        return match($this) {
+        return match ($this) {
             self::PASSPORT => 'Паспорт',
             self::MIGRATION => 'Миграционная карта',
             self::RESIDENCE => 'Вид на жительство',

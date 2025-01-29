@@ -6,8 +6,8 @@ declare(strict_types=1);
 namespace App\Source\FreeData\ZakupkiGovWeb;
 
 use Carbon\Carbon;
-use GuzzleHttp\Client;
-use PHPHtmlParser\Dom;
+use PHPHtmlParser\Dom\Node\HtmlNode;
+use stdClass;
 
 /**
  * Class ParserPlanningPurchaseNotificationsPageService
@@ -22,28 +22,29 @@ class ParserPlanningPurchaseNotificationPageService
 
     public function __construct(
         private ZakupkiHttpClient $zakupkiHttpClient,
-    ) {
+    )
+    {
     }
 
     public function parseNotification($link)
     {
         $domPurchase = $this->zakupkiHttpClient->getDom($link);
 
-        $lot = new \stdClass();
+        $lot = new stdClass();
         $lot->link = $link;
 
         $listInfo = $domPurchase->find('div.cardMainInfo__section');
 
         foreach ($listInfo as $item) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $item->find('.cardMainInfo__title')[0];
-            if ($titleBlock === null){
+            if ($titleBlock === null) {
                 continue;
             }
             $title = $titleBlock->innerHtml;
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $valueBlock = $item->find('.cardMainInfo__content')[0];
             $value = trim($valueBlock->innerHtml);
 
@@ -72,14 +73,14 @@ class ParserPlanningPurchaseNotificationPageService
 
         foreach ($listInfo as $item) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $item->find('.section__title')[0];
-            if ($titleBlock === null){
+            if ($titleBlock === null) {
                 continue;
             }
             $title = $titleBlock->innerHtml;
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $valueBlock = $item->find('.section__info')[0];
             $value = trim($valueBlock->innerHtml);
 
@@ -108,11 +109,11 @@ class ParserPlanningPurchaseNotificationPageService
 
             foreach ($listInfo as $item) {
 
-                /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                /** @var HtmlNode $title */
                 $titleBlock = $item->find('.ikzInputs__label')[0];
                 $title = $titleBlock->innerHtml;
 
-                /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                /** @var HtmlNode $title */
                 $valueBlock = $item->find('.ikzInputs__input')[0];
                 $value = $valueBlock->getAttribute('value');
 
@@ -139,7 +140,7 @@ class ParserPlanningPurchaseNotificationPageService
         $lot->objects = [];
         foreach ($blocks as $block) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $block->find('.blockInfo__title')[0];
             if ($titleBlock === null) {
                 continue;
@@ -161,7 +162,7 @@ class ParserPlanningPurchaseNotificationPageService
                 $values = $block->find('tbody')[0]->find('tr.tableBlock__row');
                 foreach ($values as $row) {
                     $columns = $row->find('td');
-                    $object = new \stdClass();
+                    $object = new stdClass();
                     foreach ($keys as $i => $key) {
                         $object->{$key} = trim($columns[$i]->innerhtml);
                     }

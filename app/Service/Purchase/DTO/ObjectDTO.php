@@ -15,26 +15,26 @@ class ObjectDTO
 {
     /** @var null|string $name Наименование товара, работы, услуги по КТРУ */
     public ?string $name;
-    
+
     /** @var null|string $okpd2 Код позиции */
     public ?string $okpd2;
-    
+
     /** @var null|float $price Цена за ед., ₽ */
     public ?float $price;
-    
+
     /** @var null|float $sum Стоимость, ₽ */
     public ?float $sum;
-    
+
     /** @var null|int $purchaseLot */
     public ?int $purchaseLot;
-    
+
     /** @var null|float $quantity Количество */
     public ?float $quantity;
-    
+
     /**
      * @param object|array $args
      *
-     * @return \App\Service\Purchase\DTO\ObjectDTO
+     * @return ObjectDTO
      */
     public function transform($args)
     {

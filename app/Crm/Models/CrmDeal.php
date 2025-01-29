@@ -11,9 +11,9 @@ use App\Crm\Enums\DealSourceType;
 use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
-use App\Crm\Modules\Deal\Dto\SaveDeal\Entity;
 use App\Models\Department;
 use App\Models\Documents\DocumentFile;
+use App\Models\Entity\Entity;
 use App\Models\Organization;
 use App\Models\Traits\Taskable;
 use App\Models\User;
@@ -75,7 +75,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmDealAgent>              $dealAgents
  * @property-read CrmDealCommission                     $commission
  * @property-read Organization                          $organization
- * @property-read \App\Models\Entity\Entity             $beneficiary
+ * @property-read Entity                                $beneficiary
  * @property-read Collection<CrmDealAccountingDocument> $accountingDocuments
  */
 class CrmDeal extends Model implements EventableInterface
@@ -97,6 +97,11 @@ class CrmDeal extends Model implements EventableInterface
         'issued_channel' => DealIssuedChannel::class,
         'warranty_end_date' => 'datetime:Y-m-d',
     ];
+
+    protected static function newFactory(): Factory
+    {
+        return DealFactory::new();
+    }
 
     public function responsibleUser(): BelongsTo
     {
@@ -125,7 +130,7 @@ class CrmDeal extends Model implements EventableInterface
      */
     public function beneficiary(): HasOne
     {
-        return $this->hasOne(\App\Models\Entity\Entity::class, 'id', 'beneficiary_id');
+        return $this->hasOne(Entity::class, 'id', 'beneficiary_id');
     }
 
     public function board(): BelongsTo
@@ -171,10 +176,5 @@ class CrmDeal extends Model implements EventableInterface
     public function accountingDocuments(): HasMany
     {
         return $this->hasMany(CrmDealAccountingDocument::class, 'crm_deal_id')->orderBy('created_at');
-    }
-
-    protected static function newFactory(): Factory
-    {
-        return DealFactory::new();
     }
 }

@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 class KgList extends AbstractList
 {
     /**
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function get(): Collection
     {
@@ -19,7 +19,7 @@ class KgList extends AbstractList
                 'avans',
             ]
         );
-        
+
         if (!empty($this->request->customers)) {
             $list = $list->concat(
                 [
@@ -39,7 +39,7 @@ class KgList extends AbstractList
                 ]
             );
         }
-        
+
         return $list;
     }
 }

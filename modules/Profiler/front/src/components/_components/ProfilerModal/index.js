@@ -1,1 +1,1 @@
-export { default } from './ProfilerModal.vue';
+export {default} from './ProfilerModal.vue';

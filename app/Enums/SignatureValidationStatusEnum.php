@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Enums;
+
 use MyCLabs\Enum\Enum;
 
 /**
@@ -16,7 +17,7 @@ class SignatureValidationStatusEnum extends Enum
 
     /**
      * @param bool $value
-     * 
+     *
      * @return SignatureValidationStatusEnum
      */
     public static function fromBoolean(bool $value): SignatureValidationStatusEnum

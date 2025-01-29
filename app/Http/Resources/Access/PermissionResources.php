@@ -16,7 +16,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @mixin Permission
  *
  * @package App\Http\Resources\API
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class PermissionResources extends JsonResource
 {

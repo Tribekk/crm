@@ -3,18 +3,18 @@
     <div class="flex justify-space-between">
       <div>
         <h1 class="inline-block vertical-align-middle">{{ board.title }}</h1>
-        <view-style class="inline-block vertical-align-middle" v-model="view" @change="style"/>
+        <view-style v-model="view" class="inline-block vertical-align-middle" @change="style"/>
       </div>
       <div class="text-right">
         <yo-button
-          @click="showAddDealModal"
           label="Добавить сделку"
+          @click="showAddDealModal"
         />
       </div>
     </div>
     <template v-if="isBoardLoaded">
-      <deals-board @add="showAddDealModal" v-if="isDashboard" />
-      <deals-table @add="showAddDealModal" v-else />
+      <deals-board v-if="isDashboard" @add="showAddDealModal"/>
+      <deals-table v-else @add="showAddDealModal"/>
     </template>
   </div>
 </template>
@@ -88,7 +88,7 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .board-content {
   padding: 0;
 

@@ -10,11 +10,12 @@ namespace Modules\Secure\Analyze\Dto;
 class RequestState
 {
     public bool $secure = false;
-    
+
     public function __construct(
         public $time = null,
         public $status = null,
         public $response = null,
-    ) {
+    )
+    {
     }
 }

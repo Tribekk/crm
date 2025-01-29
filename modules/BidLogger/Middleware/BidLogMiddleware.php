@@ -24,7 +24,7 @@ final class BidLogMiddleware
     {
         $myRequestId = $request->bid->id ?? $request->bidId ?? $request->id ?? null;
 
-        if (! defined('BID_PROCESS')) {
+        if (!defined('BID_PROCESS')) {
             define('BID_PROCESS', $myRequestId);
         }
 

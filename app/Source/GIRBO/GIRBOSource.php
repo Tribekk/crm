@@ -2,12 +2,14 @@
 
 namespace App\Source\GIRBO;
 
+use App\Service\FinancialData\DTO\BalanceDTO;
+use App\Utils\HttpClient\HttpClient;
+use GuzzleHttp\Exception\BadResponseException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use App\Utils\HttpClient\HttpClient;
 use Illuminate\Support\Facades\Storage;
-use App\Service\FinancialData\DTO\BalanceDTO;
-use GuzzleHttp\Exception\BadResponseException;
+use SimpleXMLElement;
+use Throwable;
 
 class GIRBOSource
 {
@@ -25,10 +27,10 @@ class GIRBOSource
     /** @var int Таймаут */
     private int $timeout;
 
-    /** @var string  */
+    /** @var string */
     private string $accessToken = '';
 
-    /** @var string  */
+    /** @var string */
     private string $tokenType = '';
 
     /** @var string */
@@ -39,7 +41,7 @@ class GIRBOSource
      *
      * @param string $inn
      *
-     * @return \App\Source\GIRBO\GIRBOSource
+     * @return GIRBOSource
      */
     public function init(string $inn): GIRBOSource
     {
@@ -56,88 +58,6 @@ class GIRBOSource
             Log::warning('NALOG.RU: Неудачная аутентификация');
         }
         return $this;
-    }
-
-    /**
-     * Получить баланс организации за указанный период
-     *
-     * @param string $period
-     *
-     * @return null|BalanceDTO
-     */
-    public function search(): ?BalanceDTO
-    {
-        $files = $this->files($period);
-        if (!$files || !isset($files->content) || empty($files->content)) {
-            Log::warning('NALOG.RU: Не удалось получить список файлов');
-            return null;
-        }
-        $file = $files->content[0];
-        if (!isset($file->token)) {
-            Log::warning('NALOG.RU: Не удалось получить ключ файла');
-            return null;
-        }
-        $fileContent = $this->getFile($file->token);
-        if (!$fileContent) {
-            Log::warning('NALOG.RU: Не удалось получить файл по ключу');
-            return null;
-        }
-        return PrepareDTO::prepareBalance($fileContent);
-    }
-
-    /**
-     * Получить баланс организации за указанный период
-     *
-     * @param string $period
-     *
-     * @return null|BalanceDTO
-     */
-    public function getBalance(string $period): ?BalanceDTO
-    {
-        $files = $this->files($period);
-        if (!$files || !isset($files->content) || empty($files->content)) {
-            Log::warning('NALOG.RU: Не удалось получить список файлов');
-            return null;
-        }
-        $file = $files->content[0];
-        if (!isset($file->token)) {
-            Log::warning('NALOG.RU: Не удалось получить ключ файла');
-            return null;
-        }
-        $fileContent = $this->getFile($file->token);
-        if (!$fileContent) {
-            Log::warning('NALOG.RU: Не удалось получить файл по ключу');
-            return null;
-        }
-        return PrepareDTO::prepareBalance($fileContent);
-    }
-
-    /**
-     * Получить баланс организации за последний период
-     *
-     * @return null|BalanceDTO
-     */
-    public function getLastBalance(): ?BalanceDTO
-    {
-        $years = $this->getYears();
-        if (empty($years)) {
-            return null;
-        }
-        $period = max($years);
-        return $this->getBalance($period);
-    }
-
-    /**
-     * Сохранить за последний период в формате PDF
-     *
-     * @param int    $year
-     * @param string $path
-     *
-     * @return bool
-     */
-    public function saveLastBalanceToPDF(int $year, string $path): bool
-    {
-        return $this->download($year, $path);
     }
 
     /**
@@ -170,6 +90,68 @@ class GIRBOSource
     }
 
     /**
+     * @param string $url
+     * @param string $method
+     * @param array  $data
+     *
+     * @return null|string
+     */
+    private function request(string $url, string $method, array $data = []): ?string
+    {
+        if (empty($this->url)) {
+            return null;
+        }
+        $guzzleClient = Http::withHeaders(['verify' => false, 'timeout' => $this->timeout]);
+        try {
+            return $guzzleClient->send($method, "{$this->url}{$url}", $data)->body();
+        } catch (BadResponseException $e) {
+            Log::warning('NALOG.RU вернул ошибку сервера', [
+                'url' => $this->url . $url,
+                'method' => $method,
+                'data' => $data,
+                'message' => $e->getMessage(),
+                'error' => $e,
+            ]);
+        } catch (Throwable $e) {
+            Log::warning('Не получен ответ от NALOG.RU', [
+                'url' => $this->url . $url,
+                'method' => $method,
+                'data' => $data,
+                'message' => $e->getMessage(),
+                'error' => $e,
+            ]);
+        }
+        return null;
+    }
+
+    /**
+     * Получить баланс организации за указанный период
+     *
+     * @param string $period
+     *
+     * @return null|BalanceDTO
+     */
+    public function search(): ?BalanceDTO
+    {
+        $files = $this->files($period);
+        if (!$files || !isset($files->content) || empty($files->content)) {
+            Log::warning('NALOG.RU: Не удалось получить список файлов');
+            return null;
+        }
+        $file = $files->content[0];
+        if (!isset($file->token)) {
+            Log::warning('NALOG.RU: Не удалось получить ключ файла');
+            return null;
+        }
+        $fileContent = $this->getFile($file->token);
+        if (!$fileContent) {
+            Log::warning('NALOG.RU: Не удалось получить файл по ключу');
+            return null;
+        }
+        return PrepareDTO::prepareBalance($fileContent);
+    }
+
+    /**
      * Список файлов за период
      *
      * @param int    $period
@@ -196,7 +178,7 @@ class GIRBOSource
      *
      * @param string $fileToken
      *
-     * @return null|false|\SimpleXMLElement
+     * @return null|false|SimpleXMLElement
      */
     private function getFile(string $fileToken)
     {
@@ -207,6 +189,21 @@ class GIRBOSource
             ],
         ]);
         return $response ? simplexml_load_string($response) : null;
+    }
+
+    /**
+     * Получить баланс организации за последний период
+     *
+     * @return null|BalanceDTO
+     */
+    public function getLastBalance(): ?BalanceDTO
+    {
+        $years = $this->getYears();
+        if (empty($years)) {
+            return null;
+        }
+        $period = max($years);
+        return $this->getBalance($period);
     }
 
     /**
@@ -225,68 +222,43 @@ class GIRBOSource
     }
 
     /**
-     * Получить список типов отчетности
+     * Получить баланс организации за указанный период
      *
-     * @return null|mixed
-     */
-    private function getReportTypes()
-    {
-        $response = $this->request('/api/v1/dict/reportTypes', 'GET', [
-            'headers' => [
-                'Authorization' => "{$this->tokenType} {$this->accessToken}",
-            ],
-        ]);
-        return $response ? json_decode($response) : null;
-    }
-
-    /**
-     * Получить список типов файлов
+     * @param string $period
      *
-     * @return null|mixed
+     * @return null|BalanceDTO
      */
-    private function getFileTypes()
+    public function getBalance(string $period): ?BalanceDTO
     {
-        $response = $this->request('/api/v1/dict/fileTypes', 'GET', [
-            'headers' => [
-                'Authorization' => "{$this->tokenType} {$this->accessToken}",
-            ],
-        ]);
-        return $response ? json_decode($response) : null;
-    }
-
-    /**
-     * @param string $url
-     * @param string $method
-     * @param array  $data
-     *
-     * @return null|string
-     */
-    private function request(string $url, string $method, array $data = []): ?string
-    {
-        if (empty($this->url)) {
+        $files = $this->files($period);
+        if (!$files || !isset($files->content) || empty($files->content)) {
+            Log::warning('NALOG.RU: Не удалось получить список файлов');
             return null;
         }
-        $guzzleClient = Http::withHeaders(['verify' => false, 'timeout' => $this->timeout]);
-        try {
-            return $guzzleClient->send($method, "{$this->url}{$url}", $data)->body();
-        } catch (BadResponseException $e) {
-            Log::warning('NALOG.RU вернул ошибку сервера', [
-                'url' => $this->url . $url,
-                'method' => $method,
-                'data' => $data,
-                'message' => $e->getMessage(),
-                'error' => $e,
-            ]);
-        } catch (\Throwable $e) {
-            Log::warning('Не получен ответ от NALOG.RU', [
-                'url' => $this->url . $url,
-                'method' => $method,
-                'data' => $data,
-                'message' => $e->getMessage(),
-                'error' => $e,
-            ]);
+        $file = $files->content[0];
+        if (!isset($file->token)) {
+            Log::warning('NALOG.RU: Не удалось получить ключ файла');
+            return null;
         }
-        return null;
+        $fileContent = $this->getFile($file->token);
+        if (!$fileContent) {
+            Log::warning('NALOG.RU: Не удалось получить файл по ключу');
+            return null;
+        }
+        return PrepareDTO::prepareBalance($fileContent);
+    }
+
+    /**
+     * Сохранить за последний период в формате PDF
+     *
+     * @param int    $year
+     * @param string $path
+     *
+     * @return bool
+     */
+    public function saveLastBalanceToPDF(int $year, string $path): bool
+    {
+        return $this->download($year, $path);
     }
 
     /**
@@ -321,9 +293,39 @@ class GIRBOSource
             } else {
                 Log::warning("NALOG.RU: Не удалось скачать баланс: {$url}/download/bfo/pdf/{$organizationId}?period={$period}");
             }
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             Log::warning("NALOG.RU: Не удалось скачать баланс в формате .PDF\n{$e->getMessage()}");
         }
         return true;
+    }
+
+    /**
+     * Получить список типов отчетности
+     *
+     * @return null|mixed
+     */
+    private function getReportTypes()
+    {
+        $response = $this->request('/api/v1/dict/reportTypes', 'GET', [
+            'headers' => [
+                'Authorization' => "{$this->tokenType} {$this->accessToken}",
+            ],
+        ]);
+        return $response ? json_decode($response) : null;
+    }
+
+    /**
+     * Получить список типов файлов
+     *
+     * @return null|mixed
+     */
+    private function getFileTypes()
+    {
+        $response = $this->request('/api/v1/dict/fileTypes', 'GET', [
+            'headers' => [
+                'Authorization' => "{$this->tokenType} {$this->accessToken}",
+            ],
+        ]);
+        return $response ? json_decode($response) : null;
     }
 }

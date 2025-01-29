@@ -11,7 +11,7 @@ use Illuminate\Foundation\Http\FormRequest;
  *
  * @property-read string $email
  * @property-read string $password
- * @property-read bool $remember
+ * @property-read bool   $remember
  */
 class LoginRequest extends FormRequest
 {
@@ -29,7 +29,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email'    => 'required|email',
+            'email' => 'required|email',
             'password' => 'required',
             'remember' => 'nullable|boolean'
         ];

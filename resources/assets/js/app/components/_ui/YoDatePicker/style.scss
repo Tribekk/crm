@@ -255,7 +255,8 @@
     border-color: rgb(var(--color-darkmode-600));
     background-color: rgb(var(--color-darkmode-700));
   }
-  .pagination-btn{
+
+  .pagination-btn {
     border-color: rgb(var(--color-darkmode-600));
   }
 }
@@ -266,8 +267,8 @@
 
   & .multiselect__tags {
     padding: 0 8px 0 0;
-      background-size: 8px 8px;
-      min-height: 30px;
+    background-size: 8px 8px;
+    min-height: 30px;
   }
 
   & .multiselect__single {
@@ -297,6 +298,7 @@
 
   &.datepicker-year-select {
     min-width: 68px;
+
     & .multiselect__content-wrapper {
       & .multiselect__element .multiselect__option {
         min-width: 60px;

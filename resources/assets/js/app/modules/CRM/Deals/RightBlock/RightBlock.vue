@@ -5,11 +5,11 @@
         v-for="record in history"
         class="flex gap-3 flex-col"
       >
-        <comment-event v-if="record.event === 'comment'" :record="record" />
+        <comment-event v-if="record.event === 'comment'" :record="record"/>
         <task-log v-else-if="record.event === 'task-log-record'" :record="record"/>
-        <bid-created-event v-else-if="record.event === 'bid-created'" :record="record" />
-        <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record" />
-        <event v-else :record="record" />
+        <bid-created-event v-else-if="record.event === 'bid-created'" :record="record"/>
+        <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record"/>
+        <event v-else :record="record"/>
       </div>
     </div>
     <div class="flex gap-2 flex-wrap">
@@ -26,18 +26,18 @@
         <yo-grouped-select
           v-model="task.responsibleId"
           :list="assignableUsers"
+          class="col-span-2"
           group-by-path="department.id"
           group-by-title-path="department.title"
-          value-key="id"
           option-key="fio"
-          class="col-span-2"
           placeholder="Выберите ответственного"
+          value-key="id"
         />
         <yo-select
           v-model="task.typeId"
           :list="taskTypes"
-          value-key="id"
           option-key="title"
+          value-key="id"
         />
       </template>
     </div>
@@ -45,22 +45,22 @@
       <yo-text
         v-model="comment"
         :disabled="isCommentingDisabled"
-        placeholder="Введите комментарий"
         class="flex-grow-2"
+        placeholder="Введите комментарий"
       />
       <button
         v-if="isTaskAction"
-        @click="createTask"
         :disabled="isActionButtonDisabled"
         class="btn action-button"
+        @click="createTask"
       >
         Поставить
       </button>
       <button
         v-else
-        @click="addComment"
         :disabled="isActionButtonDisabled"
         class="btn action-button"
+        @click="addComment"
       >
         Добавить
       </button>
@@ -87,7 +87,8 @@ export default {
   name: "RightBlock",
   components: {
     BidStatusChangeEvent,
-    Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText, Task},
+    Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText, Task
+  },
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')
@@ -184,7 +185,7 @@ export default {
   }
 }
 </script>
-<style scoped lang="scss">
+<style lang="scss" scoped>
 ::v-deep(.calendar-selector) {
   input[type=text].form-control {
     height: 1.6rem;

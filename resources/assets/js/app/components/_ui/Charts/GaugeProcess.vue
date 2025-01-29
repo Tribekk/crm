@@ -1,10 +1,10 @@
 <template>
   <div v-if="show">
     <v-chart
-      class="chart"
       :autoresize="autoresize"
       :option="option"
-      
+      class="chart"
+
       style="height: 70px; width: 70px"
     />
   </div>
@@ -12,12 +12,10 @@
 </template>
 
 <script>
-import { use } from "echarts/core";
-import { CanvasRenderer } from "echarts/renderers";
-import { GaugeChart } from "echarts/charts";
-import {
-  TooltipComponent
-} from "echarts/components";
+import {use} from "echarts/core";
+import {CanvasRenderer} from "echarts/renderers";
+import {GaugeChart} from "echarts/charts";
+import {TooltipComponent} from "echarts/components";
 
 import VChart from "vue-echarts";
 
@@ -31,9 +29,9 @@ export default {
   name: "GaugeProcess",
   components: {VChart},
   props: {
-    percent:{
+    percent: {
       required: false,
-      default:0
+      default: 0
     }
   },
   data() {
@@ -45,7 +43,7 @@ export default {
         renderer: 'svg'
       },
       option: {
-        series: 
+        series:
           {
             type: 'gauge',
             startAngle: 90,

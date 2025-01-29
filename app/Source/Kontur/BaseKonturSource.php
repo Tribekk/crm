@@ -11,6 +11,8 @@ use ClassTransformer\Exceptions\ClassNotFoundException;
 use ClassTransformer\Hydrator;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Redis;
+use Throwable;
+use function json_decode;
 
 /**
  * Class BaseKonturSource
@@ -22,87 +24,16 @@ class BaseKonturSource
 {
     /** Префикс к данным из Redis */
     private const REDIS_PREFIX = 'kontur_';
-    
+
     /** Время хранения данных в Redis - 20 минут */
     private const REDIS_TIMEOUT = 20 * 60;
-    
-    /**
-     * Выполнение запроса к Контуру
-     *
-     * @param null|string $inn       ИНН
-     * @param string      $method    Наименование метода
-     * @param boolean     $onlyFirst только первый полученный элемент
-     * @param null|string $ogrn      ОГРН
-     *
-     * @return mixed
-     */
-    private static function makeRequest(?string $inn, string $method, bool $onlyFirst = true, string $ogrn = null): mixed
-    {
-        $redisKey = self::REDIS_PREFIX . $method . '_' . $inn;
-        
-        try {
-            $uri = config('kontur.url') . config('kontur.version') . $method;
-            $result = Http::withHeaders([
-                'http_errors' => false,
-                'verify' => false,
-                'allow_redirects' => false,
-            ])
-            ->get(
-                $uri,
-                [
-                    'key' => config('kontur.token'),
-                    'inn' => $inn,
-                    'ogrn' => $ogrn,
-                ]
-            )->body();
-        } catch (\Throwable $exception) {
-            return null;
-        }
-        
-        $result = \json_decode($result, false);
-        if (empty($result)) {
-            return null;
-        }
-
-        if ($onlyFirst) {
-            $result = self::prepareResponse($inn, $result);
-        }
-        Redis::set($redisKey, json_encode($result));
-        Redis::expire($redisKey, self::REDIS_TIMEOUT);
-        return $result;
-    }
-    
-    /**
-     * Приведение ответа к нужному формату
-     *
-     * @param string $inn
-     * @param mixed  $result
-     *
-     * @return mixed
-     */
-    private static function prepareResponse(string $inn, mixed $result): mixed
-    {
-        if (empty($result) || isset($result->error)) {
-            return null;
-        }
-        
-        $result = $result[0] ?? null;
-        $type = strlen($inn) === 12 ? 'IP' : 'UL';
-        $result->type = $type;
-        if (property_exists($result, $type)) {
-            $data = $result->$type;
-            unset($result->$type);
-            $result->data = $data;
-        }
-        return $result;
-    }
 
     /**
      * Обращение к методу companyAffiliates/req (Актуализация реквизитов)
      *
      * @link https://focus-api.kontur.ru/api3/req/userform
      *
-     * @param string $inn ИНН Клиента
+     * @param string      $inn  ИНН Клиента
      * @param null|string $ogrn ОГРН Клиента
      *
      * @return CompanyDataDTO|null
@@ -116,6 +47,77 @@ class BaseKonturSource
             return null;
         }
         return (new Hydrator())->create(CompanyDataDTO::class, $result[0]);
+    }
+
+    /**
+     * Выполнение запроса к Контуру
+     *
+     * @param null|string $inn       ИНН
+     * @param string      $method    Наименование метода
+     * @param boolean     $onlyFirst только первый полученный элемент
+     * @param null|string $ogrn      ОГРН
+     *
+     * @return mixed
+     */
+    private static function makeRequest(?string $inn, string $method, bool $onlyFirst = true, string $ogrn = null): mixed
+    {
+        $redisKey = self::REDIS_PREFIX . $method . '_' . $inn;
+
+        try {
+            $uri = config('kontur.url') . config('kontur.version') . $method;
+            $result = Http::withHeaders([
+                'http_errors' => false,
+                'verify' => false,
+                'allow_redirects' => false,
+            ])
+                ->get(
+                    $uri,
+                    [
+                        'key' => config('kontur.token'),
+                        'inn' => $inn,
+                        'ogrn' => $ogrn,
+                    ]
+                )->body();
+        } catch (Throwable $exception) {
+            return null;
+        }
+
+        $result = json_decode($result, false);
+        if (empty($result)) {
+            return null;
+        }
+
+        if ($onlyFirst) {
+            $result = self::prepareResponse($inn, $result);
+        }
+        Redis::set($redisKey, json_encode($result));
+        Redis::expire($redisKey, self::REDIS_TIMEOUT);
+        return $result;
+    }
+
+    /**
+     * Приведение ответа к нужному формату
+     *
+     * @param string $inn
+     * @param mixed  $result
+     *
+     * @return mixed
+     */
+    private static function prepareResponse(string $inn, mixed $result): mixed
+    {
+        if (empty($result) || isset($result->error)) {
+            return null;
+        }
+
+        $result = $result[0] ?? null;
+        $type = strlen($inn) === 12 ? 'IP' : 'UL';
+        $result->type = $type;
+        if (property_exists($result, $type)) {
+            $data = $result->$type;
+            unset($result->$type);
+            $result->data = $data;
+        }
+        return $result;
     }
 
     /**

@@ -3,9 +3,9 @@
 namespace App\Service\Documents\Ecp;
 
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class Verifier
 {

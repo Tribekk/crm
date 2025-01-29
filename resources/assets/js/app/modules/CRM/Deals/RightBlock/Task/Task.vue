@@ -27,8 +27,8 @@
         </div>
         <div class="text-right">
           <span
-            @click="toggleTaskFolding"
             class="pointer"
+            @click="toggleTaskFolding"
           >
             <svg-arrow-down v-if="!isTaskUnfolded"/>
             <svg-arrow-up v-else/>
@@ -44,8 +44,8 @@
     >
       <controls
         :task="task"
-        @onCommentAdded="onCommentAdded"
         @onActionPerformed="onActionPerformed"
+        @onCommentAdded="onCommentAdded"
         @onResponsibleChanged="onResponsibleChanged"
       />
       <history :history="history"/>
@@ -107,13 +107,10 @@ export default {
     },
     loadTask() {
       this.isTaskLoading = true
-      return TaskService.getTask(this.taskId)
-        .then(data => this.task = data)
-        .finally(() => this.isTaskLoading = false)
+      return TaskService.getTask(this.taskId).then(data => this.task = data).finally(() => this.isTaskLoading = false)
     },
     loadTaskHistory() {
-      return TaskService.getTaskHistory(this.taskId)
-        .then(data => this.history = data)
+      return TaskService.getTaskHistory(this.taskId).then(data => this.history = data)
     },
     resetTask() {
       this.task = {}

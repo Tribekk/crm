@@ -31,6 +31,22 @@ class FileDocumentService
     }
 
     /**
+     * Получить путь к сохраняемому файлу
+     *
+     * @param BidDocument|BidOfferDocument $bidDocument
+     * @param UploadedFile                 $file
+     *
+     * @return string
+     */
+    private static function getFilePath(BidDocument|BidOfferDocument $bidDocument, UploadedFile $file): string
+    {
+        $filename = FileHelper::generateBasenameWithStamp(
+            "{$bidDocument->documentPackage->name}.{$file->getClientOriginalExtension()}"
+        );
+        return BidDocumentHelper::getPathByFilename($bidDocument, $filename);
+    }
+
+    /**
      * Сохранить в базу
      *
      * @param BidDocument|BidOfferDocument $bidDocument
@@ -64,21 +80,5 @@ class FileDocumentService
             Storage::disk('local')->delete($file->path);
         });
         $bidDocument->files()->delete();
-    }
-
-    /**
-     * Получить путь к сохраняемому файлу
-     *
-     * @param BidDocument|BidOfferDocument $bidDocument
-     * @param UploadedFile                 $file
-     *
-     * @return string
-     */
-    private static function getFilePath(BidDocument|BidOfferDocument $bidDocument, UploadedFile $file): string
-    {
-        $filename = FileHelper::generateBasenameWithStamp(
-            "{$bidDocument->documentPackage->name}.{$file->getClientOriginalExtension()}"
-        );
-        return BidDocumentHelper::getPathByFilename($bidDocument, $filename);
     }
 }

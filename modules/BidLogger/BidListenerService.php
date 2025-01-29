@@ -19,10 +19,11 @@ class BidListenerService
 {
     public static function enable($bidId)
     {
-        if (! defined('BID_PROCESS')) {
+        if (!defined('BID_PROCESS')) {
             define('BID_PROCESS', $bidId);
         }
     }
+
     public static function listen()
     {
         app()->events->listen(MessageLogged::class, function (MessageLogged $logged) {

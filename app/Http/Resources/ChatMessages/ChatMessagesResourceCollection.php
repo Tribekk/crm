@@ -11,6 +11,7 @@ class ChatMessagesResourceCollection extends ResourceCollection
 {
     /**
      * @param $request
+     *
      * @return array
      */
     public function toArray($request): array

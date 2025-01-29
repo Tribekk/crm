@@ -1,5 +1,5 @@
 <template>
-  <modal @hide="$emit('hide')" :click-outside="clickOutside" id="prompt-modal" ref="promptModal">
+  <modal id="prompt-modal" ref="promptModal" :click-outside="clickOutside" @hide="$emit('hide')">
     <template v-slot:title>
       <slot name="title">
         {{ title }}
@@ -15,36 +15,36 @@
         </label>
         <yo-input
           v-if="isString"
-          v-model="model"
           id="prompt-modal-text"
+          v-model="model"
           :placeholder="placeholder"
           class="form-control mt-2"
         />
         <textarea
           v-else
-          v-model="model"
           id="prompt-modal-text"
+          v-model="model"
           :placeholder="placeholder"
-          rows="5"
           class="form-control mt-2"
+          rows="5"
         >
         </textarea>
       </slot>
     </template>
     <template v-slot:footer>
       <button
-        @click="confirmClick"
         :disabled="confirmButtonDisabled"
-        type="button"
         class="btn btn-primary _sm mr-2"
+        type="button"
+        @click="confirmClick"
       >
         {{ confirmText }}
       </button>
       <button
-        @click="declineClick"
-        type="button"
         class="btn _primary _sm "
         data-dismiss="modal"
+        type="button"
+        @click="declineClick"
       >
         {{ declineText }}
       </button>

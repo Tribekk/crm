@@ -17,7 +17,8 @@ class QuestionnaireFileRule implements Rule
      */
     public function __construct(
         private Bid $bid,
-    ) {
+    )
+    {
         $this->formats = $this->bid->bankSource->integration_settings->allowed_questionnaire_file_formats ?? [];
     }
 

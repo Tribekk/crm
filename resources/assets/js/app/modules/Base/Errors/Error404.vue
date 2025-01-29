@@ -2,8 +2,8 @@
   <div class="content">
 
     <img
-      src="@/images/illustrations/not-found.png"
       class="max-w-full"
+      src="@/images/illustrations/not-found.png"
     >
     <div class="text-center">
       <h2 class="font-medium text-4xl">Запрашиваемая страница не найдена!</h2>

@@ -6,7 +6,6 @@ declare(strict_types=1);
 namespace App\Source\FreeData\ZakupkiGovWeb;
 
 
-use Carbon\Carbon;
 use GuzzleHttp\Client;
 use PHPHtmlParser\Dom;
 
@@ -21,7 +20,8 @@ class ParserRnpService
 
     public function __construct(
         private ParserRnpCardPageService $parserRnpCardPageService
-    ) {
+    )
+    {
     }
 
     public function parseByInn($inn)
@@ -42,12 +42,12 @@ class ParserRnpService
         $dom->loadStr($response);
 
         $rnpBlock = $dom->find('.search-registry-entry-block')[0];
-        if ($rnpBlock === null){
+        if ($rnpBlock === null) {
             return null;
         }
         $rnpLink = $rnpBlock->find('.registry-entry__header-mid__number')[0]->find('a')[0];
 
-        $rpn = $this->parserRnpCardPageService->parseByLink( $rnpLink->getAttribute('href'));
+        $rpn = $this->parserRnpCardPageService->parseByLink($rnpLink->getAttribute('href'));
 
 
         return $rpn;

@@ -4,9 +4,9 @@ namespace App\Events;
 
 use App\Models\Bids\Bid;
 use Carbon\Carbon;
-use Illuminate\Queue\SerializesModels;
-use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Foundation\Events\Dispatchable;
+use Illuminate\Queue\SerializesModels;
 
 /**
  * Событие - заявка создана в банке
@@ -23,6 +23,7 @@ class BidCreatedInBank
     public function __construct(
         public Bid $bid,
         public Carbon $bankCreatedAt,
-    ) {
+    )
+    {
     }
 }

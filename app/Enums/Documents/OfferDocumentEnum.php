@@ -7,9 +7,9 @@ use MyCLabs\Enum\Enum;
 /**
  * Документы предложения
  *
- * @method static  OfferDocumentEnum CONTRACT()
- * @method static  OfferDocumentEnum NOTIFICATION()
- * @method static  OfferDocumentEnum PROJECT()
+ * @method static OfferDocumentEnum CONTRACT()
+ * @method static OfferDocumentEnum NOTIFICATION()
+ * @method static OfferDocumentEnum PROJECT()
  *
  * @package App\Enums
  */

@@ -3,17 +3,18 @@
 namespace App\Source\Kontur\DTO;
 
 use Carbon\Carbon;
+use DateTime;
 
 class ManagementCompanyDTO
 {
     public ?string $name = null;
     public ?string $inn = null;
     public ?string $ogrn = null;
-    public ?\DateTime $date = null;
-    public ?\DateTime $firstDate = null;
+    public ?DateTime $date = null;
+    public ?DateTime $firstDate = null;
     public bool $isInaccuracy = false;
-    public ?\DateTime $inaccuracyDate = null;
-    
+    public ?DateTime $inaccuracyDate = null;
+
     /**
      * @param $args
      *
@@ -28,5 +29,5 @@ class ManagementCompanyDTO
         $this->isInaccuracy = $args['isInaccuracy'] ?? false;
         $this->inaccuracyDate = isset($args['inaccuracyDate']) ? Carbon::parse($args['inaccuracyDate']) : null;
     }
-    
+
 }

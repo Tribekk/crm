@@ -2,7 +2,6 @@
 
 namespace Modules\Monitoring\Service\Handlers;
 
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -32,7 +31,7 @@ class DadataCheck
                 'description' => 'Баланс ' . $response['balance'],
             ];
         }
-        
+
         return [
             'title' => 'Баланс Дадата',
             'status' => ServiceStateEnum::STATUS_ERROR,

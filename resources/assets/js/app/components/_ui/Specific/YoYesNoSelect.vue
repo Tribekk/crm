@@ -1,9 +1,9 @@
 <template>
   <yo-select
+    :list="list"
+    :value="value"
     v-bind="$attrs"
     @input="input"
-    :value="value"
-    :list="list"
   />
 </template>
 

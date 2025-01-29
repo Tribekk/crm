@@ -2,39 +2,39 @@
   <div>
     <label v-if="label" :for="id">{{ label }}</label>
     <v-date-picker
+      ref="calendar"
       v-model="propModel"
-      :minute-increment="5"
       :disabled-dates="disabledDates"
       :masks="{ L :format }"
+      :minute-increment="5"
       :timezone="timezone"
-      mode="dateTime"
       is24hr
-      ref="calendar"
+      mode="dateTime"
     >
       <template v-slot="{ inputValue, togglePopover }">
         <div class="calendar-selector">
-          <svg-calendar height="18px" class="calendar-icon"/>
+          <svg-calendar class="calendar-icon" height="18px"/>
           <template v-if="inputValue">
             <input
-              @click="togglePopover"
-              :value="inputValue"
               :id="id"
+              :value="inputValue"
               class="form-control"
               type="text"
+              @click="togglePopover"
             />
-            <span @click="clearDate()" class="date-clear">
+            <span class="date-clear" @click="clearDate()">
               <svg-x v-if="clear"/>
             </span>
           </template>
           <template v-else>
             <input
-              @click="togglePopover"
-              :placeholder="placeholder"
               :id="id"
+              :placeholder="placeholder"
               class="form-control"
               type="text"
+              @click="togglePopover"
             />
-            <span @click="clearDate()" class="date-clear">
+            <span class="date-clear" @click="clearDate()">
               <svg-x v-if="clear"/>
             </span>
           </template>
@@ -108,7 +108,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .calendar-selector {
   position: relative;
   border-radius: 8px;

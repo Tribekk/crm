@@ -3,11 +3,11 @@
     <div class="col-12 mt-6">
       <b>Задачи аналитиков</b>
     </div>
-    <div class="col-12 mt-4" :style="`height: ${height}px;`">
+    <div :style="`height: ${height}px;`" class="col-12 mt-4">
       <v-chart
-        class="chart"
         :autoresize="true"
         :option="option"
+        class="chart"
       />
     </div>
   </div>
@@ -17,7 +17,6 @@ import {use} from "echarts/core";
 import {CanvasRenderer, SVGRenderer} from "echarts/renderers";
 import {BarChart, LineChart} from "echarts/charts";
 import {GridComponent, LegendComponent, TooltipComponent} from "echarts/components";
-import * as echarts from "echarts";
 
 import {numberFilter, priceFilter} from "@app/util/filters";
 import _ from "lodash";
@@ -130,7 +129,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .chart {
   height: 100%;
 }

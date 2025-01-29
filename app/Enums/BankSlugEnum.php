@@ -35,16 +35,16 @@ namespace App\Enums;
  * @method static BankSlugEnum ATB()
  * @method static BankSlugEnum RUSNARBANK()
  * @method static BankSlugEnum RAIFFEISEN()
- * @method static BankSlugEnum SBERBANK() 
+ * @method static BankSlugEnum SBERBANK()
  * @method static BankSlugEnum MSP_BANK()
  * @method static BankSlugEnum SCB_BANK()
- * @method static BankSlugEnum VTB_BANK() 
+ * @method static BankSlugEnum VTB_BANK()
  * @method static BankSlugEnum ALFA_BANK()
- * @method static BankSlugEnum IPB_BANK() 
+ * @method static BankSlugEnum IPB_BANK()
  * @method static BankSlugEnum SOYUZ_BANK()
- * @method static BankSlugEnum LEFT_BANK() 
+ * @method static BankSlugEnum LEFT_BANK()
  * @method static BankSlugEnum UBRIR()
- * @method static BankSlugEnum POTOK() 
+ * @method static BankSlugEnum POTOK()
  */
 class BankSlugEnum extends AbstractEnum
 {
@@ -144,7 +144,7 @@ class BankSlugEnum extends AbstractEnum
         self::UBRIR => 'УБРиР',
         self::POTOK => 'Поток',
     ];
-    
+
     /**
      * @param mixed $value
      *
@@ -154,7 +154,7 @@ class BankSlugEnum extends AbstractEnum
     {
         return parent::from($value);
     }
-    
+
     /**
      * Получить наименование типа продукта
      *

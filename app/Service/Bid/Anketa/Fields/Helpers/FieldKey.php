@@ -2,9 +2,13 @@
 
 namespace App\Service\Bid\Anketa\Fields\Helpers;
 
+use RuntimeException;
+
 class FieldKey
 {
-    public function __construct(protected array $field) { }
+    public function __construct(protected array $field)
+    {
+    }
 
     /**
      * @param array $field
@@ -29,7 +33,7 @@ class FieldKey
             return sprintf('%s.%s', $this->field['quarter'], $this->field['year']);
         }
 
-        throw new \RuntimeException('Не удалось определить ключ для поля ' . json_encode($this->field));
+        throw new RuntimeException('Не удалось определить ключ для поля ' . json_encode($this->field));
     }
 
 }

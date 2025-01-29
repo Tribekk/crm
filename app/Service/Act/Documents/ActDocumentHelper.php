@@ -18,6 +18,19 @@ use App\Models\AgentUser;
 class ActDocumentHelper
 {
     /**
+     * Название файла акта на диске
+     *
+     * @param Act    $act
+     * @param string $extension
+     *
+     * @return string
+     */
+    public static function getFileName(Act $act, string $extension): string
+    {
+        return self::getTitle($act) . '.' . $extension;
+    }
+
+    /**
      * Название для акта
      *
      * @param Act $act
@@ -34,16 +47,16 @@ class ActDocumentHelper
     }
 
     /**
-     * Название файла акта на диске
+     * Получить путь для сохранения документа
      *
-     * @param Act    $act
-     * @param string $extension
+     * @param AgentUser $agentUser
+     * @param String    $filename
      *
      * @return string
      */
-    public static function getFileName(Act $act, string $extension): string
+    public static function getPathByFilename(AgentUser $agentUser, string $filename): string
     {
-        return self::getTitle($act) . '.' . $extension;
+        return self::getDirectory($agentUser) . '/' . $filename;
     }
 
     /**
@@ -56,19 +69,6 @@ class ActDocumentHelper
     public static function getDirectory(AgentUser $agentUser): string
     {
         return "agents/{$agentUser->id}";
-    }
-
-    /**
-     * Получить путь для сохранения документа
-     *
-     * @param AgentUser $agentUser
-     * @param String    $filename
-     *
-     * @return string
-     */
-    public static function getPathByFilename(AgentUser $agentUser, string $filename): string
-    {
-        return self::getDirectory($agentUser) . '/' . $filename;
     }
 
     /**

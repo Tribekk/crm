@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Repository\Agent;
 
-use App\Models\User;
 use App\Models\Acts\Act;
-use Illuminate\Support\Carbon;
+use App\Models\User;
 use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Carbon;
 
 /**
  * Class AgentActRepository

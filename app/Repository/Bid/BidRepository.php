@@ -4,24 +4,19 @@ declare(strict_types=1);
 
 namespace App\Repository\Bid;
 
-use App\Models\Bids\Bid;
-use App\Models\ModelNote;
-use App\Enums\BankSlugEnum;
-use App\Enums\DeliveryStateEnum;
-use App\Models\User;
-use App\Enums\BidTagsEnum;
-use App\Enums\UserTypeEnum;
 use App\Enums\BidStatusEnum;
+use App\Enums\DeliveryStateEnum;
+use App\Enums\UserTypeEnum;
+use App\Models\Bids\Bid;
+use App\Models\User;
 use App\Repository\BaseAbstract;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Database\Query\Builder;
-use App\Enums\AgentSubUserAccessTypeEnum;
-use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 
 /**
  * Class BidRepository
@@ -66,7 +61,7 @@ class BidRepository extends BaseAbstract
         $this->query->leftJoin('users as bid_curator', 'bids.curator_id', '=', 'bid_curator.id');
 
         $this->query->leftJoin('favorite_bids', function ($leftJoin) use ($user) {
-            $leftJoin->on('bids.id', '=', 'favorite_bids.bid_id')->on('favorite_bids.user_id', '=', DB::raw('\''.$user->id.'\''));
+            $leftJoin->on('bids.id', '=', 'favorite_bids.bid_id')->on('favorite_bids.user_id', '=', DB::raw('\'' . $user->id . '\''));
         });
 
         $this->query->join('entities as principal', 'bids.principal_id', '=', 'principal.id');
@@ -104,7 +99,7 @@ class BidRepository extends BaseAbstract
 
         $this->query->select(
             [
-                'bids.id', 'bids.external_id', 'bids.number_request', 'bids.status', 'bids.bg_type', 'bids.contract_type', 'bids.bidding_law',  'bids.tags',
+                'bids.id', 'bids.external_id', 'bids.number_request', 'bids.status', 'bids.bg_type', 'bids.contract_type', 'bids.bidding_law', 'bids.tags',
                 'bids.created_at', 'bids.updated_at', 'bids.auto_offer', 'bids.group_id',
                 'bids.manager_id', 'manager.fio as managerFio', 'bids.user_id', 'bid_curator.fio as bidCuratorFio', 'users.fio as userFio', 'users.type', 'bids.urgency_level',
                 'bids.bg_days', 'bids.source', 'bids.bank_slug', 'bids.date_finish', 'bids.status', 'bids.active_at', 'bids.urgency',
@@ -148,37 +143,6 @@ class BidRepository extends BaseAbstract
 
         $this->additionalQuery = clone $this->query;
         return $this;
-    }
-
-    /**
-     * Сгрупировать по статусам
-     *
-     * @return array
-     */
-    public function getGroupStatusesCount(): array
-    {
-        return $this->additionalQuery
-            ->select(['bids.status', DB::raw('count(*)')])
-            ->reorder()
-            ->groupBy('bids.status')
-            ->get()
-            ->toArray();
-    }
-
-    /**
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator|\Illuminate\Pagination\LengthAwarePaginator
-     */
-    public function getPaginate(): \Illuminate\Contracts\Pagination\LengthAwarePaginator|LengthAwarePaginator
-    {
-        return $this->query->paginate($this->filler['itemsPerPage'] ?? 10, ['*'], 'page', $this->filler['page'] ?? 1);
-    }
-
-    /**
-     * @return \Illuminate\Support\Collection|array
-     */
-    public function getAll(): Collection|array
-    {
-        return $this->query->get();
     }
 
     /**
@@ -352,5 +316,36 @@ class BidRepository extends BaseAbstract
         if (!empty($this->filler['filter']['urgencyLevels'])) {
             $this->query->whereIn('bids.urgency_level', $this->filler['filter']['urgencyLevels']);
         }
+    }
+
+    /**
+     * Сгрупировать по статусам
+     *
+     * @return array
+     */
+    public function getGroupStatusesCount(): array
+    {
+        return $this->additionalQuery
+            ->select(['bids.status', DB::raw('count(*)')])
+            ->reorder()
+            ->groupBy('bids.status')
+            ->get()
+            ->toArray();
+    }
+
+    /**
+     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator|LengthAwarePaginator
+     */
+    public function getPaginate(): \Illuminate\Contracts\Pagination\LengthAwarePaginator|LengthAwarePaginator
+    {
+        return $this->query->paginate($this->filler['itemsPerPage'] ?? 10, ['*'], 'page', $this->filler['page'] ?? 1);
+    }
+
+    /**
+     * @return Collection|array
+     */
+    public function getAll(): Collection|array
+    {
+        return $this->query->get();
     }
 }

@@ -12,7 +12,7 @@
             Нет доступа к API
           </div>
           <div>
-            <button @click="createApiAccess" type="button" class="btn btn-primary">
+            <button class="btn btn-primary" type="button" @click="createApiAccess">
               Предоставить доступ
             </button>
           </div>
@@ -21,10 +21,10 @@
           <div v-if="api.token" class="alert alert-success">
             Доступ предоставлен. Ключ доступа:
             <b
-              class="text-decoration cursor-pointer"
-              v-tooltip="{content:'Скопировать ключ'}"
               v-clipboard="() => api.token"
               v-clipboard:success="()=>{$toast.success('Ключ скопирован')}"
+              v-tooltip="{content:'Скопировать ключ'}"
+              class="text-decoration cursor-pointer"
             >
               {{ api.token }}
             </b>.
@@ -34,13 +34,13 @@
             Предоставлен бессрочный доступ
           </div>
           <div v-else class="alert alert-secondary">
-            Предоставлен до {{ api.expiresAt | dateFormat}}
+            Предоставлен до {{ api.expiresAt | dateFormat }}
           </div>
           <div class="text-right">
-            <button @click="createApiAccess" type="button" class="btn btn-primary mr-2">
+            <button class="btn btn-primary mr-2" type="button" @click="createApiAccess">
               Перегенерировать ключ доступа
             </button>
-            <button @click="deleteApiAccess" type="button" class="btn btn-primary">
+            <button class="btn btn-primary" type="button" @click="deleteApiAccess">
               Удалить доступ
             </button>
           </div>
@@ -59,9 +59,7 @@ export default {
       required: true
     }
   },
-  computed: {
-
-  },
+  computed: {},
   data() {
     return {
       api: {
@@ -80,11 +78,11 @@ export default {
       if (!response) {
         return;
       }
-      this.api = { ...response };
+      this.api = {...response};
     },
     async createApiAccess() {
       const response = await ApiUserService.createUserApiAccess(this.user.id);
-      this.api = { ...response };
+      this.api = {...response};
       this.$toast.success('Доступ предоставлен');
     },
     async deleteApiAccess() {

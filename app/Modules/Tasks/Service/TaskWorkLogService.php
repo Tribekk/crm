@@ -19,12 +19,6 @@ class TaskWorkLogService
         return $log;
     }
 
-    public function finishSession(TaskWorkLog $taskWorkLog): void
-    {
-        $taskWorkLog->finished_at = now();
-        $taskWorkLog->save();
-    }
-
     public function finishActiveWorkingSession(Task $task, string $userId): void
     {
         $logRecord = $this->getActiveWorkLogRecord($task, $userId);
@@ -44,5 +38,11 @@ class TaskWorkLogService
             ->first();
 
         return $logRecord;
+    }
+
+    public function finishSession(TaskWorkLog $taskWorkLog): void
+    {
+        $taskWorkLog->finished_at = now();
+        $taskWorkLog->save();
     }
 }

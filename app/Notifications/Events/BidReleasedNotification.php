@@ -5,8 +5,8 @@ namespace App\Notifications\Events;
 use App\Enums\UserTypeEnum;
 use App\Models\Bids\Bid;
 use Illuminate\Bus\Queueable;
-use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Notification;
 
 /**
  * Class BidReleasedNotification

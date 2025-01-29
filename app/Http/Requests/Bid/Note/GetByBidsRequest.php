@@ -3,8 +3,8 @@
 namespace App\Http\Requests\Bid\Note;
 
 use App\Models\ModelNote;
-use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class GetByBidsRequest extends FormRequest
 {

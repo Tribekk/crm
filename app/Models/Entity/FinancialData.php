@@ -2,14 +2,15 @@
 
 namespace App\Models\Entity;
 
+use Eloquent;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * Class FinancialData
  *
- * @mixin \Eloquent
+ * @mixin Eloquent
  *
  * @property int    $entity_id ID Принципала
  * @property int    $quarter   Квартал
@@ -301,15 +302,6 @@ class FinancialData extends Model
         'code_2400' => 'float',
     ];
 
-
-    /**
-     * @return BelongsTo
-     */
-    public function entity(): BelongsTo
-    {
-        return $this->belongsTo(Entity::class, 'entity_id');
-    }
-
     /**
      * Получить значения для редактирования. (Некоторые поля отрицательные)
      *
@@ -331,5 +323,13 @@ class FinancialData extends Model
         }
 
         return (float)$value;
+    }
+
+    /**
+     * @return BelongsTo
+     */
+    public function entity(): BelongsTo
+    {
+        return $this->belongsTo(Entity::class, 'entity_id');
     }
 }

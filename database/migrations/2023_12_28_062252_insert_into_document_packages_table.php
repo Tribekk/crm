@@ -4,8 +4,7 @@ use App\Enums\Document\DocumentPackageTypeEnum;
 use App\Models\Documents\DocumentPackage;
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */

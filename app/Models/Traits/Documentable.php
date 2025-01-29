@@ -11,13 +11,6 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 trait Documentable
 {
     /**
-     * @return MorphMany
-     */
-    public function documents(): MorphMany
-    {
-        return $this->morphMany(Document::class, 'documentable');
-    }
-    /**
      * @param string $documentName
      * @param array  $args
      *
@@ -36,5 +29,13 @@ trait Documentable
         }
 
         return $document;
+    }
+
+    /**
+     * @return MorphMany
+     */
+    public function documents(): MorphMany
+    {
+        return $this->morphMany(Document::class, 'documentable');
     }
 }

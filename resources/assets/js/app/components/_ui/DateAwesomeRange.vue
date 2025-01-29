@@ -4,9 +4,9 @@
       v-for="period in periodsOptions"
       v-if="period.id !== periodsEnum.CUSTOM.id || type !== periodsEnum.CUSTOM.id"
       :key="period.id"
-      class="btn ml-1 btn-sm"
       :class="{ 'btn-primary': period.id === type, 'btn-outline-secondary': period.id !== type}"
       :disabled="disabled"
+      class="btn ml-1 btn-sm"
       @click="selectPeriod(period)"
     >
       {{ period.title }}
@@ -15,11 +15,11 @@
       <Calendar
         ref="calendar"
         v-model="date"
-        selectionMode="range"
         :dateFormat="format"
-        @date-select="changeDates"
-        inputClass="form-control form-control-sm"
         class="p-calendar-w-btn"
+        inputClass="form-control form-control-sm"
+        selectionMode="range"
+        @date-select="changeDates"
       />
     </span>
   </div>

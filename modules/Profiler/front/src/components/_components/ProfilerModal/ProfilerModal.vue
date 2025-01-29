@@ -1,13 +1,13 @@
 <template>
   <transition name="fade">
-    <div v-if="showModal" class="modal" :class="{__blur: blur, scroll: !innerScroll}">
+    <div v-if="showModal" :class="{__blur: blur, scroll: !innerScroll}" class="modal">
       <div class="modal-wrapper">
         <div v-click-outside="onClickOutsideModal" class="modal-content">
           <div class="modal-header">
             <h5 :class="titleClass">
               <slot name="title"></slot>
             </h5>
-            <button @click="hide" type="button" class="close">
+            <button class="close" type="button" @click="hide">
               <span>×</span>
             </button>
           </div>
@@ -91,7 +91,8 @@ export default {
     }
   },
   methods: {
-    setParentBeforeEach() { prefer-destructuring
+    setParentBeforeEach() {
+      prefer - destructuring
       this.parentBeforeEach = this.$router.beforeHooks[0];
     },
     setParentRoute() {
@@ -127,7 +128,7 @@ export default {
           this.setParentRoute();
           this.createRoute();
         }
-        this.$router.push({ path: this.routePath });
+        this.$router.push({path: this.routePath});
       }
       this.showModal = true;
       this.$emit('show');

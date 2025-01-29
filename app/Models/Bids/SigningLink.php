@@ -2,14 +2,16 @@
 
 namespace App\Models\Bids;
 
-use App\Models\Casts\SigningLink\CastParameters;
-use ClassTransformer\ClassTransformer;
+use App\Enums\SigningLinkDestinationEnum;
 use App\Models\Casts\SigningLink\CastDestination;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
+use App\Models\Casts\SigningLink\CastParameters;
+use Carbon\Carbon;
+use ClassTransformer\ClassTransformer;
+use ClassTransformer\Exceptions\ClassNotFoundException;
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Enums\SigningLinkDestinationEnum;
-use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * @property int                        $id
@@ -50,8 +52,8 @@ class SigningLink extends Model
     }
 
     /**
-     * @return \Illuminate\Contracts\Support\Arrayable
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @return Arrayable
+     * @throws ClassNotFoundException
      */
     public function getCastedParameters(): mixed
     {

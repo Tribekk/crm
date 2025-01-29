@@ -20,6 +20,16 @@ use Illuminate\Database\Eloquent\Collection;
 class UserProductionRateService
 {
     /**
+     * @param array $userIds
+     *
+     * @return Collection
+     */
+    public function getByUsers(array $userIds): Collection
+    {
+        return UserProductionRate::whereIn('user_id', $userIds)->get();
+    }
+
+    /**
      * @param User $user
      *
      * @return Collection
@@ -28,16 +38,6 @@ class UserProductionRateService
     {
         $this->addYear($user, Carbon::now()->year);
         return $user->productionRates;
-    }
-
-    /**
-     * @param array $userIds
-     *
-     * @return Collection
-     */
-    public function getByUsers(array $userIds): Collection
-    {
-        return UserProductionRate::whereIn('user_id', $userIds)->get();
     }
 
     /**

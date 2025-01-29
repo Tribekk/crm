@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Source\Kontur\DTO;
 
+use DateTime;
+
 class CompanyKppDTO
 {
     public ?string $kpp;
-    public ?\DateTime $date;
-    
+    public ?DateTime $date;
+
     /**
      * Привести к классу CompanyKppDTO
      *
@@ -20,7 +22,7 @@ class CompanyKppDTO
         $this->kpp = $args['kpp'] ?? null;
         $this->date = $args['date'] ?? null;
     }
-    
+
     /**
      * @return array
      */
@@ -28,5 +30,5 @@ class CompanyKppDTO
     {
         return (array)$this;
     }
-    
+
 }

@@ -96,7 +96,7 @@
   --yo-border-opacity: .4;
   --yo-ring-offset-shadow: var(--yo-ring-inset) 0 0 0 var(--yo-ring-offset-width) var(--yo-ring-offset-color);
   --yo-ring-shadow: var(--yo-ring-inset) 0 0 0 calc(4px + var(--yo-ring-offset-width)) var(--yo-ring-color);
-  box-shadow: var(--yo-ring-offset-shadow),var(--yo-ring-shadow),var(--yo-shadow, 0 0 #0000);
+  box-shadow: var(--yo-ring-offset-shadow), var(--yo-ring-shadow), var(--yo-shadow, 0 0 #0000);
   --yo-ring-color: rgb(var(--color-primary) / var(--yo-ring-opacity));
   --yo-ring-opacity: .2;
 }

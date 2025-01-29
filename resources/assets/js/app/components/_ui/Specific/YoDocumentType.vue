@@ -1,10 +1,10 @@
 <template>
   <yo-select
     v-model="model"
-    v-bind="$attrs"
-    @focus="$emit('focus')"
-    @blur="$emit('blur')"
     :list="list"
+    v-bind="$attrs"
+    @blur="$emit('blur')"
+    @focus="$emit('focus')"
   />
 </template>
 
@@ -46,8 +46,10 @@ export default {
       }
     },
     list() {
-      return _.map(DocumentTypeEnum.list(), item => ({label: item.title, value: item.id}))
-        .filter(item => !this.exclude.includes(item.value));
+      return _.map(DocumentTypeEnum.list(), item => ({
+        label: item.title,
+        value: item.id
+      })).filter(item => !this.exclude.includes(item.value));
     }
   },
 }

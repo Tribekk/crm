@@ -35,18 +35,6 @@ class FieldsMapService
     }
 
     /**
-     * @return StatisticsDTO
-     * @throws ClassNotFoundException
-     */
-    private function getStatistics(): StatisticsDTO
-    {
-        if (empty($this->statistics)) {
-            $this->statistics = $this->dataSource->getStatistics();
-        }
-        return $this->statistics;
-    }
-
-    /**
      * @param string $field
      *
      * @return string
@@ -95,6 +83,18 @@ class FieldsMapService
                 return WordFormatters::convertFloatSumToText($this->agentAct->commission_tax ?? 0);
         }
         return '';
+    }
+
+    /**
+     * @return StatisticsDTO
+     * @throws ClassNotFoundException
+     */
+    private function getStatistics(): StatisticsDTO
+    {
+        if (empty($this->statistics)) {
+            $this->statistics = $this->dataSource->getStatistics();
+        }
+        return $this->statistics;
     }
 
     /**

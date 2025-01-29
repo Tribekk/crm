@@ -38,19 +38,20 @@ export default {
 ```
 
 ### Props
-| Name            | Description                                                            |
-| --------------- | ---------------------------------------------------------------------- |
-| historyMode     | if the modal needs to be taken into account in history                 |
-| path            | Route path - if historyMode = true                                     |
-| clickOutside    | Hide window when clicked outside the modal                             |
-| blur            | Blur the background                                                    |
+
+| Name         | Description                                            |
+|--------------|--------------------------------------------------------|
+| historyMode  | if the modal needs to be taken into account in history |
+| path         | Route path - if historyMode = true                     |
+| clickOutside | Hide window when clicked outside the modal             |
+| blur         | Blur the background                                    |
 
 ### Event
-| Name            | Description                                                            |
-| --------------- | ---------------------------------------------------------------------- |
-| show            | will be called when the modal is show                                  |
-| hide            | will be called when the modal is hidden                                |
 
+| Name | Description                             |
+|------|-----------------------------------------|
+| show | will be called when the modal is show   |
+| hide | will be called when the modal is hidden |
 
 ##Example PC
 ![Example PC](http://ipic.su/img/img7/fs/exampe-PC.1614541552.gif)

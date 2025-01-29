@@ -10,10 +10,10 @@ class CastDocumentPackageType implements CastsAttributes
 {
 
     /**
-     * @param Model $model
+     * @param Model  $model
      * @param string $key
-     * @param mixed $value
-     * @param array $attributes
+     * @param mixed  $value
+     * @param array  $attributes
      *
      * @return DocumentPackageTypeEnum
      */
@@ -23,10 +23,10 @@ class CastDocumentPackageType implements CastsAttributes
     }
 
     /**
-     * @param Model $model
+     * @param Model  $model
      * @param string $key
-     * @param mixed $value
-     * @param array $attributes
+     * @param mixed  $value
+     * @param array  $attributes
      *
      * @return string
      */
@@ -35,7 +35,7 @@ class CastDocumentPackageType implements CastsAttributes
         if (empty($value)) {
             return DocumentPackageTypeEnum::QUESTIONNAIRE->value;
         }
-        if ($value instanceof  DocumentPackageTypeEnum) {
+        if ($value instanceof DocumentPackageTypeEnum) {
             return $value->value;
         }
         $value = DocumentPackageTypeEnum::tryFrom($value) ?? DocumentPackageTypeEnum::QUESTIONNAIRE;

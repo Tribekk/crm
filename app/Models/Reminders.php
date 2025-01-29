@@ -14,25 +14,24 @@ use Illuminate\Support\Carbon;
  * @property int              $to_user_id        - Получатель
  * @property string           $message           - Сообщение/Описание
  * @property boolean          $done              - Исполнено
- * 
- * @property-read SellingTask $subjectable      - Привязка к задаче
+ *
+ * @property-read SellingTask $subjectable       - Привязка к задаче
  */
 class Reminders extends Model
 {
+    public $timestamps = false;
     /**
      * @var string[]
      */
     protected $guarded = [
         'id',
     ];
-    
-    public $timestamps = false;
-    
+
     /**
      * @return MorphTo
      */
     public function subjectable(): MorphTo
     {
         return $this->morphTo();
-    }    
+    }
 }

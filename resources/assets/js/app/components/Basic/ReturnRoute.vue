@@ -1,9 +1,9 @@
 <template>
   <router-link
-    tabindex="0"
     :aria-label="title"
-    class="text-black my-4 inline-block"
     :to="{ name: route }"
+    class="text-black my-4 inline-block"
+    tabindex="0"
   >
     <div>
       <i class="pi pi-angle-left inline-block vertical-align-middle mr-2"></i>

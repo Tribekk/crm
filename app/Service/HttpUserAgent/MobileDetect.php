@@ -3,6 +3,7 @@
 namespace App\Service\HttpUserAgent;
 
 use BadMethodCallException;
+use function is_string;
 
 class MobileDetect
 {
@@ -12,7 +13,7 @@ class MobileDetect
      * @deprecated since version 2.6.9
      */
     private const VER = '([\w._\+]+)';
-    
+
 
     /**
      * A type for the version() method indicating a string return value.
@@ -23,46 +24,6 @@ class MobileDetect
      * A type for the version() method indicating a float return value.
      */
     private const VERSION_TYPE_FLOAT = 'float';
-
-    /**
-     * A cache for resolved matches
-     * @var array
-     */
-    protected array $cache = [];
-
-    /**
-     * The User-Agent HTTP header is stored in here.
-     * @var string|null
-     */
-    protected ?string $userAgent = null;
-
-    /**
-     * HTTP headers in the PHP-flavor. So HTTP_USER_AGENT and SERVER_SOFTWARE.
-     * @var array
-     */
-    protected array $httpHeaders = [];
-
-    /**
-     * CloudFront headers. E.g. CloudFront-Is-Desktop-Viewer, CloudFront-Is-Mobile-Viewer & CloudFront-Is-Tablet-Viewer.
-     * @var array
-     */
-    protected array $cloudfrontHeaders = [];
-
-    /**
-     * The matching Regex.
-     * This is good for debug.
-     * @var string|null
-     */
-    protected ?string $matchingRegex = null;
-
-    /**
-     * The matches extracted from the regex expression.
-     * This is good for debug.
-     *
-     * @var array|null
-     */
-    protected ?array $matchesArray = null;
-
     /**
      * HTTP headers that trigger the 'isMobile' detection
      * to be true.
@@ -100,7 +61,6 @@ class MobileDetect
         // Seen this on a HTC.
         'HTTP_UA_CPU' => ['matches' => ['ARM']],
     ];
-
     /**
      * List of mobile devices (phones).
      *
@@ -151,7 +111,6 @@ class MobileDetect
         // @Tapatalk is a mobile app; http://support.tapatalk.com/threads/smf-2-0-2-os-and-browser-detection-plugin-and-tapatalk.15565/#post-79039
         'GenericPhone' => 'Tapatalk|PDA;|SAGEM|\bmmp\b|pocket|\bpsp\b|symbian|Smartphone|smartfon|treo|up.browser|up.link|vodafone|\bwap\b|nokia|Series40|Series60|S60|SonyEricsson|N900|MAUI.*WAP.*Browser',
     ];
-
     /**
      * List of tablet devices.
      *
@@ -420,7 +379,6 @@ class MobileDetect
         'TelstraTablet' => 'T-Hub2',
         'GenericTablet' => 'Android.*\b97D\b|Tablet(?!.*PC)|BNTV250A|MID-WCDMA|LogicPD Zoom2|\bA7EB\b|CatNova8|A1_07|CT704|CT1002|\bM721\b|rk30sdk|\bEVOTAB\b|M758A|ET904|ALUMIUM10|Smartfren Tab|Endeavour 1010|Tablet-PC-4|Tagi Tab|\bM6pro\b|CT1020W|arc 10HD|\bTP750\b|\bQTAQZ3\b|WVT101|TM1088|KT107'
     ];
-
     /**
      * List of mobile Operating Systems.
      *
@@ -456,7 +414,6 @@ class MobileDetect
         'badaOS' => '\bBada\b',
         'BREWOS' => 'BREW',
     ];
-
     /**
      * List of mobile User Agents.
      *
@@ -509,7 +466,6 @@ class MobileDetect
         'PaleMoon' => 'Android.*PaleMoon|Mobile.*PaleMoon',
         'Yandex Browser' => 'yabrowser|yowser',
     ];
-
     /**
      * All possible HTTP headers that represent the
      * User-Agent string.
@@ -529,7 +485,6 @@ class MobileDetect
         'HTTP_DEVICE_STOCK_UA',
         'HTTP_X_UCBROWSER_DEVICE_UA'
     ];
-
     /**
      * The individual segments that could exist in a User-Agent string. VER refers to the regular
      * expression defined in the constant self::VER.
@@ -607,12 +562,45 @@ class MobileDetect
         'Symbian' => ['SymbianOS/[VER]', 'Symbian/[VER]'],
         'webOS' => ['webOS/[VER]', 'hpwOS/[VER];'],
     ];
+    /**
+     * A cache for resolved matches
+     * @var array
+     */
+    protected array $cache = [];
+    /**
+     * The User-Agent HTTP header is stored in here.
+     * @var string|null
+     */
+    protected ?string $userAgent = null;
+    /**
+     * HTTP headers in the PHP-flavor. So HTTP_USER_AGENT and SERVER_SOFTWARE.
+     * @var array
+     */
+    protected array $httpHeaders = [];
+    /**
+     * CloudFront headers. E.g. CloudFront-Is-Desktop-Viewer, CloudFront-Is-Mobile-Viewer & CloudFront-Is-Tablet-Viewer.
+     * @var array
+     */
+    protected array $cloudfrontHeaders = [];
+    /**
+     * The matching Regex.
+     * This is good for debug.
+     * @var string|null
+     */
+    protected ?string $matchingRegex = null;
+    /**
+     * The matches extracted from the regex expression.
+     * This is good for debug.
+     *
+     * @var array|null
+     */
+    protected ?array $matchesArray = null;
 
     /**
      * Construct an instance of this class.
      *
-     * @param array|null $headers Specify the headers as injection. Should be PHP _SERVER flavored.
-     *                            If left empty, will use the global _SERVER['HTTP_*'] vars instead.
+     * @param array|null $headers    Specify the headers as injection. Should be PHP _SERVER flavored.
+     *                               If left empty, will use the global _SERVER['HTTP_*'] vars instead.
      * @param string|null $userAgent Inject the User-Agent header. If null, will use HTTP_USER_AGENT
      *                               from the $headers array instead.
      */
@@ -620,197 +608,6 @@ class MobileDetect
     {
         $this->setHttpHeaders($headers);
         $this->setUserAgent($userAgent);
-    }
-
-    /**
-     * Set the HTTP Headers. Must be PHP-flavored. This method will reset existing headers.
-     *
-     * @param array|null $httpHeaders The headers to set. If null, then using PHP's _SERVER to extract
-     *                           the headers. The default null is left for backwards compatibility.
-     */
-    public function setHttpHeaders(array $httpHeaders = null)
-    {
-        // use global _SERVER if $httpHeaders aren't defined
-        if (!is_array($httpHeaders) || !count($httpHeaders)) {
-            $httpHeaders = $_SERVER;
-        }
-
-        // clear existing headers
-        $this->httpHeaders = array();
-
-        // Only save HTTP headers. In PHP land, that means only _SERVER vars that
-        // start with HTTP_.
-        foreach ($httpHeaders as $key => $value) {
-            if (substr($key, 0, 5) === 'HTTP_') {
-                $this->httpHeaders[$key] = $value;
-            }
-        }
-
-        // In case we're dealing with CloudFront, we need to know.
-        $this->setCfHeaders($httpHeaders);
-    }
-
-    /**
-     * Retrieves the HTTP headers.
-     *
-     * @return array
-     */
-    public function getHttpHeaders(): array
-    {
-        return $this->httpHeaders;
-    }
-
-    /**
-     * Retrieves a particular header. If it doesn't exist, no exception/error is caused.
-     * Simply null is returned.
-     *
-     * @param string $header The name of the header to retrieve. Can be HTTP compliant such as
-     *                       "User-Agent" or "X-Device-User-Agent" or can be php-esque with the
-     *                       all-caps, HTTP_ prefixed, underscore separated awesomeness.
-     *
-     * @return string|null The value of the header.
-     */
-    public function getHttpHeader(string $header): ?string
-    {
-        // are we using PHP-flavored headers?
-        if (strpos($header, '_') === false) {
-            $header = str_replace('-', '_', $header);
-            $header = strtoupper($header);
-        }
-
-        // test the alternate, too
-        $altHeader = 'HTTP_' . $header;
-
-        //Test both the regular and the HTTP_ prefix
-        if (isset($this->httpHeaders[$header])) {
-            return $this->httpHeaders[$header];
-        } elseif (isset($this->httpHeaders[$altHeader])) {
-            return $this->httpHeaders[$altHeader];
-        }
-
-        return null;
-    }
-
-    public function getMobileHeaders(): array
-    {
-        return self::$mobileHeaders;
-    }
-
-    /**
-     * Get all possible HTTP headers that
-     * can contain the User-Agent string.
-     *
-     * @return array List of HTTP headers.
-     */
-    public function getUaHttpHeaders(): array
-    {
-        return self::$uaHttpHeaders;
-    }
-
-
-    /**
-     * Set CloudFront headers
-     * http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/header-caching.html#header-caching-web-device
-     *
-     * @param array|null $cfHeaders List of HTTP headers
-     *
-     * @return bool If there were CloudFront headers to be set
-     */
-    public function setCfHeaders(array $cfHeaders = null): bool
-    {
-        // use global _SERVER if $cfHeaders aren't defined
-        if (!is_array($cfHeaders) || !count($cfHeaders)) {
-            $cfHeaders = $_SERVER;
-        }
-
-        // clear existing headers
-        $this->cloudfrontHeaders = array();
-
-        // Only save CLOUDFRONT headers. In PHP land, that means only _SERVER vars that
-        // start with cloudfront-.
-        $response = false;
-        foreach ($cfHeaders as $key => $value) {
-            if (substr(strtolower($key), 0, 16) === 'http_cloudfront_') {
-                $this->cloudfrontHeaders[strtoupper($key)] = $value;
-                $response = true;
-            }
-        }
-
-        return $response;
-    }
-
-    /**
-     * Retrieves the cloudfront headers.
-     *
-     * @return array
-     */
-    public function getCfHeaders(): array
-    {
-        return $this->cloudfrontHeaders;
-    }
-
-    /**
-     * @param string $userAgent
-     * @return string
-     */
-    private function prepareUserAgent(string $userAgent): string
-    {
-        $userAgent = trim($userAgent);
-        return substr($userAgent, 0, 500);
-    }
-
-    /**
-     * Set the User-Agent to be used.
-     *
-     * @param string|null $userAgent The user agent string to set.
-     *
-     * @return string|null
-     */
-    public function setUserAgent(string $userAgent = null): ?string
-    {
-        // Invalidate cache due to #375
-        $this->cache = array();
-
-        if (false === empty($userAgent)) {
-            return $this->userAgent = $this->prepareUserAgent($userAgent);
-        }
-
-        $this->userAgent = null;
-        foreach ($this->getUaHttpHeaders() as $altHeader) {
-            // @todo: should use getHttpHeader(), but it would be slow. (Serban)
-            if (false === empty($this->httpHeaders[$altHeader])) {
-                $this->userAgent .= $this->httpHeaders[$altHeader] . " ";
-            }
-        }
-
-        if (!empty($this->userAgent)) {
-            return $this->userAgent = $this->prepareUserAgent($this->userAgent);
-        }
-
-        if (count($this->getCfHeaders()) > 0) {
-            return $this->userAgent = 'Amazon CloudFront';
-        }
-        return $this->userAgent = null;
-    }
-
-    /**
-     * Retrieve the User-Agent.
-     *
-     * @return string|null The user agent if it's set.
-     */
-    public function getUserAgent(): ?string
-    {
-        return $this->userAgent;
-    }
-
-    public function getMatchingRegex(): ?string
-    {
-        return $this->matchingRegex;
-    }
-
-    public function getMatchesArray(): ?array
-    {
-        return $this->matchesArray;
     }
 
     /**
@@ -854,28 +651,6 @@ class MobileDetect
     }
 
     /**
-     * Method gets the mobile detection rules. This method is used for the magic methods $detect->is*().
-     * Retrieve the current set of rules.
-     *
-     * @return array
-     */
-    public function getRules(): array
-    {
-        static $rules;
-
-        if (!$rules) {
-            $rules = array_merge(
-                self::$phoneDevices,
-                self::$tabletDevices,
-                self::$operatingSystems,
-                self::$browsers
-            );
-        }
-
-        return $rules;
-    }
-
-    /**
      * Retrieve the list of mobile operating systems.
      *
      * @return array The list of mobile operating systems.
@@ -886,32 +661,124 @@ class MobileDetect
     }
 
     /**
-     * Check the HTTP headers for signs of mobile.
-     * This is the fastest mobile check possible; it's used
-     * inside isMobile() method.
+     * Retrieves the HTTP headers.
      *
-     * @return bool
+     * @return array
      */
-    public function checkHttpHeadersForMobile(): bool
+    public function getHttpHeaders(): array
     {
+        return $this->httpHeaders;
+    }
 
-        foreach ($this->getMobileHeaders() as $mobileHeader => $matchType) {
-            if (isset($this->httpHeaders[$mobileHeader])) {
-                if (isset($matchType['matches']) && is_array($matchType['matches'])) {
-                    foreach ($matchType['matches'] as $_match) {
-                        if (strpos($this->httpHeaders[$mobileHeader], $_match) !== false) {
-                            return true;
-                        }
-                    }
+    /**
+     * Set the HTTP Headers. Must be PHP-flavored. This method will reset existing headers.
+     *
+     * @param array|null $httpHeaders The headers to set. If null, then using PHP's _SERVER to extract
+     *                                the headers. The default null is left for backwards compatibility.
+     */
+    public function setHttpHeaders(array $httpHeaders = null)
+    {
+        // use global _SERVER if $httpHeaders aren't defined
+        if (!is_array($httpHeaders) || !count($httpHeaders)) {
+            $httpHeaders = $_SERVER;
+        }
 
-                    return false;
-                } else {
-                    return true;
-                }
+        // clear existing headers
+        $this->httpHeaders = array();
+
+        // Only save HTTP headers. In PHP land, that means only _SERVER vars that
+        // start with HTTP_.
+        foreach ($httpHeaders as $key => $value) {
+            if (substr($key, 0, 5) === 'HTTP_') {
+                $this->httpHeaders[$key] = $value;
             }
         }
 
-        return false;
+        // In case we're dealing with CloudFront, we need to know.
+        $this->setCfHeaders($httpHeaders);
+    }
+
+    /**
+     * Retrieves a particular header. If it doesn't exist, no exception/error is caused.
+     * Simply null is returned.
+     *
+     * @param string $header The name of the header to retrieve. Can be HTTP compliant such as
+     *                       "User-Agent" or "X-Device-User-Agent" or can be php-esque with the
+     *                       all-caps, HTTP_ prefixed, underscore separated awesomeness.
+     *
+     * @return string|null The value of the header.
+     */
+    public function getHttpHeader(string $header): ?string
+    {
+        // are we using PHP-flavored headers?
+        if (strpos($header, '_') === false) {
+            $header = str_replace('-', '_', $header);
+            $header = strtoupper($header);
+        }
+
+        // test the alternate, too
+        $altHeader = 'HTTP_' . $header;
+
+        //Test both the regular and the HTTP_ prefix
+        if (isset($this->httpHeaders[$header])) {
+            return $this->httpHeaders[$header];
+        } elseif (isset($this->httpHeaders[$altHeader])) {
+            return $this->httpHeaders[$altHeader];
+        }
+
+        return null;
+    }
+
+    /**
+     * Get all possible HTTP headers that
+     * can contain the User-Agent string.
+     *
+     * @return array List of HTTP headers.
+     */
+    public function getUaHttpHeaders(): array
+    {
+        return self::$uaHttpHeaders;
+    }
+
+    /**
+     * Set CloudFront headers
+     * http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/header-caching.html#header-caching-web-device
+     *
+     * @param array|null $cfHeaders List of HTTP headers
+     *
+     * @return bool If there were CloudFront headers to be set
+     */
+    public function setCfHeaders(array $cfHeaders = null): bool
+    {
+        // use global _SERVER if $cfHeaders aren't defined
+        if (!is_array($cfHeaders) || !count($cfHeaders)) {
+            $cfHeaders = $_SERVER;
+        }
+
+        // clear existing headers
+        $this->cloudfrontHeaders = array();
+
+        // Only save CLOUDFRONT headers. In PHP land, that means only _SERVER vars that
+        // start with cloudfront-.
+        $response = false;
+        foreach ($cfHeaders as $key => $value) {
+            if (substr(strtolower($key), 0, 16) === 'http_cloudfront_') {
+                $this->cloudfrontHeaders[strtoupper($key)] = $value;
+                $response = true;
+            }
+        }
+
+        return $response;
+    }
+
+    public function getMatchingRegex(): ?string
+    {
+        return $this->matchingRegex;
+    }
+
+    public function getMatchesArray(): ?array
+    {
+        return $this->matchesArray;
     }
 
     /**
@@ -919,7 +786,8 @@ class MobileDetect
      *
      * @method boolean is[...]()
      * @param string $name
-     * @param array $arguments
+     * @param array  $arguments
+     *
      * @return bool
      * @throws BadMethodCallException when the method doesn't exist and doesn't start with 'is'
      */
@@ -933,28 +801,6 @@ class MobileDetect
         $key = substr($name, 2);
 
         return $this->matchUAAgainstKey($key);
-    }
-
-    /**
-     * Find a detection rule that matches the current User-agent.
-     *
-     * @param string|null $userAgent deprecated
-     * @return bool
-     */
-    protected function matchDetectionRulesAgainstUA(string $userAgent = null): bool
-    {
-        // Begin general search.
-        foreach ($this->getRules() as $_regex) {
-            if (empty($_regex)) {
-                continue;
-            }
-
-            if ($this->match($_regex, $userAgent)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     /**
@@ -987,10 +833,70 @@ class MobileDetect
     }
 
     /**
+     * Method gets the mobile detection rules. This method is used for the magic methods $detect->is*().
+     * Retrieve the current set of rules.
+     *
+     * @return array
+     */
+    public function getRules(): array
+    {
+        static $rules;
+
+        if (!$rules) {
+            $rules = array_merge(
+                self::$phoneDevices,
+                self::$tabletDevices,
+                self::$operatingSystems,
+                self::$browsers
+            );
+        }
+
+        return $rules;
+    }
+
+    /**
+     * Some detection rules are relative (not standard),
+     * because of the diversity of devices, vendors and
+     * their conventions in representing the User-Agent or
+     * the HTTP headers.
+     *
+     * This method will be used to check custom regexes against
+     * the User-Agent string.
+     *
+     * @param string      $regex
+     * @param string|null $userAgent
+     *
+     * @return bool
+     *
+     * @todo: search in the HTTP headers too.
+     */
+    public function match(string $regex, string $userAgent = null): bool
+    {
+        if (!is_string($userAgent) && !is_string($this->userAgent)) {
+            return false;
+        }
+
+        $match = (bool)preg_match(
+            sprintf('#%s#is', $regex),
+            (false === empty($userAgent) ? $userAgent : $this->userAgent),
+            $matches
+        );
+        // If positive match is found, store the results for debug.
+        if ($match) {
+            $this->matchingRegex = $regex;
+            $this->matchesArray = $matches;
+        }
+
+        return $match;
+    }
+
+    /**
      * Check if the device is mobile.
      * Returns true if any type of mobile device detected, including special ones
-     * @param string|null $userAgent deprecated
-     * @param array|null $httpHeaders deprecated
+     *
+     * @param string|null $userAgent   deprecated
+     * @param array|null  $httpHeaders deprecated
+     *
      * @return bool
      */
     public function isMobile(string $userAgent = null, array $httpHeaders = null): bool
@@ -1022,11 +928,123 @@ class MobileDetect
     }
 
     /**
+     * Retrieve the User-Agent.
+     *
+     * @return string|null The user agent if it's set.
+     */
+    public function getUserAgent(): ?string
+    {
+        return $this->userAgent;
+    }
+
+    /**
+     * Set the User-Agent to be used.
+     *
+     * @param string|null $userAgent The user agent string to set.
+     *
+     * @return string|null
+     */
+    public function setUserAgent(string $userAgent = null): ?string
+    {
+        // Invalidate cache due to #375
+        $this->cache = array();
+
+        if (false === empty($userAgent)) {
+            return $this->userAgent = $this->prepareUserAgent($userAgent);
+        }
+
+        $this->userAgent = null;
+        foreach ($this->getUaHttpHeaders() as $altHeader) {
+            // @todo: should use getHttpHeader(), but it would be slow. (Serban)
+            if (false === empty($this->httpHeaders[$altHeader])) {
+                $this->userAgent .= $this->httpHeaders[$altHeader] . " ";
+            }
+        }
+
+        if (!empty($this->userAgent)) {
+            return $this->userAgent = $this->prepareUserAgent($this->userAgent);
+        }
+
+        if (count($this->getCfHeaders()) > 0) {
+            return $this->userAgent = 'Amazon CloudFront';
+        }
+        return $this->userAgent = null;
+    }
+
+    /**
+     * Retrieves the cloudfront headers.
+     *
+     * @return array
+     */
+    public function getCfHeaders(): array
+    {
+        return $this->cloudfrontHeaders;
+    }
+
+    /**
+     * Check the HTTP headers for signs of mobile.
+     * This is the fastest mobile check possible; it's used
+     * inside isMobile() method.
+     *
+     * @return bool
+     */
+    public function checkHttpHeadersForMobile(): bool
+    {
+
+        foreach ($this->getMobileHeaders() as $mobileHeader => $matchType) {
+            if (isset($this->httpHeaders[$mobileHeader])) {
+                if (isset($matchType['matches']) && is_array($matchType['matches'])) {
+                    foreach ($matchType['matches'] as $_match) {
+                        if (strpos($this->httpHeaders[$mobileHeader], $_match) !== false) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public function getMobileHeaders(): array
+    {
+        return self::$mobileHeaders;
+    }
+
+    /**
+     * Find a detection rule that matches the current User-agent.
+     *
+     * @param string|null $userAgent deprecated
+     *
+     * @return bool
+     */
+    protected function matchDetectionRulesAgainstUA(string $userAgent = null): bool
+    {
+        // Begin general search.
+        foreach ($this->getRules() as $_regex) {
+            if (empty($_regex)) {
+                continue;
+            }
+
+            if ($this->match($_regex, $userAgent)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Check if the device is a tablet.
      * Return true if any type of tablet device is detected.
      *
-     * @param string|null $userAgent deprecated
-     * @param array|null $httpHeaders deprecated
+     * @param string|null $userAgent   deprecated
+     * @param array|null  $httpHeaders deprecated
+     *
      * @return bool
      */
     public function isTablet(string $userAgent = null, array $httpHeaders = null): bool
@@ -1053,9 +1071,11 @@ class MobileDetect
     /**
      * This method checks for a certain property in the
      * userAgent.
-     * @param string $key
-     * @param string|null $userAgent deprecated
-     * @param array|null $httpHeaders deprecated
+     *
+     * @param string      $key
+     * @param string|null $userAgent   deprecated
+     * @param array|null  $httpHeaders deprecated
+     *
      * @return bool
      *
      * @todo: The httpHeaders part is not yet used.
@@ -1075,38 +1095,54 @@ class MobileDetect
     }
 
     /**
-     * Some detection rules are relative (not standard),
-     * because of the diversity of devices, vendors and
-     * their conventions in representing the User-Agent or
-     * the HTTP headers.
+     * Check the version of the given property in the User-Agent.
+     * Will return a float number. (e.g. 2_0 will return 2.0, 4.3.1 will return 4.31)
      *
-     * This method will be used to check custom regexes against
-     * the User-Agent string.
+     * @param string $propertyName The name of the property. See self::getProperties() array
+     *                             keys for all possible properties.
+     * @param string $type         Either self::VERSION_TYPE_STRING to get a string value or
+     *                             self::VERSION_TYPE_FLOAT indicating a float value. This parameter
+     *                             is optional and defaults to self::VERSION_TYPE_STRING. Passing an
+     *                             invalid parameter will default to the type as well.
      *
-     * @param string $regex
-     * @param string|null $userAgent
-     * @return bool
-     *
-     * @todo: search in the HTTP headers too.
+     * @return string|float|false The version of the property we are trying to extract.
      */
-    public function match(string $regex, string $userAgent = null): bool
+    public function version(string $propertyName, string $type = self::VERSION_TYPE_STRING)
     {
-        if (!\is_string($userAgent) && !\is_string($this->userAgent)) {
+        if (empty($propertyName)) {
             return false;
         }
 
-        $match = (bool)preg_match(
-            sprintf('#%s#is', $regex),
-            (false === empty($userAgent) ? $userAgent : $this->userAgent),
-            $matches
-        );
-        // If positive match is found, store the results for debug.
-        if ($match) {
-            $this->matchingRegex = $regex;
-            $this->matchesArray = $matches;
+        if (!is_string($this->userAgent)) {
+            return false;
         }
 
-        return $match;
+        // set the $type to the default if we don't recognize the type
+        if ($type !== self::VERSION_TYPE_STRING && $type !== self::VERSION_TYPE_FLOAT) {
+            $type = self::VERSION_TYPE_STRING;
+        }
+
+        $properties = self::getProperties();
+
+        // Check if the property exists in the properties array.
+        if (true === isset($properties[$propertyName])) {
+            // Prepare the pattern to be matched.
+            // Make sure we always deal with an array (string is converted).
+            $properties[$propertyName] = (array)$properties[$propertyName];
+
+            foreach ($properties[$propertyName] as $propertyMatchString) {
+                $propertyPattern = str_replace('[VER]', self::VER, $propertyMatchString);
+
+                // Identify and extract the version.
+                preg_match(sprintf('#%s#is', $propertyPattern), $this->userAgent, $match);
+
+                if (false === empty($match[1])) {
+                    return ($type == self::VERSION_TYPE_FLOAT ? $this->prepareVersionNo($match[1]) : $match[1]);
+                }
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -1141,57 +1177,6 @@ class MobileDetect
     }
 
     /**
-     * Check the version of the given property in the User-Agent.
-     * Will return a float number. (e.g. 2_0 will return 2.0, 4.3.1 will return 4.31)
-     *
-     * @param string $propertyName The name of the property. See self::getProperties() array
-     *                             keys for all possible properties.
-     * @param string $type Either self::VERSION_TYPE_STRING to get a string value or
-     *                             self::VERSION_TYPE_FLOAT indicating a float value. This parameter
-     *                             is optional and defaults to self::VERSION_TYPE_STRING. Passing an
-     *                             invalid parameter will default to the type as well.
-     *
-     * @return string|float|false The version of the property we are trying to extract.
-     */
-    public function version(string $propertyName, string $type = self::VERSION_TYPE_STRING)
-    {
-        if (empty($propertyName)) {
-            return false;
-        }
-
-        if (!\is_string($this->userAgent)) {
-            return false;
-        }
-
-        // set the $type to the default if we don't recognize the type
-        if ($type !== self::VERSION_TYPE_STRING && $type !== self::VERSION_TYPE_FLOAT) {
-            $type = self::VERSION_TYPE_STRING;
-        }
-
-        $properties = self::getProperties();
-
-        // Check if the property exists in the properties array.
-        if (true === isset($properties[$propertyName])) {
-            // Prepare the pattern to be matched.
-            // Make sure we always deal with an array (string is converted).
-            $properties[$propertyName] = (array)$properties[$propertyName];
-
-            foreach ($properties[$propertyName] as $propertyMatchString) {
-                $propertyPattern = str_replace('[VER]', self::VER, $propertyMatchString);
-
-                // Identify and extract the version.
-                preg_match(sprintf('#%s#is', $propertyPattern), $this->userAgent, $match);
-
-                if (false === empty($match[1])) {
-                    return ($type == self::VERSION_TYPE_FLOAT ? $this->prepareVersionNo($match[1]) : $match[1]);
-                }
-            }
-        }
-
-        return false;
-    }
-
-    /**
      * @return string|null
      */
     public function getBrowserName(): ?string
@@ -1203,8 +1188,19 @@ class MobileDetect
 
             if ($this->match($_regex, $this->userAgent)) {
                 return $name;
-            }   
+            }
         }
         return null;
+    }
+
+    /**
+     * @param string $userAgent
+     *
+     * @return string
+     */
+    private function prepareUserAgent(string $userAgent): string
+    {
+        $userAgent = trim($userAgent);
+        return substr($userAgent, 0, 500);
     }
 }

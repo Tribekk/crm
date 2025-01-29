@@ -16,7 +16,7 @@ class DesktopFilterDTO extends FilterDTO
                 $filter['period']['to']
             );
             $this->from = $period[0]->format('Y-m-d H:i:s');
-            $this->to = $period[1]->format('Y-m-d H:i:s');;
+            $this->to = $period[1]->format('Y-m-d H:i:s');
         }
         if (!empty($filter['managers'] ?? null)) {
             $this->managers = $filter['managers']['selected'] ?? [];

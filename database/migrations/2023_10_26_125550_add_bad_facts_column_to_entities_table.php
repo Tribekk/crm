@@ -1,9 +1,9 @@
 <?php
 
+use App\Enums\NegativeFactsEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use App\Enums\NegativeFactsEnum;
 
 return new class extends Migration {
     /**

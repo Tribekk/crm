@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
-use App\Models\Bids\Bid;
-use App\Models\Casts\SellingTask\CastType;
-use App\Models\Casts\SellingTask\CastStatus;
-use App\Models\Traits\Taggable;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use App\Enums\SellingTaskStatusEnum;
 use App\Enums\SellingTaskTypeEnum;
+use App\Models\Bids\Bid;
+use App\Models\Casts\SellingTask\CastStatus;
+use App\Models\Casts\SellingTask\CastType;
+use App\Models\Traits\Taggable;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * @property int                   $id

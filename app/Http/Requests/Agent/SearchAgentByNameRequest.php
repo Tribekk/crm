@@ -2,11 +2,12 @@
 
 namespace App\Http\Requests\Agent;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * @property-read string           $string
- * @property-read \App\Models\User $user
+ * @property-read User             $user
  */
 class SearchAgentByNameRequest extends FormRequest
 {
@@ -17,7 +18,7 @@ class SearchAgentByNameRequest extends FormRequest
             'user' => ['required'],
         ];
     }
-    
+
     /**
      * @return void
      */
@@ -29,5 +30,5 @@ class SearchAgentByNameRequest extends FormRequest
             ]
         );
     }
-    
+
 }

@@ -12,14 +12,13 @@ namespace App\Helpers;
  */
 class TimeDebug
 {
+    /** @var self */
+    private static $_instance;
     /**
      * @var int|float
      */
     public $startTime = 0;
-    
-    /** @var self */
-    private static $_instance;
-    
+
     /**
      * MemoryDebug constructor.
      */
@@ -27,20 +26,7 @@ class TimeDebug
     {
         $this->startTime = microtime(true);
     }
-    
-    
-    /**
-     * @return \App\Helpers\TimeDebug
-     */
-    public static function getInstance(): TimeDebug
-    {
-        if (self::$_instance === null) {
-            self::$_instance = new self();
-        }
-        
-        return self::$_instance;
-    }
-    
+
     /**
      * @return float|int|string
      */
@@ -48,7 +34,19 @@ class TimeDebug
     {
         return microtime(true) - self::getInstance()->startTime;
     }
-    
+
+    /**
+     * @return TimeDebug
+     */
+    public static function getInstance(): TimeDebug
+    {
+        if (self::$_instance === null) {
+            self::$_instance = new self();
+        }
+
+        return self::$_instance;
+    }
+
     /**
      * @return string
      */
@@ -56,7 +54,7 @@ class TimeDebug
     {
         return self::formatTime(microtime(true) - self::getInstance()->startTime);
     }
-    
+
     /**
      * @param string|int|float $value
      *
@@ -64,6 +62,6 @@ class TimeDebug
      */
     public static function formatTime($value): string
     {
-        return round($value,2) . ' seconds';
+        return round($value, 2) . ' seconds';
     }
 }

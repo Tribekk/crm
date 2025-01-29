@@ -2,8 +2,8 @@
 
 namespace App\Models\Casts\Certificate;
 
-use App\Models\JSONStructures\Certificate\Info;
 use App\Models\Casts\Contracts\AbstractCastJSON;
+use App\Models\JSONStructures\Certificate\Info;
 
 class CastInfo extends AbstractCastJSON
 {

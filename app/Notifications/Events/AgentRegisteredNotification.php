@@ -63,6 +63,21 @@ class AgentRegisteredNotification extends Notification implements ShouldQueue
     }
 
     /**
+     * Определите, нужно ли отправлять уведомление: Email
+     *
+     * @param mixed $notifiable
+     *
+     * @return bool
+     */
+    private function shouldSendMail(mixed $notifiable): bool
+    {
+        if (!($notifiable->receive_email ?? false)) {
+            return false;
+        }
+        return $notifiable->notification_settings['agent_registered'] ?? false;
+    }
+
+    /**
      * Представление уведомления массивом для БД
      *
      * @param mixed $notifiable
@@ -84,6 +99,18 @@ class AgentRegisteredNotification extends Notification implements ShouldQueue
     }
 
     /**
+     * Ссылка
+     *
+     * @param string|null $url
+     *
+     * @return string
+     */
+    private function getURL(?string $url = null): string
+    {
+        return ($url ?? '') . "/agents/{$this->agent->id}/profile";
+    }
+
+    /**
      * Build the mail representation of the notification.
      *
      * @param mixed $notifiable
@@ -97,32 +124,5 @@ class AgentRegisteredNotification extends Notification implements ShouldQueue
             ->greeting(sprintf('Зарегистрирован новый агент: %s', $this->agent->fio))
             ->line('В системе зарегистрирован новый агент')
             ->action('Подробнее', $this->getURL(config('app.url') . '/app'));
-    }
-
-    /**
-     * Ссылка
-     *
-     * @param string|null $url
-     *
-     * @return string
-     */
-    private function getURL(?string $url = null): string
-    {
-        return ($url ?? '') . "/agents/{$this->agent->id}/profile";
-    }
-
-    /**
-     * Определите, нужно ли отправлять уведомление: Email
-     *
-     * @param mixed $notifiable
-     *
-     * @return bool
-     */
-    private function shouldSendMail(mixed $notifiable): bool
-    {
-        if (!($notifiable->receive_email ?? false)) {
-            return false;
-        }
-        return $notifiable->notification_settings['agent_registered'] ?? false;
     }
 }

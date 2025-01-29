@@ -11,7 +11,7 @@ use Illuminate\Foundation\Http\FormRequest;
  *
  * @property-read integer|null $per_page
  * @property-read integer|null $page
- * @property-read array|null $filter
+ * @property-read array|null   $filter
  */
 class WinnerRequest extends FormRequest
 {

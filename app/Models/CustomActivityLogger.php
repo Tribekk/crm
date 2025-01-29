@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Service\HttpUserAgent\Facades\HttpUserAgent;
 use App\Service\HttpUserAgent\MobileDetect;
+use Request;
 use Spatie\Activitylog\ActivityLogger;
 use Spatie\Activitylog\Contracts\Activity as ActivityContract;
 
@@ -21,30 +22,30 @@ class CustomActivityLogger extends ActivityLogger
         if ($this->logStatus->disabled()) {
             return null;
         }
-        
+
         $activity = $this->activity;
 
         $detect = new MobileDetect();
-        
-        $activity->ip = \Request::getClientIp();
+
+        $activity->ip = Request::getClientIp();
         $activity->device_os = HttpUserAgent::getOs();
         $activity->device_type = HttpUserAgent::getDeviceType();
         $activity->browser_name = $detect->getBrowserName();
         $activity->user_agent = $detect->getUserAgent();
-        
+
         $activity->description = $this->replacePlaceholders(
             $activity->description ?? $description,
             $activity
         );
-        
+
         if (isset($activity->subject) && method_exists($activity->subject, 'tapActivity')) {
             $this->tap([$activity->subject, 'tapActivity'], $activity->event ?? '');
         }
-        
+
         $activity->save();
-        
+
         $this->activity = null;
-        
+
         return $activity;
     }
 }

@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Bid;
 
-use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -32,7 +31,7 @@ class PurchaseRequest extends FormRequest
     public function rules()
     {
         return [
-            'purchase' => ['required','string'],
+            'purchase' => ['required', 'string'],
         ];
     }
 

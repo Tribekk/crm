@@ -3,18 +3,31 @@
 namespace App\Service\Bid\Anketa\Fields;
 
 use App\Helpers\Helper;
-use App\Models\Bids\Bid;
-use Modules\BidLogger\BidLog;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use App\Models\Bids\AnketaFieldsCache;
+use App\Models\Bids\Bid;
 use App\Service\Bid\Anketa\Fields\Helpers\FieldKey;
 use App\Service\Bid\Anketa\Fields\Sources\CacheSource;
 use App\Service\Bid\Anketa\Fields\Sources\DictionarySource;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Modules\BidLogger\BidLog;
 
 class AnketaFieldsCacheService
 {
+
+    /**
+     * @param Bid    $bid
+     * @param array  $fieldCollection
+     * @param string $collectionName
+     *
+     * @return void
+     */
+    public function updateCachedCollection(Bid $bid, array $fieldCollection, string $collectionName = 'anketaDocuments'): void
+    {
+        $data = [$collectionName => $fieldCollection];
+        $this->updateCachedCollections($bid, $data);
+    }
 
     /**
      * @param Bid $bid
@@ -65,23 +78,32 @@ class AnketaFieldsCacheService
     }
 
     /**
-     * @param Bid $bid
-     * @param array           $fieldCollection
-     * @param string          $collectionName
+     * Полностью обновляем набор периодов
+     *
+     * @param Bid   $bid
+     * @param array $periods
      *
      * @return void
      */
-    public function updateCachedCollection(Bid $bid, array $fieldCollection, string $collectionName = 'anketaDocuments'): void
+    public function refreshBalances(Bid $bid, array $periods): void
     {
-        $data = [$collectionName => $fieldCollection];
-        $this->updateCachedCollections($bid, $data);
+        DB::transaction(function () use ($bid, $periods) {
+            /** @var AnketaFieldsCache $cache */
+            $cache = $bid->anketaFieldsCache()->firstOrNew();
+            $fields = $cache->fields;
+            $fields['balances'] = [];
+            $cache->fields = $fields;
+            $cache->save();
+
+            $this->pushBalances($bid, $periods);
+        });
     }
 
     /**
      * Добавляем периоды к уже существующим
      *
-     * @param Bid $bid
-     * @param array           $periods - список периодов
+     * @param Bid   $bid
+     * @param array $periods - список периодов
      *
      * @return void
      */
@@ -112,28 +134,6 @@ class AnketaFieldsCacheService
         $fieldsCache->save();
 
         Log::debug("Заявка $bid->id. Обновили кеш балансов" . PHP_EOL, $periods);
-    }
-
-    /**
-     * Полностью обновляем набор периодов
-     *
-     * @param Bid $bid
-     * @param array           $periods
-     *
-     * @return void
-     */
-    public function refreshBalances(Bid $bid, array $periods): void
-    {
-        DB::transaction(function () use ($bid, $periods) {
-            /** @var AnketaFieldsCache $cache */
-            $cache = $bid->anketaFieldsCache()->firstOrNew();
-            $fields = $cache->fields;
-            $fields['balances'] = [];
-            $cache->fields = $fields;
-            $cache->save();
-
-            $this->pushBalances($bid, $periods);
-        });
     }
 
     /**

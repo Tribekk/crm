@@ -3,12 +3,12 @@
 namespace App\Http\Requests\Acts;
 
 use App\Models\Acts\Act;
-use Carbon\Carbon;
 use App\Models\AgentUser;
-use Illuminate\Validation\Rule;
 use App\Repository\Agent\DTO\CreateActDTO;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Validation\Rule;
 
 /**
  * @property-read int          $year
@@ -52,7 +52,7 @@ class CreateActRequest extends FormRequest
     }
 
     /**
-     * @return \App\Repository\Agent\DTO\CreateActDTO
+     * @return CreateActDTO
      */
     public function toCreateActDTO(): CreateActDTO
     {

@@ -1,6 +1,6 @@
 <template>
   <keep-alive>
-    <div class="loader-block" id="loader">
+    <div id="loader" class="loader-block">
       <span class="loader"></span>
       <div v-if="message" class="loader-message">{{ message }}</div>
     </div>

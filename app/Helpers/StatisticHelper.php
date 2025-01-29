@@ -23,7 +23,7 @@ class StatisticHelper
         // day
         return 'TO_CHAR(i,\'YYYY-MM-DD\')';
     }
-    
+
     /**
      * Преобразовать тип группировки в формат даты для БД
      * day, week, month, year

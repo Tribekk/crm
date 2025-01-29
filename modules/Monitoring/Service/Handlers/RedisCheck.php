@@ -2,6 +2,7 @@
 
 namespace Modules\Monitoring\Service\Handlers;
 
+use Exception;
 use Illuminate\Support\Facades\Redis;
 
 /**
@@ -15,20 +16,20 @@ class RedisCheck
     {
         try {
             $response = Redis::ping();
-        } catch (\Exception) {
+        } catch (Exception) {
             return [
                 'title' => 'Redis',
                 'status' => ServiceStateEnum::STATUS_ERROR,
             ];
         }
-        
+
         if ($response === false) {
             return [
                 'title' => 'Redis',
                 'status' => ServiceStateEnum::STATUS_ERROR,
             ];
         }
-        
+
         return [
             'title' => 'Redis',
             'status' => ServiceStateEnum::STATUS_OK,

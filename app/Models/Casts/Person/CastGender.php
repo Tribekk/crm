@@ -4,13 +4,14 @@ namespace App\Models\Casts\Person;
 
 use App\Enums\GenderEnum;
 use App\Models\Casts\Contracts\AbstractCastEnum;
+use Illuminate\Database\Eloquent\Model;
 
 class CastGender extends AbstractCastEnum
 {
     protected string $castClass = GenderEnum::class;
 
     /**
-     * @param \Illuminate\Database\Eloquent\Model $model
+     * @param Model $model
      * @param string                              $key
      * @param mixed                               $value
      * @param array                               $attributes

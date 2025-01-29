@@ -15,7 +15,7 @@ class NoMethodException extends Exception
      * @var mixed|string
      */
     public $message;
-    
+
     /**
      * NoMethodException constructor.
      *
@@ -26,5 +26,5 @@ class NoMethodException extends Exception
     {
         $this->message = $message ?? "Передан неизвестный метод контура [$method]";
     }
-    
+
 }

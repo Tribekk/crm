@@ -4,18 +4,18 @@ namespace App\Models\Bids;
 
 use App\Models\Casts\CastJsonArray;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * Class BidMeta
  *
- * @property array $foreign_state Внешнее состояние(статус) заявки
- * @property array $integration_info Дополнительная интеграционная информация
- * @property Carbon|null $bank_created_at Дата создания заявки в банке
+ * @property array       $foreign_state    Внешнее состояние(статус) заявки
+ * @property array       $integration_info Дополнительная интеграционная информация
+ * @property Carbon|null $bank_created_at  Дата создания заявки в банке
  *
- * @property-read  Bid $bid Заявка
+ * @property-read  Bid   $bid              Заявка
  * @property string|null $root_external_id Корневой внешний идентификатор(используется только для Элфин)
  * @package App\Models
  *
@@ -37,7 +37,7 @@ class BidMeta extends Model
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function bid(): BelongsTo
     {

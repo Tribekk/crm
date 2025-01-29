@@ -10,6 +10,7 @@ class NotificationStatusMapper
 
     /**
      * @param int $status
+     *
      * @return array<NotificationDTO>
      */
     public static function getDelayedNotifications(int $status): array

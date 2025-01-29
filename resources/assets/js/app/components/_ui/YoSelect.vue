@@ -5,40 +5,40 @@
     </slot>
     <select
       v-if="containsObjects"
+      :id="fieldId"
       v-model="model"
       v-tooltip="tooltip"
+      :class="[selectClass, this.hasErrors ? '_error' : '', 'form-control']"
+      :disabled="disabled"
+      class="form-select"
+      @blur="$emit('blur')"
       @change="change"
       @focus="$emit('focus')"
-      @blur="$emit('blur')"
-      :id="fieldId"
-      :class="[selectClass, this.hasErrors ? '_error' : '', 'form-control']"
-      class="form-select"
-      :disabled="disabled"
     >
       <option v-if="!containsNullValue" :value="null" disabled>{{ placeholder }}</option>
       <option v-for="item in list"
-              :value="item[valueKey]"
               :key="item[valueKey]"
-              :selected="item[valueKey] === model"
               :disabled="item.disabled"
+              :selected="item[valueKey] === model"
+              :value="item[valueKey]"
       >
         {{ item[optionKey] }}
       </option>
     </select>
     <select
       v-else
+      :id="fieldId"
       v-model="model"
       v-tooltip="tooltip"
-      @change="change"
-      :id="fieldId"
       :class="[selectClass, this.hasErrors ? '_error' : '', 'form-control']"
+      @change="change"
     >
       <option v-if="!containsNullValue" :value="null" disabled>{{ placeholder }}</option>
       <option v-for="item in list"
-              :value="item"
               :key="item"
-              :selected="item === model"
               :disabled="disabled"
+              :selected="item === model"
+              :value="item"
       >
         {{ item }}
       </option>
@@ -48,7 +48,7 @@
 
 <script>
 
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 import _ from 'lodash';
 
 export default {
@@ -111,7 +111,7 @@ export default {
   }
 }
 </script>
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .yo-select select {
   color: black;
 }

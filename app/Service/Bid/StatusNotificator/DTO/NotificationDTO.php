@@ -22,6 +22,41 @@ class NotificationDTO implements Arrayable
     {
     }
 
+    public static function inTwoHours(): self
+    {
+        return new self ([], DelayedNotificationThresholdEnum::HOURS_2());
+    }
+
+    public static function immediate(): self
+    {
+        return new self ();
+    }
+
+    public static function inSixHours(): self
+    {
+        return new self ([], DelayedNotificationThresholdEnum::HOURS_6());
+    }
+
+    public static function inTwentyFourHours(): self
+    {
+        return new self ([], DelayedNotificationThresholdEnum::HOURS_24());
+    }
+
+    public static function inThreeDays(): self
+    {
+        return new self ([], DelayedNotificationThresholdEnum::DAYS_3());
+    }
+
+    public static function inNineDays(): self
+    {
+        return new self ([], DelayedNotificationThresholdEnum::DAYS_9());
+    }
+
+    public static function inTwentyNineDays(): self
+    {
+        return new self ([], DelayedNotificationThresholdEnum::DAYS_29());
+    }
+
     public function shouldRunImmediately(): bool
     {
         return $this->threshold === null;
@@ -43,40 +78,5 @@ class NotificationDTO implements Arrayable
     {
         $this->repeatable = true;
         return $this;
-    }
-    
-    public static function inTwoHours(): self
-    {
-        return new self ([], DelayedNotificationThresholdEnum::HOURS_2());
-    }
-
-    public static function immediate(): self
-    {
-        return new self ();
-    }
-    
-    public static function inSixHours(): self
-    {
-        return new self ([], DelayedNotificationThresholdEnum::HOURS_6());
-    }
-    
-    public static function inTwentyFourHours(): self
-    {
-        return new self ([], DelayedNotificationThresholdEnum::HOURS_24());
-    }
-    
-    public static function inThreeDays(): self
-    {
-        return new self ([], DelayedNotificationThresholdEnum::DAYS_3());
-    }
-    
-    public static function inNineDays(): self
-    {
-        return new self ([], DelayedNotificationThresholdEnum::DAYS_9());
-    }
-    
-    public static function inTwentyNineDays(): self
-    {
-        return new self ([], DelayedNotificationThresholdEnum::DAYS_29());
     }
 }

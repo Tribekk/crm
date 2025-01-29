@@ -2,8 +2,8 @@
   <div class="content">
     <div class="content-wrapper">
       <smart-filter
-        :list="filterList"
         :disabled="loading"
+        :list="filterList"
         name="broker.companies"
         @change="filterChange"
       />
@@ -35,14 +35,14 @@
                 <span class="inline-block vertical-align-middle">{{ company.short_name }}</span>
                 <span
                   v-if="company.short_name"
-                  @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
+                  @click.prevent
                 >
                   <i
-                    class="pi pi-copy text-gray-400 cursor-pointer"
-                    v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => company.short_name"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
+                    v-tooltip="{content: 'Копировать'}"
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                   />
                 </span>
               </div>
@@ -54,14 +54,14 @@
                 <span class="inline-block vertical-align-middle">{{ company.inn }}</span>
                 <span
                   v-if="company.inn"
-                  @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
+                  @click.prevent
                 >
                   <i
-                    class="pi pi-copy text-gray-400 cursor-pointer"
-                    v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => company.inn"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
+                    v-tooltip="{content: 'Копировать'}"
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                   />
                 </span>
               </div>
@@ -70,14 +70,14 @@
                 <span class="inline-block vertical-align-middle">{{ company.ogrn }}</span>
                 <span
                   v-if="company.ogrn"
-                  @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
+                  @click.prevent
                 >
                   <i
-                    class="pi pi-copy text-gray-400 cursor-pointer"
-                    v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => company.ogrn"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
+                    v-tooltip="{content: 'Копировать'}"
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                   />
                 </span>
               </div>
@@ -100,7 +100,7 @@
           <yo-number-items-per-page v-model="perPage" class="mt-2"/>
         </div>
       </div>
-      <div class="alert alert-secondary" v-else>
+      <div v-else class="alert alert-secondary">
         Не найдено ни одной компании для заданных параметров фильтрации.
       </div>
     </template>

@@ -2,10 +2,10 @@
 
 namespace App\Models\Casts\Delivery;
 
-use App\Models\Casts\Contracts\AbstractCastEnum;
 use App\Enums\DeliveryStateEnum;
+use App\Models\Casts\Contracts\AbstractCastEnum;
 
-class CastState extends AbstractCastEnum 
+class CastState extends AbstractCastEnum
 {
     protected string $castClass = DeliveryStateEnum::class;
 }

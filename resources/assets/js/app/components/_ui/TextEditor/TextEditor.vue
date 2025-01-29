@@ -8,15 +8,15 @@
           <button @click="editor.chain().focus().toggleBold().run()">
             <b>Ж</b>
           </button>
-          <button @click="editor.chain().focus().toggleItalic().run()"
-                  :class="{ 'is-active': editor.isActive('italic') }">
+          <button :class="{ 'is-active': editor.isActive('italic') }"
+                  @click="editor.chain().focus().toggleItalic().run()">
             <i>К</i>
           </button>
-          <button @click="editor.chain().focus().toggleStrike().run()"
-                  :class="{ 'is-active': editor.isActive('strike') }">
+          <button :class="{ 'is-active': editor.isActive('strike') }"
+                  @click="editor.chain().focus().toggleStrike().run()">
             <s>ab</s>
           </button>
-          <button @click="editor.chain().focus().toggleCode().run()" :class="{ 'is-active': editor.isActive('code') }">
+          <button :class="{ 'is-active': editor.isActive('code') }" @click="editor.chain().focus().toggleCode().run()">
             code
           </button>
           <button @click="editor.chain().focus().unsetAllMarks().run()">
@@ -26,24 +26,24 @@
                     clear nodes
                   </button>-->
           <button
-            @click="editor.chain().focus().setParagraph().run()"
             :class="{ 'is-active': editor.isActive('paragraph') }"
+            @click="editor.chain().focus().setParagraph().run()"
           >
             p
           </button>
-          <button @click="editor.chain().focus().toggleBulletList().run()"
-                  :class="{ 'is-active': editor.isActive('bulletList') }">
+          <button :class="{ 'is-active': editor.isActive('bulletList') }"
+                  @click="editor.chain().focus().toggleBulletList().run()">
             Список
           </button>
           <button
-            @click="editor.chain().focus().toggleCodeBlock().run()"
             :class="{ 'is-active': editor.isActive('codeBlock') }"
+            @click="editor.chain().focus().toggleCodeBlock().run()"
           >
             code block
           </button>
           <button
-            @click="editor.chain().focus().toggleBlockquote().run()"
             :class="{ 'is-active': editor.isActive('blockquote') }"
+            @click="editor.chain().focus().toggleBlockquote().run()"
           >
             blockquote
           </button>
@@ -58,28 +58,28 @@
           </button>
         </div>
         <div>
-          <button @click="editor.chain().focus().toggleHeading({ level: 1 }).run()"
-                  :class="{ 'is-active': editor.isActive('heading', { level: 1 }) }">
+          <button :class="{ 'is-active': editor.isActive('heading', { level: 1 }) }"
+                  @click="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             h1
           </button>
-          <button @click="editor.chain().focus().toggleHeading({ level: 2 }).run()"
-                  :class="{ 'is-active': editor.isActive('heading', { level: 2 }) }">
+          <button :class="{ 'is-active': editor.isActive('heading', { level: 2 }) }"
+                  @click="editor.chain().focus().toggleHeading({ level: 2 }).run()">
             h2
           </button>
-          <button @click="editor.chain().focus().toggleHeading({ level: 3 }).run()"
-                  :class="{ 'is-active': editor.isActive('heading', { level: 3 }) }">
+          <button :class="{ 'is-active': editor.isActive('heading', { level: 3 }) }"
+                  @click="editor.chain().focus().toggleHeading({ level: 3 }).run()">
             h3
           </button>
-          <button @click="editor.chain().focus().toggleHeading({ level: 4 }).run()"
-                  :class="{ 'is-active': editor.isActive('heading', { level: 4 }) }">
+          <button :class="{ 'is-active': editor.isActive('heading', { level: 4 }) }"
+                  @click="editor.chain().focus().toggleHeading({ level: 4 }).run()">
             h4
           </button>
-          <button @click="editor.chain().focus().toggleHeading({ level: 5 }).run()"
-                  :class="{ 'is-active': editor.isActive('heading', { level: 5 }) }">
+          <button :class="{ 'is-active': editor.isActive('heading', { level: 5 }) }"
+                  @click="editor.chain().focus().toggleHeading({ level: 5 }).run()">
             h5
           </button>
-          <button @click="editor.chain().focus().toggleHeading({ level: 6 }).run()"
-                  :class="{ 'is-active': editor.isActive('heading', { level: 6 }) }">
+          <button :class="{ 'is-active': editor.isActive('heading', { level: 6 }) }"
+                  @click="editor.chain().focus().toggleHeading({ level: 6 }).run()">
             h6
           </button>
         </div>
@@ -89,15 +89,15 @@
         :editor="editor"
         class="bubble-menu"
       >
-        <button @click="editor.chain().focus().toggleBold().run()" :class="{ 'is-active': editor.isActive('bold') }">
+        <button :class="{ 'is-active': editor.isActive('bold') }" @click="editor.chain().focus().toggleBold().run()">
           <b>Ж</b>
         </button>
-        <button @click="editor.chain().focus().toggleItalic().run()"
-                :class="{ 'is-active': editor.isActive('italic') }">
+        <button :class="{ 'is-active': editor.isActive('italic') }"
+                @click="editor.chain().focus().toggleItalic().run()">
           <i>К</i>
         </button>
-        <button @click="editor.chain().focus().toggleStrike().run()"
-                :class="{ 'is-active': editor.isActive('strike') }">
+        <button :class="{ 'is-active': editor.isActive('strike') }"
+                @click="editor.chain().focus().toggleStrike().run()">
           <s>ab</s>
         </button>
       </bubble-menu>
@@ -110,11 +110,7 @@
 </template>
 
 <script>
-import {
-  Editor,
-  EditorContent,
-  BubbleMenu,
-} from '@tiptap/vue-2';
+import {BubbleMenu, Editor, EditorContent,} from '@tiptap/vue-2';
 import StarterKit from '@tiptap/starter-kit';
 
 export default {
@@ -168,16 +164,16 @@ export default {
         },
       },
       /*extensions: [
-        StarterKit.configure({
-          // Disable an included extension
-          history: false,
+       StarterKit.configure({
+       // Disable an included extension
+       history: false,
 
-          // Configure an included extension
-          heading: {
-            levels: [1, 2],
-          },
-        }),
-      ],*/
+       // Configure an included extension
+       heading: {
+       levels: [1, 2],
+       },
+       }),
+       ],*/
       onUpdate: () => {
         this.$emit('input', this.editor.getHTML());
       },

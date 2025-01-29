@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Source\Kontur\DTO\CompanyEGRDetails;
 
 use Carbon\Carbon;
+use DateTime;
 
 class RegInfoDTO
 {
     public ?string $regName;
     public ?string $regNum;
-    public ?\DateTime $ogrnDate;
-    
+    public ?DateTime $ogrnDate;
+
     /**
      * Привести к классу RegInfoDTO
      *
@@ -27,7 +28,7 @@ class RegInfoDTO
         $this->regNum = $args->regNum ?? null;
         $this->ogrnDate = isset($args->ogrnDate) ? Carbon::createFromFormat('Y-m-d', $args->ogrnDate) : null;
     }
-    
+
     /**
      * @return array
      */

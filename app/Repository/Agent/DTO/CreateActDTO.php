@@ -2,9 +2,9 @@
 
 namespace App\Repository\Agent\DTO;
 
-use Illuminate\Http\UploadedFile;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Http\UploadedFile;
 
 class CreateActDTO implements Arrayable
 {

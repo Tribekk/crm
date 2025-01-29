@@ -3,9 +3,8 @@
 namespace Modules\Monitoring\Service\Handlers;
 
 
-use Illuminate\Support\Collection;
 use Illuminate\Database\Migrations\Migrator;
-use function \count;
+use Illuminate\Support\Collection;
 
 /**
  * Class MigrationCheck
@@ -18,7 +17,7 @@ class MigrationCheck
     {
         /** @var Migrator $migrator */
         $migrator = app('migrator');
-        
+
         if (!$migrator->repositoryExists()) {
             return [
                 'title' => 'Миграции',
@@ -26,10 +25,10 @@ class MigrationCheck
                 'description' => 'Таблица с миграциями не обнаружена',
             ];
         }
-        
-        
+
+
         $ran = $migrator->getRepository()->getRan();
-        
+
         $migrations = $migrator->getMigrationFiles(
             array_merge(
                 $migrator->paths(),
@@ -50,12 +49,12 @@ class MigrationCheck
                     ];
                 }
             });
-        
+
         return [
             'title' => 'Миграции',
             'status' => $error ? ServiceStateEnum::STATUS_ERROR : ServiceStateEnum::STATUS_OK,
             'items' => $items,
         ];
     }
-    
+
 }

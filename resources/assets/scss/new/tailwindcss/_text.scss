@@ -1,11 +1,13 @@
-.text-on-primary-bg{
+.text-on-primary-bg {
   color: rgb(var(--color-text-on-primary-bg));
 }
+
 .truncate {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 .whitespace-nowrap {
   white-space: nowrap;
 }
@@ -17,9 +19,11 @@
 .text-left {
   text-align: left;
 }
+
 .text-center {
   text-align: center;
 }
+
 .text-right {
   text-align: right;
 }

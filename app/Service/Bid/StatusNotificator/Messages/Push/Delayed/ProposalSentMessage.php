@@ -4,8 +4,8 @@ namespace App\Service\Bid\StatusNotificator\Messages\Push\Delayed;
 
 use App\Enums\DelayedNotificationThresholdEnum;
 use App\Models\Bids\Bid;
-use App\Service\Bid\StatusNotificator\Messages\Push\BaseMessage;
 use App\Models\DelayedNotification;
+use App\Service\Bid\StatusNotificator\Messages\Push\BaseMessage;
 use RuntimeException;
 
 class ProposalSentMessage extends BaseMessage

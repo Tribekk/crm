@@ -4,6 +4,7 @@ namespace App\Service\Bid\StatusNotificator\Messages\Mail\Immediate;
 
 use App\Models\Bids\Bid;
 use App\Notifications\Mail\BidMailMessage;
+
 class DraftMessage extends BidMailMessage
 {
     public function __construct(Bid $bid, array $attr = [])

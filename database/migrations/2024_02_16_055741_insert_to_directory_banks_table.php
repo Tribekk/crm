@@ -1,15 +1,14 @@
 <?php
 
+use App\Models\Directories\DirectoryBank;
 use Carbon\Carbon;
+use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\IOFactory;
-use App\Models\Directories\DirectoryBank;
-use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration
-{
-    private CONST PATH = 'export/banks.xlsx';
+return new class extends Migration {
+    private const PATH = 'export/banks.xlsx';
 
     /**
      * Run the migrations.

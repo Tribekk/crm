@@ -13,7 +13,18 @@ use Illuminate\Support\Facades\Auth;
  */
 class AccessDeniedEventLogger
 {
-    
+
+    /**
+     */
+    public static function route(): void
+    {
+        activity()
+            ->causedBy(Auth::user())
+            ->withProperty('route', request()->getRequestUri())
+            ->event('access-denied')
+            ->log('Попытка обратиться к запрещенному ресурсу');
+    }
+
     /**
      * @param $model
      */
@@ -26,16 +37,5 @@ class AccessDeniedEventLogger
             ->event('access-denied')
             ->log('Попытка обратиться к запрещенному ресурсу');
     }
-    
-    /**
-     */
-    public static function route(): void
-    {
-        activity()
-            ->causedBy(Auth::user())
-            ->withProperty('route', request()->getRequestUri())
-            ->event('access-denied')
-            ->log('Попытка обратиться к запрещенному ресурсу');
-    }
-    
+
 }

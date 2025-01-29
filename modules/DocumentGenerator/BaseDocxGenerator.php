@@ -3,7 +3,6 @@
 namespace Modules\DocumentGenerator;
 
 use App\Models\DocumentGenerator;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpWord\Exception\CopyFileException;
 use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
@@ -36,33 +35,6 @@ class BaseDocxGenerator extends AbstractGenerator
     }
 
     /**
-     * @return self
-     */
-    public function generate(): static
-    {
-        foreach ($this->blocks as $block => $fields) {
-            $this->setBlock($block);
-        }
-        foreach ($this->fields as $field) {
-            $this->setField($field);
-        }
-        return $this;
-    }
-
-    /**
-     * @param string $directory
-     *
-     * @return $this
-     */
-    public function save(string $directory): static
-    {
-        $this->path = $directory . '/' . $this->filename();
-        Storage::disk('local')->makeDirectory($directory);
-        $this->templateProcessor->saveAs(Storage::disk('local')->path($this->path));
-        return $this;
-    }
-
-    /**
      * Получить все переменные шаблона
      *
      * @return void
@@ -84,6 +56,20 @@ class BaseDocxGenerator extends AbstractGenerator
             }
             $this->fields[] = $variables[$i];
         }
+    }
+
+    /**
+     * @return self
+     */
+    public function generate(): static
+    {
+        foreach ($this->blocks as $block => $fields) {
+            $this->setBlock($block);
+        }
+        foreach ($this->fields as $field) {
+            $this->setField($field);
+        }
+        return $this;
     }
 
     /**
@@ -110,5 +96,18 @@ class BaseDocxGenerator extends AbstractGenerator
     private function setField(string $field): void
     {
         $this->templateProcessor->setValue($field, $this->fieldMapper->getField($field));
+    }
+
+    /**
+     * @param string $directory
+     *
+     * @return $this
+     */
+    public function save(string $directory): static
+    {
+        $this->path = $directory . '/' . $this->filename();
+        Storage::disk('local')->makeDirectory($directory);
+        $this->templateProcessor->saveAs(Storage::disk('local')->path($this->path));
+        return $this;
     }
 }

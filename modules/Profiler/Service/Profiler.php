@@ -3,24 +3,24 @@
 namespace Modules\Profiler\Service;
 
 use App\Service\Logging\LogService;
-use Carbon\Carbon;
+use App\Utils\HttpClient\HttpRequestExecuted;
+use Illuminate\Cache\Events\CacheHit;
+use Illuminate\Cache\Events\KeyWritten;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Http\Client\Events\ConnectionFailed;
 use Illuminate\Http\Client\Events\ResponseReceived;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Contracts\Http\Kernel;
-use Illuminate\Cache\Events\CacheHit;
-use Illuminate\Support\Facades\Cookie;
-use Illuminate\Queue\Events\JobQueued;
-use Illuminate\Cache\Events\KeyWritten;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Mail\Events\MessageSending;
+use Illuminate\Queue\Events\JobQueued;
+use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Modules\Telegram\Logger\TelegramLogger;
-use Illuminate\Database\Events\QueryExecuted;
-use App\Utils\HttpClient\HttpRequestExecuted;
-use Illuminate\Contracts\Foundation\Application;
 use Modules\Telegram\Logger\Template\ErrorTgTemplate;
+use Throwable;
 
 /**
  * Class DebugbarEngine
@@ -38,6 +38,7 @@ class Profiler
 
     protected Analyze $analyze;
     private LogService $logService;
+
     /**
      * @param Application $app
      */
@@ -49,24 +50,6 @@ class Profiler
         $this->app = $app;
         $this->logService = new LogService();
         Analyze::getInstance()->projectDir = str_replace('/public', '', $_SERVER['DOCUMENT_ROOT']);
-    }
-
-    /**
-     * Enable the profiler
-     */
-    public function isEnabled()
-    {
-        return config('profiler.enabled');
-        /*$debugMode = Cookie::get('profiler.debug-mode') ?? false;
-        
-        return config('profiler.enabled') && $debugMode == 'true';*/
-    }
-
-    public function isEnabledForHttp()
-    {
-        $debugMode = Cookie::get('profiler_debug-mode') ?? false;
-
-        return config('profiler.enabled') && $debugMode == 'true';
     }
 
     /**
@@ -108,7 +91,7 @@ class Profiler
                 $meta = [
                     'query' => $query,
                 ];
-            } catch (\Throwable) {
+            } catch (Throwable) {
                 $meta = [
                     'query' => $query->sql,
                     'bindings' => $query->bindings,
@@ -143,7 +126,7 @@ class Profiler
             ];
             Breadcrumbs::add($data);
         });
-        
+
         $this->app->events->listen(ResponseReceived::class, function (ResponseReceived $request) {
             $requestBody = json_decode($request->request->body(), true);
             // является ли ответ файлом
@@ -152,7 +135,7 @@ class Profiler
             $responseContent = $isFile
                 ? ['fileContent' => $request->response->body()]
                 : json_decode($request->response->body(), true);
-            
+
             $data = [
                 'type' => 'http',
                 'title' => 'HTTP query',
@@ -183,22 +166,22 @@ class Profiler
                 'stacktrace' => self::prepareTrace(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS | DEBUG_BACKTRACE_PROVIDE_OBJECT, 20)),
                 'meta' => [
                     'url' => $request->request->url(),
-                    'data'=>[
-                        'body' => $requestBody !== null ? json_encode($this->logService->transform($requestBody), JSON_UNESCAPED_UNICODE) : '[]',    
+                    'data' => [
+                        'body' => $requestBody !== null ? json_encode($this->logService->transform($requestBody), JSON_UNESCAPED_UNICODE) : '[]',
                     ]
-                    
+
                 ],
             ];
             Breadcrumbs::add($data);
         });
 
         app()->events->listen(MessageSending::class, function (MessageSending $mail) {
-            
+
             $data = [
                 'text' => $mail->message->getBody(),
                 'subject' => $mail->message->getSubject(),
                 'to' => $mail->message->getTo(),
-                
+
                 'type' => 'mail',
                 'title' => 'Mail sending',
                 'level' => 'system',
@@ -300,6 +283,24 @@ class Profiler
             ];
             Breadcrumbs::add($data);
         });
+    }
+
+    /**
+     * Enable the profiler
+     */
+    public function isEnabled()
+    {
+        return config('profiler.enabled');
+        /*$debugMode = Cookie::get('profiler.debug-mode') ?? false;
+
+        return config('profiler.enabled') && $debugMode == 'true';*/
+    }
+
+    public function isEnabledForHttp()
+    {
+        $debugMode = Cookie::get('profiler_debug-mode') ?? false;
+
+        return config('profiler.enabled') && $debugMode == 'true';
     }
 
     public static function prepareTrace($backtrace, $excludeVendor = true)

@@ -5,6 +5,7 @@ namespace App\Http\Resources\Entity\Shareholder\Raw;
 use App\Models\Entity\Entity;
 use App\Models\Entity\Person;
 use App\Models\Entity\Shareholder;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ShareholderResource extends JsonResource
@@ -12,7 +13,7 @@ class ShareholderResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */

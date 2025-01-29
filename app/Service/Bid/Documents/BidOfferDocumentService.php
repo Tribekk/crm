@@ -11,7 +11,6 @@ use App\Models\Documents\BidOfferDocument;
 use App\Models\Documents\DocumentPackage;
 use App\Repository\Bid\Documents\DocumentPackageRepository;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 /**
  * Class BidOfferDocumentService
@@ -52,7 +51,7 @@ class BidOfferDocumentService
             ], [
                 'document_package_id' => $document->id,
                 'bid_offer_id' => $this->offer->id,
-                'title' => $this->bankName ? "{$document->title} [{$this->bankName}]" :$document->title,
+                'title' => $this->bankName ? "{$document->title} [{$this->bankName}]" : $document->title,
                 'description' => $document->description,
                 'is_required' => $document->is_required,
             ]);

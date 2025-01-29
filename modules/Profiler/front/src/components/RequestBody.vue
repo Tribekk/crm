@@ -17,20 +17,40 @@
           </div>
         </template>
       </div>
-      
+
       <template v-if="activeUrl !== null">
         <div class="http-data-tabs">
-          <div v-if="activeUrlData.exception" @click="activeTab = 0" class="http-tabs-item" :class="{'http-tabs-item__active' : activeTab === 0}">Exception</div>
-          <div @click="activeTab = 1" class="http-tabs-item" :class="{'http-tabs-item__active' : activeTab === 1}">Breadcrumbs</div>
-          <div @click="activeTab = 2" class="http-tabs-item" :class="{'http-tabs-item__active' : activeTab === 2}">Pipeline</div>
-          <div @click="activeTab = 3" class="http-tabs-item" :class="{'http-tabs-item__active' : activeTab === 3}">Server</div>
-          <div @click="activeTab = 4" class="http-tabs-item" :class="{'http-tabs-item__active' : activeTab === 4}">Request</div>
+          <div v-if="activeUrlData.exception" :class="{'http-tabs-item__active' : activeTab === 0}"
+               class="http-tabs-item"
+               @click="activeTab = 0">Exception
+          </div>
+          <div :class="{'http-tabs-item__active' : activeTab === 1}" class="http-tabs-item" @click="activeTab = 1">
+            Breadcrumbs
+          </div>
+          <div :class="{'http-tabs-item__active' : activeTab === 2}" class="http-tabs-item" @click="activeTab = 2">
+            Pipeline
+          </div>
+          <div :class="{'http-tabs-item__active' : activeTab === 3}" class="http-tabs-item" @click="activeTab = 3">
+            Server
+          </div>
+          <div :class="{'http-tabs-item__active' : activeTab === 4}" class="http-tabs-item" @click="activeTab = 4">
+            Request
+          </div>
           <!--<div @click="activeTab = 5" class="http-tabs-item"  :class="{'http-tabs-item__active' : activeTab === 5}">Session</div>-->
-          <div @click="activeTab = 6" class="http-tabs-item" :class="{'http-tabs-item__active' : activeTab === 6}">Auth</div>
-          <div @click="activeTab = 7" class="http-tabs-item" :class="{'http-tabs-item__active' : activeTab === 7}">Git</div>
-          <div @click="activeTab = 8" class="http-tabs-item" :class="{'http-tabs-item__active' : activeTab === 8}">Logs</div>
-          <div @click="activeTab = 9" class="http-tabs-item" :class="{'http-tabs-item__active' : activeTab === 9}">Duplicate</div>
-          <div @click="activeTab = 100" class="http-tabs-item" :class="{'http-tabs-item__active' : activeTab === 100}">Export</div>
+          <div :class="{'http-tabs-item__active' : activeTab === 6}" class="http-tabs-item" @click="activeTab = 6">
+            Auth
+          </div>
+          <div :class="{'http-tabs-item__active' : activeTab === 7}" class="http-tabs-item" @click="activeTab = 7">Git
+          </div>
+          <div :class="{'http-tabs-item__active' : activeTab === 8}" class="http-tabs-item" @click="activeTab = 8">
+            Logs
+          </div>
+          <div :class="{'http-tabs-item__active' : activeTab === 9}" class="http-tabs-item" @click="activeTab = 9">
+            Duplicate
+          </div>
+          <div :class="{'http-tabs-item__active' : activeTab === 100}" class="http-tabs-item" @click="activeTab = 100">
+            Export
+          </div>
         </div>
         <div class="http-data-body">
           <exception-tab v-if="activeTab === 0" :activeUrl="activeUrl"/>
@@ -53,7 +73,7 @@
 </template>
 
 <script>
-import { ProfilerService } from './ProfilerService';
+import {ProfilerService} from './ProfilerService';
 import BreadcrumbsTab from './Breadcrumbs/BreadcrumbsTab.vue';
 import ServerTab from './Server/ServerTab.vue';
 import RequestTab from './Request/RequestTab.vue';
@@ -125,7 +145,7 @@ export default {
         icon += this.formattedTime(time);
       }
       return icon;
-      
+
     },
     getSvgMemory(memory, title) {
       let icon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>';
@@ -162,12 +182,12 @@ export default {
   display: flex;
   height: 100%;
   width: 100%;
-  
-  
+
+
   * {
     transition: all .25s;
   }
-  
+
   .http-data-empty {
     display: flex;
     flex-direction: column;
@@ -178,22 +198,22 @@ export default {
     background-color: #1c1e23;
     color: #8f8f8f;
   }
-  
+
   .http-data {
     display: flex;
     flex-direction: column;
     width: 100%;
-    
-    
+
+
     .http-data-header {
       display: flex;
       background-color: #292a31;
       border-bottom: 1px solid #34373e;
-      
+
       .http-header-badges {
         padding: 10px;
         border-right: 1px solid #34383e;
-        
+
         &__right {
           flex-grow: 1;
           display: flex;
@@ -203,38 +223,38 @@ export default {
         }
       }
     }
-    
+
     .http-data-tabs {
       display: flex;
       background-color: #282a30;
-      
+
       .http-tabs-item {
         padding: 10px;
         cursor: pointer;
         color: white;
-        
+
         &:hover {
           background-color: #34373e;
         }
-        
+
         &__active {
           background-color: #1c1e23;
         }
       }
     }
-    
+
     .http-data-body {
       padding: 15px;
       font-size: 14px;
       overflow: auto;
       background-color: #1c1e23;
-      
+
       .branch-header {
         display: flex;
         align-items: flex-end;
         padding-left: 30px;
         position: relative;
-        
+
         &:before {
           content: "";
           display: block;
@@ -248,30 +268,30 @@ export default {
           border-top: 2px solid;
           border-top-right-radius: 10px;
         }
-        
+
         &-title {
           display: flex;
           flex-direction: column;
           color: #cfd0d3;
-          
+
           h4 {
             margin-right: 20px;
             margin-bottom: 0;
           }
-          
+
           .branch-header-badges {
             margin-top: 10px;
           }
         }
-        
+
       }
-      
+
       .section-close-branch {
         position: absolute;
         bottom: 30px;
         left: 0;
       }
-      
+
       .toggle-branch-btn {
         width: 25px;
         min-width: 25px;
@@ -284,16 +304,16 @@ export default {
         font-weight: 900;
         margin-right: 10px;
         margin-top: 30px;
-        
-        
+
+
         &:hover {
           background-color: rgb(44, 90, 224, 1);
         }
       }
-      
+
       .breadcrumbs-list.main-branch {
         padding-left: 0;
-        
+
         > .breadcrumbs-branch {
           &:after,
           &:before {
@@ -301,17 +321,17 @@ export default {
           }
         }
       }
-      
+
       .breadcrumbs-list {
         display: flex;
         flex-direction: column;
         padding-left: 30px;
-        
-        
+
+
         .breadcrumbs-branch {
           padding-bottom: 15px;
           position: relative;
-          
+
           &:before,
           &:after {
             content: "";
@@ -323,17 +343,17 @@ export default {
             width: 15px;
             border-color: currentColor;
           }
-          
+
           &:before {
             height: 100%;
             border-left-style: solid;
             border-left-width: 2px;
           }
-          
+
           &:last-child:before {
             height: 0;
           }
-          
+
           &:after {
             height: 29px;
             border-left-style: solid;
@@ -342,13 +362,13 @@ export default {
             border-bottom-width: 2px;
             border-bottom-left-radius: 15px;
           }
-          
+
           .breadcrumbs-branch-wrapper {
             padding-top: 25px;
           }
         }
-        
-        
+
+
       }
     }
   }
@@ -371,23 +391,23 @@ export default {
   font-size: 13px;
   font-style: normal;
   width: fit-content;
-  
+
   &__level_1 {
     background-color: #987f0380;
   }
-  
+
   &__level_2 {
     background-color: #cb860580;
   }
-  
+
   &__level_3 {
     background-color: #cd4d0780;
   }
-  
+
   &__level_4 {
     background-color: #aa1f0080;
   }
-  
+
   svg {
     margin-right: 5px;
   }
@@ -401,7 +421,7 @@ export default {
   padding: 0 15px;
   height: 30px;
   width: 100%;
-  
+
   &:hover {
     color: white;
     background-color: #bf9116;

@@ -3,17 +3,12 @@
 namespace App\Service\Act;
 
 use App\Models\Acts\Act;
+use App\Models\AgentUser;
 use App\Models\Documents\DocumentFile;
 use App\Service\Act\Documents\FileDocumentService;
 use Carbon\Carbon;
-use App\Models\AgentUser;
-use App\Enums\AgentStatusEnum;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\File;
-use PhpOffice\PhpWord\Exception\CopyFileException;
-use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
-use PhpOffice\PhpWord\Exception\Exception;
 use Symfony\Component\HttpFoundation\FileBag;
 
 /**
@@ -55,19 +50,6 @@ class ActService
     /**
      * @param Act $agentAct
      *
-     * @return Act
-     * @throws ClassNotFoundException
-     */
-    public function updateAct(Act $agentAct): Act
-    {
-        return Creator::init()->createForDataSource(
-            AgentDataSource::for($agentAct->agent)->forMonth($agentAct->date)
-        );
-    }
-
-    /**
-     * @param Act $agentAct
-     *
      * @return DocumentFile
      * @throws ClassNotFoundException
      */
@@ -77,6 +59,19 @@ class ActService
             $agentAct = $this->updateAct($agentAct);
         }
         return $agentAct->refresh()->files->first();
+    }
+
+    /**
+     * @param Act $agentAct
+     *
+     * @return Act
+     * @throws ClassNotFoundException
+     */
+    public function updateAct(Act $agentAct): Act
+    {
+        return Creator::init()->createForDataSource(
+            AgentDataSource::for($agentAct->agent)->forMonth($agentAct->date)
+        );
     }
 
     /**

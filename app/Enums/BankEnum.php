@@ -330,6 +330,16 @@ enum BankEnum: string implements PlainValuesInterface
     case MEZHDUNARODNYJ_BANK_RAZVITIYA = 'mezhdunarodnyj_bank_razvitiya';
     case GAZENERGOBANK = 'gazenergobank';
 
+    public static function list(): array
+    {
+        return array_map(function (BankEnum $enum) {
+            return [
+                'value' => $enum->value,
+                'title' => $enum->title()
+            ];
+        }, static::cases());
+    }
+
     /**
      * @return string
      */
@@ -648,15 +658,5 @@ enum BankEnum: string implements PlainValuesInterface
             self::MEZHDUNARODNYJ_BANK_RAZVITIYA => 'МЕЖДУНАРОДНЫЙ БАНК РАЗВИТИЯ',
             self::GAZENERGOBANK => 'ГАЗЭНЕРГОБАНК',
         };
-    }
-
-    public static function list(): array
-    {
-        return array_map(function (BankEnum $enum) {
-            return [
-                'value' => $enum->value,
-                'title' => $enum->title()
-            ];
-        }, static::cases());
     }
 }

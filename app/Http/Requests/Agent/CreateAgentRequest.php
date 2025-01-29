@@ -2,11 +2,10 @@
 
 namespace App\Http\Requests\Agent;
 
-use App\Enums\UserTypeEnum;
-use Illuminate\Validation\Rule;
 use App\Service\Domain\DomainService;
-use Illuminate\Foundation\Http\FormRequest;
 use App\Service\Referral\AgentReferralService;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * @property-read string $type
@@ -23,11 +22,6 @@ class CreateAgentRequest extends FormRequest
         return true;
     }
 
-    protected function prepareForValidation()
-    {
-        $this->merge(['email' => strtolower($this->email)]);
-    }
-
     /**
      * Get the validation rules that apply to the request.
      *
@@ -42,6 +36,11 @@ class CreateAgentRequest extends FormRequest
             'password' => ['required', 'string', 'min:8', 'max:20', 'regex:/^[a-zA-Z0-9!@#$%^&*()\\[\]{}?=_+-]+$/'],
             'passwordConfirmation' => 'required|string|min:8|max:20|same:password',
         ];
+    }
+
+    protected function prepareForValidation()
+    {
+        $this->merge(['email' => strtolower($this->email)]);
     }
 
 }

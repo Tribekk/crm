@@ -33,6 +33,81 @@ class BidDocumentService
     }
 
     /**
+     * Загрузить файлы для документа
+     *
+     * @param BidDocument|BidOfferDocument $bidDocument
+     * @param FileBag                      $files
+     *
+     * @return ?BidDocumentDTO
+     * @throws ClassNotFoundException
+     */
+    public static function uploadFiles(BidDocument|BidOfferDocument $bidDocument, FileBag $files): ?BidDocumentDTO
+    {
+        FileDocumentService::removeFiles($bidDocument);
+        /** @var UploadedFile $file */
+        foreach ($files->get('files') as $i => $file) {
+            FileDocumentService::saveFile($bidDocument, $file, $i);
+        }
+        return self::get($bidDocument);
+    }
+
+    /**
+     * @param BidDocument|BidOfferDocument $bidDocument
+     *
+     * @return BidDocumentDTO|null
+     * @throws ClassNotFoundException
+     */
+    public static function get(BidDocument|BidOfferDocument $bidDocument): ?BidDocumentDTO
+    {
+        if (is_a($bidDocument, BidOfferDocument::class)) {
+            return (new BidOfferDocumentRepository($bidDocument->bid))->get($bidDocument->id);
+        }
+        return (new BidDocumentRepository($bidDocument->bid))->get($bidDocument->id);
+    }
+
+    /**
+     * Генерировать документ
+     *
+     * @param BidDocument|BidOfferDocument $bidDocument
+     *
+     * @return ?BidDocumentDTO
+     * @throws ClassNotFoundException
+     */
+    public static function generate(BidDocument|BidOfferDocument $bidDocument): ?BidDocumentDTO
+    {
+        $service = new DocumentGeneratorService($bidDocument);
+        $service->generate()->save();
+        return self::get($bidDocument);
+    }
+
+    /**
+     * Расположение файла документа
+     *
+     * @param BidDocument|BidOfferDocument $bidDocument
+     *
+     * @return DocumentFile|null
+     */
+    public static function getDocumentFile(BidDocument|BidOfferDocument $bidDocument): ?DocumentFile
+    {
+        $files = $bidDocument->files;
+        return $files->isEmpty() ? null : $files->first();
+    }
+
+    /**
+     * Удалить файлы документа
+     *
+     * @param BidDocument|BidOfferDocument $bidDocument
+     *
+     * @return ?BidDocumentDTO
+     * @throws ClassNotFoundException
+     */
+    public static function remove(BidDocument|BidOfferDocument $bidDocument): ?BidDocumentDTO
+    {
+        FileDocumentService::removeFiles($bidDocument);
+        return self::get($bidDocument);
+    }
+
+    /**
      * Создать документы для заявки
      *
      * @return void
@@ -87,20 +162,6 @@ class BidDocumentService
     }
 
     /**
-     * @param BidDocument|BidOfferDocument $bidDocument
-     *
-     * @return BidDocumentDTO|null
-     * @throws ClassNotFoundException
-     */
-    public static function get(BidDocument|BidOfferDocument $bidDocument): ?BidDocumentDTO
-    {
-        if (is_a($bidDocument, BidOfferDocument::class)) {
-            return (new BidOfferDocumentRepository($bidDocument->bid))->get($bidDocument->id);
-        }
-        return (new BidDocumentRepository($bidDocument->bid))->get($bidDocument->id);
-    }
-
-    /**
      * @param string $name
      *
      * @return BidDocument|null
@@ -113,66 +174,5 @@ class BidDocumentService
             return null;
         }
         return BidDocument::find($bidDocumentDTO->id);
-    }
-
-    /**
-     * Загрузить файлы для документа
-     *
-     * @param BidDocument|BidOfferDocument $bidDocument
-     * @param FileBag                      $files
-     *
-     * @return ?BidDocumentDTO
-     * @throws ClassNotFoundException
-     */
-    public static function uploadFiles(BidDocument|BidOfferDocument $bidDocument, FileBag $files): ?BidDocumentDTO
-    {
-        FileDocumentService::removeFiles($bidDocument);
-        /** @var UploadedFile $file */
-        foreach ($files->get('files') as $i => $file) {
-            FileDocumentService::saveFile($bidDocument, $file, $i);
-        }
-        return self::get($bidDocument);
-    }
-
-    /**
-     * Генерировать документ
-     *
-     * @param BidDocument|BidOfferDocument $bidDocument
-     *
-     * @return ?BidDocumentDTO
-     * @throws ClassNotFoundException
-     */
-    public static function generate(BidDocument|BidOfferDocument $bidDocument): ?BidDocumentDTO
-    {
-        $service = new DocumentGeneratorService($bidDocument);
-        $service->generate()->save();
-        return self::get($bidDocument);
-    }
-
-    /**
-     * Расположение файла документа
-     *
-     * @param BidDocument|BidOfferDocument $bidDocument
-     *
-     * @return DocumentFile|null
-     */
-    public static function getDocumentFile(BidDocument|BidOfferDocument $bidDocument): ?DocumentFile
-    {
-        $files = $bidDocument->files;
-        return $files->isEmpty() ? null : $files->first();
-    }
-
-    /**
-     * Удалить файлы документа
-     *
-     * @param BidDocument|BidOfferDocument $bidDocument
-     *
-     * @return ?BidDocumentDTO
-     * @throws ClassNotFoundException
-     */
-    public static function remove(BidDocument|BidOfferDocument $bidDocument): ?BidDocumentDTO
-    {
-        FileDocumentService::removeFiles($bidDocument);
-        return self::get($bidDocument);
     }
 }

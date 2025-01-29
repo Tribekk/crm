@@ -2,9 +2,7 @@
 
 namespace Modules\Secure\Analyze;
 
-use Illuminate\Support\Arr;
-use Modules\Secure\Analyze\Dto\TestInfo;
-use Modules\Secure\Analyze\Dto\RequestState;
+use App\Enums\RouteRules\UserType;
 
 /**
  * Class GenericRoute
@@ -18,11 +16,12 @@ class ScannedAction
     public string $phpDoc;
     public string $description;
     public array $throws;
-    
-    /** @var array<\App\Enums\RouteRules\UserType> */
+
+    /** @var array<UserType> */
     public array $roles = [];
     public array $permissions = [];
-    
-    public function __construct() {
+
+    public function __construct()
+    {
     }
 }

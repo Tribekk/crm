@@ -30,7 +30,7 @@ class CreateAnketaFieldSchemasTable extends Migration
             $table->unique(['bank_slug', 'contract_type', 'bg_type', 'bidding_law', 'legal_form']);
         });
     }
-    
+
     /**
      * Reverse the migrations.
      *

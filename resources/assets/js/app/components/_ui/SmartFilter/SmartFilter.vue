@@ -1,12 +1,12 @@
 <template>
   <div v-if="isShow !== true" class="row">
     <div class="col-12 text-right">
-      <button @click="toggleFilter" class="btn btn-sm" :class="{ __open: isShow }">
+      <button :class="{ __open: isShow }" class="btn btn-sm" @click="toggleFilter">
         <i class="pi pi-search text-black text-sm mx-1"></i>
       </button>
     </div>
   </div>
-  <div v-else class="box mb-4" :class="{'box-gray':disabled}" id="agentProfileSetting">
+  <div v-else id="agentProfileSetting" :class="{'box-gray':disabled}" class="box mb-4">
     <div class="flex items-center px-5 py-5 sm:py-3 border-b">
       <h2 class="font-medium text-base mr-auto">
         Поиск и фильтрация
@@ -16,33 +16,33 @@
       <div v-for="(item, i) in items" :key="i" class="mt-2 flex gap-4 items-end">
         <yo-select
           v-model="item.filter"
+          :disabled="disabled"
           :list="filterTypes(item.filter)"
           class="flex-1"
-          :disabled="disabled"
         />
         <template v-if="item.filter && !!list[item.filter]">
           <yo-select
             v-if="list[item.filter].type === 'select' || list[item.filter].type === 'select-checkbox'"
-            :list="list[item.filter].options"
             v-model="item.value"
             :disabled="disabled"
+            :list="list[item.filter].options"
           />
           <yo-multi-select
             v-else-if="list[item.filter].type === 'multiselect'"
             v-model="item.value"
+            :disabled="disabled"
+            :multiple="true"
             :options="list[item.filter].options"
             option-key="label"
-            value-key="value"
             placeholder="Выберите одно или несколько значений"
-            :multiple="true"
-            :disabled="disabled"
+            value-key="value"
           />
           <yo-date-picker
             v-else-if="list[item.filter].type === 'date'"
             v-model="item.value"
+            :disabled="disabled"
             format="DD.MM.YYYY"
             placeholder="дд.мм.гггг"
-            :disabled="disabled"
           />
           <yo-currency-input
             v-else-if="list[item.filter].type === 'price'"
@@ -52,42 +52,42 @@
           <yo-checkbox
             v-else-if="list[item.filter].type === 'checkbox'"
             v-model="item.value"
-            class="mb-2"
             :disabled="disabled"
+            class="mb-2"
           />
           <date-range
             v-else-if="list[item.filter].type === 'date-range'"
             v-model="item.value"
+            :disabled="disabled"
             format="DD.MM.YYYY"
             placeholder="дд.мм.гггг"
-            :disabled="disabled"
           />
           <yo-input v-else v-model="item.value" :disabled="disabled"/>
         </template>
         <yo-input v-else v-model="item.value" :disabled="disabled"/>
         <button
+          v-tooltip="{content:'удалить параметр фильтрации'}"
+          :disabled="disabled"
           class="btn btn-light"
           @click="remove(i)"
-          :disabled="disabled"
-          v-tooltip="{content:'удалить параметр фильтрации'}"
         >
           <i class="pi pi-times text-black text-sm mx-1"></i>
         </button>
       </div>
       <div class="row mt-4 gap-4 items-end">
         <div class="col-12 text-right">
-          <button v-if="canSetFilter" @click="saveAndSetFilter" :disabled="disabled"
-                  class="btn btn-primary _sm ml-2 h-initial">
+          <button v-if="canSetFilter" :disabled="disabled" class="btn btn-primary _sm ml-2 h-initial"
+                  @click="saveAndSetFilter">
             Применить
           </button>
-          <button v-if="canSetFilter" @click="clearFilter" :disabled="disabled"
-                  class="btn btn-error _sm ml-2 h-initial">
+          <button v-if="canSetFilter" :disabled="disabled" class="btn btn-error _sm ml-2 h-initial"
+                  @click="clearFilter">
             Очистить
           </button>
-          <button @click="addFilter" :disabled="disabled" class="btn _outline-light _sm ml-2 h-initial">
+          <button :disabled="disabled" class="btn _outline-light _sm ml-2 h-initial" @click="addFilter">
             Добавить параметр фильтрации
           </button>
-          <button @click="toggleFilter" class="btn _outline-light _sm ml-2 h-initial" :class="{ __open: isShow }">
+          <button :class="{ __open: isShow }" class="btn _outline-light _sm ml-2 h-initial" @click="toggleFilter">
             Свернуть панель
           </button>
         </div>

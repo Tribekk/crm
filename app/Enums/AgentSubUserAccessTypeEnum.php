@@ -13,7 +13,7 @@ use MyCLabs\Enum\Enum;
  * @method static AgentSubUserAccessTypeEnum ACCESS_OWN() Видит только свои заявки
  *
  * @method static AgentSubUserAccessTypeEnum from($value)
- * 
+ *
  * @package App\Enums
  */
 class AgentSubUserAccessTypeEnum extends Enum
@@ -21,5 +21,5 @@ class AgentSubUserAccessTypeEnum extends Enum
     private const ACCESS_ALL = 0;
     private const ACCESS_FREE = 1;
     private const ACCESS_OWN = 2;
-    
+
 }

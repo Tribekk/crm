@@ -4,10 +4,9 @@ namespace App\Models\Documents;
 
 use App\Models\Bids\Bid;
 use App\Models\Casts\Document\CastDocumentConditions;
-use App\Models\Casts\Document\CastDocumentPackageType;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;

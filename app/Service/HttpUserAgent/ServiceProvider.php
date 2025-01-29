@@ -2,10 +2,9 @@
 
 namespace App\Service\HttpUserAgent;
 
-use Illuminate\Support\Facades\Log;
-use Illuminate\Contracts\Support\DeferrableProvider;
 use App\Service\HttpUserAgent\Facades\HttpUserAgent;
 use App\Service\HttpUserAgent\Fakes\HttpUserAgentFake;
+use Illuminate\Contracts\Support\DeferrableProvider;
 use Illuminate\Support\ServiceProvider as SupportServiceProvider;
 
 class ServiceProvider extends SupportServiceProvider implements DeferrableProvider
@@ -25,7 +24,7 @@ class ServiceProvider extends SupportServiceProvider implements DeferrableProvid
             }
         );
     }
-    
+
     /**
      * @return array
      */

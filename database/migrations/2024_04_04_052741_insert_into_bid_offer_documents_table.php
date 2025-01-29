@@ -4,8 +4,7 @@ use App\Models\Bids\BidOffer;
 use App\Service\Bid\Documents\BidOfferDocumentService;
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */

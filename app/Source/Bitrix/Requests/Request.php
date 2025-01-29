@@ -2,47 +2,49 @@
 
 namespace App\Source\Bitrix\Requests;
 
-use Throwable;
-use RuntimeException;
-use GuzzleHttp\Client;
-use Illuminate\Support\Facades\Log;
 use App\Service\Logging\LogService;
+use App\Source\Bitrix\Configs\Config;
 use App\Source\Bitrix\Configs\IConfig;
-use GuzzleHttp\Promise\PromiseInterface;
-use GuzzleHttp\Exception\RequestException;
 use App\Source\Bitrix\Helpers\ResponseHelper;
+use GuzzleHttp\Client;
+use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\Exception\RequestException;
+use Illuminate\Support\Facades\Log;
+use RuntimeException;
+use Throwable;
 
 class Request
 {
-    
+
     /**
      * Перед каждым запросом добавлять delay в 500ms
      *
      * @var bool
      */
     public bool $shouldDelayBeforeRequest = false;
-    
+
     /** @var int Задержка перед запросом в 500 милисекунд. Используется при  $this->shouldDelayBeforeRequest === true */
     public int $delayTime = 500_000;
-    
+
     /**
-     * @param \GuzzleHttp\Client                $client
-     * @param \App\Source\Bitrix\Configs\Config $config
+     * @param Client $client
+     * @param Config $config
      */
     public function __construct(
         protected Client  $client,
         protected IConfig $config,
-    ) {
+    )
+    {
     }
-    
+
     /**
-     * @return \App\Source\Bitrix\Configs\IConfig
+     * @return IConfig
      */
     public function getConfig(): IConfig
     {
         return $this->config;
     }
-    
+
     /**
      * @param bool $shouldDelay
      *
@@ -53,35 +55,21 @@ class Request
         $this->shouldDelayBeforeRequest = $shouldDelay;
         return $this;
     }
-    
+
     /**
      * @param string $endpoint
      * @param array  $params
      * @param array  $options
      *
      * @return array
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \Throwable
+     * @throws GuzzleException
+     * @throws Throwable
      */
     public function post(string $endpoint, array $params, array $options = []): array
     {
         return $this->execute($endpoint, $params, 'POST', $options);
     }
-    
-    /**
-     * @param string $endpoint
-     * @param array  $params
-     * @param array  $options
-     *
-     * @return array
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \Throwable
-     */
-    public function get(string $endpoint, array $params, array $options = []): array
-    {
-        return $this->execute($endpoint, $params, 'GET', $options);
-    }
-    
+
     /**
      * @param string $endpoint
      * @param array  $params  - Данные для тела запроса
@@ -89,16 +77,16 @@ class Request
      * @param array  $options - Параметры http запроса
      *
      * @return array
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \Throwable
+     * @throws GuzzleException
+     * @throws Throwable
      */
     public function execute(string $endpoint, array $params, string $method = 'POST', array $options = []): array
     {
         $url = $this->prepareUrl($endpoint);
         $resultOptions = $this->prepareOptions($params, $options);
-        
+
         (new LogService())->logBigObject(sprintf('Делаем запрос в битрикс: %s', $endpoint), ['url' => $url, 'resultOptions' => $resultOptions]);
-        
+
         try {
             if ($this->shouldDelayBeforeRequest) {
                 usleep($this->delayTime);
@@ -114,26 +102,26 @@ class Request
             }
             throw $e;
         }
-        
+
         if (isset($content['error'])) {
             throw new RuntimeException(
                 sprintf('Произошла ошибка при запросе в битрикс: %s', ResponseHelper::errorToHuman($content['error']))
             );
         }
-        
+
         if ($response->getStatusCode() !== 200) {
             throw new RuntimeException(
                 sprintf('Ошибка при запросе в битрикс. Получили код: %d', $response->getStatusCode())
             );
         }
-        
+
         Log::debug(
             sprintf('Получили ответ из битрикса: %s', $endpoint), ['request' => $resultOptions, 'response' => $content]
         );
-        
+
         return $content;
     }
-    
+
     /**
      * @param string $endpoint
      *
@@ -145,7 +133,7 @@ class Request
         $webhookUrl = preg_replace('/\/$/', '', $this->config->getWebhookUrl());
         return $webhookUrl . '/' . $endpoint . '.json';
     }
-    
+
     /**
      * @param array $params  - Данные для тела запроса
      * @param array $options - Параметры http запроса
@@ -164,8 +152,22 @@ class Request
             ],
             $params,
         );
-        
+
         return array_merge($params, $options);
     }
-    
+
+    /**
+     * @param string $endpoint
+     * @param array  $params
+     * @param array  $options
+     *
+     * @return array
+     * @throws GuzzleException
+     * @throws Throwable
+     */
+    public function get(string $endpoint, array $params, array $options = []): array
+    {
+        return $this->execute($endpoint, $params, 'GET', $options);
+    }
+
 }

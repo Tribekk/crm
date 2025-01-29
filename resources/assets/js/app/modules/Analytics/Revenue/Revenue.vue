@@ -8,16 +8,16 @@
     </div>
     <div class="mt-4">
       <div class="flex items-center justify-end no-print">
-        <yo-select :list="years" v-model="filter.year" @change="changeYear"/>
-        <a class="btn ml-2" :href="excel"><i class="pi pi-download mr-2"></i>Excel</a>
+        <yo-select v-model="filter.year" :list="years" @change="changeYear"/>
+        <a :href="excel" class="btn ml-2"><i class="pi pi-download mr-2"></i>Excel</a>
         <button class="btn ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
       </div>
       <div class="flex items-center justify-end gap-1 mt-2 no-print">
         <button
           v-for="month in months"
           :key="month.id"
-          class="btn btn-sm"
           :class="{'btn-primary': month.id === filter.month }"
+          class="btn btn-sm"
           @click="changeMonth(month.id)"
         >
           {{ month.title }}
@@ -26,7 +26,7 @@
       <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
-      <revenue-table v-else :items="items" :from="from" :to="to"/>
+      <revenue-table v-else :from="from" :items="items" :to="to"/>
     </div>
   </div>
 </template>
@@ -40,7 +40,6 @@ import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
-import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "Revenue",

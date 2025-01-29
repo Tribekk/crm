@@ -7,6 +7,7 @@ use App\Helpers\Periods\Period;
 use App\Helpers\Periods\PeriodManager;
 use App\Source\Elfin\Enums\TaxationTypeEnum;
 use App\Source\Elfin\Helpers\TaxationSystemMapper;
+use Exception;
 
 class PeriodHelper
 {
@@ -24,6 +25,7 @@ class PeriodHelper
      * Получить номер квартала по последнему месяцу квартала
      *
      * @param string $lastMonthInQuarter
+     *
      * @return int
      */
     public static function quarterByLastMonth(string $lastMonthInQuarter): int
@@ -33,10 +35,11 @@ class PeriodHelper
 
     /**
      * Период для банка
+     *
      * @param Period $period
      *
      * @return string
-     *@example 2022-12
+     * @example 2022-12
      *
      */
     public static function convertForBank(Period $period): string
@@ -47,8 +50,9 @@ class PeriodHelper
     /**
      * @param string $bidCreatedAt
      * @param string $taxForm
+     *
      * @return array
-     * @throws \Exception
+     * @throws Exception
      */
     public static function getEnumPeriods(string $bidCreatedAt, string $taxForm): array
     {
@@ -78,6 +82,6 @@ class PeriodHelper
             }
         }
 
-        throw new \Exception('Invalid tax form');
+        throw new Exception('Invalid tax form');
     }
 }

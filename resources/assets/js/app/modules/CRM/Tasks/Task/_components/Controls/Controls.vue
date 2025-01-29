@@ -5,40 +5,39 @@
         <div class="status-change-container">
           <button
             v-if="canExecuting"
-            @click="startTask"
-            class="btn btn-primary btn-sm"
             v-tooltip="{content:'Взять задачу в исполнение'}"
+            class="btn btn-primary btn-sm"
+            @click="startTask"
           >
             Старт <i class="pi pi-caret-right ml-2 text-sm"/>
           </button>
           <button
             v-if="canPaused"
-            @click="pauseTask"
-            class="btn btn-secondary btn-sm ml-2"
             v-tooltip="{content:'Поставить исполнение задачи на паузу'}"
+            class="btn btn-secondary btn-sm ml-2"
+            @click="pauseTask"
           >
             На паузу <i class="pi pi-pause ml-2 text-sm"/>
           </button>
           <button
             v-if="canFinished"
-            @click="finishTask"
-            class="btn btn-secondary btn-sm ml-2"
             v-tooltip="{content:'Завершить выполнение задачи'}"
+            class="btn btn-secondary btn-sm ml-2"
+            @click="finishTask"
           >
             Выполнить <i class="pi pi-check-circle ml-2 text-sm"/>
           </button>
           <button
             v-if="canReturned"
-            @click="returnTask"
-            class="btn btn-secondary btn-sm ml-2"
             v-tooltip="{content:`Вернуть задачу на доработку пользователю: ${lastChainUser.fio}`}"
+            class="btn btn-secondary btn-sm ml-2"
+            @click="returnTask"
           >
             Вернуть <i class="pi pi-replay ml-2 text-sm"/>
           </button>
         </div>
         <div
           v-if="task.status === TaskStatus.PAUSED.id || task.status === TaskStatus.EXECUTING.id"
-          class="flex items-center gap-2"
           :class="{
             'text-gray-300': task.status === TaskStatus.PAUSED.id,
             'text-success': task.status === TaskStatus.EXECUTING.id && !isOverdue && !isLittle,
@@ -46,16 +45,17 @@
             'text-danger': task.status === TaskStatus.EXECUTING.id && isOverdue,
             'font-bold': task.status === TaskStatus.EXECUTING.id,
           }"
+          class="flex items-center gap-2"
         >
-          <i class="pi pi-stopwatch" />
+          <i class="pi pi-stopwatch"/>
           <p>{{ timeSpentInSeconds | stopwatch }}</p>
         </div>
       </div>
 
     </template>
     <div class="input-block flex gap-3">
-      <yo-text v-model="comment" placeholder="Введите комментарий" class="flex-grow-2"/>
-      <yo-button @click="addComment" class-list="action-button" label="Добавить"/>
+      <yo-text v-model="comment" class="flex-grow-2" placeholder="Введите комментарий"/>
+      <yo-button class-list="action-button" label="Добавить" @click="addComment"/>
     </div>
   </div>
 </template>

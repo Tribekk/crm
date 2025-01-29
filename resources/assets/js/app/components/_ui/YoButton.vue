@@ -1,10 +1,10 @@
 <template>
   <component
-    v-tooltip="tooltip"
-    v-bind="attributes"
     :is="tag"
-    v-on="$listeners"
+    v-tooltip="tooltip"
     class="yo-control yo-button btn "
+    v-bind="attributes"
+    v-on="$listeners"
   >
     <slot name="before-icon"></slot>
     <loader v-if="loading" :background="true" height="30" width="30"/>
@@ -13,7 +13,7 @@
 </template>
 
 <script>
-import { slot as slotMixin, props as propsMixin } from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 import _ from 'lodash';
 
@@ -52,7 +52,7 @@ export default {
     resultClass() {
       let list = [];
       if (this.type) {
-        list.push(`_${ this.type }`);
+        list.push(`_${this.type}`);
       }
       if (this.classList) {
         if (_.isArray(this.classList)) {
@@ -84,8 +84,7 @@ export default {
       return result;
     }
   },
-  methods: {
-  }
+  methods: {}
 }
 </script>
 

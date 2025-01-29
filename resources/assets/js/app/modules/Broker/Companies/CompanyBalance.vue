@@ -1,7 +1,7 @@
 <template>
   <div>
     <template v-if="loading.balance">
-      <line-loader />
+      <line-loader/>
     </template>
     <template v-else>
       <div v-if="isEmpty" class="box">
@@ -20,26 +20,26 @@
         <div class="grid grid-cols-12 gap-4 p-5">
           <div class="col-span-12 lg:col-span-4">
             <box-card-back-line
-              :title="priceStringFilter(lastBalance.code_2110 * 1000)"
-              :subtitle="'Выручка'"
+              :items="company.balances"
               :itemsKey="'code_2110'"
-              :items="company.balances"
+              :subtitle="'Выручка'"
+              :title="priceStringFilter(lastBalance.code_2110 * 1000)"
             />
           </div>
           <div class="col-span-12 lg:col-span-4">
             <box-card-back-line
-              :title="priceStringFilter(lastBalance.code_2400 * 1000)"
-              :subtitle="'Прибыль'"
+              :items="company.balances"
               :itemsKey="'code_2400'"
-              :items="company.balances"
+              :subtitle="'Прибыль'"
+              :title="priceStringFilter(lastBalance.code_2400 * 1000)"
             />
           </div>
           <div class="col-span-12 lg:col-span-4">
             <box-card-back-line
-              :title="priceStringFilter(lastBalance.code_1300 * 1000)"
-              :subtitle="'Капитал и резервы'"
-              :itemsKey="'code_1300'"
               :items="company.balances"
+              :itemsKey="'code_1300'"
+              :subtitle="'Капитал и резервы'"
+              :title="priceStringFilter(lastBalance.code_1300 * 1000)"
             />
           </div>
         </div>
@@ -128,11 +128,11 @@
           <div>
             <yo-multi-select
               v-model="filter.periods"
+              :multiple="true"
               :options="periods"
               option-key="label"
-              value-key="value"
               placeholder="Выберите одно или несколько значений"
-              :multiple="true"
+              value-key="value"
             />
           </div>
         </div>
@@ -156,10 +156,10 @@
                 <td v-for="(balance, i) in balances" :key="i">
                   <a v-if="balance.quarter === 4"
                      :href="downloadBalanceDocument(balance.year)"
-                     target="_blank"
                      class="btn btn-sm btn-outline-secondary btn- mr-2 px-3 flex items-center"
+                     target="_blank"
                   >
-                    <i class="pi pi-download mr-2" />
+                    <i class="pi pi-download mr-2"/>
                     <span class="mt-1">PDF</span>
                   </a>
                 </td>
@@ -327,7 +327,9 @@
                 </td>
               </tr>
               <tr>
-                <td class="text-gray-600 font-light">Уставный капитал (складочный капитал, уставный фонд, вклады товарищей)</td>
+                <td class="text-gray-600 font-light">Уставный капитал (складочный капитал, уставный фонд, вклады
+                  товарищей)
+                </td>
                 <td>1310</td>
                 <td v-for="(balance, i) in balances" :key="i">
                   {{ balance.code_1310 | priceFilter }}
@@ -617,8 +619,8 @@
 </template>
 
 <script>
-import { format, parseISO } from "date-fns";
-import { numberFilter, priceFilter, priceStringFilter } from "@app/util/filters";
+import {format, parseISO} from "date-fns";
+import {numberFilter, priceFilter, priceStringFilter} from "@app/util/filters";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import BoxCardBackLine from "@app/modules/Base/Analytics/BoxCardBackLine.vue";

@@ -11,8 +11,8 @@ class BankAdvantageEnum extends AbstractEnum
     public const DEPOSIT_STATE = 'DEPOSIT_STATE';
     public const GUARANTOR = 'GUARANTOR';
     public const GOS = 'GOS';
-    
-    
+
+
     public static array $titles = [
         self::DEPOSIT => 'Залог',
         self::NO_DEPOSIT => 'Без залога',
@@ -20,7 +20,7 @@ class BankAdvantageEnum extends AbstractEnum
         self::GUARANTOR => 'Поручительство',
         self::GOS => 'С гос поддержкой',
     ];
-    
+
     /**
      * @param mixed $value
      *
@@ -30,7 +30,7 @@ class BankAdvantageEnum extends AbstractEnum
     {
         return parent::from($value);
     }
-    
+
     /**
      * Получить наименование типа продукта
      *

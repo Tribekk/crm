@@ -2,7 +2,6 @@
 
 namespace App\Notifications\Events;
 
-use App\Models\User;
 use App\Models\AgentUser;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Secure\Analyze\Scanners\Parsers;
 
+use Throwable;
 use const PHP_EOL;
 
 /**
@@ -30,40 +31,6 @@ class ParserTests
     public function __construct()
     {
         $this->testPath = base_path('tests');
-    }
-
-    /**
-     * Get all files in directory
-     *
-     * @param string $dir
-     *
-     * @return null|array<string>
-     */
-    public function getAllPaths(string $dir): ?array
-    {
-        if (!is_dir($dir)) {
-            return null;
-        }
-
-        $items = scandir($dir);
-
-        if (!$items) {
-            return null;
-        }
-
-        $files = [];
-        $scannedItem = array_diff($items, ['..', '.']);
-        foreach ($scannedItem as $item) {
-            $path = $dir . DIRECTORY_SEPARATOR . $item;
-            if (!is_dir($path)) {
-                $files[] = $path;
-            }
-            $scanFiles = $this->getAllPaths($path);
-            if ($scanFiles !== null) {
-                $files = array_merge($files, $scanFiles);
-            }
-        }
-        return $files;
     }
 
     /**
@@ -109,7 +76,7 @@ class ParserTests
                             $method = preg_replace('/json/i', '', $action[1]);
                             $route = $action[2];
                         }
-                        
+
                         $route = preg_replace('/([\'"][\n\s]*\.[\n\s]*\$(.*?)[\n\s]*\.[\n\s]*[\'"])|{(.*)}/', '{$val}', $route);
                         $route = preg_replace('/([\'"][\n\s]*\.[\n\s]*\$(.*))[\'"]*/', '{$val}', $route);
                         $route = preg_replace('/([\'"])/', '', $route);
@@ -120,18 +87,52 @@ class ParserTests
                         } else {
                             continue;
                         }
-                        
+
                         $testedRoutes[] = [
                             'url' => $url,
                             'method' => strtoupper($method),
                             'file' => realpath($file),
                         ];
-                    } catch (\Throwable $exception) {
+                    } catch (Throwable $exception) {
                         echo 'error: ' . json_encode($match) . PHP_EOL;
                     }
                 }
             }
         }
         return $testedRoutes;
+    }
+
+    /**
+     * Get all files in directory
+     *
+     * @param string $dir
+     *
+     * @return null|array<string>
+     */
+    public function getAllPaths(string $dir): ?array
+    {
+        if (!is_dir($dir)) {
+            return null;
+        }
+
+        $items = scandir($dir);
+
+        if (!$items) {
+            return null;
+        }
+
+        $files = [];
+        $scannedItem = array_diff($items, ['..', '.']);
+        foreach ($scannedItem as $item) {
+            $path = $dir . DIRECTORY_SEPARATOR . $item;
+            if (!is_dir($path)) {
+                $files[] = $path;
+            }
+            $scanFiles = $this->getAllPaths($path);
+            if ($scanFiles !== null) {
+                $files = array_merge($files, $scanFiles);
+            }
+        }
+        return $files;
     }
 }

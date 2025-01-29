@@ -2,6 +2,7 @@
 
 namespace App\Service\Documents;
 
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
@@ -13,41 +14,35 @@ use Illuminate\Support\Facades\Storage;
 abstract class DocumentAbstract
 {
     /**
+     * @var mixed Пользователь, вызвавший генерацию
+     */
+    public $user = null;
+    /**
      * Имя файла
      *
      * @var string
      */
     protected string $name = '';
-
     /**
      * Путь к файлу
      *
      * @var string
      */
     protected $path = '';
-
     /**
      * Путь к файлу
      *
      * @var string
      */
     protected string $format = '';
-
     /**
      * @var string
      */
     protected string $title = '';
-
     /**
-     * @var \Illuminate\Filesystem\FilesystemAdapter
+     * @var FilesystemAdapter
      */
     protected $disk;
-
-    /**
-     * @var mixed Пользователь, вызвавший генерацию
-     */
-    public $user = null;
-
     /**
      * Удалить старый файл перед сохранением нового
      * @var bool
@@ -97,14 +92,6 @@ abstract class DocumentAbstract
     }
 
     /**
-     * @return string
-     */
-    public function getPath(): string
-    {
-        return $this->path;
-    }
-
-    /**
      * @param string $name
      */
     public function setName(string $name): void
@@ -113,11 +100,19 @@ abstract class DocumentAbstract
     }
 
     /**
-     * @param string $title
+     * @return string
      */
-    public function setTitle(string $title): void
+    public function getFullPath(): string
     {
-        $this->title = $title;
+        return $this->disk->path($this->getPath());
+    }
+
+    /**
+     * @return string
+     */
+    public function getPath(): string
+    {
+        return $this->path;
     }
 
     /**
@@ -126,14 +121,6 @@ abstract class DocumentAbstract
     public function setPath(string $path): void
     {
         $this->path = $path;
-    }
-
-    /**
-     * @return string
-     */
-    public function getFullPath(): string
-    {
-        return $this->disk->path($this->getPath());
     }
 
     /**
@@ -150,6 +137,14 @@ abstract class DocumentAbstract
     public function getTitle(): string
     {
         return $this->title;
+    }
+
+    /**
+     * @param string $title
+     */
+    public function setTitle(string $title): void
+    {
+        $this->title = $title;
     }
 
     /**

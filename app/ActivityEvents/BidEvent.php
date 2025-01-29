@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\ActivityEvents;
 
 use App\Models\Bids\Bid;
-use Modules\BidLogger\BidLog;
 use Illuminate\Support\Facades\Auth;
+use Modules\BidLogger\BidLog;
 
 /**
  * Class BidEvent

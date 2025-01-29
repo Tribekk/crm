@@ -2,8 +2,6 @@
 
 namespace App\Http\Resources\Organization;
 
-use App\Http\Resources\User\UserShortResources;
-use App\Models\Department;
 use App\Models\Organization;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;

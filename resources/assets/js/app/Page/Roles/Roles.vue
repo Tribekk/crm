@@ -16,18 +16,18 @@
         <div class="col-12">
           <div class="flex justify-space-between items-center">
             <input
-              @input="searchFilterChange"
               v-model="searchFilter"
-              class="form-control w-full box _md_small mr-2"
-              type="text"
               autocomplete="off"
+              class="form-control w-full box _md_small mr-2"
               placeholder="Поиск по наименованию роли"
+              type="text"
+              @input="searchFilterChange"
             >
             <yo-button
-              @click="searchFilterClear"
+              :disabled="!searchFilter"
               class="btn btn-sm mr-4"
               label="Очистить"
-              :disabled="!searchFilter"
+              @click="searchFilterClear"
             />
           </div>
         </div>
@@ -53,7 +53,7 @@
                     <router-link :to="{name: 'single-role', params: {id: role.id} }" class="btn btn-outline-primary ">
                       Изменить
                     </router-link>
-                    <button @click="confirmDelete(role)" class="btn ml-1 btn-outline-secondary">
+                    <button class="btn ml-1 btn-outline-secondary" @click="confirmDelete(role)">
                       Удалить
                     </button>
                   </div>
@@ -72,9 +72,9 @@
           <div v-else class="alert alert-secondary mt-4">
             Не найдено ни одной роли для заданных параметров фильтрации. Вы можете
             <yo-button
-              @click="searchFilterClear"
               class="btn btn-sm mx-2"
               label="очистить фильтр"
+              @click="searchFilterClear"
             />
           </div>
         </div>

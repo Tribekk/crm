@@ -2,15 +2,15 @@
 
 namespace App\Notifications\Events;
 
+use App\Enums\BidStatusTitleEnum;
 use App\Enums\RoleEnum;
 use App\Enums\UserTypeEnum;
 use App\Models\Bids\Bid;
 use App\Service\Bid\StatusNotificator\Factories\Immediate\MailMessageFactory;
 use Illuminate\Bus\Queueable;
-use App\Enums\BidStatusTitleEnum;
-use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
 
 /**
  * Class ChangeStatusNotification
@@ -71,6 +71,44 @@ class ChangeBidStatusNotification extends Notification implements ShouldQueue
     }
 
     /**
+     * Подготовить данные для отправки email
+     *
+     * @param mixed $notifiable
+     *
+     * @return void
+     */
+    private function prepareData(mixed $notifiable): void
+    {
+        $role = UserTypeEnum::from($notifiable->type);
+        if ($role->equals(UserTypeEnum::TYPE_EMPLOYEE())) {
+            $this->attr = [
+                'url' => config('app.url') . '/app/manager/bids/' . $this->bid->id,
+                'phone' => $this->bid->user->phone,
+                'email' => $this->bid->user->email,
+                'position' => 'Агент',
+                'fio' => $this->bid->user->fio,
+            ];
+        } elseif ($role->equals(UserTypeEnum::TYPE_AGENT())) {
+            $manager = $this->bid->manager ?? $this->bid->user->agent->manager;
+            $this->attr = [
+                'url' => config('app.url') . '/app/bids/' . $this->bid->id,
+                'phone' => ($manager->phone ?? ''),
+                'email' => ($manager->email ?? ''),
+                'position' => 'Менеджер',
+                'fio' => ($manager->fio ?? ''),
+            ];
+        }
+    }
+
+    /**
+     * @return MailMessage|null
+     */
+    protected function getMailMessage(): ?MailMessage
+    {
+        return (new MailMessageFactory($this->bid, $this->attr))->get();
+    }
+
+    /**
      * Представление уведомления массивом для БД
      *
      * @param mixed $notifiable
@@ -110,7 +148,7 @@ class ChangeBidStatusNotification extends Notification implements ShouldQueue
     /**
      * Определите, нужно ли отправлять уведомление.
      *
-     * @param  mixed $notifiable
+     * @param mixed $notifiable
      * @param string $channel
      *
      * @return bool
@@ -122,44 +160,6 @@ class ChangeBidStatusNotification extends Notification implements ShouldQueue
             'mail' => $this->shouldSendMail($notifiable),
             default => false,
         };
-    }
-
-    /**
-     * @return MailMessage|null
-     */
-    protected function getMailMessage(): ?MailMessage
-    {
-        return (new MailMessageFactory($this->bid, $this->attr))->get();
-    }
-
-    /**
-     * Подготовить данные для отправки email
-     *
-     * @param mixed $notifiable
-     *
-     * @return void
-     */
-    private function prepareData(mixed $notifiable): void
-    {
-        $role = UserTypeEnum::from($notifiable->type);
-        if ($role->equals(UserTypeEnum::TYPE_EMPLOYEE())) {
-            $this->attr = [
-                'url' => config('app.url') . '/app/manager/bids/' . $this->bid->id,
-                'phone' => $this->bid->user->phone,
-                'email' => $this->bid->user->email,
-                'position' => 'Агент',
-                'fio' => $this->bid->user->fio,
-            ];
-        } elseif ($role->equals(UserTypeEnum::TYPE_AGENT())) {
-            $manager = $this->bid->manager ?? $this->bid->user->agent->manager;
-            $this->attr = [
-                'url' => config('app.url') . '/app/bids/' . $this->bid->id,
-                'phone' => ($manager->phone ?? ''),
-                'email' => ($manager->email ?? ''),
-                'position' => 'Менеджер',
-                'fio' => ($manager->fio ?? ''),
-            ];
-        }
     }
 
     /**

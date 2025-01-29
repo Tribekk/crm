@@ -5,18 +5,19 @@ declare(strict_types=1);
 namespace App\Source\Kontur\DTO\CompanyEGRDetails;
 
 use Carbon\Carbon;
+use DateTime;
 
 class ActivitiesDTO
 {
     /** @var null|string */
     public ?string $code = null;
-    
+
     /** @var null|string */
     public ?string $text = null;
-    
-    /** @var null|\DateTime */
-    public ?\DateTime $date = null;
-    
+
+    /** @var null|DateTime */
+    public ?DateTime $date = null;
+
     /**
      * Привести к классу ActivitiesDTO
      *
@@ -31,7 +32,7 @@ class ActivitiesDTO
         $this->text = $args->text ?? null;
         $this->date = isset($args->date) ? Carbon::createFromFormat('Y-m-d', $args->date) : null;
     }
-    
+
     /**
      * @return array
      */

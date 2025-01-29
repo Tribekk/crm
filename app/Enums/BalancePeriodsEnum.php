@@ -38,6 +38,7 @@ class BalancePeriodsEnum extends Enum
 
     /**
      * @param int $amount
+     *
      * @return BalancePeriodsEnum
      */
     public static function subQuarters(int $amount): self
@@ -47,22 +48,12 @@ class BalancePeriodsEnum extends Enum
     }
 
     /**
-     * @param int $amount
-     * @return BalancePeriodsEnum
-     */
-    public static function subYears(int $amount): self
-    {
-        return self::yearValues()[$amount]
-            ?? throw new RuntimeException('Нет подходящего годового enum для индекса ' . $amount);
-    }
-   
-    /**
      * @return array<BalancePeriodsEnum>
      */
     public static function quarterValues(): array
     {
         $result = [];
-        foreach(self::values() as $enum) {
+        foreach (self::values() as $enum) {
             $key = $enum->getKey();
             if ($key === 'POSSIBLE_LAST_QUARTER') {
                 continue;
@@ -75,12 +66,23 @@ class BalancePeriodsEnum extends Enum
     }
 
     /**
+     * @param int $amount
+     *
+     * @return BalancePeriodsEnum
+     */
+    public static function subYears(int $amount): self
+    {
+        return self::yearValues()[$amount]
+            ?? throw new RuntimeException('Нет подходящего годового enum для индекса ' . $amount);
+    }
+
+    /**
      * @return array<BalancePeriodsEnum>
      */
     public static function yearValues(): array
     {
         $result = [];
-        foreach(self::values() as $enum) {
+        foreach (self::values() as $enum) {
             $key = $enum->getKey();
             if (str_contains($key, 'YEAR')) {
                 $result[] = $enum;

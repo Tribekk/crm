@@ -16,7 +16,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
  * @mixin LengthAwarePaginator
  *
  * @package App\Http\Resources\User
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class UserListResources extends JsonResource
 {
@@ -29,7 +29,7 @@ class UserListResources extends JsonResource
     {
         return [
             'currentPage' => $this->currentPage(),
-            'lastPage' =>  $this->lastPage(),
+            'lastPage' => $this->lastPage(),
             'total' => $this->total(),
             'itemsPerPage' => $this->perPage(),
             'items' => UserListItemResources::collection($this->getCollection()),

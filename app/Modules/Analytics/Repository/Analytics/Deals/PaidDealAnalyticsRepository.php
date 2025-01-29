@@ -72,7 +72,7 @@ WHERE crm_deals.state = 'PAID'
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
         ]);
-        return collect($result)->groupBy(['id'])->map(function($items) {
+        return collect($result)->groupBy(['id'])->map(function ($items) {
             return [
                 'id' => $items[0]->id,
                 'period' => $items[0]->period,

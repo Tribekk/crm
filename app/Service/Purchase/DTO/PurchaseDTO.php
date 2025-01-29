@@ -6,6 +6,8 @@ namespace App\Service\Purchase\DTO;
 
 use Carbon\Carbon;
 use ClassTransformer\ClassTransformer;
+use ClassTransformer\Exceptions\ClassNotFoundException;
+use ReflectionException;
 
 /**
  * Class PurchaseDTO
@@ -14,49 +16,49 @@ use ClassTransformer\ClassTransformer;
  */
 class PurchaseDTO
 {
-    /** @var array<\App\Service\Purchase\DTO\CustomerDTO> Массив бенефициаров(заказчиков) */
+    /** @var array<CustomerDTO> Массив бенефициаров(заказчиков) */
     public array $customers;
-    
+
     /** @var string $datePublish Дата размещения закупки */
     public string $datePublish;
-    
+
     /** @var string|null Дата проведения аукциона в электронной форме */
     public ?string $auctionDate = null;
-    
+
     /** @var string|null Дата окончания срока подачи заявок на участие в электронном аукционе */
     public ?string $submissionEndDate = null;
 
     /** @var string|null Предполагаемая дата выдачи */
     public ?string $allegedDateIssue = null;
-    
+
     /** @var null|string $fz ФЗ */
     public ?string $fz;
-    
-    /** @var null|array<\App\Service\Purchase\DTO\LotDTO> Массив лотов */
+
+    /** @var null|array<LotDTO> Массив лотов */
     public ?array $lots = null;
-    
+
     /** @var string $object Объект закупки */
     public string $object;
-    
-    /** @var null|array<\App\Service\Purchase\DTO\ObjectDTO> */
+
+    /** @var null|array<ObjectDTO> */
     public ?array $objects = null;
-    
+
     /** @var string Номер закупки */
     public string $purchase;
-    
+
     /** @var null|string Идентификационный код закупки (ИКЗ) */
     public ?string $purchaseCode = null;
-    
+
     /** @var null|bool Является переобеспечением */
     public ?bool $contractConcluded = null;
-    
+
     /**
      * Приведение данных к DTO
      *
      * @param mixed $args
      *
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
+     * @throws ReflectionException
      */
     public function transform(mixed $args)
     {

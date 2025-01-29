@@ -5,7 +5,7 @@ namespace App\Http\Requests\Documents;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * @property-read string                        $name
+ * @property-read string $name
  */
 class DownloadDocumentRequest extends FormRequest
 {

@@ -2,8 +2,8 @@
 
 namespace App\Models\Casts\Bid;
 
-use App\Models\JSONStructures\Bid\Settings;
 use App\Models\Casts\Contracts\AbstractCastJSON;
+use App\Models\JSONStructures\Bid\Settings;
 
 class CastSettings extends AbstractCastJSON
 {

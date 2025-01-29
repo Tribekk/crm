@@ -2,7 +2,6 @@
 
 namespace App\Repository\Bid\BidStatistic;
 
-use App\Enums\BidStatusEnum;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 

@@ -5,18 +5,21 @@ declare(strict_types=1);
 namespace App\Http\Resources\Bid;
 
 use App\Http\Requests\Bid\BidListItemResources;
+use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * Class BidListResources
  *
  * Список заявок
  *
- * @mixin \App\Models\User
- * @mixin \Illuminate\Pagination\LengthAwarePaginator
+ * @mixin User
+ * @mixin LengthAwarePaginator
  *
  * @package App\Http\Resources
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class BidListResources extends JsonResource
 {
@@ -34,7 +37,7 @@ class BidListResources extends JsonResource
     }
 
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */

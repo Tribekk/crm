@@ -3,8 +3,8 @@
 namespace Modules\Monitoring\Service\Handlers;
 
 use App\Models\BankConfig;
+use Exception;
 use Illuminate\Support\Facades\Http;
-use function \count;
 
 /**
  * Class CheckDbState
@@ -17,7 +17,7 @@ class BankCheck
     {
         $warnings = [];
         $banks = BankConfig::enabled()->get();
-        
+
         $items = [];
         /** @var BankConfig $bank */
         $error = false;
@@ -30,25 +30,25 @@ class BankCheck
                 $request = Http::timeout(2)
                     ->retry(2, 100, null, false)
                     ->get($bank->host, ['exceptions' => false, 'http_errors' => false]);
-                
+
                 if (!$request->successful()) {
                     $error = true;
                     $item['status'] = ServiceStateEnum::STATUS_ERROR;
                     $item['description'] = 'Банк ' . $bank->bank_slug . ' не ответил';
                 }
-            } catch (\Exception $exception) {
+            } catch (Exception $exception) {
                 $error = true;
                 $item['status'] = ServiceStateEnum::STATUS_ERROR;
                 $item['description'] = 'Банк ' . $bank->bank_slug . ' не ответил';
             }
             $items[] = $item;
         }
-        
+
         return [
             'title' => 'Банки партнеры',
             'status' => $error ? ServiceStateEnum::STATUS_ERROR : ServiceStateEnum::STATUS_OK,
             'items' => $items,
         ];
     }
-    
+
 }

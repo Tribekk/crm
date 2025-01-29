@@ -14,11 +14,11 @@ class HTMLHelper
         if (empty($text)) {
             return $text;
         }
-        
+
         $text = nl2br($text);
         $text = str_replace('\r\n', '<br />', $text);
         $text = str_replace('\n', '<br />', $text);
-        
+
         return $text;
     }
 }

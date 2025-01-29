@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\News;
 
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -17,7 +18,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class NewsResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
@@ -34,5 +35,5 @@ class NewsResources extends JsonResource
             ],
         ];
     }
-    
+
 }

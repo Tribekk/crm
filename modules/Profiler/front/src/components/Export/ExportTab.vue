@@ -1,8 +1,8 @@
 <template>
   <div v-if="activeUrl !== null" class="http-data">
     <button
-      @click="exportRequest"
       class="button-open-full-data"
+      @click="exportRequest"
     >
       Export request
     </button>
@@ -10,7 +10,7 @@
 </template>
 
 <script>
-import { ProfilerService } from '../ProfilerService';
+import {ProfilerService} from '../ProfilerService';
 
 export default {
   name: 'ExportTab',
@@ -29,17 +29,17 @@ export default {
       return this.profiler.httpRequests[this.activeUrl];
     },
   },
-  methods:{
-    exportRequest(){
+  methods: {
+    exportRequest() {
       var element = document.createElement('a');
       element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.activeUrlData)));
       element.setAttribute('download', 'request.json');
-  
+
       element.style.display = 'none';
       document.body.appendChild(element);
-  
+
       element.click();
-  
+
       document.body.removeChild(element);
     }
   }
@@ -55,7 +55,7 @@ export default {
   padding: 0 15px;
   height: 40px;
   width: 200px;
-  
+
   &:hover {
     color: white;
     background-color: rgba(116, 182, 102, 1);

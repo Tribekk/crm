@@ -3,10 +3,8 @@
 namespace App\Crm\Modules\Bid\Http\Resources;
 
 use App\Crm\Models\CrmDealBid;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Opekunov\Centrifugo\Centrifugo;
 
 class DealBidResource extends JsonResource
 {

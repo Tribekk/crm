@@ -15,7 +15,7 @@ trait EventLogsTrait
      * @var array
      */
     protected array $eventLogs = [];
-    
+
     /**
      * @return array
      */
@@ -23,7 +23,7 @@ trait EventLogsTrait
     {
         return $this->eventLogs;
     }
-    
+
     /**
      * @param string $eventLogs
      */
@@ -31,8 +31,8 @@ trait EventLogsTrait
     {
         $this->eventLogs [] = $eventLogs;
     }
-    
-    
+
+
     /**
      * @return bool
      */
@@ -40,7 +40,7 @@ trait EventLogsTrait
     {
         return !empty($this->eventLogs);
     }
-    
+
     /**
      * @param string $key
      *
@@ -50,7 +50,7 @@ trait EventLogsTrait
     {
         return in_array($key, $this->eventLogs);
     }
-    
+
     /**
      * @return self
      */

@@ -16,9 +16,9 @@
             <div v-if="company.seller.wildberries.has_logo">
               <img
                 :src="'https://static-basket-01.wbbasket.ru/vol1/crm-bnrs/shops/'+company.seller.wildberries.seller_id+'_logo.webp'"
-                width="100"
-                height="100"
                 class="seller-logo"
+                height="100"
+                width="100"
               />
             </div>
             <div>

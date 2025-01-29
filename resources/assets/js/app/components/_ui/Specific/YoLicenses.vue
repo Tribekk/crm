@@ -8,29 +8,29 @@
       <div class="col-md-4">
         <yo-input
           v-model="license.officialNum"
-          label="№ лицензии"
           disabled="true"
+          label="№ лицензии"
         />
       </div>
       <div class="col-md-4">
         <yo-input
           v-model="license.dateStart"
-          label="Дата выдачи"
           disabled="true"
+          label="Дата выдачи"
         />
       </div>
       <div class="col-md-4">
         <yo-input
           v-model="license.dateEnd"
-          label="Срок действия"
           disabled="true"
+          label="Срок действия"
         />
       </div>
       <div class="col-12">
         <yo-input
           v-model="license.issuerName"
-          label="Кем выдана"
           disabled="true"
+          label="Кем выдана"
         />
       </div>
       <div v-if="license.services" class="col-12 services-column">

@@ -16,8 +16,8 @@ export let user = {
     role: [],
     permissions: [],
     notifications: {
-      unreadCount:0,
-      list:[]
+      unreadCount: 0,
+      list: []
     },
     fioStr: '',
     type: '',

@@ -29,18 +29,9 @@ class Anonymous
 
     /**
      * @param string $name
-     * @param mixed  $value
-     */
-    public function __set(string $name, mixed $value): void
-    {
-        $this->data[$name] = $value;
-    }
-
-    /**
-     * @param string $name
      *
      * @return mixed
-     * @throws \App\Exceptions\AttributeNotFoundException
+     * @throws AttributeNotFoundException
      */
     public function __get(string $name): mixed
     {
@@ -56,6 +47,15 @@ class Anonymous
             ' на строке ' . $trace[0]['line'],
             E_USER_NOTICE
         );
+    }
+
+    /**
+     * @param string $name
+     * @param mixed  $value
+     */
+    public function __set(string $name, mixed $value): void
+    {
+        $this->data[$name] = $value;
     }
 
     /**

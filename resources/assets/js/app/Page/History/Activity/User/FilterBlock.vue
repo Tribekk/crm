@@ -3,9 +3,9 @@
     <div class="flex flex-wrap gap-3">
 
       <v-dropdown>
-        <div class="filter-button filter-tag" :class="{'_active-filter':filter.causerId || filter.causerFio}">
+        <div :class="{'_active-filter':filter.causerId || filter.causerFio}" class="filter-button filter-tag">
           Пользователь
-          <i class="pi pi-angle-down ml-2" />
+          <i class="pi pi-angle-down ml-2"/>
         </div>
 
         <template #popper>
@@ -14,19 +14,19 @@
               <div class="form-group">
                 <input
                   v-model="filter.causerId"
-                  class="form-control mt-2"
-                  type="text"
                   autocomplete="off"
+                  class="form-control mt-2"
                   placeholder="ID"
+                  type="text"
                 >
               </div>
               <div class="form-group">
                 <input
                   v-model="filter.causerFio"
-                  class="form-control mt-2"
-                  type="text"
                   autocomplete="off"
+                  class="form-control mt-2"
                   placeholder="ФИО"
+                  type="text"
                 >
               </div>
             </div>
@@ -35,9 +35,9 @@
       </v-dropdown>
 
       <v-dropdown>
-        <div class="filter-button filter-tag" :class="{'_active-filter':filter.subjectId || filter.subjectType}">
+        <div :class="{'_active-filter':filter.subjectId || filter.subjectType}" class="filter-button filter-tag">
           Цель
-          <i class="pi pi-angle-down ml-2" />
+          <i class="pi pi-angle-down ml-2"/>
         </div>
 
         <template #popper>
@@ -46,19 +46,19 @@
               <div class="form-group">
                 <input
                   v-model="filter.subjectId"
-                  class="form-control mt-2"
-                  type="text"
                   autocomplete="off"
+                  class="form-control mt-2"
                   placeholder="ID"
+                  type="text"
                 >
               </div>
               <div class="form-group">
                 <input
                   v-model="filter.subjectType"
-                  class="form-control mt-2"
-                  type="text"
                   autocomplete="off"
+                  class="form-control mt-2"
                   placeholder="Тип"
+                  type="text"
                 >
               </div>
             </div>
@@ -67,9 +67,9 @@
       </v-dropdown>
 
       <v-dropdown>
-        <div class="filter-button filter-tag" :class="{'_active-filter':filter.events.length > 0}">
+        <div :class="{'_active-filter':filter.events.length > 0}" class="filter-button filter-tag">
           Действие
-          <i class="pi pi-angle-down ml-2" />
+          <i class="pi pi-angle-down ml-2"/>
         </div>
 
         <template #popper>
@@ -78,12 +78,12 @@
               <div class="property-list">
                 <div class="form-group">
                   <div>
-                    <input :checked="selectedAllEvents" @change="selectAll" type="checkbox" id="statusAll">
+                    <input id="statusAll" :checked="selectedAllEvents" type="checkbox" @change="selectAll">
                     <label for="statusAll">Выбрать все</label>
                   </div>
                 </div>
                 <div v-for="event in events" :key="'event-'+event.key" class="form-group">
-                  <input v-model="filter.events" :id="'event-'+event.key" type="checkbox" :value="event.key">
+                  <input :id="'event-'+event.key" v-model="filter.events" :value="event.key" type="checkbox">
                   <label :for="'event-'+event.key">{{ event.title }}</label>
                 </div>
               </div>
@@ -95,7 +95,7 @@
     </div>
 
     <div class="flex flex-wrap gap-3 mt-3">
-      <div v-if="issetFilter" @click="resetFilter" class="filter-button filter-button-reset">
+      <div v-if="issetFilter" class="filter-button filter-button-reset" @click="resetFilter">
         Сбросить
       </div>
     </div>

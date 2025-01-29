@@ -3,12 +3,13 @@
 namespace Modules\Secure\Analyze\Scanners\HttpFaker;
 
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Support\Str;
-use Modules\Secure\Analyze\ScannedArg;
-use Modules\Secure\Analyze\ScannedRoute;
 use Modules\Secure\Analyze\Dto\UploadFile;
+use Modules\Secure\Analyze\ScannedArg;
 use Modules\Secure\Analyze\ScannedArgArray;
 use Modules\Secure\Analyze\ScannedArgObject;
+use Modules\Secure\Analyze\ScannedRoute;
 
 /**
  * Class HttpFaker
@@ -20,36 +21,66 @@ class HttpFaker
     /**
      * Формирование фейковых данных для роута
      *
-     * @param \Modules\Secure\Analyze\ScannedRoute $route
+     * @param ScannedRoute $route
      *
      * @return array
-     * @throws \Exception
+     * @throws Exception
      */
     public function prepareFakeData(ScannedRoute $route): RequestFake
     {
         $request = new RequestFake();
         $request->type = $this->getRequestType($route);
-        
+
         $fields = array_merge($route->requestArguments, $route->methodArguments, $route->anonymousArgs);
-        
+
         $data = $this->fillFake($fields);
         $request->uri = $this->prepareUri($route, $fields);
         $request->body = $this->prepareBody($request->type, $data);
-        
-        
+
+
         return $request;
     }
-    
+
+    /**
+     * @param ScannedRoute                         $route
+     * @param                                      $data
+     *
+     * @return string
+     */
+    private function getRequestType(ScannedRoute $route): string
+    {
+        if ($route->isGetRequest()) {
+            return 'query';
+        }
+
+        $type = 'form_params';
+
+        /** @var ScannedArg|ScannedArgArray|ScannedArgObject $value */
+        foreach ($route->requestArguments as $value) {
+            if (($value instanceof ScannedArg) && in_array('file', $value->types)) {
+                return 'multipart';
+            }
+        }
+
+        /** @var ScannedArg|ScannedArgArray|ScannedArgObject $value */
+        foreach ($route->anonymousArgs as $value) {
+            if (($value instanceof ScannedArg) && in_array('file', $value->types)) {
+                return 'multipart';
+            }
+        }
+        return $type;
+    }
+
     /**
      * @param $fields
      *
-     * @return array|array[]|false[]|\Modules\Secure\Analyze\Dto\UploadFile[]|null[]|string[]
-     * @throws \Exception
+     * @return array|array[]|false[]|UploadFile[]|null[]|string[]
+     * @throws Exception
      */
     private function fillFake($fields): array
     {
         $result = [];
-        
+
         foreach ($fields as $field) {
             /** @var ScannedArgArray $field */
             if ($field instanceof ScannedArgArray) {
@@ -70,14 +101,14 @@ class HttpFaker
                 $result[$field->name] = $val;
                 continue;
             }
-            
+
             /** @var ScannedArg $field */
             $val = config('scanner.priority_values')[$field->name] ?? null;
             if ($val !== null) {
                 $result[$field->name] = $val;
                 continue;
             }
-            
+
             $fakeValue = match (true) {
                 in_array('email', $field->rules) => Str::random(10) . '@secure.test',
                 in_array('date', $field->rules) => Carbon::now()->format('Y-m-d'),
@@ -97,9 +128,9 @@ class HttpFaker
         }
         return $result;
     }
-    
+
     /**
-     * @param \Modules\Secure\Analyze\ScannedRoute $route
+     * @param ScannedRoute $route
      *
      * @return string
      */
@@ -107,54 +138,24 @@ class HttpFaker
     {
         $uri = trim($route->uri);
         $uri = htmlspecialchars($uri);
-        
+
         $values = config('scanner.priority_values');
         foreach ($values as $key => $value) {
             if (strpos($uri, '{' . $key . '}')) {
                 $uri = str_replace('{' . $key . '}', $value, $uri);
             }
         }
-        if ($route->isGetRequest()){
+        if ($route->isGetRequest()) {
             foreach ($fields as $key => $value) {
                 if (strpos($uri, '{' . $key . '}')) {
                     $uri = str_replace('{' . $key . '}', $value, $uri);
                 }
             }
         }
-        
+
         return $uri;
     }
-    
-    /**
-     * @param \Modules\Secure\Analyze\ScannedRoute $route
-     * @param $data
-     *
-     * @return string
-     */
-    private function getRequestType(ScannedRoute $route): string
-    {
-        if ($route->isGetRequest()) {
-            return 'query';
-        }
-        
-        $type = 'form_params';
-        
-        /** @var ScannedArg|ScannedArgArray|ScannedArgObject $value */
-        foreach ($route->requestArguments as $value) {
-            if (($value instanceof ScannedArg) && in_array('file', $value->types)) {
-                return 'multipart';
-            }
-        }
-        
-        /** @var ScannedArg|ScannedArgArray|ScannedArgObject $value */
-        foreach ($route->anonymousArgs as $value) {
-            if (($value instanceof ScannedArg) && in_array('file', $value->types)) {
-                return 'multipart';
-            }
-        }
-        return $type;
-    }
-    
+
     /**
      * @param $type
      * @param $data
@@ -183,8 +184,8 @@ class HttpFaker
                 $body[$field] = $value;
             }
         }
-        
+
         return $body;
     }
-    
+
 }

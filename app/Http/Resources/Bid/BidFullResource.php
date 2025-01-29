@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Bid;
 
-use App\Http\Resources\ChatMessages\ChatMessagesResource;
+use App\Helpers\HTMLHelper;
 use App\Http\Resources\ChatMessages\ChatMessagesResourceCollection;
 use App\Http\Resources\Entity\EntityFullResource;
 use App\Models\Bids\Bid;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Http\Resources\Json\JsonResource;
-use App\Helpers\HTMLHelper;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Config;
 
 /**
  * Class BidResources
  *
  * Информация о заявке
  *
- * @mixin \App\Models\Bids\Bid
+ * @mixin Bid
  *
  * @package App\Http\Resources\API
  * @author  yzen.dev
@@ -26,13 +26,13 @@ use Illuminate\Database\Eloquent\Collection;
 class BidFullResource extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
     public function toArray($request): array
     {
-        /** @var \App\Models\Bids\Bid $bid */
+        /** @var Bid $bid */
         $bid = $this->resource;
 
         $result = $bid->withoutRelations()->toArray();

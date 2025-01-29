@@ -11,7 +11,7 @@ class CompanyShortDataDTO
     public ?string $shortName;
     public ?string $ogrn;
     public ?string $kpp;
-    
+
     /**
      * Привести к классу CompanyDataDTO
      *
@@ -28,7 +28,7 @@ class CompanyShortDataDTO
         $this->fullName = $args->fullName;
         $this->shortName = $args->shortName;
     }
-    
+
     /**
      * @return array
      */
@@ -36,5 +36,5 @@ class CompanyShortDataDTO
     {
         return (array)$this;
     }
-    
+
 }

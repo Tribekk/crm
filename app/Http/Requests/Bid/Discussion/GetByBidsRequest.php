@@ -2,8 +2,6 @@
 
 namespace App\Http\Requests\Bid\Discussion;
 
-use App\Models\ModelNote;
-use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class GetByBidsRequest extends FormRequest

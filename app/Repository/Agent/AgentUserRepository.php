@@ -4,24 +4,18 @@ declare(strict_types=1);
 
 namespace App\Repository\Agent;
 
-use Carbon\Carbon;
-use App\Models\Bids\Bid;
-use App\Models\User;
-use App\Models\AgentUser;
-use App\Enums\BidTagsEnum;
-use App\Enums\UserTypeEnum;
-use App\Enums\BidStatusEnum;
-use Illuminate\Http\Request;
 use App\Enums\AgentStatusEnum;
+use App\Models\AgentUser;
+use App\Models\User;
 use App\Repository\BaseAbstract;
-use App\Helpers\StatisticHelper;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Auth;
-use App\Repository\Agent\DTO\UpdateAgent;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class AgentRepository
@@ -46,7 +40,7 @@ class AgentUserRepository extends BaseAbstract
     /**
      * @param int $curatorId
      *
-     * @return \Illuminate\Database\Eloquent\Builder[]|\Illuminate\Database\Eloquent\Collection|\Illuminate\Database\Query\Builder[]|\Illuminate\Support\Collection
+     * @return Builder[]|\Illuminate\Database\Eloquent\Collection|QueryBuilder[]|Collection
      */
     public function getAllByCurator(int $curatorId)
     {
@@ -60,13 +54,40 @@ class AgentUserRepository extends BaseAbstract
     }
 
     /**
+     * Получение списка агентов
+     *
+     * @param Request $request
+     *
+     * @return AgentUserRepository
+     */
+    public function filterForAgentList(Request $request): self
+    {
+        $this->filterAll($request);
+
+        $this->query->select(
+            [
+                'agent.id', 'entities.inn', 'entities.short_name', 'entities.full_name', 'agent.status', 'agent.activity',
+                'users.fio', 'users.email', 'users.phone', 'users.created_at', 'users.is_blocked', 'users.birth_date',
+                'curator.id as manager_id', 'curator.fio as curator_fio',
+                DB::raw('(SELECT bids.created_at as created FROM bids where user_id = agent.user_id Order by bids.id desc limit 1)'),
+                DB::raw(
+                    '(SELECT extended_bids.release_date FROM extended_bids WHERE extended_bids.bid_id = (
+                SELECT bids.id FROM bids LEFT JOIN extended_bids eb ON (eb.bid_id = bids.id) WHERE bids.user_id = agent.user_id AND bids.status = 7 ORDER BY eb.release_date DESC LIMIT 1)) AS released'
+                ),
+            ]
+        );
+
+        return $this;
+    }
+
+    /**
      * @param array $request
      *
-     * @return \App\Repository\Agent\AgentUserRepository
+     * @return AgentUserRepository
      */
     public function filterAll(Request $request): self
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = Auth::user();
 
         $this->query = DB::table('agent_users AS agent');
@@ -193,33 +214,6 @@ class AgentUserRepository extends BaseAbstract
     }
 
     /**
-     * Получение списка агентов
-     *
-     * @param \Illuminate\Http\Request $request
-     *
-     * @return \App\Repository\Agent\AgentUserRepository
-     */
-    public function filterForAgentList(\Illuminate\Http\Request $request): self
-    {
-        $this->filterAll($request);
-
-        $this->query->select(
-            [
-                'agent.id', 'entities.inn',  'entities.short_name', 'entities.full_name', 'agent.status', 'agent.activity',
-                'users.fio', 'users.email', 'users.phone', 'users.created_at', 'users.is_blocked', 'users.birth_date',
-                'curator.id as manager_id', 'curator.fio as curator_fio',
-                DB::raw('(SELECT bids.created_at as created FROM bids where user_id = agent.user_id Order by bids.id desc limit 1)'),
-                DB::raw(
-                    '(SELECT extended_bids.release_date FROM extended_bids WHERE extended_bids.bid_id = (
-                SELECT bids.id FROM bids LEFT JOIN extended_bids eb ON (eb.bid_id = bids.id) WHERE bids.user_id = agent.user_id AND bids.status = 7 ORDER BY eb.release_date DESC LIMIT 1)) AS released'
-                ),
-            ]
-        );
-
-        return $this;
-    }
-
-    /**
      * Получение ближайших дней рождений агентов
      *
      * @param null|int $limit
@@ -247,11 +241,11 @@ class AgentUserRepository extends BaseAbstract
     }
 
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
-     * @return \App\Repository\Agent\AgentUserRepository
+     * @return AgentUserRepository
      */
-    public function filterForExcel(\Illuminate\Http\Request $request): self
+    public function filterForExcel(Request $request): self
     {
         $this->filterAll($request);
 
@@ -273,9 +267,9 @@ class AgentUserRepository extends BaseAbstract
     }
 
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
-     * @return \Illuminate\Pagination\LengthAwarePaginator
+     * @return LengthAwarePaginator
      */
     public function paginate(Request $request): LengthAwarePaginator
     {
@@ -283,7 +277,7 @@ class AgentUserRepository extends BaseAbstract
     }
 
     /**
-     * @return \Illuminate\Support\Collection|array
+     * @return Collection|array
      */
     public function getAll(): Collection|array
     {
@@ -293,9 +287,9 @@ class AgentUserRepository extends BaseAbstract
     /**
      * Получить количество агентов по каждому статусу (Новый, Документы подписаны, Активный)
      *
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
-    public function groupByStatus(): \Illuminate\Support\Collection
+    public function groupByStatus(): Collection
     {
         return DB::table('agent_users AS agent')
             ->selectRaw('agent.status, count(*)')
@@ -306,9 +300,9 @@ class AgentUserRepository extends BaseAbstract
     /**
      * Общая статистика по агентам
      *
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function getStatistics(Request $request): Collection
     {

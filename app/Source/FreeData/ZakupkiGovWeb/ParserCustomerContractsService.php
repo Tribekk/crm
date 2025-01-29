@@ -6,8 +6,6 @@ declare(strict_types=1);
 namespace App\Source\FreeData\ZakupkiGovWeb;
 
 use Carbon\Carbon;
-use GuzzleHttp\Client;
-use PHPHtmlParser\Dom;
 
 /**
  * Class ParserCustomerService
@@ -19,10 +17,11 @@ class ParserCustomerContractsService
     private const HOST = 'https://zakupki.gov.ru';
 
     public function __construct(
-        private ZakupkiHttpClient $zakupkiHttpClient,
+        private ZakupkiHttpClient         $zakupkiHttpClient,
         private ParserContractPageService $parserContractPageService,
         private ParserCustomerPageService $parserCustomerPageService
-    ) {
+    )
+    {
     }
 
     public function parseByInn($inn)

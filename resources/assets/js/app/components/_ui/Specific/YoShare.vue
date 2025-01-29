@@ -1,13 +1,13 @@
 <template>
   <yo-input
     v-model="model"
-    v-bind="$attrs"
-    @focus="$emit('focus')"
-    @blur="$emit('blur')"
     :placeholder="placeholder"
-    type="number"
     max="100"
     min="0"
+    type="number"
+    v-bind="$attrs"
+    @blur="$emit('blur')"
+    @focus="$emit('focus')"
   />
 </template>
 

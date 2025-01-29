@@ -128,6 +128,7 @@ class EntrySourceTypeDealsRepository extends GroupByDepartmentsRepository
 
     /**
      * Подсчет: Выданные, Первичная выдача, конверсия
+     *
      * @param        $items
      *
      * @return float|int

@@ -6,9 +6,9 @@ use App\Enums\UserTypeEnum;
 use App\Models\Bids\Bid;
 use App\Service\Bid\StatusNotificator\Messages\Mail\Immediate\ChatMessage;
 use Illuminate\Bus\Queueable;
-use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
 
 /**
  * Class NewMessageInChatNotification
@@ -23,11 +23,9 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
      * @var Bid
      */
     protected Bid $bid;
-
+    protected array $attr = [];
     /** @var string $message Текст сообщения */
     private string $message;
-
-    protected array $attr = [];
 
     /**
      * ChangeStatusNotification constructor.
@@ -56,7 +54,7 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
     /**
      * Определите, нужно ли отправлять уведомление.
      *
-     * @param  mixed $notifiable
+     * @param mixed $notifiable
      * @param string $channel
      *
      * @return bool
@@ -71,6 +69,30 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
     }
 
     /**
+     * Определите, нужно ли отправлять уведомление: БД
+     *
+     * @param mixed $notifiable
+     *
+     * @return bool
+     */
+    private function shouldSendDatabase(mixed $notifiable): bool
+    {
+        return true;
+    }
+
+    /**
+     * Определите, нужно ли отправлять уведомление: Email
+     *
+     * @param mixed $notifiable
+     *
+     * @return bool
+     */
+    private function shouldSendMail(mixed $notifiable): bool
+    {
+        return $notifiable->notification_settings['new_message'] ?? false;
+    }
+
+    /**
      * Build the mail representation of the notification.
      *
      * @param mixed $notifiable
@@ -81,24 +103,6 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
     {
         $this->prepareData($notifiable);
         return new ChatMessage($this->bid, $this->attr);
-    }
-
-    /**
-     * Представление уведомления массивом для БД
-     *
-     * @param mixed $notifiable
-     *
-     * @return array
-     */
-    public function toArray(mixed $notifiable): array
-    {
-        return [
-            'title' => 'Заявка ' . $this->bid->number_request,
-            'message' => 'По заявке ' . $this->bid->number_request . ' новое сообщение от банка.',
-            'action' => $this->getURL($notifiable),
-            'object' => 'bid',
-            'type' => 'message',
-        ];
     }
 
     /**
@@ -149,26 +153,20 @@ class NewMessageInChatNotification extends Notification implements ShouldQueue
     }
 
     /**
-     * Определите, нужно ли отправлять уведомление: БД
+     * Представление уведомления массивом для БД
      *
      * @param mixed $notifiable
      *
-     * @return bool
+     * @return array
      */
-    private function shouldSendDatabase(mixed $notifiable): bool
+    public function toArray(mixed $notifiable): array
     {
-        return true;
-    }
-
-    /**
-     * Определите, нужно ли отправлять уведомление: Email
-     *
-     * @param mixed $notifiable
-     *
-     * @return bool
-     */
-    private function shouldSendMail(mixed $notifiable): bool
-    {
-        return $notifiable->notification_settings['new_message'] ?? false;
+        return [
+            'title' => 'Заявка ' . $this->bid->number_request,
+            'message' => 'По заявке ' . $this->bid->number_request . ' новое сообщение от банка.',
+            'action' => $this->getURL($notifiable),
+            'object' => 'bid',
+            'type' => 'message',
+        ];
     }
 }

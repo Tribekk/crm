@@ -2,12 +2,12 @@
 
 namespace App\Service\Act;
 
+use App\Models\Acts\Act;
+use App\Models\AgentUser;
 use App\Service\Act\Documents\ActDocumentHelper;
 use App\Service\Act\Documents\FileDocumentService;
 use App\Service\Act\Documents\Generator\DocumentGeneratorService;
 use Carbon\Carbon;
-use App\Models\Acts\Act;
-use App\Models\AgentUser;
 use ClassTransformer\Exceptions\ClassNotFoundException;
 
 /**
@@ -42,6 +42,26 @@ class Creator
     /**
      * @param AgentDataSource $dataSource
      *
+     * @return void
+     */
+    public function deleteForDataSource(AgentDataSource $dataSource): void
+    {
+        $acts = Act::query()
+            ->where('date', $dataSource->from)
+            ->where('user_id', $dataSource->agent->user->id)
+            ->get();
+        foreach ($acts as $act) {
+            FileDocumentService::removeFiles($act);
+        }
+        Act::query()
+            ->where('date', $dataSource->from)
+            ->where('user_id', $dataSource->agent->user->id)
+            ->delete();
+    }
+
+    /**
+     * @param AgentDataSource $dataSource
+     *
      * @return Act
      * @throws ClassNotFoundException
      */
@@ -68,25 +88,5 @@ class Creator
         $service->generate()->save();
 
         return $agentAct->refresh();
-    }
-
-    /**
-     * @param AgentDataSource $dataSource
-     *
-     * @return void
-     */
-    public function deleteForDataSource(AgentDataSource $dataSource): void
-    {
-        $acts = Act::query()
-            ->where('date', $dataSource->from)
-            ->where('user_id', $dataSource->agent->user->id)
-            ->get();
-        foreach ($acts as $act) {
-            FileDocumentService::removeFiles($act);
-        }
-        Act::query()
-            ->where('date', $dataSource->from)
-            ->where('user_id', $dataSource->agent->user->id)
-            ->delete();
     }
 }

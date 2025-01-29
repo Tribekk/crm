@@ -5,9 +5,8 @@ declare(strict_types=1);
 
 namespace App\Source\FreeData\ZakupkiGovWeb;
 
-use Carbon\Carbon;
-use GuzzleHttp\Client;
-use PHPHtmlParser\Dom;
+use PHPHtmlParser\Dom\Node\HtmlNode;
+use stdClass;
 
 /**
  * Class ParserPlanningPurchaseNotificationsPageService
@@ -22,13 +21,14 @@ class ParserPlanningPurchaseNotificationsPageService
     public function __construct(
         private ZakupkiHttpClient $zakupkiHttpClient,
         private ParserPlanningPurchaseNotificationPageService $parserPlanningPurchaseNotificationPageService,
-    ) {
+    )
+    {
     }
 
     public function parseNotifications($link)
     {
         // parse purchase notifications
-        $notifications = new \stdClass();
+        $notifications = new stdClass();
         $notifications->link = $link;
         $notifications->items = [];
 
@@ -64,7 +64,7 @@ class ParserPlanningPurchaseNotificationsPageService
             $lots = $lotsTable->find('.row.bt-4');
         }
 
-        /** @var \PHPHtmlParser\Dom\Node\HtmlNode $item */
+        /** @var HtmlNode $item */
         foreach ($lots as $item) {
 
             $numberBlock = $item->find('a')[0];

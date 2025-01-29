@@ -2,10 +2,6 @@
 
 namespace Modules\Secure\Analyze;
 
-use Illuminate\Support\Arr;
-use Modules\Secure\Analyze\Dto\TestInfo;
-use Modules\Secure\Analyze\Dto\RequestState;
-
 /**
  * Class ScannedArg
  *
@@ -17,7 +13,7 @@ class ScannedArg
     public string $class;
     public array $types = [];
     public array $rules = [];
-    
+
     public function __construct()
     {
     }

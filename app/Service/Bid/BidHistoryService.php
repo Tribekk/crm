@@ -25,7 +25,7 @@ class BidHistoryService
     ];
 
     /**
-     * @param Bid        $bid       Заявка
+     * @param Bid $bid Заявка
      *
      * @return AnonymousResourceCollection
      */

@@ -8,6 +8,7 @@ export default class ApiTaskService {
       return Promise.resolve(response.data.data);
     })
   }
+
   static async getTasks(filter, page, limit) {
     return await Server.getSerializer('/tasks', {
       filter, page, limit

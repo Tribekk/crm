@@ -13,19 +13,19 @@ class LotDTO
 {
     /** @var null|string $protocolNumber Номер протокола */
     public ?string $protocolNumber;
-    
+
     /** @var string $purchaseNumberLot Номер лота */
     public string $purchaseNumberLot;
-    
+
     /** @var float $price Сумма */
     public float $price;
-    
+
     /** @var null|string $protocolDate Дата протокола итогов проведения электронного аукциона */
     public ?string $protocolDate;
-    
+
     /** @var null|string $publishDate */
     public ?string $publishDate;
-    
+
     /**
      * Приведение данных к DTO
      *

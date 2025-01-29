@@ -15,36 +15,36 @@
       <div class="col-6">
         <div class="flex justify-space-between items-center">
           <input
-            @input="searchFilterChange"
             v-model="searchFilter"
-            class="form-control w-full box _md_small mr-2"
-            type="text"
-            autocomplete="off"
-            placeholder="Быстрый поиск по наименованию компании, ИНН, КПП"
             :disabled="loading"
+            autocomplete="off"
+            class="form-control w-full box _md_small mr-2"
+            placeholder="Быстрый поиск по наименованию компании, ИНН, КПП"
+            type="text"
+            @input="searchFilterChange"
           >
           <yo-button
-            @click="searchFilterClear"
+            :disabled="loading || !searchFilter"
             class="btn btn-sm mr-4"
             label="Очистить"
-            :disabled="loading || !searchFilter"
+            @click="searchFilterClear"
           />
         </div>
       </div>
       <div class="col-6 flex gap-1 items-center justify-end">
         <yo-button
-          @click="onlyMyCompaniesFilterChange"
           :class="{'btn-primary':onlyMyCompaniesFilter}"
+          :disabled="loading"
           class="btn btn-sm"
           label="Только мои компании"
-          :disabled="loading"
+          @click="onlyMyCompaniesFilterChange"
         />
         <smart-filter
-          @change="filterChange"
-          :list="filterList"
-          :disabled="loading"
           ref="smartFilter"
+          :disabled="loading"
+          :list="filterList"
           name="crm.companies"
+          @change="filterChange"
         />
       </div>
     </div>
@@ -84,8 +84,8 @@
             <tr v-for="(company) in companies" class="cursor-pointer">
               <td>
                 <router-link
-                    :to="{name: 'crm-company', params: {id: company.id}}"
-                    class="bid-number text-lg text-inherit text-underline"
+                  :to="{name: 'crm-company', params: {id: company.id}}"
+                  class="bid-number text-lg text-inherit text-underline"
                 >
                   {{ company.entity.fullName }}
                 </router-link>
@@ -93,21 +93,21 @@
               <td>
                 {{ company.entity.inn }}
                 <i
-                    @click.prevent
-                    class="pi pi-copy text-gray-400 cursor-pointer"
-                    v-tooltip="{content:'Скопировать ИНН'}"
-                    v-clipboard="() => company.entity.inn"
-                    v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+                  v-clipboard="() => company.entity.inn"
+                  v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+                  v-tooltip="{content:'Скопировать ИНН'}"
+                  class="pi pi-copy text-gray-400 cursor-pointer"
+                  @click.prevent
                 />
               </td>
               <td>
                 {{ company.entity.ogrn }}
                 <i
-                  @click.prevent
-                  class="pi pi-copy text-gray-400 cursor-pointer"
-                  v-tooltip="{content:'Скопировать ОГРН'}"
                   v-clipboard="() => company.entity.ogrn"
                   v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+                  v-tooltip="{content:'Скопировать ОГРН'}"
+                  class="pi pi-copy text-gray-400 cursor-pointer"
+                  @click.prevent
                 />
               </td>
               <td>
@@ -119,14 +119,14 @@
         </div>
         <div class="flex flex-col sm:flex-row justify-space-between mb-2">
           <yo-pagination
-              @input="pageChange"
-              v-model="page"
-              :pageCount="pagination.lastPage"
-              class="intro-y"
+            v-model="page"
+            :pageCount="pagination.lastPage"
+            class="intro-y"
+            @input="pageChange"
           />
           <yo-number-items-per-page
-              @input="perPageChange"
-              v-model="perPage"
+            v-model="perPage"
+            @input="perPageChange"
           />
         </div>
       </template>
@@ -200,7 +200,7 @@ export default {
     async loadCompanies() {
       this.loading = true;
       const response = await CrmCompanyService.companies(
-        { ...this.filter, search: this.searchFilter, onlyMy: this.onlyMyCompaniesFilter },
+        {...this.filter, search: this.searchFilter, onlyMy: this.onlyMyCompaniesFilter},
         this.page,
         this.perPage,
         this.sort
@@ -257,7 +257,7 @@ export default {
     getSortClass(key) {
       if (this.sort.column === key) {
         return this.sort.direction === 'desc' ? 'pi pi-sort-amount-down text-black text-sm mx-1'
-            : 'pi pi-sort-amount-down-alt text-black text-sm mx-1'
+          : 'pi pi-sort-amount-down-alt text-black text-sm mx-1'
       }
       return 'pi pi-sort-amount-down text-gray-300 text-sm mx-1';
     },

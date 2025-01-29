@@ -12,7 +12,8 @@ abstract class AbstractRuleCalculate
      */
     public function __construct(
         protected readonly Bid $bid
-    ) {
+    )
+    {
 
     }
 

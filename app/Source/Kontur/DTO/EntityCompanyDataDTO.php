@@ -26,7 +26,7 @@ class EntityCompanyDataDTO
     public ?string $individual_position;
     public ?array $licenses;
     public CompanyStatusDTO $entity_status;
-    
+
     /**
      * Привести к классу CompanyDataDTO
      *
@@ -60,7 +60,7 @@ class EntityCompanyDataDTO
         $this->individual_position = $args->individual->position;
         $this->licenses = null;
     }
-    
+
     /**
      * @return array
      */
@@ -68,5 +68,5 @@ class EntityCompanyDataDTO
     {
         return (array)$this;
     }
-    
+
 }

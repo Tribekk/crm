@@ -2,11 +2,16 @@
 
 namespace Modules\Secure\Analyze\Report\Html;
 
+use Exception;
 use Illuminate\Support\Str;
-use Modules\Secure\Analyze\ScannedRoute;
 use Modules\Secure\Analyze\Report\AbstractReport;
+use Modules\Secure\Analyze\ScannedArg;
+use Modules\Secure\Analyze\ScannedArgArray;
+use Modules\Secure\Analyze\ScannedArgObject;
+use Modules\Secure\Analyze\ScannedRoute;
 use Modules\Secure\Analyze\ScannedRouteCollection;
 use Modules\Secure\Analyze\Scanners\ProjectRouteScanner;
+use Throwable;
 
 /**
  * Class Reporter
@@ -20,7 +25,7 @@ class Reporter extends AbstractReport
      * @param ScannedRouteCollection $routeCollection
      *
      * @return void
-     * @throws \Exception
+     * @throws Exception
      */
     public function generate(ScannedRouteCollection $routeCollection)
     {
@@ -49,7 +54,7 @@ class Reporter extends AbstractReport
      * @param ProjectRouteScanner $routeCollection
      *
      * @return void
-     * @throws \Exception
+     * @throws Exception
      */
     public function generateAllRoutes(ScannedRouteCollection $routeCollection)
     {
@@ -73,7 +78,7 @@ class Reporter extends AbstractReport
         $content .= '<h5>Покрыто тестами: ' . $routeCollection->getTestedRoutes()->count() . ' </h5>';
         $content .= '<h5>Доступно гостям: ' . $routeCollection->getGuestRoutes()->count() . ' </h5>';
 
-        /** @var \Modules\Secure\Analyze\ScannedRoute $route */
+        /** @var ScannedRoute $route */
         foreach ($routeCollection as $route) {
             $content .= $this->getRouteCard($route);
         }
@@ -83,6 +88,20 @@ class Reporter extends AbstractReport
         $content .= '</body></html>';
 
         $this->saveFile('routes.html', $content);
+    }
+
+    /**
+     * @return string
+     */
+    public function getNavbar(): string
+    {
+        return '
+        <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
+            <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3" href="#">SecureReport</a>
+            <button class="navbar-toggler position-absolute d-md-none collapsed" type="button" aria-controls="sidebarMenu" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </header>';
     }
 
     /**
@@ -299,7 +318,7 @@ class Reporter extends AbstractReport
 
                 $content .= '<tbody>';
 
-                /** @var \Modules\Secure\Analyze\ScannedArg $anonymousArg */
+                /** @var ScannedArg $anonymousArg */
                 foreach ($route->anonymousArgs as $anonymousArg) {
                     $content .= $this->renderArg($anonymousArg);
                 }
@@ -402,54 +421,6 @@ class Reporter extends AbstractReport
         return $content;
     }
 
-    private function renderArg($arg, $childrenCount = 0)
-    {
-
-        $space = str_repeat('&nbsp', $childrenCount);
-        $space .= str_repeat('|-', $childrenCount);
-        $content = '';
-        /** @var \Modules\Secure\Analyze\ScannedArg $anonymousArg */
-        if ($arg instanceof \Modules\Secure\Analyze\ScannedArg) {
-            try {
-                $content .= '<tr>';
-                $content .= '<td>' . $space . $arg->name . '</td>';
-                $content .= '<td>' . implode(', ', $arg->types) . '</td>';
-                $content .= '<td>' . implode(', ', $arg->rules) . '</td>';
-                $content .= '<td>' . ($arg->class ?? '-') . '</td>';
-                $content .= '</tr>';
-            } catch (\Throwable) {
-
-            }
-        }
-        /** @var \Modules\Secure\Analyze\ScannedArgObject $anonymousArg */
-        if ($arg instanceof \Modules\Secure\Analyze\ScannedArgObject) {
-            $content .= '<tr>';
-            $content .= '<td>' . $space . $arg->name . '</td>';
-            $content .= '<td>object</td>';
-            $content .= '<td>' . implode(', ', $arg->rules) . '</td>';
-            $content .= '<td>' . ($arg->class ?? '-') . '</td>';
-            $content .= '</tr>';
-            $childrenCount++;
-            foreach ($arg->fields as $field) {
-                $content .= $this->renderArg($field, $childrenCount);
-            }
-        }
-        /** @var \Modules\Secure\Analyze\ScannedArgArray $anonymousArg */
-        if ($arg instanceof \Modules\Secure\Analyze\ScannedArgArray) {
-            $content .= '<tr>';
-            $content .= '<td>' . $space . $arg->name . '</td>';
-            $content .= '<td>array</td>';
-            $content .= '<td>' . implode(', ', $arg->rules) . '</td>';
-            $content .= '<td>' . ($arg->class ?? '-') . '</td>';
-            $content .= '</tr>';
-            $childrenCount++;
-            foreach ($arg->items as $field) {
-                $content .= $this->renderArg($field, $childrenCount);
-            }
-        }
-        return $content;
-    }
-
     private function getStatusBadge($statusCode)
     {
         $status = '-';
@@ -469,17 +440,51 @@ class Reporter extends AbstractReport
         return $status;
     }
 
-    /**
-     * @return string
-     */
-    public function getNavbar(): string
+    private function renderArg($arg, $childrenCount = 0)
     {
-        return '
-        <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
-            <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3" href="#">SecureReport</a>
-            <button class="navbar-toggler position-absolute d-md-none collapsed" type="button" aria-controls="sidebarMenu" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-        </header>';
+
+        $space = str_repeat('&nbsp', $childrenCount);
+        $space .= str_repeat('|-', $childrenCount);
+        $content = '';
+        /** @var ScannedArg $anonymousArg */
+        if ($arg instanceof ScannedArg) {
+            try {
+                $content .= '<tr>';
+                $content .= '<td>' . $space . $arg->name . '</td>';
+                $content .= '<td>' . implode(', ', $arg->types) . '</td>';
+                $content .= '<td>' . implode(', ', $arg->rules) . '</td>';
+                $content .= '<td>' . ($arg->class ?? '-') . '</td>';
+                $content .= '</tr>';
+            } catch (Throwable) {
+
+            }
+        }
+        /** @var ScannedArgObject $anonymousArg */
+        if ($arg instanceof ScannedArgObject) {
+            $content .= '<tr>';
+            $content .= '<td>' . $space . $arg->name . '</td>';
+            $content .= '<td>object</td>';
+            $content .= '<td>' . implode(', ', $arg->rules) . '</td>';
+            $content .= '<td>' . ($arg->class ?? '-') . '</td>';
+            $content .= '</tr>';
+            $childrenCount++;
+            foreach ($arg->fields as $field) {
+                $content .= $this->renderArg($field, $childrenCount);
+            }
+        }
+        /** @var ScannedArgArray $anonymousArg */
+        if ($arg instanceof ScannedArgArray) {
+            $content .= '<tr>';
+            $content .= '<td>' . $space . $arg->name . '</td>';
+            $content .= '<td>array</td>';
+            $content .= '<td>' . implode(', ', $arg->rules) . '</td>';
+            $content .= '<td>' . ($arg->class ?? '-') . '</td>';
+            $content .= '</tr>';
+            $childrenCount++;
+            foreach ($arg->items as $field) {
+                $content .= $this->renderArg($field, $childrenCount);
+            }
+        }
+        return $content;
     }
 }

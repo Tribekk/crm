@@ -55,6 +55,11 @@ class CrmCompany extends Model implements EventableInterface
         'created_at' => 'datetime',
     ];
 
+    protected static function newFactory(): Factory
+    {
+        return CompanyFactory::new();
+    }
+
     public function entity(): BelongsTo
     {
         return $this->belongsTo(CrmEntity::class);
@@ -73,10 +78,5 @@ class CrmCompany extends Model implements EventableInterface
     public function creatorUser(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_user_id');
-    }
-
-    protected static function newFactory(): Factory
-    {
-        return CompanyFactory::new();
     }
 }

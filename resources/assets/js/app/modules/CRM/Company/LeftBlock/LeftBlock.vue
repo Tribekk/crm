@@ -1,7 +1,7 @@
 <template>
   <div
-    class="left-block flex flex-col overflow-y-auto relative"
     :class="leftBlockClasses"
+    class="left-block flex flex-col overflow-y-auto relative"
   >
     <div class="overflow-y-auto inputs-section h-full">
       <div class="p-4 bg-primary">
@@ -10,11 +10,11 @@
           <div v-if="company.entity.inn" class="flex gap-2 items-center">
             <label class="mt-1">ИНН {{ company.entity.inn }}</label>
             <i
-              @click.prevent
-              class="pi pi-copy cursor-pointer"
-              v-tooltip="{content:'Скопировать ИНН'}"
               v-clipboard="() => company.entity.inn"
               v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+              v-tooltip="{content:'Скопировать ИНН'}"
+              class="pi pi-copy cursor-pointer"
+              @click.prevent
             />
           </div>
         </div>
@@ -24,9 +24,9 @@
         <div
           v-for="s in sections"
           :key="s.name"
-          @click="section = s.name"
-          class="p-2 px-4 cursor-pointer text-xs"
           :class="{'bg-primary': section === s.name}"
+          class="p-2 px-4 cursor-pointer text-xs"
+          @click="section = s.name"
           v-html="s.title"
         />
       </div>

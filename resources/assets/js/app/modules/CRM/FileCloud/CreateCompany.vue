@@ -16,22 +16,22 @@
           <div class="col-12">
             <yo-input-drop-down-v2
               v-model="company"
-              :is-filterable="false"
-              :is-expandable-on-empty-result="false"
-              :remote-search="searchCompanies"
               :has-arrow="false"
-              value-key="id"
+              :is-expandable-on-empty-result="false"
+              :is-filterable="false"
+              :remote-search="searchCompanies"
               label-key="entity.fullName"
               placeholder="Введите наименование"
+              value-key="id"
             />
           </div>
         </div>
       </template>
       <template v-slot:footer>
-        <button @click="create" :disabled="!company.id" class="btn _sm btn-primary mr-2">
+        <button :disabled="!company.id" class="btn _sm btn-primary mr-2" @click="create">
           Создать папку
         </button>
-        <button @click="hide" class="btn _sm _primary">
+        <button class="btn _sm _primary" @click="hide">
           Отмена
         </button>
       </template>
@@ -44,7 +44,6 @@ import {mapActions, mapGetters} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import Multiselect from "vue-multiselect";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
-import CrmService from "@/js/api/CRM/CrmService";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 
 export default {

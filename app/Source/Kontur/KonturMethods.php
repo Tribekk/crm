@@ -33,65 +33,65 @@ class KonturMethods extends Enum
      * @link https://focus-api.kontur.ru/api3/req/userform
      */
     private const METHOD_REQ = 'req';
-    
+
     /**
      * Обращение к методу egrDetails (Расширенные сведения на основе ЕГРЮЛ/ЕГРИП)
      *
      * @link https://focus-api.kontur.ru/api3/egrDetails/userform
      */
     private const METHOD_EGR_DETAILS = 'egrDetails';
-    
+
     /**
      * Обращение к методу analytics (Расширенная аналитика)
      *
      * @link https://focus-api.kontur.ru/api3/analytics/userform
      */
     private const METHOD_ANALYTICS = 'analytics';
-    
+
     /**
      * Обращение к методу licences (Информация о лицензиях)
      *
      * @link https://focus-api.kontur.ru/api3/analytics/userform
      */
     private const METHOD_LICENSES = 'licences';
-    
+
     /**
      * Обращение к методу buh (Показатели бухгалтерской отчетности)
      *
      * @link https://focus-api.kontur.ru/api3/buh/userform
      */
     private const METHOD_BUH = 'buh';
-    
+
     /**
      * Обращение к методу contacts (Контакты из Контур.Справочника)
      *
      * @link https://focus-api.kontur.ru/api3/contacts/userform
      */
     private const METHOD_CONTACTS = 'contacts';
-    
+
     /**
      * Обращение к методу govPurchasesOfParticipant (Госзакупки участника из Контур.Фокус)
      */
     private const METHOD_EXPERIENCE = 'experience';
-    
+
     /**
      * Обращение к методу excerpt (Выписка из ЕГРЮЛ/ЕГРИП)
      */
     private const METHOD_EXCERPT = 'excerpt';
-    
+
     /**
      * Обращение к методу sites (Сайты компаний)
      */
     private const METHOD_SITES = 'sites';
-    
+
     /**
      * Обращение к методу fnsBlockedBankAccounts (Решения налоговых органов о приостановлении операций по счетам)
      */
     private const METHOD_FNS_BLOCKED = 'fnsBlockedBankAccounts';
-    
+
     /**
      * Обращение к методу Обращение к методу companyAffiliates/req (Реквизиты организаций, связанных с компанией)
      */
     private const METHOD_COMPANY_AFFILIATES = 'companyAffiliates';
-    
+
 }

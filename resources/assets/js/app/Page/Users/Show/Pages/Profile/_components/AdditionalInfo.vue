@@ -5,13 +5,13 @@
         <div class="form-group">
           <label for="position">Должность</label>
           <input
+            id="position"
             v-model="admin.position"
             :disabled="!isEditable"
-            id="position"
-            type="text"
+            autocomplete="off"
             class="form-control"
             placeholder="Введите должность"
-            autocomplete="off"
+            type="text"
           >
         </div>
       </div>
@@ -20,21 +20,21 @@
         <div class="form-group">
           <label for="based-on">Действует на основании</label>
           <input
+            id="based-on"
             v-model="admin.basedOn"
             :disabled="!isEditable"
-            id="based-on"
-            type="text"
+            autocomplete="off"
             class="form-control"
             placeholder="На основании чего действует"
-            autocomplete="off"
+            type="text"
           >
         </div>
       </div>
     </div>
     <div v-if="isEditable" class="row mt-3 buttons-row">
       <div class="col-12">
-        <button @click="saveMainInfo" class="btn btn-primary">Сохранить</button>
-        <button @click="resetForm" class="btn">Отмена</button>
+        <button class="btn btn-primary" @click="saveMainInfo">Сохранить</button>
+        <button class="btn" @click="resetForm">Отмена</button>
       </div>
     </div>
   </div>
@@ -58,8 +58,8 @@ export default {
   created() {
     this.originAdmin = {...this.admin};
   },
-  computed:{
-    isEditable(){
+  computed: {
+    isEditable() {
       return this.$store.getters['user/hasPermission'](['user.write'])
     }
   },

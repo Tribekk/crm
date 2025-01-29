@@ -25,8 +25,8 @@ class CreateEntityTable extends Migration
             $table->string('short_name', 500)->nullable();
             $table->string('inn', 12)->nullable();
             $table->string('ogrn', 15)->nullable();
-            $table->string('kpp',30)->nullable();
-            $table->string('address',500)->nullable();
+            $table->string('kpp', 30)->nullable();
+            $table->string('address', 500)->nullable();
             $table->string('type')->nullable()->comment('Тип связи [principal, customer, agent]');
 
             $table->string('legal_form')->nullable()->comment('Организационно-правовая форма');

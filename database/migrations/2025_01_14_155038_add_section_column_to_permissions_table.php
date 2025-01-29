@@ -5,8 +5,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     private const RU = [
         'bids' => 'Заявки',
         'agents' => 'Агенты',
@@ -33,6 +32,7 @@ return new class extends Migration
         'manager-bids' => 'Рассмотрение заявок',
         'log-activity' => 'Активность пользователей',
     ];
+
     /**
      * Run the migrations.
      */

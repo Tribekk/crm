@@ -2,36 +2,34 @@
 
 namespace App\Models\Bids;
 
+use App\Enums\BidProcessingStatusEnum;
+use App\Enums\UrgencyLevelEnum;
 use App\Models\Casts\Bid\CastMisc;
 use App\Models\Casts\Bid\CastProcessingStatus;
 use App\Models\Casts\Bid\CastSettings;
 use App\Models\Casts\Bid\CastUrgencyLevel;
 use App\Models\Casts\CastJsonArray;
 use App\Models\Entity\Entity;
+use App\Models\JSONStructures\Bid\Misc;
+use App\Models\JSONStructures\Bid\Settings;
 use App\Models\ModelNote;
-use App\Models\User;
+use App\Models\Traits\ChangeModelTrait;
+use App\Models\Traits\Documentable;
 use App\Models\Traits\Taggable;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
-use Illuminate\Support\Collection;
-use App\Models\Traits\Documentable;
-use Illuminate\Notifications\Notification;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Collection as EloquentCollection;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Database\Eloquent\Model;
-use App\Models\Traits\ChangeModelTrait;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\JSONStructures\Bid\Misc;
-use App\Enums\UrgencyLevelEnum;
-use App\Models\JSONStructures\Bid\Settings;
-use App\Enums\BidProcessingStatusEnum;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Notifications\Notification;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Ramsey\Uuid\Uuid;
 
 /**
@@ -109,6 +107,9 @@ class Bid extends Model
 {
     use HasUuids, HasFactory, ChangeModelTrait, SoftDeletes, Documentable, Taggable;
 
+    public array $ignoreAcvity = [
+        'updated_at',
+    ];
     protected $casts = [
         'external_id' => 'string',
         'bg_days' => 'integer',
@@ -124,12 +125,7 @@ class Bid extends Model
         'processing_status' => CastProcessingStatus::class,
         'selected_banks' => 'array',
     ];
-
     protected $guarded = ['id'];
-
-    public array $ignoreAcvity = [
-        'updated_at',
-    ];
 
     /**
      * Поиск заявки по номеру
@@ -326,6 +322,19 @@ class Bid extends Model
     }
 
     /**
+     * @param Notification $instance
+     *
+     * @return void
+     */
+    public function notify(Notification $instance): void
+    {
+        $this->user->notify($instance);
+        if ($manager = $this->getManager()) {
+            $manager->notify($instance);
+        }
+    }
+
+    /**
      * Получить менеджера по заявке
      *
      * @return User|null
@@ -339,19 +348,6 @@ class Bid extends Model
             return $this->user->agent->manager;
         }
         return null;
-    }
-
-    /**
-     * @param Notification $instance
-     *
-     * @return void
-     */
-    public function notify(Notification $instance): void
-    {
-        $this->user->notify($instance);
-        if ($manager = $this->getManager()) {
-            $manager->notify($instance);
-        }
     }
 
     /**

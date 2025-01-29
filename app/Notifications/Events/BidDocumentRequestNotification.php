@@ -5,9 +5,9 @@ namespace App\Notifications\Events;
 use App\Models\Bids\Bid;
 use App\Service\Bid\StatusNotificator\Messages\Mail\Immediate\BidDocumentRequest;
 use Illuminate\Bus\Queueable;
-use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
 
 /**
  * Class BidDocumentRequestNotification
@@ -57,7 +57,7 @@ class BidDocumentRequestNotification extends Notification implements ShouldQueue
     /**
      * Определите, нужно ли отправлять уведомление.
      *
-     * @param  mixed $notifiable
+     * @param mixed $notifiable
      * @param string $channel
      *
      * @return bool
@@ -68,6 +68,21 @@ class BidDocumentRequestNotification extends Notification implements ShouldQueue
             'mail' => $this->shouldSendMail($notifiable),
             default => false,
         };
+    }
+
+    /**
+     * Определите, нужно ли отправлять уведомление: Email
+     *
+     * @param mixed $notifiable
+     *
+     * @return bool
+     */
+    private function shouldSendMail(mixed $notifiable): bool
+    {
+        if (!($notifiable->receive_email ?? false)) {
+            return false;
+        }
+        return $notifiable->notification_settings['document_request'] ?? false;
     }
 
     /**
@@ -101,20 +116,5 @@ class BidDocumentRequestNotification extends Notification implements ShouldQueue
             'fio' => $manager->fio,
             'title' => $this->title,
         ];
-    }
-
-    /**
-     * Определите, нужно ли отправлять уведомление: Email
-     *
-     * @param mixed $notifiable
-     *
-     * @return bool
-     */
-    private function shouldSendMail(mixed $notifiable): bool
-    {
-        if (!($notifiable->receive_email ?? false)) {
-            return false;
-        }
-        return $notifiable->notification_settings['document_request'] ?? false;
     }
 }

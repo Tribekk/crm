@@ -2,6 +2,7 @@
 
 namespace Modules\Monitoring\Service\Handlers;
 
+use Exception;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -21,7 +22,7 @@ class DatabaseCheck
                     'status' => ServiceStateEnum::STATUS_OK,
                 ];
             }
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
         }
         return [
             'title' => 'БД',

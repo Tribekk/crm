@@ -19,8 +19,8 @@
 <script src="/profiler/js/chunk-vendors.js"></script>
 <script src="/profiler/js/app.js"></script>
 <script>
-window.profilerData = {!! $content !!};
-window.profiler.push('init', 0, {!! $content !!});
+    window.profilerData = {!! $content !!};
+    window.profiler.push('init', 0, {!! $content !!});
 </script>
 </body>
 </html>

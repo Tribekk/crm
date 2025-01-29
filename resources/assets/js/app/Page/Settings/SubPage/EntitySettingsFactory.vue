@@ -1,7 +1,7 @@
 <template>
   <component
-      v-if="currentComponent"
-      :is="currentComponent"
+    :is="currentComponent"
+    v-if="currentComponent"
   />
 </template>
 
@@ -31,6 +31,6 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 
 </style>

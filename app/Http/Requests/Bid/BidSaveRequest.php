@@ -5,7 +5,6 @@ namespace App\Http\Requests\Bid;
 use App\Models\Bids\Bid;
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Log;
 
 class BidSaveRequest extends FormRequest
 {

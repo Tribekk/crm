@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Source\YoFin\Dto;
 
-use App\Enums\AddressTypeEnum;
-
 /**
  * Class CreateBidDto
  *
@@ -15,21 +13,21 @@ use App\Enums\AddressTypeEnum;
  */
 final class CreateBidDto
 {
-    /** @var string  */
+    /** @var string */
     public string $inn;
-    /** @var string  */
+    /** @var string */
     public string $ogrn;
-    /** @var float  */
+    /** @var float */
     public float $sum;
-    /** @var string  */
+    /** @var string */
     public string $dateFinish;
-    /** @var string|null  */
+    /** @var string|null */
     public string|null $purchase;
-    /** @var int  */
+    /** @var int */
     public int $product;
-    /** @var int  */
+    /** @var int */
     public int $type;
-    /** @var string  */
+    /** @var string */
     public string $source;
 
     /**

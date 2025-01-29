@@ -2,7 +2,6 @@
 
 namespace App\Exceptions;
 
-use Illuminate\Support\Facades\Log;
 use Exception;
 
 /**
@@ -22,7 +21,7 @@ class DocumentNotDefined extends Exception
      * DocumentNotDefined constructor.
      *
      * @param string|null $message Сообщение ошибки
-     * @param null $code Код ошибки
+     * @param null        $code    Код ошибки
      */
     public function __construct(string $message = null, $code = null)
     {

@@ -4,9 +4,9 @@ namespace App\Models\Entity;
 
 use App\Models\Casts\CastJsonArray;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * @property integer     $id           ID

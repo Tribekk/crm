@@ -16,10 +16,10 @@ class CastParameters implements CastsAttributes
 {
 
     /**
-     * @param $model
+     * @param        $model
      * @param string $key
-     * @param $value
-     * @param array $attributes
+     * @param        $value
+     * @param array  $attributes
      *
      * @return mixed
      * @throws ClassNotFoundException
@@ -36,7 +36,7 @@ class CastParameters implements CastsAttributes
         if (empty($value)) {
             return [];
         }
-        
+
         return match ($type) {
             ClientPageEnum::QUESTIONNAIRE_PAGE => Hydrator::init()->create(QuestionnaireSigningDTO::class, $array),
             ClientPageEnum::OFFER_PAGE => Hydrator::init()->create(OfferSigningDTO::class, $array),
@@ -48,10 +48,11 @@ class CastParameters implements CastsAttributes
     }
 
     /**
-     * @param $model
+     * @param        $model
      * @param string $key
-     * @param $value
-     * @param array $attributes
+     * @param        $value
+     * @param array  $attributes
+     *
      * @return array|mixed
      */
     public function set($model, string $key, $value, array $attributes): mixed
@@ -59,8 +60,8 @@ class CastParameters implements CastsAttributes
         if (is_a($value, Arrayable::class)) {
             return json_encode($value->toArray(), JSON_UNESCAPED_UNICODE);
         }
-        
-        return json_encode((array) $value, JSON_UNESCAPED_UNICODE);
+
+        return json_encode((array)$value, JSON_UNESCAPED_UNICODE);
     }
-    
+
 }

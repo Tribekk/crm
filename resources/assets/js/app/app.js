@@ -15,30 +15,8 @@ import Clipboard from 'v-clipboard';
 import {isMobile} from 'mobile-device-detect';
 
 import PrimeVue from 'primevue/config';
-Vue.use(PrimeVue, {
-  locale: {
-    clear: 'Очистить',
-    apply: 'Применить',
-    accept: 'Да',
-    reject: 'Нет',
-    choose: 'Выбрать',
-    upload: 'Загрузить',
-    cancel: 'Отмена',
-    dayNames: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
-    dayNamesShort: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
-    dayNamesMin: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
-    monthNames: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
-    monthNamesShort: ["Янв", "Фев", "Март", "Апр", "Май", "Июнь", "Июль", "Авг", "Сент", "Окт", "Нояб", "Дек"],
-    today: 'Сегодня',
-    firstDayOfWeek: 1,
-    dateFormat: 'dd-mm-yy',
-  }
-})
 import Calendar from 'primevue/calendar/calendar.common';
 import MultiSelect from 'primevue/multiselect/multiselect.common';
-Vue.component('Calendar', Calendar);
-Vue.component('MultiSelect', MultiSelect);
-
 import DropdownFloating from '@app/components/_ui/DropdownFloating/Dropdown.vue'
 import YoButton from "@app/components/_ui/YoButton.vue";
 import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
@@ -72,6 +50,29 @@ import YoBasisOfAuthoritySelect from "@app/components/_ui/Specific/YoBasisOfAuth
 import YoDaDataFms from "@app/components/_ui/Specific/YoDaDataFms.vue";
 import YoBalanceInput from "@app/components/_ui/Specific/YoBalanceInput.vue";
 import VCalendar from 'v-calendar';
+
+Vue.use(PrimeVue, {
+  locale: {
+    clear: 'Очистить',
+    apply: 'Применить',
+    accept: 'Да',
+    reject: 'Нет',
+    choose: 'Выбрать',
+    upload: 'Загрузить',
+    cancel: 'Отмена',
+    dayNames: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
+    dayNamesShort: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+    dayNamesMin: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+    monthNames: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
+    monthNamesShort: ["Янв", "Фев", "Март", "Апр", "Май", "Июнь", "Июль", "Авг", "Сент", "Окт", "Нояб", "Дек"],
+    today: 'Сегодня',
+    firstDayOfWeek: 1,
+    dateFormat: 'dd-mm-yy',
+  }
+})
+
+Vue.component('Calendar', Calendar);
+Vue.component('MultiSelect', MultiSelect);
 
 window.axios = axios
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'

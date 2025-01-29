@@ -4,6 +4,7 @@ namespace App\Source\FreeData\NalogRu;
 
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ServiceNalogSource
 {
@@ -29,7 +30,7 @@ class ServiceNalogSource
                 'Cookie' => '_ym_uid=1667408114533685521; _ym_d=1687459534; JSESSIONID=712F11D87DA60F06515EAADC2CF23753; _ym_visorc=b; _ym_isad=2'
             ];
             $response = $guzzleClient->request('POST', self::NALOG_RU . '/disqualified-proc.json', [
-                'headers'=>$headers,
+                'headers' => $headers,
                 'form_data' => [
                     'page' => null,
                     'pageSize' => null,
@@ -42,12 +43,12 @@ class ServiceNalogSource
                     'query' => $inn,
                 ],
             ])->getBody()->getContents();
-            if ($response === null){
+            if ($response === null) {
                 return null;
             }
             $body = json_decode($response);
             return empty($body->data);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             Log::error($e);
         }
 

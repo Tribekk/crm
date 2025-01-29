@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Note;
 
+use App\Models\ModelNote;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -12,14 +14,14 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Информация о уведомление
  *
- * @mixin \App\Models\ModelNote
+ * @mixin ModelNote
  * @package App\Http\Resources\Note
  * @author  yzen.dev
  */
 class NoteResource extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
@@ -32,5 +34,5 @@ class NoteResource extends JsonResource
             'note' => $this->note,
         ];
     }
-    
+
 }

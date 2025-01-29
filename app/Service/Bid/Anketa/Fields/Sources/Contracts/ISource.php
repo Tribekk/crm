@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 interface ISource
 {
     /**
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function getData(): Collection;
 }

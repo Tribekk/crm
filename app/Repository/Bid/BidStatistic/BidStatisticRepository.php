@@ -2,7 +2,6 @@
 
 namespace App\Repository\Bid\BidStatistic;
 
-use App\Enums\BidStatusEnum;
 use App\Enums\UserTypeEnum;
 use App\Models\Bids\Bid;
 use App\Models\User;

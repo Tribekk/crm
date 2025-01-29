@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Secure\Analyze\Scanners;
 
 use Modules\Secure\Analyze\Dto\TestInfo;
+use Modules\Secure\Analyze\ScannedRoute;
 use Modules\Secure\Analyze\ScannedRouteCollection;
 use Modules\Secure\Analyze\Scanners\Parsers\ParserTests;
 
@@ -17,9 +18,9 @@ class TestScanner
      * @var ParserTests
      */
     private ParserTests $parser;
-    
+
     private ScannedRouteCollection $routeCollection;
-    
+
     /**
      * RouteCoverage constructor.
      *
@@ -29,9 +30,9 @@ class TestScanner
         $this->routeCollection = $routeCollection;
         $this->parser = new ParserTests();
     }
-    
+
     /**
-     * @return \Modules\Secure\Analyze\ScannedRouteCollection
+     * @return ScannedRouteCollection
      */
     public function scan(): ScannedRouteCollection
     {
@@ -39,16 +40,16 @@ class TestScanner
         $this->combineData($testedRoutes);
         return $this->routeCollection;
     }
-    
+
     /**
      * @param array $testedRoutes
      */
     private function combineData(array $testedRoutes): void
     {
-        /** @var \Modules\Secure\Analyze\ScannedRoute $route */
+        /** @var ScannedRoute $route */
         foreach ($this->routeCollection as $route) {
             $test = new TestInfo();
-            
+
             foreach ($testedRoutes as $testedRoute) {
                 $formattedRoute = preg_replace('/{(.*?)}/', '{$val}', $route->uri);
                 if ($testedRoute['url'] === $formattedRoute && in_array($testedRoute['method'], $route->methods)) {

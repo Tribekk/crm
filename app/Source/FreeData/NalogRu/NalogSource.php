@@ -2,9 +2,11 @@
 
 namespace App\Source\FreeData\NalogRu;
 
+use App\Source\GIRBO\GIRBOSource;
 use App\Utils\HttpClient\HttpClient;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class NalogSource
 {
@@ -18,7 +20,7 @@ class NalogSource
      *
      * @param string $inn
      *
-     * @return \App\Source\GIRBO\GIRBOSource
+     * @return GIRBOSource
      */
     public function init(string $inn): NalogSource
     {
@@ -46,7 +48,7 @@ class NalogSource
                 ],
             ])->getBody()->getContents();
             $body = $response ? json_decode($response) : null;
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             return null;
         }
 
@@ -61,7 +63,7 @@ class NalogSource
                 ],
             ])->getBody()->getContents();
             $searchResult = $response ? json_decode($response) : null;
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             return null;
         }
 
@@ -75,7 +77,7 @@ class NalogSource
         try {
             $response = $guzzleClient->request('GET', self::NALOG_RU . '/vyp-request/' . $id . '?r=&_=' . Carbon::now()->unix(),)->getBody()->getContents();
             //$check = $response ? json_decode($response) : null;
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             return null;
         }
 
@@ -86,11 +88,11 @@ class NalogSource
             while (true) {
                 $response = $guzzleClient->request('GET', self::NALOG_RU . '/vyp-status/' . $id . '?r=&_=' . Carbon::now()->unix(),)->getBody()->getContents();
                 $check = $response ? json_decode($response) : null;
-                if ($check->status === 'ready' && $i++ > 3){
+                if ($check->status === 'ready' && $i++ > 3) {
                     break;
                 }
             }
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             return null;
         }
 
@@ -102,7 +104,7 @@ class NalogSource
             $guzzleClient = new HttpClient();
             $guzzleClient->request('GET', self::NALOG_RU . '/vyp-download/' . $id, ['sink' => $path]);
             return $path;
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return null;
         }
     }

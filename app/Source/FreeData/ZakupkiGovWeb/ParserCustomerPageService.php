@@ -9,6 +9,9 @@ namespace App\Source\FreeData\ZakupkiGovWeb;
 use Carbon\Carbon;
 use GuzzleHttp\Client;
 use PHPHtmlParser\Dom;
+use PHPHtmlParser\Dom\Node\Collection;
+use PHPHtmlParser\Dom\Node\HtmlNode;
+use stdClass;
 
 /**
  * Class ParserCustomerPageService
@@ -19,8 +22,8 @@ class ParserCustomerPageService
 {
     private const HOST = 'https://zakupki.gov.ru';
 
-    public function __construct(
-    ) {
+    public function __construct()
+    {
     }
 
     public function parseByInn($inn)
@@ -50,7 +53,7 @@ class ParserCustomerPageService
             $links = explode(',', $customerLink->getAttribute('onclick'));
             // $links[1] 223
             // $links[2] 44
-            $customer = $this->parseCustomerPage(self::HOST . trim(str_replace(['\'',')'],'',$links[2])));
+            $customer = $this->parseCustomerPage(self::HOST . trim(str_replace(['\'', ')'], '', $links[2])));
         }
 
         return $customer;
@@ -62,7 +65,7 @@ class ParserCustomerPageService
         $parts = parse_url($link);
         parse_str($parts['query'], $query);
 
-        $customer = new \stdClass();
+        $customer = new stdClass();
         $customer->organizationCode44 = $query['organizationCode'] ?? $query['organizationId'] ?? null;
         $customer->organizationCode223 = $query['agencyId'] ?? null;
         if (!empty($customer->organizationCode44)) {
@@ -90,7 +93,7 @@ class ParserCustomerPageService
 
         $customerCard = $domCustomer->find('.registry-entry__form')[0]->find('.col-md-auto');
         foreach ($customerCard as $item) {
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $titleBlock */
+            /** @var HtmlNode $titleBlock */
             $titleBlock = $item->find('.registry-entry__body-title')[0];
 
             if ($titleBlock === null) {
@@ -98,7 +101,7 @@ class ParserCustomerPageService
             }
             $title = trim($titleBlock->innerHtml);
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $valueBlock */
+            /** @var HtmlNode $valueBlock */
             $valueBlock = $item->find('.registry-entry__body-value')[0];
             $value = trim($valueBlock->innerHtml);
 
@@ -134,7 +137,7 @@ class ParserCustomerPageService
             }
         }
 
-        /** @var \PHPHtmlParser\Dom\Node\Collection $customerInfo */
+        /** @var Collection $customerInfo */
         /*if ($domCustomer->find('#tab-info')[0] === null) {
             return $customer;
         }*/
@@ -143,7 +146,7 @@ class ParserCustomerPageService
         $customerInfo = $domCustomer->find('section.blockInfo__section');
         foreach ($customerInfo as $item) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $item->find('.section__title')[0];
 
             if ($titleBlock === null) {
@@ -151,7 +154,7 @@ class ParserCustomerPageService
             }
             $title = trim($titleBlock->innerHtml);
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $valueBlock = $item->find('.section__info')[0];
             $value = trim($valueBlock->innerHtml);
 
@@ -171,15 +174,15 @@ class ParserCustomerPageService
 
         foreach ($customerInfo as $item) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $item->find('.section__title')[0];
 
             if ($titleBlock === null) {
                 continue;
             }
             $title = trim($titleBlock->innerHtml);
-dump($title);
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            dump($title);
+            /** @var HtmlNode $title */
             $valueBlock = $item->find('.section__info')[0];
             $value = trim($valueBlock->innerHtml);
 
@@ -230,7 +233,7 @@ dump($title);
         $blocks = $domCustomer->find('.row.blockInfo');
         foreach ($blocks as $block) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $block->find('.blockInfo__title')[0];
             if ($titleBlock === null) {
                 continue;
@@ -241,7 +244,7 @@ dump($title);
                 $listInfo = $block->find('.blockInfo__section.section');
                 foreach ($listInfo as $item) {
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $titleBlock = $item->find('.section__title')[0];
                     if ($titleBlock === null) {
                         continue;
@@ -249,7 +252,7 @@ dump($title);
 
                     $title = trim($titleBlock->innerHtml);
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $valueBlock = $item->find('.section__info')[0];
                     $value = trim($valueBlock->innerHtml);
 
@@ -267,7 +270,7 @@ dump($title);
                 $listInfo = $block->find('.blockInfo__section.section');
                 foreach ($listInfo as $item) {
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $titleBlock = $item->find('.section__title')[0];
                     if ($titleBlock === null) {
                         continue;
@@ -275,7 +278,7 @@ dump($title);
 
                     $title = trim($titleBlock->innerHtml);
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $valueBlock = $item->find('.section__info')[0];
                     $value = trim($valueBlock->innerHtml);
 
@@ -293,7 +296,7 @@ dump($title);
                 $listInfo = $block->find('.blockInfo__section.section');
                 foreach ($listInfo as $item) {
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $titleBlock = $item->find('.section__title')[0];
                     if ($titleBlock === null) {
                         continue;
@@ -301,7 +304,7 @@ dump($title);
 
                     $title = trim($titleBlock->innerHtml);
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $valueBlock = $item->find('.section__info')[0];
                     $value = trim($valueBlock->innerHtml);
 

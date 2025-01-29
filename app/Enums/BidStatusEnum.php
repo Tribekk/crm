@@ -2,10 +2,10 @@
 
 namespace App\Enums;
 
-use MyCLabs\Enum\Enum;
-use App\Enums\Traits\WithTitle;
 use App\Enums\Contracts\HasTitle;
 use App\Enums\Traits\ExtendedEnum;
+use App\Enums\Traits\WithTitle;
+use MyCLabs\Enum\Enum;
 
 /**
  * Class BidStatusEnum
@@ -115,27 +115,6 @@ class BidStatusEnum extends Enum implements HasTitle
     ];
 
     /**
-     * @return array
-     */
-    public static function releaseStatuses(): array
-    {
-        return [
-            self::RELEASED()->getValue(),
-            self::CLOSED()->getValue(),
-        ];
-    }
-
-    /**
-     * Определяем, относится ли статус в 'Выданным'
-     *
-     * @return bool
-     */
-    public function consideredReleased(): bool
-    {
-        return in_array($this->getValue(), self::releaseStatuses());
-    }
-
-    /**
      * @param mixed $value
      *
      * @return static
@@ -173,7 +152,7 @@ class BidStatusEnum extends Enum implements HasTitle
 
     public static function statisticStatus(): array
     {
-        return  [
+        return [
             self::DRAFT()->getValue(),
             self::PASSED_TO_BANK()->getValue(),
             self::RETURNED_TO_REWORK()->getValue(),
@@ -181,6 +160,27 @@ class BidStatusEnum extends Enum implements HasTitle
             self::PROPOSAL_SENT()->getValue(),
             self::PRESCORE_DECLINED()->getValue(),
             self::RELEASED()->getValue(),
+        ];
+    }
+
+    /**
+     * Определяем, относится ли статус в 'Выданным'
+     *
+     * @return bool
+     */
+    public function consideredReleased(): bool
+    {
+        return in_array($this->getValue(), self::releaseStatuses());
+    }
+
+    /**
+     * @return array
+     */
+    public static function releaseStatuses(): array
+    {
+        return [
+            self::RELEASED()->getValue(),
+            self::CLOSED()->getValue(),
         ];
     }
 }

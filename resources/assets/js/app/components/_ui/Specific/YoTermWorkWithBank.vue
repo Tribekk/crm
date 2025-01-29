@@ -1,10 +1,10 @@
 <template>
   <yo-select
     v-model="model"
-    v-bind="$attrs"
-    @focus="$emit('focus')"
-    @blur="$emit('blur')"
     :list="list"
+    v-bind="$attrs"
+    @blur="$emit('blur')"
+    @focus="$emit('focus')"
   />
 
 </template>

@@ -5,8 +5,8 @@ namespace App\Enums;
 use MyCLabs\Enum\Enum;
 
 /**
- * @method static \App\Enums\DocumentTagEnum ADDITIONAL()
- * @method static \App\Enums\DocumentTagEnum IS_ORIGINAL() - Является ли документ оригинальным.
+ * @method static DocumentTagEnum ADDITIONAL()
+ * @method static DocumentTagEnum IS_ORIGINAL() - Является ли документ оригинальным.
  *                                                           Добавлен для предотвращения перезаписи вручную загруженной анкеты, анкетой из модуль банка.
  *                                                           Выставляется при ручной загрузке документа в разделе документов анкеты
  */

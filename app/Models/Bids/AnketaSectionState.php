@@ -2,14 +2,14 @@
 
 namespace App\Models\Bids;
 
-use Carbon\Carbon;
 use App\Enums\AnketaSectionsEnum;
 use App\Enums\AnketaSectionStatesEnum;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Casts\AnketaSectionState\CastAnketaSection;
 use App\Models\Casts\AnketaSectionState\CastAnketaSectionState;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * @property int                     $id
@@ -42,7 +42,7 @@ class AnketaSectionState extends Model
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphTo
+     * @return MorphTo
      */
     public function sectionable(): MorphTo
     {

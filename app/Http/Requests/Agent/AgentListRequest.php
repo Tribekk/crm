@@ -7,12 +7,12 @@ use Illuminate\Foundation\Http\FormRequest;
 /**
  * Class BidListRequest
  *
- * @property-read int $page Номер страницы
- * @property-read int $itemsPerPage Элементов на страницу
- * @property-read object $filter Фильтр
+ * @property-read int    $page         Номер страницы
+ * @property-read int    $itemsPerPage Элементов на страницу
+ * @property-read object $filter       Фильтр
  *
  * @package App\Http\Requests\Agent
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class AgentListRequest extends FormRequest
 {
@@ -29,5 +29,5 @@ class AgentListRequest extends FormRequest
             'filter' => 'nullable',
         ];
     }
-    
+
 }

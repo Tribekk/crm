@@ -18,6 +18,7 @@ class BidCreateEvent
      */
     public function __construct(
         public Bid $bid,
-    ) {
+    )
+    {
     }
 }

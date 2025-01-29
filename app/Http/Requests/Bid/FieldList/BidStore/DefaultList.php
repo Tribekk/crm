@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 class DefaultList extends AbstractList
 {
     /**
-     * @return \Illuminate\Support\Collection<string>
+     * @return Collection<string>
      */
     public function get(): Collection
     {
@@ -23,7 +23,7 @@ class DefaultList extends AbstractList
                 'object',
             ]
         );
-        
+
         if (!empty($this->request->customers)) {
             $list = $list->concat(
                 [
@@ -44,7 +44,7 @@ class DefaultList extends AbstractList
                 ]
             );
         }
-        
+
         return $list;
     }
 }

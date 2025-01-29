@@ -2,41 +2,74 @@
 
 namespace App\Source\GIRBO;
 
-use Illuminate\Support\Facades\Log;
-use App\Utils\HttpClient\HttpClient;
-use Illuminate\Support\Facades\Storage;
 use App\Service\FinancialData\DTO\BalanceDTO;
+use App\Utils\HttpClient\HttpClient;
 use GuzzleHttp\Exception\BadResponseException;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class FreeGirBoSource
 {
     private const NALOG_RU = 'https://bo.nalog.ru';
-
+    public ?string $companyId = null;
     /** @var string */
     private string $inn;
-    public ?string $companyId = null;
-    
+
     public function __construct(string $inn)
     {
         $this->inn = $inn;
         $this->search();
     }
-    
+
     public function search()
     {
         try {
             $response = $this->request('/nbo/organizations/search?query=' . $this->inn . '&page=0', 'GET');
             $company = $response->content[0];
             $this->companyId = $company->id;
-        } catch (\Throwable) {
+        } catch (Throwable) {
         }
     }
-    
+
+    /**
+     * @param string $url
+     * @param string $method
+     * @param array  $data
+     *
+     * @return null|string
+     */
+    private function request(string $url, string $method, array $data = [])
+    {
+        $guzzleClient = new HttpClient(['verify' => false, 'timeout' => 30]);
+        try {
+            $response = $guzzleClient->request($method, self::NALOG_RU . $url, $data)->getBody()->getContents();
+            return $response ? json_decode($response) : null;
+        } catch (BadResponseException $e) {
+            Log::warning('NALOG.RU вернул ошибку сервера', [
+                'url' => $this->url . $url,
+                'method' => $method,
+                'data' => $data,
+                'message' => $e->getMessage(),
+                'error' => $e,
+            ]);
+        } catch (Throwable $e) {
+            Log::warning('Не получен ответ от NALOG.RU', [
+                'url' => $this->url . $url,
+                'method' => $method,
+                'data' => $data,
+                'message' => $e->getMessage(),
+                'error' => $e,
+            ]);
+        }
+        return null;
+    }
+
     public function exists()
     {
         return $this->companyId !== null;
     }
-    
+
     /**
      * Получить баланс организации
      *
@@ -46,15 +79,15 @@ class FreeGirBoSource
         try {
             $response = $this->request('/nbo/organizations/search?query=' . $this->inn . '&page=0', 'GET');
             $company = $response->content[0];
-            
+
             $bfoList = $this->request('/nbo/organizations/' . $company->id . '/bfo/', 'GET');
             $lastId = $bfoList[0]->id;
-            
+
             $response = $this->request('/nbo/bfo/' . $lastId . '/details', 'GET');
             $data = $response[0];
             $data->periodYear = $bfoList[0]->period;
             return $data;
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return null;
         }
     }
@@ -68,15 +101,15 @@ class FreeGirBoSource
         try {
             $response = $this->request('/nbo/organizations/search?query=' . $this->inn . '&page=0', 'GET');
             $company = $response->content[0];
-            
+
             $fileName = 'Отчет БФО за 2022 - ' . $this->inn . '.pdf';
-            
+
             $path = Storage::path('/temp/' . $fileName);
             Storage::put($path, '');
             $guzzleClient = new HttpClient();
             $guzzleClient->request('GET', self::NALOG_RU . '/download/bfo/pdf/' . $company->id . '?period=2022', ['sink' => $path]);
             return $path;
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return null;
         }
     }
@@ -98,7 +131,7 @@ class FreeGirBoSource
             $response = $this->request('/nbo/bfo/' . $lastId . '/details', 'GET');
             $data = $response[0];
             $data->periodYear = $bfoList[0]->period;
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             return null;
         }
 
@@ -161,40 +194,6 @@ class FreeGirBoSource
         $balanceDto->code_2400 = $balance->financialResult->current2400 ?? 0;
 
         return $balanceDto;
-    }
-
-
-    /**
-     * @param string $url
-     * @param string $method
-     * @param array $data
-     *
-     * @return null|string
-     */
-    private function request(string $url, string $method, array $data = [])
-    {
-        $guzzleClient = new HttpClient(['verify' => false, 'timeout' => 30]);
-        try {
-            $response = $guzzleClient->request($method, self::NALOG_RU . $url, $data)->getBody()->getContents();
-            return $response ? json_decode($response) : null;
-        } catch (BadResponseException $e) {
-            Log::warning('NALOG.RU вернул ошибку сервера', [
-                'url' => $this->url . $url,
-                'method' => $method,
-                'data' => $data,
-                'message' => $e->getMessage(),
-                'error' => $e,
-            ]);
-        } catch (\Throwable $e) {
-            Log::warning('Не получен ответ от NALOG.RU', [
-                'url' => $this->url . $url,
-                'method' => $method,
-                'data' => $data,
-                'message' => $e->getMessage(),
-                'error' => $e,
-            ]);
-        }
-        return null;
     }
 
 }

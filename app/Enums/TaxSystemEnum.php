@@ -20,8 +20,8 @@ use MyCLabs\Enum\Enum;
 class TaxSystemEnum extends Enum
 {
     public const UNDEFINED = null;
-   
+
     public const OSN = 'ОСН';
-    
+
     public const USN = 'УСН';
 }

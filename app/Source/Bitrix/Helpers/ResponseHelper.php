@@ -21,7 +21,7 @@ class ResponseHelper
             'NO_AUTH_FOUND' => 'Some setup error b24, check in table "b_module_to_module" event "OnRestCheckAuth"',
             'INTERNAL_SERVER_ERROR' => 'Server down, try later',
         ];
-        
+
         return $list[$errorSlug] ?? 'Unknown error';
     }
 }

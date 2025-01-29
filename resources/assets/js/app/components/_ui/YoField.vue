@@ -1,8 +1,8 @@
 <template>
   <div
-    v-bind="attributes"
-    class="yo-field"
     :class="customClass"
+    class="yo-field"
+    v-bind="attributes"
   >
     <slot></slot>
   </div>

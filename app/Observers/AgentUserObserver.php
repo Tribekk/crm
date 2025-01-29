@@ -17,7 +17,7 @@ class AgentUserObserver
     /**
      * Handle the Bid "created" event.
      *
-     * @param \App\Models\AgentUser $agent
+     * @param AgentUser $agent
      *
      * @return void
      */
@@ -28,7 +28,7 @@ class AgentUserObserver
     /**
      * Handle the Bid "updated" event.
      *
-     * @param \App\Models\AgentUser $agent
+     * @param AgentUser $agent
      *
      * @return void
      */
@@ -57,7 +57,7 @@ class AgentUserObserver
     /**
      * Handle the Bid "deleted" event.
      *
-     * @param \App\Models\AgentUser $agent
+     * @param AgentUser $agent
      *
      * @return void
      */
@@ -69,7 +69,7 @@ class AgentUserObserver
     /**
      * Handle the Bid "restored" event.
      *
-     * @param \App\Models\AgentUser $agent
+     * @param AgentUser $agent
      *
      * @return void
      */
@@ -81,7 +81,7 @@ class AgentUserObserver
     /**
      * Handle the Bid "force deleted" event.
      *
-     * @param \App\Models\AgentUser $agent
+     * @param AgentUser $agent
      *
      * @return void
      */

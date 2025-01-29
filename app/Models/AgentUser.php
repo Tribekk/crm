@@ -3,22 +3,19 @@
 namespace App\Models;
 
 use App\Enums\AgentActivityEnum;
+use App\Enums\AgentStatusEnum;
 use App\Models\Bids\Bid;
 use App\Models\Entity\Entity;
+use App\Models\Traits\ChangeModelTrait;
 use App\Models\Traits\EventLogsTrait;
 use App\Models\Traits\Taggable;
-use Carbon\Carbon;
-use App\Enums\BidTagsEnum;
-use App\Enums\AgentStatusEnum;
-use App\Enums\AgentPriorityStatusEnum;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Model;
-use App\Models\Traits\ChangeModelTrait;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 use Ramsey\Uuid\Uuid;
 
@@ -56,13 +53,11 @@ class AgentUser extends Model
 
     /** @var bool */
     public $timestamps = false;
-
-    /** @var array */
-    protected $guarded = [];
-
     public array $ignoreAcvity = [
         'updated_at',
     ];
+    /** @var array */
+    protected $guarded = [];
 
     /**
      * Основная информация агента

@@ -10,21 +10,25 @@
     background-color: rgb(var(--color-secondary));
     border-color: rgb(var(--color-secondary));
   }
+
   &.alert-success {
     color: rgb(var(--color-white));
     background-color: rgb(var(--color-success));
     border-color: rgb(var(--color-success));
   }
+
   &.alert-info {
     color: rgb(var(--color-white));
     background-color: rgb(var(--color-info));
     border-color: rgb(var(--color-info));
   }
+
   &.alert-danger {
     border-color: rgb(var(--color-danger));
     color: #fff;
     background: rgb(var(--color-danger));
   }
+
   &.alert-warning {
     border-color: rgb(var(--color-warning));
     background-color: rgb(var(--color-warning));

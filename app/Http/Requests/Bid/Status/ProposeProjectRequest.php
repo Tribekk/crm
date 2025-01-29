@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Bid\Status;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\UploadedFile;
 use Symfony\Component\HttpFoundation\FileBag;
 
 /**

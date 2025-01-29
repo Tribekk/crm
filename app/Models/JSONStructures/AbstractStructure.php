@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models\JSONStructures;
 
 use Illuminate\Contracts\Support\Arrayable;
@@ -38,21 +39,21 @@ class AbstractStructure implements Arrayable
 
     /**
      * @param string $name
-     * @param mixed  $value
-     */
-    public function __set(string $name, mixed $value): void
-    {
-        $this->data[$name] = $value;
-    }
-
-    /**
-     * @param string $name
      *
      * @return mixed
      */
     public function __get(string $name)
     {
         return $this->data[$name] ?? null;
+    }
+
+    /**
+     * @param string $name
+     * @param mixed  $value
+     */
+    public function __set(string $name, mixed $value): void
+    {
+        $this->data[$name] = $value;
     }
 
     /**
@@ -69,14 +70,6 @@ class AbstractStructure implements Arrayable
     public function toObject(): object
     {
         return (object)$this->data;
-    }
-
-    /**
-     * @return string
-     */
-    public function toJson(): string
-    {
-        return json_encode($this->data);
     }
 
     /**
@@ -107,6 +100,14 @@ class AbstractStructure implements Arrayable
     public function __toString()
     {
         return $this->toJson();
+    }
+
+    /**
+     * @return string
+     */
+    public function toJson(): string
+    {
+        return json_encode($this->data);
     }
 
 }

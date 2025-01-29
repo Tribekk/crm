@@ -44,6 +44,20 @@ class BidOfferService
     }
 
     /**
+     * @param string $bidId
+     * @param string $selectedOfferId
+     *
+     * @return void
+     */
+    private static function selectionControl(string $bidId, string $selectedOfferId): void
+    {
+        DB::update('UPDATE bid_offers SET is_selected = false WHERE bid_id = ? AND id != ?', [
+            $bidId,
+            $selectedOfferId
+        ]);
+    }
+
+    /**
      * Переключить выбор предложения
      *
      * @param BidOffer $offer
@@ -89,6 +103,16 @@ class BidOfferService
             ->getOffer();
         $offer->save();
         return $offer;
+    }
+
+    /**
+     * @param BidOffer $offer
+     *
+     * @return CommissionCalculateService
+     */
+    private static function getCalculateService(BidOffer $offer): CommissionCalculateService
+    {
+        return new CommissionCalculateService($offer->bid->exec_sum, $offer->bid->bg_days, $offer);
     }
 
     /**
@@ -162,6 +186,16 @@ class BidOfferService
     }
 
     /**
+     * @param BidOffer $offer
+     *
+     * @return void
+     */
+    public static function remove(BidOffer $offer): void
+    {
+        $offer->delete();
+    }
+
+    /**
      * Утвердить запрос
      *
      * @param BidOffer $offer
@@ -183,39 +217,5 @@ class BidOfferService
             ->getOffer();
         $offer->save();
         return $offer;
-    }
-
-    /**
-     * @param BidOffer $offer
-     *
-     * @return void
-     */
-    public static function remove(BidOffer $offer): void
-    {
-        $offer->delete();
-    }
-
-    /**
-     * @param string $bidId
-     * @param string $selectedOfferId
-     *
-     * @return void
-     */
-    private static function selectionControl(string $bidId, string $selectedOfferId): void
-    {
-        DB::update('UPDATE bid_offers SET is_selected = false WHERE bid_id = ? AND id != ?', [
-            $bidId,
-            $selectedOfferId
-        ]);
-    }
-
-    /**
-     * @param BidOffer $offer
-     *
-     * @return CommissionCalculateService
-     */
-    private static function getCalculateService(BidOffer $offer): CommissionCalculateService
-    {
-        return new CommissionCalculateService($offer->bid->exec_sum, $offer->bid->bg_days, $offer);
     }
 }

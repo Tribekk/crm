@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Service\Purchase;
 
+use App\Service\Purchase\DTO\PurchaseDTO;
 use App\Source\Tagim\TagimHelper;
 use App\Source\Tagim\TagimSource;
-use App\Source\Kontur\KonturSource;
-use Illuminate\Support\Facades\Log;
 use ClassTransformer\ClassTransformer;
-use App\Service\Purchase\DTO\PurchaseDTO;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  * Class PurchaseService
@@ -23,7 +23,7 @@ class PurchaseService
      *
      * @param string $purchaseNumber
      *
-     * @return null|\App\Service\Purchase\DTO\PurchaseDTO
+     * @return null|PurchaseDTO
      */
     public function getPurchase(string $purchaseNumber): ?PurchaseDTO
     {
@@ -39,9 +39,9 @@ class PurchaseService
             if (isset($tagimData->error) || $tagimData === null) {
                 return null;
             }
-            
+
             return ClassTransformer::transform(PurchaseDTO::class, $tagimData);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             Log::error('Получение информации по закупке', [$exception]);
             return null;
         }

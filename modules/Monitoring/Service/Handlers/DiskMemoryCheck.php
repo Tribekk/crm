@@ -13,7 +13,7 @@ class DiskMemoryCheck
     {
         $percentage = self::getDiskUsagePercentage();
         $diskAvailable = self::getDiskAvailable();
-        
+
         if ($percentage >= $minPercent) {
             return [
                 'title' => 'Диск',
@@ -21,14 +21,14 @@ class DiskMemoryCheck
                 'description' => 'Дисковое пространство заполнено на ' . $percentage . '% - доступно ' . $diskAvailable,
             ];
         }
-        
+
         return [
             'title' => 'Диск',
             'status' => ServiceStateEnum::STATUS_OK,
             'description' => $percentage . '%, доступно' . $diskAvailable,
         ];
     }
-    
+
     /**
      * @return int
      */
@@ -38,7 +38,7 @@ class DiskMemoryCheck
         preg_match('/(\d?\d?\d)%/', $result, $reg);
         return (int)$reg[1];
     }
-    
+
     protected static function getDiskAvailable(): ?string
     {
         $result = exec('df -H .');

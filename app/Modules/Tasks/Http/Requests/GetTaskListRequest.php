@@ -33,6 +33,11 @@ class GetTaskListRequest extends TransformableRequest
         ];
     }
 
+    public function getTransformerClass(): string
+    {
+        return CriteriaDto::class;
+    }
+
     protected function prepareForValidation(): void
     {
         $this->merge([
@@ -40,10 +45,5 @@ class GetTaskListRequest extends TransformableRequest
                 'closed24' => ($this->filter['closed24'] ?? null) === 'true'
             ])
         ]);
-    }
-
-    public function getTransformerClass(): string
-    {
-        return CriteriaDto::class;
     }
 }

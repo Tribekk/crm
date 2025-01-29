@@ -6,14 +6,11 @@ namespace App\Source\YoFin;
 
 use App\Models\Setting;
 use App\Source\YoFin\Dto\CreateBidDto;
-use Carbon\Carbon;
 use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 /**
  * Class YoFinSource
@@ -74,7 +71,7 @@ class YoFinSource
         ];
 
         try {
-            $response = $this->client->post( "{$this->url}/{$point}", $data);
+            $response = $this->client->post("{$this->url}/{$point}", $data);
             $content = $response->getBody()->getContents();
             return empty($content) ? null : json_decode($content);
         } catch (RequestException $exception) {
@@ -89,7 +86,7 @@ class YoFinSource
                 'code' => $exception->getCode(),
             ]);
             throw new Exception('Не удалось получить ответ от сервиса');
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             Log::error("Запрос на YOFIN произошел с ошибкой: " . $exception->getMessage(), [
                 'url' => "{$this->url}/{$point}",
                 'query' => $query,

@@ -14,7 +14,7 @@ use MyCLabs\Enum\Enum;
  * @method static LogFilingEnum VALIDATION_ERROR() Ошибка валидации
  *
  * @method static LogFilingEnum from($value)
- * 
+ *
  * @package App\Enums
  */
 class LogFilingEnum extends Enum

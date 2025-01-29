@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\User;
 
-use App\Enums\ContractTypeEnum;
 use App\Enums\UserTypeEnum;
-use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * Class CreateSubAgentRequest

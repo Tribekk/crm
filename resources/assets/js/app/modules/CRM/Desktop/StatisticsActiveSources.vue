@@ -82,7 +82,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .table {
   td {
     padding: 0.25rem;

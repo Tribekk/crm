@@ -6,8 +6,8 @@ declare(strict_types=1);
 namespace App\Source\FreeData\ZakupkiGovWeb;
 
 use Carbon\Carbon;
-use GuzzleHttp\Client;
-use PHPHtmlParser\Dom;
+use PHPHtmlParser\Dom\Node\HtmlNode;
+use stdClass;
 
 /**
  * Class ParserPlanningPurchaseService
@@ -20,27 +20,28 @@ class ParserPlanningPurchaseService
 
     public function __construct(
         private ZakupkiHttpClient $zakupkiHttpClient,
-    ) {
+    )
+    {
     }
 
     public function parsePlanningPurchasePage($link)
     {
-        $planningPurchase = new \stdClass();
+        $planningPurchase = new stdClass();
         $planningPurchase->link = $link;
         $domPurchase = $this->zakupkiHttpClient->getDom($link);
 
-        if ($domPurchase === null){
+        if ($domPurchase === null) {
             return null;
         }
 
         $listInfo = $domPurchase->find('section.blockInfo__section');
         foreach ($listInfo as $item) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $item->find('.section__title')[0];
             $title = $titleBlock->innerHtml;
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $valueBlock = $item->find('.section__info')[0];
             $value = $valueBlock->innerHtml;
 

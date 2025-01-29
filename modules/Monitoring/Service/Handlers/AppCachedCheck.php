@@ -2,8 +2,6 @@
 
 namespace Modules\Monitoring\Service\Handlers;
 
-use function \count;
-
 /**
  * Class AppCachedCheck
  *
@@ -39,7 +37,7 @@ class AppCachedCheck
                 'description' => 'Не за кешированы',
             ];
         }
-        
+
         return [
             'title' => 'Оптимизация',
             'status' => $status,

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Resources\Bid;
 
 use App\Http\Resources\Entity\EntityShortResources;
+use App\Models\Bids\Bid;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -12,15 +14,15 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Информация о заявке
  *
- * @mixin \App\Models\Bids\Bid
+ * @mixin Bid
  *
  * @package App\Http\Resources\API
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class BidResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */

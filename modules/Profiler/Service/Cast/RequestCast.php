@@ -9,5 +9,5 @@ namespace Modules\Profiler\Service\Cast;
  */
 class RequestCast
 {
-    
+
 }

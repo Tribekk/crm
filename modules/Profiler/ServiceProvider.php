@@ -3,9 +3,8 @@
 namespace Modules\Profiler;
 
 use Illuminate\Support\Facades\Route;
-use Modules\Profiler\Service\Profiler;
-use Illuminate\Contracts\View\Factory as ViewFactory;
 use Illuminate\Support\ServiceProvider as IlluminateServiceProvider;
+use Modules\Profiler\Service\Profiler;
 
 /**
  * Class ServiceProvider

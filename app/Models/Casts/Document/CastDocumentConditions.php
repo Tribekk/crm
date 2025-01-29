@@ -3,20 +3,18 @@
 namespace App\Models\Casts\Document;
 
 use App\Models\DTO\LogicalRuleDTO;
-use App\Source\Kontur\DTO\CompanyAnalyticsDTO;
-use ClassTransformer\Hydrator;
+use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
-use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
 class CastDocumentConditions implements CastsAttributes
 {
 
     /**
-     * @param Model $model
+     * @param Model  $model
      * @param string $key
-     * @param mixed $value
-     * @param array $attributes
+     * @param mixed  $value
+     * @param array  $attributes
      *
      * @return Collection<LogicalRuleDTO>
      */
@@ -31,10 +29,10 @@ class CastDocumentConditions implements CastsAttributes
     }
 
     /**
-     * @param Model $model
+     * @param Model  $model
      * @param string $key
-     * @param mixed $value
-     * @param array $attributes
+     * @param mixed  $value
+     * @param array  $attributes
      *
      * @return null|string
      */

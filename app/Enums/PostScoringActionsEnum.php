@@ -13,6 +13,6 @@ namespace App\Enums;
 class PostScoringActionsEnum extends AbstractEnum
 {
     public const REFRESH_BALANCES = 0;
-    
+
     public const REFRESH_BID = 1;
 }

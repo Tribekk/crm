@@ -16,7 +16,7 @@ class PledgeTypeEnum extends AbstractEnum
     public const MACHINERY = 'MACHINERY';
     public const GOODS = 'GOODS';
     public const REAL_ESTATE = 'REAL_ESTATE';
-    
+
     /**
      * @var array|string[]
      */
@@ -27,5 +27,5 @@ class PledgeTypeEnum extends AbstractEnum
         self::GOODS => 'Товары в обороте',
         self::REAL_ESTATE => 'Недвижимость',
     ];
-    
+
 }

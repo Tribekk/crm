@@ -11,6 +11,7 @@ class CastScoringErrors extends CastJsonArray
      * @param $key
      * @param $value
      * @param $attributes
+     *
      * @return array|mixed
      */
     public function get($model, $key, $value, $attributes)

@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\News;
 
-use App\Enums\UserTypeEnum;
+use App\Models\News;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -12,21 +13,21 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Сокращенная информация о новости (для списка)
  *
- * @mixin \App\Models\News
+ * @mixin News
  *
  * @package App\Http\Resources\News
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class NewsListItemResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
     public function toArray($request): array
     {
-        
+
         return [
             'id' => $this->id,
             'type' => $this->type,
@@ -40,7 +41,7 @@ class NewsListItemResources extends JsonResource
             'author' => $this->author,
             'delay' => $this->delay,
         ];
-    
+
     }
 
 }

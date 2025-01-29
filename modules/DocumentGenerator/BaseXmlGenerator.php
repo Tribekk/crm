@@ -3,12 +3,7 @@
 namespace Modules\DocumentGenerator;
 
 use App\Models\DocumentGenerator;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use PhpOffice\PhpWord\Exception\CopyFileException;
-use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
-use PhpOffice\PhpWord\TemplateProcessor;
 
 class BaseXmlGenerator extends AbstractGenerator
 {

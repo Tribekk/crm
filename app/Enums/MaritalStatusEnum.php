@@ -2,9 +2,9 @@
 
 namespace App\Enums;
 
-use Illuminate\Support\Str;
-use App\Enums\Traits\WithTitle;
 use App\Enums\Contracts\HasTitle;
+use App\Enums\Traits\WithTitle;
+use Illuminate\Support\Str;
 
 /**
  * Семейное положение
@@ -18,13 +18,13 @@ use App\Enums\Contracts\HasTitle;
 class MaritalStatusEnum extends AbstractEnum implements HasTitle
 {
     use WithTitle;
-    
+
     public const WIDOW = 'WIDOW';
     public const DELUTED = 'DELUTED';
     public const UNMARRIED = 'UNMARRIED';
     public const CIVIL_MARRIAGE = 'CIVIL_MARRIAGE';
     public const MARRIED = 'MARRIED';
-    
+
     /**
      * @var array|string[]
      */
@@ -35,7 +35,7 @@ class MaritalStatusEnum extends AbstractEnum implements HasTitle
         self::CIVIL_MARRIAGE => 'Гражданский брак',
         self::MARRIED => 'Женат/Замужем',
     ];
-    
+
     /**
      * @return string|null
      * e.g. CIVIL_MARRIAGE -> CivilMarriage
@@ -47,5 +47,5 @@ class MaritalStatusEnum extends AbstractEnum implements HasTitle
         }
         return Str::of($this->getValue())->lower()->studly();
     }
-    
+
 }

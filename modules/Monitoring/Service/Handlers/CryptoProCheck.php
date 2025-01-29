@@ -2,6 +2,8 @@
 
 namespace Modules\Monitoring\Service\Handlers;
 
+use Exception;
+
 /**
  * Class CryptoProCheck
  *
@@ -15,8 +17,8 @@ class CryptoProCheck
             ob_start();
             exec(config('ecp.cryptcp.bin'), $output, $exitCode);
             ob_end_clean();
-            
-            
+
+
             if ($exitCode === 127) {
                 return [
                     'title' => 'КриптоПро',
@@ -28,7 +30,7 @@ class CryptoProCheck
                 'title' => 'КриптоПро',
                 'status' => ServiceStateEnum::STATUS_OK,
             ];
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return [
                 'title' => 'КриптоПро',
                 'status' => ServiceStateEnum::STATUS_ERROR,

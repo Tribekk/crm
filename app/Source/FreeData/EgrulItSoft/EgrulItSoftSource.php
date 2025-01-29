@@ -7,7 +7,9 @@ namespace App\Source\FreeData\EgrulItSoft;
 
 use Carbon\Carbon;
 use GuzzleHttp\Client;
+use stdClass;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Throwable;
 
 /**
  * Class EgrulItSoftSource
@@ -58,7 +60,7 @@ class EgrulItSoftSource
             ])->getBody()->getContents();
 
             $body = $response ? json_decode($response) : null;
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
 
             throw new NotFoundHttpException();
         }
@@ -74,7 +76,7 @@ class EgrulItSoftSource
 
     public function prepareIp($data)
     {
-        $company = new \stdClass();
+        $company = new stdClass();
 
         $company->status = 'ACTUAL';
         $company->egrulStatus = null;
@@ -129,7 +131,7 @@ class EgrulItSoftSource
 
         }
 
-        $regOrgan = new \stdClass();
+        $regOrgan = new stdClass();
         $regOrgan->code = $data->{'СвИП'}->{'СвРегОрг'}->{'@attributes'}->{'КодНО'};
         $regOrgan->name = $data->{'СвИП'}->{'СвРегОрг'}->{'@attributes'}->{'НаимНО'};
         $regOrgan->address = $data->{'СвИП'}->{'СвРегОрг'}->{'@attributes'}->{'АдрРО'};
@@ -139,25 +141,25 @@ class EgrulItSoftSource
         if (isset($data->{'СвИП'}->{'СвАдресЮЛ'})) {
             $addressStr = '';
 
-            $address = new \stdClass();
+            $address = new stdClass();
             $address->id = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'@attributes'}->{'ИдНом'};
             $address->postcode = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'@attributes'}->{'Индекс'};
             $address->regionCode = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Регион'};
             $company->regionCode = $address->regionCode;
 
-            $region = new \stdClass();
+            $region = new stdClass();
             $region->name = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'НаимРегион'};
             $region->region = $region;
             $addressStr .= $region->name . ', ';
 
             if ($address->regionCode !== '78') {
-                $city = new \stdClass();
+                $city = new stdClass();
                 $city->type = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'НаселенПункт'}->{'@attributes'}->{'Вид'};
                 $city->name = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'НаселенПункт'}->{'@attributes'}->{'Наим'};
                 $address->city = $city;
                 $addressStr .= $city->type . ' ' . $city->name . ', ';
             } else {
-                $city = new \stdClass();
+                $city = new stdClass();
                 $city->type = null;
                 $city->name = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'НаимРегион'};
                 $address->city = $city;
@@ -165,26 +167,26 @@ class EgrulItSoftSource
             }
 
 
-            $street = new \stdClass();
+            $street = new stdClass();
             $street->type = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ЭлУлДорСети'}->{'@attributes'}->{'Тип'};
             $street->name = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ЭлУлДорСети'}->{'@attributes'}->{'Наим'};
             $address->street = $street;
             $addressStr .= $street->type . ' ' . $street->name . ', ';
 
             if (!is_array($data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'})) {
-                $house = new \stdClass();
+                $house = new stdClass();
                 $house->type = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}->{'@attributes'}->{'Тип'};
                 $house->name = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}->{'@attributes'}->{'Номер'};
                 $address->house = $house;
                 $addressStr .= $house->type . ' ' . $house->name . ', ';
             } else {
-                $house = new \stdClass();
+                $house = new stdClass();
                 $house->type = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}[0]->{'@attributes'}->{'Тип'};
                 $house->name = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}[0]->{'@attributes'}->{'Номер'};
 
                 $addressStr .= $house->type . ' ' . $house->name . ', ';
 
-                $house->extended = new \stdClass();
+                $house->extended = new stdClass();
                 $house->extended->type = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}[1]->{'@attributes'}->{'Тип'};
                 $house->extended->name = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}[1]->{'@attributes'}->{'Номер'};
                 $address->house = $house;
@@ -192,7 +194,7 @@ class EgrulItSoftSource
             }
 
             if (isset($data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ПомещЗдания'})) {
-                $bulk = new \stdClass();
+                $bulk = new stdClass();
                 $bulk->type = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ПомещЗдания'}->{'@attributes'}->{'Тип'};
                 $bulk->name = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ПомещЗдания'}->{'@attributes'}->{'Номер'};
                 $address->bulk = $bulk;
@@ -206,7 +208,7 @@ class EgrulItSoftSource
         }
 
         if (isset($data->{'СвИП'}->{'СвАдресЮЛ'}) && isset($data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'})) {
-            $company->invalidAddress = new \stdClass();
+            $company->invalidAddress = new stdClass();
             $company->invalidAddress->code = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'}->{'@attributes'}->{'ПризнНедАдресЮЛ'};
             $company->invalidAddress->text = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'}->{'@attributes'}->{'ТекстНедАдресЮЛ'};
             $company->invalidAddress->date = $data->{'СвИП'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'}->{'ГРНДата'}->{'@attributes'}->{'ДатаЗаписи'};
@@ -214,7 +216,7 @@ class EgrulItSoftSource
 
         $company->email = isset($data->{'СвИП'}->{'СвАдрЭлПочты'}) ? mb_strtolower($data->{'СвИП'}->{'СвАдрЭлПочты'}->{'@attributes'}->{'E-mail'}) : null;
 
-        $director = new \stdClass();
+        $director = new stdClass();
         $director->type = 'PERSON';
         $director->inn = $data->{'СвИП'}->{'@attributes'}->{'ИННФЛ'};
         $director->dateStart = $company->registrationDate;
@@ -234,9 +236,80 @@ class EgrulItSoftSource
         return $company;
     }
 
+    private function prepareOkved($object)
+    {
+        $okved = new stdClass();
+        $okved->code = $object->{'@attributes'}->{'КодОКВЭД'};
+        $okved->name = $object->{'@attributes'}->{'НаимОКВЭД'};
+
+        if (isset($object->{'ГРНДата'})) {
+            $okved->date = Carbon::parse($object->{'ГРНДата'}->{'@attributes'}->{'ДатаЗаписи'})->format('Y-m-d');
+            $okved->grn = $object->{'ГРНДата'}->{'@attributes'}->{'ГРН'};
+        }
+        if (isset($object->{'ГРНИПДата'})) {
+            $okved->date = Carbon::parse($object->{'ГРНИПДата'}->{'@attributes'}->{'ДатаЗаписи'})->format('Y-m-d');
+            $okved->grn = $object->{'ГРНИПДата'}->{'@attributes'}->{'ГРНИП'};
+        }
+
+        return $okved;
+    }
+
+    private function getLicences($object)
+    {
+        $licenses = [];
+
+        $prepareLicence = function ($object) {
+            $licenseObject = new stdClass();
+
+            $licenseObject->number = $object->{'@attributes'}->{'НомЛиц'};
+            $licenseObject->date = isset($object->{'@attributes'}->{'ДатаЛиц'}) ? Carbon::parse($object->{'@attributes'}->{'ДатаЛиц'})->format('Y-m-d') : null;
+            $licenseObject->dateStart = isset($object->{'@attributes'}->{'ДатаНачЛиц'}) ? Carbon::parse($object->{'@attributes'}->{'ДатаНачЛиц'})->format('Y-m-d') : null;
+            $licenseObject->dateEnd = isset($object->{'@attributes'}->{'ДатаОкончЛиц'}) ? Carbon::parse($object->{'@attributes'}->{'ДатаОкончЛиц'})->format('Y-m-d') : null;
+            $licenseObject->name = is_array($object->{'НаимЛицВидДеят'}) ? implode(';', $object->{'НаимЛицВидДеят'}) : $object->{'НаимЛицВидДеят'};
+            $licenseObject->regOrganName = $object->{'ЛицОргВыдЛиц'} ?? null;
+
+            return $licenseObject;
+        };
+
+        if (isset($object->{'СвЛицензия'}) && !isset($object->{'СвЛицензия'}->{'ОгрДосСв'})) {
+            if (is_array($object->{'СвЛицензия'})) {
+                foreach ($object->{'СвЛицензия'} as $license) {
+                    $licenses [] = $prepareLicence($license);
+                }
+            } else {
+                $licenses [] = $prepareLicence($object->{'СвЛицензия'});
+            }
+        }
+        return $licenses;
+    }
+
+    private function getMsp($object)
+    {
+        if (isset($object->{'fin'}->{'msp'})) {
+            if (!is_array($object->{'fin'}->{'msp'})) {
+                $msp = new stdClass();
+                $msp->category = isset($object->{'fin'}->{'msp'}) ? (int)$object->{'fin'}->{'msp'}->{'@attributes'}->{'cat'} : null;
+                $msp->date = isset($object->{'fin'}->{'msp'}) ? Carbon::parse($object->{'fin'}->{'msp'}->{'@attributes'}->{'inc_date'})->format('Y-m-d') : null;
+            } else {
+                $msp = new stdClass();
+                $msp->category = isset($object->{'fin'}->{'msp'}[0]) ? (int)$object->{'fin'}->{'msp'}[0]->{'@attributes'}->{'cat'} : null;
+                $msp->date = isset($object->{'fin'}->{'msp'}[0]) ? Carbon::parse($object->{'fin'}->{'msp'}[0]->{'@attributes'}->{'inc_date'})->format('Y-m-d') : null;
+            }
+            $msp->title = match ($msp->category) {
+                1 => 'Микропредприятия', // 9715361837 aprove
+                2 => 'Малые предприятия',
+                3 => 'Средние предприятия',
+            };
+
+            return $msp;
+        }
+
+        return null;
+    }
+
     public function prepareUl($data)
     {
-        $company = new \stdClass();
+        $company = new stdClass();
 
         $company->status = 'ACTUAL';
         $company->egrulStatus = null;
@@ -289,7 +362,7 @@ class EgrulItSoftSource
 
         }
 
-        $regOrgan = new \stdClass();
+        $regOrgan = new stdClass();
 
         $regOrgan->code = $data->{'СвЮЛ'}->{'СвРегОрг'}->{'@attributes'}->{'КодНО'};
         $regOrgan->name = $data->{'СвЮЛ'}->{'СвРегОрг'}->{'@attributes'}->{'НаимНО'};
@@ -298,28 +371,28 @@ class EgrulItSoftSource
         $company->regOrgan = $regOrgan;
 
         if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'})) {
-            $address = new \stdClass();
+            $address = new stdClass();
             $addressStr = '';
             $address->fiasId = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'@attributes'}->{'ИдНом'};
             $address->postcode = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'@attributes'}->{'Индекс'} ?? null;
             $address->regionCode = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Регион'};
             $company->regionCode = $address->regionCode;
 
-            $region = new \stdClass();
+            $region = new stdClass();
             $region->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'НаимРегион'};
             $addressStr .= $region->name . ', ';
             $region->region = $region;
 
 
             if ($address->regionCode !== '78' && $address->regionCode !== '77' && isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'НаселенПункт'})) {
-                $city = new \stdClass();
+                $city = new stdClass();
                 $city->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'НаселенПункт'}->{'@attributes'}->{'Вид'};
                 $city->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'НаселенПункт'}->{'@attributes'}->{'Наим'};
                 $address->city = $city;
                 $addressStr .= $city->type . ' ' . $city->name . ', ';
             } else {
                 if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ГородСелПоселен'})) {
-                    $city = new \stdClass();
+                    $city = new stdClass();
                     $city->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ГородСелПоселен'}->{'@attributes'}->{'ВидКод'};
                     $city->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ГородСелПоселен'}->{'@attributes'}->{'Наим'};
                     $address->city = $city;
@@ -328,7 +401,7 @@ class EgrulItSoftSource
             }
 
             if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ЭлУлДорСети'})) {
-                $street = new \stdClass();
+                $street = new stdClass();
                 $street->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ЭлУлДорСети'}->{'@attributes'}->{'Тип'};
                 $street->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ЭлУлДорСети'}->{'@attributes'}->{'Наим'};
                 $address->street = $street;
@@ -336,7 +409,7 @@ class EgrulItSoftSource
             }
 
             if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ЭлПланСтруктур'})) {
-                $street = new \stdClass();
+                $street = new stdClass();
                 $street->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ЭлПланСтруктур'}->{'@attributes'}->{'Тип'};
                 $street->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ЭлПланСтруктур'}->{'@attributes'}->{'Наим'};
                 $address->street = $street;
@@ -345,19 +418,19 @@ class EgrulItSoftSource
 
             if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'})) {
                 if (!is_array($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'})) {
-                    $house = new \stdClass();
+                    $house = new stdClass();
                     $house->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}->{'@attributes'}->{'Тип'};
                     $house->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}->{'@attributes'}->{'Номер'};
                     $address->house = $house;
                     $addressStr .= $house->type . ' ' . $house->name . ', ';
                 } else {
-                    $house = new \stdClass();
+                    $house = new stdClass();
                     $house->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}[0]->{'@attributes'}->{'Тип'};
                     $house->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}[0]->{'@attributes'}->{'Номер'};
 
                     $addressStr .= $house->type . ' ' . $house->name . ', ';
 
-                    $house->extended = new \stdClass();
+                    $house->extended = new stdClass();
                     $house->extended->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}[1]->{'@attributes'}->{'Тип'};
                     $house->extended->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'Здание'}[1]->{'@attributes'}->{'Номер'};
 
@@ -367,7 +440,7 @@ class EgrulItSoftSource
             }
 
             if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ПомещЗдания'})) {
-                $bulk = new \stdClass();
+                $bulk = new stdClass();
                 $bulk->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ПомещЗдания'}->{'@attributes'}->{'Тип'};
                 $bulk->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ПомещЗдания'}->{'@attributes'}->{'Номер'};
                 $address->bulk = $bulk;
@@ -375,7 +448,7 @@ class EgrulItSoftSource
             }
 
             if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ПомещКвартиры'})) {
-                $flat = new \stdClass();
+                $flat = new stdClass();
                 $flat->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ПомещКвартиры'}->{'@attributes'}->{'Тип'};
                 $flat->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвАдрЮЛФИАС'}->{'ПомещКвартиры'}->{'@attributes'}->{'Номер'};
                 $address->flat = $flat;
@@ -386,21 +459,21 @@ class EgrulItSoftSource
             $company->address = $address;
         } elseif (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'})) {
             $addressStr = '';
-            $address = new \stdClass();
+            $address = new stdClass();
             $address->kladrId = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'@attributes'}->{'КодАдрКладр'} ?? null;
             $address->postcode = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'@attributes'}->{'Индекс'} ?? null;
             $address->regionCode = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'@attributes'}->{'КодРегион'} ?? null;
             $company->regionCode = $address->regionCode;
 
 
-            $region = new \stdClass();
+            $region = new stdClass();
             $region->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'Регион'}->{'@attributes'}->{'НаимРегион'};
             $region->region = $region;
 
             $addressStr .= $region->name . ', ';
 
             if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'Город'})) {
-                $city = new \stdClass();
+                $city = new stdClass();
                 $city->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'Город'}->{'@attributes'}->{'ТипГород'};
                 $city->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'Город'}->{'@attributes'}->{'НаимГород'};
                 $address->city = $city;
@@ -409,7 +482,7 @@ class EgrulItSoftSource
             }
 
             if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'Улица'})) {
-                $street = new \stdClass();
+                $street = new stdClass();
                 $street->type = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'Улица'}->{'@attributes'}->{'ТипУлица'};
                 $street->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'Улица'}->{'@attributes'}->{'НаимУлица'};
                 $address->street = $street;
@@ -418,7 +491,7 @@ class EgrulItSoftSource
             }
 
             if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'@attributes'}->{'Дом'})) {
-                $house = new \stdClass();
+                $house = new stdClass();
                 $house->type = null;
                 $house->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'@attributes'}->{'Дом'};
                 $address->house = $house;
@@ -427,7 +500,7 @@ class EgrulItSoftSource
             }
 
             if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'@attributes'}->{'Корпус'})) {
-                $bulk = new \stdClass();
+                $bulk = new stdClass();
                 $bulk->type = null;
                 $bulk->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'@attributes'}->{'Корпус'};
                 $address->bulk = $bulk;
@@ -436,7 +509,7 @@ class EgrulItSoftSource
             }
 
             if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'@attributes'}->{'Кварт'})) {
-                $flat = new \stdClass();
+                $flat = new stdClass();
                 $flat->type = null;
                 $flat->name = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'АдресРФ'}->{'@attributes'}->{'Кварт'};
                 $address->flat = $flat;
@@ -449,7 +522,7 @@ class EgrulItSoftSource
         }
 
         if (isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}) && isset($data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'})) {
-            $company->invalidAddress = new \stdClass();
+            $company->invalidAddress = new stdClass();
             $company->invalidAddress->code = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'}->{'@attributes'}->{'ПризнНедАдресЮЛ'};
             $company->invalidAddress->text = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'}->{'@attributes'}->{'ТекстНедАдресЮЛ'};
             $company->invalidAddress->date = $data->{'СвЮЛ'}->{'СвАдресЮЛ'}->{'СвНедАдресЮЛ'}->{'ГРНДата'}->{'@attributes'}->{'ДатаЗаписи'};
@@ -481,7 +554,7 @@ class EgrulItSoftSource
     {
         $directors = [];
         if (isset($object->{'СвУпрОрг'})) {
-            $director = new \stdClass();
+            $director = new stdClass();
 
             $director->type = 'ORGANIZATION';
             $director->inn = $object->{'СвУпрОрг'}->{'НаимИННЮЛ'}->{'@attributes'}->{'ИНН'};
@@ -497,7 +570,7 @@ class EgrulItSoftSource
         }
 
         $parseDirector = function ($object) {
-            $director = new \stdClass();
+            $director = new stdClass();
             $director->type = 'PERSON';
             $director->inn = $object->{'СвФЛ'}->{'@attributes'}->{'ИННФЛ'} ?? null;
             $director->lastName = mb_convert_case($object->{'СвФЛ'}->{'@attributes'}->{'Фамилия'}, MB_CASE_TITLE, "UTF-8");
@@ -553,7 +626,7 @@ class EgrulItSoftSource
             if (is_array($object->{'СвУчредит'}->{'УчрРФСубМО'})) {
                 foreach ($object->{'СвУчредит'}->{'УчрРФСубМО'} as $subjectRf) {
                     if ($subjectRf->{'ВидНаимУчр'}->{'@attributes'}->{'КодУчрРФСубМО'} == 2) {
-                        $founder = new \stdClass();
+                        $founder = new stdClass();
 
                         $founder->type = 'STATE';
                         $founder->okms = '643';
@@ -611,7 +684,7 @@ class EgrulItSoftSource
             } else {
                 $subjectRf = $object->{'СвУчредит'}->{'УчрРФСубМО'};
                 if ($subjectRf->{'ВидНаимУчр'}->{'@attributes'}->{'КодУчрРФСубМО'} == 2) {
-                    $founder = new \stdClass();
+                    $founder = new stdClass();
 
                     $founder->type = 'STATE';
                     $founder->okms = '643';
@@ -691,7 +764,7 @@ class EgrulItSoftSource
 
             if (is_array($object->{'СвУчредит'}->{'УчрЮЛИн'})) {
                 foreach ($object->{'СвУчредит'}->{'УчрЮЛИн'} as $item) {
-                    $founder = new \stdClass();
+                    $founder = new stdClass();
 
                     $founder->type = 'ORGANIZATION';
 
@@ -720,7 +793,7 @@ class EgrulItSoftSource
                     $founders [] = $founder;
                 }
             } else {
-                $founder = new \stdClass();
+                $founder = new stdClass();
 
                 $founder->type = 'ORGANIZATION';
 
@@ -753,33 +826,12 @@ class EgrulItSoftSource
         return $founders;
     }
 
-    private function prepareFounderRfSubject($object)
-    {
-        $founder = new \stdClass();
-
-        $founder->type = 'ORGANIZATION';
-
-        $founder->fullName = $object->{'НаимИННЮЛ'}->{'@attributes'}->{'НаимЮЛПолн'};
-        $founder->dateStart = Carbon::parse($object->{'НаимИННЮЛ'}->{'ГРНДата'}->{'@attributes'}->{'ДатаЗаписи'})->format('Y-m-d');
-
-        /*if ($founder->fullName !== 'ПРАВИТЕЛЬСТВО РОССИЙСКОЙ ФЕДЕРАЦИИ') {
-            $founder->inn = $object->{'НаимИННЮЛ'}->{'@attributes'}->{'ИНН'} ?? '1';
-            $founder->ogrn = $object->{'НаимИННЮЛ'}->{'@attributes'}->{'ОГРН'} ?? null;
-        } else {
-            $founder->inn = '1';
-        }*/
-        $founder->inn = $object->{'НаимИННЮЛ'}->{'@attributes'}->{'ИНН'} ?? '1';
-        $founder->ogrn = $object->{'НаимИННЮЛ'}->{'@attributes'}->{'ОГРН'} ?? null;
-
-        return $founder;
-    }
-
     private function prepareFounderPerson($object)
     {
         if (isset($object->{'ОгрДосСв'}) && !isset($object->{'СвФЛ'})) {
             return null;
         }
-        $founder = new \stdClass();
+        $founder = new stdClass();
         $founder->type = 'PERSON';
         $founder->lastName = mb_convert_case($object->{'СвФЛ'}->{'@attributes'}->{'Фамилия'}, MB_CASE_TITLE, "UTF-8");
         $founder->firstName = mb_convert_case($object->{'СвФЛ'}->{'@attributes'}->{'Имя'}, MB_CASE_TITLE, "UTF-8");
@@ -817,74 +869,24 @@ class EgrulItSoftSource
         return $founder;
     }
 
-    private function getMsp($object)
+    private function prepareFounderRfSubject($object)
     {
-        if (isset($object->{'fin'}->{'msp'})) {
-            if (!is_array($object->{'fin'}->{'msp'})) {
-                $msp = new \stdClass();
-                $msp->category = isset($object->{'fin'}->{'msp'}) ? (int)$object->{'fin'}->{'msp'}->{'@attributes'}->{'cat'} : null;
-                $msp->date = isset($object->{'fin'}->{'msp'}) ? Carbon::parse($object->{'fin'}->{'msp'}->{'@attributes'}->{'inc_date'})->format('Y-m-d') : null;
-            } else {
-                $msp = new \stdClass();
-                $msp->category = isset($object->{'fin'}->{'msp'}[0]) ? (int)$object->{'fin'}->{'msp'}[0]->{'@attributes'}->{'cat'} : null;
-                $msp->date = isset($object->{'fin'}->{'msp'}[0]) ? Carbon::parse($object->{'fin'}->{'msp'}[0]->{'@attributes'}->{'inc_date'})->format('Y-m-d') : null;
-            }
-            $msp->title = match ($msp->category) {
-                1 => 'Микропредприятия', // 9715361837 aprove
-                2 => 'Малые предприятия',
-                3 => 'Средние предприятия',
-            };
+        $founder = new stdClass();
 
-            return $msp;
-        }
+        $founder->type = 'ORGANIZATION';
 
-        return null;
-    }
+        $founder->fullName = $object->{'НаимИННЮЛ'}->{'@attributes'}->{'НаимЮЛПолн'};
+        $founder->dateStart = Carbon::parse($object->{'НаимИННЮЛ'}->{'ГРНДата'}->{'@attributes'}->{'ДатаЗаписи'})->format('Y-m-d');
 
-    private function getLicences($object)
-    {
-        $licenses = [];
+        /*if ($founder->fullName !== 'ПРАВИТЕЛЬСТВО РОССИЙСКОЙ ФЕДЕРАЦИИ') {
+            $founder->inn = $object->{'НаимИННЮЛ'}->{'@attributes'}->{'ИНН'} ?? '1';
+            $founder->ogrn = $object->{'НаимИННЮЛ'}->{'@attributes'}->{'ОГРН'} ?? null;
+        } else {
+            $founder->inn = '1';
+        }*/
+        $founder->inn = $object->{'НаимИННЮЛ'}->{'@attributes'}->{'ИНН'} ?? '1';
+        $founder->ogrn = $object->{'НаимИННЮЛ'}->{'@attributes'}->{'ОГРН'} ?? null;
 
-        $prepareLicence = function ($object) {
-            $licenseObject = new \stdClass();
-
-            $licenseObject->number = $object->{'@attributes'}->{'НомЛиц'};
-            $licenseObject->date = isset($object->{'@attributes'}->{'ДатаЛиц'}) ? Carbon::parse($object->{'@attributes'}->{'ДатаЛиц'})->format('Y-m-d') : null;
-            $licenseObject->dateStart = isset($object->{'@attributes'}->{'ДатаНачЛиц'}) ? Carbon::parse($object->{'@attributes'}->{'ДатаНачЛиц'})->format('Y-m-d') : null;
-            $licenseObject->dateEnd = isset($object->{'@attributes'}->{'ДатаОкончЛиц'}) ? Carbon::parse($object->{'@attributes'}->{'ДатаОкончЛиц'})->format('Y-m-d') : null;
-            $licenseObject->name = is_array($object->{'НаимЛицВидДеят'}) ? implode(';', $object->{'НаимЛицВидДеят'}) : $object->{'НаимЛицВидДеят'};
-            $licenseObject->regOrganName = $object->{'ЛицОргВыдЛиц'} ?? null;
-
-            return $licenseObject;
-        };
-
-        if (isset($object->{'СвЛицензия'}) && !isset($object->{'СвЛицензия'}->{'ОгрДосСв'})) {
-            if (is_array($object->{'СвЛицензия'})) {
-                foreach ($object->{'СвЛицензия'} as $license) {
-                    $licenses [] = $prepareLicence($license);
-                }
-            } else {
-                $licenses [] = $prepareLicence($object->{'СвЛицензия'});
-            }
-        }
-        return $licenses;
-    }
-
-    private function prepareOkved($object)
-    {
-        $okved = new \stdClass();
-        $okved->code = $object->{'@attributes'}->{'КодОКВЭД'};
-        $okved->name = $object->{'@attributes'}->{'НаимОКВЭД'};
-
-        if (isset($object->{'ГРНДата'})) {
-            $okved->date = Carbon::parse($object->{'ГРНДата'}->{'@attributes'}->{'ДатаЗаписи'})->format('Y-m-d');
-            $okved->grn = $object->{'ГРНДата'}->{'@attributes'}->{'ГРН'};
-        }
-        if (isset($object->{'ГРНИПДата'})) {
-            $okved->date = Carbon::parse($object->{'ГРНИПДата'}->{'@attributes'}->{'ДатаЗаписи'})->format('Y-m-d');
-            $okved->grn = $object->{'ГРНИПДата'}->{'@attributes'}->{'ГРНИП'};
-        }
-
-        return $okved;
+        return $founder;
     }
 }

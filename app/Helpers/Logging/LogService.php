@@ -3,14 +3,35 @@
 namespace App\Helpers\Logging;
 
 use Carbon\Carbon;
-use Illuminate\Log\LogManager;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Pagination\LengthAwarePaginator;
-
+use Illuminate\Support\Facades\Log;
 use function auth;
 
 class LogService
 {
+    /**
+     * Логирование списка заявок
+     *
+     * @param $data
+     *
+     * @return void
+     */
+    public static function bidsListLog(LengthAwarePaginator $data)
+    {
+        $user = auth()->user();
+        $bids = $data->map(function ($item) {
+            return [
+                'id' => $item->id,
+                'number_request' => $item->number_request,
+            ];
+        })->toArray();
+        $dt = Carbon::now()->format('Y-m-d');
+        Log::build([
+            'driver' => 'single',
+            'path' => storage_path("logs/bids-list/{$dt}.log"),
+        ])->info("user_id:{$user->id}", $bids);
+    }
+
     /**
      * @param string       $message
      * @param array|object $data
@@ -48,28 +69,5 @@ class LogService
             }
         }
         return $result;
-    }
-
-    /**
-     * Логирование списка заявок
-     *
-     * @param $data
-     *
-     * @return void
-     */
-    public static function bidsListLog(LengthAwarePaginator $data)
-    {
-        $user = auth()->user();
-        $bids = $data->map(function ($item) {
-            return [
-                'id' => $item->id,
-                'number_request' => $item->number_request,
-            ];
-        })->toArray();
-        $dt = Carbon::now()->format('Y-m-d');
-        Log::build([
-           'driver' => 'single',
-           'path' => storage_path("logs/bids-list/{$dt}.log"),
-        ])->info("user_id:{$user->id}", $bids);
     }
 }

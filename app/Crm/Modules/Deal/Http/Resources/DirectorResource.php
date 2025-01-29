@@ -2,7 +2,6 @@
 
 namespace App\Crm\Modules\Deal\Http\Resources;
 
-use App\Crm\Models\CrmEntity;
 use App\Models\Entity\Person;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;

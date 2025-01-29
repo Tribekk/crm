@@ -18,7 +18,6 @@ use App\Modules\Tasks\Http\Requests\GetTaskListRequest;
 use App\Modules\Tasks\Http\Requests\PauseTaskRequest;
 use App\Modules\Tasks\Http\Requests\ReturnTaskRequest;
 use App\Modules\Tasks\Http\Requests\StartTaskRequest;
-use App\Modules\Tasks\Http\Resources\AssignableUserResource;
 use App\Modules\Tasks\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Tasks\Http\Resources\TaskListCollection;
 use App\Modules\Tasks\Http\Resources\TaskRawResource;
@@ -28,7 +27,6 @@ use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRawRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\TasksService;
-use App\Repository\User\UserRepository;
 use Illuminate\Http\JsonResponse;
 
 class TasksController extends Controller

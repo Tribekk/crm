@@ -2,10 +2,10 @@
 
 namespace App\Service\Documents\Ecp;
 
+use App\Models\JSONStructures\Certificate\Info;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use App\Models\JSONStructures\Certificate\Info;
 
 class Certificate
 {
@@ -13,6 +13,7 @@ class Certificate
      * Получить сертификаты из подписи
      *
      * @param string $sigLocation
+     *
      * @return Collection
      */
     public function list(string $sigLocation): Collection
@@ -39,6 +40,7 @@ class Certificate
 
     /**
      * @param array $output
+     *
      * @return Collection
      */
     private function parseList(array $output): Collection
@@ -62,6 +64,7 @@ class Certificate
 
     /**
      * @param array $output
+     *
      * @return Info
      */
     private function parseCertificate(array $output): Info
@@ -95,6 +98,7 @@ class Certificate
 
     /**
      * @param array $certificate
+     *
      * @return string
      */
     private function parseSelectValue(array $certificate = []): string
@@ -119,6 +123,7 @@ class Certificate
 
     /**
      * @param string $value
+     *
      * @return string
      */
     private function parseDate(string $value = ''): string

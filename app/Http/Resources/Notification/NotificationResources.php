@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Notification;
 
-use Carbon\Carbon;
 use App\Enums\NotificationTagEnum;
+use App\Models\DatabaseNotification;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -13,14 +15,14 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Информация о уведомление
  *
- * @mixin \App\Models\DatabaseNotification
+ * @mixin DatabaseNotification
  * @package App\Http\Resources\Notification
  * @author  yzen.dev
  */
 class NotificationResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */

@@ -1,7 +1,7 @@
 <template>
-  <svg height="32" width="32" xmlns="http://www.w3.org/2000/svg"
-       xmlns:xlink="http://www.w3.org/1999/xlink"
-       viewBox="0 0 302.967 302.967" xml:space="preserve" fill="currentColor">
+  <svg fill="currentColor" height="32" viewBox="0 0 302.967 302.967"
+       width="32"
+       xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g>
 	<g>
 		<g>

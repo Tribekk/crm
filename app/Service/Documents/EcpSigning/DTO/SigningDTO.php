@@ -2,17 +2,18 @@
 
 namespace App\Service\Documents\EcpSigning\DTO;
 
-use App\Models\User;
-use Illuminate\Support\Collection;
-use ClassTransformer\ClassTransformer;
 use App\Models\Base\Traits\ArrayableDTO;
+use App\Models\User;
+use ClassTransformer\ClassTransformer;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 class SigningDTO implements Arrayable
 {
     use ArrayableDTO;
 
-    /** @var Collection<DocumentDTO>  */
+    /** @var Collection<DocumentDTO> */
     public Collection $documents;
     public array $certificate;
     public User $user;
@@ -21,7 +22,7 @@ class SigningDTO implements Arrayable
     /**
      * @param array $data
      *
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
+     * @throws ClassNotFoundException
      */
     public function transform(array $data)
     {

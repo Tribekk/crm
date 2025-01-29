@@ -18,7 +18,7 @@ class EntityDocumentStatusEnum extends Enum
 {
     /** @var int Документ создан */
     private const CREATED = 0;
-    
+
     /** @var int Документ верифицирован банком */
     private const VERIFIED = 1;
 }

@@ -21,7 +21,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @mixin Commission
  *
  * @package App\Http\Resources\API
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class BidListItemResources extends JsonResource
 {

@@ -1,8 +1,8 @@
 <template>
   <div class="breadcrumbs-branch">
-    <div class="breadcrumbs-branch-wrapper" :style="{color: branchColor}">
+    <div :style="{color: branchColor}" class="breadcrumbs-branch-wrapper">
       <div class="branch-header">
-        <button @click="showDetails = !showDetails" class="toggle-branch-btn">
+        <button class="toggle-branch-btn" @click="showDetails = !showDetails">
           <template v-if="showDetails">
             -
           </template>
@@ -13,27 +13,29 @@
         <div class="branch-header-title">
           <h4>{{ node.title }}</h4>
           <div class="branch-header-badges">
-            <i class="http-badge" :class="getTimeLevel(node.time)">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                   stroke-linejoin="round">
+            <i :class="getTimeLevel(node.time)" class="http-badge">
+              <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                   stroke-width="2" viewBox="0 0 24 24" width="16"
+                   xmlns="http://www.w3.org/2000/svg">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
               {{ getTime(node.time) }}
             </i>
             <i class="http-badge">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                   stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                <rect x="9" y="9" width="6" height="6"></rect>
-                <line x1="9" y1="1" x2="9" y2="4"></line>
-                <line x1="15" y1="1" x2="15" y2="4"></line>
-                <line x1="9" y1="20" x2="9" y2="23"></line>
-                <line x1="15" y1="20" x2="15" y2="23"></line>
-                <line x1="20" y1="9" x2="23" y2="9"></line>
-                <line x1="20" y1="14" x2="23" y2="14"></line>
-                <line x1="1" y1="9" x2="4" y2="9"></line>
-                <line x1="1" y1="14" x2="4" y2="14"></line>
+              <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                   stroke-width="2" viewBox="0 0 24 24" width="16"
+                   xmlns="http://www.w3.org/2000/svg">
+                <rect height="16" rx="2" ry="2" width="16" x="4" y="4"></rect>
+                <rect height="6" width="6" x="9" y="9"></rect>
+                <line x1="9" x2="9" y1="1" y2="4"></line>
+                <line x1="15" x2="15" y1="1" y2="4"></line>
+                <line x1="9" x2="9" y1="20" y2="23"></line>
+                <line x1="15" x2="15" y1="20" y2="23"></line>
+                <line x1="20" x2="23" y1="9" y2="9"></line>
+                <line x1="20" x2="23" y1="14" y2="14"></line>
+                <line x1="1" x2="4" y1="9" y2="9"></line>
+                <line x1="1" x2="4" y1="14" y2="14"></line>
               </svg>
               {{ getMemory(node.memory) }}
             </i>
@@ -69,11 +71,11 @@
 
 <script>
 import BreadcrumbsItem from './BreadcrumbsItem.vue';
-import { ProfilerService } from '../ProfilerService';
+import {ProfilerService} from '../ProfilerService';
 
 export default {
   name: 'BranchBreadcrumbs',
-  components: { BreadcrumbsItem },
+  components: {BreadcrumbsItem},
   props: ['node', 'activeUrl'],
   data() {
     return {
@@ -106,13 +108,13 @@ export default {
         '#a5024b', '#41fd90', '#03cdff', '#6e9cfe',
       ];
       return colors[Math.floor(Math.random() * colors.length)];
-      
+
       /*let letters = '0123456789ABCDEF';
-      let color = '#';
-      for (let i = 0; i < 6; i++) {
-        color += letters[Math.floor(Math.random() * 16)];
-      }
-      return color;*/
+       let color = '#';
+       for (let i = 0; i < 6; i++) {
+       color += letters[Math.floor(Math.random() * 16)];
+       }
+       return color;*/
     },
     roundValue(num) {
       return Math.round((num + Number.EPSILON) * 100) / 100;
@@ -136,24 +138,24 @@ export default {
         icon += this.formattedTime(time) + ' (' + this.getPercent(time) + ')';
       }
       return icon;
-      
+
     },
     getTimeLevel(time) {
-      if (time > 1 && time <=3){
+      if (time > 1 && time <= 3) {
         return 'http-badge__level_1'
       }
-      if (time > 3 && time <=5){
+      if (time > 3 && time <= 5) {
         return 'http-badge__level_2'
       }
-  
-      if (time > 5 && time <=10){
+
+      if (time > 5 && time <= 10) {
         return 'http-badge__level_3'
       }
-    
-      if (time > 10){
+
+      if (time > 10) {
         return 'http-badge__level_4'
       }
-    
+
     },
     getMemory(memory, title) {
       let icon = '';

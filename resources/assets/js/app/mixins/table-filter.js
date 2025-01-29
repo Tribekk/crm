@@ -2,7 +2,7 @@ export default {
   data() {
     return {
       items: [],
-      statusAmount:[],
+      statusAmount: [],
       agentsAmount: [],
       employees: [],
       showFilter: true,

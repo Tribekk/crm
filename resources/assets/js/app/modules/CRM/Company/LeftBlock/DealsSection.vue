@@ -15,7 +15,7 @@
             <router-link :to="{name:'crm-deal-board', params: {id: deal.board.id}}" class="badge badge-secondary">
               {{ deal.board.title }}
             </router-link>
-            <div class="badge badge-secondary " :class="getStateStyle(deal)">
+            <div :class="getStateStyle(deal)" class="badge badge-secondary ">
               {{ getStateTitle(deal) }}
             </div>
           </div>
@@ -29,14 +29,14 @@
       <yo-select
         v-model="boardId"
         :list="boards"
-        value-key="id"
         option-key="title"
         placeholder="Выберите воронку"
+        value-key="id"
       />
       <yo-button
         :disabled="!boardId"
-        label="Создать сделку"
         class-list="btn-sm bg-white text-black"
+        label="Создать сделку"
         @click="addDeal"
       />
     </div>
@@ -107,7 +107,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .deal-badge {
   &__blue {
     background: #00b2ff;

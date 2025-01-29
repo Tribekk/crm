@@ -2,10 +2,10 @@
 
 namespace App\Service\Act\DTO;
 
-use Carbon\Carbon;
-use Illuminate\Support\Collection;
 use App\Models\Base\Traits\ArrayableDTO;
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 class ActDTO implements Arrayable
 {

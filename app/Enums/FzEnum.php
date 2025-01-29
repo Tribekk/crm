@@ -2,8 +2,8 @@
 
 namespace App\Enums;
 
-use MyCLabs\Enum\Enum;
 use App\Enums\Traits\ExtendedEnum;
+use MyCLabs\Enum\Enum;
 
 /**
  * @method static FzEnum FZ44()
@@ -13,7 +13,7 @@ use App\Enums\Traits\ExtendedEnum;
 class FzEnum extends Enum
 {
     use ExtendedEnum;
-    
+
     public const FZ44 = '44-ФЗ';
     public const FZ185 = '185-ФЗ';
     public const FZ223 = '223-ФЗ';

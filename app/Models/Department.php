@@ -27,6 +27,11 @@ class Department extends Model
 {
     use HasFactory, HasUuids;
 
+    protected static function newFactory(): Factory
+    {
+        return DepartmentFactory::new();
+    }
+
     /**
      * Сотрудники подразделения
      * @return HasMany
@@ -49,10 +54,5 @@ class Department extends Model
     public function leader(): BelongsTo
     {
         return $this->belongsTo(User::class, 'leader_user_id');
-    }
-
-    protected static function newFactory(): Factory
-    {
-        return DepartmentFactory::new();
     }
 }

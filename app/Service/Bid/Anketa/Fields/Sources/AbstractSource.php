@@ -12,6 +12,7 @@ abstract class AbstractSource implements ISource
      */
     public function __construct(
         protected Bid $bid
-    ) {
+    )
+    {
     }
 }

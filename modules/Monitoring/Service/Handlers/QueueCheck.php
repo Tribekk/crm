@@ -11,7 +11,7 @@ class QueueCheck
 {
     public static function handle()
     {
-       
+
         return [
             'status' => ServiceStateEnum::STATUS_ERROR,
         ];

@@ -72,25 +72,6 @@ class TaskListRepository extends RawAbstract
             ->paginate($criteria->limit ?: PHP_INT_MAX, page: $criteria->page);
     }
 
-    public function nonViewedTaskIdsForUser(string $userId): array
-    {
-        $list = $this->getQuery()
-            ->select(['tasks.id'])
-            ->where(function (Builder $query) use ($userId) {
-                $query->where('tasks.responsible_id', $userId);
-                $query->where('tasks.is_viewed_by_responsible_user', false);
-            })
-            ->orWhere(function (Builder $query) use ($userId) {
-                $query->where('tasks.author_id', $userId);
-                $query->where('tasks.is_viewed_by_author', false);
-            })
-            ->get()
-            ->pluck('id')
-            ->toArray();
-
-        return array_unique($list);
-    }
-
     private function allBuilder(): Builder
     {
         return $this->getQuery()
@@ -118,6 +99,25 @@ class TaskListRepository extends RawAbstract
             ->leftJoin('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
             ->leftJoin('users as authors', 'authors.id', '=', 'tasks.author_id')
             ->join('task_types', 'task_types.id', '=', 'tasks.type_id');
+    }
+
+    public function nonViewedTaskIdsForUser(string $userId): array
+    {
+        $list = $this->getQuery()
+            ->select(['tasks.id'])
+            ->where(function (Builder $query) use ($userId) {
+                $query->where('tasks.responsible_id', $userId);
+                $query->where('tasks.is_viewed_by_responsible_user', false);
+            })
+            ->orWhere(function (Builder $query) use ($userId) {
+                $query->where('tasks.author_id', $userId);
+                $query->where('tasks.is_viewed_by_author', false);
+            })
+            ->get()
+            ->pluck('id')
+            ->toArray();
+
+        return array_unique($list);
     }
 
     protected function getTable(): string

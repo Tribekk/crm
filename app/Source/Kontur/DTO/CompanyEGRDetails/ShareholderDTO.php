@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\Source\Kontur\DTO\CompanyEGRDetails;
 
-use Carbon\Carbon;
-use App\Helpers\Helper;
 use App\Enums\GenderEnum;
+use App\Helpers\Helper;
+use Carbon\Carbon;
+use DateTime;
 
 class ShareholderDTO
 {
@@ -28,14 +29,14 @@ class ShareholderDTO
     /** @var null|string Адрес */
     public ?string $address = null;
 
-    /** @var \App\Source\Kontur\DTO\CompanyEGRDetails\ShareDTO  Доля в уставном капитале */
+    /** @var ShareDTO  Доля в уставном капитале */
     public ShareDTO $share;
 
-    /** @var null|\DateTime */
-    public ?\DateTime $date;
+    /** @var null|DateTime */
+    public ?DateTime $date;
 
-    /** @var null|\DateTime */
-    public ?\DateTime $firstDate;
+    /** @var null|DateTime */
+    public ?DateTime $firstDate;
 
     /**
      * Привести к классу ShareholderDTO
@@ -64,18 +65,21 @@ class ShareholderDTO
     }
 
     /**
-     * @return float
+     * Привести к классу ShareholderDTO из FounderDTO
+     *
+     * @param FounderDTO $founderDTO
+     *
+     * @return static
      */
-    public function getCalculatedSharePercentage(): float
+    public function plainToClassByFounderDTO(FounderDTO $founderDTO): void
     {
-        if ($this->share->percentagePlain) {
-            return $this->share->percentagePlain;
-        }
-        if (!empty($this->share->percentageNominator) && !empty($this->share->percentageDenominator)) {
-            return $this->share->percentageNominator / $this->share->percentageDenominator;
-        }
-
-        return 0;
+        $this->type = $founderDTO->type;
+        $this->fullName = $founderDTO->fullName;
+        $this->inn = $founderDTO->inn;
+        $this->ogrn = $founderDTO->ogrn;
+        $this->share = $founderDTO->share;
+        $this->date = $founderDTO->date;
+        $this->firstDate = $founderDTO->firstDate;
     }
 
     /**
@@ -95,27 +99,6 @@ class ShareholderDTO
         return $gender->title();
     }
 
-    /**
-     * Привести к классу ShareholderDTO из FounderDTO
-     *
-     * @param FounderDTO $founderDTO
-     *
-     * @return static
-     */
-    public function plainToClassByFounderDTO(FounderDTO $founderDTO): void
-    {
-        $this->type = $founderDTO->type;
-        $this->fullName = $founderDTO->fullName;
-        $this->inn = $founderDTO->inn;
-        $this->ogrn = $founderDTO->ogrn;
-        $this->share = $founderDTO->share;
-        $this->date = $founderDTO->date;
-        $this->firstDate = $founderDTO->firstDate;
-    }
-
-    /*
-     * Доля акционера
-     */
     private static function getShare($args): ?ShareDTO
     {
         if (empty($args->capitalSharesPercent)) {
@@ -124,6 +107,25 @@ class ShareholderDTO
         $shareDTO = new ShareDTO();
         $shareDTO->percentagePlain = $args->capitalSharesPercent;
         return $shareDTO;
+    }
+
+    /*
+     * Доля акционера
+     */
+
+    /**
+     * @return float
+     */
+    public function getCalculatedSharePercentage(): float
+    {
+        if ($this->share->percentagePlain) {
+            return $this->share->percentagePlain;
+        }
+        if (!empty($this->share->percentageNominator) && !empty($this->share->percentageDenominator)) {
+            return $this->share->percentageNominator / $this->share->percentageDenominator;
+        }
+
+        return 0;
     }
 
     /**

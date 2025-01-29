@@ -1,9 +1,9 @@
 <template>
   <yo-input
-    v-bind="$attrs"
     v-mask="['####################']"
-    v-on="$listeners"
     :value="value"
+    v-bind="$attrs"
+    v-on="$listeners"
   />
 </template>
 

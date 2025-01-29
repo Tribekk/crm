@@ -18,7 +18,7 @@ class NumberRequest
 
     /**
      * @param mixed $id
-     * 
+     *
      * @return self
      */
     public static function forId(mixed $id): self
@@ -28,13 +28,13 @@ class NumberRequest
 
     /**
      * @param Carbon $date
-     * 
+     *
      * @return self
      */
     public function withDate(Carbon $date): self
     {
         $this->date = $date;
-        
+
         return $this;
     }
 

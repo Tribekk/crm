@@ -2,14 +2,15 @@
 
 namespace App\Models\Documents;
 
-use App\Models\User;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 use App\Models\Casts\Certificate\CastInfo;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\JSONStructures\Certificate\Info;
+use App\Models\User;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\JSONStructures\Certificate\Info;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -65,12 +66,12 @@ class DocumentSignature extends Model
      */
     public function basename(): ?string
     {
-        return File::basename($this->path) ? : null;
+        return File::basename($this->path) ?: null;
     }
 
     /**
      * @return null|string
-     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
+     * @throws FileNotFoundException
      */
     public function base64(): ?string
     {

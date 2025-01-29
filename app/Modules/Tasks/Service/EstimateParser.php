@@ -15,6 +15,11 @@ class EstimateParser
         return ($days * 24 * 60) + ($hours * 60) + ($minutes);
     }
 
+    private function getRegexp(): string
+    {
+        return '/\s*(?:(\d+)д\s*)?(?:(\d+)ч\s*)?(?:(\d+)м\s*)?/ui';
+    }
+
     public function toString(?int $seconds): string
     {
         $seconds = is_null($seconds) ? 0 : $seconds;
@@ -53,10 +58,5 @@ class EstimateParser
         ]);
 
         return implode('', $partials);
-    }
-
-    private function getRegexp(): string
-    {
-        return '/\s*(?:(\d+)д\s*)?(?:(\d+)ч\s*)?(?:(\d+)м\s*)?/ui';
     }
 }

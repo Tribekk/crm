@@ -3,19 +3,19 @@
 namespace App\Modules\Tasks\Models;
 
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Ramsey\Uuid\Uuid;
 
 /**
- * @property string $id
- * @property string $user_id
- * @property string $task_id
- * @property Carbon $started_at Дата и время начала рабочей сессии по задаче
- * @property ?Carbon $finished_at Дата и время окончания рабочей сессии по задаче
+ * @property string   $id
+ * @property string   $user_id
+ * @property string   $task_id
+ * @property Carbon   $started_at  Дата и время начала рабочей сессии по задаче
+ * @property ?Carbon  $finished_at Дата и время окончания рабочей сессии по задаче
  *
  * @property-read int $duration_in_minutes
  * @property-read User $user

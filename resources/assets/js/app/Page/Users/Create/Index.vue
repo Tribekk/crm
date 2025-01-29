@@ -4,38 +4,38 @@
       <div class="content-head">
         <h2 class="content-head_title">Новый пользователь</h2>
       </div>
-        <div class="box">
-          <div class="flex items-center px-5 py-5 sm:py-3 border-b">
-            <h2 class="font-medium text-base mr-auto">
-              Основные сведения
-            </h2>
-            <div class="text-slate-500 text-xs mt-0.5">
-              Информация о пользователе (ФИО, телефон, email и т.д.)
-            </div>
-          </div>
-          <div class="p-5">
-            <basic-info v-if="user" :user="user"/>
+      <div class="box">
+        <div class="flex items-center px-5 py-5 sm:py-3 border-b">
+          <h2 class="font-medium text-base mr-auto">
+            Основные сведения
+          </h2>
+          <div class="text-slate-500 text-xs mt-0.5">
+            Информация о пользователе (ФИО, телефон, email и т.д.)
           </div>
         </div>
+        <div class="p-5">
+          <basic-info v-if="user" :user="user"/>
+        </div>
+      </div>
 
-        <div class="box mt-6">
-          <div class="flex items-center px-5 py-5 sm:py-3 border-b">
-            <h2 class="font-medium text-base mr-auto">
-              Права доступа
-            </h2>
-            <div class="text-slate-500 text-xs mt-0.5">
-              Роль пользователя и его права
-            </div>
-          </div>
-          <div class="p-5">
-            <admin-info v-if="user" :user="user"/>
+      <div class="box mt-6">
+        <div class="flex items-center px-5 py-5 sm:py-3 border-b">
+          <h2 class="font-medium text-base mr-auto">
+            Права доступа
+          </h2>
+          <div class="text-slate-500 text-xs mt-0.5">
+            Роль пользователя и его права
           </div>
         </div>
-        <div class="mt-3">
-          <button @click="create" class="btn  _outline-secondary _sm-12">
-            Создать
-          </button>
+        <div class="p-5">
+          <admin-info v-if="user" :user="user"/>
         </div>
+      </div>
+      <div class="mt-3">
+        <button class="btn  _outline-secondary _sm-12" @click="create">
+          Создать
+        </button>
+      </div>
     </div>
   </div>
 </template>

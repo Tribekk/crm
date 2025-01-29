@@ -6,6 +6,7 @@ class Decoder
 {
     /**
      * Снятие подписи с подписанного файла
+     *
      * @param string $file_path
      * @param string $output_file_path
      *

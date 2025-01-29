@@ -3,12 +3,9 @@
 namespace App\Models\Entity;
 
 use App\Models\User;
-use Carbon\Carbon;
-use App\Enums\UserTypeEnum;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Database\Eloquent\Model;
-use App\Models\AgentUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * App\Admin
@@ -23,13 +20,13 @@ class EntityUser extends Model
 {
     use HasFactory;
 
-    protected $guarded = [];
     public $timestamps = false;
+    protected $guarded = [];
 
     /**
      * Основная информация администратора
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function user()
     {
@@ -39,7 +36,7 @@ class EntityUser extends Model
     /**
      * Информация об организации
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function entity()
     {

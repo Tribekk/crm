@@ -6,16 +6,16 @@ namespace App\Models\Acts;
 
 use App\Models\AgentUser;
 use App\Models\Documents\DocumentFile;
+use App\Models\Traits\ChangeModelTrait;
+use App\Models\Traits\Taggable;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo as BelongsToAlias;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Ramsey\Uuid\Uuid;
-use App\Models\Traits\Taggable;
-use Illuminate\Database\Eloquent\Model;
-use App\Models\Traits\ChangeModelTrait;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * App\AgentAct
@@ -40,6 +40,9 @@ class Act extends Model
 {
     use HasUuids, ChangeModelTrait, HasFactory, Taggable;
 
+    public array $ignoreAcvity = [
+        'updated_at',
+    ];
     /**
      * @var string[]
      */
@@ -52,13 +55,8 @@ class Act extends Model
         'date' => 'datetime:Y-m-d H:i:s',
         'accepted' => 'datetime:Y-m-d H:i:s',
     ];
-
     protected $dates = ['date'];
     protected $guarded = ['id'];
-
-    public array $ignoreAcvity = [
-        'updated_at',
-    ];
 
     /**
      * Агент

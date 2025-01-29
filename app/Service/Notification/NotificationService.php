@@ -31,8 +31,8 @@ class NotificationService
      */
     public function getAllByUser(
         User $user,
-        int $limit = 20,
-        int $offset = 0,
+        int  $limit = 20,
+        int  $offset = 0,
         ?string $search = null,
         ?string $tag = null
     ): array

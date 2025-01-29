@@ -21,10 +21,10 @@ use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Throwable;
 
 /**
  * Class ApiAuthController
@@ -34,12 +34,47 @@ final class AuthController
     /**
      * AuthController constructor.
      *
-     * @param \App\Service\Auth\AuthService $authService
+     * @param AuthService $authService
      */
     public function __construct(
         private AuthService $authService
     )
     {
+    }
+
+    /**
+     * @return JsonResponse
+     */
+    public function logOut(): JsonResponse
+    {
+        UserEvent::logout(Auth::user());
+
+        Auth::guard('web')->logout();
+
+        return ApiResponse::success();
+    }
+
+    /**
+     * Зарегистрировать нового пользователя
+     *
+     * @param RegisterUserRequest $request
+     *
+     * @return JsonResponse
+     * @throws ClassNotFoundException
+     * @throws Throwable
+     */
+    public function register(RegisterUserRequest $request): JsonResponse
+    {
+        $registerDTO = ClassTransformer::transform(RegisterDTO::class, $request->toArray());
+        $registerDTO->email_verify_at = $cacheEmail['email_verify_at'] ?? null;
+        $user = $this->authService->register($registerDTO);
+        UserAdminService::notify(
+            new AgentRegisteredNotification($user->agent)
+        );
+        Auth::login($user);
+        UserEvent::auth(Auth::user());
+        $request->session()->regenerate();
+        return ApiResponse::success();
     }
 
     /**
@@ -70,41 +105,6 @@ final class AuthController
     }
 
     /**
-     * @return JsonResponse
-     */
-    public function logOut(): JsonResponse
-    {
-        UserEvent::logout(Auth::user());
-
-        Auth::guard('web')->logout();
-
-        return ApiResponse::success();
-    }
-
-    /**
-     * Зарегистрировать нового пользователя
-     *
-     * @param RegisterUserRequest $request
-     *
-     * @return JsonResponse
-     * @throws ClassNotFoundException
-     * @throws \Throwable
-     */
-    public function register(RegisterUserRequest $request): JsonResponse
-    {
-        $registerDTO = ClassTransformer::transform(RegisterDTO::class, $request->toArray());
-        $registerDTO->email_verify_at = $cacheEmail['email_verify_at'] ?? null;
-        $user = $this->authService->register($registerDTO);
-        UserAdminService::notify(
-            new AgentRegisteredNotification($user->agent)
-        );
-        Auth::login($user);
-        UserEvent::auth(Auth::user());
-        $request->session()->regenerate();
-        return ApiResponse::success();
-    }
-
-    /**
      * Отправить ссылку для сброса пароля
      *
      * @param ForgotPasswordRequest $request
@@ -132,7 +132,7 @@ final class AuthController
     /**
      * Сохранение нового пароля
      *
-     * @param \App\Http\Requests\Auth\ResetPasswordRequest $request
+     * @param ResetPasswordRequest $request
      *
      * @return JsonResponse
      */

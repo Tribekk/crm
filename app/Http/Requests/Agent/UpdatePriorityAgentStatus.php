@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Agent;
 
-use App\Enums\AgentStatusEnum;
-use Illuminate\Validation\Rule;
 use App\Enums\AgentPriorityStatusEnum;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * Class UpdatePriorityAgentStatus
@@ -26,7 +25,7 @@ class UpdatePriorityAgentStatus extends FormRequest
     {
         return true;
     }
-    
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -35,7 +34,7 @@ class UpdatePriorityAgentStatus extends FormRequest
     public function rules()
     {
         return [
-            'status' => ['required','int',Rule::in(AgentPriorityStatusEnum::values())],
+            'status' => ['required', 'int', Rule::in(AgentPriorityStatusEnum::values())],
         ];
     }
 }

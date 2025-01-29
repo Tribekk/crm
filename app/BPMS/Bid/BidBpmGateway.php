@@ -17,7 +17,8 @@ final class BidBpmGateway
 {
     public function __construct(
         private readonly BidStateEnum $state
-    ) {
+    )
+    {
     }
 
     public function next()

@@ -4,29 +4,29 @@
  * Copyright 2011-2021 Twitter, Inc.
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  */
-$variable-prefix:             bs- !default;
-$grid-columns:                12 !default;
-$enable-grid-classes:         true !default;
-$grid-gutter-width:           1.5rem !default;
+$variable-prefix: bs- !default;
+$grid-columns: 12 !default;
+$enable-grid-classes: true !default;
+$grid-gutter-width: 1.5rem !default;
 // scss-docs-start grid-breakpoints
 $grid-breakpoints: (
-        xs: 0,
-        sm: 576px,
-        md: 768px,
-        lg: 992px,
-        xl: 1200px,
-        xxl: 1400px
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
 ) !default;
-$grid-row-columns:            6 !default;
+$grid-row-columns: 6 !default;
 // scss-docs-start spacer-variables-maps
 $spacer: 1rem !default;
 $spacers: (
-        0: 0,
-        1: calc($spacer / 4),
-        2: calc($spacer / 2),
-        3: $spacer,
-        4: calc($spacer * 1.5),
-        5: calc($spacer * 3),
+  0: 0,
+  1: calc($spacer / 4),
+  2: calc($spacer / 2),
+  3: $spacer,
+  4: calc($spacer * 1.5),
+  5: calc($spacer * 3),
 ) !default;
 $gutters: $spacers !default;
 
@@ -48,20 +48,20 @@ $include-column-box-sizing: true !default;
 $utilities: () !default;
 // stylelint-disable-next-line scss/dollar-variable-default
 $utilities: map-get-multiple(
-  $utilities,
-  (
-    "display",
-    "order",
-    "flex",
-    "flex-direction",
-    "flex-grow",
-    "flex-shrink",
-    "flex-wrap",
-    "justify-content",
-    "align-items",
-    "align-content",
-    "align-self",
-  )
+    $utilities,
+      (
+        "display",
+        "order",
+        "flex",
+        "flex-direction",
+        "flex-grow",
+        "flex-shrink",
+        "flex-wrap",
+        "justify-content",
+        "align-items",
+        "align-content",
+        "align-self",
+      )
 );
 
 @import "utilities/api";

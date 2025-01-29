@@ -2,14 +2,14 @@
 
 namespace App\Service\Bid\Anketa\Fields\Sources;
 
-use Illuminate\Support\Arr;
-use Illuminate\Support\Str;
-use App\Enums\LegalFormEnum;
 use App\Enums\BalancePeriodsEnum;
+use App\Enums\LegalFormEnum;
 use App\Models\Bids\AnketaFieldsSchema;
-use Illuminate\Support\Collection;
 use App\Models\Entity\FinancialData;
 use App\Service\Bid\Periods\PeriodManager;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class DictionarySource extends AbstractSource
 {
@@ -41,7 +41,7 @@ class DictionarySource extends AbstractSource
                 $query->where('legal_form', $this->bid->principal->isIp() ? LegalFormEnum::IP : LegalFormEnum::LEGAL)->orWhere('legal_form', 'All');
             })
             ->where('bank_slug', 'DEFAULT');
-            //->where('bank_slug', $this->bid->bank_slug);
+        //->where('bank_slug', $this->bid->bank_slug);
 
         # Дабы записи с All были в конце выборки. Иначе есть вероятность что будет выбрана с запись с типом All вместо записи с совпадающими с заявкой параметрами
         $list = $query->get()->sortByDesc(function (AnketaFieldsSchema $schema) {
@@ -95,6 +95,46 @@ class DictionarySource extends AbstractSource
     }
 
     /**
+     * @param string $groupName
+     *
+     * @return bool
+     */
+    protected function isPresumablyNested(string $groupName): bool
+    {
+        return !$this->isDocumentGroup($groupName) && $groupName !== 'balances';
+    }
+
+    /**
+     * @param string $groupName
+     *
+     * @return bool
+     */
+    protected function isDocumentGroup(string $groupName): bool
+    {
+        return in_array($groupName, ['anketaDocuments', 'offerDocuments', 'issueDocuments']);
+    }
+
+    /**
+     * @param Collection $items
+     *
+     * @return Collection
+     */
+    protected function prepareNested(Collection $items): Collection
+    {
+        $result = new Collection();
+
+        foreach ($items as $item) {
+            if (isset($item['children'])) {
+                $result->put($item['name'], $this->prepareNested(collect($item['children'])));
+            } else {
+                $result->put($item['name'], new Collection($item));
+            }
+        }
+
+        return $result;
+    }
+
+    /**
      * @param array $balancePeriods
      *
      * @return Collection
@@ -133,45 +173,5 @@ class DictionarySource extends AbstractSource
     public function setPeriods(?array $periods): void
     {
         $this->periods = $periods;
-    }
-
-    /**
-     * @param Collection $items
-     *
-     * @return Collection
-     */
-    protected function prepareNested(Collection $items): Collection
-    {
-        $result = new Collection();
-
-        foreach ($items as $item) {
-            if (isset($item['children'])) {
-                $result->put($item['name'], $this->prepareNested(collect($item['children'])));
-            } else {
-                $result->put($item['name'], new Collection($item));
-            }
-        }
-
-        return $result;
-    }
-
-    /**
-     * @param string $groupName
-     *
-     * @return bool
-     */
-    protected function isDocumentGroup(string $groupName): bool
-    {
-        return in_array($groupName, ['anketaDocuments', 'offerDocuments', 'issueDocuments']);
-    }
-
-    /**
-     * @param string $groupName
-     *
-     * @return bool
-     */
-    protected function isPresumablyNested(string $groupName): bool
-    {
-        return !$this->isDocumentGroup($groupName) && $groupName !== 'balances';
     }
 }

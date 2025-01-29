@@ -17,7 +17,8 @@ class BidConditionsCalculateService
      */
     public function __construct(
         private readonly Bid $bid
-    ) {
+    )
+    {
 
     }
 
@@ -41,6 +42,20 @@ class BidConditionsCalculateService
             $rules = $this->conjunction($rules);
         }
         return !$rules->filter(fn(LogicalRuleDTO $rule) => $rule->result)->isEmpty();
+    }
+
+    /**
+     * Получить результат одного правила
+     *
+     * @param LogicalRuleDTO $rule
+     *
+     * @return bool
+     */
+    private function singleCalculate(LogicalRuleDTO $rule): bool
+    {
+        /** @var AbstractRuleCalculate $calculator */
+        $calculator = new ($rule->rule->getCalculateClass())($this->bid);
+        return $calculator->check($rule);
     }
 
     /**
@@ -76,19 +91,5 @@ class BidConditionsCalculateService
     private function previous(Collection $collection, LogicalRuleDTO $item): ?LogicalRuleDTO
     {
         return $collection->sortByDesc('order')->where('order', '<', $item->order)->first();
-    }
-
-    /**
-     * Получить результат одного правила
-     *
-     * @param LogicalRuleDTO $rule
-     *
-     * @return bool
-     */
-    private function singleCalculate(LogicalRuleDTO $rule): bool
-    {
-        /** @var AbstractRuleCalculate $calculator */
-        $calculator = new ($rule->rule->getCalculateClass())($this->bid);
-        return $calculator->check($rule);
     }
 }

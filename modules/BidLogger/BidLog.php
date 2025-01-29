@@ -8,7 +8,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use stdClass;
-use const \PROCESS_UUID;
+use const PROCESS_UUID;
 
 /**
  * Class BidLog
@@ -45,6 +45,35 @@ class BidLog
         foreach ($bidIdList as $bidId) {
             self::append($bidId, $title, $data);
         }
+    }
+
+    /**
+     * Записать лог-файл
+     *
+     * @param string         $bidId ID заявки
+     * @param string         $title Наименование события
+     * @param array|stdClass $data  Данные
+     *
+     * @return void
+     */
+    private static function append(string $bidId, string $title, array|stdClass $data = []): void
+    {
+        Storage::disk('local')->makeDirectory('bids/' . $bidId);
+        $file = Storage::disk('local')->path('bids/' . $bidId . '/history.log');
+
+        $log = [
+            Carbon::now()->format('Y-m-d H:i:s.u'),
+            PROCESS_UUID,
+            $title,
+            json_encode($data, JSON_UNESCAPED_UNICODE),
+            json_encode([
+                'userId' => Auth::id() ?? null,
+                'ip' => \request()->ip() ?? null,
+                'user-agent' => \request()->userAgent() ?? null,
+            ], JSON_UNESCAPED_UNICODE),
+        ];
+
+        file_put_contents($file, implode(' | ', $log) . PHP_EOL . PHP_EOL, FILE_APPEND | LOCK_EX);
     }
 
     /**
@@ -123,34 +152,5 @@ class BidLog
             $title .
             ' data: ' . json_encode($data, JSON_UNESCAPED_UNICODE)
         );
-    }
-
-    /**
-     * Записать лог-файл
-     *
-     * @param string         $bidId ID заявки
-     * @param string         $title Наименование события
-     * @param array|stdClass $data  Данные
-     *
-     * @return void
-     */
-    private static function append(string $bidId, string $title, array|stdClass $data = []): void
-    {
-        Storage::disk('local')->makeDirectory('bids/' . $bidId);
-        $file = Storage::disk('local')->path('bids/' . $bidId . '/history.log');
-
-        $log = [
-            Carbon::now()->format('Y-m-d H:i:s.u'),
-            PROCESS_UUID,
-            $title,
-            json_encode($data, JSON_UNESCAPED_UNICODE),
-            json_encode([
-                'userId' => Auth::id() ?? null,
-                'ip' => \request()->ip() ?? null,
-                'user-agent' => \request()->userAgent() ?? null,
-            ], JSON_UNESCAPED_UNICODE),
-        ];
-
-        file_put_contents($file, implode(' | ', $log) . PHP_EOL . PHP_EOL, FILE_APPEND | LOCK_EX);
     }
 }

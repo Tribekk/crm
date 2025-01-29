@@ -125,6 +125,12 @@ class CommissionCalculateService
         }
     }
 
+    private function hasDesired(): bool
+    {
+        return !empty($this->bidOffers->desired_tariff_value)
+            || !empty($this->bidOffers->desired_reward_percent);
+    }
+
     /**
      * Расчет КВ агента в рублях
      *
@@ -158,11 +164,5 @@ class CommissionCalculateService
         } else {
             $this->bidOffers->desired_bank_commission = null;
         }
-    }
-
-    private function hasDesired(): bool
-    {
-        return !empty($this->bidOffers->desired_tariff_value)
-            || !empty($this->bidOffers->desired_reward_percent);
     }
 }

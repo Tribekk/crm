@@ -24,7 +24,7 @@ export default class FileCloudService {
         }
       }
     }
-    return await Server.getSerializer(url, { folder, sortBy: sort.sortBy, direction: sort.direction }).then(response => {
+    return await Server.getSerializer(url, {folder, sortBy: sort.sortBy, direction: sort.direction}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }

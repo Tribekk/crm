@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Source\Kontur\DTO\CompanyEGRDetails;
 
 use Carbon\Carbon;
+use DateTime;
 
 class RecordsDTO
 {
@@ -12,8 +13,8 @@ class RecordsDTO
     public ?string $name;
     public ?string $regName;
     public ?string $regCode;
-    public ?\DateTime $date;
-    
+    public ?DateTime $date;
+
     /**
      * Привести к классу RecordsDTO
      *
@@ -31,7 +32,7 @@ class RecordsDTO
         $this->regCode = $args->regCode ?? null;
         $this->date = isset($args->date) ? Carbon::createFromFormat('Y-m-d', $args->date) : null;
     }
-    
+
     /**
      * @return array
      */

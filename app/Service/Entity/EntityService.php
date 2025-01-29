@@ -8,6 +8,7 @@ use App\Http\Dto\Entity\CreateEntityDto;
 use App\Models\Entity\Entity;
 use App\Source\Kontur\KonturSource;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class EntityService
 {
@@ -43,7 +44,7 @@ class EntityService
                 ->toArray();
 
             return $data;
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             Log::error('Контур:' . $exception->getMessage() . PHP_EOL, ['error' => $exception]);
             return null;
         }

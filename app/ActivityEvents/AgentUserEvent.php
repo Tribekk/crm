@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ActivityEvents;
 
-use App\Models\User;
 use App\Models\AgentUser;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Auth;
 class AgentUserEvent
 {
     /**
-     * @param \App\Models\User $user
+     * @param User $user
      */
     public static function getAuthLinkEvent(User $user): void
     {
@@ -28,7 +28,7 @@ class AgentUserEvent
     }
 
     /**
-     * @param \App\Models\AgentUser $agent
+     * @param AgentUser $agent
      */
     public static function show(AgentUser $agent): void
     {

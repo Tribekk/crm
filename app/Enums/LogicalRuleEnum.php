@@ -64,8 +64,7 @@ enum LogicalRuleEnum: string
      */
     public function getCalculateClass(): string
     {
-        return match($this)
-        {
+        return match ($this) {
             self::DEFAULT => DefaultRuleCalculate::class,
             self::USERS => UsersRuleCalculate::class,
             self::STATUS => StatusRuleCalculate::class,

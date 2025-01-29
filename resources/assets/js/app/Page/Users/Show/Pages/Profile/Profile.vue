@@ -8,8 +8,8 @@
       <integration-setting :user="user"/>
     </div>
     <div v-if="isEditable" class="flex gap-2 mt-4 justify-end">
-      <button @click="save" class="btn btn-primary">Сохранить</button>
-      <button @click="reset" class="btn">Отмена</button>
+      <button class="btn btn-primary" @click="save">Сохранить</button>
+      <button class="btn" @click="reset">Отмена</button>
     </div>
   </div>
 </template>
@@ -18,7 +18,6 @@
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import BasicInfo from "./_components/BasicInfo.vue";
 import AdditionalInfo from "./_components/AdditionalInfo.vue";
-import {mapGetters} from "vuex";
 import IntegrationSetting from "@app/Page/Users/Show/Pages/Profile/_components/IntegrationSetting.vue";
 import ApiUserService from "@/js/api/UserService";
 
@@ -33,7 +32,7 @@ export default {
     };
   },
   created() {
-    this.originUser = { ...this.user };
+    this.originUser = {...this.user};
   },
   computed: {
     isEditable() {
@@ -61,7 +60,7 @@ export default {
       this.$loader.hide();
     },
     reset() {
-      this.user = { ...this.originUser };
+      this.user = {...this.originUser};
     },
   },
 }

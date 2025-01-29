@@ -2,8 +2,8 @@
 
 namespace Modules\Monitoring;
 
-use Modules\Monitoring\Commands\CheckStatusCommand;
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
+use Modules\Monitoring\Commands\CheckStatusCommand;
 use Modules\Monitoring\Commands\WatchCheckStatusCommand;
 
 class ServiceProvider extends BaseServiceProvider
@@ -16,8 +16,8 @@ class ServiceProvider extends BaseServiceProvider
         $this->registerCommands();
         $this->app->register(RouteServiceProvider::class);
     }
-    
-    
+
+
     /**
      * @return void
      */

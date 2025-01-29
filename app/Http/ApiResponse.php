@@ -28,10 +28,21 @@ class ApiResponse extends JsonResponse
     }
 
     /**
+     * @param string $message
+     *
+     * @return JsonResponse
+     */
+    public static function forbidden(string $message = 'Отсутствует доступ к данному действию'): JsonResponse
+    {
+        return self::response(status: 403, message: $message);
+    }
+
+    /**
      * @param $status
      * @param $content
      * @param $errors
      * @param $message
+     *
      * @return JsonResponse
      */
     public static function response($status, $content = null, $errors = null, $message = null): JsonResponse
@@ -81,23 +92,15 @@ class ApiResponse extends JsonResponse
      *
      * @return JsonResponse
      */
-    public static function forbidden(string $message = 'Отсутствует доступ к данному действию'): JsonResponse
-    {
-        return self::response(status: 403, message: $message);
-    }
-
-    /**
-     * @param string $message
-     * @return JsonResponse
-     */
     public static function unauthorized(string $message = 'Сессия не авторизована'): JsonResponse
     {
         return self::response(status: 401, message: $message);
     }
 
     /**
-     * @param $errors
+     * @param        $errors
      * @param string $message
+     *
      * @return JsonResponse
      */
     public static function badRequest($errors = [], string $message = 'Ошибка входных параметров'): JsonResponse
@@ -107,6 +110,7 @@ class ApiResponse extends JsonResponse
 
     /**
      * @param string $message
+     *
      * @return JsonResponse
      */
     public static function notFound(string $message = 'Страница не найдена'): JsonResponse
@@ -116,6 +120,7 @@ class ApiResponse extends JsonResponse
 
     /**
      * @param string $message
+     *
      * @return JsonResponse
      */
     public static function tooManyRequests(string $message = 'Превышено количество запросов'): JsonResponse
@@ -125,6 +130,7 @@ class ApiResponse extends JsonResponse
 
     /**
      * @param string $message
+     *
      * @return JsonResponse
      */
     public static function serverError(string $message = 'Возникла внутренняя ошибка! Пожалуйста, обратитесь к администратору, чтобы мы смогли быстрее решить эту проблему.'): JsonResponse
@@ -152,10 +158,11 @@ class ApiResponse extends JsonResponse
     }
 
     /**
-     * @param $file
-     * @param null $name
-     * @param array $headers
+     * @param        $file
+     * @param null   $name
+     * @param array  $headers
      * @param string $disposition
+     *
      * @return BinaryFileResponse
      */
     public static function download($file, $name = null, array $headers = [], $disposition = 'attachment'): BinaryFileResponse

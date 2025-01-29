@@ -6,13 +6,13 @@
 </template>
 
 <script>
-import { ProfilerService } from './ProfilerService';
+import {ProfilerService} from './ProfilerService';
 import RequestList from './RequestList.vue';
 import RequestBody from './RequestBody.vue';
 
 export default {
   name: 'ProfilerBody',
-  components: { RequestBody, RequestList },
+  components: {RequestBody, RequestList},
   data() {
     return {
       profiler: ProfilerService.instance,

@@ -21,7 +21,8 @@
           <tr class="font-bold">
             <td>{{ department.department_title }}</td>
             <td>
-              <router-link :to="getRouteLink({ departments: department.department_id })" class="text-black text-underline">
+              <router-link :to="getRouteLink({ departments: department.department_id })"
+                           class="text-black text-underline">
                 {{ department.count | numberFilter }}
               </router-link>
             </td>
@@ -94,7 +95,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .table {
   td {
     padding: 0.25rem;

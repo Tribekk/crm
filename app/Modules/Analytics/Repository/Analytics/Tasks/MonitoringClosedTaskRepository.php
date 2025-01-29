@@ -3,7 +3,6 @@
 namespace App\Modules\Analytics\Repository\Analytics\Tasks;
 
 use App\Modules\Analytics\Dto\FilterDTO;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class MonitoringClosedTaskRepository

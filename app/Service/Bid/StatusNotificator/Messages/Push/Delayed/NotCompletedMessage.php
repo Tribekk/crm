@@ -3,8 +3,8 @@
 namespace App\Service\Bid\StatusNotificator\Messages\Push\Delayed;
 
 use App\Models\Bids\Bid;
-use App\Service\Bid\StatusNotificator\Messages\Push\BaseMessage;
 use App\Models\DelayedNotification;
+use App\Service\Bid\StatusNotificator\Messages\Push\BaseMessage;
 
 class NotCompletedMessage extends BaseMessage
 {

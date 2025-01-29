@@ -4,13 +4,13 @@
     class="yo-control yo-dadata"
   >
     <yo-input
-      v-bind="$attrs"
       v-model="addressString"
-      @input="onInput"
-      @focus="onFocus"
-      @blur="onBlur"
-      :placeholder="placeholder"
       :disabled="disabled"
+      :placeholder="placeholder"
+      v-bind="$attrs"
+      @blur="onBlur"
+      @focus="onFocus"
+      @input="onInput"
     />
     <div
       v-if="expanded"
@@ -27,9 +27,9 @@
         <template v-else>
           <div
             v-for="address in addressList"
-            @click="selectAddress(address)"
             :key="address.str"
-            class="yo-dadata-dropdown__list-item">
+            class="yo-dadata-dropdown__list-item"
+            @click="selectAddress(address)">
             {{ address.strOrigin }}
           </div>
         </template>
@@ -115,15 +115,12 @@ export default {
       this.debounce();
     },
     getSuggestions() {
-      return ApiAddressService.getAddressSuggestions(this.addressString)
-        .then(list => {
-          this.addressList = list;
-        })
-        .catch(error => {
-          console.error(error);
-          this.addressList = [];
-        })
-        .finally(() => this.isLoading = false);
+      return ApiAddressService.getAddressSuggestions(this.addressString).then(list => {
+        this.addressList = list;
+      }).catch(error => {
+        console.error(error);
+        this.addressList = [];
+      }).finally(() => this.isLoading = false);
     },
     onInput(value) {
       if (value === this.lastFilledAddress.str) {

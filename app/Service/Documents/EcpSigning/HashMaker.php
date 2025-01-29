@@ -3,8 +3,8 @@
 namespace App\Service\Documents\EcpSigning;
 
 use App\Service\Documents\Ecp\Facades\EcpHash;
-use Illuminate\Support\Facades\File;
 use App\Service\Documents\EcpSigning\Enums\HashTypeEnum;
+use Illuminate\Support\Facades\File;
 
 class HashMaker
 {
@@ -13,7 +13,8 @@ class HashMaker
      */
     public function __construct(
         private HashTypeEnum $type
-    ) {
+    )
+    {
     }
 
     /**

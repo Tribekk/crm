@@ -2,11 +2,11 @@
 
 namespace App\Enums;
 
-use MyCLabs\Enum\Enum;
-use App\Notifications\Events\ResetPasswordNotification;
+use App\Notifications\Events\ChangeAgentStatusNotification;
 use App\Notifications\Events\ChangeBidStatusNotification;
 use App\Notifications\Events\NewMessageInChatNotification;
-use App\Notifications\Events\ChangeAgentStatusNotification;
+use App\Notifications\Events\ResetPasswordNotification;
+use MyCLabs\Enum\Enum;
 
 /**
  * Class NotificationTagEnum
@@ -37,7 +37,7 @@ class NotificationTagEnum extends Enum
     /**
      * @param string $notificationType
      *
-     * @return \App\Enums\NotificationTagEnum
+     * @return NotificationTagEnum
      */
     public static function getTagByNotification(string $notificationType): NotificationTagEnum
     {

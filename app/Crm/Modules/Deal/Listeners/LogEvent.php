@@ -4,11 +4,18 @@ namespace App\Crm\Modules\Deal\Listeners;
 
 use App\Crm\Modules\Deal\Events\LoggableEventInterface;
 use App\Helpers\Helper;
+use BackedEnum;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
+use stdClass;
 
 class LogEvent
 {
+    public function handle(LoggableEventInterface $event): void
+    {
+        $event->getEventable()->events()->create($this->buildData($event));
+    }
+
     public function buildData(LoggableEventInterface $event): array
     {
         $model = $event->getEventable();
@@ -29,11 +36,6 @@ class LogEvent
         return ['event' => $event->getSlug(), 'user_id' => $event->userId, 'content' => $content];
     }
 
-    public function handle(LoggableEventInterface $event): void
-    {
-        $event->getEventable()->events()->create($this->buildData($event));
-    }
-
     private function prepareData(mixed $data): array
     {
         return collect($data)->filter(function ($item, $key) {
@@ -45,13 +47,13 @@ class LogEvent
             if ($item instanceof Carbon) {
                 return $item->toString();
             }
-            if ($item instanceof \stdClass) {
+            if ($item instanceof stdClass) {
                 return (array)$item;
             }
             if ($item instanceof Arrayable) {
                 return $item->toArray();
             }
-            if ($item instanceof \BackedEnum) {
+            if ($item instanceof BackedEnum) {
                 return $item->value;
             }
             if (is_object($item)) {

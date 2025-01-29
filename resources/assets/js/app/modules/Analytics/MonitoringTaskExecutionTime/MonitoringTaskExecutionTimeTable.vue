@@ -20,19 +20,21 @@
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item, i) in items" class="interactive" :class="{'even': (i % 2 === 0)}">
+      <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
         <td>
           <router-link :to="{name:'crm-deal', params: {id: item.deal_id}}" class="text-black text-decoration-underline">
             {{ item.deal_title }}
           </router-link>
         </td>
         <td>
-          <router-link :to="{name:'crm-company', params: {id: item.company_id}}" class="text-black text-decoration-underline">
+          <router-link :to="{name:'crm-company', params: {id: item.company_id}}"
+                       class="text-black text-decoration-underline">
             {{ item.full_name }}
           </router-link>
         </td>
         <td>
-          <router-link :to="{name:'crm-company', params: {id: item.company_id}}" class="text-black text-decoration-underline">
+          <router-link :to="{name:'crm-company', params: {id: item.company_id}}"
+                       class="text-black text-decoration-underline">
             {{ item.inn }}
           </router-link>
         </td>
@@ -71,7 +73,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @media print {
   @page {
     size: landscape

@@ -1,11 +1,11 @@
 <template>
   <yo-input
-    v-bind="$attrs"
     v-mask="mask"
-    v-on="$listeners"
-    :value="value"
     :disabled="disabled"
     :placeholder="placeholder"
+    :value="value"
+    v-bind="$attrs"
+    v-on="$listeners"
   />
 </template>
 

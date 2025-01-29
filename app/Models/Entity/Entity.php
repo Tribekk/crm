@@ -4,14 +4,11 @@ namespace App\Models\Entity;
 
 use App\Enums\AccountingTypeEnum;
 use App\Enums\PersonTypeEnum;
-use App\Enums\PledgeTypeEnum;
 use App\Enums\TaxationSystemEnum;
 use App\Helpers\Helper;
 use App\Models\Base\Address;
-use App\Models\Bids\Bid;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Person\CastAccountingType;
-use App\Models\Casts\Person\CastExtraPledgeType;
 use App\Models\Casts\Person\CastTaxationSystem;
 use App\Models\User;
 use Database\Factories\EntityFactory;
@@ -22,7 +19,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Ramsey\Uuid\Uuid;
@@ -93,6 +89,11 @@ class Entity extends Model
         'accounting_type' => CastAccountingType::class,
         'taxation_system' => CastTaxationSystem::class,
     ];
+
+    protected static function newFactory(): Factory
+    {
+        return EntityFactory::new();
+    }
 
     /**
      * Пользователь
@@ -221,10 +222,5 @@ class Entity extends Model
     public function uniqueIds(): array
     {
         return ['id'];
-    }
-
-    protected static function newFactory(): Factory
-    {
-        return EntityFactory::new();
     }
 }

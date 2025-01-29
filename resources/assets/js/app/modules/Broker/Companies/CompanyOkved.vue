@@ -68,7 +68,7 @@
 </template>
 
 <script>
-import { format, parseISO } from "date-fns";
+import {format, parseISO} from "date-fns";
 
 export default {
   name: 'CompanyOkved',

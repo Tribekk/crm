@@ -12,11 +12,11 @@
           <label>Кураторы отдела</label>
           <yo-multi-select
             v-model="department.curators"
+            :multiple="true"
             :options="curators"
             option-key="fio"
-            value-key="id"
             placeholder="Выберите одно или несколько значений"
-            :multiple="true"
+            value-key="id"
           />
         </div>
         <div v-if="leaders.length !== 0" class="col-12 mt-4">
@@ -44,8 +44,8 @@
       </div>
     </template>
     <template v-slot:footer>
-      <button @click="hide" class="btn _sm _primary">Отменить</button>
-      <button @click="save" :disabled="!department.title" class="btn _sm btn-primary ml-2">
+      <button class="btn _sm _primary" @click="hide">Отменить</button>
+      <button :disabled="!department.title" class="btn _sm btn-primary ml-2" @click="save">
         {{ department.id ? 'Сохранить' : 'Создать' }}
       </button>
     </template>

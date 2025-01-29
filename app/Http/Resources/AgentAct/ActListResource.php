@@ -4,11 +4,12 @@ namespace App\Http\Resources\AgentAct;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * Class ActListResource
  *
- * @mixin \Illuminate\Pagination\LengthAwarePaginator
+ * @mixin LengthAwarePaginator
  *
  * @package App\Http\Resources\AgentAct
  */

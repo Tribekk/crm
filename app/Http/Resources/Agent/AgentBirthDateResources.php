@@ -6,6 +6,7 @@ namespace App\Http\Resources\Agent;
 
 use App\Models\Entity\Entity;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -22,7 +23,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class AgentBirthDateResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */

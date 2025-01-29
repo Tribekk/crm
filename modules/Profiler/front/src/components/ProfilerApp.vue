@@ -6,8 +6,8 @@
       </div>
     </div>
     <div
-      class="debug-body"
       id="debug-body"
+      class="debug-body"
     >
       <profiler-body/>
     </div>
@@ -24,19 +24,17 @@ export default {
     ProfilerBody,
   },
   data() {
-    return {
-    };
+    return {};
   },
   mounted() {
   },
 
-  methods: {
-  },
+  methods: {},
 }
 ;
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .debug-block {
   display: flex;
   flex-direction: column;
@@ -80,12 +78,12 @@ export default {
   background-color: #fa5661;
 }
 
-::v-deep .font-code{
+::v-deep .font-code {
   font-family: monospace;
   color: #20b568;
 }
 
-::v-deep .font-monospace{
+::v-deep .font-monospace {
   font-family: monospace;
 }
 

@@ -2,9 +2,9 @@
 
 namespace App\Notifications\Events;
 
+use App\Enums\AgentStatusEnum;
 use App\Models\AgentUser;
 use Illuminate\Bus\Queueable;
-use App\Enums\AgentStatusEnum;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;

@@ -8,8 +8,8 @@
         Создана новая заявка на YoFin
         <a
           :href="record.content.link"
-          target="_blank"
           class="text-decoration-underline text-black"
+          target="_blank"
         >
           №{{ record.content.bidId }}
         </a>

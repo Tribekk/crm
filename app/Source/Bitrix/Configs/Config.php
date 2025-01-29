@@ -7,7 +7,7 @@ class Config implements IConfig
     public string $version = '1.36';
     public string $restWebhookUrl;
     public string $diskID;
-    
+
     /**
      * @return string
      */
@@ -15,7 +15,7 @@ class Config implements IConfig
     {
         return $this->version;
     }
-    
+
     /**
      * @return string
      */
@@ -23,7 +23,7 @@ class Config implements IConfig
     {
         return $this->restWebhookUrl;
     }
-    
+
     /**
      * @return int
      */
@@ -31,5 +31,5 @@ class Config implements IConfig
     {
         return $this->diskID;
     }
-    
+
 }

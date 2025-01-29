@@ -5,11 +5,10 @@ declare(strict_types=1);
 
 namespace App\Source\FreeData\Fedresurs;
 
-use App\Source\FreeData\ZakupkiGovWeb\ZakupkiHttpClient;
-use Carbon\Carbon;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
-use PHPHtmlParser\Dom;
+use stdClass;
+use Throwable;
 
 /**
  * Class ParserCustomerService
@@ -38,7 +37,7 @@ class FedResursBankrotService
             'Sec-Ch-Ua-Platform' => '"macOS"',
             'Cookie' => '_gb_id=6231452183600183468; fbb_s=1; fbb_u=1692475431; sessid=16a00b023be3da1da2753a0dfc0317ba'
         ];
-        
+
         $response = $client->get('https://bankrot.fedresurs.ru/backend/cmpbankrupts?searchString=' . $inn . '&limit=15&offset=0', ['headers' => $headers])
             ->getBody()
             ->getContents();
@@ -47,9 +46,8 @@ class FedResursBankrotService
         $bankrot = null;
         foreach ($json->pageData as $item) {
             if ($item->inn === $inn) {
-                try
-                {
-                    $bankrot = new \stdClass();
+                try {
+                    $bankrot = new stdClass();
                     $bankrot->link = 'https://fedresurs.ru/company/' . $item->guid;
                     $bankrot->guid = $item->guid;
                     $bankrot->inn = $item->inn;
@@ -58,8 +56,8 @@ class FedResursBankrotService
                     $bankrot->status = $item->status;
                     $bankrot->isActive = $item->isActive;
                     $bankrot->lastCase = $item->lastLegalCase;
-                } catch (\Throwable $exception){
-                    Log::error('Fedresurs error',[$exception]);
+                } catch (Throwable $exception) {
+                    Log::error('Fedresurs error', [$exception]);
                 }
             }
         }

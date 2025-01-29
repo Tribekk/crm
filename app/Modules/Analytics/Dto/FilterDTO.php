@@ -2,11 +2,6 @@
 
 namespace App\Modules\Analytics\Dto;
 
-use App\Enums\PeriodsEnum;
-use App\Helpers\Helper;
-use Carbon\Carbon;
-use Kreait\Firebase\Contract\Auth;
-
 class FilterDTO
 {
     protected string|null $from = null;

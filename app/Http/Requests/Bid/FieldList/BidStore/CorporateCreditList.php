@@ -8,16 +8,16 @@ use Illuminate\Support\Collection;
 class CorporateCreditList extends AbstractList
 {
     /**
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function get(): Collection
     {
         $bidType = BidTypeEnum::from($this->request->bgType);
-        
+
         if ($bidType->equals(BidTypeEnum::CREDIT_FOR_CONTRACT())) {
             return (new DefaultList($this->request))->get();
         }
-        
+
         return (new CreditForFundsRefillList($this->request))->get();
     }
 }

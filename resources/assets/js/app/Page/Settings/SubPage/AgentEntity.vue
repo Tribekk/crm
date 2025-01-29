@@ -1,5 +1,5 @@
 <template>
-  <validation-observer ref="validationObserver" class="box" tag="div" id="agentProfileEntity">
+  <validation-observer id="agentProfileEntity" ref="validationObserver" class="box" tag="div">
     <div class="flex items-center px-5 py-5 sm:py-3 border-b">
       <h2 class="font-medium text-base mr-auto">
         Профиль
@@ -38,10 +38,10 @@
           <yo-validation v-slot="validation" :rules="{validBik: true, required: true}">
             <yo-bank-bik
               v-model="agent.bankBik"
-              v-on:update:bank="updateBankInfo"
-              @input="resetBankInfo"
               :has-errors="validation.hasErrors"
               label="БИК"
+              @input="resetBankInfo"
+              v-on:update:bank="updateBankInfo"
             />
           </yo-validation>
         </div>
@@ -50,8 +50,8 @@
             <yo-input
               v-model="agent.bankName"
               v-tooltip="'Поле автоматически заполняется после ввода БИК'"
-              :has-errors="validation.hasErrors"
               :disabled="true"
+              :has-errors="validation.hasErrors"
               label="Наименование банка"
             />
           </yo-validation>
@@ -70,8 +70,8 @@
             <yo-input
               v-model="agent.bankAccountNumber"
               v-tooltip="'Поле автоматически заполняется после ввода БИК'"
-              :has-errors="validation.hasErrors"
               :disabled="true"
+              :has-errors="validation.hasErrors"
               label="Кор. счет"
             />
           </yo-validation>
@@ -80,8 +80,8 @@
           <yo-validation v-slot="validation" :rules="{required: true}">
             <yo-select
               v-model="agent.taxationSystem"
-              :list="['ОСН', 'УСН']"
               :has-errors="validation.hasErrors"
+              :list="['ОСН', 'УСН']"
               label="Система налогообложения"
             />
           </yo-validation>
@@ -140,8 +140,8 @@
 
     </div>
     <div class="p-5">
-      <button type="button" @click="saveMainInfo" class="btn btn-primary">Сохранить</button>
-      <button type="button" @click="resetForm" class="btn ml-4">Отмена</button>
+      <button class="btn btn-primary" type="button" @click="saveMainInfo">Сохранить</button>
+      <button class="btn ml-4" type="button" @click="resetForm">Отмена</button>
     </div>
   </validation-observer>
 </template>
@@ -155,7 +155,7 @@ import {extend, localize, ValidationObserver} from "vee-validate";
 import {validBik, validInn} from "@/js/app/util/validate/custom-rules";
 import ru_not from "@/js/app/util/validate/messages-empty.json";
 import YoInput from "@app/components/_ui/YoInput.vue";
-import {required, regex} from "vee-validate/dist/rules";
+import {regex, required} from "vee-validate/dist/rules";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import YoInn from "@app/components/_ui/Specific/YoInn.vue";
 import YoBankAccountNumber from "@app/components/_ui/Specific/YoBankAccountNumber.vue";

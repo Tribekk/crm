@@ -29,5 +29,5 @@ class CreateNewsRequest extends FormRequest
             'delay' => 'required|integer',*/
         ];
     }
-    
+
 }

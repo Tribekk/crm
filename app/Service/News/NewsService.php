@@ -7,6 +7,7 @@ namespace App\Service\News;
 use App\Enums\News\NewsEnum;
 use App\Models\News;
 use App\Service\News\DTO\CreateNewsDTO;
+use Auth;
 
 /**
  * Class NewsService
@@ -16,7 +17,7 @@ use App\Service\News\DTO\CreateNewsDTO;
 class NewsService
 {
     /**
-     * @param \App\Service\News\DTO\CreateNewsDTO $createNewsDTO
+     * @param CreateNewsDTO $createNewsDTO
      *
      * @return void
      */
@@ -26,7 +27,7 @@ class NewsService
         $news->type = $createNewsDTO->type;
         $news->start_at = $createNewsDTO->startAt;
         $news->end_at = $createNewsDTO->endAt;
-        $news->user_id = \Auth::id();
+        $news->user_id = Auth::id();
         $news->save();
 
         if ($createNewsDTO->type == NewsEnum::STORIES->value) {

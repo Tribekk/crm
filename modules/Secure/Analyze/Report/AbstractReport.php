@@ -8,7 +8,7 @@ class AbstractReport
 {
     /** @var string */
     protected string $basePath;
-    
+
     /**
      * @param string $basePath
      */
@@ -17,7 +17,17 @@ class AbstractReport
         $this->basePath = $basePath;
         $this->createReportDir();
     }
-    
+
+    /**
+     * @return void
+     */
+    public function createReportDir(): void
+    {
+        if (!file_exists($this->basePath . '/public/secure')) {
+            mkdir($this->basePath . '/public/secure', 0755);
+        }
+    }
+
     /**
      * @param string $fileName
      * @param string $content
@@ -33,15 +43,5 @@ class AbstractReport
         }
         fwrite($file, $content);
         fclose($file);
-    }
-    
-    /**
-     * @return void
-     */
-    public function createReportDir(): void
-    {
-        if (!file_exists($this->basePath . '/public/secure')) {
-            mkdir($this->basePath . '/public/secure', 0755);
-        }
     }
 }

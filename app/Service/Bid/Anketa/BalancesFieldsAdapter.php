@@ -2,13 +2,13 @@
 
 namespace App\Service\Bid\Anketa;
 
-use Illuminate\Support\Str;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class BalancesFieldsAdapter extends AnonymousAdapter
 {
     /**
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function apply(Collection $fields): Collection
     {
@@ -27,7 +27,7 @@ class BalancesFieldsAdapter extends AnonymousAdapter
             });
 
         $fields = collect($balances->first())
-            ->filter(fn ($value, $key) => Str::of($key)->contains('code'))
+            ->filter(fn($value, $key) => Str::of($key)->contains('code'))
             ->mapWithKeys(function ($value, $key) {
                 $convertedKey = (string)Str::of($key)->replace('code', 'code_');
                 return [$convertedKey => ['included' => true]];

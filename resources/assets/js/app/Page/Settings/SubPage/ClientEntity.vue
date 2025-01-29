@@ -1,5 +1,5 @@
 <template>
-  <validation-observer ref="validationObserver" class="box" tag="div" id="agentProfileEntity">
+  <validation-observer id="agentProfileEntity" ref="validationObserver" class="box" tag="div">
     <div class="flex items-center px-5 py-5 sm:py-3 border-b">
       <h2 class="font-medium text-base mr-auto">
         Профиль
@@ -29,8 +29,8 @@
 
     </div>
     <div class="p-5">
-      <button type="button" @click="saveMainInfo" class="btn btn-primary">Сохранить</button>
-      <button type="button" @click="resetForm" class="btn ml-4">Отмена</button>
+      <button class="btn btn-primary" type="button" @click="saveMainInfo">Сохранить</button>
+      <button class="btn ml-4" type="button" @click="resetForm">Отмена</button>
     </div>
   </validation-observer>
 </template>

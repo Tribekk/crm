@@ -3,16 +3,16 @@
     <p>Дублирующиеся HTTP/SQL Запросы</p>
     <div class="http-data-tabs">
       <div
-        @click="activeTab = 1"
-        class="http-tabs-item"
         :class="{'http-tabs-item__active' : activeTab === 1}"
+        class="http-tabs-item"
+        @click="activeTab = 1"
       >
         HTTP
       </div>
       <div
-        @click="activeTab = 2"
-        class="http-tabs-item"
         :class="{'http-tabs-item__active' : activeTab === 2}"
+        class="http-tabs-item"
+        @click="activeTab = 2"
       >
         SQL
       </div>
@@ -21,93 +21,93 @@
       <div v-if="activeTab === 1" class="full-data-table">
         <table>
           <thead>
-            <tr>
-              <td>Count</td>
-              <td>URL</td>
-            </tr>
+          <tr>
+            <td>Count</td>
+            <td>URL</td>
+          </tr>
           </thead>
           <tbody>
-            <template
-              v-for="(http, key) in httpRequests"
-            >
-              
-              <tr :key="'row1-'+key">
-                <td>
-                  <button
-                    @click="http.open = !http.open"
-                    class="button-full-data"
-                  >
-                    <template v-if="!http.open">
-                      Open
-                    </template>
-                    <template v-else>
-                      Hide
-                    </template>
-                  </button>
-                  
-                  {{ http.count }}
-                </td>
-                <td class="item-title">{{ http.url }}</td>
-              </tr>
-              <tr v-if="http.open" :key="'row2-'+key">
-                <td colspan="2">
-                  <template v-for="(node, key) in http.items">
-                    <http-unit
-                      :key="key"
-                      :node="node"
-                      :activeUrl="activeUrl"
-                    />
+          <template
+            v-for="(http, key) in httpRequests"
+          >
+
+            <tr :key="'row1-'+key">
+              <td>
+                <button
+                  class="button-full-data"
+                  @click="http.open = !http.open"
+                >
+                  <template v-if="!http.open">
+                    Open
                   </template>
-                </td>
-              </tr>
-            </template>
+                  <template v-else>
+                    Hide
+                  </template>
+                </button>
+
+                {{ http.count }}
+              </td>
+              <td class="item-title">{{ http.url }}</td>
+            </tr>
+            <tr v-if="http.open" :key="'row2-'+key">
+              <td colspan="2">
+                <template v-for="(node, key) in http.items">
+                  <http-unit
+                    :key="key"
+                    :activeUrl="activeUrl"
+                    :node="node"
+                  />
+                </template>
+              </td>
+            </tr>
+          </template>
           </tbody>
         </table>
       </div>
-      
+
       <div v-if="activeTab === 2" class="full-data-table">
         <table>
           <thead>
-            <tr>
-              <td>Count</td>
-              <td>Query</td>
-            </tr>
+          <tr>
+            <td>Count</td>
+            <td>Query</td>
+          </tr>
           </thead>
           <tbody>
-            <template
-              v-for="(sql, key) in sqlRequests"
-            >
-              
-              <tr :key="'row1-'+key">
-                <td>
-                  <button
-                    @click="sql.open = !sql.open"
-                    class="button-full-data"
-                  >
-                    <template v-if="!sql.open">
-                      Open
-                    </template>
-                    <template v-else>
-                      Hide
-                    </template>
-                  </button>
-                  
-                  {{ sql.count }}
-                </td>
-                <td class="item-title">{{ sql.query }}</td>
-              </tr>
-              <tr v-if="sql.open" :key="'row2-'+key">
-                <td colspan="2">
-                  <template v-for="(node, key) in sql.items">
-                    <sql-unit
-                      :key="key"
-                      :node="node"
-                      :activeUrl="activeUrl"
-                    />
+          <template
+            v-for="(sql, key) in sqlRequests"
+          >
+
+            <tr :key="'row1-'+key">
+              <td>
+                <button
+                  class="button-full-data"
+                  @click="sql.open = !sql.open"
+                >
+                  <template v-if="!sql.open">
+                    Open
                   </template>
-                </td>
-              </tr>
-            </template>
+                  <template v-else>
+                    Hide
+                  </template>
+                </button>
+
+                {{ sql.count }}
+              </td>
+              <td class="item-title">{{ sql.query }}</td>
+            </tr>
+            <tr v-if="sql.open" :key="'row2-'+key">
+              <td colspan="2">
+                <template v-for="(node, key) in sql.items">
+                  <sql-unit
+                    :key="key"
+                    :activeUrl="activeUrl"
+                    :node="node"
+                  />
+                </template>
+              </td>
+            </tr>
+          </template>
           </tbody>
         </table>
       </div>
@@ -116,7 +116,7 @@
 </template>
 
 <script>
-import { ProfilerService } from '../ProfilerService';
+import {ProfilerService} from '../ProfilerService';
 import HttpUnit from '../Breadcrumbs/units/HttpUnit.vue';
 import SqlUnit from '../Breadcrumbs/units/SqlUnit.vue';
 
@@ -141,15 +141,15 @@ export default {
   },
   created() {
     this.findDuplicates(this.activeUrlData.debug.breadcrumbs.main);
-    
+
     let httpRequests = Object.values(this.httpRequests);
     httpRequests.sort((x, y) => y.count - x.count);
     this.httpRequests = httpRequests;
-  
+
     let sqlRequests = Object.values(this.sqlRequests);
     sqlRequests.sort((x, y) => y.count - x.count);
     this.sqlRequests = sqlRequests;
-    
+
   },
   computed: {
     activeUrlData() {
@@ -179,7 +179,7 @@ export default {
         this.sqlRequests[hash].count++;
         this.sqlRequests[hash].items.push(node);
       }
-      
+
       if (node.type === 'http') {
         let hash = node.meta.url + JSON.stringify(node.meta.data.query);
         if (!this.httpRequests[hash]) {
@@ -192,7 +192,7 @@ export default {
               open: false,
             });
         }
-        
+
         this.httpRequests[hash].count++;
         this.httpRequests[hash].items.push(node);
       }
@@ -205,21 +205,21 @@ export default {
 table {
   width: 100%;
   border: 1px solid black;
-  
+
   td {
     padding: 10px 15px;
   }
-  
+
   thead tr {
     background: #445688;
   }
-  
+
   tbody tr {
-    
+
     &:nth-child(even) {
       background-color: #292a31;
     }
-    
+
   }
 }
 
@@ -230,18 +230,18 @@ table {
   color: #d7d7d7;
   padding: 3px 15px;
   margin-right: 10px;
-  
+
   &_hide {
     border: 1px solid #bf9116;
     border-radius: 3px;
     background-color: #ffce424d;
     color: white;
-    
+
     &:hover {
       background-color: #bf9116;
     }
   }
-  
+
   &:hover {
     color: white;
     background-color: rgba(116, 182, 102, 1);

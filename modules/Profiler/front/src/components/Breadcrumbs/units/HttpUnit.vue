@@ -9,41 +9,41 @@
     <div class="http-data-tabs">
       <div
         v-if="node.meta.data.query"
-        @click="activeTab = 1"
-        class="http-tabs-item"
         :class="{'http-tabs-item__active' : activeTab === 1}"
+        class="http-tabs-item"
+        @click="activeTab = 1"
       >
         Query params
       </div>
       <div
         v-if="node.meta.data.body"
-        @click="activeTab = 2"
-        class="http-tabs-item"
         :class="{'http-tabs-item__active' : activeTab === 2}"
+        class="http-tabs-item"
+        @click="activeTab = 2"
       >
         Body
       </div>
       <div
         v-if="node.meta.data.form_params"
-        @click="activeTab = 3"
-        class="http-tabs-item"
         :class="{'http-tabs-item__active' : activeTab === 3}"
+        class="http-tabs-item"
+        @click="activeTab = 3"
       >
         Form params
       </div>
       <div
         v-if="node.meta.response"
-        @click="activeTab = 4"
-        class="http-tabs-item"
         :class="{'http-tabs-item__active' : activeTab === 4}"
+        class="http-tabs-item"
+        @click="activeTab = 4"
       >
         Response
       </div>
       <div
         v-if="node.stacktrace && node.stacktrace.length > 0"
-        @click="activeTab = 5"
-        class="http-tabs-item"
         :class="{'http-tabs-item__active' : activeTab === 5}"
+        class="http-tabs-item"
+        @click="activeTab = 5"
       >
         Stack Trace
       </div>
@@ -53,16 +53,16 @@
         <h5>Query params</h5>
         <table>
           <thead>
-            <tr>
-              <td>Key</td>
-              <td>Value</td>
-            </tr>
+          <tr>
+            <td>Key</td>
+            <td>Value</td>
+          </tr>
           </thead>
           <tbody>
-            <tr v-for="(dataKey, id) in Object.keys(node.meta.data.query)" :key="id">
-              <td>{{ dataKey }}</td>
-              <td>{{ node.meta.data.query[dataKey] }}</td>
-            </tr>
+          <tr v-for="(dataKey, id) in Object.keys(node.meta.data.query)" :key="id">
+            <td>{{ dataKey }}</td>
+            <td>{{ node.meta.data.query[dataKey] }}</td>
+          </tr>
           </tbody>
         </table>
       </div>
@@ -71,16 +71,16 @@
         <h5>Body</h5>
         <table>
           <thead>
-            <tr>
-              <td>Key</td>
-              <td>Value</td>
-            </tr>
+          <tr>
+            <td>Key</td>
+            <td>Value</td>
+          </tr>
           </thead>
           <tbody>
-            <tr v-for="(dataKey, id) in Object.keys(node.meta.data.body)" :key="id">
-              <td>{{ dataKey }}</td>
-              <td>{{ node.meta.data.body[dataKey] }}</td>
-            </tr>
+          <tr v-for="(dataKey, id) in Object.keys(node.meta.data.body)" :key="id">
+            <td>{{ dataKey }}</td>
+            <td>{{ node.meta.data.body[dataKey] }}</td>
+          </tr>
           </tbody>
         </table>
       </div>
@@ -89,16 +89,16 @@
         <h5>Form params</h5>
         <table>
           <thead>
-            <tr>
-              <td>Key</td>
-              <td>Value</td>
-            </tr>
+          <tr>
+            <td>Key</td>
+            <td>Value</td>
+          </tr>
           </thead>
           <tbody>
-            <tr v-for="(dataKey, id) in Object.keys(node.meta.data.form_params)" :key="id">
-              <td>{{ dataKey }}</td>
-              <td>{{ node.meta.data.form_params[dataKey] }}</td>
-            </tr>
+          <tr v-for="(dataKey, id) in Object.keys(node.meta.data.form_params)" :key="id">
+            <td>{{ dataKey }}</td>
+            <td>{{ node.meta.data.form_params[dataKey] }}</td>
+          </tr>
           </tbody>
         </table>
       </div>
@@ -107,16 +107,16 @@
         <h5>Response</h5>
         <table>
           <thead>
-            <tr>
-              <td>Key</td>
-              <td>Value</td>
-            </tr>
+          <tr>
+            <td>Key</td>
+            <td>Value</td>
+          </tr>
           </thead>
           <tbody>
-            <tr v-for="(dataKey, id) in Object.keys(node.meta.response)" :key="id">
-              <td>{{ dataKey }}</td>
-              <td>{{ node.meta.response[dataKey] }}</td>
-            </tr>
+          <tr v-for="(dataKey, id) in Object.keys(node.meta.response)" :key="id">
+            <td>{{ dataKey }}</td>
+            <td>{{ node.meta.response[dataKey] }}</td>
+          </tr>
           </tbody>
         </table>
       </div>
@@ -136,7 +136,7 @@ import StackTraceTable from '../../_components/StackTraceTable.vue';
 
 export default {
   name: 'HttpUnit',
-  components: { StackTraceTable },
+  components: {StackTraceTable},
   props: ['node', 'activeUrl'],
   data() {
     return {

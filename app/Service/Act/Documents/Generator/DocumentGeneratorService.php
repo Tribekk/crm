@@ -72,6 +72,16 @@ class DocumentGeneratorService
     }
 
     /**
+     * Получить шаблон акта
+     *
+     * @return string
+     */
+    private function getTemplate(): string
+    {
+        return 'templates/agent_act.docx';
+    }
+
+    /**
      * Получить все переменные шаблона
      *
      * @return void
@@ -101,14 +111,19 @@ class DocumentGeneratorService
     }
 
     /**
-     * @param string $field
+     * Обработать все поля документа
      *
-     * @return void
-     * @throws ClassNotFoundException
+     * @return DocumentGeneratorService
      */
-    private function setField(string $field): void
+    public function generate(): DocumentGeneratorService
     {
-        $this->templateProcessor->setValue($field, $this->fieldsMap->getField($field));
+        foreach ($this->blocks as $block => $fields) {
+            $this->setBlock($block);
+        }
+        foreach ($this->fields as $field) {
+            $this->setField($field);
+        }
+        return $this;
     }
 
     /**
@@ -127,19 +142,14 @@ class DocumentGeneratorService
     }
 
     /**
-     * Обработать все поля документа
+     * @param string $field
      *
-     * @return DocumentGeneratorService
+     * @return void
+     * @throws ClassNotFoundException
      */
-    public function generate(): DocumentGeneratorService
+    private function setField(string $field): void
     {
-        foreach ($this->blocks as $block => $fields) {
-            $this->setBlock($block);
-        }
-        foreach ($this->fields as $field) {
-            $this->setField($field);
-        }
-        return $this;
+        $this->templateProcessor->setValue($field, $this->fieldsMap->getField($field));
     }
 
     /**
@@ -151,17 +161,7 @@ class DocumentGeneratorService
     {
         Storage::disk('local')->makeDirectory(File::dirname($this->path));
         $this->templateProcessor->saveAs(Storage::disk('local')->path($this->path));
-        FileDocumentService::create($this->agentAct, $this->path,  ActDocumentHelper::getTitle($this->agentAct));
+        FileDocumentService::create($this->agentAct, $this->path, ActDocumentHelper::getTitle($this->agentAct));
         return $this;
-    }
-
-    /**
-     * Получить шаблон акта
-     *
-     * @return string
-     */
-    private function getTemplate(): string
-    {
-        return 'templates/agent_act.docx';
     }
 }

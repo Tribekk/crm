@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Source\Kontur\DTO\CompanyEGRDetails;
 
 use Carbon\Carbon;
+use DateTime;
 
 class NalogRegBodyDTO
 {
@@ -12,9 +13,9 @@ class NalogRegBodyDTO
     public ?string $nalogName;
     public ?string $kpp;
     public ?string $nalogRegAddress;
-    public ?\DateTime $nalogRegDate;
-    public ?\DateTime $date;
-    
+    public ?DateTime $nalogRegDate;
+    public ?DateTime $date;
+
     /**
      * Привести к классу NalogRegBodyDTO
      *
@@ -32,7 +33,7 @@ class NalogRegBodyDTO
         $this->nalogRegDate = isset($args->nalogRegDate) ? Carbon::createFromFormat('Y-m-d', $args->nalogRegDate) : null;
         $this->date = isset($args->date) ? Carbon::createFromFormat('Y-m-d', $args->date) : null;
     }
-    
+
     /**
      * @return array
      */

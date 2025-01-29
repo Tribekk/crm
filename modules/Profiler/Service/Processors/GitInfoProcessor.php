@@ -29,7 +29,7 @@ class GitInfoProcessor
                 'name' => $matches[3],
             ];
         }
-        
+
         return $result;
     }
 }

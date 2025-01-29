@@ -21,7 +21,7 @@ class CompanyRegistrationDataDTO
     public ?string $address = null;
     public ?string $headFio = null;
     public ?string $headPosition = null;
-    
+
     /**
      * Привести к классу CompanyDataDTO
      *
@@ -50,7 +50,7 @@ class CompanyRegistrationDataDTO
         $this->dateOfReg = $args->registrationDate->format('Y-m-d');
         $this->dateCreation = $args->createdDate->format('Y-m-d');
     }
-    
+
     /**
      * @return array
      */
@@ -58,5 +58,5 @@ class CompanyRegistrationDataDTO
     {
         return (array)$this;
     }
-    
+
 }

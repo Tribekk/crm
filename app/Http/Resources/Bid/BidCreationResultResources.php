@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Bid;
 
+use App\Models\Bid;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -14,18 +16,18 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @mixin \App\Models\Bids\Bid
  *
  * @package App\Http\Resources\API
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class BidCreationResultResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
     public function toArray($request): array
     {
-        /** @var \App\Models\Bid $bid */
+        /** @var Bid $bid */
         $bid = $this->resource;
 
         return [

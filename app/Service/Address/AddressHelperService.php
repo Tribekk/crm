@@ -2,6 +2,9 @@
 
 namespace App\Service\Address;
 
+use GuzzleHttp\Exception\GuzzleException;
+use ReflectionException;
+
 final class AddressHelperService
 {
     public function __construct(
@@ -12,9 +15,10 @@ final class AddressHelperService
 
     /**
      * @param string $addressString
+     *
      * @return int|null
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \ReflectionException
+     * @throws GuzzleException
+     * @throws ReflectionException
      */
     public function getRegionCodeFromAddressString(string $addressString): ?int
     {

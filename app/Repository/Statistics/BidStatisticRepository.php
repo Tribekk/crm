@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Repository\Statistics;
 
-use App\Models\User;
-use Carbon\Carbon;
-use App\Models\Bids\Bid;
 use App\Enums\BidStatusEnum;
 use App\Helpers\StatisticHelper;
-use Illuminate\Support\Facades\DB;
+use App\Models\Bids\Bid;
+use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class BidStatisticRepository
@@ -281,7 +281,7 @@ class BidStatisticRepository
             return [$item['status'] => $item['value']];
         });
 
-        $getByKey = fn ($array, $key) => isset($array[$key]) ? $array[$key] : 0;
+        $getByKey = fn($array, $key) => isset($array[$key]) ? $array[$key] : 0;
 
         $conversion['released'] = $getByKey($result, '7') + $getByKey($result, '16');
         $conversion['approval'] = $conversion['released'] + $getByKey($result, '4') + $getByKey($result, '5') + $getByKey($result, '19') + $getByKey(
@@ -336,7 +336,7 @@ class BidStatisticRepository
             return [$item['status'] => $item['value']];
         });
 
-        $getByKey = fn ($array, $key) => isset($array[$key]) ? $array[$key] : 0;
+        $getByKey = fn($array, $key) => isset($array[$key]) ? $array[$key] : 0;
 
         $conversion['released'] = $getByKey($result, '7') + $getByKey($result, '16');
         $conversion['approval'] = $conversion['released'] + $getByKey($result, '4') + $getByKey($result, '5') + $getByKey($result, '19') + $getByKey(
@@ -389,7 +389,7 @@ class BidStatisticRepository
             return [$item['status'] => $item['value']];
         });
 
-        $getByKey = fn ($array, $key) => $array[$key] ?? 0;
+        $getByKey = fn($array, $key) => $array[$key] ?? 0;
 
         $conversion['released'] = $getByKey($result, '7') + $getByKey($result, '16');
         $conversion['work'] =
@@ -440,7 +440,7 @@ class BidStatisticRepository
             return [$item['status'] => $item['value']];
         });
 
-        $getByKey = fn ($array, $key) => $array[$key] ?? 0;
+        $getByKey = fn($array, $key) => $array[$key] ?? 0;
 
         $released = $getByKey($result, '7') + $getByKey($result, '16');
         $approval = $released + $getByKey($result, '4') + $getByKey($result, '5') + $getByKey($result, '19') + $getByKey($result, '6')
@@ -448,7 +448,7 @@ class BidStatisticRepository
 
         return [
             'approvalRate' => $allCount !== 0 ? round($approval / $allCount * 100, 2) : 0,
-            'issuedRate' =>  $approval !== 0 ? round($released / $approval * 100, 2) : 0,
+            'issuedRate' => $approval !== 0 ? round($released / $approval * 100, 2) : 0,
         ];
     }
 

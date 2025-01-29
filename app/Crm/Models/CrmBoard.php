@@ -28,13 +28,13 @@ class CrmBoard extends Model
         'type' => BoardType::class,
     ];
 
-    public function deals(): HasMany
-    {
-        return $this->hasMany(CrmDeal::class, 'board_id');
-    }
-
     protected static function newFactory(): Factory
     {
         return BoardFactory::new();
+    }
+
+    public function deals(): HasMany
+    {
+        return $this->hasMany(CrmDeal::class, 'board_id');
     }
 }

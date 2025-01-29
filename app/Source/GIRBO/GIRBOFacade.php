@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static GIRBOSource init(string $inn)
  *
  * @package App\Source\GIRBO
- *@uses \App\Source\GIRBO\GIRBOSource
+ * @uses    GIRBOSource
  *
  */
 class GIRBOFacade extends Facade

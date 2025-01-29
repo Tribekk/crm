@@ -9,7 +9,7 @@
 </template>
 
 <script>
-import { ProfilerService } from '../ProfilerService';
+import {ProfilerService} from '../ProfilerService';
 import BranchBreadcrumbs from './BranchBreadcrumbs.vue';
 
 export default {

@@ -10,8 +10,8 @@ use Illuminate\Foundation\Http\FormRequest;
  * Class UpdateRequest
  * @property-read string $search
  * @property-read string $tag
- * @property-read int $offset
- * @property-read int $count
+ * @property-read int    $offset
+ * @property-read int    $count
  *
  * @package App\Http\Requests\Device
  */

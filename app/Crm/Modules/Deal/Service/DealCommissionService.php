@@ -11,13 +11,12 @@ use Illuminate\Contracts\Database\Query\Builder;
 
 class DealCommissionService
 {
-    private CrmDealCommission $commission;
-
     private const MANAGER_PERCENT = 10;
     private const SENIORITY_MANAGER_PERCENT = 25;
     private const SENIORITY_MANAGER_INCREASED_PERCENT = 30;
     private const LEADER_PERCENT = 8;
     private const LEADER_INCREASED_PERCENT = 13;
+    private CrmDealCommission $commission;
 
     public function __construct(
         private readonly CrmDeal $deal
@@ -96,11 +95,11 @@ class DealCommissionService
     {
         // Если источник: любой из РОП
         if (in_array($this->deal->source_type, [
-                DealSourceType::AGENTS_ROP,
-                DealSourceType::DIRECT_ROP,
-                DealSourceType::RECOMMENDATIONS_ROP,
-                DealSourceType::TS_ROP,
-            ])) {
+            DealSourceType::AGENTS_ROP,
+            DealSourceType::DIRECT_ROP,
+            DealSourceType::RECOMMENDATIONS_ROP,
+            DealSourceType::TS_ROP,
+        ])) {
             return false;
         }
         // Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии,
@@ -129,8 +128,7 @@ class DealCommissionService
      */
     private function isEmptyAgentCommissionForFirstDeal(): bool
     {
-        foreach ($this->deal->dealAgents as $agent)
-        {
+        foreach ($this->deal->dealAgents as $agent) {
             /** @var CrmDeal $firstDeal */
             $firstDeal = $agent->deal()
                 ->with(['company'])
@@ -188,16 +186,6 @@ class DealCommissionService
     }
 
     /**
-     * Размер НДС, руб.
-     *
-     * @return float
-     */
-    private function getVatSum(): float
-    {
-        return $this->commission->price * ($this->commission->vat / 100);
-    }
-
-    /**
      * Стоимость услуг, без учета НДС
      *
      * @return float
@@ -205,5 +193,15 @@ class DealCommissionService
     private function getPrice(): float
     {
         return $this->commission->budget / (1 + ($this->commission->vat / 100));
+    }
+
+    /**
+     * Размер НДС, руб.
+     *
+     * @return float
+     */
+    private function getVatSum(): float
+    {
+        return $this->commission->price * ($this->commission->vat / 100);
     }
 }

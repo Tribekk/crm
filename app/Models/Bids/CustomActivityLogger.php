@@ -4,6 +4,7 @@ namespace App\Models\Bids;
 
 use App\Service\HttpUserAgent\Facades\HttpUserAgent;
 use App\Service\HttpUserAgent\MobileDetect;
+use Request;
 use Spatie\Activitylog\ActivityLogger;
 use Spatie\Activitylog\Contracts\Activity as ActivityContract;
 
@@ -26,7 +27,7 @@ class CustomActivityLogger extends ActivityLogger
 
         $detect = new MobileDetect();
 
-        $activity->ip = \Request::getClientIp();
+        $activity->ip = Request::getClientIp();
         $activity->device_os = HttpUserAgent::getOs();
         $activity->device_type = HttpUserAgent::getDeviceType();
         $activity->browser_name = $detect->getBrowserName();

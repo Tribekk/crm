@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Agent;
 
+use App\Models\AgentUser;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -13,7 +13,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Сокращенная информация о агенте
  *
- * @mixin \App\Models\AgentUser
+ * @mixin AgentUser
  *
  * @package App\Http\Resources\Agent
  * @author  yzen.dev
@@ -21,7 +21,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class AgentUserResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
@@ -34,5 +34,5 @@ class AgentUserResources extends JsonResource
             'fio' => $this->fio,
         ];
     }
-    
+
 }

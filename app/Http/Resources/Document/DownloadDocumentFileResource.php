@@ -21,6 +21,14 @@ class DownloadDocumentFileResource extends JsonResource
     }
 
     /**
+     * @return string
+     */
+    private function getPath(): string
+    {
+        return Storage::disk('local')->path($this->resource->path);
+    }
+
+    /**
      * @param $request
      *
      * @return array
@@ -32,14 +40,6 @@ class DownloadDocumentFileResource extends JsonResource
             'title' => $this->getTitle(),
             'mime' => $this->getMime(),
         ];
-    }
-
-    /**
-     * @return string
-     */
-    private function getPath(): string
-    {
-        return Storage::disk('local')->path($this->resource->path);
     }
 
     /**

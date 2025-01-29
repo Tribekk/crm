@@ -66,18 +66,6 @@ class LeadDTO implements Arrayable
     public string|null $COMMENTS = null;
 
     /**
-     * @return string
-     */
-    public function getHash(): string
-    {
-        $source = $this->UF_CRM_PRINCIPAL_INN
-            . $this->UF_CRM_PURCHASE_NUMBER
-            . $this->UF_CRM_BIDDING_LAW;
-
-        return md5($source);
-    }
-
-    /**
      * @return array
      */
     public function toArray(): array
@@ -90,6 +78,18 @@ class LeadDTO implements Arrayable
         }
 
         return (array)$this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getHash(): string
+    {
+        $source = $this->UF_CRM_PRINCIPAL_INN
+            . $this->UF_CRM_PURCHASE_NUMBER
+            . $this->UF_CRM_BIDDING_LAW;
+
+        return md5($source);
     }
 
     /**

@@ -6,8 +6,8 @@ declare(strict_types=1);
 namespace App\Source\FreeData\ZakupkiGovWeb;
 
 use Carbon\Carbon;
-use GuzzleHttp\Client;
-use PHPHtmlParser\Dom;
+use PHPHtmlParser\Dom\Node\HtmlNode;
+use stdClass;
 
 /**
  * Class ParserCustomerService
@@ -20,7 +20,8 @@ class ParserContractPageService
 
     public function __construct(
         private ZakupkiHttpClient $zakupkiHttpClient,
-    ) {
+    )
+    {
     }
 
 
@@ -28,7 +29,7 @@ class ParserContractPageService
     {
         $domPurchase = $this->zakupkiHttpClient->getDom($link);
 
-        $contract = new \stdClass();
+        $contract = new stdClass();
         $contract->link = $link;
 
         $parts = parse_url($link);
@@ -59,20 +60,20 @@ class ParserContractPageService
             $link = $link->find('a')[0];
             $titleLink = $link->innerhtml;
             $valueLink = self::HOST . $link->getAttribute('href');
-            if ($titleLink === 'Закупка'){
+            if ($titleLink === 'Закупка') {
                 $contract->purchaseLink = $valueLink;
             }
-            if ($titleLink === 'Заказчик'){
+            if ($titleLink === 'Заказчик') {
                 $contract->customerLink = $valueLink;
             }
-            if ($titleLink === 'Позиция плана-графика'){
+            if ($titleLink === 'Позиция плана-графика') {
                 $contract->planLink = $valueLink;
             }
         }
         $listInfo = $domPurchase->find('.blockInfo__section.section');
         foreach ($listInfo as $item) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $item->find('.section__title')[0];
             if ($titleBlock === null) {
                 continue;
@@ -80,7 +81,7 @@ class ParserContractPageService
 
             $title = trim($titleBlock->innerHtml);
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $valueBlock = $item->find('.section__info')[0];
             $value = html_entity_decode(trim($valueBlock->innerHtml));
 
@@ -115,7 +116,7 @@ class ParserContractPageService
             if ($title === 'Дата окончания исполнения контракта') {
                 preg_match('/^(\d\d\.\d\d\.\d\d\d\d)/', trim($value), $match);
                 $value = $match[1] ?? null;
-                $contract->dateEndContractExecution = Carbon::parse($value)->format('Y-m-d');;
+                $contract->dateEndContractExecution = Carbon::parse($value)->format('Y-m-d');
             }
             if ($title === 'Место поставки товара, выполнения работы или оказания услуги') {
                 $contract->placeServiceProvision = $value;
@@ -142,7 +143,7 @@ class ParserContractPageService
         $contract->suppliers = [];
         foreach ($blocks as $block) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $block->find('.blockInfo__title')[0];
             if ($titleBlock === null) {
                 continue;
@@ -176,7 +177,7 @@ class ParserContractPageService
 
                 $values = $block->find('tbody')[0]->find('tr.tableBlock__row');
                 foreach ($values as $row) {
-                    $supplier = new \stdClass();
+                    $supplier = new stdClass();
                     $columns = $row->find('td');
 
                     foreach ($keys as $i => $key) {
@@ -197,7 +198,7 @@ class ParserContractPageService
                             $supplierColumn = $columns->find('section');
                             foreach ($supplierColumn as $item) {
                                 $infoRow = $item->find('span');
-                                /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                                /** @var HtmlNode $title */
                                 $titleBlock = $infoRow[0];
 
                                 if ($titleBlock === null) {
@@ -206,7 +207,7 @@ class ParserContractPageService
 
                                 $title = $titleBlock->innerHtml;
 
-                                /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                                /** @var HtmlNode $title */
                                 $value = trim($infoRow[1]->innerHtml);
 
                                 if ($title === 'ИНН:') {
@@ -263,7 +264,7 @@ class ParserContractPageService
         $blocks = $objectsDom->find('.row.blockInfo');
         foreach ($blocks as $block) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $block->find('.blockInfo__title')[0];
             if ($titleBlock === null) {
                 continue;
@@ -304,7 +305,7 @@ class ParserContractPageService
                         continue;
                     }
 
-                    $object = new \stdClass();
+                    $object = new stdClass();
 
                     foreach ($keys as $i => $key) {
                         if ($key === 'okpd2') {

@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 class LeasingList extends AbstractList
 {
     /**
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function get(): Collection
     {
@@ -20,7 +20,7 @@ class LeasingList extends AbstractList
                 'dateFinish',
             ]
         );
-        
+
         return $list;
     }
 }

@@ -3,19 +3,19 @@
     <pipeline-branch
       v-if="activeUrlData"
       :activeUrl="activeUrl"
-      :root="true"
       :node="activeUrlData.debug.breadcrumbs.main"
+      :root="true"
     />
   </div>
 </template>
 
 <script>
-import { ProfilerService } from '../ProfilerService';
+import {ProfilerService} from '../ProfilerService';
 import PipelineBranch from './PipelineBranch.vue';
 
 export default {
   name: 'PipelineTab',
-  components: { PipelineBranch },
+  components: {PipelineBranch},
   props: {
     activeUrl: {
       default: null,

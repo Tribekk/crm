@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace App\Source\Kontur\DTO;
 
+use DateTime;
+
 class CompanyIndividualDTO
 {
     public ?string $fio;
     public ?string $position;
     public ?string $inn;
-    public ?\DateTime $date;
-    public ?\DateTime $firstDate;
-    
+    public ?DateTime $date;
+    public ?DateTime $firstDate;
+
     /**
      * Привести к классу CompanyIndividualDTO
      *
@@ -25,7 +27,7 @@ class CompanyIndividualDTO
         $this->date = $args['date'] ?? null;
         $this->firstDate = $args['firstDate'] ?? null;
     }
-    
+
     /**
      * @return bool
      */
@@ -33,7 +35,7 @@ class CompanyIndividualDTO
     {
         return empty($this->fio);
     }
-    
+
     /**
      * @return array
      */
@@ -41,5 +43,5 @@ class CompanyIndividualDTO
     {
         return (array)$this;
     }
-    
+
 }

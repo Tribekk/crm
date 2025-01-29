@@ -2,13 +2,15 @@
 
 namespace App\Http\Resources\AgentAct;
 
-use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\Curator\CuratorResources;
+use App\Models\AgentUser;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Class AgentPartialResource
  *
- * @mixin \App\Models\AgentUser
+ * @mixin AgentUser
  *
  * @package App\Http\Resources\AgentAct
  */
@@ -17,7 +19,8 @@ class AgentPartialResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param Request $request
+     *
      * @return array
      */
     public function toArray($request)

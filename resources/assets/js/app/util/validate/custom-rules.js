@@ -6,7 +6,7 @@ import differenceInYears from 'date-fns/differenceInYears';
  * @type {{params: string[], message: string, validate: (function(*, {min: *, max: *}): *)}}
  */
 const passwordLength = {
-  validate: (value, { min, max }) => {
+  validate: (value, {min, max}) => {
     const length = value.length
     return length >= min && length <= max
   },
@@ -18,7 +18,7 @@ const passwordLength = {
  * @type {{params: string[], message: string, validate: (function(*, {password: *}): boolean)}}
  */
 const passwordConfirmation = {
-  validate: (value, { password }) => {
+  validate: (value, {password}) => {
     return value === password
   },
   params: ['password'],
@@ -90,14 +90,14 @@ const isVerifiedAddress = {
 
 const notEmptyShare = {
   validate: value => {
-    return !!parseFloat(value); 
+    return !!parseFloat(value);
   }
 }
 
 /**
  * Динамическое правило, должно всегда возвращать false,
- * тк оно включается только при первышении суммы доли 
- * 
+ * тк оно включается только при первышении суммы доли
+ *
  * @type {{validate: (function(): boolean)}}
  */
 const shareholdersShareSumValid = {
@@ -127,7 +127,7 @@ const validAssetsAndObligations = {
     if (targetValue === undefined) {
       return true;
     }
-    return Math.abs(value - targetValue) <= 2 ;
+    return Math.abs(value - targetValue) <= 2;
   },
 }
 
@@ -142,7 +142,7 @@ const phoneWithoutMultiRepetitions = {
 
 /**
  * Проверяем не состоит ли ИНН из повторяющихся символов
- * 
+ *
  * @type {{validate: ((function(*): (boolean|boolean))|*)}}
  */
 const validInn = {
@@ -170,8 +170,8 @@ const validPhone = {
  */
 const validContactName = {
   validate: value => {
-      value = String(value).trim();
-      return /^[а-яё -]+$/i.test(value) && /\s/.test(value);
+    value = String(value).trim();
+    return /^[а-яё -]+$/i.test(value) && /\s/.test(value);
   }
 }
 

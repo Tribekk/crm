@@ -11,14 +11,14 @@ use Illuminate\Support\Facades\Facade;
  * @method static string make(string $content)
  * @method static string makeFromFile(string $path)  - $path - абсолютый путь до файла
  *
- * @see \App\Service\Ecp\Hash
+ * @see     \App\Service\Ecp\Hash
  *
  * @package App\Service\Ecp\Facades
  */
 class EcpHash extends Facade
 {
     /**
-     * @return \App\Service\Ecp\Fakes\HashFake
+     * @return HashFake
      */
     public static function fake(): HashFake
     {

@@ -5,9 +5,9 @@ declare(strict_types=1);
 
 namespace App\Source\FreeData\ZakupkiGovWeb;
 
-use Carbon\Carbon;
 use GuzzleHttp\Client;
 use PHPHtmlParser\Dom;
+use Throwable;
 
 /**
  * Class ZakupkiHttpClient
@@ -44,7 +44,7 @@ class ZakupkiHttpClient
             $dom->loadStr($response);
 
             return $dom;
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             return null;
         }
     }

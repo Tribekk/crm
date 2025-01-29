@@ -12,6 +12,8 @@ abstract class AnonymousAdapter
         'extended_bid' => 'extended',
     ];
 
+    abstract public function apply(Collection $fields): Collection;
+
     /**
      *
      * @param string $name
@@ -27,7 +29,5 @@ abstract class AnonymousAdapter
         }
         return $convertedName;
     }
-
-    abstract public function apply(Collection $fields): Collection;
 
 }

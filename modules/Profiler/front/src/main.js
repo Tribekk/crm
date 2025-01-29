@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import App from './App.vue'
-import { ProfilerService } from '@/components/ProfilerService';
+import {ProfilerService} from '@/components/ProfilerService';
 
 Vue.config.productionTip = false
 window.profiler = new ProfilerService();

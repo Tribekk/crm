@@ -2,8 +2,6 @@
 
 namespace App\Enums;
 
-use MyCLabs\Enum\Enum;
-
 /**
  * Срочность доставки
  *
@@ -18,10 +16,10 @@ class DeliveryUrgencyEnum extends AbstractEnum
 {
     /** @var int Обычная */
     public const REGULAR = 'REGULAR';
-    
+
     /** @var int Срочная */
     public const HIGH = 'HIGH';
-    
+
     protected static array $texts = [
         self::REGULAR => 'Обычная',
         self::HIGH => 'Срочная',

@@ -248,7 +248,7 @@ class FreeScoring
                     ];
                 }
             }
-        };
+        }
         $item['status'] = $badRequest === false ? (empty($badDirectors) ? 'OK' : 'BAD') : 'WARNING';
         $item['info'] = $badRequest === false ? (empty($badDirectors) ? 'Нет' : 'Обнаружена') : 'Недостаточно данных';
         $item['payload'] = [
@@ -256,7 +256,6 @@ class FreeScoring
             'list' => $badDirectors
         ];
         $report[] = $item;
-
 
 
         $item = [];
@@ -277,7 +276,7 @@ class FreeScoring
                     ];
                 }
             }
-        };
+        }
         $item['status'] = $badRequest === false ? (empty($badDirectors) ? 'OK' : 'BAD') : 'WARNING';
         $item['info'] = $badRequest === false ? (empty($badDirectors) ? 'Нет' : 'Обнаружена') : 'Недостаточно данных';
         $item['payload'] = [
@@ -287,33 +286,33 @@ class FreeScoring
         $report[] = $item;
 
 
-         $item = [];
-         $item['title'] = 'ФИО руководителей были найдены в реестре дисквалифицированных лиц';
-         $badDirectors = [];
-         $badRequest = false;
-         foreach ($data['card']->directors as $director) {
-             $nalogService = new ServiceNalogSource();
-             $d = $nalogService->check($director->inn);
-             if ($d === null) {
-                 $badRequest = true;
-             }
-             if ($d !== null && $d) {
-                 $badDirectors[] = [
-                     'type' => $director->type,
-                     'fio' => $director->fio,
-                     'position' => $director->position,
-                     'country' => $director->country ?? null,
-                     'link' => 'https://service.nalog.ru/disqualified.do#query=' . $director->inn,
-                 ];
-             }
-         }
-         $item['status'] = $badRequest === false ? (empty($badDirectors) ? 'OK' : 'BAD') : 'WARNING';
-         $item['info'] = $badRequest === false ? (empty($badDirectors) ? 'Нет' : 'Обнаружена') : 'Недостаточно данных';
+        $item = [];
+        $item['title'] = 'ФИО руководителей были найдены в реестре дисквалифицированных лиц';
+        $badDirectors = [];
+        $badRequest = false;
+        foreach ($data['card']->directors as $director) {
+            $nalogService = new ServiceNalogSource();
+            $d = $nalogService->check($director->inn);
+            if ($d === null) {
+                $badRequest = true;
+            }
+            if ($d !== null && $d) {
+                $badDirectors[] = [
+                    'type' => $director->type,
+                    'fio' => $director->fio,
+                    'position' => $director->position,
+                    'country' => $director->country ?? null,
+                    'link' => 'https://service.nalog.ru/disqualified.do#query=' . $director->inn,
+                ];
+            }
+        }
+        $item['status'] = $badRequest === false ? (empty($badDirectors) ? 'OK' : 'BAD') : 'WARNING';
+        $item['info'] = $badRequest === false ? (empty($badDirectors) ? 'Нет' : 'Обнаружена') : 'Недостаточно данных';
         $item['payload'] = [
             'type' => 'founderList',
             'list' => $badDirectors
         ];
-         $report[] = $item;
+        $report[] = $item;
 
 
         $item = [];
@@ -401,7 +400,6 @@ class FreeScoring
             $item['info'] = $data['financial']->code_1300 >= 0 ? 'Входит' : 'Не входит';
             $item['payload'] = $data['financial']->code_1300;
             $report[] = $item;
-
 
 
             $item = [];

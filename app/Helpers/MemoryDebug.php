@@ -12,14 +12,13 @@ namespace App\Helpers;
  */
 class MemoryDebug
 {
+    /** @var self */
+    private static $_instance;
     /**
      * @var int
      */
     public int $startMemory = 0;
-    
-    /** @var self */
-    private static $_instance;
-    
+
     /**
      * MemoryDebug constructor.
      */
@@ -27,20 +26,7 @@ class MemoryDebug
     {
         $this->startMemory = memory_get_usage();
     }
-    
-    
-    /**
-     * @return \App\Helpers\MemoryDebug
-     */
-    public static function getInstance(): MemoryDebug
-    {
-        if (self::$_instance === null) {
-            self::$_instance = new self();
-        }
-        
-        return self::$_instance;
-    }
-    
+
     /**
      * @return string
      */
@@ -48,7 +34,7 @@ class MemoryDebug
     {
         return self::formatBytes(memory_get_usage() - self::getInstance()->startMemory);
     }
-    
+
     /**
      * @param int $bytes
      *
@@ -58,5 +44,17 @@ class MemoryDebug
     {
         $unit = ['b', 'kb', 'mb', 'gb', 'tb', 'pb'];
         return @round($bytes / pow(1024, ($i = floor(log($bytes, 1024)))), 2) . ' ' . $unit[$i];
+    }
+
+    /**
+     * @return MemoryDebug
+     */
+    public static function getInstance(): MemoryDebug
+    {
+        if (self::$_instance === null) {
+            self::$_instance = new self();
+        }
+
+        return self::$_instance;
     }
 }

@@ -2,17 +2,17 @@
 
 namespace App\Service\Act;
 
-use Carbon\Carbon;
-use App\Models\Bids\Bid;
-use App\Models\AgentUser;
 use App\Enums\BidStatusEnum;
-use ClassTransformer\Exceptions\ClassNotFoundException;
-use Illuminate\Support\Collection;
-use ClassTransformer\ClassTransformer;
+use App\Models\AgentUser;
+use App\Models\Bids\Bid;
 use App\Service\Act\DTO\BidDTO;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Builder;
 use App\Service\Act\DTO\StatisticsDTO;
+use Carbon\Carbon;
+use ClassTransformer\ClassTransformer;
+use ClassTransformer\Exceptions\ClassNotFoundException;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class AgentDataSource
@@ -32,7 +32,8 @@ class AgentDataSource
      */
     public function __construct(
         public AgentUser $agent,
-    ) {
+    )
+    {
     }
 
     /**
@@ -87,6 +88,32 @@ class AgentDataSource
     public function hasReleasedBids(): bool
     {
         return $this->makeBidsQuery()->exists();
+    }
+
+    /**
+     * @return Builder
+     */
+    private function makeBidsQuery(): Builder
+    {
+        return Bid::query()
+            ->join('extended_bids as eb', 'eb.bid_id', '=', 'bids.id')
+            ->leftJoin('bid_offers as offer', function ($query) {
+                $query->on('offer.bid_id', '=', 'bids.id')
+                    ->on('offer.updated_at', '=',
+                        DB::raw('(select max(updated_at) from bid_offers where bid_offers.bid_id = offer.bid_id)'))
+                    ->where('offer.is_selected', true);
+            })
+            ->leftJoin('directory_banks as bank', function ($join) {
+                $join->on(
+                    DB::raw("bank.id::uuid"),
+                    DB::raw("offer.bank_id::uuid")
+                );
+            })
+            ->leftJoin('entity_users', 'entity_users.user_id', '=', 'bids.user_id')
+            ->leftJoin('bid_meta', 'bid_meta.bid_id', '=', 'bids.id')
+            ->where('bids.user_id', '=', $this->agent->user_id)
+            ->whereBetween('eb.release_date', [$this->from, $this->to])
+            ->whereIn('bids.status', BidStatusEnum::releaseStatuses());
     }
 
     /**
@@ -156,31 +183,5 @@ class AgentDataSource
                 $data['tariff_value'] = (float)$data['tariff_value'];
                 return ClassTransformer::transform(BidDTO::class, $data);
             });
-    }
-
-    /**
-     * @return Builder
-     */
-    private function makeBidsQuery(): Builder
-    {
-        return Bid::query()
-            ->join('extended_bids as eb', 'eb.bid_id', '=', 'bids.id')
-            ->leftJoin('bid_offers as offer', function ($query) {
-                $query->on('offer.bid_id', '=', 'bids.id')
-                    ->on('offer.updated_at', '=',
-                        DB::raw('(select max(updated_at) from bid_offers where bid_offers.bid_id = offer.bid_id)'))
-                    ->where('offer.is_selected', true);
-            })
-            ->leftJoin('directory_banks as bank', function ($join) {
-                $join->on(
-                    DB::raw("bank.id::uuid"),
-                    DB::raw("offer.bank_id::uuid")
-                );
-            })
-            ->leftJoin('entity_users', 'entity_users.user_id', '=', 'bids.user_id')
-            ->leftJoin('bid_meta', 'bid_meta.bid_id', '=', 'bids.id')
-            ->where('bids.user_id', '=', $this->agent->user_id)
-            ->whereBetween('eb.release_date', [$this->from, $this->to])
-            ->whereIn('bids.status', BidStatusEnum::releaseStatuses());
     }
 }

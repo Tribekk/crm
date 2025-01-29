@@ -1,7 +1,9 @@
 @component('mail::layout')
     @slot('header')
         @component('mail::header')
-            @slot('url'){{ config('app.url') }}@endslot
+            @slot('url')
+                {{ config('app.url') }}
+            @endslot
         @endcomponent
     @endslot
     @slot('body')
@@ -11,10 +13,18 @@
     @endslot
     @slot('footer')
         @component('mail::footer')
-            @slot('contactPhone'){{ $contactPhone }}@endslot
-            @slot('contactEmail'){{ $contactEmail }}@endslot
-            @slot('contactPosition'){{ $contactPosition }}@endslot
-            @slot('contactFio'){{ $contactFio }}@endslot
+            @slot('contactPhone')
+                {{ $contactPhone }}
+            @endslot
+            @slot('contactEmail')
+                {{ $contactEmail }}
+            @endslot
+            @slot('contactPosition')
+                {{ $contactPosition }}
+            @endslot
+            @slot('contactFio')
+                {{ $contactFio }}
+            @endslot
         @endcomponent
     @endslot
 @endcomponent

@@ -2,20 +2,20 @@
 
 namespace App\Repository\Agent;
 
+use App\Models\AgentSubUser;
+use App\Models\AgentUser;
+use App\Models\User;
+use App\Repository\BaseAbstract;
 use DateTime;
 use DateTimeZone;
-use App\Models\Bids\Bid;
-use App\Models\User;
-use App\Models\AgentUser;
-use App\Models\AgentSubUser;
-use App\Repository\BaseAbstract;
+use Exception;
 
 class AgentRepository extends BaseAbstract
 {
     /**
      * AgentRepository constructor.
      *
-     * @param null|\App\Models\AgentUser $agent
+     * @param null|AgentUser $agent
      */
     public function __construct(AgentUser $agent = null)
     {
@@ -29,7 +29,7 @@ class AgentRepository extends BaseAbstract
      * @param int $userId
      *
      * @return array[]
-     * @throws \Exception
+     * @throws Exception
      */
     public function getAgentInfoByUserId(int $userId): array
     {

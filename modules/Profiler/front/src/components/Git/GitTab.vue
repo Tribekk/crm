@@ -1,6 +1,7 @@
 <template>
   <div v-if="activeUrl !== null" class="http-data">
-    <a :href="'https://git.tag24.ru/tag/assist24/-/tree/'+activeUrlData.debug.git.branch" class="git-row" target="_blank">
+    <a :href="'https://git.tag24.ru/tag/assist24/-/tree/'+activeUrlData.debug.git.branch" class="git-row"
+       target="_blank">
       <div class="git-row-title">Branch</div>
       <div class="git-row-value">{{ activeUrlData.debug.git.branch }}</div>
     </a>
@@ -16,7 +17,7 @@
 </template>
 
 <script>
-import { ProfilerService } from '../ProfilerService';
+import {ProfilerService} from '../ProfilerService';
 
 export default {
   name: 'GitTab',
@@ -34,7 +35,7 @@ export default {
     activeUrlData() {
       return this.profiler.httpRequests[this.activeUrl];
     },
-    
+
   },
 };
 </script>
@@ -50,15 +51,16 @@ export default {
   display: flex;
   margin-top: 15px;
   text-decoration: none;
-  &:hover{
+
+  &:hover {
     background-color: rgba(91, 134, 247, 0.6);
   }
-  
+
   .git-row-title {
     color: #adadad;
     width: 150px;
   }
-  
+
   .git-row-value {
   }
 }

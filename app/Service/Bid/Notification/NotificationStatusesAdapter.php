@@ -15,7 +15,7 @@ class NotificationStatusesAdapter
 
     /**
      * Возвращает одномерный массив со статусами
-     * 
+     *
      * @return array
      */
     public function apply(): array

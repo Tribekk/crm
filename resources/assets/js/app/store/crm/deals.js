@@ -24,19 +24,16 @@ export default {
   },
   actions: {
     loadDealsForBoard({commit}, {boardId, filter}) {
-      return CrmService.getDealsForBoard(boardId, filter)
-        .then(deals => commit('fillDeals', deals))
+      return CrmService.getDealsForBoard(boardId, filter).then(deals => commit('fillDeals', deals))
     },
     loadDeals({commit}, {filter, page, limit}) {
-      return CrmService.getDeals(filter, page, limit)
-        .then(response => {
-          commit('fillDeals', response.items)
-          return response
-        })
+      return CrmService.getDeals(filter, page, limit).then(response => {
+        commit('fillDeals', response.items)
+        return response
+      })
     },
     loadBoard({commit}, boardId) {
-      return CrmService.getBoard(boardId)
-        .then(boards => commit('fillBoard', boards))
+      return CrmService.getBoard(boardId).then(boards => commit('fillBoard', boards))
     },
   }
 }

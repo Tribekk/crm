@@ -1,25 +1,25 @@
 <template>
   <div class="yo-control yo-date">
     <slot>
-      <label v-if="label" v-html="label" :for="fieldId"></label>
+      <label v-if="label" :for="fieldId" v-html="label"></label>
     </slot>
     <yo-date-picker
-      v-model="model"
-      v-bind="$attrs"
-      @focus="() => $emit('focus')"
-      @blur="() => $emit('blur')"
       :id="fieldId"
+      v-model="model"
       :customClass="{'_error' : this.hasErrors}"
       :disabled="disabled"
       :format="format"
       :placeholder="finalPlaceholder"
+      v-bind="$attrs"
+      @blur="() => $emit('blur')"
+      @focus="() => $emit('focus')"
     />
   </div>
 </template>
 
 <script>
 import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 
 export default {
   name: "YoDate",

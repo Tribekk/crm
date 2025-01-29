@@ -10,8 +10,8 @@ use Illuminate\Foundation\Http\FormRequest;
  * Class CompanyRequest
  *
  * @property-read integer|null $per_page
- * @property-read string|null $cursor
- * @property-read array|null $filter
+ * @property-read string|null  $cursor
+ * @property-read array|null   $filter
  */
 class CompanyRequest extends FormRequest
 {

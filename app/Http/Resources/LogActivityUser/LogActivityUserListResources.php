@@ -4,24 +4,26 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\LogActivityUser;
 
-use App\Helpers\Helper;
+use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * Class LogActivityUserListResources
  *
  * Список заявок
  *
- * @mixin \App\Models\User
- * @mixin \Illuminate\Pagination\LengthAwarePaginator
+ * @mixin User
+ * @mixin LengthAwarePaginator
  *
  * @package App\Http\Resources
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class LogActivityUserListResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
@@ -29,11 +31,11 @@ class LogActivityUserListResources extends JsonResource
     {
         return [
             'currentPage' => $this->currentPage(),
-            'lastPage' =>  $this->lastPage(),
+            'lastPage' => $this->lastPage(),
             'total' => $this->total(),
             'itemsPerPage' => $this->perPage(),
             'items' => LogActivityUserResources::collection($this->getCollection()),
         ];
     }
-    
+
 }

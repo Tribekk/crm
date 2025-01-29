@@ -10,7 +10,7 @@ class ShareDTO
     public ?float $percentagePlain;
     public ?float $percentageNominator;
     public ?float $percentageDenominator;
-    
+
     /**
      * Привести к классу ShareDTO
      *
@@ -27,7 +27,7 @@ class ShareDTO
         $this->percentageNominator = $args->percentageNominator ?? null;
         $this->percentageDenominator = $args->percentageDenominator ?? null;
     }
-    
+
     /**
      * @return array
      */

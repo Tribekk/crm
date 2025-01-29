@@ -32,7 +32,7 @@ class CreateSubAgentRequest extends FormRequest
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')],
             'password' => 'required|string|min:6',
             'passwordConfirmation' => 'required|string|min:6|same:password',
-            'accessType' => ['required','numeric',Rule::in([0,1,2])],
+            'accessType' => ['required', 'numeric', Rule::in([0, 1, 2])],
             'hasSetEmployeeToBid' => 'required|bool',
             'hasCreateBid' => 'required|bool',
             'hasRewardEdit' => 'required|bool',

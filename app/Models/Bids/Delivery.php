@@ -2,19 +2,19 @@
 
 namespace App\Models\Bids;
 
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use App\Models\Base\Address;
-use App\Enums\DeliveryTypeEnum;
 use App\Enums\DeliveryStateEnum;
+use App\Enums\DeliveryTypeEnum;
 use App\Enums\DeliveryUrgencyEnum;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\Base\Address;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Delivery\CastState;
 use App\Models\Casts\Delivery\CastType;
 use App\Models\Casts\Delivery\CastUrgency;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Ramsey\Uuid\Uuid;
 
 /**

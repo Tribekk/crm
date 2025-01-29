@@ -27,5 +27,5 @@ class Share extends AbstractStructure
         }
         parent::__construct($data);
     }
-    
+
 }

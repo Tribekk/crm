@@ -15,7 +15,7 @@
           <div class="col-12 mt-2">
             <div class="form-group">
               <label for="lastName">Наименование</label>
-              <input v-model="role.name" type="text" class="form-control" autocomplete="off">
+              <input v-model="role.name" autocomplete="off" class="form-control" type="text">
             </div>
           </div>
           <div class="col-12 mt-2">
@@ -26,9 +26,9 @@
           <div class="col-12 mt-2">
             <button
               v-for="(items, section) in permissionSections"
+              :class="{'btn-outline-secondary': section !== currentSection, 'btn-primary': section === currentSection}"
               class="btn mr-1 mb-1"
               @click="setSection(section)"
-              :class="{'btn-outline-secondary': section !== currentSection, 'btn-primary': section === currentSection}"
             >
               {{ section }}
             </button>
@@ -37,19 +37,19 @@
             <div class="row">
               <div v-for="permission in permissions" :key="permission.id" class="col-12 col-md-6 mt-2">
                 <input
-                  v-model="role.permissions"
                   :id="`permission-${permission.id}`"
+                  v-model="role.permissions"
                   :value="permission.id"
-                  type="checkbox"
                   class="switch"
+                  type="checkbox"
                 >
                 <label :for="`permission-${permission.id}`">{{ permission.title }}</label>
               </div>
             </div>
           </div>
           <div class="col-12 mt-4 text-right">
-            <button @click="save" class="btn btn-primary mr-2">Сохранить</button>
-            <button @click="reset" class="btn">Отмена</button>
+            <button class="btn btn-primary mr-2" @click="save">Сохранить</button>
+            <button class="btn" @click="reset">Отмена</button>
           </div>
         </div>
       </div>

@@ -4,35 +4,37 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\News;
 
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * Class NewsListResources
  *
  * Список новостей
  *
- * @mixin \Illuminate\Pagination\LengthAwarePaginator
+ * @mixin LengthAwarePaginator
  *
  * @package App\Http\Resources
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class NewsListResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
     public function toArray($request): array
     {
-       
+
         return [
             'currentPage' => $this->currentPage(),
-            'lastPage' =>  $this->lastPage(),
+            'lastPage' => $this->lastPage(),
             'total' => $this->total(),
             'itemsPerPage' => $this->perPage(),
             'items' => NewsListItemResources::collection($this->getCollection())
         ];
     }
-    
+
 }

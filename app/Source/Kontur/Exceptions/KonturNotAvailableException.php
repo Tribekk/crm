@@ -15,7 +15,7 @@ class KonturNotAvailableException extends Exception
      * @var mixed|string
      */
     public $message;
-    
+
     /**
      * KonturNotAvailableException constructor.
      *
@@ -25,5 +25,5 @@ class KonturNotAvailableException extends Exception
     {
         $this->message = $message ?? "Не удалось получить данные из Контура";
     }
-    
+
 }

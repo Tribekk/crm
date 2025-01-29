@@ -2,8 +2,8 @@
 
 namespace App\Models\Casts\Delivery;
 
-use App\Models\Casts\Contracts\AbstractCastEnum;
 use App\Enums\DeliveryTypeEnum;
+use App\Models\Casts\Contracts\AbstractCastEnum;
 
 class CastType extends AbstractCastEnum
 {

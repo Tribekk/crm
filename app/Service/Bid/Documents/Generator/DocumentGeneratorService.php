@@ -96,13 +96,19 @@ class DocumentGeneratorService
     }
 
     /**
-     * @param string $field
+     * Обработать все поля документа
      *
-     * @return void
+     * @return DocumentGeneratorService
      */
-    private function setField(string $field): void
+    public function generate(): DocumentGeneratorService
     {
-        $this->templateProcessor->setValue($field, $this->fieldsMap->getField($field));
+        foreach ($this->blocks as $block => $fields) {
+            $this->setBlock($block);
+        }
+        foreach ($this->fields as $field) {
+            $this->setField($field);
+        }
+        return $this;
     }
 
     /**
@@ -121,19 +127,13 @@ class DocumentGeneratorService
     }
 
     /**
-     * Обработать все поля документа
+     * @param string $field
      *
-     * @return DocumentGeneratorService
+     * @return void
      */
-    public function generate(): DocumentGeneratorService
+    private function setField(string $field): void
     {
-        foreach ($this->blocks as $block => $fields) {
-            $this->setBlock($block);
-        }
-        foreach ($this->fields as $field) {
-            $this->setField($field);
-        }
-        return $this;
+        $this->templateProcessor->setValue($field, $this->fieldsMap->getField($field));
     }
 
     /**

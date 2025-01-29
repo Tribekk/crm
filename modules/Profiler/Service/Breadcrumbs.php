@@ -6,7 +6,7 @@ namespace Modules\Profiler\Service;
 
 use Illuminate\Support\Arr;
 use Modules\Profiler\Service\Processors\MemoryProcessor;
-use function \count;
+use function count;
 
 /**
  * Class Breadcrumbs
@@ -16,20 +16,18 @@ use function \count;
 final class Breadcrumbs
 {
     /**
+     * @var Breadcrumbs|null
+     */
+    private static $instance;
+    /**
      * Breadcrumbs of current execution
      *
      * @var array<mixed>
      */
     private $breadcrumbs = [
     ];
-    
-    /**
-     * @var Breadcrumbs|null
-     */
-    private static $instance;
-    
     private $currentBranch = 'main';
-    
+
     public function __construct()
     {
         $this->breadcrumbs = [
@@ -48,21 +46,7 @@ final class Breadcrumbs
             ],
         ];
     }
-    
-    /**
-     * Get current instance
-     *
-     * @return Breadcrumbs
-     */
-    public static function getInstance(): Breadcrumbs
-    {
-        if (static::$instance === null) {
-            static::$instance = new static();
-        }
-        
-        return static::$instance;
-    }
-    
+
     /**
      * Add info in breadcrumbs
      *
@@ -78,7 +62,7 @@ final class Breadcrumbs
             $insertData['startTime'] = microtime(true);
         }
         $insertData['time'] = microtime(true) - $insertData['startTime'];
-        
+
         if (isset($data['type'])) {
             if ($data['type'] === 'sql') {
                 $insertData['stats']['sql']++;
@@ -87,15 +71,29 @@ final class Breadcrumbs
                 $insertData['stats']['http']++;
             }
         }
-        
+
         Arr::set(self::getInstance()->breadcrumbs, self::getInstance()->currentBranch, $insertData);
         return self::getInstance();
     }
-    
+
+    /**
+     * Get current instance
+     *
+     * @return Breadcrumbs
+     */
+    public static function getInstance(): Breadcrumbs
+    {
+        if (static::$instance === null) {
+            static::$instance = new static();
+        }
+
+        return static::$instance;
+    }
+
     /**
      * Add info in breadcrumbs
      *
-     * @param $title
+     * @param      $title
      * @param bool $node
      *
      * @return Breadcrumbs
@@ -124,30 +122,7 @@ final class Breadcrumbs
         self::getInstance()->currentBranch = self::getInstance()->currentBranch . '.breadcrumbs.' . $index;
         return self::getInstance();
     }
-    
-    public static function closeCurrentBranch(): Breadcrumbs
-    {
-        $closeSection = Arr::get(self::getInstance()->breadcrumbs, self::getInstance()->currentBranch);
-        $closeSection['time'] = microtime(true) - $closeSection['startTime'];
-        
-        $closeSection['memory'] = memory_get_peak_usage() - $closeSection['startMemory'];
-        $closeSection['memory'] = MemoryProcessor::formatBytes($closeSection['memory']);
-        Arr::set(self::getInstance()->breadcrumbs, self::getInstance()->currentBranch, $closeSection);
-        
-        $path = explode('.', self::getInstance()->currentBranch);
-        array_pop($path);
-        array_pop($path);
-        self::getInstance()->currentBranch = implode('.', $path);
-        
-        $insertData = Arr::get(self::getInstance()->breadcrumbs, self::getInstance()->currentBranch);
-        $insertData['stats']['sql'] += $closeSection['stats']['sql'];
-        $insertData['stats']['http'] += $closeSection['stats']['http'];
-        $insertData['time'] = microtime(true) - $insertData['startTime'];
-        Arr::set(self::getInstance()->breadcrumbs, self::getInstance()->currentBranch, $insertData);
-        
-        return self::getInstance();
-    }
-    
+
     /**
      * Get all breadcrumbs
      *
@@ -156,17 +131,40 @@ final class Breadcrumbs
     public static function getBreadcrumbs(): array
     {
         self::getInstance()->breadcrumbs['main']['time'] = microtime(true) - self::getInstance()->breadcrumbs['main']['startTime'];
-        
+
         self::getInstance()->breadcrumbs['main']['memory'] = MemoryProcessor::formatBytes(
             memory_get_peak_usage() - self::getInstance()->breadcrumbs['main']['startMemory']
         );
-        
-        if (self::getInstance()->currentBranch){
-            while (self::getInstance()->currentBranch !=='main'){
+
+        if (self::getInstance()->currentBranch) {
+            while (self::getInstance()->currentBranch !== 'main') {
                 self::closeCurrentBranch();
             }
         }
-        
+
         return self::getInstance()->breadcrumbs;
+    }
+
+    public static function closeCurrentBranch(): Breadcrumbs
+    {
+        $closeSection = Arr::get(self::getInstance()->breadcrumbs, self::getInstance()->currentBranch);
+        $closeSection['time'] = microtime(true) - $closeSection['startTime'];
+
+        $closeSection['memory'] = memory_get_peak_usage() - $closeSection['startMemory'];
+        $closeSection['memory'] = MemoryProcessor::formatBytes($closeSection['memory']);
+        Arr::set(self::getInstance()->breadcrumbs, self::getInstance()->currentBranch, $closeSection);
+
+        $path = explode('.', self::getInstance()->currentBranch);
+        array_pop($path);
+        array_pop($path);
+        self::getInstance()->currentBranch = implode('.', $path);
+
+        $insertData = Arr::get(self::getInstance()->breadcrumbs, self::getInstance()->currentBranch);
+        $insertData['stats']['sql'] += $closeSection['stats']['sql'];
+        $insertData['stats']['http'] += $closeSection['stats']['http'];
+        $insertData['time'] = microtime(true) - $insertData['startTime'];
+        Arr::set(self::getInstance()->breadcrumbs, self::getInstance()->currentBranch, $insertData);
+
+        return self::getInstance();
     }
 }

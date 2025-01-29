@@ -6,8 +6,8 @@ declare(strict_types=1);
 namespace App\Source\FreeData\ZakupkiGovWeb;
 
 use Carbon\Carbon;
-use GuzzleHttp\Client;
-use PHPHtmlParser\Dom;
+use PHPHtmlParser\Dom\Node\HtmlNode;
+use stdClass;
 
 /**
  * Class ParserCustomerService
@@ -20,7 +20,8 @@ class ParserRnpCardPageService
 
     public function __construct(
         private ZakupkiHttpClient $zakupkiHttpClient,
-    ) {
+    )
+    {
     }
 
 
@@ -28,7 +29,7 @@ class ParserRnpCardPageService
     {
         $domPurchase = $this->zakupkiHttpClient->getDom($link);
 
-        $rnp = new \stdClass();
+        $rnp = new stdClass();
         $rnp->link = $link;
 
         $parts = parse_url($link);
@@ -41,7 +42,7 @@ class ParserRnpCardPageService
         if (trim($titleDom->innerhtml) === 'Превышен лимит времени ожидания.') {
             return null;
         }
-        $rnp->entity = new \stdClass();
+        $rnp->entity = new stdClass();
 
 
         //
@@ -49,11 +50,11 @@ class ParserRnpCardPageService
 
         foreach ($listInfo as $item) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $item->find('.cardMainInfo__title')[0];
             $title = trim($titleBlock->innerHtml);
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $valueBlock = $item->find('.cardMainInfo__content')[0];
             $value = trim($valueBlock->innerHtml);
 
@@ -76,7 +77,7 @@ class ParserRnpCardPageService
         $listInfo = $domPurchase->find('.blockInfo__section.section');
         foreach ($listInfo as $item) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $item->find('.section__title')[0];
             if ($titleBlock === null) {
                 continue;
@@ -84,7 +85,7 @@ class ParserRnpCardPageService
 
             $title = trim($titleBlock->innerHtml);
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $valueBlock = $item->find('.section__info')[0];
             $value = trim($valueBlock->innerHtml);
 
@@ -118,7 +119,7 @@ class ParserRnpCardPageService
             }
 
             if ($title === 'Дата включения сведений в РНП 44-ФЗ') {
-                $rnp->dateInclusion = Carbon::parse($value)->format('Y-m-d');;
+                $rnp->dateInclusion = Carbon::parse($value)->format('Y-m-d');
             }
 
             if ($title === 'Статус записи') {
@@ -126,7 +127,7 @@ class ParserRnpCardPageService
             }
 
             if ($title === 'Дата исключения') {
-                $rnp->dateExclusion = Carbon::parse($value)->format('Y-m-d');;
+                $rnp->dateExclusion = Carbon::parse($value)->format('Y-m-d');
             }
         }
 
@@ -135,7 +136,7 @@ class ParserRnpCardPageService
         $rnp->entity->peoples = [];
         foreach ($blocks as $block) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $block->find('.blockInfo__title')[0];
             if ($titleBlock === null) {
                 continue;
@@ -161,7 +162,7 @@ class ParserRnpCardPageService
                 $values = $block->find('tbody')[0]->find('tr.tableBlock__row');
                 foreach ($values as $row) {
                     $columns = $row->find('td');
-                    $object = new \stdClass();
+                    $object = new stdClass();
                     foreach ($keys as $i => $key) {
                         $object->{$key} = trim($columns[$i]->innerhtml);
                     }

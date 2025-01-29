@@ -2,8 +2,8 @@
 
 namespace App\Service\Bid;
 
-use App\Enums\BidTagsEnum;
 use App\Enums\BidStatusEnum;
+use App\Enums\BidTagsEnum;
 use App\Models\Bids\Bid;
 use App\Service\Entity\EntityService;
 
@@ -12,7 +12,7 @@ class TagService
     /**
      * Применим ли указанный тэг к заявке
      *
-     * @param Bid        $bid
+     * @param Bid $bid
      * @param BidTagsEnum $tag
      *
      * @return bool

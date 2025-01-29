@@ -1,22 +1,22 @@
 <template>
   <img
-      v-if="bankSlug && white"
-      v-bind="attributes"
-      :src="'/img/banks/'+getPathByBankSlug+'.white.svg'"
-      class="max-w-full white"
+    v-if="bankSlug && white"
+    :src="'/img/banks/'+getPathByBankSlug+'.white.svg'"
+    class="max-w-full white"
+    v-bind="attributes"
   />
   <img
-      v-else-if="bankSlug"
-      v-bind="attributes"
-      :src="'/img/banks/'+getPathByBankSlug+'.svg'"
-      class="max-w-full white"
+    v-else-if="bankSlug"
+    :src="'/img/banks/'+getPathByBankSlug+'.svg'"
+    class="max-w-full white"
+    v-bind="attributes"
   />
 
   <svg-info v-else/>
 </template>
 
 <script>
-import { getBankBySlug } from "@/js/api/Enums/BankSlugEnum";
+import {getBankBySlug} from "@/js/api/Enums/BankSlugEnum";
 import SvgInfo from "@app/components/svg/SvgInfo.vue";
 
 export default {

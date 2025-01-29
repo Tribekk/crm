@@ -32,6 +32,31 @@ class BidStoreRequest extends FormRequest
     }
 
     /**
+     * @return \Illuminate\Validation\Validator
+     */
+    public function validator(): \Illuminate\Validation\Validator
+    {
+        $fieldList = FieldListFactory::getInstance($this);
+        $rules = [];
+
+        foreach ($fieldList->get() as $fieldName) {
+            $rules[$fieldName] = $this->getRule($fieldName);
+        }
+
+        return Validator::make($this->all(), $rules);
+    }
+
+    /**
+     * @param string $field
+     *
+     * @return array
+     */
+    public function getRule(string $field): array
+    {
+        return $this->rulesList()[$field] ?? [];
+    }
+
+    /**
      * @return array
      */
     public function rulesList(): array
@@ -60,31 +85,6 @@ class BidStoreRequest extends FormRequest
             'lots' => ['nullable'],
             'object' => ['nullable', 'string'],
         ];
-    }
-
-    /**
-     * @return \Illuminate\Validation\Validator
-     */
-    public function validator(): \Illuminate\Validation\Validator
-    {
-        $fieldList = FieldListFactory::getInstance($this);
-        $rules = [];
-
-        foreach ($fieldList->get() as $fieldName) {
-            $rules[$fieldName] = $this->getRule($fieldName);
-        }
-
-        return Validator::make($this->all(), $rules);
-    }
-
-    /**
-     * @param string $field
-     *
-     * @return array
-     */
-    public function getRule(string $field): array
-    {
-        return $this->rulesList()[$field] ?? [];
     }
 
 }

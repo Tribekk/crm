@@ -3,12 +3,11 @@
 namespace App\Service\Notes;
 
 use App\Enums\UserTypeEnum;
-use App\Models\User;
 use App\Models\ModelNote;
-use Illuminate\Database\Eloquent\Collection as EloquentCollection;
-use Illuminate\Support\Collection;
+use App\Models\User;
 use App\Service\Notes\Dto\CreateNoteDto;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 /**
  * Сервис для работы с заметками(комментариями)
@@ -18,17 +17,37 @@ class NoteService
     /**
      * Список заметок нужного типа, доступные пользователю
      *
-     * @param User $user
-     * @param string           $subjectType
-     * @param int              $subjectId
+     * @param User   $user
+     * @param string $subjectType
+     * @param int    $subjectId
      *
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function getNotes(User $user, string $subjectType, string $subjectId): Collection
     {
         return $this->prepareQuery($user, $subjectType, $subjectId)
             ->orderBy('created_at')
             ->get();
+    }
+
+    /**
+     * Общая часть запроса
+     * Для заявки
+     *
+     * @param User   $user
+     * @param string $subjectType
+     * @param string $subjectId
+     *
+     * @return Builder
+     */
+    private function prepareQuery(User $user, string $subjectType, string $subjectId): Builder
+    {
+        return ModelNote::query()
+            ->when($user->type !== UserTypeEnum::TYPE_EMPLOYEE, function (Builder $builder) use ($user) {
+                $builder->where('user_id', $user->id);
+            })
+            ->where('subject_type', $subjectType)
+            ->where('subject_id', $subjectId);
     }
 
     /**
@@ -51,9 +70,9 @@ class NoteService
     /**
      * Количество заметок нужного типа, доступные пользователю
      *
-     * @param User $user
-     * @param string           $subjectType
-     * @param int              $subjectId
+     * @param User   $user
+     * @param string $subjectType
+     * @param int    $subjectId
      *
      * @return int
      */
@@ -63,50 +82,11 @@ class NoteService
     }
 
     /**
-     * Общая часть запроса
-     * Для заявки
-     *
-     * @param User $user
-     * @param string $subjectType
-     * @param string $subjectId
-     *
-     * @return Builder
-     */
-    private function prepareQuery(User $user, string $subjectType, string $subjectId): Builder
-    {
-        return ModelNote::query()
-            ->when($user->type !== UserTypeEnum::TYPE_EMPLOYEE, function (Builder $builder) use ($user) {
-                $builder->where('user_id', $user->id);
-            })
-            ->where('subject_type', $subjectType)
-            ->where('subject_id', $subjectId);
-    }
-
-    /**
-     * Общая часть запроса
-     * Для списка заявок
-     *
-     * @param User $user
-     * @param string $subjectType
-     * @param array $subjectIds
-     * @return Builder
-     */
-    private function prepareQueryByBids(User $user, string $subjectType, array $subjectIds = []): Builder
-    {
-        return ModelNote::query()
-            ->when($user->type !== UserTypeEnum::TYPE_EMPLOYEE, function (Builder $builder) use ($user) {
-                $builder->where('user_id', $user->id);
-            })
-            ->where('subject_type', $subjectType)
-            ->whereIn('subject_id', $subjectIds);
-    }
-
-    /**
      * Создание заметки
      *
-     * @param \App\Service\Notes\Dto\CreateNoteDto $createNoteDto
+     * @param CreateNoteDto $createNoteDto
      *
-     * @return \App\Models\ModelNote
+     * @return ModelNote
      */
     public function createNote(CreateNoteDto $createNoteDto): ModelNote
     {
@@ -123,9 +103,10 @@ class NoteService
     /**
      * Доступные комментарии для списка заявок
      *
-     * @param User $user
+     * @param User   $user
      * @param string $subjectType
-     * @param array $subjectIds
+     * @param array  $subjectIds
+     *
      * @return Collection
      */
     public function getNotesByBids(User $user, string $subjectType, array $subjectIds = []): Collection
@@ -141,5 +122,25 @@ class NoteService
                     'count' => count($bidNotes),
                 ];
             });
+    }
+
+    /**
+     * Общая часть запроса
+     * Для списка заявок
+     *
+     * @param User   $user
+     * @param string $subjectType
+     * @param array  $subjectIds
+     *
+     * @return Builder
+     */
+    private function prepareQueryByBids(User $user, string $subjectType, array $subjectIds = []): Builder
+    {
+        return ModelNote::query()
+            ->when($user->type !== UserTypeEnum::TYPE_EMPLOYEE, function (Builder $builder) use ($user) {
+                $builder->where('user_id', $user->id);
+            })
+            ->where('subject_type', $subjectType)
+            ->whereIn('subject_id', $subjectIds);
     }
 }

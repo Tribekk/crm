@@ -6,14 +6,15 @@ use App\Models\Casts\CastJsonArray;
 use App\Models\Casts\PostScoringResult\CastScoringErrors;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use stdClass;
 
 /**
- * @property int $id
- * @property int $bid_id Номер заявки
- * @property string $bank_slug Банк, в котором проводили постскоринг
- * @property array $validation_errors Ошибки валидации, возникшие в процессе постскоринга. С указанием конкретных полей, для подсветки в анкете
+ * @property int    $id
+ * @property int    $bid_id            Номер заявки
+ * @property string $bank_slug         Банк, в котором проводили постскоринг
+ * @property array  $validation_errors Ошибки валидации, возникшие в процессе постскоринга. С указанием конкретных полей, для подсветки в анкете
  *                                    e.g. ['bid.principal.beneficiaries.159.document_date' => ['Недопустимая дата'], 'bid.principal.director.document_date' => ['Поле обязательно для заполнения']]
- * @property array $scoring_errors Ошибки постсткоринга. Одномерный массив
+ * @property array  $scoring_errors    Ошибки постсткоринга. Одномерный массив
  *                                 e.g. ['Отрицательная величина чистых активов за последний завершенный год (строка 1300 балансов)']
  *
  */
@@ -33,7 +34,7 @@ class PostScoringResult extends Model
      */
     public function reset(): self
     {
-        $this->validation_errors = new \stdClass();
+        $this->validation_errors = new stdClass();
         $this->scoring_errors = [];
 
         return $this;

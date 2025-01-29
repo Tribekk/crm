@@ -2,6 +2,7 @@
 
 namespace App\Models\Casts\Contracts;
 
+use App\Models\JSONStructures\AbstractStructure;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
 class AbstractCastJSON implements CastsAttributes
@@ -12,7 +13,7 @@ class AbstractCastJSON implements CastsAttributes
      * @var string
      */
     protected string $castClass;
-    
+
     /**
      * @param mixed $model
      * @param mixed $key
@@ -28,7 +29,7 @@ class AbstractCastJSON implements CastsAttributes
         }
         return new $this->castClass(json_decode($value, true));
     }
-    
+
     /**
      * @param mixed $model
      * @param mixed $key
@@ -40,10 +41,10 @@ class AbstractCastJSON implements CastsAttributes
     public function set($model, $key, $value, $attributes): mixed
     {
         if ($value instanceof $this->castClass) {
-            /** @var \App\Models\JSONStructures\AbstractStructure $value */
+            /** @var AbstractStructure $value */
             return $value->toJson();
         }
         return (new $this->castClass($value))->toJson();
     }
-    
+
 }

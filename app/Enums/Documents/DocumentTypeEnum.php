@@ -7,9 +7,9 @@ use MyCLabs\Enum\Enum;
 /**
  * Тип документа
  *
- * @method static  DocumentTypeEnum QUESTIONNAIRE()
- * @method static  DocumentTypeEnum OFFER()
- * @method static  DocumentTypeEnum ISSUE()
+ * @method static DocumentTypeEnum QUESTIONNAIRE()
+ * @method static DocumentTypeEnum OFFER()
+ * @method static DocumentTypeEnum ISSUE()
  *
  * @package App\Enums
  */

@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 namespace App\Source\Kontur;
 
+use App\Source\Kontur\DTO\CompanyAnalyticsDTO;
+use App\Source\Kontur\DTO\CompanyDataDTO;
+use App\Source\Kontur\DTO\CompanyEGRDetailsDTO;
 use App\Utils\HttpClient\HttpClient;
+use ClassTransformer\ClassTransformer;
+use ClassTransformer\Exceptions\ClassNotFoundException;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redis;
-use ClassTransformer\ClassTransformer;
-use App\Source\Kontur\DTO\CompanyDataDTO;
-use App\Source\Kontur\DTO\CompanyAnalyticsDTO;
-use App\Source\Kontur\DTO\CompanyEGRDetailsDTO;
+use ReflectionException;
+use Throwable;
+use function in_array;
+use function json_decode;
 
 /**
  * Class KonturService
@@ -34,144 +39,37 @@ class KonturSource
     ];
 
     /**
-     * Выполнение запроса к Контуру
+     * Актуализация реквизитов с данными из ЕГР
      *
-     * @param string $method Наименование метода
-     * @param array  $queryData
+     * @param null|string $inn
+     * @param string|null $ogrn
      *
-     * @return mixed
+     * @return ?CompanyDataDTO
      */
-    private static function request(string $method, $queryData = [])
+    public static function getReqEGRDetails(?string $inn, string $ogrn = null): ?CompanyDataDTO
     {
-        $query = array_merge(['key' => config('kontur.token')], $queryData);
-        try {
-            $guzzleClient = new Client();
-            $uri = config('kontur.url') . config('kontur.version') . $method;
-            $result = $guzzleClient->request(
-                'GET',
-                $uri,
-                [
-                    'query' => $query,
-                    'http_errors' => false,
-                    'verify' => false,
-                    'allow_redirects' => false,
-                ]
-            )->getBody()->getContents();
-        } catch (\Throwable $exception) {
-            Log::error($exception);
+        $companyData = self::getReq($inn, $ogrn);
+        if (!$companyData) {
             return null;
         }
-
-        $result = \json_decode($result, false);
-        if (empty($result)) {
-            return null;
-        }
-        return $result;
-    }
-
-    /**
-     * Выполнение запроса к Контуру
-     *
-     * @param null|string $inn       ИНН
-     * @param string      $method    Наименование метода
-     * @param boolean     $onlyFirst только первый полученный элемент
-     * @param null|string $ogrn      ОГРН
-     *
-     * @return mixed
-     */
-    private static function makeRequest(?string $inn, string $method, bool $onlyFirst = true, string $ogrn = null)
-    {
-        $redisKey = self::REDIS_PREFIX . $method . '_' . $inn;
-        /*$redisResult = Redis::get($redisKey);
-        if (!empty($redisResult)) {
-            return json_decode($redisResult, false);
-        }*/
-
-        try {
-            $uri = config('kontur.url') . config('kontur.version') . $method;
-            $result = Http::withHeaders([
-                'http_errors' => false,
-                'verify' => false,
-                'allow_redirects' => false,
-            ])
-            ->get(
-                $uri,
-                [
-                    'key' => config('kontur.token'),
-                    'inn' => $inn,
-                    'ogrn' => $ogrn,
-                ]
-            )->body();
-
-        } catch (\Throwable $exception) {
-            Log::error(
-                sprintf('Ошибка запроса в контур, метод %s, ИНН %s. %s', $method, $inn, $exception->getMessage()) . PHP_EOL . $exception,
-                ['uri' => config('kontur.url') . config('kontur.version') . $method, 'inn' => $inn, 'method' => $method, 'onlyFirst' => $onlyFirst, 'ogrn' => $ogrn]
-            );
-            return null;
-        }
-        if (\in_array($method, self::FILE)) {
-            return $result;
+        $companyEGRDetails = self::getEGRDetails($inn);
+        if (!$companyEGRDetails) {
+            return $companyData;
         }
 
-        $result = \json_decode($result, false);
-        if (empty($result)) {
-            return null;
+        $companyData->okved = $companyEGRDetails->principalActivity->code;
+        $companyData->address = $companyData->isIP() ? $companyEGRDetails->address : $companyData->address;
+        $companyData->kAddress = $companyData->isIP() ? $companyEGRDetails->kAddress : $companyData->kAddress;
+        $companyData->regionCode = $companyEGRDetails->regionCode ?? $companyData->regionCode;
+        $companyData->nalogRegistrationDate = $companyEGRDetails->nalogRegBody->nalogRegDate;
+
+        // Доля директора
+        $individualShareholder = $companyEGRDetails->getShareholderByINN($companyData->individual->inn ?? '');
+        if ($individualShareholder) {
+            $companyData->individual->share = $individualShareholder->share;
         }
 
-        if ($onlyFirst) {
-            $result = self::prepareResponse($inn, $result);
-        }
-        Redis::set($redisKey, json_encode($result));
-        Redis::expire($redisKey, self::REDIS_TIMEOUT);
-        return $result;
-    }
-
-    /**
-     * Приведение ответа к нужному формату
-     *
-     * @param string $inn
-     * @param mixed  $result
-     *
-     * @return mixed
-     */
-    private static function prepareResponse(string $inn, mixed $result): mixed
-    {
-        if (empty($result) || isset($result->error)) {
-            return null;
-        }
-
-        $result = $result[0] ?? null;
-        $type = strlen($inn) === 12 ? 'IP' : 'UL';
-        $result->type = $type;
-        if (property_exists($result, $type)) {
-            $data = $result->$type;
-            unset($result->$type);
-            $result->data = $data;
-        }
-        return $result;
-    }
-
-    /**
-     * Обращение к списку методов Контура
-     *
-     * @param string $inn     ИНН Клиента
-     * @param array  $methods Список методов, к которым необходимо обратиться
-     *
-     * @return \App\Source\Kontur\KonturData
-     * @static
-     */
-    public static function get(string $inn, array $methods)
-    {
-        $konturData = new KonturData();
-        foreach ($methods as $method) {
-            $m = 'get' . $method;
-            if (method_exists(self::class, $m)) {
-                $res = self::$m($inn);
-                $konturData->$method = $res !== false ? $res->$method : false;
-            }
-        }
-        return $konturData;
+        return $companyData;
     }
 
     /**
@@ -183,8 +81,8 @@ class KonturSource
      * @param null|string $ogrn ОГРН Клиента
      *
      * @return CompanyDataDTO|null
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
+     * @throws ReflectionException
      * @static
      */
     public static function getReq(string $inn, string $ogrn = null): ?CompanyDataDTO
@@ -222,9 +120,114 @@ class KonturSource
     }
 
     /**
+     * Выполнение запроса к Контуру
+     *
+     * @param null|string $inn       ИНН
+     * @param string      $method    Наименование метода
+     * @param boolean     $onlyFirst только первый полученный элемент
+     * @param null|string $ogrn      ОГРН
+     *
+     * @return mixed
+     */
+    private static function makeRequest(?string $inn, string $method, bool $onlyFirst = true, string $ogrn = null)
+    {
+        $redisKey = self::REDIS_PREFIX . $method . '_' . $inn;
+        /*$redisResult = Redis::get($redisKey);
+        if (!empty($redisResult)) {
+            return json_decode($redisResult, false);
+        }*/
+
+        try {
+            $uri = config('kontur.url') . config('kontur.version') . $method;
+            $result = Http::withHeaders([
+                'http_errors' => false,
+                'verify' => false,
+                'allow_redirects' => false,
+            ])
+                ->get(
+                    $uri,
+                    [
+                        'key' => config('kontur.token'),
+                        'inn' => $inn,
+                        'ogrn' => $ogrn,
+                    ]
+                )->body();
+
+        } catch (Throwable $exception) {
+            Log::error(
+                sprintf('Ошибка запроса в контур, метод %s, ИНН %s. %s', $method, $inn, $exception->getMessage()) . PHP_EOL . $exception,
+                ['uri' => config('kontur.url') . config('kontur.version') . $method, 'inn' => $inn, 'method' => $method, 'onlyFirst' => $onlyFirst, 'ogrn' => $ogrn]
+            );
+            return null;
+        }
+        if (in_array($method, self::FILE)) {
+            return $result;
+        }
+
+        $result = json_decode($result, false);
+        if (empty($result)) {
+            return null;
+        }
+
+        if ($onlyFirst) {
+            $result = self::prepareResponse($inn, $result);
+        }
+        Redis::set($redisKey, json_encode($result));
+        Redis::expire($redisKey, self::REDIS_TIMEOUT);
+        return $result;
+    }
+
+    /**
+     * Обращение к списку методов Контура
+     *
+     * @param string $inn     ИНН Клиента
+     * @param array  $methods Список методов, к которым необходимо обратиться
+     *
+     * @return KonturData
+     * @static
+     */
+    public static function get(string $inn, array $methods)
+    {
+        $konturData = new KonturData();
+        foreach ($methods as $method) {
+            $m = 'get' . $method;
+            if (method_exists(self::class, $m)) {
+                $res = self::$m($inn);
+                $konturData->$method = $res !== false ? $res->$method : false;
+            }
+        }
+        return $konturData;
+    }
+
+    /**
+     * Приведение ответа к нужному формату
+     *
+     * @param string $inn
+     * @param mixed  $result
+     *
+     * @return mixed
+     */
+    private static function prepareResponse(string $inn, mixed $result): mixed
+    {
+        if (empty($result) || isset($result->error)) {
+            return null;
+        }
+
+        $result = $result[0] ?? null;
+        $type = strlen($inn) === 12 ? 'IP' : 'UL';
+        $result->type = $type;
+        if (property_exists($result, $type)) {
+            $data = $result->$type;
+            unset($result->$type);
+            $result->data = $data;
+        }
+        return $result;
+    }
+
+    /**
      * @param string $inn ИНН Клиента
      *
-     * @return \App\Source\Kontur\KonturData
+     * @return KonturData
      *
      * Обращение к методу egrDetails (Расширенные сведения на основе ЕГРЮЛ/ЕГРИП)
      *
@@ -256,46 +259,12 @@ class KonturSource
     }
 
     /**
-     * Актуализация реквизитов с данными из ЕГР
-     *
-     * @param null|string $inn
-     * @param string|null $ogrn
-     *
-     * @return ?CompanyDataDTO
-     */
-    public static function getReqEGRDetails(?string $inn, string $ogrn = null): ?CompanyDataDTO
-    {
-        $companyData = self::getReq($inn, $ogrn);
-        if (!$companyData) {
-            return null;
-        }
-        $companyEGRDetails = self::getEGRDetails($inn);
-        if (!$companyEGRDetails) {
-            return $companyData;
-        }
-
-        $companyData->okved = $companyEGRDetails->principalActivity->code;
-        $companyData->address = $companyData->isIP() ? $companyEGRDetails->address : $companyData->address;
-        $companyData->kAddress = $companyData->isIP() ? $companyEGRDetails->kAddress : $companyData->kAddress;
-        $companyData->regionCode = $companyEGRDetails->regionCode ?? $companyData->regionCode;
-        $companyData->nalogRegistrationDate = $companyEGRDetails->nalogRegBody->nalogRegDate;
-
-        // Доля директора
-        $individualShareholder = $companyEGRDetails->getShareholderByINN($companyData->individual->inn ?? '');
-        if ($individualShareholder) {
-            $companyData->individual->share = $individualShareholder->share;
-        }
-
-        return $companyData;
-    }
-
-    /**
      * @param string      $inn
      * @param null|string $ogrn
      *
-     * @return \App\Source\Kontur\DTO\CompanyAnalyticsDTO
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @return CompanyAnalyticsDTO
+     * @throws ClassNotFoundException
+     * @throws ReflectionException
      */
     public static function getAnalytics(string $inn, ?string $ogrn = null): CompanyAnalyticsDTO
     {
@@ -333,8 +302,8 @@ class KonturSource
      * @param null|string $ogrn
      *
      * @return CompanyAnalyticsDTO
-     * @throws \ClassTransformer\Exceptions\ClassNotFoundException
-     * @throws \ReflectionException
+     * @throws ClassNotFoundException
+     * @throws ReflectionException
      */
     private static function getEmptyAnalytics(string $inn, ?string $ogrn = null): CompanyAnalyticsDTO
     {
@@ -354,7 +323,7 @@ class KonturSource
      *
      * @param string $inn ИНН Клиента
      *
-     * @return \App\Source\Kontur\KonturData
+     * @return KonturData
      * @static
      */
     public static function getLicences(string $inn): KonturData
@@ -372,7 +341,7 @@ class KonturSource
      *
      * @param string $inn ИНН Клиента
      *
-     * @return \App\Source\Kontur\KonturData
+     * @return KonturData
      * @static
      */
     public static function getBuh(string $inn): KonturData
@@ -389,7 +358,7 @@ class KonturSource
      *
      * @param string $inn ИНН Клиента
      *
-     * @return \App\Source\Kontur\KonturData
+     * @return KonturData
      * @static
      */
     public static function getContacts(string $inn): KonturData
@@ -461,13 +430,49 @@ class KonturSource
     }
 
     /**
+     * Выполнение запроса к Контуру
+     *
+     * @param string $method Наименование метода
+     * @param array  $queryData
+     *
+     * @return mixed
+     */
+    private static function request(string $method, $queryData = [])
+    {
+        $query = array_merge(['key' => config('kontur.token')], $queryData);
+        try {
+            $guzzleClient = new Client();
+            $uri = config('kontur.url') . config('kontur.version') . $method;
+            $result = $guzzleClient->request(
+                'GET',
+                $uri,
+                [
+                    'query' => $query,
+                    'http_errors' => false,
+                    'verify' => false,
+                    'allow_redirects' => false,
+                ]
+            )->getBody()->getContents();
+        } catch (Throwable $exception) {
+            Log::error($exception);
+            return null;
+        }
+
+        $result = json_decode($result, false);
+        if (empty($result)) {
+            return null;
+        }
+        return $result;
+    }
+
+    /**
      * Обращение к методу fnsBlockedBankAccounts (Решения налоговых органов о приостановлении операций по счетам)
      *
      * @link https://focus-api.kontur.ru/api3/fnsBlockedBankAccounts/userform
      *
      * @param string $inn ИНН Клиента
      *
-     * @return \App\Source\Kontur\KonturData
+     * @return KonturData
      * @static
      */
     public static function getFnsBlockedBankAccounts(string $inn): KonturData

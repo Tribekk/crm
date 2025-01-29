@@ -914,6 +914,20 @@ class QuestionnaireDocumentEnum extends Enum
     ];
 
     /**
+     * @return array
+     */
+    public static function getList(): array
+    {
+        $list = [];
+        foreach (self::DOCUMENTS_OPTION as $key => $item) {
+            $list[] = array_merge($item, [
+                'name' => $key,
+            ]);
+        }
+        return $list;
+    }
+
+    /**
      * Получить документ
      *
      * @param array $options
@@ -930,19 +944,5 @@ class QuestionnaireDocumentEnum extends Enum
             self::DEFAULT_OPTIONS,
             $options
         );
-    }
-
-    /**
-     * @return array
-     */
-    public static function getList(): array
-    {
-        $list = [];
-        foreach (self::DOCUMENTS_OPTION as $key => $item) {
-            $list[] = array_merge($item, [
-                'name' => $key,
-            ]);
-        }
-        return $list;
     }
 }

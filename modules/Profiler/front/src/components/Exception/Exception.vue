@@ -14,12 +14,12 @@
 </template>
 
 <script>
-import { ProfilerService } from '../ProfilerService';
+import {ProfilerService} from '../ProfilerService';
 import StackTraceTable from '../_components/StackTraceTable.vue';
 
 export default {
   name: 'ExceptionTab',
-  components: { StackTraceTable },
+  components: {StackTraceTable},
   props: {
     activeUrl: {
       default: null,
@@ -34,7 +34,7 @@ export default {
     activeUrlData() {
       return this.profiler.httpRequests[this.activeUrl];
     },
-    
+
   },
 };
 </script>

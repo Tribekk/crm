@@ -2,10 +2,13 @@
 
 namespace Modules\Profiler\Service;
 
+use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
-use Modules\Profiler\Service\Processors\MemoryProcessor;
 use Modules\Profiler\Service\Processors\GitInfoProcessor;
+use Modules\Profiler\Service\Processors\MemoryProcessor;
+use stdClass;
 
 /**
  * Class Analyze
@@ -14,6 +17,10 @@ use Modules\Profiler\Service\Processors\GitInfoProcessor;
  */
 class Analyze
 {
+    /**
+     * @var \Modules\Profiler\Analyze|null
+     */
+    private static $instance;
     public $phpVersion = null;
     public $startTime = null;
     public $bootTime = null;
@@ -21,41 +28,26 @@ class Analyze
     public $user = null;
     public $projectDir = null;
     public $url = null;
-    
     public $request = null;
     public $route = null;
     public $clientIp = null;
     public $server = null;
     public $session = null;
     public $logs = [];
-    
     public $breadcrumbs;
-    
-    /**
-     * @var \Modules\Profiler\Analyze|null
-     */
-    private static $instance;
-    
-    public static function getInstance(): Analyze
-    {
-        if (static::$instance === null) {
-            static::$instance = new static();
-        }
-        
-        return static::$instance;
-    }
-    
+
     /**
      * Handle an incoming request.
      *
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      */
-    public function setRequest($request){
-        
+    public function setRequest($request)
+    {
+
         Analyze::getInstance()->user = Auth::user();
         Analyze::getInstance()->session = $request->hasSession() ? $request->session() : null;
-        
-        Analyze::getInstance()->request = new \stdClass();
+
+        Analyze::getInstance()->request = new stdClass();
         Analyze::getInstance()->request->path = $request->path();
         Analyze::getInstance()->request->fullPath = $request->url();
         Analyze::getInstance()->request->method = $request->getMethod();
@@ -68,19 +60,30 @@ class Analyze
         Analyze::getInstance()->server = $request->server->all();
     }
 
+    public static function getInstance(): Analyze
+    {
+        if (static::$instance === null) {
+            static::$instance = new static();
+        }
+
+        return static::$instance;
+    }
+
     /**
-     * @param \Illuminate\Routing\Route $request
+     * @param Route $request
+     *
      * @return void
      */
-    public function setRouteResolver($request){
-        
-        Analyze::getInstance()->route = new \stdClass();
+    public function setRouteResolver($request)
+    {
+
+        Analyze::getInstance()->route = new stdClass();
         Analyze::getInstance()->route->uri = $request->uri ?? null;
         Analyze::getInstance()->route->methods = $request->methods ?? null;
         Analyze::getInstance()->route->middleware = $request->computedMiddleware ?? null;
         Analyze::getInstance()->route->action = $request->action['uses'] ?? null;
     }
-    
+
     /**
      * Get all breadcrumbs
      *

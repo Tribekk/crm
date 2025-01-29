@@ -1,1 +1,1 @@
-export { default } from './DatePickerFacade.vue';
+export {default} from './DatePickerFacade.vue';

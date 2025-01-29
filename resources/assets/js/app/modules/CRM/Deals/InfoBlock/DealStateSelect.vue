@@ -2,7 +2,7 @@
   <v-dropdown ref="dropdown">
     <div class="filter-button filter-tag btn btn-sm mt-2">
       {{ state ? state.title : '-' }}
-      <i class="pi pi-angle-down ml-2" />
+      <i class="pi pi-angle-down ml-2"/>
     </div>
     <template #popper>
       <div class="dropdown-menu">
@@ -15,9 +15,9 @@
           <template v-else>
             <div v-for="item in selectedBoard.states">
               <button
+                :class="`btn-${item.color}`"
                 class="btn btn-sm mb-2"
                 @click="selectState(item)"
-                :class="`btn-${item.color}`"
               >
                 {{ item.title }}
               </button>
@@ -27,7 +27,7 @@
                 class="btn btn-sm mb-2"
                 @click="selectedBoard = null"
               >
-                <i class="pi pi-arrow-left mr-2" />
+                <i class="pi pi-arrow-left mr-2"/>
                 Назад
               </button>
             </div>
@@ -70,12 +70,12 @@ export default {
       Object.values(this.boards).forEach((board) => {
         const state = board.states.find(s => s.id === this.value);
         if (state) {
-          this.state = { ...state };
+          this.state = {...state};
         }
       });
     },
     selectBoard(board) {
-      this.selectedBoard = { ...board };
+      this.selectedBoard = {...board};
     },
     selectState(state) {
       this.$emit('change', {
@@ -96,7 +96,7 @@ export default {
   },
 }
 </script>
-<style scoped lang="scss">
+<style lang="scss" scoped>
 
 .btn-blue {
   background: #00b2ff;

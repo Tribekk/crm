@@ -2,8 +2,8 @@
 
 namespace Modules\BidLogger;
 
-use Modules\BidLogger\Middleware\BidLogMiddleware;
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
+use Modules\BidLogger\Middleware\BidLogMiddleware;
 
 /**
  * Class ServiceProvider

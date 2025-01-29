@@ -5,19 +5,21 @@
         <span class="http-badge">{{ node.type }}</span>
         <span
           v-if="node.time"
-          class="http-badge"
           :class="getTimeLevel(node.time)"
+          class="http-badge"
         >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                   stroke-linejoin="round"> <circle cx="12" cy="12" r="10"></circle> <polyline points="12 6 12 12 16 14"></polyline></svg>
+              <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                   stroke-width="2" viewBox="0 0 24 24" width="16"
+                   xmlns="http://www.w3.org/2000/svg"> <circle cx="12" cy="12" r="10"></circle> <polyline
+                points="12 6 12 12 16 14"></polyline></svg>
               {{ getTime(node.time) }}
         </span>
-      
+
       </div>
       <div class="http-data">
         <template>
           {{ node.title }}
-          
+
           <div v-if="node.type === 'sql'" class="item-title">
             {{ node.meta.query }}
           </div>
@@ -31,23 +33,23 @@
         <div v-if="issetOtherData" class="full-data">
           <button
             v-if="!showFull"
-            @click="showFull=!showFull"
             class="button-full-data"
+            @click="showFull=!showFull"
           >
             Open full data
           </button>
           <button
             v-else
-            @click="showFull=!showFull"
             class="button-full-data_hide"
+            @click="showFull=!showFull"
           >
             Hide full data
           </button>
           <div v-if="showFull">
             <sql-unit
               v-if="node.type==='sql'"
-              :node="node"
               :activeUrl="activeUrl"
+              :node="node"
             />
             <http-unit
               v-if="node.type==='http'"
@@ -65,7 +67,7 @@
 </template>
 
 <script>
-import { ProfilerService } from '../ProfilerService';
+import {ProfilerService} from '../ProfilerService';
 import HttpUnit from './units/HttpUnit.vue';
 import SqlUnit from './units/SqlUnit.vue';
 import CacheUnit from './units/CacheUnit.vue';
@@ -77,7 +79,7 @@ export default {
     SqlUnit,
     HttpUnit,
   },
-  props: ['node', 'activeUrl','systemInfo'],
+  props: ['node', 'activeUrl', 'systemInfo'],
   data() {
     return {
       profiler: ProfilerService.instance,
@@ -130,15 +132,15 @@ export default {
       if (time > 3 && time <= 5) {
         return 'http-badge__level_2';
       }
-      
+
       if (time > 5 && time <= 10) {
         return 'http-badge__level_3';
       }
-      
+
       if (time > 10) {
         return 'http-badge__level_4';
       }
-      
+
     },
     getTime(time, title = false) {
       let icon = '';
@@ -148,19 +150,19 @@ export default {
         icon += this.formattedTime(time) + ' (' + this.getPercent(time) + ')';
       }
       return icon;
-      
+
     },
   },
 };
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .full-data {
   background-color: #3d424c;
   border-radius: 10px;
   padding: 10px;
   margin-top: 15px;
-  
+
   .full-data-table {
     margin-top: 10px;
   }
@@ -174,18 +176,18 @@ export default {
   padding: 0 15px;
   height: 100%;
   width: 200px;
-  
+
   &_hide {
     border: 1px solid #bf9116;
     border-radius: 3px;
     background-color: #ffce424d;
     color: white;
-    
+
     &:hover {
       background-color: #bf9116;
     }
   }
-  
+
   &:hover {
     color: white;
     background-color: rgba(116, 182, 102, 1);
@@ -196,17 +198,17 @@ export default {
   padding-top: 15px;
   padding-bottom: 15px;
   position: relative;
-  
+
   &:first-child {
     padding-top: 25px;
   }
-  
+
   .branch-node-wrapper {
     border-left: 1px solid currentColor;
     margin-left: 10px;
     padding: 10px;
   }
-  
+
   &:before,
   &:after {
     content: "";
@@ -218,17 +220,17 @@ export default {
     width: 30px;
     border-color: currentColor;
   }
-  
+
   &:before {
     height: 100%;
     border-left-style: solid;
     border-left-width: 2px;
   }
-  
+
   &:last-child:before {
     height: 0;
   }
-  
+
   &:after {
     height: 50%;
     border-left-style: solid;
@@ -237,7 +239,7 @@ export default {
     border-bottom-width: 2px;
     border-bottom-left-radius: 15px;
   }
-  
+
 }
 
 .item-title {

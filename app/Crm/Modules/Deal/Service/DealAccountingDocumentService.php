@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Modules\DocumentGenerator\AbstractGenerator;
-use Modules\DocumentGenerator\CrmDeal\CrmDealDocxGenerator;
+use Throwable;
 
 readonly class DealAccountingDocumentService
 {
@@ -57,20 +57,23 @@ readonly class DealAccountingDocumentService
     }
 
     /**
-     * @param CrmDeal       $deal
-     * @param UploadRequest $request
+     * Генерация всех документов
+     *
+     * @param CrmDeal $deal
+     * @param bool    $forcibly
      *
      * @return void
      */
-    public function upload(CrmDeal $deal, UploadRequest $request): void
+    public function generateAllByDeal(CrmDeal $deal, bool $forcibly = false): void
     {
-        $path = $this->getDocumentLocation($deal, $request->file->getClientOriginalName());
-        if (!Storage::disk('local')->put($path, $request->file->getContent()
-        )) {
-            return;
+        $documentGenerators = $this->repository->getGenerators();
+        /** @var DocumentGenerator $documentGenerator */
+        foreach ($documentGenerators as $documentGenerator) {
+            if (!$forcibly && $this->repository->getDocumentByGenerator($deal, $documentGenerator)) {
+                continue;
+            }
+            $this->generate($deal, $documentGenerator);
         }
-        $dto = new AccountingDocumentDto($deal->id, $request->documentId, $path);
-        $this->repository->create($dto);
     }
 
     /**
@@ -109,71 +112,13 @@ readonly class DealAccountingDocumentService
             $document->path = $generator->getPath();
             $document->date = Carbon::now();
             $document->save();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             Log::error("При генерации документа произошла ошибка: " . $throwable->getMessage() . PHP_EOL, [
                 'deal' => $deal->id,
                 'documentGenerator' => $documentGenerator,
                 'throwable' => $throwable,
             ]);
         }
-    }
-
-    /**
-     * @param CrmDeal  $deal
-     * @param Document $document
-     *
-     * @return void
-     */
-    public function generateByDocument(CrmDeal $deal, Document $document): void
-    {
-        /** @var DocumentGenerator $documentGenerator */
-        foreach ($document->generators as $documentGenerator) {
-            $this->generate($deal, $documentGenerator);
-        }
-    }
-
-    /**
-     * @param CrmDealAccountingDocument $document
-     *
-     * @return void
-     */
-    public function delete(CrmDealAccountingDocument $document): void
-    {
-        Storage::disk('local')->delete($document->path);
-        $document->delete();
-    }
-
-    /**
-     * Генерация всех документов
-     *
-     * @param CrmDeal $deal
-     * @param bool    $forcibly
-     *
-     * @return void
-     */
-    public function generateAllByDeal(CrmDeal $deal, bool $forcibly = false): void
-    {
-        $documentGenerators = $this->repository->getGenerators();
-        /** @var DocumentGenerator $documentGenerator */
-        foreach ($documentGenerators as $documentGenerator) {
-            if (!$forcibly && $this->repository->getDocumentByGenerator($deal, $documentGenerator)) {
-                continue;
-            }
-            $this->generate($deal, $documentGenerator);
-        }
-    }
-
-    /**
-     * @param CrmDeal     $deal
-     * @param string|null $filename
-     *
-     * @return string
-     */
-    private function getDocumentLocation(CrmDeal $deal, ?string $filename = null): string
-    {
-        return $filename
-            ? "deals/{$deal->id}/accounting-documents/{$filename}"
-            : "deals/{$deal->id}/accounting-documents";
     }
 
     /**
@@ -194,5 +139,60 @@ readonly class DealAccountingDocumentService
             return true;
         }
         return false;
+    }
+
+    /**
+     * @param CrmDealAccountingDocument $document
+     *
+     * @return void
+     */
+    public function delete(CrmDealAccountingDocument $document): void
+    {
+        Storage::disk('local')->delete($document->path);
+        $document->delete();
+    }
+
+    /**
+     * @param CrmDeal     $deal
+     * @param string|null $filename
+     *
+     * @return string
+     */
+    private function getDocumentLocation(CrmDeal $deal, ?string $filename = null): string
+    {
+        return $filename
+            ? "deals/{$deal->id}/accounting-documents/{$filename}"
+            : "deals/{$deal->id}/accounting-documents";
+    }
+
+    /**
+     * @param CrmDeal       $deal
+     * @param UploadRequest $request
+     *
+     * @return void
+     */
+    public function upload(CrmDeal $deal, UploadRequest $request): void
+    {
+        $path = $this->getDocumentLocation($deal, $request->file->getClientOriginalName());
+        if (!Storage::disk('local')->put($path, $request->file->getContent()
+        )) {
+            return;
+        }
+        $dto = new AccountingDocumentDto($deal->id, $request->documentId, $path);
+        $this->repository->create($dto);
+    }
+
+    /**
+     * @param CrmDeal  $deal
+     * @param Document $document
+     *
+     * @return void
+     */
+    public function generateByDocument(CrmDeal $deal, Document $document): void
+    {
+        /** @var DocumentGenerator $documentGenerator */
+        foreach ($document->generators as $documentGenerator) {
+            $this->generate($deal, $documentGenerator);
+        }
     }
 }

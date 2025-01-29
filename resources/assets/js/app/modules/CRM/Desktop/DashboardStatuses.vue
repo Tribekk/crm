@@ -26,7 +26,6 @@
 
 import {numberFilter, priceFilter} from "@app/util/filters";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import CrmService from "@/js/api/CRM/CrmService";
 import _ from "lodash";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 
@@ -73,7 +72,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .stat-container {
   overflow-y: auto;
 

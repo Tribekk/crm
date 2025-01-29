@@ -7,7 +7,7 @@ use App\Models\Casts\Contracts\AbstractCastEnum;
 
 class CastStatus extends AbstractCastEnum
 {
-    
+
     /**
      * @var string
      */

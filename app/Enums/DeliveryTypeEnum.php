@@ -2,7 +2,6 @@
 
 namespace App\Enums;
 
-use MyCLabs\Enum\Enum;
 use App\Enums\Traits\ExtendedEnum;
 
 /**
@@ -22,25 +21,25 @@ use App\Enums\Traits\ExtendedEnum;
 class DeliveryTypeEnum extends AbstractEnum
 {
     use ExtendedEnum;
-    
+
     /** Самовывоз */
     public const PICKUP = 'PICKUP';
-    
+
     /** Почта России */
     public const POST = 'POST';
-    
+
     /** Курьер клиента */
     public const COURIER_CLIENT = 'COURIER_CLIENT';
-    
+
     /** Курьер банка */
     public const COURIER = 'COURIER';
-    
+
     /**Курьерская служба DHL*/
     public const COURIER_DHL = 'COURIER_DHL';
-    
+
     /** EMS Почта России */
     public const EMS_POST = 'EMS_POST';
-    
+
     /**
      * @var array
      */
@@ -52,5 +51,5 @@ class DeliveryTypeEnum extends AbstractEnum
         self::COURIER_DHL => 'Курьерская служба DHL',
         self::EMS_POST => 'EMS Почта России',
     ];
-    
+
 }

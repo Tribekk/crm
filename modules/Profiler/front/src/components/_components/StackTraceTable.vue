@@ -28,7 +28,7 @@
 </template>
 
 <script>
-import { ProfilerService } from '../ProfilerService';
+import {ProfilerService} from '../ProfilerService';
 
 export default {
   name: 'StackTraceTable',
@@ -43,11 +43,11 @@ export default {
       profiler: ProfilerService.instance,
     };
   },
-  methods:{
-    isVendorFile(file){
-      return file.includes(this.activeUrlData.debug.projectDir+'/vendor')
+  methods: {
+    isVendorFile(file) {
+      return file.includes(this.activeUrlData.debug.projectDir + '/vendor')
     },
-    prepareFile(file){
+    prepareFile(file) {
       return file.replace(this.activeUrlData.debug.projectDir, '').replace('\\', '/')
     }
   }
@@ -62,27 +62,27 @@ export default {
   color: #d7d7d7;
   padding: 15px;
   margin-top: 15px;
-  
+
   .stacktrace-list {
     text-decoration: none;
     list-style: none;
-    
+
     li {
       padding: 10px 0;
-      
+
       .stacktrace-file {
         color: #adadad;
-        
+
         &:not(.vendor-class):hover {
           color: rgba(91, 134, 247, 0.6);
         }
-        
+
         &.vendor-class {
           cursor: not-allowed;
         }
       }
     }
   }
-  
+
 }
 </style>

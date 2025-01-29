@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\LogActivityUser;
 
-use App\Models\Bids\Bid;
 use App\Enums\BankSlugEnum;
 use App\Enums\BidStatusTitleEnum;
+use App\Models\Bids\Bid;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -22,7 +23,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class LogActivityUserResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */

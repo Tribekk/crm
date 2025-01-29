@@ -6,8 +6,8 @@ declare(strict_types=1);
 namespace App\Source\FreeData\ZakupkiGovWeb;
 
 use Carbon\Carbon;
-use GuzzleHttp\Client;
-use PHPHtmlParser\Dom;
+use PHPHtmlParser\Dom\Node\HtmlNode;
+use stdClass;
 
 /**
  * Class ParserNotificationPageService
@@ -20,7 +20,8 @@ class ParserNotificationPageService
 
     public function __construct(
         private ZakupkiHttpClient $zakupkiHttpClient,
-    ) {
+    )
+    {
     }
 
 
@@ -32,7 +33,7 @@ class ParserNotificationPageService
             return null;
         }
 
-        $notification = new \stdClass();
+        $notification = new stdClass();
         $notification->link = $link;
 
         $parts = parse_url($link);
@@ -86,7 +87,7 @@ class ParserNotificationPageService
         $notification->objects = [];
         foreach ($blocks as $block) {
 
-            /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+            /** @var HtmlNode $title */
             $titleBlock = $block->find('.blockInfo__title')[0];
             if ($titleBlock === null) {
                 continue;
@@ -97,14 +98,14 @@ class ParserNotificationPageService
 
                 foreach ($listInfo as $item) {
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $titleBlock = $item->find('.section__title')[0];
                     if ($titleBlock === null) {
                         continue;
                     }
                     $title = $titleBlock->innerHtml;
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $valueBlock = $item->find('.section__info')[0];
                     $value = trim($valueBlock->innerHtml);
 
@@ -130,14 +131,14 @@ class ParserNotificationPageService
 
                 foreach ($listInfo as $item) {
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $titleBlock = $item->find('.section__title')[0];
                     if ($titleBlock === null) {
                         continue;
                     }
                     $title = $titleBlock->innerHtml;
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $valueBlock = $item->find('.section__info')[0];
                     $value = trim($valueBlock->innerHtml);
 
@@ -176,14 +177,14 @@ class ParserNotificationPageService
 
                 foreach ($listInfo as $item) {
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $titleBlock = $item->find('.section__title')[0];
                     if ($titleBlock === null) {
                         continue;
                     }
                     $title = $titleBlock->innerHtml;
 
-                    /** @var \PHPHtmlParser\Dom\Node\HtmlNode $title */
+                    /** @var HtmlNode $title */
                     $valueBlock = $item->find('.section__info')[0];
                     $value = trim($valueBlock->innerHtml);
 
@@ -202,7 +203,7 @@ class ParserNotificationPageService
                 $titles = $block->find('thead')[0]->find('tr.tableBlock__row')[0]->find('th');
                 $keys = [];
                 foreach ($titles as $i => $title) {
-                    $key = $i +1;
+                    $key = $i + 1;
                     if (trim($title->innerhtml) === 'Наименование товара, работы, услуги по ОКПД2, КТРУ') {
                         $keys[$key] = 'description';
                     }
@@ -226,10 +227,10 @@ class ParserNotificationPageService
                 $values = $block->find('tbody')[0]->find('tr.tableBlock__row');
                 foreach ($values as $row) {
                     $columns = $row->find('td');
-                    if (count($columns)-1 !== count($titles)) {
+                    if (count($columns) - 1 !== count($titles)) {
                         continue;
                     }
-                    $object = new \stdClass();
+                    $object = new stdClass();
 
                     foreach ($keys as $index => $key) {
 

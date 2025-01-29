@@ -8,12 +8,12 @@ use Illuminate\Support\Collection;
 
 class CompanyHistoryDTO
 {
-    /** @var \Illuminate\Support\Collection */
+    /** @var Collection */
     public Collection $individuals;
-    
-    /** @var \Illuminate\Support\Collection */
+
+    /** @var Collection */
     public Collection $kpps;
-    
+
     /**
      * construct.
      */
@@ -22,7 +22,7 @@ class CompanyHistoryDTO
         $this->individuals = collect();
         $this->kpps = collect();
     }
-    
+
     /**
      * @return bool
      */
@@ -30,7 +30,7 @@ class CompanyHistoryDTO
     {
         return $this->individuals->isEmpty();
     }
-    
+
     /**
      * @return bool
      */
@@ -38,7 +38,7 @@ class CompanyHistoryDTO
     {
         return $this->kpps->isEmpty();
     }
-    
+
     /**
      * @return array
      */
@@ -46,5 +46,5 @@ class CompanyHistoryDTO
     {
         return (array)$this;
     }
-    
+
 }

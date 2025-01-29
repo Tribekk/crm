@@ -1,7 +1,7 @@
 <template>
   <div class="number-items-per-page">
     <label>Кол-во элементов на странице</label>
-    <select v-model="number" @change="update" class="form-select">
+    <select v-model="number" class="form-select" @change="update">
       <option disabled>Выбрать</option>
       <option
         v-for="item in items"
@@ -22,7 +22,7 @@ export default {
   data() {
     return {
       items: [10, 25, 50, 100],
-      number:null
+      number: null
     }
   },
   props: {
@@ -62,6 +62,7 @@ export default {
     width: 90px;
   }
 }
+
 @media (max-width: 480px) {
   .number-items-per-page {
     display: none;

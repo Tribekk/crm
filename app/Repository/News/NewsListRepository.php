@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\Repository\News;
 
-use Carbon\Carbon;
 use App\Models\News;
 use App\Repository\BaseAbstract;
+use Carbon\Carbon;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 /**
  * Class NewsListRepository
@@ -18,7 +19,7 @@ class NewsListRepository extends BaseAbstract
     /**
      * AgentRepository constructor.
      *
-     * @param null|\App\Models\News $news
+     * @param null|News $news
      */
     public function __construct(News $news = null)
     {
@@ -27,13 +28,13 @@ class NewsListRepository extends BaseAbstract
         }
         parent::__construct($news);
     }
-    
+
     /**
      * Получение актуального списка новостей
      *
      * @param array $request
      *
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     * @return LengthAwarePaginator
      */
     public function allActual(array $request)
     {
@@ -44,22 +45,22 @@ class NewsListRepository extends BaseAbstract
         );
         $this->query->whereDate('start_at', '<=', Carbon::now());
         $this->query->whereDate('end_at', '>=', Carbon::now());
-        
+
         if (!empty($request['sort']['order_by'])) {
             $this->query->orderBy($request['sort']['order_by'], $request['sort']['direction']);
         } else {
             $this->query->orderBy('news.id', 'desc');
         }
-        
+
         return $this->query->paginate($request['itemsPerPage'] ?? 10, ['*'], 'page', $request['page'] ?? 1);
     }
-    
+
     /**
      * Получение списка новостей
      *
      * @param array $request
      *
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     * @return LengthAwarePaginator
      */
     public function allByFilter(array $request)
     {
@@ -73,13 +74,13 @@ class NewsListRepository extends BaseAbstract
         /*if (!empty($request['filter']['causerId'])) {
             $this->query->where('news.causer_id', $request['filter']['causerId']);
         }*/
-        
+
         if (!empty($request['sort']['order_by'])) {
             $this->query->orderBy($request['sort']['order_by'], $request['sort']['direction']);
         } else {
             $this->query->orderBy('news.id', 'desc');
         }
-        
+
         return $this->query->paginate($request['itemsPerPage'] ?? 10, ['*'], 'page', $request['page'] ?? 1);
     }
 }

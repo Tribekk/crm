@@ -2,24 +2,24 @@
   <div v-if="activeUrl !== null" class="http-data">
     <table>
       <thead>
-        <tr>
-          <td>Key</td>
-          <td>Value</td>
-        </tr>
+      <tr>
+        <td>Key</td>
+        <td>Value</td>
+      </tr>
       </thead>
       <tbody>
-        <tr v-for="(key, id) in userKeys" :key="id">
-          <td>{{ key }}</td>
-          <td>{{ activeUrlData.debug.user[key] }}</td>
-        </tr>
+      <tr v-for="(key, id) in userKeys" :key="id">
+        <td>{{ key }}</td>
+        <td>{{ activeUrlData.debug.user[key] }}</td>
+      </tr>
       </tbody>
     </table>
-  
+
   </div>
 </template>
 
 <script>
-import { ProfilerService } from '../ProfilerService';
+import {ProfilerService} from '../ProfilerService';
 
 export default {
   name: 'AuthTab',
@@ -40,7 +40,7 @@ export default {
     userKeys() {
       return this.activeUrlData.debug.user ? Object.keys(this.activeUrlData.debug.user) : [];
     },
-    
+
   },
 };
 </script>
@@ -49,21 +49,21 @@ export default {
 table {
   width: 100%;
   border: 1px solid black;
-  
+
   td {
     padding: 10px 15px;
   }
-  
+
   thead tr {
     background: #445688;
   }
-  
+
   tbody tr {
-    
+
     &:nth-child(even) {
       background-color: #292a31;
     }
-    
+
   }
 }
 </style>

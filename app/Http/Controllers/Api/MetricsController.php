@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\ApiResponse;
 use GuzzleHttp\Client;
+use Illuminate\Http\JsonResponse;
 
 
 /**
@@ -17,7 +18,7 @@ final class MetricsController
     /**
      * Получить список доступных продуктов
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getYandexMetrics()
     {

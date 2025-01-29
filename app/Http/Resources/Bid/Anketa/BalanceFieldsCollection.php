@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Bid\Anketa;
 
 use App\Models\Bids\Bid;
+use App\Source\PartnerIntegration\YoRobot\Exception\AuthException;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Support\Arr;
 
@@ -22,7 +23,7 @@ class BalanceFieldsCollection extends ResourceCollection
      * @param $request
      *
      * @return array
-     * @throws \App\Source\PartnerIntegration\YoRobot\Exception\AuthException
+     * @throws AuthException
      */
     public function toArray($request): array
     {

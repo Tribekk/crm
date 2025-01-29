@@ -5,7 +5,7 @@
         <div class="mr-auto">
           Пароль
         </div>
-        <a v-if="!changePassword" @click="changePassword = true" class="color-blue-500">
+        <a v-if="!changePassword" class="color-blue-500" @click="changePassword = true">
           Изменить
         </a>
       </div>
@@ -24,8 +24,8 @@
       </p>
       <button
         v-if="!twoFactorEnabled"
-        @click="confirmTwoFactorEnabled"
         class="btn btn-primary mt-3"
+        @click="confirmTwoFactorEnabled"
       >
         Подключить
       </button>
@@ -40,8 +40,8 @@
         <div>
           <div
             v-if="qrCode.svg"
-            v-html="qrCode.svg"
             class="mt-4"
+            v-html="qrCode.svg"
           >
           </div>
           <div>
@@ -49,25 +49,25 @@
           </div>
 
           <ValidationObserver ref="confirmCodeForm">
-            <validation-provider name="confirmationCode" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="confirmationCode" rules="required">
               <div class="form-group mt-3 mb-2">
                 <label for="confirmationCode">Код-подтверждения</label>
                 <input
+                  id="confirmationCode"
                   v-model="confirmationCode"
                   :class="{_error:v.failed}"
-                  type="text"
-                  id="confirmationCode"
                   autocomplete="off"
                   class="form-control"
+                  type="text"
                 >
                 <span class="error_text">{{ v.errors[0] }}</span>
               </div>
             </validation-provider>
           </ValidationObserver>
           <button
-            @click="confirmedCodeTwoFactor"
-            type="button"
             class="btn btn-primary _sm "
+            type="button"
+            @click="confirmedCodeTwoFactor"
           >
             Подтвердить
           </button>
@@ -76,17 +76,17 @@
       </template>
       <button
         v-if="twoFactorEnabled && !visibleRecoveryCodes"
-        @click="showRecoveryCodes"
-        type="button"
         class="btn btn-primary _sm mt-3"
+        type="button"
+        @click="showRecoveryCodes"
       >
         Показать коды восстановления
       </button>
       <button
         v-if="twoFactorEnabled"
-        @click="disableTwoFactor"
-        type="button"
         class="btn btn-danger _sm mt-3"
+        type="button"
+        @click="disableTwoFactor"
       >
         Выключить
       </button>
@@ -105,9 +105,9 @@
           </div>
           <button
             v-if="visibleRecoveryCodes"
-            @click="generateRecoveryCodes"
-            type="button"
             class="btn btn-primary _sm mt-3"
+            type="button"
+            @click="generateRecoveryCodes"
           >
             Перегенерировать коды
           </button>
@@ -121,8 +121,8 @@
 import ChangePassword from './components/ChangePassword.vue';
 import TwoFactorAuthService from "@/js/api/Base/TwoFactorAuthService";
 import ConfirmPasswordModal from "@app/components/Business/Modals/ConfirmPasswordModal/ConfirmPasswordModal.vue";
-import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
-import { required } from 'vee-validate/dist/rules';
+import {extend, ValidationObserver, ValidationProvider} from 'vee-validate';
+import {required} from 'vee-validate/dist/rules';
 
 extend('required', required);
 
@@ -153,61 +153,53 @@ export default {
       });
     },
     disableTwoFactor() {
-      TwoFactorAuthService.disableTwoFactor()
-        .then(() => {
-          this.confirming = false;
-          this.twoFactorEnabled = false;
-        })
+      TwoFactorAuthService.disableTwoFactor().then(() => {
+        this.confirming = false;
+        this.twoFactorEnabled = false;
+      })
     },
     enableTwoFactor() {
-      TwoFactorAuthService.enableTwoFactor()
-        .then(() => {
-          this.confirming = true;
-          this.twoFactorEnabled = false;
+      TwoFactorAuthService.enableTwoFactor().then(() => {
+        this.confirming = true;
+        this.twoFactorEnabled = false;
 
-          this.loadQrCode()
-          this.loadSetupKey()
-          this.loadRecoveryCodes()
-        })
+        this.loadQrCode()
+        this.loadSetupKey()
+        this.loadRecoveryCodes()
+      })
     },
 
     confirmedCodeTwoFactor() {
-      TwoFactorAuthService.confirmedCodeTwoFactor({code: this.confirmationCode})
-        .then(() => {
-          this.qrCode = null
-          this.setupKey = null
-          this.confirming = false
-          this.twoFactorEnabled = true
-          this.$store.commit('setTwoFactorEnabled', true);
-          this.$toast.success('2FA Успешно включен')
-        })
-        .catch(() => {
-          this.$refs.confirmCodeForm.setErrors({'confirmationCode': 'Предоставленный код двухфакторной аутентификации недействительный.'})
-        })
+      TwoFactorAuthService.confirmedCodeTwoFactor({code: this.confirmationCode}).then(() => {
+        this.qrCode = null
+        this.setupKey = null
+        this.confirming = false
+        this.twoFactorEnabled = true
+        this.$store.commit('setTwoFactorEnabled', true);
+        this.$toast.success('2FA Успешно включен')
+      }).catch(() => {
+        this.$refs.confirmCodeForm.setErrors({'confirmationCode': 'Предоставленный код двухфакторной аутентификации недействительный.'})
+      })
     },
     loadRecoveryCodes() {
-      TwoFactorAuthService.loadRecoveryCodes()
-        .then(result => {
-          this.recoveryCodes = result
-        })
+      TwoFactorAuthService.loadRecoveryCodes().then(result => {
+        this.recoveryCodes = result
+      })
     },
     generateRecoveryCodes() {
-      TwoFactorAuthService.generateRecoveryCodes()
-        .then(() => {
-          this.loadRecoveryCodes();
-        })
+      TwoFactorAuthService.generateRecoveryCodes().then(() => {
+        this.loadRecoveryCodes();
+      })
     },
     loadQrCode() {
-      TwoFactorAuthService.getQrCode()
-        .then(result => {
-          this.qrCode = result
-        })
+      TwoFactorAuthService.getQrCode().then(result => {
+        this.qrCode = result
+      })
     },
     loadSetupKey() {
-      TwoFactorAuthService.getSetupKey()
-        .then(result => {
-          this.setupKey = result
-        })
+      TwoFactorAuthService.getSetupKey().then(result => {
+        this.setupKey = result
+      })
     },
     showRecoveryCodes() {
       this.loadRecoveryCodes();

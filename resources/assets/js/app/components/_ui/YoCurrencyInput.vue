@@ -4,26 +4,26 @@
       <label v-if="label" :for="fieldId" v-html="label"></label>
     </slot>
     <currency-input
-      @input="value => $emit('input', value)"
+      :id="fieldId"
+      :class="{'_error' : this.hasErrors}"
+      :disabled="disabled"
+      :placeholder="finalPlaceholder"
+      :precision="precision"
+      :value="value"
+      autocomplete="off"
+      class="form-control"
+      type="text"
+      @blur="$emit('blur')"
       @change="value => $emit('change', value)"
       @focus="$emit('focus')"
-      @blur="$emit('blur')"
-      :id="fieldId"
-      :disabled="disabled"
-      :class="{'_error' : this.hasErrors}"
-      :precision="precision"
-      :placeholder="finalPlaceholder"
-      :value="value"
-      type="text"
-      class="form-control"
-      autocomplete="off"
+      @input="value => $emit('input', value)"
     />
     <loader v-if="loading" background="true" height="30" width="30"/>
   </div>
 </template>
 
 <script>
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 
 export default {

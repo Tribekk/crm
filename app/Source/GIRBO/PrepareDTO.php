@@ -3,23 +3,24 @@
 namespace App\Source\GIRBO;
 
 use App\Service\FinancialData\DTO\BalanceDTO;
+use SimpleXMLElement;
 
 class PrepareDTO
 {
     /** @var string Тип формата: Годовая бухгалтерская (финансовая) отчетность */
     private const BUHOTCH = 'BUHOTCH';
-    
+
     /** @var string Тип формата: Упрощенная годовая бухгалтерская (финансовая) отчетность */
     private const BOUPR = 'BOUPR';
-    
+
     /**
      * Сформировать BalanceDTO
      *
-     * @param \SimpleXMLElement $xml
+     * @param SimpleXMLElement $xml
      *
-     * @return \App\Service\FinancialData\DTO\BalanceDTO
+     * @return BalanceDTO
      */
-    public static function prepareBalance(\SimpleXMLElement $xml): BalanceDTO
+    public static function prepareBalance(SimpleXMLElement $xml): BalanceDTO
     {
         if (!isset($xml->attributes()->ИдФайл)) {
             return new BalanceDTO();
@@ -32,15 +33,15 @@ class PrepareDTO
         }
         return new BalanceDTO();
     }
-    
+
     /**
      * Годовой бухгалетрский баланс
      *
-     * @param \SimpleXMLElement $xml
+     * @param SimpleXMLElement $xml
      *
-     * @return \App\Service\FinancialData\DTO\BalanceDTO
+     * @return BalanceDTO
      */
-    private static function prepareBUHOTCHBalance(\SimpleXMLElement $xml): BalanceDTO
+    private static function prepareBUHOTCHBalance(SimpleXMLElement $xml): BalanceDTO
     {
         $dto = new BalanceDTO();
         $dto->loaded_from_api = true;
@@ -314,15 +315,15 @@ class PrepareDTO
         }
         return $dto;
     }
-    
+
     /**
      * Упрощенный годовой бухгалетрский баланс
      *
-     * @param \SimpleXMLElement $xml
+     * @param SimpleXMLElement $xml
      *
-     * @return \App\Service\FinancialData\DTO\BalanceDTO
+     * @return BalanceDTO
      */
-    private static function prepareBOUPRBalance(\SimpleXMLElement $xml): BalanceDTO
+    private static function prepareBOUPRBalance(SimpleXMLElement $xml): BalanceDTO
     {
         $dto = new BalanceDTO();
         $dto->loaded_from_api = true;
@@ -431,5 +432,5 @@ class PrepareDTO
         }
         return $dto;
     }
-    
+
 }

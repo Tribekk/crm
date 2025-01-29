@@ -3,10 +3,11 @@
 namespace App\Http\Requests\Documents;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\UploadedFile;
 
 /**
  * @property-read string                        $name
- * @property-read \Illuminate\Http\UploadedFile $file
+ * @property-read UploadedFile                  $file
  */
 class UploadFileRequest extends FormRequest
 {
@@ -20,7 +21,7 @@ class UploadFileRequest extends FormRequest
             'name' => ['nullable', 'string'],
         ];
     }
-    
+
     /**
      * @return array
      */
@@ -30,7 +31,7 @@ class UploadFileRequest extends FormRequest
             'file.min' => 'Загружаемый файл должен быть более 0 байт',
         ];
     }
-    
+
     /**
      * @return void
      */

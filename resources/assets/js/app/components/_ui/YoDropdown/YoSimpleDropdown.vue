@@ -17,7 +17,7 @@
       >
         <slot></slot>
         <span class="yo-simple-dropdown__arrow">
-          <svg-arrow-down/>
+          <i class="pi pi-arrow-down" />
         </span>
       </yo-button>
     </template>
@@ -30,7 +30,7 @@
       >
         <span v-html="label"></span>
         <span class="yo-simple-dropdown__arrow">
-          <svg-arrow-down/>
+          <i class="pi pi-arrow-down" />
         </span>
       </yo-button>
     </template>
@@ -48,13 +48,12 @@
 
 <script>
 import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 import SimpleDropDownList from "@app/components/_ui/YoDropdown/Partials/SimpleDropdownList.vue";
 import YoButton from "@app/components/_ui/YoButton.vue";
 
 export default {
   name: "YoSimpleDropdown",
-  components: {YoButton, SimpleDropDownList, SvgArrowDown},
+  components: {YoButton, SimpleDropDownList},
   mixins: [propsMixin, slotMixin],
   props: {
     btnClass: {

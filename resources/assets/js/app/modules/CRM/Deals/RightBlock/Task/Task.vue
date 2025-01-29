@@ -30,8 +30,8 @@
             class="pointer"
             @click="toggleTaskFolding"
           >
-            <svg-arrow-down v-if="!isTaskUnfolded"/>
-            <svg-arrow-up v-else/>
+            <i class="pi pi-arrow-down" v-if="!isTaskUnfolded"/>
+            <i class="pi pi-arrow-up" v-else/>
           </span>
         </div>
       </div>
@@ -55,8 +55,6 @@
 <script>
 import {format} from "date-fns";
 import TaskStatusBadge from "@app/modules/CRM/_components/TaskStatusBadge.vue";
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
-import SvgArrowUp from "@app/components/svg/SvgArrowUp.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import History from "@app/modules/CRM/Tasks/Task/_components/History/History.vue";
@@ -64,7 +62,7 @@ import Controls from "@app/modules/CRM/Tasks/Task/_components/Controls/Controls.
 
 export default {
   name: "Task",
-  components: {History, LineLoader, SvgArrowUp, SvgArrowDown, TaskStatusBadge, Controls},
+  components: {History, LineLoader, TaskStatusBadge, Controls},
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')

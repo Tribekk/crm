@@ -160,7 +160,7 @@ import _ from "lodash";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import {format, parseISO} from "date-fns";
-import BankLogo from "@app/components/svg/banks/BankLogo.vue";
+import BankLogo from "@app/components/_ui/BankLogo.vue";
 import {getBankName} from "@/js/api/Enums/BankSlugEnum";
 import {Centrifuge} from "centrifuge";
 

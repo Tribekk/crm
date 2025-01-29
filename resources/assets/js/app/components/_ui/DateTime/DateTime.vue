@@ -13,7 +13,7 @@
     >
       <template v-slot="{ inputValue, togglePopover }">
         <div class="calendar-selector">
-          <svg-calendar class="calendar-icon" height="18px"/>
+          <i class="pi pi-calendar"/>
           <template v-if="inputValue">
             <input
               :id="id"
@@ -23,7 +23,7 @@
               @click="togglePopover"
             />
             <span class="date-clear" @click="clearDate()">
-              <svg-x v-if="clear"/>
+              <i class="pi pi-times" v-if="clear"/>
             </span>
           </template>
           <template v-else>
@@ -35,7 +35,7 @@
               @click="togglePopover"
             />
             <span class="date-clear" @click="clearDate()">
-              <svg-x v-if="clear"/>
+              <i class="pi pi-times" v-if="clear"/>
             </span>
           </template>
         </div>
@@ -45,13 +45,10 @@
 </template>
 
 <script>
-import SvgCalendar from "@app/components/svg/SvgCalendar.vue";
 import {subDays} from "date-fns";
-import SvgX from "@app/components/svg/SvgX.vue";
 
 export default {
   name: "DateTime",
-  components: {SvgX, SvgCalendar},
   props: {
     value: {
       type: String | Date,

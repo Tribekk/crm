@@ -1,7 +1,7 @@
 <template>
   <v-dropdown ref="notificationPopup" :placement="'bottom-end'">
     <div class="notification cursor-pointer" @click="markRead">
-      <svg-notification class="lucide notification__icon"/>
+      <i class="pi pi-info" />
       <div v-if="$store.getters['user/notifications'].unreadCount > 0" class="notification-amount">
         <div v-if="$store.getters['user/notifications'].unreadCount < 100">
           {{ $store.getters["user/notifications"].unreadCount }}
@@ -27,7 +27,7 @@
               @click="notificationCheck(notification)"
             >
               <div class="notify_icon">
-                <svg-info :height="20" :weight="20"/>
+                <i class="pi pi-info" />
               </div>
               <div class="notify_content">
                 <div class="notify_title">
@@ -62,14 +62,11 @@
 </template>
 
 <script>
-import SvgNotification from "@app/components/svg/SvgNotification.vue";
-import SvgInfo from "@app/components/svg/SvgInfo.vue";
 import ApiNotificationService from "@/js/api/NotificationService";
 import {format, parseISO} from "date-fns";
 
 export default {
   name: "UserNotification",
-  components: {SvgInfo, SvgNotification},
   filters: {
     dateFormat(v) {
       return format(parseISO(v), 'HH:mm');

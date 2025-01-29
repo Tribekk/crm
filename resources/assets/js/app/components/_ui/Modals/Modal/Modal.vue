@@ -27,14 +27,14 @@
               type="button"
               @click="hide()"
             >
-              <svg-x/>
+              <i class="pi pi-times" />
             </button>
             <div v-if="$slots['title']" class="modal-header">
               <h5 :class="[title.align]" class="modal-title">
                 <slot name="title"></slot>
               </h5>
               <button class="close" type="button" @click="hide">
-                <svg-x/>
+                <i class="pi pi-times" />
               </button>
             </div>
             <div

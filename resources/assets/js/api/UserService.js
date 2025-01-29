@@ -148,10 +148,6 @@ export default class ApiUserService {
     })
   }
 
-  static async attachToDepartment(id, departmentId) {
-    return await Server.post('/users/' + id + '/department', {departmentId})
-  }
-
   static async getUserApiAccess(id) {
     return await Server.get(`/users/${id}/api-access`).then(response => {
       return Promise.resolve(response.data.data);

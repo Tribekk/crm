@@ -5,18 +5,14 @@
     alt=""
     v-bind="attributes"
   />
-
-  <svg-info v-else/>
-
+  <i class="pi pi-info" />
 </template>
 
 <script>
 import {getBankBySlug} from "@/js/api/Enums/BankSlugEnum";
-import SvgInfo from "@app/components/svg/SvgInfo.vue";
 
 export default {
   name: 'BankLogo',
-  components: {SvgInfo},
   props: {
     bankSlug: {
       required: true,

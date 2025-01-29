@@ -90,7 +90,7 @@
         <div class="col-span-3 text-right">
           <v-dropdown :placement="'bottom-end'" class="inline-block">
             <a class="dropdown-toggle w-5 h-5 block">
-              <svg-more-horizontal color="gray" width="14"/>
+              <i class="pi pi-ellipsis-h" />
             </a>
             <template #popper>
               <div class="dropdown-menu">
@@ -143,7 +143,6 @@
 <script>
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {priceFilter} from "@app/util/filters";
-import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
 
@@ -152,7 +151,6 @@ export default {
   components: {
     SearchCompany,
     ContactValues,
-    SvgMoreHorizontal
   },
   filters: {
     priceFilter,

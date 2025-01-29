@@ -5,9 +5,7 @@ namespace App\Http\Controllers\Api\Agent;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Agent\UpdateAgentRequest;
-use App\Http\Requests\Client\UpdateClientRequest;
 use App\Http\Resources\Agent\AgentResources;
-use App\Http\Resources\Client\ClientEntityResource;
 use App\Models\User;
 use App\Notifications\Events\ChangeAgentDataNotification;
 use App\Repository\Agent\DTO\UpdateAgent;
@@ -66,44 +64,6 @@ class ClientAgentController extends Controller
         if (!empty($agent->curator)) {
             $agent->curator->notify(new ChangeAgentDataNotification($agent));
         }
-
-        return ApiResponse::success();
-    }
-
-    /**
-     * Получить информацию об авторизованном клиенте
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
-     */
-    public function showClient(Request $request): JsonResponse
-    {
-        $data = ClientEntityResource::make(
-            $request
-                ->user()
-                ->load(['entityUser', 'entityUser.entity'])
-        );
-
-        return ApiResponse::success($data);
-    }
-
-    /**
-     * Изменить информацию об авторизованном клиенте
-     *
-     * @param UpdateClientRequest $request
-     *
-     * @return JsonResponse
-     */
-    public function updateClient(UpdateClientRequest $request): JsonResponse
-    {
-        // если это вся информация о клиенте, то смысла создавать отдельный сервис не вижу
-        /** @var User $client */
-        $client = $request->user();
-        $entity = $client->entityUser->entity;
-        $entity->inn = $request->get('inn');
-        $entity->full_name = $request->get('fullName');
-        $entity->save();
 
         return ApiResponse::success();
     }

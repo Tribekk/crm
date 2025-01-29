@@ -12,7 +12,6 @@ let Notification = () => import ('@app/modules/Base/Notification/Index.vue');
 let SettingsIndex = () => import ('@app/Page/Settings/Index.vue');
 let SettingsProfile = () => import ('@app/Page/Settings/SubPage/Profile.vue');
 let SettingsNotifications = () => import ('@app/Page/Settings/SubPage/Notifications.vue');
-let EntitySettingsFactory = () => import ('@app/Page/Settings/SubPage/EntitySettingsFactory.vue');
 let SecurityPage = () => import ('@app/Page/Settings/SubPage/SecurityPage.vue');
 let UsersCreate = () => import ('@app/Page/Users/Create/Index.vue');
 let UsersList = () => import ('@app/Page/Users/List/Index.vue');
@@ -138,12 +137,6 @@ const router = new Router({
             title: "Уведомления",
             name: "settings-view-notifications",
             component: SettingsNotifications
-          },
-          {
-            path: "entity",
-            title: "Организация",
-            name: "settings-view-entity",
-            component: EntitySettingsFactory
           },
           {
             path: "security",

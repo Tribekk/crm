@@ -2,9 +2,9 @@
 
 namespace App\Modules\Tasks\Http\Requests;
 
-use App\Helpers\Yo;
 use App\Modules\Tasks\Models\Task;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property-read ?string $message
@@ -15,7 +15,7 @@ abstract class TaskActionRequest extends FormRequest
 
     public function authorize(): bool
     {
-        return Yo::user()->can($this->getActionName(), $this->getTask());
+        return Auth::user()->can($this->getActionName(), $this->getTask());
     }
 
     abstract protected function getActionName(): string;
@@ -38,6 +38,6 @@ abstract class TaskActionRequest extends FormRequest
 
     public function getUserId(): string
     {
-        return Yo::user()->id;
+        return Auth::user()->id;
     }
 }

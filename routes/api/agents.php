@@ -2,14 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Agent\AgentController;
-use App\Http\Controllers\Api\Agent\ClientAgentController;
-use App\Http\Controllers\Api\Statistics\AgentStatisticController;
-
-Route::prefix('auth/agent')
-    ->group(static function () {
-        Route::get('/', [ClientAgentController::class, 'show']);
-        Route::post('/update', [ClientAgentController::class, 'update']);
-    });
 
 Route::prefix('agents')
     ->group(static function () {

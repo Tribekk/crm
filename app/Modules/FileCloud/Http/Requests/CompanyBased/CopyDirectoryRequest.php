@@ -2,10 +2,10 @@
 
 namespace App\Modules\FileCloud\Http\Requests\CompanyBased;
 
-use App\Helpers\Yo;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\CopyDirectoryDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property-read string $sourceDirectory - исходная директория компании
@@ -17,7 +17,7 @@ class CopyDirectoryRequest extends FormRequest
     {
         $target = DirectoryPartialsDto::fromPath($this->targetDirectory);
 
-        return $target->userId === Yo::user()->id;
+        return $target->userId === Auth::user()->id;
     }
 
     public function rules(): array

@@ -13,7 +13,6 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Ramsey\Uuid\Uuid;
 
 /**
@@ -42,7 +41,6 @@ use Ramsey\Uuid\Uuid;
  * @property string|null       $power_document                    Документ, подтверждающий полномочия
  *
  * @property-read string       $full_name                         Полное ФИО человека
- * @property-read Shareholder  $shareholder                       Если ФЛ является акционером для другого ЮЛ
  * @property-read EntityPerson $entityPerson                      Связь с pivot таблицей
  */
 class Person extends Model
@@ -62,14 +60,6 @@ class Person extends Model
         'address' => CastAddress::class,
         'real_address' => CastAddress::class,
     ];
-
-    /**
-     * @return MorphOne
-     */
-    public function shareholder(): MorphOne
-    {
-        return $this->morphOne(Shareholder::class, 'unit');
-    }
 
     /**
      * @return string

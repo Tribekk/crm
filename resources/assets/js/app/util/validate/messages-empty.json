@@ -39,7 +39,6 @@
     "validSnils": "СНИЛС имеет ошибочный формат",
     "is_not": "Недопустимое значение",
     "notEmptyShare": "Недопустимое значение доли",
-    "shareholdersShareSumValid": "Сумма долей акционеров должна составлять 100%",
     "greaterThanZero": "Значение должно быть больше нуля",
     "validAssetsAndObligations": "Разница полей 1600 и 1700 не должна превышать 2",
     "phoneWithoutMultiRepetitions": "Ошибочный формат",

@@ -31,53 +31,16 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             });
         });
 
-    Route::get('entity/load', [EntityController::class, 'getEntityShortInfo']);
     Route::get('bik/load', [EntityController::class, 'getBankInformationByBik']);
 
     Route::prefix('access')->group(function () {
         Route::get('/permissions', [PermissionController::class, 'permissionList']);
     });
 
-    Route::prefix('documents')
-        ->group(function () {
-            Route::prefix('individual')
-                ->group(function () {
-                    Route::get('/', [IndividualDocumentController::class, 'enums']);
-                    Route::post('/{bid}', [IndividualDocumentController::class, 'create']);
-                    Route::put('/{document}', [IndividualDocumentController::class, 'update']);
-                    Route::delete('/{document}', [IndividualDocumentController::class, 'remove']);
-                });
-            Route::get('/{bid}', [DocumentController::class, 'index']);
-            Route::post('/{document}/upload', [DocumentController::class, 'upload']);
-            Route::get('/{document}/generate', [DocumentController::class, 'generate']);
-            Route::get('/{document}/download', [DocumentController::class, 'download']);
-            Route::delete('/{document}', [DocumentController::class, 'remove']);
-            Route::prefix('offer')
-                ->group(function () {
-                    Route::post('/{document}/upload', [OfferDocumentController::class, 'upload']);
-                    Route::get('/{document}/generate', [OfferDocumentController::class, 'generate']);
-                    Route::get('/{document}/download', [OfferDocumentController::class, 'download']);
-                    Route::delete('/{document}', [OfferDocumentController::class, 'remove']);
-                });
-        });
-
     Route::prefix('logs')->middleware(['can:history'])
         ->group(static function () {
             Route::get('/activity/users', [LogActivityUserController::class, 'index']);
         });
-
-    // region работа с новостями
-    Route::prefix('news')
-        ->group(static function () {
-            Route::get('/actual', [NewsController::class, 'allActual']);
-            Route::get('/images/{fileName}', [NewsController::class, 'image']);
-
-            Route::get('/', [NewsController::class, 'index']);
-            Route::post('/', [NewsController::class, 'store']);
-            Route::get('/{news}', [NewsController::class, 'show'])->whereNumber(['news']);
-            Route::delete('/{news}', [NewsController::class, 'delete'])->whereNumber(['news']);
-        });
-    // endregion
 
     Route::prefix('dadata')->group(function () {
         Route::post('format-dadata-to-address', [AddressController::class, 'formatDaDataAddress']);

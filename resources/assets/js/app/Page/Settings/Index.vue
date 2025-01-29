@@ -66,21 +66,6 @@
           Анкета
         </router-link>
       </li>
-      <li
-        v-if="$store.getters['user/isClient'] || $store.getters['user/isAgent']"
-        class="nav-item"
-      >
-        <router-link
-          v-if="$store.getters['user/isAgent'] || $store.getters['user/isClient']"
-          :to="{name:'settings-view-entity'}"
-          class="nav-link py-4 cursor-pointer"
-          exact
-          exact-active-class="active"
-        >
-          <svg-briefcase class="lucide mr-2 h-4 w-4"/>
-          Организация
-        </router-link>
-      </li>
       <li class="nav-item">
         <router-link
           :to="{name:'settings-view-notifications'}"

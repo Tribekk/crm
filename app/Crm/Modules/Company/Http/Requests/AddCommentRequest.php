@@ -3,8 +3,8 @@
 namespace App\Crm\Modules\Company\Http\Requests;
 
 use App\Crm\Modules\Company\Dto\AddCommentDto;
-use App\Helpers\Yo;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 class AddCommentRequest extends FormRequest
 {
@@ -19,7 +19,7 @@ class AddCommentRequest extends FormRequest
     {
         $dto = new AddCommentDto();
 
-        $dto->user_id = Yo::user()->id;
+        $dto->user_id = Auth::user()->id;
         $dto->message = $this->input('message');
 
         return $dto;

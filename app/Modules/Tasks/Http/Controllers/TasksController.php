@@ -2,9 +2,9 @@
 
 namespace App\Modules\Tasks\Http\Controllers;
 
-use App\Helpers\Yo;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Http\Requests\ChangeEstimateRequest;
@@ -28,6 +28,7 @@ use App\Modules\Tasks\Repository\TaskRawRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 
 class TasksController extends Controller
 {
@@ -54,14 +55,16 @@ class TasksController extends Controller
 
     public function show(Task $task, TasksService $service, TaskRawRepository $repository): JsonResponse
     {
-        $service->markAsViewed($task, Yo::user());
+        /** @var User $user */
+        $user = Auth::user();
+        $service->markAsViewed($task, $user);
 
         return ApiResponse::success(new TaskRawResource($repository->find($task->id)));
     }
 
     public function getNonViewedTasks(TaskListRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->nonViewedTaskIdsForUser(Yo::user()->id));
+        return ApiResponse::success($repository->nonViewedTaskIdsForUser(Auth::user()->id));
     }
 
     public function getTarget(Task $task): JsonResponse

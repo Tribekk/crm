@@ -18,9 +18,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Ramsey\Uuid\Uuid;
 
 /**
@@ -61,16 +59,10 @@ use Ramsey\Uuid\Uuid;
  * @property AccountingTypeEnum             $accounting_type                          Тип ведения бух. учета
  *
  * @property-read User                      $user
- * @property-read Shareholder               $shareholder                              Если ЮЛ является акционером для другого ЮЛ
  * @property-read null|Person               $director                                 ЕИО
  * @property-read null|Person               $accountant                               Главный бухгалтер
  * @property-read null|Person               $signer                                   Подписант клиента
- * @property-read Collection<Shareholder>   $shareholders                             Акционеры ЮЛ
- * @property-read Collection<Person>        $beneficiaries                            Бенефициарные владельцы
- * @property-read Collection<Person>        $persons                                  Все типы ФЛ из таблицы people, связанные
- *     с entity
- * @property-read Collection<FinancialData> $financialDatas                           Фин. данные
- * @property-read Collection<EntityLicense> $licenseList                              Список лицензий
+ * @property-read Collection<Person>        $persons                                  Все типы ФЛ из таблицы people
  */
 class Entity extends Model
 {
@@ -103,32 +95,6 @@ class Entity extends Model
     public function user(): HasOneThrough
     {
         return $this->hasOneThrough(User::class, EntityUser::class, 'entity_id', 'id', 'id', 'user_id');
-    }
-
-    /**
-     * @return MorphOne
-     */
-    public function shareholder(): MorphOne
-    {
-        return $this->morphOne(Shareholder::class, 'unit');
-    }
-
-    /**
-     * @return HasMany
-     */
-    public function shareholders(): HasMany
-    {
-        return $this->hasMany(Shareholder::class);
-    }
-
-    /**
-     * @return BelongsToMany
-     */
-    public function beneficiaries(): BelongsToMany
-    {
-        return $this
-            ->persons()
-            ->where('people.type', PersonTypeEnum::BENEFICIARY());
     }
 
     /**

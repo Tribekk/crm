@@ -15,7 +15,6 @@ use App\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
 use App\Crm\Modules\Deal\Dto\AddAttachments\Attachment;
 use App\Crm\Modules\Deal\Dto\SaveDeal\Department;
 use App\Crm\Modules\Deal\Service\DealService;
-use App\Helpers\Yo;
 use App\Models\Contact;
 use App\Models\File;
 use App\Models\TaskType;
@@ -386,7 +385,7 @@ class DealControllerTest extends TestCase
         $attachment->content = 'foobar';
         $dto->attachments[] = $attachment;
 
-        $service = Yo::make(DealService::class);
+        $service = app()->make(DealService::class);
         $service->addAttachments($deal, $dto);
 
         $response = $this->get(route('crm.deal.attachments.get', ['deal' => $deal->id]));
@@ -407,7 +406,7 @@ class DealControllerTest extends TestCase
         $attachment->content = 'foobar';
         $dto->attachments[] = $attachment;
 
-        $service = Yo::make(DealService::class);
+        $service = app()->make(DealService::class);
         $service->addAttachments($deal, $dto);
 
         $files = Storage::files('deals/' . $deal->id);

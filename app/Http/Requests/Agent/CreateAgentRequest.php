@@ -2,8 +2,6 @@
 
 namespace App\Http\Requests\Agent;
 
-use App\Service\Domain\DomainService;
-use App\Service\Referral\AgentReferralService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 

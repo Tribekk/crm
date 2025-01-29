@@ -94,17 +94,6 @@ const notEmptyShare = {
   }
 }
 
-/**
- * Динамическое правило, должно всегда возвращать false,
- * тк оно включается только при первышении суммы доли
- *
- * @type {{validate: (function(): boolean)}}
- */
-const shareholdersShareSumValid = {
-  validate: () => {
-    return false;
-  }
-}
 
 const validSnils = {
   validate: value => {
@@ -220,7 +209,6 @@ export {
   isVerifiedAddress,
   validSnils,
   notEmptyShare,
-  shareholdersShareSumValid,
   greaterThanZero,
   validAssetsAndObligations,
   phoneWithoutMultiRepetitions,

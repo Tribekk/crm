@@ -3,15 +3,15 @@
 namespace App\Modules\Tasks\Http\Requests;
 
 use App\Core\Http\Requests\TransformableRequest;
-use App\Helpers\Yo;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Service\EstimateParser;
+use Illuminate\Support\Facades\Auth;
 
 class ChangeEstimateRequest extends TransformableRequest
 {
     public function authorize(): bool
     {
-        return Yo::user()->can('changeEstimate', $this->route('task'));
+        return Auth::user()->can('changeEstimate', $this->route('task'));
     }
 
     public function rules(): array
@@ -32,7 +32,7 @@ class ChangeEstimateRequest extends TransformableRequest
         $dto = parent::transform();
 
         $dto->estimateInMinutes = (new EstimateParser())->toMinutes($this->get('estimateString'));
-        $dto->userId = Yo::user()->id;
+        $dto->userId = Auth::user()->id;
 
         return $dto;
     }

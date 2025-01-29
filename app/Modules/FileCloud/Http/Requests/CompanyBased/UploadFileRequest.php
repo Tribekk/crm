@@ -2,10 +2,10 @@
 
 namespace App\Modules\FileCloud\Http\Requests\CompanyBased;
 
-use App\Helpers\Yo;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\UploadFileDto;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property-read UploadedFile $file
@@ -14,7 +14,7 @@ class UploadFileRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return Yo::user()->id === $this->route('user');
+        return Auth::user()->id === $this->route('user');
     }
 
     public function rules(): array

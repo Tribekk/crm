@@ -3,14 +3,14 @@
 namespace App\Modules\Tasks\Http\Requests;
 
 use App\Core\Http\Requests\TransformableRequest;
-use App\Helpers\Yo;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
+use Illuminate\Support\Facades\Auth;
 
 class ChangeResponsibleUserRequest extends TransformableRequest
 {
     public function authorize(): bool
     {
-        return Yo::user()->can('changeResponsible', $this->route('task'));
+        return Auth::user()->can('changeResponsible', $this->route('task'));
     }
 
     public function rules(): array
@@ -29,7 +29,7 @@ class ChangeResponsibleUserRequest extends TransformableRequest
     {
         /** @var ChangeResponsibleDto $dto */
         $dto = parent::transform();
-        $dto->userId = Yo::user()->id;
+        $dto->userId = Auth::user()->id;
         return $dto;
     }
 }

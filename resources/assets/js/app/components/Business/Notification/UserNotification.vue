@@ -1,7 +1,7 @@
 <template>
   <v-dropdown ref="notificationPopup" :placement="'bottom-end'">
     <div class="notification cursor-pointer" @click="markRead">
-      <i class="pi pi-info" />
+      <i class="pi pi-bell" />
       <div v-if="$store.getters['user/notifications'].unreadCount > 0" class="notification-amount">
         <div v-if="$store.getters['user/notifications'].unreadCount < 100">
           {{ $store.getters["user/notifications"].unreadCount }}

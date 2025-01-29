@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enums\Document;
+
+use App\Crm\Enums\Contracts\PlainValuesInterface;
+use App\Crm\Models\CrmDealAccountingDocument;
+use App\Crm\Traits\EnumPlainValues;
+
+/**
+ * Class DocumentTypeEnum
+ *
+ * @package App\Enums
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
+enum DocumentObjectEnum: string implements PlainValuesInterface
+{
+    use EnumPlainValues;
+
+    case CRM_DEAL_ACCOUNTING_DOCUMENT = CrmDealAccountingDocument::class;
+
+    public function getTitle(): string
+    {
+        return match ($this) {
+            DocumentObjectEnum::CRM_DEAL_ACCOUNTING_DOCUMENT => 'Бух. документы по сделке',
+        };
+    }
+}

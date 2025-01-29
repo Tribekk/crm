@@ -1,0 +1,28 @@
+import Server from '@app/util/Server';
+
+Server.Init();
+
+/**
+ * Списки
+ */
+export default class ApiListService {
+  /**
+   * Типы документов
+   * @returns {Promise<*>}
+   */
+  static async documentTypes() {
+    return await Server.get('/document-types').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Объекты документов
+   * @returns {Promise<*>}
+   */
+  static async documentObjects() {
+    return await Server.get('/document-objects').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+}

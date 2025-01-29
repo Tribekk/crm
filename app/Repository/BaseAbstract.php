@@ -49,8 +49,12 @@ abstract class BaseAbstract
         return $this->model->all();
     }
 
-    public function delete(Model $model): void
+    public function delete(Model $model): bool
     {
-        $model->delete();
+        try {
+            return $model->delete();
+        } catch (\Exception $exception) {
+            return false;
+        }
     }
 }

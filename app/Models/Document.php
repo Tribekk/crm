@@ -21,6 +21,7 @@ use Illuminate\Support\Collection;
  * @property Carbon                             $updated_at
  *
  * @property-read Collection<DocumentGenerator> $generators
+ * @property-read Collection                    $objects
  *
  * @package App\Models
  *
@@ -45,5 +46,11 @@ class Document extends Model
     public function generators(): HasMany
     {
         return $this->hasMany(DocumentGenerator::class, 'document_id', 'id');
+    }
+
+    public function objects(): HasMany
+    {
+        $object = new $this->object();
+        return $this->hasMany($object::class, 'document_id', 'id');
     }
 }

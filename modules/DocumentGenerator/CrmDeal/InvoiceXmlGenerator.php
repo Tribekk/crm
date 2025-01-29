@@ -4,7 +4,7 @@ namespace Modules\DocumentGenerator\CrmDeal;
 
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAccountingDocument;
-use App\Enums\DocumentTypeEnum;
+use App\Enums\Document\DocumentTypeEnum;
 use App\Models\DocumentGenerator;
 use Carbon\Carbon;
 use Modules\DocumentGenerator\BaseXmlGenerator;

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Crm\Models\CrmDealAccountingDocument;
-use App\Enums\DocumentTypeEnum;
+use App\Enums\Document\DocumentTypeEnum;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
 use Illuminate\Database\Seeder;

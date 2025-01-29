@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Directory\DepartmentController;
+use App\Http\Controllers\Api\Directory\DocumentController;
 use App\Http\Controllers\Api\Directory\OrganizationController;
 use App\Http\Controllers\Api\Directory\TaskTypesController;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,16 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::prefix('{taskType}')->group(function () {
             Route::patch('', [TaskTypesController::class, 'update'])->name('update')->middleware(['can:directory.write']);
             Route::delete('', [TaskTypesController::class, 'delete'])->name('delete')->middleware(['can:directory.write']);
+        });
+    });
+
+    Route::get('documents', [DocumentController::class, 'index'])->name('documents.index');
+    Route::prefix('documents')->name('documents.')->group(function () {
+        Route::post('/', [DocumentController::class, 'create'])->name('create')->middleware(['can:directory.write']);
+        Route::prefix('{document}')->group(function () {
+            Route::get('/', [DocumentController::class, 'get'])->name('get')->middleware(['can:directory.read']);
+            Route::patch('/', [DocumentController::class, 'update'])->name('update')->middleware(['can:directory.write']);
+            Route::delete('/', [DocumentController::class, 'delete'])->name('delete')->middleware(['can:directory.write']);
         });
     });
 });

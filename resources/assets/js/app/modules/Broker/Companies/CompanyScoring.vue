@@ -13,12 +13,12 @@
           <tr v-for="(item, key) in company.scoring" :key="key">
             <td>
               <div class="mb-2">{{ item.title }}</div>
-              <small v-html="item.description" class="text-gray-400"></small>
+              <small class="text-gray-400" v-html="item.description"></small>
             </td>
             <td>
               <div
-                class="badge text-white"
                 :class="{'badge-success': item.status === 3, 'badge-warning': item.status === 2, 'badge-danger': item.status === 1}"
+                class="badge text-white"
               >
                 {{ item.status_title }}
               </div>

@@ -5,31 +5,31 @@
     <ValidationObserver ref="loginForm">
       <div class="intro-x mt-8grid grid-cols-12 gap-x-5">
         <div class="col-span-12 mt-4">
-          <validation-provider name="email" rules="required" v-slot="v">
+          <validation-provider v-slot="v" name="email" rules="required">
             <input
-              v-model="client.email"
-              class="intro-x login__input form-control py-3 px-4 block"
-              type="email"
-              name="email"
               id="email"
+              v-model="client.email"
               :class="{'_error-bottom':v.failed}"
-              placeholder="Логин"
               autocomplete="false"
+              class="intro-x login__input form-control py-3 px-4 block"
+              name="email"
+              placeholder="Логин"
+              type="email"
             >
             <span class="error_text">{{ v.errors[0] }}</span>
           </validation-provider>
         </div>
         <div class="col-span-12 mt-3">
-          <validation-provider name="password" rules="required" v-slot="v">
+          <validation-provider v-slot="v" name="password" rules="required">
             <input
-              v-model="client.password"
-              @keyup.enter="login"
-              class="intro-x login__input form-control py-3 px-4 block"
-              type="password"
-              name="password"
               id="password"
+              v-model="client.password"
               :class="{'_error-bottom':v.failed}"
+              class="intro-x login__input form-control py-3 px-4 block"
+              name="password"
               placeholder="Пароль"
+              type="password"
+              @keyup.enter="login"
             >
             <span class="error_text">{{ v.errors[0] }}</span>
           </validation-provider>
@@ -40,14 +40,14 @@
       </div>
     </ValidationObserver>
     <div class="flex flex-col sm:flex-row gap-2 mt-4">
-      <button @click="login" class="btn btn-primary py-3 px-4 w-full xl:mr-3 align-top">
+      <button class="btn btn-primary py-3 px-4 w-full xl:mr-3 align-top" @click="login">
         Войти
       </button>
       <router-link
         :to="{name:'registration-page'}"
-        @click="login"
-        tag="button"
         class="btn btn-outline-secondary py-3 px-4 w-full"
+        tag="button"
+        @click="login"
       >
         Регистрация
       </router-link>
@@ -58,11 +58,9 @@
 <script>
 import Loader from '@app/components/_ui/Loaders/Loader/Loader.vue';
 import AuthorizationService from "@/js/api/Base/AuthorizationService";
-import {extend, localize} from 'vee-validate';
-import {ValidationProvider, ValidationObserver} from 'vee-validate';
+import {extend, localize, ValidationObserver, ValidationProvider} from 'vee-validate';
 import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
-import Cookies from "js-cookie";
 
 localize('ru_not', ru_not);
 extend('required', required);

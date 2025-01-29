@@ -22,11 +22,11 @@
                   <small class="text-gray-500 ml-2 mr-1 vertical-align-middle">
                     от {{ contract.start_date | dateFormat }}
                   </small>
-                  <small class="text-gray-500 vertical-align-middle" v-if="contract.end_date">
+                  <small v-if="contract.end_date" class="text-gray-500 vertical-align-middle">
                     по {{ contract.end_date | dateFormat }}
                   </small>
                 </div>
-                <div v-html="contractStatus(contract)" class="text-right"></div>
+                <div class="text-right" v-html="contractStatus(contract)"></div>
               </div>
               <div class="p-5">
                 <div class="flex gap-4">

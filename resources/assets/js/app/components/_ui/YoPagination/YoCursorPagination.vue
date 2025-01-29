@@ -2,17 +2,21 @@
   <div>
     <ul class="pagination mt-4">
       <li @click="$emit('input', previous)">
-        <div class="page-link prev" :class="{'disabled':!previous, 'cursor-pointer':!!previous}">
+        <div :class="{'disabled':!previous, 'cursor-pointer':!!previous}" class="page-link prev">
           <span class="_next-icon ">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                 stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline
+              points="15 18 9 12 15 6"></polyline></svg>
           </span>
           <div class="_next-title ">Назад</div>
         </div>
-      </li>  
+      </li>
       <li @click="$emit('input', next)">
-        <div class="page-link next" :class="{'disabled':!next, 'cursor-pointer':!!next}">
+        <div :class="{'disabled':!next, 'cursor-pointer':!!next}" class="page-link next">
           <span class="_next-icon ">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                 stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline
+              points="9 18 15 12 9 6"></polyline></svg>
           </span>
           <div class="_prev-title ">Вперед</div>
         </div>

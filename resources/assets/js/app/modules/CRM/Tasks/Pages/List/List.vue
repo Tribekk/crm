@@ -16,7 +16,7 @@
             </router-link>
           </div>
           <div class="flex">
-            <task-status-badge :status="task.status" />
+            <task-status-badge :status="task.status"/>
             <div
               v-if="isTaskNonViewed(task.id)"
               class="badge badge-info"
@@ -60,13 +60,13 @@
     <div class="flex flex-col sm:flex-row justify-space-between">
       <yo-pagination
         v-model="pagination.page"
-        @input="pageChange"
         :pageCount="pagination.lastPage"
         class="intro-y"
+        @input="pageChange"
       />
       <yo-number-items-per-page
-        @input="perPageChange"
         v-model="pagination.itemsPerPage"
+        @input="perPageChange"
       />
     </div>
   </div>
@@ -162,7 +162,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .task {
   a {
     color: rgb(var(--color-black));

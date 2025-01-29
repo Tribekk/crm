@@ -8,9 +8,9 @@ use App\Models\Department;
 use App\Models\User;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\CopyDirectoryDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\CopyFilesDto;
+use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\FilePartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\ListContentDto;
-use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\UpdateFileDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\UploadFileDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Response\FileItemDto;
@@ -38,7 +38,7 @@ class CompanyBasedStorage
 
     public function createDirectory(DirectoryPartialsDto $dto): void
     {
-        $folder =  $dto->toPath() . "/" . self::DEFAULT_FOLDER_NAME;
+        $folder = $dto->toPath() . "/" . self::DEFAULT_FOLDER_NAME;
         if (!Storage::exists($folder)) {
             Storage::makeDirectory($folder);
             return;
@@ -69,50 +69,6 @@ class CompanyBasedStorage
         }
 
         return array_values($this->sort($files, $dto));
-    }
-
-    public function getFile(FilePartialsDto $dto): ?string
-    {
-        return Storage::get($dto->toPath());
-    }
-
-    public function putFile(UploadFileDto $dto): void
-    {
-        Storage::put($dto->toPath(), $dto->content);
-    }
-
-    public function deleteFile(FilePartialsDto $dto): void
-    {
-        if (Storage::directoryExists($dto->toPath())) {
-            Storage::deleteDirectory($dto->toPath());
-            return;
-        }
-        Storage::delete($dto->toPath());
-    }
-
-    public function updateFile(UpdateFileDto $dto): void
-    {
-        Storage::move($dto->toPath(), $dto->toNewPath());
-    }
-
-    public function copyFiles(CopyFilesDto $dto): void
-    {
-        foreach ($dto->sourceFiles as $filePartialsDto) {
-            $targetLocation = $dto->targetDirectory->toPath() . '/' . $filePartialsDto->fileName;
-            $this->copy($filePartialsDto->toPath(), $targetLocation);
-        }
-    }
-
-    public function copyDirectory(CopyDirectoryDto $dto): void
-    {
-        Storage::makeDirectory($dto->target->toPath() . '/' . $dto->source->companyId);
-
-        $sourceFiles = Storage::files($dto->source->toPath());
-
-        foreach ($sourceFiles as $sourceLocation) {
-            $targetLocation = sprintf('%s/%s/%s', $dto->target->toPath(), $dto->source->companyId, File::basename($sourceLocation));
-            $this->copy($sourceLocation, $targetLocation);
-        }
     }
 
     /**
@@ -257,6 +213,56 @@ class CompanyBasedStorage
         return array_merge($folders, $files);
     }
 
+    /**
+     * @param array          $files
+     * @param ListContentDto $dto
+     *
+     * @return array
+     */
+    private function sort(array $files, ListContentDto $dto): array
+    {
+        if ($dto->isCreatedAtSort()) {
+            return $dto->isAscSort()
+                ? collect($files)->sortBy('lastModified')->toArray()
+                : collect($files)->sortByDesc('lastModified')->toArray();
+        }
+        return $dto->isAscSort()
+            ? collect($files)->sortBy('name')->toArray()
+            : collect($files)->sortByDesc('name')->toArray();
+    }
+
+    public function getFile(FilePartialsDto $dto): ?string
+    {
+        return Storage::get($dto->toPath());
+    }
+
+    public function putFile(UploadFileDto $dto): void
+    {
+        Storage::put($dto->toPath(), $dto->content);
+    }
+
+    public function deleteFile(FilePartialsDto $dto): void
+    {
+        if (Storage::directoryExists($dto->toPath())) {
+            Storage::deleteDirectory($dto->toPath());
+            return;
+        }
+        Storage::delete($dto->toPath());
+    }
+
+    public function updateFile(UpdateFileDto $dto): void
+    {
+        Storage::move($dto->toPath(), $dto->toNewPath());
+    }
+
+    public function copyFiles(CopyFilesDto $dto): void
+    {
+        foreach ($dto->sourceFiles as $filePartialsDto) {
+            $targetLocation = $dto->targetDirectory->toPath() . '/' . $filePartialsDto->fileName;
+            $this->copy($filePartialsDto->toPath(), $targetLocation);
+        }
+    }
+
     private function copy(string $sourceLocation, string $targetLocation): void
     {
         if (Storage::directoryExists($sourceLocation)) {
@@ -285,21 +291,15 @@ class CompanyBasedStorage
         $this->copy($sourceLocation, $newTargetLocation);
     }
 
-    /**
-     * @param array          $files
-     * @param ListContentDto $dto
-     *
-     * @return array
-     */
-    private function sort(array $files, ListContentDto $dto): array
+    public function copyDirectory(CopyDirectoryDto $dto): void
     {
-        if ($dto->isCreatedAtSort()) {
-            return $dto->isAscSort()
-                ? collect($files)->sortBy('lastModified')->toArray()
-                : collect($files)->sortByDesc('lastModified')->toArray();
+        Storage::makeDirectory($dto->target->toPath() . '/' . $dto->source->companyId);
+
+        $sourceFiles = Storage::files($dto->source->toPath());
+
+        foreach ($sourceFiles as $sourceLocation) {
+            $targetLocation = sprintf('%s/%s/%s', $dto->target->toPath(), $dto->source->companyId, File::basename($sourceLocation));
+            $this->copy($sourceLocation, $targetLocation);
         }
-        return $dto->isAscSort()
-            ? collect($files)->sortBy('name')->toArray()
-            : collect($files)->sortByDesc('name')->toArray();
     }
 }

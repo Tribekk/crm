@@ -13,22 +13,22 @@ class HttpUserAgentFake
     {
         return '';
     }
-    
+
     public static function getIp()
     {
         return '255.255.255.255';
     }
-    
+
     public static function getOs()
     {
         return "Test OS Platform";
     }
-    
+
     public static function getBrowser()
     {
         return "Test Browser";
     }
-    
+
     public static function getDeviceType()
     {
         return 'desktop';

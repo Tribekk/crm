@@ -40,6 +40,7 @@ trait Eventable
     /**
      * @template T
      * @param class-string<T> $className
+     *
      * @return T
      */
     public function pullEvent(string $className): LoggableEventInterface

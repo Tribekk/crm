@@ -1,7 +1,7 @@
 <template>
   <transition name="fade">
-    <div v-if="showModal" class="modal" :class="{__blur: blur}">
-      <div class="modal-wrapper" :class="['modal-width-' + size, 'position-' + position]">
+    <div v-if="showModal" :class="{__blur: blur}" class="modal">
+      <div :class="['modal-width-' + size, 'position-' + position]" class="modal-wrapper">
         <div
           v-if="$slots['customBody']"
           v-click-outside="onClickOutsideModal"
@@ -23,17 +23,17 @@
           >
             <button
               v-if="leftClose"
-              @click="hide()"
-              type="button"
               class="close-left"
+              type="button"
+              @click="hide()"
             >
               <svg-x/>
             </button>
             <div v-if="$slots['title']" class="modal-header">
-              <h5 class="modal-title" :class="[title.align]">
+              <h5 :class="[title.align]" class="modal-title">
                 <slot name="title"></slot>
               </h5>
-              <button @click="hide" type="button" class="close">
+              <button class="close" type="button" @click="hide">
                 <svg-x/>
               </button>
             </div>

@@ -1,72 +1,72 @@
 <template>
   <div class="datepicker">
-    <div @click="activateDatePicker" class="datepicker_field" id="datepickerInput">
+    <div id="datepickerInput" class="datepicker_field" @click="activateDatePicker">
       <input
-        v-mask="['##.##.####']"
+        :id="id"
         v-model="displayValue"
-        @input="inputDate"
+        v-mask="['##.##.####']"
+        :class="customClass"
+        :disabled="disabled"
+        :name="name"
+        :placeholder="placeholder"
+        :readonly="!editable || readonly"
+        autocomplete="off"
+        class="datepicker__input form-control"
+        type="text"
+        @blur="blur"
         @change="changeInputPicker"
+        @focus="() => $emit('focus')"
+        @input="inputDate"
         @keydown.enter.prevent="show = false"
         @keydown.tab="show = false"
-        @focus="() => $emit('focus')"
-        @blur="blur"
-        type="text"
-        :id="id"
-        :name="name"
-        :readonly="!editable || readonly"
-        :disabled="disabled"
-        :placeholder="placeholder"
-        :class="customClass"
-        class="datepicker__input form-control"
-        autocomplete="off"
       />
       <button
         v-show="displayValue && !disabled"
-        @click="clearDate"
-        type="button"
         class="clear"
         title="Очистить дату"
+        type="button"
+        @click="clearDate"
       >
         <span aria-hidden="true">&times;</span>
       </button>
     </div>
 
-    <div class="datepicker-panel" :class="{hidden:!show}" :style="elementPosition" id="datepickerPanel">
+    <div id="datepickerPanel" :class="{hidden:!show}" :style="elementPosition" class="datepicker-panel">
       <div class="datepicker-panel__header">
-        <div @click="monthClick(-1)" class="pagination-btn">
+        <div class="pagination-btn" @click="monthClick(-1)">
           <svg-arrow-left/>
         </div>
         <div class="flex">
           <multi-select
             v-model="activeMonth"
-            @input="setMonth"
             :options="months"
             :searchable="false"
             :show-labels="false"
-            placeholder="Месяц"
-            label="label"
-            track-by="code"
             class="datepicker-month-select border-r-0 rounded-r-none w-auto mr-1"
+            label="label"
+            placeholder="Месяц"
+            track-by="code"
+            @input="setMonth"
           />
           <multi-select
             v-model="activeYear"
-            @input="setYear"
             :options="years"
             :searchable="false"
             :show-labels="false"
-            placeholder="Год"
             class="datepicker-year-select rounded-l-none"
+            placeholder="Год"
+            @input="setYear"
           />
         </div>
 
-        <div @click="monthClick(1)" class="pagination-btn">
+        <div class="pagination-btn" @click="monthClick(1)">
           <svg-arrow-right/>
         </div>
         <button
-          @click="show = false"
-          type="button"
           class="close-button"
           title="Закрыть"
+          type="button"
+          @click="show = false"
         >
           <span aria-hidden="true">&times;</span>
         </button>
@@ -83,12 +83,6 @@
             <td
               v-for="j in 7"
               :key="'weekRow'+j"
-              @click="
-                  !lessThanMinDate(date[defineDayIndex(week, j)] && date[defineDayIndex(week, j)].time) &&
-                  !moreThanMinDate(date[defineDayIndex(week, j)] && date[defineDayIndex(week, j)].time)
-                    ? pickDate(defineDayIndex(week, j))
-                    : showAlert()
-                "
               :class="[
                   date[defineDayIndex(week, j)] && date[defineDayIndex(week, j)].status,
                   lessThanMinDate(date[defineDayIndex(week, j)] && date[defineDayIndex(week, j)].time) ||
@@ -97,6 +91,12 @@
                     : '',
                 ]"
               :date="date[defineDayIndex(week, j)] && date[defineDayIndex(week, j)].date"
+              @click="
+                  !lessThanMinDate(date[defineDayIndex(week, j)] && date[defineDayIndex(week, j)].time) &&
+                  !moreThanMinDate(date[defineDayIndex(week, j)] && date[defineDayIndex(week, j)].time)
+                    ? pickDate(defineDayIndex(week, j))
+                    : showAlert()
+                "
             >{{ date[defineDayIndex(week, j)] && date[defineDayIndex(week, j)].text }}
             </td>
           </tr>
@@ -467,6 +467,6 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @import "style";
 </style>

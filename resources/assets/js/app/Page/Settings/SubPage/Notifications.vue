@@ -12,11 +12,11 @@
             <b>Email уведомления</b>
           </div>
           <input
-              v-model="notifications.receive_email"
-              @change="update('receive_email',notifications.receive_email)"
-              type="checkbox"
-              class="switch warning_background"
-              checked
+            v-model="notifications.receive_email"
+            checked
+            class="switch warning_background"
+            type="checkbox"
+            @change="update('receive_email',notifications.receive_email)"
           >
         </div>
         <template v-if="notifications.receive_email">
@@ -25,17 +25,17 @@
               Новые сообщения
             </div>
             <input
-                v-model="notifications.new_message"
-                @change="update('new_message',notifications.new_message)"
-                type="checkbox"
-                class="switch warning_background"
+              v-model="notifications.new_message"
+              class="switch warning_background"
+              type="checkbox"
+              @change="update('new_message',notifications.new_message)"
             >
           </div>
           <div class="p-5  flex items-center">
             <div class="mr-auto">
               Статусы заявок
             </div>
-            <a @click="$refs.setStatusNotification.show()" class="color-blue-500">
+            <a class="color-blue-500" @click="$refs.setStatusNotification.show()">
               Изменить
             </a>
           </div>
@@ -44,10 +44,10 @@
               Запрос дополнительных документов
             </div>
             <input
-                v-model="notifications.document_request"
-                @change="update('document_request', notifications.document_request)"
-                type="checkbox"
-                class="switch warning_background"
+              v-model="notifications.document_request"
+              class="switch warning_background"
+              type="checkbox"
+              @change="update('document_request', notifications.document_request)"
             >
           </div>
         </template>
@@ -60,11 +60,11 @@
             <div class="row">
               <div v-for="status in statusList" :key="'status' + status.id" class="col-12 col-md-6 mt-2">
                 <input
-                    v-model="notifications.statuses"
-                    @change="update('statuses', notifications.statuses)"
-                    :id="'status' + status.id"
-                    type="checkbox"
-                    :value="status.id"
+                  :id="'status' + status.id"
+                  v-model="notifications.statuses"
+                  :value="status.id"
+                  type="checkbox"
+                  @change="update('statuses', notifications.statuses)"
                 >
                 <label :for="'status' + status.id">{{ status.title }}</label>
               </div>
@@ -81,7 +81,6 @@
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import ApiNotificationService from "@/js/api/NotificationService";
 import {BidStatusesForNotificationEnum} from "@/js/api/Enums/BidStatusesEnum";
-import SocialService from "@/js/api/Base/SocialService";
 
 export default {
   name: "Notifications",

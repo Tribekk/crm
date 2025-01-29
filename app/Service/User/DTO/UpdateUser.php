@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Service\User\DTO;
 
-use Carbon\Carbon;
-
 class UpdateUser
 {
     public string $lastName;

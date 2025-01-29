@@ -4,22 +4,24 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Access;
 
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Spatie\Permission\Models\Role;
 
 /**
  * Class RoleResources
  *
  * Сокращенная информация о роли
  *
- * @mixin \Spatie\Permission\Models\Role
+ * @mixin Role
  *
  * @package App\Http\Resources\API
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class RoleShortResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
@@ -29,7 +31,7 @@ class RoleShortResources extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
         ];
-    
+
     }
 
 }

@@ -32,8 +32,6 @@ class Organization extends Model
 {
     use HasFactory, HasUuids;
 
-    protected $table = 'directory_organizations';
-
     protected $guarded = ['id'];
 
     protected $casts = [

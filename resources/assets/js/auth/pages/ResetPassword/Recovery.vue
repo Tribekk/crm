@@ -5,32 +5,32 @@
       <h2>Придумайте новый пароль</h2>
       <ValidationObserver ref="resetPasswordForm">
         <div class="reset-password-form_input">
-          <validation-provider name="password" rules="required" v-slot="v">
+          <validation-provider v-slot="v" name="password" rules="required">
             <input
               v-model="password"
               :class="{_error:v.failed}"
-              type="password"
-              placeholder="Пароль"
               class="form-control"
+              placeholder="Пароль"
+              type="password"
             >
             <span class="error_text">{{ v.errors[0] }}</span>
           </validation-provider>
         </div>
         <div class="reset-password-form_input mt-2">
-          <validation-provider name="passwordConfirmation" rules="required" v-slot="v">
+          <validation-provider v-slot="v" name="passwordConfirmation" rules="required">
             <input
               v-model="passwordConfirmation"
               :class="{_error:v.failed}"
-              type="password"
               class="form-control"
               placeholder="Повторите пароль"
+              type="password"
             >
             <span class="error_text">{{ v.errors[0] }}</span>
           </validation-provider>
         </div>
       </ValidationObserver>
       <div class="text-right">
-        <button @click="sendNewPassword" class="btn btn-primary mt-2">
+        <button class="btn btn-primary mt-2" @click="sendNewPassword">
           Сохранить
         </button>
       </div>
@@ -40,7 +40,7 @@
         Пароль успешно изменен!
       </div>
       <div class="text-right">
-        <router-link :to="{name:'login-page'}" tag="button" class="btn btn-primary">
+        <router-link :to="{name:'login-page'}" class="btn btn-primary" tag="button">
           На главную
         </router-link>
       </div>
@@ -50,9 +50,8 @@
 
 <script>
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
-import { extend, localize } from 'vee-validate';
-import { ValidationProvider, ValidationObserver } from 'vee-validate';
-import { required } from 'vee-validate/dist/rules';
+import {extend, localize, ValidationObserver, ValidationProvider} from 'vee-validate';
+import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 import AuthorizationService from "@/js/api/Base/AuthorizationService";
 
@@ -61,7 +60,7 @@ extend('required', required);
 
 export default {
   name: 'Recovery',
-  components: { Loader, ValidationProvider, ValidationObserver },
+  components: {Loader, ValidationProvider, ValidationObserver},
   data() {
     return {
       loading: false,

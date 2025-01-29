@@ -1,5 +1,5 @@
 <template>
-  <div class="box mb-4" :class="{'box-gray':disabled}">
+  <div :class="{'box-gray':disabled}" class="box mb-4">
     <div class="flex items-center px-5 py-5 sm:py-3 border-b">
       <h2 class="font-medium text-base mr-auto">
         Внешний вид таблицы
@@ -7,18 +7,18 @@
     </div>
     <div class="p-5">
       <yo-multi-select
-        @input="saveAndSet"
         v-model="items"
+        :disabled="disabled"
+        :multiple="true"
         :options="list"
         option-key="label"
-        value-key="value"
         placeholder="Выберите одно или несколько значений"
-        :multiple="true"
-        :disabled="disabled"
+        value-key="value"
+        @input="saveAndSet"
       />
       <div class="row mt-4 gap-4 items-end">
         <div class="col-12 text-right">
-          <button @click="$emit('hide')" class="btn _outline-light _sm ml-2 h-initial">
+          <button class="btn _outline-light _sm ml-2 h-initial" @click="$emit('hide')">
             Свернуть панель
           </button>
         </div>

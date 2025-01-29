@@ -34,8 +34,8 @@
       <tbody>
       <tr
         v-for="(item, i) in items"
-        class="interactive"
         :class="{'even': (i % 2 === 0)}"
+        class="interactive"
       >
         <td>{{ item.period | periodFilter }}</td>
         <td>{{ item.full_name }}</td>
@@ -111,7 +111,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @media print {
   @page {
     size: landscape

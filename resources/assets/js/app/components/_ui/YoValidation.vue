@@ -1,13 +1,13 @@
 <template>
   <validation-provider
-    @rules-changed="rulesChanged"
+    ref="validationProvider"
     v-slot="v"
+    :class="customClass"
     :name="name"
     :rules="finalRules"
-    :class="customClass"
-    ref="validationProvider"
     class="yo-field"
     tag="div"
+    @rules-changed="rulesChanged"
   >
     <slot v-bind:hasErrors="!!v.errors[0]"></slot>
     <div class="error_text">{{ v.errors[0] }}</div>
@@ -55,9 +55,9 @@ export default {
     finalRules() {
       return {...this.componentRules, ...this.rules};
     },
-    
+
     errors() {
-      return this.$refs?.validationProvider?.errors || []; 
+      return this.$refs?.validationProvider?.errors || [];
     },
 
   },
@@ -98,7 +98,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 input._error {
-  // TODO: вынести в css переменные var 
+  // TODO: вынести в css переменные var
   border: 1px solid rgba(221, 34, 34, 0.67);
   background-color: rgba(221, 34, 34, 0.06);
 }

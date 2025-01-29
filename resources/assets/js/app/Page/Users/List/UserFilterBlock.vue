@@ -5,17 +5,17 @@
         <div class="flex justify-space-between items-center">
           <input
             v-model="filter.search"
-            class="form-control w-full box mr-2"
-            type="text"
             autocomplete="off"
+            class="form-control w-full box mr-2"
             placeholder="Быстрый поиск по ФИО сотрудника и email"
+            type="text"
           >
         </div>
       </div>
       <div class="col-8">
         <div class="flex items-center justify-end flex-wrap gap-3">
           <v-dropdown>
-            <div class="filter-button filter-tag" :class="{'_active-filter':filter.roles.length > 0}">
+            <div :class="{'_active-filter':filter.roles.length > 0}" class="filter-button filter-tag">
               Роль <i class="pi pi-angle-down ml-2"/>
             </div>
             <template #popper>
@@ -24,12 +24,12 @@
                   <div class="property-list">
                     <div class="form-group">
                       <div>
-                        <input :checked="selectedAllRoles" @change="selectAllRole" type="checkbox" id="roleAll">
+                        <input id="roleAll" :checked="selectedAllRoles" type="checkbox" @change="selectAllRole">
                         <label for="roleAll">Выбрать все</label>
                       </div>
                     </div>
                     <div v-for="role in roles" :key="'role'+role.id" class="form-group mt-2">
-                      <input v-model="filter.roles" :id="'role'+role.id" type="checkbox" :value="role.id">
+                      <input :id="'role'+role.id" v-model="filter.roles" :value="role.id" type="checkbox">
                       <label :for="'role'+role.id">{{ role.name }}</label>
                     </div>
                   </div>
@@ -38,7 +38,7 @@
             </template>
           </v-dropdown>
           <v-dropdown>
-            <div class="filter-button filter-tag" :class="{'_active-filter':filter.departments.length > 0}">
+            <div :class="{'_active-filter':filter.departments.length > 0}" class="filter-button filter-tag">
               Подразделение <i class="pi pi-angle-down ml-2"/>
             </div>
             <template #popper>
@@ -47,13 +47,14 @@
                   <div class="property-list">
                     <div class="form-group">
                       <div>
-                        <input :checked="selectedAllDepartments" @change="selectAllDepartments" type="checkbox"
-                               id="roleAll">
+                        <input id="roleAll" :checked="selectedAllDepartments" type="checkbox"
+                               @change="selectAllDepartments">
                         <label for="roleAll">Выбрать все</label>
                       </div>
                     </div>
                     <div v-for="department in departments" :key="department.id" class="form-group mt-2">
-                      <input v-model="filter.departments" :id="`department-${department.id}`" type="checkbox" :value="department.id">
+                      <input :id="`department-${department.id}`" v-model="filter.departments" :value="department.id"
+                             type="checkbox">
                       <label :for="`department-${department.id}`">{{ department.title }}</label>
                     </div>
                   </div>
@@ -63,7 +64,7 @@
             </template>
           </v-dropdown>
           <v-dropdown>
-            <div class="filter-button filter-tag" :class="{'_active-filter':filter.types.length > 0}">
+            <div :class="{'_active-filter':filter.types.length > 0}" class="filter-button filter-tag">
               Тип
               <i class="pi pi-angle-down ml-2"/>
             </div>
@@ -74,12 +75,12 @@
                   <div class="property-list">
                     <div class="form-group">
                       <div>
-                        <input :checked="selectedAllTypes" @change="selectAllType" type="checkbox" id="typesAll">
+                        <input id="typesAll" :checked="selectedAllTypes" type="checkbox" @change="selectAllType">
                         <label for="typesAll">Выбрать все</label>
                       </div>
                     </div>
                     <div v-for="type in typeList" :key="'type'+type.key" class="form-group mt-2">
-                      <input v-model="filter.types" :id="'type'+type.key" type="checkbox" :value="type.key">
+                      <input :id="'type'+type.key" v-model="filter.types" :value="type.key" type="checkbox">
                       <label :for="'type'+type.key">{{ type.title }}</label>
                     </div>
                   </div>
@@ -88,10 +89,10 @@
             </template>
           </v-dropdown>
           <div class="cbox-tag">
-            <input v-model="filter.hideBlock" type="checkbox" id="checkboxOne">
+            <input id="checkboxOne" v-model="filter.hideBlock" type="checkbox">
             <label for="checkboxOne">Скрыть заблокированных</label>
           </div>
-          <div v-if="issetFilter" @click="filterClear" class="btn btn-secondary">
+          <div v-if="issetFilter" class="btn btn-secondary" @click="filterClear">
             Очистить фильтр
           </div>
         </div>

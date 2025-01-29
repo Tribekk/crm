@@ -3,8 +3,8 @@
 namespace App\Crm\Modules\Deal\Dto\SaveDeal;
 
 use App\Models\Base\Traits\ArrayableDTO;
-use Illuminate\Contracts\Support\Arrayable;
 use ClassTransformer\Attributes\ConvertArray;
+use Illuminate\Contracts\Support\Arrayable;
 
 class Contact implements Arrayable
 {

@@ -5,13 +5,13 @@
         <div class="col-span-12 lg:col-span-4">
           <div class="form-group">
             <label for="password">Текущий пароль</label>
-            <validation-provider name="currentPassword" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="currentPassword" rules="required">
               <input
-                v-model="currentPassword"
-                class="form-control"
-                :class="{_error:v.failed}"
-                type="password"
                 id="password"
+                v-model="currentPassword"
+                :class="{_error:v.failed}"
+                class="form-control"
+                type="password"
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
@@ -20,13 +20,13 @@
         <div class="col-span-12 lg:col-span-4">
           <div class="form-group">
             <label for="new-password">Новый пароль</label>
-            <validation-provider name="newPassword" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="newPassword" rules="required">
               <input
-                v-model="newPassword"
-                class="form-control"
-                :class="{_error:v.failed}"
-                type="password"
                 id="new-password"
+                v-model="newPassword"
+                :class="{_error:v.failed}"
+                class="form-control"
+                type="password"
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
@@ -35,13 +35,13 @@
         <div class="col-span-12 lg:col-span-4">
           <div class="form-group">
             <label for="confirm-new-password">Повторите еще раз</label>
-            <validation-provider name="newConfirmPassword" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="newConfirmPassword" rules="required">
               <input
-                v-model="newConfirmPassword"
-                class="form-control"
-                :class="{_error:v.failed}"
-                type="password"
                 id="confirm-new-password"
+                v-model="newConfirmPassword"
+                :class="{_error:v.failed}"
+                class="form-control"
+                type="password"
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
@@ -51,8 +51,8 @@
     </ValidationObserver>
 
     <div class="mt-3 flex gap-2">
-      <button @click="savePassword" class="btn btn-primary">Изменить</button>
-      <button @click="$emit('cancel')" class="btn _light">Отмена</button>
+      <button class="btn btn-primary" @click="savePassword">Изменить</button>
+      <button class="btn _light" @click="$emit('cancel')">Отмена</button>
     </div>
 
   </div>
@@ -60,9 +60,8 @@
 
 <script>
 import AuthUserService from "@/js/api/Base/AuthUserService";
-import { extend, localize } from 'vee-validate';
-import { ValidationProvider, ValidationObserver } from 'vee-validate';
-import { required } from 'vee-validate/dist/rules';
+import {extend, localize, ValidationObserver, ValidationProvider} from 'vee-validate';
+import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 
 localize('ru_not', ru_not);

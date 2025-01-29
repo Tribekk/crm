@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Manager;
 
+use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -11,7 +13,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Информация о кураторе
  *
- * @mixin \App\Models\User
+ * @mixin User
  *
  * @package App\Http\Resources\API
  * @author  yzen.dev
@@ -19,7 +21,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class ManagerResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */

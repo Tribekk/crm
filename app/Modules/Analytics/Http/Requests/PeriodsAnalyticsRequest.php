@@ -20,6 +20,13 @@ class PeriodsAnalyticsRequest extends FormRequest
         ];
     }
 
+    public function transform(): PeriodsAnalyticsFilterDTO
+    {
+        return new PeriodsAnalyticsFilterDTO([
+            'period' => $this->get('period'),
+        ]);
+    }
+
     /**
      * Prepare inputs for validation.
      *
@@ -35,13 +42,6 @@ class PeriodsAnalyticsRequest extends FormRequest
                 'from' => $this->period['from'] ? Carbon::parse($this->period['from']) : null,
                 'to' => $this->period['to'] ? Carbon::parse($this->period['to']) : null,
             ]),
-        ]);
-    }
-
-    public function transform(): PeriodsAnalyticsFilterDTO
-    {
-        return new PeriodsAnalyticsFilterDTO([
-            'period' => $this->get('period'),
         ]);
     }
 }

@@ -1,13 +1,13 @@
 <template>
   <floating-dropdown
-    v-bind="$attrs"
+    ref="dropdown"
     :positioning-disabled="isMobile"
+    :shown="shown"
+    v-bind="$attrs"
+    @hide="$emit('hide')"
     @apply-show="isMobile && onShow()"
     @apply-hide="isMobile && onHide()"
-    ref="dropdown"
-    @hide="$emit('hide')"
     @auto-hide="$emit('auto-hide')"
-    :shown="shown"
   >
     <slot/>
     <template #popper>
@@ -17,8 +17,8 @@
 </template>
 
 <script>
-import { Dropdown } from 'floating-vue'
-import { isMobile } from 'mobile-device-detect';
+import {Dropdown} from 'floating-vue'
+import {isMobile} from 'mobile-device-detect';
 
 let count = 0
 export default {
@@ -35,20 +35,20 @@ export default {
     }
   },
   methods: {
-    onShow () {
+    onShow() {
       if (count === 0) {
         document.body.classList.add('no-scroll')
       }
       count++
     },
 
-    onHide () {
+    onHide() {
       count--
       if (count === 0) {
         document.body.classList.remove('no-scroll')
       }
     },
-    hide(){
+    hide() {
       this.$refs.dropdown.hide()
     }
   },

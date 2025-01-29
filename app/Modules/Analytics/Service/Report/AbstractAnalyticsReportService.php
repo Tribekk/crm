@@ -4,7 +4,6 @@ namespace App\Modules\Analytics\Service\Report;
 
 use Carbon\Carbon;
 use OpenSpout\Common\Entity\Row;
-use OpenSpout\Common\Entity\Style\CellAlignment;
 use OpenSpout\Common\Entity\Style\CellVerticalAlignment;
 use OpenSpout\Common\Entity\Style\Color;
 use OpenSpout\Common\Entity\Style\Style;
@@ -72,6 +71,17 @@ abstract class AbstractAnalyticsReportService
     }
 
     /**
+     * @param string $name
+     *
+     * @return void
+     */
+    protected function setFilename(string $name): void
+    {
+        $dt = Carbon::now()->format('d-m-Y H-i-s');
+        $this->filename = "{$name} от {$dt}.xlsx";
+    }
+
+    /**
      * Установить ширину столбцов
      *
      * @return void
@@ -99,22 +109,6 @@ abstract class AbstractAnalyticsReportService
     }
 
     /**
-     * Добавляет данные в тело таблицы
-     *
-     * @param array $data
-     *
-     * @return void
-     * @throws IOException
-     * @throws WriterNotOpenedException
-     */
-    protected function addBody(array $data): void
-    {
-        foreach ($data as $item) {
-            $this->addRow($item, $this->bodyStyle);
-        }
-    }
-
-    /**
      * Добавляет строку таблицы
      *
      * @param array $item
@@ -131,13 +125,18 @@ abstract class AbstractAnalyticsReportService
     }
 
     /**
-     * @param string $name
+     * Добавляет данные в тело таблицы
+     *
+     * @param array $data
      *
      * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
      */
-    protected function setFilename(string $name): void
+    protected function addBody(array $data): void
     {
-        $dt = Carbon::now()->format('d-m-Y H-i-s');
-        $this->filename = "{$name} от {$dt}.xlsx";
+        foreach ($data as $item) {
+            $this->addRow($item, $this->bodyStyle);
+        }
     }
 }

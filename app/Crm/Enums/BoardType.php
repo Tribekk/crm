@@ -4,6 +4,7 @@ namespace App\Crm\Enums;
 
 use App\Crm\Enums\Contracts\PlainValuesInterface;
 use App\Crm\Traits\EnumPlainValues;
+use BackedEnum;
 
 enum BoardType: string implements PlainValuesInterface
 {
@@ -13,21 +14,21 @@ enum BoardType: string implements PlainValuesInterface
     case ACTIVE_CLIENTS = 'ACTIVE_CLIENTS';
     case INACTIVE_CLIENTS = 'INACTIVE_CLIENTS';
 
-    public function getTitle(): string
-    {
-        return match ($this) {
-            BoardType::LEADS => 'База - Лиды',
-            BoardType::ACTIVE_CLIENTS => 'Клиенты в активной работе',
-            BoardType::INACTIVE_CLIENTS => 'Клиенты без активной работы',
-        };
-    }
-
     public function getStateTitle($state)
     {
         return match ($this) {
             BoardType::LEADS => LeadState::from($state)->getTitle(),
             BoardType::ACTIVE_CLIENTS => ActiveClientState::from($state)->getTitle(),
             BoardType::INACTIVE_CLIENTS => InactiveClientState::from($state)->getTitle(),
+        };
+    }
+
+    public function getTitle(): string
+    {
+        return match ($this) {
+            BoardType::LEADS => 'База - Лиды',
+            BoardType::ACTIVE_CLIENTS => 'Клиенты в активной работе',
+            BoardType::INACTIVE_CLIENTS => 'Клиенты без активной работы',
         };
     }
 
@@ -55,7 +56,7 @@ enum BoardType: string implements PlainValuesInterface
 
         $result = [];
 
-        /** @var \BackedEnum $state */
+        /** @var BackedEnum $state */
         foreach ($states as $state) {
             if (in_array($state->value, $except)) {
                 continue;

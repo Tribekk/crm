@@ -53,6 +53,7 @@
     &.modal-width-sm {
       max-width: 400px;
     }
+
     &.modal-width-content {
       max-width: none;
       width: fit-content;
@@ -97,7 +98,7 @@
 
         .close {
           position: absolute;
-          top:20px;
+          top: 20px;
           right: 20px;
           border: 0;
           padding: 1rem;
@@ -185,7 +186,7 @@
     height: 100%;
     margin-left: auto;
 
-    .modal-content{
+    .modal-content {
       border-radius: 0;
       height: calc(100% - 50px);
       max-height: 100%;
@@ -214,6 +215,7 @@
     }
   }
 }
+
 @media (max-width: 480px) {
   .modal > .modal-wrapper.position-right {
     width: 100%;

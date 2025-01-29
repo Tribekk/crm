@@ -26,7 +26,7 @@
               <small>Дата включения: {{ item.date_inclusion | dateFormat }}</small><br/>
               <small>Плановая дата исключения: {{ item.planned_exclusion | dateFormat }}</small><br/>
               <small>Обновлено: {{ item.update | dateFormat }}</small><br/>
-              <a v-if="item.link" :href="item.link" title="Подробнее" target="_blank">
+              <a v-if="item.link" :href="item.link" target="_blank" title="Подробнее">
                 Подробнее
               </a>
             </td>

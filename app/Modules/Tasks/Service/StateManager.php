@@ -10,6 +10,7 @@ class StateManager
 {
     /**
      * @param Task $task
+     *
      * @return Task
      * @throws UnacceptableStatusException
      */
@@ -19,64 +20,6 @@ class StateManager
 
         return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::RETURNED, TaskStatus::PAUSED)
             ->updateStatus($task, $status);
-    }
-
-    /**
-     * @param Task $task
-     * @return Task
-     * @throws UnacceptableStatusException
-     */
-    public function pause(Task $task): Task
-    {
-        $status = TaskStatus::PAUSED;
-
-        return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::EXECUTING)
-            ->updateStatus($task, $status);
-    }
-
-    /**
-     * @param Task $task
-     * @return Task
-     * @throws UnacceptableStatusException
-     */
-    public function finish(Task $task): Task
-    {
-        $status = TaskStatus::FINISHED;
-
-        return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
-            ->updateStatus($task, $status);
-    }
-
-    /**
-     * @param Task $task
-     * @return Task
-     * @throws UnacceptableStatusException
-     */
-    public function return(Task $task): Task
-    {
-        $status = TaskStatus::RETURNED;
-
-        return $this->assertStatus($task, $status, TaskStatus::EXECUTING, TaskStatus::PAUSED)
-            ->updateStatus($task, $status);
-    }
-
-    /**
-     * @param Task $task
-     * @param TaskStatus $status
-     * @param ...$allowedStatuses
-     * @return $this
-     * @throws UnacceptableStatusException
-     */
-    private function assertStatus(Task $task, TaskStatus $status, ...$allowedStatuses): static
-    {
-        if (!$task->status->in(...$allowedStatuses)) {
-            $message = sprintf(
-                'Задача %d. Попытка изменить статус на %s из %s', $task->id, $status->value, $task->status->value
-            );
-            throw new UnacceptableStatusException($message);
-        }
-
-        return $this;
     }
 
     private function updateStatus(Task $task, TaskStatus $status): Task
@@ -92,5 +35,67 @@ class StateManager
         $task->save();
 
         return $task;
+    }
+
+    /**
+     * @param Task       $task
+     * @param TaskStatus $status
+     * @param            ...$allowedStatuses
+     *
+     * @return $this
+     * @throws UnacceptableStatusException
+     */
+    private function assertStatus(Task $task, TaskStatus $status, ...$allowedStatuses): static
+    {
+        if (!$task->status->in(...$allowedStatuses)) {
+            $message = sprintf(
+                'Задача %d. Попытка изменить статус на %s из %s', $task->id, $status->value, $task->status->value
+            );
+            throw new UnacceptableStatusException($message);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function pause(Task $task): Task
+    {
+        $status = TaskStatus::PAUSED;
+
+        return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::EXECUTING)
+            ->updateStatus($task, $status);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function finish(Task $task): Task
+    {
+        $status = TaskStatus::FINISHED;
+
+        return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
+            ->updateStatus($task, $status);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function return(Task $task): Task
+    {
+        $status = TaskStatus::RETURNED;
+
+        return $this->assertStatus($task, $status, TaskStatus::EXECUTING, TaskStatus::PAUSED)
+            ->updateStatus($task, $status);
     }
 }

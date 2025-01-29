@@ -1,5 +1,5 @@
 <template>
-  <div class="box" id="agentProfileSetting">
+  <div id="agentProfileSetting" class="box">
     <div class="flex items-center px-5 py-5 sm:py-3 border-b">
       <h2 class="font-medium text-base mr-auto">
         Профиль
@@ -12,13 +12,13 @@
           <div class="col-span-12 lg:col-span-4">
 
             <label class="form-label" for="lastName">Фамилия</label>
-            <validation-provider name="lastName" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="lastName" rules="required">
               <input
+                id="lastName"
                 v-model="user.lastName"
                 :class="{_error:v.failed}"
                 class="form-control"
                 type="text"
-                id="lastName"
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
@@ -27,13 +27,13 @@
           <div class="col-span-12 lg:col-span-4">
 
             <label class="form-label" for="firstName">Имя</label>
-            <validation-provider name="firstName" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="firstName" rules="required">
               <input
+                id="firstName"
                 v-model="user.firstName"
                 :class="{_error:v.failed}"
                 class="form-control"
                 type="text"
-                id="firstName"
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
@@ -42,30 +42,30 @@
           <div class="col-span-12 lg:col-span-4">
             <label class="form-label" for="middleName">Отчество</label>
             <input
+              id="middleName"
               v-model="user.middleName"
               class="form-control"
               type="text"
-              id="middleName"
             >
           </div>
           <div class="col-span-12 lg:col-span-6">
             <label class="form-label" for="gender">Пол</label>
             <yo-gender-select
-              v-model="user.gender"
               id="gender"
+              v-model="user.gender"
             />
           </div>
           <div class="col-span-12 lg:col-span-6">
             <label class="form-label" for="email">
               Email
             </label>
-            <validation-provider name="email" rules="required" v-slot="v">
+            <validation-provider v-slot="v" name="email" rules="required">
               <input
+                id="email"
                 v-model="user.email"
                 :class="{_error:v.failed}"
-                type="email"
                 class="form-control"
-                id="email"
+                type="email"
               >
               <span class="error_text">{{ v.errors[0] }}</span>
             </validation-provider>
@@ -74,10 +74,10 @@
           <div class="col-span-12 lg:col-span-6">
             <yo-multi-select
               v-model="timezone"
+              :options="timezones"
               label="Часовой пояс"
               option-key="title"
               value-key="timezone"
-              :options="timezones"
               @input="timezoneOnChange"
             />
           </div>
@@ -85,8 +85,8 @@
         </div>
         <div class="grid grid-cols-12 mt-3">
           <div class="col-span-12 text-right">
-            <button @click="saveField" class="btn btn-primary mr-2">Сохранить</button>
-            <button @click="$emit('cancel')" class="btn _light">Отмена</button>
+            <button class="btn btn-primary mr-2" @click="saveField">Сохранить</button>
+            <button class="btn _light" @click="$emit('cancel')">Отмена</button>
           </div>
         </div>
       </ValidationObserver>
@@ -98,10 +98,10 @@
       </div>
       <input
         v-model="theme"
-        @change="changeTheme"
-        type="checkbox"
+        checked
         class="switch warning_background"
-        checked>
+        type="checkbox"
+        @change="changeTheme">
     </div>
 
   </div>
@@ -110,9 +110,8 @@
 <script>
 
 import {retrieveTheme, THEME_DARK, turnTheme} from "@app/util/ThemeProvider";
-import {ValidationObserver, ValidationProvider} from "vee-validate";
+import {extend, localize, ValidationObserver, ValidationProvider} from "vee-validate";
 import AuthUserService from "@/js/api/Base/AuthUserService";
-import {extend, localize} from 'vee-validate';
 import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";

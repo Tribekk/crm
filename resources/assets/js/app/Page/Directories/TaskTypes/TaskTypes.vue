@@ -20,8 +20,8 @@
         <tr v-for="type in types">
           <td class="w-full">{{ type.title }}</td>
           <td>
-            <yo-button v-if="$store.getters['user/hasPermission']('directory.write')" @click="showConfirmRemoval(type)"
-                       label="Удалить"/>
+            <yo-button v-if="$store.getters['user/hasPermission']('directory.write')" label="Удалить"
+                       @click="showConfirmRemoval(type)"/>
           </td>
         </tr>
         </tbody>
@@ -36,9 +36,9 @@
       <div class="text-right">
         <yo-button
           v-if="$store.getters['user/hasPermission']('directory.write')"
-          @click="showAddTaskTypeModal"
           class-list="btn-primary"
           label="Добавить новый тип задачи"
+          @click="showAddTaskTypeModal"
         />
       </div>
     </div>
@@ -107,7 +107,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 
 .create-bid-dashboard-link {
   display: inline-flex;

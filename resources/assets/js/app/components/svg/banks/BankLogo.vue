@@ -1,9 +1,9 @@
 <template>
   <img
-      v-if="bankSlug"
-      v-bind="attributes"
-      :src="'/img/banks/'+getPathByBankSlug+'.icon.svg'"
-      alt=""
+    v-if="bankSlug"
+    :src="'/img/banks/'+getPathByBankSlug+'.icon.svg'"
+    alt=""
+    v-bind="attributes"
   />
 
   <svg-info v-else/>
@@ -11,7 +11,7 @@
 </template>
 
 <script>
-import { getBankBySlug } from "@/js/api/Enums/BankSlugEnum";
+import {getBankBySlug} from "@/js/api/Enums/BankSlugEnum";
 import SvgInfo from "@app/components/svg/SvgInfo.vue";
 
 export default {

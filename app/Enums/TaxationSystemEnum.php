@@ -20,7 +20,7 @@ class TaxationSystemEnum extends AbstractEnum
     public const ESHN = 'ESHN';
     public const PATENT = 'PATENT';
     public const OTHER = 'OTHER';
-    
+
     /**
      * @var array|string[]
      */
@@ -33,5 +33,5 @@ class TaxationSystemEnum extends AbstractEnum
         self::PATENT => 'Патент',
         self::OTHER => 'Иное',
     ];
-    
+
 }

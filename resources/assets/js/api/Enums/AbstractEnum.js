@@ -18,55 +18,6 @@ class Enum {
     this.shortTitle = shortTitle;
   }
 
-  getId() {
-    return this.id;
-  }
-
-  getTitle() {
-    return this.title;
-  }
-
-  getShortTitle() {
-    return this.shortTitle
-  }
-
-  /**
-   * @returns {string}
-   */
-  toString() {
-    return this.title || '';
-  }
-
-  /**
-   * @param {Enum} otherEnum
-   * @returns {boolean}
-   */
-  equals(otherEnum) {
-    return this.id === otherEnum.id;
-  }
-
-  /**
-   * @param enumList
-   * @returns {boolean}
-   */
-  in(...enumList) {
-    /** @var Enum otherEnum */
-    for (const otherEnum of enumList) {
-      if (this.equals(otherEnum)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  pair() {
-    return {id: this.getId(), title: this.getTitle()}
-  }
-
-  shortPair() {
-    return {id: this.getId(), title: this.getShortTitle()}
-  }
-
   /**
    * @param {any} value
    * @returns {*}
@@ -143,6 +94,55 @@ class Enum {
       result.push({value: this[key].id, label: this[key].title})
     }
     return result;
+  }
+
+  getId() {
+    return this.id;
+  }
+
+  getTitle() {
+    return this.title;
+  }
+
+  getShortTitle() {
+    return this.shortTitle
+  }
+
+  /**
+   * @returns {string}
+   */
+  toString() {
+    return this.title || '';
+  }
+
+  /**
+   * @param {Enum} otherEnum
+   * @returns {boolean}
+   */
+  equals(otherEnum) {
+    return this.id === otherEnum.id;
+  }
+
+  /**
+   * @param enumList
+   * @returns {boolean}
+   */
+  in(...enumList) {
+    /** @var Enum otherEnum */
+    for (const otherEnum of enumList) {
+      if (this.equals(otherEnum)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  pair() {
+    return {id: this.getId(), title: this.getTitle()}
+  }
+
+  shortPair() {
+    return {id: this.getId(), title: this.getShortTitle()}
   }
 
 }

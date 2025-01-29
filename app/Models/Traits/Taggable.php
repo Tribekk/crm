@@ -2,8 +2,10 @@
 
 namespace App\Models\Traits;
 
-use MyCLabs\Enum\Enum;
+use App\Enums\BidTagsEnum;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use MyCLabs\Enum\Enum;
 
 /**
  * @property array $tags
@@ -13,46 +15,46 @@ use Illuminate\Database\Eloquent\Builder;
 trait Taggable
 {
     /**
-     * @param \App\Enums\BidTagsEnum $tag
+     * @param BidTagsEnum $tag
      *
-     * @return \Illuminate\Database\Eloquent\Model
+     * @return Model
      */
     public function applyTag(Enum $tag): self
     {
         if (in_array($tag->getValue(), $this->tags)) {
             return $this;
         }
-        
+
         $tags = $this->tags;
         $tags[] = $tag->getValue();
-        
+
         $this->tags = $tags;
-        
+
         return $this;
     }
-    
+
     /**
-     * @param \MyCLabs\Enum\Enum $tag
+     * @param Enum $tag
      *
-     * @return \Illuminate\Database\Eloquent\Model
+     * @return Model
      */
     public function removeTag(Enum $tag): self
     {
         if (!in_array($tag->getValue(), $this->tags)) {
             return $this;
         }
-        
+
         $index = array_search($tag->getValue(), $this->tags);
         $tags = $this->tags;
         array_splice($tags, $index, 1);
-        
+
         $this->tags = $tags;
-        
+
         return $this;
     }
-    
+
     /**
-     * @param \MyCLabs\Enum\Enum $tag
+     * @param Enum $tag
      *
      * @return bool
      */
@@ -60,17 +62,17 @@ trait Taggable
     {
         return in_array($tag->getValue(), $this->tags);
     }
-    
+
     /**
-     * @param \Illuminate\Database\Eloquent\Builder $query
-     * @param \MyCLabs\Enum\Enum                    $tag
+     * @param Builder $query
+     * @param Enum    $tag
      *
-     * @return \Illuminate\Database\Eloquent\Builder
+     * @return Builder
      */
     public function scopeWithTag(Builder $query, Enum $tag): Builder
     {
         $table = $this->getTable();
         return $query->whereRaw($table . '.tags::jsonb @> \'"' . $tag->getValue() . '"\'');
     }
-    
+
 }

@@ -13,11 +13,11 @@ use MyCLabs\Enum\Enum;
  * @method static AgentActivityEnum AWAKENED() Разбуженный агент
  * @method static AgentActivityEnum ACCOMPANIED() На сопровождении
  * @method static AgentActivityEnum STANDARD() Стандартный агент
- * 
+ *
  * @method static AgentActivityEnum from($value)
  *
  * @template T
- * @extends \MyCLabs\Enum\Enum<T>
+ * @extends Enum<T>
  *
  * @package App\Enums
  */

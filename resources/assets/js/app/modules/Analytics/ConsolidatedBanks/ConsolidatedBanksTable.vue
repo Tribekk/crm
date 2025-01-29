@@ -8,7 +8,7 @@
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item, i) in data.items" class="interactive" :class="{'even': (i % 2 === 0)}">
+      <tr v-for="(item, i) in data.items" :class="{'even': (i % 2 === 0)}" class="interactive">
         <td>{{ item.issuedChannel }}</td>
         <td>{{ item.commission | priceFilter }}</td>
       </tr>
@@ -48,7 +48,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @media print {
   @page {
     size: landscape

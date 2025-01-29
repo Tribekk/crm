@@ -2,7 +2,6 @@
 
 namespace App\Modules\Tasks\Http\Resources;
 
-use App\Helpers\ArrayDotBasedConverter;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\LengthAwarePaginator;
 

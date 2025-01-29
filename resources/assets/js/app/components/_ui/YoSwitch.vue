@@ -1,12 +1,12 @@
 <template>
   <div class="yo-control yo-checkbox">
     <input
-      v-model="model"
       :id="fieldId"
+      v-model="model"
       :disabled="disabled"
       :value="val"
-      type="checkbox"
       class="switch"
+      type="checkbox"
     >
     <label
       v-if="hasDefaultSlot"
@@ -23,7 +23,7 @@
 </template>
 
 <script>
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 
 export default {
   name: "YoSwitch",

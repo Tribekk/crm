@@ -1,6 +1,7 @@
 .grid {
   display: grid;
 }
+
 .col-auto {
   grid-column: auto;
 }
@@ -264,8 +265,6 @@
 .row-end-auto {
   grid-row-end: auto;
 }
-
-
 
 
 .auto-cols-auto {
@@ -1401,6 +1400,7 @@
   }
 
 }
+
 @media (min-width: 1024px) {
   .lg\:col-auto {
     grid-column: auto;
@@ -1719,6 +1719,7 @@
   }
 
 }
+
 /*xl - .xl\:*/
 @media (min-width: 1280px) {
   .xl\:col-auto {
@@ -2037,6 +2038,7 @@
     grid-template-columns: none;
   }
 }
+
 @media (min-width: 1536px) {
   .\32xl\:col-auto {
     grid-column: auto;

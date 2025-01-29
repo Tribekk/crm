@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Models\Traits;
 
+use Throwable;
+
 /**
  * Trait ChangeModelTrait
  *
@@ -22,10 +24,10 @@ trait ChangeModelTrait
             if (isset($this->ignoreAcvity) && in_array($key, $this->ignoreAcvity, true)) {
                 continue;
             }
-            
+
             try {
                 $old[$key] = $this->getOriginal($key);
-            } catch (\Throwable $e) {
+            } catch (Throwable $e) {
                 # Целенапраленно никак не обрабатываем исключение.
                 # getOriginal может выстреливать, если для поля есть Enum cast класс, который не имеет в списке значений null
                 $old[$key] = null;

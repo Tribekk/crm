@@ -32,5 +32,5 @@ class VerifyPhoneCodeRequest extends FormRequest
             'code' => 'required|string|max:7',
         ];
     }
-    
+
 }

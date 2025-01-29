@@ -61,7 +61,7 @@ trait ArrayableDTO
                         ?? (new ($propertyClassType->getName()))->toArray();
                 } else if ($reflection->isSubclassOf(Enum::class)) {
                     $result[$item->getName()] = $value->getValue();
-                } else if ($reflection->isSubclassOf(UnitEnum::class)){
+                } else if ($reflection->isSubclassOf(UnitEnum::class)) {
                     $result[$item->getName()] = $value->value;
                 } else {
                     $result[$item->getName()] = $value;

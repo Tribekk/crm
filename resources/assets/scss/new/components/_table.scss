@@ -20,17 +20,19 @@
 .table tr {
   position: relative;
 }
-.table tr td{
+
+.table tr td {
   &:before {
     display: none;
   }
 }
 
 .table thead tr th._sort {
-  svg{
+  svg {
     margin-bottom: -7px;
   }
 }
+
 .table thead.table-dark tr th {
   border-bottom-width: 0;
 }
@@ -54,7 +56,7 @@
   border-bottom-width: 2px;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
-  color:rgb(var(--color-gray-500));
+  color: rgb(var(--color-gray-500));
   font-weight: 400;
   vertical-align: bottom;
 }
@@ -179,6 +181,7 @@
   //border: 1px solid rgb(var(--color-slate-900));
   box-shadow: 0 1px 12px 7px #0000000b;
 }
+
 .dark .table-report:not(.table-report--bordered):not(.table-report--tabulator) tbody tr {
   background-color: rgb(var(--color-darkmode-800) / var(--yo-bg-opacity));
   outline: solid 1px rgb(var(--color-darkmode-700));
@@ -189,6 +192,7 @@
   border-top-left-radius: 14px;
   border-bottom-left-radius: 14px;
 }
+
 .table-report:not(.table-report--bordered):not(.table-report--tabulator) td:last-child {
   border-top-right-radius: 14px;
   border-bottom-right-radius: 14px;
@@ -233,10 +237,12 @@
   overflow-y: auto;
   max-width: 100%;
   padding: 0 0 1px 0;
+
   .table-analytics {
     font-size: 80%;
     line-height: 1.3;
     border-collapse: collapse;
+
     th {
       padding: 8px;
       border-bottom-width: 0;
@@ -245,6 +251,7 @@
       white-space: nowrap;
       color: rgb(var(--color-black));
     }
+
     td {
       padding: 4px 8px;
       border-bottom-width: 0;
@@ -252,29 +259,36 @@
       border-left: 1px solid rgb(var(--color-gray-300));
       white-space: nowrap;
     }
+
     .break-spaces {
       td {
         white-space: break-spaces;
       }
     }
+
     tr {
       &.interactive {
         cursor: pointer;
         background-color: rgb(var(--color-white));
+
         &:hover {
           background-color: rgb(var(--color-primary) / .1);
         }
+
         &.even {
           background-color: rgb(var(--color-gray-50));
+
           &:hover {
             background-color: rgb(var(--color-primary) / .1);
           }
         }
       }
+
       &.total-0 {
         background-color: rgb(var(--color-white));
         font-weight: bold;
       }
+
       &.total-1 {
         background-color: rgb(var(--color-gray-200));
       }
@@ -286,10 +300,12 @@
   .table-analytics-container {
     overflow: initial;
     max-width: initial;
+
     .table-analytics {
       td {
         border: 1px solid rgb(var(--color-gray-300));
       }
+
       tr {
         display: table-row !important;
       }
@@ -299,7 +315,7 @@
 
 /*md - .md\:*/
 @media (max-width: 768px) {
-  .max-md\:table-adaptive{
+  .max-md\:table-adaptive {
     &.table thead {
       display: none;
     }
@@ -327,6 +343,7 @@
     }
   }
 }
+
 .dark .max-md\:table-adaptive.table td:before {
-    color: rgb(var(--color-darkmode-400));
+  color: rgb(var(--color-darkmode-400));
 }

@@ -1,16 +1,16 @@
 <template>
   <div
-      @contextmenu.prevent="e => showDirectoryContextMenu(e)"
-      class="content px-4 disk-content flex flex-wrap my-8"
+    class="content px-4 disk-content flex flex-wrap my-8"
+    @contextmenu.prevent="e => showDirectoryContextMenu(e)"
   >
     <!-- Папки -->
     <div
       v-for="item in folders"
       :key="item.id"
-      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
       :class="{'selected': selectedFilesNames.includes(item.name)}"
-      @contextmenu.prevent.stop="(event) => showFolderMenu(event, item)"
+      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
       @dblclick="open(item)"
+      @contextmenu.prevent.stop="(event) => showFolderMenu(event, item)"
       @click.exact="selectSingleFile(item)"
       @click.ctrl="selectFile(item)"
     >
@@ -19,14 +19,14 @@
     </div>
     <!-- Список файлов -->
     <div
-        v-for="item in documents"
-        :key="item.id"
-        class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
-        :class="{'selected': selectedFilesNames.includes(item.name)}"
-        @contextmenu.prevent.stop="(event) => showDocumentMenu(event, item)"
-        @dblclick="download(item)"
-        @click.exact="selectSingleFile(item)"
-        @click.ctrl="selectFile(item)"
+      v-for="item in documents"
+      :key="item.id"
+      :class="{'selected': selectedFilesNames.includes(item.name)}"
+      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
+      @dblclick="download(item)"
+      @contextmenu.prevent.stop="(event) => showDocumentMenu(event, item)"
+      @click.exact="selectSingleFile(item)"
+      @click.ctrl="selectFile(item)"
     >
       <file-icon :extension="item.type"/>
       <h2 class="text-base text-gray-800 word-break-all">{{ item.name }}</h2>
@@ -41,23 +41,23 @@
         <div class="row form-group">
           <div class="col-12">
             <yo-input-drop-down-v2
-                v-model="selectedCompany"
-                :is-filterable="false"
-                :is-expandable-on-empty-result="false"
-                :remote-search="searchCompanies"
-                :has-arrow="false"
-                value-key="id"
-                label-key="entity.fullName"
-                placeholder="Введите наименование"
+              v-model="selectedCompany"
+              :has-arrow="false"
+              :is-expandable-on-empty-result="false"
+              :is-filterable="false"
+              :remote-search="searchCompanies"
+              label-key="entity.fullName"
+              placeholder="Введите наименование"
+              value-key="id"
             />
           </div>
         </div>
       </template>
       <template v-slot:footer>
-        <button @click="selectCompany" :disabled="!selectedCompany.id" class="btn _sm btn-primary mr-2">
+        <button :disabled="!selectedCompany.id" class="btn _sm btn-primary mr-2" @click="selectCompany">
           Выбрать
         </button>
-        <button @click="$refs.fileCloudSelectCompany.hide()" class="btn _sm _primary">
+        <button class="btn _sm _primary" @click="$refs.fileCloudSelectCompany.hide()">
           Отмена
         </button>
       </template>
@@ -71,17 +71,17 @@
         </div>
         <div class="text-right">
           <button
-              v-for="(item, i) in actions"
-              :key="i"
-              v-if="item.isShow !== false"
-              @click="handle(item)"
-              class="btn btn-sm mr-2"
-              v-tooltip="item.label"
+            v-for="(item, i) in actions"
+            v-if="item.isShow !== false"
+            :key="i"
+            v-tooltip="item.label"
+            class="btn btn-sm mr-2"
+            @click="handle(item)"
           >
             <i v-if="item.icon" :class="`pi pi-${item.icon} mr-2`"/>
             <span v-html="item.label"/>
           </button>
-          <button @click="clearSelectedFiles" class="btn btn-sm mr-2" v-tooltip="'Снять выделение'">
+          <button v-tooltip="'Снять выделение'" class="btn btn-sm mr-2" @click="clearSelectedFiles">
             <i class="pi pi-times"/>
           </button>
         </div>
@@ -170,7 +170,12 @@ export default {
         items.push({label: 'Удалить', icon: 'trash', handle: this.delete});
         items.push({label: 'Переименовать', icon: 'file-edit', handle: this.rename, isShow: this.isSingleFileSelected});
       } else {
-        items.push({label: 'Переименовать', icon: 'file-edit', handle: this.rename, isShow: this.isSingleFolderSelected});
+        items.push({
+          label: 'Переименовать',
+          icon: 'file-edit',
+          handle: this.rename,
+          isShow: this.isSingleFolderSelected
+        });
       }
       return items;
     },
@@ -287,8 +292,8 @@ export default {
       return ConfirmModal.show({
         title: this.isSingleFileSelected ? 'Удаление элемента' : 'Удаление элементов',
         message: this.isSingleFileSelected
-            ? `Вы уверены, что хотите удалить "${this.singleSelectedFile.name}"?`
-            : `Вы уверены, что хотите удалить все выбранные элементы?`,
+          ? `Вы уверены, что хотите удалить "${this.singleSelectedFile.name}"?`
+          : `Вы уверены, что хотите удалить все выбранные элементы?`,
         confirmText: 'Да',
         confirmHandler: async () => {
           await this.deleteFiles(this.selectedFiles);

@@ -1,11 +1,11 @@
 <template>
   <yo-select
-    v-bind="$attrs"
-    @input="e => $emit('input', e.target.value)"
-    @focus="$emit('focus')"
-    @blur="$emit('blur')"
-    :value="value"
     :list="list"
+    :value="value"
+    v-bind="$attrs"
+    @blur="$emit('blur')"
+    @focus="$emit('focus')"
+    @input="e => $emit('input', e.target.value)"
   />
 
 </template>

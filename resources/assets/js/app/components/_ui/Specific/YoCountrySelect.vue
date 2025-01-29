@@ -1,11 +1,11 @@
 <template>
   <yo-select
-    v-bind="$attrs"
-    @input="input"
-    @focus="$emit('focus')"
-    @blur="$emit('blur')"
-    :value="value"
     :list="list"
+    :value="value"
+    v-bind="$attrs"
+    @blur="$emit('blur')"
+    @focus="$emit('focus')"
+    @input="input"
   />
 </template>
 
@@ -27,11 +27,12 @@ export default {
   },
   computed: {
     list() {
-      return [{label: CountriesEnum.COUNTRY_RU.getTitle(), value: CountriesEnum.COUNTRY_RU.getId()}]
-        .concat(
-          _.map(CountriesEnum.list(), item => ({label: item.title, value: item.id}))
-            .filter(item => item.value !== CountriesEnum.COUNTRY_RU.getId())
-        )
+      return [{label: CountriesEnum.COUNTRY_RU.getTitle(), value: CountriesEnum.COUNTRY_RU.getId()}].concat(
+        _.map(CountriesEnum.list(), item => ({
+          label: item.title,
+          value: item.id
+        })).filter(item => item.value !== CountriesEnum.COUNTRY_RU.getId())
+      )
     },
   },
   methods: {

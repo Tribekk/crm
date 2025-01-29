@@ -2,8 +2,8 @@
   <div class="content">
     <div class="content-wrapper">
       <smart-filter
-        :list="filterList"
         :disabled="loading"
+        :list="filterList"
         name="broker.winners"
         @change="filterChange"
       />
@@ -12,8 +12,8 @@
             <span v-tooltip="{content: 'Скачать список победителей'}">
               <a
                 :href="$server.downloadUrl('/api/broker/winners/excel?'+ stringifyFilter)"
-                target="_blank"
                 class="text-inherit btn btn-sm"
+                target="_blank"
               >
                 Выгрузить в Excel
               </a>
@@ -24,31 +24,31 @@
         <table class="table table-report max-md:table-adaptive table-winners">
           <thead>
           <tr>
-            <th @click="sortByKey('winner_inn')" class="pointer">
+            <th class="pointer" @click="sortByKey('winner_inn')">
               <div class="flex items-center">
                 Победитель
                 <i :class="getSortClass('winner_inn')"></i>
               </div>
             </th>
-            <th @click="sortByKey('purchase_number')" class="pointer">
+            <th class="pointer" @click="sortByKey('purchase_number')">
               <div class="flex items-center">
                 Закупка
                 <i :class="getSortClass('purchase_number')"></i>
               </div>
             </th>
-            <th @click="sortByKey('customer_inn')" class="pointer">
+            <th class="pointer" @click="sortByKey('customer_inn')">
               <div class="flex items-center">
                 Заказчик
                 <i :class="getSortClass('customer_inn')"></i>
               </div>
             </th>
-            <th @click="sortByKey('sum')" class="pointer">
+            <th class="pointer" @click="sortByKey('sum')">
               <div class="flex items-center">
                 Сумма гарантии, руб.
                 <i :class="getSortClass('sum')"></i>
               </div>
             </th>
-            <th @click="sortByKey('protokol_date')" class="pointer">
+            <th class="pointer" @click="sortByKey('protokol_date')">
               <div class="flex items-center">
                 Дата протокола
                 <i :class="getSortClass('protokol_date')"></i>
@@ -70,9 +70,9 @@
                 {{ winner | winnerNameFilter }}
                 <i
                   v-if="!!winner.company_id"
-                  @click.prevent="toCompany(winner)"
-                  class="pi pi-sign-in text-black text-sm mx-1 cursor-pointer text-success"
                   v-tooltip="'Перейти в карточку компании'"
+                  class="pi pi-sign-in text-black text-sm mx-1 cursor-pointer text-success"
+                  @click.prevent="toCompany(winner)"
                 ></i>
               </div>
               <div class="mt-2">
@@ -80,14 +80,14 @@
                 <span class="inline-block vertical-align-middle">{{ winner.inn }}</span>
                 <span
                   v-if="winner.inn"
-                  @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
+                  @click.prevent
                 >
                   <i
-                    class="pi pi-copy text-gray-400 cursor-pointer"
-                    v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => winner.inn"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
+                    v-tooltip="{content: 'Копировать'}"
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                   />
                 </span>
               </div>
@@ -96,14 +96,14 @@
                 <span class="inline-block vertical-align-middle">{{ winner.ogrn }}</span>
                 <span
                   v-if="winner.ogrn"
-                  @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
+                  @click.prevent
                 >
                   <i
-                    class="pi pi-copy text-gray-400 cursor-pointer"
-                    v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => winner.ogrn"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
+                    v-tooltip="{content: 'Копировать'}"
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                   />
                 </span>
               </div>
@@ -113,9 +113,9 @@
               <div>
                 <span
                   v-if="!!winner.link"
-                  @click.prevent="toWinner(winner)"
-                  class="text-success text-decoration-underline"
                   v-tooltip="'Перейти к закупке'"
+                  class="text-success text-decoration-underline"
+                  @click.prevent="toWinner(winner)"
                 >
                   {{ winner.purchase_number }}
                 </span>
@@ -123,14 +123,14 @@
                   {{ winner.purchase_number }}
                 </span>
                 <span
-                  @click.prevent
                   class="text-gray-500 ml-1 pt-1 hidden sm:inline-block sm:vertical-align-middle"
+                  @click.prevent
                 >
                   <i
-                    class="pi pi-copy text-gray-400 cursor-pointer"
-                    v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => winner.purchase_number"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
+                    v-tooltip="{content: 'Копировать'}"
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                   />
                 </span>
               </div>
@@ -151,14 +151,14 @@
                 <span class="inline-block vertical-align-middle">{{ winner.customer_inn }}</span>
                 <span
                   v-if="winner.customer_inn"
-                  @click.prevent
                   class="text-gray-500 ml-1 inline-block vertical-align-middle"
+                  @click.prevent
                 >
                   <i
-                    class="pi pi-copy text-gray-400 cursor-pointer"
-                    v-tooltip="{content: 'Копировать'}"
                     v-clipboard="() => winner.customer_inn"
                     v-clipboard:success="()=>{ $toast.success('Помещено в буфер') }"
+                    v-tooltip="{content: 'Копировать'}"
+                    class="pi pi-copy text-gray-400 cursor-pointer"
                   />
                 </span>
               </div>
@@ -172,9 +172,9 @@
             <td data-col-name="winner-date">
               <button
                 v-if="!!winner.inn && !!winner.purchase_number"
-                @click.prevent="toCreateBid(winner)"
-                class="btn btn-success btn-sm"
                 v-tooltip="'Создать заявку на БГ'"
+                class="btn btn-success btn-sm"
+                @click.prevent="toCreateBid(winner)"
               >
                 <i class="pi pi-plus-circle"></i>
               </button>
@@ -192,13 +192,13 @@
             <yo-cursor-pagination :next="next" :previous="previous" @input="cursorChange"/>
           </div>
           <yo-number-items-per-page
-            @input="perPageChange"
             v-model="perPage"
             class="mt-2"
+            @input="perPageChange"
           />
         </div>
       </div>
-      <div class="alert alert-secondary" v-else>
+      <div v-else class="alert alert-secondary">
         Не найдено ни одного победителя для заданных параметров фильтрации.
       </div>
     </template>

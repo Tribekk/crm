@@ -1,12 +1,12 @@
 <template>
   <modal
-    @hide="onHide"
+    ref="taskModal"
     :clickOutside="false"
     :leftClose="true"
-    ref="taskModal"
+    class="no-padding"
     position="right"
     size="full"
-    class="no-padding"
+    @hide="onHide"
   >
     <template v-slot:body>
       <div class="h-full">
@@ -85,6 +85,6 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @import "@app/modules/CRM/_styles/overlay-modal";
 </style>

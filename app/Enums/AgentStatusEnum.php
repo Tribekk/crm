@@ -11,11 +11,11 @@ use MyCLabs\Enum\Enum;
  * @method static AgentStatusEnum NEW() Новый агент
  * @method static AgentStatusEnum WAITING() Документы подписаны агентом
  * @method static AgentStatusEnum ACTIVE() Активный агент
- * 
+ *
  * @method static AgentStatusEnum from($value)
  *
  * @template T
- * @extends \MyCLabs\Enum\Enum<T>
+ * @extends Enum<T>
  *
  * @package App\Enums
  */

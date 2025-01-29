@@ -4,7 +4,7 @@
 </template>
 
 <script>
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 
 export default {
   name: "YoDropdown",

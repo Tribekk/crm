@@ -1,12 +1,12 @@
 <template>
   <div class="text-center section task-calendar">
     <v-calendar
-      @update:to-page="updateToPage"
       :attributes="attributes"
       :masks="masks"
       class="custom-calendar max-w-full"
       disable-page-swipe
       is-expanded
+      @update:to-page="updateToPage"
     >
       <template v-slot:day-content="{ day, attributes }">
         <div class="flex flex-col h-full z-10">
@@ -14,10 +14,10 @@
           <div class="flex-grow ">
             <p
               v-for="attr in sortDayEvents(attributes)"
-              @click="open(attr.key)"
               :key="attr.key"
               :class="getBlockClass(attr.customData.status)"
               class="text-xs mb-1 task-block"
+              @click="open(attr.key)"
             >
               {{ attr.customData.dateTime | hourMinute }}: {{ attr.customData.title }}
             </p>
@@ -29,10 +29,9 @@
 </template>
 
 <script>
-import {format} from "date-fns"
+import {endOfMonth, format, startOfMonth} from "date-fns"
 import {mapActions, mapGetters, mapMutations} from "vuex"
 import _ from 'lodash'
-import {startOfMonth, endOfMonth} from "date-fns";
 
 export default {
   name: 'CalendarMonth',

@@ -11,13 +11,11 @@ export default class ApiAddressService {
    * @returns {Promise<unknown>}
    */
   static async convertDaDataAddress(data) {
-    return await Server.post(`/dadata/format-dadata-to-address`, data)
-      .then(response => {
-        return Promise.resolve(response.data.data.address);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.post(`/dadata/format-dadata-to-address`, data).then(response => {
+      return Promise.resolve(response.data.data.address);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   /**
@@ -27,13 +25,11 @@ export default class ApiAddressService {
    * @returns {Promise<unknown>}
    */
   static async getAddressSuggestions(address) {
-    return await Server.get(`/dadata/suggest/address?string=${address}`)
-      .then(response => {
-        return Promise.resolve(response.data.data.list);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.get(`/dadata/suggest/address?string=${address}`).then(response => {
+      return Promise.resolve(response.data.data.list);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   /**
@@ -43,13 +39,11 @@ export default class ApiAddressService {
    * @returns {Promise<unknown>}
    */
   static async getFmsSuggestions(code) {
-    return await Server.get(`/dadata/suggest/fms-unit?string=${code}`)
-      .then(response => {
-        return Promise.resolve(response.data.data.list);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.get(`/dadata/suggest/fms-unit?string=${code}`).then(response => {
+      return Promise.resolve(response.data.data.list);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
   /**
@@ -59,13 +53,11 @@ export default class ApiAddressService {
    * @returns {Promise<unknown>}
    */
   static async getCleanAddress(addressString) {
-    return await Server.get(`/dadata/clean/address?string=${addressString}`)
-      .then(response => {
-        return Promise.resolve(response.data.data.address);
-      })
-      .catch((error) => {
-        return Promise.reject(error.response ?? null);
-      })
+    return await Server.get(`/dadata/clean/address?string=${addressString}`).then(response => {
+      return Promise.resolve(response.data.data.address);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
   }
 
 }

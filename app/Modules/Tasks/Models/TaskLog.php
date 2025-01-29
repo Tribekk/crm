@@ -14,13 +14,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property string $id
- * @property string $message Сообщение
- * @property array $content
- * @property EventType $type Тип события
- * @property string $task_id Идентификатор задачи
- * @property string $user_id Пользователь, сменивший статус
- * @property Carbon $created_at
+ * @property string    $id
+ * @property string    $message Сообщение
+ * @property array     $content
+ * @property EventType $type    Тип события
+ * @property string    $task_id Идентификатор задачи
+ * @property string    $user_id Пользователь, сменивший статус
+ * @property Carbon    $created_at
  *
  * @property-read User $user
  *

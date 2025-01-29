@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Entity;
 
+use App\Models\Entity\Entity;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -11,15 +13,15 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Сокращенная информация о организации
  *
- * @mixin \App\Models\Entity\Entity
+ * @mixin Entity
  *
  * @package App\Http\Resources\API
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class EntityShortResources extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */

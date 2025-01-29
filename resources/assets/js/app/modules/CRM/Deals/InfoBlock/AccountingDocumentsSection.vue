@@ -19,34 +19,36 @@
         </div>
         <div class="col-span-2 text-right mb-4 flex justify-end">
           <yo-file
-            @input="(file) => upload(document.document_id, file)"
-            label="загрузить"
             classList="btn btn-sm mr-1"
+            label="загрузить"
+            @input="(file) => upload(document.document_id, file)"
           />
-          <button @click="generateByDocument(document)" class="btn btn-sm mr-1" v-tooltip="'Генерировать все'">
-            <i class="pi pi-refresh" />
+          <button v-tooltip="'Генерировать все'" class="btn btn-sm mr-1" @click="generateByDocument(document)">
+            <i class="pi pi-refresh"/>
           </button>
         </div>
-        <div class="col-span-3" v-for="item in document.documents">
+        <div v-for="item in document.documents" class="col-span-3">
           <div class="grid grid-cols-3 items-center">
             <div class="col-span-2">
               <span
-                @click.prevent="download(item)"
                 v-tooltip="'Скачать документ'"
                 class="text-decoration-underline cursor-pointer"
+                @click.prevent="download(item)"
               >
                 {{ item.title }} №{{ item.number }} от {{ item.date | dateFormat }}
               </span>
             </div>
             <div class="col-span-1 text-right">
-              <button @click="download(item)" class="btn btn-sm mr-1" v-tooltip="'Скачать документ'">
-                <i class="pi pi-download" />
+              <button v-tooltip="'Скачать документ'" class="btn btn-sm mr-1" @click="download(item)">
+                <i class="pi pi-download"/>
               </button>
-              <button v-if="!item.generator" @click="remove(item)" class="btn btn-sm mr-1" v-tooltip="'Удалить документ'">
-                <i class="pi pi-trash" />
+              <button v-if="!item.generator" v-tooltip="'Удалить документ'" class="btn btn-sm mr-1"
+                      @click="remove(item)">
+                <i class="pi pi-trash"/>
               </button>
-              <button v-if="!!item.generator" @click="generate(item)" class="btn btn-sm mr-1" v-tooltip="'Заново генерировать по шаблону'">
-                <i class="pi pi-refresh" />
+              <button v-if="!!item.generator" v-tooltip="'Заново генерировать по шаблону'" class="btn btn-sm mr-1"
+                      @click="generate(item)">
+                <i class="pi pi-refresh"/>
               </button>
             </div>
             <div class="col-span-3 text-sm text-gray-400">

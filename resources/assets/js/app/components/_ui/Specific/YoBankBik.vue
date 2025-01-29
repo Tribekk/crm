@@ -1,11 +1,11 @@
 <template>
   <yo-input
     v-model="bik"
-    v-on="$listeners"
-    v-bind="$attrs"
     v-mask="['#########']"
-    :value="value"
     :loading="isLoading"
+    :value="value"
+    v-bind="$attrs"
+    v-on="$listeners"
   />
 </template>
 
@@ -60,16 +60,13 @@ export default {
 
     loadBankByBik() {
       this.isLoading = true;
-      this.$server.get('/bik/load?bik=' + this.bik)
-        .then(response => {
-          this.bank = response.data.data;
-          this.$emit('update:bank', this.bank);
-        })
-        .catch(() => {
-          this.resetBankInfo();
-          this.applyBikError();
-        })
-        .finally(() => this.isLoading = false);
+      this.$server.get('/bik/load?bik=' + this.bik).then(response => {
+        this.bank = response.data.data;
+        this.$emit('update:bank', this.bank);
+      }).catch(() => {
+        this.resetBankInfo();
+        this.applyBikError();
+      }).finally(() => this.isLoading = false);
     },
 
     applyBikError() {

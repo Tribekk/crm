@@ -2,10 +2,10 @@
 
 namespace App\Modules\Tasks\Listeners;
 
+use App\Models\User;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Events\TaskReturned;
 use App\Modules\Tasks\Models\TaskLog;
-use App\Models\User;
 
 class LogTaskReturned
 {

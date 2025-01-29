@@ -1,4 +1,5 @@
 <svg width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="0.5" y="0.5" width="40" height="40" fill="#7F41E0"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M18.4938 28.5625H22.5062V17.8352H27.1875V13.8125H13.8125V17.8352H18.4938V28.5625Z" fill="white"/>
+    <rect x="0.5" y="0.5" width="40" height="40" fill="#7F41E0"/>
+    <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M18.4938 28.5625H22.5062V17.8352H27.1875V13.8125H13.8125V17.8352H18.4938V28.5625Z" fill="white"/>
 </svg>

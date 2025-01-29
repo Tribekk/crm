@@ -4,16 +4,17 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Agent;
 
-use JetBrains\PhpStorm\ArrayShape;
-use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\Curator\CuratorResources;
+use App\Models\AgentRate;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Class AgentRateResources
  *
  * Информация о ставке агента
  *
- * @mixin \App\Models\AgentRate
+ * @mixin AgentRate
  *
  * @package App\Http\Resources\Agent
  * @author  yzen.dev
@@ -21,7 +22,7 @@ use App\Http\Resources\Curator\CuratorResources;
 class AgentRateResource extends JsonResource
 {
     /**
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return array
      */
@@ -36,5 +37,5 @@ class AgentRateResource extends JsonResource
             'bankSlug' => $this->bank_slug,
         ];
     }
-    
+
 }

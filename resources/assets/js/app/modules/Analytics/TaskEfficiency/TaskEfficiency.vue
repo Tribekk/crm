@@ -8,22 +8,22 @@
     </div>
     <div class="mt-4">
       <div class="flex items-center justify-end no-print">
-        <a class="btn ml-2" :href="excel"><i class="pi pi-download mr-2"></i>Excel</a>
+        <a :href="excel" class="btn ml-2"><i class="pi pi-download mr-2"></i>Excel</a>
         <button class="btn ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
       </div>
       <div class="flex items-center justify-end gap-1 mt-2 no-print">
         <date-awesome-range
-          @input="filterChange"
           v-model="filter.period"
+          :disabled="loading"
           format="dd.mm.yy"
           placeholder="дд.мм.гггг"
-          :disabled="loading"
+          @input="filterChange"
         />
       </div>
       <div v-if="isEmpty" class="alert alert-secondary  mt-4">
         За заданный период данные для отчета не найдены
       </div>
-      <task-efficiency-table v-else :items="items" :from="from" :to="to"/>
+      <task-efficiency-table v-else :from="from" :items="items" :to="to"/>
     </div>
   </div>
 </template>

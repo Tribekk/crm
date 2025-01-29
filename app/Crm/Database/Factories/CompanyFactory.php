@@ -2,9 +2,9 @@
 
 namespace App\Crm\Database\Factories;
 
+use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmEntity as Entity;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Crm\Models\CrmCompany;
 
 class CompanyFactory extends Factory
 {

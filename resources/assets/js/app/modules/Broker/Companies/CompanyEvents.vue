@@ -1,7 +1,7 @@
 <template>
   <div>
     <template v-if="loading.events">
-      <line-loader />
+      <line-loader/>
     </template>
     <template v-else>
       <div class="my-8 flex gap-2">
@@ -20,7 +20,7 @@
           />
         </div>
       </div>
-      <div class="box" v-if="isEmpty">
+      <div v-if="isEmpty" class="box">
         <div class="p-5">
           <div class="alert alert-secondary">
             Нет событий в истории контрагента
@@ -31,28 +31,28 @@
         <div class="text-right text-gray-400 text-xs">
           Найдено событий: {{ events.length }}
         </div>
-        <div class="box mt-4 p-5" v-for="(event, i) in events" :key="i">
+        <div v-for="(event, i) in events" :key="i" class="box mt-4 p-5">
           <div class="flex flex-col sm:flex-row items-center justify-space-between items-center">
             <div class="text-xs text-gray-400">
               {{ event.date | dateFormat }}
             </div>
             <div
               v-if="event.category === 'ACTIVITY'"
-              class="tag tag_bg-success text-white"
               v-tooltip="'Категория события'"
+              class="tag tag_bg-success text-white"
             >
-              <i class="pi pi-check-circle mr-2" />
+              <i class="pi pi-check-circle mr-2"/>
               <label class="mt-1">Деятельность</label>
             </div>
             <div
               v-else-if="event.category === 'GOSTENDERS'"
-              class="tag tag_bg-primary text-white"
               v-tooltip="'Категория события'"
+              class="tag tag_bg-primary text-white"
             >
               <i class="pi pi-file mr-2 "></i>
               <label class="mt-1">Госконтракты</label>
             </div>
-            <div v-else class="tag tag_bg-default" v-tooltip="'Категория события'">
+            <div v-else v-tooltip="'Категория события'" class="tag tag_bg-default">
               <i v-if="event.type === 'LOCATION'" class="pi pi-map mr-2 "></i>
               <i v-else-if="event.type === 'MANAGEMENT'" class="pi pi-user mr-2 "></i>
               <i v-else class="pi pi-list mr-2 "></i>

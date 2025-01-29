@@ -32,7 +32,7 @@
           <!-- Борды -->
           <div class="navigation-list-item__menu">
             <ul class="app-menu__navigation-list sub-menu">
-              <li v-for="board in crmBoards" class="sub-menu__item" :key="board.id">
+              <li v-for="board in crmBoards" :key="board.id" class="sub-menu__item">
                 <router-link :to="{name:'crm-deal-board', params: {id: board.id}}"
                              class="app-menu__navigation-list-item-button flex p-4">
                   <h5 class="sub-menu__item__button__title">
@@ -107,7 +107,8 @@
       </ul>
 
       <!-- Базы -->
-      <ul v-if="$store.getters['user/hasPermission']('broker.read')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul v-if="$store.getters['user/hasPermission']('broker.read')"
+          class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- База компаний -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
@@ -133,7 +134,8 @@
       </ul>
 
       <!-- Аналитика -->
-      <ul v-if="$store.getters['user/hasPermission']('analytic.read')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul v-if="$store.getters['user/hasPermission']('analytic.read')"
+          class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- Аналитика -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
@@ -190,7 +192,8 @@
                 </router-link>
               </li>
               <li class="sub-menu__item">
-                <router-link :to="{name:'monitoring-task-execution-time'}" class="sub-menu__item__button flex p-3 pl-14">
+                <router-link :to="{name:'monitoring-task-execution-time'}"
+                             class="sub-menu__item__button flex p-3 pl-14">
                   <h5 class="sub-menu__item__button__title">
                     Мониторинг времени выполнения задач
                   </h5>
@@ -331,8 +334,6 @@
 <script>
 
 import {mapGetters} from "vuex";
-import ApiStatisticsService from "@/js/api/StatisticsService";
-import {BidStatusEnum} from "@/js/api/Enums/EnumList";
 
 export default {
   name: 'AppMenu',

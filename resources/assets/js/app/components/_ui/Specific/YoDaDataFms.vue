@@ -5,12 +5,12 @@
   >
     <yo-input
       v-model="model"
-      v-bind="$attrs"
       v-mask="['###-###']"
-      @input="onInput"
-      @focus="onFocus"
-      @blur="onBlur"
       :placeholder="placeholder"
+      v-bind="$attrs"
+      @blur="onBlur"
+      @focus="onFocus"
+      @input="onInput"
     />
     <div
       v-if="expanded"
@@ -27,9 +27,9 @@
         <template v-else>
           <div
             v-for="fms in fmsList"
-            @click="selectFms(fms)"
             :key="fms.code"
-            class="yo-dadata-dropdown__list-item">
+            class="yo-dadata-dropdown__list-item"
+            @click="selectFms(fms)">
             {{ fms.name }}
           </div>
         </template>
@@ -46,7 +46,7 @@ import vClickOutside from 'v-click-outside';
 import ApiAddressService from "@/js/api/AddressService";
 import RulesMixin from '@app/components/_ui/Specific/mixins/rules';
 import {mask} from 'vue-the-mask';
-import { length } from "vee-validate/dist/rules";
+import {length} from "vee-validate/dist/rules";
 import {extend} from "vee-validate";
 
 extend("length", length)
@@ -118,15 +118,12 @@ export default {
       this.debounce();
     },
     getSuggestions() {
-      return ApiAddressService.getFmsSuggestions(this.model)
-        .then(list => {
-          this.fmsList = list;
-        })
-        .catch(error => {
-          console.error(error);
-          this.fmsList = [];
-        })
-        .finally(() => this.isLoading = false);
+      return ApiAddressService.getFmsSuggestions(this.model).then(list => {
+        this.fmsList = list;
+      }).catch(error => {
+        console.error(error);
+        this.fmsList = [];
+      }).finally(() => this.isLoading = false);
     },
     onInput(value) {
       if (value === this.lastFilledFms.code) {

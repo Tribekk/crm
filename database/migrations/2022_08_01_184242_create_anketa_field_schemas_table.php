@@ -21,7 +21,6 @@ class CreateAnketaFieldSchemasTable extends Migration
             $table->string('bidding_law');
             $table->json('fields')->default('{}');
             $table->json('documents')->default('{}');
-            /** @see \App\Enums\BalancePeriodsEnum */
             $table->json('balance_periods')->default('[]');
             $table->timestamps();
 
@@ -30,7 +29,7 @@ class CreateAnketaFieldSchemasTable extends Migration
             $table->unique(['bank_slug', 'contract_type', 'bg_type', 'bidding_law', 'legal_form']);
         });
     }
-    
+
     /**
      * Reverse the migrations.
      *

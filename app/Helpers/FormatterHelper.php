@@ -3,7 +3,6 @@
 namespace App\Helpers;
 
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Log;
 
 class FormatterHelper
 {
@@ -38,27 +37,6 @@ class FormatterHelper
         }
         return $inflectString;
     }
-    /**
-     * Разбиение ФИО клиента
-     *
-     * @param string $fio ФИО Клиента
-     *
-     * @return array{firstName: ?string, lastName: ?string, middleName: ?string}
-     *
-     */
-    public static function getFioClient(string $fio): array
-    {
-        $resultFIO = explode(' ', $fio);
-        $object = [
-            'lastName' => $resultFIO[0] ?? null,
-            'firstName' => $resultFIO[1] ?? null,
-            'middleName' => $resultFIO[2] ?? null,
-        ];
-        if (isset($resultFIO[3])) {
-            $object['middleName'] .= ' ' . $resultFIO[3];
-        }
-        return $object;
-    }
 
     /**
      * Конвертирует Иванов Иван Иванович в Иванов И.И.
@@ -85,6 +63,28 @@ class FormatterHelper
             $str .= mb_substr($fio['middleName'], 0, 1) . ".";
         }
         return trim($str);
+    }
+
+    /**
+     * Разбиение ФИО клиента
+     *
+     * @param string $fio ФИО Клиента
+     *
+     * @return array{firstName: ?string, lastName: ?string, middleName: ?string}
+     *
+     */
+    public static function getFioClient(string $fio): array
+    {
+        $resultFIO = explode(' ', $fio);
+        $object = [
+            'lastName' => $resultFIO[0] ?? null,
+            'firstName' => $resultFIO[1] ?? null,
+            'middleName' => $resultFIO[2] ?? null,
+        ];
+        if (isset($resultFIO[3])) {
+            $object['middleName'] .= ' ' . $resultFIO[3];
+        }
+        return $object;
     }
 
     /**

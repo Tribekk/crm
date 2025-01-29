@@ -1,30 +1,30 @@
 <template>
   <div class="flex items-end">
     <slot>
-      <label v-if="labelFrom" v-html="labelFrom" class="mr-2"></label>
+      <label v-if="labelFrom" class="mr-2" v-html="labelFrom"></label>
     </slot>
     <yo-date-picker
       v-model="from"
-      v-bind="$attrs"
-      @focus="() => $emit('focus')"
-      @blur="() => $emit('blur')"
       :customClass="{'_error' : this.hasErrors, '_md_small': true}"
       :disabled="disabled"
       :format="format"
       :placeholder="finalPlaceholder"
+      v-bind="$attrs"
+      @blur="() => $emit('blur')"
+      @focus="() => $emit('focus')"
     />
     <slot>
-      <label v-if="labelTo" v-html="labelTo" class="mx-2"></label>
+      <label v-if="labelTo" class="mx-2" v-html="labelTo"></label>
     </slot>
     <yo-date-picker
       v-model="to"
-      v-bind="$attrs"
-      @focus="() => $emit('focus')"
-      @blur="() => $emit('blur')"
       :customClass="{'_error' : this.hasErrors, '_md_small': true}"
       :disabled="disabled"
       :format="format"
       :placeholder="finalPlaceholder"
+      v-bind="$attrs"
+      @blur="() => $emit('blur')"
+      @focus="() => $emit('focus')"
     />
   </div>
 </template>

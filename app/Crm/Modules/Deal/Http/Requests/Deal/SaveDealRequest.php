@@ -16,7 +16,9 @@ use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Enums\UserTypeEnum;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
+use BackedEnum;
 use ClassTransformer\Hydrator;
+use Closure;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -35,7 +37,7 @@ class SaveDealRequest extends FormRequest
         }
 
         if ($board) {
-            $allowedStates = collect($board->type->getStates())->map(function (\BackedEnum $state) {
+            $allowedStates = collect($board->type->getStates())->map(function (BackedEnum $state) {
                 return $state->value;
             });
         }
@@ -51,7 +53,7 @@ class SaveDealRequest extends FormRequest
             'sourceChannel' => ['nullable', 'string', Rule::in(DealSourceChannel::plain())],
             'refusalReason' => ['nullable', 'string'],
             'state' => ['required', 'string', Rule::in($allowedStates)],
-            'board.id' => ['required', 'string', function (string $attribute, string $boardId, \Closure $fail) use ($board) {
+            'board.id' => ['required', 'string', function (string $attribute, string $boardId, Closure $fail) use ($board) {
                 if (!$board) {
                     $fail(__('Воронка не найдена'));
                 }

@@ -6,15 +6,15 @@
       td[data-col-name="id"]:before {
         content: 'ID';
       }
-      
+
       td[data-col-name="fio"]:before {
         content: 'ФИО';
       }
-      
+
       td[data-col-name="type"]:before {
         content: 'Тип';
       }
-      
+
       td[data-col-name="role"]:before {
         content: 'Роль';
       }
@@ -29,6 +29,7 @@
     }
   }
 }
+
 @media (max-width: 480px) {
   .table-users {
     tbody {
@@ -49,10 +50,12 @@
           order: 3;
           flex-basis: 50%;
         }
+
         td[data-col-name="role"] {
           order: 4;
           flex-basis: 100%;
         }
+
         td[data-col-name="createdAt"] {
           order: 5;
           flex-basis: 100%;
@@ -92,10 +95,12 @@
           order: 3;
           flex-basis: 50%;
         }
+
         td[data-col-name="role"] {
           order: 4;
           flex-basis: 100%;
         }
+
         td[data-col-name="createdAt"] {
           order: 5;
           flex-basis: 50%;
@@ -109,7 +114,7 @@
         td[data-col-name="actions"] {
           order: 7;
         }
-        
+
       }
     }
   }

@@ -7,7 +7,6 @@ use App\Crm\Modules\Company\Dto\SaveDirectorDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use ClassTransformer\Attributes\WritingStyle;
 use Illuminate\Contracts\Support\Arrayable;
-use Illuminate\Support\Collection;
 
 class SaveDealDto implements Arrayable
 {

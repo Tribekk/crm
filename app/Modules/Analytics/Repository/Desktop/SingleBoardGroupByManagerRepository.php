@@ -2,7 +2,6 @@
 
 namespace App\Modules\Analytics\Repository\Desktop;
 
-use App\Crm\Enums\DealSourceType;
 use App\Modules\Analytics\Dto\FilterDTO;
 use App\Service\User\UserManagerService;
 use Illuminate\Support\Facades\DB;

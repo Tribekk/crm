@@ -31,5 +31,5 @@ class LoginByPhoneRequest extends FormRequest
             'phone' => 'required|string',
         ];
     }
-    
+
 }

@@ -6,16 +6,17 @@ namespace App\Http\Resources\Agent;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * Class AgentListResources
  *
  * Список агентов
  *
- * @mixin \Illuminate\Pagination\LengthAwarePaginator
+ * @mixin LengthAwarePaginator
  *
  * @package App\Http\Resources\Agent
- * @author yzen.dev
+ * @author  yzen.dev
  */
 class AgentListResources extends JsonResource
 {
@@ -28,10 +29,10 @@ class AgentListResources extends JsonResource
     {
         return [
             'currentPage' => $this->currentPage(),
-            'lastPage' =>  $this->lastPage(),
+            'lastPage' => $this->lastPage(),
             'total' => $this->total(),
             'itemsPerPage' => $this->perPage(),
-            'isCurator' =>  false,
+            'isCurator' => false,
             'items' => AgentListItemResources::collection($this->getCollection()),
         ];
     }

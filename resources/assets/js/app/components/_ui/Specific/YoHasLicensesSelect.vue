@@ -1,11 +1,11 @@
 <template>
   <yo-select
-    v-bind="$attrs"
-    @input="input"
-    @focus="$emit('focus')"
-    @blur="$emit('blur')"
-    :value="value"
     :list="list"
+    :value="value"
+    v-bind="$attrs"
+    @blur="$emit('blur')"
+    @focus="$emit('focus')"
+    @input="input"
   />
 </template>
 
@@ -25,7 +25,7 @@ export default {
   },
   data() {
     return {
-      list: [{label: 'Не требуется', value: null},{label: 'Да', value: true}, {label: 'Нет', value: false}]
+      list: [{label: 'Не требуется', value: null}, {label: 'Да', value: true}, {label: 'Нет', value: false}]
     }
   },
   methods: {

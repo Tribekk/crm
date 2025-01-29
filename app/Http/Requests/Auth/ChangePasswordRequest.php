@@ -23,7 +23,7 @@ class ChangePasswordRequest extends FormRequest
     {
         return true;
     }
-    
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -34,7 +34,7 @@ class ChangePasswordRequest extends FormRequest
         return [
             'currentPassword' => ['required', new MatchOldPassword()],
             'newPassword' => ['required'],
-            'newConfirmPassword' => ['required','same:newPassword'],
+            'newConfirmPassword' => ['required', 'same:newPassword'],
         ];
     }
 }

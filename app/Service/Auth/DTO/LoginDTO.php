@@ -13,9 +13,9 @@ class LoginDTO
 {
     /** @var string Email */
     public string $email;
-    
+
     /** @var string Пароль */
     public string $password;
-    
-    
+
+
 }

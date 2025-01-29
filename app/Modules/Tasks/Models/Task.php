@@ -70,6 +70,11 @@ class Task extends Model implements HistoryRecordInterface
         'user_chain' => 'array',
     ];
 
+    protected static function newFactory(): Factory
+    {
+        return TaskFactory::new();
+    }
+
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');
@@ -149,10 +154,5 @@ class Task extends Model implements HistoryRecordInterface
             }
             return $log->duration_in_minutes;
         });
-    }
-
-    protected static function newFactory(): Factory
-    {
-        return TaskFactory::new();
     }
 }

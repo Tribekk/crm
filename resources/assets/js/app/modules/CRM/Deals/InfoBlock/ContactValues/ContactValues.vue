@@ -7,17 +7,17 @@
         {{ label }}
         <span
           v-if="shouldDisplayAddButton(index)"
-          @click="addEmptyValue(item)"
           class="add-item-button"
+          @click="addEmptyValue(item)"
         >
-          <i class="pi pi-plus-circle text-lg mr-2" />
+          <i class="pi pi-plus-circle text-lg mr-2"/>
         </span>
       </div>
       <div class="col-span-2 relative">
         <span
           v-if="shouldDisplayDeleteButton(index)"
-          @click="deleteValue(item, index)"
           class="remove-item-button"
+          @click="deleteValue(item, index)"
         >
         <svg-x-circle width="15"/>
       </span>
@@ -70,7 +70,7 @@ export default {
 </script>
 
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .add-item-button {
   color: rgb(var(--color-gray-300));
   position: absolute;

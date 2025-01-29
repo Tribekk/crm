@@ -10,9 +10,9 @@
       <template v-if="containsObjects">
         <div
           v-for="item in items"
-          @click="() => $emit('itemSelected', item)"
           :key="getValue(item)"
           class="yo-simple-dropdown__item"
+          @click="() => $emit('itemSelected', item)"
         >
           {{ getLabel(item) }}
         </div>
@@ -21,9 +21,9 @@
       <template v-else>
         <div
           v-for="item in items"
-          @click="() => $emit('itemSelected', item)"
           :key="item"
           class="yo-simple-dropdown__item"
+          @click="() => $emit('itemSelected', item)"
         >
           {{ item }}
         </div>

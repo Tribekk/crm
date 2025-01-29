@@ -2,7 +2,6 @@
 
 namespace App\Crm\Modules\Deal\Http\Resources;
 
-use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDealCommission;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;

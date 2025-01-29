@@ -10,10 +10,10 @@
         </router-link>&nbsp;
       </div>
     </div>
-    <div class="text-gray-400" v-if="isResponsibleChange">
+    <div v-if="isResponsibleChange" class="text-gray-400">
       - {{ responsibleChange }}
     </div>
-    <div class="text-gray-400" v-if="isEstimateChange">
+    <div v-if="isEstimateChange" class="text-gray-400">
       - {{ estimateChange }}
     </div>
     <div>
@@ -30,7 +30,6 @@
 <script>
 import {format} from "date-fns";
 import TitleBuilder from "@app/modules/CRM/Tasks/Task/_components/History/LogRecord/TitleBuilder";
-import {TaskLogEventType} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "TaskLog",

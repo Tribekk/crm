@@ -48,65 +48,6 @@ class DealRepository extends AbstractRepository
         return $builder->get();
     }
 
-    /**
-     * @param array $filter
-     *
-     * @return Collection
-     */
-    public function getAllWithRelations(array $filter = []): Collection
-    {
-        $builder = $this->getAllWithRelationsBuilder();
-        $builder = $this->filter($builder, $filter);
-        return $builder->get();
-    }
-
-    /**
-     * @param array    $filter
-     * @param int|null $page
-     * @param int|null $limit
-     *
-     * @return LengthAwarePaginator
-     */
-    public function paginateAllWithRelations(array $filter = [], ?int $page = null, ?int $limit = null): LengthAwarePaginator
-    {
-        $builder = $this->getAllWithRelationsBuilder();
-        $builder = $this->filter($builder, $filter);
-        return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
-    }
-
-    public function changeState(ChangeStateDto $dto): void
-    {
-        $this->performUpdateById($dto);
-    }
-
-    public function getHistory(CrmDeal $deal): Collection
-    {
-        # TODO: можно оптимизировать и сделать один запрос
-        $events = $deal->events
-            ->merge($deal->company->events)
-            ->merge($deal->company->entity->events)
-            ->merge($deal->comments()->with('user')->get());
-
-        $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
-
-        $tasksComments = new Collection();
-        /** @var Task $task */
-        foreach ($tasks as $task) {
-            $tasksComments = $tasksComments->merge($task->logs()->with(['task', 'user'])->get());
-        }
-        $events = $events->merge($tasksComments);
-
-        // Заявки и статусы заявок
-        foreach ($deal->bids as $bid) {
-            $events = $events->merge($bid->events);
-            foreach ($bid->statuses as $status) {
-                $events = $events->merge($status->events);
-            }
-        }
-
-        return $events->sortBy('created_at');
-    }
-
     private function getAllWithRelationsBuilder(): Builder
     {
         return $this->getQuery()
@@ -172,7 +113,7 @@ class DealRepository extends AbstractRepository
         if (!empty($filter['task_author'] ?? [])) {
             $builder->whereHas('tasks', function (Builder $query) use ($filter) {
                 $query->where('status', TaskStatus::FINISHED);
-                $query->whereIn('author_id', $filter['task_author'] );
+                $query->whereIn('author_id', $filter['task_author']);
             });
         }
         if (!empty($filter['client_types'])) {
@@ -229,5 +170,64 @@ class DealRepository extends AbstractRepository
             });
         }
         return $builder;
+    }
+
+    /**
+     * @param array $filter
+     *
+     * @return Collection
+     */
+    public function getAllWithRelations(array $filter = []): Collection
+    {
+        $builder = $this->getAllWithRelationsBuilder();
+        $builder = $this->filter($builder, $filter);
+        return $builder->get();
+    }
+
+    /**
+     * @param array    $filter
+     * @param int|null $page
+     * @param int|null $limit
+     *
+     * @return LengthAwarePaginator
+     */
+    public function paginateAllWithRelations(array $filter = [], ?int $page = null, ?int $limit = null): LengthAwarePaginator
+    {
+        $builder = $this->getAllWithRelationsBuilder();
+        $builder = $this->filter($builder, $filter);
+        return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
+    }
+
+    public function changeState(ChangeStateDto $dto): void
+    {
+        $this->performUpdateById($dto);
+    }
+
+    public function getHistory(CrmDeal $deal): Collection
+    {
+        # TODO: можно оптимизировать и сделать один запрос
+        $events = $deal->events
+            ->merge($deal->company->events)
+            ->merge($deal->company->entity->events)
+            ->merge($deal->comments()->with('user')->get());
+
+        $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
+
+        $tasksComments = new Collection();
+        /** @var Task $task */
+        foreach ($tasks as $task) {
+            $tasksComments = $tasksComments->merge($task->logs()->with(['task', 'user'])->get());
+        }
+        $events = $events->merge($tasksComments);
+
+        // Заявки и статусы заявок
+        foreach ($deal->bids as $bid) {
+            $events = $events->merge($bid->events);
+            foreach ($bid->statuses as $status) {
+                $events = $events->merge($status->events);
+            }
+        }
+
+        return $events->sortBy('created_at');
     }
 }

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\ActivityEvents;
 
 use App\Models\User;
+use App\Service\HttpUserAgent\Facades\HttpUserAgent;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
-use App\Service\HttpUserAgent\Facades\HttpUserAgent;
 
 /**
  * Class UserEvent

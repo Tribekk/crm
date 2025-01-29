@@ -2,8 +2,8 @@
 
 namespace App\Jobs;
 
-use App\Crm\Models\CrmCompany;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -30,7 +30,7 @@ class TestJob implements ShouldQueue
         Log::debug('NOW: ' . Carbon::now()->format('d.m.Y H:i:s'));
     }
 
-    public function failed(\Exception $e = null)
+    public function failed(Exception $e = null)
     {
         Log::error($e->getMessage() . PHP_EOL, [
             'e' => $e

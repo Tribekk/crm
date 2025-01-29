@@ -2,14 +2,8 @@
 
 namespace App\Service\Notification;
 
-use App\Enums\NotificationTagEnum;
 use App\Http\Resources\Notification\NotificationResources;
 use App\Models\User;
-use App\Notifications\Events\BidReleasedNotification;
-use App\Notifications\Events\ChangeAgentStatusNotification;
-use App\Notifications\Events\ChangeBidStatusNotification;
-use App\Notifications\Events\NewMessageInChatNotification;
-use App\Notifications\Events\ResetPasswordNotification;
 
 /**
  * Class NotificationService
@@ -25,16 +19,14 @@ class NotificationService
      * @param int         $limit
      * @param int         $offset
      * @param string|null $search
-     * @param string|null $tag
      *
      * @return array
      */
     public function getAllByUser(
         User $user,
-        int $limit = 20,
-        int $offset = 0,
-        ?string $search = null,
-        ?string $tag = null
+        int  $limit = 20,
+        int  $offset = 0,
+        ?string $search = null
     ): array
     {
         $notifications = $user->notifications();
@@ -47,17 +39,6 @@ class NotificationService
                     $query->where('data', 'ILIKE', '%' . $word . '%');
                 }
             });
-        }
-
-        if ($tag && $tag !== NotificationTagEnum::TAG_ALL()->getValue()) {
-            $types = match ($tag) {
-                NotificationTagEnum::TAG_NEW_MESSAGE()->getValue() => [NewMessageInChatNotification::class],
-                NotificationTagEnum::TAG_BID_STATUS()->getValue() => [ChangeBidStatusNotification::class],
-                NotificationTagEnum::TAG_BID_RELEASED()->getValue() => [BidReleasedNotification::class],
-                NotificationTagEnum::TAG_MAIN()->getValue() => [ResetPasswordNotification::class, ChangeAgentStatusNotification::class],
-                default => []
-            };
-            $notifications->whereIn('type', $types);
         }
 
         $copyNotification = clone $notifications;

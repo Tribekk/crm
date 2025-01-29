@@ -1,5 +1,5 @@
 <template>
-  <span 
+  <span
     :class="customClass"
   >
     {{ formattedTime }}
@@ -44,7 +44,7 @@ export default {
       this.timerInterval = setInterval(() => {
         this.timePassed = this.timePassed += 1;
         this.timeLeft = this.time - this.timePassed;
-        
+
         if (this.timeLeft === 0) {
           clearInterval(this.timerInterval);
           this.$emit('timeUp')
@@ -57,10 +57,10 @@ export default {
       let seconds = time % 60;
 
       if (seconds < 10) {
-        seconds = `0${ seconds }`;
+        seconds = `0${seconds}`;
       }
 
-      return `${ minutes }:${ seconds }`;
+      return `${minutes}:${seconds}`;
     },
   }
 }

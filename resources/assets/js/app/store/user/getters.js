@@ -1,5 +1,5 @@
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
-import { parseISO } from "date-fns";
+import {parseISO} from "date-fns";
 
 export default {
   id: state => state.id,

@@ -17,13 +17,13 @@ class DealStorage
         return $location;
     }
 
-    public function delete(string $dealId, string $baseName): void
-    {
-        Storage::delete($this->buildLocation($dealId, $baseName));
-    }
-
     private function buildLocation(string $dealId, string $baseName): string
     {
         return 'deals/' . $dealId . '/' . $baseName;
+    }
+
+    public function delete(string $dealId, string $baseName): void
+    {
+        Storage::delete($this->buildLocation($dealId, $baseName));
     }
 }

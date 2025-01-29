@@ -2,8 +2,8 @@
 
 namespace App\Service\HttpUserAgent\Facades;
 
-use Illuminate\Support\Facades\Facade;
 use App\Service\HttpUserAgent\Fakes\HttpUserAgentFake;
+use Illuminate\Support\Facades\Facade;
 
 /**
  * Class HttpUserAgent
@@ -20,15 +20,15 @@ use App\Service\HttpUserAgent\Fakes\HttpUserAgentFake;
 class HttpUserAgent extends Facade
 {
     /**
-     * @return \App\Service\HttpUserAgent\Fakes\HttpUserAgentFake
+     * @return HttpUserAgentFake
      */
     public static function fake(): HttpUserAgentFake
     {
         static::swap($fake = new HttpUserAgentFake());
-        
+
         return $fake;
     }
-    
+
     /**
      * @return string
      */

@@ -16,11 +16,11 @@
       <div class="row">
         <div v-for="role in roles" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
           <input
-            v-model="user.roles"
             :id="'role-' + role.name"
+            v-model="user.roles"
             :value="role.name"
-            type="checkbox"
             class="switch"
+            type="checkbox"
           >
           <label :for="'role-' + role.name">{{ role.name }}</label>
         </div>

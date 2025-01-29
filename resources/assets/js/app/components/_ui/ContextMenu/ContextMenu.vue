@@ -3,19 +3,19 @@
     v-if="isShow"
     id="yo-context-menu"
     ref="contextMenu"
-    :style="position"
     v-click-outside="hide"
+    :style="position"
   >
     <ul>
       <li
         v-for="(item, i) in items"
+        v-if="(item.isShow ?? true)"
         :key="i"
         class="p-2 px-4 cursor-pointer"
         @click="handle(item)"
-        v-if="(item.isShow ?? true)"
       >
-        <i v-if="item.icon" :class="`pi pi-${item.icon} mr-2`" />
-        <span v-html="item.label" />
+        <i v-if="item.icon" :class="`pi pi-${item.icon} mr-2`"/>
+        <span v-html="item.label"/>
       </li>
     </ul>
   </div>
@@ -46,8 +46,8 @@ export default {
   },
   methods: {
     show(position, items, value) {
-      this.value = { ...value };
-      this.position = { ...position };
+      this.value = {...value};
+      this.position = {...position};
       this.items = items;
       this.isShow = true;
     },
@@ -64,7 +64,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 @import "style.scss";
 </style>
 

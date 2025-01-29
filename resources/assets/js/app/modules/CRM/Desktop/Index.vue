@@ -10,17 +10,17 @@
         <div class="flex justify-end items-center">
           <span class="border-r pr-3 mr-2">
             <user-select
-              @input="filterChange"
               v-model="filter.managers"
               :disabled="loading"
+              @input="filterChange"
             />
           </span>
           <date-awesome-range
-            @input="filterChange"
             v-model="filter.period"
+            :disabled="loading"
             format="dd.mm.yy"
             placeholder="дд.мм.гггг"
-            :disabled="loading"
+            @input="filterChange"
           />
         </div>
       </div>
@@ -28,25 +28,25 @@
 
     <div class="grid grid-cols-2 gap-2 mt-4">
       <div class="col-span-2">
-        <dashboard-statuses v-bind:filter="filter" ref="dashboardStatuses"/>
+        <dashboard-statuses ref="dashboardStatuses" v-bind:filter="filter"/>
       </div>
       <div class="col-span-1 mt-4">
-        <statistics-active-statuses v-bind:filter="filter" ref="statisticsActiveStatuses"/>
+        <statistics-active-statuses ref="statisticsActiveStatuses" v-bind:filter="filter"/>
       </div>
       <div class="col-span-1 mt-4">
-        <statistics-active-sources v-bind:filter="filter" ref="statisticsActiveSources"/>
+        <statistics-active-sources ref="statisticsActiveSources" v-bind:filter="filter"/>
       </div>
       <div class="col-span-1 mt-4">
-        <statistics-active-created-managers v-bind:filter="filter" ref="statisticsActiveCreatedManagers"/>
+        <statistics-active-created-managers ref="statisticsActiveCreatedManagers" v-bind:filter="filter"/>
       </div>
       <div class="col-span-1 mt-4">
-        <statistics-active-paid-managers v-bind:filter="filter" ref="statisticsActivePaidManagers"/>
+        <statistics-active-paid-managers ref="statisticsActivePaidManagers" v-bind:filter="filter"/>
       </div>
       <div class="col-span-1 mt-4">
-        <statistics-task-analytics v-bind:filter="filter" ref="statisticsTaskAnalytics"/>
+        <statistics-task-analytics ref="statisticsTaskAnalytics" v-bind:filter="filter"/>
       </div>
       <div class="col-span-1 mt-4">
-        <statistics-task-types v-bind:filter="filter" ref="statisticsTaskTypes"/>
+        <statistics-task-types ref="statisticsTaskTypes" v-bind:filter="filter"/>
       </div>
     </div>
 
@@ -123,7 +123,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .stat-container {
   overflow-y: auto;
 

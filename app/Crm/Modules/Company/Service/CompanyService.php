@@ -24,44 +24,6 @@ class CompanyService
     {
     }
 
-    public function create(SaveCompanyDto $companyDto): CrmCompany
-    {
-        $entity = $this->createEntity($companyDto);
-
-        $company = new CrmCompany();
-        $company->stackEvent(new CompanyCreated($company, $companyDto->currentUserId));
-
-        $company->entity_id = $entity->id;
-        $company->inn = $companyDto->inn;
-        $company->ogrn = $companyDto->ogrn;
-        $company->warnings = $companyDto->warnings;
-        $company->tags = $companyDto->tags;
-        $company->creator_user_id = $companyDto->currentUserId;
-        $company->responsible_user_id = $companyDto->currentUserId;
-
-        $company->save();
-
-        return $company;
-    }
-
-    public function update(CrmCompany $company, SaveCompanyDto $companyDto): CrmCompany
-    {
-        $company->stackEvent(new CompanyUpdated($company, $companyDto->currentUserId));
-
-        $company->inn = $companyDto->inn;
-        $company->ogrn = $companyDto->ogrn;
-        $company->warnings = $companyDto->warnings;
-        $company->tags = $companyDto->tags;
-        $company->responsible_user_id = $companyDto->responsibleUserId;
-
-        $company->entity->stackEvent(new CompanyUpdated($company->entity, $companyDto->currentUserId));
-        $this->updateEntity($company->entity, $companyDto);
-
-        $company->save();
-
-        return $company;
-    }
-
     /**
      * @param SaveCompanyDto $companyDto
      *
@@ -78,6 +40,26 @@ class CompanyService
         }
 
         CrmCompanyFullData::dispatch($company->entity);
+
+        return $company;
+    }
+
+    public function create(SaveCompanyDto $companyDto): CrmCompany
+    {
+        $entity = $this->createEntity($companyDto);
+
+        $company = new CrmCompany();
+        $company->stackEvent(new CompanyCreated($company, $companyDto->currentUserId));
+
+        $company->entity_id = $entity->id;
+        $company->inn = $companyDto->inn;
+        $company->ogrn = $companyDto->ogrn;
+        $company->warnings = $companyDto->warnings;
+        $company->tags = $companyDto->tags;
+        $company->creator_user_id = $companyDto->currentUserId;
+        $company->responsible_user_id = $companyDto->currentUserId;
+
+        $company->save();
 
         return $company;
     }
@@ -108,7 +90,7 @@ class CompanyService
         }
 
         $director->first_name = $dto->director->first_name ?? null;
-        $director->last_name =$dto->director->last_name ?? null;
+        $director->last_name = $dto->director->last_name ?? null;
         $director->middle_name = $dto->director->middle_name ?? null;
         $director->position = $dto->director->position ?? null;
         $director->power_document = $dto->director->power_document ?? null;
@@ -143,6 +125,24 @@ class CompanyService
         $entity->contacts()->whereNotIn('id', $contactIds)->delete();
 
         return $entity;
+    }
+
+    public function update(CrmCompany $company, SaveCompanyDto $companyDto): CrmCompany
+    {
+        $company->stackEvent(new CompanyUpdated($company, $companyDto->currentUserId));
+
+        $company->inn = $companyDto->inn;
+        $company->ogrn = $companyDto->ogrn;
+        $company->warnings = $companyDto->warnings;
+        $company->tags = $companyDto->tags;
+        $company->responsible_user_id = $companyDto->responsibleUserId;
+
+        $company->entity->stackEvent(new CompanyUpdated($company->entity, $companyDto->currentUserId));
+        $this->updateEntity($company->entity, $companyDto);
+
+        $company->save();
+
+        return $company;
     }
 
     public function addComment(CrmCompany $company, AddCommentDto $dto): void

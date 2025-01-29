@@ -4,18 +4,9 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Notification\IndexRequest;
-use App\Http\Requests\Notification\UpdateRequest;
 use App\Http\Requests\Setting\UpdateSettingRequest;
-use App\Http\Resources\Notification\NotificationSettingsResource;
-use App\Models\Bids\Bid;
 use App\Models\Setting;
-use App\Models\User;
-use App\Notifications\Events\ChangeBidStatusNotification;
-use App\Service\Notification\NotificationService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Auth;
-use function request;
 
 /**
  * Class SettingController

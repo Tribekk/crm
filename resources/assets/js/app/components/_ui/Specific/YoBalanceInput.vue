@@ -4,24 +4,24 @@
       <label v-if="label" :for="fieldId" v-html="label"></label>
     </slot>
     <currency-input
-      v-model="model"
-      @focus="$emit('focus')"
-      @blur="$emit('blur')"
       :id="fieldId"
-      :disabled="disabled"
+      v-model="model"
       :class="{'_error' : this.hasErrors}"
-      :precision="0"
+      :disabled="disabled"
       :placeholder="placeholder"
-      type="text"
+      :precision="0"
       autocomplete="off"
       class="form-control"
+      type="text"
+      @blur="$emit('blur')"
+      @focus="$emit('focus')"
       @keyup.enter="$emit('keyEnter')"
     />
   </div>
 </template>
 
 <script>
-import {slot as slotMixin, props as propsMixin} from '@app/components/_ui/mixins/common'
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 
 export default {
   name: "YoBalanceInput",

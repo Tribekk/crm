@@ -1,74 +1,74 @@
 
 .w-100 {
-    width: 100%;
+  width: 100%;
 }
 
 .cursor-pointer {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .icon-button {
-    .icon {
-        vertical-align: middle;
-    }
+  .icon {
+    vertical-align: middle;
+  }
 
-    label, .label {
-        vertical-align: middle;
-    }
+  label, .label {
+    vertical-align: middle;
+  }
 }
 
 .inline-block {
-    display: inline-block;
+  display: inline-block;
 
-    &.vertical-align-middle {
-        vertical-align: middle;
-    }
+  &.vertical-align-middle {
+    vertical-align: middle;
+  }
 }
 
 @media (max-width: 480px) {
-    ._hide_sm {
-        display: none;
-    }
-    .__sm_column {
-        flex-direction: column;
-    }
-    .property-list .form-group {
-        margin: 10px 0;
+  ._hide_sm {
+    display: none;
+  }
+  .__sm_column {
+    flex-direction: column;
+  }
+  .property-list .form-group {
+    margin: 10px 0;
 
-        input + label {
-            font-size: 16px;
-        }
+    input + label {
+      font-size: 16px;
     }
+  }
 
 }
 
 @media (min-width: 480px) {
-    ._hide_md {
-        display: none;
-    }
+  ._hide_md {
+    display: none;
+  }
 }
 
 .overflow-x-auto {
-    overflow-x: auto;
+  overflow-x: auto;
 }
 
 .overflow-y-auto {
-    overflow-y: auto;
+  overflow-y: auto;
 }
 
 .profile-logo-image {
-    width: 48px;
-    height: 48px;
-    border-radius: 100%;
-    border: 1px solid;
+  width: 48px;
+  height: 48px;
+  border-radius: 100%;
+  border: 1px solid;
 }
 
 .bg-success {
-    --yo-bg-opacity: 1;
-    background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
 }
 
 .bg-danger {
-    --yo-bg-opacity: 1;
-    background-color: rgb(var(--color-danger) / var(--yo-bg-opacity));
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-danger) / var(--yo-bg-opacity));
 }

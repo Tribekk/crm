@@ -43,14 +43,12 @@ export class Ecp {
    * @returns {*}
    */
   static getCertificates() {
-    return window.cryptography
-      .getCertificates()
-      .then(certificates => {
-        if (certificates) {
-          return Promise.resolve(certificates);
-        }
-        return Promise.resolve([]);
-      })
+    return window.cryptography.getCertificates().then(certificates => {
+      if (certificates) {
+        return Promise.resolve(certificates);
+      }
+      return Promise.resolve([]);
+    })
   }
 
   /**
@@ -61,14 +59,12 @@ export class Ecp {
    * @returns {*}
    */
   static sign(thumbprint, base64) {
-    return window.cryptography
-      .sign(thumbprint, base64, false)
-      .then(signature => {
-        if (signature) {
-          return Promise.resolve(signature);
-        }
-        return Promise.reject();
-      });
+    return window.cryptography.sign(thumbprint, base64, false).then(signature => {
+      if (signature) {
+        return Promise.resolve(signature);
+      }
+      return Promise.reject();
+    });
   }
 
   /**
@@ -79,14 +75,12 @@ export class Ecp {
    * @returns {*}
    */
   static coSign(thumbprint, base64) {
-    return window.cryptography
-      .coSign(thumbprint, base64)
-      .then(signature => {
-        if (signature) {
-          return Promise.resolve(signature);
-        }
-        return Promise.reject();
-      });
+    return window.cryptography.coSign(thumbprint, base64).then(signature => {
+      if (signature) {
+        return Promise.resolve(signature);
+      }
+      return Promise.reject();
+    });
   }
 
   /**
@@ -97,14 +91,12 @@ export class Ecp {
    * @returns {*}
    */
   static signHash(thumbprint, hash) {
-    return window.cryptography
-      .signHash(thumbprint, hash)
-      .then(signature => {
-        if (signature) {
-          return Promise.resolve(signature);
-        }
-        return Promise.reject();
-      });
+    return window.cryptography.signHash(thumbprint, hash).then(signature => {
+      if (signature) {
+        return Promise.resolve(signature);
+      }
+      return Promise.reject();
+    });
   }
 
   static isValidPluginVersion({Major, Minor}) {

@@ -10,7 +10,6 @@ use App\Service\User\DTO\CreateAdminUser;
 use App\Service\User\DTO\CreateUser;
 use ClassTransformer\ClassTransformer;
 use ClassTransformer\Exceptions\ClassNotFoundException;
-use Spatie\Permission\Models\Role;
 
 /**
  * Class UserAdminService
@@ -19,6 +18,17 @@ use Spatie\Permission\Models\Role;
  */
 class UserAdminService
 {
+    /**
+     * Отправить уведомление всем администраторам
+     *
+     * @param $notification
+     *
+     * @return void
+     */
+    public static function notify($notification): void
+    {
+    }
+
     /**
      * Создать пользователя администратора
      *
@@ -38,16 +48,5 @@ class UserAdminService
         $user->syncRoles($data->roles);
 
         return $user;
-    }
-
-    /**
-     * Отправить уведомление всем администраторам
-     *
-     * @param $notification
-     *
-     * @return void
-     */
-    public static function notify($notification): void
-    {
     }
 }

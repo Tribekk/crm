@@ -3,8 +3,8 @@
     <div
       v-for="item in files"
       :key="item.id"
-      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
       v-tooltip="'Перейти в папку пользователя'"
+      class="disk-folder disk-item text-center cursor-pointer py-4 px-8"
       @dblclick="selectUser(item)"
     >
       <i class="pi pi-folder text-8xl text-gray-400 mb-2"/>

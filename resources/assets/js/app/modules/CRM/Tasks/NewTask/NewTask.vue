@@ -1,8 +1,8 @@
 <template>
   <div>
     <modal
-      :clickOutside="false"
       ref="createTaskModal"
+      :clickOutside="false"
     >
       <template v-slot:title>
         Добавить задачу
@@ -19,17 +19,17 @@
               :list="assignableUsers"
               group-by-path="department.id"
               group-by-title-path="department.title"
-              value-key="id"
-              option-key="fio"
               label="Ответственный"
+              option-key="fio"
               placeholder="Выберите ответственного"
+              value-key="id"
             />
             <yo-select
               v-model="task.typeId"
               :list="taskTypes"
-              value-key="id"
-              option-key="title"
               label="Тип"
+              option-key="title"
+              value-key="id"
             />
           </div>
           <yo-text
@@ -41,14 +41,14 @@
       <template v-slot:footer>
         <div class="flex gap-2">
           <yo-button
-            @click="add"
             :disabled="isAddButtonDisabled"
-            label="Создать"
             class-list="btn-primary"
+            label="Создать"
+            @click="add"
           />
           <yo-button
-            @click="hide"
             label="Отмена"
+            @click="hide"
           />
         </div>
       </template>
@@ -127,7 +127,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 ::v-deep(.modal) {
   .modal-wrapper {
     .modal-content {

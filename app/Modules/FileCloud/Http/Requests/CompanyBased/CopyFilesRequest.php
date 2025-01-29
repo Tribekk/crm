@@ -2,11 +2,11 @@
 
 namespace App\Modules\FileCloud\Http\Requests\CompanyBased;
 
-use App\Helpers\Yo;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\CopyFilesDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\FilePartialsDto;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property-read array $sourceFiles
@@ -18,7 +18,7 @@ class CopyFilesRequest extends FormRequest
     {
         $target = DirectoryPartialsDto::fromPath($this->targetDirectory);
 
-        return $target->userId === Yo::user()->id;
+        return $target->userId === Auth::user()->id;
     }
 
     public function rules(): array

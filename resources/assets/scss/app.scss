@@ -162,6 +162,7 @@ html.dark, .dark body {
   border-radius: 3px;
   color: rgb(var(--text-primary));
   cursor: pointer;
+
   &:hover {
     background-color: rgb(var(--color-gray-300));
   }
@@ -250,6 +251,7 @@ html.dark, .dark body {
 
   .timeline-item-current {
     font-weight: bold;
+
     .timeline-item-icon {
       border: 1px solid rgb(var(--color-success));
       color: rgb(var(--color-success));

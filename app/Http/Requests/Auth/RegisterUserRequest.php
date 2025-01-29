@@ -2,11 +2,10 @@
 
 namespace App\Http\Requests\Auth;
 
-use App\Enums\UserTypeEnum;
-use Illuminate\Validation\Rule;
 use App\Service\Domain\DomainService;
-use Illuminate\Foundation\Http\FormRequest;
 use App\Service\Referral\AgentReferralService;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * @property-read string $type
@@ -21,11 +20,6 @@ class RegisterUserRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
-    }
-
-    protected function prepareForValidation()
-    {
-        $this->merge(['email' => strtolower($this->email)]);
     }
 
     /**
@@ -43,6 +37,11 @@ class RegisterUserRequest extends FormRequest
             'passwordConfirmation' => 'required|string|min:8|max:20|same:password',
             'type' => 'required|string|in:entity,agent,sub_agent',
         ];
+    }
+
+    protected function prepareForValidation()
+    {
+        $this->merge(['email' => strtolower($this->email)]);
     }
 
 }

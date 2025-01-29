@@ -15,6 +15,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     private const PREFIX = 'ON_NSCHFDOPPR';
     private const SENDER_ID = '2BM-9701169724-770101001-202102160956081242837';
     private const RECIPIENT_ID = '2BM-9702013818-770201001-202002100826112767679';
+
     public function __construct(
         protected DocumentGenerator $template,
         protected CrmDeal           $deal
@@ -94,35 +95,16 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     }
 
     /**
-     * @return string
-     */
-    public function filename(): string
-    {
-        return self::PREFIX .
-            '_' . $this->getRecipientId() .
-            '_' . $this->getSenderId() .
-            '.' . $this->documentGenerator->extension;
-    }
-
-    /**
-     * @param string $directory
-     *
-     * @return $this
-     */
-    public function save(string $directory): static
-    {
-        $this->content = iconv('utf-8', 'windows-1251', $this->content);
-        return parent::save($directory);
-    }
-
-    /**
-     * ИД отправителя
+     * ИД документа
      *
      * @return string
      */
-    private function getSenderId(): string
+    private function getId(): string
     {
-        return self::SENDER_ID;
+        return 'ON_NSCHFDOPPR_' . $this->getRecipientId()
+            . '_' . $this->getSenderId()
+            . '_' . Carbon::now()->format('Ymd')
+            . '_' . Uuid::uuid7()->toString();
     }
 
     /**
@@ -136,16 +118,13 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     }
 
     /**
-     * ИД документа
+     * ИД отправителя
      *
      * @return string
      */
-    private function getId(): string
+    private function getSenderId(): string
     {
-        return 'ON_NSCHFDOPPR_' . $this->getRecipientId()
-            . '_' . $this->getSenderId()
-            . '_' . Carbon::now()->format('Ymd')
-            . '_' . Uuid::uuid7()->toString();
+        return self::SENDER_ID;
     }
 
     /**
@@ -180,12 +159,35 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     }
 
     /**
-     * Краткое наименование экономического субъекта - составителя файла обмена счета-фактуры (информации продавца)
+     * @param DocumentTypeEnum $type
+     *
      * @return string
      */
-    private function getOrganizationShortName(): string
+    private function getDocumentDate(DocumentTypeEnum $type): string
     {
-        return htmlspecialchars($this->deal->organization->entity->short_name ?? '');
+        $date = $this->getDocument($type)->date ?? '';
+        return empty($date) ? '' : Carbon::parse($date)->format('d.m.Y');
+    }
+
+    /**
+     * @param DocumentTypeEnum $type
+     *
+     * @return CrmDealAccountingDocument|null
+     */
+    private function getDocument(DocumentTypeEnum $type): ?CrmDealAccountingDocument
+    {
+        return $this->deal->accountingDocuments
+            ->first(fn(CrmDealAccountingDocument $document) => $document->document->type === $type->value);
+    }
+
+    /**
+     * @param DocumentTypeEnum $type
+     *
+     * @return int|null
+     */
+    private function getDocumentNumber(DocumentTypeEnum $type): int|null
+    {
+        return $this->getDocument($type)->number ?? null;
     }
 
     /**
@@ -216,46 +218,6 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     }
 
     /**
-     * Должность директора
-     *
-     * @return string
-     */
-    private function getOrganizationDirectorPosition(): string
-    {
-        return $this->deal->organization->entity->director->position ?? '';
-    }
-
-    /**
-     * Имя директора
-     *
-     * @return string
-     */
-    private function getOrganizationDirectorFirstname(): string
-    {
-        return $this->deal->organization->entity->director->first_name ?? '';
-    }
-
-    /**
-     * Фамилия директора
-     *
-     * @return string
-     */
-    private function getOrganizationDirectorLastname(): string
-    {
-        return $this->deal->organization->entity->director->last_name ?? '';
-    }
-
-    /**
-     * Отчество директора
-     *
-     * @return string
-     */
-    private function getOrganizationDirectorMiddlename(): string
-    {
-        return $this->deal->organization->entity->director->middle_name ?? '';
-    }
-
-    /**
      * ИНН грузополучателя
      * @return string
      */
@@ -283,53 +245,12 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     }
 
     /**
-     * Краткое наименование грузополучателя
-     * @return string
-     */
-    private function getClientShortName(): string
-    {
-        return htmlspecialchars($this->deal->company->entity->short_name ?? '');
-    }
-
-    /**
      * Код региона грузополучателя
      * @return string
      */
     private function getClientRegionCode(): string
     {
         return $this->deal->company->entity->region_code ?? '';
-    }
-
-    /**
-     * @param DocumentTypeEnum $type
-     *
-     * @return string
-     */
-    private function getDocumentDate(DocumentTypeEnum $type): string
-    {
-        $date = $this->getDocument($type)->date ?? '';
-        return empty($date) ? '' : Carbon::parse($date)->format('d.m.Y');
-    }
-
-    /**
-     * @param DocumentTypeEnum $type
-     *
-     * @return int|null
-     */
-    private function getDocumentNumber(DocumentTypeEnum $type): int|null
-    {
-        return $this->getDocument($type)->number ?? null;
-    }
-
-    /**
-     * @param DocumentTypeEnum $type
-     *
-     * @return CrmDealAccountingDocument|null
-     */
-    private function getDocument(DocumentTypeEnum $type): ?CrmDealAccountingDocument
-    {
-        return $this->deal->accountingDocuments
-            ->first(fn(CrmDealAccountingDocument $document) => $document->document->type === $type->value);
     }
 
     /**
@@ -344,27 +265,20 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     }
 
     /**
+     * Краткое наименование грузополучателя
+     * @return string
+     */
+    private function getClientShortName(): string
+    {
+        return htmlspecialchars($this->deal->company->entity->short_name ?? '');
+    }
+
+    /**
      * @return string
      */
     private function getName(): string
     {
         return 'Консалтинговые услуги по Договору №' . $this->getDocumentNumber(DocumentTypeEnum::CONTRACT) . ' от ' . $this->getDocumentDate(DocumentTypeEnum::CONTRACT) . 'г.';
-    }
-
-    /**
-     * @return string
-     */
-    private function getDealCommissionVat(): string
-    {
-        return $this->deal->commission->vat ? number_format($this->deal->commission->vat, 0, '.', '') : '';
-    }
-
-    /**
-     * @return string
-     */
-    private function getDealCommissionVatSum(): string
-    {
-        return $this->deal->commission->vat_sum ? number_format($this->deal->commission->vat_sum, 2, '.', '') : '';
     }
 
     /**
@@ -378,8 +292,95 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     /**
      * @return string
      */
+    private function getDealCommissionVat(): string
+    {
+        return $this->deal->commission->vat ? number_format($this->deal->commission->vat, 0, '.', '') : '';
+    }
+
+    /**
+     * @return string
+     */
     private function getDealCommissionBudget(): string
     {
         return $this->deal->commission->budget ? number_format($this->deal->commission->budget, 2, '.', '') : '';
+    }
+
+    /**
+     * @return string
+     */
+    private function getDealCommissionVatSum(): string
+    {
+        return $this->deal->commission->vat_sum ? number_format($this->deal->commission->vat_sum, 2, '.', '') : '';
+    }
+
+    /**
+     * Должность директора
+     *
+     * @return string
+     */
+    private function getOrganizationDirectorPosition(): string
+    {
+        return $this->deal->organization->entity->director->position ?? '';
+    }
+
+    /**
+     * Краткое наименование экономического субъекта - составителя файла обмена счета-фактуры (информации продавца)
+     * @return string
+     */
+    private function getOrganizationShortName(): string
+    {
+        return htmlspecialchars($this->deal->organization->entity->short_name ?? '');
+    }
+
+    /**
+     * Имя директора
+     *
+     * @return string
+     */
+    private function getOrganizationDirectorFirstname(): string
+    {
+        return $this->deal->organization->entity->director->first_name ?? '';
+    }
+
+    /**
+     * Отчество директора
+     *
+     * @return string
+     */
+    private function getOrganizationDirectorMiddlename(): string
+    {
+        return $this->deal->organization->entity->director->middle_name ?? '';
+    }
+
+    /**
+     * Фамилия директора
+     *
+     * @return string
+     */
+    private function getOrganizationDirectorLastname(): string
+    {
+        return $this->deal->organization->entity->director->last_name ?? '';
+    }
+
+    /**
+     * @return string
+     */
+    public function filename(): string
+    {
+        return self::PREFIX .
+            '_' . $this->getRecipientId() .
+            '_' . $this->getSenderId() .
+            '.' . $this->documentGenerator->extension;
+    }
+
+    /**
+     * @param string $directory
+     *
+     * @return $this
+     */
+    public function save(string $directory): static
+    {
+        $this->content = iconv('utf-8', 'windows-1251', $this->content);
+        return parent::save($directory);
     }
 }

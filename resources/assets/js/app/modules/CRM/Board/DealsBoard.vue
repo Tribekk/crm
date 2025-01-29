@@ -4,59 +4,59 @@
       <div class="col-6">
         <div class="flex justify-space-between items-center">
           <input
-            @input="searchFilterChange"
             v-model="searchFilter"
-            class="form-control w-full box _md_small mr-2"
-            type="text"
             autocomplete="off"
+            class="form-control w-full box _md_small mr-2"
             placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
+            type="text"
+            @input="searchFilterChange"
           >
           <yo-button
-            @click="searchFilterClear"
+            :disabled="!searchFilter"
             class="btn btn-sm mr-4"
             label="Очистить"
-            :disabled="!searchFilter"
+            @click="searchFilterClear"
           />
         </div>
       </div>
       <div class="col-6">
         <div class="flex justify-end items-center">
           <yo-button
-            @click="onlyMyDealsFilterChange"
             :class="{'btn-primary':onlyMyDealsFilter}"
             class="btn btn-sm mr-4"
             label="Только мои сделки"
+            @click="onlyMyDealsFilterChange"
           />
           <date-range
-            @input="createdAtFilterChange"
             v-model="createdAtFilter"
             format="DD.MM.YYYY"
             placeholder="дд.мм.гггг"
+            @input="createdAtFilterChange"
           />
         </div>
       </div>
     </div>
     <div class="content-wrapper overflow-x-auto mt-6">
-      <div class="alert alert-secondary" v-if="isEmpty">
+      <div v-if="isEmpty" class="alert alert-secondary">
         Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
         <yo-button
-          @click="$emit('add')"
           class="btn btn-sm mx-2"
           label="добавить новую сделку"
+          @click="$emit('add')"
         />
         или
         <yo-button
-          @click="filterClear"
           class="btn btn-sm mx-2"
           label="очистить фильтр"
+          @click="filterClear"
         />
       </div>
       <div v-else class="leads-list mt-2">
         <deals-column
           v-for="state in board.states"
-          @openDeal="openDeal"
-          :state="state"
           :key="state.id"
+          :state="state"
+          @openDeal="openDeal"
         />
       </div>
     </div>
@@ -177,7 +177,7 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 
 .leads-list {
   display: flex;

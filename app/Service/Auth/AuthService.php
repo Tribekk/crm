@@ -17,6 +17,8 @@ use ClassTransformer\ClassTransformer;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use RuntimeException;
+use Throwable;
 
 /**
  * Class AuthService
@@ -39,11 +41,6 @@ class AuthService
         return Cache::has($hash);
     }
 
-    public function invalidateAuthHash($hash)
-    {
-        return Cache::forget($hash);
-    }
-
     public function getUserIdByHash($hash)
     {
         $userId = Cache::get($hash);
@@ -51,11 +48,16 @@ class AuthService
         return $userId;
     }
 
+    public function invalidateAuthHash($hash)
+    {
+        return Cache::forget($hash);
+    }
+
     /**
-     * @param \App\Service\Auth\DTO\RegisterDTO $data
+     * @param RegisterDTO $data
      *
-     * @return \App\Models\User
-     * @throws \Throwable
+     * @return User
+     * @throws Throwable
      */
     public function register(RegisterDTO $data): User
     {
@@ -80,7 +82,7 @@ class AuthService
                 }
 
                 if ($user === null) {
-                    throw new \RuntimeException('Не удалось создать пользователя');
+                    throw new RuntimeException('Не удалось создать пользователя');
                 }
 
             }

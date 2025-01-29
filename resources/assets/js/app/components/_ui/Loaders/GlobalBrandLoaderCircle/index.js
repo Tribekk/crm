@@ -4,7 +4,7 @@ import Vue from "vue";
 export default {
 
   popup: null,
-  
+
   show(message = null) {
     if (!document.getElementById("loader")) {
       const popupComponent = Vue.extend(component);
@@ -19,7 +19,7 @@ export default {
       this.setMessage(message);
     }
   },
-  
+
   hide() {
     if (document.getElementById("loader")) {
       let elem = document.getElementById("loader");

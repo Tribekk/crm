@@ -4,8 +4,8 @@
       'file-form': (isCompanyDirectory || isCompanyFolderDirectory) && !readonly,
       'file-form-dragging': (isCompanyDirectory || isCompanyFolderDirectory) && isDragging
     }"
-    @dragover="dragover"
     @dragleave="dragleave"
+    @dragover="dragover"
     @drop="drop"
   >
     <div class="mt-4 flex items-center justify-space-between">
@@ -16,23 +16,23 @@
         <div v-else class="flex items-center">
           <button
             v-if="canCreateDirectory"
-            @click="createDirectory"
             class="ml-4 btn btn-sm cursor-pointer"
+            @click="createDirectory"
           >
             <i class="pi pi-plus text-xs mr-2"/>
             Новая папка
           </button>
           <yo-file
             v-if="canUploadFile"
-            @input="upload"
-            label="Загрузить файл"
             :multiple="false"
             classList="ml-4 btn btn-sm cursor-pointer btn-primary"
+            label="Загрузить файл"
+            @input="upload"
           />
           <button
             v-if="showToHome"
-            @click="toHome"
             class="ml-4 btn btn-sm cursor-pointer"
+            @click="toHome"
           >
             <i class="pi pi-home text-xs mr-2"/>
             В свою папку
@@ -42,7 +42,7 @@
     </div>
     <root-directory v-if="isRootDirectory"/>
     <department-directory v-else-if="isDepartmentDirectory"/>
-    <user-directory v-else-if="isUserDirectory"  :readonly="readonly" />
+    <user-directory v-else-if="isUserDirectory" :readonly="readonly"/>
     <company-directory v-else :readonly="readonly" @select="files => $emit('select', files)"/>
   </div>
 </template>

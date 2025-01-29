@@ -8,11 +8,11 @@
       >
         <div v-for="role in roles" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
           <input
-            v-model="userAccess.roles"
             :id="'role-' + role.name"
+            v-model="userAccess.roles"
             :value="role.name"
-            type="checkbox"
             class="switch"
+            type="checkbox"
           >
           <label :for="'role-' + role.name">{{ role.name }}</label>
         </div>
@@ -23,7 +23,7 @@
       v-if="$store.getters['user/hasPermission']('user.write')"
       class="row mt-4">
       <div class="col-12">
-        <button @click="updatePermissionUser" class="btn btn-primary mr-2">Сохранить</button>
+        <button class="btn btn-primary mr-2" @click="updatePermissionUser">Сохранить</button>
         <button class="btn">Отмена</button>
       </div>
     </div>
@@ -56,7 +56,7 @@ export default {
     this.loadUserAccess();
   },
   methods: {
-    isEditable(){
+    isEditable() {
       return this.$store.getters['user/hasPermission'](['user.write'])
     },
     getRoleTitle(role) {

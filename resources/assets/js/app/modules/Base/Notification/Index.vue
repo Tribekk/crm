@@ -15,57 +15,57 @@
           <div class="intro-y box bg-primary-2 p-5">
             <div>
               <div
-                @click="filter.tag='TagAll'"
                 :class="{'active': filter.tag==='TagAll'}"
                 class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
+                @click="filter.tag='TagAll'"
               >
                 <svg-check-circle class="lucide w-4 h-4 mr-2"/>
                 Все
               </div>
               <div
-                @click="filter.tag='TagNewMessage'"
                 :class="{'active': filter.tag==='TagNewMessage'}"
                 class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
+                @click="filter.tag='TagNewMessage'"
               >
                 <yo-svg-message class="lucide w-4 h-4 mr-2"/>
                 Сообщения
               </div>
               <div
-                @click="filter.tag='TagBidReleased'"
                 :class="{'_active': filter.tag==='TagBidReleased'}"
                 class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
+                @click="filter.tag='TagBidReleased'"
               >
                 <yo-svg-verify class="lucide w-4 h-4 mr-2"/>
                 Выдачи
               </div>
               <div
-                @click="filter.tag='TagBidStatus'"
                 :class="{'_active': filter.tag==='TagBidStatus'}"
                 class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
+                @click="filter.tag='TagBidStatus'"
               >
                 <yo-svg-change class="lucide w-4 h-4 mr-2"/>
                 Смена статуса
               </div>
               <div
-                @click="filter.tag='TagActGenerate'"
                 :class="{'_active': filter.tag==='TagActGenerate'}"
                 class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
+                @click="filter.tag='TagActGenerate'"
               >
                 <yo-svg-receipt class="lucide w-4 h-4 mr-2"/>
                 Акт
               </div>
               <div
-                @click="filter.tag='TagMain'"
                 :class="{'_active': filter.tag==='TagMain'}"
                 class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
+                @click="filter.tag='TagMain'"
               >
                 <svg-info class="lucide w-4 h-4 mr-2"/>
                 Системные
               </div>
               <div
-                @click="filter.tag='TagYoCoin'"
                 :class="{'_active': filter.tag==='TagYoCoin'}"
                 class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
+                @click="filter.tag='TagYoCoin'"
               >
                 <svg-info class="lucide w-4 h-4 mr-2"/>
                 Yo Coin
@@ -77,8 +77,8 @@
         <div class="col-span-12 lg:col-span-8 2xl:col-span-9">
           <div class="intro-y flex flex-col-reverse sm:flex-row items-center">
             <div class="w-full sm:w-auto relative mr-auto mt-3 sm:mt-0">
-              <input v-model="filter.search" type="text" class="form-control w-full sm:w-64 box px-10"
-                     placeholder="Найти...">
+              <input v-model="filter.search" class="form-control w-full sm:w-64 box px-10" placeholder="Найти..."
+                     type="text">
             </div>
           </div>
 
@@ -131,7 +131,7 @@
 <script>
 
 import ApiNotificationService from "@/js/api/NotificationService";
-import { format, parseISO } from "date-fns";
+import {format, parseISO} from "date-fns";
 import SvgInfo from "@app/components/svg/SvgInfo.vue";
 import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoSvgVerify from "@app/components/svg/yo/SvgVerify.vue";
@@ -174,10 +174,9 @@ export default {
   },
   methods: {
     loadNotifications() {
-      ApiNotificationService.all(this.filter)
-        .then(result => {
-          this.notifications = result.list
-        })
+      ApiNotificationService.all(this.filter).then(result => {
+        this.notifications = result.list
+      })
     },
     async delayedSearchResult() {
       if (!this.blockWatcher) {
@@ -333,10 +332,12 @@ export default {
       .notification-logo {
         color: rgb(var(--color-gray-200));
       }
-      .notification-content .notification-title{
+
+      .notification-content .notification-title {
         color: rgb(var(--color-gray-200));
       }
-      .notification-content .notification-description{
+
+      .notification-content .notification-description {
         color: rgb(var(--color-gray-400));
       }
     }

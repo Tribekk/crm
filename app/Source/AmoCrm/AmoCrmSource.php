@@ -14,6 +14,7 @@ use GuzzleHttp\Exception\RequestException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  * Class AmoCrmSource
@@ -48,6 +49,53 @@ class AmoCrmSource
             '/api/v4/leads',
             $query
         );
+    }
+
+    /**
+     * Отправить GET-запрос
+     *
+     * @param string     $url
+     * @param array|null $query
+     * @param bool       $withBearer
+     *
+     * @return mixed|null
+     */
+    protected
+    function sendGetRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
+    {
+        $client = new Client();
+
+        $data = [];
+        if ($withBearer) {
+            $data['headers'] = [
+                'Authorization' => 'Bearer ' . $this->token,
+            ];
+        }
+        if (!empty($query)) {
+            $data['query'] = $query;
+        }
+
+        try {
+            $response = $client->get($this->domain . $url, $data)->getBody()->getContents();
+            return empty($response) ? null : json_decode($response);
+        } catch (RequestException $exception) {
+            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
+                'url' => $this->domain . $url,
+                'query' => $query,
+                'withBearer' => $withBearer,
+                'exception' => $exception,
+                'content' => $exception->getResponse()->getBody()->getContents(),
+            ]);
+            return null;
+        } catch (Throwable $exception) {
+            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
+                'url' => $this->domain . $url,
+                'query' => $query,
+                'withBearer' => $withBearer,
+                'exception' => $exception,
+            ]);
+            return null;
+        }
     }
 
     /**
@@ -104,6 +152,52 @@ class AmoCrmSource
     }
 
     /**
+     * Отправить POST-запрос
+     *
+     * @param string     $url
+     * @param array|null $query
+     * @param bool       $withBearer
+     *
+     * @return mixed|null
+     */
+    protected function sendPostRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
+    {
+        $client = new Client();
+
+        $data = [];
+        if ($withBearer) {
+            $data['headers'] = [
+                'Authorization' => 'Bearer ' . $this->token,
+            ];
+        }
+        if (!empty($query)) {
+            $data['json'] = $query;
+        }
+
+        try {
+            $response = $client->post($this->domain . $url, $data)->getBody()->getContents();
+            return empty($response) ? null : json_decode($response);
+        } catch (RequestException $exception) {
+            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
+                'url' => $this->domain . $url,
+                'query' => $query,
+                'withBearer' => $withBearer,
+                'exception' => $exception,
+                'content' => $exception->getResponse()->getBody()->getContents(),
+            ]);
+            return null;
+        } catch (Throwable $exception) {
+            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
+                'url' => $this->domain . $url,
+                'query' => $query,
+                'withBearer' => $withBearer,
+                'exception' => $exception,
+            ]);
+            return null;
+        }
+    }
+
+    /**
      * @param int $leadId
      * @param int $userId
      *
@@ -112,7 +206,7 @@ class AmoCrmSource
     public function updateLeadUserId(int $leadId, int $userId): mixed
     {
         return $this->sendPatchRequests(
-           "/api/v4/leads",
+            "/api/v4/leads",
             [[
                 'id' => $leadId,
                 'responsible_user_id' => $userId
@@ -121,15 +215,34 @@ class AmoCrmSource
     }
 
     /**
-     * Получить теги
+     * Отправить PATCH-запрос
      *
-     * @return mixed
+     * @param string     $url
+     * @param array|null $query
+     * @param bool       $withBearer
+     *
+     * @return mixed|null
      */
-    public function getLeadsTags(): mixed
+    protected function sendPatchRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
     {
-        return $this->sendGetRequests(
-           '/api/v4/leads/tags'
-        );
+        $client = new Client();
+
+        $data = [];
+        if ($withBearer) {
+            $data['headers'] = [
+                'Authorization' => 'Bearer ' . $this->token,
+            ];
+        }
+        if (!empty($query)) {
+            $data['json'] = $query;
+        }
+
+        try {
+            $response = $client->patch($this->domain . $url, $data)->getBody()->getContents();
+            return empty($response) ? null : json_decode($response);
+        } catch (RequestException|Throwable $exception) {
+            return null;
+        }
     }
 
     /**
@@ -144,6 +257,18 @@ class AmoCrmSource
         $tags = $this->getLeadsTags();
         $tag = collect($tags->_embedded->tags ?? [])->first(fn($item) => $item->name === $name);
         return $tag->id ?? null;
+    }
+
+    /**
+     * Получить теги
+     *
+     * @return mixed
+     */
+    public function getLeadsTags(): mixed
+    {
+        return $this->sendGetRequests(
+            '/api/v4/leads/tags'
+        );
     }
 
     /**
@@ -402,7 +527,7 @@ class AmoCrmSource
                     }
                 }
             }
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             Log::error("Разбор запроса AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
                 'response' => $response,
                 'exception' => $exception,
@@ -415,6 +540,23 @@ class AmoCrmSource
     public function getUser(int $id): mixed
     {
         return $this->sendGetRequests("/api/v4/users/{$id}");
+    }
+
+    /**
+     * Список групп пользователей
+     *
+     * @return Collection
+     */
+    public function getUserGroups(): Collection
+    {
+        $cache = Cache::get('amo_crm_source_user_groups');
+        if ($cache) {
+            return $cache;
+        }
+        $users = $this->getUsers();
+        $groups = $users->pluck('groups')->collapse()->unique()->values();
+        Cache::set('amo_crm_source_user_groups', $groups, 60 * 60);
+        return $groups;
     }
 
     /**
@@ -456,29 +598,12 @@ class AmoCrmSource
                             })
                     ];
                 });
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             Log::error("Разбор запроса AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, ['response' => $response,
                 'exception' => $exception,]);
         }
 
         return new Collection();
-    }
-
-    /**
-     * Список групп пользователей
-     *
-     * @return Collection
-     */
-    public function getUserGroups(): Collection
-    {
-        $cache = Cache::get('amo_crm_source_user_groups');
-        if ($cache) {
-            return $cache;
-        }
-        $users = $this->getUsers();
-        $groups = $users->pluck('groups')->collapse()->unique()->values();
-        Cache::set('amo_crm_source_user_groups', $groups, 60 * 60);
-        return $groups;
     }
 
     /**
@@ -518,136 +643,12 @@ class AmoCrmSource
                     return $events;
                 }
                 $page++;
-            } catch (\Throwable $exception) {
+            } catch (Throwable $exception) {
                 Log::error("Разбор запроса AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
                     'exception' => $exception,
                 ]);
                 return null;
             }
         } while (true);
-    }
-
-    /**
-     * Отправить POST-запрос
-     *
-     * @param string     $url
-     * @param array|null $query
-     * @param bool       $withBearer
-     *
-     * @return mixed|null
-     */
-    protected function sendPostRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
-    {
-        $client = new Client();
-
-        $data = [];
-        if ($withBearer) {
-            $data['headers'] = [
-                'Authorization' => 'Bearer ' . $this->token,
-            ];
-        }
-        if (!empty($query)) {
-            $data['json'] = $query;
-        }
-
-        try {
-            $response = $client->post($this->domain . $url, $data)->getBody()->getContents();
-            return empty($response) ? null : json_decode($response);
-        } catch (RequestException $exception) {
-            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
-                'url' => $this->domain . $url,
-                'query' => $query,
-                'withBearer' => $withBearer,
-                'exception' => $exception,
-                'content' => $exception->getResponse()->getBody()->getContents(),
-            ]);
-            return null;
-        } catch (\Throwable $exception) {
-            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
-                'url' => $this->domain . $url,
-                'query' => $query,
-                'withBearer' => $withBearer,
-                'exception' => $exception,
-            ]);
-            return null;
-        }
-    }
-
-    /**
-     * Отправить PATCH-запрос
-     *
-     * @param string     $url
-     * @param array|null $query
-     * @param bool       $withBearer
-     *
-     * @return mixed|null
-     */
-    protected function sendPatchRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
-    {
-        $client = new Client();
-
-        $data = [];
-        if ($withBearer) {
-            $data['headers'] = [
-                'Authorization' => 'Bearer ' . $this->token,
-            ];
-        }
-        if (!empty($query)) {
-            $data['json'] = $query;
-        }
-
-        try {
-            $response = $client->patch($this->domain . $url, $data)->getBody()->getContents();
-            return empty($response) ? null : json_decode($response);
-        } catch (RequestException|\Throwable $exception) {
-            return null;
-        }
-    }
-
-    /**
-     * Отправить GET-запрос
-     *
-     * @param string     $url
-     * @param array|null $query
-     * @param bool       $withBearer
-     *
-     * @return mixed|null
-     */
-    protected
-    function sendGetRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
-    {
-        $client = new Client();
-
-        $data = [];
-        if ($withBearer) {
-            $data['headers'] = [
-                'Authorization' => 'Bearer ' . $this->token,
-            ];
-        }
-        if (!empty($query)) {
-            $data['query'] = $query;
-        }
-
-        try {
-            $response = $client->get($this->domain . $url, $data)->getBody()->getContents();
-            return empty($response) ? null : json_decode($response);
-        } catch (RequestException $exception) {
-            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
-                'url' => $this->domain . $url,
-                'query' => $query,
-                'withBearer' => $withBearer,
-                'exception' => $exception,
-                'content' => $exception->getResponse()->getBody()->getContents(),
-            ]);
-            return null;
-        } catch (\Throwable $exception) {
-            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
-                'url' => $this->domain . $url,
-                'query' => $query,
-                'withBearer' => $withBearer,
-                'exception' => $exception,
-            ]);
-            return null;
-        }
     }
 }

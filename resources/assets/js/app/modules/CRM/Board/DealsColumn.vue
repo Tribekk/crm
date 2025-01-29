@@ -1,6 +1,6 @@
 <template>
   <div class="flex leads-column">
-    <div class="leads-column-head" :class="stateStyle">
+    <div :class="stateStyle" class="leads-column-head">
       {{ state.title }}
       <div class="text-gray-500 font-light text-sm">
         {{ stateCount }} заявок на
@@ -12,15 +12,15 @@
     <div
       v-for="(deal, key) in deals"
       :key="key"
-      @click="openDeal(deal)"
       class="box deal-box p-3 mb-2 text-sm"
+      @click="openDeal(deal)"
     >
       <div class="flex text-gray-600 justify-space-between">
         <div class="font-light flex items-center">
           {{ deal.title }}
         </div>
         <div v-if="taskCount(deal)">
-          <div class="badge badge-circle cursor-pointer" :class="taskStyle(deal)" v-tooltip="taskTooltip(deal)">
+          <div v-tooltip="taskTooltip(deal)" :class="taskStyle(deal)" class="badge badge-circle cursor-pointer">
             {{ taskCount(deal) }}
           </div>
         </div>
@@ -122,7 +122,7 @@ export default {
 </script>
 
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .leads-column {
   display: flex;
   flex-direction: column;

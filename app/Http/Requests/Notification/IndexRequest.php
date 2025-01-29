@@ -9,9 +9,8 @@ use Illuminate\Foundation\Http\FormRequest;
 /**
  * Class UpdateRequest
  * @property-read string $search
- * @property-read string $tag
- * @property-read int $offset
- * @property-read int $count
+ * @property-read int    $offset
+ * @property-read int    $count
  *
  * @package App\Http\Requests\Device
  */
@@ -36,7 +35,6 @@ class IndexRequest extends FormRequest
     {
         return [
             'search' => 'nullable|sometimes|string',
-            'tag' => 'nullable|sometimes|string',
             'offset' => 'nullable|sometimes|int',
             'count' => 'nullable|sometimes|int',
         ];

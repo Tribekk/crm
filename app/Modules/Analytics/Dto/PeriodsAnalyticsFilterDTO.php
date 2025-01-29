@@ -16,7 +16,7 @@ class PeriodsAnalyticsFilterDTO extends FilterDTO
                 $filter['period']['to']
             );
             $this->from = $period[0]->format('Y-m-d H:i:s');
-            $this->to = $period[1]->format('Y-m-d H:i:s');;
+            $this->to = $period[1]->format('Y-m-d H:i:s');
         }
         parent::__construct($filter);
     }

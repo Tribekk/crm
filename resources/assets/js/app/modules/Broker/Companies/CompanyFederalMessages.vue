@@ -4,7 +4,7 @@
       <line-loader/>
     </template>
     <template v-else>
-      <div class="box" v-if="isEmpty">
+      <div v-if="isEmpty" class="box">
         <div class="p-5">
           <div class="alert alert-secondary">
             Для контрагента сообщений не обнаружено
@@ -15,7 +15,7 @@
         <div class="text-right text-gray-400 text-xs">
           Найдено записей: {{ messages.length }}
         </div>
-        <div class="box mt-4" v-for="(message, i) in messages" :key="i">
+        <div v-for="(message, i) in messages" :key="i" class="box mt-4">
           <div class="px-5 pt-5 sm:pt-3 flex flex-col sm:flex-row items-center justify-space-between items-center">
             <div class="text-gray-400">
               <small>Сообщение №{{ message.number }} от {{ message.date_publish | dateFormat }}</small>
@@ -98,11 +98,11 @@
                 <div v-if="message.docs.length" class="mt-4">
                   <div class="text-gray-400 mt-4 text-xs">Документы</div>
                   <a v-for="document in message.docs"
-                     :href="downloadFederalMessageDocument(message.id, document.guid)"
                      :key="document.guid"
-                     target="_blank"
-                     class="btn btn-sm btn-outline-secondary btn- mr-2 mt-2"
                      :class="{'btn-outline-danger':document.isDangerous}"
+                     :href="downloadFederalMessageDocument(message.id, document.guid)"
+                     class="btn btn-sm btn-outline-secondary btn- mr-2 mt-2"
+                     target="_blank"
                   >
                     {{ document.name }}
                   </a>
@@ -180,7 +180,7 @@
                   <div v-if="!!message.contract.lessors && message.contract.lessors.length" class="mt-2 text-xs">
                     <div class="text-gray-400 mt-4 text-xs">Лизингодатели</div>
                     <template v-for="(lessor, i) in message.contract.lessors">
-                      <div class="mt-2" v-if="!!lessor.full_name" :key="i">
+                      <div v-if="!!lessor.full_name" :key="i" class="mt-2">
                         - {{ lessor.full_name }}
                         <span v-if="!!lessor.inn">
                         (ИНН {{ lessor.inn }} ОГРН {{ lessor.ogrn ?? '-' }})
@@ -191,7 +191,7 @@
                   <div v-if="!!message.contract.lessees && message.contract.lessees.length" class="mt-2 text-xs">
                     <div class="text-gray-400 mt-4 text-xs">Лизингополучатели</div>
                     <template v-for="(lesse, i) in message.contract.lessees">
-                      <div class="mt-2" v-if="!!lesse.full_name" :key="i">
+                      <div v-if="!!lesse.full_name" :key="i" class="mt-2">
                         - {{ lesse.full_name }}
                         <span v-if="!!lesse.inn">
                       (ИНН {{ lesse.inn }} ОГРН {{ lesse.ogrn ?? '-' }})
@@ -202,7 +202,7 @@
                   <template v-if="!!message.contract.subjects && message.contract.subjects.length">
                     <div class="text-gray-400 mt-4 text-xs">Предметы финансовой аренды:</div>
                     <template v-for="(subject, i) in message.contract.subjects">
-                      <div class="mt-2 text-xs" :key="i">
+                      <div :key="i" class="mt-2 text-xs">
                         <div class="mt-2">
                           {{ subject.description }}
                         </div>
@@ -218,7 +218,7 @@
                 </div>
               </template>
               <div class="mt-2 text-right">
-                <button @click="toggle(i)" class="btn btn-primary btn-sm">
+                <button class="btn btn-primary btn-sm" @click="toggle(i)">
                   {{ message.is_show ? 'свернуть' : 'подробнее' }}
                 </button>
               </div>

@@ -17,9 +17,9 @@
         v-if="companies.length > 1"
         v-model="company.id"
         :list="companies"
-        value-key="id"
-        option-key="title"
         class="col-span-2"
+        option-key="title"
+        value-key="id"
         @change="selectCompanyChange"
       />
       <yo-input
@@ -47,8 +47,8 @@
     <div class="col-span-2">
       <yo-input
         v-model="company.contactEmail"
-        type="email"
         placeholder="Введите email"
+        type="email"
       />
     </div>
     <div class="col-span-1 text-gray-400">Веб сайт</div>

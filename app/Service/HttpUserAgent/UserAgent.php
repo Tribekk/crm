@@ -9,11 +9,6 @@ namespace App\Service\HttpUserAgent;
  */
 class UserAgent
 {
-    public static function getUserAgent()
-    {
-        return $_SERVER['HTTP_USER_AGENT'] ?? '';
-    }
-    
     public static function getIp()
     {
         if (getenv('HTTP_CLIENT_IP')) {
@@ -43,7 +38,7 @@ class UserAgent
         }
         return $mainIp;
     }
-    
+
     public static function getOs()
     {
         $userAgent = self::getUserAgent();
@@ -73,7 +68,7 @@ class UserAgent
             '/blackberry/i' => 'BlackBerry',
             '/webos/i' => 'Mobile',
         ];
-        
+
         foreach ($os_array as $regex => $value) {
             if (preg_match($regex, $userAgent)) {
                 $os_platform = $value;
@@ -81,13 +76,18 @@ class UserAgent
         }
         return $os_platform;
     }
-    
+
+    public static function getUserAgent()
+    {
+        return $_SERVER['HTTP_USER_AGENT'] ?? '';
+    }
+
     public static function getBrowser()
     {
         $userAgent = self::getUserAgent();
-        
+
         $browser = "Unknown Browser";
-        
+
         $browser_array = [
             '/msie/i' => 'Internet Explorer',
             '/Trident/i' => 'Internet Explorer',
@@ -104,35 +104,35 @@ class UserAgent
             '/ubrowser/i' => 'UC Browser',
             '/mobile/i' => 'Handheld Browser',
         ];
-        
+
         foreach ($browser_array as $regex => $value) {
             if (preg_match($regex, $userAgent)) {
                 $browser = $value;
             }
         }
-        
+
         return $browser;
     }
-    
+
     public static function getDeviceType()
     {
         $tablet_browser = 0;
         $mobile_browser = 0;
-        
+
         if (preg_match('/(tablet|ipad|playbook)|(android(?!.*(mobi|opera mini)))/i', strtolower(self::getUserAgent()))) {
             $tablet_browser++;
         }
-        
+
         if (preg_match('/(up.browser|up.link|mmp|symbian|smartphone|midp|wap|phone|android|iemobile)/i', strtolower(self::getUserAgent()))) {
             $mobile_browser++;
         }
-        
-        if (isset($_SERVER['HTTP_ACCEPT']) && strpos(strtolower($_SERVER['HTTP_ACCEPT']), 'application/vnd.wap.xhtml+xml') > 0){
+
+        if (isset($_SERVER['HTTP_ACCEPT']) && strpos(strtolower($_SERVER['HTTP_ACCEPT']), 'application/vnd.wap.xhtml+xml') > 0) {
             $mobile_browser++;
-        } elseif (isset($_SERVER['HTTP_X_WAP_PROFILE']) || isset($_SERVER['HTTP_PROFILE'])){
+        } elseif (isset($_SERVER['HTTP_X_WAP_PROFILE']) || isset($_SERVER['HTTP_PROFILE'])) {
             $mobile_browser++;
         }
-        
+
         $mobile_ua = strtolower(substr(self::getUserAgent(), 0, 4));
         $mobile_agents = [
             'w3c ', 'acs-', 'alav', 'alca', 'amoi', 'audi', 'avan', 'benq', 'bird', 'blac',
@@ -145,11 +145,11 @@ class UserAgent
             'tosh', 'tsm-', 'upg1', 'upsi', 'vk-v', 'voda', 'wap-', 'wapa', 'wapi', 'wapp',
             'wapr', 'webc', 'winw', 'winw', 'xda ', 'xda-',
         ];
-        
+
         if (in_array($mobile_ua, $mobile_agents)) {
             $mobile_browser++;
         }
-        
+
         if (strpos(strtolower(self::getUserAgent()), 'opera mini') > 0) {
             $mobile_browser++;
             //Check for tablets on opera mini alternative headers
@@ -161,7 +161,7 @@ class UserAgent
                 $tablet_browser++;
             }
         }
-        
+
         if ($tablet_browser > 0) {
             // do something for tablet devices
             return 'tablet';
@@ -171,9 +171,9 @@ class UserAgent
             // do something for mobile devices
             return 'mobile';
         }
-        
+
         return 'desktop';
     }
-    
-    
+
+
 }

@@ -1,12 +1,12 @@
 <template>
   <div>
-    <span class="ml-2 inline-block vertical-align-middle" v-tooltip="'Дашборд'">
-      <yo-button class="btn-sm" :class="{'btn-info': isDashboard}" @click="update('dashboard')">
+    <span v-tooltip="'Дашборд'" class="ml-2 inline-block vertical-align-middle">
+      <yo-button :class="{'btn-info': isDashboard}" class="btn-sm" @click="update('dashboard')">
         <i class="pi pi-th-large"/>
       </yo-button>
     </span>
-    <span class="ml-1 inline-block vertical-align-middle" v-tooltip="'Список'">
-      <yo-button class="btn-sm" :class="{'btn-info': isTable}" @click="update('table')">
+    <span v-tooltip="'Список'" class="ml-1 inline-block vertical-align-middle">
+      <yo-button :class="{'btn-info': isTable}" class="btn-sm" @click="update('table')">
         <i class="pi pi-table"/>
       </yo-button>
     </span>

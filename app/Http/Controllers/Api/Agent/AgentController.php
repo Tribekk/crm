@@ -5,12 +5,12 @@ namespace App\Http\Controllers\Api\Agent;
 use App\ActivityEvents\AgentUserEvent;
 use App\ActivityEvents\UserEvent;
 use App\Enums\AgentActivityEnum;
-use App\Enums\UserTypeEnum;
-use App\Http\Requests\Agent\CreateAgentRequest;
-use App\Http\Requests\Agent\UpdateAgentActivity;
 use App\Enums\AgentStatusEnum;
+use App\Enums\UserTypeEnum;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Agent\CreateAgentRequest;
+use App\Http\Requests\Agent\UpdateAgentActivity;
 use App\Http\Requests\Agent\UpdateAgentStatus;
 use App\Http\Resources\Agent\AgentBirthDateResources;
 use App\Http\Resources\Agent\AgentListResources;
@@ -43,12 +43,13 @@ class AgentController extends Controller
      * AgentDocumentsController constructor.
      *
      * @param AgentUserRepository $agentRepository
-     * @param AgentService $agentService
+     * @param AgentService        $agentService
      */
     public function __construct(
         private AgentUserRepository $agentRepository,
         private AgentService        $agentService,
-    ) {
+    )
+    {
     }
 
     /**

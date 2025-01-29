@@ -10,6 +10,7 @@ class FinishTaskRequest extends TaskActionRequest
             'message' => ['nullable', 'string'],
         ];
     }
+
     protected function getActionName(): string
     {
         return 'finish';

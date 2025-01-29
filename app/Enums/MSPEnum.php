@@ -22,20 +22,20 @@ class MSPEnum extends Enum
     public const TYPE_MINI = 'm7024';
     public const TYPE_MIDDLE = 'm7025';
     public const TYPE_NONE = 'NONE';
-    
+
     public static $texts = [
         self::TYPE_MICRO => 'Микропредприятия',
         self::TYPE_MINI => 'Малые предприятия',
         self::TYPE_MIDDLE => 'Средние предприятия',
         self::TYPE_NONE => 'Не относится к МСП',
     ];
-    
+
     public static $short = [
         self::TYPE_MICRO => 'MICRO',
         self::TYPE_MINI => 'SMALL',
         self::TYPE_MIDDLE => 'MIDDLE',
     ];
-    
+
     /**
      * @return null|string
      */
@@ -43,7 +43,7 @@ class MSPEnum extends Enum
     {
         return self::$texts[$this->getValue()] ?? null;
     }
-    
+
     /**
      * @return null|string
      */
@@ -51,5 +51,5 @@ class MSPEnum extends Enum
     {
         return self::$short[$this->getValue()] ?? null;
     }
-    
+
 }

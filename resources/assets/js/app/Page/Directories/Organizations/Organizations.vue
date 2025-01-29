@@ -21,14 +21,14 @@
           <td class="w-full">{{ organization.title }}</td>
           <td>
             <div v-if="$store.getters['user/hasPermission']('directory.write')" class="flex items-center">
-              <yo-button @click="showEditModal(organization)" label="Изменить" class="mr-2"/>
-              <yo-button @click="showConfirmRemoval(organization)" label="Удалить"/>
+              <yo-button class="mr-2" label="Изменить" @click="showEditModal(organization)"/>
+              <yo-button label="Удалить" @click="showConfirmRemoval(organization)"/>
             </div>
           </td>
         </tr>
         </tbody>
       </table>
-      <div class="alert alert-secondary mt-4" v-else>
+      <div v-else class="alert alert-secondary mt-4">
         Справочник ваших организаций пуст.
         <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer"
               @click="showAddModal">
@@ -37,9 +37,9 @@
       </div>
       <div v-if="$store.getters['user/hasPermission']('directory.write')" class="text-right">
         <yo-button
-          @click="showAddModal"
           class-list="btn-primary"
           label="Добавить организацию"
+          @click="showAddModal"
         />
       </div>
     </div>
@@ -113,7 +113,7 @@ export default {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 
 .create-bid-dashboard-link {
   display: inline-flex;

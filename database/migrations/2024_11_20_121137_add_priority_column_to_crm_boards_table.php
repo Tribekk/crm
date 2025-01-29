@@ -16,7 +16,6 @@ return new class extends Migration {
         });
         DB::update("UPDATE crm_boards SET priority = 0 WHERE type = 'ACTIVE_CLIENTS'");
         DB::update("UPDATE crm_boards SET priority = 1 WHERE type = 'INACTIVE_CLIENTS'");
-        DB::update("UPDATE crm_boards SET priority = 2 WHERE type = 'LEADS'");
     }
 
     /**

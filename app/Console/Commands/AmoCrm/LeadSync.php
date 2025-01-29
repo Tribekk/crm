@@ -281,7 +281,6 @@ class LeadSync extends Command
     private function getBoard(string $name): ?CrmBoard
     {
         return match ($name) {
-            'Базы - лиды' => CrmBoard::where('type', 'LEADS')->first(),
             'Клиенты в активной работе' => CrmBoard::where('type', 'ACTIVE_CLIENTS')->first(),
             'Клиенты без активных сделок' => CrmBoard::where('type', 'INACTIVE_CLIENTS')->first(),
             default => null

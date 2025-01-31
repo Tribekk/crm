@@ -91,7 +91,6 @@ export default {
     FilesSection,
     MainSection,
     YoInputDropDownV2,
-    SvgShare,
     ContactValues, YoGroupedSelect, YoOgrn, YoSelect
   },
   filters: {

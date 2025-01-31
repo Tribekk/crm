@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Directory\DepartmentController;
 use App\Http\Controllers\Api\Directory\DocumentController;
+use App\Http\Controllers\Api\Directory\DocumentGeneratorController;
 use App\Http\Controllers\Api\Directory\OrganizationController;
 use App\Http\Controllers\Api\Directory\TaskTypesController;
 use Illuminate\Support\Facades\Route;
@@ -44,4 +45,9 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::delete('/', [DocumentController::class, 'delete'])->name('delete')->middleware(['can:directory.write']);
         });
     });
+
+    Route::get('document-generators/{document}', [DocumentGeneratorController::class, 'index'])->name('document-generators.index');
+    Route::patch('document-generators', [DocumentGeneratorController::class, 'update'])->name('document-generators.update');
+    Route::post('document-generators/upload', [DocumentGeneratorController::class, 'upload'])->name('document-generators.download');
+    Route::get('document-generators/{generator}/download', [DocumentGeneratorController::class, 'download'])->name('document-generators.download');
 });

@@ -1,0 +1,240 @@
+<template>
+  <div>
+    <div class="row my-6">
+      <div class="col-12 flex items-center justify-space-between">
+        <div class="form-group font-bold">
+          Генерация документа
+        </div>
+        <button
+          v-if="isEditable"
+          @click.prevent="add"
+          class="btn btn-outline-success btn-sm"
+        >
+          Добавить генератор
+        </button>
+      </div>
+    </div>
+    <div v-for="(generator, i) in generators" class="box p-5 mt-2">
+      <div class="w-100">
+        <div class="row mt-2 mb-4">
+          <div class="col-12 text-right">
+            <button
+              v-if="generator.removable"
+              @click.prevent="restore(i)"
+              class="btn btn-outline-success btn-sm"
+            >
+              Восстановить генератор
+            </button>
+            <button
+              v-else
+              @click.prevent="remove(i)"
+              class="btn btn-outline-danger btn-sm"
+            >
+              Удалить генератор
+            </button>
+          </div>
+        </div>
+        <div class="row mt-2" :class="{'opacity-25': generator.removable}">
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Наименование</label>
+              <input
+                v-model="generator.title"
+                :disabled="!isEditable || generator.removable"
+                autocomplete="off"
+                class="form-control"
+                type="text"
+              >
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Генератор</label>
+              <yo-select
+                v-model="generator.generator"
+                :list="documentGenerators"
+                :disabled="!isEditable || generator.removable"
+                option-key="title"
+                value-key="value"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="row mt-2" :class="{'opacity-25': generator.removable}">
+          <div class="col-12">
+            <div class="form-group">
+              <label>Шаблон</label>
+              <div class="flex justify-end items-baseline">
+                <input
+                  v-if="!!generator.file"
+                  v-model="generator.file.name"
+                  disabled
+                  class="form-control mr-2"
+                  type="text"
+                >
+                <input
+                  v-else
+                  v-model="generator.filename"
+                  disabled
+                  class="form-control mr-2"
+                  type="text"
+                >
+                <button
+                  v-if="!!generator.template"
+                  @click.prevent="downloadTemplate(generator)"
+                  class="btn mr-1 mb-3"
+                  v-tooltip="'Скачать шаблон'"
+                  :disabled="generator.removable"
+                >
+                  <i class="pi pi-download"/>
+                </button>
+                <yo-file
+                  classList="btn mr-1 mb-3"
+                  v-tooltip="'Загрузить шаблон'"
+                  @input="(file) => uploadTemplate(i, file)"
+                  :disabled="!isEditable || generator.removable"
+                />
+                <button
+                  v-if="!!generator.template || !!generator.file"
+                  class="btn mb-3"
+                  v-tooltip="'Удалить шаблон'"
+                  :disabled="!isEditable || generator.removable"
+                  @click="removeTemplate(i)"
+                >
+                  <i class="pi pi-trash"/>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-2" :class="{'opacity-25': generator.removable}">
+          <div class="col-12 mb-2">
+            <div class="form-group font-bold">
+              <label>Правила</label>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>ОПФ заказчика</label>
+              <yo-select
+                v-model="generator.rule_legal_form"
+                :list="opfList"
+                :disabled="!isEditable || generator.removable"
+                option-key="title"
+                value-key="value"
+              />
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>ОПФ исполнителя</label>
+              <yo-select
+                v-model="generator.rule_organization_legal_form"
+                :list="opfList"
+                :disabled="!isEditable || generator.removable"
+                option-key="title"
+                value-key="value"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+
+import ApiListService from "@/js/api/List/ListService";
+import ApiDocumentGeneratorService from "@/js/api/Directories/DocumentGeneratorService";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import YoFile from "@app/components/_ui/YoFile.vue";
+
+export default {
+  name: "DocumentGenerators",
+  components: {YoFile, YoSelect},
+  props: {
+    id: {
+      type: String,
+      required: true
+    }
+  },
+  computed: {
+    isEditable() {
+      return this.$store.getters['user/hasPermission'](['directory.write'])
+    },
+  },
+  data() {
+    return {
+      generators: [],
+      documentGenerators: [],
+      opfList: [],
+    }
+  },
+  async created() {
+    await this.loadLists()
+    await this.load()
+  },
+  methods: {
+    loadLists() {
+      ApiListService.documentGenerators().then(list => this.documentGenerators = list)
+      ApiListService.opfList().then(list => this.opfList = list)
+    },
+    load() {
+      return ApiDocumentGeneratorService.getAll(this.id).then(response => this.generators = response)
+    },
+    add() {
+      this.generators.unshift({
+        document_id: this.id
+      });
+    },
+    remove(i) {
+      let generator = this.generators[i];
+      return ConfirmModal.show({
+        title: 'Удаление генератора',
+        message: `Вы уверены, что хотите удалить генератор "${generator.title}"?`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          generator = {...generator, removable: true};
+          this.generators.splice(i, 1, generator);
+          ConfirmModal.hide()
+        },
+      })
+    },
+    restore(i) {
+      let generator = this.generators[i];
+      generator = {...generator, removable: false};
+      this.generators.splice(i, 1, generator);
+    },
+    downloadTemplate(generator) {
+      ApiDocumentGeneratorService.download(generator)
+    },
+    async uploadTemplate(i, file) {
+      let generator = this.generators[i];
+      const response = await ApiDocumentGeneratorService.upload(file)
+      generator = { ...generator, ...response };
+      this.generators.splice(i, 1, generator);
+    },
+    removeTemplate(i) {
+      let generator = this.generators[i];
+      return ConfirmModal.show({
+        title: 'Удаление файла шаблона',
+        message: `Вы уверены, что хотите удалить файл шаблона для генератора "${generator.title}"?`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          generator = {...generator, template: null, file: null};
+          this.generators.splice(i, 1, generator);
+          ConfirmModal.hide()
+        },
+      })
+    },
+    async save() {
+      await ApiDocumentGeneratorService.update(this.generators);
+      await this.load()
+    },
+    reset() {
+      this.load()
+    },
+  }
+}
+</script>

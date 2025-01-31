@@ -27,4 +27,14 @@ enum DocumentObjectEnum: string implements PlainValuesInterface
             DocumentObjectEnum::CRM_DEAL_ACCOUNTING_DOCUMENT => 'Бух. документы по сделке',
         };
     }
+
+    public function getGenerators(): array
+    {
+        return match ($this) {
+            DocumentObjectEnum::CRM_DEAL_ACCOUNTING_DOCUMENT => [
+                DocumentGeneratorEnum::CRM_DEAL_DOCX,
+                DocumentGeneratorEnum::CRM_DEAL_XML,
+            ],
+        };
+    }
 }

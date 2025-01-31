@@ -7,6 +7,7 @@ use App\Crm\Models\CrmDealAccountingDocument;
 use App\Crm\Modules\Deal\Http\Requests\DealAccountingDocument\UploadRequest;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
+use App\Enums\OPFEnum;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
 use Carbon\Carbon;
@@ -129,13 +130,13 @@ readonly class DealAccountingDocumentService
      */
     private function needGenerate(CrmDeal $deal, DocumentGenerator $documentGenerator): bool
     {
-        if (empty($documentGenerator->rule_legal_form)) {
+        if ($documentGenerator->rule_legal_form === OPFEnum::ALL) {
             return true;
         }
-        if ($documentGenerator->rule_legal_form === 'ИП' && $deal->company->entity->isIp()) {
+        if ($documentGenerator->rule_legal_form === OPFEnum::IP && $deal->company->entity->isIp()) {
             return true;
         }
-        if ($documentGenerator->rule_legal_form === 'ЮЛ' && $deal->company->entity->isUL()) {
+        if ($documentGenerator->rule_legal_form === OPFEnum::UL && $deal->company->entity->isUL()) {
             return true;
         }
         return false;
@@ -174,8 +175,7 @@ readonly class DealAccountingDocumentService
     public function upload(CrmDeal $deal, UploadRequest $request): void
     {
         $path = $this->getDocumentLocation($deal, $request->file->getClientOriginalName());
-        if (!Storage::disk('local')->put($path, $request->file->getContent()
-        )) {
+        if (!Storage::disk('local')->put($path, $request->file->getContent())) {
             return;
         }
         $dto = new AccountingDocumentDto($deal->id, $request->documentId, $path);

@@ -26,7 +26,7 @@
           <div class="row">
             <div class="col-12 col-md-4">
               <div class="form-group">
-                <label for="lastName">Объект</label>
+                <label>Объект</label>
                 <yo-select
                   v-model="document.object"
                   :list="documentObjects"
@@ -37,7 +37,7 @@
             </div>
             <div class="col-12 col-md-4">
               <div class="form-group">
-                <label for="lastName">Тип документа</label>
+                <label>Тип документа</label>
                 <yo-select
                   v-model="document.type"
                   :list="documentTypes"
@@ -48,7 +48,7 @@
             </div>
             <div class="col-12 col-md-4">
               <div class="form-group">
-                <label for="lastName">Наименование</label>
+                <label>Наименование</label>
                 <input
                   v-model="document.title"
                   :disabled="!isEditable"
@@ -61,6 +61,11 @@
           </div>
         </div>
       </div>
+      <document-generators
+        v-if="!isNew"
+        :id="documentId"
+        ref="documentGenerators"
+      />
       <div v-if="isEditable" class="flex gap-2 mt-4 justify-end">
         <button class="btn btn-primary" @click="save">Сохранить</button>
         <button class="btn" @click="reset">Отмена</button>
@@ -74,10 +79,11 @@ import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
 import ApiListService from "@/js/api/List/ListService";
 import ApiDocumentService from "@/js/api/Directories/DocumentService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
+import DocumentGenerators from "@app/Page/Directories/Documents/DocumentGenerators.vue";
 
 export default {
   name: "SingleDocument",
-  components: {YoSelect, ReturnRoute},
+  components: {DocumentGenerators, YoSelect, ReturnRoute},
   computed: {
     documentId() {
       return this.$route.params.id ?? null;
@@ -92,14 +98,13 @@ export default {
   data() {
     return {
       document: {},
-      generators: [],
       documentTypes: [],
       documentObjects: [],
     }
   },
   async created() {
     await this.loadLists()
-    this.load()
+    await this.load()
   },
   methods: {
     loadLists() {
@@ -120,10 +125,12 @@ export default {
         return
       }
       await ApiDocumentService.update(this.documentId, this.document);
+      await this.$refs.documentGenerators.save();
       this.load()
     },
     reset() {
       this.load()
+      this.$refs.documentGenerators.reset()
     },
   }
 }

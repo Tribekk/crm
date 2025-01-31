@@ -20,9 +20,9 @@ class CreateDocumentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'object' => ['nullable', 'string'],
-            'type' => ['nullable', 'string'],
-            'title' => ['nullable', 'string'],
+            'object' => ['required', 'string'],
+            'type' => ['required', 'string'],
+            'title' => ['required', 'string'],
         ];
     }
 }

@@ -2,6 +2,7 @@
 
 namespace Modules\DocumentGenerator;
 
+use App\Enums\ExtensionEnum;
 use App\Models\DocumentGenerator;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpWord\Exception\CopyFileException;
@@ -109,5 +110,10 @@ class BaseDocxGenerator extends AbstractGenerator
         Storage::disk('local')->makeDirectory($directory);
         $this->templateProcessor->saveAs(Storage::disk('local')->path($this->path));
         return $this;
+    }
+
+    public static function getExtension(): ExtensionEnum
+    {
+        return ExtensionEnum::DOCX;
     }
 }

@@ -5,7 +5,7 @@
     alt=""
     v-bind="attributes"
   />
-  <i class="pi pi-info" />
+  <i v-else class="pi pi-info" />
 </template>
 
 <script>

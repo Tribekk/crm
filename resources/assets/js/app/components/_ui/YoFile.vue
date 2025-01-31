@@ -9,10 +9,15 @@
       class="btn"
       @click="choose"
     >
-      <i class="pi pi-upload mr-3"/>
-      <slot>
-        {{ label }}
-      </slot>
+      <template v-if="!!label">
+        <i class="pi pi-upload mr-3"/>
+        <slot>
+          {{ label }}
+        </slot>
+      </template>
+      <template v-else>
+        <i class="pi pi-upload"/>
+      </template>
       <input
         ref="fileInput"
         v-tooltip="tooltip"

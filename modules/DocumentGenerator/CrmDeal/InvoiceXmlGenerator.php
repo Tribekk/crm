@@ -370,7 +370,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
         return self::PREFIX .
             '_' . $this->getRecipientId() .
             '_' . $this->getSenderId() .
-            '.' . $this->documentGenerator->extension;
+            '.' . $this::getExtension()->value;
     }
 
     /**

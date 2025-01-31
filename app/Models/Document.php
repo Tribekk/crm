@@ -13,15 +13,15 @@ use Illuminate\Support\Collection;
  * Class DocumentEnum
  *
  * @property string                             $id
- * @property string                             $object
- * @property string                             $type
- * @property string                             $title
- * @property int                                $priority
+ * @property string                             $object         Объект (модель, в которой хранятся сами документы)
+ * @property string                             $type           Тип
+ * @property string                             $title          Заголовок
+ * @property int                                $priority       Приоритет (для сортировки в списке)
  * @property Carbon                             $created_at
  * @property Carbon                             $updated_at
  *
- * @property-read Collection<DocumentGenerator> $generators
- * @property-read Collection                    $objects
+ * @property-read Collection<DocumentGenerator> $generators     Список генераторов
+ * @property-read Collection                    $objects        Загруженные/сгенерированные документы
  *
  * @package App\Models
  *
@@ -48,6 +48,11 @@ class Document extends Model
         return $this->hasMany(DocumentGenerator::class, 'document_id', 'id');
     }
 
+    /**
+     * Загруженные/сгенерированные документы
+     *
+     * @return HasMany
+     */
     public function objects(): HasMany
     {
         $object = new $this->object();

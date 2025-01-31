@@ -11,7 +11,7 @@ export default class ApiListService {
    * @returns {Promise<*>}
    */
   static async documentTypes() {
-    return await Server.get('/document-types').then(response => {
+    return await Server.get('/list/document-types').then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -21,7 +21,27 @@ export default class ApiListService {
    * @returns {Promise<*>}
    */
   static async documentObjects() {
-    return await Server.get('/document-objects').then(response => {
+    return await Server.get('/list/document-objects').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Объекты документов
+   * @returns {Promise<*>}
+   */
+  static async documentGenerators() {
+    return await Server.get('/list/document-generators').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Организационно-правовые формы
+   * @returns {Promise<*>}
+   */
+  static async opfList() {
+    return await Server.get('/list/opf').then(response => {
       return Promise.resolve(response.data.data);
     })
   }

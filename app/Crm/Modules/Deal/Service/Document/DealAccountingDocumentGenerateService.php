@@ -37,11 +37,21 @@ readonly class DealAccountingDocumentGenerateService
      */
     public function generateAllByDealForcibly(CrmDeal $deal): void
     {
-        $documentGenerators = $this->repository->getGenerators();
-        /** @var DocumentGenerator $documentGenerator */
-        foreach ($documentGenerators as $documentGenerator) {
+        $accountingDocuments = $deal->accountingDocuments;
+        /** @var CrmDealAccountingDocument $accountingDocument */
+        foreach ($accountingDocuments as $accountingDocument) {
+            $documentGenerator = $accountingDocument->documentGenerator;
+            if (empty($documentGenerator)) {
+                continue;
+            }
+            if (!$this->ruleService->checkRule($deal, $documentGenerator)) {
+                Storage::disk('local')->delete($accountingDocument->path);
+                $accountingDocument->delete();
+                continue;
+            }
             $this->generate($deal, $documentGenerator);
         }
+        $this->generateAllByDeal($deal);
     }
 
     /**

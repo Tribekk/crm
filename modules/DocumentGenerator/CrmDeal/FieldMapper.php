@@ -34,21 +34,26 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::ORGANIZATION_FULL_NAME->value => $this->deal->organization->entity->full_name ?? '',
             FieldEnum::ORGANIZATION_SHORT_NAME->value => $this->deal->organization->entity->short_name ?? '',
             FieldEnum::ORGANIZATION_ADDRESS->value => $this->deal->organization->entity->address ?? '',
+            FieldEnum::ORGANIZATION_ADDRESS_TEXT->value => $this->getOrganizationAddressText(),
             FieldEnum::ORGANIZATION_INN->value => $this->deal->organization->entity->inn ?? '',
             FieldEnum::ORGANIZATION_KPP->value => $this->deal->organization->entity->kpp ?? '',
+            FieldEnum::ORGANIZATION_KPP_TEXT->value => $this->getOrganizationKppText(),
             FieldEnum::ORGANIZATION_OGRN->value => $this->deal->organization->entity->ogrn ?? '',
+            FieldEnum::ORGANIZATION_OGRN_TEXT->value => $this->getOrganizationOgrnText(),
             FieldEnum::ORGANIZATION_DIRECTOR_POWER_DOCUMENT->value => $this->deal->organization->entity->director->power_document ?? '',
-            FieldEnum::ORGANIZATION_DIRECTOR_POWER_DOCUMENT_ROD->value => FormatterHelper::inflect($this->deal->organization->entity->director->power_document ?? ''),
+            FieldEnum::ORGANIZATION_DIRECTOR_POWER_DOCUMENT_ROD->value => $this->getOrganizationDirectorPowerDocumentRodText(),
             FieldEnum::ORGANIZATION_DIRECTOR_POSITION->value => $this->deal->organization->entity->director->position ?? '',
-            FieldEnum::ORGANIZATION_DIRECTOR_POSITION_ROD->value => FormatterHelper::inflect($this->deal->organization->entity->director->position ?? ''),
+            FieldEnum::ORGANIZATION_DIRECTOR_POSITION_ROD->value => $this->getOrganizationDirectorPositionRod(),
             FieldEnum::ORGANIZATION_DIRECTOR_FIO->value => $this->deal->organization->entity->director->getFullNameAttribute() ?? '',
-            FieldEnum::ORGANIZATION_DIRECTOR_FIO_ROD->value => FormatterHelper::inflect($this->deal->organization->entity->director->getFullNameAttribute() ?? ''),
+            FieldEnum::ORGANIZATION_DIRECTOR_FIO_ROD->value => $this->getOrganizationDirectorFioRod(),
             FieldEnum::ORGANIZATION_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
                 ($this->deal->organization->entity->director ?? null) ?
                     $this->deal->organization->entity->director->getFullNameAttribute()
                     : ''
             ),
             FieldEnum::ORGANIZATION_ACCOUNTANT_FIO->value => $this->deal->organization->entity->accountant->getFullNameAttribute() ?? '',
+            FieldEnum::ORGANIZATION_DIRECTOR_ROD_TEXT->value => $this->getOrganizationDirectorRodText(),
+            FieldEnum::ORGANIZATION_SIGNER->value => $this->getOrganizationSigner(),
             FieldEnum::ORGANIZATION_ACCOUNTANT_SHORT_FIO->value => FormatterHelper::shortenFullName(
                 ($this->deal->organization->entity->accountant ?? null) ?
                     $this->deal->organization->entity->accountant->getFullNameAttribute()
@@ -69,7 +74,7 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::CLIENT_DIRECTOR_POWER_DOCUMENT->value => $this->deal->company->entity->director->power_document ?? '',
             FieldEnum::CLIENT_DIRECTOR_POWER_DOCUMENT_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->power_document ?? ''),
             FieldEnum::CLIENT_DIRECTOR_POSITION->value => $this->deal->company->entity->director->position ?? '',
-            FieldEnum::CLIENT_DIRECTOR_POSITION_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->position ?? ''),
+            FieldEnum::CLIENT_DIRECTOR_POSITION_ROD->value => $this->getDirectorPositionRod(),
             FieldEnum::CLIENT_DIRECTOR_FIO->value => $this->deal->company->entity->director->getFullNameAttribute() ?? '',
             FieldEnum::CLIENT_DIRECTOR_FIO_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->getFullNameAttribute() ?? ''),
             FieldEnum::CLIENT_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
@@ -110,6 +115,16 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::ACCOUNT_DATE->value => $this->getDocumentDate(DocumentTypeEnum::ACCOUNT) ?? '',
             default => '',
         };
+    }
+
+    /**
+     * @param string $block
+     *
+     * @return array|null
+     */
+    public function getBlock(string $block): ?array
+    {
+        return parent::getBlock($block);
     }
 
     /**
@@ -155,13 +170,102 @@ class FieldMapper extends BaseFieldMapper
         return empty($date) ? null : FormatterHelper::fullTextDate($date);
     }
 
-    /**
-     * @param string $block
-     *
-     * @return array|null
-     */
-    public function getBlock(string $block): ?array
+    private function getDirectorPositionRod(): string
     {
-        return parent::getBlock($block);
+        return FormatterHelper::inflect($this->deal->company->entity->director->position ?? '');
+    }
+
+    private function getOrganizationDirectorPositionRod(): string
+    {
+        return FormatterHelper::inflect($this->deal->organization->entity->director->position ?? '');
+    }
+
+    private function getOrganizationDirectorFioRod(): string
+    {
+        return FormatterHelper::inflect($this->deal->organization->entity->director->getFullNameAttribute() ?? '');
+    }
+
+    /**
+     * Текст "в лице Директора Иванова Ивана Ивановича, " для ЮЛ
+     * И пустой текст для ИП
+     *
+     * @return string
+     */
+    private function getOrganizationDirectorRodText(): string
+    {
+        if ($this->deal->organization->entity->isIp()) {
+            return '';
+        }
+        return 'в лице '
+            . $this->getOrganizationDirectorPositionRod()
+            . ' ' . $this->getOrganizationDirectorFioRod() . ', ';
+    }
+
+    /**
+     * Текст "Устава" для ЮЛ
+     * И "ОГРНИП №000000000000000" текст для ИП
+     *
+     * @return string
+     */
+    private function getOrganizationDirectorPowerDocumentRodText(): string
+    {
+        if ($this->deal->organization->entity->isIp()) {
+            return "ОГРНИП № " . ($this->deal->organization->entity->ogrn ?? '');
+        }
+        return FormatterHelper::inflect($this->deal->organization->entity->director->power_document ?? '');
+    }
+
+    /**
+     * Текст "КПП 000000000" для ЮЛ
+     * И пустой текст текст для ИП
+     *
+     * @return string
+     */
+    private function getOrganizationKppText(): string
+    {
+        if ($this->deal->organization->entity->isIp()) {
+            return '';
+        }
+        return "КПП " . ($this->deal->organization->entity->kpp ?? '');
+    }
+
+    /**
+     * Текст "ОГРН 000000000" для ЮЛ
+     * И "ОГРНИП 000000000000000" текст для ИП
+     *
+     * @return string
+     */
+    private function getOrganizationOgrnText(): string
+    {
+        $ogrn = $this->deal->organization->entity->ogrn ?? '';
+        if ($this->deal->organization->entity->isIp()) {
+            return "ОГРНИП $ogrn";
+        }
+        return "ОГРН $ogrn";
+    }
+
+    /**
+     * Текст "Юридический адрес: ..." для ЮЛ
+     * И "Адрес регистрации: ..." текст для ИП
+     *
+     * @return string
+     */
+    private function getOrganizationAddressText(): string
+    {
+        $address = $this->deal->organization->entity->address ?? '';
+        if ($this->deal->organization->entity->isIp()) {
+            return "Адрес регистрации: $address";
+        }
+        return "Юридический адрес: $address";
+    }
+
+    private function getOrganizationSigner(): string
+    {
+        if ($this->deal->organization->entity->isIp()) {
+            return $this->deal->organization->entity->director->position
+                . "<w:br />" . $this->deal->organization->entity->director->getFullNameAttribute();
+        }
+        return $this->deal->organization->entity->director->position
+            . "<w:br />" . $this->deal->organization->entity->short_name;
     }
 }

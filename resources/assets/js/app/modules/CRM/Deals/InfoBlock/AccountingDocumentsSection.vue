@@ -18,11 +18,11 @@
           {{ document.title }}
         </div>
         <div class="col-span-2 text-right mb-4 flex justify-end">
-          <yo-file
-            classList="btn btn-sm mr-1"
-            label="загрузить"
-            @input="(file) => upload(document.document_id, file)"
-          />
+<!--          <yo-file-->
+<!--            classList="btn btn-sm mr-1"-->
+<!--            label="загрузить"-->
+<!--            @input="(file) => upload(document.document_id, file)"-->
+<!--          />-->
           <button v-tooltip="'Генерировать все'" class="btn btn-sm mr-1" @click="generateByDocument(document)">
             <i class="pi pi-refresh"/>
           </button>

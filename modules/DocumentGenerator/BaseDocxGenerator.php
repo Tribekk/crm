@@ -4,6 +4,7 @@ namespace Modules\DocumentGenerator;
 
 use App\Enums\ExtensionEnum;
 use App\Models\DocumentGenerator;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpWord\Exception\CopyFileException;
 use PhpOffice\PhpWord\Exception\CreateTemporaryFileException;
@@ -115,5 +116,15 @@ class BaseDocxGenerator extends AbstractGenerator
     public static function getExtension(): ExtensionEnum
     {
         return ExtensionEnum::DOCX;
+    }
+
+    /**
+     * @return string
+     */
+    public function filename(): string
+    {
+        $dt = Carbon::now()->format('Y-m-d H-i-s');
+        return "{$this->documentGenerator->document->title} [{$this->documentGenerator->title}] {$dt}"
+            . '.' . $this::getExtension()->value;
     }
 }

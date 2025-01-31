@@ -99,6 +99,7 @@ readonly class DealAccountingDocumentGenerateService
         }
         try {
             /** @var AbstractGenerator $generator */
+            Log::info('ГЕНЕРАТОР нашли ' . $documentGenerator->title);
             $generator = new ($documentGenerator->generator)($documentGenerator, $deal);
 
             $document = $this->repository->getDocumentByGenerator($deal, $documentGenerator);

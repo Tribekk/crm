@@ -119,14 +119,18 @@ export default {
       return ApiDocumentService.show(this.documentId).then(response => this.document = { ...response })
     },
     async save() {
+      this.$loader.show()
       if (this.isNew) {
         const response = await ApiDocumentService.create(this.document);
+        this.$loader.hide()
         this.$router.push({name: 'directory-single-document', params: {id: response.id}})
         return
       }
       await ApiDocumentService.update(this.documentId, this.document);
       await this.$refs.documentGenerators.save();
-      this.load()
+      this.$loader.hide()
+      this.$toast.success('Сохранено')
+      await this.load()
     },
     reset() {
       this.load()

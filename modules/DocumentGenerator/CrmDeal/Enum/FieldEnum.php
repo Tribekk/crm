@@ -21,9 +21,12 @@ enum FieldEnum: string implements PlainValuesInterface
     case ORGANIZATION_FULL_NAME = 'organization_full_name';
     case ORGANIZATION_SHORT_NAME = 'organization_short_name';
     case ORGANIZATION_ADDRESS = 'organization_address';
+    case ORGANIZATION_ADDRESS_TEXT = 'organization_address_text';
     case ORGANIZATION_INN = 'organization_inn';
     case ORGANIZATION_KPP = 'organization_kpp';
+    case ORGANIZATION_KPP_TEXT = 'organization_kpp_text';
     case ORGANIZATION_OGRN = 'organization_ogrn';
+    case ORGANIZATION_OGRN_TEXT = 'organization_ogrn_text';
     case ORGANIZATION_DIRECTOR_POWER_DOCUMENT = 'organization_director_power_document';
     case ORGANIZATION_DIRECTOR_POWER_DOCUMENT_ROD = 'organization_director_power_document_rod';
     case ORGANIZATION_DIRECTOR_POSITION = 'organization_director_position';
@@ -31,6 +34,8 @@ enum FieldEnum: string implements PlainValuesInterface
     case ORGANIZATION_DIRECTOR_FIO = 'organization_director_fio';
     case ORGANIZATION_DIRECTOR_FIO_ROD = 'organization_director_fio_rod';
     case ORGANIZATION_DIRECTOR_SHORT_FIO = 'organization_director_short_fio';
+    case ORGANIZATION_DIRECTOR_ROD_TEXT = 'organization_director_rod_text';
+    case ORGANIZATION_SIGNER = 'organization_signer';
     case ORGANIZATION_ACCOUNTANT_FIO = 'organization_accountant_fio';
     case ORGANIZATION_ACCOUNTANT_SHORT_FIO = 'organization_accountant_short_fio';
     case ORGANIZATION_EMAIL = 'organization_email';

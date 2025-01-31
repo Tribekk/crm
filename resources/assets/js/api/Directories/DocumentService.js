@@ -27,6 +27,12 @@ export default class ApiDocumentService {
     })
   }
 
+  static async priority(documents) {
+    return await Server.post(`/documents/priority`, {documents}).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async delete(id) {
     return await Server.delete(`/documents/${id}`).then(response => {
       return Promise.resolve(response.data.data);

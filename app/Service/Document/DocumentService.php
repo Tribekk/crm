@@ -4,6 +4,7 @@ namespace App\Service\Document;
 
 use App\Http\Dto\Department\CreateDepartmentDto;
 use App\Http\Requests\Document\CreateDocumentRequest;
+use App\Http\Requests\Document\UpdateDocumentPriorityRequest;
 use App\Http\Requests\Document\UpdateDocumentRequest;
 use App\Models\Department;
 use App\Models\Document;
@@ -36,5 +37,14 @@ readonly class DocumentService
     public function delete(Document $document): bool
     {
         return $this->repository->delete($document);
+    }
+
+    public function priority(UpdateDocumentPriorityRequest $request): void
+    {
+        foreach ($request->documents as $i => $item) {
+            $this->repository->updateOrCreateById($item['id'], [
+                'priority' => $i + 1
+            ]);
+        }
     }
 }

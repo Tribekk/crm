@@ -20,6 +20,13 @@ class DocumentRepository extends BaseAbstract
             ->get();
     }
 
+    public function updateOrCreateById(string|null $id, array $data): Document
+    {
+        return empty($id)
+            ? $this->create($data)
+            : $this->update(Document::find($id), $data);
+    }
+
     public function create(array $data): Document
     {
         return Document::create($data);
@@ -35,6 +42,9 @@ class DocumentRepository extends BaseAbstract
         }
         if (array_key_exists('title', $data)) {
             $document->title = $data['title'];
+        }
+        if (array_key_exists('priority', $data)) {
+            $document->priority = $data['priority'];
         }
         $document->save();
         return $document;

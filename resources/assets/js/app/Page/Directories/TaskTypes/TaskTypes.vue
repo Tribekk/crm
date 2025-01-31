@@ -26,7 +26,7 @@
         </tr>
         </tbody>
       </table>
-      <div v-else class="alert alert-warning">
+      <div v-else class="alert alert-secondary">
         Справочник типов задач пуст.
         <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer"
               @click="showAddTaskTypeModal">

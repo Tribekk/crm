@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Directory;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Document\CreateDocumentRequest;
+use App\Http\Requests\Document\UpdateDocumentPriorityRequest;
 use App\Http\Requests\Document\UpdateDocumentRequest;
 use App\Http\Resources\Document\DocumentResource;
 use App\Models\Document;
@@ -44,4 +45,9 @@ class DocumentController extends Controller
         return ApiResponse::success($this->service->delete($document));
     }
 
+    public function priority(UpdateDocumentPriorityRequest $request): JsonResponse
+    {
+        $this->service->priority($request);
+        return ApiResponse::success(DocumentResource::collection($this->service->getAll()));
+    }
 }

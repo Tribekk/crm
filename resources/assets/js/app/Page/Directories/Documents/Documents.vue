@@ -13,6 +13,7 @@
       <table v-if="hasDocuments" class="table table-report table-bid-logs max-md:table-adaptive">
         <thead>
         <tr>
+          <th v-if="$store.getters['user/hasPermission']('directory.write')"></th>
           <th>Системный объект</th>
           <th>Тип документа</th>
           <th>Наименование</th>
@@ -20,7 +21,27 @@
         </tr>
         </thead>
         <tbody>
-        <tr v-for="document in documents">
+        <tr v-for="(document, i) in documents">
+          <td v-if="$store.getters['user/hasPermission']('directory.write')">
+            <span v-tooltip="i === 0 ? '' : 'Повысить приоритет'">
+              <button
+                @click.prevent="up(i)"
+                class="btn btn-outline-secondary btn-sm mr-1"
+                :disabled="i === 0"
+              >
+              <i class="pi pi-angle-up" />
+            </button>
+            </span>
+            <span v-tooltip="i === documents.length - 1 ? '' :  'Понизить приоритет'">
+              <button
+                @click.prevent="down(i)"
+                class="btn btn-outline-secondary btn-sm mr-1"
+                :disabled="i === documents.length - 1"
+              >
+                <i class="pi pi-angle-down" />
+              </button>
+            </span>
+          </td>
           <td>{{ document.object_title }}</td>
           <td>{{ document.type_title }}</td>
           <td>{{ document.title }}</td>
@@ -44,15 +65,19 @@
         </tr>
         </tbody>
       </table>
-      <div v-else class="alert alert-warning">
-        Справочник документов пуст.
-<!--        <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer"-->
-<!--              @click="showAddTaskTypeModal">-->
-<!--          Добавить документ-->
-<!--        </span>-->
+      <div v-else class="alert alert-secondary">
+        Справочник документов пуст. Вы можете
+        <router-link
+          v-if="$store.getters['user/hasPermission']('directory.write')"
+          :to="{name:'directory-new-document'}"
+          class="text-underline cursor-pointer text-black"
+        >
+          создать документ
+        </router-link>
       </div>
       <div class="text-right">
         <router-link
+          v-if="$store.getters['user/hasPermission']('directory.write')"
           :to="{name:'directory-new-document'}"
           class="btn btn-primary"
         >
@@ -98,6 +123,23 @@ export default {
           ConfirmModal.hide()
         },
       })
+    },
+    up(i) {
+      if (i === 0) return;
+      const previous = { ...this.documents[i - 1] };
+      this.documents.splice(i - 1, 1, this.documents[i]);
+      this.documents.splice(i, 1, previous);
+      this.save();
+    },
+    down(i) {
+      if (i === (this.documents.length - 1)) return;
+      const next = { ...this.documents[i + 1] };
+      this.documents.splice(i + 1, 1, this.documents[i]);
+      this.documents.splice(i, 1, next);
+      this.save();
+    },
+    save() {
+      ApiDocumentService.priority(this.documents);
     },
   }
 }

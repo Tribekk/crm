@@ -39,6 +39,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::get('documents', [DocumentController::class, 'index'])->name('documents.index');
     Route::prefix('documents')->name('documents.')->group(function () {
         Route::post('/', [DocumentController::class, 'create'])->name('create')->middleware(['can:directory.write']);
+        Route::post('/priority', [DocumentController::class, 'priority'])->name('priority')->middleware(['can:directory.write']);
         Route::prefix('{document}')->group(function () {
             Route::get('/', [DocumentController::class, 'get'])->name('get')->middleware(['can:directory.read']);
             Route::patch('/', [DocumentController::class, 'update'])->name('update')->middleware(['can:directory.write']);

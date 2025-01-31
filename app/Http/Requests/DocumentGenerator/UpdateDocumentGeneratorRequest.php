@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 /**
  * Class UpdateDocumentRequest
  *
- * @property-read   array|null $generators
+ * @property-read   array $generators
  *
  * @package App\Http\Requests\Document
  *
@@ -18,7 +18,7 @@ class UpdateDocumentGeneratorRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'generators' => ['nullable', 'array'],
+            'generators' => ['required', 'array'],
             'generators.*.title' => ['nullable', 'string'],
             'generators.*.generator' => ['nullable', 'string'],
             'generators.*.template' => ['nullable', 'string'],

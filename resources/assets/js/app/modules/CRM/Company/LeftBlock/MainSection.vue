@@ -116,7 +116,7 @@
           <div class="col-span-3 text-right">
             <v-dropdown :placement="'bottom-end'" class="inline-block">
               <a class="dropdown-toggle w-5 h-5 block">
-                <svg-more-horizontal color="gray" width="14"/>
+                <i class="pi pi-ellipsis-h" />
               </a>
               <template #popper>
                 <div class="dropdown-menu">
@@ -196,7 +196,6 @@ import {mapActions, mapGetters, mapMutations} from "vuex";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
-import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
 import {handleRequestException, isIp} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
@@ -205,7 +204,7 @@ import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 
 export default {
   name: "MainSection",
-  components: {YoGroupedSelect, YoSelect, YoOgrn, SvgMoreHorizontal, ContactValues},
+  components: {YoGroupedSelect, YoSelect, YoOgrn, ContactValues},
   data() {
     return {
       duplicate: null,

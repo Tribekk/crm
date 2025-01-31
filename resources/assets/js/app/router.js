@@ -26,6 +26,8 @@ const Directories = () => import('@app/Page/Directories/Directories')
 const DirectoryOrganizations = () => import('@app/Page/Directories/Organizations')
 const DirectoryDepartments = () => import('@app/Page/Directories/Departments')
 const DirectoryTaskTypes = () => import('@app/Page/Directories/TaskTypes')
+const DirectoryDocuments = () => import('@app/Page/Directories/Documents/Documents.vue')
+const DirectorySingleDocument = () => import('@app/Page/Directories/Documents/SingleDocument.vue')
 const ActivityUserIndex = () => import('@app/Page/History/Activity/User/Index.vue');
 const BrokerCompanies = () => import("@app/modules/Broker/Companies/Companies.vue");
 const BrokerCompany = () => import("@app/modules/Broker/Companies/Company.vue");
@@ -267,6 +269,36 @@ const router = new Router({
         meta: {
           title: "Типы задач",
           parents: ['directories'],
+          permissions: ["directory.read"]
+        },
+      },
+      {
+        name: "directory-documents",
+        path: "/directories/documents",
+        component: DirectoryDocuments,
+        meta: {
+          title: "Документы",
+          parents: ['directories'],
+          permissions: ["directory.read"]
+        },
+      },
+      {
+        name: "directory-single-document",
+        path: "/directories/documents/:id",
+        component: DirectorySingleDocument,
+        meta: {
+          title: "Документ",
+          parents: ['directory-documents'],
+          permissions: ["directory.read"]
+        },
+      },
+      {
+        name: "directory-new-document",
+        path: "/directories/documents/new",
+        component: DirectorySingleDocument,
+        meta: {
+          title: "Документ",
+          parents: ['directory-documents'],
           permissions: ["directory.read"]
         },
       },

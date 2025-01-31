@@ -48,30 +48,6 @@ export default class AuthUserService {
     })
   }
 
-  static async getActiveSession() {
-    return await Server.get('/auth/sessions/active').then(response => {
-      return response.data.data
-    }).catch((error) => {
-      return error.response ?? null;
-    })
-  }
-
-  static async deleteActiveSession(id) {
-    return await Server.delete('/auth/sessions/active/' + id).then(response => {
-      return response.data.data
-    }).catch((error) => {
-      return error.response ?? null;
-    })
-  }
-
-  static async sendClick(type) {
-    return await Server.post('/auth/ab/click', {type}).then(response => {
-      return response.status === 200
-    }).catch((error) => {
-      return error.response ?? null;
-    })
-  }
-
   static async agreeStock() {
     return await Server.post('/auth/stock/agree').then(response => {
       return response.status === 200

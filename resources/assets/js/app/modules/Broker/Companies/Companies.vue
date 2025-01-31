@@ -110,7 +110,6 @@
 <script>
 import {format, parseISO} from "date-fns";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
-import SvgUserPlus from "@app/components/svg/SvgUserPlus.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
@@ -123,7 +122,6 @@ export default {
     YoNumberItemsPerPage,
     YoCursorPagination,
     LineLoader,
-    SvgUserPlus,
   },
   data() {
     return {

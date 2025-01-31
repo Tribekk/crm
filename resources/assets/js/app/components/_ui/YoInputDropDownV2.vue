@@ -21,8 +21,8 @@
         v-if="hasArrow"
         class="yo-input-dropdown__arrow"
         @click="toggleExpand">
-        <svg-arrow-down v-if="!expanded"/>
-        <svg-arrow-up v-else/>
+        <i class="pi pi-arrow-down" v-if="!expanded"/>
+        <i class="pi pi-arrow-up" v-else/>
       </span>
     </div>
 
@@ -46,12 +46,10 @@ import {props as propsMixin} from '@app/components/_ui/mixins/common'
 import YoInput from "@app/components/_ui/YoInput.vue";
 import vClickOutside from 'v-click-outside';
 import SimpleDropDownList from "@app/components/_ui/YoDropdown/Partials/SimpleDropdownList.vue";
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
-import SvgArrowUp from "@app/components/svg/SvgArrowUp.vue";
 
 export default {
   name: "YoInputDropDownV2",
-  components: {SvgArrowUp, SvgArrowDown, SimpleDropDownList, YoInput},
+  components: {SimpleDropDownList, YoInput},
   mixins: [propsMixin],
   directives: {
     clickOutside: vClickOutside.directive,

@@ -113,9 +113,9 @@ class EntityRepository extends BaseAbstract
         return $entity;
     }
 
-    public function delete(Model $model): void
+    public function delete(Model $model): bool
     {
         $model->director->delete();
-        parent::delete($model);
+        return parent::delete($model);
     }
 }

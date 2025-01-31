@@ -5,7 +5,9 @@ namespace App\Crm\Modules\Deal\Http\Controllers;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAccountingDocument;
 use App\Crm\Modules\Deal\Http\Requests\DealAccountingDocument\UploadRequest;
-use App\Crm\Modules\Deal\Service\DealAccountingDocumentService;
+use App\Crm\Modules\Deal\Http\Resources\Document\DocumentResource;
+use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
+use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Models\Document;
@@ -15,7 +17,10 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class DealAccountingDocumentController extends Controller
 {
-    public function __construct(private readonly DealAccountingDocumentService $service)
+    public function __construct(
+        private readonly DealAccountingDocumentService $service,
+        private readonly DealAccountingDocumentGenerateService $generateService
+    )
     {
 
     }
@@ -27,7 +32,7 @@ class DealAccountingDocumentController extends Controller
      */
     public function index(CrmDeal $deal): JsonResponse
     {
-        return ApiResponse::success($this->service->allByDeal($deal));
+        return ApiResponse::success(DocumentResource::collection($this->service->allByDeal($deal)));
     }
 
     public function upload(CrmDeal $deal, UploadRequest $request): JsonResponse
@@ -38,13 +43,13 @@ class DealAccountingDocumentController extends Controller
 
     public function generate(CrmDeal $deal, CrmDealAccountingDocument $document): JsonResponse
     {
-        $this->service->generate($deal, $document->documentGenerator);
+        $this->generateService->generate($deal, $document->documentGenerator);
         return ApiResponse::success();
     }
 
     public function generateByDocument(CrmDeal $deal, Document $document): JsonResponse
     {
-        $this->service->generateByDocument($deal, $document);
+        $this->generateService->generateAllByDocumentAndDeal($deal, $document);
         return ApiResponse::success();
     }
 

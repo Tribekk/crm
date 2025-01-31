@@ -1,105 +1,21 @@
 <template>
   <div class="content">
-    <top-bar>
-      <template v-slot:breadcrumbs>
-        <yo-breadcrumb>
-          <yo-breadcrumb-item :to="{name: 'index'}">Главная</yo-breadcrumb-item>
-          <yo-breadcrumb-item :to="{name: 'agent-acts-index'}">Уведомления</yo-breadcrumb-item>
-        </yo-breadcrumb>
-      </template>
-    </top-bar>
-
     <div class="content-wrapper">
       <div class="grid grid-cols-12 gap-6 mt-5">
-        <div class="col-span-12 lg:col-span-4 2xl:col-span-3 flex lg:block flex-col-reverse">
-          <div class="intro-y box bg-primary-2 p-5">
-            <div>
-              <div
-                :class="{'active': filter.tag==='TagAll'}"
-                class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
-                @click="filter.tag='TagAll'"
-              >
-                <svg-check-circle class="lucide w-4 h-4 mr-2"/>
-                Все
-              </div>
-              <div
-                :class="{'active': filter.tag==='TagNewMessage'}"
-                class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
-                @click="filter.tag='TagNewMessage'"
-              >
-                <yo-svg-message class="lucide w-4 h-4 mr-2"/>
-                Сообщения
-              </div>
-              <div
-                :class="{'_active': filter.tag==='TagBidReleased'}"
-                class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
-                @click="filter.tag='TagBidReleased'"
-              >
-                <yo-svg-verify class="lucide w-4 h-4 mr-2"/>
-                Выдачи
-              </div>
-              <div
-                :class="{'_active': filter.tag==='TagBidStatus'}"
-                class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
-                @click="filter.tag='TagBidStatus'"
-              >
-                <yo-svg-change class="lucide w-4 h-4 mr-2"/>
-                Смена статуса
-              </div>
-              <div
-                :class="{'_active': filter.tag==='TagActGenerate'}"
-                class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
-                @click="filter.tag='TagActGenerate'"
-              >
-                <yo-svg-receipt class="lucide w-4 h-4 mr-2"/>
-                Акт
-              </div>
-              <div
-                :class="{'_active': filter.tag==='TagMain'}"
-                class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
-                @click="filter.tag='TagMain'"
-              >
-                <svg-info class="lucide w-4 h-4 mr-2"/>
-                Системные
-              </div>
-              <div
-                :class="{'_active': filter.tag==='TagYoCoin'}"
-                class="flex items-center px-3 py-2 mt-2 rounded-md cursor-pointer"
-                @click="filter.tag='TagYoCoin'"
-              >
-                <svg-info class="lucide w-4 h-4 mr-2"/>
-                Yo Coin
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div class="col-span-12 lg:col-span-8 2xl:col-span-9">
           <div class="intro-y flex flex-col-reverse sm:flex-row items-center">
             <div class="w-full sm:w-auto relative mr-auto mt-3 sm:mt-0">
-              <input v-model="filter.search" class="form-control w-full sm:w-64 box px-10" placeholder="Найти..."
-                     type="text">
+              <input v-model="filter.search" class="form-control w-full sm:w-64 box px-10" placeholder="Найти..." type="text">
             </div>
           </div>
-
-
           <div v-if="notifications.length > 0" class="notification-list">
             <div v-for="(notification, key) in notifications" :key="'notification-'+key">
               <div class="notification-day">
-                <!--              Сегодня-->
               </div>
               <div class="notification-item">
                 <div class="notification-wrapper">
                   <div class="notification-logo">
-
-                    <yo-svg-change v-if="notification.type === 'status'"/>
-                    <svg-share v-else-if="notification.type === 'shared-agent'"/>
-                    <yo-svg-verify v-else-if="notification.type === 'change-curator'"/>
-                    <yo-svg-receipt v-else-if="notification.type === 'act-available'"/>
-                    <yo-svg-verify v-else-if="notification.type === 'released'"/>
-                    <yo-svg-message v-else-if="notification.type === 'message'"/>
-                    <svg-info v-else/>
-
+                    <i class="pi pi-info" />
                   </div>
                   <div class="notification-content">
                     <div class="notification-title">
@@ -132,20 +48,9 @@
 
 import ApiNotificationService from "@/js/api/NotificationService";
 import {format, parseISO} from "date-fns";
-import SvgInfo from "@app/components/svg/SvgInfo.vue";
-import SvgShare from "@app/components/svg/SvgShare.vue";
-import YoSvgVerify from "@app/components/svg/yo/SvgVerify.vue";
-import YoSvgMessage from "@app/components/svg/yo/SvgMessage.vue";
-import YoSvgReceipt from "@app/components/svg/yo/SvgReceipt.vue";
-import YoSvgChange from "@app/components/svg/yo/SvgChange.vue";
-import SvgCheckCircle from "@app/components/svg/SvgCheckCircle.vue";
 
 export default {
   name: 'Index',
-  components: {
-    SvgCheckCircle,
-    YoSvgChange, YoSvgReceipt, YoSvgMessage, YoSvgVerify, SvgShare, SvgInfo
-  },
   filters: {
     dateFormat(v) {
       return format(parseISO(v), 'HH:mm');

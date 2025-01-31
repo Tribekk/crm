@@ -15,4 +15,14 @@ trait EnumPlainValues
             return $enum->value;
         }, static::cases());
     }
+
+    public static function list(): array
+    {
+        return array_map(function (BackedEnum $enum) {
+            return [
+                'value' => $enum->value,
+                'title' => $enum->getTitle(),
+            ];
+        }, static::cases());
+    }
 }

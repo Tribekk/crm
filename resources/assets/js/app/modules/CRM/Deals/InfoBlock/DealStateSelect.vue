@@ -40,12 +40,11 @@
 </template>
 <script>
 
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
 
 export default {
   name: "DealStateSelect",
-  components: {YoDatePicker, SvgArrowDown},
+  components: {YoDatePicker},
   props: {
     value: {
       type: String,

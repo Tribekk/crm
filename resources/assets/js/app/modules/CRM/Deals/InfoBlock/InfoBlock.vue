@@ -71,11 +71,7 @@ import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import {handleRequestException} from "@app/util/helper";
-import SvgMoreHorizontal from "@app/components/svg/SvgMoreHorizontal.vue";
-import SvgLink from "@app/components/svg/SvgLink.vue";
-import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
-import SvgShare from "@app/components/svg/SvgShare.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection.vue";
 import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
@@ -95,8 +91,7 @@ export default {
     FilesSection,
     MainSection,
     YoInputDropDownV2,
-    SvgShare,
-    ContactValues, SvgXCircle, SvgLink, SvgMoreHorizontal, YoGroupedSelect, YoOgrn, YoSelect
+    ContactValues, YoGroupedSelect, YoOgrn, YoSelect
   },
   filters: {
     priceFilter,

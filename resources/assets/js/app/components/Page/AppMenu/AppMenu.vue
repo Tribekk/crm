@@ -300,6 +300,13 @@
                   </h5>
                 </router-link>
               </li>
+              <li class="sub-menu__item">
+                <router-link :to="{name:'directory-documents'}" class="sub-menu__item__button flex p-3 pl-14">
+                  <h5 class="sub-menu__item__button__title">
+                    Документы
+                  </h5>
+                </router-link>
+              </li>
             </ul>
           </div>
         </li>

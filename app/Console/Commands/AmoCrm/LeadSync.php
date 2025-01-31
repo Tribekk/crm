@@ -192,6 +192,12 @@ class LeadSync extends Command
                     if (empty($value->value ?? null)) {
                         continue;
                     }
+                    $comment = $deal->comments()->where('user_id', $responsibleUser->id)
+                        ->where('message', $value->value)
+                        ->first();
+                    if ($comment) {
+                        continue;
+                    }
                     CrmComment::create([
                         'user_id' => $responsibleUser->id,
                         'message' => $value->value,

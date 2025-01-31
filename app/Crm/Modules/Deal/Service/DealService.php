@@ -110,7 +110,7 @@ readonly class DealService
         ) {
             $generateService = new DealAccountingDocumentGenerateService(
                 new DealAccountingDocumentRepository(),
-                new DealAccountingDocumentGenerateRuleService()
+                new DealAccountingDocumentGenerateRuleService(new DealAccountingDocumentRepository())
             );
             $generateService->generateAllByDealForcibly($deal);
         }

@@ -27,6 +27,7 @@ use Exception;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Class SendingMessages
@@ -138,6 +139,7 @@ class LeadSync extends Command
                 $deal->company_id = $company->id;
             } else {
                 if ($deal->amo_crm_updated_at && $updatedAt->equalTo($deal->amo_crm_updated_at)) {
+                    $this->comments($deal, $lead);
                     continue;
                 }
                 // $this->line("[LEAD SYNC] Обновляем сделку ID = {$lead->id}: \"{$lead->name}\"от " . $createdAt->format('d.m.y H:i:s'));
@@ -185,21 +187,7 @@ class LeadSync extends Command
             $commission->budget_company = $lead->price;
             $commission->save();
 
-            $comments = $this->getFieldValues($lead, 'Примечание');
-            if (!$comments->isEmpty()) {
-                foreach ($comments as $comment) {
-                    $value = collect($comment->values ?? [])->first();
-                    if (empty($value->value ?? null)) {
-                        continue;
-                    }
-                    CrmComment::create([
-                        'user_id' => $responsibleUser->id,
-                        'message' => $value->value,
-                        'commentable_type' => CrmDeal::class,
-                        'commentable_id' => $deal->id,
-                    ]);
-                }
-            }
+            $this->comments($deal, $lead);
 
             // Неиспользуемые поля
             $unused = collect($lead->custom_fields_values)
@@ -490,5 +478,77 @@ class LeadSync extends Command
     private function getFieldValues($item, string $fieldName): Collection
     {
         return collect($item->custom_fields_values)->filter(fn($field) => $field->field_name === $fieldName);
+    }
+
+    /**
+     * Перенос примечаний
+     *
+     * @param CrmDeal $deal
+     * @param mixed   $lead
+     *
+     * @return void
+     */
+    private function comments(CrmDeal $deal, mixed $lead): void
+    {
+        $comments = $this->getFieldValues($lead, 'Примечание');
+        if (!$comments->isEmpty()) {
+            foreach ($comments as $comment) {
+                $value = collect($comment->values ?? [])->first();
+                if (empty($value->value ?? null)) {
+                    continue;
+                }
+                $comment = $deal->comments()->where('user_id', $deal->responsible_user_id)
+                    ->where('message', $value->value)
+                    ->first();
+                if ($comment) {
+                    continue;
+                }
+                CrmComment::create([
+                    'user_id' => $deal->responsible_user_id,
+                    'created_by' => $deal->responsible_user_id,
+                    'updated_by' => $deal->responsible_user_id,
+                    'message' => $value->value,
+                    'commentable_type' => CrmDeal::class,
+                    'commentable_id' => $deal->id,
+                ]);
+            }
+        }
+        $comments = $this->source->getNotes('leads', $deal->amo_crm_id, 'common');
+        foreach ($comments as $item) {
+            $updatedAt = $item->updated_at ? Carbon::parse($item->updated_at) : Carbon::now();
+            $createdAt = $item->created_at ? Carbon::parse($item->created_at) : Carbon::now();
+            $responsibleUser = $this->getOrCreateUser($item->responsible_user_id);
+            $creatorUser = $this->getOrCreateUser($item->created_by);
+            $updaterUser = $this->getOrCreateUser($item->updated_by);
+
+            if (empty($item->params->text ?? null)) {
+                continue;
+            }
+
+            /** @var CrmComment $comment */
+            $comment = CrmComment::where('amo_crm_id', $item->id)->first();
+
+            if (!$comment) {
+                $comment = new CrmComment();
+                $comment->amo_crm_id = $item->id;
+            } else {
+                if ($comment->amo_crm_updated_at && $updatedAt->equalTo($comment->amo_crm_updated_at)) {
+                    continue;
+                }
+            }
+
+            $comment->created_at = $createdAt;
+            $comment->updated_at = $updatedAt;
+            $comment->amo_crm_updated_at = $updatedAt;
+            $comment->user_id = $responsibleUser->id ?? $deal->responsible_user_id;
+            $comment->created_by = $creatorUser->id ?? $deal->responsible_user_id;
+            $comment->updated_by = $updaterUser->id ?? $deal->responsible_user_id;
+            $comment->message = $item->params->text;
+            $comment->commentable_type = CrmDeal::class;
+            $comment->commentable_id = $deal->id;
+            $comment->save();
+
+            Log::info('Комментарий для ' . $deal->id . ': ' . $comment->message);
+        }
     }
 }

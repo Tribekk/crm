@@ -292,6 +292,26 @@ class AmoCrmSource
     }
 
     /**
+     * @param string $type
+     * @param int    $entityId
+     *
+     * @return mixed
+     */
+    public function getNotes(string $type, int $entityId, ?string $noteType = null): mixed
+    {
+        $query = [
+            'filter' => [
+                'entity_id' => $entityId,
+            ],
+        ];
+        if (!empty($noteType)) {
+            $query['filter']['note_type'] = $noteType;
+        }
+        $response = $this->sendGetRequests("/api/v4/{$type}/notes", $query);
+        return $response->_embedded->notes ?? [];
+    }
+
+    /**
      * @param CreateNoteDto $createLeadNoteDto
      *
      * @return mixed

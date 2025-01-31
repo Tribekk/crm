@@ -87,11 +87,11 @@ class RoleRepository extends BaseAbstract
     /**
      * @param Model $model
      *
-     * @return void
+     * @return bool
      */
-    public function delete(Model $model): void
+    public function delete(Model $model): bool
     {
         DB::delete('DELETE FROM model_has_roles WHERE role_id = ?', [$model->id]);
-        parent::delete($model);
+        return parent::delete($model);
     }
 }

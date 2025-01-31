@@ -16,6 +16,7 @@ use App\Crm\Modules\Deal\Events\DealCreated;
 use App\Crm\Modules\Deal\Events\DealUpdated;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\DealRepository;
+use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
 use App\Models\File;
 use Illuminate\Support\Facades\File as SupportFile;
 use Illuminate\Support\Facades\Storage;
@@ -100,16 +101,16 @@ readonly class DealService
      *
      * @return void
      */
-    public function generateAllDocuments(CrmDeal $deal)
+    public function generateAllDocuments(CrmDeal $deal): void
     {
         if (
             $deal->state === ActiveClientState::APPROVED->value
             || $deal->state === ActiveClientState::PAID->value
         ) {
-            $dealAccountingDocumentService = new DealAccountingDocumentService(
+            $generateService = new DealAccountingDocumentGenerateService(
                 new DealAccountingDocumentRepository()
             );
-            $dealAccountingDocumentService->generateAllByDeal($deal, true);
+            $generateService->generateAllByDealForcibly($deal);
         }
     }
 

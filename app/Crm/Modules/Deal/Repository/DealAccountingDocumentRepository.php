@@ -8,7 +8,6 @@ use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
@@ -92,5 +91,18 @@ class DealAccountingDocumentRepository extends AbstractRepository
             ->whereNotNull('number')
             ->max('number');
         return $number ? ($number + 1) : 1;
+    }
+
+    /**
+     * @param CrmDeal  $deal
+     * @param Document $document
+     *
+     * @return void
+     */
+    public function deleteByDealAndDocument(CrmDeal $deal, Document $document): void
+    {
+        CrmDealAccountingDocument::where('crm_deal_id', $deal->id)
+            ->where('document_id', $document->id)
+            ->delete();
     }
 }

@@ -6,9 +6,7 @@
       <div>{{ record.createdAt | dateTimeSeconds }}</div>
       <div>{{ record.user.fio }}</div>
     </div>
-    <div>
-      {{ record.message }}
-    </div>
+    <div v-html="record.message" />
   </div>
 </template>
 <script>

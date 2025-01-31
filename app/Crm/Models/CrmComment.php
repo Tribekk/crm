@@ -17,6 +17,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $commentable_id
  * @property string $commentable_type
  * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property string|null $created_by
+ * @property string|null $updated_by
+ *
+ * @property ?integer $amo_crm_id               ИД сделки в АМО СРМ
+ * @property ?Carbon  $amo_crm_updated_at       Дата обновления из АМО СРМ
  *
  * @property-read User $user
  */

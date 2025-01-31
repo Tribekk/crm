@@ -20,7 +20,7 @@ class CommentResource extends JsonResource
         return [
             'id' => $this->crmComment->id,
             'event' => 'comment',
-            'message' => $this->crmComment->message,
+            'message' => preg_replace("/\r\n|\r|\n/", '<br/>', $this->crmComment->message),
             'createdAt' => $this->crmComment->created_at,
             'user' => [
                 'id' => $this->crmComment->user->id,

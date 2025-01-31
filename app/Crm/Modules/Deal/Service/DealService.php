@@ -16,6 +16,7 @@ use App\Crm\Modules\Deal\Events\DealCreated;
 use App\Crm\Modules\Deal\Events\DealUpdated;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\DealRepository;
+use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateRuleService;
 use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
 use App\Models\File;
 use Illuminate\Support\Facades\File as SupportFile;
@@ -108,7 +109,8 @@ readonly class DealService
             || $deal->state === ActiveClientState::PAID->value
         ) {
             $generateService = new DealAccountingDocumentGenerateService(
-                new DealAccountingDocumentRepository()
+                new DealAccountingDocumentRepository(),
+                new DealAccountingDocumentGenerateRuleService()
             );
             $generateService->generateAllByDealForcibly($deal);
         }

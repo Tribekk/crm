@@ -7,16 +7,9 @@ use App\Crm\Models\CrmDealAccountingDocument;
 use App\Crm\Modules\Deal\Http\Requests\DealAccountingDocument\UploadRequest;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
-use App\Enums\Document\DocumentGeneratorMethodEnum;
-use App\Enums\OPFEnum;
 use App\Models\Document;
-use App\Models\DocumentGenerator;
-use Carbon\Carbon;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Modules\DocumentGenerator\AbstractGenerator;
-use Throwable;
 
 readonly class DealAccountingDocumentService
 {

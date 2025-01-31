@@ -53,7 +53,7 @@
             </div>
             <div class="col-span-3 text-sm text-gray-400">
               {{ item.generator ? 'сгенерирован' : 'загружен' }}
-              {{ item.created_at | dateTimeFilterAwesome }}
+              {{ item.updated_at | dateTimeFilterAwesome }}
             </div>
             <div v-if="!!item.generator" class="col-span-3 text-sm text-gray-400">
               по шаблону "{{ item.generator }}"

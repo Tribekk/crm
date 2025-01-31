@@ -5,6 +5,7 @@ namespace App\Crm\Modules\Deal\Http\Controllers;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAccountingDocument;
 use App\Crm\Modules\Deal\Http\Requests\DealAccountingDocument\UploadRequest;
+use App\Crm\Modules\Deal\Http\Resources\Document\DocumentResource;
 use App\Crm\Modules\Deal\Service\DealAccountingDocumentService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
@@ -27,7 +28,7 @@ class DealAccountingDocumentController extends Controller
      */
     public function index(CrmDeal $deal): JsonResponse
     {
-        return ApiResponse::success($this->service->allByDeal($deal));
+        return ApiResponse::success(DocumentResource::collection($this->service->allByDeal($deal)));
     }
 
     public function upload(CrmDeal $deal, UploadRequest $request): JsonResponse

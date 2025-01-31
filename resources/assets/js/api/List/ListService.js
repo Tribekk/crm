@@ -37,6 +37,16 @@ export default class ApiListService {
   }
 
   /**
+   * Объекты документов
+   * @returns {Promise<*>}
+   */
+  static async documentGeneratorMethods() {
+    return await Server.get('/list/document-generator-methods').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
    * Организационно-правовые формы
    * @returns {Promise<*>}
    */

@@ -31,6 +31,11 @@ class Document extends Model
 {
     use HasFactory, HasUuids;
 
+    /**
+     * @var Collection|mixed
+     */
+    public Collection $items;
+
     protected $table = 'documents';
 
     protected $guarded = ['id'];
@@ -57,5 +62,18 @@ class Document extends Model
     {
         $object = new $this->object();
         return $this->hasMany($object::class, 'document_id', 'id');
+    }
+
+    /**
+     * Загруженные/сгенерированные документы для определенной сущности
+     *
+     * @param mixed  $key
+     * @param string $column
+     *
+     * @return Collection
+     */
+    public function items(mixed $key, string $column = 'id'): Collection
+    {
+        return $this->objects()->where($column, $key)->get();
     }
 }

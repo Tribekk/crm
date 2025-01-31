@@ -23,6 +23,7 @@ class DocumentGeneratorResource extends JsonResource
             'id' => $this->generator->id,
             'title' => $this->generator->title,
             'generator' => $this->generator->generator,
+            'method' => $this->generator->method,
             'generator_title' => DocumentGeneratorEnum::from($this->generator->generator)->getTitle(),
             'template' => $this->generator->template,
             'filename' => $this->generator->template ? File::basename($this->generator->template) : null,

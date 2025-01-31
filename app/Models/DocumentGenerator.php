@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Document\DocumentGeneratorMethodEnum;
 use App\Enums\OPFEnum;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -14,20 +15,21 @@ use Illuminate\Support\Collection;
 /**
  * Class DocumentGenerator
  *
- * @property string        $id
- * @property string        $title                            Наименование генератора
- * @property string        $document_id                      ИД документа
- * @property string        $generator                        Генератор (класс для генерации)
- * @property string|null   $template                         Шаблон
- * @property int           $priority                         Приоритет (сортировка в списке)
- * @property Carbon        $created_at
- * @property Carbon        $updated_at
+ * @property string                      $id
+ * @property string                      $title                            Наименование генератора
+ * @property string                      $document_id                      ИД документа
+ * @property string                      $generator                        Генератор (класс для генерации)
+ * @property string|null                 $template                         Шаблон
+ * @property int                         $priority                         Приоритет (сортировка в списке)
+ * @property DocumentGeneratorMethodEnum $method                           Способ генерации
+ * @property Carbon                      $created_at
+ * @property Carbon                      $updated_at
  *
- * @property OPFEnum|null  $rule_legal_form                  Правило: организационно правовая форма заказчика
- * @property OPFEnum|null  $rule_organization_legal_form     Правило: организационно правовая форма нашей организации
+ * @property OPFEnum|null                $rule_legal_form                  Правило: организационно правовая форма заказчика
+ * @property OPFEnum|null                $rule_organization_legal_form     Правило: организационно правовая форма нашей организации
  *
- * @property-read Document $document                         Документ
- * @property-read Collection $objects                        Документы, сгенерированные по этому правилу
+ * @property-read Document               $document                         Документ
+ * @property-read Collection             $objects                          Документы, сгенерированные по этому правилу
  *
  * @package App\Models
  *
@@ -46,6 +48,7 @@ class DocumentGenerator extends Model
         'updated_at' => 'datetime',
         'rule_legal_form' => OPFEnum::class,
         'rule_organization_legal_form' => OPFEnum::class,
+        'method' => DocumentGeneratorMethodEnum::class,
     ];
 
     public function document(): BelongsTo

@@ -7,6 +7,7 @@ use App\Crm\Models\CrmDealAccountingDocument;
 use App\Crm\Modules\Deal\Http\Requests\DealAccountingDocument\UploadRequest;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
+use App\Enums\Document\DocumentGeneratorMethodEnum;
 use App\Enums\OPFEnum;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
@@ -33,27 +34,9 @@ readonly class DealAccountingDocumentService
     public function allByDeal(CrmDeal $deal): Collection
     {
         $this->generateAllByDeal($deal);
-        $documents = collect($this->repository->getDocuments($deal));
-        return $documents->groupBy('document_id')->map(function ($items, $id) {
-            return [
-                'document_id' => $id,
-                'title' => $items[0]->title,
-                'type' => $items[0]->type,
-                'documents' => collect($items)
-                    ->filter(fn($item) => !empty($item->path))
-                    ->map(function ($item) {
-                        return [
-                            'id' => $item->id,
-                            'created_at' => $item->created_at,
-                            'number' => $item->number,
-                            'date' => $item->date,
-                            'generator' => $item->generator,
-                            'title' => $item->title,
-                            'filename' => File::basename(Storage::path($item->path)),
-                            'type' => $item->type,
-                        ];
-                    })
-            ];
+        return collect($this->repository->getDocuments())->map(function (Document $document) use ($deal) {
+            $document->items = $document->items($deal->id, 'crm_deal_id');
+            return $document;
         });
     }
 
@@ -70,7 +53,13 @@ readonly class DealAccountingDocumentService
         $documentGenerators = $this->repository->getGenerators();
         /** @var DocumentGenerator $documentGenerator */
         foreach ($documentGenerators as $documentGenerator) {
-            if (!$forcibly && $this->repository->getDocumentByGenerator($deal, $documentGenerator)) {
+            if (
+                !$forcibly
+                && (
+                    $documentGenerator->method === DocumentGeneratorMethodEnum::MANUALLY
+                    || $this->repository->getDocumentByGenerator($deal, $documentGenerator)
+                )
+            ) {
                 continue;
             }
             $this->generate($deal, $documentGenerator);
@@ -113,7 +102,7 @@ readonly class DealAccountingDocumentService
             $document->path = $generator->getPath();
             $document->date = Carbon::now();
             $document->save();
-        } catch (Throwable $throwable) {
+            } catch (Throwable $throwable) {
             Log::error("При генерации документа произошла ошибка: " . $throwable->getMessage() . PHP_EOL, [
                 'deal' => $deal->id,
                 'documentGenerator' => $documentGenerator,

@@ -51,7 +51,7 @@
           </div>
         </div>
         <div class="row mt-2" :class="{'opacity-25': generator.removable}">
-          <div class="col-12 col-md-6">
+          <div class="col-12 col-md-3">
             <div class="form-group">
               <label>Наименование</label>
               <input
@@ -63,7 +63,7 @@
               >
             </div>
           </div>
-          <div class="col-12 col-md-6">
+          <div class="col-12 col-md-3">
             <div class="form-group">
               <label>Генератор</label>
               <yo-select
@@ -75,9 +75,7 @@
               />
             </div>
           </div>
-        </div>
-        <div class="row mt-2" :class="{'opacity-25': generator.removable}">
-          <div class="col-12">
+          <div class="col-12 col-md-6">
             <div class="form-group">
               <label>Шаблон</label>
               <div class="flex justify-end items-baseline">
@@ -129,7 +127,19 @@
               <label>Правила</label>
             </div>
           </div>
-          <div class="col-12 col-md-6">
+          <div class="col-12 col-md-4">
+            <div class="form-group">
+              <label>Метод генерации</label>
+              <yo-select
+                v-model="generator.method"
+                :list="documentGeneratorMethods"
+                :disabled="!isEditable || generator.removable"
+                option-key="title"
+                value-key="value"
+              />
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
             <div class="form-group">
               <label>ОПФ заказчика</label>
               <yo-select
@@ -141,7 +151,7 @@
               />
             </div>
           </div>
-          <div class="col-12 col-md-6">
+          <div class="col-12 col-md-4">
             <div class="form-group">
               <label>ОПФ исполнителя</label>
               <yo-select
@@ -185,6 +195,7 @@ export default {
       generators: [],
       documentGenerators: [],
       opfList: [],
+      documentGeneratorMethods: [],
     }
   },
   async created() {
@@ -195,6 +206,7 @@ export default {
     loadLists() {
       ApiListService.documentGenerators().then(list => this.documentGenerators = list)
       ApiListService.opfList().then(list => this.opfList = list)
+      ApiListService.documentGeneratorMethods().then(list => this.documentGeneratorMethods = list)
     },
     load() {
       return ApiDocumentGeneratorService.getAll(this.id).then(response => this.generators = response)

@@ -17,7 +17,23 @@
     <div v-for="(generator, i) in generators" class="box p-5 mt-2">
       <div class="w-100">
         <div class="row mt-2 mb-4">
-          <div class="col-12 text-right">
+          <div class="col-12 flex items-center justify-end">
+            <button
+              v-if="i !== 0"
+              @click.prevent="up(i)"
+              class="btn btn-outline-secondary btn-sm mr-1"
+              v-tooltip="'Повысить приоритет'"
+            >
+              <i class="pi pi-angle-up" />
+            </button>
+            <button
+              v-if="i !== generators.length - 1"
+              @click.prevent="down(i)"
+              class="btn btn-outline-secondary btn-sm mr-1"
+              v-tooltip="'Понизить приоритет'"
+            >
+              <i class="pi pi-angle-down" />
+            </button>
             <button
               v-if="generator.removable"
               @click.prevent="restore(i)"
@@ -187,6 +203,18 @@ export default {
       this.generators.unshift({
         document_id: this.id
       });
+    },
+    up(i) {
+      if (i === 0) return;
+      const previous = { ...this.generators[i - 1] };
+      this.generators.splice(i - 1, 1, this.generators[i]);
+      this.generators.splice(i, 1, previous);
+    },
+    down(i) {
+      if (i === (this.generators.length - 1)) return;
+      const next = { ...this.generators[i + 1] };
+      this.generators.splice(i + 1, 1, this.generators[i]);
+      this.generators.splice(i, 1, next);
     },
     remove(i) {
       let generator = this.generators[i];

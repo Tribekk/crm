@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400">Организация</div>
+      <div class="col-span-1 text-gray-400">Наша организация</div>
       <div class="col-span-2">
         <yo-select
           v-model="deal.organizationId"
@@ -11,7 +11,7 @@
         />
       </div>
     </div>
-    <template v-if="!!deal.organizationId">
+    <template v-if="!!originalDeal.organizationId">
       <hr/>
       <div v-for="document in documents" class="p-4 mt-2 grid grid-cols-3 gap-2 items-center">
         <div class="col-span-1 font-bold mb-4">
@@ -83,6 +83,7 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
+      originalDeal: 'deal/originalDeal',
     }),
   },
   filters: {

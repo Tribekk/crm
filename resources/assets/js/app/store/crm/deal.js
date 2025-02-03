@@ -66,6 +66,7 @@ export default {
   state,
   getters: {
     deal: state => state.deal,
+    originalDeal: state => state.originalDeal,
     dealHistory: state => state.dealHistory,
     board: state => state.board,
     isDealLoaded: state => Object.values(state.deal).length > 0,

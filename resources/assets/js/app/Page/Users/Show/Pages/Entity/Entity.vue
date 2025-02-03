@@ -175,6 +175,8 @@ export default {
       this.entity = {
         id: null,
         inn: null,
+        contactPhone: this.user.phone,
+        contactEmail: this.user.email,
         ...this.user.entity
       };
       this.originEntity = {...this.entity};
@@ -199,6 +201,8 @@ export default {
     setOrganization(entity) {
       this.entity = {
         ...this.entity,
+        contactPhone: this.user.phone,
+        contactEmail: this.user.email,
         brokerId: entity.id,
         title: entity.short_name ?? entity.full_name,
         ogrn: entity.ogrn,

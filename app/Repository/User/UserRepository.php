@@ -128,8 +128,8 @@ class UserRepository extends BaseAbstract
     public function getAllAgents(): Collection
     {
         return $this->query
-            ->select(['users.id', 'fio'])
             ->where('users.type', UserTypeEnum::TYPE_AGENT)
+            ->with(['entity'])
             ->orderBy('users.created_at')
             ->get();
     }

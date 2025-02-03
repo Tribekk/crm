@@ -50,6 +50,8 @@ class DealFullResource extends JsonResource
             'purchaseNumber' => $this->deal->purchase_number,
             'beneficiaryInn' => $this->deal->beneficiary->inn ?? null,
             'procurementObject' => $this->deal->procurement_object,
+            'customerType' => $this->deal->customer_type,
+            'customerId' => $this->deal->customer_id,
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

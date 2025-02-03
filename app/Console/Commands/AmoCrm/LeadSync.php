@@ -4,6 +4,7 @@ namespace App\Console\Commands\AmoCrm;
 
 use App\Crm\Enums\ActiveClientState;
 use App\Crm\Enums\AmoCrmMapper;
+use App\Crm\Enums\BoardType;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
@@ -52,26 +53,6 @@ class LeadSync extends Command
     protected $description = 'Синхронизация лидов, компаний, задач с АМО СРМ';
     private AmoCrmSource $source;
     private BrokerSource $brokerSource;
-    private array $fields = [
-        'Номер закупки',
-        'Сумма банковской гарантии',
-        'Сумма кредита',
-        'Причина отказа',
-        'Был в аналитике?',
-        'Заявка в отделе аналитики',
-        'Примечание',
-        'Данные опросника',
-        'ИНН компании',
-        'ИНН',
-        'Телефон',
-        'Email',
-        'Тип клиента',
-        'Была оплата?',
-        'Вид БГ',
-        'Источник',
-        'Менеджер',
-        'Отдел',
-    ];
     private array $unusedFields = [];
 
     /**
@@ -118,13 +99,18 @@ class LeadSync extends Command
             $updatedAt = $lead->updated_at ? Carbon::parse($lead->updated_at) : Carbon::now();
             $createdAt = $lead->created_at ? Carbon::parse($lead->created_at) : Carbon::now();
             $responsibleUser = $this->getOrCreateUser($lead->responsible_user_id);
+            if (!$responsibleUser) {
+                continue;
+            }
+
             $creatorUser = $this->getOrCreateUser($lead->created_by);
             $board = $this->getOrCreateBoard($lead->pipeline_id);
             $status = AmoCrmMapper::getStatus($board->type, $lead->status_id);
-
-            if (!$responsibleUser || !$board || !$status) {
+            if (is_null($status)) {
                 continue;
             }
+            $boardType = ($status instanceof ActiveClientState) ? BoardType::ACTIVE_CLIENTS : BoardType::INACTIVE_CLIENTS;
+            $board = CrmBoard::where('type', $boardType->value)->first();
 
             /** @var CrmDeal $deal */
             $deal = CrmDeal::where('amo_crm_id', $lead->id)->first();
@@ -134,7 +120,6 @@ class LeadSync extends Command
                 if (!$company) {
                     continue;
                 }
-                // $this->line("[LEAD SYNC] Создаем сделку ID = {$lead->id}: \"{$lead->name}\" от " . $createdAt->format('d.m.y H:i:s'));
                 $deal = new CrmDeal();
                 $deal->company_id = $company->id;
             } else {
@@ -142,7 +127,6 @@ class LeadSync extends Command
                     $this->comments($deal, $lead);
                     continue;
                 }
-                // $this->line("[LEAD SYNC] Обновляем сделку ID = {$lead->id}: \"{$lead->name}\"от " . $createdAt->format('d.m.y H:i:s'));
             }
 
             $deal->board_id = $board->id;
@@ -188,15 +172,6 @@ class LeadSync extends Command
             $commission->save();
 
             $this->comments($deal, $lead);
-
-            // Неиспользуемые поля
-            $unused = collect($lead->custom_fields_values)
-                ->filter(fn($field) => !in_array($field->field_name, $this->fields) && !in_array($field->field_name, $this->unusedFields))
-                ->pluck('field_name')
-                ->toArray();
-            if (!empty($unused)) {
-                $this->unusedFields = array_merge($this->unusedFields, $unused);
-            }
         }
     }
 

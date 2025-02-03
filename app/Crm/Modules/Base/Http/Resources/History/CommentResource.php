@@ -20,12 +20,24 @@ class CommentResource extends JsonResource
         return [
             'id' => $this->crmComment->id,
             'event' => 'comment',
-            'message' => preg_replace("/\r\n|\r|\n/", '<br/>', $this->crmComment->message),
+            'message' => $this->prepareComment($this->crmComment->message),
             'createdAt' => $this->crmComment->created_at,
             'user' => [
                 'id' => $this->crmComment->user->id,
                 'fio' => $this->crmComment->user->fio,
             ]
         ];
+    }
+
+    /**
+     * @param string $text
+     *
+     * @return string
+     */
+    private function prepareComment(string $text): string
+    {
+        $pattern = '/(https?:\/\/[^\s]+|www\.[^\s]+)/i';
+        $text = preg_replace($pattern, '<a href="$1" target="_blank">$1</a>', $text);
+        return preg_replace("/\r\n|\r|\n/", '<br/>', $text);
     }
 }

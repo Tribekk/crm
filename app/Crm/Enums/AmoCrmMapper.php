@@ -8,9 +8,9 @@ class AmoCrmMapper
      * @param BoardType $type
      * @param int       $amoCrmId
      *
-     * @return ActiveClientState|InactiveClientState|LeadState|null
+     * @return ActiveClientState|InactiveClientState|null
      */
-    public static function getStatus(BoardType $type, int $amoCrmId): LeadState|ActiveClientState|InactiveClientState|null
+    public static function getStatus(BoardType $type, int $amoCrmId): ActiveClientState|InactiveClientState|null
     {
         return match ($type) {
             BoardType::ACTIVE_CLIENTS => match ($amoCrmId) {
@@ -29,10 +29,10 @@ class AmoCrmMapper
                 37818526 => InactiveClientState::WITH_DOCUMENTS,
                 39863659 => InactiveClientState::ANALYTICS,
                 37818529 => InactiveClientState::WAS_APPROVED,
-                143 => InactiveClientState::FOR_CALLS,
+                37818667 => ActiveClientState::PAID,
+                67343618, 142, 143 => InactiveClientState::FOR_CALLS,
                 default => null
             },
-            default => null,
         };
     }
 

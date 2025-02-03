@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\UserTypeEnum;
+use App\Models\Entity\Entity;
 use App\Notifications\Events\ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -46,8 +47,10 @@ use Spatie\Permission\Traits\HasRoles;
  * @property float                               $balance           Начальный баланс сотрудника (при переносе)
  * @property Carbon|null                         $date_employment   Дата приема на работу
  * @property string|null                         $curator_id        Куратор пользователя
+ * @property string|null                         $entity_id         Связанная компания
  *
  * @property-read AgentUser|null                 $agent
+ * @property-read Entity|null                    $entity
  * @property-read Department                     $department        Отдел
  * @property-read User                           $curator           Куратор
  * @property-read Collection<UserProductionRate> $productionRates   Нормативы выработки
@@ -79,6 +82,7 @@ class User extends Authenticatable
         'is_leader',
         'date_employment',
         'curator_id',
+        'entity_id',
     ];
 
     /**
@@ -196,6 +200,11 @@ class User extends Authenticatable
     public function curator(): HasOne
     {
         return $this->hasOne(User::class, 'curator_id', 'id');
+    }
+
+    public function entity(): HasOne
+    {
+        return $this->hasOne(Entity::class, 'id', 'entity_id');
     }
 
     public function productionRates(): HasMany

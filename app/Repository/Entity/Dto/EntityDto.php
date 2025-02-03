@@ -18,6 +18,6 @@ class EntityDto
     public ?string $bankBik = null;
     public ?string $bankAccountNumber = null;
     public ?string $bankCorrespondentAccount = null;
-    public EntityDirectorDto $director;
-    public EntityAccountantDto $accountant;
+    public EntityDirectorDto|null $director = null;
+    public EntityAccountantDto|null $accountant = null;
 }

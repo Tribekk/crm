@@ -97,7 +97,7 @@
             </td>
             <td>
               <div class="flex items-center justify-end">
-                <router-link :to="{name:'users-view-profile', params:{id:user.id}}" class="btn btn-outline-primary ">
+                <router-link :to="{name:'users-profile', params:{id:user.id}}" class="btn btn-outline-primary ">
                   Открыть
                 </router-link>
                 <button class="btn ml-1 btn-outline-secondary" @click="toggleBlocked(user)">

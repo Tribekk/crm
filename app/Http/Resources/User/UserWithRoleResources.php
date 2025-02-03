@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\User;
 
+use App\Enums\UserTypeEnum;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -41,12 +42,15 @@ class UserWithRoleResources extends JsonResource
             'roles' => $this->roles->pluck('name'),
             'departmentId' => $this->department_id,
             'isSeniority' => $this->is_seniority,
-            'dateEmployment' => $this->date_employment ? $this->date_employment->format('d.m.Y') : null,
+            'dateEmployment' => $this->date_employment?->format('d.m.Y'),
             'balance' => $this->balance,
             'curatorId' => $this->curator_id,
             'curator' => $this->curator,
         ];
 
+        if ($this->type === UserTypeEnum::TYPE_AGENT) {
+            $data['entity'] = $this->entity ? UserEntityResources::make($this->entity) : null;
+        }
 
         return $data;
     }

@@ -10,6 +10,8 @@ use App\Helpers\FormatterHelper;
 use App\Helpers\Helper;
 use App\Http\Dto\User\AttachToDepartmentDto;
 use App\Models\User;
+use App\Repository\Entity\Dto\EntityDto;
+use App\Repository\Entity\EntityRepository;
 use App\Service\User\DTO\CreateUser;
 use App\Service\User\DTO\UpdateUser;
 use Exception;
@@ -22,6 +24,12 @@ use Illuminate\Support\Facades\Hash;
  */
 class UserService
 {
+    public function __construct(
+        private EntityRepository $entityRepository
+    )
+    {
+    }
+
     /**
      * Заблокировать/разблокировать пользователя
      *
@@ -90,6 +98,27 @@ class UserService
         }
         $user->update($newUserData);
 
+        return $user;
+    }
+
+    /**
+     * Обновить информацию о компании пользователя
+     *
+     * @param User      $user
+     * @param EntityDto $dto
+     *
+     * @return User
+     */
+    public function updateOrCreateEntity(User $user, EntityDto $dto): User
+    {
+        $entity = $user->entity;
+        if (empty($entity)) {
+            $entity = $this->entityRepository->create($dto);
+            $user->entity_id = $entity->id;
+            $user->save();
+        } else {
+            $this->entityRepository->update($entity, $dto);
+        }
         return $user;
     }
 

@@ -36,34 +36,38 @@ class EntityRepository extends BaseAbstract
         $entity->save();
 
         // Директор
-        $director = new Person();
-        $director->type = PersonTypeEnum::DIRECTOR();
-        $director->first_name = $dto->director->firstName;
-        $director->last_name = $dto->director->lastName;
-        $director->middle_name = $dto->director->middleName;
-        $director->inn = $dto->director->inn;
-        $director->position = $dto->director->position;
-        $director->power_document = $dto->director->powerDocument;
-        $director->save();
+        if ($dto->director) {
+            $director = new Person();
+            $director->type = PersonTypeEnum::DIRECTOR();
+            $director->first_name = $dto->director->firstName;
+            $director->last_name = $dto->director->lastName;
+            $director->middle_name = $dto->director->middleName;
+            $director->inn = $dto->director->inn;
+            $director->position = $dto->director->position;
+            $director->power_document = $dto->director->powerDocument;
+            $director->save();
 
-        $entityPerson = new EntityPerson();
-        $entityPerson->entity_id = $entity->id;
-        $entityPerson->person_id = $director->id;
-        $entityPerson->save();
+            $entityPerson = new EntityPerson();
+            $entityPerson->entity_id = $entity->id;
+            $entityPerson->person_id = $director->id;
+            $entityPerson->save();
+        }
 
         // Главный бухгалтер
-        $accountant = new Person();
-        $accountant->type = PersonTypeEnum::ACCOUNTANT();
-        $accountant->first_name = $dto->accountant->firstName;
-        $accountant->last_name = $dto->accountant->lastName;
-        $accountant->middle_name = $dto->accountant->middleName;
-        $accountant->position = $dto->accountant->position;
-        $accountant->save();
+        if ($dto->accountant) {
+            $accountant = new Person();
+            $accountant->type = PersonTypeEnum::ACCOUNTANT();
+            $accountant->first_name = $dto->accountant->firstName;
+            $accountant->last_name = $dto->accountant->lastName;
+            $accountant->middle_name = $dto->accountant->middleName;
+            $accountant->position = $dto->accountant->position;
+            $accountant->save();
 
-        $entityPerson = new EntityPerson();
-        $entityPerson->entity_id = $entity->id;
-        $entityPerson->person_id = $accountant->id;
-        $entityPerson->save();
+            $entityPerson = new EntityPerson();
+            $entityPerson->entity_id = $entity->id;
+            $entityPerson->person_id = $accountant->id;
+            $entityPerson->save();
+        }
 
         return $entity;
     }
@@ -84,30 +88,34 @@ class EntityRepository extends BaseAbstract
         $entity->contact_phone = $dto->contactPhone ?? $entity->contact_phone;
         $entity->save();
 
-        $director = $entity->director;
-        $director->first_name = $dto->director->firstName ?? $director->first_name;
-        $director->last_name = $dto->director->lastName ?? $director->last_name;
-        $director->middle_name = $dto->director->middleName ?? $director->middle_name;
-        $director->inn = $dto->director->inn ?? $director->inn;
-        $director->position = $dto->director->position ?? $director->position;
-        $director->power_document = $dto->director->powerDocument ?? $director->power_document;
-        $director->save();
-
-        $accountant = $entity->accountant;
-        if (!$accountant) {
-            $accountant = new Person();
-            $accountant->type = PersonTypeEnum::ACCOUNTANT();
+        if ($dto->director) {
+            $director = $entity->director;
+            $director->first_name = $dto->director->firstName ?? $director->first_name;
+            $director->last_name = $dto->director->lastName ?? $director->last_name;
+            $director->middle_name = $dto->director->middleName ?? $director->middle_name;
+            $director->inn = $dto->director->inn ?? $director->inn;
+            $director->position = $dto->director->position ?? $director->position;
+            $director->power_document = $dto->director->powerDocument ?? $director->power_document;
+            $director->save();
         }
-        $accountant->first_name = $dto->accountant->firstName;
-        $accountant->last_name = $dto->accountant->lastName;
-        $accountant->middle_name = $dto->accountant->middleName;
-        $accountant->position = $dto->accountant->position;
-        $accountant->save();
-        if ($accountant->wasRecentlyCreated) {
-            $entityPerson = new EntityPerson();
-            $entityPerson->entity_id = $entity->id;
-            $entityPerson->person_id = $accountant->id;
-            $entityPerson->save();
+
+        if ($dto->accountant) {
+            $accountant = $entity->accountant;
+            if (!$accountant) {
+                $accountant = new Person();
+                $accountant->type = PersonTypeEnum::ACCOUNTANT();
+            }
+            $accountant->first_name = $dto->accountant->firstName;
+            $accountant->last_name = $dto->accountant->lastName;
+            $accountant->middle_name = $dto->accountant->middleName;
+            $accountant->position = $dto->accountant->position;
+            $accountant->save();
+            if ($accountant->wasRecentlyCreated) {
+                $entityPerson = new EntityPerson();
+                $entityPerson->entity_id = $entity->id;
+                $entityPerson->person_id = $accountant->id;
+                $entityPerson->save();
+            }
         }
 
         return $entity;

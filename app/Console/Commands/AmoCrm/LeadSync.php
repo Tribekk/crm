@@ -134,8 +134,8 @@ class LeadSync extends Command
                 if ($deal->amo_crm_updated_at && $updatedAt->equalTo($deal->amo_crm_updated_at)) {
                     $this->comments($deal, $lead);
                     Log::info('NOT UPDATED: ' . $lead->id, [
-                        'amo_crm_updated_at' => $updatedAt->format('Y.m.d H:i:s'),
-                        $deal->amo_crm_updated_at => $updatedAt->format('Y.m.d H:i:s'),
+                        'amo' => $updatedAt->format('Y.m.d H:i:s'),
+                        'local' => $deal->amo_crm_updated_at->format('Y.m.d H:i:s'),
                     ]);
                     continue;
                 }

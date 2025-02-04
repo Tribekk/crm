@@ -101,6 +101,7 @@ export default {
       dealAttachments: 'deal/dealAttachments',
       dealBids: 'deal/dealBids',
       deal: 'deal/deal',
+      originalDeal: 'deal/originalDeal',
       assignableUsers: 'deal/assignableUsers',
       isDealModified: 'deal/isDealModified',
       departments: 'departments',
@@ -112,8 +113,8 @@ export default {
       return this.isDealModified
     },
     showAccountingDocuments() {
-      return this.state === 'APPROVED'
-        || this.state === 'PAID';
+      return this.originalDeal.state === 'APPROVED'
+        || this.originalDeal.state === 'PAID';
     },
     leftBlockClasses() {
       return {
@@ -157,7 +158,6 @@ export default {
     this.loadBoards();
   },
   data() {
-
     return {
       DealClientType,
       DealSourceType,

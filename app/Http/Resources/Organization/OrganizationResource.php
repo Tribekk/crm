@@ -6,6 +6,13 @@ use App\Models\Organization;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Class OrganizationResource
+ *
+ * @package App\Http\Resources\Organization
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
 class OrganizationResource extends JsonResource
 {
     public function __construct(

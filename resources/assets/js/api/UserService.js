@@ -124,6 +124,14 @@ export default class ApiUserService {
     })
   }
 
+  static async updateEntity(id, data) {
+    return await Server.post(`/users/${id}/entity`, data).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
   static async toggleBlocked(id) {
     return await Server.post('/users/' + id + '/blocked').then((response) => {
       return response.status === 200;

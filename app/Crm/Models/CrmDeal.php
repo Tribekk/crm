@@ -60,6 +60,8 @@ use Illuminate\Support\Collection;
  * @property ?Carbon                                    $warranty_end_date        Срок продукта
  * @property ?string                                    $beneficiary_id           ИД бенефициара по закупке
  * @property ?string                                    $procurement_object       Объект закупки
+ * @property string                                     $customer_type        Тип заказчика
+ * @property string                                     $customer_id          ИД заказчика
  *
  * @property-read CrmCompany                            $company
  * @property-read CrmBoard                              $board
@@ -76,6 +78,7 @@ use Illuminate\Support\Collection;
  * @property-read CrmDealCommission                     $commission
  * @property-read Organization                          $organization
  * @property-read Entity                                $beneficiary
+ * @property-read Entity                                $customer
  * @property-read Collection<CrmDealAccountingDocument> $accountingDocuments
  */
 class CrmDeal extends Model implements EventableInterface
@@ -176,5 +179,10 @@ class CrmDeal extends Model implements EventableInterface
     public function accountingDocuments(): HasMany
     {
         return $this->hasMany(CrmDealAccountingDocument::class, 'crm_deal_id')->orderBy('created_at');
+    }
+
+    public function customer(): HasOne
+    {
+        return $this->hasOne(CrmEntity::class, 'id', 'customer_id');
     }
 }

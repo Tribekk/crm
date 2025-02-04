@@ -22,6 +22,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 ->group(function () {
                     Route::get('/', [UserController::class, 'show']);
                     Route::post('/', [UserController::class, 'update'])->middleware(['can:user.write']);
+                    Route::post('/entity', [UserController::class, 'updateEntity'])->middleware(['can:user.write']);
                     Route::delete('/', [UserController::class, 'delete'])->middleware(['can:user.write']);
                     Route::post('/blocked', [UserController::class, 'toggleBlock'])->middleware(['can:user.write']);
                     Route::get('/auth/token', [UserController::class, 'getAuthToken'])->middleware(['can:user.auth']);

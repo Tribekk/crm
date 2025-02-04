@@ -16,10 +16,10 @@ use App\Models\Contact;
 use App\Models\Entity\EntityPerson;
 use App\Models\Entity\Person;
 
-class CompanyService
+readonly class CompanyService
 {
     public function __construct(
-        private readonly CompanyRepository $companyRepository,
+        private CompanyRepository $companyRepository,
     )
     {
     }
@@ -73,14 +73,14 @@ class CompanyService
     {
         $entity->inn = $dto->inn;
         $entity->ogrn = $dto->ogrn;
-        $entity->full_name = $dto->full_name;
-        $entity->contact_phone = $dto->contact_phone;
-        $entity->contact_email = $dto->contact_email;
-        $entity->contact_site = $dto->contact_site;
-        $entity->bank_bik = $dto->bank_bik;
-        $entity->bank_account_number = $dto->bank_account_number;
-        $entity->bank_name = $dto->bank_name;
-        $entity->bank_correspondent_account = $dto->bank_correspondent_account;
+        $entity->full_name = $dto->fullName;
+        $entity->contact_phone = $dto->contactPhone;
+        $entity->contact_email = $dto->contactEmail;
+        $entity->contact_site = $dto->contactSite;
+        $entity->bank_bik = $dto->bankBik;
+        $entity->bank_account_number = $dto->bankAccountNumber;
+        $entity->bank_name = $dto->bankName;
+        $entity->bank_correspondent_account = $dto->bankCorrespondentAccount;
         $entity->save();
 
         $director = $entity->director;
@@ -89,11 +89,11 @@ class CompanyService
             $director->type = PersonTypeEnum::DIRECTOR();
         }
 
-        $director->first_name = $dto->director->first_name ?? null;
-        $director->last_name = $dto->director->last_name ?? null;
-        $director->middle_name = $dto->director->middle_name ?? null;
+        $director->first_name = $dto->director->firstName ?? null;
+        $director->last_name = $dto->director->lastName ?? null;
+        $director->middle_name = $dto->director->middleName ?? null;
         $director->position = $dto->director->position ?? null;
-        $director->power_document = $dto->director->power_document ?? null;
+        $director->power_document = $dto->director->powerDocument ?? null;
         $director->save();
 
         if ($director->wasRecentlyCreated) {
@@ -107,18 +107,17 @@ class CompanyService
         /** @var ContactDto $contactDto */
         foreach ($dto->contacts as $contactDto) {
             $contact = new Contact();
+            $contact->fio = $contactDto['fio'];
+            $contact->position = $contactDto['position'];
+            $contact->phones = $contactDto['phones'];
+            $contact->emails = $contactDto['emails'];
 
-            $contact->fio = $contactDto->fio;
-            $contact->position = $contactDto->position;
-            $contact->phones = $contactDto->phones;
-            $contact->emails = $contactDto->emails;
-
-            if ($entity->wasRecentlyCreated || !$contactDto->id) {
+            if ($entity->wasRecentlyCreated || !$contactDto['id']) {
                 $contact = $entity->contacts()->save($contact);
                 $contactIds[] = $contact->getAttribute('id');
             } else {
-                $entity->contacts()->where('id', $contactDto->id)->update($contact->toArray());
-                $contactIds[] = $contactDto->id;
+                $entity->contacts()->where('id', $contactDto['id'])->update($contact->toArray());
+                $contactIds[] = $contactDto['id'];
             }
         }
 

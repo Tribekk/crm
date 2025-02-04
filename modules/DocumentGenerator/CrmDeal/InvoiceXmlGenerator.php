@@ -223,7 +223,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getClientInn(): string
     {
-        return $this->deal->company->entity->inn ?? '';
+        return $this->deal->customer->inn ?? '';
     }
 
     /**
@@ -232,7 +232,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getClientKpp(): string
     {
-        return $this->deal->company->entity->kpp ?? '';
+        return $this->deal->customer->kpp ?? '';
     }
 
     /**
@@ -241,7 +241,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getClientFullName(): string
     {
-        return htmlspecialchars($this->deal->company->entity->full_name ?? '');
+        return htmlspecialchars($this->deal->customer->full_name ?? '');
     }
 
     /**
@@ -250,7 +250,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getClientRegionCode(): string
     {
-        return $this->deal->company->entity->region_code ?? '';
+        return $this->deal->customer->region_code ?? '';
     }
 
     /**
@@ -270,7 +270,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getClientShortName(): string
     {
-        return htmlspecialchars($this->deal->company->entity->short_name ?? '');
+        return htmlspecialchars($this->deal->customer->short_name ?? '');
     }
 
     /**

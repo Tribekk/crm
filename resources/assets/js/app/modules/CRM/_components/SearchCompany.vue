@@ -85,6 +85,7 @@ export default {
         contactPhone: null,
         contactEmail: null,
         contactSite: null,
+        director: {}
       },
     };
   },
@@ -102,7 +103,7 @@ export default {
             contactPhone: null,
             contactEmail: null,
             contactSite: null,
-            director: null,
+            director: {},
           }
         }
       }
@@ -133,7 +134,7 @@ export default {
         id: this.companies[0].id,
         ogrn: this.companies[0].ogrn,
         fullName: this.companies[0].full_name,
-        director: this.companies[0].director,
+        director: this.companies[0].director ?? {},
       }
     },
     async crmSearch(inn) {
@@ -147,8 +148,11 @@ export default {
           full_name: company.entity.fullName,
           ogrn: company.entity.ogrn,
           director: {
-            ...company.entity.director,
-            power_document: 'Устав',
+            firstName: company.entity.director.first_name ?? null,
+            lastName: company.entity.director.last_name ?? null,
+            middleName: company.entity.director.middle_name ?? null,
+            position: company.entity.director.position ?? null,
+            powerDocument: 'Устав',
           },
           source: 'crm',
         }
@@ -164,7 +168,7 @@ export default {
             + (company.ogrn ? ` (${ogrnLabel} ${company.ogrn})` : ''),
           full_name: company.full_name ?? company.short_name,
           ogrn: company.ogrn,
-          director: null,
+          director: {},
           source: 'broker',
         }
       }));
@@ -184,11 +188,11 @@ export default {
         this.company = {
           ...this.company,
           director: {
-            first_name: directors[0]?.person?.first_name ?? null,
-            last_name: directors[0]?.person?.last_name ?? null,
-            middle_name: directors[0]?.person?.middle_name ?? null,
+            firstName: directors[0]?.person?.first_name ?? null,
+            lastName: directors[0]?.person?.last_name ?? null,
+            middleName: directors[0]?.person?.middle_name ?? null,
             position: directors[0]?.position ?? null,
-            power_document: 'Устав',
+            powerDocument: 'Устав',
           },
         }
         this.$loader.hide();
@@ -203,7 +207,7 @@ export default {
         contactPhone: null,
         contactEmail: null,
         contactSite: null,
-        director: null,
+        director: {},
       };
     },
   },

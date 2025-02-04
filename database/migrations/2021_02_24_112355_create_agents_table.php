@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateAgentsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -70,4 +70,4 @@ class CreateAgentsTable extends Migration
     {
         Schema::dropIfExists('agent_users');
     }
-}
+};

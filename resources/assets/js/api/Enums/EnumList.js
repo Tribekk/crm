@@ -51,9 +51,16 @@ class PeriodsEnum extends AbstractEnum {
   }
 }
 
+class CrmDealCustomerTypeEnum extends AbstractEnum {
+  static CLIENT = new CrmDealCustomerTypeEnum('CLIENT', 'Клиент');
+  static AGENT = new CrmDealCustomerTypeEnum('AGENT', 'Агент');
+  static ENTITY = new CrmDealCustomerTypeEnum('ENTITY', 'Другое');
+}
+
 class IssuedPortal extends AbstractEnum {
   static YOFIN = new IssuedPortal('yofin', 'YoFin');
 }
+
 class GenderEnum extends AbstractEnum {
   static MALE = new GenderEnum('MALE', 'Мужской');
   static FEMALE = new GenderEnum('FEMALE', 'Женский');
@@ -81,6 +88,7 @@ class TaskLogEventType extends AbstractEnum {
 export {
   MonthsEnum,
   PeriodsEnum,
+  CrmDealCustomerTypeEnum,
   IssuedPortal,
   GenderEnum,
   UserTypeEnum,

@@ -3,6 +3,7 @@
 namespace App\Crm\Modules\Deal\Repository;
 
 use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmDealAccountingDocument;
 use App\Crm\Models\CrmDealCommission;
 use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
@@ -24,6 +25,7 @@ class DealRepository extends AbstractRepository
     public function performDeleteById(mixed $id): void
     {
         CrmDealCommission::where('deal_id', $id)->delete();
+        CrmDealAccountingDocument::where('crm_deal_id', $id)->delete();
         $this->getQuery()->where('id', $id)->delete();
     }
 

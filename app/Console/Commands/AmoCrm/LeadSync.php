@@ -135,7 +135,7 @@ class LeadSync extends Command
                     $this->comments($deal, $lead);
                     Log::info('NOT UPDATED: ' . $lead->id, [
                         'amo' => $updatedAt->format('Y.m.d H:i:s'),
-                        'local' => $deal->amo_crm_updated_at->format('Y.m.d H:i:s'),
+                        'local' => $deal->amo_crm_updated_at,
                     ]);
                     continue;
                 }

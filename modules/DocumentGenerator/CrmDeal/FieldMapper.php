@@ -65,29 +65,29 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::ORGANIZATION_BANK_NAME->value => $this->deal->organization->entity->bank_name ?? '',
             FieldEnum::ORGANIZATION_BANK_ACCOUNT_NUMBER->value => $this->deal->organization->entity->bank_account_number ?? '',
             FieldEnum::ORGANIZATION_BANK_CORRESPONDENT_ACCOUNT->value => $this->deal->organization->entity->bank_correspondent_account ?? '',
-            FieldEnum::CLIENT_FULL_NAME->value => $this->deal->company->entity->full_name ?? '',
-            FieldEnum::CLIENT_SHORT_NAME->value => $this->deal->company->entity->short_name ?? '',
-            FieldEnum::CLIENT_ADDRESS->value => $this->deal->company->entity->address ?? '',
-            FieldEnum::CLIENT_INN->value => $this->deal->company->entity->inn ?? '',
-            FieldEnum::CLIENT_OGRN->value => $this->deal->company->entity->ogrn ?? '',
-            FieldEnum::CLIENT_KPP->value => $this->deal->company->entity->kpp ?? '',
-            FieldEnum::CLIENT_DIRECTOR_POWER_DOCUMENT->value => $this->deal->company->entity->director->power_document ?? '',
-            FieldEnum::CLIENT_DIRECTOR_POWER_DOCUMENT_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->power_document ?? ''),
-            FieldEnum::CLIENT_DIRECTOR_POSITION->value => $this->deal->company->entity->director->position ?? '',
+            FieldEnum::CLIENT_FULL_NAME->value => $this->deal->customer->full_name ?? '',
+            FieldEnum::CLIENT_SHORT_NAME->value => $this->deal->customer->short_name ?? '',
+            FieldEnum::CLIENT_ADDRESS->value => $this->deal->customer->address ?? '',
+            FieldEnum::CLIENT_INN->value => $this->deal->customer->inn ?? '',
+            FieldEnum::CLIENT_OGRN->value => $this->deal->customer->ogrn ?? '',
+            FieldEnum::CLIENT_KPP->value => $this->deal->customer->kpp ?? '',
+            FieldEnum::CLIENT_DIRECTOR_POWER_DOCUMENT->value => $this->deal->customer->director->power_document ?? '',
+            FieldEnum::CLIENT_DIRECTOR_POWER_DOCUMENT_ROD->value => FormatterHelper::inflect($this->deal->customer->director->power_document ?? ''),
+            FieldEnum::CLIENT_DIRECTOR_POSITION->value => $this->deal->customer->director->position ?? '',
             FieldEnum::CLIENT_DIRECTOR_POSITION_ROD->value => $this->getDirectorPositionRod(),
-            FieldEnum::CLIENT_DIRECTOR_FIO->value => $this->deal->company->entity->director->getFullNameAttribute() ?? '',
-            FieldEnum::CLIENT_DIRECTOR_FIO_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->getFullNameAttribute() ?? ''),
+            FieldEnum::CLIENT_DIRECTOR_FIO->value => $this->deal->customer->director->getFullNameAttribute() ?? '',
+            FieldEnum::CLIENT_DIRECTOR_FIO_ROD->value => FormatterHelper::inflect($this->deal->customer->director->getFullNameAttribute() ?? ''),
             FieldEnum::CLIENT_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
-                ($this->deal->company->entity->director ?? null) ?
-                    $this->deal->company->entity->director->getFullNameAttribute()
+                ($this->deal->customer->director ?? null) ?
+                    $this->deal->customer->director->getFullNameAttribute()
                     : ''
             ),
-            FieldEnum::CLIENT_EMAIL->value => $this->deal->company->entity->contact_email ?? '',
-            FieldEnum::CLIENT_PHONE->value => $this->deal->company->entity->contact_phone ?? '',
-            FieldEnum::CLIENT_BANK_BIK->value => $this->deal->company->entity->bank_bik ?? '',
-            FieldEnum::CLIENT_BANK_NAME->value => $this->deal->company->entity->bank_name ?? '',
-            FieldEnum::CLIENT_BANK_ACCOUNT_NUMBER->value => $this->deal->company->entity->bank_account_number ?? '',
-            FieldEnum::CLIENT_BANK_CORRESPONDENT_ACCOUNT->value => $this->deal->company->entity->bank_correspondent_account ?? '',
+            FieldEnum::CLIENT_EMAIL->value => $this->deal->customer->contact_email ?? '',
+            FieldEnum::CLIENT_PHONE->value => $this->deal->customer->contact_phone ?? '',
+            FieldEnum::CLIENT_BANK_BIK->value => $this->deal->customer->bank_bik ?? '',
+            FieldEnum::CLIENT_BANK_NAME->value => $this->deal->customer->bank_name ?? '',
+            FieldEnum::CLIENT_BANK_ACCOUNT_NUMBER->value => $this->deal->customer->bank_account_number ?? '',
+            FieldEnum::CLIENT_BANK_CORRESPONDENT_ACCOUNT->value => $this->deal->customer->bank_correspondent_account ?? '',
             FieldEnum::DEAL_COMMISSION_BUDGET->value => $this->deal->commission->budget ? number_format($this->deal->commission->budget, 2, '.', '') : '',
             FieldEnum::DEAL_COMMISSION_BUDGET_TEXT->value => $this->deal->commission->budget ? FormatterHelper::sumToText($this->deal->commission->budget) : '',
             FieldEnum::DEAL_COMMISSION_VAT->value => $this->deal->commission->vat ? number_format($this->deal->commission->vat, 0, '.', '') : '',
@@ -172,7 +172,7 @@ class FieldMapper extends BaseFieldMapper
 
     private function getDirectorPositionRod(): string
     {
-        return FormatterHelper::inflect($this->deal->company->entity->director->position ?? '');
+        return FormatterHelper::inflect($this->deal->customer->director->position ?? '');
     }
 
     private function getOrganizationDirectorPositionRod(): string

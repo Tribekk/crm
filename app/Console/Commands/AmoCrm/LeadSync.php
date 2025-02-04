@@ -6,6 +6,7 @@ use App\Crm\Enums\ActiveClientState;
 use App\Crm\Enums\AmoCrmMapper;
 use App\Crm\Enums\BoardType;
 use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealCustomerType;
 use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
@@ -96,10 +97,13 @@ class LeadSync extends Command
             // База-Лиды не переносим вообще
             if ($lead->pipeline_id === 7350194) continue;
 
+            Log::info('GO: ' . $lead->id);
+
             $updatedAt = $lead->updated_at ? Carbon::parse($lead->updated_at) : Carbon::now();
             $createdAt = $lead->created_at ? Carbon::parse($lead->created_at) : Carbon::now();
             $responsibleUser = $this->getOrCreateUser($lead->responsible_user_id);
             if (!$responsibleUser) {
+                Log::info('EMPTY RESPONSIBLE USER: ' . $lead->id);
                 continue;
             }
 
@@ -107,6 +111,7 @@ class LeadSync extends Command
             $board = $this->getOrCreateBoard($lead->pipeline_id);
             $status = AmoCrmMapper::getStatus($board->type, $lead->status_id);
             if (is_null($status)) {
+                Log::info('EMPTY STATUS: ' . $lead->id);
                 continue;
             }
             $boardType = ($status instanceof ActiveClientState) ? BoardType::ACTIVE_CLIENTS : BoardType::INACTIVE_CLIENTS;
@@ -118,10 +123,13 @@ class LeadSync extends Command
             if (!$deal) {
                 $company = $this->getOrCreateCompany($lead->_embedded->companies[0]->id ?? null);
                 if (!$company) {
+                    Log::info('EMPTY COMPANY: ' . $lead->id);
                     continue;
                 }
                 $deal = new CrmDeal();
                 $deal->company_id = $company->id;
+                $deal->customer_type = DealCustomerType::CLIENT->value;
+                $deal->customer_id = $company->entity->id;
             } else {
                 if ($deal->amo_crm_updated_at && $updatedAt->equalTo($deal->amo_crm_updated_at)) {
                     $this->comments($deal, $lead);
@@ -161,6 +169,8 @@ class LeadSync extends Command
             $deal->amo_crm_updated_at = $updatedAt;
             $deal->note = $this->getFieldValue($lead, 'Данные опросника') ?? null;
             $deal->save();
+
+            Log::info('SAVE: ' . $lead->id);
 
             $commission = $deal->commission;
             if (!$commission) {
@@ -253,6 +263,7 @@ class LeadSync extends Command
     private function getOrCreateCompany(?int $amoCrmId): ?CrmCompany
     {
         if (!$amoCrmId) {
+            Log::info('- EMPTY AMO CRM ID');
             return null;
         }
         $company = CrmCompany::where('amo_crm_id', $amoCrmId)->first();
@@ -262,6 +273,7 @@ class LeadSync extends Command
 
         $response = $this->source->getCompanyById($amoCrmId);
         if (!$response || !($response->name ?? null)) {
+            Log::info('- EMPTY AMO CRM COMPANY');
             return null;
         }
 
@@ -272,7 +284,13 @@ class LeadSync extends Command
         $inn = explode("/", $inn);
         $inn = $inn[0] ?? '';
 
+        // AMO обрезает ноль!
+        if (strlen($inn) === 9 || strlen($inn) === 11) {
+            $inn = "0{$inn}";
+        }
+
         if (!(strlen($inn) === 10 || strlen($inn) === 12)) {
+            Log::info('- INN FAIL: ' . $amoCrmId . ' | ' . strlen($inn));
             return null;
         }
 

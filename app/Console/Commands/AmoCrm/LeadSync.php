@@ -54,7 +54,6 @@ class LeadSync extends Command
     protected $description = 'Синхронизация лидов, компаний, задач с АМО СРМ';
     private AmoCrmSource $source;
     private BrokerSource $brokerSource;
-    private array $unusedFields = [];
 
     /**
      * Execute the console command.

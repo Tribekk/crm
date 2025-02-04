@@ -5,7 +5,6 @@ namespace App\Crm\Modules\Deal\Service;
 use App\Crm\Enums\ActiveClientState;
 use App\Crm\Enums\DealCustomerType;
 use App\Crm\Models\CrmDeal;
-use App\Crm\Modules\Company\Dto\SaveCustomerDto;
 use App\Crm\Modules\Company\Service\BeneficiaryService;
 use App\Crm\Modules\Company\Service\CompanyService;
 use App\Crm\Modules\Company\Service\CustomerService;

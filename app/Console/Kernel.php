@@ -15,6 +15,9 @@ class Kernel extends ConsoleKernel
         $schedule->command('amo-crm-lead-sync')
             ->withoutOverlapping()
             ->everyTenMinutes();
+        $schedule->command('amo-crm-lead-deleted-sync')
+            ->withoutOverlapping()
+            ->everyTenMinutes();
     }
 
     /**

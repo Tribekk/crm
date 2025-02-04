@@ -133,6 +133,10 @@ class LeadSync extends Command
             } else {
                 if ($deal->amo_crm_updated_at && $updatedAt->equalTo($deal->amo_crm_updated_at)) {
                     $this->comments($deal, $lead);
+                    Log::info('NOT UPDATED: ' . $lead->id, [
+                        'amo_crm_updated_at' => $updatedAt->format('Y.m.d H:i:s'),
+                        $deal->amo_crm_updated_at => $updatedAt->format('Y.m.d H:i:s'),
+                    ]);
                     continue;
                 }
             }
@@ -176,6 +180,7 @@ class LeadSync extends Command
                     'lead' => $lead,
                     'deal' => $deal
                 ]);
+                continue;
             }
 
             Log::info('SAVE: ' . $lead->id);

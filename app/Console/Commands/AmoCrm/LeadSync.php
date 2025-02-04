@@ -168,7 +168,15 @@ class LeadSync extends Command
             $deal->amo_crm_id = $lead->id;
             $deal->amo_crm_updated_at = $updatedAt;
             $deal->note = $this->getFieldValue($lead, 'Данные опросника') ?? null;
-            $deal->save();
+            try {
+                $deal->save();
+            } catch (Exception $exception) {
+                Log::error($exception->getMessage(), ['exeption' => $exception]);
+                Log::error('EXCEPTION: ' . $lead->id, [
+                    'lead' => $lead,
+                    'deal' => $deal
+                ]);
+            }
 
             Log::info('SAVE: ' . $lead->id);
 

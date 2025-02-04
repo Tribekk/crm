@@ -331,6 +331,7 @@ export default {
       agentUsers: 'deal/agentUsers',
       isDealModified: 'deal/isDealModified',
       departments: 'departments',
+      userId: 'user/id',
     }),
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
@@ -340,8 +341,11 @@ export default {
     if (this.isNewDeal && this.$route.params.company) {
       this.deal.company = {...this.$route.params.company};
     }
-    this.loadAssignableUsers();
-    this.loadAgentUsers();
+    if (this.isNewDeal) {
+      this.deal.responsibleUser.id = this.userId;
+    }
+    await this.loadAssignableUsers();
+    await this.loadAgentUsers();
   },
   data() {
     return {

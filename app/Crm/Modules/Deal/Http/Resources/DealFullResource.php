@@ -3,6 +3,7 @@
 namespace App\Crm\Modules\Deal\Http\Resources;
 
 use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmEntity;
 use App\Models\Department;
 use App\Models\User;
 use Carbon\Carbon;
@@ -51,7 +52,7 @@ class DealFullResource extends JsonResource
             'beneficiaryInn' => $this->deal->beneficiary->inn ?? null,
             'procurementObject' => $this->deal->procurement_object,
             'customerType' => $this->deal->customer_type,
-            'customerId' => $this->deal->customer_id,
+            'customer' => EntityFullResource::make($this->deal->customer),
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

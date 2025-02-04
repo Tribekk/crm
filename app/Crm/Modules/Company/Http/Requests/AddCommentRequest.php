@@ -19,7 +19,7 @@ class AddCommentRequest extends FormRequest
     {
         $dto = new AddCommentDto();
 
-        $dto->user_id = Auth::user()->id;
+        $dto->userId = Auth::user()->id;
         $dto->message = $this->input('message');
 
         return $dto;

@@ -10,5 +10,5 @@ class AddCommentDto implements Arrayable
     use ArrayableDTO;
 
     public string $message;
-    public string $user_id;
+    public string $userId;
 }

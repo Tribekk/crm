@@ -9,9 +9,9 @@ class SaveDirectorDto implements Arrayable
 {
     use ArrayableDTO;
 
-    public string $first_name;
-    public string $last_name;
-    public string $middle_name;
-    public string $position;
-    public string $power_document;
+    public ?string $firstName;
+    public ?string $lastName;
+    public ?string $middleName;
+    public ?string $position;
+    public ?string $powerDocument;
 }

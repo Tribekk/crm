@@ -35,14 +35,14 @@
       <template v-if="deal.customerType === crmDealCustomerTypeEnum.ENTITY.id">
         <div class="col-span-1 text-gray-400 mt-2">ИНН</div>
         <div class="col-span-2 mt-2">
-          <yo-inn v-model="entity.inn" @change="searchCompany(entity.inn)"/>
+          <yo-inn v-model="deal.customer.inn" @change="searchCompany(deal.customer.inn)"/>
         </div>
-        <template v-if="!!entity.inn">
+        <template v-if="!!deal.customer.inn">
           <div class="col-span-1 text-gray-400">Наименование</div>
           <div class="col-span-2 relative">
             <yo-select
               v-if="companies.length > 1"
-              v-model="entity.id"
+              v-model="deal.customer.id"
               :list="companies"
               class="col-span-2"
               option-key="title"
@@ -51,24 +51,28 @@
             />
             <yo-input
               v-else
-              v-model="entity.fullName"
+              v-model="deal.customer.fullName"
             />
+          </div>
+          <div class="col-span-1 text-gray-400">КПП</div>
+          <div class="col-span-2">
+            <yo-kpp v-model="deal.customer.kpp"/>
           </div>
           <div class="col-span-1 text-gray-400">ОГРН</div>
           <div class="col-span-2">
-            <yo-ogrn v-model="entity.ogrn"/>
+            <yo-ogrn v-model="deal.customer.ogrn"/>
           </div>
           <div class="col-span-1 text-gray-400">Раб. тел</div>
           <div class="col-span-2">
             <yo-phone
-              v-model="entity.contactPhone"
+              v-model="deal.customer.contactPhone"
               placeholder="Введите номер телефона"
             />
           </div>
           <div class="col-span-1 text-gray-400">Email</div>
           <div class="col-span-2">
             <yo-input
-              v-model="entity.contactEmail"
+              v-model="deal.customer.contactEmail"
               placeholder="Введите email"
               type="email"
             />
@@ -79,7 +83,7 @@
           <div class="col-span-1 text-gray-400">БИК</div>
           <div class="col-span-2">
             <yo-input
-              v-model="entity.bankBik"
+              v-model="deal.customer.bankBik"
               placeholder="БИК банка"
               @change="loadBankByBik"
             />
@@ -87,14 +91,14 @@
           <div class="col-span-1 text-gray-400">Расчетный счет</div>
           <div class="col-span-2">
             <yo-input
-              v-model="entity.bankAccountNumber"
+              v-model="deal.customer.bankAccountNumber"
               placeholder="Расчетный счет"
             />
           </div>
           <div class="col-span-1 text-gray-400">Банк</div>
           <div class="col-span-2">
             <yo-input
-              v-model="entity.bankName"
+              v-model="deal.customer.bankName"
               :disabled="true"
               placeholder="Банк"
             />
@@ -102,7 +106,7 @@
           <div class="col-span-1 text-gray-400">Корреспондентский счет</div>
           <div class="col-span-2">
             <yo-input
-              v-model="entity.bankCorrespondentAccount"
+              v-model="deal.customer.bankCorrespondentAccount"
               :disabled="true"
               placeholder="Корреспондентский счет"
             />
@@ -113,46 +117,46 @@
           <div class="col-span-1 text-gray-400">Фамилия</div>
           <div class="col-span-2">
             <yo-input
-              v-model="entity.directorLastName"
+              v-model="deal.customer.director.lastName"
               placeholder="Фамилия"
             />
           </div>
           <div class="col-span-1 text-gray-400">Имя</div>
           <div class="col-span-2">
             <yo-input
-              v-model="entity.directorFirstName"
+              v-model="deal.customer.director.firstName"
               placeholder="Имя"
             />
           </div>
           <div class="col-span-1 text-gray-400">Отчество</div>
           <div class="col-span-2">
             <yo-input
-              v-model="entity.directorMiddleName"
+              v-model="deal.customer.director.middleName"
               placeholder="Отчество"
             />
           </div>
           <div class="col-span-1 text-gray-400">Должность</div>
           <div class="col-span-2">
             <yo-input
-              v-model="entity.directorPosition"
+              v-model="deal.customer.director.position"
               placeholder="Должность"
             />
           </div>
           <div class="col-span-1 text-gray-400">Документ, подтверждающий полномочия</div>
           <div class="col-span-2">
             <yo-input
-              v-model="entity.directorPowerDocument"
+              v-model="deal.customer.director.powerDocument"
               placeholder="Документ, подтверждающий полномочия"
             />
           </div>
         </template>
       </template>
-      <div v-if="!!customer.id" class="col-span-3 text-gray-400 mt-2">
+      <div v-if="!!deal.customer.id" class="col-span-3 text-gray-400 mt-2">
         <div class="alert alert-secondary">
-          <b class="mr-1">{{ customer.fullName }}</b>
-          <small class="mr-1">ИНН</small> <b class="mr-1">{{ customer.inn }}</b>
-          <small class="mr-1">{{ customer.isIp ? 'ОГРНИП' : 'ОГРН' }}</small> <b class="mr-1">{{ customer.ogrn }}</b>
-          <small v-if="!customer.isIp" class="mr-1">КПП</small> <b v-if="!customer.isIp" class="mr-1">{{ customer.kpp }}</b>
+          <b class="mr-1">{{ deal.customer.fullName }}</b>
+          <small class="mr-1">ИНН</small> <b class="mr-1">{{ deal.customer.inn }}</b>
+          <small class="mr-1">{{ isIp(deal.customer.inn) ? 'ОГРНИП' : 'ОГРН' }}</small> <b class="mr-1">{{ deal.customer.ogrn }}</b>
+          <small v-if="!deal.customer.isIp" class="mr-1">КПП</small> <b v-if="!isIp(deal.customer.inn)" class="mr-1">{{ deal.customer.kpp }}</b>
         </div>
       </div>
     </div>
@@ -223,10 +227,12 @@ import {CrmDealCustomerTypeEnum} from "@/js/api/Enums/EnumList";
 import ApiUserService from "@/js/api/UserService";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
+import YoKpp from "@app/components/_ui/Specific/YoKpp.vue";
 
 export default {
   name: "AccountingDocumentsSection",
   components: {
+    YoKpp,
     YoOgrn,
     YoFile,
     YoSelect
@@ -241,28 +247,25 @@ export default {
     dateFormat,
     dateTimeFilterAwesome
   },
-  created() {
+  async created() {
     this.loadOrganizations();
     this.loadDocuments();
-    this.loadAgent();
+    await this.loadAgent();
     this.selectCustomerType();
   },
   data() {
     return {
       organizations: [],
       documents: [],
-      customer: {
-        id: null
-      },
       crmDealCustomerTypeEnum: CrmDealCustomerTypeEnum,
       customerTypes: Object.values(CrmDealCustomerTypeEnum),
       agents: [],
       agentId: null,
       companies: [],
-      entity: { inn: null },
     }
   },
   methods: {
+    isIp,
     dateFormat,
     async loadOrganizations() {
       this.organizations = await ApiOrganizationService.all() ?? [];
@@ -275,25 +278,30 @@ export default {
       this.agents = response.filter(a => !!a.entity);
     },
     selectCustomerType() {
-      this.customer = { id: null };
       if (this.deal.customerType === CrmDealCustomerTypeEnum.CLIENT.id) {
-        this.customer = {
-          id: this.originalDeal.company.entity.id,
-          fullName: this.originalDeal.company.entity.fullName,
-          inn: this.originalDeal.company.entity.inn,
-          kpp: this.originalDeal.company.entity.kpp,
-          ogrn: this.originalDeal.company.entity.ogrn,
-          isIp: isIp(this.originalDeal.company.entity.inn),
+        this.deal.customer = {
+          ...this.deal.company.entity
         };
-        return;
-      }
-      if (this.deal.customerType === CrmDealCustomerTypeEnum.AGENT.id && this.agentId) {
-        this.selectAgent();
+      } else if (this.deal.customerType === CrmDealCustomerTypeEnum.AGENT.id) {
+        if (!this.agentId && !!(this.deal.customer.id ?? null)) {
+          const agent = this.agents.find(a => a.entity.id === this.deal.customer.id);
+          this.agentId = agent?.id ?? null;
+        }
+        if (this.agentId) this.selectAgent();
+        else this.deal.customer = { id: null };
+      } else {
+        this.deal.customer = {
+          id: null,
+          inn: null,
+          director: { },
+          ...this.deal.customer
+        };
+        console.log(this.deal.customer);
       }
     },
     selectAgent() {
       const agent = this.agents.find(a => a.id === this.agentId);
-      this.customer = { ...agent.entity };
+      this.deal.customer = { ...agent.entity };
     },
     async searchCompany(inn) {
       this.companies = [];
@@ -310,8 +318,9 @@ export default {
       this.setOrganization(this.companies[0]);
     },
     setOrganization(company) {
-      this.entity = {
-        ...this.entity,
+      debugger
+      this.deal.customer = {
+        ...this.deal.customer,
         brokerId: company.id,
         title: company.short_name ?? company.full_name,
         ogrn: company.ogrn,
@@ -319,46 +328,51 @@ export default {
         fullName: company.full_name ?? company.short_name,
         shortName: company.short_name ?? company.full_name,
         address: company.address?.str ?? null,
+        director: { }
       }
       this.searchDirector();
     },
     async searchDirector() {
-      if (!this.entity.brokerId) return
+      if (!this.deal.customer.brokerId) return
       this.$loader.show();
-      const directors = await BrokerCompanyService.directors(this.entity.brokerId);
-      this.entity = {
-        ...this.entity,
-        directorFirstName: directors[0]?.person?.first_name ?? null,
-        directorLastName: directors[0]?.person?.last_name ?? null,
-        directorMiddleName: directors[0]?.person?.middle_name ?? null,
-        directorInn: directors[0]?.person?.inn ?? null,
-        directorPosition: directors[0]?.position ?? null,
-        directorPowerDocument: 'Устав',
+      const directors = await BrokerCompanyService.directors(this.deal.customer.brokerId);
+      this.deal.customer = {
+        ...this.deal.customer,
+        director: {
+          firstName: directors[0]?.person?.first_name ?? null,
+          lastName: directors[0]?.person?.last_name ?? null,
+          middleName: directors[0]?.person?.middle_name ?? null,
+          inn: directors[0]?.person?.inn ?? null,
+          position: directors[0]?.position ?? null,
+          powerDocument: 'Устав',
+        },
       }
       this.$loader.hide();
     },
     loadBankByBik() {
-      this.entity = {
-        ...this.entity,
+      this.deal.customer = {
+        ...this.deal.customer,
         bankName: null,
         bankCorrespondentAccount: null,
       }
       this.$loader.show();
-      this.$server.get('/bik/load?bik=' + this.entity.bankBik).then(response => {
-        this.entity = {
-          ...this.entity,
+      this.$server.get('/bik/load?bik=' + this.deal.customer.bankBik).then(response => {
+        this.deal.customer = {
+          ...this.deal.customer,
           bankName: response.data.data.name,
           bankCorrespondentAccount: response.data.data.ks,
         }
       }).finally(() => this.$loader.hide());
     },
     clearCompany() {
-      this.entity = {
-        inn: this.entity.inn,
+      this.deal.customer = {
+        id: null,
+        inn: this.deal.customer.inn,
+        director: { }
       };
     },
     selectCompanyChange() {
-      const company = this.companies.find(c => c.id === this.entity.brokerId);
+      const company = this.companies.find(c => c.id === this.deal.customer.brokerId);
       this.setOrganization(company);
     },
     async upload(id, file) {

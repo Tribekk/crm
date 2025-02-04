@@ -181,9 +181,8 @@ class CrmDeal extends Model implements EventableInterface
         return $this->hasMany(CrmDealAccountingDocument::class, 'crm_deal_id')->orderBy('created_at');
     }
 
-    public function customer(): HasMany
+    public function customer(): HasOne
     {
-        if ($this->customer_type)
-        return $this->hasMany(CrmDealAccountingDocument::class, 'crm_deal_id')->orderBy('created_at');
+        return $this->hasOne(CrmEntity::class, 'id', 'customer_id');
     }
 }

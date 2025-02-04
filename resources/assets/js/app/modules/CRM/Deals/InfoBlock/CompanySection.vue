@@ -8,7 +8,7 @@
       <div class="col-span-1 text-gray-400">БИК</div>
       <div class="col-span-2">
         <yo-input
-          v-model="deal.company.entity.bank_bik"
+          v-model="deal.company.entity.bankBik"
           placeholder="БИК банка"
           @change="loadBankByBik"
         />
@@ -16,14 +16,14 @@
       <div class="col-span-1 text-gray-400">Расчетный счет</div>
       <div class="col-span-2">
         <yo-input
-          v-model="deal.company.entity.bank_account_number"
+          v-model="deal.company.entity.bankAccountNumber"
           placeholder="Расчетный счет"
         />
       </div>
       <div class="col-span-1 text-gray-400">Банк</div>
       <div class="col-span-2">
         <yo-input
-          v-model="deal.company.entity.bank_name"
+          v-model="deal.company.entity.bankName"
           :disabled="true"
           placeholder="Банк"
         />
@@ -31,7 +31,7 @@
       <div class="col-span-1 text-gray-400">Корреспондентский счет</div>
       <div class="col-span-2">
         <yo-input
-          v-model="deal.company.entity.bank_correspondent_account"
+          v-model="deal.company.entity.bankCorrespondentAccount"
           :disabled="true"
           placeholder="Корреспондентский счет"
         />
@@ -44,21 +44,21 @@
       <div class="col-span-1 text-gray-400">Фамилия</div>
       <div class="col-span-2">
         <yo-input
-          v-model="deal.company.entity.director.last_name"
+          v-model="deal.company.entity.director.lastName"
           placeholder="Фамилия"
         />
       </div>
       <div class="col-span-1 text-gray-400">Имя</div>
       <div class="col-span-2">
         <yo-input
-          v-model="deal.company.entity.director.first_name"
+          v-model="deal.company.entity.director.firstName"
           placeholder="Имя"
         />
       </div>
       <div class="col-span-1 text-gray-400">Отчество</div>
       <div class="col-span-2">
         <yo-input
-          v-model="deal.company.entity.director.middle_name"
+          v-model="deal.company.entity.director.middleName"
           placeholder="Отчество"
         />
       </div>
@@ -72,7 +72,7 @@
       <div class="col-span-1 text-gray-400">Документ, подтверждающий полномочия</div>
       <div class="col-span-2">
         <yo-input
-          v-model="deal.company.entity.director.power_document"
+          v-model="deal.company.entity.director.powerDocument"
           placeholder="Документ, подтверждающий полномочия"
         />
       </div>
@@ -203,15 +203,15 @@ export default {
     loadBankByBik() {
       this.deal.company.entity = {
         ...this.deal.company.entity,
-        bank_name: null,
-        bank_correspondent_account: null,
+        bankName: null,
+        bankCorrespondentAccount: null,
       }
       this.$loader.show();
-      this.$server.get('/bik/load?bik=' + this.deal.company.entity.bank_bik).then(response => {
+      this.$server.get('/bik/load?bik=' + this.deal.company.entity.bankBik).then(response => {
         this.deal.company.entity = {
           ...this.deal.company.entity,
-          bank_name: response.data.data.name,
-          bank_correspondent_account: response.data.data.ks,
+          bankName: response.data.data.name,
+          bankCorrespondentAccount: response.data.data.ks,
         }
       }).finally(() => this.$loader.hide());
     },

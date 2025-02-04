@@ -80,6 +80,7 @@ export default {
   },
   created() {
     this.timeSpentInSeconds = this.task.timeSpentInSeconds
+    this.tick()
   },
   filters: {
     stopwatch

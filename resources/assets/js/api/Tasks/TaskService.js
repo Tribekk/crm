@@ -87,18 +87,6 @@ export default class TaskService {
     })
   }
 
-  static async getTasksAsResponsible(filter, page, limit, sort) {
-    return await Server.getSerializer('/tasks/my/as-responsible', {filter, page, limit, sort}).then(response => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
-  static async getTasksAsAuthor(filter, page, limit, sort) {
-    return await Server.getSerializer('/tasks/my/as-author', {filter, page, limit, sort}).then(response => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
   static async getNonViewedTasks() {
     return await Server.get('/tasks/non-viewed').then(response => {
       return Promise.resolve(response.data.data);

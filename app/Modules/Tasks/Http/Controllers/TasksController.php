@@ -12,8 +12,6 @@ use App\Modules\Tasks\Http\Requests\ChangeResponsibleUserRequest;
 use App\Modules\Tasks\Http\Requests\ChangeTaskTypeRequest;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
 use App\Modules\Tasks\Http\Requests\FinishTaskRequest;
-use App\Modules\Tasks\Http\Requests\GetListAsAuthorRequest;
-use App\Modules\Tasks\Http\Requests\GetListAsResponsibleRequest;
 use App\Modules\Tasks\Http\Requests\GetTaskListRequest;
 use App\Modules\Tasks\Http\Requests\PauseTaskRequest;
 use App\Modules\Tasks\Http\Requests\ReturnTaskRequest;
@@ -35,21 +33,6 @@ class TasksController extends Controller
     public function list(GetTaskListRequest $request, TaskListRepository $repository): JsonResponse
     {
         $list = $repository->allByCriteria($request->transform());
-
-        return ApiResponse::success(new TaskListCollection($list));
-    }
-
-    public function listAsResponsible(GetListAsResponsibleRequest $request, TaskListRepository $repository): JsonResponse
-    {
-        $list = $repository->allByCriteria($request->transform());
-
-        return ApiResponse::success(new TaskListCollection($list));
-    }
-
-    public function listAsAuthor(GetListAsAuthorRequest $request, TaskListRepository $repository): JsonResponse
-    {
-        $list = $repository->allByCriteria($request->transform());
-
         return ApiResponse::success(new TaskListCollection($list));
     }
 

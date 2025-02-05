@@ -13,11 +13,17 @@ class TaskListRepository extends RawAbstract
     public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator
     {
         return $this->allBuilder()
-            ->when($criteria->responsibleId, function (Builder $builder) use ($criteria) {
-                $builder->where('responsible_users.id', $criteria->responsibleId);
+            ->when($criteria->filter->search, function (Builder $builder) use ($criteria) {
+                $builder->where(function (\Illuminate\Contracts\Database\Query\Builder $query) use ($criteria) {
+                    $query->where('tasks.title', 'ilike', "%{$criteria->filter->search}%");
+                    $query->orWhere('tasks.message', 'ilike', "%{$criteria->filter->search}%");
+                });
             })
-            ->when($criteria->authorId, function (Builder $builder) use ($criteria) {
-                $builder->where('authors.id', $criteria->authorId);
+            ->when($criteria->filter->responsibleId, function (Builder $builder) use ($criteria) {
+                $builder->where('responsible_users.id', $criteria->filter->responsibleId);
+            })
+            ->when($criteria->filter->authorId, function (Builder $builder) use ($criteria) {
+                $builder->where('authors.id', $criteria->filter->authorId);
             })
             ->when($criteria->filter->closed24 ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.status', TaskStatus::FINISHED);

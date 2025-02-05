@@ -121,23 +121,13 @@ class LeadSync extends Command
 
             if (!$deal) {
                 $company = $this->getOrCreateCompany($lead->_embedded->companies[0]->id ?? null);
-                if (!$company) {
-                    Log::info('EMPTY COMPANY: ' . $lead->id);
-                    continue;
-                }
                 $deal = new CrmDeal();
-                $deal->company_id = $company->id;
+                $deal->company_id = $company->id ?? null;
                 $deal->customer_type = DealCustomerType::CLIENT->value;
-                $deal->customer_id = $company->entity->id;
+                $deal->customer_id = $company->entity->id ?? null;
             } else {
                 if ($deal->amo_crm_updated_at && $updatedAt->equalTo($deal->amo_crm_updated_at)) {
                     $this->comments($deal, $lead);
-                    Log::info('NOT UPDATED: ' . $lead->id, [
-                        'amo' => $updatedAt->format('Y.m.d H:i:s'),
-                        'local' => $deal->amo_crm_updated_at,
-                        'deal' => $deal,
-                        'lead' => $lead,
-                    ]);
                     continue;
                 }
             }

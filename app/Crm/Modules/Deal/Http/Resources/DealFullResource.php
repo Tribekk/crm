@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Deal\Http\Resources;
 
+use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmEntity;
 use App\Models\Department;
@@ -36,7 +37,7 @@ class DealFullResource extends JsonResource
             'state' => $this->deal->state,
             'hasBeenInAnalytics' => $this->deal->has_been_in_analytics,
             'createdAt' => $this->deal->created_at,
-            'company' => new CompanyFullResource($this->deal->company),
+            'company' => new CompanyFullResource($this->deal->company ?? new CrmCompany()),
             'board' => new BoardResource($this->deal->board),
             'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
             'manager' => new DealUserResource($this->deal->manager ?? new User()),
@@ -52,7 +53,7 @@ class DealFullResource extends JsonResource
             'beneficiaryInn' => $this->deal->beneficiary->inn ?? null,
             'procurementObject' => $this->deal->procurement_object,
             'customerType' => $this->deal->customer_type,
-            'customer' => EntityFullResource::make($this->deal->customer),
+            'customer' => EntityFullResource::make($this->deal->customer ?? new CrmEntity()),
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

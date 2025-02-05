@@ -11,6 +11,7 @@ class GetTaskListRequest extends TransformableRequest
     {
         return [
             'filter' => ['nullable', 'array'],
+            'filter.search' => ['nullable', 'string'],
             'filter.status' => ['nullable', 'string'],
             'filter.closed24' => ['nullable', 'boolean'],
             'filter.createdAt.from' => ['nullable', 'date'],
@@ -26,6 +27,8 @@ class GetTaskListRequest extends TransformableRequest
             'filter.text' => ['nullable', 'string'],
             'filter.type' => ['nullable', 'string'],
             'filter.viewed' => ['nullable', 'boolean'],
+            'filter.iAmAuthor' => ['nullable', 'boolean'],
+            'filter.iAmResponsible' => ['nullable', 'boolean'],
             'sort.direction' => ['nullable', 'string'],
             'sort.column' => ['nullable', 'string'],
             'page' => ['nullable', 'integer', 'min:1'],
@@ -40,9 +43,15 @@ class GetTaskListRequest extends TransformableRequest
 
     protected function prepareForValidation(): void
     {
+        $responsibleId = ($this->filter['iAmResponsible'] ?? null) === 'true' ? $this->user()->id : null;
+        $authorId = ($this->filter['iAmAuthor'] ?? null) === 'true' ? $this->user()->id : null;
         $this->merge([
             'filter' => array_merge($this->filter ?? [], [
-                'closed24' => ($this->filter['closed24'] ?? null) === 'true'
+                'closed24' => ($this->filter['closed24'] ?? null) === 'true',
+                'iAmAuthor' => ($this->filter['iAmAuthor'] ?? null) === 'true',
+                'iAmResponsible' => ($this->filter['iAmResponsible'] ?? null) === 'true',
+                'responsibleId' => $responsibleId,
+                'authorId' => $authorId,
             ])
         ]);
     }

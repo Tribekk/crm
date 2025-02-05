@@ -216,9 +216,9 @@ class DealRepository extends AbstractRepository
     {
         # TODO: можно оптимизировать и сделать один запрос
         $events = $deal->events
-            ->merge($deal->company->events)
-            ->merge($deal->company->entity->events)
-            ->merge($deal->comments()->with('user')->get());
+            ->merge($deal->company->events ?? new Collection())
+            ->merge($deal->company->entity->events ?? new Collection())
+            ->merge($deal->comments()->with('user')->get() ?? new Collection());
 
         $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
 

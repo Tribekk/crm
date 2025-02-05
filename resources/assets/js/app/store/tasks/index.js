@@ -21,7 +21,6 @@ const getDefaultState = () => {
     typesById: {},
     assignableUsers: [],
     viewType: 'list',
-    listType: 'all',
   }
 }
 
@@ -41,7 +40,6 @@ export default {
     titleById: state => id => state.typesById[id].title,
     assignableUsers: state => state.assignableUsers,
     viewType: state => state.viewType,
-    listType: state => state.listType,
   },
   mutations: {
     fillTasks: (state, payload) => {
@@ -61,25 +59,11 @@ export default {
     fillPage: (state, payload) => state.pagination.page = payload,
     fillIsTaskListLoading: (state, payload) => state.isTaskListLoading = payload,
     fillViewType: (state, payload) => state.viewType = payload,
-    fillListType: (state, payload) => state.listType = payload,
     prepareCriteriaForCalendarView: state => {
       delete state.filter.createdAt
       delete state.filter.finishDate
-
       state.sort.direction = 'asc'
-
       state.pagination.itemsPerPage = null
-    },
-    prepareCriteriaForListView: state => {
-      state.sort.direction = 'desc'
-      state.pagination.itemsPerPage = 10
-    },
-    prepareCriteriaForListType: (state, type) => {
-      if (type === 'asResponsible') {
-        delete state.filter.responsibleFio
-      } else if (type === 'asAuthor') {
-        delete state.filter.authorFio
-      }
     },
     reset: state => Object.assign(state, getDefaultState()),
   },
@@ -90,40 +74,12 @@ export default {
     loadAssignableUsers({commit}) {
       return ApiUserService.getAssignableUsers().then(users => commit('fillAssignableUsers', users))
     },
-    loadTasks({commit, getters, dispatch}) {
-      commit('prepareCriteriaForListType', getters.listType)
-
+    loadTasks({commit, getters}) {
       if (getters.viewType === 'calendar-month') {
         commit('prepareCriteriaForCalendarView')
-      } else {
-        commit('prepareCriteriaForListType')
       }
-
-      if (getters.listType === 'asResponsible') {
-        dispatch('loadTasksAsResponsible')
-      } else if (getters.listType === 'asAuthor') {
-        dispatch('loadTasksAsAuthor')
-      } else {
-        dispatch('loadAllTasks')
-      }
-    },
-    loadAllTasks({commit, state}) {
       commit('fillIsTaskListLoading', true)
       return TaskService.getTasks(state.filter, state.pagination.page, state.pagination.itemsPerPage, state.sort).then(response => {
-        commit('fillTasks', response.items)
-        commit('fillPagination', response)
-      }).finally(() => commit('fillIsTaskListLoading', false))
-    },
-    loadTasksAsResponsible({commit, state}) {
-      commit('fillIsTaskListLoading', true)
-      return TaskService.getTasksAsResponsible(state.filter, state.pagination.page, state.pagination.itemsPerPage, state.sort).then(response => {
-        commit('fillTasks', response.items)
-        commit('fillPagination', response)
-      }).finally(() => commit('fillIsTaskListLoading', false))
-    },
-    loadTasksAsAuthor({commit, state}) {
-      commit('fillIsTaskListLoading', true)
-      return TaskService.getTasksAsAuthor(state.filter, state.pagination.page, state.pagination.itemsPerPage, state.sort).then(response => {
         commit('fillTasks', response.items)
         commit('fillPagination', response)
       }).finally(() => commit('fillIsTaskListLoading', false))

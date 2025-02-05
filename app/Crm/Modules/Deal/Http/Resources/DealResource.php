@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Deal\Http\Resources;
 
+use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
 use App\Models\Department;
 use App\Models\User;
@@ -34,7 +35,7 @@ class DealResource extends JsonResource
             'hasBeenInAnalytics' => $this->deal->has_been_in_analytics,
             'refusalReason' => $this->deal->refusal_reason,
             'state' => $this->deal->state,
-            'company' => new CompanyResource($this->deal->company),
+            'company' => new CompanyResource($this->deal->company ?? new CrmCompany()),
             'board' => new BoardResource($this->deal->board),
             'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
             'tasks' => DealTaskResource::collection($this->deal->tasks),

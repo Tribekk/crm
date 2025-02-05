@@ -98,10 +98,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::prefix('tasks')->name('tasks.')->group(function () {
         Route::get('', [TasksController::class, 'list'])->name('list');
-        Route::prefix('my')->name('my.')->group(function () {
-            Route::get('as-responsible', [TasksController::class, 'listAsResponsible'])->name('as-responsible');
-            Route::get('as-author', [TasksController::class, 'listAsAuthor'])->name('as-author');
-        });
         Route::get('non-viewed', [TasksController::class, 'getNonViewedTasks'])->name('show.non-viewed');
     });
     Route::prefix('task')->name('task.')->group(function () {

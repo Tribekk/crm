@@ -396,6 +396,7 @@
   .btn:not(:last-child) {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
+    border-right-width: 0;
   }
 
   .btn:not(:first-child) {

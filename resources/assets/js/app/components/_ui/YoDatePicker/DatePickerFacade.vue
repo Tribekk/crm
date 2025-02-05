@@ -12,6 +12,7 @@
     :placeholder="placeholder"
     :range="range"
     :readonly="readonly"
+    :position="position"
     @blur="() => $emit('blur')"
     @focus="() => $emit('focus')"
   />
@@ -55,17 +56,10 @@ export default {
       type: String | Date,
       default: '',
     },
-    /**
-     * Минимально возможная дата
-     */
     minDate: {
       type: String | Date,
       default: '',
     },
-
-    /**
-     * Максимально возможная дата
-     */
     maxDate: {
       type: String | Date,
       default: '',
@@ -78,31 +72,24 @@ export default {
       type: String,
       default: 'Выберите дату',
     },
-
-    /**
-     * Формат даты
-     */
     format: {
       type: String,
       default: 'YYYY-MM-DD',
     },
-
     name: {
       type: String,
       default: '',
     },
-    /**
-     * Допустимая дата для выбора, относительно текущей
-     *
-     * При 2 указание 5 дней, для выбора будут доступны даты -5 дней от текущей и +5 в другую сторону
-     */
     range: {
       type: Number,
       default: null,
     },
-    // событие на click
     onClick: {
       type: Function,
+    },
+    position: {
+      type: String,
+      default: 'auto',
     },
   },
   data() {

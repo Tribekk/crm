@@ -10,7 +10,7 @@ class EntrySourceTypeDealsRepository extends GroupByDepartmentsRepository
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum
             FROM crm_deals
-            WHERE source_type = 'ENTRY' AND created_at >= :from AND created_at <= :to
+            WHERE source_type = 'ENTRY' AND client_type = 'NEW_CLIENT' AND created_at >= :from AND created_at <= :to
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_robot as (
@@ -19,7 +19,7 @@ class EntrySourceTypeDealsRepository extends GroupByDepartmentsRepository
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum
             FROM crm_deals
-            WHERE source_type = 'ENTRY' AND created_at >= :from AND created_at <= :to AND source_channel = 'ROBOT'
+            WHERE source_type = 'ENTRY' AND client_type = 'NEW_CLIENT' AND created_at >= :from AND created_at <= :to AND source_channel = 'ROBOT'
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_manager as (
@@ -28,7 +28,7 @@ class EntrySourceTypeDealsRepository extends GroupByDepartmentsRepository
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum
             FROM crm_deals
-            WHERE source_type = 'ENTRY' AND created_at >= :from AND created_at <= :to AND source_channel = 'MANAGER'
+            WHERE source_type = 'ENTRY' AND client_type = 'NEW_CLIENT' AND created_at >= :from AND created_at <= :to AND source_channel = 'MANAGER'
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_paid as (
@@ -39,7 +39,7 @@ class EntrySourceTypeDealsRepository extends GroupByDepartmentsRepository
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
             LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-            WHERE source_type = 'ENTRY' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID'
+            WHERE source_type = 'ENTRY' AND client_type = 'NEW_CLIENT' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID'
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_paid_new_returned_client as (
@@ -50,7 +50,7 @@ class EntrySourceTypeDealsRepository extends GroupByDepartmentsRepository
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
             LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-            WHERE source_type = 'ENTRY' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID' AND client_type IN ('NEW_CLIENT', 'RETURNED_CLIENT')
+            WHERE source_type = 'ENTRY' AND client_type = 'NEW_CLIENT' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID' AND client_type IN ('NEW_CLIENT', 'RETURNED_CLIENT')
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_paid_payment_performed as (
@@ -61,7 +61,7 @@ class EntrySourceTypeDealsRepository extends GroupByDepartmentsRepository
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
             LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-            WHERE source_type = 'ENTRY' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID' AND client_type = 'PAYMENT_PERFORMED'
+            WHERE source_type = 'ENTRY' AND client_type = 'NEW_CLIENT' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID' AND client_type = 'PAYMENT_PERFORMED'
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         )

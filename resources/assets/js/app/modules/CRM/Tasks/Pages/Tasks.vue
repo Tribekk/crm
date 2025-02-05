@@ -19,7 +19,7 @@
             :disabled="isTaskListLoading"
             autocomplete="off"
             class="form-control w-full box _md_small mr-2"
-            placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
+            placeholder="Быстрый поиск по тексту или заголовку задачи"
             type="text"
             @input="searchFilterChange"
           >

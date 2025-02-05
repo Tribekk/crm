@@ -86,7 +86,15 @@
       />
     </div>
 
-    <div class="mt-4">
+    <div v-if="isEmpty" class="alert alert-secondary mt-4">
+      Не найдено ни одной задачи для заданных параметров фильтрации. Вы можете
+      <yo-button
+        class="btn btn-sm mx-2"
+        label="очистить фильтр"
+        @click="filterClear"
+      />
+    </div>
+    <div v-else class="mt-4">
       <list v-if="isListView"/>
       <calendar-month v-if="isMonthCalendarView"/>
     </div>
@@ -136,6 +144,9 @@ export default {
       typesForSelect: 'tasks/typesForSelect',
       viewType: 'tasks/viewType',
     }),
+    isEmpty() {
+      return this.tasks.length === 0;
+    },
     query() {
       return this.$route.query
     },
@@ -300,6 +311,21 @@ export default {
     createdAtFilterChange(value) {
       localStorage.setItem('crm.tasks.createdAtFilter', JSON.stringify(value));
       this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
+      this.loadTasksDebounced();
+    },
+    filterClear() {
+      this.searchFilter = null;
+      this.iAmResponsibleFilter = false;
+      this.iAmAuthorFilter = false;
+      this.createdAtFilter = {
+        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
+        to: moment(new Date()).format('YYYY-MM-DD'),
+      };
+      localStorage.removeItem('crm.tasks.searchFilter');
+      localStorage.removeItem('crm.tasks.iAmResponsibleFilter');
+      localStorage.removeItem('crm.tasks.iAmAuthorFilter');
+      localStorage.removeItem('crm.tasks.createdAtFilter');
+      this.fillFilter({})
       this.loadTasksDebounced();
     },
     showAddTaskModal() {

@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\DB;
 class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
 {
     protected string $selectWith = "WITH deals as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum) as exec_sum,
                    SUM(crm_deals.credit_sum) as credit_sum,
@@ -20,8 +20,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_new_client as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum) as exec_sum,
                    SUM(crm_deals.credit_sum) as credit_sum,
@@ -32,8 +32,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_returned_client as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum) as exec_sum,
                    SUM(crm_deals.credit_sum) as credit_sum,
@@ -44,8 +44,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_payment_performed as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum) as exec_sum,
                    SUM(crm_deals.credit_sum) as credit_sum,
@@ -56,8 +56,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_fz_44_615 as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -66,8 +66,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_fz_223 as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -76,8 +76,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_kbg as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -86,8 +86,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_credit as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -96,8 +96,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_tz as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -106,8 +106,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_agents as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -116,8 +116,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_direct as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -126,8 +126,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_entry as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -136,8 +136,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_cold_deal as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -146,8 +146,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_ts as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -156,8 +156,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_recommendations as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -166,8 +166,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_up_to_1_m as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -176,8 +176,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_up_to_10_m as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -186,8 +186,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_up_to_30_m as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -196,8 +196,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_up_to_50_m as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
@@ -206,8 +206,8 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_more_than_50_m as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals

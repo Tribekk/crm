@@ -109,6 +109,12 @@ class DealRepository extends AbstractRepository
         if (!empty($filter['departments'])) {
             $builder->whereIn('crm_deals.department_id', $filter['departments']);
         }
+        if (!empty($filter['paid_for']['from'] ?? null)) {
+            $builder->whereDate('crm_deals.paid_for', '>=', $filter['paid_for']['from']);
+        }
+        if (!empty($filter['paid_for']['to'] ?? null)) {
+            $builder->whereDate('crm_deals.paid_for', '<=', $filter['paid_for']['to']);
+        }
         if (!empty($filter['task_closed_at']['from'] ?? null)) {
             $builder->whereHas('tasks', function (Builder $query) use ($filter) {
                 $query->whereDate('finish_date', '>=', $filter['task_closed_at']['from']);

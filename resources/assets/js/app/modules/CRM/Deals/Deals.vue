@@ -191,6 +191,7 @@ export default {
         responsible: {label: 'Ответственный', value: 'responsible'},
         sum_from: {label: 'Сумма (руб.), от', value: 'sum_from', type: 'price'},
         sum_to: {label: 'Сумма (руб.), до', value: 'sum_to', type: 'price'},
+        paid_for: {label: 'Сделка оплачена', value: 'paid_for', type: 'date-range'},
         task_closed_at: {label: 'Задача закрыта', value: 'task_closed_at', type: 'date-range'},
         task_author: {label: 'Менеджер по задаче', value: 'task_author', type: 'multiselect', options: []},
       },

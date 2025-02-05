@@ -2,6 +2,8 @@
 
 namespace App\Crm\Enums;
 
+use App\Models\User;
+
 class AmoCrmMapper
 {
     /**
@@ -54,7 +56,7 @@ class AmoCrmMapper
     /**
      * @param string|null $name
      *
-     * @return DealProductType
+     * @return DealProductType|null
      */
     public static function getProductType(?string $name): DealProductType|null
     {
@@ -84,5 +86,19 @@ class AmoCrmMapper
             'ТС' => DealSourceType::TS,
             default => null
         };
+    }
+
+    public static function getUser(?string $fio): User|null
+    {
+        $email = match ($fio) {
+            'Миша Немченко' => 'mike.nemchenko@mail.ru',
+            'Миша Тришин' => 'trishin2702@gmail.com',
+            'Морозова Даша' => 'Morozkodawa@yandex.ru',
+            'Мотитвина Анна' => 'molitvina.anna@yandex.ru',
+            'Никита Иванков' => 'nivankov285@gmail.com',
+            'Тиымкив Эльдар' => 't.eldarrr@gmail.com',
+            default => null
+        };
+        return $email ? User::where('email', $email)->first() : null;
     }
 }

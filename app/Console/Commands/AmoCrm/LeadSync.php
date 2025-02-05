@@ -431,12 +431,12 @@ class LeadSync extends Command
         if (!$value) {
             return null;
         }
-        $name = FormatterHelper::getFioClient($value);
-        $user = User::where('last_name', $name['lastName'])->where('first_name', $name['firstName'])->first();
+        $user = AmoCrmMapper::getUser($value);
         if ($user) {
             return $user->id;
         }
-        $user = AmoCrmMapper::getUser($value);
+        $name = FormatterHelper::getFioClient($value);
+        $user = User::where('last_name', $name['lastName'])->where('first_name', $name['firstName'])->first();
         if ($user) {
             return $user->id;
         }

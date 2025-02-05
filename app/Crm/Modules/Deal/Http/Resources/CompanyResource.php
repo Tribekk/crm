@@ -3,6 +3,7 @@
 namespace App\Crm\Modules\Deal\Http\Resources;
 
 use App\Crm\Models\CrmCompany;
+use App\Crm\Models\CrmEntity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -19,7 +20,7 @@ class CompanyResource extends JsonResource
     {
         return [
             'id' => $this->company->id,
-            'entity' => new EntityResource($this->company->entity),
+            'entity' => new EntityResource($this->company->entity ?? new CrmEntity()),
         ];
     }
 }

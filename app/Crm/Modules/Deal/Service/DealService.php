@@ -161,7 +161,9 @@ readonly class DealService
      */
     private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
-        $company = $this->companyService->updateOrCreate($dto->toSaveCompanyDto());
+        if ($companyDto = $dto->toSaveCompanyDto()) {
+            $company = $this->companyService->updateOrCreate($companyDto);
+        }
 
         $deal = DealStateService::stateUpdate($deal, $dto);
 
@@ -176,7 +178,7 @@ readonly class DealService
         $deal->profile_type = $dto->profileType;
         $deal->refusal_reason = $dto->refusalReason;
         $deal->board_id = $dto->board->id;
-        $deal->company_id = $company->id;
+        $deal->company_id = $company->id ?? null;
         if ($dto->beneficiaryInn !== ($deal->beneficiary->inn ?? null)) {
             $beneficiary = $this->beneficiaryService->create($dto->beneficiaryInn);
             $deal->beneficiary_id = $beneficiary->id;
@@ -204,7 +206,7 @@ readonly class DealService
     {
         $deal->customer_type = $dto->customerType ?? DealCustomerType::CLIENT->value;
         if ($deal->customer_type === DealCustomerType::CLIENT->value) {
-            $deal->customer_id = $deal->company->entity_id;
+            $deal->customer_id = $deal->company->entity_id ?? null;
             return $deal;
         }
         if ($deal->customer_type === DealCustomerType::AGENT->value) {
@@ -213,7 +215,7 @@ readonly class DealService
                 return $deal;
             }
             $deal->customer_type = DealCustomerType::CLIENT->value;
-            $deal->customer_id = $deal->company->entity_id;
+            $deal->customer_id = $deal->company->entity_id ?? null;
             return $deal;
         }
         $customer = $this->customerService->updateOrCreate($dto->toSaveCustomerDto());

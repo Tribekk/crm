@@ -40,8 +40,11 @@ class SaveDealDto implements Arrayable
     public ?string $customerType = null;
     public Entity $customer;
 
-    public function toSaveCompanyDto(): SaveCompanyDto
+    public function toSaveCompanyDto(): SaveCompanyDto|null
     {
+        if (empty($this->company->entity->inn ?? null)) {
+            return null;
+        }
         $dto = new SaveCompanyDto();
 
         $dto->inn = $this->company->entity->inn;

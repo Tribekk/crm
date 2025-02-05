@@ -97,6 +97,9 @@ class AmoCrmMapper
             'Мотитвина Анна' => 'molitvina.anna@yandex.ru',
             'Никита Иванков' => 'nivankov285@gmail.com',
             'Тиымкив Эльдар' => 't.eldarrr@gmail.com',
+            // ---
+            'Саша Жук' => 'fkc.aleksander@mail.ru',
+            'Дурядко Валерия' => 'Valeriya.d88@mail.ru',
             default => null
         };
         return $email ? User::where('email', $email)->first() : null;

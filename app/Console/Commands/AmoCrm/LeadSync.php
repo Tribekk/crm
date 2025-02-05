@@ -30,6 +30,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Ramsey\Uuid\Uuid;
 
 /**
  * Class SendingMessages
@@ -440,17 +441,12 @@ class LeadSync extends Command
             return $user->id;
         }
 
-        $count = User::where('email', 'like', '%manager-%')::count() + 1;
-        do {
-            $email = "manager-{$count}@temp.ru";
-            $existingUser = User::where('email', $email)->first();
-            $count++;
-        } while ($existingUser);
+        $hash = Uuid::uuid7()->toString();
         $user = new User();
         $user->fio = $value;
         $user->last_name = $name['lastName'];
         $user->first_name = $name['firstName'];
-        $user->email = $email;
+        $user->email = "manager-{$hash}@temp.ru";
         $user->type = UserTypeEnum::TYPE_EMPLOYEE;
         $user->password = Hash::make('pHl?k9U1!f4A');
         $user->save();

@@ -433,15 +433,23 @@ class LeadSync extends Command
         $name = FormatterHelper::getFioClient($value);
         $user = User::where('last_name', $name['lastName'])->where('first_name', $name['firstName'])->first();
         if (!$user) {
-            $count = User::count() + 1;
+            $count = User::where('email', 'like', '%manager-%')::count() + 1;
+            do {
+                $email = "manager-{$count}@temp.ru";
+                $existingUser = User::where('email', $email)->first();
+                $count++;
+            } while ($existingUser);
             $user = new User();
             $user->fio = $value;
             $user->last_name = $name['lastName'];
             $user->first_name = $name['firstName'];
-            $user->email = "user-{$count}@temp.ru";
+            $user->email = $email;
             $user->type = UserTypeEnum::TYPE_EMPLOYEE;
             $user->password = Hash::make('pHl?k9U1!f4A');
             $user->save();
+            Log::info('NEW MANAGER' . PHP_EOL, [
+                'user' => $user
+            ]);
         }
         return $user->id;
     }

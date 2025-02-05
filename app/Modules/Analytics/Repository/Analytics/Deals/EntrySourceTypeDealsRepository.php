@@ -5,58 +5,64 @@ namespace App\Modules\Analytics\Repository\Analytics\Deals;
 class EntrySourceTypeDealsRepository extends GroupByDepartmentsRepository
 {
     protected string $selectWith = "WITH deals as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum
             FROM crm_deals
             WHERE source_type = 'ENTRY' AND created_at >= :from AND created_at <= :to
+                AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_robot as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum
             FROM crm_deals
             WHERE source_type = 'ENTRY' AND created_at >= :from AND created_at <= :to AND source_channel = 'ROBOT'
+                AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_manager as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum
             FROM crm_deals
             WHERE source_type = 'ENTRY' AND created_at >= :from AND created_at <= :to AND source_channel = 'MANAGER'
+                AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_paid as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
             LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             WHERE source_type = 'ENTRY' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID'
+                AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_paid_new_returned_client as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
             LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             WHERE source_type = 'ENTRY' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID' AND client_type IN ('NEW_CLIENT', 'RETURNED_CLIENT')
+                AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         ), deals_paid_payment_performed as (
-            SELECT (CASE WHEN crm_deals.manager_user_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.manager_user_id END) as manager_id,
-                   (CASE WHEN crm_deals.department_id IS NULL THEN '00000000-0000-0000-0000-000000000000'::uuid ELSE crm_deals.department_id END) as department_id,
+            SELECT crm_deals.manager_user_id as manager_id,
+                   crm_deals.department_id as department_id,
                    COUNT(crm_deals.id) as count,
                    SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_credit_sum,
                    SUM(crm_deal_commissions.budget_company) as budget_company
             FROM crm_deals
             LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             WHERE source_type = 'ENTRY' AND paid_for >= :from AND paid_for <= :to AND state = 'PAID' AND client_type = 'PAYMENT_PERFORMED'
+                AND crm_deals.manager_user_id IS NOT NULL AND crm_deals.department_id IS NOT NULL
             GROUP BY crm_deals.manager_user_id, crm_deals.department_id
         )
     ";

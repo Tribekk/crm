@@ -27,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 
 /**
@@ -87,6 +88,7 @@ class CrmDeal extends Model implements EventableInterface
     use Eventable;
     use Commentable;
     use Taskable;
+    use SoftDeletes;
 
     protected $guarded = ['id'];
 

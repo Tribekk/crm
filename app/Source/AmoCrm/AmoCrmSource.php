@@ -400,24 +400,41 @@ class AmoCrmSource
     }
 
     /**
-     * @param string|int $companyId
+     * @param int $companyId
      *
-     * @return array|null
+     * @return array
      */
-    public function getTasksByCompany(string|int $companyId): ?array
+    public function getTasksByCompany(int $companyId): array
     {
         $tasks = $this->sendGetRequests(
             "/api/v4/tasks",
             [
                 'filter' => [
+                    'entity_type' => 'companies',
                     'entity_id' => $companyId,
                 ],
             ]
         );
-        if (empty($tasks)) {
-            return null;
-        }
-        return $tasks->_embedded->tasks ?? [];
+        return empty($tasks) ? [] : $tasks->_embedded->tasks ?? [];
+    }
+
+    /**
+     * @param int $leadId
+     *
+     * @return array
+     */
+    public function getTasksByLead(int $leadId): array
+    {
+        $tasks = $this->sendGetRequests(
+            "/api/v4/tasks",
+            [
+                'filter' => [
+                    'entity_type' => 'leads',
+                    'entity_id' => $leadId,
+                ],
+            ]
+        );
+        return empty($tasks) ? [] : $tasks->_embedded->tasks ?? [];
     }
 
     /**

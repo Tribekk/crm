@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands\AmoCrm\Dto;
+namespace Modules\AmoCrmSync\Dto;
 
 use App\Crm\Enums\DealCustomerType;
 use App\Models\Base\Traits\ArrayableDTO;

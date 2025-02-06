@@ -1,60 +1,41 @@
 <?php
 
-namespace App\Console\Commands\AmoCrm;
+namespace Modules\AmoCrmSync;
 
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Source\AmoCrm\AmoCrmSource;
-use App\Source\Broker\BrokerSource;
 use Carbon\Carbon;
-use Exception;
-use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Class SendingMessages
+ * Class DeletedLeadSyncService
  *
- * @package App\Console\Commands
+ * @package Modules\AmoCrmSync
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */
-class DeletedLeadSync extends Command
+class DeletedLeadSyncService
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'amo-crm-lead-deleted-sync {from?} {to?}';
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Синхронизация удаленных лидов';
     private AmoCrmSource $source;
     private DealRepository $repository;
 
-    /**
-     * Execute the console command.
-     */
-    public function handle(): void
+    public function __construct(private readonly Carbon $from, private readonly Carbon $to)
     {
-        try {
-            $this->source = new AmoCrmSource();
-            $this->repository = new DealRepository();
-        } catch (Exception $exception) {
-            return;
-        }
+        $this->source = new AmoCrmSource();
+        $this->repository = new DealRepository();
+    }
 
-        $from = $this->argument('from') ? Carbon::parse($this->argument('from')) : Carbon::now()->addMonths(-1);
-        $to = $this->argument('to') ? Carbon::parse($this->argument('to')) : Carbon::now();
-
+    /**
+     * @return void
+     */
+    public function start(): void
+    {
         $page = 1;
         do {
             $response = $this->source->getLeads([
-                'filter' => ['created_at' => ['from' => $from->timestamp, 'to' => $to->timestamp]],
+                'filter' => ['created_at' => ['from' => $this->from->timestamp, 'to' => $this->to->timestamp]],
                 'order' => ['created_at' => ['desc']],
                 'page' => $page,
                 'with' => 'only_deleted'

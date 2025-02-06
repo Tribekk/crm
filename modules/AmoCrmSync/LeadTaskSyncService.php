@@ -94,7 +94,7 @@ class LeadTaskSyncService
         $comment = CrmComment::where('message', $dto->comment)
             ->where('commentable_type', Task::class)
             ->where('commentable_id', $task->id)
-            ->forst();
+            ->first();
         if ($comment) {
             return;
         }

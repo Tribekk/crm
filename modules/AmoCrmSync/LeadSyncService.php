@@ -47,6 +47,10 @@ class LeadSyncService
      */
     public function start(): void
     {
+        Log::channel('lead-sync')->info('----------------------------------------------------------');
+        Log::channel('lead-sync')->info('-----------------------S-T-A-R-T--------------------------');
+        Log::channel('lead-sync')->info('----------------------------------------------------------');
+
         $page = 1;
         do {
             $response = $this->source->getLeads([
@@ -64,6 +68,7 @@ class LeadSyncService
      * @param Collection $leads
      *
      * @return void
+     * @throws Exception
      */
     private function parseLeads(Collection $leads): void
     {
@@ -114,8 +119,8 @@ class LeadSyncService
             try {
                 $deal->save();
             } catch (Exception $exception) {
-                Log::error($exception->getMessage(), ['exception' => $exception]);
-                Log::error('EXCEPTION: ' . $lead->id, [
+                Log::channel('lead-sync')->channel('lead-sync')->error($exception->getMessage(), ['exception' => $exception]);
+                Log::channel('lead-sync')->error('EXCEPTION: ' . $lead->id, [
                     'lead' => $lead,
                     'deal' => $deal,
                     'dto' => $dto,
@@ -123,7 +128,7 @@ class LeadSyncService
                 continue;
             }
 
-            Log::info('SAVE: ' . $lead->id);
+            Log::channel('lead-sync')->info('SAVED: ' . $lead->id);
 
             $commission = $deal->commission;
             if (!$commission) {
@@ -152,13 +157,13 @@ class LeadSyncService
             return null;
         }
 
-        Log::info('GO: ' . $lead->id);
+        Log::channel('lead-sync')->info('GO: ' . $lead->id);
 
         $updatedAt = $lead->updated_at ? Carbon::parse($lead->updated_at) : Carbon::now();
         $createdAt = $lead->created_at ? Carbon::parse($lead->created_at) : Carbon::now();
         $responsibleUser = AmoCrmSyncHelper::getOrCreateUser($lead->responsible_user_id);
         if (!$responsibleUser) {
-            Log::info('EMPTY RESPONSIBLE USER: ' . $lead->id);
+            Log::channel('lead-sync')->info('EMPTY RESPONSIBLE USER: ' . $lead->id);
             return null;
         }
 
@@ -166,7 +171,7 @@ class LeadSyncService
         $board = $this->getOrCreateBoard($lead->pipeline_id);
         $status = AmoCrmMapper::getStatus($board->type, $lead->status_id);
         if (is_null($status)) {
-            Log::info('EMPTY STATUS: ' . $lead->id);
+            Log::channel('lead-sync')->info('EMPTY STATUS: ' . $lead->id);
             return null;
         }
         $boardType = ($status instanceof ActiveClientState) ? BoardType::ACTIVE_CLIENTS : BoardType::INACTIVE_CLIENTS;
@@ -336,7 +341,7 @@ class LeadSyncService
         $user->type = UserTypeEnum::TYPE_EMPLOYEE;
         $user->password = Hash::make('pHl?k9U1!f4A');
         $user->save();
-        Log::info('NEW MANAGER' . PHP_EOL, [
+        Log::channel('lead-sync')->info('NEW MANAGER' . PHP_EOL, [
             'user' => $user
         ]);
         return $user->id;

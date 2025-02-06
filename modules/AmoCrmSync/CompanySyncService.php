@@ -38,7 +38,7 @@ class CompanySyncService
     public function getCompany(): CrmCompany|null
     {
         if (empty($this->companyId)) {
-            Log::info('- EMPTY AMO CRM ID');
+            Log::channel('lead-sync')->info('- EMPTY AMO CRM ID');
             return null;
         }
         $company = CrmCompany::where('amo_crm_id', $this->companyId)->first();
@@ -48,7 +48,7 @@ class CompanySyncService
 
         $response = $this->source->getCompanyById($this->companyId);
         if (!$response || !($response->name ?? null)) {
-            Log::info('- EMPTY AMO CRM COMPANY');
+            Log::channel('lead-sync')->info('- EMPTY AMO CRM COMPANY');
             return null;
         }
 
@@ -142,7 +142,7 @@ class CompanySyncService
         }
 
         if (!(strlen($inn) === 10 || strlen($inn) === 12)) {
-            Log::info('- INN FAIL: ' . $this->companyId . ' | ' . strlen($inn));
+            Log::channel('lead-sync')->info('- INN FAIL: ' . $this->companyId . ' | ' . strlen($inn));
             return null;
         }
 

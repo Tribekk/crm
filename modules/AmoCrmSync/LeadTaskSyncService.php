@@ -91,6 +91,9 @@ class LeadTaskSyncService
             $task->save();
             Log::channel('lead-sync')->info('TASK UPDATED: ' . $task->id);
         }
+        if (empty($dto->comment)) {
+            return;
+        }
         $comment = CrmComment::where('message', $dto->comment)
             ->where('commentable_type', Task::class)
             ->where('commentable_id', $task->id)

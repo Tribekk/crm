@@ -3,11 +3,9 @@
     <div class="app-header-wrapper">
       <div class="app-header-block">
         <div class="app-header-content">
-          <div class="top-navbar-burger">
-            <div id="burger-menu" @click="toggleMenu">
-              <span></span>
-              <span></span>
-              <span></span>
+          <div class="top-navbar-burger p-5 mr-4">
+            <div id="burger-menu" @click="toggleMenu" v-tooltip="'Открыть меню'">
+              <i class="pi pi-ellipsis-v" />
             </div>
           </div>
           <a id="link-main" class="app-header__logo" href="/app" title="Главная страница">
@@ -29,7 +27,7 @@
           </div>
           <button
             v-tooltip="'Выйти из системы'"
-            class="ml-6 cursor-pointer"
+            class="ml-6 cursor-pointer mr-4"
             @click="logout()"
           >
             <i class="pi pi-sign-out"/>
@@ -93,16 +91,16 @@ export default {
   }
 
   &-block {
-    min-height: 64px;
+    min-height: 50px;
     background-color: #fff;
     border-bottom: 1px solid rgba(38, 38, 38, .08);
-    margin-bottom: -64px;
+    margin-bottom: -50px;
   }
 
   &-content {
     display: flex;
     align-items: center;
-    height: 63px;
+    height: 50px;
   }
 
   &__logo {
@@ -127,7 +125,7 @@ export default {
 
     img {
       width: auto;
-      height: 50px;
+      height: 32px;
       overflow: visible;
     }
   }
@@ -156,13 +154,6 @@ export default {
 }
 
 @media (min-width: 736px) and (max-width: 1359.98px) {
-  .app-header-content {
-    max-width: 90%;
-    width: 90%;
-    /*width: 608px;
-    max-width: 608px;*/
-    margin: 0 auto;
-  }
 }
 
 @media (min-width: 1360px) {
@@ -185,10 +176,17 @@ export default {
 
 .top-navbar-burger {
   color: var(--color-white);
-  padding-left: 20px;
+  width: 50px;
+  height: 50px;
+  display: none;
 }
 
 @media (max-width: 1023.98px) {
+
+  .top-navbar-burger {
+    display: block;
+  }
+
   #burger-menu {
     display: flex;
     width: 30px;

@@ -1,5 +1,6 @@
 <?php
 
+use App\Crm\Modules\Base\Http\Controllers\SearchEngineController;
 use App\Crm\Modules\Bid\Http\Controllers\DealBidController;
 use App\Crm\Modules\Boards\Http\Controllers\BoardController;
 use App\Crm\Modules\Company\Http\Controllers\CompanyController;
@@ -8,6 +9,10 @@ use App\Crm\Modules\Deal\Http\Controllers\DealController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
+
+    Route::prefix('search')->group(function () {
+        Route::get('/', [SearchEngineController::class, 'index'])->name('crm.search');
+    });
 
     Route::prefix('companies')->group(function () {
         Route::get('/', [CompanyController::class, 'list'])->name('crm.companies.list');

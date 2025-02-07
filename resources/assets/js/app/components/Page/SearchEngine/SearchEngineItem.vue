@@ -1,0 +1,86 @@
+<template>
+  <div class="search-engine-item flex items-start gap-2 p-2">
+    <div class="badge badge-info">
+      {{ value.type | typeFilter }}
+    </div>
+    <div class="font-bold">
+      {{ value.title | moreTextFilter }}
+    </div>
+    <div v-if="value.state" :class="`badge badge-color__${value.color}`">
+      {{ value.state_title }}
+    </div>
+    <div v-if="value.description" class="text-sm text-gray-400">
+      {{ value.description | moreTextFilter300 }}
+    </div>
+    <div class="text-sm text-gray-300 ml-2 nowrap">
+      <i class="pi pi-calendar" />
+      {{ value.created_at | dateTimeFilterAwesome }}
+    </div>
+  </div>
+</template>
+
+<script>
+
+import {dateTimeFilterAwesome, moreTextFilter} from "@app/util/filters";
+
+export default {
+  name: 'SearchEngineItem',
+  props: {
+    value: {
+      type: Object,
+      required: true,
+    }
+  },
+  filters: {
+    dateTimeFilterAwesome,
+    moreTextFilter(v) {
+      return moreTextFilter(v, 30)
+    },
+    moreTextFilter300(v) {
+      return moreTextFilter(v, 300)
+    },
+    typeFilter(v) {
+      switch (v) {
+        case 'deal': return 'сделка'
+        case 'company': return 'компания'
+        case 'task': return 'задача'
+        case 'comment': return 'примечание'
+      }
+    }
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.badge-color__blue {
+  background-color: #00b2ff;
+}
+.badge-color__green {
+  background-color: green;
+}
+.badge-color__red {
+  background-color: #ff0c0c;
+}
+.badge-color__yellow {
+  background-color: #ffd400;
+}
+.badge-color__yellow-light {
+  background-color: rgba(161, 136, 11, 0.4);
+}
+.badge-color__pink {
+  background-color: #ff3ac7;
+}
+.badge-color__purple {
+  background-color: #d200ff;
+}
+.badge-color__purple-light {
+  background-color: #e982ff;
+}
+.badge-color__orange {
+  background-color: #fda600;
+}
+.badge-color__gray {
+  background-color: #939393;
+}
+</style>
+

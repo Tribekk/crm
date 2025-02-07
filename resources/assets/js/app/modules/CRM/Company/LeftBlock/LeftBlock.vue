@@ -4,7 +4,7 @@
     class="left-block flex flex-col overflow-y-auto relative"
   >
     <div class="overflow-y-auto inputs-section h-full">
-      <div class="p-4 bg-primary">
+      <div class="p-4 bg-primary pl-20">
         <div class="text-xl deal-title">{{ company.entity.fullName ?? 'Новая компания' }}</div>
         <div class="mt-2 flex gap-6 items-center">
           <div v-if="company.entity.inn" class="flex gap-2 items-center">

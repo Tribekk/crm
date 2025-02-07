@@ -5,7 +5,7 @@ namespace App\Models\Entity;
 use App\Enums\AccountingTypeEnum;
 use App\Enums\PersonTypeEnum;
 use App\Enums\TaxationSystemEnum;
-use App\Helpers\Helper;
+use App\Helper\Helper;
 use App\Models\Base\Address;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Person\CastAccountingType;

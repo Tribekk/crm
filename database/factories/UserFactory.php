@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\UserTypeEnum;
-use App\Helpers\FormatterHelper;
+use App\Helper\FormatterHelper;
 use App\Models\Department;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;

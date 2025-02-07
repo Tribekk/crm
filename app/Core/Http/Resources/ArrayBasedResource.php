@@ -2,7 +2,7 @@
 
 namespace App\Core\Http\Resources;
 
-use App\Helpers\ArrayDotBasedConverter;
+use App\Helper\ArrayDotBasedConverter;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

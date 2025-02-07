@@ -6,8 +6,8 @@ namespace App\Service\User;
 
 use App\Enums\BidStatusEnum;
 use App\Enums\UserTypeEnum;
-use App\Helpers\FormatterHelper;
-use App\Helpers\Helper;
+use App\Helper\FormatterHelper;
+use App\Helper\Helper;
 use App\Http\Dto\User\AttachToDepartmentDto;
 use App\Models\User;
 use App\Repository\Entity\Dto\EntityDto;

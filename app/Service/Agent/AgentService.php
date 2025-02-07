@@ -6,7 +6,7 @@ namespace App\Service\Agent;
 
 use App\Enums\AgentActivityEnum;
 use App\Enums\AgentStatusEnum;
-use App\Helpers\Helper;
+use App\Helper\Helper;
 use App\Models\AgentUser;
 use App\Repository\Agent\DTO\UpdateAgent;
 use Illuminate\Database\Eloquent\Builder;

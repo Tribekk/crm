@@ -13,7 +13,7 @@ use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealCommission;
 use App\Enums\UserTypeEnum;
-use App\Helpers\FormatterHelper;
+use App\Helper\FormatterHelper;
 use App\Models\Department;
 use App\Models\User;
 use App\Source\AmoCrm\AmoCrmSource;

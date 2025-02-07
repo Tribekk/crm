@@ -3,7 +3,7 @@
 namespace App\Crm\Modules\Deal\Listeners;
 
 use App\Crm\Modules\Deal\Events\LoggableEventInterface;
-use App\Helpers\Helper;
+use App\Helper\Helper;
 use BackedEnum;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;

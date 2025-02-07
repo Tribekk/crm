@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\User;
 
-use App\Helpers\Helper;
+use App\Helper\Helper;
 use App\Models\User;
 use App\Models\UserProductionRate;
 use Carbon\Carbon;

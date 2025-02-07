@@ -3,7 +3,7 @@
 namespace App\Modules\Analytics\Dto;
 
 use App\Enums\PeriodsEnum;
-use App\Helpers\Helper;
+use App\Helper\Helper;
 
 class DesktopFilterDTO extends FilterDTO
 {

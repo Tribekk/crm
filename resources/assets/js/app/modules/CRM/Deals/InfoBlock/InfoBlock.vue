@@ -5,12 +5,18 @@
   >
     <div class="overflow-y-auto inputs-section h-full">
       <div class="p-4 bg-primary">
-        <div class="text-xl">{{ deal.title ?? 'Новая сделка' }}</div>
-        <div
-          v-if="deal.id"
-          class="mt-2"
-        >
-          #{{ deal.id }}
+        <div class="flex items-center gap-10">
+          <div>
+            <a @click.prevent="$router.go(-1)" v-tooltip="'К списку сделок'">
+              <i class="pi pi-arrow-left text-white"/>
+            </a>
+          </div>
+          <div>
+            <div class="text-xl">{{ deal.title ?? 'Новая сделка' }}</div>
+            <div v-if="deal.id" class="mt-2">
+              #{{ deal.id }}
+            </div>
+          </div>
         </div>
         <div class="mt-2">
           {{ deal.board.title }}

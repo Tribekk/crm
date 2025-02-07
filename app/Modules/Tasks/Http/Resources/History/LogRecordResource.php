@@ -2,6 +2,7 @@
 
 namespace App\Modules\Tasks\Http\Resources\History;
 
+use App\Helper\FormatterHelper;
 use App\Modules\Tasks\Models\TaskLog;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -22,7 +23,7 @@ class LogRecordResource extends JsonResource
             'event' => 'log-record',
             'type' => $this->taskLog->type,
             'content' => $this->taskLog->content,
-            'message' => $this->taskLog->message,
+            'message' => FormatterHelper::prepareHtmlText($this->taskLog->message),
             'createdAt' => $this->taskLog->created_at,
             'user' => [
                 'id' => $this->taskLog->user->id,

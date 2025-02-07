@@ -2,7 +2,7 @@
 
 namespace App\Modules\Tasks\Http\Resources;
 
-use App\Helpers\ArrayDotBasedConverter;
+use App\Helper\ArrayDotBasedConverter;
 use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;

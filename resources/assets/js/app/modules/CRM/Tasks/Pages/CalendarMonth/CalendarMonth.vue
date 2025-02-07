@@ -32,6 +32,7 @@
 import {endOfMonth, format, startOfMonth} from "date-fns"
 import {mapActions, mapGetters, mapMutations} from "vuex"
 import _ from 'lodash'
+import {moreTextFilter} from "@app/util/filters";
 
 export default {
   name: 'CalendarMonth',
@@ -49,7 +50,7 @@ export default {
       return this.tasks.map(task => {
         return {
           key: task.id,
-          customData: {title: task.message, dateTime: task.plannedDate, status: task.status},
+          customData: {title: moreTextFilter(task.message, 50), dateTime: task.plannedDate, status: task.status},
           dates: new Date(task.plannedDate)
         }
       })

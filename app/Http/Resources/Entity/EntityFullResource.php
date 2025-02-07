@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Entity;
 
-use App\Helpers\Helper;
+use App\Helper\Helper;
 use App\Models\Entity\Entity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;

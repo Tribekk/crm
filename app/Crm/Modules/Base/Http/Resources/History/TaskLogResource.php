@@ -3,6 +3,7 @@
 namespace App\Crm\Modules\Base\Http\Resources\History;
 
 use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
+use App\Helper\FormatterHelper;
 use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -24,7 +25,7 @@ class TaskLogResource extends JsonResource
             'event' => 'task-log-record',
             'type' => $this->type,
             'content' => $this->content,
-            'message' => $this->message,
+            'message' => FormatterHelper::prepareHtmlText($this->message),
             'createdAt' => $this->created_at,
             'user' => [
                 'id' => $this->user->id,

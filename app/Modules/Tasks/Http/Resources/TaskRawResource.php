@@ -2,7 +2,8 @@
 
 namespace App\Modules\Tasks\Http\Resources;
 
-use App\Helpers\ArrayDotBasedConverter;
+use App\Helper\ArrayDotBasedConverter;
+use App\Helper\FormatterHelper;
 use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -27,6 +28,8 @@ class TaskRawResource extends JsonResource
             $resource['timeSpentString'] = (new EstimateParser())->toString($resource['timeSpentInSeconds']);
             $resource['stopwatch'] = (new EstimateParser())->stopwatch($resource['timeSpentInSeconds']);
         }
+
+        $resource['message'] = FormatterHelper::prepareHtmlText($resource['message'] ?? null);
 
         return $resource;
     }

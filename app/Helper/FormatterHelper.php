@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Helpers;
+namespace App\Helper;
 
 use Carbon\Carbon;
 
@@ -141,5 +141,20 @@ class FormatterHelper
             return $str;
         }
         return "({$sum} руб.)";
+    }
+
+    /**
+     * @param string|null $text
+     *
+     * @return string
+     */
+    public static function prepareHtmlText(string|null $text): string
+    {
+        if (empty($text)) {
+            return '';
+        }
+        $pattern = '/(https?:\/\/[^\s]+|www\.[^\s]+)/i';
+        $text = preg_replace($pattern, '<a href="$1" target="_blank">$1</a>', $text);
+        return preg_replace("/\r\n|\r|\n/", '<br/>', $text);
     }
 }

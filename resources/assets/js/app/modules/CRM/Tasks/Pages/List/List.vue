@@ -1,19 +1,21 @@
 <template>
   <div class="overflow-x-auto -mx-2 px-3 task-list">
     <div>
-      <div
+      <router-link
         v-for="(task) in tasks"
         :key="task.id"
-        class="box p-5 mb-6 relative task"
+        class="box p-5 mb-6 relative task cursor-pointer"
+        :to="{name: 'task', params: {id: task.id}}"
+        tag="div"
       >
         <div class="flex justify-space-between items-center">
-          <div class="text-lg text-inherit flex">
-            <div class="badge badge-info mr-2">
+          <div class="text-inherit flex items-center">
+            <div class="badge badge-info mr-2 text-lg">
               {{ task.type.title }}
             </div>
-            <router-link :to="{name: 'task', params: {id: task.id}}">
-              {{ task.message }}
-            </router-link>
+            <div class="mr-3 text-sm" :class="getPlannedDateStyle(task)">
+              {{ task.status === TaskStatus.FINISHED.id ? getFinishDateDuration(task) : getPlannedDateDuration(task) }}
+            </div>
           </div>
           <div class="flex">
             <task-status-badge :status="task.status"/>
@@ -25,27 +27,21 @@
             </div>
           </div>
         </div>
+        <div class="mt-4 overflow-hidden">
+          {{ task.message | moreTextFilter }}
+        </div>
         <div class="mt-4 flex justify-space-between">
           <div :class="getPlannedDateStyle(task)">
             <span>
               План: {{ task.plannedDate | dateTimeFilter }}
             </span>
           </div>
-          <div :class="getPlannedDateStyle(task)">
-            {{ getPlannedDateDuration(task) }}
-          </div>
         </div>
         <div class="flex justify-space-between">
-          <div
-            v-if="task.status === TaskStatus.FINISHED.id"
-            :class="getPlannedDateStyle(task)"
-          >
+          <div v-if="task.status === TaskStatus.FINISHED.id" :class="getPlannedDateStyle(task)">
             <span>
               Выполнена: {{ task.finishDate | dateTimeFilter }}
             </span>
-          </div>
-          <div :class="getPlannedDateStyle(task)">
-            {{ getFinishDateDuration(task) }}
           </div>
         </div>
         <div class="mt-4 flex justify-space-between">
@@ -55,7 +51,7 @@
             </span>
           </div>
         </div>
-      </div>
+      </router-link>
     </div>
     <div class="flex flex-col sm:flex-row justify-space-between">
       <yo-pagination
@@ -78,7 +74,7 @@ import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItems
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import moment from "moment/moment";
-import {dateTimeFilter, priceFilter} from "@app/util/filters";
+import {dateTimeFilter, moreTextFilter, priceFilter} from "@app/util/filters";
 import TaskStatusBadge from "@app/modules/CRM/_components/TaskStatusBadge.vue";
 
 export default {
@@ -86,7 +82,8 @@ export default {
   components: {TaskStatusBadge, YoNumberItemsPerPage, YoPagination},
   filters: {
     priceFilter,
-    dateTimeFilter
+    dateTimeFilter,
+    moreTextFilter
   },
   computed: {
     ...mapGetters({
@@ -101,6 +98,7 @@ export default {
     }
   },
   methods: {
+    moreTextFilter,
     ...mapMutations({
       fillItemsPerPage: 'tasks/fillItemsPerPage',
       fillPage: 'tasks/fillPage',

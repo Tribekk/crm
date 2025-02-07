@@ -1,5 +1,11 @@
 import moment from "moment/moment";
 
+export function moreTextFilter(value, length = 200) {
+  if (!value) return ''
+  if (value.length > length) return value.substring(0, length) + '...';
+  return value
+}
+
 export function numberFilter(value) {
   if (!value) return '0'
 
@@ -14,21 +20,6 @@ export function priceFilter(value, round = true) {
     return val.replace(',00', '')
   }
   return val
-}
-
-export function shortFio(value) {
-  let array = value.split(' ');
-  let fio = ''
-  if (array[0]) {
-    fio = array[0] + ' ';
-  }
-  if (array[1]) {
-    fio += array[1][0] + '. ';
-  }
-  if (array[2]) {
-    fio += array[2][0] + '. ';
-  }
-  return fio;
 }
 
 export function priceStringFilter(value) {
@@ -69,23 +60,6 @@ export function humanPriceStringFilter(value) {
 
 export function boolFilter(value) {
   return value ? 'Да' : 'Нет'
-}
-
-export function daysFilter(value) {
-  const preLastDigit = value % 100 / 10;
-  if (preLastDigit === 1) {
-    return value + " дней";
-  }
-  switch (value % 10) {
-    case 1:
-      return value + " день";
-    case 2:
-    case 3:
-    case 4:
-      return value + " дня";
-    default:
-      return value + " дней";
-  }
 }
 
 export function phoneFilter(phone) {

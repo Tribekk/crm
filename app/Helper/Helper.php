@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Helpers;
+namespace App\Helper;
 
 use App\Enums\GenderEnum;
 use App\Enums\PeriodsEnum;

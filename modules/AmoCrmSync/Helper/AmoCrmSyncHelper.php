@@ -3,7 +3,7 @@
 namespace Modules\AmoCrmSync\Helper;
 
 use App\Enums\UserTypeEnum;
-use App\Helpers\FormatterHelper;
+use App\Helper\FormatterHelper;
 use App\Models\User;
 use App\Source\AmoCrm\AmoCrmSource;
 use Illuminate\Support\Collection;

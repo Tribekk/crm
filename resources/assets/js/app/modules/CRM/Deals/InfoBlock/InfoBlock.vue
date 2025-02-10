@@ -26,7 +26,7 @@
         </div>
       </div>
 
-      <div class="flex">
+      <div class="flex flex-wrap">
         <div
           v-for="s in sections"
           v-if="(s.isShow ?? true)"
@@ -43,6 +43,15 @@
 
       <!-- Компания -->
       <company-section v-if="section === 'company'"/>
+
+      <!-- Информация по сделке -->
+      <deal-section v-if="section === 'deal'"/>
+
+      <!-- Другие сделки -->
+      <other-section v-if="section === 'other'"/>
+
+      <!-- Статистика / доп. информация -->
+      <statistics-section v-if="section === 'statistics'"/>
 
       <!-- Бухгалтерские документы -->
       <accounting-documents-section v-if="section === 'accounting-documents'" ref="accountingDocumentsSection"/>
@@ -85,10 +94,16 @@ import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vu
 import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
 import AccountingDocumentsSection from "@app/modules/CRM/Deals/InfoBlock/AccountingDocumentsSection.vue";
 import CompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection.vue";
+import DealSection from "@app/modules/CRM/Deals/InfoBlock/DealSection.vue";
+import OtherSection from "@app/modules/CRM/Deals/InfoBlock/OtherSection.vue";
+import StatisticsSection from "@app/modules/CRM/Deals/InfoBlock/StatisticsSection.vue";
 
 export default {
   name: "InfoBlock",
   components: {
+    DealSection,
+    OtherSection,
+    StatisticsSection,
     CompanySection,
     AccountingDocumentsSection,
     YoFinSection,
@@ -132,20 +147,34 @@ export default {
       return {
         main: {
           name: 'main',
-          title: 'Основная информация'
+          title: 'Общая информация',
         },
         company: {
           name: 'company',
           title: 'Клиент'
         },
+        deal: {
+          name: 'deal',
+          title: 'Сделка'
+        },
+        files: {
+          name: 'files',
+          title: this.dealAttachments.length
+            ? 'Документы по компании: ' + this.dealAttachments.length
+            : 'Документы по компании'
+        },
+        other: {
+          name: 'other',
+          title: 'Другие сделки'
+        },
+        statistics: {
+          name: 'statistics',
+          title: 'Статистика / доп. информация'
+        },
         'accounting-documents': {
           name: 'accounting-documents',
           title: 'Бух. документы',
           isShow: this.showAccountingDocuments,
-        },
-        files: {
-          name: 'files',
-          title: 'Файлы: ' + this.dealAttachments.length
         },
         // yofin: {
         //   name: 'yofin',

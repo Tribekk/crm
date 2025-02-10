@@ -84,6 +84,7 @@ class CompanySyncService
         $brokerCompany = $brokerCompany->data[0];
 
         $entity = new Entity();
+        $entity->broker_id = $response->id;
         $entity->full_name = $response->name;
         $entity->short_name = $response->name;
         $entity->inn = $inn;

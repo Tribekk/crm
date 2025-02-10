@@ -57,6 +57,7 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $bank_correspondent_account               Корреспондентский счет
  * @property TaxationSystemEnum             $taxation_system                          Система налогообложения
  * @property AccountingTypeEnum             $accounting_type                          Тип ведения бух. учета
+ * @property string|null                    $broker_id                                ИД компании в брокере
  *
  * @property-read User                      $user
  * @property-read null|Person               $director                                 ЕИО

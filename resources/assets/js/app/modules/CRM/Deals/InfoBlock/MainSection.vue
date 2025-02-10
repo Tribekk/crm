@@ -11,18 +11,11 @@
           />
         </div>
       </div>
-      <div class="col-span-1 text-gray-400">Наименование сделки</div>
-      <div class="col-span-2">
-        <yo-input
-          v-model="deal.title"
-          placeholder="Введите наименование"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">ИНН</div>
+      <div class="col-span-1 text-gray-400">ИНН *</div>
       <div class="col-span-2">
         <inn-search v-model="deal.company.entity.inn" @update="innUpdate" />
       </div>
-      <div class="col-span-1 text-gray-400">Наименование компании</div>
+      <div class="col-span-1 text-gray-400">Наименование компании *</div>
       <div class="col-span-2">
         <yo-select
           v-if="companies.length > 1"
@@ -33,16 +26,77 @@
           value-key="id"
           @change="selectCompany"
         />
-        <yo-input
-          v-else
-          v-model="deal.company.entity.fullName"
-          :disabled="true"
+        <template v-else>
+          <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
+          <div v-if="deal.company.entity.brokerId" class="text-right">
+            <router-link :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}" target='_blank'>
+              Показать компанию
+            </router-link>
+          </div>
+        </template>
+      </div>
+      <div class="col-span-1 text-gray-400">Сумма БГ *</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.execSum"
         />
       </div>
-      <div v-if="!!deal.note" class="col-span-1 text-gray-400">Примечание</div>
-      <div v-if="!!deal.note" class="col-span-2">
-        <span class="text-sm text-gray-400">{{ deal.note }}</span>
+      <div class="col-span-1 text-gray-400">Сумма кредита *</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.creditSum"
+        />
       </div>
+      <div class="col-span-1 text-gray-400">Планируемая дата *</div>
+      <div class="col-span-2">
+        <yo-date-picker
+          v-model="deal.plannedDate"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Бюджет (предварительный) *</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.preliminaryBudget"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        Источник *
+      </div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.sourceType"
+          :list="DealSourceType.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите источник"
+          @change="dealSourceTypeChange"
+        />
+      </div>
+      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400">
+        Канал источника
+      </div>
+      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-2">
+        <yo-select
+          v-model="deal.sourceChannel"
+          :disabled="true"
+          :list="DealSourceChannel.forSelect()"
+          class="col-span-2"
+          placeholder="Канал источника"
+        />
+      </div>
+
+      <div class="col-span-1 text-gray-400">Срок продукта</div>
+      <div class="col-span-2">
+        <yo-date-picker
+          v-model="deal.warrantyEndDate"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+        />
+      </div>
+
       <div class="col-span-1 text-gray-400">
         Ответственный
       </div>
@@ -75,27 +129,7 @@
           v-model="deal.purchaseNumber"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Срок продукта</div>
-      <div class="col-span-2">
-        <yo-date-picker
-          v-model="deal.warrantyEndDate"
-          format="DD.MM.YYYY"
-          placeholder="дд.мм.гггг"
-          position="right"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Сумма БГ</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.execSum"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Сумма кредита</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.creditSum"
-        />
-      </div>
+
       <div class="col-span-1 text-gray-400">ИНН бенефициара</div>
       <div class="col-span-2">
         <inn-input v-model="deal.beneficiaryInn"/>
@@ -115,30 +149,7 @@
           placeholder="Выберите вид"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
-        Источник
-      </div>
-      <div class="col-span-2">
-        <yo-select
-          v-model="deal.sourceType"
-          :list="DealSourceType.forSelect()"
-          class="col-span-2"
-          placeholder="Выберите источник"
-          @change="dealSourceTypeChange"
-        />
-      </div>
-      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400">
-        Канал источника
-      </div>
-      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-2">
-        <yo-select
-          v-model="deal.sourceChannel"
-          :disabled="true"
-          :list="DealSourceChannel.forSelect()"
-          class="col-span-2"
-          placeholder="Канал источника"
-        />
-      </div>
+
       <div class="col-span-1 text-gray-400">
         Банк/портал выдачи
       </div>
@@ -328,7 +339,6 @@ import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import InnSearch from "@app/components/InnSearch.vue";
 
@@ -337,7 +347,6 @@ export default {
   components: {
     InnSearch,
     YoDatePicker,
-    SearchCompany,
     YoInputDropDownV2,
     ContactValues,
     YoGroupedSelect,

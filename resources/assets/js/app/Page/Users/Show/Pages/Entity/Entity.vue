@@ -245,7 +245,7 @@ export default {
         bankCorrespondentAccount: null,
       }
       this.$loader.show();
-      this.$server.get('/bik/load?bik=' + this.entity.bankBik).then(response => {
+      this.$server.get('/bank/search/' + this.entity.bankBik).then(response => {
         this.entity = {
           ...this.entity,
           bankName: response.data.data.name,

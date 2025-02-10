@@ -354,7 +354,7 @@ export default {
         bankCorrespondentAccount: null,
       }
       this.$loader.show();
-      this.$server.get('/bik/load?bik=' + this.deal.customer.bankBik).then(response => {
+      this.$server.get('/bank/search/' + this.deal.customer.bankBik).then(response => {
         this.deal.customer = {
           ...this.deal.customer,
           bankName: response.data.data.name,

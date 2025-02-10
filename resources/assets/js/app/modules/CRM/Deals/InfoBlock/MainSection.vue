@@ -11,7 +11,7 @@
           />
         </div>
       </div>
-      <div class="col-span-1 text-gray-400">Наименование</div>
+      <div class="col-span-1 text-gray-400">Наименование сделки</div>
       <div class="col-span-2">
         <yo-input
           v-model="deal.title"
@@ -20,7 +20,24 @@
       </div>
       <div class="col-span-1 text-gray-400">ИНН</div>
       <div class="col-span-2">
-        <inn-search v-model="deal.company.entity.inn" />
+        <inn-search v-model="deal.company.entity.inn" @update="innUpdate" />
+      </div>
+      <div class="col-span-1 text-gray-400">Наименование компании</div>
+      <div class="col-span-2">
+        <yo-select
+          v-if="companies.length > 1"
+          v-model="sourceCompanyId"
+          :list="companies"
+          class="col-span-2"
+          option-key="shortName"
+          value-key="id"
+          @change="selectCompany"
+        />
+        <yo-input
+          v-else
+          v-model="deal.company.entity.fullName"
+          :disabled="true"
+        />
       </div>
       <div v-if="!!deal.note" class="col-span-1 text-gray-400">Примечание</div>
       <div v-if="!!deal.note" class="col-span-2">
@@ -366,6 +383,7 @@ export default {
       DealProductType,
       IssuedPortal,
       companies: [],
+      sourceCompanyId: null,
     }
   },
   methods: {
@@ -383,6 +401,45 @@ export default {
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
+    innUpdate(companies) {
+      if (companies.length === 0) return;
+      // this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
+      // if (this.companies.length === 0) {
+        this.companies = companies;
+      // }
+      const company = this.companies.find(item => item.source === 'CRM_COMPANY');
+      if (company) {
+        this.sourceCompanyId = company.id;
+      } else {
+        this.sourceCompanyId = this.companies[0].id;
+      }
+      this.selectCompany();
+    },
+    selectCompany() {
+      const company = this.companies.find(c => c.id === this.sourceCompanyId);
+      this.deal.company = {
+        ...this.deal.company,
+        inn: company.inn,
+        ogrn: company.ogrn,
+        entity: {
+          ...this.deal.company.entity,
+          inn: company.inn,
+          ogrn: company.ogrn,
+          kpp: company.kpp,
+          shortName: company.shortName,
+          fullName: company.fullName,
+          address: company.address,
+          director: {
+            ...this.deal.company.entity.director,
+            firstName: company.director.firstName ?? null,
+            lastName: company.director.lastName ?? null,
+            middleName: company.director.middleName ?? null,
+            position: company.director.position ?? null,
+            powerDocument: company.director.powerDocument ?? 'Устав',
+          }
+        },
+      }
+    },
     availableAgentUsers(agentId) {
       const selectedAgents = this.deal.agents.filter(a => !!a.agent_id && a.agent_id !== agentId).map(a => a.agent_id);
       return this.agentUsers.filter(a => !selectedAgents.includes(a.id));

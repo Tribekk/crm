@@ -8,7 +8,7 @@
       </div>
       <div class="col-span-1 text-gray-400">ИНН</div>
       <div class="col-span-2">
-        <yo-inn
+        <inn-input
           v-model="company.entity.inn"
           placeholder="Введите ИНН"
           @change="searchCompany(company.entity.inn)"
@@ -45,14 +45,14 @@
       </template>
       <div class="col-span-1 text-gray-400">ОГРН</div>
       <div class="col-span-2">
-        <yo-ogrn
+        <ogrn-input
           v-model="company.entity.ogrn"
           disabled
         />
       </div>
       <div class="col-span-1 text-gray-400">Раб. тел</div>
       <div class="col-span-2">
-        <yo-phone
+        <phone-input
           v-model="company.entity.contactPhone"
           :disabled="!hasCompany"
           placeholder="Введите номер телефона"
@@ -148,7 +148,7 @@
             label="Раб. тел"
           >
             <template v-slot="props">
-              <yo-phone v-model="props.item.value"/>
+              <phone-input v-model="props.item.value"/>
             </template>
           </contact-values>
           <contact-values
@@ -198,13 +198,12 @@ import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import {handleRequestException, isIp} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 
 export default {
   name: "MainSection",
-  components: {YoGroupedSelect, YoSelect, YoOgrn, ContactValues},
+  components: {YoGroupedSelect, YoSelect, ContactValues},
   data() {
     return {
       duplicate: null,

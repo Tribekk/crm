@@ -1,24 +1,20 @@
 <?php
 
 use App\Http\Controllers\Api\AddressController;
-use App\Http\Controllers\Api\Bids\BidOfferController;
-use App\Http\Controllers\Api\Bids\BidStatisticController;
-use App\Http\Controllers\Api\Bids\Documents\DocumentController;
-use App\Http\Controllers\Api\Bids\Documents\IndividualDocumentController;
-use App\Http\Controllers\Api\Bids\Documents\OfferDocumentController;
-use App\Http\Controllers\Api\Bids\PurchaseController;
 use App\Http\Controllers\Api\Broker\CompaniesController;
 use App\Http\Controllers\Api\Broker\WinnersController;
-use App\Http\Controllers\Api\EntityController;
-use App\Http\Controllers\Api\GosBaseWinnersController;
+use App\Http\Controllers\Api\CompanySearchController;
+use App\Http\Controllers\Api\BankSearchController;
 use App\Http\Controllers\Api\LogActivityUserController;
-use App\Http\Controllers\Api\News\NewsController;
 use App\Http\Controllers\Api\Users\PermissionController;
 use App\Http\Controllers\Api\Users\RoleController;
 use App\Modules\Tasks\Http\Controllers\TasksController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
+
+    Route::get('bank/search/{bik}', [BankSearchController::class, 'search']);
+    Route::get('company/search/{inn}', [CompanySearchController::class, 'search']);
 
     Route::prefix('roles')->middleware(['can:role.read'])
         ->group(static function () {
@@ -30,8 +26,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 Route::delete('/', [RoleController::class, 'destroy'])->name('destroy')->middleware(['can:role.write']);
             });
         });
-
-    Route::get('bik/load', [EntityController::class, 'getBankInformationByBik']);
 
     Route::prefix('access')->group(function () {
         Route::get('/permissions', [PermissionController::class, 'permissionList']);

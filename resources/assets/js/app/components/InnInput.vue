@@ -11,11 +11,11 @@
 
 <script>
 import YoInput from "@app/components/_ui/YoInput.vue";
+import RulesMixin from '@app/components/mixins/rules';
 import {mask} from 'vue-the-mask';
-import RulesMixin from '@app/components/_ui/Specific/mixins/rules';
 
 export default {
-  name: "YoKpp",
+  name: "InnInput",
 
   directives: {mask},
 
@@ -39,10 +39,10 @@ export default {
 
   computed: {
     mask() {
-      return ['#########'];
+      return ['############'];
     },
     rules() {
-      return {regex: /(^\d{9}$)/};
+      return {regex: /(^\d{10}$)|(^\d{12}$)/};
     },
   },
 }

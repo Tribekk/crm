@@ -16,7 +16,7 @@ import _ from 'lodash';
 import {GenderEnum} from "@/js/api/Enums/EnumList";
 
 export default {
-  name: "YoGenderSelect",
+  name: "GenderSelect",
   components: {YoSelect},
   props: {
     value: {

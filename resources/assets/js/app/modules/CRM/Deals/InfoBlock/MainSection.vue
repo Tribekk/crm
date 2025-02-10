@@ -18,6 +18,10 @@
           placeholder="Введите наименование"
         />
       </div>
+      <div class="col-span-1 text-gray-400">ИНН</div>
+      <div class="col-span-2">
+        <inn-search v-model="deal.company.entity.inn" />
+      </div>
       <div v-if="!!deal.note" class="col-span-1 text-gray-400">Примечание</div>
       <div v-if="!!deal.note" class="col-span-2">
         <span class="text-sm text-gray-400">{{ deal.note }}</span>
@@ -77,7 +81,7 @@
       </div>
       <div class="col-span-1 text-gray-400">ИНН бенефициара</div>
       <div class="col-span-2">
-        <yo-inn v-model="deal.beneficiaryInn"/>
+        <inn-input v-model="deal.beneficiaryInn"/>
       </div>
       <div class="col-span-1 text-gray-400">Объект закупки</div>
       <div class="col-span-2">
@@ -292,7 +296,6 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
-import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import {IssuedPortal} from "@/js/api/Enums/EnumList";
 import {
   DealAgentPaymentStatus,
@@ -310,14 +313,18 @@ import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import InnSearch from "@app/components/InnSearch.vue";
 
 export default {
   name: "MainSection",
   components: {
+    InnSearch,
     YoDatePicker,
     SearchCompany,
     YoInputDropDownV2,
-    ContactValues, YoGroupedSelect, YoOgrn, YoSelect
+    ContactValues,
+    YoGroupedSelect,
+    YoSelect
   },
   filters: {
     priceFilter,

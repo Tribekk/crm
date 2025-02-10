@@ -6,7 +6,7 @@
     <template v-slot:body>
       <div class="row form-group">
         <div :class="{'col-3':!!organization.inn,'col-12':!organization.inn}" class="mt-4">
-          <yo-inn v-model="organization.inn" label="ИНН" @change="searchCompany(organization.inn)"/>
+          <inn-input v-model="organization.inn" label="ИНН" @change="searchCompany(organization.inn)"/>
         </div>
         <template v-if="!!organization.inn">
           <div class="col-3 mt-4">

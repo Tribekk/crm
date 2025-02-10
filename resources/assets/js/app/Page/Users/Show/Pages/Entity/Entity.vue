@@ -4,7 +4,7 @@
       <div class="w-100">
         <div class="row form-group">
           <div :class="{'col-4':!!entity.inn,'col-12':!entity.inn}" class="mt-4">
-            <yo-inn v-model="entity.inn" label="ИНН" @change="searchCompany(entity.inn)"/>
+            <inn-input v-model="entity.inn" label="ИНН" @change="searchCompany(entity.inn)"/>
           </div>
           <template v-if="!!entity.inn">
             <div class="col-4 mt-4">

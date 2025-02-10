@@ -33,7 +33,7 @@
 
 <script>
 
-import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 import AdvertisingTrafficTable from "@app/modules/Analytics/AdvertisingTraffic/AdvertisingTrafficTable.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";

@@ -35,7 +35,7 @@
       <template v-if="deal.customerType === crmDealCustomerTypeEnum.ENTITY.id">
         <div class="col-span-1 text-gray-400 mt-2">ИНН</div>
         <div class="col-span-2 mt-2">
-          <yo-inn v-model="deal.customer.inn" @change="searchCompany(deal.customer.inn)"/>
+          <inn-input v-model="deal.customer.inn" @change="searchCompany(deal.customer.inn)"/>
         </div>
         <template v-if="!!deal.customer.inn">
           <div class="col-span-1 text-gray-400">Наименование</div>
@@ -56,15 +56,15 @@
           </div>
           <div class="col-span-1 text-gray-400">КПП</div>
           <div class="col-span-2">
-            <yo-kpp v-model="deal.customer.kpp"/>
+            <kpp-input v-model="deal.customer.kpp"/>
           </div>
           <div class="col-span-1 text-gray-400">ОГРН</div>
           <div class="col-span-2">
-            <yo-ogrn v-model="deal.customer.ogrn"/>
+            <ogrn-input v-model="deal.customer.ogrn"/>
           </div>
           <div class="col-span-1 text-gray-400">Раб. тел</div>
           <div class="col-span-2">
-            <yo-phone
+            <phone-input
               v-model="deal.customer.contactPhone"
               placeholder="Введите номер телефона"
             />
@@ -226,14 +226,12 @@ import {isIp} from "@app/util/helper";
 import {CrmDealCustomerTypeEnum} from "@/js/api/Enums/EnumList";
 import ApiUserService from "@/js/api/UserService";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
-import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
-import YoKpp from "@app/components/_ui/Specific/YoKpp.vue";
+import KppInput from "@app/components/KppInput.vue";
 
 export default {
   name: "AccountingDocumentsSection",
   components: {
-    YoKpp,
-    YoOgrn,
+    KppInput,
     YoFile,
     YoSelect
   },

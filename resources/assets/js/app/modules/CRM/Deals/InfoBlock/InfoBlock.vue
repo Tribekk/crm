@@ -72,7 +72,6 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
-import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
@@ -97,7 +96,9 @@ export default {
     FilesSection,
     MainSection,
     YoInputDropDownV2,
-    ContactValues, YoGroupedSelect, YoOgrn, YoSelect
+    ContactValues,
+    YoGroupedSelect,
+    YoSelect
   },
   filters: {
     priceFilter,

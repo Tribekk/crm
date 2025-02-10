@@ -5,7 +5,7 @@
     </div>
     <div class="col-span-1 text-gray-400">ИНН</div>
     <div class="col-span-2">
-      <yo-inn
+      <inn-input
         v-model="company.inn"
         placeholder="Введите ИНН"
         @change="searchCompany(company.inn)"
@@ -31,14 +31,14 @@
 
     <div class="col-span-1 text-gray-400">ОГРН</div>
     <div class="col-span-2">
-      <yo-ogrn
+      <ogrn-input
         v-model="company.ogrn"
         disabled
       />
     </div>
     <div class="col-span-1 text-gray-400">Раб. тел</div>
     <div class="col-span-2">
-      <yo-phone
+      <phone-input
         v-model="company.contactPhone"
         placeholder="Введите номер телефона"
       />
@@ -64,7 +64,6 @@
 <script>
 import YoInput from "@app/components/_ui/YoInput.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
-import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import {isIp} from "@app/util/helper";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
@@ -72,7 +71,7 @@ import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 export default {
   name: "SearchCompany",
 
-  components: {YoOgrn, YoSelect, YoInput},
+  components: {YoSelect, YoInput},
 
   data() {
     return {

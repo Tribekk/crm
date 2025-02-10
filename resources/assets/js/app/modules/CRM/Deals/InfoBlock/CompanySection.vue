@@ -122,7 +122,7 @@
           label="Раб. тел"
         >
           <template v-slot="props">
-            <yo-phone v-model="props.item.value"/>
+            <phone-input v-model="props.item.value"/>
           </template>
         </contact-values>
         <contact-values

@@ -33,7 +33,7 @@
 <script>
 
 import YoSelect from "@app/components/_ui/YoSelect.vue";
-import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 import IssuedBgTable from "@app/modules/Analytics/IssuedBg/IssuedBgTable.vue";
 import moment from "moment/moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";

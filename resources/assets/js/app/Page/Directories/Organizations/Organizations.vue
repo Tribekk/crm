@@ -53,7 +53,7 @@
 <script>
 
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 import SingleOrganization from "@app/Page/Directories/Organizations/SingleOrganization.vue";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
 

@@ -1,38 +1,52 @@
 <template>
   <yo-input
     v-mask="mask"
+    :disabled="disabled"
     :placeholder="placeholder"
     :value="value"
     v-bind="$attrs"
     v-on="$listeners"
-  />
+  >
+    <template v-slot:tooltip>
+      <slot name="tooltip"/>
+    </template>
+  </yo-input>
 </template>
 
 <script>
 import YoInput from "@app/components/_ui/YoInput.vue";
 import {mask} from 'vue-the-mask';
-import RulesMixin from '@app/components/_ui/Specific/mixins/rules';
+import RulesMixin from '@app/components/mixins/rules';
 
 export default {
-  name: "YoPhone",
+  name: "OgrnInput",
+
   directives: {mask},
+
   mixins: [RulesMixin],
+
   components: {YoInput},
+
   props: {
     value: {
       required: true,
     },
     placeholder: {
-      required: false,
-      default: 'Введите номер телефона',
+      type: String,
+      default: null,
+    },
+    disabled: {
+      type: Boolean,
+      default: false,
     }
   },
+
   computed: {
     mask() {
-      return ['+7 (###) ### ## ##'];
+      return ['###############'];
     },
     rules() {
-      return {regex: /\+7\s\(\d{3}\)\s\d{3}\s\d{2}\s\d{2}/};
+      return {regex: /(^\d{13}$)|(^\d{15}$)/};
     },
   },
 }

@@ -23,9 +23,10 @@ import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
 import YoDate from "@app/components/_ui/YoDate.vue";
 import YoInput from "@app/components/_ui/YoInput.vue";
 import YoCurrencyInput from "@app/components/_ui/YoCurrencyInput.vue";
-import YoPhone from "@app/components/_ui/Specific/YoPhone.vue";
-import YoInn from "@app/components/_ui/Specific/YoInn.vue";
-import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";
+import PhoneInput from "@app/components/PhoneInput.vue";
+import InnInput from "@app/components/InnInput.vue";
+import OgrnInput from "@app/components/OgrnInput.vue";
+import GenderSelect from "@app/components/GenderSelect.vue";
 import VCalendar from 'v-calendar';
 
 Vue.use(PrimeVue, {
@@ -58,11 +59,12 @@ axios.defaults.withCredentials = true
 Vue.component('YoButton', YoButton);
 Vue.component('YoDate', YoDate);
 Vue.component('YoInput', YoInput);
-Vue.component('YoInn', YoInn);
-Vue.component('YoPhone', YoPhone);
+Vue.component('InnInput', InnInput);
+Vue.component('OgrnInput', OgrnInput);
+Vue.component('PhoneInput', PhoneInput);
 Vue.component('YoCheckbox', YoCheckbox);
 Vue.component('YoCurrencyInput', YoCurrencyInput);
-Vue.component('YoGenderSelect', YoGenderSelect);
+Vue.component('GenderSelect', GenderSelect);
 
 const options = {
   position: "top-right",

@@ -50,7 +50,7 @@
           </div>
           <div class="col-span-12 lg:col-span-6">
             <label class="form-label" for="gender">Пол</label>
-            <yo-gender-select
+            <gender-select
               id="gender"
               v-model="user.gender"
             />
@@ -114,7 +114,6 @@ import {extend, localize, ValidationObserver, ValidationProvider} from "vee-vali
 import AuthUserService from "@/js/api/Base/AuthUserService";
 import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
-import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
 
@@ -126,7 +125,6 @@ export default {
   components: {
     YoMultiSelect,
     YoSelect,
-    YoGenderSelect,
     ValidationProvider,
     ValidationObserver
   },

@@ -90,7 +90,7 @@
 <script>
 
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 import ApiDocumentService from "@/js/api/Directories/DocumentService";
 
 export default {

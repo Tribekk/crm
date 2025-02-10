@@ -54,7 +54,7 @@
 </template>
 <script>
 
-import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 
 export default {
   name: "Directories",

@@ -49,7 +49,7 @@
 import ApiTaskTypeService from "@/js/api/Directories/TaskTypeService";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 
 export default {
   name: "TaskTypes",

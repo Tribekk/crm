@@ -403,10 +403,10 @@ export default {
     }),
     innUpdate(companies) {
       if (companies.length === 0) return;
-      // this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
-      // if (this.companies.length === 0) {
+      this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
+      if (this.companies.length === 0) {
         this.companies = companies;
-      // }
+      }
       const company = this.companies.find(item => item.source === 'CRM_COMPANY');
       if (company) {
         this.sourceCompanyId = company.id;

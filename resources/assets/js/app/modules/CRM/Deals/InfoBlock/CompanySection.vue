@@ -1,6 +1,55 @@
 <template>
   <div>
-    <search-company :value="deal.company.entity" @change="companyOnChange"/>
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+      <div class="text-xl text-gray-400 col-span-3">
+        Компания
+      </div>
+      <div class="col-span-1 text-gray-400">ИНН</div>
+      <div class="col-span-2">
+        <inn-input
+          v-model="deal.company.entity.inn"
+          placeholder="Введите ИНН"
+          :disabled="true"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Наименование</div>
+      <div class="col-span-2 relative">
+        <yo-input
+          v-model="deal.company.entity.fullName"
+          :disabled="true"
+        />
+      </div>
+
+      <div class="col-span-1 text-gray-400">ОГРН</div>
+      <div class="col-span-2">
+        <ogrn-input
+          v-model="deal.company.entity.ogrn"
+          disabled
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Раб. тел</div>
+      <div class="col-span-2">
+        <phone-input
+          v-model="deal.company.entity.contactPhone"
+          placeholder="Введите номер телефона"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Email</div>
+      <div class="col-span-2">
+        <yo-input
+          v-model="deal.company.entity.contactEmail"
+          placeholder="Введите email"
+          type="email"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Веб сайт</div>
+      <div class="col-span-2">
+        <yo-input
+          v-model="deal.company.entity.contactSite"
+          placeholder="Введите сайт"
+        />
+      </div>
+    </div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Расчетный счет
@@ -144,12 +193,10 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {priceFilter} from "@app/util/filters";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
-import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
 
 export default {
   name: "CompanySection",
   components: {
-    SearchCompany,
     ContactValues,
   },
   filters: {
@@ -194,12 +241,6 @@ export default {
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
-    companyOnChange(company) {
-      this.deal.company = {
-        ...this.deal.company,
-        entity: company
-      }
-    },
     loadBankByBik() {
       this.deal.company.entity = {
         ...this.deal.company.entity,

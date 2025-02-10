@@ -6,20 +6,16 @@
     :value="value"
     v-bind="$attrs"
     v-on="$listeners"
-  >
-    <template v-slot:tooltip>
-      <slot name="tooltip"/>
-    </template>
-  </yo-input>
+  />
 </template>
 
 <script>
 import YoInput from "@app/components/_ui/YoInput.vue";
 import {mask} from 'vue-the-mask';
-import RulesMixin from '@app/components/_ui/Specific/mixins/rules';
+import RulesMixin from '@app/components/mixins/rules';
 
 export default {
-  name: "YoOgrn",
+  name: "KppInput",
 
   directives: {mask},
 
@@ -43,10 +39,10 @@ export default {
 
   computed: {
     mask() {
-      return ['###############'];
+      return ['#########'];
     },
     rules() {
-      return {regex: /(^\d{13}$)|(^\d{15}$)/};
+      return {regex: /(^\d{9}$)/};
     },
   },
 }

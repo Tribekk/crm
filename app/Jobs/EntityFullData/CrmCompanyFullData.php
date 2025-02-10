@@ -44,6 +44,7 @@ class CrmCompanyFullData implements ShouldQueue
             }
             $data = $response->data[0];
 
+            $this->entity->broker_id = $data->id ?? null;
             $this->entity->status = $data->status ?? null;
             $this->entity->egrul_status_name = $data->egrul_status_name ?? null;
             $this->entity->date_end = $data->date_end ?? null;

@@ -1,27 +1,92 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
-        Сделка
-        <div class="mt-2 text-right">
-          <yo-button
-            class-list="btn-danger btn-sm"
-            label="Удалить сделку"
-            @click="deleteDealConfirm"
-          />
-        </div>
-      </div>
-      <div class="col-span-1 text-gray-400">Наименование</div>
+      <div class="col-span-1 text-gray-400">ИНН *</div>
       <div class="col-span-2">
-        <yo-input
-          v-model="deal.title"
-          placeholder="Введите наименование"
+        <inn-search v-model="deal.company.entity.inn" @update="innUpdate" />
+      </div>
+      <div class="col-span-1 text-gray-400">Наименование компании *</div>
+      <div class="col-span-2">
+        <yo-select
+          v-if="companies.length > 1"
+          v-model="sourceCompanyId"
+          :list="companies"
+          class="col-span-2"
+          option-key="shortName"
+          value-key="id"
+          @change="selectCompany"
+        />
+        <template v-else>
+          <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
+          <div v-if="deal.company.entity.brokerId" class="text-right">
+            <router-link :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}" target='_blank'>
+              Показать компанию
+            </router-link>
+          </div>
+        </template>
+      </div>
+      <div class="col-span-1 text-gray-400">Сумма БГ *</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.execSum"
         />
       </div>
-      <div v-if="!!deal.note" class="col-span-1 text-gray-400">Примечание</div>
-      <div v-if="!!deal.note" class="col-span-2">
-        <span class="text-sm text-gray-400">{{ deal.note }}</span>
+      <div class="col-span-1 text-gray-400">Сумма кредита *</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.creditSum"
+        />
       </div>
+      <div class="col-span-1 text-gray-400">Планируемая дата *</div>
+      <div class="col-span-2">
+        <yo-date-picker
+          v-model="deal.plannedDate"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Бюджет (предварительный) *</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.preliminaryBudget"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        Источник *
+      </div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.sourceType"
+          :list="DealSourceType.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите источник"
+          @change="dealSourceTypeChange"
+        />
+      </div>
+      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400">
+        Канал источника
+      </div>
+      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-2">
+        <yo-select
+          v-model="deal.sourceChannel"
+          :disabled="true"
+          :list="DealSourceChannel.forSelect()"
+          class="col-span-2"
+          placeholder="Канал источника"
+        />
+      </div>
+
+      <div class="col-span-1 text-gray-400">Срок продукта</div>
+      <div class="col-span-2">
+        <yo-date-picker
+          v-model="deal.warrantyEndDate"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+        />
+      </div>
+
       <div class="col-span-1 text-gray-400">
         Ответственный
       </div>
@@ -54,30 +119,10 @@
           v-model="deal.purchaseNumber"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Срок продукта</div>
-      <div class="col-span-2">
-        <yo-date-picker
-          v-model="deal.warrantyEndDate"
-          format="DD.MM.YYYY"
-          placeholder="дд.мм.гггг"
-          position="right"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Сумма БГ</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.execSum"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Сумма кредита</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.creditSum"
-        />
-      </div>
+
       <div class="col-span-1 text-gray-400">ИНН бенефициара</div>
       <div class="col-span-2">
-        <yo-inn v-model="deal.beneficiaryInn"/>
+        <inn-input v-model="deal.beneficiaryInn"/>
       </div>
       <div class="col-span-1 text-gray-400">Объект закупки</div>
       <div class="col-span-2">
@@ -94,30 +139,7 @@
           placeholder="Выберите вид"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
-        Источник
-      </div>
-      <div class="col-span-2">
-        <yo-select
-          v-model="deal.sourceType"
-          :list="DealSourceType.forSelect()"
-          class="col-span-2"
-          placeholder="Выберите источник"
-          @change="dealSourceTypeChange"
-        />
-      </div>
-      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400">
-        Канал источника
-      </div>
-      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-2">
-        <yo-select
-          v-model="deal.sourceChannel"
-          :disabled="true"
-          :list="DealSourceChannel.forSelect()"
-          class="col-span-2"
-          placeholder="Канал источника"
-        />
-      </div>
+
       <div class="col-span-1 text-gray-400">
         Банк/портал выдачи
       </div>
@@ -292,7 +314,6 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
-import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import {IssuedPortal} from "@/js/api/Enums/EnumList";
 import {
   DealAgentPaymentStatus,
@@ -308,16 +329,18 @@ import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import InnSearch from "@app/components/InnSearch.vue";
 
 export default {
   name: "MainSection",
   components: {
+    InnSearch,
     YoDatePicker,
-    SearchCompany,
     YoInputDropDownV2,
-    ContactValues, YoGroupedSelect, YoOgrn, YoSelect
+    ContactValues,
+    YoGroupedSelect,
+    YoSelect
   },
   filters: {
     priceFilter,
@@ -359,6 +382,7 @@ export default {
       DealProductType,
       IssuedPortal,
       companies: [],
+      sourceCompanyId: null,
     }
   },
   methods: {
@@ -376,6 +400,46 @@ export default {
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
+    innUpdate(companies) {
+      if (companies.length === 0) return;
+      this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
+      if (this.companies.length === 0) {
+        this.companies = companies;
+      }
+      const company = this.companies.find(item => item.source === 'CRM_COMPANY');
+      if (company) {
+        this.sourceCompanyId = company.id;
+      } else {
+        this.sourceCompanyId = this.companies[0].id;
+      }
+      this.selectCompany();
+    },
+    selectCompany() {
+      const company = this.companies.find(c => c.id === this.sourceCompanyId);
+      this.deal.company = {
+        ...this.deal.company,
+        inn: company.inn,
+        ogrn: company.ogrn,
+        entity: {
+          ...this.deal.company.entity,
+          inn: company.inn,
+          ogrn: company.ogrn,
+          kpp: company.kpp,
+          shortName: company.shortName,
+          fullName: company.fullName,
+          address: company.address,
+          registrationDate: company.registrationDate,
+          director: {
+            ...this.deal.company.entity.director,
+            firstName: company.director.firstName ?? null,
+            lastName: company.director.lastName ?? null,
+            middleName: company.director.middleName ?? null,
+            position: company.director.position ?? null,
+            powerDocument: company.director.powerDocument ?? 'Устав',
+          }
+        },
+      }
+    },
     availableAgentUsers(agentId) {
       const selectedAgents = this.deal.agents.filter(a => !!a.agent_id && a.agent_id !== agentId).map(a => a.agent_id);
       return this.agentUsers.filter(a => !selectedAgents.includes(a.id));
@@ -406,22 +470,6 @@ export default {
     },
     detachCompany() {
       this.resetCompany()
-    },
-    deleteDealConfirm() {
-      return ConfirmModal.show({
-        title: 'Удаление сделки',
-        message: `Вы уверены, что хотите удалить сделку "${this.deal.title}"?`,
-        confirmText: 'Да',
-        confirmHandler: async () => {
-          this.deleteDeal(this.deal.id);
-          this.$toast.success('Сделка успешно удалена');
-          ConfirmModal.hide();
-          this.$router.push({
-            name: 'crm-deal-board',
-            params: {id: this.deal.board.id},
-          });
-        },
-      })
     },
   },
 }

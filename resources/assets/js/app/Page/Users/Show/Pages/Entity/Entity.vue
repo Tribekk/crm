@@ -4,7 +4,7 @@
       <div class="w-100">
         <div class="row form-group">
           <div :class="{'col-4':!!entity.inn,'col-12':!entity.inn}" class="mt-4">
-            <yo-inn v-model="entity.inn" label="ИНН" @change="searchCompany(entity.inn)"/>
+            <inn-input v-model="entity.inn" label="ИНН" @change="searchCompany(entity.inn)"/>
           </div>
           <template v-if="!!entity.inn">
             <div class="col-4 mt-4">
@@ -245,7 +245,7 @@ export default {
         bankCorrespondentAccount: null,
       }
       this.$loader.show();
-      this.$server.get('/bik/load?bik=' + this.entity.bankBik).then(response => {
+      this.$server.get('/bank/search/' + this.entity.bankBik).then(response => {
         this.entity = {
           ...this.entity,
           bankName: response.data.data.name,

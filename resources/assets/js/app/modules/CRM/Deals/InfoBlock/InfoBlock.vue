@@ -5,6 +5,14 @@
   >
     <div class="overflow-y-auto inputs-section h-full">
       <div class="p-4 bg-primary">
+        <yo-button
+          v-if="deal.id"
+          @click="deleteDealConfirm"
+          v-tooltip="'Удалить сделку'"
+          class-list="btn-link btn-sm text-white btn-delete-deal"
+        >
+          <i v-tooltip="'Удалить сделку'" class="pi pi-trash" />
+        </yo-button>
         <div class="flex items-center gap-10">
           <div>
             <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'">
@@ -12,7 +20,9 @@
             </a>
           </div>
           <div>
-            <div class="text-xl">{{ deal.title ?? 'Новая сделка' }}</div>
+            <div class="text-xl flex items-center gap-2">
+              {{ deal.title ?? 'Новая сделка' }}
+            </div>
             <div v-if="deal.id" class="mt-2">
               #{{ deal.id }}
             </div>
@@ -26,7 +36,7 @@
         </div>
       </div>
 
-      <div class="flex">
+      <div class="flex flex-wrap">
         <div
           v-for="s in sections"
           v-if="(s.isShow ?? true)"
@@ -43,6 +53,15 @@
 
       <!-- Компания -->
       <company-section v-if="section === 'company'"/>
+
+      <!-- Информация по сделке -->
+      <deal-section v-if="section === 'deal'"/>
+
+      <!-- Другие сделки -->
+      <other-section v-if="section === 'other'"/>
+
+      <!-- Статистика / доп. информация -->
+      <statistics-section v-if="section === 'statistics'"/>
 
       <!-- Бухгалтерские документы -->
       <accounting-documents-section v-if="section === 'accounting-documents'" ref="accountingDocumentsSection"/>
@@ -72,7 +91,6 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
-import YoOgrn from "@app/components/_ui/Specific/YoOgrn.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
@@ -86,10 +104,17 @@ import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vu
 import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
 import AccountingDocumentsSection from "@app/modules/CRM/Deals/InfoBlock/AccountingDocumentsSection.vue";
 import CompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection.vue";
+import DealSection from "@app/modules/CRM/Deals/InfoBlock/DealSection.vue";
+import OtherSection from "@app/modules/CRM/Deals/InfoBlock/OtherSection.vue";
+import StatisticsSection from "@app/modules/CRM/Deals/InfoBlock/StatisticsSection.vue";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 
 export default {
   name: "InfoBlock",
   components: {
+    DealSection,
+    OtherSection,
+    StatisticsSection,
     CompanySection,
     AccountingDocumentsSection,
     YoFinSection,
@@ -97,7 +122,9 @@ export default {
     FilesSection,
     MainSection,
     YoInputDropDownV2,
-    ContactValues, YoGroupedSelect, YoOgrn, YoSelect
+    ContactValues,
+    YoGroupedSelect,
+    YoSelect
   },
   filters: {
     priceFilter,
@@ -131,20 +158,34 @@ export default {
       return {
         main: {
           name: 'main',
-          title: 'Основная информация'
+          title: 'Общая информация',
         },
         company: {
           name: 'company',
           title: 'Клиент'
         },
+        deal: {
+          name: 'deal',
+          title: 'Сделка'
+        },
+        files: {
+          name: 'files',
+          title: this.dealAttachments.length
+            ? 'Документы по компании: ' + this.dealAttachments.length
+            : 'Документы по компании'
+        },
+        other: {
+          name: 'other',
+          title: 'Другие сделки'
+        },
+        statistics: {
+          name: 'statistics',
+          title: 'Статистика / доп. информация'
+        },
         'accounting-documents': {
           name: 'accounting-documents',
           title: 'Бух. документы',
           isShow: this.showAccountingDocuments,
-        },
-        files: {
-          name: 'files',
-          title: 'Файлы: ' + this.dealAttachments.length
         },
         // yofin: {
         //   name: 'yofin',
@@ -201,6 +242,22 @@ export default {
         type: data.board.type,
       };
     },
+    deleteDealConfirm() {
+      return ConfirmModal.show({
+        title: 'Удаление сделки',
+        message: `Вы уверены, что хотите удалить сделку "${this.deal.title}"?`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          this.deleteDeal(this.deal.id);
+          this.$toast.success('Сделка успешно удалена');
+          ConfirmModal.hide();
+          this.$router.push({
+            name: 'crm-deal-board',
+            params: {id: this.deal.board.id},
+          });
+        },
+      })
+    },
     async performSave() {
       try {
         const deal = await this.saveDeal()
@@ -241,36 +298,14 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.add-contact-button {
-  color: rgb(var(--color-gray-400));
-}
-
-.add-phone-button {
-  color: rgb(var(--color-gray-300));
+.btn-delete-deal {
   position: absolute;
-  left: -1.2rem;
-  cursor: pointer;
+  top: 16px;
+  right: 24px;
 }
-
-.remove-phone-button {
-  color: rgb(var(--color-red-300));
-  position: absolute;
-  left: -1.2rem;
-  cursor: pointer;
-}
-
-::v-deep(.company-link) {
-  color: rgb(var(--color-black));
-
-  & svg {
-    height: 1rem;
-  }
-}
-
 .bg-primary {
   &:hover {
     background: rgb(var(--color-primary));
   }
 }
-
 </style>

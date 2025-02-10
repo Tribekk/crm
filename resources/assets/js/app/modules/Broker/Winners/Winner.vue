@@ -183,7 +183,7 @@
 import {format, parseISO} from "date-fns";
 import {priceFilter} from "@app/util/filters";
 import BrokerWinnerService from "@/js/api/Broker/WinnerService";
-import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 
 export default {
   name: 'Winner',

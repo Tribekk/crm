@@ -1,7 +1,6 @@
 <template>
   <yo-input
     v-mask="mask"
-    :disabled="disabled"
     :placeholder="placeholder"
     :value="value"
     v-bind="$attrs"
@@ -12,37 +11,28 @@
 <script>
 import YoInput from "@app/components/_ui/YoInput.vue";
 import {mask} from 'vue-the-mask';
-import RulesMixin from '@app/components/_ui/Specific/mixins/rules';
+import RulesMixin from '@app/components/mixins/rules';
 
 export default {
-  name: "YoInn",
-
+  name: "PhoneInput",
   directives: {mask},
-
   mixins: [RulesMixin],
-
   components: {YoInput},
-
   props: {
     value: {
       required: true,
     },
     placeholder: {
-      type: String,
-      default: null,
-    },
-    disabled: {
-      type: Boolean,
-      default: false,
+      required: false,
+      default: 'Введите номер телефона',
     }
   },
-
   computed: {
     mask() {
-      return ['############'];
+      return ['+7 (###) ### ## ##'];
     },
     rules() {
-      return {regex: /(^\d{10}$)|(^\d{12}$)/};
+      return {regex: /\+7\s\(\d{3}\)\s\d{3}\s\d{2}\s\d{2}/};
     },
   },
 }

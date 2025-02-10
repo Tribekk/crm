@@ -26,19 +26,6 @@
   --yo-ring-opacity: .2;
 }
 
-
-.dark .form-control {
-  border-color: transparent;
-  --yo-bg-opacity: 1;
-  background-color: rgb(var(--color-darkmode-600) / var(--yo-bg-opacity));
-  transition-property: none;
-}
-
-.dark .form-control:focus {
-  --yo-ring-color: rgb(var(--color-slate-700) / var(--yo-ring-opacity));
-  --yo-ring-opacity: .5;
-}
-
 .form-control:disabled, .form-control[readonly] {
   cursor: not-allowed;
   --yo-bg-opacity: 1;
@@ -99,16 +86,4 @@
   box-shadow: var(--yo-ring-offset-shadow), var(--yo-ring-shadow), var(--yo-shadow, 0 0 #0000);
   --yo-ring-color: rgb(var(--color-primary) / var(--yo-ring-opacity));
   --yo-ring-opacity: .2;
-}
-
-
-.dark .form-select {
-  border-color: transparent;
-  --yo-bg-opacity: 1;
-  background-color: rgb(var(--color-darkmode-600) / var(--yo-bg-opacity));
-}
-
-.dark .form-select:focus {
-  --yo-ring-color: rgb(var(--color-slate-700) / var(--yo-ring-opacity));
-  --yo-ring-opacity: .5;
 }

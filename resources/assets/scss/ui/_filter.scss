@@ -62,22 +62,6 @@
   }
 }
 
-.dark .list-filter .filter-button {
-  background-color: rgb(var(--color-darkmode-800));
-  border: 1px solid rgb(var(--color-darkmode-700));
-  color: rgb(var(--color-darkmode-200));
-}
-
-.dark .filter-tag {
-  &._active-filter {
-    background-color: rgb(var(--color-darkmode-600));
-  }
-
-  &:not(._active-filter):hover {
-    background-color: rgb(var(--color-darkmode-700));
-  }
-}
-
 .cbox-tag {
   label {
     display: flex;
@@ -128,24 +112,6 @@
     opacity: 0;
   }
 }
-
-.dark .cbox-tag {
-  label {
-    background-color: rgb(var(--color-darkmode-800));
-    border: 1px solid rgb(var(--color-darkmode-700));
-    color: rgb(var(--color-darkmode-200));
-
-    &:hover {
-      background-color: rgb(var(--color-darkmode-700));
-    }
-  }
-
-  input[type="checkbox"]:checked + label {
-    color: rgb(var(--color-darkmode-200));
-    background-color: rgb(var(--color-darkmode-600));
-  }
-}
-
 
 .bank-filter-icon {
   margin-left: 10px;

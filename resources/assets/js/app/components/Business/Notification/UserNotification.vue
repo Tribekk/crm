@@ -113,38 +113,6 @@ export default {
   }
 }
 
-.dark .notification-block {
-  background-color: rgb(var(--color-darkmode-700));
-  color: rgb(var(--color-gray-200));
-
-  .notifications-list-wrapper .notification-list .notification-item {
-    background-color: rgb(var(--color-darkmode-600));
-    color: rgb(var(--color-gray-200));
-
-    &.__no-read {
-      background: rgb(var(--color-primary));
-      color: rgb(var(--text-primary));
-
-      .notify_content .notify_message {
-        color: rgb(var(--color-gray-200));
-      }
-    }
-
-    &:hover {
-      background: rgb(var(--color-primary));
-      color: rgb(var(--text-primary));
-    }
-
-    .notify_content .notify_title .notify_date {
-      color: rgb(var(--color-gray-200));
-    }
-
-    .notify_content .notify_message {
-      color: rgb(var(--color-gray-400));
-    }
-  }
-}
-
 .notification-block {
   padding: 10px;
   width: 350px;

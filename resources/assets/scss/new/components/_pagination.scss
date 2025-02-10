@@ -90,16 +90,3 @@
   }
 
 }
-
-.dark .pagination .page-link {
-  color: rgb(var(--color-gray-300));
-
-  &:hover {
-    color: rgb(var(--color-gray-100));
-  }
-
-}
-
-.dark .page-item.active .page-link {
-  color: rgb(var(--color-gray-100));
-}

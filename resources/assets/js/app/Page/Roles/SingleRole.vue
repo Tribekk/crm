@@ -59,7 +59,7 @@
 
 <script>
 
-import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 import ApiPermissionService from "@/js/api/PermissionService";
 
 export default {

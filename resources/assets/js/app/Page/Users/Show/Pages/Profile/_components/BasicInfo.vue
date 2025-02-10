@@ -130,7 +130,6 @@
 import {extend, localize, ValidationObserver, ValidationProvider} from 'vee-validate';
 import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
-import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";
 import {passwordConfirmation, passwordLength, passwordSymbols} from "@app/util/validate/custom-rules";
 import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
 
@@ -149,7 +148,6 @@ export default {
   },
   components: {
     YoMultiSelect,
-    YoGenderSelect,
     ValidationProvider,
     ValidationObserver
   },

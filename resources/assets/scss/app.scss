@@ -52,11 +52,6 @@ h1 {
   }
 }
 
-html.dark, .dark body {
-  background-color: rgb(var(--color-darkmode-900));
-  color: rgb(var(--color-darkmode-200));
-}
-
 * {
   transition: background-color 0.2s ease-in-out, background 0.2s ease-in-out;
 }

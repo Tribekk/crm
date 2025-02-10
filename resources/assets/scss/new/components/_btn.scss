@@ -36,16 +36,6 @@
 
 }
 
-.dark .btn {
-  transition-property: none;
-  border-color: rgb(var(--color-darkmode-700));
-}
-
-.dark .btn:focus {
-  --yo-ring-color: rgb(var(--color-slate-700) / var(--yo-ring-opacity));
-  --yo-ring-opacity: 0.5;
-}
-
 .btn:hover:not(:disabled) {
   --yo-border-opacity: 0.9;
   /*--yo-bg-opacity: 0.9;*/
@@ -102,12 +92,6 @@
   color: rgb(var(--text-primary));
 }
 
-.dark .btn-primary {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-primary) / var(--yo-border-opacity));
-  color: rgb(var(--color-gray-200));
-}
-
 .btn-success {
   --yo-border-opacity: 1;
   border-color: rgb(var(--color-success) / var(--yo-border-opacity));
@@ -117,11 +101,6 @@
   color: rgb(var(--color-slate-50) / var(--yo-text-opacity));
 }
 
-.dark .btn-success {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-success) / var(--yo-border-opacity));
-}
-
 .btn-warning {
   --yo-border-opacity: 1;
   border-color: rgb(var(--color-warning) / var(--yo-border-opacity));
@@ -129,11 +108,6 @@
   background-color: rgb(var(--color-warning) / var(--yo-bg-opacity));
   --yo-text-opacity: 1;
   color: rgb(var(--color-slate-900) / var(--yo-text-opacity));
-}
-
-.dark .btn-warning {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-warning) / var(--yo-border-opacity));
 }
 
 .btn-pending {
@@ -154,11 +128,6 @@
   color: rgb(255 255 255 / var(--yo-text-opacity));
 }
 
-.dark .btn-pending {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-pending) / var(--yo-border-opacity));
-}
-
 .btn-danger {
   --yo-border-opacity: 1;
   border-color: rgb(var(--color-danger) / var(--yo-border-opacity));
@@ -168,11 +137,6 @@
   color: rgb(255 255 255 / var(--yo-text-opacity));
 }
 
-.dark .btn-danger {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-danger) / var(--yo-border-opacity));
-}
-
 .btn-dark {
   --yo-border-opacity: 1;
   border-color: rgb(var(--color-dark) / var(--yo-border-opacity));
@@ -180,18 +144,6 @@
   background-color: rgb(var(--color-dark) / var(--yo-bg-opacity));
   --yo-text-opacity: 1;
   color: rgb(255 255 255 / var(--yo-text-opacity));
-}
-
-.dark .btn-dark {
-  border-color: transparent;
-  --yo-bg-opacity: 1;
-  background-color: rgb(var(--color-darkmode-800) / var(--yo-bg-opacity));
-  --yo-text-opacity: 1;
-  color: rgb(var(--color-slate-300) / var(--yo-text-opacity));
-}
-
-.dark .btn-dark:hover:not(:disabled) {
-  background-color: rgb(var(--color-darkmode-800) / 0.7);
 }
 
 .btn-secondary {
@@ -220,11 +172,6 @@
   color: rgb(var(--color-primary) / var(--yo-text-opacity));
 }
 
-.dark .btn-outline-primary {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-primary) / var(--yo-border-opacity));
-}
-
 .btn-outline-primary:hover:not(:disabled) {
   background-color: rgb(var(--color-primary) / 0.1);
   color: rgb(var(--text-primary));
@@ -237,18 +184,8 @@
   color: rgb(var(--color-slate-500) / var(--yo-text-opacity));
 }
 
-.dark .btn-outline-secondary {
-  border-color: rgb(var(--color-darkmode-100) / 0.4);
-  --yo-text-opacity: 1;
-  color: rgb(var(--color-slate-300) / var(--yo-text-opacity));
-}
-
 .btn-outline-secondary:hover:not(:disabled) {
   background-color: rgb(var(--color-secondary) / 0.2);
-}
-
-.dark .btn-outline-secondary:hover:not(:disabled) {
-  background-color: rgb(var(--color-darkmode-100) / 0.1);
 }
 
 .btn-outline-success {
@@ -256,11 +193,6 @@
   border-color: rgb(var(--color-success) / var(--yo-border-opacity));
   --yo-text-opacity: 1;
   color: rgb(var(--color-success) / var(--yo-text-opacity));
-}
-
-.dark .btn-outline-success {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-success) / var(--yo-border-opacity));
 }
 
 .btn-outline-success:hover:not(:disabled) {
@@ -274,11 +206,6 @@
   color: rgb(var(--color-warning) / var(--yo-text-opacity));
 }
 
-.dark .btn-outline-warning {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-warning) / var(--yo-border-opacity));
-}
-
 .btn-outline-warning:hover:not(:disabled) {
   background-color: rgb(var(--color-warning) / 0.1);
 }
@@ -288,11 +215,6 @@
   border-color: rgb(var(--color-pending) / var(--yo-border-opacity));
   --yo-text-opacity: 1;
   color: rgb(var(--color-pending) / var(--yo-text-opacity));
-}
-
-.dark .btn-outline-pending {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-pending) / var(--yo-border-opacity));
 }
 
 .btn-outline-pending:hover:not(:disabled) {
@@ -306,11 +228,6 @@
   color: rgb(var(--color-danger) / var(--yo-text-opacity));
 }
 
-.dark .btn-outline-danger {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-danger) / var(--yo-border-opacity));
-}
-
 .btn-outline-danger:hover:not(:disabled) {
   background-color: rgb(var(--color-danger) / 0.1);
 }
@@ -322,19 +239,8 @@
   color: rgb(var(--color-dark) / var(--yo-text-opacity));
 }
 
-.dark .btn-outline-dark {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-darkmode-800) / var(--yo-border-opacity));
-  --yo-text-opacity: 1;
-  color: rgb(var(--color-slate-300) / var(--yo-text-opacity));
-}
-
 .btn-outline-dark:hover:not(:disabled) {
   background-color: rgb(var(--color-darkmode-800) / 0.3);
-}
-
-.dark .btn-outline-dark:hover:not(:disabled) {
-  --yo-bg-opacity: 0.3;
 }
 
 .btn-link {

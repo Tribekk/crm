@@ -1,6 +1,60 @@
 <template>
   <div>
-    <search-company :value="deal.company.entity" @change="companyOnChange"/>
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+      <div class="col-span-1 text-gray-400">ИНН *</div>
+      <div class="col-span-2">
+        <inn-input
+          v-model="deal.company.entity.inn"
+          placeholder="Введите ИНН"
+          :disabled="true"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Полное наименование *</div>
+      <div class="col-span-2 relative">
+        <yo-input
+          v-model="deal.company.entity.fullName"
+          :disabled="true"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Адрес регистрации *</div>
+      <div class="col-span-2 relative">
+        <yo-input
+          v-model="deal.company.entity.address"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Дата регистрации *</div>
+      <div class="col-span-2">
+        <yo-date-picker
+          v-model="deal.company.entity.registrationDate"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+        />
+      </div>
+
+      <div class="col-span-1 text-gray-400">ОГРН</div>
+      <div class="col-span-2">
+        <ogrn-input
+          v-model="deal.company.entity.ogrn"
+          disabled
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Раб. тел</div>
+      <div class="col-span-2">
+        <phone-input
+          v-model="deal.company.entity.contactPhone"
+          placeholder="Введите номер телефона"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Email</div>
+      <div class="col-span-2">
+        <yo-input
+          v-model="deal.company.entity.contactEmail"
+          placeholder="Введите email"
+          type="email"
+        />
+      </div>
+    </div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Расчетный счет
@@ -122,7 +176,7 @@
           label="Раб. тел"
         >
           <template v-slot="props">
-            <yo-phone v-model="props.item.value"/>
+            <phone-input v-model="props.item.value"/>
           </template>
         </contact-values>
         <contact-values
@@ -144,12 +198,12 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {priceFilter} from "@app/util/filters";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
-import SearchCompany from "@app/modules/CRM/_components/SearchCompany.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "CompanySection",
   components: {
-    SearchCompany,
+    YoDatePicker,
     ContactValues,
   },
   filters: {
@@ -194,12 +248,6 @@ export default {
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
-    companyOnChange(company) {
-      this.deal.company = {
-        ...this.deal.company,
-        entity: company
-      }
-    },
     loadBankByBik() {
       this.deal.company.entity = {
         ...this.deal.company.entity,
@@ -207,7 +255,7 @@ export default {
         bankCorrespondentAccount: null,
       }
       this.$loader.show();
-      this.$server.get('/bik/load?bik=' + this.deal.company.entity.bankBik).then(response => {
+      this.$server.get('/bank/search/' + this.deal.company.entity.bankBik).then(response => {
         this.deal.company.entity = {
           ...this.deal.company.entity,
           bankName: response.data.data.name,

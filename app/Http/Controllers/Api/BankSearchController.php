@@ -11,17 +11,19 @@ use Illuminate\Http\JsonResponse;
 /**
  *
  */
-class EntityController extends Controller
+class BankSearchController extends Controller
 {
     /**
      *  Метод для получения данных банка по БИК
      *
+     * @param string $bik
+     *
      * @return JsonResponse
      * @throws GuzzleException
      */
-    public function getBankInformationByBik(): JsonResponse
+    public function search(string $bik): JsonResponse
     {
-        $data = RobotSource::getBankInfoByBIK(request()->bik);
+        $data = RobotSource::getBankInfoByBIK($bik);
         return ApiResponse::response($data->status, $data->data ?? null);
     }
 

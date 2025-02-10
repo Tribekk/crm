@@ -147,12 +147,3 @@
     }
   }
 }
-
-.dark {
-  input[type='checkbox'],
-  input[type='radio'] {
-    --active-inner: #fff;
-    --background: rgb(var(--color-darkmode-700));
-    --disabled-inner: rgba(var(--color-primary), .5);
-  }
-}

@@ -1,16 +1,6 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
-        Сделка
-        <div class="mt-2 text-right">
-          <yo-button
-            class-list="btn-danger btn-sm"
-            label="Удалить сделку"
-            @click="deleteDealConfirm"
-          />
-        </div>
-      </div>
       <div class="col-span-1 text-gray-400">ИНН *</div>
       <div class="col-span-2">
         <inn-search v-model="deal.company.entity.inn" @update="innUpdate" />
@@ -438,6 +428,7 @@ export default {
           shortName: company.shortName,
           fullName: company.fullName,
           address: company.address,
+          registrationDate: company.registrationDate,
           director: {
             ...this.deal.company.entity.director,
             firstName: company.director.firstName ?? null,
@@ -479,22 +470,6 @@ export default {
     },
     detachCompany() {
       this.resetCompany()
-    },
-    deleteDealConfirm() {
-      return ConfirmModal.show({
-        title: 'Удаление сделки',
-        message: `Вы уверены, что хотите удалить сделку "${this.deal.title}"?`,
-        confirmText: 'Да',
-        confirmHandler: async () => {
-          this.deleteDeal(this.deal.id);
-          this.$toast.success('Сделка успешно удалена');
-          ConfirmModal.hide();
-          this.$router.push({
-            name: 'crm-deal-board',
-            params: {id: this.deal.board.id},
-          });
-        },
-      })
     },
   },
 }

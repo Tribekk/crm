@@ -5,6 +5,14 @@
   >
     <div class="overflow-y-auto inputs-section h-full">
       <div class="p-4 bg-primary">
+        <yo-button
+          v-if="deal.id"
+          @click="deleteDealConfirm"
+          v-tooltip="'Удалить сделку'"
+          class-list="btn-link btn-sm text-white btn-delete-deal"
+        >
+          <i v-tooltip="'Удалить сделку'" class="pi pi-trash" />
+        </yo-button>
         <div class="flex items-center gap-10">
           <div>
             <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'">
@@ -12,7 +20,9 @@
             </a>
           </div>
           <div>
-            <div class="text-xl">{{ deal.title ?? 'Новая сделка' }}</div>
+            <div class="text-xl flex items-center gap-2">
+              {{ deal.title ?? 'Новая сделка' }}
+            </div>
             <div v-if="deal.id" class="mt-2">
               #{{ deal.id }}
             </div>
@@ -97,6 +107,7 @@ import CompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection.vue"
 import DealSection from "@app/modules/CRM/Deals/InfoBlock/DealSection.vue";
 import OtherSection from "@app/modules/CRM/Deals/InfoBlock/OtherSection.vue";
 import StatisticsSection from "@app/modules/CRM/Deals/InfoBlock/StatisticsSection.vue";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 
 export default {
   name: "InfoBlock",
@@ -231,6 +242,22 @@ export default {
         type: data.board.type,
       };
     },
+    deleteDealConfirm() {
+      return ConfirmModal.show({
+        title: 'Удаление сделки',
+        message: `Вы уверены, что хотите удалить сделку "${this.deal.title}"?`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          this.deleteDeal(this.deal.id);
+          this.$toast.success('Сделка успешно удалена');
+          ConfirmModal.hide();
+          this.$router.push({
+            name: 'crm-deal-board',
+            params: {id: this.deal.board.id},
+          });
+        },
+      })
+    },
     async performSave() {
       try {
         const deal = await this.saveDeal()
@@ -271,36 +298,14 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.add-contact-button {
-  color: rgb(var(--color-gray-400));
-}
-
-.add-phone-button {
-  color: rgb(var(--color-gray-300));
+.btn-delete-deal {
   position: absolute;
-  left: -1.2rem;
-  cursor: pointer;
+  top: 16px;
+  right: 24px;
 }
-
-.remove-phone-button {
-  color: rgb(var(--color-red-300));
-  position: absolute;
-  left: -1.2rem;
-  cursor: pointer;
-}
-
-::v-deep(.company-link) {
-  color: rgb(var(--color-black));
-
-  & svg {
-    height: 1rem;
-  }
-}
-
 .bg-primary {
   &:hover {
     background: rgb(var(--color-primary));
   }
 }
-
 </style>

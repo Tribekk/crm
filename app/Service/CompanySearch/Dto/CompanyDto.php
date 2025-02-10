@@ -16,6 +16,7 @@ class CompanyDto implements Arrayable
     public string|null $fullName;
     public string|null $shortName;
     public string|null $address;
+    public string|null $registrationDate;
     public DirectorDto|null $director;
     public CompanySourceEnum $source;
     public string $id;

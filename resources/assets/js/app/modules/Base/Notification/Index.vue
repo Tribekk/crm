@@ -227,28 +227,6 @@ export default {
   }
 }
 
-.dark .notification-list {
-  .notification-item {
-    background-color: rgb(var(--color-darkmode-600));
-    border-color: rgb(var(--color-darkmode-500));
-    color: rgb(var(--color-gray-200));
-
-    .notification-wrapper {
-      .notification-logo {
-        color: rgb(var(--color-gray-200));
-      }
-
-      .notification-content .notification-title {
-        color: rgb(var(--color-gray-200));
-      }
-
-      .notification-content .notification-description {
-        color: rgb(var(--color-gray-400));
-      }
-    }
-  }
-}
-
 .page-toolbar {
   background-color: rgb(var(--color-gray-200));
   padding: 10px 10px 10px 20px;

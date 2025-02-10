@@ -17,9 +17,11 @@ use Illuminate\Support\Collection;
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */
-readonly class CompanySearchService
+class CompanySearchService
 {
     private BrokerSource $brokerSource;
+
+    private CompanyDto|null $firstBrokerResult;
 
     public function __construct(
         private string $inn
@@ -34,8 +36,10 @@ readonly class CompanySearchService
      */
     public function search(): Collection
     {
+        $brokerResult = $this->searchBroker();
+        $this->firstBrokerResult = $brokerResult->first();
         $result = $this->searchCrmCompany();
-        return $result->merge($this->searchBroker());
+        return $result->merge($brokerResult);
     }
 
     /**
@@ -49,17 +53,36 @@ readonly class CompanySearchService
             $dto->source = CompanySourceEnum::CRM_COMPANY;
             $dto->id = $company->id;
             $dto->inn = $company->inn;
-            $dto->ogrn = $company->ogrn;
-            $dto->kpp = $company->entity->kpp;
-            $dto->shortName = $company->entity->short_name;
-            $dto->fullName = $company->entity->full_name;
-            $dto->address = $company->entity->address;
+            $dto->ogrn = $company->ogrn ?? $this->firstBrokerResult->ogrn ?? null;
+            $dto->kpp = $company->entity->kpp ?? $this->firstBrokerResult->kpp ?? null;
+            $dto->shortName = $company->entity->short_name
+                ?? $this->firstBrokerResult->shortName
+                ?? null;
+            $dto->fullName = $company->entity->full_name
+                ?? $this->firstBrokerResult->fullName
+                ?? null;
+            $dto->address = $company->entity->address
+                ?? $this->firstBrokerResult->address
+                ?? null;
+            $dto->registrationDate = $company->entity->registration_date
+                ?? $this->firstBrokerResult->registrationDate
+                ?? null;
             $dto->director = new DirectorDto();
-            $dto->director->firstName = $company->entity->director->first_name ?? null;
-            $dto->director->lastName = $company->entity->director->last_name ?? null;
-            $dto->director->middleName = $company->entity->director->middle_name ?? null;
-            $dto->director->position = $company->entity->director->position ?? null;
-            $dto->director->powerDocument = $company->entity->director->power_document ?? null;
+            $dto->director->firstName = $company->entity->director->first_name
+                ?? $this->firstBrokerResult->director->firstName
+                ?? null;
+            $dto->director->lastName = $company->entity->director->last_name
+                ?? $this->firstBrokerResult->director->lastName
+                ?? null;
+            $dto->director->middleName = $company->entity->director->middle_name
+                ?? $this->firstBrokerResult->director->middleName
+                ?? null;
+            $dto->director->position = $company->entity->director->position
+                ?? $this->firstBrokerResult->director->position
+                ?? null;
+            $dto->director->powerDocument = $company->entity->director->power_document
+                ?? $this->firstBrokerResult->director->powerDocument
+                ?? null;
             return $dto;
         });
     }
@@ -89,7 +112,8 @@ readonly class CompanySearchService
             $dto->kpp = $company->kpp ?? null;
             $dto->shortName = $company->short_name ?? $company->full_name ?? null;
             $dto->fullName = $company->full_name ?? $company->short_name ?? null;
-            $dto->address = $data->address->str ?? null;
+            $dto->address = $company->address->str ?? null;
+            $dto->registrationDate = $company->date_reg ?? null;
             $dto->director = $this->findDirector($company->id);
             return $dto;
         });

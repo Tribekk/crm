@@ -1,10 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="text-xl text-gray-400 col-span-3">
-        Компания
-      </div>
-      <div class="col-span-1 text-gray-400">ИНН</div>
+      <div class="col-span-1 text-gray-400">ИНН *</div>
       <div class="col-span-2">
         <inn-input
           v-model="deal.company.entity.inn"
@@ -12,11 +9,26 @@
           :disabled="true"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Наименование</div>
+      <div class="col-span-1 text-gray-400">Полное наименование *</div>
       <div class="col-span-2 relative">
         <yo-input
           v-model="deal.company.entity.fullName"
           :disabled="true"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Адрес регистрации *</div>
+      <div class="col-span-2 relative">
+        <yo-input
+          v-model="deal.company.entity.address"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Дата регистрации *</div>
+      <div class="col-span-2">
+        <yo-date-picker
+          v-model="deal.company.entity.registrationDate"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
         />
       </div>
 
@@ -40,13 +52,6 @@
           v-model="deal.company.entity.contactEmail"
           placeholder="Введите email"
           type="email"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Веб сайт</div>
-      <div class="col-span-2">
-        <yo-input
-          v-model="deal.company.entity.contactSite"
-          placeholder="Введите сайт"
         />
       </div>
     </div>
@@ -193,10 +198,12 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {priceFilter} from "@app/util/filters";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "CompanySection",
   components: {
+    YoDatePicker,
     ContactValues,
   },
   filters: {

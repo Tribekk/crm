@@ -18,10 +18,6 @@
   color: rgb(var(--color-gray-400));
 }
 
-.dark .datepicker .datepicker_icon {
-  color: rgb(var(--color-darkmode-500));
-}
-
 .datepicker {
   .datepicker__input:focus ~ .datepicker_icon {
     color: rgb(var(--color-gray-700));
@@ -240,24 +236,6 @@
     .datepicker-panel__content table tr {
       height: 70px;
     }
-  }
-}
-
-.dark .datepicker {
-  color: rgb(var(--color-gray-400));
-
-  .datepicker-panel__content table td.date-pass,
-  .datepicker .datepicker-panel__content table td.date-future {
-    color: rgb(var(--color-darkmode-600));
-  }
-
-  .datepicker-panel {
-    border-color: rgb(var(--color-darkmode-600));
-    background-color: rgb(var(--color-darkmode-700));
-  }
-
-  .pagination-btn {
-    border-color: rgb(var(--color-darkmode-600));
   }
 }
 

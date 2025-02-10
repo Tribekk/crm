@@ -9,10 +9,6 @@
   --tw-border-opacity: 1;
 }
 
-.dark .nav.nav-tabs {
-  --tw-border-opacity: 1;
-}
-
 .nav.nav-tabs .nav-item {
   margin-bottom: -1px;
 }
@@ -29,20 +25,10 @@
   border-bottom-color: rgb(var(--color-gray-400) / var(--tw-border-opacity));
 }
 
-.dark .nav.nav-tabs .nav-item .nav-link:hover:not(.disabled):not(.active):hover {
-  border-color: transparent;
-  --tw-bg-opacity: 1;
-  border-bottom-color: rgb(var(--color-gray-400) / var(--tw-border-opacity));
-}
-
 .nav.nav-tabs .nav-item .nav-link.active {
   border-bottom-color: rgb(var(--color-primary));
   --tw-bg-opacity: 1;
   font-weight: 500;
-}
-
-.dark .nav.nav-tabs .nav-item .nav-link.active {
-  border-bottom-color: rgb(var(--color-primary));
 }
 
 .nav.nav-pills .nav-item .nav-link {
@@ -92,17 +78,7 @@
   color: rgb(var(--color-slate-700) / var(--tw-text-opacity));
 }
 
-.dark .nav-link {
-  --tw-text-opacity: 1;
-  color: rgb(var(--color-slate-400) / var(--tw-text-opacity));
-}
-
 .nav-link.active {
   --tw-text-opacity: 1;
   color: rgb(var(--color-slate-800) / var(--tw-text-opacity));
-}
-
-.dark .nav-link.active {
-  --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity));
 }

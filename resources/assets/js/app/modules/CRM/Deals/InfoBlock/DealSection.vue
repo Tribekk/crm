@@ -1,10 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="text-xl text-gray-400 col-span-3">
-        Информация по сделке
-      </div>
-      <div class="col-span-1 text-gray-400">Наименование сделки</div>
+      <div class="col-span-1 text-gray-400">Наименование сделки *</div>
       <div class="col-span-2">
         <yo-input
           v-model="deal.title"
@@ -15,6 +12,58 @@
       <div v-if="!!deal.note" class="col-span-2">
         <span class="text-sm text-gray-400">{{ deal.note }}</span>
       </div>
+      <div class="col-span-1 text-gray-400">
+        Вид БГ *
+      </div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.productType"
+          :list="DealProductType.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите вид"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Сумма БГ *</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.execSum"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Сумма кредита *</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.creditSum"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Номер закупки *</div>
+      <div class="col-span-2">
+        <yo-input
+          v-model="deal.purchaseNumber"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Тип БГ *</div>
+      <div class="col-span-2">
+        <yo-input
+          v-model="deal.productPurpose"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Предмет *</div>
+      <div class="col-span-2">
+        <yo-input v-model="deal.procurementObject"/>
+      </div>
+      <div class="col-span-1 text-gray-400">Срок продукта *</div>
+      <div class="col-span-2">
+        <yo-date-picker
+          v-model="deal.warrantyEndDate"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">ИНН бенефициара *</div>
+      <div class="col-span-2">
+        <inn-input v-model="deal.beneficiaryInn"/>
+      </div>
     </div>
   </div>
 </template>
@@ -22,10 +71,17 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {priceFilter} from "@app/util/filters";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import {
+  DealProductType
+} from "@app/modules/CRM/Enum/EnumList";
 
 export default {
   name: "DealSection",
   components: {
+    YoDatePicker,
+    YoSelect,
     ContactValues,
   },
   filters: {
@@ -52,6 +108,7 @@ export default {
   },
   data() {
     return {
+      DealProductType,
       companies: [],
     }
   },

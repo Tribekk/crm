@@ -55,4 +55,14 @@ export default class ApiListService {
       return Promise.resolve(response.data.data);
     })
   }
+
+  /**
+   * Типы БГ/продукта
+   * @returns {Promise<*>}
+   */
+  static async dealProductPurpose() {
+    return await Server.get('/list/deal-product-purpose').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

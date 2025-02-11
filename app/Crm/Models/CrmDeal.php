@@ -5,6 +5,7 @@ namespace App\Crm\Models;
 use App\Crm\Database\Factories\DealFactory;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealIssuedChannel;
+use App\Crm\Enums\DealProductPurpose;
 use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
@@ -39,11 +40,13 @@ use Illuminate\Support\Collection;
  * @property ?string                                    $manager_user_id          Менеджер
  * @property string                                     $title                    Наименование сделки
  * @property string                                     $state                    Статус в воронке
+ * @property ?float                                     $preliminary_budget       Предварительный бюджет
  * @property ?string                                    $purchase_number          Номер закупки
  * @property ?float                                     $exec_sum                 Сумма БГ
  * @property ?float                                     $credit_sum               Сумма кредита
  * @property ?DealClientType                            $client_type              Тип клиента
- * @property ?DealProductType                           $product_type             Вид БГ
+ * @property ?DealProductType                           $product_type             Вид продукта
+ * @property ?DealProductPurpose                        $product_purpose          Тип продукта
  * @property ?DealSourceType                            $source_type              Источник
  * @property ?DealSourceChannel                         $source_channel           Канал источника
  * @property ?string                                    $refusal_reason           Причина отказа
@@ -51,6 +54,7 @@ use Illuminate\Support\Collection;
  * @property boolean                                    $has_been_in_analytics    Была в отделе аналитики
  * @property Carbon                                     $created_at
  * @property Carbon                                     $updated_at
+ * @property Carbon                                     $planned_date             Планируемая дата
  * @property Carbon                                     $paid_for
  * @property ?integer                                   $amo_crm_id               ИД сделки в АМО СРМ
  * @property ?Carbon                                    $amo_crm_updated_at       Дата обновления из АМО СРМ
@@ -61,8 +65,8 @@ use Illuminate\Support\Collection;
  * @property ?Carbon                                    $warranty_end_date        Срок продукта
  * @property ?string                                    $beneficiary_id           ИД бенефициара по закупке
  * @property ?string                                    $procurement_object       Объект закупки
- * @property string                                     $customer_type        Тип заказчика
- * @property string                                     $customer_id          ИД заказчика
+ * @property string                                     $customer_type            Тип заказчика
+ * @property string                                     $customer_id              ИД заказчика
  *
  * @property-read CrmCompany                            $company
  * @property-read CrmBoard                              $board
@@ -95,12 +99,15 @@ class CrmDeal extends Model implements EventableInterface
     protected $casts = [
         'exec_sum' => 'float',
         'credit_sum' => 'float',
+        'preliminary_budget' => 'float',
         'client_type' => DealClientType::class,
         'product_type' => DealProductType::class,
+        'product_purpose' => DealProductPurpose::class,
         'source_type' => DealSourceType::class,
         'source_channel' => DealSourceChannel::class,
         'issued_channel' => DealIssuedChannel::class,
         'warranty_end_date' => 'datetime:Y-m-d',
+        'planned_date' => 'datetime:Y-m-d',
     ];
 
     protected static function newFactory(): Factory

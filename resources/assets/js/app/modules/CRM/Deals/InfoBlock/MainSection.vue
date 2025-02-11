@@ -25,16 +25,24 @@
           </div>
         </template>
       </div>
-      <div class="col-span-1 text-gray-400">Сумма БГ *</div>
+      <div class="col-span-1 text-gray-400">
+        Сумма БГ
+        <span v-if="!deal.creditSum"> *</span>
+      </div>
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.execSum"
+          :disabled="!!deal.creditSum"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Сумма кредита *</div>
+      <div class="col-span-1 text-gray-400">
+        Сумма кредита
+        <span v-if="!deal.execSum"> *</span>
+      </div>
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.creditSum"
+          :disabled="!!deal.execSum"
         />
       </div>
       <div class="col-span-1 text-gray-400">Планируемая дата *</div>
@@ -44,6 +52,7 @@
           format="DD.MM.YYYY"
           placeholder="дд.мм.гггг"
           position="right"
+          :minDate="minPlannedDate"
         />
       </div>
       <div class="col-span-1 text-gray-400">Бюджет (предварительный) *</div>
@@ -90,6 +99,8 @@ import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/Contac
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import InnSearch from "@app/components/InnSearch.vue";
+import moment from "moment/moment";
+import ApiListService from "@/js/api/List/ListService";
 
 export default {
   name: "MainSection",
@@ -117,6 +128,9 @@ export default {
     }),
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
+    },
+    minPlannedDate() {
+      return moment(new Date()).format('YYYY-MM-DD')
     },
   },
   async created() {

@@ -13,10 +13,13 @@ class SaveDealDto implements Arrayable
     use ArrayableDTO;
 
     public string $title;
+    public ?float $preliminaryBudget = null;
+    public ?string $plannedDate = null;
     public ?float $execSum = null;
     public ?float $creditSum = null;
     public ?string $clientType = null;
     public ?string $productType = null;
+    public ?string $productPurpose = null;
     public ?string $sourceType = null;
     public ?string $sourceChannel = null;
     public ?string $issuedChannel = null;

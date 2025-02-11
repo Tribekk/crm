@@ -339,7 +339,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationDirectorFirstname(): string
     {
-        return $this->deal->organization->entity->director->first_name ?? '';
+        return $this->deal->organization->entity->director->person->first_name ?? '';
     }
 
     /**
@@ -349,7 +349,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationDirectorMiddlename(): string
     {
-        return $this->deal->organization->entity->director->middle_name ?? '';
+        return $this->deal->organization->entity->director->person->middle_name ?? '';
     }
 
     /**
@@ -359,7 +359,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationDirectorLastname(): string
     {
-        return $this->deal->organization->entity->director->last_name ?? '';
+        return $this->deal->organization->entity->director->person->last_name ?? '';
     }
 
     /**

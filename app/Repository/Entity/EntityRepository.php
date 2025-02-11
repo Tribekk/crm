@@ -2,16 +2,14 @@
 
 namespace App\Repository\Entity;
 
-use App\Enums\PersonTypeEnum;
+use App\Http\Dto\Entity\EntityDto;
 use App\Models\Entity\Entity;
-use App\Models\Entity\EntityPerson;
-use App\Models\Entity\Person;
 use App\Repository\BaseAbstract;
-use App\Repository\Entity\Dto\EntityDto;
 use Illuminate\Database\Eloquent\Model;
 
 class EntityRepository extends BaseAbstract
 {
+
     public function __construct(Entity $entity)
     {
         parent::__construct($entity);
@@ -35,39 +33,11 @@ class EntityRepository extends BaseAbstract
         $entity->contact_phone = $dto->contactPhone;
         $entity->save();
 
-        // Директор
-        if ($dto->director) {
-            $director = new Person();
-            $director->type = PersonTypeEnum::DIRECTOR();
-            $director->first_name = $dto->director->firstName;
-            $director->last_name = $dto->director->lastName;
-            $director->middle_name = $dto->director->middleName;
-            $director->inn = $dto->director->inn;
-            $director->position = $dto->director->position;
-            $director->power_document = $dto->director->powerDocument;
-            $director->save();
+        (new EntityDirectorRepository())
+            ->updateOrCreate($entity, $dto->director);
 
-            $entityPerson = new EntityPerson();
-            $entityPerson->entity_id = $entity->id;
-            $entityPerson->person_id = $director->id;
-            $entityPerson->save();
-        }
-
-        // Главный бухгалтер
-        if ($dto->accountant) {
-            $accountant = new Person();
-            $accountant->type = PersonTypeEnum::ACCOUNTANT();
-            $accountant->first_name = $dto->accountant->firstName;
-            $accountant->last_name = $dto->accountant->lastName;
-            $accountant->middle_name = $dto->accountant->middleName;
-            $accountant->position = $dto->accountant->position;
-            $accountant->save();
-
-            $entityPerson = new EntityPerson();
-            $entityPerson->entity_id = $entity->id;
-            $entityPerson->person_id = $accountant->id;
-            $entityPerson->save();
-        }
+        (new EntityAccountantRepository())
+            ->updateOrCreate($entity, $dto->accountant);
 
         return $entity;
     }
@@ -88,35 +58,11 @@ class EntityRepository extends BaseAbstract
         $entity->contact_phone = $dto->contactPhone ?? $entity->contact_phone;
         $entity->save();
 
-        if ($dto->director) {
-            $director = $entity->director;
-            $director->first_name = $dto->director->firstName ?? $director->first_name;
-            $director->last_name = $dto->director->lastName ?? $director->last_name;
-            $director->middle_name = $dto->director->middleName ?? $director->middle_name;
-            $director->inn = $dto->director->inn ?? $director->inn;
-            $director->position = $dto->director->position ?? $director->position;
-            $director->power_document = $dto->director->powerDocument ?? $director->power_document;
-            $director->save();
-        }
+        (new EntityDirectorRepository())
+            ->updateOrCreate($entity, $dto->director);
 
-        if ($dto->accountant) {
-            $accountant = $entity->accountant;
-            if (!$accountant) {
-                $accountant = new Person();
-                $accountant->type = PersonTypeEnum::ACCOUNTANT();
-            }
-            $accountant->first_name = $dto->accountant->firstName;
-            $accountant->last_name = $dto->accountant->lastName;
-            $accountant->middle_name = $dto->accountant->middleName;
-            $accountant->position = $dto->accountant->position;
-            $accountant->save();
-            if ($accountant->wasRecentlyCreated) {
-                $entityPerson = new EntityPerson();
-                $entityPerson->entity_id = $entity->id;
-                $entityPerson->person_id = $accountant->id;
-                $entityPerson->save();
-            }
-        }
+        (new EntityAccountantRepository())
+            ->updateOrCreate($entity, $dto->accountant);
 
         return $entity;
     }

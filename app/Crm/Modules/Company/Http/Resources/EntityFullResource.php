@@ -3,7 +3,8 @@
 namespace App\Crm\Modules\Company\Http\Resources;
 
 use App\Crm\Models\CrmEntity;
-use App\Models\Entity\Person;
+use App\Models\Entity\EntityDirector;
+use App\Models\Person;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -27,7 +28,7 @@ class EntityFullResource extends JsonResource
             'contactEmail' => $this->entity->contact_email,
             'contactSite' => $this->entity->contact_site,
             'contacts' => ContactResource::collection($this->entity->contacts),
-            'director' => DirectorResource::make($this->entity->director ?? new Person())
+            'director' => DirectorResource::make($this->entity->director ?? new EntityDirector())
         ];
     }
 }

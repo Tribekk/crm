@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Company\Dto;
 
+use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
 
@@ -20,5 +21,5 @@ class SaveCustomerDto implements Arrayable
     public ?string $bankAccountNumber = null;
     public ?string $bankName = null;
     public ?string $bankCorrespondentAccount = null;
-    public SaveDirectorDto $director;
+    public EntityDirectorDto $director;
 }

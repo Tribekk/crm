@@ -68,13 +68,13 @@ class CompanySearchService
                 ?? $this->firstBrokerResult->registrationDate
                 ?? null;
             $dto->director = new DirectorDto();
-            $dto->director->firstName = $company->entity->director->first_name
+            $dto->director->firstName = $company->entity->director->person->first_name
                 ?? $this->firstBrokerResult->director->firstName
                 ?? null;
-            $dto->director->lastName = $company->entity->director->last_name
+            $dto->director->lastName = $company->entity->director->person->last_name
                 ?? $this->firstBrokerResult->director->lastName
                 ?? null;
-            $dto->director->middleName = $company->entity->director->middle_name
+            $dto->director->middleName = $company->entity->director->person->middle_name
                 ?? $this->firstBrokerResult->director->middleName
                 ?? null;
             $dto->director->position = $company->entity->director->position

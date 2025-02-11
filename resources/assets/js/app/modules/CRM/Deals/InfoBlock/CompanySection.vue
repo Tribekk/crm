@@ -9,6 +9,13 @@
           :disabled="true"
         />
       </div>
+      <div class="col-span-1 text-gray-400">ОГРН *</div>
+      <div class="col-span-2">
+        <ogrn-input
+            v-model="deal.company.entity.ogrn"
+            disabled
+        />
+      </div>
       <div class="col-span-1 text-gray-400">Полное наименование *</div>
       <div class="col-span-2 relative">
         <yo-input
@@ -29,14 +36,6 @@
           format="DD.MM.YYYY"
           placeholder="дд.мм.гггг"
           position="right"
-        />
-      </div>
-
-      <div class="col-span-1 text-gray-400">ОГРН</div>
-      <div class="col-span-2">
-        <ogrn-input
-          v-model="deal.company.entity.ogrn"
-          disabled
         />
       </div>
       <div class="col-span-1 text-gray-400">Раб. тел</div>
@@ -93,7 +92,7 @@
     </div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
-        Данные подписанта
+        Директор
       </div>
       <div class="col-span-1 text-gray-400">Фамилия</div>
       <div class="col-span-2">

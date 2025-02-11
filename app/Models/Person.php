@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Entity;
+namespace App\Models;
 
 use App\Enums\GenderEnum;
 use App\Enums\PersonDocumentTypeEnum;
@@ -9,6 +9,7 @@ use App\Models\Base\Address;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Person\CastDocumentType;
 use App\Models\Casts\Person\CastPersonType;
+use App\Models\Entity\EntityPerson;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -36,16 +37,18 @@ use Ramsey\Uuid\Uuid;
  * @property PersonTypeEnum         $type                              Тип ФЛ
  * @property Address                $address                           Адрес прописки
  * @property Address                $real_address                      Фактический адрес
- * @property string|null       $real_address_status               Статус проживания по указанному адресу
- * @property ?GenderEnum       $gender                            Пол
- * @property string|null       $power_document                    Документ, подтверждающий полномочия
+ * @property string|null            $real_address_status               Статус проживания по указанному адресу
+ * @property ?GenderEnum            $gender                            Пол
+ * @property string|null            $power_document                    Документ, подтверждающий полномочия
  *
- * @property-read string       $full_name                         Полное ФИО человека
- * @property-read EntityPerson $entityPerson                      Связь с pivot таблицей
+ * @property-read string            $full_name                         Полное ФИО человека
+ * @property-read EntityPerson      $entityPerson                      Связь с pivot таблицей
  */
 class Person extends Model
 {
     use HasUuids, HasFactory;
+
+    protected $table = 'persons';
 
     /**
      * @var string[]

@@ -4,7 +4,7 @@ namespace App\Crm\Modules\Deal\Dto\SaveDeal;
 
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
 use App\Crm\Modules\Company\Dto\SaveCustomerDto;
-use App\Crm\Modules\Company\Dto\SaveDirectorDto;
+use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
 
@@ -63,7 +63,7 @@ class SaveDealDto implements Arrayable
         $dto->bankAccountNumber = $this->company->entity->bankAccountNumber;
         $dto->bankName = $this->company->entity->bankName;
         $dto->bankCorrespondentAccount = $this->company->entity->bankCorrespondentAccount;
-        $dto->director = new SaveDirectorDto();
+        $dto->director = new EntityDirectorDto();
         $dto->director->firstName = $this->company->entity->director->firstName;
         $dto->director->lastName = $this->company->entity->director->lastName;
         $dto->director->middleName = $this->company->entity->director->middleName;
@@ -90,7 +90,7 @@ class SaveDealDto implements Arrayable
         $dto->bankName = $this->customer->bankName;
         $dto->bankAccountNumber = $this->customer->bankAccountNumber;
         $dto->bankCorrespondentAccount = $this->customer->bankCorrespondentAccount;
-        $dto->director = new SaveDirectorDto();
+        $dto->director = new EntityDirectorDto();
         $dto->director->firstName = $this->customer->director->firstName;
         $dto->director->lastName = $this->customer->director->lastName;
         $dto->director->middleName = $this->customer->director->middleName;

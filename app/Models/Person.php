@@ -9,7 +9,6 @@ use App\Models\Base\Address;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Person\CastDocumentType;
 use App\Models\Casts\Person\CastPersonType;
-use App\Models\Entity\EntityPerson;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -42,7 +41,6 @@ use Ramsey\Uuid\Uuid;
  * @property string|null            $power_document                    Документ, подтверждающий полномочия
  *
  * @property-read string            $full_name                         Полное ФИО человека
- * @property-read EntityPerson      $entityPerson                      Связь с pivot таблицей
  */
 class Person extends Model
 {
@@ -70,23 +68,6 @@ class Person extends Model
     public function getFullNameAttribute(): string
     {
         return trim($this->last_name . ' ' . $this->first_name . ' ' . $this->middle_name);
-    }
-
-    /**
-     * @return null|bool|void
-     */
-    public function delete()
-    {
-        $this->entityPerson()->delete();
-        parent::delete();
-    }
-
-    /**
-     * @return BelongsTo
-     */
-    public function entityPerson(): BelongsTo
-    {
-        return $this->belongsTo(EntityPerson::class, 'id', 'person_id');
     }
 
     /**

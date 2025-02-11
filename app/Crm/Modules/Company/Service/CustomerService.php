@@ -3,10 +3,7 @@
 namespace App\Crm\Modules\Company\Service;
 
 use App\Crm\Modules\Company\Dto\SaveCustomerDto;
-use App\Enums\PersonTypeEnum;
 use App\Models\Entity\Entity;
-use App\Models\Entity\EntityPerson;
-use App\Models\Person;
 use App\Repository\Entity\EntityDirectorRepository;
 
 readonly class CustomerService

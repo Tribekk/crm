@@ -12,8 +12,6 @@ use App\Crm\Modules\Deal\Events\CompanyCreated;
 use App\Crm\Modules\Deal\Events\CompanyUpdated;
 use App\Jobs\EntityFullData\CrmCompanyFullData;
 use App\Models\Contact;
-use App\Models\Entity\EntityDirector;
-use App\Models\Entity\EntityPerson;
 use App\Repository\Entity\EntityDirectorRepository;
 
 readonly class CompanyService

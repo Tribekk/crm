@@ -2,11 +2,8 @@
 
 namespace App\Jobs\EntityFullData;
 
-use App\Enums\PersonTypeEnum;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Models\Entity\Entity;
-use App\Models\Entity\EntityPerson;
-use App\Models\Person;
 use App\Repository\Entity\EntityDirectorRepository;
 use App\Source\Broker\BrokerSource;
 use Exception;

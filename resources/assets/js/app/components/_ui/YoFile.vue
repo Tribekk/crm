@@ -9,10 +9,15 @@
       class="btn"
       @click="choose"
     >
-      <i class="pi pi-upload mr-3"/>
-      <slot>
-        {{ label }}
-      </slot>
+      <template v-if="!!label">
+        <i class="pi pi-upload mr-3"/>
+        <slot>
+          {{ label }}
+        </slot>
+      </template>
+      <template v-else>
+        <i class="pi pi-upload"/>
+      </template>
       <input
         ref="fileInput"
         v-tooltip="tooltip"
@@ -41,11 +46,10 @@
 import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 import Loader from "@app/components/_ui/Loaders/Loader/Loader.vue";
 import _ from 'lodash';
-import SvgUpload from "@app/components/svg/SvgUpload.vue";
 
 export default {
   name: "YoFile",
-  components: {SvgUpload, Loader},
+  components: {Loader},
   mixins: [propsMixin, slotMixin],
   props: {
     value: {

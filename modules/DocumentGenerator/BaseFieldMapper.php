@@ -2,7 +2,7 @@
 
 namespace Modules\DocumentGenerator;
 
-use App\Helpers\FormatterHelper;
+use App\Helper\FormatterHelper;
 use Carbon\Carbon;
 use Modules\DocumentGenerator\Enum\FieldEnum;
 

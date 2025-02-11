@@ -6,6 +6,7 @@ use App\Crm\Enums\DealAgentPaymentStatus;
 use App\Crm\Enums\DealBudgetPaymentStatus;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealIssuedChannel;
+use App\Crm\Enums\DealProductPurpose;
 use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealProfileType;
 use App\Crm\Enums\DealSourceChannel;
@@ -23,6 +24,13 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * Class SaveDealRequest
+ *
+ * @package App\Crm\Modules\Deal\Http\Requests\Deal
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
 class SaveDealRequest extends FormRequest
 {
     public function rules(): array
@@ -44,11 +52,14 @@ class SaveDealRequest extends FormRequest
 
         return [
             'title' => ['required', 'string'],
+            'plannedDate' => ['nullable', 'string'],
+            'preliminaryBudget' => ['nullable', 'numeric'],
             'execSum' => ['nullable', 'numeric'],
             'creditSum' => ['nullable', 'numeric'],
             'budgetCompany' => ['nullable', 'numeric'],
             'clientType' => ['nullable', 'string', Rule::in(DealClientType::plain())],
             'productType' => ['nullable', 'string', Rule::in(DealProductType::plain())],
+            'productPurpose' => ['nullable', 'string', Rule::in(DealProductPurpose::plain())],
             'sourceType' => ['nullable', 'string', Rule::in(DealSourceType::plain())],
             'sourceChannel' => ['nullable', 'string', Rule::in(DealSourceChannel::plain())],
             'refusalReason' => ['nullable', 'string'],
@@ -78,9 +89,9 @@ class SaveDealRequest extends FormRequest
             'commission.budgetCompany' => ['nullable', 'numeric'],
             'commission.budget' => ['nullable', 'numeric'],
             'commission.budgetPaymentStatus' => ['nullable', 'string', Rule::in(DealBudgetPaymentStatus::plain())],
-            'company.entity.inn' => ['required', 'string', new InnRule()],
-            'company.entity.ogrn' => ['required', 'string', new OgrnRule()],
-            'company.entity.fullName' => ['required', 'string'],
+            'company.entity.inn' => ['nullable', 'string', new InnRule()],
+            'company.entity.ogrn' => ['nullable', 'string', new OgrnRule()],
+            'company.entity.fullName' => ['nullable', 'string'],
             'company.entity.contactPhone' => ['nullable', 'string'],
             'company.entity.contactEmail' => ['nullable', 'string', 'email'],
             'company.entity.contactSite' => ['nullable', 'string'],

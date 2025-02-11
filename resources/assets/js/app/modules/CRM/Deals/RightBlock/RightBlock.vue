@@ -71,7 +71,6 @@
 import YoText from "@app/components/_ui/YoText.vue";
 import {mapActions, mapGetters} from "vuex";
 import {endOfDay, format} from "date-fns";
-import SvgSend from "@app/components/svg/SvgSend.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
@@ -87,7 +86,7 @@ export default {
   name: "RightBlock",
   components: {
     BidStatusChangeEvent,
-    Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, SvgSend, YoText, Task
+    Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, YoText, Task
   },
   filters: {
     dateTimeSeconds(value) {

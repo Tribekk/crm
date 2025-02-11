@@ -94,38 +94,10 @@
   }
 }
 
-.dark {
-  input:-webkit-autofill,
-  input:-internal-autofill-selected {
-    -webkit-box-shadow: 0 0 0 30px rgb(var(--color-darkmode-600)) inset, 0 3px 20px rgb(var(--color-darkmode-600)) !important;
-    -webkit-text-fill-color: rgb(var(--color-gray-700));
-    box-shadow: 0 0 0 30px rgb(var(--color-darkmode-600)) inset, 0 3px 0 rgb(var(--color-darkmode-600)) !important;
-    border-color: rgb(var(--color-darkmode-600));
-    color: inherit !important;
-  }
-
-  input:-webkit-autofill:hover,
-  input:-webkit-autofill:focus,
-  input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 30px rgb(var(--color-darkmode-600)) inset, 0 3px 20px rgb(var(--color-darkmode-600)) !important;
-    -webkit-text-fill-color: rgb(var(--color-gray-700));
-    box-shadow: 0 0 0 30px rgb(var(--color-darkmode-600)) inset, 0 3px 0 rgb(var(--color-darkmode-600)) !important;
-    border-color: rgb(var(--color-darkmode-600));
-    color: inherit !important;
-  }
-}
-
 .form-group label {
   font-size: 14px;
   line-height: 24px;
   color: rgb(var(--color-gray-500));
-}
-
-.dark .form-group label {
-  font-size: 12px;
-  line-height: 14px;
-  margin-bottom: 10px;
-  color: rgb(var(--color-darkmode-300));
 }
 
 .input-group {

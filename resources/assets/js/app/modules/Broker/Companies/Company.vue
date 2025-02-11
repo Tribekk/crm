@@ -313,7 +313,7 @@
 <script>
 import {format, parseISO} from "date-fns";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
-import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 
 export default {
   name: 'Company',

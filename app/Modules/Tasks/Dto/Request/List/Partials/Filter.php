@@ -10,6 +10,7 @@ class Filter implements Arrayable
 {
     use ArrayableDTO;
 
+    public ?string $search = null;
     public ?array $responsible = null;
     public ?array $author = null;
     public ?array $curator = null;
@@ -22,4 +23,6 @@ class Filter implements Arrayable
     public ?string $type = null; // TaskType uuid
     public ?string $text = null;
     public ?bool $isViewed = null;
+    public ?string $responsibleId = null;
+    public ?string $authorId = null;
 }

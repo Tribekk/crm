@@ -9,7 +9,6 @@ use App\Crm\Modules\Boards\Http\Resources\BoardResource;
 use App\Crm\Modules\Boards\Http\Resources\DealResource;
 use App\Crm\Modules\Boards\Http\Resources\ShortBoardResource;
 use App\Crm\Modules\Boards\Http\Resources\StateResource;
-use App\Crm\Modules\Boards\Http\Resources\StatesResource;
 use App\Crm\Modules\Boards\Repository\BoardRepository;
 use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Http\ApiResponse;

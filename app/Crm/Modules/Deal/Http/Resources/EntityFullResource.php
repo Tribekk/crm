@@ -3,7 +3,8 @@
 namespace App\Crm\Modules\Deal\Http\Resources;
 
 use App\Crm\Models\CrmEntity;
-use App\Models\Entity\Person;
+use App\Models\Entity\EntityDirector;
+use App\Models\Person;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -20,18 +21,23 @@ class EntityFullResource extends JsonResource
     {
         return [
             'id' => $this->entity->id,
+            'brokerId' => $this->entity->broker_id,
             'fullName' => $this->entity->full_name,
+            'shortName' => $this->entity->short_name,
+            'address' => $this->entity->address,
+            'registrationDate' => $this->entity->registration_date,
             'inn' => $this->entity->inn,
+            'kpp' => $this->entity->kpp,
             'ogrn' => $this->entity->ogrn,
             'contactPhone' => $this->entity->contact_phone,
             'contactEmail' => $this->entity->contact_email,
             'contactSite' => $this->entity->contact_site,
-            'bank_bik' => $this->entity->bank_bik,
-            'bank_account_number' => $this->entity->bank_account_number,
-            'bank_name' => $this->entity->bank_name,
-            'bank_correspondent_account' => $this->entity->bank_correspondent_account,
+            'bankBik' => $this->entity->bank_bik,
+            'bankAccountNumber' => $this->entity->bank_account_number,
+            'bankName' => $this->entity->bank_name,
+            'bankCorrespondentAccount' => $this->entity->bank_correspondent_account,
             'contacts' => ContactResource::collection($this->entity->contacts),
-            'director' => DirectorResource::make($this->entity->director ?? new Person()),
+            'director' => DirectorResource::make($this->entity->director ?? new EntityDirector()),
         ];
     }
 }

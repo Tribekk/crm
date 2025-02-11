@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * @property string $id
  * @property string $title
+ * @property int|null $amo_crm_id
  */
 class TaskType extends Model
 {

@@ -6,7 +6,6 @@
 /storage/*.key
 /storage/framework
 /storage/app/
-!/storage/app/templates
 /vendor
 .env
 .env.backup

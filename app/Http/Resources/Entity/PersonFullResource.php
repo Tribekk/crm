@@ -2,7 +2,7 @@
 
 namespace App\Http\Resources\Entity;
 
-use App\Models\Entity\Person;
+use App\Models\Person;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

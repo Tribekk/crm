@@ -1,6 +1,9 @@
 <template>
-  <aside class="app-menu mr-4">
+  <aside class="app-menu">
     <div class="app-menu__wrapper">
+
+      <!-- Поисковик -->
+      <search-engine />
 
       <!-- Рабочий стол -->
       <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
@@ -300,6 +303,13 @@
                   </h5>
                 </router-link>
               </li>
+              <li class="sub-menu__item">
+                <router-link :to="{name:'directory-documents'}" class="sub-menu__item__button flex p-3 pl-14">
+                  <h5 class="sub-menu__item__button__title">
+                    Документы
+                  </h5>
+                </router-link>
+              </li>
             </ul>
           </div>
         </li>
@@ -334,9 +344,11 @@
 <script>
 
 import {mapGetters} from "vuex";
+import SearchEngine from "@app/components/Page/SearchEngine/SearchEngine.vue";
 
 export default {
   name: 'AppMenu',
+  components: {SearchEngine},
   computed: {
     ...mapGetters('user', ['hasPermission']),
     ...mapGetters({

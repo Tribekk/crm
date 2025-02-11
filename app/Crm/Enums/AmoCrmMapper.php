@@ -2,15 +2,17 @@
 
 namespace App\Crm\Enums;
 
+use App\Models\User;
+
 class AmoCrmMapper
 {
     /**
      * @param BoardType $type
      * @param int       $amoCrmId
      *
-     * @return ActiveClientState|InactiveClientState|LeadState|null
+     * @return ActiveClientState|InactiveClientState|null
      */
-    public static function getStatus(BoardType $type, int $amoCrmId): LeadState|ActiveClientState|InactiveClientState|null
+    public static function getStatus(BoardType $type, int $amoCrmId): ActiveClientState|InactiveClientState|null
     {
         return match ($type) {
             BoardType::ACTIVE_CLIENTS => match ($amoCrmId) {
@@ -29,10 +31,10 @@ class AmoCrmMapper
                 37818526 => InactiveClientState::WITH_DOCUMENTS,
                 39863659 => InactiveClientState::ANALYTICS,
                 37818529 => InactiveClientState::WAS_APPROVED,
-                143 => InactiveClientState::FOR_CALLS,
+                37818667 => ActiveClientState::PAID,
+                67343618, 142, 143 => InactiveClientState::FOR_CALLS,
                 default => null
             },
-            default => null,
         };
     }
 
@@ -54,7 +56,7 @@ class AmoCrmMapper
     /**
      * @param string|null $name
      *
-     * @return DealProductType
+     * @return DealProductType|null
      */
     public static function getProductType(?string $name): DealProductType|null
     {
@@ -84,5 +86,72 @@ class AmoCrmMapper
             'ТС' => DealSourceType::TS,
             default => null
         };
+    }
+
+    public static function getUser(?string $fio): User|null
+    {
+        $email = match ($fio) {
+            'Миша Немченко' => 'mike.nemchenko@mail.ru',
+            'Миша Тришин' => 'trishin2702@gmail.com',
+            'Морозова Даша' => 'Morozkodawa@yandex.ru',
+            'Мотитвина Анна' => 'molitvina.anna@yandex.ru',
+            'Никита Иванков' => 'nivankov285@gmail.com',
+            'Тиымкив Эльдар' => 't.eldarrr@gmail.com',
+            'Саша Жук' => 'fkc.aleksander@mail.ru',
+            'Дурядко Валерия' => 'Valeriya.d88@mail.ru',
+            'Губин михаил' => 'zorecocenter74@mail.ru',
+            default => null
+        };
+        return $email ? User::where('email', $email)->first() : null;
+    }
+
+    /**
+     * @param int|null $typeId
+     *
+     * @return DealSourceType|null
+     */
+    public static function getTaskTypeTitle(?int $typeId): string|null
+    {
+        return match ($typeId) {
+            1, 3677618 => 'Связаться',
+            // 2 => 'Встреча',
+            // 2208160 => 'Контроль',
+            // 2230888 => 'Удаление',
+            // 2480134 => 'Срочно',
+            2596966 => 'БО/НД',
+            2596972, 3076246, 3076250, 3076254, 3076258, 3076262, 3076266, 3076270, 3076274, 3076278, 3180018, 3076282, 3076286, 3076290, 3180022, 3076294 => 'Отработка запрос',
+            2596975 => 'Возврат',
+            // 2709634 => 'Исправление',
+            // 2816562 => 'Возврат клиента',
+            default => null
+        };
+    }
+
+    /**
+     * @param int|null $typeId
+     *
+     * @return int|null
+     */
+    public static function getTaskEstimateInMinutes(?int $typeId): int|null
+    {
+        $hours = match ($typeId) {
+            3076246 => 0.25,
+            3076250 => 0.5,
+            3076254 => 1,
+            3076258 => 1.5,
+            3076262 => 2,
+            3076266 => 3,
+            3076270 => 4,
+            3076274 => 5,
+            3076278 => 6,
+            3076282 => 7,
+            3076286 => 8,
+            3076290 => 9,
+            3180018 => 12,
+            3180022 => 15,
+            3076294 => 18,
+            default => null
+        };
+        return $hours * 60;
     }
 }

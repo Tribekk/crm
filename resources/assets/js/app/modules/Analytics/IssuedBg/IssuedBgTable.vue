@@ -735,8 +735,7 @@ export default {
         name: 'crm-deals',
         query: {
           ...query,
-          from: this.from,
-          to: this.to,
+          paid_for: `${this.from};${this.to}`,
           states: 'PAID'
         }
       };

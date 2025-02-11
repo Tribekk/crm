@@ -20,6 +20,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null                 $document_generator_id
  * @property string                      $path
  * @property string|null                 $creator_user_id
+ * @property Carbon                      $created_at
+ * @property Carbon                      $updated_at
  *
  * @property-read CrmDeal                $deal
  * @property-read Document               $document

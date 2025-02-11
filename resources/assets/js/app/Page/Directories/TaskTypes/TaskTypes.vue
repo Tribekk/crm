@@ -26,7 +26,7 @@
         </tr>
         </tbody>
       </table>
-      <div v-else class="alert alert-warning">
+      <div v-else class="alert alert-secondary">
         Справочник типов задач пуст.
         <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer"
               @click="showAddTaskTypeModal">
@@ -49,7 +49,7 @@
 import ApiTaskTypeService from "@/js/api/Directories/TaskTypeService";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import ReturnRoute from "@app/components/Basic/ReturnRoute.vue";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 
 export default {
   name: "TaskTypes",
@@ -106,43 +106,3 @@ export default {
   }
 }
 </script>
-
-<style lang="scss" scoped>
-
-.create-bid-dashboard-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
-  cursor: pointer;
-  outline: none;
-  text-decoration: none;
-  color: rgb(38, 38, 38);
-  background-color: transparent;
-  max-width: 100%;
-  margin: 16px 16px 8px 0;
-
-  &__title {
-    text-align: left;
-    font-weight: 400;
-    font-size: 15px;
-    line-height: 20px;
-    letter-spacing: -0.3px;
-    color: rgb(38, 38, 38);
-    margin: 0;
-    padding: 0;
-  }
-
-  &__back {
-    text-decoration: none;
-    display: inline-block;
-    position: relative;
-    overflow: hidden;
-    box-sizing: content-box;
-    vertical-align: text-top;
-    flex: 0 0 auto;
-    width: 20px;
-    height: 20px;
-    margin-right: 8px;
-  }
-}
-</style>

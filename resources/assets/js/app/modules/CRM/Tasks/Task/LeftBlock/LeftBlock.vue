@@ -1,15 +1,19 @@
 <template>
   <div class="left-block flex flex-col overflow-y-auto">
     <div class="flex-grow-1">
-      <div class="p-4 bg-primary">
-        <div class="text-xl">
-          Задача: {{ task.title }}
+      <div class="p-4 bg-primary flex items-center gap-10">
+        <div>
+          <router-link :to="{name:'tasks'}" v-tooltip="'К списку задач'">
+            <i class="pi pi-arrow-left text-white"/>
+          </router-link>
         </div>
-        <div
-          v-if="task.id"
-          class="mt-2"
-        >
-          #{{ task.id }}
+        <div>
+          <div class="text-xl">
+            Задача: {{ task.title }}
+          </div>
+          <div v-if="task.id" class="mt-2">
+            #{{ task.id }}
+          </div>
         </div>
       </div>
 

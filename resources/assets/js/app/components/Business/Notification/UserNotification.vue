@@ -1,7 +1,7 @@
 <template>
   <v-dropdown ref="notificationPopup" :placement="'bottom-end'">
     <div class="notification cursor-pointer" @click="markRead">
-      <svg-notification class="lucide notification__icon"/>
+      <i class="pi pi-bell" />
       <div v-if="$store.getters['user/notifications'].unreadCount > 0" class="notification-amount">
         <div v-if="$store.getters['user/notifications'].unreadCount < 100">
           {{ $store.getters["user/notifications"].unreadCount }}
@@ -27,7 +27,7 @@
               @click="notificationCheck(notification)"
             >
               <div class="notify_icon">
-                <svg-info :height="20" :weight="20"/>
+                <i class="pi pi-info" />
               </div>
               <div class="notify_content">
                 <div class="notify_title">
@@ -62,14 +62,11 @@
 </template>
 
 <script>
-import SvgNotification from "@app/components/svg/SvgNotification.vue";
-import SvgInfo from "@app/components/svg/SvgInfo.vue";
 import ApiNotificationService from "@/js/api/NotificationService";
 import {format, parseISO} from "date-fns";
 
 export default {
   name: "UserNotification",
-  components: {SvgInfo, SvgNotification},
   filters: {
     dateFormat(v) {
       return format(parseISO(v), 'HH:mm');
@@ -113,38 +110,6 @@ export default {
     align-items: center;
     justify-content: center;
     font-size: 12px;
-  }
-}
-
-.dark .notification-block {
-  background-color: rgb(var(--color-darkmode-700));
-  color: rgb(var(--color-gray-200));
-
-  .notifications-list-wrapper .notification-list .notification-item {
-    background-color: rgb(var(--color-darkmode-600));
-    color: rgb(var(--color-gray-200));
-
-    &.__no-read {
-      background: rgb(var(--color-primary));
-      color: rgb(var(--text-primary));
-
-      .notify_content .notify_message {
-        color: rgb(var(--color-gray-200));
-      }
-    }
-
-    &:hover {
-      background: rgb(var(--color-primary));
-      color: rgb(var(--text-primary));
-    }
-
-    .notify_content .notify_title .notify_date {
-      color: rgb(var(--color-gray-200));
-    }
-
-    .notify_content .notify_message {
-      color: rgb(var(--color-gray-400));
-    }
   }
 }
 

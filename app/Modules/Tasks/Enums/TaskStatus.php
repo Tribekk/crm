@@ -29,4 +29,15 @@ enum TaskStatus: string implements HasTitle, HasPlainValues, HasExtensions
             TaskStatus::FINISHED => 'Выполнена',
         };
     }
+
+    public function getColor(): string
+    {
+        return match ($this) {
+            TaskStatus::NEW => 'yellow',
+            TaskStatus::EXECUTING => 'blue',
+            TaskStatus::PAUSED => 'gray',
+            TaskStatus::RETURNED => 'orange',
+            TaskStatus::FINISHED => 'green',
+        };
+    }
 }

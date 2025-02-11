@@ -9,6 +9,7 @@
       :disabled="disabled"
       :format="format"
       :placeholder="finalPlaceholder"
+      :position="positionFrom"
       v-bind="$attrs"
       @blur="() => $emit('blur')"
       @focus="() => $emit('focus')"
@@ -22,6 +23,7 @@
       :disabled="disabled"
       :format="format"
       :placeholder="finalPlaceholder"
+      :position="positionTo"
       v-bind="$attrs"
       @blur="() => $emit('blur')"
       @focus="() => $emit('focus')"
@@ -56,6 +58,14 @@ export default {
     labelTo: {
       required: false,
       default: 'по',
+    },
+    positionFrom: {
+      type: String,
+      default: 'auto'
+    },
+    positionTo: {
+      type: String,
+      default: 'auto'
     },
   },
   computed: {

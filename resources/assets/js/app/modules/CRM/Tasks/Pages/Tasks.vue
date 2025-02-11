@@ -9,25 +9,61 @@
       name="crm.tasks"
       @change="filterChange"
     />
-    <div class="flex justify-space-between mt-2">
-      <div class="flex gap-2">
-        <div class="btn-group w-auto">
+
+    <!-- Быстрый фильтр -->
+    <div class="row form-group items-center my-4">
+      <div class="col-12 col-md-4">
+        <div class="flex justify-space-between items-center">
+          <input
+            v-model="searchFilter"
+            :disabled="isTaskListLoading"
+            autocomplete="off"
+            class="form-control w-full box _md_small mr-2"
+            placeholder="Быстрый поиск по тексту или заголовку задачи"
+            type="text"
+            @input="searchFilterChange"
+          >
           <yo-button
-            :class-list="{'btn-primary' : listType === 'all'}"
-            label="Все"
-            @click="changeListType('all')"
-          />
-          <yo-button
-            :class-list="{'btn-primary' : listType === 'asResponsible'}"
-            label="Я исполнитель"
-            @click="changeListType('asResponsible')"
-          />
-          <yo-button
-            :class-list="{'btn-primary' : listType === 'asAuthor'}"
-            label="Я автор"
-            @click="changeListType('asAuthor')"
+            :disabled="isTaskListLoading || !searchFilter"
+            class="btn btn-sm mr-4"
+            label="Очистить"
+            @click="searchFilterClear"
           />
         </div>
+      </div>
+      <div class="col-12 col-md-8">
+        <div class="flex justify-end items-center">
+          <div class="btn-group w-auto mr-4">
+            <yo-button
+              :class="{'btn-primary': iAmResponsibleFilter}"
+              :disabled="isTaskListLoading"
+              class="btn btn-sm"
+              label="Я исполнитель"
+              @click="iAmResponsibleFilterChange"
+            />
+            <yo-button
+              :class="{'btn-primary': iAmAuthorFilter}"
+              :disabled="isTaskListLoading"
+              class="btn btn-sm"
+              label="Я автор"
+              @click="iAmAuthorFilterChange"
+            />
+          </div>
+          <date-range
+            v-model="createdAtFilter"
+            :disabled="isTaskListLoading"
+            position-from="right"
+            position-to="right"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+            @input="createdAtFilterChange"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-space-between mt-2">
+      <div class="flex gap-2">
         <div>
           <div class="btn-group w-auto">
             <yo-button
@@ -50,7 +86,15 @@
       />
     </div>
 
-    <div class="mt-4">
+    <div v-if="isEmpty" class="alert alert-secondary mt-4">
+      Не найдено ни одной задачи для заданных параметров фильтрации. Вы можете
+      <yo-button
+        class="btn btn-sm mx-2"
+        label="очистить фильтр"
+        @click="filterClear"
+      />
+    </div>
+    <div v-else class="mt-4">
       <list v-if="isListView"/>
       <calendar-month v-if="isMonthCalendarView"/>
     </div>
@@ -75,11 +119,14 @@ import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth";
 import _ from 'lodash';
 import TaskDashboards from "@app/modules/CRM/Tasks/Pages/_components/TaskDashboards.vue";
 import ApiUserService from "@/js/api/UserService";
+import DateRange from "@app/components/_ui/DateRange.vue";
+import moment from "moment/moment";
 
 
 export default {
   name: "Tasks",
   components: {
+    DateRange,
     TaskDashboards,
     CalendarMonth,
     List, Task, Modal, YoNumberItemsPerPage, YoPagination, SmartFilter, LineLoader, YoButton, NewTask
@@ -96,8 +143,10 @@ export default {
       isTaskListLoading: 'tasks/isTaskListLoading',
       typesForSelect: 'tasks/typesForSelect',
       viewType: 'tasks/viewType',
-      listType: 'tasks/listType',
     }),
+    isEmpty() {
+      return this.tasks.length === 0;
+    },
     query() {
       return this.$route.query
     },
@@ -124,24 +173,6 @@ export default {
           value: 'closed24',
           type: 'checkbox',
         },
-      }
-
-      if (this.listType === 'all' || this.listType === 'asAuthor') {
-        list.responsible = {
-          label: 'Исполнитель',
-          value: 'responsible',
-          type: 'multiselect',
-          options: this.assignableUsers,
-        }
-      }
-
-      if (this.listType === 'all' || this.listType === 'asResponsible') {
-        list.author = {
-          label: 'Автор',
-          value: 'author',
-          type: 'multiselect',
-          options: this.assignableUsers,
-        }
       }
 
       if (this.isListView) {
@@ -186,17 +217,39 @@ export default {
     return {
       statuses: [],
       states: [],
-      loadTasksDebounced: _.debounce(this.loadTasks, 150, {trailing: true}),
+      loadTasksDebounced: _.debounce(this.loadTasks, 300, {trailing: true}),
       assignableUsers: [],
       curatorsUsers: [],
+      searchFilter: null,
+      iAmResponsibleFilter: false,
+      iAmAuthorFilter: false,
+      createdAtFilter: {
+        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
+        to: moment(new Date()).format('YYYY-MM-DD'),
+      },
     }
   },
   async mounted() {
     this.fillViewType(this.query.viewType ?? 'list')
-    this.fillListType(this.query.listType ?? 'asResponsible')
     await this.loadUsers()
     this.filterSetByQuery()
     await this.loadTypes()
+    if (localStorage.getItem('crm.tasks.searchFilter')) {
+      this.searchFilter = localStorage.getItem('crm.tasks.searchFilter');
+      this.fillFilter({...this.filter, search: this.searchFilter })
+    }
+    if (localStorage.getItem('crm.tasks.iAmResponsibleFilter')) {
+      this.iAmResponsibleFilter = localStorage.getItem('crm.tasks.iAmResponsibleFilter') === 'true';
+      this.fillFilter({...this.filter, iAmResponsible: this.iAmResponsibleFilter })
+    }
+    if (localStorage.getItem('crm.tasks.iAmAuthorFilter')) {
+      this.iAmAuthorFilter = localStorage.getItem('crm.tasks.iAmAuthorFilter') === 'true';
+      this.fillFilter({...this.filter, iAmAuthor: this.iAmAuthorFilter })
+    }
+    if (localStorage.getItem('crm.tasks.createdAtFilter')) {
+      this.createdAtFilter = JSON.parse(localStorage.getItem('crm.tasks.createdAtFilter'));
+      this.fillFilter({...this.filter, createdAt: this.iAmAuthorFilter })
+    }
     await this.loadTasks()
   },
   beforeDestroy() {
@@ -207,18 +260,14 @@ export default {
       fillFilter: 'tasks/fillFilter',
       fillPage: 'tasks/fillPage',
       resetStore: 'tasks/reset',
-      fillListType: 'tasks/fillListType',
       fillViewType: 'tasks/fillViewType',
     }),
     ...mapActions({
       loadTasks: 'tasks/loadTasks',
       loadTypes: 'tasks/loadTypes',
-      loadTasksAsResponsible: 'tasks/loadTasksAsResponsible',
-      loadTasksAsAuthor: 'tasks/loadTasksAsAuthor',
     }),
     filterSetByQuery() {
       if (Object.values(this.query).length === 0) return
-      this.changeListType('all')
       this.$refs.smartFilter.queryFilter(this.query);
     },
     async loadUsers() {
@@ -229,39 +278,65 @@ export default {
         return {label: state.fio, value: state.id};
       });
     },
-    loadTasksWithDebounce() {
-      this.loadTasksDebounced()
-    },
     filterChange(value) {
       if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
         return;
       }
       this.fillFilter({...value})
-      this.loadTasksWithDebounce();
+      this.loadTasksDebounced();
+    },
+    searchFilterChange() {
+      localStorage.setItem('crm.tasks.searchFilter', this.searchFilter);
+      this.fillFilter({...this.filter, search: this.searchFilter })
+      this.loadTasksDebounced();
+    },
+    searchFilterClear() {
+      this.searchFilter = null;
+      localStorage.removeItem('crm.tasks.searchFilter');
+      this.fillFilter({...this.filter, search: null })
+      this.loadTasksDebounced();
+    },
+    iAmResponsibleFilterChange() {
+      this.iAmResponsibleFilter = !this.iAmResponsibleFilter;
+      localStorage.setItem('crm.tasks.iAmResponsibleFilter', this.iAmResponsibleFilter);
+      this.fillFilter({...this.filter, iAmResponsible: this.iAmResponsibleFilter })
+      this.loadTasksDebounced();
+    },
+    iAmAuthorFilterChange() {
+      this.iAmAuthorFilter = !this.iAmAuthorFilter;
+      localStorage.setItem('crm.tasks.iAmAuthorFilter', this.iAmAuthorFilter);
+      this.fillFilter({...this.filter, iAmAuthor: this.iAmAuthorFilter })
+      this.loadTasksDebounced();
+    },
+    createdAtFilterChange(value) {
+      localStorage.setItem('crm.tasks.createdAtFilter', JSON.stringify(value));
+      this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
+      this.loadTasksDebounced();
+    },
+    filterClear() {
+      this.searchFilter = null;
+      this.iAmResponsibleFilter = false;
+      this.iAmAuthorFilter = false;
+      this.createdAtFilter = {
+        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
+        to: moment(new Date()).format('YYYY-MM-DD'),
+      };
+      localStorage.removeItem('crm.tasks.searchFilter');
+      localStorage.removeItem('crm.tasks.iAmResponsibleFilter');
+      localStorage.removeItem('crm.tasks.iAmAuthorFilter');
+      localStorage.removeItem('crm.tasks.createdAtFilter');
+      this.fillFilter({})
+      this.loadTasksDebounced();
     },
     showAddTaskModal() {
       this.$refs.createTaskModal.show()
-    },
-    changeListType(type) {
-      this.$router.push({name: 'tasks', query: {...this.$route.query, ...{listType: type}}})
-      this.fillListType(type)
-      this.$refs.smartFilter.clearFilter()
-      this.loadTasksWithDebounce()
     },
     changeViewType(type) {
       this.$router.push({name: 'tasks', query: {...this.$route.query, ...{viewType: type}}})
       this.fillViewType(type)
       this.$refs.smartFilter.clearFilter()
-      this.loadTasksWithDebounce()
+      this.loadTasksDebounced()
     },
   },
 }
 </script>
-
-<style lang="scss" scoped>
-.dashboard {
-  .dashboard-item {
-    min-height: 300px;
-  }
-}
-</style>

@@ -4,6 +4,7 @@
   position: relative;
   flex: 0 1 260px;
   min-width: 260px;
+  margin-right: 1rem;
 
   &__navigation-block {
     background: rgb(var(--color-white));
@@ -99,13 +100,14 @@
     display: block;
     position: absolute;
     background-color: white;
-    background-color: rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(5px);
-    top: 63px;
+    top: 50px;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 999;
+    margin: 0;
+    padding: 1rem;
+    overflow: auto;
 
     .app-menu__navigation-block {
       border-top-left-radius: 0;

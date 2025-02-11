@@ -2,7 +2,9 @@
 
 namespace App\Crm\Modules\Deal\Http\Resources;
 
+use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmEntity;
 use App\Models\Department;
 use App\Models\User;
 use Carbon\Carbon;
@@ -26,16 +28,19 @@ class DealFullResource extends JsonResource
             'id' => $this->deal->id,
             'title' => $this->deal->title,
             'execSum' => round($this->deal->exec_sum, 2),
+            'plannedDate' => $this->deal->planned_date,
+            'preliminaryBudget' => round($this->deal->preliminary_budget, 2),
             'creditSum' => round($this->deal->credit_sum, 2),
             'clientType' => $this->deal->client_type,
             'productType' => $this->deal->product_type,
+            'productPurpose' => $this->deal->product_purpose,
             'sourceType' => $this->deal->source_type,
             'sourceChannel' => $this->deal->source_channel,
             'refusalReason' => $this->deal->refusal_reason,
             'state' => $this->deal->state,
             'hasBeenInAnalytics' => $this->deal->has_been_in_analytics,
             'createdAt' => $this->deal->created_at,
-            'company' => new CompanyFullResource($this->deal->company),
+            'company' => new CompanyFullResource($this->deal->company ?? new CrmCompany()),
             'board' => new BoardResource($this->deal->board),
             'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
             'manager' => new DealUserResource($this->deal->manager ?? new User()),
@@ -50,6 +55,8 @@ class DealFullResource extends JsonResource
             'purchaseNumber' => $this->deal->purchase_number,
             'beneficiaryInn' => $this->deal->beneficiary->inn ?? null,
             'procurementObject' => $this->deal->procurement_object,
+            'customerType' => $this->deal->customer_type,
+            'customer' => EntityFullResource::make($this->deal->customer ?? new CrmEntity()),
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

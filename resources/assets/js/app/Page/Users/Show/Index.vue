@@ -42,10 +42,19 @@
           <li class="nav-item">
             <router-link
               :activeClass="'active'"
-              :to="{name:'users-view-profile'}"
+              :to="{name:'users-profile'}"
               class="nav-link py-4 flex items-center cursor-pointer"
             >
               Профиль
+            </router-link>
+          </li>
+          <li v-if="user.type === userTypeEnum.TYPE_AGENT.key" class="nav-item">
+            <router-link
+              :activeClass="'active'"
+              :to="{name:'users-entity'}"
+              class="nav-link py-4 flex items-center cursor-pointer"
+            >
+              Агент
             </router-link>
           </li>
           <li
@@ -54,7 +63,7 @@
           >
             <router-link
               :activeClass="'active'"
-              :to="{name:'users-view-employee'}"
+              :to="{name:'users-employee'}"
               class="nav-link py-4 flex items-center cursor-pointer"
             >
               Сотрудник
@@ -66,7 +75,7 @@
           >
             <router-link
               :activeClass="'active'"
-              :to="{name:'users-view-permissions'}"
+              :to="{name:'users-permissions'}"
               class="nav-link py-4 flex items-center cursor-pointer"
             >
               Права доступа

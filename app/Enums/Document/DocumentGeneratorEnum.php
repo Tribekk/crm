@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enums\Document;
+
+use App\Crm\Enums\Contracts\PlainValuesInterface;
+use App\Crm\Traits\EnumPlainValues;
+use Modules\DocumentGenerator\CrmDeal\CrmDealDocxGenerator;
+use Modules\DocumentGenerator\CrmDeal\InvoiceXmlGenerator;
+
+/**
+ * Class DocumentTypeEnum
+ *
+ * @package App\Enums
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
+enum DocumentGeneratorEnum: string implements PlainValuesInterface
+{
+    use EnumPlainValues;
+
+    case CRM_DEAL_DOCX = CrmDealDocxGenerator::class;
+    case CRM_DEAL_XML = InvoiceXmlGenerator::class;
+
+    public function getTitle(): string
+    {
+        return match ($this) {
+            DocumentGeneratorEnum::CRM_DEAL_DOCX => 'Бух. документы по сделке в формате .docx',
+            DocumentGeneratorEnum::CRM_DEAL_XML => 'Бух. документы по сделке в формате .xml',
+        };
+    }
+}

@@ -3,9 +3,9 @@
 namespace App\Crm\Modules\Deal\Dto\SaveDeal;
 
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
-use App\Crm\Modules\Company\Dto\SaveDirectorDto;
+use App\Crm\Modules\Company\Dto\SaveCustomerDto;
+use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Models\Base\Traits\ArrayableDTO;
-use ClassTransformer\Attributes\WritingStyle;
 use Illuminate\Contracts\Support\Arrayable;
 
 class SaveDealDto implements Arrayable
@@ -13,29 +13,18 @@ class SaveDealDto implements Arrayable
     use ArrayableDTO;
 
     public string $title;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?float $exec_sum = null;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?float $credit_sum = null;
-    #TODO: enum
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $client_type = null;
-    #TODO: enum
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $product_type = null;
-    #TODO: enum
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $source_type = null;
-    #TODO: enum
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $source_channel = null;
-    #TODO: enum
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $issued_channel = null;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $profile_type = null;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $refusal_reason = null;
+    public ?float $preliminaryBudget = null;
+    public ?string $plannedDate = null;
+    public ?float $execSum = null;
+    public ?float $creditSum = null;
+    public ?string $clientType = null;
+    public ?string $productType = null;
+    public ?string $productPurpose = null;
+    public ?string $sourceType = null;
+    public ?string $sourceChannel = null;
+    public ?string $issuedChannel = null;
+    public ?string $profileType = null;
+    public ?string $refusalReason = null;
     public string $state;
     public Board $board;
     public Company $company;
@@ -47,39 +36,66 @@ class SaveDealDto implements Arrayable
     public array $agents;
     public CommissionDto $commission;
     public string|null $organizationId = null;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $warranty_end_date = null;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $purchase_number = null;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $procurement_object = null;
-    #[WritingStyle(WritingStyle::STYLE_CAMEL_CASE, WritingStyle::STYLE_SNAKE_CASE)]
-    public ?string $beneficiary_inn = null;
+    public ?string $warrantyEndDate = null;
+    public ?string $purchaseNumber = null;
+    public ?string $procurementObject = null;
+    public ?string $beneficiaryInn = null;
+    public ?string $customerType = null;
+    public Entity $customer;
 
-    public function toSaveCompanyDto(): SaveCompanyDto
+    public function toSaveCompanyDto(): SaveCompanyDto|null
     {
+        if (empty($this->company->entity->inn ?? null)) {
+            return null;
+        }
         $dto = new SaveCompanyDto();
 
         $dto->inn = $this->company->entity->inn;
         $dto->ogrn = $this->company->entity->ogrn;
-        $dto->full_name = $this->company->entity->full_name;
-        $dto->contact_phone = $this->company->entity->contact_phone;
-        $dto->contact_email = $this->company->entity->contact_email;
-        $dto->contact_site = $this->company->entity->contact_site;
+        $dto->fullName = $this->company->entity->fullName;
+        $dto->contactPhone = $this->company->entity->contactPhone;
+        $dto->contactEmail = $this->company->entity->contactEmail;
+        $dto->contactSite = $this->company->entity->contactSite;
         $dto->contacts = $this->company->entity->contacts;
         $dto->currentUserId = $this->currentUser->id;
         $dto->responsibleUserId = $this->responsibleUser->id;
-        $dto->bank_bik = $this->company->entity->bank_bik;
-        $dto->bank_account_number = $this->company->entity->bank_account_number;
-        $dto->bank_name = $this->company->entity->bank_name;
-        $dto->bank_correspondent_account = $this->company->entity->bank_correspondent_account;
-        $dto->director = new SaveDirectorDto();
-        $dto->director->first_name = $this->company->entity->director->first_name;
-        $dto->director->last_name = $this->company->entity->director->last_name;
-        $dto->director->middle_name = $this->company->entity->director->middle_name;
+        $dto->bankBik = $this->company->entity->bankBik;
+        $dto->bankAccountNumber = $this->company->entity->bankAccountNumber;
+        $dto->bankName = $this->company->entity->bankName;
+        $dto->bankCorrespondentAccount = $this->company->entity->bankCorrespondentAccount;
+        $dto->director = new EntityDirectorDto();
+        $dto->director->firstName = $this->company->entity->director->firstName;
+        $dto->director->lastName = $this->company->entity->director->lastName;
+        $dto->director->middleName = $this->company->entity->director->middleName;
         $dto->director->position = $this->company->entity->director->position;
-        $dto->director->power_document = $this->company->entity->director->power_document;
+        $dto->director->powerDocument = $this->company->entity->director->powerDocument;
 
+        return $dto;
+    }
+
+    public function toSaveCustomerDto(): SaveCustomerDto|null
+    {
+        if (empty($this->customer)) {
+            return null;
+        }
+        $dto = new SaveCustomerDto();
+        $dto->entityId = $this->customer->id;
+        $dto->fullName = $this->customer->fullName;
+        $dto->inn = $this->customer->inn;
+        $dto->kpp = $this->customer->kpp;
+        $dto->ogrn = $this->customer->ogrn;
+        $dto->contactEmail = $this->customer->contactEmail;
+        $dto->contactPhone = $this->customer->contactPhone;
+        $dto->bankBik = $this->customer->bankBik;
+        $dto->bankName = $this->customer->bankName;
+        $dto->bankAccountNumber = $this->customer->bankAccountNumber;
+        $dto->bankCorrespondentAccount = $this->customer->bankCorrespondentAccount;
+        $dto->director = new EntityDirectorDto();
+        $dto->director->firstName = $this->customer->director->firstName;
+        $dto->director->lastName = $this->customer->director->lastName;
+        $dto->director->middleName = $this->customer->director->middleName;
+        $dto->director->position = $this->customer->director->position;
+        $dto->director->powerDocument = $this->customer->director->powerDocument;
         return $dto;
     }
 }

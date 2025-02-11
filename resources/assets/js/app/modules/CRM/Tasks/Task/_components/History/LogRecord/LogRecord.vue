@@ -6,7 +6,7 @@
       <div>{{ record.createdAt | dateTimeSeconds }}</div>
       <div> {{ getTitle(record) }}</div>
     </div>
-    <div>
+    <div class="word-break-all">
       {{ record.message }}
     </div>
     <div>

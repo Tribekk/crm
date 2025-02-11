@@ -2,22 +2,22 @@
 
 namespace App\Models\Entity;
 
+use App\Crm\Models\CrmDealCommission;
 use App\Enums\AccountingTypeEnum;
 use App\Enums\PersonTypeEnum;
 use App\Enums\TaxationSystemEnum;
-use App\Helpers\Helper;
+use App\Helper\Helper;
 use App\Models\Base\Address;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Person\CastAccountingType;
 use App\Models\Casts\Person\CastTaxationSystem;
-use App\Models\User;
+use App\Models\Person;
 use Database\Factories\EntityFactory;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Ramsey\Uuid\Uuid;
 
@@ -57,12 +57,10 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $bank_correspondent_account               Корреспондентский счет
  * @property TaxationSystemEnum             $taxation_system                          Система налогообложения
  * @property AccountingTypeEnum             $accounting_type                          Тип ведения бух. учета
+ * @property string|null                    $broker_id                                ИД компании в брокере
  *
- * @property-read User                      $user
- * @property-read null|Person               $director                                 ЕИО
- * @property-read null|Person               $accountant                               Главный бухгалтер
- * @property-read null|Person               $signer                                   Подписант клиента
- * @property-read Collection<Person>        $persons                                  Все типы ФЛ из таблицы people
+ * @property-read null|EntityDirector       $director                                 Директор
+ * @property-read null|EntityAccountant     $accountant                               Главный бухгалтер
  */
 class Entity extends Model
 {
@@ -87,52 +85,14 @@ class Entity extends Model
         return EntityFactory::new();
     }
 
-    /**
-     * Пользователь
-     *
-     * @return HasOneThrough
-     */
-    public function user(): HasOneThrough
+    public function director(): HasOne
     {
-        return $this->hasOneThrough(User::class, EntityUser::class, 'entity_id', 'id', 'id', 'user_id');
+        return $this->hasOne(EntityDirector::class, 'entity_id');
     }
 
-    /**
-     * @return BelongsToMany
-     */
-    public function persons(): BelongsToMany
+    public function accountant(): HasOne
     {
-        return $this->belongsToMany(Person::class, 'entity_people');
-    }
-
-    /**
-     * @return HasOneThrough
-     */
-    public function director(): HasOneThrough
-    {
-        return $this->hasOneThrough(Person::class, EntityPerson::class, 'entity_id', 'id', 'id', 'person_id')
-            ->where('people.type', PersonTypeEnum::DIRECTOR())
-            ->latest();
-    }
-
-    /**
-     * @return HasOneThrough
-     */
-    public function accountant(): HasOneThrough
-    {
-        return $this->hasOneThrough(Person::class, EntityPerson::class, 'entity_id', 'id', 'id', 'person_id')
-            ->where('people.type', PersonTypeEnum::ACCOUNTANT())
-            ->latest();
-    }
-
-    /**
-     * @return HasOneThrough
-     */
-    public function signer(): HasOneThrough
-    {
-        return $this->hasOneThrough(Person::class, EntityPerson::class, 'entity_id', 'id', 'id', 'person_id')
-            ->where('people.type', PersonTypeEnum::SIGNER())
-            ->latest();
+        return $this->hasOne(EntityAccountant::class, 'entity_id');
     }
 
     /**
@@ -153,23 +113,6 @@ class Entity extends Model
     public function isUL(): bool
     {
         return Helper::isUL($this->inn);
-    }
-
-    /**
-     * Это акционерное общество
-     *
-     * @return bool
-     */
-    public function isSharerLegalForm(): bool
-    {
-        $list = [
-            'АО', 'НАО', 'ПАО', 'ЗАО',
-            'Акционерные общества',
-            'Непубличные акционерные общества',
-            'Публичные акционерные общества',
-            'Закрытые акционерные общества'
-        ];
-        return in_array($this->legal_form, $list);
     }
 
     /**

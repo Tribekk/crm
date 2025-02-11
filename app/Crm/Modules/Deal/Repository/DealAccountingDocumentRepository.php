@@ -8,7 +8,6 @@ use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
@@ -46,26 +45,12 @@ class DealAccountingDocumentRepository extends AbstractRepository
     }
 
     /**
-     * @param CrmDeal $deal
-     *
      * @return Collection
      */
-    public function getDocuments(CrmDeal $deal): Collection
+    public function getDocuments(): Collection
     {
-        return Document::select([
-            'documents.id as document_id', 'documents.type', 'documents.title',
-            'ad.id', 'ad.number', 'ad.date', 'ad.path', 'ad.created_at',
-            'document_generators.title as generator'
-        ])
-            ->where('object', CrmDealAccountingDocument::class)
-            ->where(function (Builder $query) use ($deal) {
-                $query->where('crm_deal_id', $deal->id)
-                    ->orWhereNull('crm_deal_id');
-            })
-            ->leftJoin('crm_deal_accounting_documents as ad', 'ad.document_id', '=', 'documents.id')
-            ->leftJoin('document_generators', 'document_generators.id', '=', 'ad.document_generator_id')
-            ->orderBy('documents.priority')
-            ->orderBy('document_generators.priority')
+        return Document::where('object', CrmDealAccountingDocument::class)
+            ->orderBy('priority')
             ->get();
     }
 
@@ -106,5 +91,18 @@ class DealAccountingDocumentRepository extends AbstractRepository
             ->whereNotNull('number')
             ->max('number');
         return $number ? ($number + 1) : 1;
+    }
+
+    /**
+     * @param CrmDeal  $deal
+     * @param Document $document
+     *
+     * @return void
+     */
+    public function deleteByDealAndDocument(CrmDeal $deal, Document $document): void
+    {
+        CrmDealAccountingDocument::where('crm_deal_id', $deal->id)
+            ->where('document_id', $document->id)
+            ->delete();
     }
 }

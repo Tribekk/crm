@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400">Организация</div>
+      <div class="col-span-1 text-gray-400">Наша организация</div>
       <div class="col-span-2">
         <yo-select
           v-model="deal.organizationId"
@@ -10,19 +10,168 @@
           value-key="id"
         />
       </div>
+      <div class="col-span-1 text-gray-400 mt-2">Заказчик</div>
+      <div class="col-span-2 mt-2">
+        <yo-select
+          v-model="deal.customerType"
+          :list="customerTypes"
+          option-key="title"
+          value-key="id"
+          @change="selectCustomerType"
+        />
+      </div>
+      <template v-if="deal.customerType === crmDealCustomerTypeEnum.AGENT.id">
+        <div class="col-span-1 text-gray-400 mt-2">Агент</div>
+        <div class="col-span-2 mt-2">
+          <yo-select
+            v-model="agentId"
+            :list="agents"
+            option-key="fio"
+            value-key="id"
+            @change="selectAgent"
+          />
+        </div>
+      </template>
+      <template v-if="deal.customerType === crmDealCustomerTypeEnum.ENTITY.id">
+        <div class="col-span-1 text-gray-400 mt-2">ИНН</div>
+        <div class="col-span-2 mt-2">
+          <inn-input v-model="deal.customer.inn" @change="searchCompany(deal.customer.inn)"/>
+        </div>
+        <template v-if="!!deal.customer.inn">
+          <div class="col-span-1 text-gray-400">Наименование</div>
+          <div class="col-span-2 relative">
+            <yo-select
+              v-if="companies.length > 1"
+              v-model="deal.customer.id"
+              :list="companies"
+              class="col-span-2"
+              option-key="title"
+              value-key="id"
+              @change="selectCompanyChange"
+            />
+            <yo-input
+              v-else
+              v-model="deal.customer.fullName"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">КПП</div>
+          <div class="col-span-2">
+            <kpp-input v-model="deal.customer.kpp"/>
+          </div>
+          <div class="col-span-1 text-gray-400">ОГРН</div>
+          <div class="col-span-2">
+            <ogrn-input v-model="deal.customer.ogrn"/>
+          </div>
+          <div class="col-span-1 text-gray-400">Раб. тел</div>
+          <div class="col-span-2">
+            <phone-input
+              v-model="deal.customer.contactPhone"
+              placeholder="Введите номер телефона"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">Email</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.customer.contactEmail"
+              placeholder="Введите email"
+              type="email"
+            />
+          </div>
+          <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
+            Расчетный счет
+          </div>
+          <div class="col-span-1 text-gray-400">БИК</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.customer.bankBik"
+              placeholder="БИК банка"
+              @change="loadBankByBik"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">Расчетный счет</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.customer.bankAccountNumber"
+              placeholder="Расчетный счет"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">Банк</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.customer.bankName"
+              :disabled="true"
+              placeholder="Банк"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">Корреспондентский счет</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.customer.bankCorrespondentAccount"
+              :disabled="true"
+              placeholder="Корреспондентский счет"
+            />
+          </div>
+          <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
+            Данные подписанта
+          </div>
+          <div class="col-span-1 text-gray-400">Фамилия</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.customer.director.lastName"
+              placeholder="Фамилия"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">Имя</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.customer.director.firstName"
+              placeholder="Имя"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">Отчество</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.customer.director.middleName"
+              placeholder="Отчество"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">Должность</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.customer.director.position"
+              placeholder="Должность"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">Документ, подтверждающий полномочия</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.customer.director.powerDocument"
+              placeholder="Документ, подтверждающий полномочия"
+            />
+          </div>
+        </template>
+      </template>
+      <div v-if="!!deal.customer.id" class="col-span-3 text-gray-400 mt-2">
+        <div class="alert alert-secondary">
+          <b class="mr-1">{{ deal.customer.fullName }}</b>
+          <small class="mr-1">ИНН</small> <b class="mr-1">{{ deal.customer.inn }}</b>
+          <small class="mr-1">{{ isIp(deal.customer.inn) ? 'ОГРНИП' : 'ОГРН' }}</small> <b class="mr-1">{{ deal.customer.ogrn }}</b>
+          <small v-if="!deal.customer.isIp" class="mr-1">КПП</small> <b v-if="!isIp(deal.customer.inn)" class="mr-1">{{ deal.customer.kpp }}</b>
+        </div>
+      </div>
     </div>
-    <template v-if="!!deal.organizationId">
+    <template v-if="!!originalDeal.organizationId">
       <hr/>
       <div v-for="document in documents" class="p-4 mt-2 grid grid-cols-3 gap-2 items-center">
         <div class="col-span-1 font-bold mb-4">
           {{ document.title }}
         </div>
         <div class="col-span-2 text-right mb-4 flex justify-end">
-          <yo-file
-            classList="btn btn-sm mr-1"
-            label="загрузить"
-            @input="(file) => upload(document.document_id, file)"
-          />
+<!--          <yo-file-->
+<!--            classList="btn btn-sm mr-1"-->
+<!--            label="загрузить"-->
+<!--            @input="(file) => upload(document.document_id, file)"-->
+<!--          />-->
           <button v-tooltip="'Генерировать все'" class="btn btn-sm mr-1" @click="generateByDocument(document)">
             <i class="pi pi-refresh"/>
           </button>
@@ -53,7 +202,7 @@
             </div>
             <div class="col-span-3 text-sm text-gray-400">
               {{ item.generator ? 'сгенерирован' : 'загружен' }}
-              {{ item.created_at | dateTimeFilterAwesome }}
+              {{ item.updated_at | dateTimeFilterAwesome }}
             </div>
             <div v-if="!!item.generator" class="col-span-3 text-sm text-gray-400">
               по шаблону "{{ item.generator }}"
@@ -73,39 +222,156 @@ import CrmDocumentService from "@/js/api/CRM/CrmDocumentService";
 import {dateFormat, dateTimeFilterAwesome} from "@app/util/filters";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoFile from "@app/components/_ui/YoFile.vue";
+import {isIp} from "@app/util/helper";
+import {CrmDealCustomerTypeEnum} from "@/js/api/Enums/EnumList";
+import ApiUserService from "@/js/api/UserService";
+import BrokerCompanyService from "@/js/api/Broker/CompanyService";
+import KppInput from "@app/components/KppInput.vue";
 
 export default {
   name: "AccountingDocumentsSection",
   components: {
+    KppInput,
     YoFile,
     YoSelect
   },
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
+      originalDeal: 'deal/originalDeal',
     }),
   },
   filters: {
     dateFormat,
     dateTimeFilterAwesome
   },
-  created() {
-    this.loadOrganizations();
-    this.loadDocuments();
+  async created() {
+    await this.loadOrganizations();
+    await this.loadDocuments();
+    await this.loadAgent();
+    this.selectCustomerType();
   },
   data() {
     return {
       organizations: [],
       documents: [],
+      crmDealCustomerTypeEnum: CrmDealCustomerTypeEnum,
+      customerTypes: Object.values(CrmDealCustomerTypeEnum),
+      agents: [],
+      agentId: null,
+      companies: [],
     }
   },
   methods: {
+    isIp,
     dateFormat,
     async loadOrganizations() {
       this.organizations = await ApiOrganizationService.all() ?? [];
     },
     async loadDocuments() {
       this.documents = await CrmDocumentService.getAccountDocuments(this.deal.id) ?? [];
+    },
+    async loadAgent() {
+      const response = await ApiUserService.getAgentUsers() ?? [];
+      this.agents = response.filter(a => !!a.entity);
+    },
+    selectCustomerType() {
+      if (this.deal.customerType === CrmDealCustomerTypeEnum.CLIENT.id) {
+        this.deal.customer = {
+          ...this.deal.company.entity
+        };
+      } else if (this.deal.customerType === CrmDealCustomerTypeEnum.AGENT.id) {
+        if (!this.agentId && !!(this.deal.customer.id ?? null)) {
+          const agent = this.agents.find(a => a.entity.id === this.deal.customer.id);
+          this.agentId = agent?.id ?? null;
+        }
+        if (this.agentId) this.selectAgent();
+        else this.deal.customer = { id: null };
+      } else {
+        this.deal.customer = {
+          id: null,
+          inn: null,
+          director: { },
+          ...this.deal.customer
+        };
+        console.log(this.deal.customer);
+      }
+    },
+    selectAgent() {
+      const agent = this.agents.find(a => a.id === this.agentId);
+      this.deal.customer = { ...agent.entity };
+    },
+    async searchCompany(inn) {
+      this.companies = [];
+      this.clearCompany();
+      if (!inn) {
+        return
+      }
+      this.$loader.show();
+      this.companies = await BrokerCompanyService.find(inn);
+      this.$loader.hide();
+      if (this.companies.length === 0) {
+        return
+      }
+      this.setOrganization(this.companies[0]);
+    },
+    setOrganization(company) {
+      debugger
+      this.deal.customer = {
+        ...this.deal.customer,
+        brokerId: company.id,
+        title: company.short_name ?? company.full_name,
+        ogrn: company.ogrn,
+        kpp: company.kpp,
+        fullName: company.full_name ?? company.short_name,
+        shortName: company.short_name ?? company.full_name,
+        address: company.address?.str ?? null,
+        director: { }
+      }
+      this.searchDirector();
+    },
+    async searchDirector() {
+      if (!this.deal.customer.brokerId) return
+      this.$loader.show();
+      const directors = await BrokerCompanyService.directors(this.deal.customer.brokerId);
+      this.deal.customer = {
+        ...this.deal.customer,
+        director: {
+          firstName: directors[0]?.person?.first_name ?? null,
+          lastName: directors[0]?.person?.last_name ?? null,
+          middleName: directors[0]?.person?.middle_name ?? null,
+          inn: directors[0]?.person?.inn ?? null,
+          position: directors[0]?.position ?? null,
+          powerDocument: 'Устав',
+        },
+      }
+      this.$loader.hide();
+    },
+    loadBankByBik() {
+      this.deal.customer = {
+        ...this.deal.customer,
+        bankName: null,
+        bankCorrespondentAccount: null,
+      }
+      this.$loader.show();
+      this.$server.get('/bank/search/' + this.deal.customer.bankBik).then(response => {
+        this.deal.customer = {
+          ...this.deal.customer,
+          bankName: response.data.data.name,
+          bankCorrespondentAccount: response.data.data.ks,
+        }
+      }).finally(() => this.$loader.hide());
+    },
+    clearCompany() {
+      this.deal.customer = {
+        id: null,
+        inn: this.deal.customer.inn,
+        director: { }
+      };
+    },
+    selectCompanyChange() {
+      const company = this.companies.find(c => c.id === this.deal.customer.brokerId);
+      this.setOrganization(company);
     },
     async upload(id, file) {
       this.$loader.show();

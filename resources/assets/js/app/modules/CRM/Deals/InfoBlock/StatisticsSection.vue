@@ -1,0 +1,269 @@
+<template>
+  <div>
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+      <div class="col-span-1 text-gray-400">
+        Ответственный *
+      </div>
+      <div class="col-span-2">
+        <yo-grouped-select
+          v-model="deal.responsibleUser.id"
+          :list="assignableUsers"
+          class="col-span-2"
+          group-by-path="department.id"
+          group-by-title-path="department.title"
+          option-key="fio"
+          placeholder="Выберите ответственного"
+          value-key="id"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        Отдел *
+      </div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.department.id"
+          :list="departments"
+          class="col-span-2"
+          option-key="title"
+          placeholder="Выберите отдел"
+          value-key="id"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        Менеджер
+      </div>
+      <div class="col-span-2">
+        <yo-grouped-select
+          v-model="deal.manager.id"
+          :list="assignableUsers"
+          class="col-span-2"
+          group-by-path="department.id"
+          group-by-title-path="department.title"
+          option-key="fio"
+          placeholder="Выберите менеджера"
+          value-key="id"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        Тип клиента *
+      </div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.clientType"
+          :list="DealClientType.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите тип клиента"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        Банк/портал выдачи
+      </div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.issuedChannel"
+          :list="DealIssuedChannel.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите канал"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        ЛК выдачи
+      </div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.profileType"
+          :list="DealProfileType.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите ЛК"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        Была в отделе аналитики
+      </div>
+      <div class="col-span-2">
+        <yo-checkbox
+          v-model="deal.hasBeenInAnalytics"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Причина отказа</div>
+      <div class="col-span-2">
+        <yo-input
+          v-model="deal.refusalReason"
+          placeholder="Введите причину отказа"
+        />
+      </div>
+    </div>
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+      <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
+        Агенты
+        <span v-tooltip="{content:'Добавить агента к сделке'}" class="pointer" @click="addAgent">
+          <i class="pi pi-plus-circle text-lg mr-2"/>
+        </span>
+      </div>
+      <template v-for="(agent, i) in deal.agents">
+        <div
+          :class="{'opacity-25': !!agent.removable}"
+          class="col-span-3 grid grid-cols-3 gap-2"
+        >
+          <hr v-if="i !== 0" class="col-span-3 my-3">
+          <div class="col-span-1 text-gray-400">Агент</div>
+          <div class="col-span-2">
+            <yo-select
+              v-model="agent.agent_id"
+              :list="availableAgentUsers(agent.agent_id)"
+              class="col-span-2"
+              option-key="fio"
+              placeholder="Выберите агента"
+              value-key="id"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">Комиссия</div>
+          <div class="col-span-2">
+            <yo-currency-input
+              v-model="agent.commission"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400">Статус оплаты</div>
+          <div class="col-span-2">
+            <yo-select
+              v-model="agent.payment_status"
+              :list="DealAgentPaymentStatus.forSelect()"
+              class="col-span-2"
+              placeholder="Выберите статус"
+            />
+          </div>
+        </div>
+        <div class="col-span-1 text-gray-400"></div>
+        <div class="col-span-2 text-right">
+          <span v-if="!agent.removable" v-tooltip="{content:'Удалить агента из сделки'}">
+            <yo-button
+              class-list="btn btn-sm btn-outline-danger"
+              label="Удалить"
+              @click="toggleRemovableAgent(agent)"
+            />
+          </span>
+          <span v-else v-tooltip="{content:'Восстановить агента'}">
+            <yo-button
+              class-list="btn btn-sm btn-outline-danger"
+              label="Восстановить"
+              @click="toggleRemovableAgent(agent)"
+            />
+          </span>
+        </div>
+      </template>
+    </div>
+    <div class="p-4 mt-2 grid grid-cols-4 gap-2">
+      <div class="text-xl text-gray-400 col-span-3">
+        Комиссия
+      </div>
+      <div class="col-span-2 text-gray-400">Тариф на банк/портал</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.commission.rate"
+        />
+      </div>
+      <div class="col-span-2 text-gray-400">Сумма комиссионного вознаграждения</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.commission.commission"
+          @change="commissionOnChange"
+        />
+      </div>
+      <div class="col-span-2 text-gray-400">Ананас</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.commission.budget"
+          @change="commissionOnChange"
+        />
+      </div>
+      <div class="col-span-2 text-gray-400">Бюджет на компанию</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.commission.budgetCompany"
+          :disabled="true"
+        />
+      </div>
+      <div class="col-span-2 text-gray-400">Статус оплаты ананаса</div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.commission.budgetPaymentStatus"
+          :list="DealBudgetPaymentStatus.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите статус"
+        />
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+import {mapActions, mapGetters, mapMutations} from "vuex";
+import {priceFilter} from "@app/util/filters";
+import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
+import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
+import YoSelect from "@app/components/_ui/YoSelect.vue";
+import {
+  DealClientType,
+  DealIssuedChannel,
+  DealProfileType,
+  DealBudgetPaymentStatus,
+  DealAgentPaymentStatus,
+} from "@app/modules/CRM/Enum/EnumList";
+
+export default {
+  name: "StatisticsSection",
+  components: {
+    YoSelect,
+    YoGroupedSelect,
+    ContactValues,
+  },
+  filters: {
+    priceFilter,
+  },
+  computed: {
+    ...mapGetters({
+      deal: 'deal/deal',
+      assignableUsers: 'deal/assignableUsers',
+      agentUsers: 'deal/agentUsers',
+      departments: 'departments',
+    }),
+    isNewDeal() {
+      return this.$route.name === 'crm-new-deal'
+    },
+  },
+  async created() {
+    if (this.isNewDeal && this.$route.params.company) {
+      this.deal.company = {...this.$route.params.company};
+    }
+  },
+  data() {
+    return {
+      DealClientType,
+      DealIssuedChannel,
+      DealProfileType,
+      DealBudgetPaymentStatus,
+      DealAgentPaymentStatus,
+    }
+  },
+  methods: {
+    ...mapMutations({
+      addAgentFromBlueprint: 'deal/addAgentFromBlueprint',
+    }),
+    ...mapActions({
+      toggleRemovableAgent: 'deal/toggleRemovableAgent',
+    }),
+    commissionOnChange() {
+      this.deal.commission = {
+        ...this.deal.commission,
+        budgetCompany: this.deal.commission.commission + this.deal.commission.budget
+      };
+    },
+    availableAgentUsers(agentId) {
+      const selectedAgents = this.deal.agents.filter(a => !!a.agent_id && a.agent_id !== agentId).map(a => a.agent_id);
+      return this.agentUsers.filter(a => !selectedAgents.includes(a.id));
+    },
+    addAgent() {
+      this.addAgentFromBlueprint()
+    },
+  },
+}
+</script>

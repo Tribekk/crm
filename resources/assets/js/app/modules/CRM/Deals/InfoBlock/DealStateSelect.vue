@@ -1,51 +1,54 @@
 <template>
-  <v-dropdown ref="dropdown">
-    <div class="filter-button filter-tag btn btn-sm mt-2">
+  <div>
+    <div v-if="disable" class="filter-button filter-tag btn btn-sm mt-2">
       {{ state ? state.title : '-' }}
-      <i class="pi pi-angle-down ml-2"/>
     </div>
-    <template #popper>
-      <div class="dropdown-menu">
-        <div class="dropdown-content">
-          <template v-if="!selectedBoard">
-            <div v-for="item in boards">
-              <button class="btn btn-sm mb-2" @click="selectBoard(item)">{{ item.title }}</button>
-            </div>
-          </template>
-          <template v-else>
-            <div v-for="item in selectedBoard.states">
-              <button
-                :class="`btn-${item.color}`"
-                class="btn btn-sm mb-2"
-                @click="selectState(item)"
-              >
-                {{ item.title }}
-              </button>
-            </div>
-            <div class="text-right">
-              <button
-                class="btn btn-sm mb-2"
-                @click="selectedBoard = null"
-              >
-                <i class="pi pi-arrow-left mr-2"/>
-                Назад
-              </button>
-            </div>
-          </template>
-        </div>
+    <v-dropdown v-else ref="dropdown">
+      <div class="filter-button filter-tag btn btn-sm mt-2">
+        {{ state ? state.title : '-' }}
+        <i class="pi pi-angle-down ml-2"/>
       </div>
-    </template>
-  </v-dropdown>
-
+      <template #popper>
+        <div class="dropdown-menu">
+          <div class="dropdown-content">
+            <template v-if="!selectedBoard">
+              <div v-for="item in boards">
+                <button class="btn btn-sm mb-2" @click="selectBoard(item)">{{ item.title }}</button>
+              </div>
+            </template>
+            <template v-else>
+              <div v-for="item in selectedBoard.states">
+                <button
+                    :class="`btn-${item.color}`"
+                    class="btn btn-sm mb-2"
+                    @click="selectState(item)"
+                >
+                  {{ item.title }}
+                </button>
+              </div>
+              <div class="text-right">
+                <button
+                    class="btn btn-sm mb-2"
+                    @click="selectedBoard = null"
+                >
+                  <i class="pi pi-arrow-left mr-2"/>
+                  Назад
+                </button>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+    </v-dropdown>
+  </div>
 </template>
 <script>
 
-import SvgArrowDown from "@app/components/svg/SvgArrowDown.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
 
 export default {
   name: "DealStateSelect",
-  components: {YoDatePicker, SvgArrowDown},
+  components: {YoDatePicker},
   props: {
     value: {
       type: String,
@@ -53,6 +56,10 @@ export default {
     boards: {
       type: Array,
       default: () => [],
+    },
+    disable: {
+      type: Boolean,
+      default: false,
     },
   },
   data() {

@@ -9,9 +9,9 @@ class Director implements Arrayable
 {
     use ArrayableDTO;
 
-    public string $first_name;
-    public string $last_name;
-    public string $middle_name;
-    public string $position;
-    public string $power_document;
+    public ?string $firstName = null;
+    public ?string $lastName = null;
+    public ?string $middleName = null;
+    public ?string $position = null;
+    public ?string $powerDocument = null;
 }

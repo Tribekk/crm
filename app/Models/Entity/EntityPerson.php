@@ -2,6 +2,7 @@
 
 namespace App\Models\Entity;
 
+use App\Models\Person;
 use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

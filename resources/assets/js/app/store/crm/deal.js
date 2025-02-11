@@ -66,6 +66,7 @@ export default {
   state,
   getters: {
     deal: state => state.deal,
+    originalDeal: state => state.originalDeal,
     dealHistory: state => state.dealHistory,
     board: state => state.board,
     isDealLoaded: state => Object.values(state.deal).length > 0,
@@ -76,6 +77,7 @@ export default {
     isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal),
     dealAttachments: state => state.dealAttachments,
     dealBids: state => state.dealBids,
+    agentBlueprint: state => state.agentBlueprint,
   },
   mutations: {
     fillDeal: (state, payload) => state.deal = payload,

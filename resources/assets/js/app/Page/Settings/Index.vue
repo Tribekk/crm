@@ -40,12 +40,12 @@
               />
               <div class="upload-image-preview-form">
                 <button class="btn btn-primary" @click="$refs.imageUpload.click()">
-                  <svg-refresh/>
+                  <i class="pi pi-refresh"/>
                 </button>
               </div>
               <div v-tooltip="{content:'Удалить изображение'}" class="remove-image-preview-form absolute top-1 right-1">
                 <button class="btn btn-primary btn-sm" @click="remove()">
-                  <svg-trash class="w-4 h-4"/>
+                  <i class="pi pi-trash"/>
                 </button>
               </div>
             </div>
@@ -62,7 +62,7 @@
           exact
           exact-active-class="active"
         >
-          <svg-edit class="lucide w-4 h-4 mr-2"/>
+          <i class="pi pi-pencil"/>
           Анкета
         </router-link>
       </li>
@@ -73,7 +73,7 @@
           exact
           exact-active-class="active"
         >
-          <svg-notification class="lucide mr-2 h-4 w-4"/>
+          <i class="pi pi-info"/>
           Уведомления
         </router-link>
       </li>
@@ -84,7 +84,7 @@
           exact
           exact-active-class="active"
         >
-          <svg-lock class="lucide mr-2 h-4 w-4"/>
+          <i class="pi pi-lock"/>
           Безопасность
         </router-link>
 
@@ -100,38 +100,11 @@
 
 <script>
 
-import SvgFileText from "@app/components/svg/SvgFileText.vue";
 import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
-import SvgUser from "@app/components/svg/SvgUser.vue";
-import SvgNotification from "@app/components/svg/SvgNotification.vue";
-import SvgBriefcase from "@app/components/svg/SvgBriefcase.vue";
-import SvgLink from "@app/components/svg/SvgLink.vue";
-import SvgDroplet from "@app/components/svg/SvgDroplet.vue";
-import SvgLock from "@app/components/svg/SvgLock.vue";
-import SvgCircle from "@app/components/svg/SvgCircle.vue";
-import SvgHistory from "@app/components/svg/SvgHistory.vue";
-import SvgChat from "@app/components/svg/SvgChat.vue";
-import SvgFinance from "@app/components/svg/SvgFinance.vue";
-import SvgKey from "@app/components/svg/SvgKey.vue";
-import SvgEdit from "@app/components/svg/SvgEdit.vue";
-import SvgRefresh from "@app/components/svg/SvgRefresh.vue";
 import AuthUserService from "@/js/api/Base/AuthUserService";
-import SvgTrash from "@app/components/svg/SvgTrash.vue";
 
 export default {
   name: 'Index',
-  components: {
-    SvgTrash,
-    SvgRefresh,
-    SvgEdit, SvgKey, SvgFinance, SvgChat, SvgHistory, SvgCircle,
-    SvgLock,
-    SvgDroplet,
-    SvgLink,
-    SvgBriefcase,
-    SvgNotification,
-    SvgUser,
-    SvgFileText,
-  },
   data() {
     return {
       avatar: {

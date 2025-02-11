@@ -27,14 +27,14 @@
               type="button"
               @click="hide()"
             >
-              <svg-x/>
+              <i class="pi pi-times" />
             </button>
             <div v-if="$slots['title']" class="modal-header">
               <h5 :class="[title.align]" class="modal-title">
                 <slot name="title"></slot>
               </h5>
               <button class="close" type="button" @click="hide">
-                <svg-x/>
+                <i class="pi pi-times" />
               </button>
             </div>
             <div
@@ -55,11 +55,9 @@
 
 <script>
 import vClickOutside from 'v-click-outside';
-import SvgX from "@app/components/svg/SvgX.vue";
 
 export default {
   name: 'Modal',
-  components: {SvgX},
   props: {
     historyMode: {
       default: false

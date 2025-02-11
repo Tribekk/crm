@@ -23,25 +23,10 @@ import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
 import YoDate from "@app/components/_ui/YoDate.vue";
 import YoInput from "@app/components/_ui/YoInput.vue";
 import YoCurrencyInput from "@app/components/_ui/YoCurrencyInput.vue";
-import YoBankAccountNumber from "@app/components/_ui/Specific/YoBankAccountNumber.vue";
-import YoPhone from "@app/components/_ui/Specific/YoPhone.vue";
-import YoInn from "@app/components/_ui/Specific/YoInn.vue";
-import YoBankBik from "@app/components/_ui/Specific/YoBankBik.vue";
-import YoYesNoSelect from "@app/components/_ui/Specific/YoYesNoSelect.vue";
-import YoRegionSelect from "@app/components/_ui/Specific/YoRegionSelect.vue";
-import YoDaData from "@app/components/_ui/Specific/YoDaData.vue";
-import YoEmployeesAmount from "@app/components/_ui/Specific/YoEmployeesAmount.vue";
-import YoShareLargestBuyer from "@app/components/_ui/Specific/YoShareLargestBuyer.vue";
-import YoTermWorkWithBank from "@app/components/_ui/Specific/YoTermWorkWithBank.vue";
-import YoYesNoRadio from "@app/components/_ui/Specific/YoYesNoRadio.vue";
-import YoSnils from "@app/components/_ui/Specific/YoSnils.vue";
-import YoGenderSelect from "@app/components/_ui/Specific/YoGenderSelect.vue";
-import YoShare from "@app/components/_ui/Specific/YoShare.vue";
-import YoCountrySelect from "@app/components/_ui/Specific/YoCountrySelect.vue";
-import YoDocumentSeries from "@app/components/_ui/Specific/YoDocumentSeries.vue";
-import YoDocumentNumber from "@app/components/_ui/Specific/YoDocumentNumber.vue";
-import YoDaDataFms from "@app/components/_ui/Specific/YoDaDataFms.vue";
-import YoBalanceInput from "@app/components/_ui/Specific/YoBalanceInput.vue";
+import PhoneInput from "@app/components/PhoneInput.vue";
+import InnInput from "@app/components/InnInput.vue";
+import OgrnInput from "@app/components/OgrnInput.vue";
+import GenderSelect from "@app/components/GenderSelect.vue";
 import VCalendar from 'v-calendar';
 
 Vue.use(PrimeVue, {
@@ -74,27 +59,12 @@ axios.defaults.withCredentials = true
 Vue.component('YoButton', YoButton);
 Vue.component('YoDate', YoDate);
 Vue.component('YoInput', YoInput);
-Vue.component('YoBankBik', YoBankBik);
-Vue.component('YoInn', YoInn);
-Vue.component('YoPhone', YoPhone);
-Vue.component('YoBankAccountNumber', YoBankAccountNumber);
+Vue.component('InnInput', InnInput);
+Vue.component('OgrnInput', OgrnInput);
+Vue.component('PhoneInput', PhoneInput);
 Vue.component('YoCheckbox', YoCheckbox);
 Vue.component('YoCurrencyInput', YoCurrencyInput);
-Vue.component('YoYesNoSelect', YoYesNoSelect);
-Vue.component('YoRegionSelect', YoRegionSelect);
-Vue.component('YoDaData', YoDaData);
-Vue.component('YoEmployeesAmount', YoEmployeesAmount);
-Vue.component('YoShareLargestBuyer', YoShareLargestBuyer);
-Vue.component('YoTermWorkWithBank', YoTermWorkWithBank);
-Vue.component('YoYesNoRadio', YoYesNoRadio);
-Vue.component('YoSnils', YoSnils);
-Vue.component('YoGenderSelect', YoGenderSelect);
-Vue.component('YoShare', YoShare);
-Vue.component('YoCountrySelect', YoCountrySelect);
-Vue.component('YoDocumentSeries', YoDocumentSeries);
-Vue.component('YoDocumentNumber', YoDocumentNumber);
-Vue.component('YoDaDataFms', YoDaDataFms);
-Vue.component('YoBalanceInput', YoBalanceInput);
+Vue.component('GenderSelect', GenderSelect);
 
 const options = {
   position: "top-right",

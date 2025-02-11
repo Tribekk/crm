@@ -3,9 +3,11 @@
 namespace App\Crm\Modules\Deal\Service;
 
 use App\Crm\Enums\ActiveClientState;
+use App\Crm\Enums\DealCustomerType;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Company\Service\BeneficiaryService;
 use App\Crm\Modules\Company\Service\CompanyService;
+use App\Crm\Modules\Company\Service\CustomerService;
 use App\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
 use App\Crm\Modules\Deal\Dto\AddAttachmentsFromCloud\AddAttachmentsDto as AddAttachmentsFromCloudDto;
 use App\Crm\Modules\Deal\Dto\AddCommentDto;
@@ -16,6 +18,8 @@ use App\Crm\Modules\Deal\Events\DealCreated;
 use App\Crm\Modules\Deal\Events\DealUpdated;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\DealRepository;
+use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateRuleService;
+use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
 use App\Models\File;
 use Illuminate\Support\Facades\File as SupportFile;
 use Illuminate\Support\Facades\Storage;
@@ -26,6 +30,7 @@ readonly class DealService
         private DealRepository     $dealRepository,
         private CompanyService     $companyService,
         private BeneficiaryService $beneficiaryService,
+        private CustomerService    $customerService,
         private DealStorage        $storage,
     )
     {
@@ -37,52 +42,6 @@ readonly class DealService
         $result = $this->performUpdate($deal, $dto);
         $this->generateAllDocuments($deal);
         return $result;
-    }
-
-    /**
-     * @param CrmDeal     $deal
-     * @param SaveDealDto $dto
-     *
-     * @return CrmDeal
-     */
-    private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
-    {
-        $company = $this->companyService->updateOrCreate($dto->toSaveCompanyDto());
-
-        $deal = DealStateService::stateUpdate($deal, $dto);
-
-        $deal->title = $dto->title;
-        $deal->exec_sum = $dto->exec_sum;
-        $deal->credit_sum = $dto->credit_sum;
-        $deal->client_type = $dto->client_type;
-        $deal->product_type = $dto->product_type;
-        $deal->source_type = $dto->source_type;
-        $deal->source_channel = $dto->source_channel;
-        $deal->issued_channel = $dto->issued_channel;
-        $deal->profile_type = $dto->profile_type;
-        $deal->refusal_reason = $dto->refusal_reason;
-        $deal->board_id = $dto->board->id;
-        $deal->company_id = $company->id;
-        if ($dto->beneficiary_inn !== ($deal->beneficiary->inn ?? null)) {
-            $beneficiary = $this->beneficiaryService->create($dto->beneficiary_inn);
-            $deal->beneficiary_id = $beneficiary->id;
-        }
-        $deal->responsible_user_id = $dto->responsibleUser->id;
-        $deal->manager_user_id = $dto->manager->id ?? null;
-        $deal->department_id = $dto->department->id ?? null;
-        $deal->has_been_in_analytics = $dto->hasBeenInAnalytics;
-        $deal->organization_id = $dto->organizationId;
-        $deal->warranty_end_date = $dto->warranty_end_date;
-        $deal->procurement_object = $dto->procurement_object;
-        $deal->purchase_number = $dto->purchase_number;
-        $deal->save();
-
-        (new DealAgentService($deal))->sync($dto->agents);
-        (new DealCommissionService($deal))->calculate($dto->commission);
-
-        $deal->refresh();
-
-        return $deal;
     }
 
     public function create(SaveDealDto $dto): CrmDeal
@@ -100,16 +59,17 @@ readonly class DealService
      *
      * @return void
      */
-    public function generateAllDocuments(CrmDeal $deal)
+    public function generateAllDocuments(CrmDeal $deal): void
     {
         if (
             $deal->state === ActiveClientState::APPROVED->value
             || $deal->state === ActiveClientState::PAID->value
         ) {
-            $dealAccountingDocumentService = new DealAccountingDocumentService(
-                new DealAccountingDocumentRepository()
+            $generateService = new DealAccountingDocumentGenerateService(
+                new DealAccountingDocumentRepository(),
+                new DealAccountingDocumentGenerateRuleService(new DealAccountingDocumentRepository())
             );
-            $dealAccountingDocumentService->generateAllByDeal($deal, true);
+            $generateService->generateAllByDealForcibly($deal);
         }
     }
 
@@ -190,5 +150,79 @@ readonly class DealService
 
             $document->remove();
         }
+    }
+
+    /**
+     * @param CrmDeal     $deal
+     * @param SaveDealDto $dto
+     *
+     * @return CrmDeal
+     * @throws \Exception
+     */
+    private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
+    {
+        if ($companyDto = $dto->toSaveCompanyDto()) {
+            $company = $this->companyService->updateOrCreate($companyDto);
+        }
+
+        $deal = DealStateService::stateUpdate($deal, $dto);
+
+        $deal->title = $dto->title;
+        $deal->preliminary_budget = $dto->preliminaryBudget;
+        $deal->planned_date = $dto->plannedDate;
+        $deal->exec_sum = $dto->execSum;
+        $deal->credit_sum = $dto->creditSum;
+        $deal->client_type = $dto->clientType;
+        $deal->product_type = $dto->productType;
+        $deal->product_purpose = $dto->productPurpose;
+        $deal->source_type = $dto->sourceType;
+        $deal->source_channel = $dto->sourceChannel;
+        $deal->issued_channel = $dto->issuedChannel;
+        $deal->profile_type = $dto->profileType;
+        $deal->refusal_reason = $dto->refusalReason;
+        $deal->board_id = $dto->board->id;
+        $deal->company_id = $company->id ?? null;
+        if ($dto->beneficiaryInn !== ($deal->beneficiary->inn ?? null)) {
+            $beneficiary = $this->beneficiaryService->create($dto->beneficiaryInn);
+            $deal->beneficiary_id = $beneficiary->id;
+        }
+        $deal->responsible_user_id = $dto->responsibleUser->id;
+        $deal->manager_user_id = $dto->manager->id ?? null;
+        $deal->department_id = $dto->department->id ?? null;
+        $deal->has_been_in_analytics = $dto->hasBeenInAnalytics;
+        $deal->organization_id = $dto->organizationId;
+        $deal->warranty_end_date = $dto->warrantyEndDate;
+        $deal->procurement_object = $dto->procurementObject;
+        $deal->purchase_number = $dto->purchaseNumber;
+        $deal = $this->customerUpdate($deal, $dto);
+        $deal->save();
+
+        (new DealAgentService($deal))->sync($dto->agents);
+        (new DealCommissionService($deal))->calculate($dto->commission);
+
+        $deal->refresh();
+
+        return $deal;
+    }
+
+    private function customerUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
+    {
+        $deal->customer_type = $dto->customerType ?? DealCustomerType::CLIENT->value;
+        if ($deal->customer_type === DealCustomerType::CLIENT->value) {
+            $deal->customer_id = $deal->company->entity_id ?? null;
+            return $deal;
+        }
+        if ($deal->customer_type === DealCustomerType::AGENT->value) {
+            if ($dto->customer->id) {
+                $deal->customer_id = $dto->customer->id;
+                return $deal;
+            }
+            $deal->customer_type = DealCustomerType::CLIENT->value;
+            $deal->customer_id = $deal->company->entity_id ?? null;
+            return $deal;
+        }
+        $customer = $this->customerService->updateOrCreate($dto->toSaveCustomerDto());
+        $deal->customer_id = $customer->id;
+        return $deal;
     }
 }

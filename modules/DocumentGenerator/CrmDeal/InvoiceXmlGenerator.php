@@ -4,7 +4,7 @@ namespace Modules\DocumentGenerator\CrmDeal;
 
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealAccountingDocument;
-use App\Enums\DocumentTypeEnum;
+use App\Enums\Document\DocumentTypeEnum;
 use App\Models\DocumentGenerator;
 use Carbon\Carbon;
 use Modules\DocumentGenerator\BaseXmlGenerator;
@@ -223,7 +223,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getClientInn(): string
     {
-        return $this->deal->company->entity->inn ?? '';
+        return $this->deal->customer->inn ?? '';
     }
 
     /**
@@ -232,7 +232,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getClientKpp(): string
     {
-        return $this->deal->company->entity->kpp ?? '';
+        return $this->deal->customer->kpp ?? '';
     }
 
     /**
@@ -241,7 +241,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getClientFullName(): string
     {
-        return htmlspecialchars($this->deal->company->entity->full_name ?? '');
+        return htmlspecialchars($this->deal->customer->full_name ?? '');
     }
 
     /**
@@ -250,7 +250,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getClientRegionCode(): string
     {
-        return $this->deal->company->entity->region_code ?? '';
+        return $this->deal->customer->region_code ?? '';
     }
 
     /**
@@ -270,7 +270,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getClientShortName(): string
     {
-        return htmlspecialchars($this->deal->company->entity->short_name ?? '');
+        return htmlspecialchars($this->deal->customer->short_name ?? '');
     }
 
     /**
@@ -339,7 +339,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationDirectorFirstname(): string
     {
-        return $this->deal->organization->entity->director->first_name ?? '';
+        return $this->deal->organization->entity->director->person->first_name ?? '';
     }
 
     /**
@@ -349,7 +349,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationDirectorMiddlename(): string
     {
-        return $this->deal->organization->entity->director->middle_name ?? '';
+        return $this->deal->organization->entity->director->person->middle_name ?? '';
     }
 
     /**
@@ -359,7 +359,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationDirectorLastname(): string
     {
-        return $this->deal->organization->entity->director->last_name ?? '';
+        return $this->deal->organization->entity->director->person->last_name ?? '';
     }
 
     /**
@@ -370,7 +370,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
         return self::PREFIX .
             '_' . $this->getRecipientId() .
             '_' . $this->getSenderId() .
-            '.' . $this->documentGenerator->extension;
+            '.' . $this::getExtension()->value;
     }
 
     /**

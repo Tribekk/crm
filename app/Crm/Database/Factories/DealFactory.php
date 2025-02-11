@@ -3,12 +3,14 @@
 namespace App\Crm\Database\Factories;
 
 use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealProductPurpose;
 use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
 use App\Crm\Models\CrmCompany;
 use App\Crm\Models\CrmDeal;
+use Carbon\Carbon;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -20,6 +22,7 @@ class DealFactory extends Factory
     {
         $creditSum = rand(10_000, 1_000_000);
         $execSum = rand(10_000, 1_000_000);
+        $preliminaryBudget = rand(10_000, 1_000_000);
 
         $titles = [
             sprintf('БГ %s %s', DealProductType::FZ_44->getTitle(), number_format($execSum, 0, ',', ' ')),
@@ -37,10 +40,13 @@ class DealFactory extends Factory
             'creator_user_id' => (new UserFactory())->employee(),
             'manager_user_id' => (new UserFactory())->employee(),
             'title' => $this->faker->randomElement($titles),
+            'planned_date' => Carbon::now()->addMonth(),
             'exec_sum' => $execSum,
             'credit_sum' => $creditSum,
+            'preliminary_budget' => $preliminaryBudget,
             'client_type' => $this->faker->randomElement(DealClientType::plain()),
             'product_type' => $this->faker->randomElement(DealProductType::plain()),
+            'product_purpose' => $this->faker->randomElement(DealProductPurpose::plain()),
             'source_type' => $this->faker->randomElement(DealSourceType::plain()),
             'source_channel' => $this->faker->randomElement(DealSourceChannel::plain()),
             'state' => function (array $attributes) {

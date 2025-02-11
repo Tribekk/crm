@@ -2,11 +2,11 @@
 
 namespace App\Http\Requests\Organization;
 
+use App\Http\Dto\Entity\EntityAccountantDto;
+use App\Http\Dto\Entity\EntityDirectorDto;
+use App\Http\Dto\Entity\EntityDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
-use App\Repository\Entity\Dto\EntityAccountantDto;
-use App\Repository\Entity\Dto\EntityDirectorDto;
-use App\Repository\Entity\Dto\EntityDto;
 use App\Repository\Organization\Dto\OrganizationDto;
 use Illuminate\Foundation\Http\FormRequest;
 

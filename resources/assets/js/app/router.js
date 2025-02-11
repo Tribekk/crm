@@ -18,14 +18,17 @@ let UsersList = () => import ('@app/Page/Users/List/Index.vue');
 let UsersShow = () => import ('@app/Page/Users/Show/Index.vue');
 let Roles = () => import ('@app/Page/Roles/Roles.vue');
 let SingleRole = () => import ('@app/Page/Roles/SingleRole.vue');
-let UsersShowProfile = () => import ('@app/Page/Users/Show/Pages/Profile/Profile.vue');
-let UsersShowPermission = () => import ('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
-let UsersShowEmployee = () => import ('@app/Page/Users/Show/Pages/Employee/Employee.vue');
+let UserProfile = () => import ('@app/Page/Users/Show/Pages/Profile/Profile.vue');
+let UserEntity = () => import ('@app/Page/Users/Show/Pages/Entity/Entity.vue');
+let UserPermission = () => import ('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
+let UserEmployee = () => import ('@app/Page/Users/Show/Pages/Employee/Employee.vue');
 const Properties = () => import('@app/Page/ProjectSettings/Properties/Index.vue')
 const Directories = () => import('@app/Page/Directories/Directories')
 const DirectoryOrganizations = () => import('@app/Page/Directories/Organizations')
 const DirectoryDepartments = () => import('@app/Page/Directories/Departments')
 const DirectoryTaskTypes = () => import('@app/Page/Directories/TaskTypes')
+const DirectoryDocuments = () => import('@app/Page/Directories/Documents/Documents.vue')
+const DirectorySingleDocument = () => import('@app/Page/Directories/Documents/SingleDocument.vue')
 const ActivityUserIndex = () => import('@app/Page/History/Activity/User/Index.vue');
 const BrokerCompanies = () => import("@app/modules/Broker/Companies/Companies.vue");
 const BrokerCompany = () => import("@app/modules/Broker/Companies/Company.vue");
@@ -176,22 +179,27 @@ const router = new Router({
         children: [
           {
             path: "/",
-            redirect: {name: "users-view-profile"}
+            redirect: {name: "users-profile"}
           },
           {
             path: "profile",
-            name: "users-view-profile",
-            component: UsersShowProfile
+            name: "users-profile",
+            component: UserProfile
+          },
+          {
+            path: "entity",
+            name: "users-entity",
+            component: UserEntity
           },
           {
             path: "permissions",
-            name: "users-view-permissions",
-            component: UsersShowPermission
+            name: "users-permissions",
+            component: UserPermission
           },
           {
             path: "employee",
-            name: "users-view-employee",
-            component: UsersShowEmployee
+            name: "users-employee",
+            component: UserEmployee
           },
         ]
       },
@@ -267,6 +275,36 @@ const router = new Router({
         meta: {
           title: "Типы задач",
           parents: ['directories'],
+          permissions: ["directory.read"]
+        },
+      },
+      {
+        name: "directory-documents",
+        path: "/directories/documents",
+        component: DirectoryDocuments,
+        meta: {
+          title: "Документы",
+          parents: ['directories'],
+          permissions: ["directory.read"]
+        },
+      },
+      {
+        name: "directory-single-document",
+        path: "/directories/documents/:id",
+        component: DirectorySingleDocument,
+        meta: {
+          title: "Документ",
+          parents: ['directory-documents'],
+          permissions: ["directory.read"]
+        },
+      },
+      {
+        name: "directory-new-document",
+        path: "/directories/documents/new",
+        component: DirectorySingleDocument,
+        meta: {
+          title: "Документ",
+          parents: ['directory-documents'],
           permissions: ["directory.read"]
         },
       },

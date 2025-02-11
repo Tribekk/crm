@@ -32,11 +32,9 @@
 <script>
 
 import {mapGetters, mapMutations} from "vuex";
-import SvgUserX from "@app/components/svg/SvgUserX.vue";
 
 export default {
   name: "FileCloudSort",
-  components: {SvgUserX},
   methods: {
     ...mapMutations({
       setSortBy: 'fileCloud/setSortBy',

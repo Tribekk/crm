@@ -15,8 +15,6 @@ class CriteriaDto implements Arrayable
     public int $limit = 10;
     public Filter $filter;
     public Sort $sort;
-    public ?string $responsibleId = null;
-    public ?string $authorId = null;
 
     public function __construct()
     {

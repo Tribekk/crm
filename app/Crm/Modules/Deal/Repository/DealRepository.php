@@ -3,6 +3,8 @@
 namespace App\Crm\Modules\Deal\Repository;
 
 use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmDealAccountingDocument;
+use App\Crm\Models\CrmDealCommission;
 use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\CreateDealDto;
@@ -18,6 +20,13 @@ class DealRepository extends AbstractRepository
     public function getModelClass(): string
     {
         return CrmDeal::class;
+    }
+
+    public function performDeleteById(mixed $id): void
+    {
+        CrmDealCommission::where('deal_id', $id)->delete();
+        CrmDealAccountingDocument::where('crm_deal_id', $id)->delete();
+        $this->getQuery()->where('id', $id)->delete();
     }
 
     public function create(CreateDealDto $dto): CrmDeal
@@ -99,6 +108,12 @@ class DealRepository extends AbstractRepository
         }
         if (!empty($filter['departments'])) {
             $builder->whereIn('crm_deals.department_id', $filter['departments']);
+        }
+        if (!empty($filter['paid_for']['from'] ?? null)) {
+            $builder->whereDate('crm_deals.paid_for', '>=', $filter['paid_for']['from']);
+        }
+        if (!empty($filter['paid_for']['to'] ?? null)) {
+            $builder->whereDate('crm_deals.paid_for', '<=', $filter['paid_for']['to']);
         }
         if (!empty($filter['task_closed_at']['from'] ?? null)) {
             $builder->whereHas('tasks', function (Builder $query) use ($filter) {
@@ -207,9 +222,9 @@ class DealRepository extends AbstractRepository
     {
         # TODO: можно оптимизировать и сделать один запрос
         $events = $deal->events
-            ->merge($deal->company->events)
-            ->merge($deal->company->entity->events)
-            ->merge($deal->comments()->with('user')->get());
+            ->merge($deal->company->events ?? new Collection())
+            ->merge($deal->company->entity->events ?? new Collection())
+            ->merge($deal->comments()->with('user')->get() ?? new Collection());
 
         $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
 

@@ -34,7 +34,7 @@
     <div id="datepickerPanel" :class="{hidden:!show}" :style="elementPosition" class="datepicker-panel">
       <div class="datepicker-panel__header">
         <div class="pagination-btn" @click="monthClick(-1)">
-          <svg-arrow-left/>
+          <i class="pi pi-arrow-left" />
         </div>
         <div class="flex">
           <multi-select
@@ -60,7 +60,7 @@
         </div>
 
         <div class="pagination-btn" @click="monthClick(1)">
-          <svg-arrow-right/>
+          <i class="pi pi-arrow-right" />
         </div>
         <button
           class="close-button"
@@ -113,14 +113,11 @@
 <script>
 import _ from "lodash";
 import {mask} from 'vue-the-mask'
-import SvgCalendar from "@app/components/svg/SvgCalendar.vue";
-import SvgArrowLeft from "@app/components/svg/SvgArrowLeft.vue";
-import SvgArrowRight from "@app/components/svg/SvgArrowRight.vue";
 import {isMobile} from "mobile-device-detect";
 import MultiSelect from 'vue-multiselect';
 
 export default {
-  components: {SvgArrowRight, SvgArrowLeft, SvgCalendar, MultiSelect},
+  components: {MultiSelect},
   directives: {mask},
   props: {
     readonly: {

@@ -2,6 +2,7 @@
 
 namespace Modules\DocumentGenerator;
 
+use App\Enums\ExtensionEnum;
 use App\Models\DocumentGenerator;
 use Illuminate\Support\Facades\Storage;
 
@@ -38,5 +39,10 @@ class BaseXmlGenerator extends AbstractGenerator
         Storage::disk('local')->makeDirectory($directory);
         Storage::disk('local')->put($this->path, $this->content);
         return $this;
+    }
+
+    public static function getExtension(): ExtensionEnum
+    {
+        return ExtensionEnum::XML;
     }
 }

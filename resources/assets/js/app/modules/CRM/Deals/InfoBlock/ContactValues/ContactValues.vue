@@ -19,7 +19,7 @@
           class="remove-item-button"
           @click="deleteValue(item, index)"
         >
-        <svg-x-circle width="15"/>
+        <i class="pi pi-times" />
       </span>
         <slot v-bind:item="item"></slot>
       </div>
@@ -28,11 +28,8 @@
 </template>
 <script>
 
-import SvgXCircle from "@app/components/svg/SvgXCircle.vue";
-
 export default {
   name: "ContactValues",
-  components: {SvgXCircle},
   props: {
     contact: {
       required: true,

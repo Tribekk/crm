@@ -84,18 +84,6 @@ class TasksControllerTest extends TestCase
         $this->assertCount(0, $response->json('data.items'));
     }
 
-    public function testCurrentUserList()
-    {
-        /** @var User $randomUser */
-        $randomUser = (new UserFactory())->create();
-
-        (new TaskFactory())->recycle($randomUser)->create();
-        $this->get(route('tasks.my.as-responsible'))->assertJsonCount(0, 'data.items');
-
-        (new TaskFactory())->recycle($this->getUser())->create();
-        $this->get(route('tasks.my.as-responsible'))->assertJsonCount(1, 'data.items');
-    }
-
     public function testShow()
     {
         /** @var Task $task */

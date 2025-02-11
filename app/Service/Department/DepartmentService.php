@@ -3,7 +3,6 @@
 namespace App\Service\Department;
 
 use App\Http\Dto\Department\CreateDepartmentDto;
-use App\Http\Dto\Department\UpdateDepartmentDto;
 use App\Models\Department;
 use App\Repository\Department\DepartmentRepository;
 use App\Service\User\UserService;

@@ -3,10 +3,8 @@
 namespace App\Crm\Modules\Company\Service;
 
 use App\Crm\Modules\Company\Dto\SaveCustomerDto;
-use App\Enums\PersonTypeEnum;
 use App\Models\Entity\Entity;
-use App\Models\Entity\EntityPerson;
-use App\Models\Entity\Person;
+use App\Repository\Entity\EntityDirectorRepository;
 
 readonly class CustomerService
 {
@@ -31,25 +29,8 @@ readonly class CustomerService
         $entity->bank_correspondent_account = $dto->bankCorrespondentAccount;
         $entity->save();
 
-        $director = $entity->director;
-        if (!$director) {
-            $director = new Person();
-            $director->type = PersonTypeEnum::DIRECTOR();
-        }
-
-        $director->first_name = $dto->director->firstName ?? null;
-        $director->last_name = $dto->director->lastName ?? null;
-        $director->middle_name = $dto->director->middleName ?? null;
-        $director->position = $dto->director->position ?? null;
-        $director->power_document = $dto->director->powerDocument ?? null;
-        $director->save();
-
-        if ($director->wasRecentlyCreated) {
-            $entityPerson = new EntityPerson();
-            $entityPerson->entity_id = $entity->id;
-            $entityPerson->person_id = $director->id;
-            $entityPerson->save();
-        }
+        (new EntityDirectorRepository())
+            ->updateOrCreate($entity, $dto->director);
 
         return $entity;
     }

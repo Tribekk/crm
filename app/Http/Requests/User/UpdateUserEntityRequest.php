@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\User;
 
+use App\Http\Dto\Entity\EntityDirectorDto;
+use App\Http\Dto\Entity\EntityDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
-use App\Repository\Entity\Dto\EntityDirectorDto;
-use App\Repository\Entity\Dto\EntityDto;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**

@@ -2,10 +2,9 @@
 
 namespace App\Jobs\EntityFullData;
 
-use App\Enums\PersonTypeEnum;
+use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Models\Entity\Entity;
-use App\Models\Entity\EntityPerson;
-use App\Models\Entity\Person;
+use App\Repository\Entity\EntityDirectorRepository;
 use App\Source\Broker\BrokerSource;
 use Exception;
 use Illuminate\Bus\Queueable;
@@ -88,24 +87,13 @@ class OrganizationFullData implements ShouldQueue
      */
     private function directorPersonUpdate(Entity $entity, mixed $data): void
     {
-        $director = $entity->director;
-        if (!$director) {
-            $director = new Person();
-            $director->type = PersonTypeEnum::DIRECTOR();
-        }
-        $director->first_name = $director->first_name ?? $data->person->first_name ?? null;
-        $director->last_name = $director->last_name ?? $data->person->last_name ?? null;
-        $director->middle_name = $director->middle_name ?? $data->person->middle_name ?? null;
-        $director->inn = $data->person->inn ?? null;
-        $director->position = $director->position ?? $data->position ?? null;
-        $director->save();
-
-        if ($director->wasRecentlyCreated) {
-            $entityPerson = new EntityPerson();
-            $entityPerson->entity_id = $entity->id;
-            $entityPerson->person_id = $director->id;
-            $entityPerson->save();
-        }
+        $dto = new EntityDirectorDto();
+        $dto->firstName = $director->first_name ?? $data->person->first_name ?? null;
+        $dto->lastName = $director->last_name ?? $data->person->last_name ?? null;
+        $dto->middleName = $director->middle_name ?? $data->person->middle_name ?? null;
+        $dto->inn = $data->person->inn ?? null;
+        $dto->position = $director->position ?? $data->position ?? null;
+        (new EntityDirectorRepository())->updateOrCreate($entity, $dto);
     }
 
     public function failed(Exception $e = null)

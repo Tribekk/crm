@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Entity;
+namespace App\Models;
 
 use App\Enums\GenderEnum;
 use App\Enums\PersonDocumentTypeEnum;
@@ -36,16 +36,17 @@ use Ramsey\Uuid\Uuid;
  * @property PersonTypeEnum         $type                              Тип ФЛ
  * @property Address                $address                           Адрес прописки
  * @property Address                $real_address                      Фактический адрес
- * @property string|null       $real_address_status               Статус проживания по указанному адресу
- * @property ?GenderEnum       $gender                            Пол
- * @property string|null       $power_document                    Документ, подтверждающий полномочия
+ * @property string|null            $real_address_status               Статус проживания по указанному адресу
+ * @property ?GenderEnum            $gender                            Пол
+ * @property string|null            $power_document                    Документ, подтверждающий полномочия
  *
- * @property-read string       $full_name                         Полное ФИО человека
- * @property-read EntityPerson $entityPerson                      Связь с pivot таблицей
+ * @property-read string            $full_name                         Полное ФИО человека
  */
 class Person extends Model
 {
     use HasUuids, HasFactory;
+
+    protected $table = 'persons';
 
     /**
      * @var string[]
@@ -67,23 +68,6 @@ class Person extends Model
     public function getFullNameAttribute(): string
     {
         return trim($this->last_name . ' ' . $this->first_name . ' ' . $this->middle_name);
-    }
-
-    /**
-     * @return null|bool|void
-     */
-    public function delete()
-    {
-        $this->entityPerson()->delete();
-        parent::delete();
-    }
-
-    /**
-     * @return BelongsTo
-     */
-    public function entityPerson(): BelongsTo
-    {
-        return $this->belongsTo(EntityPerson::class, 'id', 'person_id');
     }
 
     /**

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Repository\Entity\Dto;
+namespace App\Http\Dto\Entity;
 
 class EntityDto
 {

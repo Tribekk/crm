@@ -75,10 +75,7 @@ class AuthService
                     $agentService = new AgentService();
                     $agentService->create(['user_id' => $user->id, 'entity_id' => $entity->id, 'fio' => $data->fio,]);
                 } elseif ($data->type === UserTypeEnum::TYPE_ENTITY) {
-                    $user = $userService->create($dto);
-                    $entity = (new EntityService())->create($entityDto);
-
-                    EntityUser::create(['user_id' => $user->id, 'entity_id' => $entity->id,]);
+                    throw new RuntimeException('Не удалось создать пользователя');
                 }
 
                 if ($user === null) {

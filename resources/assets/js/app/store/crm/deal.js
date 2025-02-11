@@ -77,6 +77,7 @@ export default {
     isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal),
     dealAttachments: state => state.dealAttachments,
     dealBids: state => state.dealBids,
+    agentBlueprint: state => state.agentBlueprint,
   },
   mutations: {
     fillDeal: (state, payload) => state.deal = payload,

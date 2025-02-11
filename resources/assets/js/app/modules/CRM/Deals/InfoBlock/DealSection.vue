@@ -102,12 +102,6 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
-      isNewDeal: 'deal/isNewDeal',
-      board: 'deal/board',
-      assignableUsers: 'deal/assignableUsers',
-      agentUsers: 'deal/agentUsers',
-      isDealModified: 'deal/isDealModified',
-      departments: 'departments',
     }),
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
@@ -136,8 +130,6 @@ export default {
       resetDealToOriginal: 'deal/resetDealToOriginal',
     }),
     ...mapActions({
-      loadAssignableUsers: 'deal/loadAssignableUsers',
-      loadAgentUsers: 'deal/loadAgentUsers',
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),

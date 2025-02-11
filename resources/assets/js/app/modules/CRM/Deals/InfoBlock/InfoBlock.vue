@@ -104,7 +104,6 @@ import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/Contac
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection.vue";
 import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
-import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vue";
 import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
 import AccountingDocumentsSection from "@app/modules/CRM/Deals/InfoBlock/AccountingDocumentsSection.vue";
@@ -207,6 +206,7 @@ export default {
         : 'main';
     }
     this.loadAssignableUsers();
+    this.loadAgentUsers();
     this.loadBoards();
   },
   data() {
@@ -223,12 +223,11 @@ export default {
   methods: {
     ...mapMutations({
       fillDeal: 'deal/fillDeal',
-      resetCompany: 'deal/resetCompany',
-      deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
       resetDealToOriginal: 'deal/resetDealToOriginal',
     }),
     ...mapActions({
       loadAssignableUsers: 'deal/loadAssignableUsers',
+      loadAgentUsers: 'deal/loadAgentUsers',
       loadDealHistory: 'deal/loadDealHistory',
       saveDeal: 'deal/saveDeal',
     }),

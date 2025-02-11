@@ -23,16 +23,24 @@
           placeholder="Выберите вид"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Сумма БГ *</div>
+      <div class="col-span-1 text-gray-400">
+        Сумма БГ
+        <span v-if="!deal.creditSum"> *</span>
+      </div>
       <div class="col-span-2">
         <yo-currency-input
-          v-model="deal.execSum"
+            v-model="deal.execSum"
+            :disabled="!!deal.creditSum"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Сумма кредита *</div>
+      <div class="col-span-1 text-gray-400">
+        Сумма кредита
+        <span v-if="!deal.execSum"> *</span>
+      </div>
       <div class="col-span-2">
         <yo-currency-input
-          v-model="deal.creditSum"
+            v-model="deal.creditSum"
+            :disabled="!!deal.execSum"
         />
       </div>
       <div class="col-span-1 text-gray-400">Номер закупки *</div>
@@ -43,8 +51,11 @@
       </div>
       <div class="col-span-1 text-gray-400">Тип БГ *</div>
       <div class="col-span-2">
-        <yo-input
-          v-model="deal.productPurpose"
+        <yo-select
+            v-model="deal.productPurpose"
+            :list="dealProductPurpose"
+            option-key="title"
+            value-key="value"
         />
       </div>
       <div class="col-span-1 text-gray-400">Предмет *</div>
@@ -76,6 +87,7 @@ import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import {
   DealProductType
 } from "@app/modules/CRM/Enum/EnumList";
+import ApiListService from "@/js/api/List/ListService";
 
 export default {
   name: "DealSection",
@@ -90,24 +102,20 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
-      isNewDeal: 'deal/isNewDeal',
-      board: 'deal/board',
-      assignableUsers: 'deal/assignableUsers',
-      agentUsers: 'deal/agentUsers',
-      isDealModified: 'deal/isDealModified',
-      departments: 'departments',
     }),
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
     },
   },
   async created() {
+    await this.loadLists()
     if (this.isNewDeal && this.$route.params.company) {
       this.deal.company = {...this.$route.params.company};
     }
   },
   data() {
     return {
+      dealProductPurpose: [],
       DealProductType,
       companies: [],
     }
@@ -122,11 +130,12 @@ export default {
       resetDealToOriginal: 'deal/resetDealToOriginal',
     }),
     ...mapActions({
-      loadAssignableUsers: 'deal/loadAssignableUsers',
-      loadAgentUsers: 'deal/loadAgentUsers',
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
+    loadLists() {
+      ApiListService.dealProductPurpose().then(list => this.dealProductPurpose = list)
+    },
   },
 }
 </script>

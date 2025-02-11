@@ -168,10 +168,13 @@ readonly class DealService
         $deal = DealStateService::stateUpdate($deal, $dto);
 
         $deal->title = $dto->title;
+        $deal->preliminary_budget = $dto->preliminaryBudget;
+        $deal->planned_date = $dto->plannedDate;
         $deal->exec_sum = $dto->execSum;
         $deal->credit_sum = $dto->creditSum;
         $deal->client_type = $dto->clientType;
         $deal->product_type = $dto->productType;
+        $deal->product_purpose = $dto->productPurpose;
         $deal->source_type = $dto->sourceType;
         $deal->source_channel = $dto->sourceChannel;
         $deal->issued_channel = $dto->issuedChannel;

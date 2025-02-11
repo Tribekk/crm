@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\List\DealProductPurposeListController;
 use App\Http\Controllers\Api\List\DocumentGeneratorListController;
 use App\Http\Controllers\Api\List\DocumentGeneratorMethodListController;
 use App\Http\Controllers\Api\List\DocumentObjectListController;
@@ -13,4 +14,5 @@ Route::prefix('list')->name('list.')->group(function () {
     Route::get('document-generators', [DocumentGeneratorListController::class, 'index'])->name('document-generators.index');
     Route::get('document-generator-methods', [DocumentGeneratorMethodListController::class, 'index'])->name('document-generator-methods.index');
     Route::get('opf', [OpfListController::class, 'index'])->name('opf.index');
+    Route::get('deal-product-purpose', [DealProductPurposeListController::class, 'index'])->name('deal-product-purpose.index');
 });

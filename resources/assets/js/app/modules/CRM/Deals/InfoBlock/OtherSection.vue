@@ -16,7 +16,7 @@
   </div>
 </template>
 <script>
-import {mapActions, mapGetters, mapMutations} from "vuex";
+import {mapGetters} from "vuex";
 import {priceFilter} from "@app/util/filters";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 
@@ -31,12 +31,6 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
-      isNewDeal: 'deal/isNewDeal',
-      board: 'deal/board',
-      assignableUsers: 'deal/assignableUsers',
-      agentUsers: 'deal/agentUsers',
-      isDealModified: 'deal/isDealModified',
-      departments: 'departments',
     }),
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
@@ -51,22 +45,6 @@ export default {
     return {
       companies: [],
     }
-  },
-  methods: {
-    ...mapMutations({
-      fillDeal: 'deal/fillDeal',
-      resetCompany: 'deal/resetCompany',
-      addAgentFromBlueprint: 'deal/addAgentFromBlueprint',
-      addContactFromBlueprint: 'deal/addContactFromBlueprint',
-      deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
-      resetDealToOriginal: 'deal/resetDealToOriginal',
-    }),
-    ...mapActions({
-      loadAssignableUsers: 'deal/loadAssignableUsers',
-      loadAgentUsers: 'deal/loadAgentUsers',
-      deleteDeal: 'deal/deleteDeal',
-      toggleRemovableAgent: 'deal/toggleRemovableAgent',
-    }),
   },
 }
 </script>

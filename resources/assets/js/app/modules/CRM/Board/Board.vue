@@ -68,7 +68,7 @@ export default {
       loadBoard: 'deals/loadBoard',
     }),
     showAddDealModal() {
-      this.$router.push({name: 'crm-new-deal', params: {boardId: String(this.boardId)}})
+      this.$router.push({name: 'crm-new-deal', query: {boardId: String(this.boardId)}})
     },
     style(v) {
       this.view = v;

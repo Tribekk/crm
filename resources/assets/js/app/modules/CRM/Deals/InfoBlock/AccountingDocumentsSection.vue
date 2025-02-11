@@ -246,8 +246,8 @@ export default {
     dateTimeFilterAwesome
   },
   async created() {
-    this.loadOrganizations();
-    this.loadDocuments();
+    await this.loadOrganizations();
+    await this.loadDocuments();
     await this.loadAgent();
     this.selectCustomerType();
   },

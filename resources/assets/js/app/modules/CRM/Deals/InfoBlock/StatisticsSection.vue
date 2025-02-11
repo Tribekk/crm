@@ -205,7 +205,8 @@ import {
   DealClientType,
   DealIssuedChannel,
   DealProfileType,
-  DealBudgetPaymentStatus
+  DealBudgetPaymentStatus,
+  DealAgentPaymentStatus,
 } from "@app/modules/CRM/Enum/EnumList";
 
 export default {
@@ -221,11 +222,8 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
-      isNewDeal: 'deal/isNewDeal',
-      board: 'deal/board',
       assignableUsers: 'deal/assignableUsers',
       agentUsers: 'deal/agentUsers',
-      isDealModified: 'deal/isDealModified',
       departments: 'departments',
     }),
     isNewDeal() {
@@ -243,21 +241,14 @@ export default {
       DealIssuedChannel,
       DealProfileType,
       DealBudgetPaymentStatus,
+      DealAgentPaymentStatus,
     }
   },
   methods: {
     ...mapMutations({
-      fillDeal: 'deal/fillDeal',
-      resetCompany: 'deal/resetCompany',
       addAgentFromBlueprint: 'deal/addAgentFromBlueprint',
-      addContactFromBlueprint: 'deal/addContactFromBlueprint',
-      deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
-      resetDealToOriginal: 'deal/resetDealToOriginal',
     }),
     ...mapActions({
-      loadAssignableUsers: 'deal/loadAssignableUsers',
-      loadAgentUsers: 'deal/loadAgentUsers',
-      deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
     commissionOnChange() {

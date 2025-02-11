@@ -32,7 +32,12 @@
           {{ deal.board.title }}
         </div>
         <div>
-          <deal-state-select v-model="state" :boards="boards" @change="onStateChange"/>
+          <deal-state-select
+              v-model="state"
+              :boards="boards"
+              @change="onStateChange"
+              :disable="isNewDeal"
+          />
         </div>
       </div>
 
@@ -99,7 +104,6 @@ import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/Contac
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection.vue";
 import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
-import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vue";
 import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
 import AccountingDocumentsSection from "@app/modules/CRM/Deals/InfoBlock/AccountingDocumentsSection.vue";
@@ -196,12 +200,13 @@ export default {
   },
   created() {
     this.state = this.deal.state;
-    if (localStorage.getItem('crm.deals.info-block')) {
+    if (!this.isNewDeal && localStorage.getItem('crm.deals.info-block')) {
       this.section = (this.sections[localStorage.getItem('crm.deals.info-block')].isShow ?? true)
         ? localStorage.getItem('crm.deals.info-block')
         : 'main';
     }
     this.loadAssignableUsers();
+    this.loadAgentUsers();
     this.loadBoards();
   },
   data() {
@@ -218,13 +223,11 @@ export default {
   methods: {
     ...mapMutations({
       fillDeal: 'deal/fillDeal',
-      resetCompany: 'deal/resetCompany',
-      addContactFromBlueprint: 'deal/addContactFromBlueprint',
-      deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
       resetDealToOriginal: 'deal/resetDealToOriginal',
     }),
     ...mapActions({
       loadAssignableUsers: 'deal/loadAssignableUsers',
+      loadAgentUsers: 'deal/loadAgentUsers',
       loadDealHistory: 'deal/loadDealHistory',
       saveDeal: 'deal/saveDeal',
     }),
@@ -273,21 +276,6 @@ export default {
     },
     performReset() {
       this.resetDealToOriginal()
-    },
-    addContact() {
-      this.addContactFromBlueprint()
-    },
-    deleteContact(index) {
-      this.deleteEntityContactByIndex(index)
-    },
-    searchCompanies(query) {
-      if (!String(query).trim()) {
-        return Promise.resolve([])
-      }
-      return CrmCompanyService.searchCompanies(query).then(list => list)
-    },
-    detachCompany() {
-      this.resetCompany()
     },
   },
   watch: {

@@ -25,16 +25,24 @@
           </div>
         </template>
       </div>
-      <div class="col-span-1 text-gray-400">Сумма БГ *</div>
+      <div class="col-span-1 text-gray-400">
+        Сумма БГ
+        <span v-if="!deal.creditSum"> *</span>
+      </div>
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.execSum"
+          :disabled="!!deal.creditSum"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Сумма кредита *</div>
+      <div class="col-span-1 text-gray-400">
+        Сумма кредита
+        <span v-if="!deal.execSum"> *</span>
+      </div>
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.creditSum"
+          :disabled="!!deal.execSum"
         />
       </div>
       <div class="col-span-1 text-gray-400">Планируемая дата *</div>
@@ -44,9 +52,10 @@
           format="DD.MM.YYYY"
           placeholder="дд.мм.гггг"
           position="right"
+          :minDate="minPlannedDate"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Бюджет (предварительный) *</div>
+      <div class="col-span-1 text-gray-400">Предварительный бюджет *</div>
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.preliminaryBudget"
@@ -76,20 +85,35 @@
           placeholder="Канал источника"
         />
       </div>
+      <div v-if="deal.sourceType === DealSourceType.AGENTS.id" class="col-span-1 text-gray-400">
+        Агент
+      </div>
+      <div v-if="deal.sourceType === DealSourceType.AGENTS.id" class="col-span-2">
+        <yo-select
+            v-model="dealAgentId"
+            :list="agentUsers"
+            class="col-span-2"
+            option-key="fio"
+            placeholder="Выберите агента"
+            value-key="id"
+            @change="dealAgentChange"
+        />
+      </div>
     </div>
   </div>
 </template>
 <script>
-import {mapActions, mapGetters, mapMutations} from "vuex";
+import {mapGetters} from "vuex";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import {IssuedPortal} from "@/js/api/Enums/EnumList";
-import {DealSourceType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
+import {DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import InnSearch from "@app/components/InnSearch.vue";
+import moment from "moment/moment";
 
 export default {
   name: "MainSection",
@@ -107,27 +131,26 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
-      isNewDeal: 'deal/isNewDeal',
-      board: 'deal/board',
-      assignableUsers: 'deal/assignableUsers',
+      agentBlueprint: 'deal/agentBlueprint',
       agentUsers: 'deal/agentUsers',
-      isDealModified: 'deal/isDealModified',
-      departments: 'departments',
       userId: 'user/id',
     }),
-    isNewDeal() {
-      return this.$route.name === 'crm-new-deal'
+    minPlannedDate() {
+      return moment(new Date()).format('YYYY-MM-DD')
     },
   },
   async created() {
-    if (this.isNewDeal && this.$route.params.company) {
-      this.deal.company = {...this.$route.params.company};
-    }
     if (this.isNewDeal) {
+      if (this.$route.params.company) this.deal.company = {...this.$route.params.company};
       this.deal.responsibleUser.id = this.userId;
     }
-    await this.loadAssignableUsers();
-    await this.loadAgentUsers();
+    if (
+        this.deal.sourceType === DealSourceType.AGENTS.id
+        && !!this.deal.agents
+        && this.deal.agents.length > 0
+    ) {
+      this.dealAgentId = this.deal.agents[0].agent_id;
+    }
   },
   data() {
     return {
@@ -136,22 +159,10 @@ export default {
       IssuedPortal,
       companies: [],
       sourceCompanyId: null,
+      dealAgentId: null,
     }
   },
   methods: {
-    ...mapMutations({
-      fillDeal: 'deal/fillDeal',
-      resetCompany: 'deal/resetCompany',
-      addAgentFromBlueprint: 'deal/addAgentFromBlueprint',
-      deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
-      resetDealToOriginal: 'deal/resetDealToOriginal',
-    }),
-    ...mapActions({
-      loadAssignableUsers: 'deal/loadAssignableUsers',
-      loadAgentUsers: 'deal/loadAgentUsers',
-      deleteDeal: 'deal/deleteDeal',
-      toggleRemovableAgent: 'deal/toggleRemovableAgent',
-    }),
     innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
@@ -193,7 +204,16 @@ export default {
       }
     },
     dealSourceTypeChange() {
-      this.deal.sourceChannel = this.deal.sourceType === DealSourceType.ENTRY.id ? DealSourceChannel.MANAGER.id : null;
+      this.deal.sourceChannel = this.deal.sourceType === DealSourceType.ENTRY.id
+          ? DealSourceChannel.MANAGER.id
+          : null;
+      this.dealAgentId = this.deal.sourceType === DealSourceType.AGENTS.id
+          ? (this.agentUsers[0]?.id ?? null)
+          : null;
+    },
+    dealAgentChange() {
+      const selectedAgent = {...this.agentBlueprint, agent_id: this.dealAgentId};
+      this.deal.agents = [selectedAgent];
     },
   },
 }

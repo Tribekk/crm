@@ -43,7 +43,7 @@ export default {
     },
     boardId() {
       if (this.isNewDeal) {
-        return this.$route.params.boardId
+        return this.$route.query.boardId
       }
       return this.deal.board.id
     },

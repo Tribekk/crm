@@ -32,7 +32,12 @@
           {{ deal.board.title }}
         </div>
         <div>
-          <deal-state-select v-model="state" :boards="boards" @change="onStateChange"/>
+          <deal-state-select
+              v-model="state"
+              :boards="boards"
+              @change="onStateChange"
+              :disable="isNewDeal"
+          />
         </div>
       </div>
 
@@ -196,7 +201,7 @@ export default {
   },
   created() {
     this.state = this.deal.state;
-    if (localStorage.getItem('crm.deals.info-block')) {
+    if (!this.isNewDeal && localStorage.getItem('crm.deals.info-block')) {
       this.section = (this.sections[localStorage.getItem('crm.deals.info-block')].isShow ?? true)
         ? localStorage.getItem('crm.deals.info-block')
         : 'main';
@@ -219,7 +224,6 @@ export default {
     ...mapMutations({
       fillDeal: 'deal/fillDeal',
       resetCompany: 'deal/resetCompany',
-      addContactFromBlueprint: 'deal/addContactFromBlueprint',
       deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
       resetDealToOriginal: 'deal/resetDealToOriginal',
     }),
@@ -273,21 +277,6 @@ export default {
     },
     performReset() {
       this.resetDealToOriginal()
-    },
-    addContact() {
-      this.addContactFromBlueprint()
-    },
-    deleteContact(index) {
-      this.deleteEntityContactByIndex(index)
-    },
-    searchCompanies(query) {
-      if (!String(query).trim()) {
-        return Promise.resolve([])
-      }
-      return CrmCompanyService.searchCompanies(query).then(list => list)
-    },
-    detachCompany() {
-      this.resetCompany()
     },
   },
   watch: {

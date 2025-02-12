@@ -1,5 +1,10 @@
 import AbstractEnum from "../../../../api/Enums/AbstractEnum";
 
+class CompanySourceType extends AbstractEnum {
+  static BROKER = new CompanySourceType('BROKER', 'Брокер')
+  static CRM_COMPANY = new CompanySourceType('CRM_COMPANY', 'Компании CRM')
+}
+
 class DealClientType extends AbstractEnum {
   static NEW_CLIENT = new DealClientType('NEW_CLIENT', 'Новый')
   static RETURNED_CLIENT = new DealClientType('RETURNED_CLIENT', 'Вернувшийся')
@@ -130,6 +135,7 @@ class DealBudgetPaymentStatus extends AbstractEnum {
 }
 
 export {
+  CompanySourceType,
   DealClientType,
   DealProductType,
   DealSourceType,

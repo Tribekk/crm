@@ -2,7 +2,10 @@
 
 namespace App\Service\CompanySearch;
 
+use App\Crm\Enums\ActiveClientState;
+use App\Crm\Enums\DealState;
 use App\Crm\Models\CrmCompany;
+use App\Crm\Models\CrmDeal;
 use App\Enums\CompanySourceEnum;
 use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Entity\EntityFounder;
@@ -43,7 +46,7 @@ class CompanySearchService
         $brokerResult = $this->searchBroker();
         $this->firstBrokerResult = $brokerResult->first();
         $result = $this->searchCrmCompany();
-        return $result->merge($brokerResult);
+        return $result->isEmpty() ? $brokerResult : $result->merge($brokerResult);
     }
 
     /**
@@ -104,6 +107,10 @@ class CompanySearchService
                 $founderDto->documentIssued = $founder->person->document_issued;
                 $dto->founders->push($founderDto);
             }
+            // Имеются оплаченные сделки
+            $dto->hasPaidDeal = (bool)CrmDeal::where('company_id', $company->id)
+                ->where('state', ActiveClientState::PAID->value)
+                ->first();
             return $dto;
         });
     }

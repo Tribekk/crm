@@ -221,6 +221,8 @@ export default {
   },
   computed: {
     ...mapGetters({
+      userId: 'user/id',
+      departmentId: 'user/departmentId',
       deal: 'deal/deal',
       assignableUsers: 'deal/assignableUsers',
       agentUsers: 'deal/agentUsers',
@@ -231,8 +233,10 @@ export default {
     },
   },
   async created() {
-    if (this.isNewDeal && this.$route.params.company) {
-      this.deal.company = {...this.$route.params.company};
+    if (this.isNewDeal) {
+      this.deal.responsibleUser.id = this.userId;
+      this.deal.manager.id = this.userId;
+      this.deal.department.id = this.departmentId;
     }
   },
   data() {

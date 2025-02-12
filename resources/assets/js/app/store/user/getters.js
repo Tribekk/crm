@@ -14,29 +14,14 @@ export default {
   phone: state => state.phone,
   logo: state => state.logo,
   receiveEmail: state => state.receiveEmail,
-  twoFactorEnabled: state => state.twoFactorEnabled,
-  agreeStock: state => state.agreeStock,
-  botConnect: state => state.botConnect,
   isBlocked: state => state.isBlocked,
   role: state => state.role,
   permissions: state => state.permissions,
   notifications: state => state.notifications,
-  wallet: state => state.wallet,
-  userForSign: state => state.userForSign,
   birthDate: state => state.birthDate,
-  isClient: state => state.type === UserTypeEnum.TYPE_ENTITY.key,
-  isAgent: state => state.type === UserTypeEnum.TYPE_AGENT.key,
   isEmployee: state => state.type === UserTypeEnum.TYPE_EMPLOYEE.key,
   departmentId: state => state.departmentId,
   departmentName: state => state.departmentName,
-  todayBirthday: state => {
-    if (state.birthDate) {
-      let now = new Date();
-      let birthDay = parseISO(state.birthDate);
-      return birthDay.getDate() === now.getDate() && birthDay.getMonth() === now.getMonth();
-    }
-    return false;
-  },
   hasPermission: state => permission => {
     if (!state.permissions || !permission) return false
     if (typeof permission === "string") {

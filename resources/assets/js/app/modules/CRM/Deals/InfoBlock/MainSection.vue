@@ -106,11 +106,11 @@
   </div>
 </template>
 <script>
-import {mapGetters} from "vuex";
+import {mapGetters, mapMutations} from "vuex";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import {priceFilter} from "@app/util/filters";
 import {IssuedPortal} from "@/js/api/Enums/EnumList";
-import {DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
+import {DealSourceChannel, DealSourceType, CompanySourceType, DealClientType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
@@ -166,6 +166,9 @@ export default {
     }
   },
   methods: {
+    ...mapMutations({
+      fillDeal: 'deal/fillDeal',
+    }),
     innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
@@ -182,7 +185,7 @@ export default {
     },
     selectCompany() {
       const company = this.companies.find(c => c.id === this.sourceCompanyId);
-      this.deal.company = {
+      const dealCompany = {
         ...this.deal.company,
         inn: company.inn,
         ogrn: company.ogrn,
@@ -206,7 +209,13 @@ export default {
           founders: company.founders
         },
       }
-      console.log(this.deal.company)
+      this.fillDeal({
+        ...this.deal,
+        company: dealCompany,
+        clientType: company.source === CompanySourceType.BROKER.id
+          ? DealClientType.NEW_CLIENT.id
+          : (company.hasPaidDeal ? DealClientType.PAYMENT_PERFORMED.id : DealClientType.RETURNED_CLIENT.id)
+      })
     },
     dealSourceTypeChange() {
       this.deal.sourceChannel = this.deal.sourceType === DealSourceType.ENTRY.id

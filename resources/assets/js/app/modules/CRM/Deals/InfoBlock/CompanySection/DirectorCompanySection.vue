@@ -4,28 +4,28 @@
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Директор
       </div>
-      <div class="col-span-1 text-gray-400">Фамилия</div>
+      <div class="col-span-1 text-gray-400">Фамилия *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.director.lastName"
             placeholder="Фамилия"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Имя</div>
+      <div class="col-span-1 text-gray-400">Имя *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.director.firstName"
             placeholder="Имя"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Отчество</div>
+      <div class="col-span-1 text-gray-400">Отчество *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.director.middleName"
             placeholder="Отчество"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Должность</div>
+      <div class="col-span-1 text-gray-400">Должность *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.director.position"

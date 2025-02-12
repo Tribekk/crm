@@ -193,6 +193,23 @@
         />
       </div>
     </div>
+    <div class="p-4 mt-2 grid grid-cols-4 gap-2">
+      <div class="text-xl text-gray-400 col-span-3">
+        Статистика
+      </div>
+      <div class="col-span-2 text-gray-400">В работе, дн.</div>
+      <div class="col-span-2">
+        {{ dealStatistics.dayInWork }}
+      </div>
+      <div class="col-span-2 text-gray-400">Кол-во примечаний</div>
+      <div class="col-span-2">
+        {{ dealStatistics.numberOfNotes }}
+      </div>
+      <div class="col-span-2 text-gray-400">Время работы аналитика</div>
+      <div class="col-span-2">
+        {{ dealStatistics.timeSpent }}
+      </div>
+    </div>
   </div>
 </template>
 <script>
@@ -227,6 +244,7 @@ export default {
       assignableUsers: 'deal/assignableUsers',
       agentUsers: 'deal/agentUsers',
       departments: 'departments',
+      dealStatistics: 'deal/dealStatistics',
     }),
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
@@ -238,6 +256,7 @@ export default {
       this.deal.manager.id = this.userId;
       this.deal.department.id = this.departmentId;
     }
+    await this.loadDealStatistics();
   },
   data() {
     return {
@@ -254,6 +273,7 @@ export default {
     }),
     ...mapActions({
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
+      loadDealStatistics: 'deal/loadDealStatistics',
     }),
     commissionOnChange() {
       this.deal.commission = {

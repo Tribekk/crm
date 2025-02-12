@@ -69,7 +69,7 @@ export default {
   },
   async created() {
     await this.loadBoards();
-    this.loadDealRelated();
+    await this.loadDealRelated();
   },
   methods: {
     ...mapActions({

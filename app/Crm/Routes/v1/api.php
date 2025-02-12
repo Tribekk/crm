@@ -57,6 +57,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('/', [DealController::class, 'show'])->name('show');
             Route::get('related', [DealController::class, 'related'])->name('related');
             Route::get('history', [DealController::class, 'getHistory'])->name('history');
+            Route::get('statistics', [DealController::class, 'statistics'])->name('statistics');
             Route::post('state', [DealController::class, 'changeState'])->name('change-state');
             Route::post('comment', [DealController::class, 'addComment'])->name('add-comment');
             Route::post('task', [DealController::class, 'createTask'])->name('create-task');

@@ -10,6 +10,8 @@ use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\CreateDealDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Service\EstimateParser;
+use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -258,5 +260,28 @@ class DealRepository extends AbstractRepository
         }
 
         return $events->sortBy('created_at');
+    }
+
+    /**
+     * Статистика по сделке
+     *
+     * @param CrmDeal $deal
+     *
+     * @return array
+     */
+    public function getStatistics(CrmDeal $deal): array
+    {
+        $timeSpentInSecondsResult = DB::select("SELECT
+                    SUM(EXTRACT(EPOCH FROM(
+                        (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END) - task_work_logs.started_at
+                    ))) AS time_spent_in_seconds
+                FROM tasks
+                JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+                WHERE taskable_type = ? AND taskable_id = ?", [CrmDeal::class, $deal->id]);
+        return [
+            'dayInWork' => $deal->created_at->diffInDays(($deal->paid_for ? $deal->paid_for : Carbon::now())),
+            'numberOfNotes' => $deal->comments()->count(),
+            'timeSpent' => (new EstimateParser())->toString((float)($timeSpentInSecondsResult[0]->time_spent_in_seconds ?? 0))
+        ];
     }
 }

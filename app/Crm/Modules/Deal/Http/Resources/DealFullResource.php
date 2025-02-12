@@ -53,7 +53,7 @@ class DealFullResource extends JsonResource
             'organizationId' => $this->deal->organization_id,
             'warrantyEndDate' => $this->deal->warranty_end_date,
             'purchaseNumber' => $this->deal->purchase_number,
-            'beneficiaryInn' => $this->deal->beneficiary->inn ?? null,
+            'beneficiary' => EntityFullResource::make($this->deal->beneficiary ?? new CrmEntity()),
             'procurementObject' => $this->deal->procurement_object,
             'customerType' => $this->deal->customer_type,
             'customer' => EntityFullResource::make($this->deal->customer ?? new CrmEntity()),

@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\Broker\WinnersController;
 use App\Http\Controllers\Api\CompanySearchController;
 use App\Http\Controllers\Api\BankSearchController;
 use App\Http\Controllers\Api\LogActivityUserController;
+use App\Http\Controllers\Api\PurchaseSearchController;
 use App\Http\Controllers\Api\Users\PermissionController;
 use App\Http\Controllers\Api\Users\RoleController;
 use App\Modules\Tasks\Http\Controllers\TasksController;
@@ -15,6 +16,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::get('bank/search/{bik}', [BankSearchController::class, 'search']);
     Route::get('company/search/{inn}', [CompanySearchController::class, 'search']);
+    Route::post('purchase/search', [PurchaseSearchController::class, 'search']);
 
     Route::prefix('roles')->middleware(['can:role.read'])
         ->group(static function () {

@@ -4,7 +4,7 @@
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Расчетный счет
       </div>
-      <div class="col-span-1 text-gray-400">БИК</div>
+      <div class="col-span-1 text-gray-400">БИК *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.bankBik"
@@ -12,14 +12,14 @@
             @change="loadBankByBik"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Расчетный счет</div>
+      <div class="col-span-1 text-gray-400">Расчетный счет *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.bankAccountNumber"
             placeholder="Расчетный счет"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Банк</div>
+      <div class="col-span-1 text-gray-400">Банк *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.bankName"
@@ -27,7 +27,7 @@
             placeholder="Банк"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Корреспондентский счет</div>
+      <div class="col-span-1 text-gray-400">Корреспондентский счет *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.bankCorrespondentAccount"

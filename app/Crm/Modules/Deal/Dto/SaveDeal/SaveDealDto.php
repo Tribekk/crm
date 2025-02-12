@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Deal\Dto\SaveDeal;
 
+use App\Crm\Modules\Company\Dto\SaveBeneficiaryDto;
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
 use App\Crm\Modules\Company\Dto\SaveCustomerDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
@@ -34,7 +35,6 @@ class SaveDealDto implements Arrayable
     public ?string $warrantyEndDate = null;
     public ?string $purchaseNumber = null;
     public ?string $procurementObject = null;
-    public ?string $beneficiaryInn = null;
     public ?string $customerType = null;
     public Board $board;
     public Company $company;
@@ -44,6 +44,7 @@ class SaveDealDto implements Arrayable
     public ?Department $department = null;
     public CommissionDto $commission;
     public Entity $customer;
+    public Entity $beneficiary;
 
     public function toSaveCompanyDto(): SaveCompanyDto|null
     {
@@ -113,6 +114,20 @@ class SaveDealDto implements Arrayable
         $dto->director->middleName = $this->customer->director->middleName;
         $dto->director->position = $this->customer->director->position;
         $dto->director->powerDocument = $this->customer->director->powerDocument;
+        return $dto;
+    }
+
+    public function toSaveBeneficiaryDto(): SaveBeneficiaryDto|null
+    {
+        if (empty($this->beneficiary)) {
+            return null;
+        }
+        $dto = new SaveBeneficiaryDto();
+        $dto->entityId = $this->customer->id;
+        $dto->fullName = $this->customer->fullName;
+        $dto->inn = $this->customer->inn;
+        $dto->kpp = $this->customer->kpp;
+        $dto->ogrn = $this->customer->ogrn;
         return $dto;
     }
 }

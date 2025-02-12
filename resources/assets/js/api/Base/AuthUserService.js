@@ -47,12 +47,4 @@ export default class AuthUserService {
       return Promise.reject()
     })
   }
-
-  static async agreeStock() {
-    return await Server.post('/auth/stock/agree').then(response => {
-      return response.status === 200
-    }).catch((error) => {
-      return error.response ?? null;
-    })
-  }
 }

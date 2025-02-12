@@ -50,6 +50,11 @@ class DealController extends Controller
         return ApiResponse::success(RelatedDealResource::collection($repository->getRelated($deal)));
     }
 
+    public function statistics(CrmDeal $deal, DealRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->getStatistics($deal));
+    }
+
     public function show(CrmDeal $deal): JsonResponse
     {
         return ApiResponse::success(new DealFullResource($deal));

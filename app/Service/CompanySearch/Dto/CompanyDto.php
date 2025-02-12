@@ -22,5 +22,6 @@ class CompanyDto implements Arrayable
     /** @var Collection<FounderDto> $founders */
     public Collection $founders;
     public CompanySourceEnum $source;
+    public bool $hasPaidDeal = false;
     public string $id;
 }

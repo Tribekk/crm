@@ -1,7 +1,6 @@
 .content {
-  /*min-height: 90vh;*/
   min-width: 0;
-  flex: 1 1 0%;
+  flex: 1 1 0;
   --yo-bg-opacity: 1;
   padding-bottom: 16px;
 
@@ -13,13 +12,6 @@
     margin-left: 1.5rem;
     margin-right: 1.5rem;
   }
-
-  /*.page-content {
-    &_no-padding {
-      padding-left: 0;
-      padding-right: 0;
-    }
-  }*/
 
   .content-head {
     display: flex;

@@ -27,10 +27,11 @@
           </div>
           <div v-else class="mt-4 text-sm text-gray-400">
             Задачи по сделке:
-            <div v-for="task in deal.tasks" class="mt-2" :class="{'text-decoration-line-through': task.status === 'FINISHED'}">
+            <div v-for="(task, i) in deal.tasks" class="mt-2" :class="{'text-decoration-line-through': task.status === 'FINISHED'}">
               <router-link :to="{name: 'task', params: {id: task.id}}">
                 - <span v-html="moreTextFilter(task.message)" />
               </router-link>
+              <hr v-if="i < (deal.tasks.length - 1)" class="mt-1"/>
             </div>
           </div>
         </div>
@@ -68,7 +69,7 @@ export default {
   },
   async created() {
     await this.loadBoards();
-    this.loadDealRelated();
+    await this.loadDealRelated();
   },
   methods: {
     ...mapActions({

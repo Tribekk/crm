@@ -106,6 +106,9 @@ export default {
   directives: {
     clickOutside: vClickOutside.directive,
   },
+  destroyed() {
+    document.body.classList.remove('no-scroll')
+  },
   created() {
     if (this.historyMode) {
       this.setParentBeforeEach();

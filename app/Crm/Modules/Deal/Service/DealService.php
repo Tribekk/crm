@@ -190,6 +190,8 @@ readonly class DealService
         $deal->warranty_end_date = $dto->warrantyEndDate;
         $deal->procurement_object = $dto->procurementObject;
         $deal->purchase_number = $dto->purchaseNumber;
+        $deal->purchase_link = $dto->purchaseLink;
+        $deal->purchase_contract_number = $dto->purchaseContractNumber;
         $deal = $this->customerUpdate($deal, $dto);
         $deal = $this->beneficiaryUpdate($deal, $dto);
         $deal->save();

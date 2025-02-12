@@ -41,6 +41,8 @@ use Illuminate\Support\Collection;
  * @property string                                     $state                    Статус в воронке
  * @property ?float                                     $preliminary_budget       Предварительный бюджет
  * @property ?string                                    $purchase_number          Номер закупки
+ * @property ?string                                    $purchase_link            Ссылка на закупку
+ * @property ?string                                    $purchase_contract_number Номер договора
  * @property ?float                                     $exec_sum                 Сумма БГ
  * @property ?float                                     $credit_sum               Сумма кредита
  * @property ?DealClientType                            $client_type              Тип клиента

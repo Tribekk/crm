@@ -81,6 +81,8 @@ class SaveDealRequest extends FormRequest
             'profileType' => ['nullable', 'string', Rule::in(DealProfileType::plain())],
             'warrantyEndDate' => ['nullable', 'string'],
             'purchaseNumber' => ['nullable', 'string'],
+            'purchaseLink' => ['nullable', 'string'],
+            'purchaseContractNumber' => ['nullable', 'string'],
             'beneficiary' => ['required', 'array'],
             'beneficiary.fullName' => ['nullable', 'string'],
             'beneficiary.inn' => ['nullable', 'string'],

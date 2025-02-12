@@ -19,7 +19,7 @@ const getDefaultState = () => {
       company: {
         entity: {
           fullName: null,
-          inn: null,
+          inn: '',
           ogrn: null,
           contacts: [],
           director: {
@@ -42,6 +42,12 @@ const getDefaultState = () => {
       manager: {id: null},
       department: {id: null},
       agents: [],
+      beneficiary: {
+        fullName: null,
+        inn: '',
+        kpp: '',
+        ogrn: '',
+      }
     },
     contactBlueprint: {
       fio: null,

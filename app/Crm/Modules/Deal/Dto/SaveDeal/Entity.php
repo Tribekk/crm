@@ -23,4 +23,5 @@ class Entity implements Arrayable
     public ?string $bankName = null;
     public ?string $bankCorrespondentAccount = null;
     public Director $director;
+    public array $founders = [];
 }

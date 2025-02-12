@@ -3,8 +3,10 @@
 namespace App\Crm\Modules\Company\Dto;
 
 use App\Http\Dto\Entity\EntityDirectorDto;
+use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 class SaveCompanyDto implements Arrayable
 {
@@ -28,4 +30,6 @@ class SaveCompanyDto implements Arrayable
 
     public string $currentUserId;
     public EntityDirectorDto $director;
+    /** @var Collection<EntityFounderDto> $founders */
+    public Collection $founders;
 }

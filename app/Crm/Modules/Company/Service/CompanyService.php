@@ -10,9 +10,11 @@ use App\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Crm\Modules\Deal\Dto\SaveDeal\Contact as ContactDto;
 use App\Crm\Modules\Deal\Events\CompanyCreated;
 use App\Crm\Modules\Deal\Events\CompanyUpdated;
+use App\Http\Dto\Entity\EntityFounderDto;
 use App\Jobs\EntityFullData\CrmCompanyFullData;
 use App\Models\Contact;
 use App\Repository\Entity\EntityDirectorRepository;
+use App\Repository\Entity\EntityFounderRepository;
 
 readonly class CompanyService
 {
@@ -84,6 +86,12 @@ readonly class CompanyService
         (new EntityDirectorRepository())
             ->updateOrCreate($entity, $dto->director);
 
+        /** @var EntityFounderDto $founder */
+        foreach ($dto->founders as $founder) {
+            (new EntityFounderRepository())
+                ->updateOrCreate($entity, $founder);
+        }
+
         $contactIds = [];
         /** @var ContactDto $contactDto */
         foreach ($dto->contacts as $contactDto) {
@@ -93,7 +101,7 @@ readonly class CompanyService
             $contact->phones = $contactDto['phones'];
             $contact->emails = $contactDto['emails'];
 
-            if ($entity->wasRecentlyCreated || !$contactDto['id']) {
+            if ($entity->wasRecentlyCreated || !($contactDto['id'] ?? null)) {
                 $contact = $entity->contacts()->save($contact);
                 $contactIds[] = $contact->getAttribute('id');
             } else {
@@ -103,6 +111,7 @@ readonly class CompanyService
         }
 
         $entity->contacts()->whereNotIn('id', $contactIds)->delete();
+        $entity->refresh();
 
         return $entity;
     }

@@ -1,9 +1,9 @@
 <template>
   <div
     :class="leftBlockClasses"
-    class="left-block flex flex-col overflow-y-auto relative"
+    class="left-block flex flex-col relative"
   >
-    <div class="overflow-y-auto inputs-section h-full">
+    <div class="inputs-section overflow-y-auto h-full">
       <div class="p-4 bg-primary">
         <yo-button
           v-if="deal.id"
@@ -78,7 +78,7 @@
       <yo-fin-section v-if="section === 'yofin'"/>
 
     </div>
-    <div v-if="shouldDisplayActions" class="p-4 bg-primary absolute bottom-0 w-full flex gap-2">
+    <div v-if="shouldDisplayActions" class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel">
       <yo-button
         class-list="btn-sm bg-white text-black"
         label="Сохранить"
@@ -107,7 +107,7 @@ import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
 import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vue";
 import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
 import AccountingDocumentsSection from "@app/modules/CRM/Deals/InfoBlock/AccountingDocumentsSection.vue";
-import CompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection.vue";
+import CompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/CompanySection.vue";
 import DealSection from "@app/modules/CRM/Deals/InfoBlock/DealSection.vue";
 import OtherSection from "@app/modules/CRM/Deals/InfoBlock/OtherSection.vue";
 import StatisticsSection from "@app/modules/CRM/Deals/InfoBlock/StatisticsSection.vue";
@@ -295,5 +295,8 @@ export default {
   &:hover {
     background: rgb(var(--color-primary));
   }
+}
+.actions-panel {
+  width: 460px;
 }
 </style>

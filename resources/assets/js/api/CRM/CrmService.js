@@ -108,6 +108,12 @@ export default class CrmService {
     })
   }
 
+  static async getDealRelated(dealId) {
+    return await Server.get(`crm/v1/deal/${dealId}/related`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async addDealComment(dealId, message) {
     return await Server.post(`crm/v1/deal/${dealId}/comment`, {message}).then((response) => {
       return Promise.resolve(response.data.data);

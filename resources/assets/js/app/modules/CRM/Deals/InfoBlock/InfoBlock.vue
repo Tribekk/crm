@@ -63,7 +63,7 @@
       <deal-section v-if="section === 'deal'"/>
 
       <!-- Другие сделки -->
-      <other-section v-if="section === 'other'"/>
+      <related-deal-section v-if="section === 'related'"/>
 
       <!-- Статистика / доп. информация -->
       <statistics-section v-if="section === 'statistics'"/>
@@ -109,15 +109,15 @@ import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
 import AccountingDocumentsSection from "@app/modules/CRM/Deals/InfoBlock/AccountingDocumentsSection.vue";
 import CompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/CompanySection.vue";
 import DealSection from "@app/modules/CRM/Deals/InfoBlock/DealSection.vue";
-import OtherSection from "@app/modules/CRM/Deals/InfoBlock/OtherSection.vue";
 import StatisticsSection from "@app/modules/CRM/Deals/InfoBlock/StatisticsSection.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import RelatedDealSection from "@app/modules/CRM/Deals/InfoBlock/RelatedDealSection.vue";
 
 export default {
   name: "InfoBlock",
   components: {
     DealSection,
-    OtherSection,
+    RelatedDealSection,
     StatisticsSection,
     CompanySection,
     AccountingDocumentsSection,
@@ -178,8 +178,8 @@ export default {
             ? 'Документы по компании: ' + this.dealAttachments.length
             : 'Документы по компании'
         },
-        other: {
-          name: 'other',
+        related: {
+          name: 'related',
           title: 'Другие сделки'
         },
         statistics: {

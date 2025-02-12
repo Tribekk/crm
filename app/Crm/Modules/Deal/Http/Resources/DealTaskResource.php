@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Deal\Http\Resources;
 
+use App\Helper\FormatterHelper;
 use App\Modules\Tasks\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -18,7 +19,10 @@ class DealTaskResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->task->status,
+            'id' => $this->task->id,
+            'status' => $this->task->status,
+            'title' => $this->task->title,
+            'message' => FormatterHelper::prepareHtmlText($this->task->message),
             'author_id' => $this->task->author_id,
             'responsible_id' => $this->task->responsible_id,
             'planned_date' => $this->task->planned_date,

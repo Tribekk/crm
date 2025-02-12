@@ -15,6 +15,7 @@ use App\Crm\Modules\Deal\Http\Requests\Deal\SaveDealRequest;
 use App\Crm\Modules\Deal\Http\Resources\AttachmentResource;
 use App\Crm\Modules\Deal\Http\Resources\DealFullResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
+use App\Crm\Modules\Deal\Http\Resources\RelatedDealResource;
 use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Crm\Modules\Deal\Service\DealService;
 use App\Http\ApiResponse;
@@ -28,6 +29,26 @@ use Illuminate\Support\Facades\Storage;
 
 class DealController extends Controller
 {
+    public function list(DealListRequest $request, DealRepository $repository): JsonResponse
+    {
+        $result = $repository->paginateAllWithRelations(
+            $request->filter,
+            $request->page ?? null,
+            $request->limit ?? null
+        );
+        return ApiResponse::success([
+            'items' => DealResource::collection($result),
+            'perPage' => $result->perPage(),
+            'currentPage' => $result->currentPage(),
+            'total' => $result->total(),
+            'lastPage' => $result->lastPage(),
+        ]);
+    }
+
+    public function related(CrmDeal $deal, DealRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(RelatedDealResource::collection($repository->getRelated($deal)));
+    }
 
     public function show(CrmDeal $deal): JsonResponse
     {
@@ -45,22 +66,6 @@ class DealController extends Controller
     {
         $deal = $dealService->update($deal, $request->toSaveDealDto());
         return ApiResponse::success(new DealFullResource($deal));
-    }
-
-    public function list(DealListRequest $request, DealRepository $repository): JsonResponse
-    {
-        $result = $repository->paginateAllWithRelations(
-            $request->filter,
-            $request->page ?? null,
-            $request->limit ?? null
-        );
-        return ApiResponse::success([
-            'items' => DealResource::collection($result),
-            'perPage' => $result->perPage(),
-            'currentPage' => $result->currentPage(),
-            'total' => $result->total(),
-            'lastPage' => $result->lastPage(),
-        ]);
     }
 
     /**

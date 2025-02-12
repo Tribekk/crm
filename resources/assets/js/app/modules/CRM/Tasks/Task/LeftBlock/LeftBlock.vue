@@ -3,9 +3,9 @@
     <div class="flex-grow-1">
       <div class="p-4 bg-primary flex items-center gap-10">
         <div>
-          <router-link :to="{name:'tasks'}" v-tooltip="'К списку задач'">
+          <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'">
             <i class="pi pi-arrow-left text-white"/>
-          </router-link>
+          </a>
         </div>
         <div>
           <div class="text-xl">

@@ -213,6 +213,20 @@ class DealRepository extends AbstractRepository
         return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
     }
 
+    /**
+     * @param CrmDeal $deal
+     *
+     * @return Collection
+     */
+    public function getRelated(CrmDeal $deal): Collection
+    {
+        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
+        $builder = $builder->whereHas('company', function (Builder $query) use ($deal) {
+            $query->where('id', $deal->company_id);
+        });
+        return $builder->get();
+    }
+
     public function changeState(ChangeStateDto $dto): void
     {
         $this->performUpdateById($dto);

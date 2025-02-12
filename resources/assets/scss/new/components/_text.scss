@@ -238,6 +238,10 @@
   text-decoration: underline;
 }
 
+.text-decoration-line-through {
+  text-decoration: line-through;
+}
+
 .\32xl\:text-success {
   --yo-text-opacity: 1;
   color: rgb(var(--color-success) / var(--yo-text-opacity));

@@ -19,8 +19,11 @@
         <template v-else>
           <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
           <div v-if="deal.company.entity.brokerId" class="text-right">
+            <router-link class="mr-4" :to="{name:'crm-company', params: {id: deal.company.id}}">
+              Карточка
+            </router-link>
             <router-link :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}" target='_blank'>
-              Показать компанию
+              В базе
             </router-link>
           </div>
         </template>

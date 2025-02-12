@@ -38,6 +38,7 @@ class EntityFullResource extends JsonResource
             'bankCorrespondentAccount' => $this->entity->bank_correspondent_account,
             'contacts' => ContactResource::collection($this->entity->contacts),
             'director' => DirectorResource::make($this->entity->director ?? new EntityDirector()),
+            'founders' => FounderResource::collection($this->entity->actualFounders),
         ];
     }
 }

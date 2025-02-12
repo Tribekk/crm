@@ -13,12 +13,14 @@ use App\Models\Casts\Person\CastAccountingType;
 use App\Models\Casts\Person\CastTaxationSystem;
 use App\Models\Person;
 use Database\Factories\EntityFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\HasOneThrough;
+use Illuminate\Support\Collection;
 use Ramsey\Uuid\Uuid;
 
 /**
@@ -61,6 +63,8 @@ use Ramsey\Uuid\Uuid;
  *
  * @property-read null|EntityDirector       $director                                 Директор
  * @property-read null|EntityAccountant     $accountant                               Главный бухгалтер
+ * @property-read Collection<EntityFounder> $founders                                 Учредители (включая тех, что были удалены)
+ * @property-read Collection<EntityFounder> $actualFounders                           Учредители
  */
 class Entity extends Model
 {
@@ -93,6 +97,19 @@ class Entity extends Model
     public function accountant(): HasOne
     {
         return $this->hasOne(EntityAccountant::class, 'entity_id');
+    }
+
+    public function founders(): HasMany
+    {
+        return $this->hasMany(EntityFounder::class, 'entity_id');
+    }
+
+    public function actualFounders(): HasMany
+    {
+        return $this->hasMany(EntityFounder::class, 'entity_id')
+            ->where(function (Builder $query) {
+                $query->whereNull('is_deleted')->orWhere('is_deleted', false);
+            });
     }
 
     /**

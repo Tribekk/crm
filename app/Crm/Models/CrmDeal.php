@@ -13,7 +13,6 @@ use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Department;
-use App\Models\Entity\Entity;
 use App\Models\File;
 use App\Models\Organization;
 use App\Models\Traits\Taskable;
@@ -82,8 +81,8 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmDealAgent>              $dealAgents
  * @property-read CrmDealCommission                     $commission
  * @property-read Organization                          $organization
- * @property-read Entity                                $beneficiary
- * @property-read Entity                                $customer
+ * @property-read CrmEntity                             $beneficiary
+ * @property-read CrmEntity                             $customer
  * @property-read Collection<CrmDealAccountingDocument> $accountingDocuments
  */
 class CrmDeal extends Model implements EventableInterface
@@ -142,7 +141,7 @@ class CrmDeal extends Model implements EventableInterface
      */
     public function beneficiary(): HasOne
     {
-        return $this->hasOne(Entity::class, 'id', 'beneficiary_id');
+        return $this->hasOne(CrmEntity::class, 'id', 'beneficiary_id');
     }
 
     public function board(): BelongsTo

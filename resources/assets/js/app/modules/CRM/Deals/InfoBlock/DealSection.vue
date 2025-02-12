@@ -23,6 +23,15 @@
           placeholder="Выберите вид"
         />
       </div>
+      <div class="col-span-1 text-gray-400">Тип БГ *</div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.productPurpose"
+          :list="dealProductPurpose"
+          option-key="title"
+          value-key="value"
+        />
+      </div>
       <div class="col-span-1 text-gray-400">
         Сумма БГ
         <span v-if="!deal.creditSum"> *</span>
@@ -43,19 +52,32 @@
             :disabled="!!deal.execSum"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Номер закупки *</div>
+      <div class="col-span-1 text-gray-400">
+        Ссылка на закупку
+        <span v-if="!deal.purchaseContractNumber">*</span>
+      </div>
       <div class="col-span-2">
         <yo-input
-          v-model="deal.purchaseNumber"
+          v-model="deal.purchaseLink"
+          @change="loadPurchase"
+          :disabled="!!deal.purchaseContractNumber"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Тип БГ *</div>
+      <div class="col-span-1 text-gray-400">
+        Номер договора
+        <span v-if="!deal.purchaseLink">*</span>
+      </div>
       <div class="col-span-2">
-        <yo-select
-            v-model="deal.productPurpose"
-            :list="dealProductPurpose"
-            option-key="title"
-            value-key="value"
+        <yo-input
+          v-model="deal.purchaseContractNumber"
+          :disabled="!!deal.purchaseLink"
+        />
+      </div>
+      <div v-if="!!deal.purchaseNumber" class="col-span-1 text-gray-400">Номер закупки *</div>
+      <div v-if="!!deal.purchaseNumber" class="col-span-2">
+        <yo-input
+          v-model="deal.purchaseNumber"
+          :disabled="true"
         />
       </div>
       <div class="col-span-1 text-gray-400">Предмет *</div>
@@ -71,9 +93,24 @@
           position="right"
         />
       </div>
-      <div class="col-span-1 text-gray-400">ИНН бенефициара *</div>
+      <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
+        Заказчик
+      </div>
+      <div class="col-span-1 text-gray-400">ИНН *</div>
       <div class="col-span-2">
-        <inn-input v-model="deal.beneficiaryInn"/>
+        <inn-input v-model="deal.beneficiary.inn"/>
+      </div>
+      <div class="col-span-1 text-gray-400">ОГРН *</div>
+      <div class="col-span-2">
+        <ogrn-input v-model="deal.beneficiary.ogrn"/>
+      </div>
+      <div class="col-span-1 text-gray-400">КПП *</div>
+      <div class="col-span-2">
+        <kpp-input v-model="deal.beneficiary.kpp"/>
+      </div>
+      <div class="col-span-1 text-gray-400">Наименование *</div>
+      <div class="col-span-2">
+        <yo-input v-model="deal.beneficiary.fullName"/>
       </div>
     </div>
   </div>
@@ -88,10 +125,12 @@ import {
   DealProductType
 } from "@app/modules/CRM/Enum/EnumList";
 import ApiListService from "@/js/api/List/ListService";
+import KppInput from "@app/components/KppInput.vue";
 
 export default {
   name: "DealSection",
   components: {
+    KppInput,
     YoDatePicker,
     YoSelect,
     ContactValues,
@@ -123,11 +162,6 @@ export default {
   methods: {
     ...mapMutations({
       fillDeal: 'deal/fillDeal',
-      resetCompany: 'deal/resetCompany',
-      addAgentFromBlueprint: 'deal/addAgentFromBlueprint',
-      addContactFromBlueprint: 'deal/addContactFromBlueprint',
-      deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
-      resetDealToOriginal: 'deal/resetDealToOriginal',
     }),
     ...mapActions({
       deleteDeal: 'deal/deleteDeal',
@@ -135,6 +169,33 @@ export default {
     }),
     loadLists() {
       ApiListService.dealProductPurpose().then(list => this.dealProductPurpose = list)
+    },
+    loadPurchase() {
+      this.deal = {...this.deal, purchaseNumber: null }
+      this.$loader.show();
+      this.$server.post('/purchase/search', { link: this.deal.purchaseLink }).then(response => {
+        let deal = { ...this.deal, purchaseNumber: response.data.data.number };
+        if (!!response.data.data.subject) {
+          deal = { ...deal, procurementObject: response.data.data.subject };
+        }
+        if (!!response.data.data.beneficiary) {
+          let beneficiary = { ...deal.beneficiary };
+          if (!!response.data.data.beneficiary.fullName) {
+            beneficiary = { ...beneficiary, fullName: response.data.data.beneficiary.fullName };
+          }
+          if (!!response.data.data.beneficiary.inn) {
+            beneficiary = { ...beneficiary, inn: response.data.data.beneficiary.inn };
+          }
+          if (!!response.data.data.beneficiary.kpp) {
+            beneficiary = { ...beneficiary, kpp: response.data.data.beneficiary.kpp };
+          }
+          if (!!response.data.data.beneficiary.ogrn) {
+            beneficiary = { ...beneficiary, ogrn: response.data.data.beneficiary.ogrn };
+          }
+          deal = { ...deal, beneficiary };
+        }
+        this.fillDeal(deal);
+      }).finally(() => this.$loader.hide());
     },
   },
 }

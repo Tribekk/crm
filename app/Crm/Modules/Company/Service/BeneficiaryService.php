@@ -2,6 +2,7 @@
 
 namespace App\Crm\Modules\Company\Service;
 
+use App\Crm\Modules\Company\Dto\SaveBeneficiaryDto;
 use App\Jobs\EntityFullData\CrmCompanyFullData;
 use App\Models\Entity\Entity;
 use Exception;
@@ -9,15 +10,17 @@ use Exception;
 readonly class BeneficiaryService
 {
     /**
-     * @param string $inn
+     * @param SaveBeneficiaryDto $dto
      *
      * @return Entity
-     * @throws Exception
      */
-    public function create(string $inn): Entity
+    public function create(SaveBeneficiaryDto $dto): Entity
     {
         $entity = new Entity();
-        $entity->inn = $inn;
+        $entity->inn = $dto->inn;
+        $entity->ogrn = $dto->ogrn;
+        $entity->kpp = $dto->kpp;
+        $entity->full_name = $dto->fullName;
         $entity->save();
         CrmCompanyFullData::dispatch($entity);
         return $entity;

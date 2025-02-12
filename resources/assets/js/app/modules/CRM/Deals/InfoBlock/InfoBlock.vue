@@ -222,7 +222,6 @@ export default {
   },
   methods: {
     ...mapMutations({
-      fillDeal: 'deal/fillDeal',
       resetDealToOriginal: 'deal/resetDealToOriginal',
     }),
     ...mapActions({

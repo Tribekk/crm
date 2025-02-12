@@ -182,10 +182,6 @@ readonly class DealService
         $deal->refusal_reason = $dto->refusalReason;
         $deal->board_id = $dto->board->id;
         $deal->company_id = $company->id ?? null;
-        if ($dto->beneficiaryInn !== ($deal->beneficiary->inn ?? null)) {
-            $beneficiary = $this->beneficiaryService->create($dto->beneficiaryInn);
-            $deal->beneficiary_id = $beneficiary->id;
-        }
         $deal->responsible_user_id = $dto->responsibleUser->id;
         $deal->manager_user_id = $dto->manager->id ?? null;
         $deal->department_id = $dto->department->id ?? null;
@@ -195,6 +191,7 @@ readonly class DealService
         $deal->procurement_object = $dto->procurementObject;
         $deal->purchase_number = $dto->purchaseNumber;
         $deal = $this->customerUpdate($deal, $dto);
+        $deal = $this->beneficiaryUpdate($deal, $dto);
         $deal->save();
 
         (new DealAgentService($deal))->sync($dto->agents);
@@ -223,6 +220,13 @@ readonly class DealService
         }
         $customer = $this->customerService->updateOrCreate($dto->toSaveCustomerDto());
         $deal->customer_id = $customer->id;
+        return $deal;
+    }
+
+    private function beneficiaryUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
+    {
+        $beneficiary = $this->beneficiaryService->create($dto->toSaveBeneficiaryDto());
+        $deal->beneficiary_id = $beneficiary->id;
         return $deal;
     }
 }

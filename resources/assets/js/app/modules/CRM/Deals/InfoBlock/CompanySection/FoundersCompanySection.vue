@@ -21,7 +21,12 @@
           class="btn-link cursor-pointer text-primary text-decoration-underline text-left"
           :class="{'opacity-25': founder.removable}"
         >
-          {{ founder.fio }}
+          <span class="text-danger" v-if="!founder.lastName && !founder.firstName && !founder.middleName">
+            Не указано имя учредителя
+          </span>
+          <span v-else>
+            {{ founder.lastName }} {{ founder.firstName }} {{ founder.middleName }}
+          </span>
         </button>
         <button
           v-else

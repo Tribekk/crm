@@ -34,6 +34,8 @@ class SaveDealDto implements Arrayable
     public string|null $organizationId = null;
     public ?string $warrantyEndDate = null;
     public ?string $purchaseNumber = null;
+    public ?string $purchaseLink = null;
+    public ?string $purchaseContractNumber = null;
     public ?string $procurementObject = null;
     public ?string $customerType = null;
     public Board $board;
@@ -123,11 +125,11 @@ class SaveDealDto implements Arrayable
             return null;
         }
         $dto = new SaveBeneficiaryDto();
-        $dto->entityId = $this->customer->id;
-        $dto->fullName = $this->customer->fullName;
-        $dto->inn = $this->customer->inn;
-        $dto->kpp = $this->customer->kpp;
-        $dto->ogrn = $this->customer->ogrn;
+        $dto->entityId = $this->beneficiary->id ?? null;
+        $dto->fullName = $this->beneficiary->fullName ?? null;
+        $dto->inn = $this->beneficiary->inn ?? null;
+        $dto->kpp = $this->beneficiary->kpp ?? null;
+        $dto->ogrn = $this->beneficiary->ogrn ?? null;
         return $dto;
     }
 }

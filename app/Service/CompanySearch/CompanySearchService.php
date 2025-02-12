@@ -4,8 +4,12 @@ namespace App\Service\CompanySearch;
 
 use App\Crm\Models\CrmCompany;
 use App\Enums\CompanySourceEnum;
+use App\Http\Dto\Entity\EntityFounderDto;
+use App\Models\Entity\EntityFounder;
+use App\Repository\Entity\EntityFounderRepository;
 use App\Service\CompanySearch\Dto\CompanyDto;
 use App\Service\CompanySearch\Dto\DirectorDto;
+use App\Service\CompanySearch\Dto\FounderDto;
 use App\Source\Broker\BrokerSource;
 use Exception;
 use Illuminate\Support\Collection;
@@ -83,6 +87,23 @@ class CompanySearchService
             $dto->director->powerDocument = $company->entity->director->power_document
                 ?? $this->firstBrokerResult->director->powerDocument
                 ?? null;
+            $dto->founders = new Collection();
+            /** @var EntityFounder $founder */
+            foreach ($company->entity->actualFounders as $founder) {
+                $founderDto = new FounderDto();
+                $founderDto->inn = $founder->person->inn;
+                $founderDto->firstName = $founder->person->first_name;
+                $founderDto->lastName = $founder->person->last_name;
+                $founderDto->middleName = $founder->person->middle_name;
+                $founderDto->share = $founder->share;
+                $founderDto->documentType = $founder->person->document_type->value;
+                $founderDto->documentSeries = $founder->person->document_series;
+                $founderDto->documentNumber = $founder->person->document_number;
+                $founderDto->documentCode = $founder->person->document_code;
+                $founderDto->documentDate = $founder->person->document_date;
+                $founderDto->documentIssued = $founder->person->document_issued;
+                $dto->founders->push($founderDto);
+            }
             return $dto;
         });
     }
@@ -115,6 +136,7 @@ class CompanySearchService
             $dto->address = $company->address->str ?? null;
             $dto->registrationDate = $company->date_reg ?? null;
             $dto->director = $this->findDirector($company->id);
+            $dto->founders = $this->findFounders($company->id);
             return $dto;
         });
     }
@@ -142,5 +164,39 @@ class CompanySearchService
         $director->middleName = $data->person->middle_name ?? null;
         $director->position = $data->position ?? null;
         return $director;
+    }
+
+    private function findFounders(string $id): Collection
+    {
+        $founders = new Collection();
+
+        try {
+            $response = $this->brokerSource->getCompanyFounders($id);
+        } catch (Exception $exception) {
+            return $founders;
+        }
+
+        if (empty($response) || empty($response->data ?? null)) {
+            return $founders;
+        }
+
+        foreach ($response->data as $data) {
+            if ($data->type !== 'PERSON' || !($data->person ?? null) || !($data->person->inn ?? null)) {
+                continue;
+            }
+            if ($data->status !== 'ACTUAL') {
+                continue;
+            }
+
+            $dto = new FounderDto();
+            $dto->firstName = $data->person->first_name ?? null;
+            $dto->lastName = $data->person->last_name ?? null;
+            $dto->middleName = $data->person->middle_name ?? null;
+            $dto->inn = $data->person->inn;
+            $dto->share = $data->share_percent ?? null;
+
+            $founders->push($dto);
+        }
+        return $founders;
     }
 }

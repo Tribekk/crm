@@ -25,6 +25,7 @@ export default {
 
   props: {
     value: {
+      type: String|null,
       required: true,
     },
     placeholder: {

@@ -44,7 +44,6 @@ class DealController extends Controller
     public function updateDeal(CrmDeal $deal, SaveDealRequest $request, DealService $dealService): JsonResponse
     {
         $deal = $dealService->update($deal, $request->toSaveDealDto());
-
         return ApiResponse::success(new DealFullResource($deal));
     }
 

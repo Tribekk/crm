@@ -56,6 +56,19 @@ const getDefaultState = () => {
     },
     dealAttachments: [],
     dealBids: [],
+    founderBlueprint: {
+      fio: 'Новый учредитель',
+      documentCode: null,
+      documentDate: null,
+      documentIssued: null,
+      documentNumber: null,
+      documentSeries: null,
+      firstName: null,
+      inn: null,
+      lastName: null,
+      middleName: null,
+      share: 0
+    },
   }
 }
 
@@ -109,6 +122,18 @@ export default {
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
     fillDealAttachments: (state, payload) => state.dealAttachments = payload,
     fillDealBids: (state, payload) => state.dealBids = payload,
+    addFounderFromBlueprint: state => {
+      const founder = _.cloneDeep(state.founderBlueprint)
+      state.deal.company.entity.founders.push(founder)
+    },
+    restoreFounderByIndex: (state, index) => {
+      const item = {...state.deal.company.entity.founders[index], removable: false};
+      state.deal.company.entity.founders.splice(index, 1, item);
+    },
+    removeFounderByIndex: (state, index) => {
+      const item = {...state.deal.company.entity.founders[index], removable: true};
+      state.deal.company.entity.founders.splice(index, 1, item);
+    },
   },
   actions: {
     loadDeal({commit}, dealId) {

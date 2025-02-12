@@ -5,8 +5,10 @@ namespace App\Crm\Modules\Deal\Dto\SaveDeal;
 use App\Crm\Modules\Company\Dto\SaveCompanyDto;
 use App\Crm\Modules\Company\Dto\SaveCustomerDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
+use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 class SaveDealDto implements Arrayable
 {
@@ -26,21 +28,21 @@ class SaveDealDto implements Arrayable
     public ?string $profileType = null;
     public ?string $refusalReason = null;
     public string $state;
-    public Board $board;
-    public Company $company;
-    public DealUser $responsibleUser;
-    public CurrentUser $currentUser;
-    public ?DealUser $manager = null;
-    public ?Department $department = null;
     public bool $hasBeenInAnalytics = false;
     public array $agents;
-    public CommissionDto $commission;
     public string|null $organizationId = null;
     public ?string $warrantyEndDate = null;
     public ?string $purchaseNumber = null;
     public ?string $procurementObject = null;
     public ?string $beneficiaryInn = null;
     public ?string $customerType = null;
+    public Board $board;
+    public Company $company;
+    public DealUser $responsibleUser;
+    public CurrentUser $currentUser;
+    public ?DealUser $manager = null;
+    public ?Department $department = null;
+    public CommissionDto $commission;
     public Entity $customer;
 
     public function toSaveCompanyDto(): SaveCompanyDto|null
@@ -69,7 +71,22 @@ class SaveDealDto implements Arrayable
         $dto->director->middleName = $this->company->entity->director->middleName;
         $dto->director->position = $this->company->entity->director->position;
         $dto->director->powerDocument = $this->company->entity->director->powerDocument;
-
+        $dto->founders = new Collection();
+        foreach ($this->company->entity->founders as $founder) {
+            $founderDto = new EntityFounderDto();
+            $founderDto->firstName = $founder['firstName'];
+            $founderDto->lastName = $founder['lastName'];
+            $founderDto->middleName = $founder['middleName'];
+            $founderDto->inn = $founder['inn'];
+            $founderDto->documentSeries = $founder['documentSeries'];
+            $founderDto->documentNumber = $founder['documentNumber'];
+            $founderDto->documentCode = $founder['documentCode'];
+            $founderDto->documentIssued = $founder['documentIssued'];
+            $founderDto->documentDate = $founder['documentDate'];
+            $founderDto->share = $founder['share'];
+            $founderDto->removable = $founder['removable'] ?? false;
+            $dto->founders->push($founderDto);
+        }
         return $dto;
     }
 

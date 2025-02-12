@@ -23,7 +23,7 @@ class CompaniesFullData extends Command
         $companies = CrmCompany::get();
         /** @var CrmCompany $company */
         foreach ($companies as $company) {
-            if ($company->entity->status) {
+            if (!$company->entity->founders->isEmpty()) {
                 continue;
             }
             CrmCompanyFullData::dispatch($company->entity);

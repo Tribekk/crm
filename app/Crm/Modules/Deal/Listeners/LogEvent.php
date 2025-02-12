@@ -28,7 +28,6 @@ class LogEvent
                 $currentState = $this->prepareData($model->toArray());
                 $diff = Helper::diffResult($initialState, $currentState);
                 $content = $diff;
-                logger('foo', compact('initialState', 'currentState', 'diff'));
             }
         }
 

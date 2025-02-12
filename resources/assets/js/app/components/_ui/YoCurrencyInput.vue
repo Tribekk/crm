@@ -10,6 +10,7 @@
       :placeholder="finalPlaceholder"
       :precision="precision"
       :value="value"
+      :valueRange="valueRange"
       autocomplete="off"
       class="form-control"
       type="text"
@@ -44,7 +45,12 @@ export default {
     loading: {
       required: false,
       default: false,
-    }
+    },
+    valueRange: {
+      type: Object,
+      required: false,
+      default: null
+    },
   },
   computed: {
     finalPlaceholder() {

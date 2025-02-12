@@ -199,9 +199,11 @@ export default {
             middleName: company.director.middleName ?? null,
             position: company.director.position ?? null,
             powerDocument: company.director.powerDocument ?? 'Устав',
-          }
+          },
+          founders: company.founders
         },
       }
+      console.log(this.deal.company)
     },
     dealSourceTypeChange() {
       this.deal.sourceChannel = this.deal.sourceType === DealSourceType.ENTRY.id

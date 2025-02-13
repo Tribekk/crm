@@ -19,6 +19,12 @@ class TaskListRepository extends RawAbstract
                     $query->orWhere('tasks.message', 'ilike', "%{$criteria->filter->search}%");
                 });
             })
+            ->when($criteria->filter->isActive ?? false, function (Builder $builder) use ($criteria) {
+                $builder->whereNot('status', TaskStatus::FINISHED);
+            })
+            ->when($criteria->filter->isClosed ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('status', TaskStatus::FINISHED);
+            })
             ->when($criteria->filter->responsibleId, function (Builder $builder) use ($criteria) {
                 $builder->where('responsible_users.id', $criteria->filter->responsibleId);
             })

@@ -11,8 +11,8 @@
     />
 
     <!-- Быстрый фильтр -->
-    <div class="row form-group items-center my-4">
-      <div class="col-12 col-md-4">
+    <div class="row form-group items-top my-4">
+      <div class="col-12 col-md-7">
         <div class="flex justify-space-between items-center">
           <input
             v-model="searchFilter"
@@ -30,9 +30,23 @@
             @click="searchFilterClear"
           />
         </div>
-      </div>
-      <div class="col-12 col-md-8">
-        <div class="flex justify-end items-center">
+        <div class="flex items-center mt-2">
+          <div class="btn-group w-auto mr-4">
+            <yo-button
+              :class="{'btn-primary': isActiveFilter}"
+              :disabled="isTaskListLoading"
+              class="btn btn-sm"
+              label="Активные"
+              @click="isActiveFilterChange"
+            />
+            <yo-button
+              :class="{'btn-primary': isClosedFilter}"
+              :disabled="isTaskListLoading"
+              class="btn btn-sm"
+              label="Закрытые"
+              @click="isClosedFilterChange"
+            />
+          </div>
           <div class="btn-group w-auto mr-4">
             <yo-button
               :class="{'btn-primary': iAmResponsibleFilter}"
@@ -49,6 +63,10 @@
               @click="iAmAuthorFilterChange"
             />
           </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-5">
+        <div class="flex justify-end items-center">
           <date-range
             v-model="createdAtFilter"
             :disabled="isTaskListLoading"
@@ -223,6 +241,8 @@ export default {
       searchFilter: null,
       iAmResponsibleFilter: false,
       iAmAuthorFilter: false,
+      isActiveFilter: false,
+      isClosedFilter: false,
       createdAtFilter: {
         from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
         to: moment(new Date()).format('YYYY-MM-DD'),
@@ -246,9 +266,17 @@ export default {
       this.iAmAuthorFilter = localStorage.getItem('crm.tasks.iAmAuthorFilter') === 'true';
       this.fillFilter({...this.filter, iAmAuthor: this.iAmAuthorFilter })
     }
+    if (localStorage.getItem('crm.tasks.isActiveFilter')) {
+      this.isActiveFilter = localStorage.getItem('crm.tasks.isActiveFilter') === 'true';
+      this.fillFilter({...this.filter, isActive: this.isActiveFilter })
+    }
+    if (localStorage.getItem('crm.tasks.isClosedFilter')) {
+      this.isClosedFilter = localStorage.getItem('crm.tasks.isClosedFilter') === 'true';
+      this.fillFilter({...this.filter, isClosed: this.isClosedFilter })
+    }
     if (localStorage.getItem('crm.tasks.createdAtFilter')) {
       this.createdAtFilter = JSON.parse(localStorage.getItem('crm.tasks.createdAtFilter'));
-      this.fillFilter({...this.filter, createdAt: this.iAmAuthorFilter })
+      this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
     }
     await this.loadTasks()
   },
@@ -308,6 +336,24 @@ export default {
       this.fillFilter({...this.filter, iAmAuthor: this.iAmAuthorFilter })
       this.loadTasksDebounced();
     },
+    isActiveFilterChange() {
+      this.isActiveFilter = !this.isActiveFilter;
+      if (this.isActiveFilter) {
+        this.isClosedFilter = false;
+      }
+      localStorage.setItem('crm.tasks.isActiveFilter', this.isActiveFilter);
+      this.fillFilter({...this.filter, isActive: this.isActiveFilter, isClosed: this.isClosedFilter })
+      this.loadTasksDebounced();
+    },
+    isClosedFilterChange() {
+      this.isClosedFilter = !this.isClosedFilter;
+      if (this.isClosedFilter) {
+        this.isActiveFilter = false;
+      }
+      localStorage.setItem('crm.tasks.isClosedFilter', this.isClosedFilter);
+      this.fillFilter({...this.filter, isActive: this.isActiveFilter, isClosed: this.isClosedFilter })
+      this.loadTasksDebounced();
+    },
     createdAtFilterChange(value) {
       localStorage.setItem('crm.tasks.createdAtFilter', JSON.stringify(value));
       this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
@@ -317,6 +363,8 @@ export default {
       this.searchFilter = null;
       this.iAmResponsibleFilter = false;
       this.iAmAuthorFilter = false;
+      this.isActiveFilter = false;
+      this.isClosedFilter = false;
       this.createdAtFilter = {
         from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
         to: moment(new Date()).format('YYYY-MM-DD'),
@@ -325,6 +373,8 @@ export default {
       localStorage.removeItem('crm.tasks.iAmResponsibleFilter');
       localStorage.removeItem('crm.tasks.iAmAuthorFilter');
       localStorage.removeItem('crm.tasks.createdAtFilter');
+      localStorage.removeItem('crm.tasks.isActiveFilter');
+      localStorage.removeItem('crm.tasks.isClosedFilter');
       this.fillFilter({})
       this.loadTasksDebounced();
     },

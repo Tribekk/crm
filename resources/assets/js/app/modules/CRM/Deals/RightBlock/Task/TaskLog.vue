@@ -1,7 +1,5 @@
 <template>
-  <div
-    class="flex flex-col border p-2"
-  >
+  <div class="flex flex-col p-2" :class="{'event-block': !isCreated, 'comment-block': isCreated, 'border': isCreated }">
     <div class="flex gap-3">
       <div>{{ record.createdAt | dateTimeSeconds }}</div>
       <div>
@@ -16,13 +14,13 @@
     <div v-if="isEstimateChange" class="text-gray-400">
       - {{ estimateChange }}
     </div>
-    <div>
+    <div v-if="!!record.message">
       Комментарий: <b>{{ record.message }}</b>
     </div>
-    <div>
+    <div v-if="isCreated">
       Инициатор: {{ record.user.fio }}
     </div>
-    <div>
+    <div v-if="isCreated">
       Исполнитель: {{ record.task_responsible_fio }}
     </div>
   </div>
@@ -30,6 +28,7 @@
 <script>
 import {format} from "date-fns";
 import TitleBuilder from "@app/modules/CRM/Tasks/Task/_components/History/LogRecord/TitleBuilder";
+import {TaskStatus} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "TaskLog",
@@ -61,6 +60,9 @@ export default {
     },
     estimateChange() {
       return TitleBuilder.buildEstimateChangeTitle(this.record)
+    },
+    isCreated() {
+      return this.record.content.new.status === TaskStatus.NEW.id;
     },
   },
   methods: {

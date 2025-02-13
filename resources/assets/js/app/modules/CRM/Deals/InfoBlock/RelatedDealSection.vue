@@ -1,7 +1,10 @@
 <template>
   <div>
     <div class="p-4 mt-2">
-      <div v-for="deal in dealRelated" class="flex gap-3 flex-col mt-4">
+      <div v-if="!dealRelated.length" class="alert alert-secondary">
+        Других сделок с данным клиентом не обнаружено
+      </div>
+      <div v-else v-for="deal in dealRelated" class="flex gap-3 flex-col mt-4">
         <div class="flex flex-col border p-2 comment-block">
           <div class="flex justify-space-between gap-3">
             <router-link :to="{name:'crm-deal', params: {id: deal.id}}" class="flex gap-4 text-black text-decoration-none">

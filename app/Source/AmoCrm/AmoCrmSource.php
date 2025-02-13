@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Source\AmoCrm;
 
 use App\Models\Setting;
-use App\Source\Amocrm\Dto\CreateCompanyDto;
+use App\Source\AmoCrm\Dto\CreateCompanyDto;
 use App\Source\AmoCrm\Dto\CreateContactDto;
-use App\Source\Amocrm\Dto\CreateLeadDto;
-use App\Source\Amocrm\Dto\CreateNoteDto;
-use App\Source\Amocrm\Dto\CreateTaskDto;
+use App\Source\AmoCrm\Dto\CreateLeadDto;
+use App\Source\AmoCrm\Dto\CreateNoteDto;
+use App\Source\AmoCrm\Dto\CreateTaskDto;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
 use Illuminate\Support\Collection;

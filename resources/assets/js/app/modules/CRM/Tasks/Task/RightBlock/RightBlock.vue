@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
+  <div class="p-4 pt-12 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
     <history :history="history"/>
     <controls :task="task" @change="reload"/>
   </div>

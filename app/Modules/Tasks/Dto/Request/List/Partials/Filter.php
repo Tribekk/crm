@@ -23,6 +23,8 @@ class Filter implements Arrayable
     public ?string $type = null; // TaskType uuid
     public ?string $text = null;
     public ?bool $isViewed = null;
+    public bool $isActive = false;
+    public bool $isClosed = false;
     public ?string $responsibleId = null;
     public ?string $authorId = null;
 }

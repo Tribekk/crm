@@ -254,10 +254,10 @@ export default {
     await this.loadUsers()
     this.filterSetByQuery()
     await this.loadTypes()
-    if (localStorage.getItem('crm.tasks.searchFilter')) {
-      this.searchFilter = localStorage.getItem('crm.tasks.searchFilter');
-      this.fillFilter({...this.filter, search: this.searchFilter })
-    }
+    // if (localStorage.getItem('crm.tasks.searchFilter')) {
+    //   this.searchFilter = localStorage.getItem('crm.tasks.searchFilter');
+    //   this.fillFilter({...this.filter, search: this.searchFilter })
+    // }
     if (localStorage.getItem('crm.tasks.iAmResponsibleFilter')) {
       this.iAmResponsibleFilter = localStorage.getItem('crm.tasks.iAmResponsibleFilter') === 'true';
       this.fillFilter({...this.filter, iAmResponsible: this.iAmResponsibleFilter })

@@ -129,9 +129,9 @@ export default {
       if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
         this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
       }
-      if (localStorage.getItem('crm.deals.searchFilter')) {
-        this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
-      }
+      // if (localStorage.getItem('crm.deals.searchFilter')) {
+      //   this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
+      // }
       this.reload();
     },
     openDeal(dealId) {

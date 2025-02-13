@@ -120,9 +120,9 @@ export default {
     if (localStorage.getItem('roles.limit')) {
       this.limit = parseInt(localStorage.getItem('roles.limit'), 10);
     }
-    if (localStorage.getItem('roles.searchFilter')) {
-      this.searchFilter = localStorage.getItem('roles.searchFilter');
-    }
+    // if (localStorage.getItem('roles.searchFilter')) {
+    //   this.searchFilter = localStorage.getItem('roles.searchFilter');
+    // }
     this.reload();
   },
   computed: {

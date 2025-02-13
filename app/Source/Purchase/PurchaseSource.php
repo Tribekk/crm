@@ -98,7 +98,7 @@ class PurchaseSource
 
         $this->getPrice();
         $this->getSubject();
-        $this->getBeneficiary();
+        // $this->getBeneficiary();
 
         return $this->purchase;
     }

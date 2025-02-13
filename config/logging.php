@@ -134,6 +134,14 @@ return [
             'days' => 14,
             'replace_placeholders' => true,
         ],
+
+        'bp-gr-ru-import' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/bp-gr-ru-import.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => 14,
+            'replace_placeholders' => true,
+        ],
     ],
 
 ];

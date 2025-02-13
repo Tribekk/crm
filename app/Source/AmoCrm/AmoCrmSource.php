@@ -6,6 +6,7 @@ namespace App\Source\AmoCrm;
 
 use App\Models\Setting;
 use App\Source\Amocrm\Dto\CreateCompanyDto;
+use App\Source\AmoCrm\Dto\CreateContactDto;
 use App\Source\Amocrm\Dto\CreateLeadDto;
 use App\Source\Amocrm\Dto\CreateNoteDto;
 use App\Source\Amocrm\Dto\CreateTaskDto;
@@ -687,5 +688,27 @@ class AmoCrmSource
                 return null;
             }
         } while (true);
+    }
+
+    /**
+     * @param CreateContactDto $contact
+     *
+     * @return mixed
+     */
+    public function addContact(CreateContactDto $contact): mixed
+    {
+        $response = $this->sendPostRequests('/api/v4/contacts', [[
+            'name' => $contact->name,
+            'custom_fields_values' => $contact->custom_fields_values
+        ]]);
+        $id = $response->_embedded->contacts[0]->id ?? null;
+        if (empty($id) || empty($contact->responsible_user_id)) {
+            return $id;
+        }
+        $this->sendPatchRequests('/api/v4/contacts', [[
+            'id' => $id,
+            'responsible_user_id' => $contact->responsible_user_id
+        ]]);
+        return $id;
     }
 }

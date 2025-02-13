@@ -25,7 +25,7 @@ class MonitoringTaskExecutionTimeRepository
     tasks.responsible_date,
     tasks.start_date,
     tasks.finish_date,
-    EXTRACT(EPOCH FROM (tasks.finish_date - tasks.created_at)) as lead_time,
+    EXTRACT(EPOCH FROM (tasks.finish_date - tasks.start_date)) as lead_time,
     CASE WHEN crm_deals.state = 'PAID' THEN true ELSE false END as is_paid,
     (
         SELECT SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id

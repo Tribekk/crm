@@ -50,6 +50,13 @@ select {
     background: rgb(var(--color-white));
   }
 
+  .event-block {
+    color: rgb(var(--color-gray-300));
+    a {
+      color: rgb(var(--color-gray-400));
+    }
+  }
+
   .action-button {
     min-width: 7rem;
     height: auto;

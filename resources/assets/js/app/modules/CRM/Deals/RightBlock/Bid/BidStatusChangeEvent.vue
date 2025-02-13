@@ -1,5 +1,5 @@
 <template>
-  <div class="flex gap-1 p-2 flex-col">
+  <div class="flex gap-1 p-2 flex-col event-block">
     <div class="flex gap-3">
       <div class="text-gray-400">
         {{ record.createdAt | dateTimeSeconds }}

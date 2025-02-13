@@ -22,17 +22,8 @@
               {{ getStateTitle(deal) }}
             </div>
           </div>
-          <div v-if="deal.tasks.length === 0" class="mt-4 text-sm text-gray-400 flex items-center">
-            Задач по сделке нет
-          </div>
-          <div v-else class="mt-4 text-sm text-gray-400">
-            Задачи по сделке:
-            <div v-for="(task, i) in deal.tasks" class="mt-2" :class="{'text-decoration-line-through': task.status === 'FINISHED'}">
-              <router-link :to="{name: 'task', params: {id: task.id}}">
-                - <span v-html="moreTextFilter(task.message)" />
-              </router-link>
-              <hr v-if="i < (deal.tasks.length - 1)" class="mt-1"/>
-            </div>
+          <div class="mt-4 text-sm text-gray-400 flex items-center">
+            {{ deal.hasTasks ? 'Есть задачи по сделке' : 'Задач по сделке нет' }}
           </div>
         </div>
       </div>

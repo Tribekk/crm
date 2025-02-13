@@ -34,7 +34,7 @@ class RelatedDealResource extends JsonResource
             'state' => $this->deal->state,
             'board' => new BoardResource($this->deal->board),
             'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
-            'tasks' => DealTaskResource::collection($this->deal->tasks),
+            'hasTasks' => $this->deal->activeTasks->isNotEmpty(),
             'rate' => round($this->deal->commission->rate, 2),
             'commission' => round($this->deal->commission->commission, 2),
             'budgetCompany' => round($this->deal->commission->budget_company, 2),

@@ -226,6 +226,7 @@ class DealRepository extends AbstractRepository
         $builder = $builder->whereHas('company', function (Builder $query) use ($deal) {
             $query->where('id', $deal->company_id);
         });
+        $builder->whereNot('id', $deal->id);
         return $builder->get();
     }
 

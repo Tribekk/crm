@@ -244,8 +244,8 @@ export default {
       isActiveFilter: false,
       isClosedFilter: false,
       createdAtFilter: {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       },
     }
   },
@@ -366,8 +366,8 @@ export default {
       this.isActiveFilter = false;
       this.isClosedFilter = false;
       this.createdAtFilter = {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       };
       localStorage.removeItem('crm.tasks.searchFilter');
       localStorage.removeItem('crm.tasks.iAmResponsibleFilter');

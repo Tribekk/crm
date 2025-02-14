@@ -186,9 +186,9 @@ export default {
     if (localStorage.getItem('crm.companies.sort')) {
       this.sort = JSON.parse(localStorage.getItem('crm.companies.sort'));
     }
-    if (localStorage.getItem('crm.companies.searchFilter')) {
-      this.searchFilter = localStorage.getItem('crm.companies.searchFilter');
-    }
+    // if (localStorage.getItem('crm.companies.searchFilter')) {
+    //   this.searchFilter = localStorage.getItem('crm.companies.searchFilter');
+    // }
     if (localStorage.getItem('crm.companies.onlyMyCompaniesFilter')) {
       this.onlyMyCompaniesFilter = localStorage.getItem('crm.companies.onlyMyCompaniesFilter') === 'true';
     }

@@ -10,10 +10,10 @@
       @hide="onHideDeal"
     >
       <template v-slot:body>
-        <div
-          v-if="shouldDisplayDeal"
-          class="flex h-full"
-        >
+        <div v-if="shouldDisplayDeal" class="flex h-full">
+          <button @click.prevent="hide" v-tooltip="'Закрыть окно'" class="close-modal">
+            <i class="pi pi-times"/>
+          </button>
           <info-block/>
           <right-block/>
         </div>
@@ -81,13 +81,16 @@ export default {
       fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetStore: 'deal/reset',
     }),
+    hide() {
+      this.$refs.dealModal.hide();
+    },
     onHideDeal() {
       if (this.hasPreviousPage) {
         this.$router.go(-1)
       } else {
         this.$router.push({name: 'crm-deal-board', params: {id: this.boardId}})
       }
-    }
+    },
   },
   beforeDestroy() {
     this.resetStore()

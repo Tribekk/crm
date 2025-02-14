@@ -11,6 +11,9 @@
     >
       <template v-slot:body>
         <div v-if="shouldDisplayCompany" class="flex h-full">
+          <button @click.prevent="hide" v-tooltip="'Закрыть окно'" class="close-modal">
+            <i class="pi pi-times"/>
+          </button>
           <left-block/>
           <right-block/>
         </div>
@@ -66,7 +69,10 @@ export default {
       } else {
         this.$router.push({name: 'index'})
       }
-    }
+    },
+    hide() {
+      this.$refs.companyModal.hide();
+    },
   },
   watch: {
     companyId: {

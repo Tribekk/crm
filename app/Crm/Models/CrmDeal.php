@@ -17,6 +17,7 @@ use App\Models\File;
 use App\Models\Organization;
 use App\Models\Traits\Taskable;
 use App\Models\User;
+use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -78,6 +79,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmComment>                $comments
  * @property-read Department                            $department
  * @property-read Collection<Task>                      $tasks
+ * @property-read Collection<Task>                      $activeTasks
  * @property-read Collection<File>                      $files
  * @property-read Collection<CrmDealBid>                $bids
  * @property-read Collection<CrmDealAgent>              $dealAgents
@@ -194,5 +196,12 @@ class CrmDeal extends Model implements EventableInterface
     public function customer(): HasOne
     {
         return $this->hasOne(CrmEntity::class, 'id', 'customer_id');
+    }
+
+    public function activeTasks(): HasMany
+    {
+        return $this->hasMany(Task::class, 'taskable_id')
+            ->whereNot('status', TaskStatus::FINISHED)
+            ->orderBy('created_at');
     }
 }

@@ -244,8 +244,8 @@ export default {
       isActiveFilter: false,
       isClosedFilter: false,
       createdAtFilter: {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       },
     }
   },
@@ -254,10 +254,10 @@ export default {
     await this.loadUsers()
     this.filterSetByQuery()
     await this.loadTypes()
-    if (localStorage.getItem('crm.tasks.searchFilter')) {
-      this.searchFilter = localStorage.getItem('crm.tasks.searchFilter');
-      this.fillFilter({...this.filter, search: this.searchFilter })
-    }
+    // if (localStorage.getItem('crm.tasks.searchFilter')) {
+    //   this.searchFilter = localStorage.getItem('crm.tasks.searchFilter');
+    //   this.fillFilter({...this.filter, search: this.searchFilter })
+    // }
     if (localStorage.getItem('crm.tasks.iAmResponsibleFilter')) {
       this.iAmResponsibleFilter = localStorage.getItem('crm.tasks.iAmResponsibleFilter') === 'true';
       this.fillFilter({...this.filter, iAmResponsible: this.iAmResponsibleFilter })
@@ -366,8 +366,8 @@ export default {
       this.isActiveFilter = false;
       this.isClosedFilter = false;
       this.createdAtFilter = {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       };
       localStorage.removeItem('crm.tasks.searchFilter');
       localStorage.removeItem('crm.tasks.iAmResponsibleFilter');

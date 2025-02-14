@@ -140,8 +140,8 @@ export default {
       states: [],
       filter: {},
       createdAtFilter: {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       },
       onlyMyDealsFilter: false,
       searchFilter: null,
@@ -320,9 +320,9 @@ export default {
     if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
       this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
     }
-    if (localStorage.getItem('crm.deals.searchFilter')) {
-      this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
-    }
+    // if (localStorage.getItem('crm.deals.searchFilter')) {
+    //   this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
+    // }
     await this.loadStates();
     await this.loadAssignableUsers();
     await this.loadDepartments();
@@ -351,8 +351,8 @@ export default {
   methods: {
     filterClear() {
       this.createdAtFilter = {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       };
       this.onlyMyDealsFilter = false;
       this.searchFilter = null;

@@ -95,8 +95,8 @@ export default {
   data() {
     return {
       createdAtFilter: {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       },
       onlyMyDealsFilter: false,
       searchFilter: null,
@@ -112,8 +112,8 @@ export default {
     }),
     filterClear() {
       this.createdAtFilter = {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       };
       this.onlyMyDealsFilter = false;
       this.searchFilter = null;
@@ -129,9 +129,9 @@ export default {
       if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
         this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
       }
-      if (localStorage.getItem('crm.deals.searchFilter')) {
-        this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
-      }
+      // if (localStorage.getItem('crm.deals.searchFilter')) {
+      //   this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
+      // }
       this.reload();
     },
     openDeal(dealId) {

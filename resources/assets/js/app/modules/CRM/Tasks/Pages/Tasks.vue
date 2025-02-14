@@ -254,6 +254,7 @@ export default {
     await this.loadUsers()
     this.filterSetByQuery()
     await this.loadTypes()
+    this.searchFilter = this.query.search ?? null;
     // if (localStorage.getItem('crm.tasks.searchFilter')) {
     //   this.searchFilter = localStorage.getItem('crm.tasks.searchFilter');
     //   this.fillFilter({...this.filter, search: this.searchFilter })
@@ -321,6 +322,7 @@ export default {
     searchFilterClear() {
       this.searchFilter = null;
       localStorage.removeItem('crm.tasks.searchFilter');
+      this.$router.push({name: 'tasks'})
       this.fillFilter({...this.filter, search: null })
       this.loadTasksDebounced();
     },
@@ -387,6 +389,12 @@ export default {
       this.$refs.smartFilter.clearFilter()
       this.loadTasksDebounced()
     },
+  },
+  watch: {
+    'query.search': function () {
+      this.searchFilter = this.query.search ?? null;
+      this.loadTasksDebounced()
+    }
   },
 }
 </script>

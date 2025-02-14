@@ -6,6 +6,7 @@ use App\Crm\Modules\Boards\Http\Controllers\BoardController;
 use App\Crm\Modules\Company\Http\Controllers\CompanyController;
 use App\Crm\Modules\Deal\Http\Controllers\DealAccountingDocumentController;
 use App\Crm\Modules\Deal\Http\Controllers\DealController;
+use App\Crm\Modules\Document\Http\Controllers\AccountingDocumentController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
@@ -85,5 +86,9 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::prefix('bid')->name('crm.deal.')->group(static function () {
         Route::post('status-change', [DealBidController::class, 'statusChange'])->name('bids.status-change');
+    });
+
+    Route::prefix('accounting-documents')->group(function () {
+        Route::get('/', [AccountingDocumentController::class, 'list'])->name('crm.accounting-documents');
     });
 });

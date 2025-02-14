@@ -13,6 +13,7 @@
   </div>
 </template>
 <script>
+import * as echarts from "echarts";
 import {use} from "echarts/core";
 import {CanvasRenderer, SVGRenderer} from "echarts/renderers";
 import {BarChart, LineChart} from "echarts/charts";
@@ -103,7 +104,7 @@ export default {
           },
           barWidth: 30,
         },
-        color: ['#384aa5']
+        color: ['#E5E7EB']
       };
     },
   },

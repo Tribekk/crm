@@ -81,7 +81,12 @@
         <div class="mt-2 grid grid-cols-3 gap-2">
           <div class="col-span-1 text-gray-400">Фамилия *</div>
           <div class="col-span-2">
-            <yo-input v-model="founder.lastName" placeholder="Фамилия" :disabled="founder.removable"/>
+            <yo-input
+              v-model="founder.lastName"
+              placeholder="Фамилия"
+              @input="fioChange(i)"
+              :disabled="founder.removable"
+            />
           </div>
           <div class="col-span-1 text-gray-400">Имя *</div>
           <div class="col-span-2">
@@ -136,6 +141,7 @@ import PassportSeriesInput from "@app/components/Passport/PassportSeriesInput.vu
 import PassportNumberInput from "@app/components/Passport/PassportNumberInput.vue";
 import PassportCodeInput from "@app/components/Passport/PassportCodeInput.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import {fioSplit} from "@app/util/helper";
 
 export default {
   name: "FoundersCompanySection",
@@ -156,6 +162,16 @@ export default {
       restoreFounderByIndex: 'deal/restoreFounderByIndex',
       removeFounderByIndex: 'deal/removeFounderByIndex',
     }),
+    fioChange(i) {
+      let founder = { ...this.deal.company.entity.founders[i] };
+      let fio = fioSplit(founder.lastName);
+      console.log(fio)
+      if (!fio) return;
+      founder.lastName = fio.lastName;
+      founder.firstName = fio.firstName;
+      founder.middleName = fio.middleName;
+      this.deal.company.entity.founders.splice(i, 1, founder)
+    },
     add() {
       this.addFounderFromBlueprint();
       this.showFounderIndex = this.deal.company.entity.founders.length - 1;

@@ -317,6 +317,8 @@ export default {
       this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
     }
 
+    this.searchFilter = this.query.search ?? null;
+
     if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
       this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
     }
@@ -330,7 +332,6 @@ export default {
     this.loading = false;
 
     this.filterSetByQuery();
-
     await this.loadDeals();
   },
   computed: {
@@ -444,6 +445,7 @@ export default {
     searchFilterClear() {
       this.searchFilter = null;
       localStorage.removeItem('crm.deals.searchFilter');
+      this.$router.push({name: 'crm-deals'})
       this.debounce();
     },
     onlyMyDealsFilterChange(value) {
@@ -483,6 +485,13 @@ export default {
         html: true
       }
     },
+  },
+  watch: {
+    'query.search': function () {
+      this.searchFilter = this.query.search ?? null;
+      this.loading = false;
+      this.loadDeals();
+    }
   },
 }
 </script>

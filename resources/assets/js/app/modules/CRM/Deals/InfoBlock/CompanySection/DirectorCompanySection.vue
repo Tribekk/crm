@@ -9,6 +9,7 @@
         <yo-input
             v-model="deal.company.entity.director.lastName"
             placeholder="Фамилия"
+            @input="fioChange(deal.company.entity.director.lastName)"
         />
       </div>
       <div class="col-span-1 text-gray-400">Имя *</div>
@@ -43,7 +44,8 @@
   </div>
 </template>
 <script>
-import {mapGetters} from "vuex";
+import {mapGetters, mapMutations} from "vuex";
+import {fioSplit} from "@app/util/helper";
 
 export default {
   name: "DirectorCompanySection",
@@ -51,6 +53,20 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
     }),
+  },
+  methods: {
+    ...mapMutations({
+      fillDeal: 'deal/fillDeal',
+    }),
+    fioChange(string) {
+      let fio = fioSplit(string);
+      if (!fio) return;
+      let company = { ...this.deal.company };
+      company.entity.director.lastName = fio.lastName;
+      company.entity.director.firstName = fio.firstName;
+      company.entity.director.middleName = fio.middleName;
+      this.fillDeal({ ...this.deal, company: { ...company }})
+    },
   },
 }
 </script>

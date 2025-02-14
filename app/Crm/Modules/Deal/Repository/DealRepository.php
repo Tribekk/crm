@@ -86,8 +86,11 @@ class DealRepository extends AbstractRepository
                     $query->orWhere('short_name', 'ilike', "%{$filter['search']}%");
                     $query->orWhere('inn', 'ilike', "%{$filter['search']}%");
                     $query->orWhere('kpp', 'ilike', "%{$filter['search']}%");
+                    $query->orWhere('ogrn', 'ilike', "%{$filter['search']}%");
                 });
                 $query->orWhere('crm_deals.title', 'ilike', "%{$filter['search']}%");
+                $query->orWhereRaw('crm_deals.id::text = ?', $filter['search']);
+                $query->orWhereRaw('crm_deals.company_id::text = ?', $filter['search']);
             });
         }
         if (($filter['onlyMy'] ?? false) && auth()->check()) {

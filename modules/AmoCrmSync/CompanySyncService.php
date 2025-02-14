@@ -83,6 +83,11 @@ class CompanySyncService
 
         $brokerCompany = $brokerCompany->data[0];
 
+        if (empty($brokerCompany->ogrn)) {
+            Log::channel('lead-sync')->info('- EMPTY OGRN COMPANY: ' . $inn);
+            return null;
+        }
+
         $entity = new Entity();
         $entity->broker_id = $response->id;
         $entity->full_name = $response->name;

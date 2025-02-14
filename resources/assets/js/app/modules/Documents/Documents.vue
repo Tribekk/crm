@@ -13,6 +13,7 @@
         <table class="table table-report table-agents max-md:table-adaptive sm:mt-2">
           <thead>
           <tr>
+            <th>Организация</th>
             <th>Документ</th>
             <th>Номер</th>
             <th>Дата</th>
@@ -24,6 +25,7 @@
           </thead>
           <tbody>
           <tr v-for="(document, i) in documents">
+            <td>{{ document.organizationShortName }}</td>
             <td>{{ document.document }}</td>
             <td>{{ document.number }}</td>
             <td>{{ document.date | dateFormat }}</td>

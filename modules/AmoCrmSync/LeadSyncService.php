@@ -44,6 +44,7 @@ class LeadSyncService
 
     /**
      * @return void
+     * @throws Exception
      */
     public function start(): void
     {

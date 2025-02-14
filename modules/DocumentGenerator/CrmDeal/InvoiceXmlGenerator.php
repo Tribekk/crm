@@ -49,19 +49,19 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
       </ГрузОт>
       <ГрузПолуч>
         <ИдСв>
-          <СвЮЛУч ИННЮЛ="' . $this->getClientInn() . '" КПП="' . $this->getClientKpp() . '" НаимОрг="' . $this->getClientFullName() . '"/>
+          <СвЮЛУч ИННЮЛ="' . $this->getCustomerInn() . '" КПП="' . $this->getCustomerKpp() . '" НаимОрг="' . $this->getCustomerFullName() . '"/>
         </ИдСв>
         <Адрес>
-          <АдрРФ КодРегион="' . $this->getClientRegionCode() . '"/>
+          <АдрРФ КодРегион="' . $this->getCustomerRegionCode() . '"/>
         </Адрес>
       </ГрузПолуч>
       ' . $this->getAccount() . '
       <СвПокуп>
         <ИдСв>
-          <СвЮЛУч ИННЮЛ="' . $this->getClientInn() . '" КПП="' . $this->getClientKpp() . '" НаимОрг="' . $this->getClientShortName() . '"/>
+          <СвЮЛУч ИННЮЛ="' . $this->getCustomerInn() . '" КПП="' . $this->getCustomerKpp() . '" НаимОрг="' . $this->getCustomerShortName() . '"/>
         </ИдСв>
         <Адрес>
-          <АдрРФ КодРегион="' . $this->getClientRegionCode() . '"/>
+          <АдрРФ КодРегион="' . $this->getCustomerRegionCode() . '"/>
         </Адрес>
       </СвПокуп>
       <ДопСвФХЖ1 НаимОКВ="Российский рубль"/>
@@ -221,7 +221,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      * ИНН грузополучателя
      * @return string
      */
-    private function getClientInn(): string
+    private function getCustomerInn(): string
     {
         return $this->deal->customer->inn ?? '';
     }
@@ -230,7 +230,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      * КПП грузополучателя
      * @return string
      */
-    private function getClientKpp(): string
+    private function getCustomerKpp(): string
     {
         return $this->deal->customer->kpp ?? '';
     }
@@ -239,7 +239,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      * Наименование грузополучателя
      * @return string
      */
-    private function getClientFullName(): string
+    private function getCustomerFullName(): string
     {
         return htmlspecialchars($this->deal->customer->full_name ?? '');
     }
@@ -248,7 +248,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      * Код региона грузополучателя
      * @return string
      */
-    private function getClientRegionCode(): string
+    private function getCustomerRegionCode(): string
     {
         return $this->deal->customer->region_code ?? '';
     }
@@ -268,7 +268,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      * Краткое наименование грузополучателя
      * @return string
      */
-    private function getClientShortName(): string
+    private function getCustomerShortName(): string
     {
         return htmlspecialchars($this->deal->customer->short_name ?? '');
     }

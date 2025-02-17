@@ -59,7 +59,7 @@ class DeletedLeadSyncService
             if ($deal) {
                 $this->repository->performDeleteById($deal->id);
             }
-            Log::channel('lead-sync')->info('DELETE: ' . $lead->id);
+            // Log::channel('lead-sync')->info('DELETE: ' . $lead->id);
         }
     }
 }

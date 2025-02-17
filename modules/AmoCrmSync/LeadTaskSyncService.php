@@ -41,6 +41,10 @@ class LeadTaskSyncService
             return;
         }
         $tasks = $this->source->getTasksByLead($this->leadId);
+        Log::channel('lead-sync')->info('Запрос задач для лида '
+            . $this->leadId . ': '
+            . count($tasks)
+        );
         foreach ($tasks as $task) {
             $dto = $this->toDto($task);
             if (is_null($dto)) {
@@ -89,7 +93,7 @@ class LeadTaskSyncService
             $task->amo_crm_id = $dto->amo_crm_id;
             $task->amo_crm_updated_at = $dto->amo_crm_updated_at;
             $task->save();
-            Log::channel('lead-sync')->info('TASK UPDATED: ' . $task->id);
+            // Log::channel('lead-sync')->info('TASK UPDATED: ' . $task->id);
         }
         if (empty($dto->comment)) {
             return;
@@ -111,7 +115,7 @@ class LeadTaskSyncService
             'created_by' => $dto->responsible_id,
             'updated_by' => $dto->responsible_id,
         ]);
-        Log::channel('lead-sync')->info('TASK COMMENT SAVED: ' . $task->id);
+        // Log::channel('lead-sync')->info('TASK COMMENT SAVED: ' . $task->id);
     }
 
     private function create(TaskDto $dto): void
@@ -139,7 +143,7 @@ class LeadTaskSyncService
             'amo_crm_id' => $dto->amo_crm_id,
             'amo_crm_updated_at' => $dto->amo_crm_updated_at,
         ]);
-        Log::channel('lead-sync')->info('TASK CREATED: ' . $task->id);
+        // Log::channel('lead-sync')->info('TASK CREATED: ' . $task->id);
         if (empty($dto->comment)) {
             return;
         }
@@ -153,7 +157,7 @@ class LeadTaskSyncService
             'created_by' => $dto->responsible_id,
             'updated_by' => $dto->responsible_id,
         ]);
-        Log::channel('lead-sync')->info('TASK COMMENT SAVED: ' . $task->id);
+        // Log::channel('lead-sync')->info('TASK COMMENT SAVED: ' . $task->id);
     }
 
     private function toDto(mixed $task): ?TaskDto
@@ -166,7 +170,7 @@ class LeadTaskSyncService
             return null;
         }
 
-        Log::channel('lead-sync')->info('TASK GO: ' . $task->id);
+        // Log::channel('lead-sync')->info('TASK GO: ' . $task->id);
 
         $taskType = $this->getTaskType($task->task_type_id);
         if (!$taskType) {
@@ -196,7 +200,7 @@ class LeadTaskSyncService
         $createdBy = AmoCrmSyncHelper::getOrCreateUser($task->created_by) ?? $updatedBy;
         $responsibleUser = AmoCrmSyncHelper::getOrCreateUser($task->responsible_user_id);
         if (empty($updatedBy) || empty($responsibleUser)) {
-            Log::channel('lead-sync')->info('- UNKNOWN USERS: ' . $task->id);
+            // Log::channel('lead-sync')->info('- UNKNOWN USERS: ' . $task->id);
             return null;
         }
 
@@ -228,7 +232,7 @@ class LeadTaskSyncService
         }
         $title = AmoCrmMapper::getTaskTypeTitle($typeId);
         if (empty($title)) {
-            Log::channel('lead-sync')->info('- UNKNOWN TASK TYPE: ' . $typeId);
+            // Log::channel('lead-sync')->info('- UNKNOWN TASK TYPE: ' . $typeId);
             return null;
         }
         $type = TaskType::where('title', $title)->first();

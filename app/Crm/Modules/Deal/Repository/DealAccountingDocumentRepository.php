@@ -70,6 +70,7 @@ class DealAccountingDocumentRepository extends AbstractRepository
         $document->path = $dto->path;
         $document->creator_user_id = Auth::user()->id ?? null;
         $document->number = $dto->number ?? $this->getNumber($document);
+        $document->date = Carbon::now();
         $document->title = $this->getTitle($document);
         $document->save();
         return $document;

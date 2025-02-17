@@ -66,6 +66,7 @@ class BpGrRuImport extends Command
     {
         foreach (self::IDS as $id) {
             $url = "https://docs.google.com/spreadsheets/d/$id/export?format=csv&gid=0";
+            Log::channel('bp-gr-ru-import')->info(PHP_EOL . "Проверяем таблицу: $url");
             $csv = file_get_contents($url);
             $items = array_map('str_getcsv', explode("\r\n", $csv));
             $this->source = new AmoCrmSource();

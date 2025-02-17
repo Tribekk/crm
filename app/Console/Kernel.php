@@ -17,7 +17,7 @@ class Kernel extends ConsoleKernel
             ->everyTenMinutes();
         $schedule->command('bp-gr-ru-import')
             ->withoutOverlapping()
-            ->everyTenMinutes();
+            ->hourly();
     }
 
     /**

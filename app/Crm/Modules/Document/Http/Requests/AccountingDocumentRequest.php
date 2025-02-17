@@ -35,10 +35,10 @@ class AccountingDocumentRequest extends FormRequest
             'limit' => 'sometimes|numeric',
             'filter' => 'sometimes|array',
             'filter.search' => 'sometimes|string',
-            'filter.createdAt' => 'sometimes|array',
-            'filter.createdAt.from' => 'nullable|string',
-            'filter.createdAt.to' => 'nullable|string',
-            'filter.organization' => 'nullable|string',
+            'filter.date' => 'sometimes|array',
+            'filter.date.from' => 'nullable|string',
+            'filter.date.to' => 'nullable|string',
+            'filter.organizations' => 'nullable|array',
         ];
     }
 }

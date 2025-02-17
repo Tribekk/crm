@@ -1,5 +1,6 @@
 <template>
   <div class="content">
+    <documents-filter @change="filterChange"/>
     <div v-if="isEmpty" class="alert alert-secondary mt-4">
       Не найдено ни одного документа
       <!--      <yo-button-->
@@ -17,26 +18,29 @@
             <th>Документ</th>
             <th>Номер</th>
             <th>Дата</th>
-            <th>Когда создан</th>
             <th>Кем создан</th>
             <th>Сделка</th>
-            <th></th>
           </tr>
           </thead>
           <tbody>
           <tr v-for="(document, i) in documents">
             <td>{{ document.organizationShortName }}</td>
-            <td>{{ document.document }}</td>
+            <td>
+              <span
+                v-tooltip="'Скачать документ'"
+                class="text-decoration-underline text-primary cursor-pointer"
+                @click.prevent="download(document)"
+              >
+                {{ document.document }} №{{ document.number }} от {{ document.date | dateFormat }}
+              </span>
+            </td>
             <td>{{ document.number }}</td>
             <td>{{ document.date | dateFormat }}</td>
-            <td>{{ document.createdAt | dateTimeFilterAwesome }}</td>
             <td>{{ document.creatorFio }}</td>
             <td>
-              <router-link :to="{name:'crm-deal', params: {id: document.dealId}}">
+              <router-link :to="{name:'crm-deal', params: {id: document.dealId}}" class="text-decoration-underline">
                 {{ document.dealTitle }}
               </router-link>
-            </td>
-            <td>
             </td>
           </tr>
           </tbody>
@@ -63,11 +67,13 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import _ from "lodash";
 import CrmAccountingDocumentsService from "@/js/api/Documents/CrmAccountingDocumentsService";
 import {dateTimeFilterAwesome, dateFormat} from "@app/util/filters";
+import CrmDocumentService from "@/js/api/CRM/CrmDocumentService";
+import DocumentsFilter from "@app/modules/Documents/DocumentsFilter.vue";
 
 
 export default {
   name: "Documents",
-  components: {YoPagination, YoNumberItemsPerPage},
+  components: {DocumentsFilter, YoPagination, YoNumberItemsPerPage},
   filters: {
     dateTimeFilterAwesome,
     dateFormat
@@ -108,6 +114,13 @@ export default {
       };
       this.loaded = true;
       this.$loader.hide();
+    },
+    download(document) {
+      CrmDocumentService.downloadAccountDocument(document.dealId, document);
+    },
+    filterChange(filter) {
+      this.filter = { ...filter };
+      this.debounce();
     },
     pageChange() {
       this.reload()

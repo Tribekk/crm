@@ -33,7 +33,10 @@ class BpGrRuImport extends Command
      */
     protected $description = 'Импорт клиентов с https://bp-gr.ru/';
 
-    private const ID = '1mrUa1Fs_QDIizuO3ndqtJKLwVQpXb_awxaKrytcUDy8';
+    private const IDS = [
+        '1mrUa1Fs_QDIizuO3ndqtJKLwVQpXb_awxaKrytcUDy8',
+        '1DH0VDuTI0FBLRCUKvivdFD9RxrJU1VnEWa-O6XmY2Ok',
+    ];
     private const SOURCE = 'bp-gr.ru';
 
     // Статус: неразобранные клиенты
@@ -61,12 +64,15 @@ class BpGrRuImport extends Command
      */
     public function handle(): void
     {
-        $url = 'https://docs.google.com/spreadsheets/d/' . self::ID . '/export?format=csv&gid=0';
-        $csv = file_get_contents($url);
-        $items = array_map('str_getcsv', explode("\r\n", $csv));
-        $this->source = new AmoCrmSource();
-        foreach ($items as $item) {
-            $this->createLead($item);
+        foreach (self::IDS as $id) {
+            $url = "https://docs.google.com/spreadsheets/d/$id/export?format=csv&gid=0";
+            Log::channel('bp-gr-ru-import')->info(PHP_EOL . "Проверяем таблицу: $url");
+            $csv = file_get_contents($url);
+            $items = array_map('str_getcsv', explode("\r\n", $csv));
+            $this->source = new AmoCrmSource();
+            foreach ($items as $item) {
+                $this->createLead($item);
+            }
         }
     }
 

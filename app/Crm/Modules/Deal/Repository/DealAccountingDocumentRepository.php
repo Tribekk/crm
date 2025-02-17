@@ -8,6 +8,7 @@ use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -69,8 +70,22 @@ class DealAccountingDocumentRepository extends AbstractRepository
         $document->path = $dto->path;
         $document->creator_user_id = Auth::user()->id ?? null;
         $document->number = $dto->number ?? $this->getNumber($document);
+        $document->title = $this->getTitle($document);
         $document->save();
         return $document;
+    }
+
+    /**
+     * @param CrmDeal  $deal
+     * @param Document $document
+     *
+     * @return void
+     */
+    public function deleteByDealAndDocument(CrmDeal $deal, Document $document): void
+    {
+        CrmDealAccountingDocument::where('crm_deal_id', $deal->id)
+            ->where('document_id', $document->id)
+            ->delete();
     }
 
     /**
@@ -78,7 +93,7 @@ class DealAccountingDocumentRepository extends AbstractRepository
      *
      * @return int
      */
-    public function getNumber(CrmDealAccountingDocument $accountingDocument): int
+    private function getNumber(CrmDealAccountingDocument $accountingDocument): int
     {
         /** @var CrmDealAccountingDocument $rows */
         $rows = CrmDealAccountingDocument::where('crm_deal_id', $accountingDocument->crm_deal_id)
@@ -99,15 +114,15 @@ class DealAccountingDocumentRepository extends AbstractRepository
     }
 
     /**
-     * @param CrmDeal  $deal
-     * @param Document $document
+     * Заголовок документа
      *
-     * @return void
+     * @param CrmDealAccountingDocument $accountingDocument
+     *
+     * @return string
      */
-    public function deleteByDealAndDocument(CrmDeal $deal, Document $document): void
+    private function getTitle(CrmDealAccountingDocument $accountingDocument): string
     {
-        CrmDealAccountingDocument::where('crm_deal_id', $deal->id)
-            ->where('document_id', $document->id)
-            ->delete();
+        return "{$accountingDocument->document->title} №{$accountingDocument->number} от "
+            . $accountingDocument->date->format('d.m.Y');
     }
 }

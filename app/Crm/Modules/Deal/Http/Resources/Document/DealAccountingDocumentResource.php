@@ -26,6 +26,7 @@ class DealAccountingDocumentResource extends JsonResource
             'number' => $this->accountingDocument->number,
             'date' => $this->accountingDocument->date,
             'generator' => $this->accountingDocument->documentGenerator->title,
+            'title' => $this->accountingDocument->title,
             'filename' => File::basename(Storage::path($this->accountingDocument->path)),
         ];
     }

@@ -4,6 +4,9 @@ namespace App\Models;
 
 use App\Enums\UserTypeEnum;
 use App\Models\Entity\Entity;
+use App\Models\User\AgentUser;
+use App\Models\User\UserMailSetting;
+use App\Models\User\UserProductionRate;
 use App\Notifications\Events\ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -54,6 +57,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read Department                     $department        Отдел
  * @property-read User                           $curator           Куратор
  * @property-read Collection<UserProductionRate> $productionRates   Нормативы выработки
+ * @property-read UserMailSetting|null           $mailSetting       Данные почты для получения писем
  */
 class User extends Authenticatable
 {
@@ -210,5 +214,10 @@ class User extends Authenticatable
     public function productionRates(): HasMany
     {
         return $this->hasMany(UserProductionRate::class)->orderBy('year')->orderBy('month');
+    }
+
+    public function mailSetting(): HasOne
+    {
+        return $this->hasOne(UserMailSetting::class, 'user_id', 'id');
     }
 }

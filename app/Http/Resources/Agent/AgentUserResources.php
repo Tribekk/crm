@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Agent;
 
-use App\Models\AgentUser;
+use App\Models\User\AgentUser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

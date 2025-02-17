@@ -12,7 +12,7 @@ return [
         'receive_email' => 'Получение Email уведомлений',
         'notification_settings' => 'Настройки уведомлений',
     ],
-    'App\Models\AgentUser' => [
+    'App\Models\User\AgentUser' => [
         'manager_id' => 'Менеджер',
         'status' => 'Статус агента',
         'account_number' => 'Расчётный счёт',

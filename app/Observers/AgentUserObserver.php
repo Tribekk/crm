@@ -2,7 +2,7 @@
 
 namespace App\Observers;
 
-use App\Models\AgentUser;
+use App\Models\User\AgentUser;
 use Illuminate\Support\Facades\Auth;
 
 class AgentUserObserver

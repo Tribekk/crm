@@ -3,8 +3,8 @@
 namespace App\Repository\Agent;
 
 use App\Models\AgentSubUser;
-use App\Models\AgentUser;
 use App\Models\User;
+use App\Models\User\AgentUser;
 use App\Repository\BaseAbstract;
 use DateTime;
 use DateTimeZone;

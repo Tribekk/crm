@@ -1,0 +1,81 @@
+<template>
+  <div>
+    <div class="box p-5 mt-5">
+      <div class="w-100">
+        <div class="row">
+          <div class="col-4">
+            <div class="form-group">
+              <label for="position">Хост</label>
+              <div>
+                <yo-input v-model="user.mailSetting.host"/>
+              </div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="form-group">
+              <label for="position">Порт</label>
+              <div>
+                <yo-input v-model="user.mailSetting.port"/>
+              </div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="form-group">
+              <label for="position">Пароль</label>
+              <div>
+                <input v-model="user.mailSetting.password" type="password" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-if="isEditable" class="flex gap-2 mt-4 justify-end">
+      <button class="btn btn-primary" @click="save">Сохранить</button>
+      <button class="btn" @click="reset">Отмена</button>
+    </div>
+  </div>
+</template>
+
+<script>
+
+import ApiUserService from "@/js/api/UserService";
+
+export default {
+  name: "Mail",
+  props: ['user'],
+  computed: {
+    isEditable() {
+      return this.$store.getters['user/hasPermission'](['user.write'])
+    },
+  },
+  data() {
+    return {
+      originUser: {},
+    }
+  },
+  created() {
+    this.originUser = {...this.user};
+  },
+  methods: {
+    async save() {
+      this.$loader.show();
+      try {
+        const result = await ApiUserService.update(this.user.id, this.user);
+        if (result) {
+          this.$toast.success('Изменения сохранены');
+        }
+        this.user = { ...this.user, mailSetting: { ...this.user.mailSetting, password: null }}
+      } catch (e) {
+        console.error(e);
+        this.$toast.error('Произошла ошибка');
+      }
+      this.$loader.hide();
+    },
+    reset() {
+      this.user = {...this.originUser};
+    },
+  },
+}
+</script>
+

@@ -2,7 +2,7 @@
 
 namespace App\Modules\Analytics\Repository\Analytics\Tasks;
 
-use App\Models\UserProductionRate;
+use App\Models\User\UserProductionRate;
 use App\Modules\Analytics\Dto\FilterDTO;
 use App\Service\User\UserProductionRateService;
 use Carbon\Carbon;

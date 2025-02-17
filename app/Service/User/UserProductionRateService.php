@@ -6,7 +6,7 @@ namespace App\Service\User;
 
 use App\Helper\Helper;
 use App\Models\User;
-use App\Models\UserProductionRate;
+use App\Models\User\UserProductionRate;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 

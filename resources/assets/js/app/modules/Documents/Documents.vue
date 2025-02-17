@@ -1,0 +1,121 @@
+<template>
+  <div class="content">
+    <div v-if="isEmpty" class="alert alert-secondary mt-4">
+      Не найдено ни одного документа
+      <!--      <yo-button-->
+      <!--        class="btn btn-sm mx-2"-->
+      <!--        label="очистить фильтр"-->
+      <!--        @click="filterClear"-->
+      <!--      />-->
+    </div>
+    <div v-else class="mt-4">
+      <div class="overflow-x-auto px-2">
+        <table class="table table-report table-agents max-md:table-adaptive sm:mt-2">
+          <thead>
+          <tr>
+            <th>Организация</th>
+            <th>Документ</th>
+            <th>Номер</th>
+            <th>Дата</th>
+            <th>Когда создан</th>
+            <th>Кем создан</th>
+            <th>Сделка</th>
+            <th></th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr v-for="(document, i) in documents">
+            <td>{{ document.organizationShortName }}</td>
+            <td>{{ document.document }}</td>
+            <td>{{ document.number }}</td>
+            <td>{{ document.date | dateFormat }}</td>
+            <td>{{ document.createdAt | dateTimeFilterAwesome }}</td>
+            <td>{{ document.creatorFio }}</td>
+            <td>
+              <router-link :to="{name:'crm-deal', params: {id: document.dealId}}">
+                {{ document.dealTitle }}
+              </router-link>
+            </td>
+            <td>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex flex-col sm:flex-row justify-space-between">
+        <yo-pagination
+          v-model="page"
+          :pageCount="pagination.lastPage"
+          class="intro-y"
+          @input="pageChange"
+        />
+        <yo-number-items-per-page
+          v-model="limit"
+          @input="perPageChange"
+        />
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
+import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
+import _ from "lodash";
+import CrmAccountingDocumentsService from "@/js/api/Documents/CrmAccountingDocumentsService";
+import {dateTimeFilterAwesome, dateFormat} from "@app/util/filters";
+
+
+export default {
+  name: "Documents",
+  components: {YoPagination, YoNumberItemsPerPage},
+  filters: {
+    dateTimeFilterAwesome,
+    dateFormat
+  },
+  data() {
+    return {
+      filter: {},
+      page: 1,
+      limit: 10,
+      pagination: {
+        total: 0,
+        lastPage: 0
+      },
+      sort: {},
+      loaded: false,
+      documents: [],
+      debounce: _.debounce(this.reload, 300, {trailing: true}),
+    }
+  },
+  computed: {
+    isEmpty() {
+      return this.documents.length === 0 && this.loaded;
+    }
+  },
+  async mounted() {
+    await this.reload()
+  },
+  methods: {
+    async reload() {
+      this.$loader.show();
+      this.loaded = false;
+      const response = await CrmAccountingDocumentsService.list(this.filter, this.page, this.limit, this.sort);
+      this.documents = response.items ?? [];
+      this.page = response.currentPage ?? 1;
+      this.pagination = {
+        total: response.total,
+        lastPage: response.lastPage,
+      };
+      this.loaded = true;
+      this.$loader.hide();
+    },
+    pageChange() {
+      this.reload()
+    },
+    perPageChange(value) {
+      this.page = 1
+      this.reload()
+    },
+  },
+}
+</script>

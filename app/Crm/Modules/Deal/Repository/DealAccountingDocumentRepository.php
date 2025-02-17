@@ -10,6 +10,7 @@ use App\Models\Document;
 use App\Models\DocumentGenerator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class DealAccountingDocumentRepository extends AbstractRepository
 {
@@ -87,9 +88,13 @@ class DealAccountingDocumentRepository extends AbstractRepository
         if ($rows) {
             return $rows->number;
         }
-        $number = CrmDealAccountingDocument::where('document_id', $accountingDocument->document_id)
-            ->whereNotNull('number')
-            ->max('number');
+        $request = DB::select("SELECT max(number) as number
+            FROM crm_deal_accounting_documents
+            JOIN crm_deals ON crm_deals.id = crm_deal_accounting_documents.crm_deal_id
+            WHERE document_id = ?
+              AND organization_id = (SELECT organization_id FROM crm_deals WHERE id = ?)
+              AND number IS NOT NULL", [$accountingDocument->document_id, $accountingDocument->crm_deal_id]);
+        $number = $request[0]->number ?? null;
         return $number ? ($number + 1) : 1;
     }
 

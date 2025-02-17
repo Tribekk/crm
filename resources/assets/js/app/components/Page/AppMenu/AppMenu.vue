@@ -109,6 +109,20 @@
         </li>
       </ul>
 
+      <!-- Документы -->
+      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+        <li class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name:'documents'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-book text-black mr-2"></i>
+              <h4 class="app-menu__navigation-list-item-button__title">
+                Документы
+              </h4>
+            </router-link>
+          </div>
+        </li>
+      </ul>
+
       <!-- Базы -->
       <ul v-if="$store.getters['user/hasPermission']('broker.read')"
           class="app-menu__navigation-list app-menu__navigation-block mt-4">

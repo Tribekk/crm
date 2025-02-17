@@ -6,6 +6,7 @@ use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -26,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read CrmDeal                $deal
  * @property-read Document               $document
  * @property-read DocumentGenerator|null $documentGenerator
+ * @property-read User|null              $creator
  */
 class CrmDealAccountingDocument extends Model implements EventableInterface
 {
@@ -53,5 +55,10 @@ class CrmDealAccountingDocument extends Model implements EventableInterface
     public function documentGenerator(): BelongsTo
     {
         return $this->belongsTo(DocumentGenerator::class, 'document_generator_id');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'creator_user_id');
     }
 }

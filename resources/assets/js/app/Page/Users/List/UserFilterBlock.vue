@@ -162,19 +162,11 @@ export default {
     },
     selectAllRole() {
       let isSelectedAll = this.filter.roles.length === this.roles.length;
-      if (!isSelectedAll) {
-        this.filter.roles = this.roles.map(item => item.id);
-        return
-      }
-      this.filter.roles = [];
+      this.filter.roles = isSelectedAll ? [] : this.roles.map(item => item.id);
     },
     selectAllDepartments() {
       let isSelectedAll = this.filter.departments.length === this.departments.length;
-      if (!isSelectedAll) {
-        this.filter.departments = this.departments.map(item => item.id);
-        return
-      }
-      this.filter.departments = [];
+      this.filter.departments = isSelectedAll ? [] : this.departments.map(item => item.id);
     },
   }
 }

@@ -184,7 +184,7 @@
                 class="text-decoration-underline cursor-pointer"
                 @click.prevent="download(item)"
               >
-                {{ item.title }} №{{ item.number }} от {{ item.date | dateFormat }}
+                {{ item.title }}
               </span>
             </div>
             <div class="col-span-1 text-right">

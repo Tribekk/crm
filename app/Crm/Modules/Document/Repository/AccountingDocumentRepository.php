@@ -75,7 +75,7 @@ class AccountingDocumentRepository extends AbstractRepository
                     $query->orWhere('kpp', $filter['search']);
                     $query->orWhere('ogrn', $filter['search']);
                 });
-                $query->orWhereRaw('number::text = ?', $filter['search']);
+                $query->orWhere('title', 'ilike', "%{$filter['search']}%");
             });
         }
         if (!empty($filter['date']['from'] ?? null)) {

@@ -46,8 +46,23 @@ readonly class DealAccountingDocumentGenerateRuleService
      */
     public function checkRule(CrmDeal $deal, DocumentGenerator $generator): bool
     {
-        return $this->checkRuleLegalForm($deal, $generator)
+        return $this->checkRuleHasClientAndCustomerAndExecutor($deal)
+            && $this->checkRuleLegalForm($deal, $generator)
             && $this->checkRuleOrganizationLegalForm($deal, $generator);
+    }
+
+    /**
+     * Проверка правила: есть клиент, заказчик и исполнитель
+     *
+     * @param CrmDeal $deal
+     *
+     * @return bool
+     */
+    private function checkRuleHasClientAndCustomerAndExecutor(CrmDeal $deal): bool
+    {
+        return ($deal->company->entity ?? null)
+            && ($deal->organization->entity ?? null)
+            && ($deal->customer ?? null);
     }
 
     /**

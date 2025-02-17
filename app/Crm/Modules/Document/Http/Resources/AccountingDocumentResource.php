@@ -29,7 +29,7 @@ class AccountingDocumentResource extends JsonResource
             'document' => $this->accountingDocument->document->title,
             'generator' => $this->accountingDocument->documentGenerator->title,
             'filename' => File::basename(Storage::path($this->accountingDocument->path)),
-            'organizationShortName' => $this->accountingDocument->deal->organization->entity->short_name,
+            'organizationShortName' => $this->accountingDocument->deal->organization->entity->short_name ?? null,
             'dealId' => $this->accountingDocument->deal->id,
             'dealTitle' => $this->accountingDocument->deal->title,
         ];

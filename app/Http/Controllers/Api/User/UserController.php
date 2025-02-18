@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\Users;
+namespace App\Http\Controllers\Api\User;
 
 use App\ActivityEvents\UserEvent;
 use App\Http\ApiResponse;
@@ -23,6 +23,7 @@ use App\Service\User\DTO\UpdateUser;
 use App\Service\User\UserService;
 use ClassTransformer\ClassTransformer;
 use ClassTransformer\Exceptions\ClassNotFoundException;
+use ClassTransformer\Hydrator;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -184,9 +185,8 @@ final class UserController
      */
     public function update(User $user, UpdateUserRequest $updateUserRequest): JsonResponse
     {
-        $dto = ClassTransformer::transform(UpdateUser::class, $updateUserRequest->toArray());
+        $dto = (new Hydrator())->create(UpdateUser::class, $updateUserRequest->toArray());
         $this->userService->update($user, $dto);
-
         return ApiResponse::success(UserWithRoleResources::make($user));
     }
 

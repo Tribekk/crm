@@ -1,70 +1,73 @@
 <template>
-  <div class="p-4 pt-12 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
-    <div class="flex-grow-1 gap-3 flex flex-col">
-      <div
-        v-for="record in history"
-        class="flex gap-3 flex-col"
-      >
-        <comment-event v-if="record.event === 'comment'" :record="record"/>
-        <task-log v-else-if="record.event === 'task-log-record'" :record="record"/>
-        <bid-created-event v-else-if="record.event === 'bid-created'" :record="record"/>
-        <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record"/>
-        <event v-else :record="record"/>
+  <div class="p-4 pt-20 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
+    <right-block-menu @change="selectSection"/>
+    <template v-if="currentSection === 'main'">
+      <div class="flex-grow-1 gap-3 flex flex-col">
+        <div v-for="record in history" class="flex gap-3 flex-col">
+          <comment-event v-if="record.event === 'comment'" :record="record"/>
+          <task-log v-else-if="record.event === 'task-log-record'" :record="record"/>
+          <bid-created-event v-else-if="record.event === 'bid-created'" :record="record"/>
+          <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record"/>
+          <event v-else :record="record"/>
+        </div>
       </div>
-    </div>
-    <div class="flex gap-2 flex-wrap">
-      <yo-select
-        v-model="inputType"
-        :list="inputTypeList"
-      />
-      <template v-if="isTaskAction">
-        <span>на</span>
-        <date-time
-          v-model="task.plannedDate"
-        />
-        <span>для</span>
-        <yo-grouped-select
-          v-model="task.responsibleId"
-          :list="assignableUsers"
-          class="col-span-2"
-          group-by-path="department.id"
-          group-by-title-path="department.title"
-          option-key="fio"
-          placeholder="Выберите ответственного"
-          value-key="id"
-        />
+      <div class="flex gap-2 flex-wrap">
         <yo-select
-          v-model="task.typeId"
-          :list="taskTypes"
-          option-key="title"
-          value-key="id"
+          v-model="inputType"
+          :list="inputTypeList"
         />
-      </template>
-    </div>
-    <div class="input-block flex gap-3">
-      <yo-text
-        v-model="comment"
-        :disabled="isCommentingDisabled"
-        class="flex-grow-2"
-        placeholder="Введите комментарий"
-      />
-      <button
-        v-if="isTaskAction"
-        :disabled="isActionButtonDisabled"
-        class="btn action-button"
-        @click="createTask"
-      >
-        Поставить
-      </button>
-      <button
-        v-else
-        :disabled="isActionButtonDisabled"
-        class="btn action-button"
-        @click="addComment"
-      >
-        Добавить
-      </button>
-    </div>
+        <template v-if="isTaskAction">
+          <span>на</span>
+          <date-time
+            v-model="task.plannedDate"
+          />
+          <span>для</span>
+          <yo-grouped-select
+            v-model="task.responsibleId"
+            :list="assignableUsers"
+            class="col-span-2"
+            group-by-path="department.id"
+            group-by-title-path="department.title"
+            option-key="fio"
+            placeholder="Выберите ответственного"
+            value-key="id"
+          />
+          <yo-select
+            v-model="task.typeId"
+            :list="taskTypes"
+            option-key="title"
+            value-key="id"
+          />
+        </template>
+      </div>
+      <div class="input-block flex gap-3">
+        <yo-text
+          v-model="comment"
+          :disabled="isCommentingDisabled"
+          class="flex-grow-2"
+          placeholder="Введите комментарий"
+        />
+        <button
+          v-if="isTaskAction"
+          :disabled="isActionButtonDisabled"
+          class="btn action-button"
+          @click="createTask"
+        >
+          Поставить
+        </button>
+        <button
+          v-else
+          :disabled="isActionButtonDisabled"
+          class="btn action-button"
+          @click="addComment"
+        >
+          Добавить
+        </button>
+      </div>
+    </template>
+    <template v-else>
+      <right-block-mail v-model="currentSection" />
+    </template>
   </div>
 </template>
 <script>
@@ -75,16 +78,20 @@ import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@app/components/_ui/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import Task from './Task/Task.vue'
-import TaskLog from "@app/modules/CRM/Deals/RightBlock/Task/TaskLog.vue";
-import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/Bid/BidCreatedEvent.vue";
-import CommentEvent from "@app/modules/CRM/Deals/RightBlock/Comment/CommentEvent.vue";
-import Event from "@app/modules/CRM/Deals/RightBlock/Event.vue";
-import BidStatusChangeEvent from "@app/modules/CRM/Deals/RightBlock/Bid/BidStatusChangeEvent.vue";
+import Task from './Main/Task/Task.vue'
+import TaskLog from "@app/modules/CRM/Deals/RightBlock/Main/Task/TaskLog.vue";
+import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/BidCreatedEvent.vue";
+import CommentEvent from "@app/modules/CRM/Deals/RightBlock/Main/Comment/CommentEvent.vue";
+import Event from "@app/modules/CRM/Deals/RightBlock/Main/Event.vue";
+import BidStatusChangeEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/BidStatusChangeEvent.vue";
+import RightBlockMenu from "@app/modules/CRM/Deals/RightBlock/RightBlockMenu.vue";
+import RightBlockMail from "@app/modules/CRM/Deals/RightBlock/Mail/RightBlockMail.vue";
 
 export default {
   name: "RightBlock",
   components: {
+    RightBlockMail,
+    RightBlockMenu,
     BidStatusChangeEvent,
     Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, YoText, Task
   },
@@ -131,6 +138,7 @@ export default {
   },
   data() {
     return {
+      currentSection: 'main',
       comment: null,
       inputType: 'note',
       inputTypeList: [
@@ -157,6 +165,9 @@ export default {
     ...mapActions({
       loadDealHistory: 'deal/loadDealHistory',
     }),
+    selectSection(section) {
+      this.currentSection = section;
+    },
     addComment() {
       return CrmService.addDealComment(this.deal.id, this.comment).then(() => {
         this.loadDealHistory()

@@ -7,8 +7,8 @@ use App\Http\Controllers\Api\CompanySearchController;
 use App\Http\Controllers\Api\BankSearchController;
 use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\PurchaseSearchController;
-use App\Http\Controllers\Api\Users\PermissionController;
-use App\Http\Controllers\Api\Users\RoleController;
+use App\Http\Controllers\Api\User\PermissionController;
+use App\Http\Controllers\Api\User\RoleController;
 use App\Modules\Tasks\Http\Controllers\TasksController;
 use Illuminate\Support\Facades\Route;
 

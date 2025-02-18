@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\User;
 
 use App\Enums\AgentActivityEnum;
 use App\Enums\AgentStatusEnum;
 use App\Models\Entity\Entity;
 use App\Models\Traits\ChangeModelTrait;
 use App\Models\Traits\EventLogsTrait;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

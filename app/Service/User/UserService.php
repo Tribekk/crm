@@ -11,6 +11,7 @@ use App\Helper\Helper;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Dto\User\AttachToDepartmentDto;
 use App\Models\User;
+use App\Models\User\UserMailSetting;
 use App\Repository\Entity\EntityRepository;
 use App\Service\User\DTO\CreateUser;
 use App\Service\User\DTO\UpdateUser;
@@ -97,6 +98,15 @@ class UserService
             $newUserData['password'] = Hash::make($data->password);
         }
         $user->update($newUserData);
+
+        if (!empty($data->mailSetting) && $data->mailSetting->isBlank()) {
+            $mailSetting = $user->mailSetting ?? new UserMailSetting();
+            $mailSetting->user_id = $user->id;
+            $mailSetting->host = $data->mailSetting->host ?? null;
+            $mailSetting->port = $data->mailSetting->port ?? null;
+            $mailSetting->password = $data->mailSetting->password ?? null;
+            $mailSetting->save();
+        }
 
         return $user;
     }

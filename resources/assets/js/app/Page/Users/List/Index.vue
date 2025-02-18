@@ -218,7 +218,8 @@ export default {
       }
     },
     async loadRoleList() {
-      this.roles = await ApiPermissionService.getRoleList() ?? [];
+      const response = await ApiPermissionService.getRoleList() ?? [];
+      this.roles = response.items ?? [];
     },
     async loadDepartments() {
       this.departments = await ApiDepartmentService.getDepartments() ?? [];

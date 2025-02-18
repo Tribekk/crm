@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ActivityEvents;
 
-use App\Models\AgentUser;
 use App\Models\User;
+use App\Models\User\AgentUser;
 use Illuminate\Support\Facades\Auth;
 
 /**

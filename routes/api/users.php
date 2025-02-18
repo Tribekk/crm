@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Api\Users\UserAccessController;
-use App\Http\Controllers\Api\Users\UserController;
+use App\Http\Controllers\Api\User\UserAccessController;
+use App\Http\Controllers\Api\User\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {

@@ -10,6 +10,7 @@ const getDefaultState = () => {
     dealHistory: [],
     dealRelated: [],
     dealStatistics: [],
+    dealMails: [],
     board: {},
     assignableUsers: [],
     agentUsers: [],
@@ -91,6 +92,7 @@ export default {
     dealHistory: state => state.dealHistory,
     dealRelated: state => state.dealRelated,
     dealStatistics: state => state.dealStatistics,
+    dealMails: state => state.dealMails,
     board: state => state.board,
     isDealLoaded: state => Object.values(state.deal).length > 0,
     isBoardLoaded: state => state.board.id !== undefined,
@@ -108,6 +110,7 @@ export default {
     fillDealHistory: (state, payload) => state.dealHistory = payload,
     fillDealRelated: (state, payload) => state.dealRelated = payload,
     fillDealStatistics: (state, payload) => state.dealStatistics = payload,
+    fillDealMails: (state, payload) => state.dealMails = payload,
     fillBoard: (state, payload) => state.board = payload,
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
     fillAgentUsers: (state, payload) => state.agentUsers = payload,
@@ -174,6 +177,11 @@ export default {
     loadDealStatistics({getters, commit}) {
       if (!getters.deal.id) return
       return CrmService.getDealStatistics(getters.deal.id).then(response => commit('fillDealStatistics', response));
+    },
+    loadDealMails({commit}, dealId) {
+      return CrmService.getDealMails(dealId).then(list => {
+        commit('fillDealMails', list)
+      })
     },
     async saveDeal({commit, getters}) {
       let deal = null

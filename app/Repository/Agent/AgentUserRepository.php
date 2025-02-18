@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Repository\Agent;
 
 use App\Enums\AgentStatusEnum;
-use App\Models\AgentUser;
 use App\Models\User;
+use App\Models\User\AgentUser;
 use App\Repository\BaseAbstract;
 use Carbon\Carbon;
 use Illuminate\Http\Request;

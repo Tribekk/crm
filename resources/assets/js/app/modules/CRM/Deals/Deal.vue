@@ -3,7 +3,7 @@
     <modal
       ref="dealModal"
       :clickOutside="false"
-      :leftClose="true"
+      :scrollable="false"
       class="no-padding"
       position="right"
       size="full"
@@ -74,6 +74,7 @@ export default {
       loadBoard: 'deal/loadBoard',
       loadDeal: 'deal/loadDeal',
       loadDepartments: 'loadDepartments',
+      loadDealMails: 'deal/loadDealMails',
       loadTaskTypes: 'tasks/loadTypes',
       loadTaskAssignableUsers: 'tasks/loadAssignableUsers',
     }),
@@ -101,6 +102,7 @@ export default {
       async handler(dealId) {
         if (!this.isNewDeal && dealId) {
           await this.loadDeal(dealId)
+          await this.loadDealMails(dealId)
           await this.loadBoard(this.boardId)
         }
       }

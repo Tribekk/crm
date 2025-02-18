@@ -22,6 +22,7 @@ let UserProfile = () => import ('@app/Page/Users/Show/Pages/Profile/Profile.vue'
 let UserEntity = () => import ('@app/Page/Users/Show/Pages/Entity/Entity.vue');
 let UserPermission = () => import ('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
 let UserEmployee = () => import ('@app/Page/Users/Show/Pages/Employee/Employee.vue');
+let UserMail = () => import ('@app/Page/Users/Show/Pages/Mail/Mail.vue');
 const Properties = () => import('@app/Page/ProjectSettings/Properties/Index.vue')
 const Directories = () => import('@app/Page/Directories/Directories')
 const DirectoryOrganizations = () => import('@app/Page/Directories/Organizations')
@@ -201,6 +202,11 @@ const router = new Router({
             path: "employee",
             name: "users-employee",
             component: UserEmployee
+          },
+          {
+            path: "mail",
+            name: "user-mail",
+            component: UserMail,
           },
         ]
       },

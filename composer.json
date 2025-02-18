@@ -32,7 +32,8 @@
     "spatie/laravel-activitylog": "4.7.3",
     "spatie/laravel-permission": "5.10.2",
     "yzen.dev/plain-to-class": "3.0.3",
-    "ext-iconv": "*"
+    "ext-iconv": "*",
+    "ext-imap": "*"
   },
   "require-dev": {
     "fakerphp/faker": "^1.9.1",

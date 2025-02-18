@@ -17,6 +17,7 @@ use App\Crm\Modules\Deal\Http\Resources\DealFullResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Crm\Modules\Deal\Http\Resources\RelatedDealResource;
 use App\Crm\Modules\Deal\Repository\DealRepository;
+use App\Crm\Modules\Deal\Service\DealMailService;
 use App\Crm\Modules\Deal\Service\DealService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
@@ -53,6 +54,11 @@ class DealController extends Controller
     public function statistics(CrmDeal $deal, DealRepository $repository): JsonResponse
     {
         return ApiResponse::success($repository->getStatistics($deal));
+    }
+
+    public function mails(CrmDeal $deal, DealMailService $service): JsonResponse
+    {
+        return ApiResponse::success($service->getMails($deal));
     }
 
     public function show(CrmDeal $deal): JsonResponse

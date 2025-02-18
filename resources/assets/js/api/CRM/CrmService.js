@@ -45,6 +45,12 @@ export default class CrmService {
     })
   }
 
+  static async getDealMails(dealId) {
+    return await Server.get(`crm/v1/deal/${dealId}/mails`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async updateDeal(dealId, data) {
     return await Server.patch(`crm/v1/deal/${dealId}`, data).then((response) => {
       return Promise.resolve(response.data.data);

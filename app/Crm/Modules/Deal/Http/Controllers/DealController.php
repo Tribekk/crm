@@ -14,6 +14,7 @@ use App\Crm\Modules\Deal\Http\Requests\Deal\DeleteAttachmentsRequest;
 use App\Crm\Modules\Deal\Http\Requests\Deal\SaveDealRequest;
 use App\Crm\Modules\Deal\Http\Resources\AttachmentResource;
 use App\Crm\Modules\Deal\Http\Resources\DealFullResource;
+use App\Crm\Modules\Deal\Http\Resources\DealMailCollectionResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Crm\Modules\Deal\Http\Resources\RelatedDealResource;
 use App\Crm\Modules\Deal\Repository\DealRepository;
@@ -58,7 +59,7 @@ class DealController extends Controller
 
     public function mails(CrmDeal $deal, DealMailService $service): JsonResponse
     {
-        return ApiResponse::success($service->getMails($deal));
+        return ApiResponse::success(DealMailCollectionResource::collection($service->getMails($deal)));
     }
 
     public function show(CrmDeal $deal): JsonResponse

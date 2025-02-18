@@ -4,11 +4,26 @@ declare(strict_types=1);
 
 namespace Modules\Imap\Source;
 
-use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
-use IMAP\Connection;
+use Illuminate\Support\Facades\Storage;
+use Modules\Imap\Source\Dto\ImapAttachmentDto;
+use Modules\Imap\Source\Dto\ImapConfigDto;
+use Modules\Imap\Source\Dto\ImapFilterDto;
 use Modules\Imap\Source\Dto\ImapImportDto;
+use Webklex\PHPIMAP\Client;
+use Webklex\PHPIMAP\ClientManager;
+use Webklex\PHPIMAP\Exceptions\AuthFailedException;
+use Webklex\PHPIMAP\Exceptions\ConnectionFailedException;
+use Webklex\PHPIMAP\Exceptions\FolderFetchingException;
+use Webklex\PHPIMAP\Exceptions\GetMessagesFailedException;
+use Webklex\PHPIMAP\Exceptions\ImapBadRequestException;
+use Webklex\PHPIMAP\Exceptions\ImapServerErrorException;
+use Webklex\PHPIMAP\Exceptions\MaskNotFoundException;
+use Webklex\PHPIMAP\Exceptions\ResponseException;
+use Webklex\PHPIMAP\Exceptions\RuntimeException;
+use Webklex\PHPIMAP\Folder;
+use Webklex\PHPIMAP\Message;
 
 /**
  * Class EmailSource
@@ -20,18 +35,13 @@ use Modules\Imap\Source\Dto\ImapImportDto;
 class ImapSource
 {
     private string $username;
-    private false|Connection $stream = false;
+    // private false|Connection $stream = false;
+    private Client $client;
 
     public function __construct(string $host, string $port, string $username, string $password)
     {
-        // qtzskuqxwiiyvmnw
         $this->open($host, $port, $username, $password);
         $this->username = $username;
-    }
-
-    public function __destruct()
-    {
-        $this->close();
     }
 
     /**
@@ -44,15 +54,29 @@ class ImapSource
      */
     public function open(string $host, string $port, string $username, string $password): bool
     {
+        $cm = new ClientManager();
+
         try {
-            $this->stream = imap_open(
-                '{' . $host . ':' . $port . '/ssl/novalidate-cert}INBOX',
-                $username,
-                $password
-            );
-        } catch (\Exception $exception) {
-            Log::error('IMAP OPEN ERROR: ' . $exception->getMessage() . PHP_EOL, [
-                'trace' => $exception
+            $this->client = $cm->make([
+                'host' => $host,
+                'port' => $port,
+                'encryption' => 'ssl',
+                'validate_cert' => true,
+                'username' => $username,
+                'password' => $password,
+                'protocol' => 'imap'
+            ]);
+        } catch (MaskNotFoundException $e) {
+            Log::error('IMAP OPEN ERROR: ' . $e->getMessage() . PHP_EOL, [
+                'trace' => $e
+            ]);
+            return false;
+        }
+        try {
+            $this->client = $this->client->connect();
+        } catch (AuthFailedException|ConnectionFailedException|ImapBadRequestException|ImapServerErrorException|ResponseException|RuntimeException $e) {
+            Log::error('IMAP OPEN ERROR: ' . $e->getMessage() . PHP_EOL, [
+                'trace' => $e
             ]);
             return false;
         }
@@ -60,108 +84,106 @@ class ImapSource
     }
 
     /**
-     * @return bool
+     * @param ImapFilterDto      $filter
+     * @param ImapConfigDto|null $config
+     *
+     * @return Collection
+     * @throws AuthFailedException
+     * @throws ConnectionFailedException
+     * @throws FolderFetchingException
+     * @throws GetMessagesFailedException
+     * @throws ImapBadRequestException
+     * @throws ImapServerErrorException
+     * @throws ResponseException
+     * @throws RuntimeException
      */
-    public function isOpen(): bool
-    {
-        return $this->stream;
-    }
-
-    /**
-     * @return void
-     */
-    public function close(): void
-    {
-        imap_close($this->stream);
-        $this->stream = false;
-    }
-
-    public function importByEmail(string $email): Collection
+    public function importByFilter(ImapFilterDto $filter, ImapConfigDto|null $config = null): Collection
     {
         $result = new Collection();
-
-        if (!$this->stream) {
+        try {
+            $this->client->checkConnection();
+        } catch (AuthFailedException|ConnectionFailedException|ImapBadRequestException|ImapServerErrorException|ResponseException|RuntimeException $e) {
+            Log::error('IMAP CHECK ERROR: ' . $e->getMessage() . PHP_EOL, [
+                'trace' => $e
+            ]);
             return $result;
         }
 
-        // Исходящие
-        $numbers = imap_search($this->stream, "TO $email");
-        foreach ($numbers as $number) {
-            $dto = $this->import($number);
-            $dto->from = $this->username;
-            $dto->to = $email;
-            $result->push($dto);
-        }
+        $folders = $this->client->getFolders($hierarchical = false);
 
-        // Входящие
-        $numbers = imap_search($this->stream, "FROM $email");
-        foreach ($numbers as $number) {
-            $dto = $this->import($number);
-            $dto->from = $email;
-            $dto->to = $this->username;
-            $result->push($dto);
+        /** @var Folder $folder */
+        foreach ($folders as $folder) {
+            // Входящие
+            $query = $folder->messages()->from($filter->email)->since($filter->since);
+            if (!empty($filter->before)) {
+                $query->before($filter->before);
+            }
+            $messages = $query->get();
+            /** @var Message $message */
+            foreach ($messages as $message) {
+                $dto = $this->importMessage($message);
+                $dto->from = $filter->email;
+                $dto->to = $this->username;
+                $dto->attachments = $this->importAttachments($message, $config->pathToAttachments ?? null);
+                $result->push($dto);
+            }
+            // Исходящие
+            $query = $folder->messages()->to($filter->email)->since($filter->since);
+            if (!empty($filter->before)) {
+                $query->before($filter->before);
+            }
+            $messages = $query->get();
+            /** @var Message $message */
+            foreach ($messages as $message) {
+                $dto = $this->importMessage($message);
+                $dto->from = $this->username;
+                $dto->to = $filter->email;
+                $dto->attachments = $this->importAttachments($message, $config->pathToAttachments ?? null);
+                $result->push($dto);
+            }
         }
 
         return $result;
     }
 
-    private function import(int $number): ImapImportDto
+    /**
+     * Импорт сообщения
+     *
+     * @param Message $message
+     *
+     * @return ImapImportDto
+     */
+    private function importMessage(Message $message): ImapImportDto
     {
         $dto = new ImapImportDto();
-
-        $header = imap_headerinfo($this->stream, $number);
-        $date = $header->date ?? null;
-        if ($date) {
-            $dto->date = Carbon::parse($date);
-        }
-
-        $dto->subject = !empty($header->subject ?? null)
-            ? imap_utf8($header->subject)
-            : null;
-
-//        $structure = imap_fetchstructure($stream, $number);
-//        foreach (($structure->parts ?? []) as $section => $part) {
-//            $disposition = $part->disposition ?? null;
-//            if (empty($disposition)) {
-//                continue;
-//            }
-//            echo 'section = ' . $section . "\n";
-//            $body = imap_fetchbody($stream, $number, $section);
-//            $coding = $structure->parts[$section]->encoding ?? null;
-//            Log::info($disposition . PHP_EOL, [
-//                'body' => $body,
-//                'coding' => $coding,
-//                'decode' => $this->decode($body, $coding),
-//            ]);
-//            $body = $this->decode($body, $coding);
-//        }
-        $body = imap_body($this->stream, $number);
-        $dto->body = mb_convert_encoding($body, 'UTF-8', 'windows-1251');
-//            Log::info('BODY' . PHP_EOL . $body);
-
-//        if ($subject === 'Реквизиты') {
-//            $structure = imap_fetchstructure($stream, $number);
-//            Log::info('STRUCTURE' . PHP_EOL, [
-//                's' => $structure
-//            ]);
-//        }
-
+        $dto->id = $message->getMessageId()->toString();
+        $dto->date = $message->getDate()->toDate();
+        $dto->subject = $message->getSubject()->toString();
+        $dto->body = $message->getBodies()['html'] ?? null;
         return $dto;
     }
 
-    private function decode($body, int|null $coding)
+    /**
+     * @param Message     $message
+     * @param string|null $path
+     *
+     * @return Collection
+     */
+    private function importAttachments(Message $message, string|null $path): Collection
     {
-        if ($coding == 0) {
-            return imap_7bit($body);
-        } elseif ($coding == 1) {
-            return imap_8bit($body);
-        } elseif ($coding == 2) {
-            return imap_binary($body);
-        } elseif ($coding == 3) {
-            return imap_base64($body);
-        } elseif ($coding == 4) {
-            return imap_qprint($body);
+        $attachments = new Collection();
+        if (empty($path) || !$message->hasAttachments()) {
+            return $attachments;
         }
-        return $body;
+        Storage::makeDirectory($path);
+        foreach ($message->getAttachments() as $attachment) {
+            if (!$attachment->save(Storage::path($path))) {
+               continue;
+            }
+            $attachments->push(new ImapAttachmentDto(
+                $attachment->getName(), $path
+            ));
+        }
+        return $attachments;
     }
 }

@@ -4,6 +4,7 @@ namespace App\Crm\Modules\Deal\Service;
 
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Deal\Repository\DealMailRepository;
+use App\Jobs\Deal\DealMailJob;
 use Illuminate\Support\Collection;
 
 readonly class DealMailService
@@ -29,6 +30,7 @@ readonly class DealMailService
                 'items' => $this->repository->getByDealAndEmail($deal, $email)
             ]);
         }
+        DealMailJob::dispatch($deal, $emails);
         return $result;
     }
 

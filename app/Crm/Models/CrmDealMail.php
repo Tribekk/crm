@@ -10,6 +10,7 @@ use Illuminate\Support\Collection;
 
 /**
  * @property string                                 $id
+ * @property string                                 $mail_id                   ИД email
  * @property string                                 $crm_deal_id               ИД сделки
  * @property string                                 $from                      Отправитель
  * @property string                                 $to                        Получатель

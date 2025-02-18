@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('crm_deal_mails', function (Blueprint $table) {
             $table->uuid('id')->primary();
+            $table->string('mail_id');
             $table->timestamps();
             $table->uuid('crm_deal_id')->comment('ИД сделки');
             $table->foreign('crm_deal_id')->references('id')->on('crm_deals')->cascadeOnDelete();

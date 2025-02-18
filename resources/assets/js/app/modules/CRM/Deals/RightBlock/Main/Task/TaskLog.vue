@@ -73,5 +73,5 @@ export default {
 }
 </script>
 <style>
-@import "@/js/app/styles/tasks.scss";
+@import "@app/styles/tasks.scss";
 </style>

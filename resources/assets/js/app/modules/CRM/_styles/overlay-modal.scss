@@ -45,6 +45,7 @@ select {
 
 ::v-deep(.right-block) {
   background: rgb(var(--color-gray-50));
+  position: relative;
 
   .comment-block {
     background: rgb(var(--color-white));
@@ -75,33 +76,26 @@ select {
   .estimate-string-input {
     width: 6rem;
   }
+
+  .right-block-menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
 }
-
-
 
 .close-modal {
   position: fixed;
   top: 0;
-  right: 0;
+  right: 11px;
   width: 50px;
   height: 50px;
   text-align: center;
   cursor: pointer;
   transition: opacity 0.1s ease-in-out, opacity 0.1s ease-in-out;
+  z-index: 11;
 
   &:hover {
     opacity: .5;
-  }
-}
-
-.modal-body__scroll {
-  .close-modal {
-    position: fixed;
-    top: 0;
-    right: 11px;
-    width: 50px;
-    height: 50px;
-    text-align: center;
-    cursor: pointer;
   }
 }

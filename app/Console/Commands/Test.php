@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Jobs\TestJob;
 use Illuminate\Console\Command;
+use Modules\Imap\Source\ImapSource;
 
 class Test extends Command
 {
@@ -19,6 +20,5 @@ class Test extends Command
      */
     public function handle(): void
     {
-        TestJob::dispatch();
     }
 }

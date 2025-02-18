@@ -3,7 +3,7 @@
     <modal
       ref="dealModal"
       :clickOutside="false"
-      :leftClose="true"
+      :scrollable="false"
       class="no-padding"
       position="right"
       size="full"

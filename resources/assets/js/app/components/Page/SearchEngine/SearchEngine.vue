@@ -11,34 +11,34 @@
     </div>
     <div v-if="loaded" class="search-engine-result box mt-2 p-2">
       <button class="pi pi-times search-engine-closed" v-tooltip="'Закрыть'" @click="clear" />
-      <search-engine-item
-        v-for="item in deals"
-        @click="toDeal(item)"
-        class="cursor-pointer"
-        :value="item"
-      />
+      <router-link v-for="item in deals" :to="{name:'crm-deal', params: {id: item.id}}">
+        <search-engine-item
+          class="cursor-pointer"
+          :value="item"
+        />
+      </router-link>
       <div v-if="deals.length > 0" class="text-right">
         <button @click="allDeals" class="p-4 text-decoration-underline cursor-pointer">
           все сделки
         </button>
       </div>
-      <search-engine-item
-        v-for="item in companies"
-        @click="toCompany(item)"
-        class="cursor-pointer"
-        :value="item"
-      />
+      <router-link v-for="item in companies" :to="{name:'crm-company', params: {id: item.id}}">
+        <search-engine-item
+          class="cursor-pointer"
+          :value="item"
+        />
+      </router-link>
       <div v-if="companies.length > 0" class="text-right">
         <button @click="allCompanies" class="p-4 text-decoration-underline cursor-pointer">
           все компании
         </button>
       </div>
-      <search-engine-item
-        v-for="item in tasks"
-        @click="toTask(item)"
-        class="cursor-pointer"
-        :value="item"
-      />
+      <router-link v-for="item in tasks" :to="{name:'task', params: {id: item.id}}">
+        <search-engine-item
+          class="cursor-pointer"
+          :value="item"
+        />
+      </router-link>
       <div v-if="tasks.length > 0" class="text-right">
         <button @click="allTasks" class="p-4 text-decoration-underline cursor-pointer">
           все задачи
@@ -101,24 +101,12 @@ export default {
       this.loaded = false;
       document.body.classList.remove('no-scroll')
     },
-    toDeal(item) {
-      this.$router.push({name: 'crm-deal', params: {id: item.id}})
-      this.clear();
-    },
     allDeals() {
       this.$router.push({name: 'crm-deals', query: {search: this.text.trim() }})
       this.clear();
     },
-    toCompany(item) {
-      this.$router.push({name: 'crm-company', params: {id: item.id}})
-      this.clear();
-    },
     allCompanies() {
       this.$router.push({name: 'crm-companies', query: {search: this.text.trim() }})
-      this.clear();
-    },
-    toTask(item) {
-      this.$router.push({name: 'task', params: {id: item.id}})
       this.clear();
     },
     allTasks() {

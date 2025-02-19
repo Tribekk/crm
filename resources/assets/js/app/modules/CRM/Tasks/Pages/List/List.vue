@@ -35,7 +35,10 @@
             {{ task.dealTitle }}
           </div>
         </div>
-        <div class="mt-4 overflow-hidden alert alert-secondary">
+        <div class="mt-4 text-sm text-gray-400" v-tooltip="'Автор'">
+          {{ task.author.fio }}:
+        </div>
+        <div class="mt-1 overflow-hidden alert alert-secondary">
           {{ task.message | moreTextFilter }}
         </div>
         <div class="mt-4 flex justify-space-between">

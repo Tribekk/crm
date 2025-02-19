@@ -1,15 +1,30 @@
 <template>
   <div>
+    <div v-if="mails.length === 0" class="alert alert-secondary">
+      Электронных сообщений с адресатом <b>{{ value }}</b> не обнаружено
+    </div>
     <div
       v-for="mail in mails"
-      class="flex"
+      class="flex mt-4"
       :class="{'justify-end': mail.to === value}"
     >
       <div class="mail-item" :class="{'mail-item-to': mail.to === value}">
         <div class="mail-item-body p-4">
           <b>{{ mail.subject }}</b>
           <hr class="my-2"/>
-          {{ mail.body }}
+          <div v-html="mail.body" />
+          <template v-if="mail.attachments.length > 0">
+            <hr class="my-2"/>
+            <div class="flex items-center">
+              <button
+                v-for="attachment in mail.attachments"
+                @click="download(attachment)"
+                class="btn btn-sm btn-link p-0 text-decoration-underline mr-2"
+              >
+                {{ attachment.title }}
+              </button>
+            </div>
+          </template>
         </div>
         <div class="mail-item-date text-right p-1 text-sm text-gray-400">
           {{ mail.date | dateTimeFilterAwesome }}
@@ -21,6 +36,7 @@
 <script>
 import {mapGetters} from "vuex";
 import {dateTimeFilterAwesome} from "@app/util/filters";
+import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "RightBlockMail",
@@ -32,6 +48,7 @@ export default {
   },
   computed: {
     ...mapGetters({
+      deal: 'deal/deal',
       dealMails: 'deal/dealMails',
     }),
     mails() {
@@ -43,22 +60,37 @@ export default {
   },
   filters: {
     dateTimeFilterAwesome
-  }
+  },
+  methods: {
+    download(attachment) {
+      CrmService.downloadDealMailAttachment(this.deal.id, attachment);
+    },
+  },
 }
 </script>
 
 <style lang="scss">
 .mail-item {
-  max-width: 45%;
+  max-width: 75%;
   .mail-item-body {
     background: rgb(var(--color-white));
     border-radius: 16px;
+    * {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: rgb(var(--color-black));
+    }
   }
 
   &.mail-item-to {
     .mail-item-body {
       background: rgb(var(--color-primary));
       color: rgb(var(--color-white));
+      * {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: rgb(var(--color-white));
+      }
     }
   }
 }

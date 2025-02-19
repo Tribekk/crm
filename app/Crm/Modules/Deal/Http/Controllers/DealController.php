@@ -4,6 +4,7 @@ namespace App\Crm\Modules\Deal\Http\Controllers;
 
 use App\Core\Http\Resources\ArrayBasedResource;
 use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmDealMailAttachment;
 use App\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsFromCloudRequest;
 use App\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsRequest;
@@ -14,6 +15,7 @@ use App\Crm\Modules\Deal\Http\Requests\Deal\DeleteAttachmentsRequest;
 use App\Crm\Modules\Deal\Http\Requests\Deal\SaveDealRequest;
 use App\Crm\Modules\Deal\Http\Resources\AttachmentResource;
 use App\Crm\Modules\Deal\Http\Resources\DealFullResource;
+use App\Crm\Modules\Deal\Http\Resources\DealMailCollectionResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Crm\Modules\Deal\Http\Resources\RelatedDealResource;
 use App\Crm\Modules\Deal\Repository\DealRepository;
@@ -27,6 +29,7 @@ use App\Modules\Tasks\Repository\TaskRawRepository;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class DealController extends Controller
 {
@@ -58,7 +61,12 @@ class DealController extends Controller
 
     public function mails(CrmDeal $deal, DealMailService $service): JsonResponse
     {
-        return ApiResponse::success($service->getMails($deal));
+        return ApiResponse::success(DealMailCollectionResource::collection($service->getMails($deal)));
+    }
+
+    public function downloadMailAttachment(CrmDeal $deal, CrmDealMailAttachment $attachment): BinaryFileResponse
+    {
+        return ApiResponse::download(Storage::disk('local')->path($attachment->path));
     }
 
     public function show(CrmDeal $deal): JsonResponse

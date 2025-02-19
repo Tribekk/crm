@@ -162,7 +162,6 @@ import {priceFilter} from "@app/util/filters";
 import {format, parseISO} from "date-fns";
 import BankLogo from "@app/components/_ui/BankLogo.vue";
 import {getBankName} from "@/js/api/Enums/BankSlugEnum";
-import {Centrifuge} from "centrifuge";
 
 export default {
   name: "YoFinSection",
@@ -256,20 +255,6 @@ export default {
     },
     moreCollapse() {
       this.bankStatusesMore = null;
-    },
-    centrifuge() {
-      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
-      const centrifuge = new Centrifuge(endpoint, {
-        token: this.deal.tokenPublic
-      })
-      const privateChannel = centrifuge.newSubscription(`yobox:deal-${this.dealId}`, {
-        token: this.deal.tokenPrivate
-      })
-      privateChannel.subscribe()
-      privateChannel.on('publication', ({data}) => {
-        this.$store.dispatch('broadcastProcess', data);
-      });
-      centrifuge.connect();
     },
   },
   watch: {

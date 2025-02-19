@@ -132,6 +132,15 @@
             {{ task.timeSpentString || '-' }}
           </div>
         </div>
+        <template v-if="isFinished && $store.getters['user/hasPermission']('task.hasError')">
+          <div class="col-span-1 text-gray-400">Отметка об ошибке</div>
+          <div class="col-span-2">
+            <yo-checkbox
+              v-model="task.hasError"
+              @input="hasErrorOnChange"
+            />
+          </div>
+        </template>
       </div>
     </div>
   </div>
@@ -172,6 +181,9 @@ export default {
       taskTypes: 'tasks/types',
       assignableUsers: 'tasks/assignableUsers',
     }),
+    isFinished() {
+      return this.task.status === TaskStatus.FINISHED.id;
+    },
   },
   methods: {
     ...mapActions({
@@ -188,6 +200,13 @@ export default {
     },
     estimateStringOnChange() {
       return TaskService.changeEstimate(this.task.id, {estimateString: this.task.estimateString}).then(() => {
+        this.$emit('change')
+      }).catch(e => {
+        handleRequestException(e, this.$toast, true)
+      })
+    },
+    hasErrorOnChange() {
+      return TaskService.changeHasError(this.task.id, {hasError: this.task.hasError}).then(() => {
         this.$emit('change')
       }).catch(e => {
         handleRequestException(e, this.$toast, true)

@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Comments\AddCommentDto;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Dto\Request\ReturnTask\ReturnTaskDto;
@@ -13,6 +14,7 @@ use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskCommentAdded;
 use App\Modules\Tasks\Events\TaskCreated;
 use App\Modules\Tasks\Events\TaskEstimateChanged;
+use App\Modules\Tasks\Events\TaskHasErrorChanged;
 use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskReturned;
 use App\Modules\Tasks\Events\TaskStatusChanged;
@@ -107,6 +109,13 @@ class TasksService
         $task->stackEvent(new TaskEstimateChanged($task, $dto));
 
         $this->taskRepository->changeEstimate($task, $dto);
+        $this->sendNotifications($task);
+    }
+
+    public function changeHasError(Task $task, ChangeHasErrorDto $dto): void
+    {
+        $task->stackEvent(new TaskHasErrorChanged($task, $dto));
+        $this->taskRepository->changeHasError($task, $dto);
         $this->sendNotifications($task);
     }
 

@@ -191,6 +191,12 @@ export default {
           value: 'closed24',
           type: 'checkbox',
         },
+        responsible: {
+          label: 'Исполнитель',
+          value: 'responsible',
+          type: 'multiselect',
+          options: this.assignableUsers,
+        },
       }
 
       if (this.isListView) {

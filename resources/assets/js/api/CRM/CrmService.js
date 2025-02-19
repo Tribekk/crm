@@ -51,6 +51,11 @@ export default class CrmService {
     })
   }
 
+  static async downloadDealMailAttachment(dealId, attachment) {
+    const url = `crm/v1/deal/${dealId}/mails/attachment/${attachment.id}?t=${Date.now()}`;
+    return Server.download(url, attachment.title);
+  }
+
   static async updateDeal(dealId, data) {
     return await Server.patch(`crm/v1/deal/${dealId}`, data).then((response) => {
       return Promise.resolve(response.data.data);

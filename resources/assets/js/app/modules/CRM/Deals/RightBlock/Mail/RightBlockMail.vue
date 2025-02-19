@@ -13,6 +13,18 @@
           <b>{{ mail.subject }}</b>
           <hr class="my-2"/>
           <div v-html="mail.body" />
+          <template v-if="mail.attachments.length > 0">
+            <hr class="my-2"/>
+            <div class="flex items-center">
+              <button
+                v-for="attachment in mail.attachments"
+                @click="download(attachment)"
+                class="btn btn-sm btn-link p-0 text-decoration-underline mr-2"
+              >
+                {{ attachment.title }}
+              </button>
+            </div>
+          </template>
         </div>
         <div class="mail-item-date text-right p-1 text-sm text-gray-400">
           {{ mail.date | dateTimeFilterAwesome }}
@@ -24,6 +36,7 @@
 <script>
 import {mapGetters} from "vuex";
 import {dateTimeFilterAwesome} from "@app/util/filters";
+import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "RightBlockMail",
@@ -35,6 +48,7 @@ export default {
   },
   computed: {
     ...mapGetters({
+      deal: 'deal/deal',
       dealMails: 'deal/dealMails',
     }),
     mails() {
@@ -46,7 +60,12 @@ export default {
   },
   filters: {
     dateTimeFilterAwesome
-  }
+  },
+  methods: {
+    download(attachment) {
+      CrmService.downloadDealMailAttachment(this.deal.id, attachment);
+    },
+  },
 }
 </script>
 

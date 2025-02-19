@@ -60,6 +60,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('history', [DealController::class, 'getHistory'])->name('history');
             Route::get('statistics', [DealController::class, 'statistics'])->name('statistics');
             Route::get('mails', [DealController::class, 'mails'])->name('mails');
+            Route::get('mails/attachment/{attachment}', [DealController::class, 'downloadMailAttachment'])->name('download-mail-attachment');
             Route::post('state', [DealController::class, 'changeState'])->name('change-state');
             Route::post('comment', [DealController::class, 'addComment'])->name('add-comment');
             Route::post('task', [DealController::class, 'createTask'])->name('create-task');

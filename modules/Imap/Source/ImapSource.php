@@ -180,8 +180,9 @@ class ImapSource
             if (!$attachment->save(Storage::path($path))) {
                continue;
             }
+            $name = $attachment->getName();
             $attachments->push(new ImapAttachmentDto(
-                $attachment->getName(), $path
+                $name, "$path/$name"
             ));
         }
         return $attachments;

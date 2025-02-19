@@ -26,6 +26,7 @@ import InfoBlock from "./InfoBlock/InfoBlock.vue";
 import RightBlock from "./RightBlock/RightBlock.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
+import {Centrifuge} from "centrifuge";
 
 export default {
   name: "Deal",
@@ -92,6 +93,20 @@ export default {
         this.$router.push({name: 'crm-deal-board', params: {id: this.boardId}})
       }
     },
+    centrifuge() {
+      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
+      const centrifuge = new Centrifuge(endpoint, {
+        token: this.deal.tokenPublic
+      })
+      const privateChannel = centrifuge.newSubscription(`yobox:deal-${this.dealId}`, {
+        token: this.deal.tokenPrivate
+      })
+      privateChannel.subscribe()
+      privateChannel.on('publication', ({data}) => {
+        this.$store.dispatch('broadcastProcess', data);
+      });
+      centrifuge.connect();
+    },
   },
   beforeDestroy() {
     this.resetStore()
@@ -104,6 +119,7 @@ export default {
           await this.loadDeal(dealId)
           await this.loadDealMails(dealId)
           await this.loadBoard(this.boardId)
+          this.centrifuge();
         }
       }
     }

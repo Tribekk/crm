@@ -5,6 +5,7 @@ namespace App\Jobs\Deal;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealMail;
 use App\Crm\Models\CrmDealMailAttachment;
+use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -17,6 +18,8 @@ use Modules\Imap\Source\Dto\ImapConfigDto;
 use Modules\Imap\Source\Dto\ImapFilterDto;
 use Modules\Imap\Source\Dto\ImapImportDto;
 use Modules\Imap\Source\ImapSource;
+use Opekunov\Centrifugo\Centrifugo;
+use Throwable;
 use Webklex\PHPIMAP\Exceptions\AuthFailedException;
 use Webklex\PHPIMAP\Exceptions\ConnectionFailedException;
 use Webklex\PHPIMAP\Exceptions\FolderFetchingException;
@@ -29,6 +32,10 @@ use Webklex\PHPIMAP\Exceptions\RuntimeException;
 class DealMailJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public $timeout = 1800;
+
+    private bool $isCreate = false;
 
     /**
      * Create a new job instance.
@@ -45,6 +52,7 @@ class DealMailJob implements ShouldQueue
      */
     public function handle(): void
     {
+        ini_set('max_execution_time', 1800);
         $manager = $this->deal->manager;
         if (empty($manager->mailSetting ?? null)) {
             return;
@@ -59,7 +67,12 @@ class DealMailJob implements ShouldQueue
             'dealId' => $this->deal->id,
             'emails' => $this->emails,
         ]);
-        $this->import($source);
+        // $this->import($source);
+        if ($this->isCreate) {
+            $this->publish();
+        }
+        sleep(10);
+        $this->publish();
     }
 
     /**
@@ -129,6 +142,37 @@ class DealMailJob implements ShouldQueue
                     ]);
                 }
             }
+            $this->isCreate = true;
         }
+    }
+
+    /**
+     * Отправка сокета
+     *
+     * @return void
+     */
+    private function publish(): void
+    {
+        try {
+            $centrifugo = new Centrifugo();
+            $centrifugo->publish("yobox:deal-{$this->deal->id}", ['action' => 'deal/loadDealAttachments']);
+            Log::error("Отправлен ws: yobox:deal-{$this->deal->id}" . PHP_EOL);
+        } catch (Throwable $exception) {
+            Log::error("Ошибка отправки ws: yobox:deal-{$this->deal->id}" . PHP_EOL . $exception->getMessage(), [
+                'exception' => $exception
+            ]);
+        }
+    }
+
+    /**
+     * @param Exception|null $e
+     *
+     * @return void
+     */
+    public function failed(Exception $e = null): void
+    {
+        Log::error('[DealMailJob] FAILED: ' . $e->getMessage() . PHP_EOL, [
+            'e' => $e
+        ]);
     }
 }

@@ -45,6 +45,24 @@
           </div>
         </div>
         <div class="col-span-3"></div>
+        <div :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}" class="col-span-1">
+          Оценка
+        </div>
+        <div class="col-span-2">
+          <div class="w-full border-b-0">
+            <yo-select
+              v-model="task.estimateString"
+              :hasErrors="!task.estimateString"
+              :list="estimateStringList"
+              option-key="title"
+              value-key="value"
+              @change="estimateStringOnChange"
+            />
+            <div v-if="!task.estimateString" class="error_text text-right">
+              Необходимо оценить задачу
+            </div>
+          </div>
+        </div>
         <div class="col-span-1 text-gray-400">Исполнитель</div>
         <div class="col-span-2">
           <div v-if="task.estimateString" class="w-full">
@@ -106,24 +124,6 @@
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ TaskStatus.from(task.status).getTitle() }}
-          </div>
-        </div>
-        <div :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}" class="col-span-1">
-          Оценка
-        </div>
-        <div class="col-span-2">
-          <div class="w-full border-b-0">
-            <yo-select
-              v-model="task.estimateString"
-              :hasErrors="!task.estimateString"
-              :list="estimateStringList"
-              option-key="title"
-              value-key="value"
-              @change="estimateStringOnChange"
-            />
-            <div v-if="!task.estimateString" class="error_text text-right">
-              Необходимо оценить задачу
-            </div>
           </div>
         </div>
         <div class="col-span-1 text-gray-400">Затраченное время</div>

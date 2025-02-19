@@ -32,7 +32,9 @@ class DealMailResource extends JsonResource
      */
     private function parseBody(string $body): string
     {
+        $body = str_replace("\r\n", " ", $body);
+        $body = preg_replace('/[\s]{2,}/', ' ', $body);
         $body = preg_replace('/<style\b[^>]*>.*?<\/style>/si', '', $body);
-        return preg_replace('/<([a-z][a-z0-9]*)[^>]*?(\/?)>/i', '<$1$2>', $body);
+        return preg_replace('/\s+(style|class)="[^"]*"/i', '', $body);
     }
 }

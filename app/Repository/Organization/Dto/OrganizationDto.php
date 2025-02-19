@@ -11,4 +11,5 @@ class OrganizationDto
     public string $ogrn;
     public string|null $entityId = null;
     public int $vat = 0;
+    public array $profileTypes = [];
 }

@@ -50,6 +50,7 @@ class OrganizationResource extends JsonResource
             'accountantLastName' => $this->organization->entity->accountant->person->last_name ?? null,
             'accountantMiddleName' => $this->organization->entity->accountant->person->middle_name ?? null,
             'accountantPosition' => $this->organization->entity->accountant->position ?? null,
+            'profileTypes' => $this->organization->profile_types,
         ];
     }
 }

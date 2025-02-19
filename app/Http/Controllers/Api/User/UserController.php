@@ -245,7 +245,7 @@ final class UserController
      */
     public function getPermissionByUser(User $user): JsonResponse
     {
-        $data['roles'] = $user->roles()->get()->pluck('name');
+        $data['roles'] = $user->roles()->get()->pluck('id');
 
         $data['permissions'] = $user->getAllPermissions()->pluck('name');
         return ApiResponse::success($data);
@@ -261,7 +261,7 @@ final class UserController
      */
     public function updatePermissionUser(User $user, UpdateUserPermissionRequest $request): JsonResponse
     {
-        $user->syncRoles($request->roles);
+        $user->roles()->sync($request->roles);
         $user->syncPermissions($request->permissions);
 
         $data['roles'] = $user->roles()->get()->pluck('name');

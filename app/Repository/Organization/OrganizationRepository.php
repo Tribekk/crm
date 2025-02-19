@@ -28,6 +28,7 @@ class OrganizationRepository extends BaseAbstract
         $organization->inn = $organization->entity->inn;
         $organization->ogrn = $organization->entity->ogrn;
         $organization->vat = $dto->vat;
+        $organization->profile_types = $dto->profileTypes;
         $organization->save();
 
         return $organization;
@@ -39,6 +40,7 @@ class OrganizationRepository extends BaseAbstract
         $organization->inn = $organization->entity->inn ?? $organization->inn;
         $organization->ogrn = $organization->entity->ogrn ?? $organization->ogrn;
         $organization->vat = $dto->vat;
+        $organization->profile_types = $dto->profileTypes;
         $organization->save();
         return $organization;
     }

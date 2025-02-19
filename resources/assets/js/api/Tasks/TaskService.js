@@ -33,6 +33,12 @@ export default class TaskService {
     })
   }
 
+  static async changeHasError(taskId, data) {
+    return await Server.patch(`task/${taskId}/has-error`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async getTask(id) {
     return await Server.get(`task/${id}`).then(response => {
       return Promise.resolve(response.data.data);

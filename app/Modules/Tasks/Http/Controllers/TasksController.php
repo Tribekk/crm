@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Http\Requests\ChangeEstimateRequest;
+use App\Modules\Tasks\Http\Requests\ChangeHasErrorRequest;
 use App\Modules\Tasks\Http\Requests\ChangeResponsibleUserRequest;
 use App\Modules\Tasks\Http\Requests\ChangeTaskTypeRequest;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
@@ -121,6 +122,16 @@ class TasksController extends Controller
     {
         $service->changeEstimate($task, $request->transform());
 
+        return ApiResponse::success();
+    }
+
+    public function changeHasError(
+        Task                  $task,
+        TasksService          $service,
+        ChangeHasErrorRequest $request,
+    ): JsonResponse
+    {
+        $service->changeHasError($task, $request->transform());
         return ApiResponse::success();
     }
 

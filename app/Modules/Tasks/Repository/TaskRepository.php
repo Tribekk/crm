@@ -5,6 +5,7 @@ namespace App\Modules\Tasks\Repository;
 use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Enums\TaskStatus;
@@ -61,6 +62,12 @@ class TaskRepository extends BaseAbstract
     public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
     {
         $task->estimate_in_minutes = $dto->estimateInMinutes;
+        $task->save();
+    }
+
+    public function changeHasError(Task $task, ChangeHasErrorDto $dto): void
+    {
+        $task->has_error = $dto->hasError;
         $task->save();
     }
 

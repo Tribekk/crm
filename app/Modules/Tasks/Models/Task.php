@@ -40,6 +40,7 @@ use Illuminate\Support\Collection;
  * @property Carbon                       $updated_at
  * @property ?int                         $estimate_in_minutes           Оценка задачи в минутах
  * @property array                        $user_chain                    Пользователи, которые участвуют в работе с задачей
+ * @property bool                         $has_error                     Признак: есть ошибка
  *
  * @property string                       $taskable_id
  * @property string                       $taskable_type
@@ -71,6 +72,7 @@ class Task extends Model implements HistoryRecordInterface
         'start_date' => 'datetime',
         'responsible_date' => 'datetime',
         'user_chain' => 'array',
+        'has_error' => 'bool',
     ];
 
     protected static function newFactory(): Factory

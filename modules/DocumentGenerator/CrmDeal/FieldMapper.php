@@ -118,15 +118,15 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::CUSTOMER_BANK_CORRESPONDENT_ACCOUNT->value => $this->deal->customer->bank_correspondent_account ?? '',
 
             /** Комиссия */
-            FieldEnum::DEAL_COMMISSION_BUDGET->value => $this->deal->commission->budget ? number_format($this->deal->commission->budget, 2, '.', '') : '',
+            FieldEnum::DEAL_COMMISSION_BUDGET->value => $this->deal->commission->budget ? number_format($this->deal->commission->budget, 2, '.', ' ') : '',
             FieldEnum::DEAL_COMMISSION_BUDGET_TEXT->value => $this->deal->commission->budget ? FormatterHelper::sumToText($this->deal->commission->budget) : '',
-            FieldEnum::DEAL_COMMISSION_VAT->value => $this->deal->commission->vat ? number_format($this->deal->commission->vat, 0, '.', '') : '',
-            FieldEnum::DEAL_COMMISSION_VAT_SUM->value => $this->deal->commission->vat_sum ? number_format($this->deal->commission->vat_sum, 2, '.', '') : '',
+            FieldEnum::DEAL_COMMISSION_VAT->value => $this->deal->commission->vat ? number_format($this->deal->commission->vat, 0, '.', ' ') : '',
+            FieldEnum::DEAL_COMMISSION_VAT_SUM->value => $this->deal->commission->vat_sum ? number_format($this->deal->commission->vat_sum, 2, '.', ' ') : '',
             FieldEnum::DEAL_COMMISSION_VAT_SUM_TEXT->value => $this->deal->commission->vat_sum ? FormatterHelper::sumToText($this->deal->commission->vat_sum) : '',
-            FieldEnum::DEAL_COMMISSION_PRICE->value => $this->deal->commission->price ? number_format($this->deal->commission->price, 2, '.', '') : '',
+            FieldEnum::DEAL_COMMISSION_PRICE->value => $this->deal->commission->price ? number_format($this->deal->commission->price, 2, '.', ' ') : '',
 
             /** Данные по сделке */
-            FieldEnum::EXEC_SUM->value => $this->deal->exec_sum ? number_format($this->deal->exec_sum, 2, '.', '') : '',
+            FieldEnum::EXEC_SUM->value => $this->deal->exec_sum ? number_format($this->deal->exec_sum, 2, '.', ' ') : '',
             FieldEnum::EXEC_SUM_TEXT->value => $this->deal->exec_sum ? FormatterHelper::sumToText($this->deal->exec_sum) : '',
             FieldEnum::WARRANTY_END_DATE->value => $this->deal->warranty_end_date ? $this->deal->warranty_end_date->format('d.m.Y') : '',
             FieldEnum::PROCUREMENT_OBJECT->value => $this->deal->procurement_object ?? '',

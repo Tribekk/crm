@@ -18,6 +18,7 @@ class PermissionsSeeder extends Seeder
     {
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
+        Permission::firstOrCreate(['name' => 'task.hasError', 'section' => 'Задачи']);
         Permission::firstOrCreate(['name' => 'broker.read', 'section' => 'Интеграции']);
         Permission::firstOrCreate(['name' => 'analytic.read', 'section' => 'Аналитика']);
         Permission::firstOrCreate(['name' => 'user.read', 'section' => 'Пользователи']);

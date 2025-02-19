@@ -95,6 +95,7 @@ class TaskListRepository extends RawAbstract
                 tasks.status,
                 tasks.planned_date as "plannedDate",
                 tasks.created_at as "createdDate",
+                tasks.start_date as "startDate",
                 tasks.finish_date as "finishDate",
                 tasks.responsible_date as "responsibleDate",
                 tasks.has_error as "hasError",

@@ -14,31 +14,77 @@ class TaskRawItemResource extends JsonResource
     public function toArray(Request $request): array
     {
         $resource = ArrayDotBasedConverter::convertItem($this->resource);
+        $resource['timeSpentInSeconds'] = $this->timeSpentInSeconds($resource);
+        $resource['timeSpentString'] = $this->timeSpentString($resource);
+        // Просрочена ли задача по таймеру
+        $resource['isOverdue'] = $this->isOverdue($resource);
+        // Осталось мало времени для выполнения задачи по таймеру
+        $resource['isLittle'] = $this->isLittle($resource);
+        // Укладывается ли в 24 часа
+        $resource['isClosed24'] = $this->isClosed24($resource);
+        return $resource;
+    }
 
-        if (array_key_exists('timeSpentInSeconds', $resource)) {
-            $resource['timeSpentInSeconds'] = (int)$resource['timeSpentInSeconds'];
-            $resource['timeSpentString'] = (new EstimateParser())->toString($resource['timeSpentInSeconds']);
+    /**
+     * @param $resource
+     *
+     * @return int|null
+     */
+    private function timeSpentInSeconds($resource): int|null
+    {
+        return empty($resource['timeSpentInSeconds'] ?? null) ? (int)$resource['timeSpentInSeconds'] : null;
+    }
+
+    /**
+     * @param $resource
+     *
+     * @return int|null
+     */
+    private function timeSpentString($resource): int|null
+    {
+        if (empty($resource['timeSpentInSeconds'] ?? null)) {
+            return null;
         }
+        return (new EstimateParser())->toString($resource['timeSpentInSeconds']);
+    }
 
-        $resource['isOverdue'] = false;
-        $resource['isLittle'] = false;
-        if (
-            !empty($resource['timeSpentInSeconds'] ?? null)
-            && !empty($resource['estimateInMinutes']) ?? null
-        ) {
-            // Просрочена ли задача по таймеру
-            $resource['isOverdue'] = (int)$resource['estimateInMinutes'] * 60 < $resource['timeSpentInSeconds'];
-            // Осталось мало времени для выполнения задачи по таймеру
-            $resource['isLittle'] = !$resource['isOverdue']
-                && $resource['status'] !== TaskStatus::FINISHED->value
-                && ($resource['timeSpentInSeconds'] / ((int)$resource['estimateInMinutes'] * 60)) > 0.9;
+    /**
+     * @param $resource
+     *
+     * @return bool
+     */
+    private function isOverdue($resource): bool
+    {
+        if (empty($resource['timeSpentInSeconds'] ?? null) || empty($resource['estimateInMinutes']) ?? null) {
+            return false;
         }
+        return (int)$resource['estimateInMinutes'] * 60 < $resource['timeSpentInSeconds'];
+    }
 
+    /**
+     * @param $resource
+     *
+     * @return bool
+     */
+    private function isLittle($resource): bool
+    {
+        if (empty($resource['timeSpentInSeconds'] ?? null) || empty($resource['estimateInMinutes']) ?? null) {
+            return false;
+        }
+        return !$resource['isOverdue']
+            && $resource['status'] !== TaskStatus::FINISHED->value
+            && ($resource['timeSpentInSeconds'] / ((int)$resource['estimateInMinutes'] * 60)) > 0.9;
+    }
+
+    /**
+     * @param $resource
+     *
+     * @return bool
+     */
+    private function isClosed24($resource): bool
+    {
         $finishDate = $resource['finishDate'] ? Carbon::parse($resource['finishDate']) : Carbon::now();
         $responsibleDate = $resource['responsibleDate'] ? Carbon::parse($resource['responsibleDate']) : null;
-        $resource['isClosed24'] = empty($responsibleDate) || $finishDate->diffInHours($responsibleDate) < 24;
-        $resource['isClosed24t'] = empty($responsibleDate) ? null : $finishDate->diffInHours($responsibleDate);
-
-        return $resource;
+        return empty($responsibleDate) || $finishDate->diffInHours($responsibleDate) < 24;
     }
 }

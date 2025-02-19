@@ -18,17 +18,24 @@
               {{ task.status === TaskStatus.FINISHED.id ? getFinishDateDuration(task) : getPlannedDateDuration(task) }}
             </div>
           </div>
-          <div class="flex">
+          <div class="flex items-center">
             <task-status-badge :status="task.status"/>
-            <div
-              v-if="isTaskNonViewed(task.id)"
-              class="badge badge-info"
-            >
+            <div v-if="isTaskNonViewed(task.id)" class="badge badge-info">
               Не просмотрено
             </div>
           </div>
         </div>
-        <div class="mt-4 overflow-hidden">
+        <div class="mt-4 flex items-center gap-4">
+          <div v-if="!!task.companyTitle" v-tooltip="'Компания'" class="mt-2 flex items-center">
+            <i class="pi pi-building mr-2" />
+            {{ task.companyTitle }}
+          </div>
+          <div v-if="!!task.dealTitle" v-tooltip="'Сделка'" class="mt-2 flex items-center">
+            <i class="pi pi-briefcase mr-2" />
+            {{ task.dealTitle }}
+          </div>
+        </div>
+        <div class="mt-4 overflow-hidden alert alert-secondary">
           {{ task.message | moreTextFilter }}
         </div>
         <div class="mt-4 flex justify-space-between">
@@ -39,13 +46,20 @@
           </div>
         </div>
         <div class="flex justify-space-between">
+          <div :class="getPlannedDateStyle(task)">
+            <span>
+              Поставлена: {{ task.responsibleDate | dateTimeFilter }}
+            </span>
+          </div>
+        </div>
+        <div class="flex justify-space-between">
           <div v-if="task.status === TaskStatus.FINISHED.id" :class="getPlannedDateStyle(task)">
             <span>
               Выполнена: {{ task.finishDate | dateTimeFilter }}
             </span>
           </div>
         </div>
-        <div class="mt-4 flex justify-space-between">
+        <div class="flex justify-space-between">
           <div class="text-gray-400">
             <span>
               Исполнитель: {{ task.responsibleUser.fio }}

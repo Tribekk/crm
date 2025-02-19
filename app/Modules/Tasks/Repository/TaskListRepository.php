@@ -20,10 +20,10 @@ class TaskListRepository extends RawAbstract
                 });
             })
             ->when($criteria->filter->isActive ?? false, function (Builder $builder) use ($criteria) {
-                $builder->whereNot('status', TaskStatus::FINISHED);
+                $builder->whereNot('tasks.status', TaskStatus::FINISHED);
             })
             ->when($criteria->filter->isClosed ?? false, function (Builder $builder) use ($criteria) {
-                $builder->where('status', TaskStatus::FINISHED);
+                $builder->where('tasks.status', TaskStatus::FINISHED);
             })
             ->when($criteria->filter->responsibleId, function (Builder $builder) use ($criteria) {
                 $builder->where('responsible_users.id', $criteria->filter->responsibleId);
@@ -108,9 +108,14 @@ class TaskListRepository extends RawAbstract
                         (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END)
                         - task_work_logs.started_at
                     ))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
-                ) AS "timeSpentInSeconds"
+                ) AS "timeSpentInSeconds",
+                deals.title as "dealTitle",
+                companies.short_name as "companyTitle"
                 '
             )
+            ->leftJoin('crm_deals as deals', 'deals.id', '=', 'tasks.taskable_id')
+            ->leftJoin('crm_companies', 'crm_companies.id', '=', 'deals.company_id')
+            ->leftJoin('entities as companies', 'companies.id', '=', 'crm_companies.entity_id')
             ->leftJoin('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
             ->leftJoin('users as authors', 'authors.id', '=', 'tasks.author_id')
             ->join('task_types', 'task_types.id', '=', 'tasks.type_id');

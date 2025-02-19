@@ -55,6 +55,10 @@ class DealMailJob implements ShouldQueue
             $manager->email,
             $manager->mailSetting->password
         );
+        Log::debug('[DealMailJob] start' . PHP_EOL, [
+            'dealId' => $this->deal->id,
+            'emails' => $this->emails,
+        ]);
         $this->import($source);
     }
 
@@ -106,6 +110,12 @@ class DealMailJob implements ShouldQueue
                 'subject' => $item->subject,
                 'body' => $item->body,
             ]);
+            Log::debug('[DealMailJob] save mail' . PHP_EOL, [
+                'date' => $item->date,
+                'from' => $item->from,
+                'to' => $item->to,
+                'subject' => $item->subject,
+            ]);
             if ($item->attachments->isNotEmpty()) {
                 /** @var ImapAttachmentDto $attachment */
                 foreach ($item->attachments as $attachment) {
@@ -113,6 +123,9 @@ class DealMailJob implements ShouldQueue
                         'crm_deal_mail_id' => $mail->id,
                         'title' => $attachment->title,
                         'path' => $attachment->path,
+                    ]);
+                    Log::debug('[DealMailJob] save attachment' . PHP_EOL, [
+                        'title' => $attachment->title,
                     ]);
                 }
             }

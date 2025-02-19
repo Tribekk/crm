@@ -3,8 +3,6 @@
 namespace App\Modules\Tasks\Service;
 
 use App\Models\User;
-use App\Modules\Tasks\Enums\TaskStatus;
-use App\Modules\Tasks\Models\Task;
 use Carbon\Carbon;
 
 readonly class TasksPlannedDateService

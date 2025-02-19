@@ -96,14 +96,13 @@ class TaskListRepository extends RawAbstract
                 tasks.planned_date as "plannedDate",
                 tasks.created_at as "createdDate",
                 tasks.finish_date as "finishDate",
+                tasks.responsible_date as "responsibleDate",
                 tasks.has_error as "hasError",
-
+                tasks.estimate_in_minutes as "estimateInMinutes",
                 responsible_users.fio as "responsibleUser.fio",
                 authors.fio as "author.fio",
-
                 task_types.id as "type.id",
                 task_types.title as "type.title",
-
                 (
                     SELECT SUM(EXTRACT(EPOCH FROM(
                         (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END)

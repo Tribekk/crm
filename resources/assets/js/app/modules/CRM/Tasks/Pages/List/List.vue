@@ -1,10 +1,11 @@
 <template>
-  <div class="overflow-x-auto -mx-2 px-3 task-list">
+  <div class="overflow-x-auto -mx-2 p-3 pt-4 task-list">
     <div>
       <router-link
         v-for="(task) in tasks"
         :key="task.id"
         class="box p-5 mb-6 relative task cursor-pointer"
+        :class="{'box-danger': task.isOverdue, 'box-shadow-danger': !task.isClosed24 }"
         :to="{name: 'task', params: {id: task.id}}"
         tag="div"
       >
@@ -49,6 +50,17 @@
             <span>
               Исполнитель: {{ task.responsibleUser.fio }}
             </span>
+          </div>
+          <div>
+            <div v-if="task.isOverdue" class="text-danger flex items-center">
+              <i class="pi pi-exclamation-triangle mr-2" /> просрочена по таймеру
+            </div>
+            <div v-else-if="task.isLittle" class="text-warning flex items-center">
+              <i class="pi pi-bolt mr-2" /> остается мало времени на исполнение
+            </div>
+            <div v-if="!task.isClosed24" class="text-danger flex items-center">
+              <i class="pi pi-clock mr-2" /> не закрыта за 24 часа
+            </div>
           </div>
         </div>
       </router-link>

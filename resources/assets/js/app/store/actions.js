@@ -6,7 +6,6 @@ Server.Init();
 
 export default {
   broadcastProcess(store, payload) {
-    debugger
     if (payload.mutation && this._mutations[payload.mutation]) {
       store.commit(payload.mutation, payload.data);
     } else if (payload.action && this._actions[payload.action]) {

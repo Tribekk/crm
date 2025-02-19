@@ -24,13 +24,13 @@ use App\Modules\Tasks\Repository\TaskRepository;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use Illuminate\Database\Eloquent\Model;
 
-class TasksService
+readonly class TasksService
 {
     public function __construct(
-        private readonly TaskRepository             $taskRepository,
-        private readonly StateManager               $stateManager,
-        private readonly BroadcastCentrifugoService $centrifugoService,
-        private readonly TaskWorkLogService         $taskWorkLogService,
+        private TaskRepository             $taskRepository,
+        private StateManager               $stateManager,
+        private BroadcastCentrifugoService $centrifugoService,
+        private TaskWorkLogService         $taskWorkLogService,
     )
     {
     }
@@ -99,15 +99,14 @@ class TasksService
     public function changeResponsibleUser(Task $task, ChangeResponsibleDto $dto): void
     {
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
-
         $this->taskRepository->changeResponsible($task, $dto);
         $this->sendNotifications($task);
+        TasksPlannedDateService::recalculate($task->responsibleUser);
     }
 
     public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
     {
         $task->stackEvent(new TaskEstimateChanged($task, $dto));
-
         $this->taskRepository->changeEstimate($task, $dto);
         $this->sendNotifications($task);
     }

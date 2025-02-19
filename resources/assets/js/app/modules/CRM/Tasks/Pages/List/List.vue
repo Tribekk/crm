@@ -55,12 +55,15 @@
             </span>
           </div>
         </div>
-        <div class="flex justify-space-between">
-          <div v-if="task.status === TaskStatus.FINISHED.id" :class="getPlannedDateStyle(task)">
-            <span>
-              Выполнена: {{ task.finishDate | dateTimeFilter }}
-            </span>
-          </div>
+        <div class="flex justify-space-between text-gray-400">
+          Взята в работу (план/факт):
+          {{ task.plannedStartDate | dateTimeFilter }} /
+          {{ task.startDate | dateTimeFilter }}
+        </div>
+        <div class="flex justify-space-between" :class="getPlannedDateStyle(task)">
+          Выполнена (план/факт):
+          {{ task.plannedFinishDate | dateTimeFilter }} /
+          {{ task.finishDate | dateTimeFilter }}
         </div>
         <div class="flex justify-space-between">
           <div class="text-gray-400">

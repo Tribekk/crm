@@ -18,6 +18,9 @@ class Kernel extends ConsoleKernel
         $schedule->command('bp-gr-ru-import')
             ->withoutOverlapping()
             ->hourly();
+        // Генерация таблицы с месячной нормой
+        $schedule->command('user-production-rate')
+            ->yearlyOn(1, 1, '01:00');
     }
 
     /**

@@ -71,6 +71,7 @@ class CreateOrganizationRequest extends FormRequest
             'accountantLastName' => ['nullable', 'string'],
             'accountantMiddleName' => ['nullable', 'string'],
             'accountantPosition' => ['nullable', 'string'],
+            'profileTypes' => ['nullable', 'array'],
         ];
     }
 
@@ -81,6 +82,7 @@ class CreateOrganizationRequest extends FormRequest
         $dto->inn = $this->inn;
         $dto->ogrn = $this->ogrn;
         $dto->vat = $this->vat ?? 0;
+        $dto->profileTypes = $this->profileTypes ?? [];
         return $dto;
     }
 

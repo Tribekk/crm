@@ -170,6 +170,25 @@
               label="Должность"
             />
           </div>
+          <div class="col-12 mt-4">
+            <h2 class="mt-4 font-bold">ЛК выдачи</h2>
+          </div>
+          <div class="col-12 mt-4 flex items-center">
+            <div
+              v-for="type in dealProfileTypes"
+              :key="`type-${type.id}`"
+              class="mt-2 mr-4 flex items-center"
+            >
+              <input
+                :id="`type-${type.id}`"
+                v-model="organization.profileTypes"
+                :value="type.id"
+                class="switch"
+                type="checkbox"
+              >
+              <label :for="`type-${type.id}`">{{ type.title }}</label>
+            </div>
+          </div>
         </template>
       </div>
     </template>
@@ -188,6 +207,7 @@ import YoSelect from "@app/components/_ui/YoSelect.vue";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import {isIp} from "@app/util/helper";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
+import {DealProfileType} from "@app/modules/CRM/Enum/EnumList";
 
 export default {
   name: "SingleOrganization",
@@ -208,6 +228,7 @@ export default {
         {value: 10, title: '10%'},
         {value: 20, title: '20%'},
       ],
+      dealProfileTypes: Object.values(DealProfileType)
     }
   },
   mounted() {

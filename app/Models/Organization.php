@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string      $ogrn
  * @property string      $title
  * @property int         $vat
+ * @property array       $profile_types
  * @property Carbon      $created_at
  * @property Carbon      $updated_at
  *
@@ -37,6 +38,7 @@ class Organization extends Model
     protected $casts = [
         'created_at' => 'datetime',
         'vat' => 'int',
+        'profile_types' => 'array',
     ];
 
     public function entity(): BelongsTo

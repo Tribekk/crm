@@ -5,9 +5,10 @@
       <div class="col-span-2">
         <yo-select
           v-model="deal.organizationId"
-          :list="organizations"
+          :list="accessibleOrganizations"
           option-key="title"
           value-key="id"
+          :disabled="!deal.profileType"
         />
       </div>
       <div class="col-span-1 text-gray-400 mt-2">Заказчик</div>
@@ -240,6 +241,11 @@ export default {
       deal: 'deal/deal',
       originalDeal: 'deal/originalDeal',
     }),
+    accessibleOrganizations() {
+      return this.organizations.filter(organization => {
+        return organization.profileTypes.includes(this.deal.profileType);
+      });
+    },
   },
   filters: {
     dateFormat,
@@ -428,7 +434,13 @@ export default {
   watch: {
     'deal.id': function () {
       this.loadDocuments();
-    }
+      if (!this.deal.profileType) {
+        this.deal.organizationId = null;
+      }
+    },
+    'deal.profileType': function () {
+      this.deal.organizationId = null;
+    },
   },
 }
 </script>

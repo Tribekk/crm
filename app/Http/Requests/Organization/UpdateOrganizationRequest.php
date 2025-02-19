@@ -66,6 +66,7 @@ class UpdateOrganizationRequest extends CreateOrganizationRequest
             'accountantLastName' => ['nullable', 'string'],
             'accountantMiddleName' => ['nullable', 'string'],
             'accountantPosition' => ['nullable', 'string'],
+            'profileTypes' => ['nullable', 'array'],
         ];
     }
 }

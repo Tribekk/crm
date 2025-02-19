@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\User\UserAccessController;
 use App\Http\Controllers\Api\User\UserController;
+use App\Http\Controllers\Api\User\UserProductionRateController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
@@ -29,6 +30,10 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
                     Route::get('/access', [UserController::class, 'getPermissionByUser']);
                     Route::post('/access/save', [UserController::class, 'updatePermissionUser'])->middleware(['can:user.write']);
+
+                    Route::get('/production-rates', [UserProductionRateController::class, 'get']);
+                    Route::post('/production-rates', [UserProductionRateController::class, 'addYear']);
+                    Route::patch('/production-rates', [UserProductionRateController::class, 'update']);
 
                     Route::post('department', [UserController::class, 'attachToDepartment'])->name('department.update');
 

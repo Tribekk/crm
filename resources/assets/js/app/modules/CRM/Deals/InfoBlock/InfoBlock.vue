@@ -135,6 +135,8 @@ export default {
   },
   computed: {
     ...mapGetters({
+      userId: 'user/id',
+      departmentId: 'user/departmentId',
       dealAttachments: 'deal/dealAttachments',
       dealBids: 'deal/dealBids',
       deal: 'deal/deal',
@@ -176,15 +178,17 @@ export default {
           name: 'files',
           title: this.dealAttachments.length
             ? 'Документы по компании: ' + this.dealAttachments.length
-            : 'Документы по компании'
+            : 'Документы по компании',
+          isShow: !this.isNewDeal,
         },
         related: {
           name: 'related',
-          title: 'Другие сделки'
+          title: 'Другие сделки',
+          isShow: !this.isNewDeal,
         },
         statistics: {
           name: 'statistics',
-          title: 'Статистика / доп. информация'
+          title: 'Статистика / доп. информация',
         },
         'accounting-documents': {
           name: 'accounting-documents',
@@ -198,16 +202,17 @@ export default {
       };
     },
   },
-  created() {
+  async created() {
     this.state = this.deal.state;
     if (!this.isNewDeal && localStorage.getItem('crm.deals.info-block')) {
       this.section = (this.sections[localStorage.getItem('crm.deals.info-block')].isShow ?? true)
         ? localStorage.getItem('crm.deals.info-block')
         : 'main';
     }
-    this.loadAssignableUsers();
-    this.loadAgentUsers();
-    this.loadBoards();
+    await this.loadAssignableUsers();
+    await this.loadAgentUsers();
+    await this.loadBoards();
+    this.autofill();
   },
   data() {
     return {
@@ -223,6 +228,7 @@ export default {
   methods: {
     ...mapMutations({
       resetDealToOriginal: 'deal/resetDealToOriginal',
+      fillDeal: 'deal/fillDeal',
     }),
     ...mapActions({
       loadAssignableUsers: 'deal/loadAssignableUsers',
@@ -275,6 +281,16 @@ export default {
     },
     performReset() {
       this.resetDealToOriginal()
+    },
+    autofill() {
+      if (this.isNewDeal) {
+        this.fillDeal({
+          ...this.deal,
+          responsibleUser: { id: this.userId },
+          manager: { id: this.userId },
+          department: { id: this.departmentId },
+        })
+      }
     },
   },
   watch: {

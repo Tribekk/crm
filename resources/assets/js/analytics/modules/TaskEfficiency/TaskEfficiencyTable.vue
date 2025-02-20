@@ -18,12 +18,13 @@
         <td>{{ item.leader_fio }}</td>
         <td>{{ item.user_fio }}</td>
         <td>
-          <router-link
-            :to="getRouteLink({task_author: item.user_id})"
+          <a
+            target="_blank"
+            :href="link({task_author: item.user_id})"
             class="text-underline text-black"
           >
             {{ item.deals_count | numberFilter }}
-          </router-link>
+          </a>
         </td>
         <td>
           <span v-tooltip="getDeviationTooltip(item.lead_time)">
@@ -31,12 +32,13 @@
           </span>
         </td>
         <td>
-          <router-link
-            :to="getRouteLink({task_author: item.user_id, states: 'PAID'})"
+          <a
+            target="_blank"
+            :href="link({task_author: item.user_id, states: 'PAID'})"
             class="text-underline text-black"
           >
             {{ item.deals_paid_count | numberFilter }}
-          </router-link>
+          </a>
         </td>
         <td>
           <span v-tooltip="getDeviationTooltip(item.lead_time_paid)">
@@ -44,12 +46,13 @@
           </span>
         </td>
         <td>
-          <router-link
-            :to="getRouteLink({task_author: item.user_id, states_not: 'PAID'})"
+          <a
+            target="_blank"
+            :href="link({task_author: item.user_id, states_not: 'PAID'})"
             class="text-underline text-black"
           >
             {{ item.deals_work_count | numberFilter }}
-          </router-link>
+          </a>
         </td>
         <td>
           <span v-tooltip="getDeviationTooltip(item.lead_time_work)">
@@ -63,7 +66,8 @@
 </template>
 
 <script>
-import {numberFilter, priceFilter, timeDeviation} from "@app/util/filters";
+import {numberFilter, priceFilter, timeDeviation} from "@/js/api/filters/filters";
+import qs from "qs";
 
 export default {
   name: "TaskEfficiencyTable",
@@ -89,16 +93,13 @@ export default {
     getDeviationTooltip(deviation) {
       return timeDeviation(Math.abs(deviation))
     },
-    getRouteLink(query = {}) {
-      return {
-        name: 'crm-deals',
-        query: {
-          ...query,
-          from: null,
-          to: null,
-          task_closed_at: `${this.from};${this.to}`,
-        }
-      };
+    link(query = {}) {
+      return '/app/crm-deals?' + qs.stringify({
+        ...query,
+        from: null,
+        to: null,
+        task_closed_at: `${this.from};${this.to}`,
+      });
     },
   }
 }

@@ -33,7 +33,7 @@
 <script>
 import ApiPermissionService from "@/js/api/PermissionService";
 import UserTypeEnum from '@/js/api/Enums/UserTypeEnum';
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 
 export default {
   name: 'AdminInfo',

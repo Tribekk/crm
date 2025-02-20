@@ -1,28 +1,13 @@
 <template>
-  <div class="content content_full-width">
-    <div class="page-head-card">
-      <return-route class="no-print" route="analytics" title="Аналитика"/>
-      <h1 class="dashboard-title">
-        Мониторинг времени выполнения задач
-      </h1>
+  <div>
+    <div class="flex items-center">
+      <h1 id="analytics-title">Мониторинг времени выполнения задач</h1>
+      <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
+      <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
     <div class="mt-4">
-      <div class="flex items-center justify-end no-print">
-        <a :href="excel" class="btn ml-2"><i class="pi pi-download mr-2"></i>Excel</a>
-        <button class="btn ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
-      </div>
-      <div class="flex items-center justify-end gap-1 mt-2 no-print">
-        <date-awesome-range
-          v-model="filter.period"
-          :disabled="loading"
-          format="dd.mm.yy"
-          placeholder="дд.мм.гггг"
-          @input="filterChange"
-        />
-      </div>
-      <div v-if="isEmpty" class="alert alert-secondary  mt-4">
-        За заданный период данные для отчета не найдены
-      </div>
+      <period-filter @change="filterChange"/>
+      <empty-result v-if="isEmpty"/>
       <monitoring-task-execution-time-table v-else :items="items"/>
     </div>
   </div>
@@ -30,42 +15,22 @@
 
 <script>
 
-import ReturnRoute from "@app/components/ReturnRoute.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
-import moment from "moment";
-import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import MonitoringTaskExecutionTimeTable
   from "@analytics/modules/MonitoringTaskExecutionTime/MonitoringTaskExecutionTimeTable.vue";
-import DateAwesomeRange from "@app/components/_ui/DateAwesomeRange.vue";
 import _ from "lodash";
+import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
+import PeriodFilter from "@/js/analytics/components/PeriodFilter.vue";
 
 export default {
   name: "MonitoringTaskExecutionTime",
-  components: {DateAwesomeRange, MonitoringTaskExecutionTimeTable, SmartFilter, YoSelect, ReturnRoute},
+  components: {PeriodFilter, EmptyResult, MonitoringTaskExecutionTimeTable},
   data() {
     return {
-      filter: {
-        period: {
-          from: moment(new Date()).add(-1, 'd').format('YYYY-MM-DD'),
-          to: moment(new Date()).format('YYYY-MM-DD'),
-          type: PeriodsEnum.TODAY.id,
-        },
-      },
-      loading: false,
+      filter: {},
       items: [],
       debounce: _.debounce(this.getData, 300, {trailing: true}),
     };
-  },
-  created() {
-    if (localStorage.getItem('analytics.filter')) {
-      this.filter = {
-        ...this.filter,
-        ...JSON.parse(localStorage.getItem('analytics.filter'))
-      };
-    }
-    this.getData();
   },
   computed: {
     isEmpty() {
@@ -76,16 +41,15 @@ export default {
     },
   },
   methods: {
+    filterChange(items) {
+      const filter = {...this.filter, ...items}
+      this.filter = {...filter}
+      this.debounce()
+    },
     async getData() {
-      this.loading = true;
       this.$loader.show();
       this.items = await ApiAnalytics.getMonitoringTaskExecutionTime(this.filter) ?? [];
       this.$loader.hide();
-      this.loading = false;
-    },
-    filterChange() {
-      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
-      this.debounce();
     },
     print() {
       window.print();

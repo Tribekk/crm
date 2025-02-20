@@ -78,7 +78,7 @@
 import ReturnRoute from "@app/components/ReturnRoute.vue";
 import ApiListService from "@/js/api/List/ListService";
 import ApiDocumentService from "@/js/api/Directories/DocumentService";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import DocumentGenerators from "@app/Page/Directories/Documents/DocumentGenerators.vue";
 
 export default {

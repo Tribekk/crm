@@ -13,14 +13,14 @@
       <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
         <td>{{ item.curator_fio }}</td>
         <td>
-          <router-link :to="getRouteLink({curator: item.curator_id})" class="text-underline text-black">
+          <a target="_blank" :href="link({curator: item.curator_id})" class="text-underline text-black">
             {{ item.closed_tasks_count | numberFilter }}
-          </router-link>
+          </a>
         </td>
         <td>
-          <router-link :to="getRouteLink({curator: item.curator_id, closed24: true})" class="text-underline text-black">
+          <a target="_blank" :href="link({curator: item.curator_id, closed24: true})" class="text-underline text-black">
             {{ item.closed_tasks_24_count | numberFilter }}
-          </router-link>
+          </a>
         </td>
         <td>{{ item.closed_tasks_percent | numberFilter }}</td>
       </tr>
@@ -30,7 +30,8 @@
 </template>
 
 <script>
-import {numberFilter} from "@app/util/filters";
+import {numberFilter} from "@/js/api/filters/filters";
+import qs from "qs";
 
 export default {
   name: "MonitoringClosedTaskTable",
@@ -52,14 +53,11 @@ export default {
     numberFilter,
   },
   methods: {
-    getRouteLink(query = {}) {
-      return {
-        name: 'tasks',
-        query: {
-          ...query,
-          createdAt: `${this.from};${this.to}`,
-        }
-      };
+    link(query = {}) {
+      return '/app/tasks?' + qs.stringify({
+        ...query,
+        createdAt: `${this.from};${this.to}`,
+      });
     },
   },
 }

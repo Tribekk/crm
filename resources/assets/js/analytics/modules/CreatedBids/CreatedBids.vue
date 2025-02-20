@@ -1,67 +1,33 @@
 <template>
-  <div class="content content_full-width">
-    <div class="page-head-card">
-      <return-route class="no-print" route="analytics" title="Аналитика"/>
-      <h1 class="dashboard-title">
-        Созданные заявки
-      </h1>
+  <div>
+    <div class="flex items-center">
+      <h1 id="analytics-title">Созданные заявки</h1>
+      <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
+      <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
     <div class="mt-4">
-      <div class="flex items-center justify-end no-print">
-        <yo-select v-model="filter.year" :list="years" @change="changeYear"/>
-        <a :href="excel" class="btn ml-2"><i class="pi pi-download mr-2"></i>Excel</a>
-        <button class="btn ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
-      </div>
-      <div class="flex items-center justify-end gap-1 mt-2 no-print">
-        <button
-          v-for="month in months"
-          :key="month.id"
-          :class="{'btn-primary': month.id === filter.month }"
-          class="btn btn-sm"
-          @click="changeMonth(month.id)"
-        >
-          {{ month.title }}
-        </button>
-      </div>
-      <div v-if="isEmpty" class="alert alert-secondary  mt-4">
-        За заданный период данные для отчета не найдены
-      </div>
+      <month-and-year-filter @change="filterChange"/>
+      <empty-result v-if="isEmpty" />
       <created-bids-table v-else :data="data" :from="from" :to="to"/>
     </div>
   </div>
 </template>
 <script>
 
-import ReturnRoute from "@app/components/ReturnRoute.vue";
-import {MonthsEnum} from "@/js/api/Enums/EnumList";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import CreatedBidsTable from "@analytics/modules/CreatedBids/CreatedBidsTable.vue";
+import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
+import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 
 export default {
   name: "CreatedBids",
-  components: {CreatedBidsTable, YoSelect, ReturnRoute},
+  components: {EmptyResult, MonthAndYearFilter, CreatedBidsTable},
   data() {
     return {
-      filter: {
-        year: parseInt(moment().format('Y'), 10),
-        month: parseInt(moment().format('M'), 10)
-      },
-      months: Object.values(MonthsEnum),
-      years: [
-        2023, 2024, 2025
-      ],
-      data: {
-        items: [],
-      },
+      filter: {},
+      data: {items: []},
     };
-  },
-  created() {
-    if (localStorage.getItem('analytics.filter')) {
-      this.filter = JSON.parse(localStorage.getItem('analytics.filter'));
-    }
-    this.getData();
   },
   computed: {
     isEmpty() {
@@ -78,23 +44,15 @@ export default {
     },
   },
   methods: {
+    filterChange(filter) {
+      this.filter = {...this.filter, ...filter};
+      this.getData()
+    },
     async getData() {
       this.$loader.show();
       const response = await ApiAnalytics.getCreatedBids(this.filter);
       this.data = {...response};
       this.$loader.hide();
-    },
-    changeYear() {
-      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
-      this.getData();
-    },
-    changeMonth(month) {
-      this.filter = {
-        ...this.filter,
-        month
-      };
-      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
-      this.getData();
     },
     print() {
       window.print();

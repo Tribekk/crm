@@ -60,7 +60,7 @@
   </div>
 </template>
 <script>
-import {humanPriceStringFilter, priceFilter} from "@app/util/filters";
+import {humanPriceStringFilter, priceFilter} from "@/js/api/filters/filters";
 import {mapGetters} from "vuex";
 
 export default {

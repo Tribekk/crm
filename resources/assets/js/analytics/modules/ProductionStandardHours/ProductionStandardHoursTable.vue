@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import {numberFilter, priceFilter, timeDeviation} from "@app/util/filters";
+import {numberFilter, priceFilter, timeDeviation} from "@/js/api/filters/filters";
 
 export default {
   name: "ProductionStandardHoursTable",

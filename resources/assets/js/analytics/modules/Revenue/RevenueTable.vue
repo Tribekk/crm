@@ -16,12 +16,13 @@
       <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
         <td>{{ item.fio }}</td>
         <td>
-          <router-link
-            :to="getRouteLink({managers: item.id, states: 'PAID'})"
+          <a
+            target="_blank"
+            :href="link({managers: item.id, states: 'PAID'})"
             class="text-underline text-black"
           >
             {{ item.month_count | numberFilter }}
-          </router-link>
+          </a>
         </td>
         <td>{{ item.month_income | priceFilter }}</td>
         <td>{{ item.avg_three_months_income | priceFilter }}</td>
@@ -35,10 +36,11 @@
 </template>
 
 <script>
-import {dateFormat, numberFilter, priceFilter} from "@app/util/filters";
+import {dateFormat, numberFilter, priceFilter} from "@/js/api/filters/filters";
 import {DealClientType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
+import qs from "qs";
 
 export default {
   name: "RevenueTable",
@@ -77,15 +79,12 @@ export default {
     },
   },
   methods: {
-    getRouteLink(query = {}) {
-      return {
-        name: 'crm-deals',
-        query: {
-          ...query,
-          from: this.from,
-          to: this.to
-        }
-      };
+    link(query = {}) {
+      return '/app/crm-deals?' + qs.stringify({
+        ...query,
+        from: this.from,
+        to: this.to
+      });
     },
   }
 }

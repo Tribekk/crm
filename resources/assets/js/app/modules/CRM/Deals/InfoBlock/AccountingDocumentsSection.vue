@@ -217,10 +217,10 @@
 <script>
 
 import {mapGetters} from "vuex";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
 import CrmDocumentService from "@/js/api/CRM/CrmDocumentService";
-import {dateFormat, dateTimeFilterAwesome} from "@app/util/filters";
+import {dateFormat, dateTimeFilterAwesome} from "@/js/api/filters/filters";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoFile from "@app/components/_ui/YoFile.vue";
 import {isIp} from "@app/util/helper";

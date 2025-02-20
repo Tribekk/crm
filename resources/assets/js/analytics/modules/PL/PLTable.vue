@@ -67,7 +67,7 @@
 </template>
 
 <script>
-import {dateFormat, numberFilter, priceFilter} from "@app/util/filters";
+import {dateFormat, numberFilter, priceFilter} from "@/js/api/filters/filters";
 import {DealClientType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";

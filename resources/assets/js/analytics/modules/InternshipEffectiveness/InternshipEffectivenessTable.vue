@@ -24,7 +24,10 @@
         <td>{{ manager.netIncomeTotal | priceFilter }}</td>
         <td>{{ manager.netIncomeAvg | priceFilter }}</td>
         <td v-for="period in periods">
-          {{ manager.items[period.period].isWorked ? (manager.items[period.period].netIncome | priceFilter) : '-' }}
+          <span v-if="manager.items[period.period].isWorked">
+            {{ manager.items[period.period].netIncome | priceFilter }}
+          </span>
+          <span v-else>-</span>
         </td>
         <td>{{ manager.stage2 | priceFilter }}</td>
         <td>{{ manager.stage3 | priceFilter }}</td>
@@ -36,7 +39,7 @@
 </template>
 
 <script>
-import {dateFormat, numberFilter, priceFilter} from "@app/util/filters";
+import {dateFormat, numberFilter, priceFilter} from "@/js/api/filters/filters";
 
 export default {
   name: "InternshipEffectivenessTable",

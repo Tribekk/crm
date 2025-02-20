@@ -13,7 +13,7 @@ import {CanvasRenderer} from "echarts/renderers";
 import {FunnelChart} from "echarts/charts";
 import {GridComponent, LegendComponent, TitleComponent, ToolboxComponent, TooltipComponent,} from "echarts/components";
 import VChart from "vue-echarts";
-import {priceFilter, priceStringFilter} from "@app/util/filters";
+import {priceFilter, priceStringFilter} from "@/js/api/filters/filters";
 
 use([
   FunnelChart,

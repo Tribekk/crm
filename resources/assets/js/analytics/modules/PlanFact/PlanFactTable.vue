@@ -17,10 +17,13 @@
         <td>{{ item.curator_fio }}</td>
         <td>{{ item.user_fio }}</td>
         <td>
-          <router-link :to="getRouteLink({curator: item.curator_id, responsible: item.user_id })"
-                       class="text-underline text-black">
+          <a
+            target="_blank"
+            :href="link({curator: item.curator_id, responsible: item.user_id })"
+            class="text-underline text-black"
+          >
             {{ item.count | priceFilter }}
-          </router-link>
+          </a>
         </td>
         <td>{{ item.estimate | stopwatch }}</td>
         <td>{{ item.lead_time | stopwatch }}</td>
@@ -41,7 +44,8 @@
 </template>
 
 <script>
-import {priceFilter, stopwatch, timeDeviation} from "@app/util/filters";
+import {priceFilter, stopwatch, timeDeviation} from "@/js/api/filters/filters";
+import qs from "qs";
 
 export default {
   name: "PlanFactTable",
@@ -79,14 +83,11 @@ export default {
         ? 'Выполнено быстрее на ' + timeDeviation(Math.abs(item.deviation))
         : 'Просрочено на ' + timeDeviation(Math.abs(item.deviation));
     },
-    getRouteLink(query = {}) {
-      return {
-        name: 'tasks',
-        query: {
-          ...query,
-          createdAt: `${this.from};${this.to}`,
-        }
-      };
+    link(query = {}) {
+      return '/app/tasks?' + qs.stringify({
+        ...query,
+        createdAt: `${this.from};${this.to}`,
+      });
     },
   },
 }

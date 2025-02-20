@@ -110,11 +110,11 @@
 
 <script>
 
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import {mapMutations} from "vuex";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import ApiUserService from "@/js/api/UserService";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import moment from "moment/moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";

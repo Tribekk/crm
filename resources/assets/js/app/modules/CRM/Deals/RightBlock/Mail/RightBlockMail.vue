@@ -35,7 +35,7 @@
 </template>
 <script>
 import {mapGetters} from "vuex";
-import {dateTimeFilterAwesome} from "@app/util/filters";
+import {dateTimeFilterAwesome} from "@/js/api/filters/filters";
 import CrmService from "@/js/api/CRM/CrmService";
 
 export default {

@@ -150,7 +150,7 @@ import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
 import {handleRequestException} from "@app/util/helper";
 

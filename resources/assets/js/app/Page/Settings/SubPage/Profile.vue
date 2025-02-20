@@ -114,8 +114,8 @@ import {extend, localize, ValidationObserver, ValidationProvider} from "vee-vali
 import AuthUserService from "@/js/api/Base/AuthUserService";
 import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
-import YoSelect from "@app/components/_ui/YoSelect.vue";
-import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
+import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 
 localize('ru_not', ru_not);
 extend('required', required);

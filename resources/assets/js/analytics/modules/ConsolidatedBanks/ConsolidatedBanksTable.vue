@@ -24,7 +24,7 @@
 </template>
 
 <script>
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 
 export default {
   name: "ConsolidatedBanksTable",

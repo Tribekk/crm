@@ -56,8 +56,8 @@
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import ApiUserService from "@/js/api/UserService";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
-import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
+import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 
 export default {
   name: "SingleDepartment",

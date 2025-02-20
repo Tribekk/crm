@@ -1,31 +1,13 @@
 <template>
-  <div class="content content_full-width">
-    <div class="page-head-card">
-      <return-route class="no-print" route="analytics" title="Аналитика"/>
-      <h1 class="dashboard-title">
-        Сводный отчет по банкам
-      </h1>
+  <div>
+    <div class="flex items-center">
+      <h1 id="analytics-title">Сводный отчет по банкам</h1>
+      <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
+      <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
     <div class="mt-4">
-      <div class="flex items-center justify-end no-print">
-        <yo-select v-model="filter.year" :list="years" @change="changeYear"/>
-        <a :href="excel" class="btn ml-2"><i class="pi pi-download mr-2"></i>Excel</a>
-        <button class="btn ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
-      </div>
-      <div class="flex items-center justify-end gap-1 mt-2 no-print">
-        <button
-          v-for="month in months"
-          :key="month.id"
-          :class="{'btn-primary': month.id === filter.month }"
-          class="btn btn-sm"
-          @click="changeMonth(month.id)"
-        >
-          {{ month.title }}
-        </button>
-      </div>
-      <div v-if="isEmpty" class="alert alert-secondary  mt-4">
-        За заданный период данные для отчета не найдены
-      </div>
+      <month-and-year-filter @change="filterChange"/>
+      <empty-result v-if="isEmpty"/>
       <consolidated-banks-table v-else :data="data" :from="from" :to="to"/>
     </div>
   </div>
@@ -33,42 +15,24 @@
 
 <script>
 
-import ReturnRoute from "@app/components/ReturnRoute.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";
-import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
-import {mapActions, mapGetters} from "vuex";
 import ConsolidatedBanksTable from "@analytics/modules/ConsolidatedBanks/ConsolidatedBanksTable.vue";
+import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
+import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 
 export default {
   name: "ConsolidatedBanks",
-  components: {ConsolidatedBanksTable, SmartFilter, YoSelect, ReturnRoute},
+  components: {EmptyResult, MonthAndYearFilter, ConsolidatedBanksTable},
   data() {
     return {
-      filter: {
-        year: parseInt(moment().format('Y'), 10),
-        month: parseInt(moment().format('M'), 10)
-      },
-      months: Object.values(MonthsEnum),
-      loading: false,
+      filter: {},
       data: {
         items: [],
       },
     };
   },
-  created() {
-    this.loadDealYears();
-    if (localStorage.getItem('analytics.filter')) {
-      this.filter = JSON.parse(localStorage.getItem('analytics.filter'));
-    }
-    this.getData();
-  },
   computed: {
-    ...mapGetters({
-      years: 'common/dealYears',
-    }),
     isEmpty() {
       return this.data.items.length === 0;
     },
@@ -83,27 +47,14 @@ export default {
     },
   },
   methods: {
-    ...mapActions({
-      loadDealYears: 'common/loadDealYears',
-    }),
+    filterChange(filter) {
+      this.filter = {...this.filter, ...filter};
+      this.getData()
+    },
     async getData() {
-      this.loading = true;
       this.$loader.show();
       this.data = await ApiAnalytics.getConsolidatedBanks(this.filter) ?? [];
       this.$loader.hide();
-      this.loading = false;
-    },
-    changeYear() {
-      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
-      this.getData();
-    },
-    changeMonth(month) {
-      this.filter = {
-        ...this.filter,
-        month
-      };
-      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
-      this.getData();
     },
     print() {
       window.print();

@@ -1,17 +1,19 @@
 <template>
   <div>
-    <analytic-menu />
-    <router-view/>
+    <analytics-menu />
+    <div class="p-4">
+      <router-view/>
+    </div>
   </div>
 </template>
 
 <script>
-import AnalyticMenu from "@analytics/components/AnalyticMenu.vue";
+import AnalyticsMenu from "@analytics/components/AnalyticsMenu.vue";
 
 export default {
   name: 'AppIndex',
   components: {
-    AnalyticMenu,
+    AnalyticsMenu,
   },
   created() {
     // document.body.classList.add('login');

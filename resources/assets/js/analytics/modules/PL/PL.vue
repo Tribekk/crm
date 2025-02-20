@@ -1,41 +1,19 @@
 <template>
-  <div class="content content_full-width">
-    <div class="page-head-card">
-      <return-route class="no-print" route="analytics" title="Аналитика"/>
-      <h1 class="dashboard-title">
-        P&L
-      </h1>
+  <div>
+    <div class="flex items-center">
+      <h1 id="analytics-title">P&L</h1>
+      <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
+      <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
     <div class="mt-4">
-      <div class="flex items-center justify-end no-print">
-        <yo-select v-model="filter.year" :list="years" @change="changeYear"/>
-        <a :href="excel" class="btn ml-2"><i class="pi pi-download mr-2"></i>Excel</a>
-        <button class="btn ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
+      <month-and-year-filter @change="filterChange"/>
+      <div class="flex items-center mt-4">
+        <manager-filter @change="filterChange" class="mr-1"/>
+        <leader-filter @change="filterChange" class="mr-1"/>
+        <profile-type-filter @change="filterChange" class="mr-1"/>
+        <issued-channel-filter @change="filterChange" class="mr-1"/>
       </div>
-      <div class="flex items-center justify-end gap-1 mt-2 no-print">
-        <button
-          v-for="month in months"
-          :key="month.id"
-          :class="{'btn-primary': month.id === filter.month }"
-          class="btn btn-sm"
-          @click="changeMonth(month.id)"
-        >
-          {{ month.title }}
-        </button>
-      </div>
-      <div class="mt text-right">
-        <smart-filter
-          ref="smartFilter"
-          :disabled="loading"
-          :list="filterList"
-          class="mt-4"
-          name="crm.tasks"
-          @change="filterChange"
-        />
-      </div>
-      <div v-if="isEmpty" class="alert alert-secondary  mt-4">
-        За заданный период данные для отчета не найдены
-      </div>
+      <empty-result v-if="isEmpty"/>
       <p-l-table v-else :from="from" :items="items" :to="to"/>
     </div>
   </div>
@@ -43,42 +21,28 @@
 
 <script>
 
-import ReturnRoute from "@app/components/ReturnRoute.vue";
 import PLTable from "@analytics/modules/PL/PLTable.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
 import moment from "moment";
-import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
-import {DealIssuedChannel, DealProfileType} from "@app/modules/CRM/Enum/EnumList";
-import ApiUserService from "@/js/api/UserService";
+import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
+import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
+import ManagerFilter from "@/js/analytics/components/ManagerFilter.vue";
+import LeaderFilter from "@/js/analytics/components/LeaderFilter.vue";
+import _ from "lodash";
+import ProfileTypeFilter from "@/js/analytics/components/ProfileTypeFilter.vue";
+import IssuedChannelFilter from "@/js/analytics/components/IssuedChannelFilter.vue";
 
 export default {
   name: "PL",
-  components: {SmartFilter, PLTable, YoSelect, ReturnRoute},
+  components: {
+    IssuedChannelFilter,
+    ProfileTypeFilter, LeaderFilter, ManagerFilter, EmptyResult, MonthAndYearFilter, PLTable},
   data() {
     return {
-      filter: {
-        year: parseInt(moment().format('Y'), 10),
-        month: parseInt(moment().format('M'), 10)
-      },
-      months: Object.values(MonthsEnum),
-      years: [
-        2023, 2024, 2025
-      ],
-      loading: false,
+      filter: {},
       items: [],
-      managersList: [],
-      leadersList: [],
+      debounce: _.debounce(this.getData, 300, {trailing: true}),
     };
-  },
-  async created() {
-    if (localStorage.getItem('analytics.filter')) {
-      this.filter = JSON.parse(localStorage.getItem('analytics.filter'));
-    }
-    this.getData();
-    this.managersList = await ApiUserService.getAssignableUsers();
-    this.leadersList = await ApiUserService.getLeaderUsers();
   },
   computed: {
     isEmpty() {
@@ -93,64 +57,17 @@ export default {
     to() {
       return moment(this.from).endOf('month').format('YYYY-MM-DD');
     },
-    filterList() {
-      return {
-        // по менеджеру, по РОП, по ЛК выдачи и по Банк/портал
-        managers: {
-          label: 'Менеджер',
-          value: 'managers',
-          type: 'multiselect',
-          options: Object.values(this.managersList).map(user => {
-            return {value: user.id, label: user.fio};
-          }),
-        },
-        leaders: {
-          label: 'РОП',
-          value: 'leaders',
-          type: 'multiselect',
-          options: Object.values(this.leadersList).map(user => {
-            return {value: user.id, label: user.fio};
-          }),
-        },
-        profileTypes: {
-          label: 'ЛК выдачи',
-          value: 'profileTypes',
-          type: 'multiselect',
-          options: DealProfileType.forSelect(),
-        },
-        issuedTypes: {
-          label: 'Банк/портал',
-          value: 'issuedTypes',
-          type: 'multiselect',
-          options: DealIssuedChannel.forSelect(),
-        },
-      };
-    },
   },
   methods: {
+    filterChange(items) {
+      const filter = {...this.filter, ...items}
+      this.filter = {...filter}
+      this.debounce()
+    },
     async getData() {
-      this.loading = true;
       this.$loader.show();
       this.items = await ApiAnalytics.getPL(this.filter) ?? [];
       this.$loader.hide();
-      this.loading = false;
-    },
-    changeYear() {
-      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
-      this.getData();
-    },
-    changeMonth(month) {
-      this.filter = {
-        ...this.filter,
-        month
-      };
-      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
-      this.getData();
-    },
-    filterChange(value) {
-      this.filter = {...value, year: this.filter.year, month: this.filter.month};
-      localStorage.setItem('analytics.filter', JSON.stringify(this.filter));
-      this.getData();
     },
     print() {
       window.print();

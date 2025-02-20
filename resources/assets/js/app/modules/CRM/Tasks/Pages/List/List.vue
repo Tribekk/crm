@@ -106,7 +106,7 @@ import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItems
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import moment from "moment/moment";
-import {dateTimeFilter, moreTextFilter, priceFilter} from "@app/util/filters";
+import {dateTimeFilter, moreTextFilter, priceFilter} from "@/js/api/filters/filters";
 import TaskStatusBadge from "@app/modules/CRM/_components/TaskStatusBadge.vue";
 
 export default {

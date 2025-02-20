@@ -208,7 +208,7 @@
 <script>
 import {format, parseISO} from "date-fns";
 import BrokerWinnerService from "@/js/api/Broker/WinnerService";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import qs from "qs";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";

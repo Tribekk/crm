@@ -22,21 +22,31 @@
       <tbody>
       <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
         <td>
-          <router-link :to="{name:'crm-deal', params: {id: item.deal_id}}" class="text-black text-decoration-underline">
+          <a
+            target="_blank"
+            :href="link('crm-deals', item.deal_id)"
+            class="text-black text-decoration-underline"
+          >
             {{ item.deal_title }}
-          </router-link>
+          </a>
         </td>
         <td>
-          <router-link :to="{name:'crm-company', params: {id: item.company_id}}"
-                       class="text-black text-decoration-underline">
+          <a
+            target="_blank"
+            :href="link('crm-companies', item.company_id)"
+            class="text-black text-decoration-underline"
+          >
             {{ item.full_name }}
-          </router-link>
+          </a>
         </td>
         <td>
-          <router-link :to="{name:'crm-company', params: {id: item.company_id}}"
-                       class="text-black text-decoration-underline">
+          <a
+            target="_blank"
+            :href="link('crm-companies', item.company_id)"
+            class="text-black text-decoration-underline"
+          >
             {{ item.inn }}
-          </router-link>
+          </a>
         </td>
         <td>{{ item.authors_fio }}</td>
         <td>{{ item.author_leaders_fio }}</td>
@@ -56,7 +66,7 @@
 </template>
 
 <script>
-import {dateTimeFilter, stopwatch} from "@app/util/filters";
+import {dateTimeFilter, stopwatch} from "@/js/api/filters/filters";
 
 export default {
   name: "MonitoringTaskExecutionTimeTable",
@@ -70,6 +80,11 @@ export default {
     dateTimeFilter,
     stopwatch,
   },
+  methods: {
+    link(name, id) {
+      return `/app/${name}/${id}`;
+    },
+  }
 }
 </script>
 

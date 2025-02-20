@@ -8,7 +8,7 @@ import Server from '@app/util/Server';
 import {applyTheme} from '@app/util/ThemeProvider';
 import store from '@app/store/store';
 import {VTooltip} from 'floating-vue'
-import GlobalBrandLoaderCircle from '@/js/components/GlobalBrandLoaderCircle/index'
+import GlobalBrandLoaderCircle from '@/js/api/components/GlobalBrandLoaderCircle/index'
 import Toast from "vue-toastification";
 import VueCurrencyInput from 'vue-currency-input'
 import Clipboard from 'v-clipboard';

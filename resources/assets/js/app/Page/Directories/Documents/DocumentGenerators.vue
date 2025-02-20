@@ -172,7 +172,7 @@
 
 import ApiListService from "@/js/api/List/ListService";
 import ApiDocumentGeneratorService from "@/js/api/Directories/DocumentGeneratorService";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoFile from "@app/components/_ui/YoFile.vue";
 

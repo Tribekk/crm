@@ -193,7 +193,7 @@
         />
       </div>
     </div>
-    <div class="p-4 mt-2 grid grid-cols-4 gap-2">
+    <div v-if="!isNewDeal" class="p-4 mt-2 grid grid-cols-4 gap-2">
       <div class="text-xl text-gray-400 col-span-3">
         Статистика
       </div>
@@ -238,8 +238,6 @@ export default {
   },
   computed: {
     ...mapGetters({
-      userId: 'user/id',
-      departmentId: 'user/departmentId',
       deal: 'deal/deal',
       assignableUsers: 'deal/assignableUsers',
       agentUsers: 'deal/agentUsers',
@@ -251,11 +249,6 @@ export default {
     },
   },
   async created() {
-    if (this.isNewDeal) {
-      this.deal.responsibleUser.id = this.userId;
-      this.deal.manager.id = this.userId;
-      this.deal.department.id = this.departmentId;
-    }
     await this.loadDealStatistics();
   },
   data() {

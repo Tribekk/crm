@@ -75,7 +75,7 @@ import YoText from "@app/components/_ui/YoText.vue";
 import {mapActions, mapGetters} from "vuex";
 import {endOfDay, format} from "date-fns";
 import CrmService from "@/js/api/CRM/CrmService";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import Task from './Main/Task/Task.vue'

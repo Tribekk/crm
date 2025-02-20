@@ -64,10 +64,10 @@ import {TaskStatus} from "@/js/api/Enums/EnumList";
 import _ from "lodash";
 import {mapGetters} from "vuex";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoText from "@app/components/_ui/YoText.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
-import {stopwatch} from "@app/util/filters";
+import {stopwatch} from "@/js/api/filters/filters";
 
 export default {
   name: "Controls",

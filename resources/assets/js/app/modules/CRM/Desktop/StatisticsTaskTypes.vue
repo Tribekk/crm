@@ -19,7 +19,7 @@ import {CanvasRenderer, SVGRenderer} from "echarts/renderers";
 import {BarChart, LineChart} from "echarts/charts";
 import {GridComponent, LegendComponent, TooltipComponent} from "echarts/components";
 
-import {numberFilter, priceFilter} from "@app/util/filters";
+import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import _ from "lodash";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import VChart from "vue-echarts";

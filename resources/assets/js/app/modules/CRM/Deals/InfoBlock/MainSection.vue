@@ -107,8 +107,8 @@
 </template>
 <script>
 import {mapGetters, mapMutations} from "vuex";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
-import {priceFilter} from "@app/util/filters";
+import YoSelect from "@/js/api/components/YoSelect.vue";
+import {priceFilter} from "@/js/api/filters/filters";
 import {IssuedPortal} from "@/js/api/Enums/EnumList";
 import {DealSourceChannel, DealSourceType, CompanySourceType, DealClientType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";

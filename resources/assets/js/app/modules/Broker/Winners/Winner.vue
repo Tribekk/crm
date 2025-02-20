@@ -181,7 +181,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import BrokerWinnerService from "@/js/api/Broker/WinnerService";
 import ReturnRoute from "@app/components/ReturnRoute.vue";
 

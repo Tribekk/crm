@@ -57,7 +57,7 @@
 
 import BasicInfo from "@app/Page/Users/Show/Pages/Profile/_components/BasicInfo.vue";
 import AdditionalInfo from "@app/Page/Users/Show/Pages/Profile/_components/AdditionalInfo.vue";
-import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
+import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 import SettingService from "@/js/api/Setting/SettingService";
 
 export default {

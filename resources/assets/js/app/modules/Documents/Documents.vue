@@ -66,7 +66,7 @@ import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItems
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import _ from "lodash";
 import CrmAccountingDocumentsService from "@/js/api/Documents/CrmAccountingDocumentsService";
-import {dateTimeFilterAwesome, dateFormat} from "@app/util/filters";
+import {dateTimeFilterAwesome, dateFormat} from "@/js/api/filters/filters";
 import CrmDocumentService from "@/js/api/CRM/CrmDocumentService";
 import DocumentsFilter from "@app/modules/Documents/DocumentsFilter.vue";
 
@@ -119,7 +119,7 @@ export default {
       CrmDocumentService.downloadAccountDocument(document.dealId, document);
     },
     filterChange(filter) {
-      this.filter = { ...filter };
+      this.filter = {...this.filter, ...filter};
       this.debounce();
     },
     pageChange() {

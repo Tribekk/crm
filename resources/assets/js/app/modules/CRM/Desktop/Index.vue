@@ -54,9 +54,9 @@
 </template>
 <script>
 
-import {numberFilter, priceFilter} from "@app/util/filters";
+import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import moment from "moment";
-import DateAwesomeRange from "@app/components/_ui/DateAwesomeRange.vue";
+import DateAwesomeRange from "@/js/api/components/DateAwesomeRange.vue";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import UserSelect from "@app/components/_ui/UserSelect.vue";
 import DashboardStatuses from "@app/modules/CRM/Desktop/DashboardStatuses.vue";

@@ -26,7 +26,7 @@
 </template>
 <script>
 
-import {numberFilter, priceFilter} from "@app/util/filters";
+import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import _ from "lodash";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";

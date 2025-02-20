@@ -86,9 +86,9 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 
 export default {
   name: 'CompanyEvents',

@@ -262,7 +262,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {priceFilter, priceStringFilter} from "@app/util/filters";
+import {priceFilter, priceStringFilter} from "@/js/api/filters/filters";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import BoxCard from "@app/modules/Base/Analytics/BoxCard.vue";
 import BoxCardBackLine from "@app/modules/Base/Analytics/BoxCardBackLine.vue";

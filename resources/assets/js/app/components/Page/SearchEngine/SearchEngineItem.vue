@@ -25,7 +25,7 @@
 
 <script>
 
-import {dateTimeFilterAwesome, moreTextFilter} from "@app/util/filters";
+import {dateTimeFilterAwesome, moreTextFilter} from "@/js/api/filters/filters";
 
 export default {
   name: 'SearchEngineItem',

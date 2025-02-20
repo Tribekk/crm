@@ -135,7 +135,7 @@
   </div>
 </template>
 <script>
-import {dateTimeFilter} from "@app/util/filters";
+import {dateTimeFilter} from "@/js/api/filters/filters";
 import _ from 'lodash';
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";

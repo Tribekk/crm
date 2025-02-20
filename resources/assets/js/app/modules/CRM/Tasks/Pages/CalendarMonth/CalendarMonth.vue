@@ -32,7 +32,7 @@
 import {endOfMonth, format, startOfMonth} from "date-fns"
 import {mapActions, mapGetters, mapMutations} from "vuex"
 import _ from 'lodash'
-import {moreTextFilter} from "@app/util/filters";
+import {moreTextFilter} from "@/js/api/filters/filters";
 
 export default {
   name: 'CalendarMonth',

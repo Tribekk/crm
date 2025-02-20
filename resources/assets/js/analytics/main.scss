@@ -1,0 +1,14 @@
+.main-menu {
+  width: 100vw;
+  background: rgb(var(--color-white));
+  border-bottom: 1px solid rgba(38, 38, 38, .08);
+  min-height: 50px;
+
+  .logo {
+    img {
+      width: auto;
+      height: 32px;
+      overflow: visible;
+    }
+  }
+}

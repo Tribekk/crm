@@ -198,7 +198,7 @@ import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import {handleRequestException, isIp} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 
 export default {

@@ -46,9 +46,9 @@
 
 import {mapGetters} from "vuex";
 import {format, parseISO} from "date-fns";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import CrmService from "@/js/api/CRM/CrmService";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 
 export default {
   name: "DealsSection",

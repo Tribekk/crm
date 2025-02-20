@@ -232,7 +232,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 

@@ -121,7 +121,7 @@
   </div>
 </template>
 <script>
-import {dateTimeFilter, priceFilter} from "@app/util/filters";
+import {dateTimeFilter, priceFilter} from "@/js/api/filters/filters";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";

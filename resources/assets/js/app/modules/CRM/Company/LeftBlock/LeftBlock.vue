@@ -53,7 +53,7 @@
 <script>
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import {mapGetters} from "vuex";
 import MainSection from "@app/modules/CRM/Company/LeftBlock/MainSection.vue";
 import DealsSection from "@app/modules/CRM/Company/LeftBlock/DealsSection.vue";

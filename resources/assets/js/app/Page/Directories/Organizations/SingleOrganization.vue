@@ -203,7 +203,7 @@
 <script>
 
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import {isIp} from "@app/util/helper";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";

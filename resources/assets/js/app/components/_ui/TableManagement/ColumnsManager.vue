@@ -30,8 +30,8 @@
 <script>
 
 import YoField from "@app/components/_ui/YoField.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
-import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
+import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import DateRange from "@app/components/_ui/DateRange.vue";
 

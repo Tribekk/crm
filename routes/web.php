@@ -11,4 +11,6 @@ Route::get('/auth/password/reset', [IndexController::class, 'reset'])->name('web
 Route::group(['middleware' => 'auth'], static function () {
     Route::get('/app', [IndexController::class, 'app'])->name('web.app');
     Route::get('/app/{any}', [IndexController::class, 'app'])->where('any', '.*')->name('web.app.all');
+    Route::get('/analytics', [IndexController::class, 'analytics'])->name('web.analytics');
+    Route::get('/analytics/{any}', [IndexController::class, 'analytics'])->where('any', '.*')->name('web.analytics.all');
 });

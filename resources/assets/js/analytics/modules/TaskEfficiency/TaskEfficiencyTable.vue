@@ -1,6 +1,6 @@
 <template>
-  <div class="table-analytics-container  mt-4">
-    <table class="table table-analytics">
+  <div id="tableAnalytics" class="table-analytics mt-4">
+    <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
         <th>РОП</th>

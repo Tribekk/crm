@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex items-center">
-      <h1 id="analytics-title">Созданные заявки</h1>
+      <h1>Созданные заявки</h1>
       <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
       <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
@@ -52,6 +52,7 @@ export default {
       this.$loader.show();
       const response = await ApiAnalytics.getCreatedBids(this.filter);
       this.data = {...response};
+      this.$emit('load')
       this.$loader.hide();
     },
     print() {

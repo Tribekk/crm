@@ -64,7 +64,6 @@ export default {
   },
   async mounted() {
     this.$refs.dealModal.show()
-
     if (this.isNewDeal) {
       await this.loadBoard(this.boardId)
       this.fillDealFromBlueprint()

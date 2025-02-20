@@ -39,6 +39,12 @@ export default {
       }).finally(() => this.$loader.hide());
     },
   },
+  watch: {
+    value() {
+      debugger
+      this.debounce()
+    },
+  },
 }
 </script>
 

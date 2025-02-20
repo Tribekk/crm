@@ -3,7 +3,7 @@
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400">ИНН *</div>
       <div class="col-span-2">
-        <inn-search v-model="deal.company.entity.inn" @update="innUpdate" />
+        <inn-search ref="innSearch" v-model="deal.company.entity.inn" @update="innUpdate" />
       </div>
       <div class="col-span-1 text-gray-400">Наименование компании *</div>
       <div class="col-span-2">
@@ -19,7 +19,7 @@
         <template v-else>
           <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
           <div class="text-right">
-            <router-link class="mr-4" :to="{name:'crm-company', params: {id: deal.company.id}}">
+            <router-link v-if="deal.company.id" class="mr-4" :to="{name:'crm-company', params: {id: deal.company.id}}">
               Карточка
             </router-link>
             <router-link v-if="deal.company.entity.brokerId" :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}" target='_blank'>
@@ -141,11 +141,20 @@ export default {
     minPlannedDate() {
       return moment(new Date()).format('YYYY-MM-DD')
     },
+    isNewDeal() {
+      return this.$route.name === 'crm-new-deal'
+    },
+    companyInn() {
+      return this.$route.query.companyInn
+    }
   },
   async created() {
     if (this.isNewDeal) {
       if (this.$route.params.company) this.deal.company = {...this.$route.params.company};
       this.deal.responsibleUser.id = this.userId;
+      if (this.companyInn) {
+        this.setCompanyInn(this.companyInn)
+      }
     }
     if (
         this.deal.sourceType === DealSourceType.AGENTS.id
@@ -168,6 +177,7 @@ export default {
   methods: {
     ...mapMutations({
       fillDeal: 'deal/fillDeal',
+      setCompanyInn: 'deal/setCompanyInn',
     }),
     innUpdate(companies) {
       if (companies.length === 0) return;

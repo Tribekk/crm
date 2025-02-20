@@ -30,6 +30,11 @@
           </div>
         </div>
       </div>
+      <div class="text-right mt-2">
+        <a class="btn btn-sm btn-primary" :href="link()">
+          Добавить сделку
+        </a>
+      </div>
     </div>
   </div>
 </template>
@@ -38,6 +43,7 @@ import {mapActions, mapGetters} from "vuex";
 import {priceFilter, dateFormat, moreTextFilter} from "@/js/api/filters/filters";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import CrmService from "@/js/api/CRM/CrmService";
+import qs from "qs";
 
 export default {
   name: "RelatedDealSection",
@@ -55,6 +61,7 @@ export default {
   },
   computed: {
     ...mapGetters({
+      deal: 'deal/deal',
       dealRelated: 'deal/dealRelated',
     }),
     isNewDeal() {
@@ -86,6 +93,12 @@ export default {
     getStateStyle(deal) {
       const state = this.states.find(s => s.id === deal.state);
       return 'deal-badge__' + (!!state ? state.color : 'blue');
+    },
+    link() {
+      return '/app/crm-deals/new?' + qs.stringify({
+        boardId: this.deal.board.id,
+        companyInn: this.deal.company.entity.inn,
+      });
     },
   },
 }

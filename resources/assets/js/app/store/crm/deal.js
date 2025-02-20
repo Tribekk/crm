@@ -122,6 +122,11 @@ export default {
     resetCompany: state => {
       state.deal.company = _.cloneDeep(state.dealBlueprint.company)
     },
+    setCompanyInn: (state, payload) => {
+      const company = _.cloneDeep(state.dealBlueprint.company)
+      company.entity.inn = payload
+      state.deal.company = _.cloneDeep(company)
+    },
     resetDealToOriginal: state => {
       state.deal = _.cloneDeep(state.originalDeal)
     },
@@ -167,7 +172,10 @@ export default {
       return CrmService.getBoard(boardId).then(boards => commit('fillBoard', boards))
     },
     loadDealHistory({getters, commit}) {
-      if (!getters.deal.id) return
+      if (!getters.deal.id) {
+        commit('fillDealHistory', [])
+        return
+      }
       return CrmService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));
     },
     loadDealRelated({getters, commit}) {

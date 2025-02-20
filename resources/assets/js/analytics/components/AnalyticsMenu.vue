@@ -1,7 +1,7 @@
 <template>
   <div class="main-menu flex items-center py-2 px-6 gap-6">
     <a href="/app" title="Главная страница" class="logo">
-      <img alt="" src="/build/assets/logo-CD1uI_wp.png">
+      <img alt="" src="@/images/logo/logo.png">
     </a>
     <div class="menu-items">
       <button

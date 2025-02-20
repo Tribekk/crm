@@ -28,7 +28,7 @@
 <script>
 import {format} from "date-fns";
 import TitleBuilder from "@app/modules/CRM/Tasks/Task/_components/History/LogRecord/TitleBuilder";
-import {TaskStatus} from "@/js/api/Enums/EnumList";
+import {TaskLogEventType, TaskStatus} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "TaskLog",
@@ -45,6 +45,9 @@ export default {
   },
   computed: {
     title() {
+      if (this.record.type === TaskLogEventType.IMPORT.id) {
+        return TitleBuilder.buildImportTitle(this.record)
+      }
       const title = TitleBuilder.buildStatusChangeTitle(this.record)
       return title !== this.record.type ? title : 'Задача изменена';
     },

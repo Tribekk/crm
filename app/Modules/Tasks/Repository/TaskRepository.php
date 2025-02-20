@@ -62,6 +62,9 @@ class TaskRepository extends BaseAbstract
     public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
     {
         $task->estimate_in_minutes = $dto->estimateInMinutes;
+        if (!$task->responsible_date) {
+            $task->responsible_date = now();
+        }
         $task->save();
     }
 

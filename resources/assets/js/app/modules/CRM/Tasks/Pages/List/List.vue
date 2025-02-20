@@ -1,10 +1,11 @@
 <template>
-  <div class="overflow-x-auto -mx-2 px-3 task-list">
+  <div class="overflow-x-auto -mx-2 p-3 pt-4 task-list">
     <div>
       <router-link
         v-for="(task) in tasks"
         :key="task.id"
         class="box p-5 mb-6 relative task cursor-pointer"
+        :class="{'box-danger': task.isOverdue, 'box-shadow-danger': !task.isClosed24 }"
         :to="{name: 'task', params: {id: task.id}}"
         tag="div"
       >
@@ -17,17 +18,27 @@
               {{ task.status === TaskStatus.FINISHED.id ? getFinishDateDuration(task) : getPlannedDateDuration(task) }}
             </div>
           </div>
-          <div class="flex">
+          <div class="flex items-center">
             <task-status-badge :status="task.status"/>
-            <div
-              v-if="isTaskNonViewed(task.id)"
-              class="badge badge-info"
-            >
+            <div v-if="isTaskNonViewed(task.id)" class="badge badge-info">
               Не просмотрено
             </div>
           </div>
         </div>
-        <div class="mt-4 overflow-hidden">
+        <div class="mt-4 flex items-center gap-4">
+          <div v-if="!!task.companyTitle" v-tooltip="'Компания'" class="mt-2 flex items-center">
+            <i class="pi pi-building mr-2" />
+            {{ task.companyTitle }}
+          </div>
+          <div v-if="!!task.dealTitle" v-tooltip="'Сделка'" class="mt-2 flex items-center">
+            <i class="pi pi-briefcase mr-2" />
+            {{ task.dealTitle }}
+          </div>
+        </div>
+        <div class="mt-4 text-sm text-gray-400" v-tooltip="'Автор'">
+          {{ task.author.fio }}:
+        </div>
+        <div class="mt-1 overflow-hidden alert alert-secondary">
           {{ task.message | moreTextFilter }}
         </div>
         <div class="mt-4 flex justify-space-between">
@@ -38,17 +49,38 @@
           </div>
         </div>
         <div class="flex justify-space-between">
-          <div v-if="task.status === TaskStatus.FINISHED.id" :class="getPlannedDateStyle(task)">
+          <div :class="getPlannedDateStyle(task)">
             <span>
-              Выполнена: {{ task.finishDate | dateTimeFilter }}
+              Поставлена: {{ task.responsibleDate | dateTimeFilter }}
             </span>
           </div>
         </div>
-        <div class="mt-4 flex justify-space-between">
+        <div class="flex justify-space-between text-gray-400">
+          Взята в работу (план/факт):
+          {{ task.plannedStartDate | dateTimeFilter }} /
+          {{ task.startDate | dateTimeFilter }}
+        </div>
+        <div class="flex justify-space-between" :class="getPlannedDateStyle(task)">
+          Выполнена (план/факт):
+          {{ task.plannedFinishDate | dateTimeFilter }} /
+          {{ task.finishDate | dateTimeFilter }}
+        </div>
+        <div class="flex justify-space-between">
           <div class="text-gray-400">
             <span>
               Исполнитель: {{ task.responsibleUser.fio }}
             </span>
+          </div>
+          <div>
+            <div v-if="task.isOverdue" class="text-danger flex items-center">
+              <i class="pi pi-exclamation-triangle mr-2" /> просрочена по таймеру
+            </div>
+            <div v-else-if="task.isLittle" class="text-warning flex items-center">
+              <i class="pi pi-bolt mr-2" /> остается мало времени на исполнение
+            </div>
+            <div v-if="!task.isClosed24" class="text-danger flex items-center">
+              <i class="pi pi-clock mr-2" /> не закрыта за 24 часа
+            </div>
           </div>
         </div>
       </router-link>

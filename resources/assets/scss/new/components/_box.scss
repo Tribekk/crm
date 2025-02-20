@@ -5,8 +5,15 @@
   background-color: rgb(var(--color-white));
   border: 1px solid rgb(var(--color-gray-100));
 
+  &.box-shadow-danger {
+    box-shadow: 0 0 10px 4px rgb(var(--color-danger) / 30%);
+    border: 1px solid rgb(var(--color-danger) / 50%);
+  }
+
   &.box-danger {
-    border: 2px solid rgb(var(--color-red-600));
+    border: 1px solid rgb(var(--color-danger));
+    border-left: 4px solid rgb(var(--color-danger));
+    border-right: 4px solid rgb(var(--color-danger));
   }
 }
 

@@ -6,6 +6,10 @@ export default class {
       return record.type
     }
 
+    if (record.type === TaskLogEventType.IMPORT.id) {
+      return this.buildImportTitle(record)
+    }
+
     if (record.type === TaskLogEventType.STATUS_CHANGE.id) {
       return this.buildStatusChangeTitle(record)
     }
@@ -18,6 +22,19 @@ export default class {
       return this.buildEstimateChangeTitle(record)
     }
 
+    return record.type
+  }
+
+  static buildImportTitle(record) {
+    const status = record.content.new.status
+    switch (status) {
+      case TaskStatus.NEW.id :
+        return 'Импортирована задача в статусе: "Создана"'
+      case TaskStatus.EXECUTING.id :
+        return 'Импортирована задача в статусе: "В работе"'
+      case TaskStatus.FINISHED.id :
+        return 'Импортирована задача в статусе: "Завершена"'
+    }
     return record.type
   }
 

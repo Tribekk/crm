@@ -33,8 +33,10 @@ use Illuminate\Support\Collection;
  * @property bool                         $is_viewed_by_author           Была просмотрена автором
  *
  * @property Carbon                       $planned_date                  Запланированные дата и время задачи
- * @property ?Carbon                      $finish_date                   Дата и время выполнения задачи
+ * @property ?Carbon                      $planned_start_date            Плановое время взятия задачи в работу
  * @property ?Carbon                      $start_date                    Дата и время начала работы
+ * @property ?Carbon                      $planned_finish_date           Плановое время исполнения задачи
+ * @property ?Carbon                      $finish_date                   Дата и время выполнения задачи
  * @property ?Carbon                      $responsible_date              Дата и время, когда задача была поставлена конкретному исполнителю
  * @property Carbon                       $created_at
  * @property Carbon                       $updated_at

@@ -37,9 +37,11 @@ readonly class DealMailService
     private function getEmails($deal): Collection
     {
         $emails = collect([$deal->company->entity->contact_email ?? null]);
-        $emails = $emails->merge(
-            $deal->company->entity->contacts->pluck('emails')->map(fn($item) => $item[0]['value'] ?? null)
-        );
+        if ($deal->company ?? null) {
+            $emails = $emails->merge(
+                $deal->company->entity->contacts->pluck('emails')->map(fn($item) => $item[0]['value'] ?? null)
+            );
+        }
         return $emails->filter(fn($item) => !empty($item));
     }
 }

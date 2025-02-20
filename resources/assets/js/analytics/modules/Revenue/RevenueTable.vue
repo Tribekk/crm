@@ -1,37 +1,39 @@
 <template>
-  <div class="table-analytics-container  mt-4">
-    <table class="table table-analytics">
-      <thead class="break-spaces">
-      <tr class="bg-second-0">
-        <td>МОП</td>
-        <td>Общее кол-во сделок</td>
-        <td>Выручка на компанию, руб.</td>
-        <td>Средняя выручка за 3 мес., руб.</td>
-        <td>До вступления в банк, руб.</td>
-        <td>% по сделкам</td>
-        <td>Выручка на комп. за полугодие, руб.</td>
-      </tr>
-      </thead>
-      <tbody>
-      <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
-        <td>{{ item.fio }}</td>
-        <td>
-          <a
-            target="_blank"
-            :href="link({managers: item.id, states: 'PAID'})"
-            class="text-underline text-black"
-          >
-            {{ item.month_count | numberFilter }}
-          </a>
-        </td>
-        <td>{{ item.month_income | priceFilter }}</td>
-        <td>{{ item.avg_three_months_income | priceFilter }}</td>
-        <td>{{ item.left_net_income | priceFilter }}</td>
-        <td>{{ item.percent | priceFilter }}%</td>
-        <td>{{ item.half_year_net_income | priceFilter }}</td>
-      </tr>
-      </tbody>
-    </table>
+  <div>
+    <div id="tableAnalytics" class="table-analytics mt-4">
+      <table class="table">
+        <thead class="break-spaces">
+        <tr class="bg-second-0">
+          <th class="bg-second-0">МОП</th>
+          <th class="bg-second-0">Общее кол-во сделок</th>
+          <th class="bg-second-0">Выручка на компанию, руб.</th>
+          <th class="bg-second-0">Средняя выручка за 3 мес., руб.</th>
+          <th class="bg-second-0">До вступления в банк, руб.</th>
+          <th class="bg-second-0">% по сделкам</th>
+          <th class="bg-second-0">Выручка на комп. за полугодие, руб.</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
+          <td>{{ item.fio }}</td>
+          <td>
+            <a
+              target="_blank"
+              :href="link({managers: item.id, states: 'PAID'})"
+              class="text-underline text-black"
+            >
+              {{ item.month_count | numberFilter }}
+            </a>
+          </td>
+          <td>{{ item.month_income | priceFilter }}</td>
+          <td>{{ item.avg_three_months_income | priceFilter }}</td>
+          <td>{{ item.left_net_income | priceFilter }}</td>
+          <td>{{ item.percent | priceFilter }}%</td>
+          <td>{{ item.half_year_net_income | priceFilter }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>
 

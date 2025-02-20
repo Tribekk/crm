@@ -1,12 +1,14 @@
 <template>
   <div>
     <div class="flex items-center">
-      <h1 id="analytics-title">Еженедельный отчет по выручке</h1>
+      <h1>Еженедельный отчет по выручке</h1>
       <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
       <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
     <div class="mt-4">
-      <month-and-year-filter @change="filterChange"/>
+      <div>
+        <month-and-year-filter @change="filterChange"/>
+      </div>
       <empty-result v-if="isEmpty" />
       <revenue-table v-else :from="from" :items="items" :to="to"/>
     </div>
@@ -52,6 +54,7 @@ export default {
     async getData() {
       this.$loader.show();
       this.items = await ApiAnalytics.getRevenue(this.filter) ?? [];
+      this.$emit('load')
       this.$loader.hide();
     },
     print() {

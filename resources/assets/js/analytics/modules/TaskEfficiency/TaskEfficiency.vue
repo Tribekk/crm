@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex items-center">
-      <h1 id="analytics-title">Эффективность задач, поставленных ОП в ОА</h1>
+      <h1>Эффективность задач, поставленных ОП в ОА</h1>
       <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
       <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
@@ -64,6 +64,7 @@ export default {
     async getData() {
       this.$loader.show();
       this.items = await ApiAnalytics.getTaskEfficiency(this.filter) ?? [];
+      this.$emit('load')
       this.$loader.hide();
     },
     print() {

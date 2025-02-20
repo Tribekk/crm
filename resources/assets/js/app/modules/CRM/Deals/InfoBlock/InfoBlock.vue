@@ -235,6 +235,7 @@ export default {
       loadAgentUsers: 'deal/loadAgentUsers',
       loadDealHistory: 'deal/loadDealHistory',
       saveDeal: 'deal/saveDeal',
+      deleteDeal: 'deal/deleteDeal',
     }),
     async loadBoards() {
       await CrmService.getBoardsVerbose().then((response) => {

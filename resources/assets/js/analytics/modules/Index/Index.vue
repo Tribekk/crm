@@ -1,18 +1,13 @@
 <template>
-  <div>
-
-  </div>
+  <div></div>
 </template>
 
 <script>
-
 export default {
   name: "Index",
-  data() {
-
-  },
   created() {
-
+    const name = localStorage.getItem('analytics.name') ?? 'created-bids'
+    this.$router.push({name})
   },
 }
 </script>

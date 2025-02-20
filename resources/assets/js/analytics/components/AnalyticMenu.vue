@@ -4,15 +4,14 @@
       <img alt="" src="/build/assets/logo-CD1uI_wp.png">
     </a>
     <div class="menu-items">
-      <router-link
+      <button
         v-for="item in items"
-        :to="{name: item.name}"
+        @click.prevent="go(item.name)"
         :class="{'btn-primary': isCurrent(item.name), 'btn-outline-secondary': !isCurrent(item.name)}"
         class="btn btn-sm m-1 "
-        tag="button"
       >
         {{ item.title }}
-      </router-link>
+      </button>
     </div>
   </div>
 </template>
@@ -78,6 +77,10 @@ export default {
   methods: {
     isCurrent(name) {
       return this.$route.name === name
+    },
+    go(name) {
+      localStorage.setItem('analytics.name', name)
+      this.$router.push({name})
     },
   },
 }

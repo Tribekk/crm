@@ -36,7 +36,7 @@
         </div>
       </div>
     </div>
-    <div class="content-wrapper overflow-x-auto mt-6">
+    <div v-if="!loading" class="content-wrapper overflow-x-auto mt-6">
       <div v-if="isEmpty" class="alert alert-secondary">
         Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
         <yo-button
@@ -89,11 +89,12 @@ export default {
       return this.$route.params.id;
     },
     isEmpty() {
-      return this.boardDeals.length === 0;
+      return !this.loading && this.boardDeals.length === 0;
     },
   },
   data() {
     return {
+      loading: false,
       createdAtFilter: {
         from: null,
         to: null,
@@ -137,8 +138,10 @@ export default {
     openDeal(dealId) {
       this.$router.push({name: 'crm-deal', params: {id: dealId}})
     },
-    reload() {
-      this.loadDeals({
+    async reload() {
+      this.$loader.show()
+      this.loading = true;
+      await this.loadDeals({
         boardId: this.boardId,
         filter: {
           createdAt: this.createdAtFilter,
@@ -146,6 +149,8 @@ export default {
           search: this.searchFilter,
         }
       });
+      this.loading = false;
+      this.$loader.hide()
     },
     createdAtFilterChange(value) {
       localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));

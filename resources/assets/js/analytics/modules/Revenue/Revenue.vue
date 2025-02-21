@@ -52,10 +52,10 @@ export default {
       this.getData()
     },
     async getData() {
-      this.$loader.show();
+      this.$loader.show()
       this.items = await ApiAnalytics.getRevenue(this.filter) ?? [];
       this.$emit('load')
-      this.$loader.hide();
+      this.$loader.hide()
     },
     print() {
       window.print();

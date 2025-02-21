@@ -227,6 +227,7 @@ export default {
   },
   methods: {
     ...mapMutations({
+      fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetDealToOriginal: 'deal/resetDealToOriginal',
       fillDeal: 'deal/fillDeal',
     }),
@@ -284,20 +285,31 @@ export default {
       this.resetDealToOriginal()
     },
     autofill() {
-      if (this.isNewDeal) {
-        this.fillDeal({
-          ...this.deal,
-          responsibleUser: { id: this.userId },
-          manager: { id: this.userId },
-          department: { id: this.departmentId },
-        })
+      if (!this.isNewDeal) {
+        return;
       }
+      this.fillDeal({
+        ...this.deal,
+        responsibleUser: { id: this.userId },
+        manager: { id: this.userId },
+        department: { id: this.departmentId },
+      })
     },
   },
   watch: {
     section(value) {
       localStorage.setItem('crm.deals.info-block', value);
     },
+    isNewDeal: {
+      immediate: true,
+      async handler() {
+        if (!this.isNewDeal) return
+        this.section = 'main';
+        this.fillDealFromBlueprint()
+        await this.loadDealHistory()
+        this.autofill();
+      }
+    }
   },
 }
 </script>

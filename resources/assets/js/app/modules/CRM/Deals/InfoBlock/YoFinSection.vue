@@ -228,12 +228,12 @@ export default {
     }),
     getBankName,
     async create() {
-      this.$loader.show();
+      this.$loader.show()
       await this.createBid({
         ...this.bid, dealId: this.dealId
       })
       this.$toast.success('Заявка создана на YoFin. Перейдите в заявку, что бы выбрать банки для подачи');
-      this.$loader.hide();
+      this.$loader.hide()
       this.loadBids();
       this.loadDealHistory();
     },

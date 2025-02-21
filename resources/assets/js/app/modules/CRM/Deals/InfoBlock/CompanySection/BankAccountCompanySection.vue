@@ -55,7 +55,7 @@ export default {
         bankName: null,
         bankCorrespondentAccount: null,
       }
-      this.$loader.show();
+      this.$loader.show()
       this.$server.get('/bank/search/' + this.deal.company.entity.bankBik).then(response => {
         this.deal.company.entity = {
           ...this.deal.company.entity,

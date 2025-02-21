@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\CompanySearch\CrmCompanyResource;
 use App\Service\CompanySearch\CompanySearchService;
+use App\Source\Broker\BrokerSource;
+use Exception;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -13,17 +16,38 @@ use Illuminate\Http\JsonResponse;
 class CompanySearchController extends Controller
 {
     /**
-     *  Метод для получения данных банка по БИК
+     *  Метод для поиска компании по ИНН
      *
      * @param string $inn
      *
      * @return JsonResponse
-     * @throws \Exception
+     * @throws Exception
      */
     public function search(string $inn): JsonResponse
     {
         $companies = (new CompanySearchService($inn))->search();
         return ApiResponse::success($companies);
+    }
+
+    /**
+     *  Метод получения компании из брокера
+     *
+     * @param string       $id
+     * @param BrokerSource $source
+     *
+     * @return JsonResponse
+     * @throws Exception
+     */
+    public function broker(string $id, BrokerSource $source): JsonResponse
+    {
+        $company = $source->getCompany($id);
+        $director = $source->getCompanyDirectors($id);
+        $founders = $source->getCompanyFounders($id);
+        return ApiResponse::success(new CrmCompanyResource([
+            'company' => $company->data ?? null,
+            'director' => $director->data[0] ?? null,
+            'founders' => $founders->data ?? null,
+        ]));
     }
 
 }

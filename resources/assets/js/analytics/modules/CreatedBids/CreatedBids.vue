@@ -49,11 +49,11 @@ export default {
       this.getData()
     },
     async getData() {
-      this.$loader.show();
+      this.$loader.show()
       const response = await ApiAnalytics.getCreatedBids(this.filter);
       this.data = {...response};
       this.$emit('load')
-      this.$loader.hide();
+      this.$loader.hide()
     },
     print() {
       window.print();

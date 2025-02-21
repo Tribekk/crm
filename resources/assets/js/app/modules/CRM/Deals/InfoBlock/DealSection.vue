@@ -172,7 +172,7 @@ export default {
     },
     loadPurchase() {
       this.deal = {...this.deal, purchaseNumber: null }
-      this.$loader.show();
+      this.$loader.show()
       this.$server.post('/purchase/search', { link: this.deal.purchaseLink }).then(response => {
         let deal = { ...this.deal, purchaseNumber: response.data.data.number };
         if (!!response.data.data.subject) {

@@ -51,12 +51,12 @@ export default {
       this.getData()
     },
     async getData() {
-      this.$loader.show();
+      this.$loader.show()
       const result = await ApiAnalytics.getInternshipEffectiveness(this.filter) ?? [];
       this.managers = result.managers ?? [];
       this.periods = result.periods ?? [];
       this.$emit('load')
-      this.$loader.hide();
+      this.$loader.hide()
     },
     print() {
       window.print();

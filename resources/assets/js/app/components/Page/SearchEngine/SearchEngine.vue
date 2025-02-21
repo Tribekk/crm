@@ -11,39 +11,69 @@
     </div>
     <div v-if="loaded" class="search-engine-result box mt-2 p-2">
       <button class="pi pi-times search-engine-closed" v-tooltip="'Закрыть'" @click="clear" />
-      <router-link v-for="item in deals" :to="{name:'crm-deal', params: {id: item.id}}">
+      <div v-for="item in deals" @click="toDeal(item)">
         <search-engine-item
           class="cursor-pointer"
           :value="item"
         />
-      </router-link>
+      </div>
       <div v-if="deals.length > 0" class="text-right">
         <button @click="allDeals" class="p-4 text-decoration-underline cursor-pointer">
           все сделки
         </button>
       </div>
-      <router-link v-for="item in companies" :to="{name:'crm-company', params: {id: item.id}}">
-        <search-engine-item
-          class="cursor-pointer"
-          :value="item"
-        />
-      </router-link>
+      <template v-for="item in companies">
+        <div class="flex items-center">
+          <div @click="toCompany(item)">
+            <search-engine-item
+              class="cursor-pointer"
+              :value="item"
+            />
+          </div>
+          <button
+            v-if="hasCrmBoards"
+            @click="createDeal(item)"
+            class="btn btn-sm ml-2"
+            v-tooltip='`Создать сделку для "${item.title}"`'
+          >
+            создать сделку
+          </button>
+        </div>
+      </template>
       <div v-if="companies.length > 0" class="text-right">
         <button @click="allCompanies" class="p-4 text-decoration-underline cursor-pointer">
           все компании
         </button>
       </div>
-      <router-link v-for="item in tasks" :to="{name:'task', params: {id: item.id}}">
+      <div v-for="item in tasks" @click="toTask(item)">
         <search-engine-item
           class="cursor-pointer"
           :value="item"
         />
-      </router-link>
+      </div>
       <div v-if="tasks.length > 0" class="text-right">
         <button @click="allTasks" class="p-4 text-decoration-underline cursor-pointer">
           все задачи
         </button>
       </div>
+      <template v-for="item in brokers">
+        <div class="flex items-center">
+          <div @click="toBroker(item)">
+            <search-engine-item
+              class="cursor-pointer"
+              :value="item"
+            />
+          </div>
+          <button
+              v-if="hasCrmBoards"
+              @click="createDealByBroker(item)"
+              class="btn btn-sm ml-2"
+              v-tooltip='`Создать сделку для "${item.title}"`'
+          >
+            создать сделку
+          </button>
+        </div>
+      </template>
       <div v-if="isEmpty" class="text-gray-400 p-3">
         ничего не найдено
       </div>
@@ -57,6 +87,8 @@
 import CrmSearchEngineService from "@/js/api/CRM/CrmSearchEngineService";
 import _ from "lodash";
 import SearchEngineItem from "@app/components/Page/SearchEngine/SearchEngineItem.vue";
+import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
+import {mapGetters} from "vuex";
 
 export default {
   name: 'SearchEngine',
@@ -71,6 +103,12 @@ export default {
     };
   },
   computed: {
+    ...mapGetters({
+      crmBoards: 'crmBoards',
+    }),
+    hasCrmBoards() {
+      return this.crmBoards.length > 0;
+    },
     isEmpty() {
       return this.list.length === 0;
     },
@@ -82,6 +120,9 @@ export default {
     },
     tasks() {
       return this.list.filter(item => item.type === 'task');
+    },
+    brokers() {
+      return this.list.filter(item => item.type === 'broker');
     },
   },
   methods: {
@@ -101,17 +142,54 @@ export default {
       this.loaded = false;
       document.body.classList.remove('no-scroll')
     },
+    toDeal(item) {
+      this.$router.push({name: 'crm-deal', params: {id: item.id}})
+      this.clear();
+    },
     allDeals() {
       this.$router.push({name: 'crm-deals', query: {search: this.text.trim() }})
+      this.clear();
+    },
+    toCompany(item) {
+      this.$router.push({name: 'crm-company', params: {id: item.id}})
       this.clear();
     },
     allCompanies() {
       this.$router.push({name: 'crm-companies', query: {search: this.text.trim() }})
       this.clear();
     },
+    toTask(item) {
+      this.$router.push({name: 'task', params: {id: item.id}})
+      this.clear();
+    },
     allTasks() {
       this.$router.push({name: 'tasks', query: {search: this.text.trim() }})
       this.clear();
+    },
+    toBroker(item) {
+      this.$router.push({name: 'broker-company', params: {id: item.id}})
+      this.clear();
+    },
+    async createDeal(item) {
+      this.$loader.show()
+      const company = await CrmCompanyService.getCompany(item.id);
+      this.$loader.hide()
+      await this.$router.push({
+        name: 'crm-new-deal',
+        query: {boardId: this.crmBoards[0].id},
+        params: {company}
+      })
+    },
+    async createDealByBroker(item) {
+      this.$loader.show()
+      this.$server.get('/company/broker/' + item.id).then(response => {
+        const entity = response.data.data;
+        this.$router.push({
+          name: 'crm-new-deal',
+          query: {boardId: this.crmBoards[0].id},
+          params: {company: {entity}}
+        })
+      }).finally(() => this.$loader.hide());
     },
   },
 };

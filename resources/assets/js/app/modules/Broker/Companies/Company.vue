@@ -278,9 +278,12 @@
               </router-link>
             </div>
           </div>
-          <div class="mt-4 text-right">
-            <button class="button-shaking btn btn-success text-2xl font-medium" @click="toCreateBid">
-              Создать заявку
+          <div v-if="hasCrmBoards" class="mt-4 text-right">
+            <button
+              class="button-shaking btn btn-success text-2xl font-medium"
+              @click="createDeal"
+            >
+              Создать сделку
             </button>
           </div>
         </div>
@@ -314,6 +317,7 @@
 import {format, parseISO} from "date-fns";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import ReturnRoute from "@app/components/ReturnRoute.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: 'Company',
@@ -321,6 +325,12 @@ export default {
     ReturnRoute,
   },
   computed: {
+    ...mapGetters({
+      crmBoards: 'crmBoards',
+    }),
+    hasCrmBoards() {
+      return this.crmBoards.length > 0;
+    },
     companyId() {
       return this.$route.params.id;
     },
@@ -654,14 +664,16 @@ export default {
       this.companyData.events = result ? result : [];
       this.loading.events = false;
     },
-    toCreateBid() {
-      this.$router.push({
-        name: 'create-bid-bg-classic',
-        query: {
-          principalInn: this.companyData.main.inn,
-          ref: 'checking'
-        },
-      });
+    createDeal() {
+      this.$loader.show()
+      this.$server.get('/company/broker/' + this.companyId).then(response => {
+        const entity = response.data.data;
+        this.$router.push({
+          name: 'crm-new-deal',
+          query: {boardId: this.crmBoards[0].id},
+          params: {company: {entity}}
+        })
+      }).finally(() => this.$loader.hide());
     },
   },
   filters: {

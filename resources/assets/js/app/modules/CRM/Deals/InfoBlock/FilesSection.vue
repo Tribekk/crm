@@ -102,9 +102,9 @@ export default {
       this.upload(e.dataTransfer.files);
     },
     async upload(files) {
-      this.$loader.show();
+      this.$loader.show()
       await this.uploadDealAttachments({dealId: this.dealId, files});
-      this.$loader.hide();
+      this.$loader.hide()
     },
     download(attachment) {
       this.downloadDealAttachment({dealId: this.dealId, attachment});

@@ -186,17 +186,17 @@ export default {
       }
     },
     async setLeader() {
-      this.$loader.show();
+      this.$loader.show()
       await ApiDepartmentService.setDepartmentLeader(this.user.departmentId, this.user.id)
       await this.loadDepartments();
-      this.$loader.hide();
+      this.$loader.hide()
     },
     async addYear() {
       const year = Math.max(...this.productionRatesYears) + 1;
-      this.$loader.show();
+      this.$loader.show()
       this.productionRates = await ApiUserService.addYearUserProductionRate(this.user.id, year);
       this.productionRatesYears = [...new Set(this.productionRates.map(i => i.year))]
-      this.$loader.hide();
+      this.$loader.hide()
     },
     onChangeProductionRate(month) {
       ApiUserService.updateProductionRate(this.user.id, {
@@ -205,7 +205,7 @@ export default {
       });
     },
     async save() {
-      this.$loader.show();
+      this.$loader.show()
       try {
         const result = await ApiUserService.update(this.user.id, this.user);
         if (result) {
@@ -215,7 +215,7 @@ export default {
         console.error(e);
         this.$toast.error('Произошла ошибка');
       }
-      this.$loader.hide();
+      this.$loader.hide()
     },
     reset() {
       this.user = {...this.originUser};

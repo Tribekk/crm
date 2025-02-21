@@ -267,9 +267,9 @@ export default {
         return
       }
 
-      this.$loader.show();
+      this.$loader.show()
       this.companies = await BrokerCompanyService.find(inn);
-      this.$loader.hide();
+      this.$loader.hide()
 
       if (this.companies.length === 0) {
         return
@@ -291,7 +291,7 @@ export default {
     },
     async searchDirector() {
       if (!this.organization.brokerId) return
-      this.$loader.show();
+      this.$loader.show()
       const directors = await BrokerCompanyService.directors(this.organization.brokerId);
       this.organization = {
         ...this.organization,
@@ -302,7 +302,7 @@ export default {
         directorPosition: directors[0]?.position ?? null,
         directorPowerDocument: 'Устав',
       }
-      this.$loader.hide();
+      this.$loader.hide()
     },
     loadBankByBik() {
       this.organization = {
@@ -310,7 +310,7 @@ export default {
         bankName: null,
         bankCorrespondentAccount: null,
       }
-      this.$loader.show();
+      this.$loader.show()
       this.$server.get('/bank/search/' + this.organization.bankBik).then(response => {
         this.organization = {
           ...this.organization,

@@ -47,10 +47,10 @@ export default {
       this.debounce()
     },
     async getData() {
-      this.$loader.show();
+      this.$loader.show()
       this.items = await ApiAnalytics.getMonitoringTaskExecutionTime(this.filter) ?? [];
       this.$emit('load')
-      this.$loader.hide();
+      this.$loader.hide()
     },
     print() {
       window.print();

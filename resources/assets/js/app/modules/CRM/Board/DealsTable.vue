@@ -403,6 +403,7 @@ export default {
       });
     },
     async loadDeals() {
+      this.$loader.show()
       this.loading = true;
       await CrmService.getDeals({
         ...this.filter,
@@ -418,6 +419,7 @@ export default {
         };
       });
       this.loading = false;
+      this.$loader.hide()
     },
     pageChange(value) {
       this.debounce();

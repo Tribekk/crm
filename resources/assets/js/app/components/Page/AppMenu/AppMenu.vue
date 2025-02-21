@@ -20,8 +20,7 @@
       </ul>
 
       <!-- CRM -->
-      <ul v-if="hasCrmBoards" class="app-menu__navigation-list app-menu__navigation-block mt-4"
-      >
+      <ul v-if="hasCrmBoards" class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- Сделки -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">

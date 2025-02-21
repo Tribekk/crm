@@ -72,8 +72,8 @@
               </div>
             </div>
           </div>
-          <div class="text-right mt-4">
-            <button class="btn btn-success" @click="toCreateBid">
+          <div v-if="hasCrmBoards" class="text-right mt-4">
+            <button class="btn btn-success" @click="createDeal">
               Создать заявку <i class="pi pi-plus-circle ml-2"></i>
             </button>
           </div>
@@ -184,6 +184,8 @@ import {format, parseISO} from "date-fns";
 import {priceFilter} from "@/js/api/filters/filters";
 import BrokerWinnerService from "@/js/api/Broker/WinnerService";
 import ReturnRoute from "@app/components/ReturnRoute.vue";
+import {mapGetters} from "vuex";
+import {DealProductType} from "@app/modules/CRM/Enum/EnumList";
 
 export default {
   name: 'Winner',
@@ -197,6 +199,12 @@ export default {
     };
   },
   computed: {
+    ...mapGetters({
+      crmBoards: 'crmBoards',
+    }),
+    hasCrmBoards() {
+      return this.crmBoards.length > 0;
+    },
     winnerId() {
       return this.$route.params.id;
     },
@@ -217,16 +225,39 @@ export default {
       this.winner = {...result};
       this.loading = false;
     },
-    toCreateBid() {
-      this.$router.push({
-        name: 'create-bid-bg-classic',
-        query: {
-          principalInn: this.winner.inn,
-          purchase: this.winner.purchase_number,
-        },
-      });
+    createDeal() {
+      this.$loader.show()
+      this.$server.get('/company/broker/' + this.winner.company_id).then(response => {
+        const entity = response.data.data;
+        this.$router.push({
+          name: 'crm-new-deal',
+          query: {boardId: this.crmBoards[0].id},
+          params: {
+            company: {entity},
+            title: `БГ на ${this.winner.guarantee}`,
+            productType: this.getDealProductType(),
+            execSum: this.winner.guarantee,
+            purchaseLink: this.winner.link,
+            purchaseNumber: this.winner.purchase_number,
+            procurementObject: this.winner.purchase_name,
+          }
+        })
+      }).finally(() => this.$loader.hide());
     },
-    toCompany(winner) {
+    getDealProductType() {
+      switch (this.winner.bidding_law) {
+        case 223:
+          return DealProductType.FZ_223.id;
+        case 1:
+        case 44:
+          return DealProductType.FZ_44.id;
+        case 615:
+          return DealProductType.FZ_615.id;
+        default:
+          return null;
+      }
+    },
+    toCompany() {
       this.$router.push({name: 'broker-company', params: {id: this.winner.company_id}});
     },
   },

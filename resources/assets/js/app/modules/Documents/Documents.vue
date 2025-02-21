@@ -103,7 +103,7 @@ export default {
   },
   methods: {
     async reload() {
-      this.$loader.show();
+      this.$loader.show()
       this.loaded = false;
       const response = await CrmAccountingDocumentsService.list(this.filter, this.page, this.limit, this.sort);
       this.documents = response.items ?? [];
@@ -113,7 +113,7 @@ export default {
         lastPage: response.lastPage,
       };
       this.loaded = true;
-      this.$loader.hide();
+      this.$loader.hide()
     },
     download(document) {
       CrmDocumentService.downloadAccountDocument(document.dealId, document);

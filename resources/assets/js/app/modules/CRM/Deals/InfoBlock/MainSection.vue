@@ -150,7 +150,15 @@ export default {
   },
   async created() {
     if (this.isNewDeal) {
-      if (this.$route.params.company) this.deal.company = {...this.$route.params.company};
+      if (this.$route.params.company) {
+        this.deal.company = {...this.$route.params.company};
+      }
+      this.deal.title = this.$route.params.title ?? this.deal.title;
+      this.deal.productType = this.$route.params.productType ?? this.deal.productType;
+      this.deal.execSum = this.$route.params.execSum ?? this.deal.execSum;
+      this.deal.purchaseLink = this.$route.params.purchaseLink ?? this.deal.purchaseLink;
+      this.deal.purchaseNumber = this.$route.params.purchaseNumber ?? this.deal.purchaseNumber;
+      this.deal.procurementObject = this.$route.params.procurementObject ?? this.deal.procurementObject;
       this.deal.responsibleUser.id = this.userId;
     }
     if (

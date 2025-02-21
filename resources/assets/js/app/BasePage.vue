@@ -41,7 +41,6 @@ export default {
     document.documentElement.classList.add('design-v2');
     document.body.classList.add('bg_gray');
     //document.documentElement.classList.add('bg_gray');
-
     this.$store.dispatch('loadCrmBoards');
   }
 };

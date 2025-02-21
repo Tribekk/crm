@@ -33,7 +33,7 @@ export default {
       if (!isIp(this.inn) && !isUl(this.inn)) {
         return;
       }
-      this.$loader.show();
+      this.$loader.show()
       this.$server.get('/company/search/' + this.inn).then(response => {
         this.$emit('update', response.data.data);
       }).finally(() => this.$loader.hide());

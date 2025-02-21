@@ -186,7 +186,7 @@ export default {
   methods: {
     async loadItems() {
       localStorage.setItem('users.filter', JSON.stringify(this.filter));
-      this.$loader.show();
+      this.$loader.show()
       const result = await ApiUserService.getList({
         page: this.page,
         itemsPerPage: this.itemsPerPage,
@@ -202,7 +202,7 @@ export default {
         };
       }
       this.loading = false;
-      this.$loader.hide();
+      this.$loader.hide()
     },
     async toggleBlocked(user) {
       const result = await ApiUserService.toggleBlocked(user.id)

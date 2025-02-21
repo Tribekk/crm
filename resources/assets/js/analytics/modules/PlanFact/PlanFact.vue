@@ -57,10 +57,10 @@ export default {
       this.debounce()
     },
     async getData() {
-      this.$loader.show();
+      this.$loader.show()
       this.items = await ApiAnalytics.getPlanFact(this.filter) ?? [];
       this.$emit('load')
-      this.$loader.hide();
+      this.$loader.hide()
     },
     print() {
       window.print();

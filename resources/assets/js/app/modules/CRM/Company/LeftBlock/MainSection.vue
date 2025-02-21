@@ -252,19 +252,19 @@ export default {
       if (!query) {
         return
       }
-      this.$loader.show();
+      this.$loader.show()
       this.duplicate = null;
       const result = await CrmCompanyService.searchCompanies(query);
       if (result && result.length > 0) {
         this.duplicate = result.find(item => item.id !== this.company.id);
       }
-      this.$loader.hide();
+      this.$loader.hide()
       if (!this.duplicate) {
         this.brokerSearch(query);
       }
     },
     async brokerSearch(inn) {
-      this.$loader.hide();
+      this.$loader.hide()
       this.companies = [];
       this.newCompanyData = {id: null, title: null};
       const result = await BrokerCompanyService.find(inn);
@@ -283,7 +283,7 @@ export default {
       });
       this.newCompanyData = {...this.companies[0]}
       this.selectCompany(this.newCompanyData.id)
-      this.$loader.hide();
+      this.$loader.hide()
     },
     selectCompany(id) {
       const brokerCompany = this.companies.find(c => c.id === id);

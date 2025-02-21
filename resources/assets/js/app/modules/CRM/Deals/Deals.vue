@@ -408,6 +408,7 @@ export default {
       });
     },
     async loadDeals() {
+      this.$loader.show()
       await CrmService.getDeals({
         ...this.filter,
         createdAt: this.createdAtFilter,
@@ -420,6 +421,7 @@ export default {
           lastPage: response.lastPage
         };
       });
+      this.$loader.hide()
     },
     pageChange(value) {
       this.debounce();

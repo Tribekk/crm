@@ -65,7 +65,7 @@ export default {
   },
   methods: {
     async saveMainInfo() {
-      this.$loader.show();
+      this.$loader.show()
       try {
         const result = await ApiUserService.update(this.admin.id, this.admin);
         if (result) {
@@ -76,7 +76,7 @@ export default {
         this.$toast.error('Ошибка сохранения');
         console.error(e);
       }
-      this.$loader.hide();
+      this.$loader.hide()
     },
     async resetForm() {
       for (const key in this.originAdmin) {

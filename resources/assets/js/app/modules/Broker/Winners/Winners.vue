@@ -171,10 +171,10 @@
             </td>
             <td data-col-name="winner-date">
               <button
-                v-if="!!winner.inn && !!winner.purchase_number"
-                v-tooltip="'Создать заявку на БГ'"
+                v-if="!!winner.inn && !!winner.purchase_number && hasCrmBoards"
+                v-tooltip="'Создать заявку'"
                 class="btn btn-success btn-sm"
-                @click.prevent="toCreateBid(winner)"
+                @click.prevent="createDeal(winner)"
               >
                 <i class="pi pi-plus-circle"></i>
               </button>
@@ -214,6 +214,8 @@ import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
+import {mapGetters} from "vuex";
+import {DealProductType} from "@app/modules/CRM/Enum/EnumList";
 
 export default {
   name: 'Winners',
@@ -410,6 +412,12 @@ export default {
     };
   },
   computed: {
+    ...mapGetters({
+      crmBoards: 'crmBoards',
+    }),
+    hasCrmBoards() {
+      return this.crmBoards.length > 0;
+    },
     stringifyFilter() {
       return qs.stringify({
         filter: this.filter,
@@ -481,14 +489,37 @@ export default {
     toCompany(winner) {
       this.$router.push({name: 'broker-company', params: {id: winner.company_id}});
     },
-    toCreateBid(winner) {
-      this.$router.push({
-        name: 'create-bid-bg-classic',
-        query: {
-          principalInn: winner.inn,
-          purchase: winner.purchase_number,
-        },
-      });
+    createDeal(winner) {
+      this.$loader.show()
+      this.$server.get('/company/broker/' + winner.company_id).then(response => {
+        const entity = response.data.data;
+        this.$router.push({
+          name: 'crm-new-deal',
+          query: {boardId: this.crmBoards[0].id},
+          params: {
+            company: {entity},
+            title: `БГ на ${winner.guarantee}`,
+            productType: this.getDealProductType(winner),
+            execSum: winner.guarantee,
+            purchaseLink: winner.link,
+            purchaseNumber: winner.purchase_number,
+            procurementObject: winner.purchase_name,
+          }
+        })
+      }).finally(() => this.$loader.hide());
+    },
+    getDealProductType(winner) {
+      switch (winner.bidding_law) {
+        case 223:
+          return DealProductType.FZ_223.id;
+        case 1:
+        case 44:
+          return DealProductType.FZ_44.id;
+        case 615:
+          return DealProductType.FZ_615.id;
+        default:
+          return null;
+      }
     },
     statusFormat(company) {
       switch (company.status) {

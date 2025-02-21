@@ -11,6 +11,7 @@ use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use App\Repository\BaseAbstract;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
@@ -92,5 +93,17 @@ class TaskRepository extends BaseAbstract
         return $task->comments()->with('user')->get()
             ->merge($task->logs()->with('user')->get())
             ->sortBy('created_at');
+    }
+
+    /**
+     * @param string $responsibleId
+     *
+     * @return mixed
+     */
+    public function getExecutingTaskByResponsible(string $responsibleId): mixed
+    {
+        return $this->query->where('responsible_id', $responsibleId)
+            ->where('status', TaskStatus::EXECUTING)
+            ->first();
     }
 }

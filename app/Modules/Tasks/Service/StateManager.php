@@ -4,10 +4,15 @@ namespace App\Modules\Tasks\Service;
 
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 
 class StateManager
 {
+    public function __construct(private readonly TaskRepository $repository)
+    {
+    }
+
     /**
      * @param Task $task
      *
@@ -19,6 +24,7 @@ class StateManager
         $status = TaskStatus::EXECUTING;
 
         return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::RETURNED, TaskStatus::PAUSED)
+            ->checkSingleExecuting($task)
             ->updateStatus($task, $status);
     }
 
@@ -49,11 +55,25 @@ class StateManager
     {
         if (!$task->status->in(...$allowedStatuses)) {
             $message = sprintf(
-                'Задача %d. Попытка изменить статус на %s из %s', $task->id, $status->value, $task->status->value
+                'Задача #%s. Попытка изменить статус на %s из %s', $task->id, $status->value, $task->status->value
             );
             throw new UnacceptableStatusException($message);
         }
 
+        return $this;
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return $this
+     * @throws UnacceptableStatusException
+     */
+    private function checkSingleExecuting(Task $task): static
+    {
+        if ($executingTask = $this->repository->getExecutingTaskByResponsible($task->responsible_id)) {
+            throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. в работе находится другая задача');
+        }
         return $this;
     }
 

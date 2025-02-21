@@ -31,9 +31,11 @@
         </div>
       </div>
       <div class="text-right mt-2">
-        <a class="btn btn-sm btn-primary" :href="link()">
-          Добавить сделку
-        </a>
+        <yo-button
+          class="btn btn-sm btn-primary"
+          label="Добавить сделку"
+          @click="showAddDealModal"
+        />
       </div>
     </div>
   </div>
@@ -94,11 +96,12 @@ export default {
       const state = this.states.find(s => s.id === deal.state);
       return 'deal-badge__' + (!!state ? state.color : 'blue');
     },
-    link() {
-      return '/app/crm-deals/new?' + qs.stringify({
-        boardId: this.deal.board.id,
-        companyInn: this.deal.company.entity.inn,
-      });
+    showAddDealModal() {
+      this.$router.push({
+        name: 'crm-new-deal',
+        query: { boardId: String(this.deal.board.id) },
+        params: { company: this.deal.company }
+      })
     },
   },
 }

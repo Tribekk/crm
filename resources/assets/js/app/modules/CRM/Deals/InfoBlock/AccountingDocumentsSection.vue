@@ -322,7 +322,6 @@ export default {
       this.setOrganization(this.companies[0]);
     },
     setOrganization(company) {
-      debugger
       this.deal.customer = {
         ...this.deal.customer,
         brokerId: company.id,

@@ -152,9 +152,6 @@ export default {
     if (this.isNewDeal) {
       if (this.$route.params.company) this.deal.company = {...this.$route.params.company};
       this.deal.responsibleUser.id = this.userId;
-      if (this.companyInn) {
-        this.setCompanyInn(this.companyInn)
-      }
     }
     if (
         this.deal.sourceType === DealSourceType.AGENTS.id

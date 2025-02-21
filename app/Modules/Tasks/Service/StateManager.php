@@ -33,9 +33,9 @@ class StateManager
         $task->status = $status;
 
         if ($status === TaskStatus::EXECUTING) {
-            $task->start_date = $task->start_date ?? now();
+            $task->start_date = now();
         } else if ($status === TaskStatus::FINISHED) {
-            $task->finish_date = $task->finish_date ?? now();
+            $task->finish_date = now();
         }
 
         $task->save();
@@ -71,7 +71,7 @@ class StateManager
      */
     private function checkSingleExecuting(Task $task): static
     {
-        if ($executingTask = $this->repository->getExecutingTaskByResponsible($task->responsible_id)) {
+        if ($this->repository->getExecutingTaskByResponsible($task->responsible_id)) {
             throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. в работе находится другая задача');
         }
         return $this;

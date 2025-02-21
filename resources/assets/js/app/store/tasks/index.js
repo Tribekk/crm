@@ -12,8 +12,8 @@ const getDefaultState = () => {
       itemsPerPage: 10,
     },
     sort: {
-      direction: 'desc',
-      column: 'plannedDate',
+      direction: 'asc',
+      column: 'plannedStartDate',
     },
     filter: {},
     isTaskListLoading: false,

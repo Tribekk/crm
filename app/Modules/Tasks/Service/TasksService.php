@@ -29,6 +29,7 @@ readonly class TasksService
     public function __construct(
         private TaskRepository             $taskRepository,
         private StateManager               $stateManager,
+        private PlannedDateManager         $plannedDateManager,
         private BroadcastCentrifugoService $centrifugoService,
         private TaskWorkLogService         $taskWorkLogService,
     )
@@ -53,9 +54,16 @@ readonly class TasksService
 
     public function startTask(Task $task, string $userId, ?string $message = null): void
     {
+        $isReturnedTask = $task->status === TaskStatus::RETURNED;
+        $isNewTask = $task->status === TaskStatus::NEW;
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->start($task);
         $this->taskWorkLogService->startWorkingSession($task, $userId);
+        if ($isReturnedTask) {
+            $this->plannedDateManager->startTaskAfterReturned($task);
+        } elseif ($isNewTask) {
+            $this->plannedDateManager->startTask($task);
+        }
         $this->sendNotifications($task);
     }
 
@@ -72,6 +80,7 @@ readonly class TasksService
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->finish($task);
         $this->taskWorkLogService->finishActiveWorkingSession($task, $userId);
+        $this->plannedDateManager->finishTask($task);
         $this->sendNotifications($task);
     }
 
@@ -100,14 +109,15 @@ readonly class TasksService
     {
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
         $this->taskRepository->changeResponsible($task, $dto);
+        $this->plannedDateManager->changeResponsibleUser($task);
         $this->sendNotifications($task);
-        TasksPlannedDateService::recalculate($task->responsibleUser);
     }
 
     public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
     {
         $task->stackEvent(new TaskEstimateChanged($task, $dto));
         $this->taskRepository->changeEstimate($task, $dto);
+        $this->plannedDateManager->changeEstimate($task);
         $this->sendNotifications($task);
     }
 

@@ -6,7 +6,6 @@ use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
 class TaskPlannedDate extends Command
@@ -17,6 +16,9 @@ class TaskPlannedDate extends Command
      * @var string
      */
     protected $signature = 'task-planned-date';
+
+    private const START_OF_DATE = 9;
+    private const END_OF_DATE = 18;
 
     /**
      * Execute the console command.
@@ -89,12 +91,13 @@ class TaskPlannedDate extends Command
                     $previous = Carbon::parse($task->responsible_date);
                 }
                 if (!$task->planned_start_date) {
-                    $task->planned_start_date = $previous->clone();
+                    $task->planned_start_date = $this->checkDate($previous->clone());
                 } else {
                     $previous = $task->planned_start_date->clone();
                 }
                 if (!$task->planned_finish_date) {
-                    $task->planned_finish_date = $previous->addMinutes($task->estimate_in_minutes)->clone();
+                    $task->planned_finish_date =
+                        $this->checkDate($previous->addMinutes($task->estimate_in_minutes)->clone());
                 } else {
                     $previous = $task->planned_finish_date->clone();
                 }
@@ -141,5 +144,49 @@ class TaskPlannedDate extends Command
             ->orderBy('responsible_date')
             ->get())->max('planned_finish_date');
         return $date ? Carbon::parse($date) : null;
+    }
+
+    /**
+     * @param Carbon $date
+     *
+     * @return Carbon
+     */
+    private function checkDate(Carbon $date): Carbon
+    {
+        $date = $this->checkWorkingHours($date);
+        return $this->checkWorkingDay($date);
+    }
+
+    /**
+     * @param Carbon $date
+     *
+     * @return Carbon
+     */
+    private function checkWorkingHours(Carbon $date): Carbon
+    {
+        if ($date->hour >= self::END_OF_DATE) {
+            return $date->addDay()->setHour(self::START_OF_DATE)
+                ->setMinute(0)
+                ->setSecond(0);
+        }
+        if ($date->hour < self::START_OF_DATE) {
+            return $date->setHour(self::START_OF_DATE)
+                ->setMinute(0)
+                ->setSecond(0);
+        }
+        return $date;
+    }
+
+    /**
+     * @param Carbon $date
+     *
+     * @return Carbon
+     */
+    private function checkWorkingDay(Carbon $date): Carbon
+    {
+        while ($date->isWeekend()) {
+            $date->addDay();
+        }
+        return $date;
     }
 }

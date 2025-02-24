@@ -3,10 +3,10 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th>ФИО куратора</th>
-        <th>Кол-во закрытых задач</th>
-        <th>Кол-во закрытых задач за 24 часа</th>
-        <th>Доля закрытых за 24 часа задач, %</th>
+        <th class="bg-second-0">ФИО куратора</th>
+        <th class="bg-second-0">Кол-во закрытых задач</th>
+        <th class="bg-second-0">Кол-во закрытых задач за 24 часа</th>
+        <th class="bg-second-0">Доля закрытых за 24 часа задач, %</th>
       </tr>
       </thead>
       <tbody>

@@ -3,17 +3,17 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <td>ФИО</td>
-        <td>Дата приема на работу</td>
-        <td>Кол-во месяцев</td>
-        <td>Общ. доход, руб.</td>
-        <td>Средняя, руб.</td>
-        <td v-for="period in periods">
+        <th class="bg-second-0">ФИО</th>
+        <th class="bg-second-0">Дата приема на работу</th>
+        <th class="bg-second-0">Кол-во месяцев</th>
+        <th class="bg-second-0">Общ. доход, руб.</th>
+        <th class="bg-second-0">Средняя, руб.</th>
+        <th v-for="period in periods" class="bg-second-0">
           {{ period.title }}
-        </td>
-        <td>Средняя 2 этап, руб.</td>
-        <td>Средняя 3 этап, руб.</td>
-        <td>Средняя 4 этап, руб.</td>
+        </th>
+        <th class="bg-second-0">Средняя 2 этап, руб.</th>
+        <th class="bg-second-0">Средняя 3 этап, руб.</th>
+        <th class="bg-second-0">Средняя 4 этап, руб.</th>
       </tr>
       </thead>
       <tbody>

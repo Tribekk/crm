@@ -3,35 +3,35 @@
     <table class="table">
       <thead>
       <tr>
-        <td rowspan="3"></td>
-        <td class="bg-second-0" colspan="6">Новые заявки</td>
-        <td class="bg-third-2" colspan="10">Выданные</td>
+        <th rowspan="3"></th>
+        <th class="bg-second-0" colspan="6">Новые заявки</th>
+        <th class="bg-third-2" colspan="10">Выданные</th>
       </tr>
       <tr>
-        <td class="bg-second-1" colspan="2">Всего</td>
-        <td class="bg-second-1" colspan="2">Создано роботом</td>
-        <td class="bg-second-1" colspan="2">Создано менеджером</td>
-        <td class="bg-third-1" colspan="3">Всего</td>
-        <td class="bg-third-1" colspan="4">Первичная выдача</td>
-        <td class="bg-third-1" colspan="3">Повторная выдача</td>
+        <th class="bg-second-1" colspan="2">Всего</th>
+        <th class="bg-second-1" colspan="2">Создано роботом</th>
+        <th class="bg-second-1" colspan="2">Создано менеджером</th>
+        <th class="bg-third-1" colspan="3">Всего</th>
+        <th class="bg-third-1" colspan="4">Первичная выдача</th>
+        <th class="bg-third-1" colspan="3">Повторная выдача</th>
       </tr>
       <tr>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Сумма БГ + Сумма Кредита</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Сумма БГ + Сумма Кредита</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Сумма БГ + Сумма Кредита</td>
-        <td class="bg-third-1">Кол-во</td>
-        <td class="bg-third-1">Сумма БГ + Сумма Кредита</td>
-        <td class="bg-third-1">Сумма бюджета</td>
-        <td class="bg-third-1">Кол-во</td>
-        <td class="bg-third-1">Конверсия</td>
-        <td class="bg-third-1">Сумма БГ + Сумма Кредита</td>
-        <td class="bg-third-1">Сумма бюджета</td>
-        <td class="bg-third-1">Кол-во</td>
-        <td class="bg-third-1">Сумма БГ + Сумма Кредита</td>
-        <td class="bg-third-1">Сумма бюджета</td>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Сумма БГ + Сумма Кредита</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Сумма БГ + Сумма Кредита</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Сумма БГ + Сумма Кредита</th>
+        <th class="bg-third-1">Кол-во</th>
+        <th class="bg-third-1">Сумма БГ + Сумма Кредита</th>
+        <th class="bg-third-1">Сумма бюджета</th>
+        <th class="bg-third-1">Кол-во</th>
+        <th class="bg-third-1">Конверсия</th>
+        <th class="bg-third-1">Сумма БГ + Сумма Кредита</th>
+        <th class="bg-third-1">Сумма бюджета</th>
+        <th class="bg-third-1">Кол-во</th>
+        <th class="bg-third-1">Сумма БГ + Сумма Кредита</th>
+        <th class="bg-third-1">Сумма бюджета</th>
       </tr>
       </thead>
       <tbody>

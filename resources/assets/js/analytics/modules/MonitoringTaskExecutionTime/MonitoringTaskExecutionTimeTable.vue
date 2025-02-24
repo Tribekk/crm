@@ -3,20 +3,20 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th>Сделка</th>
-        <th>Компания</th>
-        <th>ИНН</th>
-        <th>Менеджер</th>
-        <th>РОП</th>
-        <th>Куратор</th>
-        <th>Аналитик</th>
-        <th>Тип задачи</th>
-        <th>Время постановки задачи</th>
-        <th>Взята в работу</th>
-        <th>Закрыта</th>
-        <th>Общее затраченное время</th>
-        <th>Фактическое время выполнения</th>
-        <th>Результат по сделке</th>
+        <th class="bg-second-0">Сделка</th>
+        <th class="bg-second-0">Компания</th>
+        <th class="bg-second-0">ИНН</th>
+        <th class="bg-second-0">Менеджер</th>
+        <th class="bg-second-0">РОП</th>
+        <th class="bg-second-0">Куратор</th>
+        <th class="bg-second-0">Аналитик</th>
+        <th class="bg-second-0">Тип задачи</th>
+        <th class="bg-second-0">Время постановки задачи</th>
+        <th class="bg-second-0">Взята в работу</th>
+        <th class="bg-second-0">Закрыта</th>
+        <th class="bg-second-0">Общее затраченное время</th>
+        <th class="bg-second-0">Фактическое время выполнения</th>
+        <th class="bg-second-0">Результат по сделке</th>
       </tr>
       </thead>
       <tbody>

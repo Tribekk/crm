@@ -18,13 +18,25 @@ export default class ApiUserService {
     })
   }
 
+  static async getManagerUsers() {
+    return await Server.get('users/managers').then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async getLeaderUsers() {
     return await Server.get('users/leaders').then((response) => {
       return Promise.resolve(response.data.data);
     })
   }
 
-  static async getCuratorsUsers() {
+  static async getAnalyticUsers() {
+    return await Server.get('users/analytics').then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getCuratorUsers() {
     return await Server.get('users/curators').then((response) => {
       return Promise.resolve(response.data.data);
     })

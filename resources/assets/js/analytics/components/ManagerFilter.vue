@@ -32,7 +32,7 @@ export default {
   },
   methods: {
     async loadOptions() {
-      const response = await ApiUserService.getAssignableUsers()
+      const response = await ApiUserService.getManagerUsers()
       this.options = Object.values(response ?? []).map(item => {
         return {value: item.id, label: item.fio};
       })

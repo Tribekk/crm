@@ -308,7 +308,7 @@ export default {
       this.assignableUsers = (await ApiUserService.getAssignableUsers()).map(state => {
         return {label: state.fio, value: state.id};
       });
-      this.curatorsUsers = (await ApiUserService.getCuratorsUsers()).map(state => {
+      this.curatorsUsers = (await ApiUserService.getCuratorUsers()).map(state => {
         return {label: state.fio, value: state.id};
       });
     },

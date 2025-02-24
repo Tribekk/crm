@@ -52,13 +52,33 @@
         <td>{{ item.author_leaders_fio }}</td>
         <td>{{ item.responsible_curator_fio }}</td>
         <td>{{ item.responsible_fio }}</td>
-        <td>{{ item.task_types_title }}</td>
-        <td>{{ item.responsible_date | dateTimeFilter }}</td>
-        <td>{{ item.start_date | dateTimeFilter }}</td>
-        <td>{{ item.finish_date | dateTimeFilter }}</td>
-        <td>{{ item.lead_time | stopwatch }}</td>
-        <td>{{ item.lead_time_fact | stopwatch }}</td>
-        <td>{{ item.is_paid ? 'Выдана' : 'Не выдана' }}</td>
+        <td>
+          <a
+            target="_blank"
+            :href="`/app/tasks/${item.id}`"
+            class="text-black text-decoration-underline"
+          >
+            {{ item.task_types_title }}
+          </a>
+        </td>
+        <td>
+          {{ item.responsible_date | dateTimeFilter }}
+        </td>
+        <td>
+          {{ item.start_date | dateTimeFilter }}
+        </td>
+        <td>
+          {{ item.finish_date | dateTimeFilter }}
+        </td>
+        <td>
+          {{ item.lead_time | stopwatch }}
+        </td>
+        <td>
+          {{ item.lead_time_fact | stopwatch }}
+        </td>
+        <td>
+          {{ item.is_paid ? 'Выдана' : 'Не выдана' }}
+        </td>
       </tr>
       </tbody>
     </table>

@@ -32,6 +32,7 @@ class TaskRepository extends BaseAbstract
         $task->message = $dto->message;
         $task->type_id = $dto->typeId;
         $task->author_id = $dto->authorId;
+        $task->author_leader_id = $task->author->department->leader_user_id ?? null;
         $task->responsible_id = $dto->responsibleId;
         $task->planned_date = $dto->plannedDate;
         $task->status = TaskStatus::NEW;

@@ -55,9 +55,39 @@ WHERE tasks.taskable_type = 'App\Crm\Models\CrmDeal'
      */
     public function analytics(FilterDTO $filter): array
     {
-        return DB::select($this->select, [
+        $query = $this->select;
+        $bindings = [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
-        ]);
+        ];
+
+        if (!empty($filter->getManagers())) {
+            $managers = $filter->getImplodeManagers();
+            $query .= " AND tasks.author_id IN ($managers)";
+        }
+        if (!empty($filter->getLeaders())) {
+            $leaders = $filter->getImplodeLeaders();
+            $query .= " AND tasks.author_leader_id IN ($leaders)";
+        }
+        if (!empty($filter->getAnalytics())) {
+            $analytics = $filter->getImplodeAnalytics();
+            $query .= " AND tasks.responsible_id IN ($analytics)";
+        }
+        if (!empty($filter->getCurators())) {
+            $curators = $filter->getImplodeCurators();
+            $query .= " AND tasks.responsible_curator_id IN ($curators)";
+        }
+        if (!empty($filter->getSearch())) {
+            $query .= " AND (entities.inn = :search
+                OR entities.ogrn = :search
+                OR entities.kpp = :search
+                OR entities.short_name ILIKE :isearch
+                OR entities.full_name ILIKE :isearch
+            )";
+            $bindings['search'] = $filter->getSearch();
+            $bindings['isearch'] = $filter->getISearch();
+        }
+
+        return DB::select($query, $bindings);
     }
 }

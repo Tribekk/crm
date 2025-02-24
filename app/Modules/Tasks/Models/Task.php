@@ -27,6 +27,7 @@ use Illuminate\Support\Collection;
  * @property string                       $title                         Заголовок задачи
  * @property string                       $message                       Сообщение/Описание задачи
  * @property string                       $author_id                     Автор задачи
+ * @property string                       $author_leader_id              Руководитель автора задачи
  * @property string                       $responsible_id                Ответственный по задаче
  * @property string                       $responsible_curator_id        Куратор ответственного по задаче
  * @property bool                         $is_viewed_by_responsible_user Была просмотрена исполнителем

@@ -4,18 +4,31 @@ namespace App\Modules\Analytics\Dto;
 
 class FilterDTO
 {
+    protected string|null $search = null;
     protected string|null $from = null;
     protected string|null $to = null;
 
     protected array $managers = [];
 
     protected array $leaders = [];
+    protected array $analytics = [];
+    protected array $curators = [];
     protected array $profileTypes = [];
     protected array $issuedTypes = [];
 
     public function __construct(?array $filter = null)
     {
 
+    }
+
+    public function getSearch(): string|null
+    {
+        return $this->search;
+    }
+
+    public function getISearch(): string|null
+    {
+        return empty($this->search) ? null : "%{$this->search}%";
     }
 
     public function getFrom(): string|null
@@ -38,6 +51,16 @@ class FilterDTO
         return $this->leaders;
     }
 
+    public function getAnalytics(): array
+    {
+        return $this->analytics;
+    }
+
+    public function getCurators(): array
+    {
+        return $this->curators;
+    }
+
     public function getProfileTypes(): array
     {
         return $this->profileTypes;
@@ -56,6 +79,16 @@ class FilterDTO
     public function getImplodeLeaders(): string
     {
         return implode(',', array_map(fn($item) => "'$item'", $this->leaders));
+    }
+
+    public function getImplodeAnalytics(): string
+    {
+        return implode(',', array_map(fn($item) => "'$item'", $this->analytics));
+    }
+
+    public function getImplodeCurators(): string
+    {
+        return implode(',', array_map(fn($item) => "'$item'", $this->curators));
     }
 
     public function getImplodeProfileTypes(): string

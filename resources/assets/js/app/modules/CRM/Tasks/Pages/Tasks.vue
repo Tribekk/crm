@@ -240,7 +240,7 @@ export default {
     return {
       statuses: [],
       states: [],
-      loadTasksDebounced: _.debounce(this.loadTasks, 300, {trailing: true}),
+      loadTasksDebounced: _.debounce(this.loadTasks, 500, {trailing: true}),
       assignableUsers: [],
       curatorsUsers: [],
       searchFilter: null,

@@ -78,6 +78,7 @@ class LeadTaskSyncService
             $task->title = $dto->title;
             $task->message = $dto->message;
             $task->author_id = $dto->author_id;
+            $task->author_leader_id = $dto->author_leader_id;
             $task->responsible_id = $dto->responsible_id;
             $task->responsible_curator_id = $dto->responsible_curator_id;
             $task->is_viewed_by_responsible_user = $dto->is_viewed_by_responsible_user;
@@ -126,6 +127,7 @@ class LeadTaskSyncService
             'title' => $dto->title,
             'message' => $dto->message,
             'author_id' => $dto->author_id,
+            'author_leader_id' => $dto->author_leader_id,
             'responsible_id' => $dto->responsible_id,
             'responsible_curator_id' => $dto->responsible_curator_id,
             'is_viewed_by_responsible_user' => $dto->is_viewed_by_responsible_user,
@@ -203,6 +205,7 @@ class LeadTaskSyncService
         }
 
         $dto->author_id = $createdBy->id;
+        $dto->author_leader_id = $createdBy->department->leader_user_id ?? null;
         $dto->responsible_id = $responsibleUser->id;
         $dto->responsible_curator_id = $responsibleUser->curator_id ?? null;
         $dto->user_chain = [$dto->author_id];

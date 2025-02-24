@@ -39,7 +39,7 @@ FROM crm_deals
          LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
          LEFT JOIN users as agent ON agent.id = crm_deal_agents.agent_id
 WHERE crm_deals.state = 'PAID'
-  AND crm_deal_commissions.budget_payment_status = 'PAID'
+  AND crm_deal_commissions.commission_payment_status = 'PAID'
   AND crm_deals.paid_for >= :from
   AND crm_deals.paid_for <= :to
     ";

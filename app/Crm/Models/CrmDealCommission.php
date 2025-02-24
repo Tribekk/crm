@@ -3,6 +3,7 @@
 namespace App\Crm\Models;
 
 use App\Crm\Enums\DealBudgetPaymentStatus;
+use App\Crm\Enums\DealCommissionPaymentStatus;
 use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property ?float                   $agents_commission           Суммарная комиссия агентов
  * @property ?float                   $rate                        Тариф на банк/портал
  * @property ?float                   $commission                  Сумма комиссионного вознаграждения
+ * @property ?float                   $commission_payment_status   Статус оплаты КВ
  * @property ?float                   $price                       Стоимость услуг, без учета НДС
  * @property ?float                   $vat                         НДС, %
  * @property ?float                   $vat_sum                     НДС, руб.
@@ -44,6 +46,7 @@ class CrmDealCommission extends Model implements EventableInterface
         'budget_company' => 'float',
         'rate' => 'float',
         'commission' => 'float',
+        'commission_payment_status' => DealCommissionPaymentStatus::class,
         'price' => 'float',
         'vat' => 'float',
         'vat_sum' => 'float',

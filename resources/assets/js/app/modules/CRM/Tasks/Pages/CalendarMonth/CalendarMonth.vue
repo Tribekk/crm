@@ -1,5 +1,8 @@
 <template>
   <div class="text-center section task-calendar">
+    <div class="text-right mb-2 text-gray-400">
+      Найдено задач: {{ pagination.total }}
+    </div>
     <v-calendar
       :attributes="attributes"
       :masks="masks"
@@ -45,6 +48,7 @@ export default {
     ...mapGetters({
       tasks: 'tasks/tasks',
       filter: 'tasks/filter',
+      pagination: 'tasks/pagination',
     }),
     attributes() {
       return this.tasks.map(task => {

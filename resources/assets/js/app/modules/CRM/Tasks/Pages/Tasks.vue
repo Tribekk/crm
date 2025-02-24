@@ -97,7 +97,6 @@
           </div>
         </div>
       </div>
-
       <yo-button
         label="Добавить задачу"
         @click="showAddTaskModal"

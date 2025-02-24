@@ -97,7 +97,6 @@
           </div>
         </div>
       </div>
-
       <yo-button
         label="Добавить задачу"
         @click="showAddTaskModal"
@@ -241,7 +240,7 @@ export default {
     return {
       statuses: [],
       states: [],
-      loadTasksDebounced: _.debounce(this.loadTasks, 300, {trailing: true}),
+      loadTasksDebounced: _.debounce(this.loadTasks, 500, {trailing: true}),
       assignableUsers: [],
       curatorsUsers: [],
       searchFilter: null,
@@ -309,7 +308,7 @@ export default {
       this.assignableUsers = (await ApiUserService.getAssignableUsers()).map(state => {
         return {label: state.fio, value: state.id};
       });
-      this.curatorsUsers = (await ApiUserService.getCuratorsUsers()).map(state => {
+      this.curatorsUsers = (await ApiUserService.getCuratorUsers()).map(state => {
         return {label: state.fio, value: state.id};
       });
     },

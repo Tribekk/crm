@@ -87,7 +87,6 @@ export default {
 ::v-deep.multiselect {
   .multiselect__tags {
     min-height: 45.6px;
-    padding: 0 10px;
     display: flex;
     align-items: center;
     background-size: 10px;
@@ -115,6 +114,8 @@ export default {
 
   .multiselect__tags-wrap {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
 
     .multiselect__tag {
       height: 30px;

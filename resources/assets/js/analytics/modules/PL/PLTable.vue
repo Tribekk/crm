@@ -3,31 +3,31 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <td rowspan="2">Период</td>
-        <td rowspan="2">Компания</td>
-        <td rowspan="2">ИНН</td>
-        <td rowspan="2">Продукт</td>
-        <td rowspan="2">Дата выдачи продукта</td>
-        <td rowspan="2">Банк/портал</td>
-        <td rowspan="2">ЛК выдачи</td>
-        <td rowspan="2">Сумма, руб.</td>
-        <td rowspan="2">Тариф на банк/портал, руб.</td>
-        <td rowspan="2">Сумма комиссионного вознаграждения, руб.</td>
-        <td rowspan="2">Источник поступления заявки</td>
-        <td rowspan="2">Первичная/повторная сделка</td>
-        <td :colspan="maxAgentsCount * 3">Агенты</td>
-        <td rowspan="2">Доход ФКЦ, руб.</td>
-        <td rowspan="2">ФИО Менеджера</td>
-        <td rowspan="2">ЗП Менеджера, руб.</td>
-        <td rowspan="2">ФИО Руководителя</td>
-        <td rowspan="2">ЗП РОП, руб.</td>
-        <td rowspan="2">Доходы компании, руб.</td>
+        <th rowspan="2" class="bg-second-0">Период</th>
+        <th rowspan="2" class="bg-second-0">Компания</th>
+        <th rowspan="2" class="bg-second-0">ИНН</th>
+        <th rowspan="2" class="bg-second-0">Продукт</th>
+        <th rowspan="2" class="bg-second-0">Дата выдачи продукта</th>
+        <th rowspan="2" class="bg-second-0">Банк/портал</th>
+        <th rowspan="2" class="bg-second-0">ЛК выдачи</th>
+        <th rowspan="2" class="bg-second-0">Сумма, руб.</th>
+        <th rowspan="2" class="bg-second-0">Тариф на банк/портал, руб.</th>
+        <th rowspan="2" class="bg-second-0">Сумма комиссионного вознаграждения, руб.</th>
+        <th rowspan="2" class="bg-second-0">Источник поступления заявки</th>
+        <th rowspan="2" class="bg-second-0">Первичная/повторная сделка</th>
+        <th :colspan="maxAgentsCount * 3" class="bg-second-0">Агенты</th>
+        <th rowspan="2" class="bg-second-0">Доход ФКЦ, руб.</th>
+        <th rowspan="2" class="bg-second-0">ФИО Менеджера</th>
+        <th rowspan="2" class="bg-second-0">ЗП Менеджера, руб.</th>
+        <th rowspan="2" class="bg-second-0">ФИО Руководителя</th>
+        <th rowspan="2" class="bg-second-0">ЗП РОП, руб.</th>
+        <th rowspan="2" class="bg-second-0">Доходы компании, руб.</th>
       </tr>
       <tr class="bg-second-0">
         <template v-for="i in maxAgentsCount">
-          <td>ФИО агента/клиента</td>
-          <td>Комиссионное вознаграждение, руб.</td>
-          <td>Статус оплаты, руб.</td>
+          <th class="bg-second-0">ФИО агента/клиента</th>
+          <th class="bg-second-0">Комиссионное вознаграждение, руб.</th>
+          <th class="bg-second-0">Статус оплаты, руб.</th>
         </template>
       </tr>
       </thead>

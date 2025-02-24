@@ -3,14 +3,14 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th>РОП</th>
-        <th>МОП</th>
-        <th>Кол-во сделок</th>
-        <th>Кол-во часов</th>
-        <th>Кол-во сделок выданных</th>
-        <th>Кол-во часов для выданных сделок</th>
-        <th>Кол-во сделок не выданных</th>
-        <th>Кол-во часов для не выданных сделок</th>
+        <th class="bg-second-0">РОП</th>
+        <th class="bg-second-0">МОП</th>
+        <th class="bg-second-0">Кол-во сделок</th>
+        <th class="bg-second-0">Кол-во часов</th>
+        <th class="bg-second-0">Кол-во сделок выданных</th>
+        <th class="bg-second-0">Кол-во часов для выданных сделок</th>
+        <th class="bg-second-0">Кол-во сделок не выданных</th>
+        <th class="bg-second-0">Кол-во часов для не выданных сделок</th>
       </tr>
       </thead>
       <tbody>

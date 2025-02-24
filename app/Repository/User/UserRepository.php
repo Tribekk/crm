@@ -104,12 +104,36 @@ class UserRepository extends BaseAbstract
             ->get();
     }
 
+    public function getAllManagerWithDepartments(): Collection
+    {
+        return $this->query
+            ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
+            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
+            ->where('departments.is_managers', true)
+            ->join('departments', 'departments.id', '=', 'users.department_id')
+            ->orderBy('departments.created_at')
+            ->orderBy('users.created_at')
+            ->get();
+    }
+
     public function getAllLeaderWithDepartments(): Collection
     {
         return $this->query
             ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
             ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
             ->join('departments', 'departments.leader_user_id', '=', 'users.id')
+            ->orderBy('departments.created_at')
+            ->orderBy('users.created_at')
+            ->get();
+    }
+
+    public function getAllAnalyticsWithDepartments(): Collection
+    {
+        return $this->query
+            ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
+            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
+            ->where('departments.is_analysts', true)
+            ->join('departments', 'departments.id', '=', 'users.department_id')
             ->orderBy('departments.created_at')
             ->orderBy('users.created_at')
             ->get();

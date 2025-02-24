@@ -3,8 +3,8 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <td>Банк</td>
-        <td>Сумма КВ</td>
+        <th class="bg-second-0">Банк</th>
+        <th class="bg-second-0">Сумма КВ</th>
       </tr>
       </thead>
       <tbody>

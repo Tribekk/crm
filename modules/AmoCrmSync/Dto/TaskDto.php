@@ -19,6 +19,7 @@ class TaskDto implements Arrayable
     public string $message;
     public string|null $comment = null;
     public string $author_id;
+    public string|null $author_leader_id = null;
     public string $responsible_id;
     public string|null $responsible_curator_id = null;
     public Carbon $created_at;

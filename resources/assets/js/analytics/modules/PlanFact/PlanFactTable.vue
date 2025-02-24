@@ -3,13 +3,13 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th>Куратор отдела аналитики</th>
-        <th>Аналитик</th>
-        <th>Кол-во закрытых задач</th>
-        <th>Время плановое, итого</th>
-        <th>Время фактическое, итого</th>
-        <th>Отклонение, ч.</th>
-        <th>Отклонение, %</th>
+        <th class="bg-second-0">Куратор отдела аналитики</th>
+        <th class="bg-second-0">Аналитик</th>
+        <th class="bg-second-0">Кол-во закрытых задач</th>
+        <th class="bg-second-0">Время плановое, итого</th>
+        <th class="bg-second-0">Время фактическое, итого</th>
+        <th class="bg-second-0">Отклонение, ч.</th>
+        <th class="bg-second-0">Отклонение, %</th>
       </tr>
       </thead>
       <tbody>

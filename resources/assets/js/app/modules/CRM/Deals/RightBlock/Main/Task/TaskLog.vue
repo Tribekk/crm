@@ -15,7 +15,8 @@
       - {{ estimateChange }}
     </div>
     <div v-if="!!record.message">
-      Комментарий: <b>{{ record.message }}</b>
+      Комментарий:
+      <span v-html="record.message" />
     </div>
     <div v-if="isCreated">
       Инициатор: {{ record.user.fio }}

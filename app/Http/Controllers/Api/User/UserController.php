@@ -79,6 +79,18 @@ final class UserController
     }
 
     /**
+     * Получить всех менеджеров
+     *
+     * @param UserRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getManagersUsers(UserRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(UserWithDepartmentResources::collection($repository->getAllManagerWithDepartments()));
+    }
+
+    /**
      * Получить всех руководителей подразделений
      *
      * @param UserRepository $repository
@@ -88,6 +100,18 @@ final class UserController
     public function getLeadersUsers(UserRepository $repository): JsonResponse
     {
         return ApiResponse::success(UserWithDepartmentResources::collection($repository->getAllLeaderWithDepartments()));
+    }
+
+    /**
+     * Получить всех кураторов
+     *
+     * @param UserRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getAnalyticsUsers(UserRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(UserShortResources::collection($repository->getAllAnalyticsWithDepartments()));
     }
 
     /**

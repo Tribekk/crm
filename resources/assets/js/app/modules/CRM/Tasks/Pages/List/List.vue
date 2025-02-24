@@ -1,6 +1,9 @@
 <template>
   <div class="overflow-x-auto -mx-2 p-3 pt-4 task-list">
     <div>
+      <div class="text-right mb-2 text-gray-400">
+        Найдено задач: {{ pagination.total }}
+      </div>
       <router-link
         v-for="(task) in tasks"
         :key="task.id"

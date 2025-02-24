@@ -3,20 +3,20 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th>Сделка</th>
-        <th>Компания</th>
-        <th>ИНН</th>
-        <th>Менеджер</th>
-        <th>РОП</th>
-        <th>Куратор</th>
-        <th>Аналитик</th>
-        <th>Тип задачи</th>
-        <th>Время постановки задачи</th>
-        <th>Взята в работу</th>
-        <th>Закрыта</th>
-        <th>Общее затраченное время</th>
-        <th>Фактическое время выполнения</th>
-        <th>Результат по сделке</th>
+        <th class="bg-second-0">Сделка</th>
+        <th class="bg-second-0">Компания</th>
+        <th class="bg-second-0">ИНН</th>
+        <th class="bg-second-0">Менеджер</th>
+        <th class="bg-second-0">РОП</th>
+        <th class="bg-second-0">Куратор</th>
+        <th class="bg-second-0">Аналитик</th>
+        <th class="bg-second-0">Тип задачи</th>
+        <th class="bg-second-0">Время постановки задачи</th>
+        <th class="bg-second-0">Взята в работу</th>
+        <th class="bg-second-0">Закрыта</th>
+        <th class="bg-second-0">Общее затраченное время</th>
+        <th class="bg-second-0">Фактическое время выполнения</th>
+        <th class="bg-second-0">Результат по сделке</th>
       </tr>
       </thead>
       <tbody>
@@ -52,13 +52,33 @@
         <td>{{ item.author_leaders_fio }}</td>
         <td>{{ item.responsible_curator_fio }}</td>
         <td>{{ item.responsible_fio }}</td>
-        <td>{{ item.task_types_title }}</td>
-        <td>{{ item.responsible_date | dateTimeFilter }}</td>
-        <td>{{ item.start_date | dateTimeFilter }}</td>
-        <td>{{ item.finish_date | dateTimeFilter }}</td>
-        <td>{{ item.lead_time | stopwatch }}</td>
-        <td>{{ item.lead_time_fact | stopwatch }}</td>
-        <td>{{ item.is_paid ? 'Выдана' : 'Не выдана' }}</td>
+        <td>
+          <a
+            target="_blank"
+            :href="`/app/tasks/${item.id}`"
+            class="text-black text-decoration-underline"
+          >
+            {{ item.task_types_title }}
+          </a>
+        </td>
+        <td>
+          {{ item.responsible_date | dateTimeFilter }}
+        </td>
+        <td>
+          {{ item.start_date | dateTimeFilter }}
+        </td>
+        <td>
+          {{ item.finish_date | dateTimeFilter }}
+        </td>
+        <td>
+          {{ item.lead_time | stopwatch }}
+        </td>
+        <td>
+          {{ item.lead_time_fact | stopwatch }}
+        </td>
+        <td>
+          {{ item.is_paid ? 'Выдана' : 'Не выдана' }}
+        </td>
       </tr>
       </tbody>
     </table>

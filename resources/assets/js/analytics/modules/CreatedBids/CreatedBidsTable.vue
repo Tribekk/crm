@@ -3,82 +3,82 @@
     <table class="table">
       <thead>
       <tr>
-        <td rowspan="3"></td>
-        <td class="bg-second-0" colspan="4">Все заявки</td>
-        <td class="bg-third-2" colspan="4">Была оплата</td>
-        <td class="bg-second-0" colspan="4">Вернувшийся</td>
-        <td class="bg-third-2" colspan="4">Новые клиенты</td>
-        <td class="bg-second-0" colspan="10">Продукты</td>
-        <td class="bg-third-2" colspan="12">Источник</td>
-        <td class="bg-second-0" colspan="10">Диапазон продукта</td>
+        <th rowspan="3"></th>
+        <th class="bg-second-0" colspan="4">Все заявки</th>
+        <th class="bg-third-2" colspan="4">Была оплата</th>
+        <th class="bg-second-0" colspan="4">Вернувшийся</th>
+        <th class="bg-third-2" colspan="4">Новые клиенты</th>
+        <th class="bg-second-0" colspan="10">Продукты</th>
+        <th class="bg-third-2" colspan="12">Источник</th>
+        <th class="bg-second-0" colspan="10">Диапазон продукта</th>
       </tr>
       <tr>
-        <td class="bg-second-1" rowspan="2">Кол-во</td>
-        <td class="bg-second-1" rowspan="2">Сумма БГ</td>
-        <td class="bg-second-1" rowspan="2">Сумма кредита</td>
-        <td class="bg-second-1" rowspan="2">Бюджет</td>
-        <td class="bg-third-1" rowspan="2">Кол-во</td>
-        <td class="bg-third-1" rowspan="2">Сумма БГ</td>
-        <td class="bg-third-1" rowspan="2">Сумма кредита</td>
-        <td class="bg-third-1" rowspan="2">Бюджет</td>
-        <td class="bg-second-1" rowspan="2">Кол-во</td>
-        <td class="bg-second-1" rowspan="2">Сумма БГ</td>
-        <td class="bg-second-1" rowspan="2">Сумма кредита</td>
-        <td class="bg-second-1" rowspan="2">Бюджет</td>
-        <td class="bg-third-1" rowspan="2">Кол-во</td>
-        <td class="bg-third-1" rowspan="2">Сумма БГ</td>
-        <td class="bg-third-1" rowspan="2">Сумма кредита</td>
-        <td class="bg-third-1" rowspan="2">Бюджет</td>
-        <td class="bg-second-1" colspan="2">44 ФЗ / 615 ФЗ</td>
-        <td class="bg-second-1" colspan="2">223 ФЗ</td>
-        <td class="bg-second-1" colspan="2">КБГ</td>
-        <td class="bg-second-1" colspan="2">Кредит</td>
-        <td class="bg-second-1" colspan="2">ТЗ</td>
-        <td class="bg-third-1" colspan="2">Агенты</td>
-        <td class="bg-third-1" colspan="2">Рекомендация</td>
-        <td class="bg-third-1" colspan="2">Холодный обзвон</td>
-        <td class="bg-third-1" colspan="2">Прямой</td>
-        <td class="bg-third-1" colspan="2">Вход</td>
-        <td class="bg-third-1" colspan="2">ТС</td>
-        <td class="bg-second-1" colspan="2">до 1 млн. руб</td>
-        <td class="bg-second-1" colspan="2">от 1 до 10 млн. руб</td>
-        <td class="bg-second-1" colspan="2">от 10 до 30 млн. руб</td>
-        <td class="bg-second-1" colspan="2">от 30 до 50 млн. руб</td>
-        <td class="bg-second-1" colspan="2">более 50 млн. руб</td>
+        <th class="bg-second-1" rowspan="2">Кол-во</th>
+        <th class="bg-second-1" rowspan="2">Сумма БГ</th>
+        <th class="bg-second-1" rowspan="2">Сумма кредита</th>
+        <th class="bg-second-1" rowspan="2">Бюджет</th>
+        <th class="bg-third-1" rowspan="2">Кол-во</th>
+        <th class="bg-third-1" rowspan="2">Сумма БГ</th>
+        <th class="bg-third-1" rowspan="2">Сумма кредита</th>
+        <th class="bg-third-1" rowspan="2">Бюджет</th>
+        <th class="bg-second-1" rowspan="2">Кол-во</th>
+        <th class="bg-second-1" rowspan="2">Сумма БГ</th>
+        <th class="bg-second-1" rowspan="2">Сумма кредита</th>
+        <th class="bg-second-1" rowspan="2">Бюджет</th>
+        <th class="bg-third-1" rowspan="2">Кол-во</th>
+        <th class="bg-third-1" rowspan="2">Сумма БГ</th>
+        <th class="bg-third-1" rowspan="2">Сумма кредита</th>
+        <th class="bg-third-1" rowspan="2">Бюджет</th>
+        <th class="bg-second-1" colspan="2">44 ФЗ / 615 ФЗ</th>
+        <th class="bg-second-1" colspan="2">223 ФЗ</th>
+        <th class="bg-second-1" colspan="2">КБГ</th>
+        <th class="bg-second-1" colspan="2">Кредит</th>
+        <th class="bg-second-1" colspan="2">ТЗ</th>
+        <th class="bg-third-1" colspan="2">Агенты</th>
+        <th class="bg-third-1" colspan="2">Рекомендация</th>
+        <th class="bg-third-1" colspan="2">Холодный обзвон</th>
+        <th class="bg-third-1" colspan="2">Прямой</th>
+        <th class="bg-third-1" colspan="2">Вход</th>
+        <th class="bg-third-1" colspan="2">ТС</th>
+        <th class="bg-second-1" colspan="2">до 1 млн. руб</th>
+        <th class="bg-second-1" colspan="2">от 1 до 10 млн. руб</th>
+        <th class="bg-second-1" colspan="2">от 10 до 30 млн. руб</th>
+        <th class="bg-second-1" colspan="2">от 30 до 50 млн. руб</th>
+        <th class="bg-second-1" colspan="2">более 50 млн. руб</th>
       </tr>
       <tr>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Бюджет</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Бюджет</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Бюджет</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Бюджет</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Бюджет</td>
-        <td class="bg-third-1">Кол-во</td>
-        <td class="bg-third-1">Бюджет</td>
-        <td class="bg-third-1">Кол-во</td>
-        <td class="bg-third-1">Бюджет</td>
-        <td class="bg-third-1">Кол-во</td>
-        <td class="bg-third-1">Бюджет</td>
-        <td class="bg-third-1">Кол-во</td>
-        <td class="bg-third-1">Бюджет</td>
-        <td class="bg-third-1">Кол-во</td>
-        <td class="bg-third-1">Бюджет</td>
-        <td class="bg-third-1">Кол-во</td>
-        <td class="bg-third-1">Бюджет</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Бюджет</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Бюджет</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Бюджет</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Бюджет</td>
-        <td class="bg-second-1">Кол-во</td>
-        <td class="bg-second-1">Бюджет</td>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Бюджет</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Бюджет</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Бюджет</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Бюджет</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Бюджет</th>
+        <th class="bg-third-1">Кол-во</th>
+        <th class="bg-third-1">Бюджет</th>
+        <th class="bg-third-1">Кол-во</th>
+        <th class="bg-third-1">Бюджет</th>
+        <th class="bg-third-1">Кол-во</th>
+        <th class="bg-third-1">Бюджет</th>
+        <th class="bg-third-1">Кол-во</th>
+        <th class="bg-third-1">Бюджет</th>
+        <th class="bg-third-1">Кол-во</th>
+        <th class="bg-third-1">Бюджет</th>
+        <th class="bg-third-1">Кол-во</th>
+        <th class="bg-third-1">Бюджет</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Бюджет</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Бюджет</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Бюджет</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Бюджет</th>
+        <th class="bg-second-1">Кол-во</th>
+        <th class="bg-second-1">Бюджет</th>
       </tr>
       </thead>
       <tbody>

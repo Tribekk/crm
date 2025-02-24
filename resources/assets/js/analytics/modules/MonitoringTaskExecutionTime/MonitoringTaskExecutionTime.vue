@@ -7,6 +7,17 @@
     </div>
     <div class="mt-4">
       <period-filter @change="filterChange"/>
+      <div class="flex items-center mt-4 justify-space-between">
+        <div class="flex items-center">
+          <leader-filter @change="filterChange" class="mr-1"/>
+          <manager-filter @change="filterChange" class="mr-1"/>
+          <analytic-filter @change="filterChange" class="mr-1"/>
+          <curator-filter @change="filterChange" class="mr-1"/>
+        </div>
+        <div class="w-full">
+          <search-filter @change="filterChange" class="mr-1" placeholder="фильтр по ИНН, ОГРН, наименованию компании"/>
+        </div>
+      </div>
       <empty-result v-if="isEmpty"/>
       <monitoring-task-execution-time-table v-else :items="items"/>
     </div>
@@ -21,15 +32,23 @@ import MonitoringTaskExecutionTimeTable
 import _ from "lodash";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 import PeriodFilter from "@/js/analytics/components/PeriodFilter.vue";
+import LeaderFilter from "@/js/analytics/components/LeaderFilter.vue";
+import ManagerFilter from "@/js/analytics/components/ManagerFilter.vue";
+import AnalyticFilter from "@/js/analytics/components/AnalyticFilter.vue";
+import CuratorFilter from "@/js/analytics/components/CuratorFilter.vue";
+import SearchFilter from "@/js/analytics/components/SearchFilter.vue";
 
 export default {
   name: "MonitoringTaskExecutionTime",
-  components: {PeriodFilter, EmptyResult, MonitoringTaskExecutionTimeTable},
+  components: {
+    SearchFilter,
+    CuratorFilter,
+    AnalyticFilter, ManagerFilter, LeaderFilter, PeriodFilter, EmptyResult, MonitoringTaskExecutionTimeTable},
   data() {
     return {
       filter: {},
       items: [],
-      debounce: _.debounce(this.getData, 300, {trailing: true}),
+      debounce: _.debounce(this.getData, 500, {trailing: true}),
     };
   },
   computed: {

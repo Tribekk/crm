@@ -144,6 +144,8 @@ export default {
       TaskService.startTask(this.task.id).then(() => {
         this.$emit('change')
         setTimeout(this.tick, 1000)
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно взять задачу в работу')
       })
     },
     finishTask() {

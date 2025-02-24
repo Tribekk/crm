@@ -10,8 +10,11 @@ use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleD
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Repository\BaseAbstract;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 
 class TaskRepository extends BaseAbstract
@@ -43,6 +46,8 @@ class TaskRepository extends BaseAbstract
         return $task;
     }
 
+    /**
+     */
     public function changeResponsible(Task $task, ChangeResponsibleDto $dto): void
     {
         $chain = $task->user_chain;
@@ -59,6 +64,8 @@ class TaskRepository extends BaseAbstract
         $task->save();
     }
 
+    /**
+     */
     public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
     {
         $task->estimate_in_minutes = $dto->estimateInMinutes;
@@ -92,5 +99,24 @@ class TaskRepository extends BaseAbstract
         return $task->comments()->with('user')->get()
             ->merge($task->logs()->with('user')->get())
             ->sortBy('created_at');
+    }
+
+    /**
+     * @param string $responsibleId
+     *
+     * @return mixed
+     */
+    public function getExecutingTaskByResponsible(string $responsibleId): mixed
+    {
+        return $this->query->where('responsible_id', $responsibleId)
+            ->where('status', TaskStatus::EXECUTING)
+            ->first();
+    }
+
+    public function getLastPlannedDateFinish(string $responsibleId)
+    {
+        return collect($this->query->where('responsible_id', $responsibleId)
+            ->whereNotNull('planned_finish_date')
+            ->get())->max('planned_finish_date');
     }
 }

@@ -162,4 +162,18 @@ class Task extends Model implements HistoryRecordInterface
             return $log->duration_in_minutes;
         });
     }
+
+    /**
+     * Оставшееся время на выполнение задачи:
+     * Оценочное время за вычетом уже потраченного на выполнение времени
+     *
+     * @return int|null
+     */
+    public function getRestEstimateInMinutes(): int|null
+    {
+        if (empty($this->estimate_in_minutes)) {
+            return null;
+        }
+        return $this->estimate_in_minutes - $this->getTimeSpentInMinutes();
+    }
 }

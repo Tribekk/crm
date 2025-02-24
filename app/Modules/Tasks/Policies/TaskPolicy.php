@@ -36,7 +36,8 @@ class TaskPolicy
 
     public function changeResponsible(User $user, Task $task): bool
     {
-        return $task->status === TaskStatus::NEW;
+        return $task->status === TaskStatus::NEW
+            || $task->status === TaskStatus::RETURNED;
     }
 
     public function changeTaskType(User $user, Task $task): bool
@@ -46,7 +47,8 @@ class TaskPolicy
 
     public function changeEstimate(User $user, Task $task): bool
     {
-        return $task->status === TaskStatus::NEW;
+        return $task->status === TaskStatus::NEW
+            || $task->status === TaskStatus::RETURNED;
     }
 
     public function changeHasError(User $user, Task $task): bool

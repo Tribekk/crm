@@ -54,6 +54,7 @@
               v-model="task.estimateString"
               :hasErrors="!task.estimateString"
               :list="estimateStringList"
+              :disabled="!isNew && !isReturned"
               option-key="title"
               value-key="value"
               @change="estimateStringOnChange"
@@ -76,6 +77,7 @@
               placeholder="Выберите ответственного"
               value-key="id"
               @change="responsibleUserOnChange"
+              :disabled="!isNew && !isReturned"
             />
           </div>
           <div v-else class="inline-text w-full">
@@ -94,10 +96,22 @@
             {{ task.responsibleDate | dateTimeSeconds }}
           </div>
         </div>
+        <div class="col-span-1 text-gray-400">Необходимо взять в работу</div>
+        <div class="col-span-2">
+          <div class="inline-text w-full">
+            {{ task.plannedStartDate | dateTimeSeconds }}
+          </div>
+        </div>
         <div class="col-span-1 text-gray-400">Взята в работу</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.startDate | dateTimeSeconds }}
+          </div>
+        </div>
+        <div class="col-span-1 text-gray-400">Необходимо завершить</div>
+        <div class="col-span-2">
+          <div class="inline-text w-full">
+            {{ task.plannedFinishDate | dateTimeSeconds }}
           </div>
         </div>
         <div class="col-span-1 text-gray-400">Завершена</div>
@@ -183,6 +197,12 @@ export default {
     }),
     isFinished() {
       return this.task.status === TaskStatus.FINISHED.id;
+    },
+    isNew() {
+      return this.task.status === TaskStatus.NEW.id;
+    },
+    isReturned() {
+      return this.task.status === TaskStatus.RETURNED.id;
     },
   },
   methods: {

@@ -25,8 +25,8 @@ class TaskListRepository extends RawAbstract
             ->when($criteria->filter->isClosed ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.status', TaskStatus::FINISHED);
             })
-            ->when($criteria->filter->responsibleId, function (Builder $builder) use ($criteria) {
-                $builder->where('responsible_users.id', $criteria->filter->responsibleId);
+            ->when(($criteria->filter->responsibleId ?? null), function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.responsible_id', $criteria->filter->responsibleId);
             })
             ->when($criteria->filter->authorId, function (Builder $builder) use ($criteria) {
                 $builder->where('authors.id', $criteria->filter->authorId);

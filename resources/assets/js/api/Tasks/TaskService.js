@@ -66,6 +66,8 @@ export default class TaskService {
   static async startTask(taskId, data) {
     return await Server.post(`/task/${taskId}/start`, data).then(response => {
       return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
     })
   }
 

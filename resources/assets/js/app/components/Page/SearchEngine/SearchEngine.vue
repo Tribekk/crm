@@ -179,6 +179,7 @@ export default {
         query: {boardId: this.crmBoards[0].id},
         params: {company}
       })
+      this.clear()
     },
     async createDealByBroker(item) {
       this.$loader.show()
@@ -190,6 +191,7 @@ export default {
           params: {company: {entity}}
         })
       }).finally(() => this.$loader.hide());
+      this.clear()
     },
   },
 };

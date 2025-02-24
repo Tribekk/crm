@@ -2,8 +2,6 @@
 
 .multiselect {
   min-width: 200px;
-  // max-height: 70px;
-  // overflow: hidden;
   .multiselect__option--highlight {
     &::after {
       content: none;
@@ -11,12 +9,10 @@
   }
 
   .multiselect__tags {
-    max-height: 32px;
     overflow: hidden;
-
+    padding: 0.25em;
     .multiselect__tag {
-      margin-right: 2px;
-      margin-bottom: 2px;
+      margin: 0;
     }
   }
 }

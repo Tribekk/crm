@@ -13,66 +13,72 @@
       </h2>
     </div>
     <div class="p-5">
-      <div v-for="(item, i) in items" :key="i" class="mt-2 flex gap-4 items-end">
-        <yo-select
-          v-model="item.filter"
-          :disabled="disabled"
-          :list="filterTypes(item.filter)"
-          class="flex-1"
-        />
-        <template v-if="item.filter && !!list[item.filter]">
+      <div v-for="(item, i) in items" :key="i" class="mt-2 grid grid-cols-12 gap-2">
+        <div class="col-span-3">
           <yo-select
-            v-if="list[item.filter].type === 'select' || list[item.filter].type === 'select-checkbox'"
-            v-model="item.value"
+            v-model="item.filter"
             :disabled="disabled"
-            :list="list[item.filter].options"
+            :list="filterTypes(item.filter)"
+            class="flex-1"
           />
-          <yo-multi-select
-            v-else-if="list[item.filter].type === 'multiselect'"
-            v-model="item.value"
-            :disabled="disabled"
-            :multiple="true"
-            :options="list[item.filter].options"
-            option-key="label"
-            placeholder="Выберите одно или несколько значений"
-            value-key="value"
-          />
-          <yo-date-picker
-            v-else-if="list[item.filter].type === 'date'"
-            v-model="item.value"
-            :disabled="disabled"
-            format="DD.MM.YYYY"
-            placeholder="дд.мм.гггг"
-          />
-          <yo-currency-input
-            v-else-if="list[item.filter].type === 'price'"
-            v-model="item.value"
-            :disabled="disabled"
-          />
-          <yo-checkbox
-            v-else-if="list[item.filter].type === 'checkbox'"
-            v-model="item.value"
-            :disabled="disabled"
-            class="mb-2"
-          />
-          <date-range
-            v-else-if="list[item.filter].type === 'date-range'"
-            v-model="item.value"
-            :disabled="disabled"
-            format="DD.MM.YYYY"
-            placeholder="дд.мм.гггг"
-          />
+        </div>
+        <div class="col-span-8">
+          <template v-if="item.filter && !!list[item.filter]">
+            <yo-select
+              v-if="list[item.filter].type === 'select' || list[item.filter].type === 'select-checkbox'"
+              v-model="item.value"
+              :disabled="disabled"
+              :list="list[item.filter].options"
+            />
+            <yo-multi-select
+              v-else-if="list[item.filter].type === 'multiselect'"
+              v-model="item.value"
+              :disabled="disabled"
+              :multiple="true"
+              :options="list[item.filter].options"
+              option-key="label"
+              placeholder=""
+              value-key="value"
+            />
+            <yo-date-picker
+              v-else-if="list[item.filter].type === 'date'"
+              v-model="item.value"
+              :disabled="disabled"
+              format="DD.MM.YYYY"
+              placeholder="дд.мм.гггг"
+            />
+            <yo-currency-input
+              v-else-if="list[item.filter].type === 'price'"
+              v-model="item.value"
+              :disabled="disabled"
+            />
+            <yo-checkbox
+              v-else-if="list[item.filter].type === 'checkbox'"
+              v-model="item.value"
+              :disabled="disabled"
+              class="mb-2"
+            />
+            <date-range
+              v-else-if="list[item.filter].type === 'date-range'"
+              v-model="item.value"
+              :disabled="disabled"
+              format="DD.MM.YYYY"
+              placeholder="дд.мм.гггг"
+            />
+            <yo-input v-else v-model="item.value" :disabled="disabled"/>
+          </template>
           <yo-input v-else v-model="item.value" :disabled="disabled"/>
-        </template>
-        <yo-input v-else v-model="item.value" :disabled="disabled"/>
-        <button
-          v-tooltip="{content:'удалить параметр фильтрации'}"
-          :disabled="disabled"
-          class="btn btn-light"
-          @click="remove(i)"
-        >
-          <i class="pi pi-times text-black text-sm mx-1"></i>
-        </button>
+        </div>
+        <div class="col-span-1 text-right">
+          <button
+            v-tooltip="{content:'удалить параметр фильтрации'}"
+            :disabled="disabled"
+            class="btn btn-light"
+            @click="remove(i)"
+          >
+            <i class="pi pi-times text-black text-sm mx-1"></i>
+          </button>
+        </div>
       </div>
       <div class="row mt-4 gap-4 items-end">
         <div class="col-12 text-right">

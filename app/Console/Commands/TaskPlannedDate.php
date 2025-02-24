@@ -164,11 +164,22 @@ class TaskPlannedDate extends Command
      */
     private function checkWorkingHours(Carbon $date): Carbon
     {
-        if ($date->hour >= self::END_OF_DATE) {
-            return $date->addDay()->setHour(self::START_OF_DATE);
+        $maxDate = $date->clone()->setHour(self::END_OF_DATE)->setMinute(0)->setSecond(0);
+        if ($date > $maxDate) {
+            $seconds = $date->diffInSeconds($maxDate);
+            $date->addDay()
+                ->setHour(self::START_OF_DATE)
+                ->setMinute(0)
+                ->setSecond(0)
+                ->addSeconds($seconds);
+            return $this->checkWorkingHours($date);
         }
-        if ($date->hour < self::START_OF_DATE) {
-            return $date->setHour(self::START_OF_DATE);
+        $minDate = $date->clone()->setHour(self::START_OF_DATE)->setMinute(0)->setSecond(0);
+        if ($date < $minDate) {
+            $date->setHour(self::START_OF_DATE)
+                ->setMinute(0)
+                ->setSecond(0);
+            return $date;
         }
         return $date;
     }

@@ -107,9 +107,10 @@ readonly class TasksService
 
     public function changeResponsibleUser(Task $task, ChangeResponsibleDto $dto): void
     {
+        $previousResponsibleId = $task->responsible_id;
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
         $this->taskRepository->changeResponsible($task, $dto);
-        $this->plannedDateManager->changeResponsibleUser($task);
+        $this->plannedDateManager->changeResponsibleUser($task, $previousResponsibleId);
         $this->sendNotifications($task);
     }
 

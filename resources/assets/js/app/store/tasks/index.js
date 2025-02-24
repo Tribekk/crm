@@ -13,7 +13,7 @@ const getDefaultState = () => {
     },
     sort: {
       direction: 'asc',
-      column: 'plannedStartDate',
+      column: 'responsibleDate',
     },
     filter: {},
     isTaskListLoading: false,

@@ -301,24 +301,22 @@ class AnalyticsController extends Controller
     /**
      * Аналитика: Мониторинг времени выполнения задач
      *
-     * @param PeriodsAnalyticsRequest               $request
-     * @param MonitoringTaskExecutionTimeRepository $repository
+     * @param PeriodsAnalyticsRequest $request
      *
      * @return JsonResponse
      */
     public function getMonitoringTaskExecutionTime(
-        PeriodsAnalyticsRequest               $request,
-        MonitoringTaskExecutionTimeRepository $repository
+        PeriodsAnalyticsRequest $request
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        $repository = new MonitoringTaskExecutionTimeRepository($request->transform());
+        return ApiResponse::success($repository->analytics());
     }
 
     /**
      * Отчет: Мониторинг времени выполнения задач
      *
      * @param PeriodsAnalyticsRequest                  $request
-     * @param MonitoringTaskExecutionTimeRepository    $repository
      * @param MonitoringTaskExecutionTimeReportService $reportService
      *
      * @return void
@@ -327,12 +325,12 @@ class AnalyticsController extends Controller
      */
     public function getMonitoringTaskExecutionTimeReport(
         PeriodsAnalyticsRequest                  $request,
-        MonitoringTaskExecutionTimeRepository    $repository,
         MonitoringTaskExecutionTimeReportService $reportService
     ): void
     {
+        $repository = new MonitoringTaskExecutionTimeRepository($request->transform());
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->analytics(),
             'Мониторинг времени выполнения задач'
         );
     }
@@ -458,23 +456,21 @@ class AnalyticsController extends Controller
      * Аналитика: Эффективность задач, поставленных ОП в ОА
      *
      * @param PeriodsAnalyticsRequest  $request
-     * @param TaskEfficiencyRepository $repository
      *
      * @return JsonResponse
      */
     public function getTaskEfficiency(
-        PeriodsAnalyticsRequest  $request,
-        TaskEfficiencyRepository $repository
+        PeriodsAnalyticsRequest $request
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        $repository = new TaskEfficiencyRepository($request->transform());
+        return ApiResponse::success($repository->analytics());
     }
 
     /**
      * Отчет: Эффективность задач, поставленных ОП в ОА
      *
      * @param PeriodsAnalyticsRequest     $request
-     * @param TaskEfficiencyRepository    $repository
      * @param TaskEfficiencyReportService $reportService
      *
      * @return void
@@ -483,12 +479,12 @@ class AnalyticsController extends Controller
      */
     public function getTaskEfficiencyReport(
         PeriodsAnalyticsRequest     $request,
-        TaskEfficiencyRepository    $repository,
         TaskEfficiencyReportService $reportService
     ): void
     {
+        $repository = new TaskEfficiencyRepository($request->transform());
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->analytics(),
             'Эффективность задач, поставленных ОП в ОА'
         );
     }

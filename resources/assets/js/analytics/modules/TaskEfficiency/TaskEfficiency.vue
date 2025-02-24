@@ -7,6 +7,9 @@
     </div>
     <div class="mt-4">
       <period-filter @change="filterChange"/>
+      <div class="flex items-center mt-4 justify-space-between">
+        <leader-filter @change="filterChange" class="mr-1"/>
+      </div>
       <empty-result v-if="isEmpty"/>
       <task-efficiency-table v-else :from="from" :items="items" :to="to"/>
     </div>
@@ -26,10 +29,12 @@ import _ from "lodash";
 import RevenueTable from "@analytics/modules/Revenue/RevenueTable.vue";
 import PeriodFilter from "@/js/analytics/components/PeriodFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
+import LeaderFilter from "@/js/analytics/components/LeaderFilter.vue";
 
 export default {
   name: "TaskEfficiency",
   components: {
+    LeaderFilter,
     EmptyResult,
     PeriodFilter,
     TaskEfficiencyTable

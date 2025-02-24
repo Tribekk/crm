@@ -169,6 +169,15 @@
           @change="commissionOnChange"
         />
       </div>
+      <div class="col-span-2 text-gray-400">Статус оплаты кв</div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.commission.commissionPaymentStatus"
+          :list="DealCommissionPaymentStatus.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите статус"
+        />
+      </div>
       <div class="col-span-2 text-gray-400">Ананас</div>
       <div class="col-span-2">
         <yo-currency-input
@@ -223,6 +232,7 @@ import {
   DealIssuedChannel,
   DealProfileType,
   DealBudgetPaymentStatus,
+  DealCommissionPaymentStatus,
   DealAgentPaymentStatus,
 } from "@app/modules/CRM/Enum/EnumList";
 
@@ -257,6 +267,7 @@ export default {
       DealIssuedChannel,
       DealProfileType,
       DealBudgetPaymentStatus,
+      DealCommissionPaymentStatus,
       DealAgentPaymentStatus,
     }
   },

@@ -63,8 +63,8 @@ class LeadSyncService
             ]);
             $leads = collect($response->_embedded->leads ?? []);
             Log::channel('lead-sync')->info('Запрос лидов с '
-                . $this->from->format('d.M.Y')
-                . ' по ' . $this->to->format('d.M.Y')
+                . $this->from->format('d.m.Y')
+                . ' по ' . $this->to->format('d.m.Y')
                 . ', страница ' . $page . ': '
                 . $leads->count()
             );

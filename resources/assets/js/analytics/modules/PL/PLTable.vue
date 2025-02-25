@@ -4,6 +4,7 @@
       <thead class="break-spaces">
       <tr class="bg-second-0">
         <th rowspan="2" class="bg-second-0">Период</th>
+        <th rowspan="2" class="bg-second-0">Сделка</th>
         <th rowspan="2" class="bg-second-0">Компания</th>
         <th rowspan="2" class="bg-second-0">ИНН</th>
         <th rowspan="2" class="bg-second-0">Продукт</th>
@@ -38,6 +39,11 @@
         class="interactive"
       >
         <td>{{ item.period | periodFilter }}</td>
+        <td>
+          <a target="_blank" :href="`/app/crm-deals/${item.deal_id}`" class="text-underline text-black">
+            {{ item.deal_title }}
+          </a>
+        </td>
         <td>{{ item.full_name }}</td>
         <td>{{ item.inn }}</td>
         <td>{{ item.product_type }}</td>
@@ -62,7 +68,7 @@
         <td>{{ item.company_income | priceFilter }}</td>
       </tr>
       <tr class="interactive total-1" >
-        <td colspan="7">ИТОГО</td>
+        <td colspan="8">ИТОГО</td>
         <td>{{ total.sum | priceFilter }}</td>
         <td>{{ total.rate | priceFilter }}</td>
         <td>{{ total.commission | priceFilter }}</td>

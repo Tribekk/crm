@@ -24,7 +24,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                 UNION
                 $budgetCommissionQuery
             ) as commissions
-            ORDER BY commissions.deal_id, commissions.paid_for";
+            ORDER BY commissions.paid_for";
         $result = DB::select($query, [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
@@ -149,8 +149,8 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                crm_deal_commissions.budget_paid_for as paid_for, -- Дата выдачи продукта = дата оплаты ананаса
                'AGENT' as issued_channel,
                crm_deals.profile_type,
-               (crm_deals.exec_sum + crm_deals.credit_sum) as sum,
-               crm_deal_commissions.rate, -- Тариф на банк/портал
+               0 as sum,
+               0 as rate, -- Тариф на банк/портал
                crm_deal_commissions.budget, -- Сумма комиссионного вознаграждения = ананас
                crm_deals.source_type,
                crm_deals.client_type,

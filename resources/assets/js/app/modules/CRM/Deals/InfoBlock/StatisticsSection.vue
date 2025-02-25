@@ -192,13 +192,13 @@
           :disabled="true"
         />
       </div>
-      <div class="col-span-2 text-gray-400">Статус оплаты ананаса</div>
+      <div class="col-span-2 text-gray-400">Дата оплаты ананаса</div>
       <div class="col-span-2">
-        <yo-select
-          v-model="deal.commission.budgetPaymentStatus"
-          :list="DealBudgetPaymentStatus.forSelect()"
-          class="col-span-2"
-          placeholder="Выберите статус"
+        <yo-date-picker
+          v-model="deal.commission.budgetPaidFor"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
         />
       </div>
     </div>
@@ -231,14 +231,16 @@ import {
   DealClientType,
   DealIssuedChannel,
   DealProfileType,
-  DealBudgetPaymentStatus,
   DealCommissionPaymentStatus,
   DealAgentPaymentStatus,
 } from "@app/modules/CRM/Enum/EnumList";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import moment from "moment";
 
 export default {
   name: "StatisticsSection",
   components: {
+    YoDatePicker,
     YoSelect,
     YoGroupedSelect,
     ContactValues,
@@ -266,7 +268,6 @@ export default {
       DealClientType,
       DealIssuedChannel,
       DealProfileType,
-      DealBudgetPaymentStatus,
       DealCommissionPaymentStatus,
       DealAgentPaymentStatus,
     }

@@ -14,7 +14,7 @@
         <issued-channel-filter @change="filterChange" class="mr-1"/>
       </div>
       <empty-result v-if="isEmpty"/>
-      <p-l-table v-else :from="from" :items="items" :to="to"/>
+      <p-l-table v-else :from="from" :data="data" :to="to"/>
     </div>
   </div>
 </template>
@@ -40,13 +40,13 @@ export default {
   data() {
     return {
       filter: {},
-      items: [],
+      data: { items: [] },
       debounce: _.debounce(this.getData, 300, {trailing: true}),
     };
   },
   computed: {
     isEmpty() {
-      return this.items.length === 0;
+      return this.data.items.length === 0;
     },
     excel() {
       return ApiAnalytics.getPLReport(this.filter);
@@ -66,7 +66,9 @@ export default {
     },
     async getData() {
       this.$loader.show()
-      this.items = await ApiAnalytics.getPL(this.filter) ?? [];
+      this.data = await ApiAnalytics.getPL(this.filter) ?? {
+        items: []
+      };
       this.$emit('load')
       this.$loader.hide()
     },

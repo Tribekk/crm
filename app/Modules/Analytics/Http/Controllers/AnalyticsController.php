@@ -159,7 +159,11 @@ class AnalyticsController extends Controller
      */
     public function getPL(AnalyticsRequest $request, PLRepository $repository): JsonResponse
     {
-        return ApiResponse::success(PLAnalyticsResource::collection($repository->analytics($request->transform())));
+        $result = $repository->analytics($request->transform());
+        return ApiResponse::success([
+            'total' => $result['total'],
+            'items' => PLAnalyticsResource::collection($result['items'])
+        ]);
     }
 
     /**

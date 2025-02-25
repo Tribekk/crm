@@ -3,6 +3,7 @@ import router from './router.js'
 import App from './App.vue'
 import GlobalBrandLoaderCircle from '@/js/api/components/GlobalBrandLoaderCircle/index'
 import {VTooltip} from "floating-vue";
+import 'floating-vue/dist/style.css'
 import PrimeVue from 'primevue/config';
 import Calendar from 'primevue/calendar/calendar.common';
 

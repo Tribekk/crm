@@ -6,6 +6,13 @@ use Illuminate\Support\Facades\DB;
 
 class TaskEfficiencyRepository extends AbstractTaskRepository
 {
+    protected array $totalFields = [
+        'deals_count', 'deals_paid_count', 'deals_work_count',
+        'lead_time', 'lead_time_in_hours', 'lead_time_paid', 'lead_time_paid_in_hours',
+        'lead_time_work', 'lead_time_work_in_hours',
+        'tasks_count'
+    ];
+
     /**
      * @return array
      */
@@ -95,9 +102,14 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
         LEFT JOIN stat_work ON stat_work.author_id = users.id
         ";
 
-        return DB::select($query, [
+        $result = collect(DB::select($query, [
             'from' => $this->filter->getFrom(),
             'to' => $this->filter->getTo(),
-        ]);
+        ]));
+
+        return [
+            'items' => $result,
+            'total' => $this->getTotal($result)
+        ];
     }
 }

@@ -53,6 +53,9 @@ class StateManager
      */
     private function assertStatus(Task $task, TaskStatus $status, ...$allowedStatuses): static
     {
+        if (!$task->responsibleUser->hasAnyPermission('task.useTimer')) {
+            return $this;
+        }
         if (!$task->status->in(...$allowedStatuses)) {
             $message = sprintf(
                 'Задача #%s. Попытка изменить статус на %s из %s', $task->id, $status->value, $task->status->value

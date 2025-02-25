@@ -6,7 +6,7 @@
           <button
             v-if="canExecuting"
             v-tooltip="{content:'Взять задачу в исполнение'}"
-            class="btn btn-primary btn-sm"
+            class="btn btn-primary btn-sm mr-2"
             @click="startTask"
           >
             Старт <i class="pi pi-caret-right ml-2 text-sm"/>
@@ -14,7 +14,7 @@
           <button
             v-if="canPaused"
             v-tooltip="{content:'Поставить исполнение задачи на паузу'}"
-            class="btn btn-secondary btn-sm ml-2"
+            class="btn btn-secondary btn-sm mr-2"
             @click="pauseTask"
           >
             На паузу <i class="pi pi-pause ml-2 text-sm"/>
@@ -22,7 +22,7 @@
           <button
             v-if="canFinished"
             v-tooltip="{content:'Завершить выполнение задачи'}"
-            class="btn btn-secondary btn-sm ml-2"
+            class="btn btn-secondary btn-sm mr-2"
             @click="finishTask"
           >
             Выполнить <i class="pi pi-check-circle ml-2 text-sm"/>
@@ -30,7 +30,7 @@
           <button
             v-if="canReturned"
             v-tooltip="{content:`Вернуть задачу на доработку пользователю: ${lastChainUser.fio}`}"
-            class="btn btn-secondary btn-sm ml-2"
+            class="btn btn-secondary btn-sm mr-2"
             @click="returnTask"
           >
             Вернуть <i class="pi pi-replay ml-2 text-sm"/>
@@ -91,16 +91,20 @@ export default {
       currentUserId: "user/id",
     }),
     canExecuting() {
+      if (!this.useTimer) return false
       return [TaskStatus.NEW.id, TaskStatus.PAUSED.id].includes(this.task.status)
         || (this.task.status === TaskStatus.RETURNED.id && this.task.lastUserIdInChain === this.currentUserId)
     },
     canPaused() {
+      if (!this.useTimer) return false
       return [TaskStatus.NEW.id, TaskStatus.EXECUTING.id].includes(this.task.status)
     },
     canFinished() {
+      if (!this.useTimer) return true
       return [TaskStatus.EXECUTING.id].includes(this.task.status)
     },
     canReturned() {
+      if (!this.useTimer) return false
       return [TaskStatus.EXECUTING.id, TaskStatus.RETURNED.id, TaskStatus.PAUSED.id].includes(this.task.status)
         && !!this.lastChainUser
     },
@@ -124,6 +128,9 @@ export default {
     isOverdue() {
       return this.task.estimateInMinutes * 60 < this.timeSpentInSeconds;
     },
+    useTimer() {
+      return this.$store.getters['user/hasPermission']('task.useTimer')
+    }
   },
   data() {
     return {

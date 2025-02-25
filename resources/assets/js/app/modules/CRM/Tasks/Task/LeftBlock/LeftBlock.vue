@@ -45,10 +45,17 @@
           </div>
         </div>
         <div class="col-span-3"></div>
-        <div :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}" class="col-span-1">
+        <div
+          v-if="$store.getters['user/hasPermission']('task.useTimer')"
+          :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}"
+          class="col-span-1"
+        >
           Оценка
         </div>
-        <div class="col-span-2">
+        <div
+          v-if="$store.getters['user/hasPermission']('task.useTimer')"
+          class="col-span-2"
+        >
           <div class="w-full border-b-0">
             <yo-select
               v-model="task.estimateString"
@@ -71,6 +78,7 @@
               v-model="responsibleUserId"
               :options="assignableUserOptions"
               :disabled="!isNew && !isReturned"
+              @input="responsibleUserOnChange"
             />
           </div>
           <div v-else class="inline-text w-full">

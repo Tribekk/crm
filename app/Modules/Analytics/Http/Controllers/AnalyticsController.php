@@ -341,7 +341,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Контроль закрытых аналитиком задач
+     * Аналитика: Задачи, закрытые за 24ч
      *
      * @param PeriodsAnalyticsRequest        $request
      * @param MonitoringClosedTaskRepository $repository
@@ -357,7 +357,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Контроль закрытых аналитиком задач
+     * Отчет: Задачи, закрытые за 24ч
      *
      * @param PeriodsAnalyticsRequest           $request
      * @param MonitoringClosedTaskRepository    $repository
@@ -375,7 +375,7 @@ class AnalyticsController extends Controller
     {
         $reportService->download(
             $repository->analytics($request->transform()),
-            'Контроль закрытых аналитиком задач'
+            'Задачи, закрытые за 24ч'
         );
     }
 

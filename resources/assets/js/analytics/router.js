@@ -105,7 +105,7 @@ const router = new Router({
       path: "/analytics/monitoring-closed-task",
       component: MonitoringClosedTask,
       meta: {
-        title: "Контроль закрытых аналитиком задач",
+        title: "Задачи, закрытые за 24ч",
         permissions: ["analytic.read"]
       },
     },

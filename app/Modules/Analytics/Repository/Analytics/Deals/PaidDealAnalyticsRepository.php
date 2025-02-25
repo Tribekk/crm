@@ -32,6 +32,8 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         $items = collect($result)->groupBy(['id'])->map(function ($items) {
             return [
                 'id' => $items[0]->id,
+                'deal_id' => $items[0]->deal_id,
+                'deal_title' => $items[0]->deal_title,
                 'period' => $items[0]->period,
                 'full_name' => $items[0]->full_name,
                 'inn' => $items[0]->inn,
@@ -88,6 +90,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
     {
         $query = "SELECT CONCAT('AGENT-', crm_deals.id) as id,
                 crm_deals.id as deal_id,
+                crm_deals.title as deal_title,
                 TO_CHAR(crm_deals.paid_for, 'YYYY-MM-01') as period,
                 entities.full_name,
                 entities.inn,
@@ -138,6 +141,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
     {
         $query = "SELECT CONCAT('BUDGET-', crm_deals.id) as id,
                crm_deals.id as deal_id,
+                crm_deals.title as deal_title,
                TO_CHAR(crm_deals.paid_for, 'YYYY-MM-01') as period,
                entities.full_name,
                entities.inn,

@@ -67,16 +67,9 @@
         <div class="col-span-1 text-gray-400">Исполнитель</div>
         <div class="col-span-2">
           <div v-if="task.estimateString" class="w-full">
-            <yo-grouped-select
+            <user-select
               v-model="responsibleUserId"
-              :list="assignableUsers"
-              class="col-span-2"
-              group-by-path="department.id"
-              group-by-title-path="department.title"
-              option-key="fio"
-              placeholder="Выберите ответственного"
-              value-key="id"
-              @change="responsibleUserOnChange"
+              :options="assignableUserOptions"
               :disabled="!isNew && !isReturned"
             />
           </div>
@@ -167,10 +160,12 @@ import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
 import {handleRequestException} from "@app/util/helper";
+import UserSelect from "@/js/api/components/UserSelect.vue";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "LeftBlock",
-  components: {YoSelect, YoGroupedSelect},
+  components: {UserSelect, YoSelect, YoGroupedSelect},
   filters: {
     dateTimeSeconds(value) {
       if (!value) {
@@ -185,7 +180,8 @@ export default {
       return format(new Date(value), 'dd.MM.yyyy HH:mm')
     },
   },
-  mounted() {
+  async mounted() {
+    this.assignableUserOptions = await ApiUserService.getGroupByDepartment();
     this.responsibleUserId = this.task.responsibleUser.id
     this.loadTaskTypes();
   },
@@ -193,7 +189,6 @@ export default {
     ...mapGetters({
       task: 'task/task',
       taskTypes: 'tasks/types',
-      assignableUsers: 'tasks/assignableUsers',
     }),
     isFinished() {
       return this.task.status === TaskStatus.FINISHED.id;
@@ -266,6 +261,7 @@ export default {
         {value: '18ч', title: '18 часов'},
       ],
       responsibleUserId: null,
+      assignableUserOptions: [],
     }
   },
   watch: {

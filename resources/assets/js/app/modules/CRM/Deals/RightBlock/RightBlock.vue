@@ -11,7 +11,7 @@
           <event v-else :record="record"/>
         </div>
       </div>
-      <div class="flex gap-2 flex-wrap">
+      <div class="flex gap-2 flex-wrap items-center">
         <yo-select
           v-model="inputType"
           :list="inputTypeList"
@@ -22,15 +22,9 @@
             v-model="task.plannedDate"
           />
           <span>для</span>
-          <yo-grouped-select
+          <user-select
             v-model="task.responsibleId"
-            :list="assignableUsers"
-            class="col-span-2"
-            group-by-path="department.id"
-            group-by-title-path="department.title"
-            option-key="fio"
-            placeholder="Выберите ответственного"
-            value-key="id"
+            :options="assignableUserOptions"
           />
           <yo-select
             v-model="task.typeId"
@@ -86,10 +80,13 @@ import Event from "@app/modules/CRM/Deals/RightBlock/Main/Event.vue";
 import BidStatusChangeEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/BidStatusChangeEvent.vue";
 import RightBlockMenu from "@app/modules/CRM/Deals/RightBlock/RightBlockMenu.vue";
 import RightBlockMail from "@app/modules/CRM/Deals/RightBlock/Mail/RightBlockMail.vue";
+import UserSelect from "@/js/api/components/UserSelect.vue";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "RightBlock",
   components: {
+    UserSelect,
     RightBlockMail,
     RightBlockMenu,
     BidStatusChangeEvent,
@@ -150,9 +147,11 @@ export default {
         responsibleId: null,
         typeId: null,
       },
+      assignableUserOptions: [],
     }
   },
-  created() {
+  async created() {
+    this.assignableUserOptions = await ApiUserService.getGroupByDepartment();
     if (this.deal.id) {
       this.loadDealHistory();
     }

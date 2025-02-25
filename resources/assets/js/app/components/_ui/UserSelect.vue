@@ -48,13 +48,11 @@
 
 <script>
 
-import MultiSelect from 'vue-multiselect';
 import ApiUserService from "@/js/api/UserService";
 import {mapGetters} from "vuex";
 
 export default {
   name: "UserSelect",
-  components: {MultiSelect},
   props: {
     value: {
       required: true

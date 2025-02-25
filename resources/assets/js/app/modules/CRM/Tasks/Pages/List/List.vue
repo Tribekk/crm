@@ -132,6 +132,12 @@ export default {
       TaskStatus,
     }
   },
+  async mounted() {
+    const page = parseInt(localStorage.getItem('crm.tasks.page') ?? this.pagination.page, 10);
+    const perPage = parseInt(localStorage.getItem('crm.tasks.perPage') ?? this.pagination.itemsPerPage, 10);
+    this.fillItemsPerPage(perPage)
+    this.fillPage(page)
+  },
   methods: {
     moreTextFilter,
     ...mapMutations({
@@ -185,11 +191,14 @@ export default {
     },
     pageChange() {
       this.loadTasks()
+      localStorage.setItem('crm.tasks.page', this.pagination.page)
     },
     perPageChange(value) {
       this.fillPage(1)
       this.fillItemsPerPage(value)
       this.loadTasks()
+      localStorage.setItem('crm.tasks.perPage', value);
+      localStorage.setItem('crm.tasks.page', this.pagination.page);
     },
   }
 }

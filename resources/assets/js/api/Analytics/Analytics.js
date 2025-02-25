@@ -164,7 +164,7 @@ export default class ApiAnalytics {
   }
 
   /**
-   * Аналитика "Контроль закрытых аналитиком задач"
+   * Аналитика "Задачи, закрытые за 24ч"
    * @returns {Promise<*>}
    * @param filter
    */
@@ -175,7 +175,7 @@ export default class ApiAnalytics {
   }
 
   /**
-   * Excel "Контроль закрытых аналитиком задач"
+   * Excel "Задачи, закрытые за 24ч"
    * @returns {Promise<*>}
    * @param filter
    */

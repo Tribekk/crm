@@ -60,6 +60,51 @@
           </span>
         </td>
       </tr>
+      <tr class="total-1">
+        <td colspan="2">ИТОГО</td>
+        <td>
+          <a
+            target="_blank"
+            :href="link()"
+            class="text-underline text-black"
+          >
+            {{ total.deals_count | numberFilter }}
+          </a>
+        </td>
+        <td>
+          <span v-tooltip="getDeviationTooltip(total.lead_time)">
+            {{ total.lead_time_in_hours | priceFilter }}
+          </span>
+        </td>
+        <td>
+          <a
+            target="_blank"
+            :href="link({states: 'PAID'})"
+            class="text-underline text-black"
+          >
+            {{ total.deals_paid_count | numberFilter }}
+          </a>
+        </td>
+        <td>
+          <span v-tooltip="getDeviationTooltip(total.lead_time_paid)">
+            {{ total.lead_time_paid_in_hours | priceFilter }}
+          </span>
+        </td>
+        <td>
+          <a
+            target="_blank"
+            :href="link({states_not: 'PAID'})"
+            class="text-underline text-black"
+          >
+            {{ total.deals_work_count | numberFilter }}
+          </a>
+        </td>
+        <td>
+          <span v-tooltip="getDeviationTooltip(total.lead_time_work)">
+            {{ total.lead_time_work_in_hours | priceFilter }}
+          </span>
+        </td>
+      </tr>
       </tbody>
     </table>
   </div>
@@ -72,8 +117,8 @@ import qs from "qs";
 export default {
   name: "TaskEfficiencyTable",
   props: {
-    items: {
-      type: Array,
+    data: {
+      type: Object,
       required: true
     },
     from: {
@@ -83,6 +128,14 @@ export default {
     to: {
       type: String,
       required: true
+    },
+  },
+  computed: {
+    items() {
+      return this.data.items ?? [];
+    },
+    total() {
+      return this.data.total ?? {};
     },
   },
   filters: {

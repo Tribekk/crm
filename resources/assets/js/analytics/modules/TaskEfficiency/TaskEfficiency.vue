@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex items-center">
-      <h1>Эффективность задач, поставленных ОП в ОА</h1>
+      <h1 v-tooltip="{content:'Эффективность'}">Эффективность задач, поставленных ОП в ОА</h1>
       <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
       <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
@@ -11,7 +11,7 @@
         <leader-filter @change="filterChange" class="mr-1"/>
       </div>
       <empty-result v-if="isEmpty"/>
-      <task-efficiency-table v-else :from="from" :items="items" :to="to"/>
+      <task-efficiency-table v-else :from="from" :data="data" :to="to"/>
     </div>
   </div>
 </template>
@@ -42,13 +42,15 @@ export default {
   data() {
     return {
       filter: {},
-      items: [],
+      data: {
+        items: []
+      },
       debounce: _.debounce(this.getData, 300, {trailing: true}),
     };
   },
   computed: {
     isEmpty() {
-      return this.items.length === 0;
+      return this.data.items.length === 0;
     },
     excel() {
       return ApiAnalytics.getTaskEfficiencyReport(this.filter);
@@ -68,7 +70,9 @@ export default {
     },
     async getData() {
       this.$loader.show()
-      this.items = await ApiAnalytics.getTaskEfficiency(this.filter) ?? [];
+      this.data = await ApiAnalytics.getTaskEfficiency(this.filter) ?? {
+        items: []
+      };
       this.$emit('load')
       this.$loader.hide()
     },

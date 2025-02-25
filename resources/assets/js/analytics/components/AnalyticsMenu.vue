@@ -57,7 +57,7 @@ export default {
         },
         {
           name: "monitoring-closed-task",
-          title: "Контроль закрытых аналитиком задач",
+          title: "Задачи, закрытые за 24ч",
         },
         {
           name: "plan-fact",

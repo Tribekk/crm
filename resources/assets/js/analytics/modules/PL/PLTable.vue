@@ -4,7 +4,6 @@
       <thead class="break-spaces">
       <tr class="bg-second-0">
         <th rowspan="2" class="bg-second-0">Период</th>
-        <th rowspan="2" class="bg-second-0">Сделка</th>
         <th rowspan="2" class="bg-second-0">Компания</th>
         <th rowspan="2" class="bg-second-0">ИНН</th>
         <th rowspan="2" class="bg-second-0">Продукт</th>
@@ -23,6 +22,7 @@
         <th rowspan="2" class="bg-second-0">ФИО Руководителя</th>
         <th rowspan="2" class="bg-second-0">ЗП РОП, руб.</th>
         <th rowspan="2" class="bg-second-0">Доходы компании, руб.</th>
+        <th rowspan="2" class="bg-second-0">Сделка</th>
       </tr>
       <tr class="bg-second-0">
         <template v-for="i in maxAgentsCount">
@@ -39,11 +39,6 @@
         class="interactive"
       >
         <td>{{ item.period | periodFilter }}</td>
-        <td>
-          <a target="_blank" :href="`/app/crm-deals/${item.deal_id}`" class="text-underline text-black">
-            {{ item.deal_title }}
-          </a>
-        </td>
         <td>{{ item.full_name }}</td>
         <td>{{ item.inn }}</td>
         <td>{{ item.product_type }}</td>
@@ -66,9 +61,14 @@
         <td>{{ item.leader_fio }}</td>
         <td>{{ item.income_leader | priceFilter }}</td>
         <td>{{ item.company_income | priceFilter }}</td>
+        <td>
+          <a target="_blank" :href="`/app/crm-deals/${item.deal_id}`" class="text-underline text-black">
+            {{ item.deal_title }}
+          </a>
+        </td>
       </tr>
       <tr class="interactive total-1" >
-        <td colspan="8">ИТОГО</td>
+        <td colspan="7">ИТОГО</td>
         <td>{{ total.sum | priceFilter }}</td>
         <td>{{ total.rate | priceFilter }}</td>
         <td>{{ total.commission | priceFilter }}</td>
@@ -79,6 +79,7 @@
         <td></td>
         <td>{{ total.income_leader | priceFilter }}</td>
         <td>{{ total.company_income | priceFilter }}</td>
+        <td></td>
       </tr>
       </tbody>
     </table>

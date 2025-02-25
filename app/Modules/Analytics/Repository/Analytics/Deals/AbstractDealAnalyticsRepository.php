@@ -42,4 +42,40 @@ abstract class AbstractDealAnalyticsRepository
     {
         return $items->sum($field);
     }
+
+    protected function managerFilterRaw(FilterDTO $filter): string
+    {
+        if (!empty($filter->getManagers())) {
+            $managers = $filter->getImplodeManagers();
+            return " AND crm_deals.manager_user_id IN ($managers)";
+        }
+        return '';
+    }
+
+    protected function leaderFilterRaw(FilterDTO $filter): string
+    {
+        if (!empty($filter->getLeaders())) {
+            $leaders = $filter->getImplodeLeaders();
+            return " AND leader.id IN ($leaders) ";
+        }
+        return '';
+    }
+
+    protected function profileTypeFilterRaw(FilterDTO $filter): string
+    {
+        if (!empty($filter->getProfileTypes())) {
+            $types = $filter->getImplodeProfileTypes();
+            return " AND crm_deals.profile_type IN ($types) ";
+        }
+        return '';
+    }
+
+    protected function issuedTypeFilterRaw(FilterDTO $filter): string
+    {
+        if (!empty($filter->getIssuedTypes())) {
+            $types = $filter->getImplodeIssuedTypes();
+            return " AND crm_deals.issued_channel IN ($types) ";
+        }
+        return '';
+    }
 }

@@ -3,46 +3,12 @@
 namespace App\Modules\Analytics\Repository\Analytics\Deals;
 
 use App\Modules\Analytics\Dto\FilterDTO;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
 {
-    protected string $select = "SELECT crm_deals.id,
-       TO_CHAR(crm_deals.paid_for, 'YYYY-MM-01') as period,
-       entities.full_name,
-       entities.inn,
-       crm_deals.product_type,
-       crm_deals.paid_for,
-       crm_deals.issued_channel,
-       crm_deals.profile_type,
-       (crm_deals.exec_sum + crm_deals.credit_sum) as sum,
-       crm_deal_commissions.rate, -- Тариф на банк/портал
-       crm_deal_commissions.commission, -- Сумма комиссионного вознаграждения
-       crm_deals.source_type,
-       crm_deals.client_type,
-       agent.fio as agent_fio, -- ФИО Агента
-       crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
-       crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
-       crm_deal_commissions.income as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
-       managers.fio as manager_fio,
-       crm_deal_commissions.income_manager, -- ЗП Менеджера
-       leader.fio as leader_fio, -- ФИО Руководителя
-       crm_deal_commissions.income_leader, -- ЗП РОП
-       crm_deal_commissions.net_income as company_income -- Доходы компании (income - income_manager - income_leader)
-FROM crm_deals
-         JOIN crm_companies ON crm_companies.id = crm_deals.company_id
-         JOIN entities ON entities.id = crm_companies.entity_id
-         JOIN users as managers ON managers.id = crm_deals.manager_user_id
-         JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-         LEFT JOIN departments ON departments.id = managers.department_id
-         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
-         LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
-         LEFT JOIN users as agent ON agent.id = crm_deal_agents.agent_id
-WHERE crm_deals.state = 'PAID'
-  AND crm_deal_commissions.commission_payment_status = 'PAID'
-  AND crm_deals.paid_for >= :from
-  AND crm_deals.paid_for <= :to
-    ";
+    protected array $totalFields = ['sum', 'rate', 'commission', 'income', 'income_manager', 'income_leader', 'company_income'];
 
     /**
      * @param FilterDTO $filter
@@ -51,28 +17,19 @@ WHERE crm_deals.state = 'PAID'
      */
     public function analytics(FilterDTO $filter): array
     {
-        $query = $this->select;
-        if (!empty($filter->getManagers())) {
-            $managers = $filter->getImplodeManagers();
-            $query .= "AND crm_deals.manager_user_id IN ($managers)";
-        }
-        if (!empty($filter->getLeaders())) {
-            $leaders = $filter->getImplodeLeaders();
-            $query .= "AND leader.id IN ($leaders)";
-        }
-        if (!empty($filter->getProfileTypes())) {
-            $types = $filter->getImplodeProfileTypes();
-            $query .= "AND crm_deals.profile_type IN ($types)";
-        }
-        if (!empty($filter->getIssuedTypes())) {
-            $types = $filter->getImplodeIssuedTypes();
-            $query .= "AND crm_deals.issued_channel IN ($types)";
-        }
+        $agentCommissionQuery = $this->agentCommissionQuery($filter);
+        $budgetCommissionQuery = $this->budgetCommissionQuery($filter);
+        $query = "SELECT * FROM (
+                $agentCommissionQuery
+                UNION
+                $budgetCommissionQuery
+            ) as commissions
+            ORDER BY commissions.deal_id, commissions.paid_for";
         $result = DB::select($query, [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
         ]);
-        return collect($result)->groupBy(['id'])->map(function ($items) {
+        $items = collect($result)->groupBy(['id'])->map(function ($items) {
             return [
                 'id' => $items[0]->id,
                 'period' => $items[0]->period,
@@ -101,6 +58,124 @@ WHERE crm_deals.state = 'PAID'
                     ];
                 })->toArray()
             ];
-        })->values()->toArray();
+        })->values();
+        return [
+            'total' => $this->getTotal($items),
+            'items' => $items
+        ];
+    }
+
+    /**
+     * @param string     $field
+     * @param Collection $items
+     *
+     * @return int|float
+     */
+    protected function totalCalc(string $field, Collection $items): int|float
+    {
+        return match ($field) {
+            'commission' => parent::totalCalc($field, $items),
+            default => parent::totalCalc($field, $items) / 2,
+        };
+    }
+
+    /**
+     * @param FilterDTO $filter
+     *
+     * @return string
+     */
+    private function agentCommissionQuery(FilterDTO $filter): string
+    {
+        $query = "SELECT CONCAT('AGENT-', crm_deals.id) as id,
+                crm_deals.id as deal_id,
+                TO_CHAR(crm_deals.paid_for, 'YYYY-MM-01') as period,
+                entities.full_name,
+                entities.inn,
+                crm_deals.product_type,
+                crm_deals.paid_for,
+                crm_deals.issued_channel,
+                crm_deals.profile_type,
+                (crm_deals.exec_sum + crm_deals.credit_sum) as sum,
+                crm_deal_commissions.rate, -- Тариф на банк/портал
+                crm_deal_commissions.commission, -- Сумма комиссионного вознаграждения
+                crm_deals.source_type,
+                crm_deals.client_type,
+                agent.fio as agent_fio, -- ФИО Агента
+                crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
+                crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
+                crm_deal_commissions.income as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
+                managers.fio as manager_fio,
+                crm_deal_commissions.income_manager, -- ЗП Менеджера
+                leader.fio as leader_fio, -- ФИО Руководителя
+                crm_deal_commissions.income_leader, -- ЗП РОП
+                crm_deal_commissions.net_income as company_income -- Доходы компании (income - income_manager - income_leader)
+        FROM crm_deals
+        JOIN crm_companies ON crm_companies.id = crm_deals.company_id
+        JOIN entities ON entities.id = crm_companies.entity_id
+        JOIN users as managers ON managers.id = crm_deals.manager_user_id
+        JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+        LEFT JOIN departments ON departments.id = managers.department_id
+        LEFT JOIN users as leader ON leader.id = departments.leader_user_id
+        LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
+        LEFT JOIN users as agent ON agent.id = crm_deal_agents.agent_id
+        WHERE crm_deals.state = 'PAID'
+            AND crm_deal_commissions.commission_payment_status = 'PAID'
+            AND crm_deals.paid_for >= :from
+            AND crm_deals.paid_for <= :to";
+        return $query
+            . $this->managerFilterRaw($filter)
+            . $this->leaderFilterRaw($filter)
+            . $this->profileTypeFilterRaw($filter)
+            . $this->issuedTypeFilterRaw($filter);
+    }
+
+    /**
+     * @param FilterDTO $filter
+     *
+     * @return string
+     */
+    private function budgetCommissionQuery(FilterDTO $filter): string
+    {
+        $query = "SELECT CONCAT('BUDGET-', crm_deals.id) as id,
+               crm_deals.id as deal_id,
+               TO_CHAR(crm_deals.paid_for, 'YYYY-MM-01') as period,
+               entities.full_name,
+               entities.inn,
+               crm_deals.product_type,
+               crm_deal_commissions.budget_paid_for as paid_for, -- Дата выдачи продукта = дата оплаты ананаса
+               'AGENT' as issued_channel,
+               crm_deals.profile_type,
+               (crm_deals.exec_sum + crm_deals.credit_sum) as sum,
+               crm_deal_commissions.rate, -- Тариф на банк/портал
+               crm_deal_commissions.budget, -- Сумма комиссионного вознаграждения = ананас
+               crm_deals.source_type,
+               crm_deals.client_type,
+               agent.fio as agent_fio, -- ФИО Агента
+               crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
+               crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
+               crm_deal_commissions.income as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
+               managers.fio as manager_fio,
+               crm_deal_commissions.income_manager, -- ЗП Менеджера
+               leader.fio as leader_fio, -- ФИО Руководителя
+               crm_deal_commissions.income_leader, -- ЗП РОП
+               crm_deal_commissions.net_income as company_income -- Доходы компании (income - income_manager - income_leader)
+        FROM crm_deals
+        JOIN crm_companies ON crm_companies.id = crm_deals.company_id
+        JOIN entities ON entities.id = crm_companies.entity_id
+        JOIN users as managers ON managers.id = crm_deals.manager_user_id
+        JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+        LEFT JOIN departments ON departments.id = managers.department_id
+        LEFT JOIN users as leader ON leader.id = departments.leader_user_id
+        LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
+        LEFT JOIN users as agent ON agent.id = crm_deal_agents.agent_id
+        WHERE crm_deals.state = 'PAID'
+            AND crm_deal_commissions.budget_paid_for IS NOT NULL
+            AND crm_deals.paid_for >= :from
+            AND crm_deals.paid_for <= :to";
+        return $query
+            . $this->managerFilterRaw($filter)
+            . $this->leaderFilterRaw($filter)
+            . $this->profileTypeFilterRaw($filter)
+            . $this->issuedTypeFilterRaw($filter);
     }
 }

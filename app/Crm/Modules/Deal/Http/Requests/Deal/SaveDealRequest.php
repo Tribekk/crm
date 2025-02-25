@@ -3,7 +3,6 @@
 namespace App\Crm\Modules\Deal\Http\Requests\Deal;
 
 use App\Crm\Enums\DealAgentPaymentStatus;
-use App\Crm\Enums\DealBudgetPaymentStatus;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealCommissionPaymentStatus;
 use App\Crm\Enums\DealIssuedChannel;
@@ -96,7 +95,7 @@ class SaveDealRequest extends FormRequest
             'commission.commissionPaymentStatus' => ['nullable', 'string', Rule::in(DealCommissionPaymentStatus::plain())],
             'commission.budgetCompany' => ['nullable', 'numeric'],
             'commission.budget' => ['nullable', 'numeric'],
-            'commission.budgetPaymentStatus' => ['nullable', 'string', Rule::in(DealBudgetPaymentStatus::plain())],
+            'commission.budgetPaidFor' => ['nullable', 'string'],
             'company.entity.inn' => ['nullable', 'string', new InnRule()],
             'company.entity.ogrn' => ['nullable', 'string', new OgrnRule()],
             'company.entity.fullName' => ['nullable', 'string'],

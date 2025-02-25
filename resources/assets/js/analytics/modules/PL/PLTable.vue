@@ -61,6 +61,19 @@
         <td>{{ item.income_leader | priceFilter }}</td>
         <td>{{ item.company_income | priceFilter }}</td>
       </tr>
+      <tr class="interactive total-1" >
+        <td colspan="7">ИТОГО</td>
+        <td>{{ total.sum | priceFilter }}</td>
+        <td>{{ total.rate | priceFilter }}</td>
+        <td>{{ total.commission | priceFilter }}</td>
+        <td :colspan="2 + (maxAgentsCount * 3)"></td>
+        <td>{{ total.income | priceFilter }}</td>
+        <td></td>
+        <td>{{ total.income_manager | priceFilter }}</td>
+        <td></td>
+        <td>{{ total.income_leader | priceFilter }}</td>
+        <td>{{ total.company_income | priceFilter }}</td>
+      </tr>
       </tbody>
     </table>
   </div>
@@ -84,10 +97,16 @@ export default {
     maxAgentsCount() {
       return Math.max(...this.items.map(item => item.agents_count));
     },
+    items() {
+      return this.data.items ?? [];
+    },
+    total() {
+      return this.data.total ?? {};
+    },
   },
   props: {
-    items: {
-      type: Array,
+    data: {
+      type: Object,
       required: true
     },
     from: {

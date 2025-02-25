@@ -26,6 +26,7 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
     case VELES_TENDER = 'VELES_TENDER';
     case VLADBIZNESBANK = 'VLADBIZNESBANK';
     case VNESHFINBANK = 'VNESHFINBANK';
+    case GPB = 'GPB';
     case GOSOBLAKO = 'GOSOBLAKO';
     case GUDFIN = 'GUDFIN';
     case DERZHAVA = 'DERZHAVA';
@@ -102,6 +103,7 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
             DealIssuedChannel::VELES_TENDER => 'Велес Тендер',
             DealIssuedChannel::VLADBIZNESBANK => 'ВЛАДБИЗНЕСБАНК',
             DealIssuedChannel::VNESHFINBANK => 'ВНЕШФИНБАНК',
+            DealIssuedChannel::GPB => 'ГПБ (ТЛ-ФИН)',
             DealIssuedChannel::GOSOBLAKO => 'ГОСОБЛАКО',
             DealIssuedChannel::GUDFIN => 'Гудфин',
             DealIssuedChannel::DERZHAVA => 'ДЕРЖАВА',

@@ -52,6 +52,7 @@ class DealIssuedChannel extends AbstractEnum {
   static VELES_TENDER = new DealIssuedChannel('VELES_TENDER', 'Велес Тендер')
   static VLADBIZNESBANK = new DealIssuedChannel('VLADBIZNESBANK', 'ВЛАДБИЗНЕСБАНК')
   static VNESHFINBANK = new DealIssuedChannel('VNESHFINBANK', 'ВНЕШФИНБАНК')
+  static GPB = new DealIssuedChannel('GPB', 'ГПБ (ТЛ-ФИН)')
   static GOSOBLAKO = new DealIssuedChannel('GOSOBLAKO', 'ГОСОБЛАКО')
   static GUDFIN = new DealIssuedChannel('GUDFIN', 'Гудфин')
   static DERZHAVA = new DealIssuedChannel('DERZHAVA', 'ДЕРЖАВА')

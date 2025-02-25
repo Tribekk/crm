@@ -142,7 +142,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         $query = "SELECT CONCAT('BUDGET-', crm_deals.id) as id,
                crm_deals.id as deal_id,
                 crm_deals.title as deal_title,
-               TO_CHAR(crm_deals.paid_for, 'YYYY-MM-01') as period,
+               TO_CHAR(crm_deal_commissions.budget_paid_for, 'YYYY-MM-01') as period,
                entities.full_name,
                entities.inn,
                crm_deals.product_type,
@@ -174,8 +174,8 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN users as agent ON agent.id = crm_deal_agents.agent_id
         WHERE crm_deals.state = 'PAID'
             AND crm_deal_commissions.budget_paid_for IS NOT NULL
-            AND crm_deals.paid_for >= :from
-            AND crm_deals.paid_for <= :to";
+            AND crm_deal_commissions.budget_paid_for >= :from
+            AND crm_deal_commissions.budget_paid_for <= :to";
         return $query
             . $this->managerFilterRaw($filter)
             . $this->leaderFilterRaw($filter)

@@ -53,10 +53,18 @@ class DealCommissionService
             $this->commission->agents_commission = $this->deal->dealAgents->sum('commission');
         }
         $this->commission->budget_company = $this->commission->commission + $this->commission->budget;
-        $this->commission->income = $this->getIncome();
-        $this->commission->income_manager = $this->getIncomeManager();
-        $this->commission->income_leader = $this->getIncomeLeader();
-        $this->commission->net_income = $this->getNetIncome();
+        $this->commission->income_by_budget = $this->getIncomeByBudget();
+        $this->commission->income_manager_by_budget = $this->getIncomeManager($this->commission->income_by_budget);
+        $this->commission->income_leader_by_budget = $this->getIncomeLeader($this->commission->income_by_budget);
+        $this->commission->net_income_by_budget = $this->getNetIncomeByBudget();
+        $this->commission->income_by_commission = $this->getIncomeByCommission();
+        $this->commission->income_manager_by_commission = $this->getIncomeManager($this->commission->income_by_commission);
+        $this->commission->income_leader_by_commission = $this->getIncomeLeader($this->commission->income_by_commission);
+        $this->commission->net_income_by_commission = $this->getNetIncomeByCommission();
+        $this->commission->income = $this->commission->income_by_budget + $this->commission->income_by_commission;
+        $this->commission->income_manager = $this->commission->income_manager_by_budget + $this->commission->income_manager_by_commission;
+        $this->commission->income_leader = $this->commission->income_leader_by_budget + $this->commission->income_leader_by_commission;
+        $this->commission->net_income = $this->commission->net_income_by_budget + $this->commission->net_income_by_commission;
         $this->commission->vat = $this->getVat();
         $this->commission->price = $this->getPrice();
         $this->commission->vat_sum = $this->getVatSum();
@@ -67,7 +75,7 @@ class DealCommissionService
      * Доход: комиссия - комиссии агентов
      * @return float
      */
-    private function getIncome(): float
+    private function getIncomeByCommission(): float
     {
         return $this->commission->commission - $this->commission->agents_commission;
     }
@@ -75,16 +83,18 @@ class DealCommissionService
     /**
      * ЗП Менеджера
      *
+     * @param float $income
+     *
      * @return float
      */
-    private function getIncomeManager(): float
+    private function getIncomeManager(float $income): float
     {
         if (!($this->deal->manager->is_seniority ?? false)) {
-            return $this->commission->income * (self::MANAGER_PERCENT / 100);
+            return $income * (self::MANAGER_PERCENT / 100);
         }
         return $this->isIncreasedPercent()
-            ? $this->commission->income * (self::SENIORITY_MANAGER_INCREASED_PERCENT / 100)
-            : $this->commission->income * (self::SENIORITY_MANAGER_PERCENT / 100);
+            ? $income * (self::SENIORITY_MANAGER_INCREASED_PERCENT / 100)
+            : $income * (self::SENIORITY_MANAGER_PERCENT / 100);
     }
 
     /**
@@ -150,9 +160,12 @@ class DealCommissionService
 
     /**
      * ЗП РОП
+     *
+     * @param float $income
+     *
      * @return float
      */
-    private function getIncomeLeader(): float
+    private function getIncomeLeader(float $income): float
     {
         // Если источник: любой из РОП
         if (in_array($this->deal->source_type, [
@@ -161,9 +174,9 @@ class DealCommissionService
             DealSourceType::RECOMMENDATIONS_ROP,
             DealSourceType::TS_ROP,
         ])) {
-            return $this->commission->income * (self::LEADER_INCREASED_PERCENT / 100);
+            return $income * (self::LEADER_INCREASED_PERCENT / 100);
         }
-        return $this->commission->income * (self::LEADER_PERCENT / 100);
+        return $income * (self::LEADER_PERCENT / 100);
     }
 
     /**
@@ -171,9 +184,32 @@ class DealCommissionService
      *
      * @return float
      */
-    private function getNetIncome(): float
+    private function getNetIncomeByCommission(): float
     {
-        return $this->commission->income - $this->commission->income_manager - $this->commission->income_leader;
+        return $this->commission->income_by_commission
+            - $this->commission->income_manager_by_commission
+            - $this->commission->income_leader_by_commission;
+    }
+
+    /**
+     * Доход: комиссия - комиссии агентов
+     * @return float
+     */
+    private function getIncomeByBudget(): float
+    {
+        return $this->commission->budget ?? 0.0;
+    }
+
+    /**
+     * Чистый доход компании (доход - ЗП менеджера - ЗП РОП)
+     *
+     * @return float
+     */
+    private function getNetIncomeByBudget(): float
+    {
+        return $this->commission->income_by_budget
+            - $this->commission->income_manager_by_budget
+            - $this->commission->income_leader_by_budget;
     }
 
     /**

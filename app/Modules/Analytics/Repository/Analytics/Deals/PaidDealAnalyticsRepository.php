@@ -106,12 +106,12 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                 agent.fio as agent_fio, -- ФИО Агента
                 crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
                 crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
-                crm_deal_commissions.income as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
+                crm_deal_commissions.income_by_commission as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
                 managers.fio as manager_fio,
-                crm_deal_commissions.income_manager, -- ЗП Менеджера
+                crm_deal_commissions.income_manager_by_commission as income_manager, -- ЗП Менеджера
                 leader.fio as leader_fio, -- ФИО Руководителя
-                crm_deal_commissions.income_leader, -- ЗП РОП
-                crm_deal_commissions.net_income as company_income -- Доходы компании (income - income_manager - income_leader)
+                crm_deal_commissions.income_leader_by_commission as income_leader, -- ЗП РОП
+                crm_deal_commissions.net_income_by_commission as company_income -- Доходы компании (income - income_manager - income_leader)
         FROM crm_deals
         JOIN crm_companies ON crm_companies.id = crm_deals.company_id
         JOIN entities ON entities.id = crm_companies.entity_id
@@ -157,12 +157,12 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                agent.fio as agent_fio, -- ФИО Агента
                crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
                crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
-               crm_deal_commissions.income as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
+               crm_deal_commissions.income_by_budget as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
                managers.fio as manager_fio,
-               crm_deal_commissions.income_manager, -- ЗП Менеджера
+               crm_deal_commissions.income_manager_by_budget as income_manager, -- ЗП Менеджера
                leader.fio as leader_fio, -- ФИО Руководителя
-               crm_deal_commissions.income_leader, -- ЗП РОП
-               crm_deal_commissions.net_income as company_income -- Доходы компании (income - income_manager - income_leader)
+               crm_deal_commissions.income_leader_by_budget as income_leader, -- ЗП РОП
+               crm_deal_commissions.net_income_by_budget as company_income -- Доходы компании (income - income_manager - income_leader)
         FROM crm_deals
         JOIN crm_companies ON crm_companies.id = crm_deals.company_id
         JOIN entities ON entities.id = crm_companies.entity_id

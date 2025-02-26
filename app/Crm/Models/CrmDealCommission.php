@@ -14,24 +14,32 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property string                   $id
- * @property string                   $deal_id                     ИД сделки
- * @property ?float                   $budget_company              Бюджет на компанию
- * @property ?float                   $agents_commission           Суммарная комиссия агентов
- * @property ?float                   $rate                        Тариф на банк/портал
- * @property ?float                   $commission                  Сумма комиссионного вознаграждения
- * @property ?DealCommissionPaymentStatus $commission_payment_status   Статус оплаты КВ
- * @property ?float                   $price                       Стоимость услуг, без учета НДС
- * @property ?float                   $vat                         НДС, %
- * @property ?float                   $vat_sum                     НДС, руб.
- * @property ?float                   $budget                      Бюджет на нас - "ананас" (стоимость услуг, с учетом НДС)
- * @property ?Carbon $budget_paid_for             Дата оплаты "ананаса"
- * @property ?float                   $income                      Доход
- * @property ?float                   $income_manager              Доход менеджера
- * @property ?float                   $income_leader               Доход руководителя
- * @property ?float                   $net_income                  Чистый доход
+ * @property string                       $id
+ * @property string                       $deal_id                                    ИД сделки
+ * @property ?float                       $budget_company                             Бюджет на компанию
+ * @property ?float                       $agents_commission                          Суммарная комиссия агентов
+ * @property ?float                       $rate                                       Тариф на банк/портал
+ * @property ?float                       $commission                                 Сумма комиссионного вознаграждения
+ * @property ?DealCommissionPaymentStatus $commission_payment_status                  Статус оплаты КВ
+ * @property ?float                       $price                                      Стоимость услуг, без учета НДС
+ * @property ?float                       $vat                                        НДС, %
+ * @property ?float                       $vat_sum                                    НДС, руб.
+ * @property ?float                       $budget                                     Бюджет на нас - "ананас" (стоимость услуг, с учетом НДС)
+ * @property ?Carbon                      $budget_paid_for                            Дата оплаты "ананаса"
+ * @property ?float                       $income_by_budget                           Доход от бюджета
+ * @property ?float                       $income_manager_by_budget                   Доход менеджера от бюджета
+ * @property ?float                       $income_leader_by_budget                    Доход руководителя от бюджета
+ * @property ?float                       $net_income_by_budget                       Чистый доход от бюджета
+ * @property ?float                       $income_by_commission                       Доход от комиссии
+ * @property ?float                       $income_manager_by_commission               Доход менеджера от комиссии
+ * @property ?float                       $income_leader_by_commission                Доход руководителя от комиссии
+ * @property ?float                       $net_income_by_commission                   Чистый доход от комиссии
+ * @property ?float                       $income                                     Доход итоговый
+ * @property ?float                       $income_manager                             Доход менеджера итоговый
+ * @property ?float                       $income_leader                              Доход руководителя итоговый
+ * @property ?float                       $net_income                                 Чистый доход итоговый
  *
- * @property-read CrmDeal             $deal
+ * @property-read CrmDeal                 $deal
  */
 class CrmDealCommission extends Model implements EventableInterface
 {
@@ -52,6 +60,14 @@ class CrmDealCommission extends Model implements EventableInterface
         'vat_sum' => 'float',
         'budget' => 'float',
         'budget_paid_for' => 'datetime',
+        'income_by_budget' => 'float',
+        'income_manager_by_budget' => 'float',
+        'income_leader_by_budget' => 'float',
+        'net_income_by_budget' => 'float',
+        'income_by_commission' => 'float',
+        'income_manager_by_commission' => 'float',
+        'income_leader_by_commission' => 'float',
+        'net_income_by_commission' => 'float',
         'income' => 'float',
         'income_manager' => 'float',
         'income_leader' => 'float',

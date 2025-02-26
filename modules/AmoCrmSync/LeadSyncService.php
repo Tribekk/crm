@@ -70,6 +70,7 @@ class LeadSyncService
             );
             $this->parseLeads(collect($response->_embedded->leads ?? []));
             $page += 1;
+            sleep(5);
         } while ($leads->isNotEmpty());
     }
 

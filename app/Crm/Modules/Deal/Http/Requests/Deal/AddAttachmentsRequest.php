@@ -25,7 +25,7 @@ class AddAttachmentsRequest extends FormRequest
         $dto = new AddAttachmentsDto();
 
         /** @var UploadedFile $file */
-        foreach ($this->attachments as $file) {
+        foreach ($this->attachments ?? [] as $file) {
             $attachment = new Attachment();
             $attachment->originalBaseName = $file->getClientOriginalName();
             $attachment->content = $file->getContent();

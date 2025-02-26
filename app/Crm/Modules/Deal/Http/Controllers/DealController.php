@@ -125,7 +125,7 @@ class DealController extends Controller
 
     public function addComment(CrmDeal $deal, AddCommentRequest $request, DealService $service): JsonResponse
     {
-        $service->addComment($deal, $request->toAddCommentDto());
+        $service->addComment($deal, $request);
 
         return ApiResponse::success();
     }

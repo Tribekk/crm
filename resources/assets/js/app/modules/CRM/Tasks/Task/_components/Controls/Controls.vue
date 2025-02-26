@@ -170,6 +170,8 @@ export default {
       return TaskService.addComment(this.task.id, this.comment, this.commentFiles).then(() => {
         this.comment = null
         this.commentFiles = []
+        this.commentFileNames = []
+        this.$refs.commentFiles.value = ''
         this.$emit('change')
       })
     },
@@ -209,7 +211,6 @@ export default {
       for (let file of this.commentFiles) {
         this.commentFileNames.push(file.name)
       }
-      console.log(this.commentFiles)
     },
   },
   watch: {

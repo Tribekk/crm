@@ -34,29 +34,60 @@
           />
         </template>
       </div>
-      <div class="input-block flex gap-3">
-        <yo-text
-          v-model="comment"
-          :disabled="isCommentingDisabled"
-          class="flex-grow-2"
-          placeholder="Введите комментарий"
-        />
-        <button
-          v-if="isTaskAction"
-          :disabled="isActionButtonDisabled"
-          class="btn action-button"
-          @click="createTask"
-        >
-          Поставить
-        </button>
-        <button
-          v-else
-          :disabled="isActionButtonDisabled"
-          class="btn action-button"
-          @click="addComment"
-        >
-          Добавить
-        </button>
+      <div class="input-block">
+        <template v-if="isNoteAction">
+          <div class="grid grid-cols-12 gap-2">
+            <div class="col-span-12">
+              <yo-text v-model="comment" placeholder="Введите комментарий"/>
+            </div>
+            <div class="col-span-8 flex flex-wrap items-center gap-1">
+              <span v-for="name in commentFileNames" class="badge badge-info text-sm text-gray-400 items-center flex gap-2">
+                {{ name }}
+              </span>
+            </div>
+            <div class="col-span-4 flex items-center justify-end gap-2">
+              <button class="btn btn-sm" @click="$refs.commentFiles.click()">
+                <i class="pi pi-upload mr-3"/>
+                Прикрепить файлы
+                <input
+                  ref="commentFiles"
+                  :multiple="true"
+                  class="hidden"
+                  type="file"
+                  @change="uploadCommentFiles"
+                >
+              </button>
+              <button
+                :disabled="isActionButtonDisabled"
+                class="btn btn-sm btn-primary"
+                @click="addComment"
+              >
+                Отправить
+              </button>
+            </div>
+          </div>
+        </template>
+        <template v-else>
+          <div class="grid grid-cols-12 gap-2">
+            <div class="col-span-12">
+              <yo-text
+                v-model="comment"
+                :disabled="isCommentingDisabled"
+                class="flex-grow-2"
+                placeholder="Введите комментарий"
+              />
+            </div>
+            <div class="col-span-12 flex items-center justify-end gap-2">
+              <button
+                :disabled="isActionButtonDisabled"
+                class="btn btn-sm btn-primary"
+                @click="createTask"
+              >
+                Поставить
+              </button>
+            </div>
+          </div>
+        </template>
       </div>
     </template>
     <template v-else>
@@ -129,6 +160,9 @@ export default {
     isCommentDataFilled() {
       return !!this.comment
     },
+    isNoteAction() {
+      return this.inputType === 'note'
+    },
     isTaskAction() {
       return this.inputType === 'task'
     },
@@ -148,6 +182,8 @@ export default {
         typeId: null,
       },
       assignableUserOptions: [],
+      commentFiles: [],
+      commentFileNames: [],
     }
   },
   async created() {
@@ -168,9 +204,12 @@ export default {
       this.currentSection = section;
     },
     addComment() {
-      return CrmService.addDealComment(this.deal.id, this.comment).then(() => {
+      return CrmService.addDealComment(this.deal.id, this.comment, this.commentFiles).then(() => {
         this.loadDealHistory()
         this.comment = null
+        this.commentFiles = []
+        this.commentFileNames = []
+        this.$refs.commentFiles.value = ''
       })
     },
     createTask() {
@@ -190,6 +229,13 @@ export default {
           typeId: null,
         };
       })
+    },
+    uploadCommentFiles(e) {
+      this.commentFiles = e.target.files
+      this.commentFileNames = []
+      for (let file of this.commentFiles) {
+        this.commentFileNames.push(file.name)
+      }
     },
   }
 }

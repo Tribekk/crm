@@ -131,8 +131,13 @@ export default class CrmService {
     })
   }
 
-  static async addDealComment(dealId, message) {
-    return await Server.post(`crm/v1/deal/${dealId}/comment`, {message}).then((response) => {
+  static async addDealComment(dealId, message, files) {
+    const formData = new FormData();
+    formData.append('message', message);
+    for (const file of files) {
+      formData.append('attachments[]', file);
+    }
+    return await Server.post(`crm/v1/deal/${dealId}/comment`, formData).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

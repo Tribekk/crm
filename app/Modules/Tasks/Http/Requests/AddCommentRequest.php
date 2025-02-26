@@ -37,7 +37,7 @@ class AddCommentRequest extends FormRequest
         $files = [];
 
         /** @var UploadedFile $file */
-        foreach ($this->attachments as $attachment) {
+        foreach ($this->attachments ?? [] as $attachment) {
             $file = [
                 'originalBaseName' => $attachment->getClientOriginalName(),
                 'content' => $attachment->getContent()

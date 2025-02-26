@@ -132,14 +132,14 @@ export default {
       TaskStatus,
     }
   },
-  async mounted() {
+  mounted() {
     const page = parseInt(localStorage.getItem('crm.tasks.page') ?? this.pagination.page, 10);
     const perPage = parseInt(localStorage.getItem('crm.tasks.perPage') ?? this.pagination.itemsPerPage, 10);
     this.fillItemsPerPage(perPage)
     this.fillPage(page)
+    this.loadTasks()
   },
   methods: {
-    moreTextFilter,
     ...mapMutations({
       fillItemsPerPage: 'tasks/fillItemsPerPage',
       fillPage: 'tasks/fillPage',

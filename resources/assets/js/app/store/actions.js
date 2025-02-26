@@ -22,4 +22,7 @@ export default {
       commit('setDepartments', list)
     })
   },
+  centrifugoTest({commit}) {
+    console.log('connect')
+  },
 };

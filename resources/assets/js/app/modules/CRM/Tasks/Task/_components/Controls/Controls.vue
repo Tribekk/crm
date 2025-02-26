@@ -6,7 +6,7 @@
           <button
             v-if="canExecuting"
             v-tooltip="{content:'Взять задачу в исполнение'}"
-            class="btn btn-primary btn-sm"
+            class="btn btn-primary btn-sm mr-2"
             @click="startTask"
           >
             Старт <i class="pi pi-caret-right ml-2 text-sm"/>
@@ -14,7 +14,7 @@
           <button
             v-if="canPaused"
             v-tooltip="{content:'Поставить исполнение задачи на паузу'}"
-            class="btn btn-secondary btn-sm ml-2"
+            class="btn btn-secondary btn-sm mr-2"
             @click="pauseTask"
           >
             На паузу <i class="pi pi-pause ml-2 text-sm"/>
@@ -22,7 +22,7 @@
           <button
             v-if="canFinished"
             v-tooltip="{content:'Завершить выполнение задачи'}"
-            class="btn btn-secondary btn-sm ml-2"
+            class="btn btn-secondary btn-sm mr-2"
             @click="finishTask"
           >
             Выполнить <i class="pi pi-check-circle ml-2 text-sm"/>
@@ -30,7 +30,7 @@
           <button
             v-if="canReturned"
             v-tooltip="{content:`Вернуть задачу на доработку пользователю: ${lastChainUser.fio}`}"
-            class="btn btn-secondary btn-sm ml-2"
+            class="btn btn-secondary btn-sm mr-2"
             @click="returnTask"
           >
             Вернуть <i class="pi pi-replay ml-2 text-sm"/>
@@ -51,11 +51,33 @@
           <p>{{ timeSpentInSeconds | stopwatch }}</p>
         </div>
       </div>
-
     </template>
-    <div class="input-block flex gap-3">
-      <yo-text v-model="comment" class="flex-grow-2" placeholder="Введите комментарий"/>
-      <yo-button class-list="action-button" label="Добавить" @click="addComment"/>
+
+    <div class="input-block">
+      <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-12">
+          <yo-text v-model="comment" placeholder="Введите комментарий"/>
+        </div>
+        <div class="col-span-8 flex flex-wrap items-center gap-1">
+          <span v-for="name in commentFileNames" class="badge badge-info text-sm text-gray-400 items-center flex gap-2">
+            {{ name }}
+          </span>
+        </div>
+        <div class="col-span-4 flex items-center justify-end gap-2">
+          <button class="btn btn-sm" @click="$refs.commentFiles.click()">
+            <i class="pi pi-upload mr-3"/>
+            Прикрепить файлы
+            <input
+              ref="commentFiles"
+              :multiple="true"
+              class="hidden"
+              type="file"
+              @change="uploadCommentFiles"
+            >
+          </button>
+          <yo-button label="Отправить" @click="addComment" class-list="btn btn-sm btn-primary"/>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -64,14 +86,15 @@ import {TaskStatus} from "@/js/api/Enums/EnumList";
 import _ from "lodash";
 import {mapGetters} from "vuex";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoText from "@app/components/_ui/YoText.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
-import {stopwatch} from "@app/util/filters";
+import {stopwatch} from "@/js/api/filters/filters";
+import YoFile from "@app/components/_ui/YoFile.vue";
 
 export default {
   name: "Controls",
-  components: {YoText, YoSelect, YoGroupedSelect},
+  components: {YoFile, YoText, YoSelect, YoGroupedSelect},
   props: {
     task: {
       type: Object,
@@ -91,16 +114,20 @@ export default {
       currentUserId: "user/id",
     }),
     canExecuting() {
+      if (!this.useTimer) return false
       return [TaskStatus.NEW.id, TaskStatus.PAUSED.id].includes(this.task.status)
         || (this.task.status === TaskStatus.RETURNED.id && this.task.lastUserIdInChain === this.currentUserId)
     },
     canPaused() {
+      if (!this.useTimer) return false
       return [TaskStatus.NEW.id, TaskStatus.EXECUTING.id].includes(this.task.status)
     },
     canFinished() {
+      if (!this.useTimer) return true
       return [TaskStatus.EXECUTING.id].includes(this.task.status)
     },
     canReturned() {
+      if (!this.useTimer) return false
       return [TaskStatus.EXECUTING.id, TaskStatus.RETURNED.id, TaskStatus.PAUSED.id].includes(this.task.status)
         && !!this.lastChainUser
     },
@@ -124,19 +151,27 @@ export default {
     isOverdue() {
       return this.task.estimateInMinutes * 60 < this.timeSpentInSeconds;
     },
+    useTimer() {
+      return this.$store.getters['user/hasPermission']('task.useTimer')
+    },
   },
   data() {
     return {
       TaskStatus,
       comment: null,
+      commentFiles: [],
+      commentFileNames: [],
       targetStatus: null,
       timeSpentInSeconds: 0,
     }
   },
   methods: {
     addComment() {
-      return TaskService.addComment(this.task.id, this.comment).then(() => {
+      return TaskService.addComment(this.task.id, this.comment, this.commentFiles).then(() => {
         this.comment = null
+        this.commentFiles = []
+        this.commentFileNames = []
+        this.$refs.commentFiles.value = ''
         this.$emit('change')
       })
     },
@@ -144,6 +179,8 @@ export default {
       TaskService.startTask(this.task.id).then(() => {
         this.$emit('change')
         setTimeout(this.tick, 1000)
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно взять задачу в работу')
       })
     },
     finishTask() {
@@ -167,6 +204,13 @@ export default {
       }
       this.timeSpentInSeconds++;
       setTimeout(this.tick, 1000)
+    },
+    uploadCommentFiles(e) {
+      this.commentFiles = e.target.files
+      this.commentFileNames = []
+      for (let file of this.commentFiles) {
+        this.commentFileNames.push(file.name)
+      }
     },
   },
   watch: {

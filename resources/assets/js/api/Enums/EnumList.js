@@ -80,6 +80,7 @@ class TaskStatus extends AbstractEnum {
 }
 
 class TaskLogEventType extends AbstractEnum {
+  static IMPORT = new TaskStatus('IMPORT', 'Импорт задачи');
   static STATUS_CHANGE = new TaskStatus('STATUS_CHANGE', 'Изменение статуса');
   static RESPONSIBLE_CHANGE = new TaskStatus('RESPONSIBLE_CHANGE', 'Изменение исполнителя');
   static ESTIMATE_CHANGE = new TaskStatus('ESTIMATE_CHANGE', 'Изменение оценки сроков');

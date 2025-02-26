@@ -2,7 +2,7 @@
   <modal
     ref="taskModal"
     :clickOutside="false"
-    :leftClose="true"
+    :scrollable="false"
     class="no-padding"
     position="right"
     size="full"
@@ -14,6 +14,9 @@
           v-if="isTaskLoaded"
           class="flex h-full"
         >
+          <button @click.prevent="hide" v-tooltip="'Закрыть окно'" class="close-modal">
+            <i class="pi pi-times"/>
+          </button>
           <left-block @change="onChange"/>
           <right-block ref="rightBlock"/>
         </div>

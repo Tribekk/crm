@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
+  <div class="p-4 pt-12 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
     <history :history="history"/>
     <controls :task="task" @change="reload"/>
   </div>
@@ -8,7 +8,7 @@
 import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
 import YoText from "@app/components/_ui/YoText.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import LogRecord from "@app/modules/CRM/Tasks/Task/_components/History/LogRecord/LogRecord.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import Controls from "@app/modules/CRM/Tasks/Task/_components/Controls/Controls.vue";

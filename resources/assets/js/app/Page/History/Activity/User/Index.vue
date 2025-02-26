@@ -72,7 +72,7 @@
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {format, parseISO} from "date-fns";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import ApiLogActivityUserService from "@/js/api/LogActivityUserService";
 import FilterBlock from "./FilterBlock.vue";
 import ChangeModal from "./ChangeModal.vue";

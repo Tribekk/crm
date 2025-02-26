@@ -116,7 +116,7 @@
 <script>
 
 import CrmService from "@/js/api/CRM/CrmService";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
@@ -140,8 +140,8 @@ export default {
       states: [],
       filter: {},
       createdAtFilter: {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       },
       onlyMyDealsFilter: false,
       searchFilter: null,
@@ -320,9 +320,9 @@ export default {
     if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
       this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
     }
-    if (localStorage.getItem('crm.deals.searchFilter')) {
-      this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
-    }
+    // if (localStorage.getItem('crm.deals.searchFilter')) {
+    //   this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
+    // }
     await this.loadStates();
     await this.loadAssignableUsers();
     await this.loadDepartments();
@@ -351,8 +351,8 @@ export default {
   methods: {
     filterClear() {
       this.createdAtFilter = {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       };
       this.onlyMyDealsFilter = false;
       this.searchFilter = null;
@@ -403,6 +403,7 @@ export default {
       });
     },
     async loadDeals() {
+      this.$loader.show()
       this.loading = true;
       await CrmService.getDeals({
         ...this.filter,
@@ -418,6 +419,7 @@ export default {
         };
       });
       this.loading = false;
+      this.$loader.hide()
     },
     pageChange(value) {
       this.debounce();

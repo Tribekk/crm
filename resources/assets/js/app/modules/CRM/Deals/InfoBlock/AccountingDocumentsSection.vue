@@ -5,9 +5,10 @@
       <div class="col-span-2">
         <yo-select
           v-model="deal.organizationId"
-          :list="organizations"
+          :list="accessibleOrganizations"
           option-key="title"
           value-key="id"
+          :disabled="!deal.profileType"
         />
       </div>
       <div class="col-span-1 text-gray-400 mt-2">Заказчик</div>
@@ -184,7 +185,7 @@
                 class="text-decoration-underline cursor-pointer"
                 @click.prevent="download(item)"
               >
-                {{ item.title }} №{{ item.number }} от {{ item.date | dateFormat }}
+                {{ item.title }}
               </span>
             </div>
             <div class="col-span-1 text-right">
@@ -216,10 +217,10 @@
 <script>
 
 import {mapGetters} from "vuex";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
 import CrmDocumentService from "@/js/api/CRM/CrmDocumentService";
-import {dateFormat, dateTimeFilterAwesome} from "@app/util/filters";
+import {dateFormat, dateTimeFilterAwesome} from "@/js/api/filters/filters";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoFile from "@app/components/_ui/YoFile.vue";
 import {isIp} from "@app/util/helper";
@@ -240,6 +241,11 @@ export default {
       deal: 'deal/deal',
       originalDeal: 'deal/originalDeal',
     }),
+    accessibleOrganizations() {
+      return this.organizations.filter(organization => {
+        return organization.profileTypes.includes(this.deal.profileType);
+      });
+    },
   },
   filters: {
     dateFormat,
@@ -307,16 +313,15 @@ export default {
       if (!inn) {
         return
       }
-      this.$loader.show();
+      this.$loader.show()
       this.companies = await BrokerCompanyService.find(inn);
-      this.$loader.hide();
+      this.$loader.hide()
       if (this.companies.length === 0) {
         return
       }
       this.setOrganization(this.companies[0]);
     },
     setOrganization(company) {
-      debugger
       this.deal.customer = {
         ...this.deal.customer,
         brokerId: company.id,
@@ -332,7 +337,7 @@ export default {
     },
     async searchDirector() {
       if (!this.deal.customer.brokerId) return
-      this.$loader.show();
+      this.$loader.show()
       const directors = await BrokerCompanyService.directors(this.deal.customer.brokerId);
       this.deal.customer = {
         ...this.deal.customer,
@@ -345,7 +350,7 @@ export default {
           powerDocument: 'Устав',
         },
       }
-      this.$loader.hide();
+      this.$loader.hide()
     },
     loadBankByBik() {
       this.deal.customer = {
@@ -353,7 +358,7 @@ export default {
         bankName: null,
         bankCorrespondentAccount: null,
       }
-      this.$loader.show();
+      this.$loader.show()
       this.$server.get('/bank/search/' + this.deal.customer.bankBik).then(response => {
         this.deal.customer = {
           ...this.deal.customer,
@@ -374,9 +379,9 @@ export default {
       this.setOrganization(company);
     },
     async upload(id, file) {
-      this.$loader.show();
+      this.$loader.show()
       await CrmDocumentService.uploadAccountDocument(this.deal.id, id, file);
-      this.$loader.hide();
+      this.$loader.hide()
       this.loadDocuments();
     },
     async generate(document) {
@@ -386,9 +391,9 @@ export default {
         confirmText: 'Да',
         confirmHandler: async () => {
           ConfirmModal.hide();
-          this.$loader.show();
+          this.$loader.show()
           await CrmDocumentService.generateAccountDocument(this.deal.id, document.id);
-          this.$loader.hide();
+          this.$loader.hide()
           this.loadDocuments();
         }
       });
@@ -400,9 +405,9 @@ export default {
         confirmText: 'Да',
         confirmHandler: async () => {
           ConfirmModal.hide();
-          this.$loader.show();
+          this.$loader.show()
           await CrmDocumentService.generateAccountDocumentByDocument(this.deal.id, document.document_id);
-          this.$loader.hide();
+          this.$loader.hide()
           this.loadDocuments();
         }
       });
@@ -417,9 +422,9 @@ export default {
         confirmText: 'Да',
         confirmHandler: async () => {
           ConfirmModal.hide();
-          this.$loader.show();
+          this.$loader.show()
           await CrmDocumentService.deleteAccountDocument(this.deal.id, document);
-          this.$loader.hide();
+          this.$loader.hide()
           this.loadDocuments();
         }
       });
@@ -428,7 +433,13 @@ export default {
   watch: {
     'deal.id': function () {
       this.loadDocuments();
-    }
+      if (!this.deal.profileType) {
+        this.deal.organizationId = null;
+      }
+    },
+    'deal.profileType': function () {
+      this.deal.organizationId = null;
+    },
   },
 }
 </script>

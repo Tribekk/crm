@@ -59,8 +59,8 @@ class CompanyRepository extends AbstractRepository
     {
         $events = $company->events
             ->merge($company->entity->events)
-            ->merge($company->tasks()->with('responsibleUser', 'type')->get())
-            ->merge($company->comments()->with('user')->get());
+            ->merge($company->tasks()->with(['responsibleUser', 'type'])->get())
+            ->merge($company->comments()->with(['user', 'files'])->get());
 
         return $events->sortBy('created_at');
     }

@@ -4,28 +4,29 @@
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Директор
       </div>
-      <div class="col-span-1 text-gray-400">Фамилия</div>
+      <div class="col-span-1 text-gray-400">Фамилия *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.director.lastName"
             placeholder="Фамилия"
+            @input="fioChange(deal.company.entity.director.lastName)"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Имя</div>
+      <div class="col-span-1 text-gray-400">Имя *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.director.firstName"
             placeholder="Имя"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Отчество</div>
+      <div class="col-span-1 text-gray-400">Отчество *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.director.middleName"
             placeholder="Отчество"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Должность</div>
+      <div class="col-span-1 text-gray-400">Должность *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.director.position"
@@ -43,7 +44,8 @@
   </div>
 </template>
 <script>
-import {mapGetters} from "vuex";
+import {mapGetters, mapMutations} from "vuex";
+import {fioSplit} from "@app/util/helper";
 
 export default {
   name: "DirectorCompanySection",
@@ -51,6 +53,20 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
     }),
+  },
+  methods: {
+    ...mapMutations({
+      fillDeal: 'deal/fillDeal',
+    }),
+    fioChange(string) {
+      let fio = fioSplit(string);
+      if (!fio) return;
+      let company = { ...this.deal.company };
+      company.entity.director.lastName = fio.lastName;
+      company.entity.director.firstName = fio.firstName;
+      company.entity.director.middleName = fio.middleName;
+      this.fillDeal({ ...this.deal, company: { ...company }})
+    },
   },
 }
 </script>

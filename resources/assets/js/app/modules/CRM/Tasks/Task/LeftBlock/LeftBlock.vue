@@ -3,9 +3,9 @@
     <div class="flex-grow-1">
       <div class="p-4 bg-primary flex items-center gap-10">
         <div>
-          <router-link :to="{name:'tasks'}" v-tooltip="'К списку задач'">
+          <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'">
             <i class="pi pi-arrow-left text-white"/>
-          </router-link>
+          </a>
         </div>
         <div>
           <div class="text-xl">
@@ -45,19 +45,40 @@
           </div>
         </div>
         <div class="col-span-3"></div>
+        <div
+          v-if="$store.getters['user/hasPermission']('task.useTimer')"
+          :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}"
+          class="col-span-1"
+        >
+          Оценка
+        </div>
+        <div
+          v-if="$store.getters['user/hasPermission']('task.useTimer')"
+          class="col-span-2"
+        >
+          <div class="w-full border-b-0">
+            <yo-select
+              v-model="task.estimateString"
+              :hasErrors="!task.estimateString"
+              :list="estimateStringList"
+              :disabled="!isNew && !isReturned"
+              option-key="title"
+              value-key="value"
+              @change="estimateStringOnChange"
+            />
+            <div v-if="!task.estimateString" class="error_text text-right">
+              Необходимо оценить задачу
+            </div>
+          </div>
+        </div>
         <div class="col-span-1 text-gray-400">Исполнитель</div>
         <div class="col-span-2">
           <div v-if="task.estimateString" class="w-full">
-            <yo-grouped-select
+            <user-select
               v-model="responsibleUserId"
-              :list="assignableUsers"
-              class="col-span-2"
-              group-by-path="department.id"
-              group-by-title-path="department.title"
-              option-key="fio"
-              placeholder="Выберите ответственного"
-              value-key="id"
-              @change="responsibleUserOnChange"
+              :options="assignableUserOptions"
+              :disabled="!isNew && !isReturned"
+              @input="responsibleUserOnChange"
             />
           </div>
           <div v-else class="inline-text w-full">
@@ -76,10 +97,22 @@
             {{ task.responsibleDate | dateTimeSeconds }}
           </div>
         </div>
+        <div class="col-span-1 text-gray-400">Необходимо взять в работу</div>
+        <div class="col-span-2">
+          <div class="inline-text w-full">
+            {{ task.plannedStartDate | dateTimeSeconds }}
+          </div>
+        </div>
         <div class="col-span-1 text-gray-400">Взята в работу</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.startDate | dateTimeSeconds }}
+          </div>
+        </div>
+        <div class="col-span-1 text-gray-400">Необходимо завершить</div>
+        <div class="col-span-2">
+          <div class="inline-text w-full">
+            {{ task.plannedFinishDate | dateTimeSeconds }}
           </div>
         </div>
         <div class="col-span-1 text-gray-400">Завершена</div>
@@ -108,30 +141,21 @@
             {{ TaskStatus.from(task.status).getTitle() }}
           </div>
         </div>
-        <div :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}" class="col-span-1">
-          Оценка
-        </div>
-        <div class="col-span-2">
-          <div class="w-full border-b-0">
-            <yo-select
-              v-model="task.estimateString"
-              :hasErrors="!task.estimateString"
-              :list="estimateStringList"
-              option-key="title"
-              value-key="value"
-              @change="estimateStringOnChange"
-            />
-            <div v-if="!task.estimateString" class="error_text text-right">
-              Необходимо оценить задачу
-            </div>
-          </div>
-        </div>
         <div class="col-span-1 text-gray-400">Затраченное время</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.timeSpentString || '-' }}
           </div>
         </div>
+        <template v-if="isFinished && $store.getters['user/hasPermission']('task.hasError')">
+          <div class="col-span-1 text-gray-400">Отметка об ошибке</div>
+          <div class="col-span-2">
+            <yo-checkbox
+              v-model="task.hasError"
+              @input="hasErrorOnChange"
+            />
+          </div>
+        </template>
       </div>
     </div>
   </div>
@@ -141,13 +165,15 @@ import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
 import {handleRequestException} from "@app/util/helper";
+import UserSelect from "@/js/api/components/UserSelect.vue";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "LeftBlock",
-  components: {YoSelect, YoGroupedSelect},
+  components: {UserSelect, YoSelect, YoGroupedSelect},
   filters: {
     dateTimeSeconds(value) {
       if (!value) {
@@ -162,7 +188,8 @@ export default {
       return format(new Date(value), 'dd.MM.yyyy HH:mm')
     },
   },
-  mounted() {
+  async mounted() {
+    this.assignableUserOptions = await ApiUserService.getGroupByDepartment();
     this.responsibleUserId = this.task.responsibleUser.id
     this.loadTaskTypes();
   },
@@ -170,8 +197,16 @@ export default {
     ...mapGetters({
       task: 'task/task',
       taskTypes: 'tasks/types',
-      assignableUsers: 'tasks/assignableUsers',
     }),
+    isFinished() {
+      return this.task.status === TaskStatus.FINISHED.id;
+    },
+    isNew() {
+      return this.task.status === TaskStatus.NEW.id;
+    },
+    isReturned() {
+      return this.task.status === TaskStatus.RETURNED.id;
+    },
   },
   methods: {
     ...mapActions({
@@ -188,6 +223,13 @@ export default {
     },
     estimateStringOnChange() {
       return TaskService.changeEstimate(this.task.id, {estimateString: this.task.estimateString}).then(() => {
+        this.$emit('change')
+      }).catch(e => {
+        handleRequestException(e, this.$toast, true)
+      })
+    },
+    hasErrorOnChange() {
+      return TaskService.changeHasError(this.task.id, {hasError: this.task.hasError}).then(() => {
         this.$emit('change')
       }).catch(e => {
         handleRequestException(e, this.$toast, true)
@@ -227,6 +269,7 @@ export default {
         {value: '18ч', title: '18 часов'},
       ],
       responsibleUserId: null,
+      assignableUserOptions: [],
     }
   },
   watch: {

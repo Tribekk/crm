@@ -4,6 +4,7 @@ namespace App\Crm\Modules\Deal\Http\Controllers;
 
 use App\Core\Http\Resources\ArrayBasedResource;
 use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmDealMailAttachment;
 use App\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsFromCloudRequest;
 use App\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsRequest;
@@ -14,8 +15,11 @@ use App\Crm\Modules\Deal\Http\Requests\Deal\DeleteAttachmentsRequest;
 use App\Crm\Modules\Deal\Http\Requests\Deal\SaveDealRequest;
 use App\Crm\Modules\Deal\Http\Resources\AttachmentResource;
 use App\Crm\Modules\Deal\Http\Resources\DealFullResource;
+use App\Crm\Modules\Deal\Http\Resources\DealMailCollectionResource;
 use App\Crm\Modules\Deal\Http\Resources\DealResource;
+use App\Crm\Modules\Deal\Http\Resources\RelatedDealResource;
 use App\Crm\Modules\Deal\Repository\DealRepository;
+use App\Crm\Modules\Deal\Service\DealMailService;
 use App\Crm\Modules\Deal\Service\DealService;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
@@ -25,9 +29,45 @@ use App\Modules\Tasks\Repository\TaskRawRepository;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class DealController extends Controller
 {
+    public function list(DealListRequest $request, DealRepository $repository): JsonResponse
+    {
+        $result = $repository->paginateAllWithRelations(
+            $request->filter,
+            $request->page ?? null,
+            $request->limit ?? null
+        );
+        return ApiResponse::success([
+            'items' => DealResource::collection($result),
+            'perPage' => $result->perPage(),
+            'currentPage' => $result->currentPage(),
+            'total' => $result->total(),
+            'lastPage' => $result->lastPage(),
+        ]);
+    }
+
+    public function related(CrmDeal $deal, DealRepository $repository): JsonResponse
+    {
+        return ApiResponse::success(RelatedDealResource::collection($repository->getRelated($deal)));
+    }
+
+    public function statistics(CrmDeal $deal, DealRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->getStatistics($deal));
+    }
+
+    public function mails(CrmDeal $deal, DealMailService $service): JsonResponse
+    {
+        return ApiResponse::success(DealMailCollectionResource::collection($service->getMails($deal)));
+    }
+
+    public function downloadMailAttachment(CrmDeal $deal, CrmDealMailAttachment $attachment): BinaryFileResponse
+    {
+        return ApiResponse::download(Storage::disk('local')->path($attachment->path));
+    }
 
     public function show(CrmDeal $deal): JsonResponse
     {
@@ -45,22 +85,6 @@ class DealController extends Controller
     {
         $deal = $dealService->update($deal, $request->toSaveDealDto());
         return ApiResponse::success(new DealFullResource($deal));
-    }
-
-    public function list(DealListRequest $request, DealRepository $repository): JsonResponse
-    {
-        $result = $repository->paginateAllWithRelations(
-            $request->filter,
-            $request->page ?? null,
-            $request->limit ?? null
-        );
-        return ApiResponse::success([
-            'items' => DealResource::collection($result),
-            'perPage' => $result->perPage(),
-            'currentPage' => $result->currentPage(),
-            'total' => $result->total(),
-            'lastPage' => $result->lastPage(),
-        ]);
     }
 
     /**
@@ -101,7 +125,7 @@ class DealController extends Controller
 
     public function addComment(CrmDeal $deal, AddCommentRequest $request, DealService $service): JsonResponse
     {
-        $service->addComment($deal, $request->toAddCommentDto());
+        $service->addComment($deal, $request);
 
         return ApiResponse::success();
     }

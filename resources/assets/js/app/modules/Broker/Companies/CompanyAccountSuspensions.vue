@@ -49,7 +49,7 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 
 export default {

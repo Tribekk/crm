@@ -5,6 +5,7 @@ namespace App\Service\CompanySearch\Dto;
 use App\Enums\CompanySourceEnum;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 class CompanyDto implements Arrayable
 {
@@ -18,6 +19,9 @@ class CompanyDto implements Arrayable
     public string|null $address;
     public string|null $registrationDate;
     public DirectorDto|null $director;
+    /** @var Collection<FounderDto> $founders */
+    public Collection $founders;
     public CompanySourceEnum $source;
+    public bool $hasPaidDeal = false;
     public string $id;
 }

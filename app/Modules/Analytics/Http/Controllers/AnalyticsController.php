@@ -159,7 +159,11 @@ class AnalyticsController extends Controller
      */
     public function getPL(AnalyticsRequest $request, PLRepository $repository): JsonResponse
     {
-        return ApiResponse::success(PLAnalyticsResource::collection($repository->analytics($request->transform())));
+        $result = $repository->analytics($request->transform());
+        return ApiResponse::success([
+            'total' => $result['total'],
+            'items' => PLAnalyticsResource::collection($result['items'])
+        ]);
     }
 
     /**
@@ -311,14 +315,13 @@ class AnalyticsController extends Controller
         MonitoringTaskExecutionTimeRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success($repository->setFilter($request->transform())->analytics());
     }
 
     /**
      * Отчет: Мониторинг времени выполнения задач
      *
      * @param PeriodsAnalyticsRequest                  $request
-     * @param MonitoringTaskExecutionTimeRepository    $repository
      * @param MonitoringTaskExecutionTimeReportService $reportService
      *
      * @return void
@@ -327,18 +330,18 @@ class AnalyticsController extends Controller
      */
     public function getMonitoringTaskExecutionTimeReport(
         PeriodsAnalyticsRequest                  $request,
-        MonitoringTaskExecutionTimeRepository    $repository,
-        MonitoringTaskExecutionTimeReportService $reportService
+        MonitoringTaskExecutionTimeReportService $reportService,
+        MonitoringTaskExecutionTimeRepository    $repository
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->setFilter($request->transform())->analytics(),
             'Мониторинг времени выполнения задач'
         );
     }
 
     /**
-     * Аналитика: Контроль закрытых аналитиком задач
+     * Аналитика: Задачи, закрытые за 24ч
      *
      * @param PeriodsAnalyticsRequest        $request
      * @param MonitoringClosedTaskRepository $repository
@@ -354,7 +357,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Контроль закрытых аналитиком задач
+     * Отчет: Задачи, закрытые за 24ч
      *
      * @param PeriodsAnalyticsRequest           $request
      * @param MonitoringClosedTaskRepository    $repository
@@ -372,7 +375,7 @@ class AnalyticsController extends Controller
     {
         $reportService->download(
             $repository->analytics($request->transform()),
-            'Контроль закрытых аналитиком задач'
+            'Задачи, закрытые за 24ч'
         );
     }
 
@@ -463,19 +466,19 @@ class AnalyticsController extends Controller
      * @return JsonResponse
      */
     public function getTaskEfficiency(
-        PeriodsAnalyticsRequest  $request,
+        PeriodsAnalyticsRequest $request,
         TaskEfficiencyRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success($repository->setFilter($request->transform())->analytics());
     }
 
     /**
      * Отчет: Эффективность задач, поставленных ОП в ОА
      *
      * @param PeriodsAnalyticsRequest     $request
-     * @param TaskEfficiencyRepository    $repository
      * @param TaskEfficiencyReportService $reportService
+     * @param TaskEfficiencyRepository    $repository
      *
      * @return void
      * @throws IOException
@@ -483,12 +486,12 @@ class AnalyticsController extends Controller
      */
     public function getTaskEfficiencyReport(
         PeriodsAnalyticsRequest     $request,
-        TaskEfficiencyRepository    $repository,
-        TaskEfficiencyReportService $reportService
+        TaskEfficiencyReportService $reportService,
+        TaskEfficiencyRepository $repository
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->setFilter($request->transform())->analytics(),
             'Эффективность задач, поставленных ОП в ОА'
         );
     }

@@ -4,23 +4,25 @@ namespace App\Crm\Modules\Deal\Service;
 
 use App\Crm\Enums\ActiveClientState;
 use App\Crm\Enums\DealCustomerType;
+use App\Crm\Models\CrmComment;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Modules\Company\Service\BeneficiaryService;
 use App\Crm\Modules\Company\Service\CompanyService;
 use App\Crm\Modules\Company\Service\CustomerService;
 use App\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
 use App\Crm\Modules\Deal\Dto\AddAttachmentsFromCloud\AddAttachmentsDto as AddAttachmentsFromCloudDto;
-use App\Crm\Modules\Deal\Dto\AddCommentDto;
 use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\DeleteAttachmentsDto;
 use App\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Crm\Modules\Deal\Events\DealCreated;
 use App\Crm\Modules\Deal\Events\DealUpdated;
+use App\Crm\Modules\Deal\Http\Requests\Deal\AddCommentRequest;
 use App\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Crm\Modules\Deal\Repository\DealRepository;
 use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateRuleService;
 use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
 use App\Models\File;
+use App\Service\Comment\CommentFileService;
 use Illuminate\Support\Facades\File as SupportFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -79,9 +81,14 @@ readonly class DealService
         $this->dealRepository->changeState($dto);
     }
 
-    public function addComment(CrmDeal $deal, AddCommentDto $dto): void
+    public function addComment(CrmDeal $deal, AddCommentRequest $request): void
     {
-        $deal->comments()->create($dto->toArray());
+        /** @var CrmComment $comment */
+        $comment = $deal->comments()->create([
+            'message' => $request->message,
+            'user_id' => $request->user_id
+        ]);
+        (new CommentFileService())->upload($comment, $request->prepareAttachments);
     }
 
     /**
@@ -182,10 +189,6 @@ readonly class DealService
         $deal->refusal_reason = $dto->refusalReason;
         $deal->board_id = $dto->board->id;
         $deal->company_id = $company->id ?? null;
-        if ($dto->beneficiaryInn !== ($deal->beneficiary->inn ?? null)) {
-            $beneficiary = $this->beneficiaryService->create($dto->beneficiaryInn);
-            $deal->beneficiary_id = $beneficiary->id;
-        }
         $deal->responsible_user_id = $dto->responsibleUser->id;
         $deal->manager_user_id = $dto->manager->id ?? null;
         $deal->department_id = $dto->department->id ?? null;
@@ -194,7 +197,10 @@ readonly class DealService
         $deal->warranty_end_date = $dto->warrantyEndDate;
         $deal->procurement_object = $dto->procurementObject;
         $deal->purchase_number = $dto->purchaseNumber;
+        $deal->purchase_link = $dto->purchaseLink;
+        $deal->purchase_contract_number = $dto->purchaseContractNumber;
         $deal = $this->customerUpdate($deal, $dto);
+        $deal = $this->beneficiaryUpdate($deal, $dto);
         $deal->save();
 
         (new DealAgentService($deal))->sync($dto->agents);
@@ -223,6 +229,13 @@ readonly class DealService
         }
         $customer = $this->customerService->updateOrCreate($dto->toSaveCustomerDto());
         $deal->customer_id = $customer->id;
+        return $deal;
+    }
+
+    private function beneficiaryUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
+    {
+        $beneficiary = $this->beneficiaryService->create($dto->toSaveBeneficiaryDto());
+        $deal->beneficiary_id = $beneficiary->id;
         return $deal;
     }
 }

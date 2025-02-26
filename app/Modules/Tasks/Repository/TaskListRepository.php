@@ -19,8 +19,14 @@ class TaskListRepository extends RawAbstract
                     $query->orWhere('tasks.message', 'ilike', "%{$criteria->filter->search}%");
                 });
             })
-            ->when($criteria->filter->responsibleId, function (Builder $builder) use ($criteria) {
-                $builder->where('responsible_users.id', $criteria->filter->responsibleId);
+            ->when($criteria->filter->isActive ?? false, function (Builder $builder) use ($criteria) {
+                $builder->whereNot('tasks.status', TaskStatus::FINISHED);
+            })
+            ->when($criteria->filter->isClosed ?? false, function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.status', TaskStatus::FINISHED);
+            })
+            ->when(($criteria->filter->responsibleId ?? null), function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.responsible_id', $criteria->filter->responsibleId);
             })
             ->when($criteria->filter->authorId, function (Builder $builder) use ($criteria) {
                 $builder->where('authors.id', $criteria->filter->authorId);
@@ -89,22 +95,30 @@ class TaskListRepository extends RawAbstract
                 tasks.status,
                 tasks.planned_date as "plannedDate",
                 tasks.created_at as "createdDate",
+                tasks.planned_start_date as "plannedStartDate",
+                tasks.start_date as "startDate",
+                tasks.planned_finish_date as "plannedFinishDate",
                 tasks.finish_date as "finishDate",
-
+                tasks.responsible_date as "responsibleDate",
+                tasks.has_error as "hasError",
+                tasks.estimate_in_minutes as "estimateInMinutes",
                 responsible_users.fio as "responsibleUser.fio",
                 authors.fio as "author.fio",
-
                 task_types.id as "type.id",
                 task_types.title as "type.title",
-
                 (
                     SELECT SUM(EXTRACT(EPOCH FROM(
                         (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END)
                         - task_work_logs.started_at
                     ))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
-                ) AS "timeSpentInSeconds"
+                ) AS "timeSpentInSeconds",
+                deals.title as "dealTitle",
+                companies.short_name as "companyTitle"
                 '
             )
+            ->leftJoin('crm_deals as deals', 'deals.id', '=', 'tasks.taskable_id')
+            ->leftJoin('crm_companies', 'crm_companies.id', '=', 'deals.company_id')
+            ->leftJoin('entities as companies', 'companies.id', '=', 'crm_companies.entity_id')
             ->leftJoin('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
             ->leftJoin('users as authors', 'authors.id', '=', 'tasks.author_id')
             ->join('task_types', 'task_types.id', '=', 'tasks.type_id');

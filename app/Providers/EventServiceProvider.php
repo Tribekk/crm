@@ -4,7 +4,7 @@ namespace App\Providers;
 
 use App\Listeners\Auth\LogFailedAuthenticationAttempt;
 use App\Listeners\Notification\ListenerNotificationSent;
-use App\Models\AgentUser;
+use App\Models\User\AgentUser;
 use App\Observers\AgentUserObserver;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;

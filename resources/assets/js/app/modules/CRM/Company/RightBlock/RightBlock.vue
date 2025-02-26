@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
+  <div class="p-4 pt-12 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
     <div class="flex-grow-1 gap-3 flex flex-col">
       <div
         v-for="record in history"
@@ -128,7 +128,7 @@
 import YoText from "@app/components/_ui/YoText.vue";
 import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";

@@ -1,5 +1,10 @@
 import AbstractEnum from "../../../../api/Enums/AbstractEnum";
 
+class CompanySourceType extends AbstractEnum {
+  static BROKER = new CompanySourceType('BROKER', 'Брокер')
+  static CRM_COMPANY = new CompanySourceType('CRM_COMPANY', 'Компании CRM')
+}
+
 class DealClientType extends AbstractEnum {
   static NEW_CLIENT = new DealClientType('NEW_CLIENT', 'Новый')
   static RETURNED_CLIENT = new DealClientType('RETURNED_CLIENT', 'Вернувшийся')
@@ -47,6 +52,7 @@ class DealIssuedChannel extends AbstractEnum {
   static VELES_TENDER = new DealIssuedChannel('VELES_TENDER', 'Велес Тендер')
   static VLADBIZNESBANK = new DealIssuedChannel('VLADBIZNESBANK', 'ВЛАДБИЗНЕСБАНК')
   static VNESHFINBANK = new DealIssuedChannel('VNESHFINBANK', 'ВНЕШФИНБАНК')
+  static GPB = new DealIssuedChannel('GPB', 'ГПБ (ТЛ-ФИН)')
   static GOSOBLAKO = new DealIssuedChannel('GOSOBLAKO', 'ГОСОБЛАКО')
   static GUDFIN = new DealIssuedChannel('GUDFIN', 'Гудфин')
   static DERZHAVA = new DealIssuedChannel('DERZHAVA', 'ДЕРЖАВА')
@@ -124,12 +130,13 @@ class DealAgentPaymentStatus extends AbstractEnum {
   static NOT = new DealAgentPaymentStatus('NOT', 'Не оплачен')
 }
 
-class DealBudgetPaymentStatus extends AbstractEnum {
-  static PAID = new DealBudgetPaymentStatus('PAID', 'Оплачен')
-  static NOT = new DealBudgetPaymentStatus('NOT', 'Не оплачен')
+class DealCommissionPaymentStatus extends AbstractEnum {
+  static PAID = new DealCommissionPaymentStatus('PAID', 'Оплачен')
+  static NOT = new DealCommissionPaymentStatus('NOT', 'Не оплачен')
 }
 
 export {
+  CompanySourceType,
   DealClientType,
   DealProductType,
   DealSourceType,
@@ -137,5 +144,5 @@ export {
   DealSourceChannel,
   DealProfileType,
   DealAgentPaymentStatus,
-  DealBudgetPaymentStatus,
+  DealCommissionPaymentStatus,
 }

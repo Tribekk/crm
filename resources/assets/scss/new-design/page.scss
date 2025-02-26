@@ -11,6 +11,7 @@
 
 .page-content {
   flex: 1;
+  width: calc(100vw - 295px);
 }
 
 .page-head-card {
@@ -32,6 +33,12 @@
   .full-width__inner {
     padding-left: calc(-272px + 50vw);
     padding-right: calc(50vw - 656px);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .page-content {
+    width: 100vw;
   }
 }
 

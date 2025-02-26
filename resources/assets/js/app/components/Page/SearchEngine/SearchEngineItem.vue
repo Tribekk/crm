@@ -3,25 +3,29 @@
     <div class="badge badge-info">
       {{ value.type | typeFilter }}
     </div>
-    <div class="font-bold">
+    <div class="font-bold white-space-nowrap">
       {{ value.title | moreTextFilter }}
     </div>
     <div v-if="value.state" :class="`badge badge-color__${value.color}`">
       {{ value.state_title }}
     </div>
-    <div v-if="value.description" class="text-sm text-gray-400">
-      {{ value.description | moreTextFilter300 }}
+    <div v-if="value.description" class="search-engine-item-description text-sm text-gray-400 word-break-all flex items-center gap-2">
+      {{ value.description | moreTextFilter150 }}
     </div>
-    <div class="text-sm text-gray-300 ml-2 nowrap">
+    <div class="text-sm text-gray-200 ml-2 nowrap">
       <i class="pi pi-calendar" />
       {{ value.created_at | dateTimeFilterAwesome }}
+    </div>
+    <div v-if="!!value.comment" class="text-sm ml-2 nowrap flex items-center gap-2">
+      <i class="pi pi-comment" />
+      {{ value.comment | moreTextFilter }}
     </div>
   </div>
 </template>
 
 <script>
 
-import {dateTimeFilterAwesome, moreTextFilter} from "@app/util/filters";
+import {dateTimeFilterAwesome, moreTextFilter} from "@/js/api/filters/filters";
 
 export default {
   name: 'SearchEngineItem',
@@ -36,8 +40,8 @@ export default {
     moreTextFilter(v) {
       return moreTextFilter(v, 30)
     },
-    moreTextFilter300(v) {
-      return moreTextFilter(v, 300)
+    moreTextFilter150(v) {
+      return moreTextFilter(v, 150)
     },
     typeFilter(v) {
       switch (v) {
@@ -45,6 +49,7 @@ export default {
         case 'company': return 'компания'
         case 'task': return 'задача'
         case 'comment': return 'примечание'
+        case 'broker': return 'база'
       }
     }
   },
@@ -52,6 +57,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.search-engine-item-description {
+  max-width: 60%;
+}
 .badge-color__blue {
   background-color: #00b2ff;
 }

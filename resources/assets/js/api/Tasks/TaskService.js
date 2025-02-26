@@ -33,6 +33,12 @@ export default class TaskService {
     })
   }
 
+  static async changeHasError(taskId, data) {
+    return await Server.patch(`task/${taskId}/has-error`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async getTask(id) {
     return await Server.get(`task/${id}`).then(response => {
       return Promise.resolve(response.data.data);
@@ -51,8 +57,13 @@ export default class TaskService {
     })
   }
 
-  static async addComment(id, message) {
-    return await Server.post(`task/${id}/comment`, {message}).then(response => {
+  static async addComment(id, message, files) {
+    const formData = new FormData();
+    formData.append('message', message);
+    for (const file of files) {
+      formData.append('attachments[]', file);
+    }
+    return await Server.post(`task/${id}/comment`, formData).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -60,6 +71,8 @@ export default class TaskService {
   static async startTask(taskId, data) {
     return await Server.post(`/task/${taskId}/start`, data).then(response => {
       return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
     })
   }
 

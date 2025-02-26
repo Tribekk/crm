@@ -5,12 +5,16 @@ namespace App\Modules\Tasks\Repository;
 use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Repository\BaseAbstract;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 
 class TaskRepository extends BaseAbstract
@@ -28,6 +32,7 @@ class TaskRepository extends BaseAbstract
         $task->message = $dto->message;
         $task->type_id = $dto->typeId;
         $task->author_id = $dto->authorId;
+        $task->author_leader_id = $task->author->department->leader_user_id ?? null;
         $task->responsible_id = $dto->responsibleId;
         $task->planned_date = $dto->plannedDate;
         $task->status = TaskStatus::NEW;
@@ -42,6 +47,8 @@ class TaskRepository extends BaseAbstract
         return $task;
     }
 
+    /**
+     */
     public function changeResponsible(Task $task, ChangeResponsibleDto $dto): void
     {
         $chain = $task->user_chain;
@@ -58,9 +65,20 @@ class TaskRepository extends BaseAbstract
         $task->save();
     }
 
+    /**
+     */
     public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
     {
         $task->estimate_in_minutes = $dto->estimateInMinutes;
+        if (!$task->responsible_date) {
+            $task->responsible_date = now();
+        }
+        $task->save();
+    }
+
+    public function changeHasError(Task $task, ChangeHasErrorDto $dto): void
+    {
+        $task->has_error = $dto->hasError;
         $task->save();
     }
 
@@ -79,8 +97,27 @@ class TaskRepository extends BaseAbstract
 
     public function getHistory(Task $task): Collection
     {
-        return $task->comments()->with('user')->get()
+        return $task->comments()->with(['user', 'files'])->get()
             ->merge($task->logs()->with('user')->get())
             ->sortBy('created_at');
+    }
+
+    /**
+     * @param string $responsibleId
+     *
+     * @return mixed
+     */
+    public function getExecutingTaskByResponsible(string $responsibleId): mixed
+    {
+        return $this->query->where('responsible_id', $responsibleId)
+            ->where('status', TaskStatus::EXECUTING)
+            ->first();
+    }
+
+    public function getLastPlannedDateFinish(string $responsibleId)
+    {
+        return collect($this->query->where('responsible_id', $responsibleId)
+            ->whereNotNull('planned_finish_date')
+            ->get())->max('planned_finish_date');
     }
 }

@@ -2,8 +2,7 @@
 
 declare(strict_types=1);
 
-
-namespace App\Source\Amocrm\Dto;
+namespace App\Source\AmoCrm\Dto;
 
 /**
  * Class EmbeddedDto

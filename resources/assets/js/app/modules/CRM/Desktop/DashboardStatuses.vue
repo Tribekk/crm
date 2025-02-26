@@ -9,7 +9,9 @@
       <div class="flex gap-2 mt-2 stat-container pb-1">
         <div v-for="item in board.items" class="box stat-item p-4 text-center">
           <div class="text-2xl font-bold">
-            {{ item.count | numberFilter }}
+            <router-link :to="getRouteLink({ states: item.state })" class="text-decoration-underline text-black">
+              {{ item.count | numberFilter }}
+            </router-link>
           </div>
           <div>
             {{ item.sum | priceFilter }} ₽
@@ -24,7 +26,7 @@
 </template>
 <script>
 
-import {numberFilter, priceFilter} from "@app/util/filters";
+import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import _ from "lodash";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";

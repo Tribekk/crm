@@ -138,7 +138,7 @@
 
 <script>
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import {isIp} from "@app/util/helper";
 import ApiUserService from "@/js/api/UserService";
 
@@ -190,9 +190,9 @@ export default {
       if (!inn) {
         return
       }
-      this.$loader.show();
+      this.$loader.show()
       this.companies = await BrokerCompanyService.find(inn);
-      this.$loader.hide();
+      this.$loader.hide()
       if (this.companies.length === 0) {
         return
       }
@@ -215,7 +215,7 @@ export default {
     },
     async searchDirector() {
       if (!this.entity.brokerId) return
-      this.$loader.show();
+      this.$loader.show()
       const directors = await BrokerCompanyService.directors(this.entity.brokerId);
       this.entity = {
         ...this.entity,
@@ -226,7 +226,7 @@ export default {
         directorPosition: directors[0]?.position ?? null,
         directorPowerDocument: 'Устав',
       }
-      this.$loader.hide();
+      this.$loader.hide()
     },
     clearCompany() {
       this.entity = {
@@ -244,7 +244,7 @@ export default {
         bankName: null,
         bankCorrespondentAccount: null,
       }
-      this.$loader.show();
+      this.$loader.show()
       this.$server.get('/bank/search/' + this.entity.bankBik).then(response => {
         this.entity = {
           ...this.entity,
@@ -254,7 +254,7 @@ export default {
       }).finally(() => this.$loader.hide());
     },
     async save() {
-      this.$loader.show();
+      this.$loader.show()
       try {
         const result = await ApiUserService.updateEntity(this.user.id, this.entity);
         this.onUpdate(result);
@@ -265,7 +265,7 @@ export default {
         console.error(e);
         this.$toast.error('Произошла ошибка');
       }
-      this.$loader.hide();
+      this.$loader.hide()
     },
     async userSave() {
       const user = { ...this.user };

@@ -2,10 +2,13 @@
 
 namespace App\Modules\Tasks\Service;
 
+use App\Crm\Models\CrmComment;
+use App\Crm\Models\CrmCommentFile;
+use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentHelper;
 use App\Models\User;
-use App\Modules\Tasks\Dto\Request\Comments\AddCommentDto;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Dto\Request\ReturnTask\ReturnTaskDto;
@@ -13,22 +16,28 @@ use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskCommentAdded;
 use App\Modules\Tasks\Events\TaskCreated;
 use App\Modules\Tasks\Events\TaskEstimateChanged;
+use App\Modules\Tasks\Events\TaskHasErrorChanged;
 use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskReturned;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Events\TaskTypeChanged;
+use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Service\Broadcast\BroadcastCentrifugoService;
+use App\Service\Comment\CommentFileService;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
-class TasksService
+readonly class TasksService
 {
     public function __construct(
-        private readonly TaskRepository             $taskRepository,
-        private readonly StateManager               $stateManager,
-        private readonly BroadcastCentrifugoService $centrifugoService,
-        private readonly TaskWorkLogService         $taskWorkLogService,
+        private TaskRepository             $taskRepository,
+        private StateManager               $stateManager,
+        private PlannedDateManager         $plannedDateManager,
+        private BroadcastCentrifugoService $centrifugoService,
+        private TaskWorkLogService         $taskWorkLogService,
     )
     {
     }
@@ -51,9 +60,16 @@ class TasksService
 
     public function startTask(Task $task, string $userId, ?string $message = null): void
     {
+        $isReturnedTask = $task->status === TaskStatus::RETURNED;
+        $isNewTask = $task->status === TaskStatus::NEW;
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->start($task);
         $this->taskWorkLogService->startWorkingSession($task, $userId);
+        if ($isReturnedTask) {
+            $this->plannedDateManager->startTaskAfterReturned($task);
+        } elseif ($isNewTask) {
+            $this->plannedDateManager->startTask($task);
+        }
         $this->sendNotifications($task);
     }
 
@@ -70,6 +86,7 @@ class TasksService
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->finish($task);
         $this->taskWorkLogService->finishActiveWorkingSession($task, $userId);
+        $this->plannedDateManager->finishTask($task);
         $this->sendNotifications($task);
     }
 
@@ -86,27 +103,39 @@ class TasksService
         $this->sendNotifications($task);
     }
 
-    public function addComment(Task $task, AddCommentDto $dto): void
+    public function addComment(Task $task, AddCommentRequest $request): void
     {
-        event(new TaskCommentAdded($task, $dto->user_id));
-
-        $task->comments()->create($dto->toArray());
+        event(new TaskCommentAdded($task, $request->user_id));
+        /** @var CrmComment $comment */
+        $comment = $task->comments()->create([
+            'message' => $request->message,
+            'user_id' => $request->user_id
+        ]);
+        (new CommentFileService())->upload($comment, $request->prepareAttachments);
         $this->sendNotifications($task);
     }
 
     public function changeResponsibleUser(Task $task, ChangeResponsibleDto $dto): void
     {
+        $previousResponsibleId = $task->responsible_id;
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
-
         $this->taskRepository->changeResponsible($task, $dto);
+        $this->plannedDateManager->changeResponsibleUser($task, $previousResponsibleId);
         $this->sendNotifications($task);
     }
 
     public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
     {
         $task->stackEvent(new TaskEstimateChanged($task, $dto));
-
         $this->taskRepository->changeEstimate($task, $dto);
+        $this->plannedDateManager->changeEstimate($task);
+        $this->sendNotifications($task);
+    }
+
+    public function changeHasError(Task $task, ChangeHasErrorDto $dto): void
+    {
+        $task->stackEvent(new TaskHasErrorChanged($task, $dto));
+        $this->taskRepository->changeHasError($task, $dto);
         $this->sendNotifications($task);
     }
 

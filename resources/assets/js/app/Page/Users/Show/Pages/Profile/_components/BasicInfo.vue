@@ -131,7 +131,7 @@ import {extend, localize, ValidationObserver, ValidationProvider} from 'vee-vali
 import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 import {passwordConfirmation, passwordLength, passwordSymbols} from "@app/util/validate/custom-rules";
-import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
+import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 
 localize('ru_not', ru_not);
 extend('required', required);

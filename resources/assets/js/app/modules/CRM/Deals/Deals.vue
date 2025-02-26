@@ -117,7 +117,7 @@
 
 import CrmService from "@/js/api/CRM/CrmService";
 import ApiUserService from "@/js/api/UserService";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
@@ -140,8 +140,8 @@ export default {
       states: [],
       filter: {},
       createdAtFilter: {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       },
       onlyMyDealsFilter: false,
       searchFilter: null,
@@ -317,12 +317,14 @@ export default {
       this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
     }
 
+    this.searchFilter = this.query.search ?? null;
+
     if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
       this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
     }
-    if (localStorage.getItem('crm.deals.searchFilter')) {
-      this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
-    }
+    // if (localStorage.getItem('crm.deals.searchFilter')) {
+    //   this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
+    // }
 
     await this.loadStates();
     await this.loadAssignableUsers();
@@ -330,7 +332,6 @@ export default {
     this.loading = false;
 
     this.filterSetByQuery();
-
     await this.loadDeals();
   },
   computed: {
@@ -364,8 +365,8 @@ export default {
     },
     filterClear() {
       this.createdAtFilter = {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       };
       this.onlyMyDealsFilter = false;
       this.searchFilter = null;
@@ -407,6 +408,7 @@ export default {
       });
     },
     async loadDeals() {
+      this.$loader.show()
       await CrmService.getDeals({
         ...this.filter,
         createdAt: this.createdAtFilter,
@@ -419,6 +421,7 @@ export default {
           lastPage: response.lastPage
         };
       });
+      this.$loader.hide()
     },
     pageChange(value) {
       this.debounce();
@@ -444,6 +447,7 @@ export default {
     searchFilterClear() {
       this.searchFilter = null;
       localStorage.removeItem('crm.deals.searchFilter');
+      this.$router.push({name: 'crm-deals'})
       this.debounce();
     },
     onlyMyDealsFilterChange(value) {
@@ -483,6 +487,13 @@ export default {
         html: true
       }
     },
+  },
+  watch: {
+    'query.search': function () {
+      this.searchFilter = this.query.search ?? null;
+      this.loading = false;
+      this.loadDeals();
+    }
   },
 }
 </script>

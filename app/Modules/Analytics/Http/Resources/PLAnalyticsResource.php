@@ -37,6 +37,8 @@ class PLAnalyticsResource extends JsonResource
             ];
         }, $this['agents']);
         return [
+            'deal_id' => $this['deal_id'],
+            'deal_title' => $this['deal_title'],
             'period' => $this['period'],
             'full_name' => $this['full_name'],
             'inn' => $this['inn'],

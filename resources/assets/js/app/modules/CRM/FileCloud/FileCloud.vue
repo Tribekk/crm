@@ -150,14 +150,14 @@ export default {
       this.setFolder(null);
     },
     createDirectory() {
-      this.$loader.show();
+      this.$loader.show()
       this.createFolder()
-      this.$loader.hide();
+      this.$loader.hide()
     },
     upload(file) {
-      this.$loader.show();
+      this.$loader.show()
       this.uploadFile(file);
-      this.$loader.hide();
+      this.$loader.hide()
     },
     dragover(e) {
       e.preventDefault();

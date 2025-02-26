@@ -2,100 +2,114 @@
 
 namespace App\Modules\Analytics\Repository\Analytics\Tasks;
 
-use App\Modules\Analytics\Dto\FilterDTO;
 use Illuminate\Support\Facades\DB;
 
-class TaskEfficiencyRepository
+class TaskEfficiencyRepository extends AbstractTaskRepository
 {
-    protected string $select = "WITH stat as (SELECT
-    author_id,
-    COUNT(*) as tasks_count,
-    COUNT(DISTINCT crm_deals.id) as deals_count,
-    SUM(tasks_lead_times.lead_time) AS lead_time,
-    SUM(tasks_lead_times_paid.lead_time) AS lead_time_paid,
-    SUM(tasks_lead_times_work.lead_time) AS lead_time_work
-FROM tasks
-LEFT JOIN crm_deals ON crm_deals.id = tasks.taskable_id
-LEFT JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
-LEFT JOIN (
-    SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
-    FROM tasks
-    JOIN task_work_logs ON task_work_logs.task_id = tasks.id
-    GROUP BY tasks.id
-) as tasks_lead_times ON tasks_lead_times.id = tasks.id
-LEFT JOIN (
-    SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
-    FROM tasks
-    JOIN task_work_logs ON task_work_logs.task_id = tasks.id
-    JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
-    GROUP BY tasks.id
-) as tasks_lead_times_paid ON tasks_lead_times_paid.id = tasks.id
-LEFT JOIN (
-    SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
-    FROM tasks
-    JOIN task_work_logs ON task_work_logs.task_id = tasks.id
-    JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state != 'PAID'
-    GROUP BY tasks.id
-) as tasks_lead_times_work ON tasks_lead_times_work.id = tasks.id
-WHERE tasks.status = 'FINISHED'
-AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
-AND tasks.finish_date >= :from
-AND tasks.finish_date <= :to
-GROUP BY author_id),
-
-stat_paid as (
-    SELECT author_id, COUNT(DISTINCT crm_deals.id) as count
-    FROM tasks
-    JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND crm_deals.state = 'PAID'
-    WHERE tasks.status = 'FINISHED'
-        AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
-        AND tasks.finish_date >= :from
-        AND tasks.finish_date <= :to
-    GROUP BY author_id
-),
-
-stat_work as (
-    SELECT author_id, COUNT(DISTINCT crm_deals.id) as count
-    FROM tasks
-    JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND crm_deals.state != 'PAID'
-    WHERE tasks.status = 'FINISHED'
-        AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
-        AND tasks.finish_date >= :from
-        AND tasks.finish_date <= :to
-    GROUP BY author_id
-)
-
-SELECT leaders.fio as leader_fio,
-       users.id as user_id,
-       users.fio as user_fio,
-       stat.tasks_count as tasks_count,
-       stat.deals_count as deals_count,
-       stat.lead_time as lead_time,
-       (stat.lead_time / (60 * 60)) as lead_time_in_hours,
-       stat_paid.count as deals_paid_count,
-       stat.lead_time_paid as lead_time_paid,
-       (stat.lead_time_paid / (60 * 60)) as lead_time_paid_in_hours,
-       stat_work.count as deals_work_count,
-       stat.lead_time_work as lead_time_work,
-       (stat.lead_time_work / (60 * 60)) as lead_time_work_in_hours
-FROM users
-LEFT JOIN departments ON departments.id = users.department_id
-LEFT JOIN users as leaders ON leaders.id = departments.leader_user_id
-JOIN stat ON stat.author_id = users.id
-LEFT JOIN stat_paid ON stat_paid.author_id = users.id
-LEFT JOIN stat_work ON stat_work.author_id = users.id
-";
+    protected array $totalFields = [
+        'deals_count', 'deals_paid_count', 'deals_work_count',
+        'lead_time', 'lead_time_in_hours', 'lead_time_paid', 'lead_time_paid_in_hours',
+        'lead_time_work', 'lead_time_work_in_hours',
+        'tasks_count'
+    ];
 
     /**
-     * @param FilterDTO $filter
-     *
      * @return array
      */
-    public function analytics(FilterDTO $filter): array
+    public function analytics(): array
     {
-        return DB::select($this->select, [
-            'from' => $filter->getFrom(),
-            'to' => $filter->getTo(),
-        ]);
+        $leaderFilterRaw = $this->leaderFilterRaw();
+
+        $query = "WITH stat as (SELECT
+            author_id,
+            COUNT(*) as tasks_count,
+            COUNT(DISTINCT crm_deals.id) as deals_count,
+            SUM(tasks_lead_times.lead_time) AS lead_time,
+            SUM(tasks_lead_times_paid.lead_time) AS lead_time_paid,
+            SUM(tasks_lead_times_work.lead_time) AS lead_time_work
+        FROM tasks
+        LEFT JOIN crm_deals ON crm_deals.id = tasks.taskable_id
+        LEFT JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
+        LEFT JOIN (
+            SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
+            FROM tasks
+            JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+            GROUP BY tasks.id
+        ) as tasks_lead_times ON tasks_lead_times.id = tasks.id
+        LEFT JOIN (
+            SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
+            FROM tasks
+            JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+            JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
+            GROUP BY tasks.id
+        ) as tasks_lead_times_paid ON tasks_lead_times_paid.id = tasks.id
+        LEFT JOIN (
+            SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
+            FROM tasks
+            JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+            JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state != 'PAID'
+            GROUP BY tasks.id
+        ) as tasks_lead_times_work ON tasks_lead_times_work.id = tasks.id
+        WHERE tasks.status = 'FINISHED'
+        AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+        AND tasks.finish_date >= :from
+        AND tasks.finish_date <= :to
+        $leaderFilterRaw
+        GROUP BY author_id),
+
+        stat_paid as (
+            SELECT author_id, COUNT(DISTINCT crm_deals.id) as count
+            FROM tasks
+            JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND crm_deals.state = 'PAID'
+            WHERE tasks.status = 'FINISHED'
+                AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+                AND tasks.finish_date >= :from
+                AND tasks.finish_date <= :to
+                $leaderFilterRaw
+            GROUP BY author_id
+        ),
+
+        stat_work as (
+            SELECT author_id, COUNT(DISTINCT crm_deals.id) as count
+            FROM tasks
+            JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND crm_deals.state != 'PAID'
+            WHERE tasks.status = 'FINISHED'
+                AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+                AND tasks.finish_date >= :from
+                AND tasks.finish_date <= :to
+                $leaderFilterRaw
+            GROUP BY author_id
+        )
+
+        SELECT leaders.fio as leader_fio,
+               users.id as user_id,
+               users.fio as user_fio,
+               stat.tasks_count as tasks_count,
+               stat.deals_count as deals_count,
+               stat.lead_time as lead_time,
+               (stat.lead_time / (60 * 60)) as lead_time_in_hours,
+               stat_paid.count as deals_paid_count,
+               stat.lead_time_paid as lead_time_paid,
+               (stat.lead_time_paid / (60 * 60)) as lead_time_paid_in_hours,
+               stat_work.count as deals_work_count,
+               stat.lead_time_work as lead_time_work,
+               (stat.lead_time_work / (60 * 60)) as lead_time_work_in_hours
+        FROM users
+        LEFT JOIN departments ON departments.id = users.department_id
+        LEFT JOIN users as leaders ON leaders.id = departments.leader_user_id
+        JOIN stat ON stat.author_id = users.id
+        LEFT JOIN stat_paid ON stat_paid.author_id = users.id
+        LEFT JOIN stat_work ON stat_work.author_id = users.id
+        ";
+
+        $result = collect(DB::select($query, [
+            'from' => $this->filter->getFrom(),
+            'to' => $this->filter->getTo(),
+        ]));
+
+        return [
+            'items' => $result,
+            'total' => $this->getTotal($result)
+        ];
     }
 }

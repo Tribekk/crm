@@ -8,19 +8,20 @@
       >
         <div v-for="role in roles" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
           <input
-            :id="'role-' + role.name"
+            :id="'role-' + role.id"
             v-model="userAccess.roles"
-            :value="role.name"
+            :value="role.id"
             class="switch"
             type="checkbox"
+            :disabled="!isEditable"
           >
-          <label :for="'role-' + role.name">{{ role.name }}</label>
+          <label :for="'role-' + role.id">{{ role.name }}</label>
         </div>
       </div>
     </div>
 
     <div
-      v-if="$store.getters['user/hasPermission']('user.write')"
+      v-if="isEditable"
       class="row mt-4">
       <div class="col-12">
         <button class="btn btn-primary mr-2" @click="updatePermissionUser">Сохранить</button>

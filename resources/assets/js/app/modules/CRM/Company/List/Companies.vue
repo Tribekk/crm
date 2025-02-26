@@ -135,7 +135,7 @@
   </div>
 </template>
 <script>
-import {dateTimeFilter} from "@app/util/filters";
+import {dateTimeFilter} from "@/js/api/filters/filters";
 import _ from 'lodash';
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
@@ -186,13 +186,16 @@ export default {
     if (localStorage.getItem('crm.companies.sort')) {
       this.sort = JSON.parse(localStorage.getItem('crm.companies.sort'));
     }
-    if (localStorage.getItem('crm.companies.searchFilter')) {
-      this.searchFilter = localStorage.getItem('crm.companies.searchFilter');
-    }
+    this.searchFilter = this.query.search ?? null;
     if (localStorage.getItem('crm.companies.onlyMyCompaniesFilter')) {
       this.onlyMyCompaniesFilter = localStorage.getItem('crm.companies.onlyMyCompaniesFilter') === 'true';
     }
     await this.loadCompanies()
+  },
+  computed: {
+    query() {
+      return this.$route.query
+    },
   },
   methods: {
     async loadCompanies() {
@@ -240,6 +243,7 @@ export default {
     searchFilterClear() {
       this.searchFilter = null;
       localStorage.removeItem('crm.companies.searchFilter');
+      this.$router.push({name: 'crm-companies'})
       this.loadCompaniesDebounced();
     },
     sortByKey(key) {
@@ -262,6 +266,12 @@ export default {
     showAddCompanyModal() {
       this.$router.push({name: 'crm-new-company'})
     },
+  },
+  watch: {
+    'query.search': function () {
+      this.searchFilter = this.query.search ?? null;
+      this.loadCompanies()
+    }
   },
 }
 </script>

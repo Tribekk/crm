@@ -9,6 +9,7 @@ use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealProfileType;
 use App\Crm\Enums\DealSourceType;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 use OpenSpout\Common\Exception\IOException;
 use OpenSpout\Writer\Exception\WriterNotOpenedException;
 
@@ -32,7 +33,7 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
         $this->setFilename($name);
         $this->writer->openToBrowser($this->filename);
 
-        $maxAgentCount = $this->maxAgentsCount($data);
+        $maxAgentCount = $this->maxAgentsCount($data['items']);
 
         $this->columnsWidth($maxAgentCount);
         $this->setColumnsWidth();
@@ -40,16 +41,20 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
         $this->setHeader($maxAgentCount);
         $this->addHead();
 
-        foreach ($data as $item) {
+        foreach ($data['items'] as $item) {
             $row = $this->getRow($item, $maxAgentCount);
             $this->addRow($row, $this->bodyStyle);
         }
+
+        $total = $this->getTotalRow($data['total'], $maxAgentCount);
+        $this->addRow($total, $this->totalStyle);
+
         $this->writer->close();
     }
 
-    private function maxAgentsCount(array $data)
+    private function maxAgentsCount(Collection $data)
     {
-        return max(collect($data)->map(fn($item) => count($item['agents']))->toArray());
+        return max($data->map(fn($item) => count($item['agents']))->toArray());
     }
 
     /**
@@ -134,6 +139,36 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
             $item['leader_fio'],
             $item['income_leader'],
             $item['company_income']
+        ]);
+    }
+
+    /**
+     * Добавляет строку итогов таблицы
+     *
+     * @param array $total
+     * @param int   $maxAgentCount
+     *
+     * @return array
+     */
+    private function getTotalRow(array $total, int $maxAgentCount): array
+    {
+        $row = [
+            'ИТОГО', '', '', '', '', '', '',
+            $total['sum'],
+            $total['rate'],
+            $total['commission'],
+            '', '',
+        ];
+        for ($i = 0; $i < $maxAgentCount; $i++) {
+            $row = array_merge($row, ['', '', '']);
+        }
+        return array_merge($row, [
+            $total['income'],
+            '',
+            $total['income_manager'],
+            '',
+            $total['income_leader'],
+            $total['company_income']
         ]);
     }
 }

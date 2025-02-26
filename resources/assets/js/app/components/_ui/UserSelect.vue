@@ -48,13 +48,11 @@
 
 <script>
 
-import MultiSelect from 'vue-multiselect';
 import ApiUserService from "@/js/api/UserService";
 import {mapGetters} from "vuex";
 
 export default {
   name: "UserSelect",
-  components: {MultiSelect},
   props: {
     value: {
       required: true
@@ -84,7 +82,7 @@ export default {
       optionsQuery: '',
       options: [],
       selected: [],
-      type: 'all',
+      type: 'my',
     }
   },
   async created() {
@@ -129,7 +127,7 @@ export default {
         return;
       }
       this.selected = this.value.selected ?? [];
-      this.type = this.value.type ?? 'all';
+      this.type = this.value.type ?? this.type;
     },
     emit() {
       this.$emit('input', {selected: this.selected, type: this.type});

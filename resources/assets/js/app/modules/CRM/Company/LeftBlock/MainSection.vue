@@ -198,7 +198,7 @@ import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import {handleRequestException, isIp} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 
 export default {
@@ -252,19 +252,19 @@ export default {
       if (!query) {
         return
       }
-      this.$loader.show();
+      this.$loader.show()
       this.duplicate = null;
       const result = await CrmCompanyService.searchCompanies(query);
       if (result && result.length > 0) {
         this.duplicate = result.find(item => item.id !== this.company.id);
       }
-      this.$loader.hide();
+      this.$loader.hide()
       if (!this.duplicate) {
         this.brokerSearch(query);
       }
     },
     async brokerSearch(inn) {
-      this.$loader.hide();
+      this.$loader.hide()
       this.companies = [];
       this.newCompanyData = {id: null, title: null};
       const result = await BrokerCompanyService.find(inn);
@@ -283,7 +283,7 @@ export default {
       });
       this.newCompanyData = {...this.companies[0]}
       this.selectCompany(this.newCompanyData.id)
-      this.$loader.hide();
+      this.$loader.hide()
     },
     selectCompany(id) {
       const brokerCompany = this.companies.find(c => c.id === id);

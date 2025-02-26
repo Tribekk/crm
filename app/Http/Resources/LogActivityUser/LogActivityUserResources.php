@@ -24,7 +24,7 @@ class LogActivityUserResources extends JsonResource
     public function toArray($request): array
     {
         $subjectTypeTitle = $this['subject_type'];
-        if ($this['subject_type'] === 'App\Models\AgentUser') {
+        if ($this['subject_type'] === 'App\Models\User\AgentUser') {
             $subjectTypeTitle = 'Агент';
         }
         if ($this['subject_type'] === 'App\Models\AgentRate') {

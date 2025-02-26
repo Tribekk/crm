@@ -157,12 +157,11 @@ import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import {ContractTypesEnum} from "@/js/api/Enums/ContractTypesEnum";
 import {BgTypesEnum} from "@/js/api/Enums/BgTypesEnum";
 import _ from "lodash";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
-import {priceFilter} from "@app/util/filters";
+import YoSelect from "@/js/api/components/YoSelect.vue";
+import {priceFilter} from "@/js/api/filters/filters";
 import {format, parseISO} from "date-fns";
 import BankLogo from "@app/components/_ui/BankLogo.vue";
 import {getBankName} from "@/js/api/Enums/BankSlugEnum";
-import {Centrifuge} from "centrifuge";
 
 export default {
   name: "YoFinSection",
@@ -229,12 +228,12 @@ export default {
     }),
     getBankName,
     async create() {
-      this.$loader.show();
+      this.$loader.show()
       await this.createBid({
         ...this.bid, dealId: this.dealId
       })
       this.$toast.success('Заявка создана на YoFin. Перейдите в заявку, что бы выбрать банки для подачи');
-      this.$loader.hide();
+      this.$loader.hide()
       this.loadBids();
       this.loadDealHistory();
     },
@@ -256,20 +255,6 @@ export default {
     },
     moreCollapse() {
       this.bankStatusesMore = null;
-    },
-    centrifuge() {
-      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
-      const centrifuge = new Centrifuge(endpoint, {
-        token: this.deal.tokenPublic
-      })
-      const privateChannel = centrifuge.newSubscription(`yobox:deal-${this.dealId}`, {
-        token: this.deal.tokenPrivate
-      })
-      privateChannel.subscribe()
-      privateChannel.on('publication', ({data}) => {
-        this.$store.dispatch('broadcastProcess', data);
-      });
-      centrifuge.connect();
     },
   },
   watch: {

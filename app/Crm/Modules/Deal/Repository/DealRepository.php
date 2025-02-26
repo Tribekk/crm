@@ -10,6 +10,8 @@ use App\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Crm\Modules\Deal\Dto\CreateDealDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Service\EstimateParser;
+use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -84,8 +86,11 @@ class DealRepository extends AbstractRepository
                     $query->orWhere('short_name', 'ilike', "%{$filter['search']}%");
                     $query->orWhere('inn', 'ilike', "%{$filter['search']}%");
                     $query->orWhere('kpp', 'ilike', "%{$filter['search']}%");
+                    $query->orWhere('ogrn', 'ilike', "%{$filter['search']}%");
                 });
                 $query->orWhere('crm_deals.title', 'ilike', "%{$filter['search']}%");
+                $query->orWhereRaw('crm_deals.id::text = ?', $filter['search']);
+                $query->orWhereRaw('crm_deals.company_id::text = ?', $filter['search']);
             });
         }
         if (($filter['onlyMy'] ?? false) && auth()->check()) {
@@ -213,6 +218,21 @@ class DealRepository extends AbstractRepository
         return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
     }
 
+    /**
+     * @param CrmDeal $deal
+     *
+     * @return Collection
+     */
+    public function getRelated(CrmDeal $deal): Collection
+    {
+        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
+        $builder = $builder->whereHas('company', function (Builder $query) use ($deal) {
+            $query->where('id', $deal->company_id);
+        });
+        $builder->whereNot('id', $deal->id);
+        return $builder->get();
+    }
+
     public function changeState(ChangeStateDto $dto): void
     {
         $this->performUpdateById($dto);
@@ -220,11 +240,10 @@ class DealRepository extends AbstractRepository
 
     public function getHistory(CrmDeal $deal): Collection
     {
-        # TODO: можно оптимизировать и сделать один запрос
         $events = $deal->events
             ->merge($deal->company->events ?? new Collection())
             ->merge($deal->company->entity->events ?? new Collection())
-            ->merge($deal->comments()->with('user')->get() ?? new Collection());
+            ->merge($deal->comments()->with(['user', 'files'])->get() ?? new Collection());
 
         $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
 
@@ -244,5 +263,28 @@ class DealRepository extends AbstractRepository
         }
 
         return $events->sortBy('created_at');
+    }
+
+    /**
+     * Статистика по сделке
+     *
+     * @param CrmDeal $deal
+     *
+     * @return array
+     */
+    public function getStatistics(CrmDeal $deal): array
+    {
+        $timeSpentInSecondsResult = DB::select("SELECT
+                    SUM(EXTRACT(EPOCH FROM(
+                        (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END) - task_work_logs.started_at
+                    ))) AS time_spent_in_seconds
+                FROM tasks
+                JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+                WHERE taskable_type = ? AND taskable_id = ?", [CrmDeal::class, $deal->id]);
+        return [
+            'dayInWork' => $deal->created_at->diffInDays(($deal->paid_for ? $deal->paid_for : Carbon::now())),
+            'numberOfNotes' => $deal->comments()->count(),
+            'timeSpent' => (new EstimateParser())->toString((float)($timeSpentInSecondsResult[0]->time_spent_in_seconds ?? 0))
+        ];
     }
 }

@@ -27,19 +27,23 @@ use Illuminate\Support\Collection;
  * @property string                       $title                         Заголовок задачи
  * @property string                       $message                       Сообщение/Описание задачи
  * @property string                       $author_id                     Автор задачи
+ * @property string                       $author_leader_id              Руководитель автора задачи
  * @property string                       $responsible_id                Ответственный по задаче
  * @property string                       $responsible_curator_id        Куратор ответственного по задаче
  * @property bool                         $is_viewed_by_responsible_user Была просмотрена исполнителем
  * @property bool                         $is_viewed_by_author           Была просмотрена автором
  *
  * @property Carbon                       $planned_date                  Запланированные дата и время задачи
- * @property ?Carbon                      $finish_date                   Дата и время выполнения задачи
+ * @property ?Carbon                      $planned_start_date            Плановое время взятия задачи в работу
  * @property ?Carbon                      $start_date                    Дата и время начала работы
+ * @property ?Carbon                      $planned_finish_date           Плановое время исполнения задачи
+ * @property ?Carbon                      $finish_date                   Дата и время выполнения задачи
  * @property ?Carbon                      $responsible_date              Дата и время, когда задача была поставлена конкретному исполнителю
  * @property Carbon                       $created_at
  * @property Carbon                       $updated_at
  * @property ?int                         $estimate_in_minutes           Оценка задачи в минутах
  * @property array                        $user_chain                    Пользователи, которые участвуют в работе с задачей
+ * @property bool                         $has_error                     Признак: есть ошибка
  *
  * @property string                       $taskable_id
  * @property string                       $taskable_type
@@ -71,6 +75,7 @@ class Task extends Model implements HistoryRecordInterface
         'start_date' => 'datetime',
         'responsible_date' => 'datetime',
         'user_chain' => 'array',
+        'has_error' => 'bool',
     ];
 
     protected static function newFactory(): Factory
@@ -157,5 +162,19 @@ class Task extends Model implements HistoryRecordInterface
             }
             return $log->duration_in_minutes;
         });
+    }
+
+    /**
+     * Оставшееся время на выполнение задачи:
+     * Оценочное время за вычетом уже потраченного на выполнение времени
+     *
+     * @return int|null
+     */
+    public function getRestEstimateInMinutes(): int|null
+    {
+        if (empty($this->estimate_in_minutes)) {
+            return null;
+        }
+        return $this->estimate_in_minutes - $this->getTimeSpentInMinutes();
     }
 }

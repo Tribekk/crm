@@ -45,6 +45,17 @@ export default class CrmService {
     })
   }
 
+  static async getDealMails(dealId) {
+    return await Server.get(`crm/v1/deal/${dealId}/mails`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async downloadDealMailAttachment(dealId, attachment) {
+    const url = `crm/v1/deal/${dealId}/mails/attachment/${attachment.id}?t=${Date.now()}`;
+    return Server.download(url, attachment.title);
+  }
+
   static async updateDeal(dealId, data) {
     return await Server.patch(`crm/v1/deal/${dealId}`, data).then((response) => {
       return Promise.resolve(response.data.data);
@@ -108,8 +119,25 @@ export default class CrmService {
     })
   }
 
-  static async addDealComment(dealId, message) {
-    return await Server.post(`crm/v1/deal/${dealId}/comment`, {message}).then((response) => {
+  static async getDealRelated(dealId) {
+    return await Server.get(`crm/v1/deal/${dealId}/related`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getDealStatistics(dealId) {
+    return await Server.get(`crm/v1/deal/${dealId}/statistics`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async addDealComment(dealId, message, files) {
+    const formData = new FormData();
+    formData.append('message', message);
+    for (const file of files) {
+      formData.append('attachments[]', file);
+    }
+    return await Server.post(`crm/v1/deal/${dealId}/comment`, formData).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

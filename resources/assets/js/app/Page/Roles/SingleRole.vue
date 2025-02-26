@@ -110,6 +110,7 @@ export default {
       if (this.isCreatorRole) {
         const response = await ApiPermissionService.createRole(this.role)
         if (response && response.id) {
+          this.$toast.success('Роль создана');
           this.$router.push({
             name: 'single-role',
             params: {id: response.id},
@@ -120,6 +121,7 @@ export default {
         return
       }
       await ApiPermissionService.updateRole(this.roleId, this.role);
+      this.$toast.success('Сохранено');
       this.get();
     },
     reset() {

@@ -66,6 +66,10 @@ export default {
       required: false,
       type: [String, Array, Object],
     },
+    wrapperClassList: {
+      required: false,
+      type: [String, Array, Object],
+    },
     disabled: {
       required: false,
       default: false,
@@ -115,12 +119,18 @@ export default {
       return list;
     },
     wrapperClasses() {
-      const classes = {};
-      if (this.loading) {
-        classes['_loading'] = true;
-      }
-      if (this.disabled) {
-        classes['_disabled'] = true;
+      let classes = [];
+      if (this.loading) classes.push('_loading')
+      if (this.disabled) classes.push('_disabled')
+      if (!this.wrapperClassList) return classes
+      if (_.isArray(this.wrapperClassList)) {
+        classes = _.merge(classes, this.wrapperClassList)
+      } else if (_.isObject(this.wrapperClassList)) {
+        classes = _.merge(classes, Object.keys(this.wrapperClassList).filter(
+          key => this.wrapperClassList[key] === true
+        ))
+      } else {
+        classes = _.merge(classes, this.wrapperClassList.split(' '))
       }
       return classes;
     },
@@ -140,9 +150,9 @@ export default {
       } else {
         this.model = e.target.files;
       }
+      this.$emit('change', e);
       // Чтобы была возможность загрузить тот же файл в input
       this.$refs.fileInput.value = '';
-      this.$emit('change', e);
     }
   }
 }

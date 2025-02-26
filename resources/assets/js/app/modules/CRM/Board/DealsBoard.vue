@@ -36,7 +36,7 @@
         </div>
       </div>
     </div>
-    <div class="content-wrapper overflow-x-auto mt-6">
+    <div v-if="!loading" class="content-wrapper overflow-x-auto mt-6">
       <div v-if="isEmpty" class="alert alert-secondary">
         Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
         <yo-button
@@ -89,14 +89,15 @@ export default {
       return this.$route.params.id;
     },
     isEmpty() {
-      return this.boardDeals.length === 0;
+      return !this.loading && this.boardDeals.length === 0;
     },
   },
   data() {
     return {
+      loading: false,
       createdAtFilter: {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       },
       onlyMyDealsFilter: false,
       searchFilter: null,
@@ -112,8 +113,8 @@ export default {
     }),
     filterClear() {
       this.createdAtFilter = {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       };
       this.onlyMyDealsFilter = false;
       this.searchFilter = null;
@@ -129,16 +130,18 @@ export default {
       if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
         this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
       }
-      if (localStorage.getItem('crm.deals.searchFilter')) {
-        this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
-      }
+      // if (localStorage.getItem('crm.deals.searchFilter')) {
+      //   this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
+      // }
       this.reload();
     },
     openDeal(dealId) {
       this.$router.push({name: 'crm-deal', params: {id: dealId}})
     },
-    reload() {
-      this.loadDeals({
+    async reload() {
+      this.$loader.show()
+      this.loading = true;
+      await this.loadDeals({
         boardId: this.boardId,
         filter: {
           createdAt: this.createdAtFilter,
@@ -146,6 +149,8 @@ export default {
           search: this.searchFilter,
         }
       });
+      this.loading = false;
+      this.$loader.hide()
     },
     createdAtFilterChange(value) {
       localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));

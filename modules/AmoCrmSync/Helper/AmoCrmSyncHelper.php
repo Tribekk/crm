@@ -32,7 +32,7 @@ class AmoCrmSyncHelper
      */
     public static function getFieldValues($item, string $fieldName): Collection
     {
-        return collect($item->custom_fields_values)->filter(fn($field) => $field->field_name === $fieldName);
+        return collect($item->custom_fields_values ?? [])->filter(fn($field) => $field->field_name === $fieldName);
     }
 
     /**

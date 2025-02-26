@@ -169,6 +169,15 @@
           @change="commissionOnChange"
         />
       </div>
+      <div class="col-span-2 text-gray-400">Статус оплаты кв</div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="deal.commission.commissionPaymentStatus"
+          :list="DealCommissionPaymentStatus.forSelect()"
+          class="col-span-2"
+          placeholder="Выберите статус"
+        />
+      </div>
       <div class="col-span-2 text-gray-400">Ананас</div>
       <div class="col-span-2">
         <yo-currency-input
@@ -183,35 +192,55 @@
           :disabled="true"
         />
       </div>
-      <div class="col-span-2 text-gray-400">Статус оплаты ананаса</div>
+      <div class="col-span-2 text-gray-400">Дата оплаты ананаса</div>
       <div class="col-span-2">
-        <yo-select
-          v-model="deal.commission.budgetPaymentStatus"
-          :list="DealBudgetPaymentStatus.forSelect()"
-          class="col-span-2"
-          placeholder="Выберите статус"
+        <yo-date-picker
+          v-model="deal.commission.budgetPaidFor"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
         />
+      </div>
+    </div>
+    <div v-if="!isNewDeal" class="p-4 mt-2 grid grid-cols-4 gap-2">
+      <div class="text-xl text-gray-400 col-span-3">
+        Статистика
+      </div>
+      <div class="col-span-2 text-gray-400">В работе, дн.</div>
+      <div class="col-span-2">
+        {{ dealStatistics.dayInWork }}
+      </div>
+      <div class="col-span-2 text-gray-400">Кол-во примечаний</div>
+      <div class="col-span-2">
+        {{ dealStatistics.numberOfNotes }}
+      </div>
+      <div class="col-span-2 text-gray-400">Время работы аналитика</div>
+      <div class="col-span-2">
+        {{ dealStatistics.timeSpent }}
       </div>
     </div>
   </div>
 </template>
 <script>
 import {mapActions, mapGetters, mapMutations} from "vuex";
-import {priceFilter} from "@app/util/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import {
   DealClientType,
   DealIssuedChannel,
   DealProfileType,
-  DealBudgetPaymentStatus,
+  DealCommissionPaymentStatus,
   DealAgentPaymentStatus,
 } from "@app/modules/CRM/Enum/EnumList";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import moment from "moment";
 
 export default {
   name: "StatisticsSection",
   components: {
+    YoDatePicker,
     YoSelect,
     YoGroupedSelect,
     ContactValues,
@@ -225,22 +254,21 @@ export default {
       assignableUsers: 'deal/assignableUsers',
       agentUsers: 'deal/agentUsers',
       departments: 'departments',
+      dealStatistics: 'deal/dealStatistics',
     }),
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
     },
   },
   async created() {
-    if (this.isNewDeal && this.$route.params.company) {
-      this.deal.company = {...this.$route.params.company};
-    }
+    await this.loadDealStatistics();
   },
   data() {
     return {
       DealClientType,
       DealIssuedChannel,
       DealProfileType,
-      DealBudgetPaymentStatus,
+      DealCommissionPaymentStatus,
       DealAgentPaymentStatus,
     }
   },
@@ -250,6 +278,7 @@ export default {
     }),
     ...mapActions({
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
+      loadDealStatistics: 'deal/loadDealStatistics',
     }),
     commissionOnChange() {
       this.deal.commission = {

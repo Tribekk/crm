@@ -47,7 +47,7 @@ export default {
       this.$emit('update', user);
     },
     async save() {
-      this.$loader.show();
+      this.$loader.show()
       try {
         const result = await ApiUserService.update(this.user.id, this.user);
         if (result) {
@@ -57,7 +57,7 @@ export default {
         console.error(e);
         this.$toast.error('Произошла ошибка');
       }
-      this.$loader.hide();
+      this.$loader.hide()
     },
     reset() {
       this.user = {...this.originUser};

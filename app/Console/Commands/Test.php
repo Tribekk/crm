@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\Jobs\TestJob;
 use Illuminate\Console\Command;
 
 class Test extends Command
@@ -19,6 +18,5 @@ class Test extends Command
      */
     public function handle(): void
     {
-        TestJob::dispatch();
     }
 }

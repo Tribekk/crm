@@ -2,25 +2,52 @@
 
 namespace App\Modules\Tasks\Http\Requests;
 
-use App\Modules\Tasks\Dto\Request\Comments\AddCommentDto;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\UploadedFile;
 
+/**
+ * Class AddCommentRequest
+ *
+ * @property-read string     $message
+ * @property-read array|null $prepareAttachments
+ * @property-read string     $user_id
+ *
+ * @package App\Modules\Tasks\Http\Requests
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
 class AddCommentRequest extends FormRequest
 {
     public function rules(): array
     {
         return [
             'message' => ['required', 'string'],
+            'attachments' => ['nullable', 'array'],
+            'attachments.*' => ['required', 'file', 'max:20000'],
         ];
     }
 
-    public function toAddCommentDto(): AddCommentDto
+    /**
+     * Prepare inputs for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation(): void
     {
-        $dto = new AddCommentDto();
+        $files = [];
 
-        $dto->user_id = auth()->user()->id;
-        $dto->message = $this->input('message');
+        /** @var UploadedFile $file */
+        foreach ($this->attachments as $attachment) {
+            $file = [
+                'originalBaseName' => $attachment->getClientOriginalName(),
+                'content' => $attachment->getContent()
+            ];
+            $files[] = $file;
+        }
 
-        return $dto;
+        $this->merge([
+            'user_id' => auth()->user()->id,
+            'prepareAttachments' => $files
+        ]);
     }
 }

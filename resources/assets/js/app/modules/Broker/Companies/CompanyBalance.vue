@@ -620,12 +620,12 @@
 
 <script>
 import {format, parseISO} from "date-fns";
-import {numberFilter, priceFilter, priceStringFilter} from "@app/util/filters";
+import {numberFilter, priceFilter, priceStringFilter} from "@/js/api/filters/filters";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import BoxCardBackLine from "@app/modules/Base/Analytics/BoxCardBackLine.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
-import YoMultiSelect from "@app/components/_ui/YoMultiSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
+import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 
 export default {
   name: 'CompanyBalance',

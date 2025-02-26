@@ -1,5 +1,8 @@
 <template>
   <div class="text-center section task-calendar">
+    <div class="text-right mb-2 text-gray-400">
+      Найдено задач: {{ pagination.total }}
+    </div>
     <v-calendar
       :attributes="attributes"
       :masks="masks"
@@ -32,7 +35,7 @@
 import {endOfMonth, format, startOfMonth} from "date-fns"
 import {mapActions, mapGetters, mapMutations} from "vuex"
 import _ from 'lodash'
-import {moreTextFilter} from "@app/util/filters";
+import {moreTextFilter} from "@/js/api/filters/filters";
 
 export default {
   name: 'CalendarMonth',
@@ -45,6 +48,7 @@ export default {
     ...mapGetters({
       tasks: 'tasks/tasks',
       filter: 'tasks/filter',
+      pagination: 'tasks/pagination',
     }),
     attributes() {
       return this.tasks.map(task => {

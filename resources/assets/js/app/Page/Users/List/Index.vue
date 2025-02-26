@@ -127,7 +127,7 @@
 </template>
 
 <script>
-import {phoneFilter} from "@app/util/filters";
+import {phoneFilter} from "@/js/api/filters/filters";
 import {format, parseISO} from 'date-fns'
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import UserFilterBlock from "./UserFilterBlock.vue";
@@ -186,7 +186,7 @@ export default {
   methods: {
     async loadItems() {
       localStorage.setItem('users.filter', JSON.stringify(this.filter));
-      this.$loader.show();
+      this.$loader.show()
       const result = await ApiUserService.getList({
         page: this.page,
         itemsPerPage: this.itemsPerPage,
@@ -202,7 +202,7 @@ export default {
         };
       }
       this.loading = false;
-      this.$loader.hide();
+      this.$loader.hide()
     },
     async toggleBlocked(user) {
       const result = await ApiUserService.toggleBlocked(user.id)
@@ -218,7 +218,8 @@ export default {
       }
     },
     async loadRoleList() {
-      this.roles = await ApiPermissionService.getRoleList() ?? [];
+      const response = await ApiPermissionService.getRoleList() ?? [];
+      this.roles = response.items ?? [];
     },
     async loadDepartments() {
       this.departments = await ApiDepartmentService.getDepartments() ?? [];

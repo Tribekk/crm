@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string    $task_id Идентификатор задачи
  * @property string    $user_id Пользователь, сменивший статус
  * @property Carbon    $created_at
+ * @property Carbon    $updated_at
  *
  * @property-read User $user
  *

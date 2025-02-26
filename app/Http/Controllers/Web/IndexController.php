@@ -38,6 +38,14 @@ final class IndexController
     }
 
     /**
+     * @return Application|Factory|View
+     */
+    public function analytics(): View|Factory|Application
+    {
+        return view('analytics.index');
+    }
+
+    /**
      * @return Application|Factory|View|RedirectResponse
      */
     public function login(): View|Factory|RedirectResponse|Application

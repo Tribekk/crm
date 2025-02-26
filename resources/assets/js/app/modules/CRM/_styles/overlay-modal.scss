@@ -45,9 +45,17 @@ select {
 
 ::v-deep(.right-block) {
   background: rgb(var(--color-gray-50));
+  position: relative;
 
   .comment-block {
     background: rgb(var(--color-white));
+  }
+
+  .event-block {
+    color: rgb(var(--color-gray-300));
+    a {
+      color: rgb(var(--color-gray-400));
+    }
   }
 
   .action-button {
@@ -67,5 +75,27 @@ select {
 
   .estimate-string-input {
     width: 6rem;
+  }
+
+  .right-block-menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
+.close-modal {
+  position: fixed;
+  top: 0;
+  right: 11px;
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 0.1s ease-in-out, opacity 0.1s ease-in-out;
+  z-index: 11;
+
+  &:hover {
+    opacity: .5;
   }
 }

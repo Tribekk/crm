@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 /**
  * @property string $id
@@ -21,10 +23,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $created_by
  * @property string|null $updated_by
  *
- * @property ?integer $amo_crm_id               ИД сделки в АМО СРМ
- * @property ?Carbon  $amo_crm_updated_at       Дата обновления из АМО СРМ
+ * @property ?integer                        $amo_crm_id                       ИД сделки в АМО СРМ
+ * @property ?Carbon                         $amo_crm_updated_at               Дата обновления из АМО СРМ
  *
  * @property-read User $user
+ * @property-read Collection<CrmCommentFile> $files                            Файлы примечания
  */
 class CrmComment extends Model implements HistoryRecordInterface
 {
@@ -35,5 +38,10 @@ class CrmComment extends Model implements HistoryRecordInterface
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function files(): HasMany
+    {
+        return $this->hasMany(CrmCommentFile::class, 'crm_comment_id')->orderBy('created_at');
     }
 }

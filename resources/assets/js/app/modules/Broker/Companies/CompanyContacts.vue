@@ -148,7 +148,7 @@
 </template>
 
 <script>
-import {phoneFilter} from "@app/util/filters";
+import {phoneFilter} from "@/js/api/filters/filters";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 
 export default {

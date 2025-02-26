@@ -81,6 +81,18 @@
               Права доступа
             </router-link>
           </li>
+          <li
+            v-if="user.type === userTypeEnum.TYPE_EMPLOYEE.key"
+            class="nav-item"
+          >
+            <router-link
+              :activeClass="'active'"
+              :to="{name:'user-mail'}"
+              class="nav-link py-4 flex items-center cursor-pointer"
+            >
+              Почта
+            </router-link>
+          </li>
         </ul>
       </div>
       <template v-if="user">

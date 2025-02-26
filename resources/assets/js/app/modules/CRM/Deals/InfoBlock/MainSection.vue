@@ -3,7 +3,7 @@
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400">ИНН *</div>
       <div class="col-span-2">
-        <inn-search v-model="deal.company.entity.inn" @update="innUpdate" />
+        <inn-search ref="innSearch" v-model="deal.company.entity.inn" @update="innUpdate" />
       </div>
       <div class="col-span-1 text-gray-400">Наименование компании *</div>
       <div class="col-span-2">
@@ -18,9 +18,12 @@
         />
         <template v-else>
           <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
-          <div v-if="deal.company.entity.brokerId" class="text-right">
-            <router-link :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}" target='_blank'>
-              Показать компанию
+          <div class="text-right">
+            <router-link v-if="deal.company.id" class="mr-4" :to="{name:'crm-company', params: {id: deal.company.id}}">
+              Карточка
+            </router-link>
+            <router-link v-if="deal.company.entity.brokerId" :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}" target='_blank'>
+              В базе
             </router-link>
           </div>
         </template>
@@ -103,11 +106,11 @@
   </div>
 </template>
 <script>
-import {mapGetters} from "vuex";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
-import {priceFilter} from "@app/util/filters";
+import {mapGetters, mapMutations} from "vuex";
+import YoSelect from "@/js/api/components/YoSelect.vue";
+import {priceFilter} from "@/js/api/filters/filters";
 import {IssuedPortal} from "@/js/api/Enums/EnumList";
-import {DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
+import {DealSourceChannel, DealSourceType, CompanySourceType, DealClientType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
@@ -138,10 +141,24 @@ export default {
     minPlannedDate() {
       return moment(new Date()).format('YYYY-MM-DD')
     },
+    isNewDeal() {
+      return this.$route.name === 'crm-new-deal'
+    },
+    companyInn() {
+      return this.$route.query.companyInn
+    }
   },
   async created() {
     if (this.isNewDeal) {
-      if (this.$route.params.company) this.deal.company = {...this.$route.params.company};
+      if (this.$route.params.company) {
+        this.deal.company = {...this.$route.params.company};
+      }
+      this.deal.title = this.$route.params.title ?? this.deal.title;
+      this.deal.productType = this.$route.params.productType ?? this.deal.productType;
+      this.deal.execSum = this.$route.params.execSum ?? this.deal.execSum;
+      this.deal.purchaseLink = this.$route.params.purchaseLink ?? this.deal.purchaseLink;
+      this.deal.purchaseNumber = this.$route.params.purchaseNumber ?? this.deal.purchaseNumber;
+      this.deal.procurementObject = this.$route.params.procurementObject ?? this.deal.procurementObject;
       this.deal.responsibleUser.id = this.userId;
     }
     if (
@@ -163,6 +180,10 @@ export default {
     }
   },
   methods: {
+    ...mapMutations({
+      fillDeal: 'deal/fillDeal',
+      setCompanyInn: 'deal/setCompanyInn',
+    }),
     innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
@@ -179,7 +200,7 @@ export default {
     },
     selectCompany() {
       const company = this.companies.find(c => c.id === this.sourceCompanyId);
-      this.deal.company = {
+      const dealCompany = {
         ...this.deal.company,
         inn: company.inn,
         ogrn: company.ogrn,
@@ -199,9 +220,17 @@ export default {
             middleName: company.director.middleName ?? null,
             position: company.director.position ?? null,
             powerDocument: company.director.powerDocument ?? 'Устав',
-          }
+          },
+          founders: company.founders
         },
       }
+      this.fillDeal({
+        ...this.deal,
+        company: dealCompany,
+        clientType: company.source === CompanySourceType.BROKER.id
+          ? DealClientType.NEW_CLIENT.id
+          : (company.hasPaidDeal ? DealClientType.PAYMENT_PERFORMED.id : DealClientType.RETURNED_CLIENT.id)
+      })
     },
     dealSourceTypeChange() {
       this.deal.sourceChannel = this.deal.sourceType === DealSourceType.ENTRY.id

@@ -12,7 +12,7 @@
         :name="name"
         :placeholder="finalPlaceholder"
         :value="value"
-        class="form-control"
+        class="form-control resize-none"
         v-bind="$attrs"
         @blur="() => $emit('blur')"
         @focus="() => $emit('focus')"

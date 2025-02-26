@@ -63,7 +63,7 @@ import YoButton from "@app/components/_ui/YoButton.vue";
 import {mapActions, mapGetters} from "vuex";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
 import {format} from "date-fns";
 

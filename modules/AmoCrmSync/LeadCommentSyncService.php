@@ -6,6 +6,7 @@ use App\Crm\Models\CrmComment;
 use App\Crm\Models\CrmDeal;
 use App\Source\AmoCrm\AmoCrmSource;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 use Modules\AmoCrmSync\Helper\AmoCrmSyncHelper;
 
 /**
@@ -34,6 +35,7 @@ class LeadCommentSyncService
         if (empty($this->deal)) {
             return;
         }
+        Log::channel('lead-sync')->info('Запрос примечаний для лида ' . $this->leadId);
         $this->fromLead();
         $this->fromNote();
     }

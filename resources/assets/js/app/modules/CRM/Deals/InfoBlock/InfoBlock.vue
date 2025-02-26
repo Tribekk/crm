@@ -63,7 +63,7 @@
       <deal-section v-if="section === 'deal'"/>
 
       <!-- Другие сделки -->
-      <other-section v-if="section === 'other'"/>
+      <related-deal-section v-if="section === 'related'"/>
 
       <!-- Статистика / доп. информация -->
       <statistics-section v-if="section === 'statistics'"/>
@@ -94,8 +94,8 @@
 </template>
 <script>
 import {mapActions, mapGetters, mapMutations} from "vuex";
-import YoSelect from "@app/components/_ui/YoSelect.vue";
-import {priceFilter} from "@app/util/filters";
+import YoSelect from "@/js/api/components/YoSelect.vue";
+import {priceFilter} from "@/js/api/filters/filters";
 import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
@@ -109,15 +109,15 @@ import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
 import AccountingDocumentsSection from "@app/modules/CRM/Deals/InfoBlock/AccountingDocumentsSection.vue";
 import CompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/CompanySection.vue";
 import DealSection from "@app/modules/CRM/Deals/InfoBlock/DealSection.vue";
-import OtherSection from "@app/modules/CRM/Deals/InfoBlock/OtherSection.vue";
 import StatisticsSection from "@app/modules/CRM/Deals/InfoBlock/StatisticsSection.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import RelatedDealSection from "@app/modules/CRM/Deals/InfoBlock/RelatedDealSection.vue";
 
 export default {
   name: "InfoBlock",
   components: {
     DealSection,
-    OtherSection,
+    RelatedDealSection,
     StatisticsSection,
     CompanySection,
     AccountingDocumentsSection,
@@ -135,6 +135,8 @@ export default {
   },
   computed: {
     ...mapGetters({
+      userId: 'user/id',
+      departmentId: 'user/departmentId',
       dealAttachments: 'deal/dealAttachments',
       dealBids: 'deal/dealBids',
       deal: 'deal/deal',
@@ -176,15 +178,17 @@ export default {
           name: 'files',
           title: this.dealAttachments.length
             ? 'Документы по компании: ' + this.dealAttachments.length
-            : 'Документы по компании'
+            : 'Документы по компании',
+          isShow: !this.isNewDeal,
         },
-        other: {
-          name: 'other',
-          title: 'Другие сделки'
+        related: {
+          name: 'related',
+          title: 'Другие сделки',
+          isShow: !this.isNewDeal,
         },
         statistics: {
           name: 'statistics',
-          title: 'Статистика / доп. информация'
+          title: 'Статистика / доп. информация',
         },
         'accounting-documents': {
           name: 'accounting-documents',
@@ -198,16 +202,17 @@ export default {
       };
     },
   },
-  created() {
+  async created() {
     this.state = this.deal.state;
     if (!this.isNewDeal && localStorage.getItem('crm.deals.info-block')) {
       this.section = (this.sections[localStorage.getItem('crm.deals.info-block')].isShow ?? true)
         ? localStorage.getItem('crm.deals.info-block')
         : 'main';
     }
-    this.loadAssignableUsers();
-    this.loadAgentUsers();
-    this.loadBoards();
+    await this.loadAssignableUsers();
+    await this.loadAgentUsers();
+    await this.loadBoards();
+    this.autofill();
   },
   data() {
     return {
@@ -222,14 +227,16 @@ export default {
   },
   methods: {
     ...mapMutations({
-      fillDeal: 'deal/fillDeal',
+      fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetDealToOriginal: 'deal/resetDealToOriginal',
+      fillDeal: 'deal/fillDeal',
     }),
     ...mapActions({
       loadAssignableUsers: 'deal/loadAssignableUsers',
       loadAgentUsers: 'deal/loadAgentUsers',
       loadDealHistory: 'deal/loadDealHistory',
       saveDeal: 'deal/saveDeal',
+      deleteDeal: 'deal/deleteDeal',
     }),
     async loadBoards() {
       await CrmService.getBoardsVerbose().then((response) => {
@@ -277,11 +284,32 @@ export default {
     performReset() {
       this.resetDealToOriginal()
     },
+    autofill() {
+      if (!this.isNewDeal) {
+        return;
+      }
+      this.fillDeal({
+        ...this.deal,
+        responsibleUser: { id: this.userId },
+        manager: { id: this.userId },
+        department: { id: this.departmentId },
+      })
+    },
   },
   watch: {
     section(value) {
       localStorage.setItem('crm.deals.info-block', value);
     },
+    isNewDeal: {
+      immediate: true,
+      async handler() {
+        if (!this.isNewDeal) return
+        this.section = 'main';
+        this.fillDealFromBlueprint()
+        await this.loadDealHistory()
+        this.autofill();
+      }
+    }
   },
 }
 </script>

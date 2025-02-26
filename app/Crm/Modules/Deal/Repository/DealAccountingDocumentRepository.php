@@ -8,8 +8,10 @@ use App\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class DealAccountingDocumentRepository extends AbstractRepository
 {
@@ -68,29 +70,10 @@ class DealAccountingDocumentRepository extends AbstractRepository
         $document->path = $dto->path;
         $document->creator_user_id = Auth::user()->id ?? null;
         $document->number = $dto->number ?? $this->getNumber($document);
+        $document->date = Carbon::now();
+        $document->title = $this->getTitle($document);
         $document->save();
         return $document;
-    }
-
-    /**
-     * @param CrmDealAccountingDocument $accountingDocument
-     *
-     * @return int
-     */
-    public function getNumber(CrmDealAccountingDocument $accountingDocument): int
-    {
-        /** @var CrmDealAccountingDocument $rows */
-        $rows = CrmDealAccountingDocument::where('crm_deal_id', $accountingDocument->crm_deal_id)
-            ->where('document_id', $accountingDocument->document_id)
-            ->whereNotNull('number')
-            ->first();
-        if ($rows) {
-            return $rows->number;
-        }
-        $number = CrmDealAccountingDocument::where('document_id', $accountingDocument->document_id)
-            ->whereNotNull('number')
-            ->max('number');
-        return $number ? ($number + 1) : 1;
     }
 
     /**
@@ -104,5 +87,43 @@ class DealAccountingDocumentRepository extends AbstractRepository
         CrmDealAccountingDocument::where('crm_deal_id', $deal->id)
             ->where('document_id', $document->id)
             ->delete();
+    }
+
+    /**
+     * @param CrmDealAccountingDocument $accountingDocument
+     *
+     * @return int
+     */
+    private function getNumber(CrmDealAccountingDocument $accountingDocument): int
+    {
+        /** @var CrmDealAccountingDocument $rows */
+        $rows = CrmDealAccountingDocument::where('crm_deal_id', $accountingDocument->crm_deal_id)
+            ->where('document_id', $accountingDocument->document_id)
+            ->whereNotNull('number')
+            ->first();
+        if ($rows) {
+            return $rows->number;
+        }
+        $request = DB::select("SELECT max(number) as number
+            FROM crm_deal_accounting_documents
+            JOIN crm_deals ON crm_deals.id = crm_deal_accounting_documents.crm_deal_id
+            WHERE document_id = ?
+              AND organization_id = (SELECT organization_id FROM crm_deals WHERE id = ?)
+              AND number IS NOT NULL", [$accountingDocument->document_id, $accountingDocument->crm_deal_id]);
+        $number = $request[0]->number ?? null;
+        return $number ? ($number + 1) : 1;
+    }
+
+    /**
+     * Заголовок документа
+     *
+     * @param CrmDealAccountingDocument $accountingDocument
+     *
+     * @return string
+     */
+    private function getTitle(CrmDealAccountingDocument $accountingDocument): string
+    {
+        return "{$accountingDocument->document->title} №{$accountingDocument->number} от "
+            . $accountingDocument->date->format('d.m.Y');
     }
 }

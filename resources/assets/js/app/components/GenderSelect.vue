@@ -11,7 +11,7 @@
 
 <script>
 
-import YoSelect from "@app/components/_ui/YoSelect.vue";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 import _ from 'lodash';
 import {GenderEnum} from "@/js/api/Enums/EnumList";
 

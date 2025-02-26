@@ -3,11 +3,13 @@
 use App\Http\Controllers\Api\AddressController;
 use App\Http\Controllers\Api\Broker\CompaniesController;
 use App\Http\Controllers\Api\Broker\WinnersController;
+use App\Http\Controllers\Api\Comment\CommentFileController;
 use App\Http\Controllers\Api\CompanySearchController;
 use App\Http\Controllers\Api\BankSearchController;
 use App\Http\Controllers\Api\LogActivityUserController;
-use App\Http\Controllers\Api\Users\PermissionController;
-use App\Http\Controllers\Api\Users\RoleController;
+use App\Http\Controllers\Api\PurchaseSearchController;
+use App\Http\Controllers\Api\User\PermissionController;
+use App\Http\Controllers\Api\User\RoleController;
 use App\Modules\Tasks\Http\Controllers\TasksController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +17,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::get('bank/search/{bik}', [BankSearchController::class, 'search']);
     Route::get('company/search/{inn}', [CompanySearchController::class, 'search']);
+    Route::get('company/broker/{id}', [CompanySearchController::class, 'broker']);
+    Route::post('purchase/search', [PurchaseSearchController::class, 'search']);
 
     Route::prefix('roles')->middleware(['can:role.read'])
         ->group(static function () {
@@ -102,6 +106,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('history', [TasksController::class, 'getHistory'])->name('history');
             Route::patch('responsible', [TasksController::class, 'changeResponsible'])->name('patch.responsible');
             Route::patch('estimate', [TasksController::class, 'changeEstimate'])->name('patch.estimate');
+            Route::patch('has-error', [TasksController::class, 'changeHasError'])->name('patch.has-error');
             Route::patch('type', [TasksController::class, 'changeType'])->name('patch.type');
             Route::post('comment', [TasksController::class, 'addComment'])->name('add-comment');
             Route::post('start', [TasksController::class, 'start'])->name('start');
@@ -109,5 +114,9 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::post('return', [TasksController::class, 'return'])->name('return');
             Route::post('finish', [TasksController::class, 'finish'])->name('finish');
         });
+    });
+
+    Route::prefix('comments')->name('task.')->group(function () {
+        Route::get('files/{file}', [CommentFileController::class, 'download'])->name('comments.files.download');
     });
 });

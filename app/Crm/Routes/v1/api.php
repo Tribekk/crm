@@ -6,6 +6,7 @@ use App\Crm\Modules\Boards\Http\Controllers\BoardController;
 use App\Crm\Modules\Company\Http\Controllers\CompanyController;
 use App\Crm\Modules\Deal\Http\Controllers\DealAccountingDocumentController;
 use App\Crm\Modules\Deal\Http\Controllers\DealController;
+use App\Crm\Modules\Document\Http\Controllers\AccountingDocumentController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
@@ -55,7 +56,11 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::post('/', [DealController::class, 'createDeal'])->name('store');
         Route::prefix('{deal}')->group(static function () {
             Route::get('/', [DealController::class, 'show'])->name('show');
+            Route::get('related', [DealController::class, 'related'])->name('related');
             Route::get('history', [DealController::class, 'getHistory'])->name('history');
+            Route::get('statistics', [DealController::class, 'statistics'])->name('statistics');
+            Route::get('mails', [DealController::class, 'mails'])->name('mails');
+            Route::get('mails/attachment/{attachment}', [DealController::class, 'downloadMailAttachment'])->name('download-mail-attachment');
             Route::post('state', [DealController::class, 'changeState'])->name('change-state');
             Route::post('comment', [DealController::class, 'addComment'])->name('add-comment');
             Route::post('task', [DealController::class, 'createTask'])->name('create-task');
@@ -83,5 +88,9 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::prefix('bid')->name('crm.deal.')->group(static function () {
         Route::post('status-change', [DealBidController::class, 'statusChange'])->name('bids.status-change');
+    });
+
+    Route::prefix('accounting-documents')->group(function () {
+        Route::get('/', [AccountingDocumentController::class, 'list'])->name('crm.accounting-documents');
     });
 });

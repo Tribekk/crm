@@ -3,17 +3,17 @@
     <modal
       ref="dealModal"
       :clickOutside="false"
-      :leftClose="true"
+      :scrollable="false"
       class="no-padding"
       position="right"
       size="full"
       @hide="onHideDeal"
     >
       <template v-slot:body>
-        <div
-          v-if="shouldDisplayDeal"
-          class="flex h-full"
-        >
+        <div v-if="shouldDisplayDeal" class="flex h-full">
+          <button @click.prevent="hide" v-tooltip="'Закрыть окно'" class="close-modal">
+            <i class="pi pi-times"/>
+          </button>
           <info-block/>
           <right-block/>
         </div>
@@ -26,6 +26,7 @@ import InfoBlock from "./InfoBlock/InfoBlock.vue";
 import RightBlock from "./RightBlock/RightBlock.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
+import {Centrifuge} from "centrifuge";
 
 export default {
   name: "Deal",
@@ -63,7 +64,6 @@ export default {
   },
   async mounted() {
     this.$refs.dealModal.show()
-
     if (this.isNewDeal) {
       await this.loadBoard(this.boardId)
       this.fillDealFromBlueprint()
@@ -74,6 +74,7 @@ export default {
       loadBoard: 'deal/loadBoard',
       loadDeal: 'deal/loadDeal',
       loadDepartments: 'loadDepartments',
+      loadDealMails: 'deal/loadDealMails',
       loadTaskTypes: 'tasks/loadTypes',
       loadTaskAssignableUsers: 'tasks/loadAssignableUsers',
     }),
@@ -81,13 +82,30 @@ export default {
       fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetStore: 'deal/reset',
     }),
+    hide() {
+      this.$refs.dealModal.hide();
+    },
     onHideDeal() {
       if (this.hasPreviousPage) {
         this.$router.go(-1)
       } else {
         this.$router.push({name: 'crm-deal-board', params: {id: this.boardId}})
       }
-    }
+    },
+    centrifuge() {
+      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
+      const centrifuge = new Centrifuge(endpoint, {
+        token: this.deal.tokenPublic
+      })
+      const privateChannel = centrifuge.newSubscription(`yobox:deal-${this.dealId}`, {
+        token: this.deal.tokenPrivate
+      })
+      privateChannel.subscribe()
+      privateChannel.on('publication', ({data}) => {
+        this.$store.dispatch('broadcastProcess', data);
+      });
+      centrifuge.connect();
+    },
   },
   beforeDestroy() {
     this.resetStore()
@@ -98,7 +116,9 @@ export default {
       async handler(dealId) {
         if (!this.isNewDeal && dealId) {
           await this.loadDeal(dealId)
+          await this.loadDealMails(dealId)
           await this.loadBoard(this.boardId)
+          this.centrifuge();
         }
       }
     }

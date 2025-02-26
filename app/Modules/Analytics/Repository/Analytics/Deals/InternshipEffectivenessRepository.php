@@ -16,7 +16,7 @@ FROM crm_deals
 JOIN users as manager ON manager.id = crm_deals.manager_user_id
 JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
 WHERE crm_deals.state = 'PAID'
-  AND crm_deal_commissions.budget_payment_status = 'PAID'
+  AND crm_deal_commissions.budget_paid_for IS NOT NULL
   AND crm_deals.paid_for >= :from
   AND crm_deals.paid_for <= :to
 GROUP BY manager.id, TO_CHAR(crm_deals.paid_for, 'YYYY-MM')),

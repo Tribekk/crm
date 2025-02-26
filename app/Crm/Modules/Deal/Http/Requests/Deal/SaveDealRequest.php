@@ -3,8 +3,8 @@
 namespace App\Crm\Modules\Deal\Http\Requests\Deal;
 
 use App\Crm\Enums\DealAgentPaymentStatus;
-use App\Crm\Enums\DealBudgetPaymentStatus;
 use App\Crm\Enums\DealClientType;
+use App\Crm\Enums\DealCommissionPaymentStatus;
 use App\Crm\Enums\DealIssuedChannel;
 use App\Crm\Enums\DealProductPurpose;
 use App\Crm\Enums\DealProductType;
@@ -81,14 +81,21 @@ class SaveDealRequest extends FormRequest
             'profileType' => ['nullable', 'string', Rule::in(DealProfileType::plain())],
             'warrantyEndDate' => ['nullable', 'string'],
             'purchaseNumber' => ['nullable', 'string'],
-            'beneficiaryInn' => ['nullable', 'string'],
+            'purchaseLink' => ['nullable', 'string'],
+            'purchaseContractNumber' => ['nullable', 'string'],
+            'beneficiary' => ['required', 'array'],
+            'beneficiary.fullName' => ['nullable', 'string'],
+            'beneficiary.inn' => ['nullable', 'string'],
+            'beneficiary.kpp' => ['nullable', 'string'],
+            'beneficiary.ogrn' => ['nullable', 'string'],
             'procurementObject' => ['nullable', 'string'],
             'commission' => ['required', 'array'],
             'commission.rate' => ['nullable', 'numeric'],
             'commission.commission' => ['nullable', 'numeric'],
+            'commission.commissionPaymentStatus' => ['nullable', 'string', Rule::in(DealCommissionPaymentStatus::plain())],
             'commission.budgetCompany' => ['nullable', 'numeric'],
             'commission.budget' => ['nullable', 'numeric'],
-            'commission.budgetPaymentStatus' => ['nullable', 'string', Rule::in(DealBudgetPaymentStatus::plain())],
+            'commission.budgetPaidFor' => ['nullable', 'string'],
             'company.entity.inn' => ['nullable', 'string', new InnRule()],
             'company.entity.ogrn' => ['nullable', 'string', new OgrnRule()],
             'company.entity.fullName' => ['nullable', 'string'],

@@ -11,8 +11,8 @@
     />
 
     <!-- Быстрый фильтр -->
-    <div class="row form-group items-center my-4">
-      <div class="col-12 col-md-4">
+    <div class="row form-group items-top my-4">
+      <div class="col-12 col-md-7">
         <div class="flex justify-space-between items-center">
           <input
             v-model="searchFilter"
@@ -30,9 +30,23 @@
             @click="searchFilterClear"
           />
         </div>
-      </div>
-      <div class="col-12 col-md-8">
-        <div class="flex justify-end items-center">
+        <div class="flex items-center mt-2">
+          <div class="btn-group w-auto mr-4">
+            <yo-button
+              :class="{'btn-primary': isActiveFilter}"
+              :disabled="isTaskListLoading"
+              class="btn btn-sm"
+              label="Активные"
+              @click="isActiveFilterChange"
+            />
+            <yo-button
+              :class="{'btn-primary': isClosedFilter}"
+              :disabled="isTaskListLoading"
+              class="btn btn-sm"
+              label="Закрытые"
+              @click="isClosedFilterChange"
+            />
+          </div>
           <div class="btn-group w-auto mr-4">
             <yo-button
               :class="{'btn-primary': iAmResponsibleFilter}"
@@ -49,6 +63,10 @@
               @click="iAmAuthorFilterChange"
             />
           </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-5">
+        <div class="flex justify-end items-center">
           <date-range
             v-model="createdAtFilter"
             :disabled="isTaskListLoading"
@@ -79,7 +97,6 @@
           </div>
         </div>
       </div>
-
       <yo-button
         label="Добавить задачу"
         @click="showAddTaskModal"
@@ -103,7 +120,7 @@
   </div>
 </template>
 <script>
-import {dateTimeFilter, priceFilter} from "@app/util/filters";
+import {dateTimeFilter, priceFilter} from "@/js/api/filters/filters";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
@@ -173,6 +190,12 @@ export default {
           value: 'closed24',
           type: 'checkbox',
         },
+        responsible: {
+          label: 'Исполнитель',
+          value: 'responsible',
+          type: 'multiselect',
+          options: this.assignableUsers,
+        },
       }
 
       if (this.isListView) {
@@ -217,15 +240,17 @@ export default {
     return {
       statuses: [],
       states: [],
-      loadTasksDebounced: _.debounce(this.loadTasks, 300, {trailing: true}),
+      loadTasksDebounced: _.debounce(this.loadTasks, 500, {trailing: true}),
       assignableUsers: [],
       curatorsUsers: [],
       searchFilter: null,
       iAmResponsibleFilter: false,
       iAmAuthorFilter: false,
+      isActiveFilter: false,
+      isClosedFilter: false,
       createdAtFilter: {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       },
     }
   },
@@ -234,10 +259,11 @@ export default {
     await this.loadUsers()
     this.filterSetByQuery()
     await this.loadTypes()
-    if (localStorage.getItem('crm.tasks.searchFilter')) {
-      this.searchFilter = localStorage.getItem('crm.tasks.searchFilter');
-      this.fillFilter({...this.filter, search: this.searchFilter })
-    }
+    this.searchFilter = this.query.search ?? null;
+    // if (localStorage.getItem('crm.tasks.searchFilter')) {
+    //   this.searchFilter = localStorage.getItem('crm.tasks.searchFilter');
+    //   this.fillFilter({...this.filter, search: this.searchFilter })
+    // }
     if (localStorage.getItem('crm.tasks.iAmResponsibleFilter')) {
       this.iAmResponsibleFilter = localStorage.getItem('crm.tasks.iAmResponsibleFilter') === 'true';
       this.fillFilter({...this.filter, iAmResponsible: this.iAmResponsibleFilter })
@@ -246,9 +272,17 @@ export default {
       this.iAmAuthorFilter = localStorage.getItem('crm.tasks.iAmAuthorFilter') === 'true';
       this.fillFilter({...this.filter, iAmAuthor: this.iAmAuthorFilter })
     }
+    if (localStorage.getItem('crm.tasks.isActiveFilter')) {
+      this.isActiveFilter = localStorage.getItem('crm.tasks.isActiveFilter') === 'true';
+      this.fillFilter({...this.filter, isActive: this.isActiveFilter })
+    }
+    if (localStorage.getItem('crm.tasks.isClosedFilter')) {
+      this.isClosedFilter = localStorage.getItem('crm.tasks.isClosedFilter') === 'true';
+      this.fillFilter({...this.filter, isClosed: this.isClosedFilter })
+    }
     if (localStorage.getItem('crm.tasks.createdAtFilter')) {
       this.createdAtFilter = JSON.parse(localStorage.getItem('crm.tasks.createdAtFilter'));
-      this.fillFilter({...this.filter, createdAt: this.iAmAuthorFilter })
+      this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
     }
     await this.loadTasks()
   },
@@ -274,7 +308,7 @@ export default {
       this.assignableUsers = (await ApiUserService.getAssignableUsers()).map(state => {
         return {label: state.fio, value: state.id};
       });
-      this.curatorsUsers = (await ApiUserService.getCuratorsUsers()).map(state => {
+      this.curatorsUsers = (await ApiUserService.getCuratorUsers()).map(state => {
         return {label: state.fio, value: state.id};
       });
     },
@@ -293,6 +327,7 @@ export default {
     searchFilterClear() {
       this.searchFilter = null;
       localStorage.removeItem('crm.tasks.searchFilter');
+      this.$router.push({name: 'tasks'})
       this.fillFilter({...this.filter, search: null })
       this.loadTasksDebounced();
     },
@@ -308,6 +343,24 @@ export default {
       this.fillFilter({...this.filter, iAmAuthor: this.iAmAuthorFilter })
       this.loadTasksDebounced();
     },
+    isActiveFilterChange() {
+      this.isActiveFilter = !this.isActiveFilter;
+      if (this.isActiveFilter) {
+        this.isClosedFilter = false;
+      }
+      localStorage.setItem('crm.tasks.isActiveFilter', this.isActiveFilter);
+      this.fillFilter({...this.filter, isActive: this.isActiveFilter, isClosed: this.isClosedFilter })
+      this.loadTasksDebounced();
+    },
+    isClosedFilterChange() {
+      this.isClosedFilter = !this.isClosedFilter;
+      if (this.isClosedFilter) {
+        this.isActiveFilter = false;
+      }
+      localStorage.setItem('crm.tasks.isClosedFilter', this.isClosedFilter);
+      this.fillFilter({...this.filter, isActive: this.isActiveFilter, isClosed: this.isClosedFilter })
+      this.loadTasksDebounced();
+    },
     createdAtFilterChange(value) {
       localStorage.setItem('crm.tasks.createdAtFilter', JSON.stringify(value));
       this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
@@ -317,14 +370,18 @@ export default {
       this.searchFilter = null;
       this.iAmResponsibleFilter = false;
       this.iAmAuthorFilter = false;
+      this.isActiveFilter = false;
+      this.isClosedFilter = false;
       this.createdAtFilter = {
-        from: moment(new Date()).add(-1, 'w').format('YYYY-MM-DD'),
-        to: moment(new Date()).format('YYYY-MM-DD'),
+        from: null,
+        to: null,
       };
       localStorage.removeItem('crm.tasks.searchFilter');
       localStorage.removeItem('crm.tasks.iAmResponsibleFilter');
       localStorage.removeItem('crm.tasks.iAmAuthorFilter');
       localStorage.removeItem('crm.tasks.createdAtFilter');
+      localStorage.removeItem('crm.tasks.isActiveFilter');
+      localStorage.removeItem('crm.tasks.isClosedFilter');
       this.fillFilter({})
       this.loadTasksDebounced();
     },
@@ -337,6 +394,12 @@ export default {
       this.$refs.smartFilter.clearFilter()
       this.loadTasksDebounced()
     },
+  },
+  watch: {
+    'query.search': function () {
+      this.searchFilter = this.query.search ?? null;
+      this.loadTasksDebounced()
+    }
   },
 }
 </script>

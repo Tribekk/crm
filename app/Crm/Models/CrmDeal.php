@@ -13,11 +13,11 @@ use App\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Crm\Modules\Base\Traits\Commentable;
 use App\Crm\Modules\Base\Traits\Eventable;
 use App\Models\Department;
-use App\Models\Entity\Entity;
 use App\Models\File;
 use App\Models\Organization;
 use App\Models\Traits\Taskable;
 use App\Models\User;
+use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -42,6 +42,8 @@ use Illuminate\Support\Collection;
  * @property string                                     $state                    Статус в воронке
  * @property ?float                                     $preliminary_budget       Предварительный бюджет
  * @property ?string                                    $purchase_number          Номер закупки
+ * @property ?string                                    $purchase_link            Ссылка на закупку
+ * @property ?string                                    $purchase_contract_number Номер договора
  * @property ?float                                     $exec_sum                 Сумма БГ
  * @property ?float                                     $credit_sum               Сумма кредита
  * @property ?DealClientType                            $client_type              Тип клиента
@@ -77,13 +79,14 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmComment>                $comments
  * @property-read Department                            $department
  * @property-read Collection<Task>                      $tasks
+ * @property-read Collection<Task>                      $activeTasks
  * @property-read Collection<File>                      $files
  * @property-read Collection<CrmDealBid>                $bids
  * @property-read Collection<CrmDealAgent>              $dealAgents
  * @property-read CrmDealCommission                     $commission
  * @property-read Organization                          $organization
- * @property-read Entity                                $beneficiary
- * @property-read Entity                                $customer
+ * @property-read CrmEntity                             $beneficiary
+ * @property-read CrmEntity                             $customer
  * @property-read Collection<CrmDealAccountingDocument> $accountingDocuments
  */
 class CrmDeal extends Model implements EventableInterface
@@ -142,7 +145,7 @@ class CrmDeal extends Model implements EventableInterface
      */
     public function beneficiary(): HasOne
     {
-        return $this->hasOne(Entity::class, 'id', 'beneficiary_id');
+        return $this->hasOne(CrmEntity::class, 'id', 'beneficiary_id');
     }
 
     public function board(): BelongsTo
@@ -193,5 +196,12 @@ class CrmDeal extends Model implements EventableInterface
     public function customer(): HasOne
     {
         return $this->hasOne(CrmEntity::class, 'id', 'customer_id');
+    }
+
+    public function activeTasks(): HasMany
+    {
+        return $this->hasMany(Task::class, 'taskable_id')
+            ->whereNot('status', TaskStatus::FINISHED)
+            ->orderBy('created_at');
     }
 }

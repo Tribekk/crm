@@ -29,6 +29,8 @@ class GetTaskListRequest extends TransformableRequest
             'filter.viewed' => ['nullable', 'boolean'],
             'filter.iAmAuthor' => ['nullable', 'boolean'],
             'filter.iAmResponsible' => ['nullable', 'boolean'],
+            'filter.isActive' => ['nullable', 'boolean'],
+            'filter.isClosed' => ['nullable', 'boolean'],
             'sort.direction' => ['nullable', 'string'],
             'sort.column' => ['nullable', 'string'],
             'page' => ['nullable', 'integer', 'min:1'],
@@ -50,6 +52,8 @@ class GetTaskListRequest extends TransformableRequest
                 'closed24' => ($this->filter['closed24'] ?? null) === 'true',
                 'iAmAuthor' => ($this->filter['iAmAuthor'] ?? null) === 'true',
                 'iAmResponsible' => ($this->filter['iAmResponsible'] ?? null) === 'true',
+                'isActive' => ($this->filter['isActive'] ?? null) === 'true',
+                'isClosed' => ($this->filter['isClosed'] ?? null) === 'true',
                 'responsibleId' => $responsibleId,
                 'authorId' => $authorId,
             ])

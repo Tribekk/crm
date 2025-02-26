@@ -22,6 +22,7 @@ let UserProfile = () => import ('@app/Page/Users/Show/Pages/Profile/Profile.vue'
 let UserEntity = () => import ('@app/Page/Users/Show/Pages/Entity/Entity.vue');
 let UserPermission = () => import ('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
 let UserEmployee = () => import ('@app/Page/Users/Show/Pages/Employee/Employee.vue');
+let UserMail = () => import ('@app/Page/Users/Show/Pages/Mail/Mail.vue');
 const Properties = () => import('@app/Page/ProjectSettings/Properties/Index.vue')
 const Directories = () => import('@app/Page/Directories/Directories')
 const DirectoryOrganizations = () => import('@app/Page/Directories/Organizations')
@@ -52,32 +53,16 @@ const BrokerCompanySeller = () => import("@app/modules/Broker/Companies/CompanyS
 const BrokerCompanyScoring = () => import("@app/modules/Broker/Companies/CompanyScoring.vue");
 const BrokerWinners = () => import("@app/modules/Broker/Winners/Winners.vue");
 const BrokerWinner = () => import("@app/modules/Broker/Winners/Winner.vue");
-// Аналитика
-const Analytics = () => import('@app/modules/Analytics')
-const AnalyticsCreatedBids = () => import('@app/modules/Analytics/CreatedBids')
-const AnalyticsIssuedBg = () => import('@app/modules/Analytics/IssuedBg')
-const AnalyticsAdvertisingTraffic = () => import('@app/modules/Analytics/AdvertisingTraffic')
-const AnalyticsPL = () => import('@app/modules/Analytics/PL')
-const AnalyticsRevenue = () => import('@app/modules/Analytics/Revenue')
-const ConsolidatedBanks = () => import('@app/modules/Analytics/ConsolidatedBanks')
-const InternshipEffectiveness = () => import('@app/modules/Analytics/InternshipEffectiveness')
-const MonitoringTaskExecutionTime = () => import('@app/modules/Analytics/MonitoringTaskExecutionTime')
-const MonitoringClosedTask = () => import('@app/modules/Analytics/MonitoringClosedTask')
-const PlanFact = () => import('@app/modules/Analytics/PlanFact')
-const ProductionStandardHours = () => import('@app/modules/Analytics/ProductionStandardHours')
-const TaskEfficiency = () => import('@app/modules/Analytics/TaskEfficiency')
-
 const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
-
 const CrmDesktop = () => import("@app/modules/CRM/Desktop/Index.vue");
-
 const CrmDeals = () => import("@app/modules/CRM/Deals/Deals.vue");
 const CrmBoard = () => import("@app/modules/CRM/Board/Board.vue");
 const CrmDeal = () => import("@app/modules/CRM/Deals/Deal.vue");
 const CrmCompanies = () => import("@app/modules/CRM/Company/List/Companies.vue");
 const CrmCompany = () => import("@app/modules/CRM/Company/Company.vue");
 const FileCloud = () => import("@app/modules/CRM/FileCloud/FileCloud.vue");
+const Documents = () => import("@app/modules/Documents/Documents.vue");
 
 const router = new Router({
     mode: "history",
@@ -200,6 +185,11 @@ const router = new Router({
             path: "employee",
             name: "users-employee",
             component: UserEmployee
+          },
+          {
+            path: "mail",
+            name: "user-mail",
+            component: UserMail,
           },
         ]
       },
@@ -345,6 +335,16 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'Файловое хранилище',
+        },
+      },
+      // File Cloud
+      {
+        name: 'documents',
+        path: '/documents',
+        component: Documents,
+        meta: {
+          auth: true,
+          title: 'Документы',
         },
       },
       // CRM
@@ -585,137 +585,6 @@ const router = new Router({
           },
         ]
       },
-      // Аналитика
-      {
-        name: "analytics",
-        path: "/analytics",
-        component: Analytics,
-        meta: {
-          title: "Аналитика",
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "analytics-created-bids",
-        path: "/analytics/created-bids",
-        component: AnalyticsCreatedBids,
-        meta: {
-          title: "Созданные заявки",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "analytics-issued-bg",
-        path: "/analytics/issued-bg",
-        component: AnalyticsIssuedBg,
-        meta: {
-          title: "Выданные гарантии",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "analytics-advertising-traffic",
-        path: "/analytics/advertising-traffic",
-        component: AnalyticsAdvertisingTraffic,
-        meta: {
-          title: "Рекламный трафик",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "analytics-pl",
-        path: "/analytics/pl",
-        component: AnalyticsPL,
-        meta: {
-          title: "P&L",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "analytics-revenue",
-        path: "/analytics/revenue",
-        component: AnalyticsRevenue,
-        meta: {
-          title: "Еженедельный отчет по выручке",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "consolidated-banks",
-        path: "/analytics/consolidated-banks",
-        component: ConsolidatedBanks,
-        meta: {
-          title: "Сводный отчет по банкам",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "internship-effectiveness",
-        path: "/analytics/internship-effectiveness",
-        component: InternshipEffectiveness,
-        meta: {
-          title: "Эффективность стажировки",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "monitoring-task-execution-time",
-        path: "/analytics/monitoring-task-execution-time",
-        component: MonitoringTaskExecutionTime,
-        meta: {
-          title: "Мониторинг времени выполнения задач",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "monitoring-closed-task",
-        path: "/analytics/monitoring-closed-task",
-        component: MonitoringClosedTask,
-        meta: {
-          title: "Контроль закрытых аналитиком задач",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "plan-fact",
-        path: "/analytics/plan-fact",
-        component: PlanFact,
-        meta: {
-          title: "План/факт",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "production-standard-hours",
-        path: "/analytics/production-standard-hours",
-        component: ProductionStandardHours,
-        meta: {
-          title: "Выработка нормы часов за месяц",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-      {
-        name: "task-efficiency",
-        path: "/analytics/task-efficiency",
-        component: TaskEfficiency,
-        meta: {
-          title: "Эффективность задач, поставленных ОП в ОА",
-          parents: ['analytics'],
-          permissions: ["analytic.read"]
-        },
-      },
-
       {
         path: "/error/session-already-exists",
         component: ErrorSessionAlreadyExists,

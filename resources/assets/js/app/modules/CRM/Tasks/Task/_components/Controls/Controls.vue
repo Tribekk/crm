@@ -123,6 +123,7 @@ export default {
       return [TaskStatus.NEW.id, TaskStatus.EXECUTING.id].includes(this.task.status)
     },
     canFinished() {
+      if (this.task.status === TaskStatus.FINISHED.id) return false
       if (!this.useTimer) return true
       return [TaskStatus.EXECUTING.id].includes(this.task.status)
     },
@@ -140,7 +141,7 @@ export default {
     canPerform() {
       return (this.canExecuting || this.canPaused || this.canFinished || this.canReturned)
         && this.currentUserId === this.task.responsibleUser.id
-        && !!this.task.estimateString
+        && (!!this.task.estimateString || !this.useTimer)
     },
     isLittle() {
       if (this.isOverdue) {

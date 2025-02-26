@@ -71,9 +71,9 @@ h1 {
   padding: 2px 8px;
   text-align: center;
 
-  &:not(:first-child) {
-    margin-left: 5px;
-  }
+  //&:not(:first-child) {
+  //  margin-left: 5px;
+  //}
 
   &.badge-primary {
     background-color: rgb(var(--color-primary));

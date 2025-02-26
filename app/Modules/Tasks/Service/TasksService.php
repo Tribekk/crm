@@ -2,8 +2,10 @@
 
 namespace App\Modules\Tasks\Service;
 
+use App\Crm\Models\CrmComment;
+use App\Crm\Models\CrmCommentFile;
+use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentHelper;
 use App\Models\User;
-use App\Modules\Tasks\Dto\Request\Comments\AddCommentDto;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
@@ -19,10 +21,14 @@ use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskReturned;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Events\TaskTypeChanged;
+use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Service\Broadcast\BroadcastCentrifugoService;
+use App\Service\Comment\CommentFileService;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 readonly class TasksService
 {
@@ -97,11 +103,15 @@ readonly class TasksService
         $this->sendNotifications($task);
     }
 
-    public function addComment(Task $task, AddCommentDto $dto): void
+    public function addComment(Task $task, AddCommentRequest $request): void
     {
-        event(new TaskCommentAdded($task, $dto->user_id));
-
-        $task->comments()->create($dto->toArray());
+        event(new TaskCommentAdded($task, $request->user_id));
+        /** @var CrmComment $comment */
+        $comment = $task->comments()->create([
+            'message' => $request->message,
+            'user_id' => $request->user_id
+        ]);
+        (new CommentFileService())->upload($comment, $request->prepareAttachments);
         $this->sendNotifications($task);
     }
 

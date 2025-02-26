@@ -51,11 +51,33 @@
           <p>{{ timeSpentInSeconds | stopwatch }}</p>
         </div>
       </div>
-
     </template>
-    <div class="input-block flex gap-3">
-      <yo-text v-model="comment" class="flex-grow-2" placeholder="Введите комментарий"/>
-      <yo-button class-list="action-button" label="Добавить" @click="addComment"/>
+
+    <div class="input-block">
+      <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-12">
+          <yo-text v-model="comment" placeholder="Введите комментарий"/>
+        </div>
+        <div class="col-span-8 flex flex-wrap items-center gap-1">
+          <span v-for="name in commentFileNames" class="badge badge-info text-sm text-gray-400 items-center flex gap-2">
+            {{ name }}
+          </span>
+        </div>
+        <div class="col-span-4 flex items-center justify-end gap-2">
+          <button class="btn btn-sm" @click="$refs.commentFiles.click()">
+            <i class="pi pi-upload mr-3"/>
+            Прикрепить файлы
+            <input
+              ref="commentFiles"
+              :multiple="true"
+              class="hidden"
+              type="file"
+              @change="uploadCommentFiles"
+            >
+          </button>
+          <yo-button label="Отправить" @click="addComment" class-list="btn btn-sm btn-primary"/>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -68,10 +90,11 @@ import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoText from "@app/components/_ui/YoText.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
 import {stopwatch} from "@/js/api/filters/filters";
+import YoFile from "@app/components/_ui/YoFile.vue";
 
 export default {
   name: "Controls",
-  components: {YoText, YoSelect, YoGroupedSelect},
+  components: {YoFile, YoText, YoSelect, YoGroupedSelect},
   props: {
     task: {
       type: Object,
@@ -130,20 +153,23 @@ export default {
     },
     useTimer() {
       return this.$store.getters['user/hasPermission']('task.useTimer')
-    }
+    },
   },
   data() {
     return {
       TaskStatus,
       comment: null,
+      commentFiles: [],
+      commentFileNames: [],
       targetStatus: null,
       timeSpentInSeconds: 0,
     }
   },
   methods: {
     addComment() {
-      return TaskService.addComment(this.task.id, this.comment).then(() => {
+      return TaskService.addComment(this.task.id, this.comment, this.commentFiles).then(() => {
         this.comment = null
+        this.commentFiles = []
         this.$emit('change')
       })
     },
@@ -176,6 +202,14 @@ export default {
       }
       this.timeSpentInSeconds++;
       setTimeout(this.tick, 1000)
+    },
+    uploadCommentFiles(e) {
+      this.commentFiles = e.target.files
+      this.commentFileNames = []
+      for (let file of this.commentFiles) {
+        this.commentFileNames.push(file.name)
+      }
+      console.log(this.commentFiles)
     },
   },
   watch: {

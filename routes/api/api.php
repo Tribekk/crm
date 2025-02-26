@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AddressController;
 use App\Http\Controllers\Api\Broker\CompaniesController;
 use App\Http\Controllers\Api\Broker\WinnersController;
+use App\Http\Controllers\Api\Comment\CommentFileController;
 use App\Http\Controllers\Api\CompanySearchController;
 use App\Http\Controllers\Api\BankSearchController;
 use App\Http\Controllers\Api\LogActivityUserController;
@@ -113,5 +114,9 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::post('return', [TasksController::class, 'return'])->name('return');
             Route::post('finish', [TasksController::class, 'finish'])->name('finish');
         });
+    });
+
+    Route::prefix('comments')->name('task.')->group(function () {
+        Route::get('files/{file}', [CommentFileController::class, 'download'])->name('comments.files.download');
     });
 });

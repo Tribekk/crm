@@ -2,6 +2,7 @@
 
 namespace App\Http;
 
+use App\Http\Middleware\AccessToDeal;
 use App\Http\Middleware\AccessToTask;
 use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\CheckUser;
@@ -91,5 +92,6 @@ class Kernel extends HttpKernel
         'verified' => EnsureEmailIsVerified::class,
         'auth.check' => CheckUser::class,
         'access-to-task' => AccessToTask::class,
+        'access-to-deal' => AccessToDeal::class,
     ];
 }

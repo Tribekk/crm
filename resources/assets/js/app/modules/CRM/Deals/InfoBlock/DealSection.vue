@@ -6,6 +6,7 @@
         <yo-input
           v-model="deal.title"
           placeholder="Введите наименование"
+          :disabled="!isEditable"
         />
       </div>
       <div v-if="!!deal.paidFor" class="col-span-1 text-gray-400">Дата оплаты *</div>
@@ -31,6 +32,7 @@
           :list="DealProductType.forSelect()"
           class="col-span-2"
           placeholder="Выберите вид"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Тип БГ *</div>
@@ -40,6 +42,7 @@
           :list="dealProductPurpose"
           option-key="title"
           value-key="value"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -49,7 +52,7 @@
       <div class="col-span-2">
         <yo-currency-input
             v-model="deal.execSum"
-            :disabled="!!deal.creditSum"
+            :disabled="!!deal.creditSum || !isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -59,7 +62,7 @@
       <div class="col-span-2">
         <yo-currency-input
             v-model="deal.creditSum"
-            :disabled="!!deal.execSum"
+            :disabled="!!deal.execSum || !isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -70,7 +73,7 @@
         <yo-input
           v-model="deal.purchaseLink"
           @change="loadPurchase"
-          :disabled="!!deal.purchaseContractNumber"
+          :disabled="!!deal.purchaseContractNumber || !isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -80,7 +83,7 @@
       <div class="col-span-2">
         <yo-input
           v-model="deal.purchaseContractNumber"
-          :disabled="!!deal.purchaseLink"
+          :disabled="!!deal.purchaseLink || !isEditable"
         />
       </div>
       <div v-if="!!deal.purchaseNumber" class="col-span-1 text-gray-400">Номер закупки *</div>
@@ -92,7 +95,10 @@
       </div>
       <div class="col-span-1 text-gray-400">Предмет *</div>
       <div class="col-span-2">
-        <yo-input v-model="deal.procurementObject"/>
+        <yo-input
+          v-model="deal.procurementObject"
+          :disabled="!isEditable"
+        />
       </div>
       <div class="col-span-1 text-gray-400">Срок продукта *</div>
       <div class="col-span-2">
@@ -101,6 +107,7 @@
           format="DD.MM.YYYY"
           placeholder="дд.мм.гггг"
           position="right"
+          :disabled="!isEditable"
         />
       </div>
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
@@ -108,19 +115,19 @@
       </div>
       <div class="col-span-1 text-gray-400">ИНН *</div>
       <div class="col-span-2">
-        <inn-input v-model="deal.beneficiary.inn"/>
+        <inn-input v-model="deal.beneficiary.inn" :disabled="!isEditable"/>
       </div>
       <div class="col-span-1 text-gray-400">ОГРН *</div>
       <div class="col-span-2">
-        <ogrn-input v-model="deal.beneficiary.ogrn"/>
+        <ogrn-input v-model="deal.beneficiary.ogrn" :disabled="!isEditable"/>
       </div>
       <div class="col-span-1 text-gray-400">КПП *</div>
       <div class="col-span-2">
-        <kpp-input v-model="deal.beneficiary.kpp"/>
+        <kpp-input v-model="deal.beneficiary.kpp" :disabled="!isEditable"/>
       </div>
       <div class="col-span-1 text-gray-400">Наименование *</div>
       <div class="col-span-2">
-        <yo-input v-model="deal.beneficiary.fullName"/>
+        <yo-input v-model="deal.beneficiary.fullName" :disabled="!isEditable"/>
       </div>
     </div>
   </div>
@@ -154,6 +161,9 @@ export default {
     }),
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
+    },
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
     },
   },
   async created() {

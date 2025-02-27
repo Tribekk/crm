@@ -200,9 +200,26 @@ export default {
         {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company.entity.inn},
         {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company.entity.ogrn},
         {label: 'Ответственный по сделке', value: 'responsibleFio', map: deal => deal.responsibleUser.fio},
+        {label: 'Статус', value: 'state', map: deal => {
+            const state = this.states.find(s => s.id === deal.state);
+            return '<div class="deal-state deal-state__'
+              + (!!state ? state.color : 'blue') + '">'
+              + (!!state ? state.title : deal.state)
+              + '</div>';
+          }
+        }
       ],
       availableColumns: {
         title: {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
+        state: {
+          label: 'Статус', value: 'state', map: deal => {
+            const state = this.states.find(s => s.id === deal.state);
+            return '<div class="deal-state deal-state__'
+              + (!!state ? state.color : 'blue') + '">'
+              + (!!state ? state.title : deal.state)
+              + '</div>';
+          }
+        },
         createdAt: {
           label: 'Дата и время',
           value: 'createdAt',
@@ -282,15 +299,6 @@ export default {
               return '';
             }
             return deal.company.entity.contacts[0].emails[0].value;
-          }
-        },
-        state: {
-          label: 'Статус', value: 'state', map: deal => {
-            const state = this.states.find(s => s.id === deal.state);
-            return '<div class="deal-state deal-state__'
-              + (!!state ? state.color : 'blue') + '">'
-              + (!!state ? state.title : deal.state)
-              + '</div>';
           }
         },
       },

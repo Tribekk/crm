@@ -3,7 +3,12 @@
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400">ИНН *</div>
       <div class="col-span-2">
-        <inn-search ref="innSearch" v-model="deal.company.entity.inn" @update="innUpdate" />
+        <inn-search
+          ref="innSearch"
+          v-model="deal.company.entity.inn"
+          @update="innUpdate"
+          :disabled="!isEditable"
+        />
       </div>
       <div class="col-span-1 text-gray-400">Наименование компании *</div>
       <div class="col-span-2">
@@ -19,10 +24,18 @@
         <template v-else>
           <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
           <div class="text-right">
-            <router-link v-if="deal.company.id" class="mr-4" :to="{name:'crm-company', params: {id: deal.company.id}}">
+            <router-link
+              v-if="deal.company.id && $store.getters['user/hasPermission']('company.read')"
+              class="mr-4"
+              :to="{name:'crm-company', params: {id: deal.company.id}}"
+            >
               Карточка
             </router-link>
-            <router-link v-if="deal.company.entity.brokerId" :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}" target='_blank'>
+            <router-link
+              v-if="deal.company.entity.brokerId && $store.getters['user/hasPermission']('broker.read')"
+              :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}"
+              target='_blank'
+            >
               В базе
             </router-link>
           </div>
@@ -35,7 +48,7 @@
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.execSum"
-          :disabled="!!deal.creditSum"
+          :disabled="!!deal.creditSum || !isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -45,7 +58,7 @@
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.creditSum"
-          :disabled="!!deal.execSum"
+          :disabled="!!deal.execSum || !isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Планируемая дата *</div>
@@ -56,12 +69,14 @@
           placeholder="дд.мм.гггг"
           position="right"
           :minDate="minPlannedDate"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Предварительный бюджет *</div>
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.preliminaryBudget"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -74,6 +89,7 @@
           class="col-span-2"
           placeholder="Выберите источник"
           @change="dealSourceTypeChange"
+          :disabled="!isEditable"
         />
       </div>
       <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400">
@@ -100,6 +116,7 @@
             placeholder="Выберите агента"
             value-key="id"
             @change="dealAgentChange"
+            :disabled="!isEditable"
         />
       </div>
     </div>
@@ -138,6 +155,9 @@ export default {
       agentUsers: 'deal/agentUsers',
       userId: 'user/id',
     }),
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
+    },
     minPlannedDate() {
       return moment(new Date()).format('YYYY-MM-DD')
     },
@@ -146,7 +166,7 @@ export default {
     },
     companyInn() {
       return this.$route.query.companyInn
-    }
+    },
   },
   async created() {
     if (this.isNewDeal) {

@@ -10,6 +10,7 @@
             v-model="deal.company.entity.bankBik"
             placeholder="БИК банка"
             @change="loadBankByBik"
+            :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Расчетный счет *</div>
@@ -17,6 +18,7 @@
         <yo-input
             v-model="deal.company.entity.bankAccountNumber"
             placeholder="Расчетный счет"
+            :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Банк *</div>
@@ -47,6 +49,9 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
     }),
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
+    },
   },
   methods: {
     loadBankByBik() {

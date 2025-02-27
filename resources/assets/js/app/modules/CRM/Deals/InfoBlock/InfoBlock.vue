@@ -6,7 +6,7 @@
     <div class="inputs-section overflow-y-auto h-full">
       <div class="p-4 bg-primary">
         <yo-button
-          v-if="deal.id"
+          v-if="deal.id && isEditable"
           @click="deleteDealConfirm"
           v-tooltip="'Удалить сделку'"
           class-list="btn-link btn-sm text-white btn-delete-deal"
@@ -33,11 +33,13 @@
         </div>
         <div>
           <deal-state-select
-              v-model="state"
-              :boards="boards"
-              @change="onStateChange"
-              :disable="isNewDeal"
+            v-if="isEditable"
+            v-model="state"
+            :boards="boards"
+            @change="onStateChange"
+            :disable="isNewDeal"
           />
+          <span v-else>{{ stateTitle }}</span>
         </div>
       </div>
 
@@ -78,7 +80,7 @@
       <yo-fin-section v-if="section === 'yofin'"/>
 
     </div>
-    <div v-if="shouldDisplayActions" class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel">
+    <div v-if="shouldDisplayActions && isEditable" class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel">
       <yo-button
         class-list="btn-sm bg-white text-black"
         label="Сохранить"
@@ -145,6 +147,12 @@ export default {
       isDealModified: 'deal/isDealModified',
       departments: 'departments',
     }),
+    stateTitle() {
+      return this.states.find(s => s.id === this.deal.state)?.title ?? '-';
+    },
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
+    },
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
     },
@@ -157,7 +165,7 @@ export default {
     },
     leftBlockClasses() {
       return {
-        'left-block__is-modified': this.isDealModified,
+        'left-block__is-modified': this.isDealModified && this.isEditable,
       }
     },
     sections() {
@@ -212,6 +220,7 @@ export default {
     await this.loadAssignableUsers();
     await this.loadAgentUsers();
     await this.loadBoards();
+    await this.loadStates();
     this.autofill();
   },
   data() {
@@ -223,6 +232,7 @@ export default {
       section: 'main',
       state: null,
       boards: [],
+      states: [],
     }
   },
   methods: {
@@ -242,6 +252,9 @@ export default {
       await CrmService.getBoardsVerbose().then((response) => {
         this.boards = response;
       });
+    },
+    async loadStates() {
+      this.states = await CrmService.getAllStates();
     },
     onStateChange(data) {
       this.state = data.state.id;

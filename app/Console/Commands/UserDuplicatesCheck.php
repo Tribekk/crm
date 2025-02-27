@@ -180,6 +180,7 @@ class UserDuplicatesCheck extends Command
     {
         foreach ($this->rules as $rule) {
             DB::update("UPDATE crm_deals SET manager_user_id = :realId WHERE manager_user_id = :userId;", $rule);
+            DB::delete("DELETE FROM user_production_rates WHERE user_id = ?", [$rule['userId']]);
             DB::delete("DELETE FROM users WHERE id = ?", [$rule['userId']]);
         }
     }

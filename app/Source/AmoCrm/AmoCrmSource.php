@@ -638,7 +638,9 @@ class AmoCrmSource
     {
         $client = new Client();
 
-        $data = [];
+        $data = [
+            'proxy' => 'http://user185452:uvcoag@91.241.180.135:2683',
+        ];
         if ($withBearer) {
             $data['headers'] = [
                 'Authorization' => 'Bearer ' . $this->token,
@@ -670,7 +672,9 @@ class AmoCrmSource
     {
         $client = new Client();
 
-        $data = [];
+        $data = [
+            'proxy' => 'http://user185452:uvcoag@91.241.180.135:2683',
+        ];
         if ($withBearer) {
             $data['headers'] = [
                 'Authorization' => 'Bearer ' . $this->token,

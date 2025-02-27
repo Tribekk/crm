@@ -126,6 +126,9 @@ class AmoCrmMapper
             'трунов Александр' => 'Ckkomarov@yandex.ru',
             'Двурядко валерия' => 'Valeriya.d88@mail.ru',
             'Лосевой Юлии' => 'yulkaloseva@yandex.ru',
+            'Репин Дмитрйи' => 'MillionRoseVegas@gmail.com',
+            'Мещанинва Дарья' => 'dariameshchaninova@gmail.com',
+            'Евсеенко' => 'K12200@mail.ru',
             default => null
         };
         return $email ? User::where('email', $email)->first() : null;

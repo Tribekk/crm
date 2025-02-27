@@ -11,7 +11,7 @@ use App\Source\AmoCrm\Dto\CreateLeadDto;
 use App\Source\AmoCrm\Dto\CreateNoteDto;
 use App\Source\AmoCrm\Dto\CreateTaskDto;
 use App\Source\Telegram\TelegramSource;
-use Exception;
+use Carbon\Carbon;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
 use Illuminate\Support\Collection;
@@ -34,6 +34,30 @@ class AmoCrmSource
     private ?string $token;
 
     private ?string $telegramChatId = null;
+    private const MAX_REQUEST_RATE = 2;
+
+    private const PROXY = [
+        'http://user185452:uvcoag@188.64.140.228:2683',
+        'http://user185452:uvcoag@31.222.243.57:2683',
+        'http://user185452:uvcoag@188.95.71.74:2683',
+        'http://user185452:uvcoag@185.202.106.179:2683',
+        'http://user185452:uvcoag@195.18.26.27:2683',
+        'http://user185452:uvcoag@193.3.18.36:2683',
+        'http://user185452:uvcoag@188.64.140.41:2683',
+        'http://user185452:uvcoag@185.202.106.33:2683',
+        'http://user185452:uvcoag@193.56.185.251:2683',
+        'http://user185452:uvcoag@193.56.185.193:2683',
+        'http://user185452:uvcoag@185.202.106.60:2683',
+        'http://user185452:uvcoag@2.59.48.135:2683',
+        'http://user185452:uvcoag@193.56.185.244:2683',
+        'http://user185452:uvcoag@31.222.243.104:2683',
+        'http://user185452:uvcoag@85.235.81.192:2683',
+        'http://user185452:uvcoag@192.109.97.87:2683',
+        'http://user185452:uvcoag@91.241.180.135:2683',
+        'http://user185452:uvcoag@2.59.48.219:2683',
+        'http://user185452:uvcoag@185.202.106.109:2683',
+        'http://user185452:uvcoag@185.202.106.229:2683',
+    ];
 
     public function __construct()
     {
@@ -637,20 +661,9 @@ class AmoCrmSource
     function sendGetRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
     {
         $client = new Client();
-
-        $data = [
-            'proxy' => 'http://user185452:uvcoag@91.241.180.135:2683',
-        ];
-        if ($withBearer) {
-            $data['headers'] = [
-                'Authorization' => 'Bearer ' . $this->token,
-            ];
-        }
-        if (!empty($query)) {
-            $data['query'] = $query;
-        }
-
+        $data = $this->getDefaultData('GET', $query, $withBearer);
         try {
+            $this->checkLastRequest();
             $response = $client->get($this->domain . $url, $data)->getBody()->getContents();
             return empty($response) ? null : json_decode($response);
         } catch (RequestException|Throwable $exception) {
@@ -671,26 +684,56 @@ class AmoCrmSource
     protected function sendPostRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
     {
         $client = new Client();
-
-        $data = [
-            'proxy' => 'http://user185452:uvcoag@91.241.180.135:2683',
-        ];
-        if ($withBearer) {
-            $data['headers'] = [
-                'Authorization' => 'Bearer ' . $this->token,
-            ];
-        }
-        if (!empty($query)) {
-            $data['json'] = $query;
-        }
-
+        $data = $this->getDefaultData('POST', $query, $withBearer);
         try {
+            $this->checkLastRequest();
             $response = $client->post($this->domain . $url, $data)->getBody()->getContents();
             return empty($response) ? null : json_decode($response);
         } catch (RequestException|Throwable $exception) {
             $this->fail($exception, $this->domain . $url, $query);
             return null;
         }
+    }
+
+    /**
+     * @param string     $method
+     * @param array|null $query
+     * @param bool       $withBearer
+     *
+     * @return array
+     */
+    private function getDefaultData(string $method, ?array $query = null, bool $withBearer = true): array
+    {
+        $data = ['proxy' => $this->getProxy()];
+        if ($withBearer) {
+            $data['headers'] = [
+                'Authorization' => 'Bearer ' . $this->token,
+            ];
+        }
+        if (!empty($query)) {
+            $data[($method === 'POST' ? 'json' : 'query')] = $query;
+        }
+        return $data;
+    }
+
+    /**
+     * @return string
+     */
+    private function getProxy(): string
+    {
+        return self::PROXY[rand(0, count(self::PROXY) - 1)];
+    }
+
+    /**
+     * @return void
+     */
+    private function checkLastRequest(): void
+    {
+        $lastRequestDateTime = Cache::get('AMO_LAST_REQUEST');
+        if (!empty($lastRequestDateTime) && ($lastRequestDateTime->diffInSeconds(Carbon::now()) < self::MAX_REQUEST_RATE)) {
+            sleep(self::MAX_REQUEST_RATE);
+        }
+        Cache::put('AMO_LAST_REQUEST', Carbon::now());
     }
 
     /**

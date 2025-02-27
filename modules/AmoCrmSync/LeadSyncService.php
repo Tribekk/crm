@@ -14,8 +14,6 @@ use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealCommission;
 use App\Enums\UserTypeEnum;
 use App\Helper\FormatterHelper;
-use App\Jobs\LeadSync\LeadCommentSyncJob;
-use App\Jobs\LeadSync\LeadTaskSyncJob;
 use App\Models\Department;
 use App\Models\User;
 use App\Source\AmoCrm\AmoCrmSource;
@@ -94,8 +92,10 @@ class LeadSyncService
                 $deal = new CrmDeal();
                 $deal->customer_type = $dto->customer_type;
             } elseif ($this->isEqual($deal, $dto)) {
-                LeadCommentSyncJob::dispatch($dto);
-                LeadTaskSyncJob::dispatch($dto);
+//                LeadCommentSyncJob::dispatch($dto);
+//                LeadTaskSyncJob::dispatch($dto);
+                (new LeadCommentSyncService($dto->amo_crm_id))->start();
+                (new LeadTaskSyncService($dto->amo_crm_id))->start();
                 continue;
             }
 
@@ -149,8 +149,10 @@ class LeadSyncService
             $commission->budget_company = $dto->price;
             $commission->save();
 
-            LeadCommentSyncJob::dispatch($dto);
-            LeadTaskSyncJob::dispatch($dto);
+//            LeadCommentSyncJob::dispatch($dto);
+//            LeadTaskSyncJob::dispatch($dto);
+            (new LeadCommentSyncService($dto->amo_crm_id))->start();
+            (new LeadTaskSyncService($dto->amo_crm_id))->start();
         }
     }
 

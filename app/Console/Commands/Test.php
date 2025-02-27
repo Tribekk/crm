@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Source\Telegram\TelegramSource;
 use Illuminate\Console\Command;
 
 class Test extends Command
@@ -18,5 +19,6 @@ class Test extends Command
      */
     public function handle(): void
     {
+        TelegramSource::send('223288214', 'hello world!');
     }
 }

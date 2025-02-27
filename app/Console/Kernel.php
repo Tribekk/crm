@@ -14,10 +14,14 @@ class Kernel extends ConsoleKernel
     {
 //        $schedule->command('amo-crm-lead-sync')
 //            ->withoutOverlapping()
-//            ->hourly();
+//            ->hourly()
+//            ->weekdays()
+//            ->between('8:00', '20:00');
 //        $schedule->command('bp-gr-ru-import')
 //            ->withoutOverlapping()
-//            ->hourly();
+//            ->hourly()
+//            ->weekdays()
+//            ->between('8:00', '20:00');
         // Генерация таблицы с месячной нормой
         $schedule->command('user-production-rate')
             ->yearlyOn(1, 1, '01:00');

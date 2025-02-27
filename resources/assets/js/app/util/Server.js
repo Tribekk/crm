@@ -21,7 +21,11 @@ export default class Server {
   }
 
   static get(url, config) {
-    return this.axios.get(url, config);
+    return this.axios.get(url, config).catch((error) => {
+      if ((error.response?.status ?? null) === 403) {
+        window.location.href = '/app/error/403';
+      }
+    })
   }
 
   static getSerializer(url, params) {
@@ -29,7 +33,11 @@ export default class Server {
       return qs.stringify(params);
     };
 
-    return this.axios.get(url, {params: params});
+    return this.axios.get(url, {params: params}).catch((error) => {
+      if ((error.response?.status ?? null) === 403) {
+        window.location.href = '/app/error/403';
+      }
+    })
   }
 
   static patch(url, data, config) {
@@ -46,27 +54,6 @@ export default class Server {
 
   static all(values) {
     return this.axios.all(values);
-  }
-
-  /**
-   * Выполняет отправку файлов на сервер
-   * @param {string} url - Адрес на который посылается запрос.
-   * @param {object} file - Файл для отправки.
-   * @param {number} fileIndex Индекс файла для отображения статуса загрузки.
-   * @param onUploadProgressCallback - Функция обработки стадии загрузки файлов на сервер.
-   */
-  static uploadFile(url, file, fileIndex, onUploadProgressCallback) {
-    this.axios.defaults.headers.common["Content-Type"] = "multipart/form-data";
-    this.axios.defaults.headers.common["X-Requested-With"] = "XMLHttpRequest";
-
-    const requestConfig = {
-      onUploadProgress: function (progressEvent) {
-        let percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-        onUploadProgressCallback(percentCompleted, fileIndex);
-        return percentCompleted;
-      }
-    };
-    return this.axios.post(url, file, requestConfig);
   }
 
   static download(url, filename = null) {

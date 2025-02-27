@@ -47,7 +47,7 @@
               @click="isClosedFilterChange"
             />
           </div>
-          <div class="btn-group w-auto mr-4">
+          <div v-if="!$store.getters['user/hasPermission']('task.accessOnlyMy')" class="btn-group w-auto mr-4">
             <yo-button
               :class="{'btn-primary': iAmResponsibleFilter}"
               :disabled="isTaskListLoading"
@@ -98,6 +98,7 @@
         </div>
       </div>
       <yo-button
+        v-if="$store.getters['user/hasPermission']('task.write')"
         label="Добавить задачу"
         @click="showAddTaskModal"
       />

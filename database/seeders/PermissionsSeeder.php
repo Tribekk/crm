@@ -18,21 +18,41 @@ class PermissionsSeeder extends Seeder
     {
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-        Permission::firstOrCreate(['name' => 'task.hasError', 'section' => 'Задачи']);
-        Permission::firstOrCreate(['name' => 'task.useTimer', 'section' => 'Задачи']);
-        Permission::firstOrCreate(['name' => 'broker.read', 'section' => 'Интеграции']);
-        Permission::firstOrCreate(['name' => 'analytic.read', 'section' => 'Аналитика']);
-        Permission::firstOrCreate(['name' => 'user.read', 'section' => 'Пользователи']);
-        Permission::firstOrCreate(['name' => 'user.write', 'section' => 'Пользователи']);
-        Permission::firstOrCreate(['name' => 'user.auth', 'section' => 'Пользователи']);
-        Permission::firstOrCreate(['name' => 'role.read', 'section' => 'Роли и привилегии']);
-        Permission::firstOrCreate(['name' => 'role.write', 'section' => 'Роли и привилегии']);
-        Permission::firstOrCreate(['name' => 'directory.read', 'section' => 'Справочники']);
-        Permission::firstOrCreate(['name' => 'directory.write', 'section' => 'Справочники']);
-        Permission::firstOrCreate(['name' => 'setting', 'section' => 'Настройки']);
-        Permission::firstOrCreate(['name' => 'history', 'section' => 'Логи']);
+        $permissions = [
+            ['data' => ['name' => 'deal.read', 'section' => 'Сделки'], 'hasAdmin' => true],
+            ['data' => ['name' => 'company.read', 'section' => 'Компании'], 'hasAdmin' => true],
+            ['data' => ['name' => 'company.write', 'section' => 'Компании'], 'hasAdmin' => true],
+            ['data' => ['name' => 'task.read', 'section' => 'Задачи'], 'hasAdmin' => true],
+            ['data' => ['name' => 'task.write', 'section' => 'Задачи'], 'hasAdmin' => true],
+            ['data' => ['name' => 'task.hasError', 'section' => 'Задачи'], 'hasAdmin' => true],
+            ['data' => ['name' => 'task.useTimer', 'section' => 'Задачи']],
+            ['data' => ['name' => 'task.accessOnlyMy', 'section' => 'Задачи']],
+            ['data' => ['name' => 'document.read', 'section' => 'Документы'], 'hasAdmin' => true],
+            ['data' => ['name' => 'broker.read', 'section' => 'Интеграции'], 'hasAdmin' => true],
+            ['data' => ['name' => 'analytic.read', 'section' => 'Аналитика'], 'hasAdmin' => true],
+            ['data' => ['name' => 'user.read', 'section' => 'Пользователи'], 'hasAdmin' => true],
+            ['data' => ['name' => 'user.write', 'section' => 'Пользователи'], 'hasAdmin' => true],
+            ['data' => ['name' => 'user.auth', 'section' => 'Пользователи'], 'hasAdmin' => true],
+            ['data' => ['name' => 'role.read', 'section' => 'Роли и привилегии'], 'hasAdmin' => true],
+            ['data' => ['name' => 'role.write', 'section' => 'Роли и привилегии'], 'hasAdmin' => true],
+            ['data' => ['name' => 'directory.read', 'section' => 'Справочники'], 'hasAdmin' => true],
+            ['data' => ['name' => 'directory.write', 'section' => 'Справочники'], 'hasAdmin' => true],
+            ['data' => ['name' => 'setting', 'section' => 'Настройки'], 'hasAdmin' => true],
+            ['data' => ['name' => 'history', 'section' => 'Логи'], 'hasAdmin' => true],
+            ['data' => ['name' => 'desktop.read', 'section' => 'Рабочий стол'], 'hasAdmin' => true],
+            ['data' => ['name' => 'search-engine', 'section' => 'Глобальный поиск'], 'hasAdmin' => true],
+            ['data' => ['name' => 'disk', 'section' => 'Файловое хранилище'], 'hasAdmin' => true],
+        ];
+
+        $adminPermissions = [];
+        foreach ($permissions as $permission) {
+            $createdPermission = Permission::firstOrCreate($permission['data']);
+            if ($createdPermission && ($permission['hasAdmin'] ?? false)) {
+                $adminPermissions[] = $createdPermission;
+            }
+        }
 
         $role = Role::firstOrCreate(['name' => 'Администратор']);
-        $role->givePermissionTo(Permission::all());
+        $role->givePermissionTo($adminPermissions);
     }
 }

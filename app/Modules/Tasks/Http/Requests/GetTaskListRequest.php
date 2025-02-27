@@ -3,6 +3,7 @@
 namespace App\Modules\Tasks\Http\Requests;
 
 use App\Core\Http\Requests\TransformableRequest;
+use App\Models\User;
 use App\Modules\Tasks\Dto\Request\List\CriteriaDto;
 
 class GetTaskListRequest extends TransformableRequest
@@ -45,7 +46,12 @@ class GetTaskListRequest extends TransformableRequest
 
     protected function prepareForValidation(): void
     {
-        $responsibleId = ($this->filter['iAmResponsible'] ?? null) === 'true' ? $this->user()->id : null;
+        /** @var User $user */
+        $user = $this->user();
+        $responsibleId = ($this->filter['iAmResponsible'] ?? null) === 'true' ? $user->id : null;
+        if ($user->hasAnyPermission(['task.accessOnlyMy'])) {
+            $responsibleId = $user->id;
+        }
         $authorId = ($this->filter['iAmAuthor'] ?? null) === 'true' ? $this->user()->id : null;
         $this->merge([
             'filter' => array_merge($this->filter ?? [], [

@@ -2,6 +2,7 @@
 
 namespace App\Http;
 
+use App\Http\Middleware\AccessToTask;
 use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\ClientProcessMiddleware;
@@ -89,5 +90,6 @@ class Kernel extends HttpKernel
         'throttle' => ThrottleRequests::class,
         'verified' => EnsureEmailIsVerified::class,
         'auth.check' => CheckUser::class,
+        'access-to-task' => AccessToTask::class,
     ];
 }

@@ -10,6 +10,8 @@ use App\Source\AmoCrm\Dto\CreateContactDto;
 use App\Source\AmoCrm\Dto\CreateLeadDto;
 use App\Source\AmoCrm\Dto\CreateNoteDto;
 use App\Source\AmoCrm\Dto\CreateTaskDto;
+use App\Source\Telegram\TelegramSource;
+use Carbon\Carbon;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
 use Illuminate\Support\Collection;
@@ -31,10 +33,37 @@ class AmoCrmSource
     /** @var string|null Долгосрочный ключ */
     private ?string $token;
 
+    private ?string $telegramChatId = null;
+    private const MAX_REQUEST_RATE = 1;
+
+    private const PROXY = [
+        'http://user185452:uvcoag@188.64.140.228:2683',
+        'http://user185452:uvcoag@31.222.243.57:2683',
+        'http://user185452:uvcoag@188.95.71.74:2683',
+        'http://user185452:uvcoag@185.202.106.179:2683',
+        'http://user185452:uvcoag@195.18.26.27:2683',
+        'http://user185452:uvcoag@193.3.18.36:2683',
+        'http://user185452:uvcoag@188.64.140.41:2683',
+        'http://user185452:uvcoag@185.202.106.33:2683',
+        'http://user185452:uvcoag@193.56.185.251:2683',
+        'http://user185452:uvcoag@193.56.185.193:2683',
+        'http://user185452:uvcoag@185.202.106.60:2683',
+        'http://user185452:uvcoag@2.59.48.135:2683',
+        'http://user185452:uvcoag@193.56.185.244:2683',
+        'http://user185452:uvcoag@31.222.243.104:2683',
+        'http://user185452:uvcoag@85.235.81.192:2683',
+        'http://user185452:uvcoag@192.109.97.87:2683',
+        'http://user185452:uvcoag@91.241.180.135:2683',
+        'http://user185452:uvcoag@2.59.48.219:2683',
+        'http://user185452:uvcoag@185.202.106.109:2683',
+        'http://user185452:uvcoag@185.202.106.229:2683',
+    ];
+
     public function __construct()
     {
         $this->domain = Setting::getSetting('AMO_CRM_URL');
         $this->token = Setting::getSetting('AMO_CRM_TOKEN');
+        $this->telegramChatId = env('ADMIN_TG_ID', null);
     }
 
     /**
@@ -50,53 +79,6 @@ class AmoCrmSource
             '/api/v4/leads',
             $query
         );
-    }
-
-    /**
-     * Отправить GET-запрос
-     *
-     * @param string     $url
-     * @param array|null $query
-     * @param bool       $withBearer
-     *
-     * @return mixed|null
-     */
-    protected
-    function sendGetRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
-    {
-        $client = new Client();
-
-        $data = [];
-        if ($withBearer) {
-            $data['headers'] = [
-                'Authorization' => 'Bearer ' . $this->token,
-            ];
-        }
-        if (!empty($query)) {
-            $data['query'] = $query;
-        }
-
-        try {
-            $response = $client->get($this->domain . $url, $data)->getBody()->getContents();
-            return empty($response) ? null : json_decode($response);
-        } catch (RequestException $exception) {
-            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
-                'url' => $this->domain . $url,
-                'query' => $query,
-                'withBearer' => $withBearer,
-                'exception' => $exception,
-                'content' => $exception->getResponse()->getBody()->getContents(),
-            ]);
-            return null;
-        } catch (Throwable $exception) {
-            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
-                'url' => $this->domain . $url,
-                'query' => $query,
-                'withBearer' => $withBearer,
-                'exception' => $exception,
-            ]);
-            return null;
-        }
     }
 
     /**
@@ -150,52 +132,6 @@ class AmoCrmSource
                 ]
             ],
         );
-    }
-
-    /**
-     * Отправить POST-запрос
-     *
-     * @param string     $url
-     * @param array|null $query
-     * @param bool       $withBearer
-     *
-     * @return mixed|null
-     */
-    protected function sendPostRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
-    {
-        $client = new Client();
-
-        $data = [];
-        if ($withBearer) {
-            $data['headers'] = [
-                'Authorization' => 'Bearer ' . $this->token,
-            ];
-        }
-        if (!empty($query)) {
-            $data['json'] = $query;
-        }
-
-        try {
-            $response = $client->post($this->domain . $url, $data)->getBody()->getContents();
-            return empty($response) ? null : json_decode($response);
-        } catch (RequestException $exception) {
-            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
-                'url' => $this->domain . $url,
-                'query' => $query,
-                'withBearer' => $withBearer,
-                'exception' => $exception,
-                'content' => $exception->getResponse()->getBody()->getContents(),
-            ]);
-            return null;
-        } catch (Throwable $exception) {
-            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, [
-                'url' => $this->domain . $url,
-                'query' => $query,
-                'withBearer' => $withBearer,
-                'exception' => $exception,
-            ]);
-            return null;
-        }
     }
 
     /**
@@ -710,5 +646,120 @@ class AmoCrmSource
             'responsible_user_id' => $contact->responsible_user_id
         ]]);
         return $id;
+    }
+
+    /**
+     * Отправить GET-запрос
+     *
+     * @param string     $url
+     * @param array|null $query
+     * @param bool       $withBearer
+     *
+     * @return mixed|null
+     */
+    protected
+    function sendGetRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
+    {
+        $client = new Client();
+        $data = $this->getDefaultData('GET', $query, $withBearer);
+        try {
+            $this->checkLastRequest();
+            $response = $client->get($this->domain . $url, $data)->getBody()->getContents();
+            return empty($response) ? null : json_decode($response);
+        } catch (RequestException|Throwable $exception) {
+            $this->fail($exception, $this->domain . $url, $query);
+            return null;
+        }
+    }
+
+    /**
+     * Отправить POST-запрос
+     *
+     * @param string     $url
+     * @param array|null $query
+     * @param bool       $withBearer
+     *
+     * @return mixed|null
+     */
+    protected function sendPostRequests(string $url, ?array $query = null, bool $withBearer = true): mixed
+    {
+        $client = new Client();
+        $data = $this->getDefaultData('POST', $query, $withBearer);
+        try {
+            $this->checkLastRequest();
+            $response = $client->post($this->domain . $url, $data)->getBody()->getContents();
+            return empty($response) ? null : json_decode($response);
+        } catch (RequestException|Throwable $exception) {
+            $this->fail($exception, $this->domain . $url, $query);
+            return null;
+        }
+    }
+
+    /**
+     * @param string     $method
+     * @param array|null $query
+     * @param bool       $withBearer
+     *
+     * @return array
+     */
+    private function getDefaultData(string $method, ?array $query = null, bool $withBearer = true): array
+    {
+        $data = ['proxy' => $this->getProxy()];
+        if ($withBearer) {
+            $data['headers'] = [
+                'Authorization' => 'Bearer ' . $this->token,
+            ];
+        }
+        if (!empty($query)) {
+            $data[($method === 'POST' ? 'json' : 'query')] = $query;
+        }
+        return $data;
+    }
+
+    /**
+     * @return string
+     */
+    private function getProxy(): string
+    {
+        return self::PROXY[rand(0, count(self::PROXY) - 1)];
+    }
+
+    /**
+     * @return void
+     */
+    private function checkLastRequest(): void
+    {
+        $lastRequestDateTime = Cache::get('AMO_LAST_REQUEST');
+        if (!empty($lastRequestDateTime) && ($lastRequestDateTime->diffInSeconds(Carbon::now()) < self::MAX_REQUEST_RATE)) {
+            sleep(self::MAX_REQUEST_RATE);
+        }
+        Cache::put('AMO_LAST_REQUEST', Carbon::now());
+    }
+
+    /**
+     * Обработать ошибку обращения в АМО
+     *
+     * @param RequestException|Throwable $exception
+     * @param string                     $url
+     * @param array|null                 $query
+     *
+     * @return void
+     */
+    private function fail(RequestException|Throwable $exception, string $url, array|null $query): void
+    {
+        $data = ['url' => $url, 'query' => $query];
+        if ($exception instanceof RequestException) {
+            $data['content'] = $exception->getResponse()->getBody()->getContents();
+            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getResponse()->getStatusCode() . PHP_EOL, $data);
+            Log::error($exception->getMessage() . PHP_EOL);
+            if ($this->telegramChatId) {
+                TelegramSource::send(
+                    $this->telegramChatId,
+                    'AMO CRM: ' . $exception->getResponse()->getStatusCode()
+                );
+            }
+        } else {
+            Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, $data);
+        }
     }
 }

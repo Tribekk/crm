@@ -8,6 +8,16 @@
           placeholder="Введите наименование"
         />
       </div>
+      <div v-if="!!deal.paidFor" class="col-span-1 text-gray-400">Дата оплаты *</div>
+      <div v-if="!!deal.paidFor" class="col-span-2">
+        <yo-date-picker
+          v-model="deal.paidFor"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+          :disabled="true"
+        />
+      </div>
       <div v-if="!!deal.note" class="col-span-1 text-gray-400">Примечание</div>
       <div v-if="!!deal.note" class="col-span-2">
         <span class="text-sm text-gray-400">{{ deal.note }}</span>

@@ -35,41 +35,7 @@ class LeadCommentSyncService
         if (empty($this->deal)) {
             return;
         }
-        Log::channel('lead-sync')->info('Запрос примечаний для лида ' . $this->leadId);
-        $this->fromLead();
         $this->fromNote();
-    }
-
-    /**
-     * @return void
-     */
-    private function fromLead(): void
-    {
-        $response = $this->source->getLeadById($this->leadId);
-        $comments = AmoCrmSyncHelper::getFieldValues($response, 'Примечание');
-        if ($comments->isEmpty()) {
-            return;
-        }
-        foreach ($comments as $comment) {
-            $value = collect($comment->values ?? [])->first();
-            if (empty($value->value ?? null)) {
-                continue;
-            }
-            $comment = $this->deal->comments()->where('user_id', $this->deal->responsible_user_id)
-                ->where('message', $value->value)
-                ->first();
-            if ($comment) {
-                continue;
-            }
-            CrmComment::create([
-                'user_id' => $this->deal->responsible_user_id,
-                'created_by' => $this->deal->responsible_user_id,
-                'updated_by' => $this->deal->responsible_user_id,
-                'message' => $value->value,
-                'commentable_type' => CrmDeal::class,
-                'commentable_id' => $this->deal->id,
-            ]);
-        }
     }
 
     /**
@@ -78,6 +44,7 @@ class LeadCommentSyncService
     private function fromNote(): void
     {
         $comments = $this->source->getNotes('leads', $this->deal->amo_crm_id, 'common');
+        Log::channel('lead-sync')->info('Запрос примечаний для лида ' . $this->leadId . ': ' . count($comments));
         foreach ($comments as $item) {
             $updatedAt = $item->updated_at ? Carbon::parse($item->updated_at) : Carbon::now();
             $createdAt = $item->created_at ? Carbon::parse($item->created_at) : Carbon::now();

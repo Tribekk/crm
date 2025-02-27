@@ -7,15 +7,15 @@ use App\Crm\Enums\AmoCrmMapper;
 use App\Crm\Enums\BoardType;
 use App\Crm\Enums\DealClientType;
 use App\Crm\Enums\DealCustomerType;
+use App\Crm\Enums\DealProductType;
 use App\Crm\Enums\DealSourceChannel;
 use App\Crm\Enums\DealSourceType;
 use App\Crm\Models\CrmBoard;
+use App\Crm\Models\CrmComment;
 use App\Crm\Models\CrmDeal;
 use App\Crm\Models\CrmDealCommission;
 use App\Enums\UserTypeEnum;
 use App\Helper\FormatterHelper;
-use App\Jobs\LeadSync\LeadCommentSyncJob;
-use App\Jobs\LeadSync\LeadTaskSyncJob;
 use App\Models\Department;
 use App\Models\User;
 use App\Source\AmoCrm\AmoCrmSource;
@@ -57,7 +57,10 @@ class LeadSyncService
         $page = 1;
         do {
             $response = $this->source->getLeads([
-                'filter' => ['created_at' => ['from' => $this->from->timestamp, 'to' => $this->to->timestamp]],
+                'filter' => [
+                    'created_at' => ['from' => $this->from->timestamp, 'to' => $this->to->timestamp],
+                    'pipeline_id' => [3965530, 3966382],
+                ],
                 'order' => ['created_at' => ['desc']],
                 'page' => $page
             ]);
@@ -90,12 +93,22 @@ class LeadSyncService
 
             /** @var CrmDeal $deal */
             $deal = CrmDeal::where('amo_crm_id', $dto->amo_crm_id)->first();
+
             if (!$deal) {
                 $deal = new CrmDeal();
                 $deal->customer_type = $dto->customer_type;
             } elseif ($this->isEqual($deal, $dto)) {
-                LeadCommentSyncJob::dispatch($dto);
-                LeadTaskSyncJob::dispatch($dto);
+//                LeadCommentSyncJob::dispatch($dto);
+//                LeadTaskSyncJob::dispatch($dto);
+                if ($dto->paid_for && ($dto->paid_for->diffInDays(Carbon::now()) > 5)) {
+                    Log::channel('lead-sync')->info('Лид ' . $dto->amo_crm_id
+                        . ' закрыт ' . $dto->paid_for->format('d.m.Y')
+                        . ' - пропускаем'
+                    );
+                    continue;
+                }
+                (new LeadCommentSyncService($dto->amo_crm_id))->start();
+                (new LeadTaskSyncService($dto->amo_crm_id))->start();
                 continue;
             }
 
@@ -129,28 +142,18 @@ class LeadSyncService
             try {
                 $deal->save();
             } catch (Exception $exception) {
-                // Log::channel('lead-sync')->channel('lead-sync')->error($exception->getMessage(), ['exception' => $exception]);
-                // Log::channel('lead-sync')->error('EXCEPTION: ' . $lead->id, [
-//                    'lead' => $lead,
-//                    'deal' => $deal,
-//                    'dto' => $dto,
-//                ]);
                 continue;
             }
 
-            // Log::channel('lead-sync')->info('SAVED: ' . $lead->id);
+            $this->saveCommission($deal, $dto);
+            $this->saveComments($deal, $dto);
 
-            $commission = $deal->commission;
-            if (!$commission) {
-                $commission = CrmDealCommission::create([
-                    'deal_id' => $deal->id
-                ]);
-            }
-            $commission->budget_company = $dto->price;
-            $commission->save();
+            Log::channel('lead-sync')->info('Лид ' . $dto->amo_crm_id . ' сохранён');
 
-            LeadCommentSyncJob::dispatch($dto);
-            LeadTaskSyncJob::dispatch($dto);
+//            LeadCommentSyncJob::dispatch($dto);
+//            LeadTaskSyncJob::dispatch($dto);
+            (new LeadCommentSyncService($dto->amo_crm_id))->start();
+            (new LeadTaskSyncService($dto->amo_crm_id))->start();
         }
     }
 
@@ -162,18 +165,10 @@ class LeadSyncService
      */
     private function toLeadDto(mixed $lead): LeadDto|null
     {
-        // База-Лиды не переносим вообще
-        if ($lead->pipeline_id === 7350194) {
-            return null;
-        }
-
-        // Log::channel('lead-sync')->info('GO: ' . $lead->id);
-
         $updatedAt = $lead->updated_at ? Carbon::parse($lead->updated_at) : Carbon::now();
         $createdAt = $lead->created_at ? Carbon::parse($lead->created_at) : Carbon::now();
         $responsibleUser = AmoCrmSyncHelper::getOrCreateUser($lead->responsible_user_id);
         if (!$responsibleUser) {
-            // Log::channel('lead-sync')->info('EMPTY RESPONSIBLE USER: ' . $lead->id);
             return null;
         }
 
@@ -181,7 +176,6 @@ class LeadSyncService
         $board = $this->getOrCreateBoard($lead->pipeline_id);
         $status = AmoCrmMapper::getStatus($board->type, $lead->status_id);
         if (is_null($status)) {
-            // Log::channel('lead-sync')->info('EMPTY STATUS: ' . $lead->id);
             return null;
         }
         $boardType = ($status instanceof ActiveClientState) ? BoardType::ACTIVE_CLIENTS : BoardType::INACTIVE_CLIENTS;
@@ -202,10 +196,10 @@ class LeadSyncService
         $dto->credit_sum = AmoCrmSyncHelper::getFieldValue($lead, 'Сумма кредита');
         $dto->product_type = $this->getProductType($lead);
         $dto->source_type = $this->getSourceType($lead);
-        if ($dto->source_type === DealSourceType::ENTRY->value) {
+        if ($dto->source_type === DealSourceType::ENTRY) {
             $dto->source_channel = $lead->created_by === 0
-                ? DealSourceChannel::ROBOT->value
-                : DealSourceChannel::MANAGER->value;
+                ? DealSourceChannel::ROBOT
+                : DealSourceChannel::MANAGER;
         }
         $dto->state = $status->value;
         if ($dto->state === ActiveClientState::PAID->value) {
@@ -224,6 +218,7 @@ class LeadSyncService
         $dto->amo_crm_updated_at = $updatedAt;
         $dto->note = AmoCrmSyncHelper::getFieldValue($lead, 'Данные опросника') ?? null;
         $dto->price = $lead->price;
+        $dto->comments = AmoCrmSyncHelper::getFieldValues($lead, 'Примечание')->toArray();
 
         return $dto;
     }
@@ -286,39 +281,34 @@ class LeadSyncService
      *
      * @return string|null
      */
-    private function getClientType($lead): ?string
+    private function getClientType($lead): DealClientType
     {
         $clientType = AmoCrmMapper::getClientType(AmoCrmSyncHelper::getFieldValue($lead, 'Тип клиента'));
         if (!$clientType) {
             $value = AmoCrmSyncHelper::getFieldValue($lead, 'Была оплата?') ?? false;
             $clientType = $value ? DealClientType::PAYMENT_PERFORMED : DealClientType::NEW_CLIENT;
         }
-        return $clientType->value;
+        return $clientType;
     }
 
     /**
      * @param $lead
      *
-     * @return string|null
+     * @return DealProductType|null
      */
-    private function getProductType($lead): ?string
+    private function getProductType($lead): ?DealProductType
     {
-        $productType = AmoCrmMapper::getProductType(AmoCrmSyncHelper::getFieldValue($lead, 'Вид БГ'));
-        return $productType?->value;
+        return AmoCrmMapper::getProductType(AmoCrmSyncHelper::getFieldValue($lead, 'Вид БГ'));
     }
 
     /**
      * @param $lead
      *
-     * @return string|null
+     * @return DealSourceType|null
      */
-    private function getSourceType($lead): ?string
+    private function getSourceType($lead): ?DealSourceType
     {
-        $sourceType = AmoCrmMapper::getSourceType(AmoCrmSyncHelper::getFieldValue($lead, 'Источник'));
-        if (!$sourceType) {
-            return null;
-        }
-        return $sourceType->value ?? null;
+        return AmoCrmMapper::getSourceType(AmoCrmSyncHelper::getFieldValue($lead, 'Источник'));
     }
 
     /**
@@ -375,5 +365,58 @@ class LeadSyncService
             $department->save();
         }
         return $department->id;
+    }
+
+    /**
+     * Комиссия
+     *
+     * @param CrmDeal $deal
+     * @param LeadDto $dto
+     *
+     * @return void
+     */
+    private function saveCommission(CrmDeal $deal, LeadDto $dto): void
+    {
+        $commission = $deal->commission;
+        if (!$commission) {
+            $commission = CrmDealCommission::create([
+                'deal_id' => $deal->id
+            ]);
+        }
+        $commission->budget_company = $dto->price;
+        $commission->save();
+    }
+
+    /**
+     * @param CrmDeal $deal
+     * @param LeadDto $dto
+     *
+     * @return void
+     */
+    private function saveComments(CrmDeal $deal, LeadDto $dto): void
+    {
+        if (empty($dto->comments)) {
+            return;
+        }
+        foreach ($dto->comments as $comment) {
+            $value = collect($comment->values ?? [])->first();
+            if (empty($value->value ?? null)) {
+                continue;
+            }
+            $comment = $deal->comments()->where('user_id', $deal->responsible_user_id)
+                ->where('message', $value->value)
+                ->first();
+            if ($comment) {
+                continue;
+            }
+            CrmComment::create([
+                'user_id' => $deal->responsible_user_id,
+                'created_by' => $deal->responsible_user_id,
+                'updated_by' => $deal->responsible_user_id,
+                'message' => $value->value,
+                'commentable_type' => CrmDeal::class,
+                'commentable_id' => $deal->id,
+            ]);
+        }
     }
 }

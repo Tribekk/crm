@@ -34,7 +34,7 @@ class AmoCrmSource
     private ?string $token;
 
     private ?string $telegramChatId = null;
-    private const MAX_REQUEST_RATE = 2;
+    private const MAX_REQUEST_RATE = 1;
 
     private const PROXY = [
         'http://user185452:uvcoag@188.64.140.228:2683',

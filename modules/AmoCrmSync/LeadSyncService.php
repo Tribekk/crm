@@ -327,7 +327,17 @@ class LeadSyncService
             return $user->id;
         }
         $name = FormatterHelper::getFioClient($value);
-        $user = User::where('last_name', $name['lastName'])->where('first_name', $name['firstName'])->first();
+        $user = User::where('last_name', 'ilike', "%{$name['lastName']}%")
+            ->where('first_name', 'ilike', "%{$name['firstName']}%")
+            ->first();
+        if ($user) {
+            return $user->id;
+        }
+
+        $user = User::where('fio', 'ilike', "%{$value}%")
+            ->orWhere('fio', 'ilike', "%{$name['lastName']} {$name['firstName']}%")
+            ->orWhere('fio', 'ilike', "%{$name['firstName']} {$name['lastName']}%")
+            ->first();
         if ($user) {
             return $user->id;
         }
@@ -341,9 +351,6 @@ class LeadSyncService
         $user->type = UserTypeEnum::TYPE_EMPLOYEE;
         $user->password = Hash::make('pHl?k9U1!f4A');
         $user->save();
-        // Log::channel('lead-sync')->info('NEW MANAGER' . PHP_EOL, [
-//            'user' => $user
-//        ]);
         return $user->id;
     }
 

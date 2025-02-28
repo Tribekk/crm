@@ -21,8 +21,25 @@ enum WidgetEnum: string implements PlainValuesInterface
     case STATISTICS_ACTIVE_STATUSES = 'statisticsActiveStatuses';
     case STATISTICS_ACTIVE_SOURCES = 'statisticsActiveSources';
     case STATISTICS_ACTIVE_CREATED_MANAGERS = 'statisticsActiveCreatedManagers';
-
     case STATISTICS_ACTIVE_PAID_MANAGERS = 'statisticsActivePaidManagers';
     case STATISTICS_TASK_ANALYTICS = 'statisticsTaskAnalytics';
     case STATISTICS_TASK_TYPES = 'statisticsTaskTypes';
+
+    /**
+     * Размеры виджетов
+     *
+     * @return int
+     */
+    public function getSize(): int
+    {
+        return match ($this) {
+            WidgetEnum::DASHBOARD_STATUSES => 100,
+            WidgetEnum::STATISTICS_ACTIVE_STATUSES => 50,
+            WidgetEnum::STATISTICS_ACTIVE_SOURCES => 50,
+            WidgetEnum::STATISTICS_ACTIVE_CREATED_MANAGERS => 50,
+            WidgetEnum::STATISTICS_ACTIVE_PAID_MANAGERS => 50,
+            WidgetEnum::STATISTICS_TASK_ANALYTICS => 50,
+            WidgetEnum::STATISTICS_TASK_TYPES => 50,
+        };
+    }
 }

@@ -1,9 +1,12 @@
 export default {
   setNotifications(state, notifications) {
-    state.notifications = notifications;
+    state.notifications = notifications
   },
   setDepartmentId(state, departmentId) {
-    state.departmentId = departmentId;
+    state.departmentId = departmentId
+  },
+  setWidgets(state, widgets) {
+    state.widgets = widgets
   },
   fillUser(state, user) {
     state.id = user.id;

@@ -2,7 +2,10 @@
   <div class="content">
     <div class="flex justify-space-between mb-4">
       <div>
-        <h1 class="inline-block vertical-align-middle">Финансово консалтинговый центр</h1>
+        <h1 class="inline-block vertical-align-middle flex items-center">
+          Финансово консалтинговый центр
+          <widgets-setting class="ml-4" />
+        </h1>
       </div>
     </div>
     <div class="row form-group items-center my-4">
@@ -43,18 +46,20 @@ import moment from "moment";
 import DateAwesomeRange from "@/js/api/components/DateAwesomeRange.vue";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import UserSelect from "@app/components/_ui/UserSelect.vue";
-import DashboardStatuses from "@app/modules/CRM/Desktop/DashboardStatuses.vue";
-import StatisticsActiveStatuses from "@app/modules/CRM/Desktop/StatisticsActiveStatuses.vue";
-import StatisticsActiveSources from "@app/modules/CRM/Desktop/StatisticsActiveSources.vue";
-import StatisticsActiveCreatedManagers from "@app/modules/CRM/Desktop/StatisticsActiveCreatedManagers.vue";
-import StatisticsActivePaidManagers from "@app/modules/CRM/Desktop/StatisticsActivePaidManagers.vue";
-import StatisticsTaskAnalytics from "@app/modules/CRM/Desktop/StatisticsTaskAnalytics.vue";
-import StatisticsTaskTypes from "@app/modules/CRM/Desktop/StatisticsTaskTypes.vue";
+import DashboardStatuses from "@app/modules/CRM/Desktop/Widgets/DashboardStatuses.vue";
+import StatisticsActiveStatuses from "@app/modules/CRM/Desktop/Widgets/StatisticsActiveStatuses.vue";
+import StatisticsActiveSources from "@app/modules/CRM/Desktop/Widgets/StatisticsActiveSources.vue";
+import StatisticsActiveCreatedManagers from "@app/modules/CRM/Desktop/Widgets/StatisticsActiveCreatedManagers.vue";
+import StatisticsActivePaidManagers from "@app/modules/CRM/Desktop/Widgets/StatisticsActivePaidManagers.vue";
+import StatisticsTaskAnalytics from "@app/modules/CRM/Desktop/Widgets/StatisticsTaskAnalytics.vue";
+import StatisticsTaskTypes from "@app/modules/CRM/Desktop/Widgets/StatisticsTaskTypes.vue";
 import {mapGetters} from "vuex";
+import WidgetsSetting from "@app/modules/CRM/Desktop/WidgetsSetting.vue";
 
 export default {
   name: "Index",
   components: {
+    WidgetsSetting,
     StatisticsActivePaidManagers,
     StatisticsActiveCreatedManagers,
     StatisticsActiveSources,

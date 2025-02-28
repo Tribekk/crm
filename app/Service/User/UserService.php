@@ -6,12 +6,14 @@ namespace App\Service\User;
 
 use App\Enums\BidStatusEnum;
 use App\Enums\UserTypeEnum;
+use App\Enums\WidgetEnum;
 use App\Helper\FormatterHelper;
 use App\Helper\Helper;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Dto\User\AttachToDepartmentDto;
 use App\Models\User;
 use App\Models\User\UserMailSetting;
+use App\Models\User\UserWidget;
 use App\Repository\Entity\EntityRepository;
 use App\Service\User\DTO\CreateUser;
 use App\Service\User\DTO\UpdateUser;
@@ -179,5 +181,35 @@ class UserService
     {
         $user->department_id = $dto->department_id;
         $user->save();
+    }
+
+    /**
+     * Включить/отключить виджет для пользователя
+     *
+     * @param User   $user
+     * @param string $widget
+     *
+     * @return void
+     */
+    public function toggleWidget(User $user, string $name): void
+    {
+        $widget = UserWidget::where('user_id', $user->id)
+            ->where('widget', $name)
+            ->first();
+        if ($widget) {
+            $widget->delete();
+            return;
+        }
+        $widgetEnum = WidgetEnum::tryFrom($name);
+        if (!$widgetEnum) {
+            return;
+        }
+        $count = count(UserWidget::where('user_id', $user->id)->get());
+        UserWidget::create([
+            'user_id' => $user->id,
+            'widget' => $name,
+            'size' => $widgetEnum->getSize(),
+            'priority' => $count
+        ]);
     }
 }

@@ -1,12 +1,11 @@
 <?php
 
-namespace App\Modules\Analytics\Repository\Desktop;
+namespace App\Modules\Analytics\Repository\Widgets;
 
-use App\Crm\Enums\DealSourceType;
 use App\Modules\Analytics\Dto\FilterDTO;
 use Illuminate\Support\Facades\DB;
 
-class SingleBoardGroupBySourcesRepository extends AbstractSingleBoardRepository
+class SingleBoardGroupByStatusesRepository extends AbstractSingleBoardRepository
 {
     /**
      * @param FilterDTO $filter
@@ -21,7 +20,7 @@ class SingleBoardGroupBySourcesRepository extends AbstractSingleBoardRepository
         $select = "SELECT COUNT(*) as count,
                 SUM(exec_sum + credit_sum) as sum,
                 SUM(crm_deal_commissions.budget_company) budget_company,
-                source_type as source
+                state
             FROM crm_deals
             LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             WHERE crm_deals.created_at >= :from AND crm_deals.created_at <= :to AND crm_deals.board_id = :boardId ";
@@ -29,7 +28,7 @@ class SingleBoardGroupBySourcesRepository extends AbstractSingleBoardRepository
             $managers = $filter->getImplodeManagers();
             $select .= "AND crm_deals.manager_user_id IN ($managers)";
         }
-        $select .= "GROUP BY source_type";
+        $select .= "GROUP BY state";
 
         return $this->prepare(
             DB::select($select, [
@@ -47,17 +46,17 @@ class SingleBoardGroupBySourcesRepository extends AbstractSingleBoardRepository
      */
     private function prepare(array $result): array
     {
-        $groupsResult = collect($result)->filter(fn($item) => !empty($item->source))->groupBy('source');
+        $groupsResult = collect($result)->filter(fn($item) => !empty($item->state))->groupBy('state');
         $result = [];
-        foreach (DealSourceType::plain() as $source) {
+        foreach ($this->board->type->getStates() as $state) {
             $data = [
-                'source' => $source,
-                'source_title' => DealSourceType::from($source)->getTitle(),
+                'state' => $state->value,
+                'state_title' => $this->board->type->getStateTitle($state->value),
                 'count' => 0,
                 'sum' => 0,
                 'budget_company' => 0,
             ];
-            if (!empty($value = $groupsResult[$source][0] ?? null)) {
+            if (!empty($value = $groupsResult[$state->value][0] ?? null)) {
                 $data['count'] = $value->count;
                 $data['sum'] = $value->sum;
                 $data['budget_company'] = $value->budget_company;

@@ -128,6 +128,7 @@ import DateRange from "@app/components/_ui/DateRange.vue";
 import moment from "moment";
 import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
+import {TaskStatus} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "Deals",
@@ -194,6 +195,10 @@ export default {
         paid_for: {label: 'Сделка оплачена', value: 'paid_for', type: 'date-range'},
         task_closed_at: {label: 'Задача закрыта', value: 'task_closed_at', type: 'date-range'},
         task_author: {label: 'Менеджер по задаче', value: 'task_author', type: 'multiselect', options: []},
+        task_responsible: {label: 'Исполнитель по задаче', value: 'task_responsible', type: 'multiselect', options: []},
+        task_statuses: {label: 'Статусы задач', value: 'task_statuses', type: 'multiselect', options: Object.values(TaskStatus).map(item => {
+          return {label: item.title, value: item.id};
+        })},
       },
       columns: [
         {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
@@ -406,6 +411,9 @@ export default {
         return {label: state.fio, value: state.id};
       });
       this.filterList.task_author.options = result.map(state => {
+        return {label: state.fio, value: state.id};
+      });
+      this.filterList.task_responsible.options = result.map(state => {
         return {label: state.fio, value: state.id};
       });
     },

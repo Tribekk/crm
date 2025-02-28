@@ -49,7 +49,7 @@
 
 import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import _ from "lodash";
-import ApiAnalytics from "@/js/api/Analytics/Analytics";
+import ApiWidgets from "@/js/api/Analytics/Widgets";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 
 export default {
@@ -78,7 +78,7 @@ export default {
       this.debounce();
     },
     async getStatistics() {
-      this.data = await ApiAnalytics.getActiveClientsPaidManagersStatistics(this.filter);
+      this.data = await ApiWidgets.getActiveClientsPaidManagersStatistics(this.filter);
     },
     getRouteLink(query = {}) {
       const period = PeriodsEnum.from(this.filter.period.type);

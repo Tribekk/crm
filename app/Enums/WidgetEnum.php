@@ -24,6 +24,7 @@ enum WidgetEnum: string implements PlainValuesInterface
     case STATISTICS_ACTIVE_PAID_MANAGERS = 'statisticsActivePaidManagers';
     case STATISTICS_TASK_ANALYTICS = 'statisticsTaskAnalytics';
     case STATISTICS_TASK_TYPES = 'statisticsTaskTypes';
+    case ANALYST_WORKLOAD = 'analystWorkload';
 
     /**
      * Размеры виджетов
@@ -40,6 +41,7 @@ enum WidgetEnum: string implements PlainValuesInterface
             WidgetEnum::STATISTICS_ACTIVE_PAID_MANAGERS => 50,
             WidgetEnum::STATISTICS_TASK_ANALYTICS => 50,
             WidgetEnum::STATISTICS_TASK_TYPES => 50,
+            WidgetEnum::ANALYST_WORKLOAD => 50,
         };
     }
 }

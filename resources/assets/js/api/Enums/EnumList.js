@@ -94,6 +94,7 @@ class WidgetEnum extends AbstractEnum {
   static STATISTICS_ACTIVE_PAID_MANAGERS = new WidgetEnum('statisticsActivePaidManagers', 'Продажи по менеджерам (клиенты в активной работе)');
   static STATISTICS_TASK_ANALYTICS = new WidgetEnum('statisticsTaskAnalytics', 'Задачи аналитиков');
   static STATISTICS_TASK_TYPES = new WidgetEnum('statisticsTaskTypes', 'Задачи аналитиков (типы)');
+  static ANALYST_WORKLOAD = new WidgetEnum('analystWorkload', 'Нагрузка аналитиков');
 }
 
 export {

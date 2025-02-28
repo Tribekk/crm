@@ -165,10 +165,10 @@ export default {
     },
     filterList() {
       let list = {
-        status: {
+        statuses: {
           label: 'Статус',
-          value: 'status',
-          type: 'select',
+          value: 'statuses',
+          type: 'multiselect',
           options: TaskStatus.forSelect(),
         },
         type: {
@@ -191,6 +191,16 @@ export default {
           value: 'responsible',
           type: 'multiselect',
           options: this.assignableUsers,
+        },
+        hasEstimate: {
+          label: 'Оценка дана',
+          value: 'hasEstimate',
+          type: 'checkbox',
+        },
+        hasPlannedFinishDate: {
+          label: 'Планируемая дата завершения расчитана',
+          value: 'hasPlannedFinishDate',
+          type: 'checkbox',
         },
       }
 
@@ -298,6 +308,11 @@ export default {
     }),
     filterSetByQuery() {
       if (Object.values(this.query).length === 0) return
+      this.createdAtFilter = {
+        from: this.query.from ?? this.createdAtFilter.from,
+        to: this.query.to ?? this.createdAtFilter.to,
+      }
+      // this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
       this.$refs.smartFilter.queryFilter(this.query);
     },
     async loadUsers() {

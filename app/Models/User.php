@@ -57,6 +57,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read Entity|null                    $entity
  * @property-read Department                     $department        Отдел
  * @property-read User                           $curator           Куратор
+ * @property-read Collection<User>               $curatorPeople     Подчиненные куратора
  * @property-read Collection<UserProductionRate> $productionRates   Нормативы выработки
  * @property-read Collection<UserWidget>         $widgets           Виджеты пользователя
  * @property-read UserMailSetting|null           $mailSetting       Данные почты для получения писем
@@ -206,6 +207,11 @@ class User extends Authenticatable
     public function curator(): HasOne
     {
         return $this->hasOne(User::class, 'curator_id', 'id');
+    }
+
+    public function curatorPeople(): HasMany
+    {
+        return $this->hasMany(User::class, 'curator_id', 'id');
     }
 
     public function entity(): HasOne

@@ -53,6 +53,7 @@ import StatisticsActiveCreatedManagers from "@app/modules/CRM/Desktop/Widgets/St
 import StatisticsActivePaidManagers from "@app/modules/CRM/Desktop/Widgets/StatisticsActivePaidManagers.vue";
 import StatisticsTaskAnalytics from "@app/modules/CRM/Desktop/Widgets/StatisticsTaskAnalytics.vue";
 import StatisticsTaskTypes from "@app/modules/CRM/Desktop/Widgets/StatisticsTaskTypes.vue";
+import AnalystWorkload from "@app/modules/CRM/Desktop/Widgets/AnalystWorkload.vue";
 import {mapGetters} from "vuex";
 import WidgetsSetting from "@app/modules/CRM/Desktop/WidgetsSetting.vue";
 
@@ -67,6 +68,7 @@ export default {
     StatisticsTaskAnalytics,
     StatisticsTaskTypes,
     DashboardStatuses,
+    AnalystWorkload,
     UserSelect,
     DateAwesomeRange,
   },

@@ -1,7 +1,7 @@
 <?php
 
 use App\Modules\Analytics\Http\Controllers\AnalyticsController;
-use App\Modules\Analytics\Http\Controllers\DesktopController;
+use App\Modules\Analytics\Http\Controllers\WidgetController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
@@ -31,13 +31,14 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/task-efficiency', [AnalyticsController::class, 'getTaskEfficiency'])->name('task-efficiency');
         Route::get('/task-efficiency/report', [AnalyticsController::class, 'getTaskEfficiencyReport'])->name('task-efficiency.report');
     });
-    Route::prefix('desktop')->name('desktop.')->group(function () {
-        Route::get('/boards-statistics', [DesktopController::class, 'getBoardsStatistics'])->name('boards-statistics');
-        Route::get('/active-clients-statistics/statuses', [DesktopController::class, 'getActiveClientsStatusesStatistics'])->name('active-clients-statistics-statuses');
-        Route::get('/active-clients-statistics/sources', [DesktopController::class, 'getActiveClientsSourcesStatistics'])->name('active-clients-statistics-sources');
-        Route::get('/active-clients-statistics/created/managers', [DesktopController::class, 'getActiveClientsCreatedManagersStatistics'])->name('active-clients-created-statistics-managers');
-        Route::get('/active-clients-statistics/paid/managers', [DesktopController::class, 'getActiveClientsPaidManagersStatistics'])->name('active-clients-paid-statistics-managers');
-        Route::get('/executing-tasks/analytics', [DesktopController::class, 'getExecutingTaskAnalyticsStatistics'])->name('executing-task-analytics-statistics');
-        Route::get('/executing-tasks/types', [DesktopController::class, 'getExecutingTaskTypesStatistics'])->name('executing-task-types-statistics');
+    Route::prefix('widget')->name('desktop.')->group(function () {
+        Route::get('/boards-statistics', [WidgetController::class, 'getBoardsStatistics'])->name('boards-statistics');
+        Route::get('/active-clients-statistics/statuses', [WidgetController::class, 'getActiveClientsStatusesStatistics'])->name('active-clients-statistics-statuses');
+        Route::get('/active-clients-statistics/sources', [WidgetController::class, 'getActiveClientsSourcesStatistics'])->name('active-clients-statistics-sources');
+        Route::get('/active-clients-statistics/created/managers', [WidgetController::class, 'getActiveClientsCreatedManagersStatistics'])->name('active-clients-created-statistics-managers');
+        Route::get('/active-clients-statistics/paid/managers', [WidgetController::class, 'getActiveClientsPaidManagersStatistics'])->name('active-clients-paid-statistics-managers');
+        Route::get('/executing-tasks/analytics', [WidgetController::class, 'getExecutingTaskAnalyticsStatistics'])->name('executing-task-analytics-statistics');
+        Route::get('/executing-tasks/types', [WidgetController::class, 'getExecutingTaskTypesStatistics'])->name('executing-task-types-statistics');
+        Route::get('/analyst-workload', [WidgetController::class, 'getAnalystWorkload'])->name('executing-task-types-statistics');
     });
 });

@@ -20,7 +20,7 @@
         <td>
           <a
             target="_blank"
-            :href="link({task_author: item.user_id})"
+            :href="link({task_author: item.user_id, task_statuses: 'FINISHED'})"
             class="text-underline text-black"
           >
             {{ item.deals_count | numberFilter }}
@@ -34,7 +34,7 @@
         <td>
           <a
             target="_blank"
-            :href="link({task_author: item.user_id, states: 'PAID'})"
+            :href="link({task_author: item.user_id, states: 'PAID', task_statuses: 'FINISHED'})"
             class="text-underline text-black"
           >
             {{ item.deals_paid_count | numberFilter }}
@@ -48,7 +48,7 @@
         <td>
           <a
             target="_blank"
-            :href="link({task_author: item.user_id, states_not: 'PAID'})"
+            :href="link({task_author: item.user_id, states_not: 'PAID', task_statuses: 'FINISHED'})"
             class="text-underline text-black"
           >
             {{ item.deals_work_count | numberFilter }}

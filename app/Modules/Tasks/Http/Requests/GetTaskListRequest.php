@@ -13,8 +13,10 @@ class GetTaskListRequest extends TransformableRequest
         return [
             'filter' => ['nullable', 'array'],
             'filter.search' => ['nullable', 'string'],
-            'filter.status' => ['nullable', 'string'],
+            'filter.statuses' => ['nullable', 'array'],
             'filter.closed24' => ['nullable', 'boolean'],
+            'filter.hasEstimate' => ['nullable', 'boolean'],
+            'filter.hasPlannedFinishDate' => ['nullable', 'boolean'],
             'filter.createdAt.from' => ['nullable', 'date'],
             'filter.createdAt.to' => ['nullable', 'date'],
             'filter.startDate.from' => ['nullable', 'date'],
@@ -56,6 +58,8 @@ class GetTaskListRequest extends TransformableRequest
         $this->merge([
             'filter' => array_merge($this->filter ?? [], [
                 'closed24' => ($this->filter['closed24'] ?? null) === 'true',
+                'hasEstimate' => ($this->filter['hasEstimate'] ?? null) === 'true',
+                'hasPlannedFinishDate' => ($this->filter['hasPlannedFinishDate'] ?? null) === 'true',
                 'iAmAuthor' => ($this->filter['iAmAuthor'] ?? null) === 'true',
                 'iAmResponsible' => ($this->filter['iAmResponsible'] ?? null) === 'true',
                 'isActive' => ($this->filter['isActive'] ?? null) === 'true',

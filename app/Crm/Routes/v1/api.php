@@ -1,5 +1,6 @@
 <?php
 
+use App\Crm\Modules\Base\Http\Controllers\AmoEventController;
 use App\Crm\Modules\Base\Http\Controllers\SearchEngineController;
 use App\Crm\Modules\Bid\Http\Controllers\DealBidController;
 use App\Crm\Modules\Boards\Http\Controllers\BoardController;
@@ -10,6 +11,10 @@ use App\Crm\Modules\Document\Http\Controllers\AccountingDocumentController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
+
+    Route::prefix('amo-events')->group(function () {
+        Route::any('/deal', [AmoEventController::class, 'dealAdded'])->name('amo-events.deal-added');
+    });
 
     Route::prefix('search')->group(function () {
         Route::get('/', [SearchEngineController::class, 'index'])->name('crm.search');

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
 
     Route::prefix('amo-events')->group(function () {
-        Route::any('/deal', [AmoEventController::class, 'dealAdded'])->name('amo-events.deal-added');
+        Route::post('/deal', [AmoEventController::class, 'dealAdded'])->name('amo-events.deal-added');
     });
 
     Route::prefix('search')->group(function () {

@@ -11,8 +11,16 @@ use Illuminate\Contracts\Database\Query\Builder;
 
 class DealCommissionService
 {
+    /** @var int Процент менеджера */
     private const MANAGER_PERCENT = 10;
+
+    /** @var int Повышенный процент менеджера */
+    private const MANAGER_INCREASED_PERCENT = 15;
+
+    /** @var int Процент менеджера, если есть выслуга лет */
     private const SENIORITY_MANAGER_PERCENT = 25;
+
+    /** @var int Повышенный процент менеджера, если есть выслуга лет */
     private const SENIORITY_MANAGER_INCREASED_PERCENT = 30;
     private const LEADER_PERCENT = 8;
     private const LEADER_INCREASED_PERCENT = 13;
@@ -90,7 +98,9 @@ class DealCommissionService
     private function getIncomeManager(float $income): float
     {
         if (!($this->deal->manager->is_seniority ?? false)) {
-            return $income * (self::MANAGER_PERCENT / 100);
+            return $this->isIncreasedPercent()
+                ? $income * (self::MANAGER_INCREASED_PERCENT / 100)
+                : $income * (self::MANAGER_PERCENT / 100);
         }
         return $this->isIncreasedPercent()
             ? $income * (self::SENIORITY_MANAGER_INCREASED_PERCENT / 100)

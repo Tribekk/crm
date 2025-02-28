@@ -1,6 +1,5 @@
 <template>
   <div class="content">
-    <task-dashboards/>
     <smart-filter
       ref="smartFilter"
       :disabled="isTaskListLoading"
@@ -135,17 +134,13 @@ import {TaskStatus} from "@/js/api/Enums/EnumList";
 import List from "@app/modules/CRM/Tasks/Pages/List";
 import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth";
 import _ from 'lodash';
-import TaskDashboards from "@app/modules/CRM/Tasks/Pages/_components/TaskDashboards.vue";
 import ApiUserService from "@/js/api/UserService";
 import DateRange from "@app/components/_ui/DateRange.vue";
-import moment from "moment/moment";
-
 
 export default {
   name: "Tasks",
   components: {
     DateRange,
-    TaskDashboards,
     CalendarMonth,
     List, Task, Modal, YoNumberItemsPerPage, YoPagination, SmartFilter, LineLoader, YoButton, NewTask
   },

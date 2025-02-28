@@ -27,27 +27,11 @@
     </div>
 
     <div class="grid grid-cols-2 gap-2 mt-4">
-      <div class="col-span-2">
-        <dashboard-statuses ref="dashboardStatuses" v-bind:filter="filter"/>
-      </div>
-      <div class="col-span-1 mt-4">
-        <statistics-active-statuses ref="statisticsActiveStatuses" v-bind:filter="filter"/>
-      </div>
-      <div class="col-span-1 mt-4">
-        <statistics-active-sources ref="statisticsActiveSources" v-bind:filter="filter"/>
-      </div>
-      <div class="col-span-1 mt-4">
-        <statistics-active-created-managers ref="statisticsActiveCreatedManagers" v-bind:filter="filter"/>
-      </div>
-      <div class="col-span-1 mt-4">
-        <statistics-active-paid-managers ref="statisticsActivePaidManagers" v-bind:filter="filter"/>
-      </div>
-      <div class="col-span-1 mt-4">
-        <statistics-task-analytics ref="statisticsTaskAnalytics" v-bind:filter="filter"/>
-      </div>
-      <div class="col-span-1 mt-4">
-        <statistics-task-types ref="statisticsTaskTypes" v-bind:filter="filter"/>
-      </div>
+      <template v-for="widget in widgets">
+        <div v-if="isShow(widget)" :class="size(widget)">
+          <component :is="widget.name" :ref="widget.name" v-bind:filter="filter" />
+        </div>
+      </template>
     </div>
 
   </div>
@@ -66,6 +50,7 @@ import StatisticsActiveCreatedManagers from "@app/modules/CRM/Desktop/Statistics
 import StatisticsActivePaidManagers from "@app/modules/CRM/Desktop/StatisticsActivePaidManagers.vue";
 import StatisticsTaskAnalytics from "@app/modules/CRM/Desktop/StatisticsTaskAnalytics.vue";
 import StatisticsTaskTypes from "@app/modules/CRM/Desktop/StatisticsTaskTypes.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: "Index",
@@ -79,6 +64,11 @@ export default {
     DashboardStatuses,
     UserSelect,
     DateAwesomeRange,
+  },
+  computed: {
+    ...mapGetters({
+      widgets: 'user/widgets',
+    }),
   },
   filters: {
     priceFilter,
@@ -106,14 +96,17 @@ export default {
   methods: {
     async refresh() {
       this.loading = true;
-      await this.$refs.dashboardStatuses.refresh();
-      await this.$refs.statisticsActiveStatuses.refresh();
-      await this.$refs.statisticsActiveSources.refresh();
-      await this.$refs.statisticsActiveCreatedManagers.refresh();
-      await this.$refs.statisticsActivePaidManagers.refresh();
-      await this.$refs.statisticsTaskAnalytics.refresh();
-      await this.$refs.statisticsTaskTypes.refresh();
+      for (const widget of this.widgets) {
+        const component = this.$refs[widget.name][0] ?? null;
+        if (component) component.refresh()
+      }
       this.loading = false;
+    },
+    isShow(widget) {
+      return this.widgets.includes(widget);
+    },
+    size(widget) {
+      return widget.size === 50 ? 'col-span-1' : 'col-span-2';
     },
     filterChange() {
       localStorage.setItem('crm.desktop.filter', JSON.stringify(this.filter));

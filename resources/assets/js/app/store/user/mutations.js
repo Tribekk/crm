@@ -24,5 +24,6 @@ export default {
     state.logo = user.logo;
     state.departmentId = user.departmentId;
     state.departmentName = user.departmentName;
+    state.widgets = user.widgets;
   },
 }

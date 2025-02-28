@@ -34,7 +34,10 @@ class UserPasswordGenerate extends Command
                 'email' => $user->email,
                 'password' => $password,
             ];
-            $this->line($user->email . ':' . $password);
+            $this->line($user->fio);
+            $this->line($user->email);
+            $this->line($password);
+            $this->newLine();
         }
         Log::info('Сгенерированы новые пароли для пользователей: ' . PHP_EOL, $result);
     }

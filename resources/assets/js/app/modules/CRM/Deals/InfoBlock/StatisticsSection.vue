@@ -14,6 +14,7 @@
           option-key="fio"
           placeholder="Выберите ответственного"
           value-key="id"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -27,6 +28,7 @@
           option-key="title"
           placeholder="Выберите отдел"
           value-key="id"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -42,6 +44,7 @@
           option-key="fio"
           placeholder="Выберите менеджера"
           value-key="id"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -53,6 +56,7 @@
           :list="DealClientType.forSelect()"
           class="col-span-2"
           placeholder="Выберите тип клиента"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -64,6 +68,7 @@
           :list="DealIssuedChannel.forSelect()"
           class="col-span-2"
           placeholder="Выберите канал"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -75,6 +80,7 @@
           :list="DealProfileType.forSelect()"
           class="col-span-2"
           placeholder="Выберите ЛК"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -83,6 +89,7 @@
       <div class="col-span-2">
         <yo-checkbox
           v-model="deal.hasBeenInAnalytics"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Причина отказа</div>
@@ -90,13 +97,14 @@
         <yo-input
           v-model="deal.refusalReason"
           placeholder="Введите причину отказа"
+          :disabled="!isEditable"
         />
       </div>
     </div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Агенты
-        <span v-tooltip="{content:'Добавить агента к сделке'}" class="pointer" @click="addAgent">
+        <span v-if="isEditable" v-tooltip="{content:'Добавить агента к сделке'}" class="pointer" @click="addAgent">
           <i class="pi pi-plus-circle text-lg mr-2"/>
         </span>
       </div>
@@ -115,12 +123,14 @@
               option-key="fio"
               placeholder="Выберите агента"
               value-key="id"
+              :disabled="!isEditable"
             />
           </div>
           <div class="col-span-1 text-gray-400">Комиссия</div>
           <div class="col-span-2">
             <yo-currency-input
               v-model="agent.commission"
+              :disabled="!isEditable"
             />
           </div>
           <div class="col-span-1 text-gray-400">Статус оплаты</div>
@@ -130,25 +140,28 @@
               :list="DealAgentPaymentStatus.forSelect()"
               class="col-span-2"
               placeholder="Выберите статус"
+              :disabled="!isEditable"
             />
           </div>
         </div>
         <div class="col-span-1 text-gray-400"></div>
         <div class="col-span-2 text-right">
-          <span v-if="!agent.removable" v-tooltip="{content:'Удалить агента из сделки'}">
-            <yo-button
-              class-list="btn btn-sm btn-outline-danger"
-              label="Удалить"
-              @click="toggleRemovableAgent(agent)"
-            />
-          </span>
-          <span v-else v-tooltip="{content:'Восстановить агента'}">
-            <yo-button
-              class-list="btn btn-sm btn-outline-danger"
-              label="Восстановить"
-              @click="toggleRemovableAgent(agent)"
-            />
-          </span>
+          <template v-if="isEditable">
+            <span v-if="!agent.removable" v-tooltip="{content:'Удалить агента из сделки'}">
+              <yo-button
+                class-list="btn btn-sm btn-outline-danger"
+                label="Удалить"
+                @click="toggleRemovableAgent(agent)"
+              />
+            </span>
+            <span v-else v-tooltip="{content:'Восстановить агента'}">
+              <yo-button
+                class-list="btn btn-sm btn-outline-danger"
+                label="Восстановить"
+                @click="toggleRemovableAgent(agent)"
+              />
+            </span>
+          </template>
         </div>
       </template>
     </div>
@@ -160,6 +173,7 @@
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.commission.rate"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-2 text-gray-400">Сумма комиссионного вознаграждения</div>
@@ -167,6 +181,7 @@
         <yo-currency-input
           v-model="deal.commission.commission"
           @change="commissionOnChange"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-2 text-gray-400">Статус оплаты кв</div>
@@ -176,6 +191,7 @@
           :list="DealCommissionPaymentStatus.forSelect()"
           class="col-span-2"
           placeholder="Выберите статус"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-2 text-gray-400">Ананас</div>
@@ -183,6 +199,7 @@
         <yo-currency-input
           v-model="deal.commission.budget"
           @change="commissionOnChange"
+          :disabled="!isEditable"
         />
       </div>
       <div class="col-span-2 text-gray-400">Бюджет на компанию</div>
@@ -199,6 +216,7 @@
           format="DD.MM.YYYY"
           placeholder="дд.мм.гггг"
           position="right"
+          :disabled="!isEditable"
         />
       </div>
     </div>
@@ -256,6 +274,9 @@ export default {
       departments: 'departments',
       dealStatistics: 'deal/dealStatistics',
     }),
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
+    },
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
     },

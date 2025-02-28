@@ -3,10 +3,13 @@
     <div class="app-menu__wrapper">
 
       <!-- Поисковик -->
-      <search-engine />
+      <search-engine v-if="$store.getters['user/hasPermission']('search-engine')" />
 
       <!-- Рабочий стол -->
-      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul
+        v-if="$store.getters['user/hasPermission']('desktop.read')"
+        class="app-menu__navigation-list app-menu__navigation-block mt-4"
+      >
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'desktop'}" class="app-menu__navigation-list-item-button flex p-4">
@@ -20,7 +23,7 @@
       </ul>
 
       <!-- CRM -->
-      <ul v-if="hasCrmBoards" class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul v-if="hasCrmBoards && $store.getters['user/hasPermission']('deal.read')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- Сделки -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
@@ -49,7 +52,10 @@
       </ul>
 
       <!-- Мои компании -->
-      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul
+        v-if="$store.getters['user/hasPermission']('company.read')"
+        class="app-menu__navigation-list app-menu__navigation-block mt-4"
+      >
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name: 'crm-companies'}" class="app-menu__navigation-list-item-button flex p-4">
@@ -60,7 +66,7 @@
             </router-link>
           </div>
           <!-- Добавить новую -->
-          <div class="navigation-list-item__menu">
+          <div v-if="$store.getters['user/hasPermission']('company.write')" class="navigation-list-item__menu">
             <ul class="app-menu__navigation-list sub-menu">
               <li class="sub-menu__item">
                 <router-link :to="{name:'crm-new-company'}" class="app-menu__navigation-list-item-button flex p-4">
@@ -75,7 +81,7 @@
       </ul>
 
       <!-- Задачи -->
-      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul v-if="$store.getters['user/hasPermission']('task.read')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'tasks'}" class="app-menu__navigation-list-item-button flex p-4">
@@ -95,7 +101,7 @@
       </ul>
 
       <!-- Файловое хранилище -->
-      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul v-if="$store.getters['user/hasPermission']('disk')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'disk'}" class="app-menu__navigation-list-item-button flex p-4">
@@ -109,7 +115,7 @@
       </ul>
 
       <!-- Документы -->
-      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+      <ul v-if="$store.getters['user/hasPermission']('document.read')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'documents'}" class="app-menu__navigation-list-item-button flex p-4">

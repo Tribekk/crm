@@ -1,6 +1,6 @@
 <template>
   <div class="p-4 mt-2">
-    <div class="flex items-center justify-end w-100 mb-4">
+    <div v-if="isEditable" class="flex items-center justify-end w-100 mb-4">
       <yo-file
         :multiple="true"
         classList="btn btn-sm cursor-pointer btn-primary inline-block mr-2"
@@ -74,6 +74,9 @@ export default {
     ...mapGetters({
       dealAttachments: 'deal/dealAttachments',
     }),
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
+    },
     dealId() {
       return this.$route.params.id
     },

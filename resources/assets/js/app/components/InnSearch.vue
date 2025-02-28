@@ -1,6 +1,6 @@
 <template>
   <span>
-    <inn-input v-model="inn" @input="onInput" />
+    <inn-input v-model="inn" @input="onInput" :disabled="disabled" />
   </span>
 </template>
 
@@ -14,6 +14,10 @@ export default {
     value: {
       type: String,
       required: true,
+    },
+    disabled: {
+      type: Boolean,
+      default: false,
     },
   },
   mounted() {

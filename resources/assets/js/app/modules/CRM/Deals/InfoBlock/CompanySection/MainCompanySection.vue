@@ -27,6 +27,7 @@
       <div class="col-span-2 relative">
         <yo-input
             v-model="deal.company.entity.address"
+            :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Дата регистрации *</div>
@@ -36,21 +37,24 @@
             format="DD.MM.YYYY"
             placeholder="дд.мм.гггг"
             position="right"
+            :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Раб. тел *</div>
-      <div class="col-span-2">
+      <div v-if="$store.getters['user/hasPermission']('company.contact.read')" class="col-span-1 text-gray-400">Раб. тел *</div>
+      <div v-if="$store.getters['user/hasPermission']('company.contact.read')" class="col-span-2">
         <phone-input
             v-model="deal.company.entity.contactPhone"
             placeholder="Введите номер телефона"
+            :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Email *</div>
-      <div class="col-span-2">
+      <div v-if="$store.getters['user/hasPermission']('company.contact.read')" class="col-span-1 text-gray-400">Email *</div>
+      <div v-if="$store.getters['user/hasPermission']('company.contact.read')" class="col-span-2">
         <yo-input
             v-model="deal.company.entity.contactEmail"
             placeholder="Введите email"
             type="email"
+            :disabled="!isEditable"
         />
       </div>
     </div>
@@ -69,6 +73,9 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
     }),
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
+    },
   },
 }
 </script>

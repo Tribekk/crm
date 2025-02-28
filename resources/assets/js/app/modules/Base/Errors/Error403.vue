@@ -1,14 +1,12 @@
 <template>
-  <div class="page-body__component">
-    <div class="page-body-wrapper">
-      <div class="page-head">
-        <div class="page-head_title">
-          <h2>Нет доступа к данной странице</h2>
-        </div>
+  <div class="content">
+    <div class="flex justify-space-between">
+      <div>
+        <h1 class="inline-block vertical-align-middle">Нет доступа</h1>
       </div>
-      <div class="content-wrapper">
-        Для получения подробной информации обратитесь в поддержку
-      </div>
+    </div>
+    <div class="alert alert-secondary mt-2">
+      Нет доступа к данной странице
     </div>
   </div>
 </template>

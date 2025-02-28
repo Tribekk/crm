@@ -10,6 +10,7 @@
             v-model="deal.company.entity.director.lastName"
             placeholder="Фамилия"
             @input="fioChange(deal.company.entity.director.lastName)"
+            :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Имя *</div>
@@ -17,6 +18,7 @@
         <yo-input
             v-model="deal.company.entity.director.firstName"
             placeholder="Имя"
+            :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Отчество *</div>
@@ -24,6 +26,7 @@
         <yo-input
             v-model="deal.company.entity.director.middleName"
             placeholder="Отчество"
+            :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Должность *</div>
@@ -31,6 +34,7 @@
         <yo-input
             v-model="deal.company.entity.director.position"
             placeholder="Должность"
+            :disabled="!isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Документ, подтверждающий полномочия</div>
@@ -38,6 +42,7 @@
         <yo-input
             v-model="deal.company.entity.director.powerDocument"
             placeholder="Документ, подтверждающий полномочия"
+            :disabled="!isEditable"
         />
       </div>
     </div>
@@ -53,6 +58,9 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
     }),
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
+    },
   },
   methods: {
     ...mapMutations({

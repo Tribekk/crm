@@ -31,6 +31,7 @@
       v-model="model"
       v-tooltip="tooltip"
       :class="[selectClass, this.hasErrors ? '_error' : '', 'form-control']"
+      :disabled="disabled"
       @change="change"
     >
       <option v-if="!containsNullValue" :value="null" disabled>{{ placeholder }}</option>
@@ -77,7 +78,11 @@ export default {
     selectClass: {
       required: false,
       default: '',
-    }
+    },
+    disabled: {
+      required: false,
+      default: false,
+    },
   },
   computed: {
     containsNullValue() {

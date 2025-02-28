@@ -3,7 +3,7 @@
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Контакты
-        <span v-tooltip="{content:'Создать новый контакт'}" class="pointer" @click="addContact">
+        <span v-if="isEditable" v-tooltip="{content:'Создать новый контакт'}" class="pointer" @click="addContact">
           <i class="pi pi-plus-circle text-lg mr-2"/>
         </span>
       </div>
@@ -12,18 +12,17 @@
           ФИО
         </div>
         <div class="col-span-2">
-          <yo-input
-            v-model="contact.fio"
-          />
+          <yo-input v-model="contact.fio" :disabled="!isEditable"/>
         </div>
         <contact-values
           :collection-name="'phones'"
           :contact="contact"
           class="col-span-3"
           label="Раб. тел"
+
         >
           <template v-slot="props">
-            <phone-input v-model="props.item.value"/>
+            <phone-input v-model="props.item.value" :disabled="!isEditable"/>
           </template>
         </contact-values>
         <contact-values
@@ -33,10 +32,10 @@
           label="Email"
         >
           <template v-slot="props">
-            <yo-input v-model="props.item.value" type="email"/>
+            <yo-input v-model="props.item.value" type="email" :disabled="!isEditable"/>
           </template>
         </contact-values>
-        <div class="col-span-3 text-right">
+        <div v-if="isEditable" class="col-span-3 text-right">
           <button class="btn-light text-danger cursor-pointer" @click="deleteContact(index)">
             удалить контакт
           </button>
@@ -59,6 +58,9 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
     }),
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
+    },
   },
   methods: {
     ...mapMutations({

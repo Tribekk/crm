@@ -19,6 +19,7 @@ use App\Helper\FormatterHelper;
 use App\Models\Department;
 use App\Models\User;
 use App\Source\AmoCrm\AmoCrmSource;
+use App\Source\Telegram\TelegramSource;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Collection;
@@ -351,6 +352,13 @@ class LeadSyncService
         $user->type = UserTypeEnum::TYPE_EMPLOYEE;
         $user->password = Hash::make('pHl?k9U1!f4A');
         $user->save();
+
+        $chatId = env('ADMIN_TG_ID', null);
+        if ($chatId) {
+            TelegramSource::send($chatId, 'Новый менеджер: ' . $value);
+        }
+
+
         return $user->id;
     }
 

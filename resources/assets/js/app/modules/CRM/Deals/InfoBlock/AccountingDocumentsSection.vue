@@ -8,7 +8,7 @@
           :list="accessibleOrganizations"
           option-key="title"
           value-key="id"
-          :disabled="!deal.profileType"
+          :disabled="!deal.profileType || !isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400 mt-2">Заказчик</div>
@@ -19,6 +19,7 @@
           option-key="title"
           value-key="id"
           @change="selectCustomerType"
+          :disabled="!isEditable"
         />
       </div>
       <template v-if="deal.customerType === crmDealCustomerTypeEnum.AGENT.id">
@@ -30,13 +31,14 @@
             option-key="fio"
             value-key="id"
             @change="selectAgent"
+            :disabled="!isEditable"
           />
         </div>
       </template>
       <template v-if="deal.customerType === crmDealCustomerTypeEnum.ENTITY.id">
         <div class="col-span-1 text-gray-400 mt-2">ИНН</div>
         <div class="col-span-2 mt-2">
-          <inn-input v-model="deal.customer.inn" @change="searchCompany(deal.customer.inn)"/>
+          <inn-input v-model="deal.customer.inn" @change="searchCompany(deal.customer.inn)" :disabled="!isEditable"/>
         </div>
         <template v-if="!!deal.customer.inn">
           <div class="col-span-1 text-gray-400">Наименование</div>
@@ -49,25 +51,28 @@
               option-key="title"
               value-key="id"
               @change="selectCompanyChange"
+              :disabled="!isEditable"
             />
             <yo-input
               v-else
               v-model="deal.customer.fullName"
+              :disabled="!isEditable"
             />
           </div>
           <div class="col-span-1 text-gray-400">КПП</div>
           <div class="col-span-2">
-            <kpp-input v-model="deal.customer.kpp"/>
+            <kpp-input v-model="deal.customer.kpp" :disabled="!isEditable"/>
           </div>
           <div class="col-span-1 text-gray-400">ОГРН</div>
           <div class="col-span-2">
-            <ogrn-input v-model="deal.customer.ogrn"/>
+            <ogrn-input v-model="deal.customer.ogrn" :disabled="!isEditable"/>
           </div>
           <div class="col-span-1 text-gray-400">Раб. тел</div>
           <div class="col-span-2">
             <phone-input
               v-model="deal.customer.contactPhone"
               placeholder="Введите номер телефона"
+              :disabled="!isEditable"
             />
           </div>
           <div class="col-span-1 text-gray-400">Email</div>
@@ -76,6 +81,7 @@
               v-model="deal.customer.contactEmail"
               placeholder="Введите email"
               type="email"
+              :disabled="!isEditable"
             />
           </div>
           <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
@@ -87,6 +93,7 @@
               v-model="deal.customer.bankBik"
               placeholder="БИК банка"
               @change="loadBankByBik"
+              :disabled="!isEditable"
             />
           </div>
           <div class="col-span-1 text-gray-400">Расчетный счет</div>
@@ -94,6 +101,7 @@
             <yo-input
               v-model="deal.customer.bankAccountNumber"
               placeholder="Расчетный счет"
+              :disabled="!isEditable"
             />
           </div>
           <div class="col-span-1 text-gray-400">Банк</div>
@@ -120,6 +128,7 @@
             <yo-input
               v-model="deal.customer.director.lastName"
               placeholder="Фамилия"
+              :disabled="!isEditable"
             />
           </div>
           <div class="col-span-1 text-gray-400">Имя</div>
@@ -127,6 +136,7 @@
             <yo-input
               v-model="deal.customer.director.firstName"
               placeholder="Имя"
+              :disabled="!isEditable"
             />
           </div>
           <div class="col-span-1 text-gray-400">Отчество</div>
@@ -134,6 +144,7 @@
             <yo-input
               v-model="deal.customer.director.middleName"
               placeholder="Отчество"
+              :disabled="!isEditable"
             />
           </div>
           <div class="col-span-1 text-gray-400">Должность</div>
@@ -141,6 +152,7 @@
             <yo-input
               v-model="deal.customer.director.position"
               placeholder="Должность"
+              :disabled="!isEditable"
             />
           </div>
           <div class="col-span-1 text-gray-400">Документ, подтверждающий полномочия</div>
@@ -148,6 +160,7 @@
             <yo-input
               v-model="deal.customer.director.powerDocument"
               placeholder="Документ, подтверждающий полномочия"
+              :disabled="!isEditable"
             />
           </div>
         </template>
@@ -163,7 +176,11 @@
     </div>
     <template v-if="!!originalDeal.organizationId">
       <hr/>
-      <div v-for="document in documents" class="p-4 mt-2 grid grid-cols-3 gap-2 items-center">
+      <div
+        v-for="document in documents"
+        class="p-4 mt-2 grid grid-cols-3 gap-2 items-center"
+        v-if="isEditable || document.documents.length !== 0"
+      >
         <div class="col-span-1 font-bold mb-4">
           {{ document.title }}
         </div>
@@ -173,7 +190,7 @@
 <!--            label="загрузить"-->
 <!--            @input="(file) => upload(document.document_id, file)"-->
 <!--          />-->
-          <button v-tooltip="'Генерировать все'" class="btn btn-sm mr-1" @click="generateByDocument(document)">
+          <button v-if="isEditable" v-tooltip="'Генерировать все'" class="btn btn-sm mr-1" @click="generateByDocument(document)">
             <i class="pi pi-refresh"/>
           </button>
         </div>
@@ -192,11 +209,11 @@
               <button v-tooltip="'Скачать документ'" class="btn btn-sm mr-1" @click="download(item)">
                 <i class="pi pi-download"/>
               </button>
-              <button v-if="!item.generator" v-tooltip="'Удалить документ'" class="btn btn-sm mr-1"
+              <button v-if="!item.generator && isEditable" v-tooltip="'Удалить документ'" class="btn btn-sm mr-1"
                       @click="remove(item)">
                 <i class="pi pi-trash"/>
               </button>
-              <button v-if="!!item.generator" v-tooltip="'Заново генерировать по шаблону'" class="btn btn-sm mr-1"
+              <button v-if="!!item.generator && isEditable" v-tooltip="'Заново генерировать по шаблону'" class="btn btn-sm mr-1"
                       @click="generate(item)">
                 <i class="pi pi-refresh"/>
               </button>
@@ -241,6 +258,9 @@ export default {
       deal: 'deal/deal',
       originalDeal: 'deal/originalDeal',
     }),
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
+    },
     accessibleOrganizations() {
       return this.organizations.filter(organization => {
         return organization.profileTypes.includes(this.deal.profileType);

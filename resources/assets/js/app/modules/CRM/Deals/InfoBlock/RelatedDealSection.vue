@@ -30,7 +30,7 @@
           </div>
         </div>
       </div>
-      <div class="text-right mt-2">
+      <div v-if="isEditable" class="text-right mt-2">
         <yo-button
           class="btn btn-sm btn-primary"
           label="Добавить сделку"
@@ -66,6 +66,9 @@ export default {
       deal: 'deal/deal',
       dealRelated: 'deal/dealRelated',
     }),
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('deal.write');
+    },
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
     },

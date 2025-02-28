@@ -77,7 +77,8 @@ const router = new Router({
         path: "/desktop",
         component: CrmDesktop,
         meta: {
-          title: "Рабочий стол"
+          title: "Рабочий стол",
+          permissions: ["desktop.read"],
         }
       },
       {
@@ -613,33 +614,25 @@ const router = new Router({
   })
 ;
 
-const middlewareHandle = (to, from, next) => {
-  router.app.$store.commit('setPreviousPage', from)
+const alerative = [
+  'desktop', 'tasks', 'error403'
+];
 
-  if (to.meta.middleware) {
-    if (to.meta.middleware()) {
-      next();
+const checkPermission = (to, from, next) => {
+  if (!!to.meta.permissions && !Store.getters["user/hasPermission"](to.meta.permissions)) {
+    const i = alerative.indexOf(to.name);
+    if (i === alerative.length) {
+      next({name: 'error403'})
     } else {
-      next({name: "index"});
+      next({name: alerative[i + 1]})
     }
-  } else {
-    next();
+    return;
   }
+  next()
 }
 
 router.beforeEach(async (to, from, next) => {
-
-  if (!Store.getters["user/type"]) {
-    Store.watch(
-      state => state.user.type,
-      () => {
-        middlewareHandle(to, from, next);
-      }
-    );
-  } else {
-    middlewareHandle(to, from, next);
-  }
-
+  checkPermission(to, from, next);
 });
 
 export default router;

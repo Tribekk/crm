@@ -41,6 +41,7 @@
               :list="taskTypes"
               option-key="title"
               value-key="id"
+              :disabled="!isEditable"
             />
           </div>
         </div>
@@ -61,7 +62,7 @@
               v-model="task.estimateString"
               :hasErrors="!task.estimateString"
               :list="estimateStringList"
-              :disabled="!isNew && !isReturned"
+              :disabled="!isNew && !isReturned && !isEditable"
               option-key="title"
               value-key="value"
               @change="estimateStringOnChange"
@@ -198,6 +199,9 @@ export default {
       task: 'task/task',
       taskTypes: 'tasks/types',
     }),
+    isEditable() {
+      return this.$store.getters['user/hasPermission']('task.write');
+    },
     isFinished() {
       return this.task.status === TaskStatus.FINISHED.id;
     },

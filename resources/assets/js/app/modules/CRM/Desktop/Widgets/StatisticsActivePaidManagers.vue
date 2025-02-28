@@ -1,7 +1,7 @@
 <template>
   <div class="pr-2">
     <div class="col-12 mt-6">
-      <b>Сделки по менеджерам</b>
+      <b>Продажи по менеджерам</b>
     </div>
     <div class="col-12 mt-1">
       <b>Клиенты в активной работе</b>
@@ -49,11 +49,11 @@
 
 import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import _ from "lodash";
-import ApiAnalytics from "@/js/api/Analytics/Analytics";
+import ApiWidgets from "@/js/api/Analytics/Widgets";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 
 export default {
-  name: "StatisticsActiveCreatedManagers",
+  name: "StatisticsActivePaidManagers",
   filters: {
     priceFilter,
     numberFilter
@@ -78,7 +78,7 @@ export default {
       this.debounce();
     },
     async getStatistics() {
-      this.data = await ApiAnalytics.getActiveClientsCreatedManagersStatistics(this.filter);
+      this.data = await ApiWidgets.getActiveClientsPaidManagersStatistics(this.filter);
     },
     getRouteLink(query = {}) {
       const period = PeriodsEnum.from(this.filter.period.type);

@@ -1,7 +1,7 @@
 <template>
   <div class="pr-2">
     <div class="col-12 mt-6">
-      <b>Продажи по менеджерам</b>
+      <b>Текущее кол-во сделок в активных статусах</b>
     </div>
     <div class="col-12 mt-1">
       <b>Клиенты в активной работе</b>
@@ -10,36 +10,23 @@
       <table class="table text-sm">
         <thead>
         <tr>
-          <th>Менеджер</th>
+          <th>Статус</th>
           <th>Кол-во</th>
           <th>Сумма</th>
           <th>Бюджет</th>
         </tr>
         </thead>
         <tbody>
-        <template v-for="department in data">
-          <tr class="font-bold">
-            <td>{{ department.department_title }}</td>
-            <td>
-              <router-link :to="getRouteLink({ departments: department.department_id })"
-                           class="text-black text-underline">
-                {{ department.count | numberFilter }}
-              </router-link>
-            </td>
-            <td>{{ department.sum | priceFilter }}</td>
-            <td>{{ department.budget_company | priceFilter }}</td>
-          </tr>
-          <tr v-for="manager in department.managers">
-            <td>{{ manager.manager_fio }}</td>
-            <td>
-              <router-link :to="getRouteLink({ managers: manager.manager_id })" class="text-black text-underline">
-                {{ manager.count | numberFilter }}
-              </router-link>
-            </td>
-            <td>{{ manager.sum | priceFilter }}</td>
-            <td>{{ manager.budget_company | priceFilter }}</td>
-          </tr>
-        </template>
+        <tr v-for="item in data">
+          <td>{{ item.state_title }}</td>
+          <td>
+            <router-link :to="getRouteLink({ states: item.state })" class="text-black text-underline">
+              {{ item.count | numberFilter }}
+            </router-link>
+          </td>
+          <td>{{ item.sum | priceFilter }}</td>
+          <td>{{ item.budget_company | priceFilter }}</td>
+        </tr>
         </tbody>
       </table>
     </div>
@@ -49,11 +36,11 @@
 
 import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import _ from "lodash";
-import ApiAnalytics from "@/js/api/Analytics/Analytics";
+import ApiWidgets from "@/js/api/Analytics/Widgets";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 
 export default {
-  name: "StatisticsActivePaidManagers",
+  name: "StatisticsActiveStatuses",
   filters: {
     priceFilter,
     numberFilter
@@ -78,7 +65,7 @@ export default {
       this.debounce();
     },
     async getStatistics() {
-      this.data = await ApiAnalytics.getActiveClientsPaidManagersStatistics(this.filter);
+      this.data = await ApiWidgets.getActiveClientsStatusesStatistics(this.filter);
     },
     getRouteLink(query = {}) {
       const period = PeriodsEnum.from(this.filter.period.type);

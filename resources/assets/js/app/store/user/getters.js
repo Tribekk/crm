@@ -28,5 +28,6 @@ export default {
       return state.permissions.indexOf(permission) !== -1
     }
     return state.permissions.filter(x => permission.includes(x)).length > 0;
-  }
+  },
+  widgets: state => state.widgets,
 }

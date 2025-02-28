@@ -35,8 +35,14 @@ class TaskListRepository extends RawAbstract
                 $builder->where('tasks.status', TaskStatus::FINISHED);
                 $builder->whereRaw('((EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60))) < 24');
             })
-            ->when($criteria->filter->status ?? false, function (Builder $builder) use ($criteria) {
-                $builder->where('tasks.status', $criteria->filter->status);
+            ->when($criteria->filter->hasEstimate ?? false, function (Builder $builder) {
+                $builder->whereNotNull('tasks.estimate_in_minutes');
+            })
+            ->when($criteria->filter->hasPlannedFinishDate ?? false, function (Builder $builder) {
+                $builder->whereNotNull('tasks.planned_finish_date');
+            })
+            ->when(!empty($criteria->filter->statuses ?? []), function (Builder $builder) use ($criteria) {
+                $builder->whereIn('tasks.status', $criteria->filter->statuses);
             })
             ->when($criteria->filter->createdAt->from ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.created_at', '>=', $criteria->filter->createdAt->from . ' 00:00:00');

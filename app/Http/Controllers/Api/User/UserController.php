@@ -6,6 +6,7 @@ use App\ActivityEvents\UserEvent;
 use App\Http\ApiResponse;
 use App\Http\Requests\User\AttachToDepartmentRequest;
 use App\Http\Requests\User\CreateUserRequest;
+use App\Http\Requests\User\ToggleWidgetRequest;
 use App\Http\Requests\User\UpdateUserEntityRequest;
 use App\Http\Requests\User\UpdateUserPermissionRequest;
 use App\Http\Requests\User\UpdateUserRequest;
@@ -316,5 +317,20 @@ final class UserController
         $this->userService->attachToDepartment($user, $request->toAttachToDepartmentDto());
 
         return ApiResponse::success();
+    }
+
+    /**
+     * @param User                $user
+     * @param ToggleWidgetRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function toggleWidget(User $user, ToggleWidgetRequest $request): JsonResponse
+    {
+        $this->userService->toggleWidget($user, $request->widget);
+        return ApiResponse::success($user->refresh()->widgets->map(fn(User\UserWidget $widget) => [
+            'name' => $widget->widget,
+            'size' => $widget->size,
+        ]));
     }
 }

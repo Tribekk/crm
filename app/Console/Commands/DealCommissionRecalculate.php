@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Crm\Models\CrmDealCommission;
 use App\Crm\Modules\Deal\Service\DealCommissionService;
 use Illuminate\Console\Command;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 
 class DealCommissionRecalculate extends Command
 {
@@ -20,7 +21,8 @@ class DealCommissionRecalculate extends Command
      */
     public function handle()
     {
-        $commissions = CrmDealCommission::whereNotNull('income')->get();
+        $commissions = CrmDealCommission::with(['deal'])
+            ->whereNotNull('income')->get();
         /** @var CrmDealCommission $commission */
         foreach ($commissions as $commission) {
             (new DealCommissionService($commission->deal))->recalculate();

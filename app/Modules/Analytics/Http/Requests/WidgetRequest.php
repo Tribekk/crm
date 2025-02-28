@@ -8,7 +8,7 @@ use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class DesktopRequest extends FormRequest
+class WidgetRequest extends FormRequest
 {
     public function rules(): array
     {

@@ -42,7 +42,6 @@ class DealListRequest extends FormRequest
             'filter.states_not' => 'sometimes|array',
             'filter.managers' => 'sometimes|array',
             'filter.departments' => 'sometimes|array',
-            'filter.task_author' => 'sometimes|array',
             'filter.paid_for' => 'sometimes|array',
             'filter.paid_for.from' => 'nullable|string',
             'filter.paid_for.to' => 'nullable|string',
@@ -62,6 +61,9 @@ class DealListRequest extends FormRequest
             'filter.sum_from' => 'sometimes|numeric',
             'filter.sum_to' => 'sometimes|numeric',
             'filter.title' => 'sometimes|string',
+            'filter.task_author' => 'sometimes|array',
+            'filter.task_responsible' => 'sometimes|array',
+            'filter.task_statuses' => 'sometimes|array',
         ];
     }
 }

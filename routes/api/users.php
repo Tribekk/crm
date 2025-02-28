@@ -38,6 +38,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                     Route::patch('/production-rates', [UserProductionRateController::class, 'update']);
 
                     Route::post('department', [UserController::class, 'attachToDepartment'])->name('department.update');
+                    Route::post('widget/toggle', [UserController::class, 'toggleWidget'])->name('widget.toggle');
 
                     Route::prefix('api-access')
                         ->group(function () {

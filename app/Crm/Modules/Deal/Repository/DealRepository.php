@@ -130,12 +130,6 @@ class DealRepository extends AbstractRepository
                 $query->whereDate('finish_date', '<=', $filter['task_closed_at']['to']);
             });
         }
-        if (!empty($filter['task_author'] ?? [])) {
-            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
-                $query->where('status', TaskStatus::FINISHED);
-                $query->whereIn('author_id', $filter['task_author']);
-            });
-        }
         if (!empty($filter['client_types'])) {
             $builder->whereIn('crm_deals.client_type', $filter['client_types']);
         }
@@ -187,6 +181,21 @@ class DealRepository extends AbstractRepository
             $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
                 $query->where('full_name', 'ilike', "%{$filter['company_name']}%");
                 $query->orWhere('short_name', 'ilike', "%{$filter['company_name']}%");
+            });
+        }
+        if (!empty($filter['task_author'] ?? [])) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                $query->whereIn('author_id', $filter['task_author']);
+            });
+        }
+        if (!empty($filter['task_responsible'] ?? [])) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                $query->whereIn('responsible_id', $filter['task_responsible']);
+            });
+        }
+        if (!empty($filter['task_statuses'] ?? [])) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                $query->whereIn('status', $filter['task_statuses']);
             });
         }
         return $builder;

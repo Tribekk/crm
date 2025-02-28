@@ -149,6 +149,17 @@ class UserRepository extends BaseAbstract
             ->get();
     }
 
+    public function getAllCuratorWithPeople(): Collection
+    {
+        return $this->query
+            ->select(['users.id', 'email', 'fio'])
+            ->with(['curatorPeople'])
+            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
+            ->join('department_curators', 'department_curators.user_id', '=', 'users.id')
+            ->orderBy('users.created_at')
+            ->get();
+    }
+
     public function getAllAgents(): Collection
     {
         return $this->query

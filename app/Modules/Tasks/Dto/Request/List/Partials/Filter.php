@@ -15,7 +15,9 @@ class Filter implements Arrayable
     public ?array $author = null;
     public ?array $curator = null;
     public bool $closed24 = false;
-    public ?TaskStatus $status = null;
+    public bool $hasEstimate = false;
+    public bool $hasPlannedFinishDate = false;
+    public ?array $statuses = null;
     public ?DateRange $createdAt = null;
     public ?DateRange $startDate = null;
     public ?DateRange $plannedDate = null;

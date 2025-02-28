@@ -1,6 +1,5 @@
 <template>
   <div class="content">
-    <task-dashboards/>
     <smart-filter
       ref="smartFilter"
       :disabled="isTaskListLoading"
@@ -135,17 +134,13 @@ import {TaskStatus} from "@/js/api/Enums/EnumList";
 import List from "@app/modules/CRM/Tasks/Pages/List";
 import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth";
 import _ from 'lodash';
-import TaskDashboards from "@app/modules/CRM/Tasks/Pages/_components/TaskDashboards.vue";
 import ApiUserService from "@/js/api/UserService";
 import DateRange from "@app/components/_ui/DateRange.vue";
-import moment from "moment/moment";
-
 
 export default {
   name: "Tasks",
   components: {
     DateRange,
-    TaskDashboards,
     CalendarMonth,
     List, Task, Modal, YoNumberItemsPerPage, YoPagination, SmartFilter, LineLoader, YoButton, NewTask
   },
@@ -170,10 +165,10 @@ export default {
     },
     filterList() {
       let list = {
-        status: {
+        statuses: {
           label: 'Статус',
-          value: 'status',
-          type: 'select',
+          value: 'statuses',
+          type: 'multiselect',
           options: TaskStatus.forSelect(),
         },
         type: {
@@ -196,6 +191,16 @@ export default {
           value: 'responsible',
           type: 'multiselect',
           options: this.assignableUsers,
+        },
+        hasEstimate: {
+          label: 'Оценка дана',
+          value: 'hasEstimate',
+          type: 'checkbox',
+        },
+        hasPlannedFinishDate: {
+          label: 'Планируемая дата завершения расчитана',
+          value: 'hasPlannedFinishDate',
+          type: 'checkbox',
         },
       }
 
@@ -303,6 +308,11 @@ export default {
     }),
     filterSetByQuery() {
       if (Object.values(this.query).length === 0) return
+      this.createdAtFilter = {
+        from: this.query.from ?? this.createdAtFilter.from,
+        to: this.query.to ?? this.createdAtFilter.to,
+      }
+      // this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
       this.$refs.smartFilter.queryFilter(this.query);
     },
     async loadUsers() {

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Analytics\Repository\Desktop;
+namespace App\Modules\Analytics\Repository\Widgets;
 
 use App\Crm\Models\CrmBoard;
 use App\Modules\Analytics\Dto\FilterDTO;

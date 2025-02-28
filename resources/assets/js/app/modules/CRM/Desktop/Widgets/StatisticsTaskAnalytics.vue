@@ -21,7 +21,7 @@ import {GridComponent, LegendComponent, TooltipComponent} from "echarts/componen
 
 import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import _ from "lodash";
-import ApiAnalytics from "@/js/api/Analytics/Analytics";
+import ApiWidgets from "@/js/api/Analytics/Widgets";
 import VChart from "vue-echarts";
 
 use([
@@ -113,7 +113,7 @@ export default {
       this.debounce();
     },
     async getStatistics() {
-      this.data = await ApiAnalytics.getExecutingTaskAnalyticsStatistics();
+      this.data = await ApiWidgets.getExecutingTaskAnalyticsStatistics();
     },
     getRouteLink(query = {}) {
       // const period = PeriodsEnum.from(this.filter.period.type);

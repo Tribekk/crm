@@ -131,7 +131,7 @@ return [
             'driver' => 'daily',
             'path' => storage_path('logs/lead-sync.log'),
             'level' => env('LOG_LEVEL', 'debug'),
-            'days' => 14,
+            'days' => 7,
             'replace_placeholders' => true,
         ],
 
@@ -139,7 +139,15 @@ return [
             'driver' => 'daily',
             'path' => storage_path('logs/bp-gr-ru-import.log'),
             'level' => env('LOG_LEVEL', 'debug'),
-            'days' => 14,
+            'days' => 7,
+            'replace_placeholders' => true,
+        ],
+
+        'amo-webhook' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/amo-webhook.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => 7,
             'replace_placeholders' => true,
         ],
     ],

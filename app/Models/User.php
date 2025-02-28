@@ -7,6 +7,7 @@ use App\Models\Entity\Entity;
 use App\Models\User\AgentUser;
 use App\Models\User\UserMailSetting;
 use App\Models\User\UserProductionRate;
+use App\Models\User\UserWidget;
 use App\Notifications\Events\ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -56,7 +57,9 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read Entity|null                    $entity
  * @property-read Department                     $department        Отдел
  * @property-read User                           $curator           Куратор
+ * @property-read Collection<User>               $curatorPeople     Подчиненные куратора
  * @property-read Collection<UserProductionRate> $productionRates   Нормативы выработки
+ * @property-read Collection<UserWidget>         $widgets           Виджеты пользователя
  * @property-read UserMailSetting|null           $mailSetting       Данные почты для получения писем
  */
 class User extends Authenticatable
@@ -206,6 +209,11 @@ class User extends Authenticatable
         return $this->hasOne(User::class, 'curator_id', 'id');
     }
 
+    public function curatorPeople(): HasMany
+    {
+        return $this->hasMany(User::class, 'curator_id', 'id');
+    }
+
     public function entity(): HasOne
     {
         return $this->hasOne(Entity::class, 'id', 'entity_id');
@@ -219,5 +227,14 @@ class User extends Authenticatable
     public function mailSetting(): HasOne
     {
         return $this->hasOne(UserMailSetting::class, 'user_id', 'id');
+    }
+
+    /**
+     * @return HasMany
+     */
+    public function widgets(): HasMany
+    {
+        return $this->hasMany(UserWidget::class, 'user_id', 'id')
+            ->orderBy('priority');
     }
 }

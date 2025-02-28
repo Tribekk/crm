@@ -618,8 +618,12 @@ const alerative = [
   'desktop', 'tasks', 'error403'
 ];
 
+const hasAllPermissions = (permissions) => {
+  return permissions.every(p => (window.user.permissions ?? []).includes(p))
+}
+
 const checkPermission = (to, from, next) => {
-  if (!!to.meta.permissions && !Store.getters["user/hasPermission"](to.meta.permissions)) {
+  if (!!to.meta.permissions && !hasAllPermissions(to.meta.permissions)) {
     const i = alerative.indexOf(to.name);
     if (i === alerative.length) {
       next({name: 'error403'})

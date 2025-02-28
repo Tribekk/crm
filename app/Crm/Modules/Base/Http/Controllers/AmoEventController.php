@@ -12,7 +12,7 @@ class AmoEventController extends Controller
 {
     public function dealAdded(Request $request): JsonResponse
     {
-        Log::debug('[AMO WEBHOOK]  ' . PHP_EOL, [
+        Log::channel('amo-webhook')->info('[AMO WEBHOOK]  ' . PHP_EOL, [
             'request' => $request,
             'all' => $request->all()
         ]);

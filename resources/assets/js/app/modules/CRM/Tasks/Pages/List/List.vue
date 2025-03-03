@@ -23,7 +23,7 @@
           </div>
           <div class="flex items-center">
             <task-status-badge :status="task.status"/>
-            <div v-if="isTaskNonViewed(task.id)" class="badge badge-info">
+            <div v-if="isTaskNonViewed(task.id)" class="badge badge-info ml-1">
               Не просмотрено
             </div>
           </div>

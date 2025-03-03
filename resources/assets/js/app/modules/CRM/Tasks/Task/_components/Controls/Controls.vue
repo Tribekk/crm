@@ -29,7 +29,11 @@
           </button>
           <button
             v-if="canReturned"
-            v-tooltip="{content:`Вернуть задачу на доработку пользователю: ${lastChainUser.fio}`}"
+            v-tooltip="{
+              content: isAuthor
+                ? `Вернуть задачу исполнителю: ${lastChainUser.fio}`
+                : 'Вернуть задачу на доработку автору'
+            }"
             class="btn btn-secondary btn-sm mr-2"
             @click="returnTask"
           >
@@ -130,7 +134,7 @@ export default {
     canReturned() {
       if (!this.useTimer) return false
       return [TaskStatus.EXECUTING.id, TaskStatus.RETURNED.id, TaskStatus.PAUSED.id].includes(this.task.status)
-        && !!this.lastChainUser
+        && (!this.isAuthor || !!this.lastChainUser)
     },
     lastChainUser() {
       return _.last(this.returnableUsers);
@@ -154,6 +158,9 @@ export default {
     },
     useTimer() {
       return this.$store.getters['user/hasPermission']('task.useTimer')
+    },
+    isAuthor() {
+      return this.currentUserId === this.task.author.id
     },
   },
   data() {
@@ -195,8 +202,9 @@ export default {
       })
     },
     returnTask() {
-      TaskService.returnTask(this.task.id, {targetUserId: this.lastChainUser.id}).then(() => {
-        this.$emit('change')
+      const targetUserId = this.isAuthor ? this.lastChainUser.id : this.task.author.id;
+      TaskService.returnTask(this.task.id, {targetUserId}).then(() => {
+        this.$router.push({name: 'tasks'})
       })
     },
     tick() {

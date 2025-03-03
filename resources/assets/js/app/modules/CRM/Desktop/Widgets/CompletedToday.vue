@@ -20,10 +20,18 @@
             <td>{{ curator.count | numberFilter }}</td>
             <td v-tooltip="getEstimateTooltip(curator.finished_estimate)">{{ curator.finished_estimate_in_hour }}</td>
             <td v-tooltip="getEstimateTooltip(curator.estimate)">{{ curator.estimate_in_hour }}</td>
+            <td></td>
           </tr>
           <tr v-for="user in curator.people">
             <td>
-              {{ user.fio }}
+              <router-link
+                :to="showTasks(user)"
+                class="text-black text-underline"
+                v-tooltip="'Список задач'"
+                target="_blank"
+              >
+                {{ user.fio }}
+              </router-link>
             </td>
             <td>
               <router-link
@@ -37,6 +45,16 @@
             </td>
             <td v-tooltip="getEstimateTooltip(user.finished_estimate)">{{ user.finished_estimate_in_hour }}</td>
             <td v-tooltip="getEstimateTooltip(user.estimate)">{{ user.estimate_in_hour }}</td>
+            <td class="text-right">
+              <router-link
+                :to="showDeals(user)"
+                class="text-black text-underline"
+                v-tooltip="'Список сделок'"
+                target="_blank"
+              >
+                <i class="pi pi-briefcase" />
+              </router-link>
+            </td>
           </tr>
         </template>
         </tbody>
@@ -93,11 +111,11 @@ export default {
       return {name: 'tasks', query};
     },
     showDeals(item) {
-      const period = PeriodsEnum.from(this.filter.period.type);
+      const period = PeriodsEnum.TODAY.getFromAndToDate();
       let query = {
-        ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to),
+        task_closed_at: `${period.from};${period.to}`,
         task_responsible: item.id,
-        task_statuses: `${TaskStatus.NEW.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id}`,
+        task_statuses: `${TaskStatus.FINISHED.id}`,
       };
       return {name: 'crm-deals', query};
     },

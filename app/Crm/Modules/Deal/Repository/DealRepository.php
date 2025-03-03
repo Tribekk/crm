@@ -193,11 +193,6 @@ class DealRepository extends AbstractRepository
                 $query->whereIn('responsible_id', $filter['task_responsible']);
             });
         }
-        if (!empty($filter['task_statuses'] ?? [])) {
-            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
-                $query->whereIn('status', $filter['task_statuses']);
-            });
-        }
         return $builder;
     }
 

@@ -152,8 +152,7 @@ export default {
     },
     getPlannedDateStyle(task) {
       if (task.status === TaskStatus.FINISHED.id) {
-        const finish = '2024-08-23 10:00:00';
-        if (moment(finish) >= moment(task.plannedDate)) {
+        if (moment(task.finishDate) >= moment(task.plannedDate)) {
           return 'text-danger';
         }
         return 'text-success';

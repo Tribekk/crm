@@ -278,13 +278,18 @@ export default {
       this.iAmAuthorFilter = localStorage.getItem('crm.tasks.iAmAuthorFilter') === 'true';
       this.fillFilter({...this.filter, iAmAuthor: this.iAmAuthorFilter })
     }
-    if (localStorage.getItem('crm.tasks.isActiveFilter')) {
+    if (
+      localStorage.getItem('crm.tasks.isActiveFilter')
+      && localStorage.getItem('crm.tasks.isActiveFilter') === 'true'
+    ) {
       this.isActiveFilter = localStorage.getItem('crm.tasks.isActiveFilter') === 'true';
-      this.fillFilter({...this.filter, isActive: this.isActiveFilter })
-    }
-    if (localStorage.getItem('crm.tasks.isClosedFilter')) {
+      this.fillFilter({...this.filter, isActive: this.isActiveFilter, isClosed: false })
+    } else if (
+      localStorage.getItem('crm.tasks.isClosedFilter')
+      && localStorage.getItem('crm.tasks.isClosedFilter') === 'true'
+    ) {
       this.isClosedFilter = localStorage.getItem('crm.tasks.isClosedFilter') === 'true';
-      this.fillFilter({...this.filter, isClosed: this.isClosedFilter })
+      this.fillFilter({...this.filter, isClosed: this.isClosedFilter, isActive: false })
     }
     if (localStorage.getItem('crm.tasks.createdAtFilter')) {
       this.createdAtFilter = JSON.parse(localStorage.getItem('crm.tasks.createdAtFilter'));

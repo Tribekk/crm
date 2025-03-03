@@ -45,16 +45,20 @@ readonly class AnalystWorkloadRepository
             DB::select($select, [
                 'from' => $filter->getFrom(),
                 'to' => $filter->getTo()
-            ])
+            ]),
+            $filter->getUser()
         );
     }
 
-    private function prepare(array $result): array
+    private function prepare(array $result, User $user): array
     {
         $groupsResult = collect($result)->groupBy(['responsible_curator_id', 'responsible_id']);
         $curators = $this->userRepository->getAllCuratorWithPeople();
-
-        return collect($curators)->map(function (User $curator) use ($groupsResult) {
+        $curators = collect($curators)->sort(function ($a, $b) use ($user) {
+            return $a->id === $user->id ? -1
+                : ($b->id === $user->id ? 1 : 0);
+        });
+        return $curators->map(function (User $curator) use ($groupsResult) {
             $curatorResult = $groupsResult[$curator->id] ?? new Collection();
             $people = collect($curator->curatorPeople)->map(function (User $user) use ($curatorResult) {
                 $userResult = $curatorResult[$user->id] ?? new Collection();
@@ -76,6 +80,6 @@ readonly class AnalystWorkloadRepository
                 'estimate_sum' => $people->sum('estimate_sum'),
                 'estimate_in_hour_sum' => $people->sum('estimate_in_hour_sum'),
             ];
-        })->toArray();
+        })->values()->toArray();
     }
 }

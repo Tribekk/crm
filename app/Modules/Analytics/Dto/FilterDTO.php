@@ -2,8 +2,12 @@
 
 namespace App\Modules\Analytics\Dto;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+
 class FilterDTO
 {
+    protected User $user;
     protected string|null $search = null;
     protected string|null $from = null;
     protected string|null $to = null;
@@ -18,7 +22,14 @@ class FilterDTO
 
     public function __construct(?array $filter = null)
     {
+        /** @var User $user */
+        $user = Auth::user();
+        $this->user = $user;
+    }
 
+    public function getUser(): User
+    {
+        return $this->user;
     }
 
     public function getSearch(): string|null

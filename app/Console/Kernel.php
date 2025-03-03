@@ -12,16 +12,24 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        $schedule->command('amo-crm-lead-sync')
-            ->withoutOverlapping()
-            ->everyThreeMinutes()
-            ->weekdays()
-            ->between('8:00', '20:00');
-        $schedule->command('bp-gr-ru-import')
-            ->withoutOverlapping()
-            ->hourly()
-            ->weekdays()
-            ->between('8:00', '20:00');
+        if (env('APP_MODE', 'development') === 'production') {
+            $schedule->command('amo-crm-lead-sync')
+                ->withoutOverlapping()
+                ->everyThreeMinutes()
+                ->weekdays()
+                ->between('8:00', '20:00');
+            $schedule->command('bp-gr-ru-import')
+                ->withoutOverlapping()
+                ->hourly()
+                ->weekdays()
+                ->between('8:00', '20:00');
+        } else {
+            $schedule->command('amo-crm-lead-sync')
+                ->withoutOverlapping()
+                ->hourly()
+                ->weekdays()
+                ->between('8:00', '20:00');
+        }
         // Генерация таблицы с месячной нормой
         $schedule->command('user-production-rate')
             ->yearlyOn(1, 1, '01:00');

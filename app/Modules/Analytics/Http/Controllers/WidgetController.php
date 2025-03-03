@@ -4,6 +4,7 @@ namespace App\Modules\Analytics\Http\Controllers;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Modules\Analytics\Http\Requests\WidgetRequest;
 use App\Modules\Analytics\Repository\Widgets\AnalystWorkloadRepository;
 use App\Modules\Analytics\Repository\Widgets\BoardsRepository;

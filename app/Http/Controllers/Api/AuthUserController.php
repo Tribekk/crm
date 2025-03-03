@@ -10,22 +10,18 @@ use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Http\Requests\Auth\UpdateRequest;
 use App\Http\Requests\Auth\UploadRequest;
-use App\Http\Resources\Auth\AuthUserResources;
+use App\Http\Requests\User\ToggleWidgetRequest;
 use App\Models\User;
-use App\Models\Utm;
-use App\Service\Utm\UtmService;
+use App\Service\User\UserService;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Modules\Telegram\Logger\Template\DiagnosticsNotificationTemplate;
-use Modules\Telegram\Logger\Template\Sales\AgentJoinedStockTemplate;
 use function event;
 
 /**
@@ -35,6 +31,34 @@ use function event;
  */
 class AuthUserController extends Controller
 {
+    /**
+     * UserController constructor.
+     *
+     * @param UserService $userService
+     */
+    public function __construct(
+        private UserService $userService
+    )
+    {
+    }
+
+    /**
+     * @param ToggleWidgetRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function toggleWidget(ToggleWidgetRequest $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        $this->userService->toggleWidget($user, $request->widget);
+        return ApiResponse::success($user->refresh()->widgets->map(fn(User\UserWidget $widget) => [
+            'name' => $widget->widget,
+            'size' => $widget->size,
+        ]));
+    }
+
     /**
      * Смена пароля
      *
@@ -191,39 +215,4 @@ class AuthUserController extends Controller
 
         return ApiResponse::badRequest(['email' => __($status)]);
     }
-
-    /**
-     * Добавить UTM переход
-     *
-     * @return JsonResponse
-     */
-    public function setUtm(): JsonResponse
-    {
-        UtmService::setUtm();
-        return ApiResponse::noContent();
-    }
-
-    /**
-     * Сохранить кол-во тыков
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
-     */
-    public function abClick(Request $request): JsonResponse
-    {
-        $inc = Cache::get($request->type);
-        $inc ??= 0;
-        $inc++;
-        Cache::put($request->type, $inc);
-        return ApiResponse::success(['c' => $inc]);
-    }
-
-    public function diagnosticSend(Request $request): JsonResponse
-    {
-        DiagnosticsNotificationTemplate::handle();
-        DiagnosticsNotificationTemplate::sendJsonFile($request->log);
-        return ApiResponse::success();
-    }
-
 }

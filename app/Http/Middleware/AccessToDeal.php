@@ -25,9 +25,11 @@ class AccessToDeal
         /** @var User $user */
         $user = auth()->user();
         if ($user->hasAnyPermission('deal.accessOnlyMyTask')) {
-            $dealId = $request->route('deal');
-            /** @var CrmDeal $deal */
-            $deal = CrmDeal::find($dealId);
+            $deal = $request->route('deal');
+            if (is_string($deal)) {
+                /** @var CrmDeal $deal */
+                $deal = CrmDeal::find($deal);
+            }
             $taskResponsible = $deal->tasks->pluck('responsible_id')->toArray();
             if (!in_array($user->id, $taskResponsible)) {
                 return ApiResponse::forbidden();

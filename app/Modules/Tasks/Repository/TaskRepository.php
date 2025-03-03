@@ -91,7 +91,9 @@ class TaskRepository extends BaseAbstract
     public function setResponsible(Task $task, string $userId): void
     {
         $task->responsible_id = $userId;
-        $task->responsible_curator_id = $task->responsibleUser->curator_id ?? null;
+        if ($task->responsibleUser->curator_id ?? null) {
+            $task->responsible_curator_id = $task->responsibleUser->curator_id ?? null;
+        }
         $task->save();
     }
 

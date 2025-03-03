@@ -187,7 +187,7 @@ class UserService
      * Включить/отключить виджет для пользователя
      *
      * @param User   $user
-     * @param string $widget
+     * @param string $name
      *
      * @return void
      */

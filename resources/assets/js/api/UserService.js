@@ -193,7 +193,7 @@ export default class ApiUserService {
   }
 
   static async toggleWidget(id, widget) {
-    return await Server.post(`/users/${id}/widget/toggle`, { widget }).then(response => {
+    return await Server.post(`/widget/toggle`, { widget }).then(response => {
       return Promise.resolve(response.data.data);
     }).catch((error) => {
       return Promise.reject(error.response ?? null);

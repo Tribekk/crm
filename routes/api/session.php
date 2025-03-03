@@ -7,8 +7,6 @@ use App\Http\Controllers\Api\SettingController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
-    Route::post('ab/click', [AuthUserController::class, 'abClick']);
-    Route::post('diagnostics/send', [AuthUserController::class, 'diagnosticSend']);
     Route::get('session', [AuthUserController::class, 'session']);
     Route::post('logout', [AuthController::class, 'logout']);
     Route::prefix('password')->name('password.')->group(function () {
@@ -35,3 +33,5 @@ Route::prefix('notifications')->group(function () {
     Route::put('/', [NotificationController::class, 'create']);
     Route::post('/mark-read', [NotificationController::class, 'markRead']);
 });
+
+Route::post('widget/toggle', [AuthUserController::class, 'toggleWidget'])->name('widget.toggle');

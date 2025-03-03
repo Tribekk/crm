@@ -318,19 +318,4 @@ final class UserController
 
         return ApiResponse::success();
     }
-
-    /**
-     * @param User                $user
-     * @param ToggleWidgetRequest $request
-     *
-     * @return JsonResponse
-     */
-    public function toggleWidget(User $user, ToggleWidgetRequest $request): JsonResponse
-    {
-        $this->userService->toggleWidget($user, $request->widget);
-        return ApiResponse::success($user->refresh()->widgets->map(fn(User\UserWidget $widget) => [
-            'name' => $widget->widget,
-            'size' => $widget->size,
-        ]));
-    }
 }

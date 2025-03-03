@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Modules\Analytics\Http\Requests\WidgetRequest;
 use App\Modules\Analytics\Repository\Widgets\AnalystWorkloadRepository;
 use App\Modules\Analytics\Repository\Widgets\BoardsRepository;
+use App\Modules\Analytics\Repository\Widgets\CompletedTodayRepository;
 use App\Modules\Analytics\Repository\Widgets\SingleBoardByStatePaidGroupByManagerRepository;
 use App\Modules\Analytics\Repository\Widgets\SingleBoardGroupByManagerRepository;
 use App\Modules\Analytics\Repository\Widgets\SingleBoardGroupBySourcesRepository;
@@ -116,6 +117,19 @@ class WidgetController extends Controller
      * @return JsonResponse
      */
     public function getAnalystWorkload(WidgetRequest $request, AnalystWorkloadRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->transform()));
+    }
+
+    /**
+     * Виджет: Выполнено за сегодняшний день
+     *
+     * @param WidgetRequest            $request
+     * @param CompletedTodayRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getCompletedToday(WidgetRequest $request, CompletedTodayRepository $repository): JsonResponse
     {
         return ApiResponse::success($repository->analytics($request->transform()));
     }

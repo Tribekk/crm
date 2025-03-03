@@ -38,7 +38,7 @@ readonly class AnalystWorkloadRepository
 
         if (!empty($filter->getManagers())) {
             $managers = $filter->getImplodeManagers();
-            $select .= "AND tasks.responsible_id IN ($managers)";
+            $select .= " AND tasks.responsible_id IN ($managers) ";
         }
 
         return $this->prepare(

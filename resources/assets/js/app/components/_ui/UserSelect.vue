@@ -112,7 +112,7 @@ export default {
       }
       if (this.selected.length === 0) {
         this.type = 'all';
-      } else if (this.selected.length === 1 && this.isSelected(userId)) {
+      } else if (this.selected.length === 1 && this.isSelected(this.userId)) {
         this.type = 'my';
       } else {
         this.type = 'list';

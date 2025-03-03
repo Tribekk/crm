@@ -47,7 +47,7 @@ abstract class AbstractDealAnalyticsRepository
     {
         if (!empty($filter->getManagers())) {
             $managers = $filter->getImplodeManagers();
-            return " AND crm_deals.manager_user_id IN ($managers)";
+            return " AND crm_deals.manager_user_id IN ($managers) ";
         }
         return '';
     }

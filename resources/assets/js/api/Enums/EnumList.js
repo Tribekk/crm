@@ -28,13 +28,13 @@ class PeriodsEnum extends AbstractEnum {
     switch (this.id) {
       case 'TODAY':
         return {
-          from: moment(new Date()).add(-1, 'd').format('YYYY-MM-DD'),
-          to: moment(new Date()).format('YYYY-MM-DD'),
+          from: moment(new Date()).format('YYYY-MM-DD'),
+          to: moment(new Date()).add(1, 'd').format('YYYY-MM-DD'),
         };
       case 'YESTERDAY':
         return {
-          from: moment(new Date()).add(-2, 'd').format('YYYY-MM-DD'),
-          to: moment(new Date()).add(-1, 'd').format('YYYY-MM-DD'),
+          from: moment(new Date()).add(-1, 'd').format('YYYY-MM-DD'),
+          to: moment(new Date()).format('YYYY-MM-DD'),
         };
       case 'WEEK':
         return {
@@ -95,6 +95,7 @@ class WidgetEnum extends AbstractEnum {
   static STATISTICS_TASK_ANALYTICS = new WidgetEnum('statisticsTaskAnalytics', 'Задачи аналитиков');
   static STATISTICS_TASK_TYPES = new WidgetEnum('statisticsTaskTypes', 'Задачи аналитиков (типы)');
   static ANALYST_WORKLOAD = new WidgetEnum('analystWorkload', 'Нагрузка аналитиков');
+  static COMPLETED_TODAY = new WidgetEnum('completedToday', 'Выполнено за сегодняшний день');
 }
 
 export {

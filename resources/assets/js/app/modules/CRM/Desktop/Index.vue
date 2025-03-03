@@ -46,6 +46,8 @@ import moment from "moment";
 import DateAwesomeRange from "@/js/api/components/DateAwesomeRange.vue";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import UserSelect from "@app/components/_ui/UserSelect.vue";
+import {mapGetters} from "vuex";
+import WidgetsSetting from "@app/modules/CRM/Desktop/WidgetsSetting.vue";
 import DashboardStatuses from "@app/modules/CRM/Desktop/Widgets/DashboardStatuses.vue";
 import StatisticsActiveStatuses from "@app/modules/CRM/Desktop/Widgets/StatisticsActiveStatuses.vue";
 import StatisticsActiveSources from "@app/modules/CRM/Desktop/Widgets/StatisticsActiveSources.vue";
@@ -54,8 +56,7 @@ import StatisticsActivePaidManagers from "@app/modules/CRM/Desktop/Widgets/Stati
 import StatisticsTaskAnalytics from "@app/modules/CRM/Desktop/Widgets/StatisticsTaskAnalytics.vue";
 import StatisticsTaskTypes from "@app/modules/CRM/Desktop/Widgets/StatisticsTaskTypes.vue";
 import AnalystWorkload from "@app/modules/CRM/Desktop/Widgets/AnalystWorkload.vue";
-import {mapGetters} from "vuex";
-import WidgetsSetting from "@app/modules/CRM/Desktop/WidgetsSetting.vue";
+import CompletedToday from "@app/modules/CRM/Desktop/Widgets/CompletedToday.vue";
 
 export default {
   name: "Index",
@@ -69,6 +70,7 @@ export default {
     StatisticsTaskTypes,
     DashboardStatuses,
     AnalystWorkload,
+    CompletedToday,
     UserSelect,
     DateAwesomeRange,
   },

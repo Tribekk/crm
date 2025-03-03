@@ -1,0 +1,114 @@
+<template>
+  <div class="pr-2">
+    <div class="col-12 mt-6">
+      <b>Выполнено за сегодняшний день</b>
+    </div>
+    <div class="col-12 mt-4">
+      <table class="table text-sm">
+        <thead>
+        <tr>
+          <td>ФИО куратора/аналитика</td>
+          <td>Кол-во закрытых задач, шт.</td>
+          <td>Затраченное время закрытых задач, ч.</td>
+          <td>Затраченное время всего, ч.</td>
+        </tr>
+        </thead>
+        <tbody>
+        <template v-for="curator in data">
+          <tr class="font-bold">
+            <td>{{ curator.fio }}</td>
+            <td>{{ curator.count | numberFilter }}</td>
+            <td v-tooltip="getEstimateTooltip(curator.finished_estimate)">{{ curator.finished_estimate_in_hour }}</td>
+            <td v-tooltip="getEstimateTooltip(curator.estimate)">{{ curator.estimate_in_hour }}</td>
+          </tr>
+          <tr v-for="user in curator.people">
+            <td>
+              {{ user.fio }}
+            </td>
+            <td>
+              <router-link
+                :to="showTasks(user)"
+                class="text-black text-underline"
+                v-tooltip="'Список задач'"
+                target="_blank"
+              >
+                {{ user.count | numberFilter }}
+              </router-link>
+            </td>
+            <td v-tooltip="getEstimateTooltip(user.finished_estimate)">{{ user.finished_estimate_in_hour }}</td>
+            <td v-tooltip="getEstimateTooltip(user.estimate)">{{ user.estimate_in_hour }}</td>
+          </tr>
+        </template>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</template>
+<script>
+
+import {numberFilter, priceFilter, timeDeviation, dateTimeFilter} from "@/js/api/filters/filters";
+import _ from "lodash";
+import ApiWidgets from "@/js/api/Analytics/Widgets";
+import {PeriodsEnum, TaskStatus} from "@/js/api/Enums/EnumList";
+
+export default {
+  name: "CompletedToday",
+  filters: {
+    priceFilter,
+    numberFilter,
+    dateTimeFilter,
+  },
+  props: {
+    filter: {
+      type: Object,
+      required: true
+    }
+  },
+  data() {
+    return {
+      data: [],
+      debounce: _.debounce(this.getStatistics, 300, {trailing: true}),
+    }
+  },
+  mounted() {
+    this.debounce();
+  },
+  methods: {
+    async refresh() {
+      this.debounce();
+    },
+    async getStatistics() {
+      this.data = await ApiWidgets.getCompletedToday(this.filter);
+    },
+    getEstimateTooltip(seconds) {
+      return timeDeviation(seconds)
+    },
+    showTasks(item) {
+      const period = PeriodsEnum.TODAY.getFromAndToDate();
+      let query = {
+        finishDate: `${period.from};${period.to}`,
+        responsible: item.id,
+        statuses: `${TaskStatus.FINISHED.id}`,
+      };
+      return {name: 'tasks', query};
+    },
+    showDeals(item) {
+      const period = PeriodsEnum.from(this.filter.period.type);
+      let query = {
+        ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to),
+        task_responsible: item.id,
+        task_statuses: `${TaskStatus.NEW.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id}`,
+      };
+      return {name: 'crm-deals', query};
+    },
+  },
+}
+</script>
+
+<style lang="scss" scoped>
+.table {
+  td {
+    padding: 0.25rem;
+  }
+}
+</style>

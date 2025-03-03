@@ -24,8 +24,9 @@ class AccessToTask
         /** @var User $user */
         $user = auth()->user();
         if ($user->hasAnyPermission('task.accessOnlyMy')) {
+            $taskId = $request->route('task');
             /** @var Task $task */
-            $task = $request->route('task');
+            $task = Task::find($taskId);
             if ($task->responsible_id !== $user->id) {
                 return ApiResponse::forbidden();
             }

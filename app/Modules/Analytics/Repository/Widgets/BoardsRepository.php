@@ -20,7 +20,7 @@ class BoardsRepository
             WHERE crm_deals.created_at >= :from AND crm_deals.created_at <= :to ";
         if (!empty($filter->getManagers())) {
             $managers = $filter->getImplodeManagers();
-            $select .= "AND crm_deals.manager_user_id IN ($managers)";
+            $select .= " AND crm_deals.manager_user_id IN ($managers) ";
         }
         $select .= "GROUP BY board_id, state)";
         $select .= "SELECT crm_boards.id as board_id,

@@ -27,7 +27,7 @@ class SingleBoardGroupBySourcesRepository extends AbstractSingleBoardRepository
             WHERE crm_deals.created_at >= :from AND crm_deals.created_at <= :to AND crm_deals.board_id = :boardId ";
         if (!empty($filter->getManagers())) {
             $managers = $filter->getImplodeManagers();
-            $select .= "AND crm_deals.manager_user_id IN ($managers)";
+            $select .= " AND crm_deals.manager_user_id IN ($managers) ";
         }
         $select .= "GROUP BY source_type";
 

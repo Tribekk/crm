@@ -27,7 +27,7 @@ class SingleBoardByStatePaidGroupByManagerRepository extends AbstractSingleBoard
             WHERE crm_deals.state = 'PAID' AND crm_deals.paid_for >= :from AND crm_deals.paid_for <= :to AND crm_deals.board_id = :boardId ";
         if (!empty($filter->getManagers())) {
             $managers = $filter->getImplodeManagers();
-            $select .= "AND crm_deals.manager_user_id IN ($managers)";
+            $select .= " AND crm_deals.manager_user_id IN ($managers) ";
         }
         $select .= "GROUP BY manager_user_id";
 

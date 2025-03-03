@@ -100,4 +100,15 @@ export default class ApiWidgets {
       return Promise.resolve(response.data.data);
     })
   }
+
+  /**
+   * Виджет: Выполнено сегодня
+   *
+   * @returns {Promise<*>}
+   */
+  static async getCompletedToday(filter) {
+    return await Server.getSerializer('v1/widget/completed-today', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

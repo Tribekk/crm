@@ -263,37 +263,37 @@ export default {
   async mounted() {
     this.fillViewType(this.query.viewType ?? 'list')
     await this.loadUsers()
-    this.filterSetByQuery()
     await this.loadTypes()
-    this.searchFilter = this.query.search ?? null;
-    // if (localStorage.getItem('crm.tasks.searchFilter')) {
-    //   this.searchFilter = localStorage.getItem('crm.tasks.searchFilter');
-    //   this.fillFilter({...this.filter, search: this.searchFilter })
-    // }
-    if (localStorage.getItem('crm.tasks.iAmResponsibleFilter')) {
-      this.iAmResponsibleFilter = localStorage.getItem('crm.tasks.iAmResponsibleFilter') === 'true';
-      this.fillFilter({...this.filter, iAmResponsible: this.iAmResponsibleFilter })
-    }
-    if (localStorage.getItem('crm.tasks.iAmAuthorFilter')) {
-      this.iAmAuthorFilter = localStorage.getItem('crm.tasks.iAmAuthorFilter') === 'true';
-      this.fillFilter({...this.filter, iAmAuthor: this.iAmAuthorFilter })
-    }
-    if (
-      localStorage.getItem('crm.tasks.isActiveFilter')
-      && localStorage.getItem('crm.tasks.isActiveFilter') === 'true'
-    ) {
-      this.isActiveFilter = localStorage.getItem('crm.tasks.isActiveFilter') === 'true';
-      this.fillFilter({...this.filter, isActive: this.isActiveFilter, isClosed: false })
-    } else if (
-      localStorage.getItem('crm.tasks.isClosedFilter')
-      && localStorage.getItem('crm.tasks.isClosedFilter') === 'true'
-    ) {
-      this.isClosedFilter = localStorage.getItem('crm.tasks.isClosedFilter') === 'true';
-      this.fillFilter({...this.filter, isClosed: this.isClosedFilter, isActive: false })
-    }
-    if (localStorage.getItem('crm.tasks.createdAtFilter')) {
-      this.createdAtFilter = JSON.parse(localStorage.getItem('crm.tasks.createdAtFilter'));
-      this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
+
+    if (!!this.query && Object.values(this.query).length !== 0) {
+      this.searchFilter = this.query.search ?? null;
+      this.filterSetByQuery()
+    } else {
+      if (localStorage.getItem('crm.tasks.iAmResponsibleFilter')) {
+        this.iAmResponsibleFilter = localStorage.getItem('crm.tasks.iAmResponsibleFilter') === 'true';
+        this.fillFilter({...this.filter, iAmResponsible: this.iAmResponsibleFilter })
+      }
+      if (localStorage.getItem('crm.tasks.iAmAuthorFilter')) {
+        this.iAmAuthorFilter = localStorage.getItem('crm.tasks.iAmAuthorFilter') === 'true';
+        this.fillFilter({...this.filter, iAmAuthor: this.iAmAuthorFilter })
+      }
+      if (
+        localStorage.getItem('crm.tasks.isActiveFilter')
+        && localStorage.getItem('crm.tasks.isActiveFilter') === 'true'
+      ) {
+        this.isActiveFilter = localStorage.getItem('crm.tasks.isActiveFilter') === 'true';
+        this.fillFilter({...this.filter, isActive: this.isActiveFilter, isClosed: false })
+      } else if (
+        localStorage.getItem('crm.tasks.isClosedFilter')
+        && localStorage.getItem('crm.tasks.isClosedFilter') === 'true'
+      ) {
+        this.isClosedFilter = localStorage.getItem('crm.tasks.isClosedFilter') === 'true';
+        this.fillFilter({...this.filter, isClosed: this.isClosedFilter, isActive: false })
+      }
+      if (localStorage.getItem('crm.tasks.createdAtFilter')) {
+        this.createdAtFilter = JSON.parse(localStorage.getItem('crm.tasks.createdAtFilter'));
+        this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
+      }
     }
     await this.loadTasks()
   },
@@ -317,7 +317,6 @@ export default {
         from: this.query.from ?? this.createdAtFilter.from,
         to: this.query.to ?? this.createdAtFilter.to,
       }
-      // this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
       this.$refs.smartFilter.queryFilter(this.query);
     },
     async loadUsers() {

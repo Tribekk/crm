@@ -138,7 +138,7 @@ class BpGrRuImport extends Command
         ];
         $this->source->addNote($note);
 
-        Log::channel('bp-gr-ru-import')->error('Экспорта данных в AMO CRM [addLead]' . PHP_EOL, [
+        Log::channel('bp-gr-ru-import')->info('Экспорта данных в AMO CRM [addLead]' . PHP_EOL, [
             'lead' => $lead,
             'result' => $result,
         ]);

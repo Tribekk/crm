@@ -36,7 +36,7 @@ class LeadSync extends Command
      */
     public function handle(): void
     {
-        if (!is_null($this->option('clean'))) {
+        if ($this->option('clean') === 'true') {
             Cache::forget('amo_crm_lead_sync_from');
         }
         $from = $this->from();

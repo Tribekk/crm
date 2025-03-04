@@ -20,7 +20,7 @@ class CheckUser
     {
         if (auth()->check() && auth()->user()->is_blocked) {
             Auth::guard('web')->logout();
-            return ApiResponse::forbidden();
+            return ApiResponse::forbidden('Пользователь заблокирован');
         }
         return $next($request);
     }

@@ -19,7 +19,7 @@ class AccessToTask
     public function handle(Request $request, Closure $next): mixed
     {
         if (!auth()->check()) {
-            return ApiResponse::forbidden();
+            return ApiResponse::forbidden('Пользователь не авторизован');
         }
         /** @var User $user */
         $user = auth()->user();
@@ -31,7 +31,7 @@ class AccessToTask
                 $task = Task::find($task);
             }
             if ($task->responsible_id !== $user->id) {
-                return ApiResponse::forbidden();
+                return ApiResponse::forbidden('Нет доступа к задаче');
             }
         }
         return $next($request);

@@ -111,6 +111,7 @@ import {TaskStatus} from "@/js/api/Enums/EnumList";
 import moment from "moment/moment";
 import {dateTimeFilter, moreTextFilter, priceFilter} from "@/js/api/filters/filters";
 import TaskStatusBadge from "@app/modules/CRM/_components/TaskStatusBadge.vue";
+import {getIntegerStorage} from "@app/util/helper";
 
 export default {
   name: "List",
@@ -133,10 +134,8 @@ export default {
     }
   },
   mounted() {
-    const page = parseInt(localStorage.getItem('crm.tasks.page') ?? this.pagination.page, 10);
-    const perPage = parseInt(localStorage.getItem('crm.tasks.perPage') ?? this.pagination.itemsPerPage, 10);
-    this.fillItemsPerPage(perPage)
-    this.fillPage(page)
+    this.fillItemsPerPage(getIntegerStorage('crm.tasks.perPage', this.pagination.itemsPerPage))
+    this.fillPage(getIntegerStorage('crm.tasks.page', this.pagination.page))
     this.loadTasks()
   },
   methods: {

@@ -129,6 +129,7 @@ import moment from "moment";
 import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
+import {getIntegerStorage} from "@app/util/helper";
 
 export default {
   name: "Deals",
@@ -318,9 +319,8 @@ export default {
     }
   },
   async mounted() {
-    this.page = parseInt(this.query.page ?? localStorage.getItem('crm.deals.page') ?? this.page, 10);
-    this.perPage = parseInt(this.query.perPage ?? localStorage.getItem('crm.deals.perPage') ?? this.perPage, 10);
-
+    this.page = this.query.page ?? getIntegerStorage('crm.deals.page', this.page)
+    this.perPage = this.query.perPage ?? getIntegerStorage('crm.deals.perPage', this.perPage)
     if (this.query.from && this.query.to) {
       this.createdAtFilter = {
         from: this.query.from,

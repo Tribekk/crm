@@ -228,7 +228,11 @@ export default {
         }
         return {filter: key, value}
       });
+      if (this.items.length === 0) {
+        return false;
+      }
       this.setFilter();
+      return true;
     },
   },
 };

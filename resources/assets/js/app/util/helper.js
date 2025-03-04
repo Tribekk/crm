@@ -48,3 +48,9 @@ export const handleRequestException = (exception, toast, withFieldNames = false)
     toast.error('Произошла ошибка');
   }
 }
+
+export const getIntegerStorage = (key, defaultValue) => {
+  return localStorage.getItem(key)
+    ? parseInt(localStorage.getItem(key), 10)
+    : defaultValue;
+}

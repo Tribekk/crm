@@ -41,12 +41,6 @@ class LeadSync extends Command
         }
         $from = $this->from();
         $to = $this->to();
-        Log::info('amo-crm-lead-sync from '
-            . $from->format('d.m.Y H:i:s')
-            . ' to '
-            . $to->format('d.m.Y H:i:s')
-            . ' clean ' . ($this->option('clean') === 'true')
-        );
         (new LeadSyncService($from, $to))->start();
         (new DeletedLeadSyncService($from, $to))->start();
     }
@@ -56,12 +50,9 @@ class LeadSync extends Command
         if ($this->option('from')) {
             return Carbon::parse($this->option('from'));
         }
-        Log::info('Не задан from');
-        Log::info('кеш ' . Cache::has('amo_crm_lead_sync_from'));
         $from = Cache::has('amo_crm_lead_sync_from')
             ? Cache::get('amo_crm_lead_sync_from')
             : Carbon::now()->addWeek(-1);
-        Log::info('вот ' . $from->format('d.m.Y H:i:s'));
         Cache::set('amo_crm_lead_sync_from', Carbon::now());
         return $from;
     }

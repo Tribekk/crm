@@ -113,7 +113,7 @@
           <yo-button
             class="btn btn-sm mx-2"
             label="очистить фильтр"
-            @click="filterClear"
+            @click="clearFilter"
           />
         </div>
       </div>
@@ -230,9 +230,9 @@ export default {
     getRoleTitle(role) {
       return Object.values(this.roles).find(item => item.id === role)?.title || 'Не определена';
     },
-    filterClear() {
+    clearFilter() {
       localStorage.removeItem('users.filter');
-      this.$refs.userFilterBlock.filterClear();
+      this.$refs.userFilterBlock.clearFilter();
     },
   },
 

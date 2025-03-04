@@ -20,7 +20,7 @@ const getDefaultState = () => {
     types: [],
     typesById: {},
     assignableUsers: [],
-    viewType: 'list',
+    viewType: 'table',
   }
 }
 
@@ -75,7 +75,7 @@ export default {
       return ApiUserService.getAssignableUsers().then(users => commit('fillAssignableUsers', users))
     },
     loadTasks({commit, getters}) {
-      if (getters.viewType === 'calendar-month') {
+      if (getters.viewType === 'calendar') {
         commit('prepareCriteriaForCalendarView')
       }
       commit('fillIsTaskListLoading', true)

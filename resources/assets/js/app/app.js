@@ -129,9 +129,6 @@ new Vue({
     applyTheme();
     this.$store.commit('user/fillUser', window.user);
     this.$store.dispatch('user/loadNotifications');
-    if (this.$store.getters['user/id']) {
-      this.$store.dispatch('loadDirectories');
-    }
     this.$store.dispatch('common/loadNonViewedTasks')
   },
   render: h => h(App),

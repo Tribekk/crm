@@ -1,0 +1,163 @@
+<template>
+  <div class="row form-group items-top my-4">
+    <div class="col-12 col-md-7">
+      <div class="flex justify-space-between items-center">
+        <input
+          v-model="filter.search"
+          :disabled="disabled"
+          autocomplete="off"
+          class="form-control w-full box _md_small mr-2"
+          placeholder="Быстрый поиск по тексту или заголовку задачи"
+          type="text"
+          @input="onChange"
+        >
+        <yo-button
+          :disabled="disabled || !filter.search"
+          class="btn btn-sm mr-4"
+          label="Очистить"
+          @click="searchClear"
+        />
+      </div>
+      <div class="flex items-center mt-2">
+        <div class="btn-group w-auto mr-4">
+          <yo-button
+            :class="{'btn-primary': filter.isActive}"
+            :disabled="disabled"
+            class="btn btn-sm"
+            label="Активные"
+            @click="onChangeIsActiveFilter"
+          />
+          <yo-button
+            :class="{'btn-primary': filter.isClosed}"
+            :disabled="disabled"
+            class="btn btn-sm"
+            label="Закрытые"
+            @click="onChangeIsClosedFilter"
+          />
+        </div>
+        <div
+          v-if="!$store.getters['user/hasPermission']('task.accessOnlyMy')"
+          class="btn-group w-auto mr-4"
+        >
+          <yo-button
+            :class="{'btn-primary': filter.iAmResponsible}"
+            :disabled="disabled"
+            class="btn btn-sm"
+            label="Я исполнитель"
+            @click="onChangeIAmResponsible"
+          />
+          <yo-button
+            :class="{'btn-primary': filter.iAmAuthor}"
+            :disabled="disabled"
+            class="btn btn-sm"
+            label="Я автор"
+            @click="onChangeIAmAuthor"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-5">
+      <div class="flex justify-end items-center">
+        <date-range
+          v-model="filter.createdAt"
+          :disabled="disabled"
+          position-from="right"
+          position-to="right"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          @input="onChange"
+        />
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+
+
+import DateRange from "@app/components/_ui/DateRange.vue";
+
+export default {
+  name: "TaskFilter",
+  components: {DateRange},
+  props: {
+    disabled: {
+      type: Boolean,
+      default: false
+    }
+  },
+  data() {
+    return {
+      filter: {
+        search: null,
+        iAmResponsible: false,
+        iAmAuthor: false,
+        isActive: false,
+        isClosed: false,
+        createdAt: {
+          from: null,
+          to: null,
+        },
+      }
+    }
+  },
+  mounted() {
+    if (localStorage.getItem('crm.tasks.task-filter')) {
+      this.filter = {
+        ...this.filter,
+        ...JSON.parse(localStorage.getItem('crm.tasks.task-filter'))
+      }
+    }
+  },
+  methods: {
+    onChange() {
+      localStorage.setItem('crm.tasks.task-filter', JSON.stringify(this.filter));
+      this.$emit('change', this.filter)
+    },
+    searchClear() {
+      this.filter = {...this.filter, search: null}
+      this.onChange()
+    },
+    searchSet(search) {
+      this.filter = {...this.filter, search: search}
+      this.onChange()
+    },
+    onChangeIsActiveFilter() {
+      this.filter = {...this.filter, isActive: !this.filter.isActive}
+      if (this.filter.isActive) {
+        this.filter = {...this.filter, isClosed: false}
+      }
+      this.onChange()
+    },
+    onChangeIsClosedFilter() {
+      this.filter = {...this.filter, isClosed: !this.filter.isClosed}
+      if (this.filter.isClosed) {
+        this.filter = {...this.filter, isActive: false}
+      }
+      this.onChange()
+    },
+    onChangeIAmResponsible() {
+      this.filter = {...this.filter, iAmResponsible: !this.filter.iAmResponsible}
+      this.onChange()
+    },
+    onChangeIAmAuthor() {
+      this.filter = {...this.filter, iAmAuthor: !this.filter.iAmAuthor}
+      this.onChange()
+    },
+    clearFilter() {
+      this.filter = {
+        search: null,
+        iAmResponsible: false,
+        iAmAuthor: false,
+        isActive: false,
+        isClosed: false,
+        createdAt: {
+          from: null,
+          to: null,
+        },
+      }
+      this.onChange()
+    },
+  },
+}
+</script>
+

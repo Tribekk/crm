@@ -48,7 +48,7 @@
         <yo-button
           class="btn btn-sm mx-2"
           label="очистить фильтр"
-          @click="filterClear"
+          @click="clearFilter"
         />
       </div>
       <div v-else class="leads-list mt-2">
@@ -111,7 +111,7 @@ export default {
     ...mapActions({
       loadDeals: 'deals/loadDealsForBoard',
     }),
-    filterClear() {
+    clearFilter() {
       this.createdAtFilter = {
         from: null,
         to: null,

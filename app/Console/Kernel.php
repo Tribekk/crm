@@ -15,7 +15,7 @@ class Kernel extends ConsoleKernel
         if (env('APP_MODE', 'development') === 'production') {
             $schedule->command('amo-crm-lead-sync')
                 ->withoutOverlapping()
-                ->everyThreeMinutes()
+                ->everyFiveMinutes()
                 ->weekdays()
                 ->between('8:00', '20:00');
             $schedule->command('bp-gr-ru-import')

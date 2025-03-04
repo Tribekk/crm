@@ -4,6 +4,7 @@ namespace App\Console\Commands\AmoCrm;
 
 use Carbon\Carbon;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Cache;
 use Modules\AmoCrmSync\DeletedLeadSyncService;
 use Modules\AmoCrmSync\LeadSyncService;
 
@@ -21,7 +22,7 @@ class LeadSync extends Command
      *
      * @var string
      */
-    protected $signature = 'amo-crm-lead-sync {from?} {to?}';
+    protected $signature = 'amo-crm-lead-sync {--from=} {--to} {--clean}';
     /**
      * The console command description.
      *
@@ -34,9 +35,27 @@ class LeadSync extends Command
      */
     public function handle(): void
     {
-        $from = $this->argument('from') ? Carbon::parse($this->argument('from')) : Carbon::now()->addWeek(-1);
-        $to = $this->argument('to') ? Carbon::parse($this->argument('to')) : Carbon::now();
-        (new LeadSyncService($from, $to))->start();
-        (new DeletedLeadSyncService($from, $to))->start();
+        if (!is_null($this->option('clean'))) {
+            Cache::forget('amo_crm_lead_sync_from');
+        }
+        (new LeadSyncService($this->from(), $this->to()))->start();
+        (new DeletedLeadSyncService($this->from(), $this->to()))->start();
+    }
+
+    private function from(): Carbon
+    {
+        if ($this->option('from')) {
+            return Carbon::parse($this->option('from'));
+        }
+        $from = Cache::has('amo_crm_lead_sync_from')
+            ? Cache::get('amo_crm_lead_sync_from')
+            : Carbon::now()->addWeek(-1);
+        Cache::set('amo_crm_lead_sync_from', Carbon::now());
+        return $from;
+    }
+
+    private function to(): Carbon
+    {
+        return $this->option('to') ? Carbon::parse($this->option('to')) : Carbon::now();
     }
 }

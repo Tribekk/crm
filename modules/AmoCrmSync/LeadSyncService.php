@@ -51,11 +51,7 @@ class LeadSyncService
      */
     public function start(): void
     {
-        // Log::channel('lead-sync')->info('----------------------------------------------------------');
-        // Log::channel('lead-sync')->info('-----------------------S-T-A-R-T--------------------------');
-        // Log::channel('lead-sync')->info('----------------------------------------------------------');
-
-        $page = 1;
+       $page = 1;
         do {
             $response = $this->source->getLeads([
                 'filter' => [
@@ -67,8 +63,8 @@ class LeadSyncService
             ]);
             $leads = collect($response->_embedded->leads ?? []);
             Log::channel('lead-sync')->info('Запрос лидов с '
-                . $this->from->format('d.m.Y')
-                . ' по ' . $this->to->format('d.m.Y')
+                . $this->from->format('d.m.Y H:i:s')
+                . ' по ' . $this->to->format('d.m.Y H:i:s')
                 . ', страница ' . $page . ': '
                 . $leads->count()
             );

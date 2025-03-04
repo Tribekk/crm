@@ -5,6 +5,7 @@ namespace App\Console\Commands\AmoCrm;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Modules\AmoCrmSync\DeletedLeadSyncService;
 use Modules\AmoCrmSync\LeadSyncService;
 
@@ -35,11 +36,13 @@ class LeadSync extends Command
      */
     public function handle(): void
     {
-        if (!is_null($this->option('clean'))) {
+        if ($this->option('clean') === 'true') {
             Cache::forget('amo_crm_lead_sync_from');
         }
-        (new LeadSyncService($this->from(), $this->to()))->start();
-        (new DeletedLeadSyncService($this->from(), $this->to()))->start();
+        $from = $this->from();
+        $to = $this->to();
+        (new LeadSyncService($from, $to))->start();
+        (new DeletedLeadSyncService($from, $to))->start();
     }
 
     private function from(): Carbon

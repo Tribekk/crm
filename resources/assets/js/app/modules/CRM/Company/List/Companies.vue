@@ -143,6 +143,7 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
+import {getIntegerStorage} from "@app/util/helper";
 
 export default {
   name: "Companies",
@@ -181,8 +182,8 @@ export default {
     dateTimeFilter
   },
   async mounted() {
-    this.page = parseInt(localStorage.getItem('crm.companies.page') ?? this.page, 10);
-    this.perPage = parseInt(localStorage.getItem('crm.companies.perPage') ?? this.perPage, 10);
+    this.page = getIntegerStorage('crm.companies.page', this.page)
+    this.perPage = getIntegerStorage('crm.companies.perPage', this.perPage)
     if (localStorage.getItem('crm.companies.sort')) {
       this.sort = JSON.parse(localStorage.getItem('crm.companies.sort'));
     }

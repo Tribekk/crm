@@ -63,7 +63,7 @@ export default {
       delete state.filter.createdAt
       delete state.filter.finishDate
       state.sort.direction = 'asc'
-      state.pagination.itemsPerPage = null
+      state.pagination.itemsPerPage = 10
     },
     reset: state => Object.assign(state, getDefaultState()),
   },

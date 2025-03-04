@@ -129,6 +129,7 @@ import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import ApiUserService from "@/js/api/UserService";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
+import {getIntegerStorage} from "@app/util/helper";
 
 export default {
   name: "DealsTable",
@@ -317,17 +318,14 @@ export default {
     }
   },
   async mounted() {
-    this.page = parseInt(localStorage.getItem('crm.deals.page') ?? this.page, 10);
-    this.perPage = parseInt(localStorage.getItem('crm.deals.perPage') ?? this.perPage, 10);
+    this.page = getIntegerStorage('crm.deals.page', this.page)
+    this.page = getIntegerStorage('crm.deals.perPage', this.perPage)
     if (localStorage.getItem('crm.deals.createdAtFilter')) {
       this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
     }
     if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
       this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
     }
-    // if (localStorage.getItem('crm.deals.searchFilter')) {
-    //   this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
-    // }
     await this.loadStates();
     await this.loadAssignableUsers();
     await this.loadDepartments();

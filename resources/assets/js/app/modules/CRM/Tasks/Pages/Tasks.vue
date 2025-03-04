@@ -115,7 +115,6 @@
       <list v-if="isListView"/>
       <calendar-month v-if="isMonthCalendarView"/>
     </div>
-
     <new-task ref="createTaskModal"/>
   </div>
 </template>
@@ -264,11 +263,27 @@ export default {
     this.fillViewType(this.query.viewType ?? 'list')
     await this.loadUsers()
     await this.loadTypes()
-
-    if (!!this.query && Object.values(this.query).length !== 0) {
-      this.searchFilter = this.query.search ?? null;
-      this.filterSetByQuery()
-    } else {
+    this.setFilter();
+    await this.loadTasks()
+  },
+  beforeDestroy() {
+    this.resetStore()
+  },
+  methods: {
+    ...mapMutations({
+      fillFilter: 'tasks/fillFilter',
+      fillPage: 'tasks/fillPage',
+      resetStore: 'tasks/reset',
+      fillViewType: 'tasks/fillViewType',
+    }),
+    ...mapActions({
+      loadTasks: 'tasks/loadTasks',
+      loadTypes: 'tasks/loadTypes',
+    }),
+    setFilter() {
+      if (this.filterSetByQuery()) {
+        return
+      }
       if (localStorage.getItem('crm.tasks.iAmResponsibleFilter')) {
         this.iAmResponsibleFilter = localStorage.getItem('crm.tasks.iAmResponsibleFilter') === 'true';
         this.fillFilter({...this.filter, iAmResponsible: this.iAmResponsibleFilter })
@@ -294,30 +309,18 @@ export default {
         this.createdAtFilter = JSON.parse(localStorage.getItem('crm.tasks.createdAtFilter'));
         this.fillFilter({...this.filter, createdAt: this.createdAtFilter })
       }
-    }
-    await this.loadTasks()
-  },
-  beforeDestroy() {
-    this.resetStore()
-  },
-  methods: {
-    ...mapMutations({
-      fillFilter: 'tasks/fillFilter',
-      fillPage: 'tasks/fillPage',
-      resetStore: 'tasks/reset',
-      fillViewType: 'tasks/fillViewType',
-    }),
-    ...mapActions({
-      loadTasks: 'tasks/loadTasks',
-      loadTypes: 'tasks/loadTypes',
-    }),
+    },
     filterSetByQuery() {
-      if (Object.values(this.query).length === 0) return
+      if (Object.values(this.query).length === 0) return false;
       this.createdAtFilter = {
         from: this.query.from ?? this.createdAtFilter.from,
         to: this.query.to ?? this.createdAtFilter.to,
       }
-      this.$refs.smartFilter.queryFilter(this.query);
+      this.searchFilter = this.query.search ?? null;
+      return this.$refs.smartFilter.queryFilter(this.query)
+        || !!this.query.from
+        || this.query.to
+        || this.query.search;
     },
     async loadUsers() {
       this.assignableUsers = (await ApiUserService.getAssignableUsers()).map(state => {

@@ -1,43 +1,38 @@
 <template>
   <div>
-    <span v-tooltip="'Дашборд'" class="ml-2 inline-block vertical-align-middle">
+    <span v-if="use('dashboard')" v-tooltip="'Дашборд'" class="ml-2 inline-block vertical-align-middle">
       <yo-button :class="{'btn-info': isDashboard}" class="btn-sm" @click="update('dashboard')">
         <i class="pi pi-th-large"/>
       </yo-button>
     </span>
-    <span v-tooltip="'Список'" class="ml-1 inline-block vertical-align-middle">
+    <span v-if="use('table')" v-tooltip="'Список'" class="ml-1 inline-block vertical-align-middle">
       <yo-button :class="{'btn-info': isTable}" class="btn-sm" @click="update('table')">
         <i class="pi pi-table"/>
+      </yo-button>
+    </span>
+    <span v-if="use('calendar')" v-tooltip="'Календарь'" class="ml-1 inline-block vertical-align-middle">
+      <yo-button :class="{'btn-info': isCalendar}" class="btn-sm" @click="update('calendar')">
+        <i class="pi pi-calendar"/>
       </yo-button>
     </span>
   </div>
 </template>
 
 <script>
-
-import YoField from "@app/components/_ui/YoField.vue";
-import YoSelect from "@/js/api/components/YoSelect.vue";
-import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
-import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
-import DateRange from "@app/components/_ui/DateRange.vue";
-
 export default {
   name: 'ViewStyle',
-  components: {
-    DateRange,
-    YoDatePicker,
-    YoMultiSelect,
-    YoSelect,
-    YoField
-  },
   props: {
     value: {
       type: String,
       required: true,
     },
+    includes: {
+      type: Array,
+      default: () => ['dashboard', 'table']
+    },
   },
   async mounted() {
-    const view = localStorage.getItem('ui.view-style') ?? this.value;
+    const view = localStorage.getItem('ui.view-style') ?? this.includes[0];
     if (view !== this.value) {
       this.update(view);
     }
@@ -49,8 +44,14 @@ export default {
     isTable() {
       return this.value === 'table';
     },
+    isCalendar() {
+      return this.value === 'calendar';
+    },
   },
   methods: {
+    use(view) {
+      return this.includes.includes(view)
+    },
     update(view) {
       localStorage.setItem('ui.view-style', view);
       this.$emit('change', view);

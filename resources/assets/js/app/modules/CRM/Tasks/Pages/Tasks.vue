@@ -1,5 +1,22 @@
 <template>
   <div class="content">
+    <div class="flex justify-space-between">
+      <div>
+        <h1 class="inline-block vertical-align-middle mr-2">Задачи</h1>
+        <view-style
+          :value="viewType"
+          :includes="['table', 'calendar']"
+          class="inline-block vertical-align-middle"
+          @change="viewStyleChange"
+        />
+      </div>
+      <div v-if="$store.getters['user/hasPermission']('task.write')" class="text-right">
+        <yo-button
+          label="Добавить задачу"
+          @click="showAddTaskModal"
+        />
+      </div>
+    </div>
     <smart-filter
       ref="smartFilter"
       :disabled="isTaskListLoading"
@@ -79,30 +96,6 @@
       </div>
     </div>
 
-    <div class="flex justify-space-between mt-2">
-      <div class="flex gap-2">
-        <div>
-          <div class="btn-group w-auto">
-            <yo-button
-              :class-list="{'btn-primary' : isListView}"
-              label="Список"
-              @click="changeViewType('list')"
-            />
-            <yo-button
-              :class-list="{'btn-primary' : isMonthCalendarView}"
-              label="Месяц"
-              @click="changeViewType('calendar-month')"
-            />
-          </div>
-        </div>
-      </div>
-      <yo-button
-        v-if="$store.getters['user/hasPermission']('task.write')"
-        label="Добавить задачу"
-        @click="showAddTaskModal"
-      />
-    </div>
-
     <div v-if="isEmpty" class="alert alert-secondary mt-4">
       Не найдено ни одной задачи для заданных параметров фильтрации. Вы можете
       <yo-button
@@ -112,8 +105,8 @@
       />
     </div>
     <div v-else class="mt-4">
-      <list v-if="isListView"/>
-      <calendar-month v-if="isMonthCalendarView"/>
+      <list v-if="isTableView"/>
+      <calendar-month v-if="isCalendarView"/>
     </div>
     <new-task ref="createTaskModal"/>
   </div>
@@ -135,10 +128,12 @@ import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth";
 import _ from 'lodash';
 import ApiUserService from "@/js/api/UserService";
 import DateRange from "@app/components/_ui/DateRange.vue";
+import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 
 export default {
   name: "Tasks",
   components: {
+    ViewStyle,
     DateRange,
     CalendarMonth,
     List, Task, Modal, YoNumberItemsPerPage, YoPagination, SmartFilter, LineLoader, YoButton, NewTask
@@ -203,7 +198,7 @@ export default {
         },
       }
 
-      if (this.isListView) {
+      if (this.isTableView) {
         list = {
           ...list,
           ...{
@@ -234,11 +229,11 @@ export default {
 
       return list
     },
-    isListView() {
-      return this.viewType === 'list'
+    isTableView() {
+      return this.viewType === 'table'
     },
-    isMonthCalendarView() {
-      return this.viewType === 'calendar-month'
+    isCalendarView() {
+      return this.viewType === 'calendar'
     },
   },
   data() {
@@ -260,7 +255,7 @@ export default {
     }
   },
   async mounted() {
-    this.fillViewType(this.query.viewType ?? 'list')
+    this.fillViewType(this.query.viewType ?? 'table')
     await this.loadUsers()
     await this.loadTypes()
     this.setFilter();
@@ -409,12 +404,12 @@ export default {
     showAddTaskModal() {
       this.$refs.createTaskModal.show()
     },
-    changeViewType(type) {
-      this.$router.push({name: 'tasks', query: {...this.$route.query, ...{viewType: type}}})
-      this.fillViewType(type)
+    viewStyleChange(v) {
+      this.$router.push({name: 'tasks', query: {...this.$route.query, ...{viewType: v}}})
+      this.fillViewType(v)
       this.$refs.smartFilter.clearFilter()
       this.loadTasksDebounced()
-    },
+    }
   },
   watch: {
     'query.search': function () {

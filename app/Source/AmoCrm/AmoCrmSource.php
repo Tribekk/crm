@@ -752,7 +752,7 @@ class AmoCrmSource
             $data['content'] = $exception->getResponse()->getBody()->getContents();
             Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getResponse()->getStatusCode() . PHP_EOL, $data);
             Log::error($exception->getMessage() . PHP_EOL);
-            if ($this->telegramChatId) {
+            if ($this->telegramChatId && $exception->getResponse()->getStatusCode() !== 404) {
                 TelegramSource::send(
                     $this->telegramChatId,
                     'AMO CRM: ' . $exception->getResponse()->getStatusCode()

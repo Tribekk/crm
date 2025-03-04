@@ -17,6 +17,9 @@
             <div class="badge badge-info mr-2 text-lg">
               {{ task.type.title }}
             </div>
+            <div v-if="!!task.estimateInMinutes" class="badge badge-success mr-2 text-lg">
+              {{ timeDeviation(task.estimateInMinutes * 60) }}
+            </div>
             <div class="mr-3 text-sm" :class="getPlannedDateStyle(task)">
               {{ task.status === TaskStatus.FINISHED.id ? getFinishDateDuration(task) : getPlannedDateDuration(task) }}
             </div>
@@ -109,7 +112,7 @@ import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItems
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import moment from "moment/moment";
-import {dateTimeFilter, moreTextFilter, priceFilter} from "@/js/api/filters/filters";
+import {dateTimeFilter, moreTextFilter, priceFilter, timeDeviation} from "@/js/api/filters/filters";
 import TaskStatusBadge from "@app/modules/CRM/_components/TaskStatusBadge.vue";
 import {getIntegerStorage} from "@app/util/helper";
 
@@ -119,7 +122,7 @@ export default {
   filters: {
     priceFilter,
     dateTimeFilter,
-    moreTextFilter
+    moreTextFilter,
   },
   computed: {
     ...mapGetters({
@@ -146,6 +149,9 @@ export default {
     ...mapActions({
       loadTasks: 'tasks/loadTasks',
     }),
+    timeDeviation(seconds) {
+      return timeDeviation(seconds)
+    },
     getStateStyle(task) {
       return 'task-badge__' + task.status;
     },

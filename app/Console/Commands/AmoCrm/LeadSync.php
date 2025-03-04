@@ -34,7 +34,7 @@ class LeadSync extends Command
      */
     public function handle(): void
     {
-        $from = $this->argument('from') ? Carbon::parse($this->argument('from')) : Carbon::now()->addMonths(-1);
+        $from = $this->argument('from') ? Carbon::parse($this->argument('from')) : Carbon::now()->addWeek(-1);
         $to = $this->argument('to') ? Carbon::parse($this->argument('to')) : Carbon::now();
         (new LeadSyncService($from, $to))->start();
         (new DeletedLeadSyncService($from, $to))->start();

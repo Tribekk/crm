@@ -94,6 +94,9 @@ class TaskRepository extends BaseAbstract
         if ($task->responsibleUser->curator_id ?? null) {
             $task->responsible_curator_id = $task->responsibleUser->curator_id ?? null;
         }
+        if ($task->estimate_in_minutes) {
+            $task->responsible_date = now();
+        }
         $task->save();
     }
 

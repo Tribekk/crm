@@ -20,7 +20,7 @@ class AccessToDeal
     public function handle(Request $request, Closure $next): mixed
     {
         if (!auth()->check()) {
-            return ApiResponse::forbidden();
+            ApiResponse::forbidden('Пользователь не авторизован');
         }
         /** @var User $user */
         $user = auth()->user();
@@ -32,7 +32,7 @@ class AccessToDeal
             }
             $taskResponsible = $deal->tasks->pluck('responsible_id')->toArray();
             if (!in_array($user->id, $taskResponsible)) {
-                return ApiResponse::forbidden();
+                return ApiResponse::forbidden('Нет доступа к сделке');
             }
         }
         return $next($request);

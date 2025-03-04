@@ -36,7 +36,7 @@ class DeletedLeadSyncService
         do {
             $response = $this->source->getLeads([
                 'filter' => [
-                    'created_at' => ['from' => $this->from->timestamp, 'to' => $this->to->timestamp],
+                    'updated_at' => ['from' => $this->from->timestamp, 'to' => $this->to->timestamp],
                     'pipeline_id' => [3965530, 3966382],
                 ],
                 'order' => ['created_at' => ['desc']],

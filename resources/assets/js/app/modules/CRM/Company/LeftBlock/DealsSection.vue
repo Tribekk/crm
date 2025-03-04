@@ -11,7 +11,7 @@
             </router-link>
             <div class="text-gray-400">{{ deal.createdAt | dateFormat }}</div>
           </div>
-          <div class="flex mt-4">
+          <div class="flex mt-4 gap-1">
             <router-link :to="{name:'crm-deal-board', params: {id: deal.board.id}}" class="badge badge-secondary">
               {{ deal.board.title }}
             </router-link>

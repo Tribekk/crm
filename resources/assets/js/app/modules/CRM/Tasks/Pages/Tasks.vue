@@ -334,12 +334,15 @@ export default {
       if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
         return;
       }
-      this.fillFilter({...value})
+      this.fillFilter({...this.filter, ...value})
       this.loadTasksDebounced();
     },
     searchFilterChange() {
       localStorage.setItem('crm.tasks.searchFilter', this.searchFilter);
-      this.fillFilter({...this.filter, search: this.searchFilter })
+      this.fillFilter({
+        ...this.filter,
+        search: this.searchFilter
+      })
       this.loadTasksDebounced();
     },
     searchFilterClear() {

@@ -101,11 +101,11 @@ export default {
       const used = this.items.filter(item => item.filter !== type).map(item => item.filter);
       return Object.values(this.list).filter(item => !used.includes(item.value));
     },
-    filterClear() {
+    clearFilter() {
       this.$refs.smartFilter.clearFilter();
     },
     queryFilter(items) {
-      this.$refs.smartFilter.queryFilter(items);
+      return this.$refs.smartFilter.queryFilter(items);
     },
   },
 };

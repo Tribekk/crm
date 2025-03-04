@@ -64,7 +64,7 @@
           <yo-button
             class="btn btn-sm mx-2"
             label="очистить фильтр"
-            @click="filterClear"
+            @click="clearFilter"
           />
         </div>
       </template>
@@ -352,7 +352,7 @@ export default {
     },
   },
   methods: {
-    filterClear() {
+    clearFilter() {
       this.createdAtFilter = {
         from: null,
         to: null,
@@ -361,7 +361,7 @@ export default {
       this.searchFilter = null;
       this.page = 1;
       this.itemsPerPage = 10;
-      this.$refs.dealsTableManagement.filterClear();
+      this.$refs.dealsTableManagement.clearFilter();
       this.loadDeals();
       localStorage.removeItem('crm.deals.createdAtFilter');
       localStorage.removeItem('crm.deals.onlyMyDealsFilter');

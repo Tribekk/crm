@@ -3,11 +3,6 @@
     <documents-filter @change="filterChange"/>
     <div v-if="isEmpty" class="alert alert-secondary mt-4">
       Не найдено ни одного документа
-      <!--      <yo-button-->
-      <!--        class="btn btn-sm mx-2"-->
-      <!--        label="очистить фильтр"-->
-      <!--        @click="filterClear"-->
-      <!--      />-->
     </div>
     <div v-else class="mt-4">
       <div class="overflow-x-auto px-2">

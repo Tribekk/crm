@@ -92,7 +92,7 @@
             <input id="checkboxOne" v-model="filter.hideBlock" type="checkbox">
             <label for="checkboxOne">Скрыть заблокированных</label>
           </div>
-          <div v-if="issetFilter" class="btn btn-secondary" @click="filterClear">
+          <div v-if="issetFilter" class="btn btn-secondary" @click="clearFilter">
             Очистить фильтр
           </div>
         </div>
@@ -145,7 +145,7 @@ export default {
     },
   },
   methods: {
-    filterClear() {
+    clearFilter() {
       this.filter.search = null;
       this.filter.types = [];
       this.filter.roles = [];

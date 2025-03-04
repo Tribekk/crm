@@ -1,33 +1,45 @@
 <template>
-  <div class="text-center section task-calendar">
-    <div class="text-right mb-2 text-gray-400">
-      Найдено задач: {{ pagination.total }}
-    </div>
-    <v-calendar
-      :attributes="attributes"
-      :masks="masks"
-      class="custom-calendar max-w-full"
-      disable-page-swipe
-      is-expanded
-      @update:to-page="updateToPage"
-    >
-      <template v-slot:day-content="{ day, attributes }">
-        <div class="flex flex-col h-full z-10">
-          <span class="day-label text-sm text-gray-900">{{ day.day }}</span>
-          <div class="flex-grow ">
-            <p
-              v-for="attr in sortDayEvents(attributes)"
-              :key="attr.key"
-              :class="getBlockClass(attr.customData.status)"
-              class="text-xs mb-1 task-block"
-              @click="open(attr.key)"
-            >
-              {{ attr.customData.dateTime | hourMinute }}: {{ attr.customData.title }}
-            </p>
+  <div class="mt-4">
+    <smart-filter
+      ref="smartFilter"
+      :disabled="isTaskListLoading"
+      :list="filterList"
+      class="mt-4"
+      name="crm.tasks"
+      @change="filterChange"
+    />
+    <!-- Быстрый фильтр -->
+    <task-filter @change="taskFilterChange" ref="taskFilter" :disabled="isTaskListLoading"/>
+    <div class="text-center section task-calendar">
+      <div class="text-right mb-2 text-gray-400">
+        Найдено задач: {{ pagination.total }}
+      </div>
+      <v-calendar
+        :attributes="attributes"
+        :masks="masks"
+        class="custom-calendar max-w-full"
+        disable-page-swipe
+        is-expanded
+        @update:to-page="updateToPage"
+      >
+        <template v-slot:day-content="{ day, attributes }">
+          <div class="flex flex-col z-10">
+            <span class="day-label text-sm text-gray-900">{{ day.day }}</span>
+            <div class="flex-grow ">
+              <p
+                v-for="attr in sortDayEvents(attributes)"
+                :key="attr.key"
+                :class="getBlockClass(attr.customData.status)"
+                class="text-xs mb-1 task-block"
+                @click="open(attr.key)"
+              >
+                {{ attr.customData.dateTime | hourMinute }}: {{ attr.customData.title }}
+              </p>
+            </div>
           </div>
-        </div>
-      </template>
-    </v-calendar>
+        </template>
+      </v-calendar>
+    </div>
   </div>
 </template>
 
@@ -36,9 +48,15 @@ import {endOfMonth, format, startOfMonth} from "date-fns"
 import {mapActions, mapGetters, mapMutations} from "vuex"
 import _ from 'lodash'
 import {moreTextFilter} from "@/js/api/filters/filters";
+import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
+import TaskFilter from "@app/modules/CRM/Tasks/Pages/_components/TaskFilter.vue";
+import {TaskStatus} from "@/js/api/Enums/EnumList";
+import {getIntegerStorage} from "@app/util/helper";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: 'CalendarMonth',
+  components: {TaskFilter, SmartFilter},
   filters: {
     hourMinute(value) {
       return format(new Date(value), 'HH:mm')
@@ -49,7 +67,71 @@ export default {
       tasks: 'tasks/tasks',
       filter: 'tasks/filter',
       pagination: 'tasks/pagination',
+      typesForSelect: 'tasks/typesForSelect',
+      isTaskListLoading: 'tasks/isTaskListLoading',
     }),
+    filterList() {
+      return  {
+        statuses: {
+          label: 'Статус',
+          value: 'statuses',
+          type: 'multiselect',
+          options: TaskStatus.forSelect(),
+        },
+        type: {
+          label: 'Тип задачи',
+          value: 'type',
+          type: 'select',
+          options: this.typesForSelect,
+        },
+        text: {
+          label: 'Текст задачи',
+          value: 'text'
+        },
+        closed24: {
+          label: 'Закрытые за 24 часа',
+          value: 'closed24',
+          type: 'checkbox',
+        },
+        responsible: {
+          label: 'Исполнитель',
+          value: 'responsible',
+          type: 'multiselect',
+          options: this.assignableUsers,
+        },
+        hasEstimate: {
+          label: 'Оценка дана',
+          value: 'hasEstimate',
+          type: 'checkbox',
+        },
+        hasPlannedFinishDate: {
+          label: 'Планируемая дата завершения расчитана',
+          value: 'hasPlannedFinishDate',
+          type: 'checkbox',
+        },
+        curator: {
+          label: 'Куратор',
+          value: 'curator',
+          type: 'multiselect',
+          options: this.curatorsUsers,
+        },
+        createdAt: {
+          label: 'Дата создания',
+          value: 'createdAt',
+          type: 'date-range',
+        },
+        plannedDate: {
+          label: 'Планируемая дата завершения',
+          value: 'plannedDate',
+          type: 'date-range',
+        },
+        finishDate: {
+          label: 'Дата завершения',
+          value: 'finishDate',
+          type: 'date-range',
+        },
+      }
+    },
     attributes() {
       return this.tasks.map(task => {
         return {
@@ -60,11 +142,20 @@ export default {
       })
     },
   },
+  async mounted() {
+    await this.loadUsers()
+    await this.debounced();
+  },
   data() {
     return {
       masks: {
+        smartFilter: {},
+        taskFilter: {},
+        assignableUsers: [],
+        curatorsUsers: [],
         weekdays: 'WWW',
       },
+      debounced: _.debounce(this.loadTasks, 500, {trailing: true}),
     };
   },
   methods: {
@@ -74,6 +165,30 @@ export default {
     ...mapActions({
       loadTasks: 'tasks/loadTasks',
     }),
+    async loadUsers() {
+      this.assignableUsers = (await ApiUserService.getAssignableUsers()).map(state => {
+        return {label: state.fio, value: state.id};
+      });
+      this.curatorsUsers = (await ApiUserService.getCuratorUsers()).map(state => {
+        return {label: state.fio, value: state.id};
+      });
+    },
+    filterChange(value) {
+      if (JSON.stringify({...value}) === JSON.stringify(this.smartFilter)) {
+        return;
+      }
+      this.smartFilter = { ...value };
+      this.fillFilter({...this.filter, ...value})
+      this.debounced();
+    },
+    taskFilterChange(value) {
+      if (JSON.stringify({...value}) === JSON.stringify(this.taskFilter)) {
+        return;
+      }
+      this.taskFilter = { ...value };
+      this.fillFilter({...this.filter, ...value})
+      this.debounced();
+    },
     open(taskId) {
       this.$router.push({name: 'task', params: {id: taskId}})
     },
@@ -93,7 +208,6 @@ export default {
           }
         }
       }
-
       this.fillFilter(filter)
       this.loadTasks()
     }

@@ -303,7 +303,7 @@ export default {
         return;
       }
       this.smartFilter = { ...value };
-      this.fillFilter({...this.filter, ...value})
+      this.fillFilter({...this.taskFilter, ...value})
       this.debounced();
     },
     taskFilterChange(value) {
@@ -311,7 +311,7 @@ export default {
         return;
       }
       this.taskFilter = { ...value };
-      this.fillFilter({...this.filter, ...value})
+      this.fillFilter({...this.smartFilter, ...value})
       this.debounced();
     },
     clearFilter() {

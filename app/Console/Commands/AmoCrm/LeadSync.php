@@ -60,8 +60,8 @@ class LeadSync extends Command
         return $from;
     }
 
-    private function to(): Carbon
+    private function to(): Carbon|null
     {
-        return $this->option('to') ? Carbon::parse($this->option('to')) : Carbon::now();
+        return $this->option('to') ? Carbon::parse($this->option('to')) : null;
     }
 }

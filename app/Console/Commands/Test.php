@@ -38,7 +38,7 @@ class Test extends Command
                 if (!$commission) {
                     $commission = new CrmDealCommission();
                 }
-                $commission->deal_id = $result->deal_id;
+                $commission->deal_id = $deal->id;
                 $commission->budget_company = $result->budget_company;
                 $commission->rate = $result->rate;
                 $commission->commission = $result->commission;
@@ -77,7 +77,7 @@ class Test extends Command
                 foreach ($result as $item) {
                     try {
                         CrmDealAccountingDocument::create([
-                            'crm_deal_id' => $devDeal->id,
+                            'crm_deal_id' => $deal->id,
                             'document_id' => $item->document_id,
                             'document_generator_id' => $item->document_generator_id,
                             'path' => $item->path,
@@ -103,7 +103,7 @@ class Test extends Command
                 if (!$agent) {
                     $agent = new CrmDealAgent();
                 }
-                $agent->deal_id = $result->deal_id;
+                $agent->deal_id = $deal->id;
                 $agent->agent_id = $result->agent_id;
                 $agent->commission = $result->commission;
                 $agent->payment_status = $result->payment_status;

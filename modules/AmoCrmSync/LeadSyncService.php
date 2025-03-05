@@ -40,7 +40,7 @@ class LeadSyncService
 {
     private AmoCrmSource $source;
 
-    public function __construct(private readonly Carbon $from, private readonly Carbon $to)
+    public function __construct(private readonly Carbon $from, private readonly Carbon|null $to)
     {
         $this->source = new AmoCrmSource();
     }
@@ -53,11 +53,15 @@ class LeadSyncService
     {
        $page = 1;
         do {
+            $filter = [
+                'updated_at' => ['from' => $this->from->timestamp],
+                'pipeline_id' => [3965530, 3966382],
+            ];
+            if (!empty($this->to)) {
+                $filter['updated_at']['to'] = $this->to->timestamp;
+            }
             $response = $this->source->getLeads([
-                'filter' => [
-                    'updated_at' => ['from' => $this->from->timestamp, 'to' => $this->to->timestamp],
-                    'pipeline_id' => [3965530, 3966382],
-                ],
+                'filter' => $filter,
                 'order' => ['created_at' => ['desc']],
                 'page' => $page
             ]);

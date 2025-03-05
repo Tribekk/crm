@@ -7,7 +7,7 @@
       :filterList="filterList"
       :disabled="isTaskListLoading"
       class="mt-4"
-      name="crm.deals"
+      name="crm.tasks"
       @columns="columnsChange"
       @filter="filterChange"
     />

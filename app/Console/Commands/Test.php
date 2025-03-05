@@ -3,6 +3,9 @@
 namespace App\Console\Commands;
 
 use App\Crm\Models\CrmDeal;
+use App\Crm\Models\CrmDealAccountingDocument;
+use App\Crm\Models\CrmDealAgent;
+use App\Crm\Models\CrmDealCommission;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -23,36 +26,95 @@ class Test extends Command
     {
         $deals = DB::select("SELECT * FROM crm_deals_2");
         foreach ($deals as $devDeal) {
+            /** @var CrmDeal $deal */
             $deal = CrmDeal::where('amo_crm_id', $devDeal->amo_crm_id)->first();
             if (!$deal) {
                 continue;
             }
-            $deal->client_type = $deal->client_type ?? $devDeal->client_type;
-            $deal->exec_sum = $deal->exec_sum ?? $devDeal->exec_sum;
-            $deal->credit_sum = $deal->credit_sum ?? $devDeal->credit_sum;
-            $deal->product_type = $deal->product_type ?? $devDeal->product_type;
-            $deal->source_type = $deal->source_type ?? $devDeal->source_type;
-            $deal->refusal_reason = $deal->refusal_reason ?? $devDeal->refusal_reason;
-            $deal->source_channel = $deal->source_channel ?? $devDeal->source_channel;
-            $deal->purchase_number = $deal->purchase_number ?? $devDeal->purchase_number;
-            $deal->issued_channel = $deal->issued_channel ?? $devDeal->issued_channel;
-            $deal->profile_type = $deal->profile_type ?? $devDeal->profile_type;
-            $deal->organization_id = $deal->organization_id ?? $devDeal->organization_id;
-            $deal->warranty_end_date = $deal->warranty_end_date ?? $devDeal->warranty_end_date;
-            $deal->beneficiary_id = $deal->beneficiary_id ?? $devDeal->beneficiary_id;
-            $deal->procurement_object = $deal->procurement_object ?? $devDeal->procurement_object;
-            $deal->customer_type = $deal->customer_type ?? $devDeal->customer_type;
-            $deal->customer_id = $deal->customer_id ?? $devDeal->customer_id;
-            $deal->preliminary_budget = $deal->preliminary_budget ?? $devDeal->preliminary_budget;
-            $deal->product_purpose = $deal->product_purpose ?? $devDeal->product_purpose;
-            $deal->purchase_link = $deal->purchase_link ?? $devDeal->purchase_link;
-            $deal->purchase_contract_number = $deal->purchase_contract_number ?? $devDeal->purchase_contract_number;
-            try {
-                $deal->save();
-            } catch (\Exception $exception) {
-                Log::error('НЕ ПЕРЕНЕСЛИ СДЕЛКУ ' . $devDeal->id, [
-                    'exception' => $exception
-                ]);
+            $result = DB::select("SELECT * FROM crm_deal_commissions_2 WHERE deal_id = ?", [$devDeal->id]);
+            $result = $result[0] ?? null;
+            if (!empty($result)) {
+                $commission = $deal->commission;
+                if (!$commission) {
+                    $commission = new CrmDealCommission();
+                }
+                $commission->deal_id = $result->deal_id;
+                $commission->budget_company = $result->budget_company;
+                $commission->rate = $result->rate;
+                $commission->commission = $result->commission;
+                $commission->budget = $result->budget;
+                $commission->income_manager = $result->income_manager;
+                $commission->income_leader = $result->income_leader;
+                $commission->agents_commission = $result->agents_commission;
+                $commission->income = $result->income;
+                $commission->net_income = $result->net_income;
+                $commission->vat = $result->vat;
+                $commission->vat_sum = $result->vat_sum;
+                $commission->price = $result->price;
+                $commission->commission_payment_status = $result->commission_payment_status;
+                $commission->budget_paid_for = $result->budget_paid_for;
+                $commission->income_by_budget = $result->income_by_budget;
+                $commission->income_manager_by_budget = $result->income_manager_by_budget;
+                $commission->income_leader_by_budget = $result->income_leader_by_budget;
+                $commission->net_income_by_budget = $result->net_income_by_budget;
+                $commission->income_by_commission = $result->income_by_commission;
+                $commission->income_manager_by_commission = $result->income_manager_by_commission;
+                $commission->income_leader_by_commission = $result->income_leader_by_commission;
+                $commission->net_income_by_commission = $result->net_income_by_commission;
+                try {
+                    $commission->save();
+                    Log::debug('сохранена комиссия ' . $result->deal_id);
+                } catch (\Exception $exception) {
+                    Log::error('НЕ СОХРАНЕНА КОМИССИЯ ' . $result->deal_id, [
+                        'exception' => $exception
+                    ]);
+                }
+            }
+
+            $result = DB::select("SELECT * FROM crm_deal_accounting_documents_2 WHERE crm_deal_id = ?", [$devDeal->id]);
+            if (!empty($result)) {
+                DB::delete('DELETE FROM crm_deal_accounting_documents WHERE crm_deal_id = ?', [$devDeal->id]);
+                foreach ($result as $item) {
+                    try {
+                        CrmDealAccountingDocument::create([
+                            'crm_deal_id' => $devDeal->id,
+                            'document_id' => $item->document_id,
+                            'document_generator_id' => $item->document_generator_id,
+                            'path' => $item->path,
+                            'creator_user_id' => $item->creator_user_id,
+                            'number' => $item->number,
+                            'date' => $item->date,
+                            'title' => $item->title,
+                        ]);
+                        Log::debug('сохранен док ' . $devDeal->id);
+                    } catch (\Exception $exception) {
+                        Log::error('НЕ СОХРАНЕН ДОК ' . $devDeal->id, [
+                            'exception' => $exception
+                        ]);
+                    }
+
+                }
+            }
+
+            $result = DB::select("SELECT * FROM crm_deal_agents_2 WHERE deal_id = ?", [$devDeal->id]);
+            $result = $result[0] ?? null;
+            if (!empty($result)) {
+                $agent = $deal->dealAgents;
+                if (!$agent) {
+                    $agent = new CrmDealAgent();
+                }
+                $agent->deal_id = $result->deal_id;
+                $agent->agent_id = $result->agent_id;
+                $agent->commission = $result->commission;
+                $agent->payment_status = $result->payment_status;
+                try {
+                    $agent->save();
+                    Log::debug('сохранен агент ' . $result->deal_id);
+                } catch (\Exception $exception) {
+                    Log::error('НЕ СОХРАНЕН АГЕНТ ' . $result->deal_id, [
+                        'exception' => $exception
+                    ]);
+                }
             }
         }
     }

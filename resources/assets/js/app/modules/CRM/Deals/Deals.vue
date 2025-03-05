@@ -53,7 +53,7 @@
 
     <template v-if="!loading">
       <template v-if="isEmpty">
-        <div v-if="isEmpty" class="alert alert-secondary">
+        <div class="alert alert-secondary">
           Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
           <yo-button
             class="btn btn-sm mx-2"

@@ -14,121 +14,55 @@
     <!-- Быстрый фильтр -->
     <task-filter @change="taskFilterChange" ref="taskFilter" :disabled="isTaskListLoading" />
 
-    <div v-if="isEmpty" class="alert alert-secondary mt-4">
-      Не найдено ни одной задачи для заданных параметров фильтрации. Вы можете
-      <yo-button
-        class="btn btn-sm mx-2"
-        label="очистить фильтр"
-        @click="clearFilter"
-      />
-    </div>
-    <div v-else class="overflow-x-auto -mx-2 p-3 pt-4 task-list">
-      <div>
+    <template v-if="!isTaskListLoading">
+      <template v-if="isEmpty">
+        <div class="alert alert-secondary">
+          Не найдено ни одной задачи для заданных параметров фильтрации. Вы можете
+          <yo-button
+            class="btn btn-sm mx-2"
+            label="очистить фильтр"
+            @click="clearFilter"
+          />
+        </div>
+      </template>
+      <template v-else>
         <div class="text-right mb-2 text-gray-400">
           Найдено задач: {{ pagination.total }}
         </div>
-        <router-link
-          v-for="(task) in tasks"
-          :key="task.id"
-          class="box p-5 mb-6 relative task cursor-pointer"
-          :class="{'box-danger': task.isOverdue, 'box-shadow-danger': !task.isClosed24 }"
-          :to="{name: 'task', params: {id: task.id}}"
-          tag="div"
-        >
-          <div class="flex justify-space-between items-center">
-            <div class="text-inherit flex items-center">
-              <div class="badge badge-info mr-2 text-lg">
-                {{ task.type.title }}
-              </div>
-              <div v-if="!!task.estimateInMinutes" class="badge badge-success mr-2 text-lg">
-                {{ timeDeviation(task.estimateInMinutes * 60) }}
-              </div>
-              <div class="mr-3 text-sm" :class="getPlannedDateStyle(task)">
-                {{ task.status === TaskStatus.FINISHED.id ? getFinishDateDuration(task) : getPlannedDateDuration(task) }}
-              </div>
-            </div>
-            <div class="flex items-center">
-              <task-status-badge :status="task.status"/>
-              <div v-if="isTaskNonViewed(task.id)" class="badge badge-info ml-1">
-                Не просмотрено
-              </div>
-            </div>
-          </div>
-          <div class="mt-4 flex items-center gap-4">
-            <div v-if="!!task.companyTitle" v-tooltip="'Компания'" class="mt-2 flex items-center">
-              <i class="pi pi-building mr-2" />
-              {{ task.companyTitle }}
-            </div>
-            <div v-if="!!task.dealTitle" v-tooltip="'Сделка'" class="mt-2 flex items-center">
-              <i class="pi pi-briefcase mr-2" />
-              {{ task.dealTitle }}
-            </div>
-          </div>
-          <div class="mt-4 text-sm text-gray-400" v-tooltip="'Автор'">
-            {{ task.author.fio }}:
-          </div>
-          <div class="mt-1 overflow-hidden alert alert-secondary">
-            {{ task.message | moreTextFilter }}
-          </div>
-          <div class="mt-4 flex justify-space-between">
-            <div :class="getPlannedDateStyle(task)">
-            <span>
-              План: {{ task.plannedDate | dateTimeFilter }}
-            </span>
-            </div>
-          </div>
-          <div class="flex justify-space-between">
-            <div :class="getPlannedDateStyle(task)">
-            <span>
-              Поставлена: {{ task.responsibleDate | dateTimeFilter }}
-            </span>
-            </div>
-          </div>
-          <div class="flex justify-space-between text-gray-400">
-            Взята в работу (план/факт):
-            {{ task.plannedStartDate | dateTimeFilter }} /
-            {{ task.startDate | dateTimeFilter }}
-          </div>
-          <div class="flex justify-space-between" :class="getPlannedDateStyle(task)">
-            Выполнена (план/факт):
-            {{ task.plannedFinishDate | dateTimeFilter }} /
-            {{ task.finishDate | dateTimeFilter }}
-          </div>
-          <div class="flex justify-space-between">
-            <div class="text-gray-400">
-            <span>
-              Исполнитель: {{ task.responsibleUser.fio }}
-            </span>
-            </div>
-            <div>
-              <div v-if="task.isOverdue" class="text-danger flex items-center">
-                <i class="pi pi-exclamation-triangle mr-2" /> просрочена по таймеру
-              </div>
-              <div v-else-if="task.isLittle" class="text-warning flex items-center">
-                <i class="pi pi-bolt mr-2" /> остается мало времени на исполнение
-              </div>
-              <div v-if="!task.isClosed24" class="text-danger flex items-center">
-                <i class="pi pi-clock mr-2" /> не закрыта за 24 часа
-              </div>
-            </div>
-          </div>
-        </router-link>
-      </div>
-      <div class="flex flex-col sm:flex-row justify-space-between">
-        <yo-pagination
-          v-model="pagination.page"
-          :pageCount="pagination.lastPage"
-          class="intro-y"
-          @input="pageChange"
-        />
-        <yo-number-items-per-page
-          v-model="pagination.itemsPerPage"
-          @input="perPageChange"
-        />
-      </div>
-    </div>
+        <div class="overflow-x-auto px-2">
+          <table class="table table-report table-agents max-md:table-adaptive sm:mt-2">
+            <thead>
+            <tr>
+              <th v-for="column in columns">
+                {{ column.label }}
+              </th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="(task) in tasks" class="cursor-pointer" @click="openTask(task)">
+              <td v-for="column in columns">
+                <span v-if="!!column.map" v-html="column.map(task)"/>
+                <span v-else></span>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-space-between mb-2">
+          <yo-pagination
+            v-model="pagination.page"
+            :pageCount="pagination.lastPage"
+            class="intro-y"
+            @input="pageChange"
+          />
+          <yo-number-items-per-page
+            v-model="pagination.itemsPerPage"
+            @input="perPageChange"
+          />
+        </div>
+      </template>
+    </template>
   </div>
-
 </template>
 
 <script>
@@ -151,7 +85,6 @@ export default {
   filters: {
     priceFilter,
     dateTimeFilter,
-    moreTextFilter,
   },
   data() {
     return {
@@ -160,20 +93,71 @@ export default {
       assignableUsers: [],
       curatorsUsers: [],
       columns: [
-        {label: 'Текст задачи', value: 'message', map: task => task.message},
+        {label: 'Текст задачи', value: 'message', map: task => this.moreTextFilter(task.message)},
         {label: 'Автор', value: 'author', map: task => task.author.fio},
+        {label: 'Исполнитель', value: 'responsibleUser', map: task => task.responsibleUser.fio},
         {label: 'Компания', value: 'companyTitle', map: task => task.companyTitle},
         {label: 'Сделка', value: 'dealTitle', map: task => task.dealTitle},
+        {label: 'Статус', value: 'status', map: task => TaskStatus.from(task.status).getTitle()},
+        {label: 'Тип', value: 'type', map: task => task.type.title}
       ],
       availableColumns: {
-        message: {label: 'Текст задачи', value: 'message', map: task => task.message},
+        message: {label: 'Текст задачи', value: 'message', map: task => this.moreTextFilter(task.message)},
         author: {label: 'Автор', value: 'author', map: task => task.author.fio},
+        responsibleUser: {label: 'Исполнитель', value: 'responsibleUser', map: task => task.responsibleUser.fio},
         companyTitle: {label: 'Компания', value: 'companyTitle', map: task => task.companyTitle},
         dealTitle: {label: 'Сделка', value: 'dealTitle', map: task => task.dealTitle},
+        status: {label: 'Статус', value: 'status', map: task => TaskStatus.from(task.status).getTitle()},
+        type: {label: 'Тип', value: 'type', map: task => task.type.title},
         createdDate: {
           label: 'Дата создания',
           value: 'createdDate',
           map: task => moment(task.createdDate).format('DD.MM.YYYY H:m:s')
+        },
+        plannedDate: {
+          label: 'Плановая дата',
+          value: 'plannedDate',
+          map: task => !!task.plannedDate ? moment(task.plannedDate).format('DD.MM.YYYY H:m:s') : '-'
+        },
+        plannedStartDate: {
+          label: 'Плановая дата взятия',
+          value: 'plannedStartDate',
+          map: task => !!task.plannedStartDate ? moment(task.plannedStartDate).format('DD.MM.YYYY H:m:s') : '-'
+        },
+        plannedFinishDate: {
+          label: 'Плановая дата завершения',
+          value: 'plannedFinishDate',
+          map: task => !!task.plannedFinishDate ? moment(task.plannedFinishDate).format('DD.MM.YYYY H:m:s') : '-'
+        },
+        responsibleDate: {
+          label: 'Дата постановки',
+          value: 'responsibleDate',
+          map: task => !!task.responsibleDate ? moment(task.responsibleDate).format('DD.MM.YYYY H:m:s') : '-'
+        },
+        startDate: {
+          label: 'Дата начала',
+          value: 'startDate',
+          map: task => !!task.startDate ? moment(task.startDate).format('DD.MM.YYYY H:m:s') : '-'
+        },
+        finishDate: {
+          label: 'Дата завершения',
+          value: 'finishDate',
+          map: task => !!task.finishDate ? moment(task.finishDate).format('DD.MM.YYYY H:m:s') : '-'
+        },
+        estimateInMinutes: {
+          label: 'Оценка',
+          value: 'estimateInMinutes',
+          map: task => !!task.estimateInMinutes ? this.timeDeviation(task.estimateInMinutes * 60) : '-'
+        },
+        timeSpentString: {
+          label: 'Затраченное время',
+          value: 'timeSpentString',
+          map: task => task.timeSpentString
+        },
+        isClosed24: {
+          label: 'Закрыта за 24ч.',
+          value: 'isClosed24',
+          map: task => task.isClosed24 ? 'Да' : 'Нет'
         },
       },
       debounced: _.debounce(this.loadTasks, 500, {trailing: true}),
@@ -281,6 +265,12 @@ export default {
     ...mapActions({
       loadTasks: 'tasks/loadTasks',
     }),
+    openTask(task) {
+      this.$router.push({name: 'task', params: {id: task.id}})
+    },
+    moreTextFilter(v) {
+      return moreTextFilter(v, 50);
+    },
     async loadUsers() {
       this.assignableUsers = (await ApiUserService.getAssignableUsers()).map(state => {
         return {label: state.fio, value: state.id};

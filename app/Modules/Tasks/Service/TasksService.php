@@ -51,20 +51,16 @@ readonly class TasksService
         return $task;
     }
 
-    private function sendNotifications(Task $task): void
-    {
-        foreach ($task->user_chain as $userId) {
-            $this->centrifugoService->sendPrivateToFront($userId, ['action' => 'deal/loadDealHistory']);
-        }
-    }
-
     public function startTask(Task $task, string $userId, ?string $message = null): void
     {
         $isReturnedTask = $task->status === TaskStatus::RETURNED;
         $isNewTask = $task->status === TaskStatus::NEW;
-        $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
+
         $this->stateManager->start($task);
+
         $this->taskWorkLogService->startWorkingSession($task, $userId);
+        $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
+
         if ($isReturnedTask) {
             $this->plannedDateManager->startTaskAfterReturned($task);
         } elseif ($isNewTask) {
@@ -75,19 +71,21 @@ readonly class TasksService
 
     public function pauseTask(Task $task, string $userId, ?string $message = null): void
     {
-        $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->pause($task);
-        $this->taskWorkLogService->finishActiveWorkingSession($task, $userId);
-        $this->sendNotifications($task);
+        if ($this->taskWorkLogService->finishActiveWorkingSession($task, $userId)) {
+            $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
+            $this->sendNotifications($task);
+        }
     }
 
     public function finishTask(Task $task, string $userId, ?string $message = null): void
     {
-        $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->finish($task);
-        $this->taskWorkLogService->finishActiveWorkingSession($task, $userId);
-        $this->plannedDateManager->finishTask($task);
-        $this->sendNotifications($task);
+        if ($this->taskWorkLogService->finishActiveWorkingSession($task, $userId)) {
+            $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
+            $this->plannedDateManager->finishTask($task);
+            $this->sendNotifications($task);
+        }
     }
 
     public function returnTask(Task $task, ReturnTaskDto $dto): void
@@ -95,12 +93,11 @@ readonly class TasksService
         if ($task->status !== TaskStatus::RETURNED) {
             $this->stateManager->return($task);
         }
-
         $this->taskRepository->setResponsible($task, $dto->targetUserId);
-        event(new TaskReturned($task, $dto));
-
-        $this->taskWorkLogService->finishActiveWorkingSession($task, $dto->causerUserId);
-        $this->sendNotifications($task);
+        if ($this->taskWorkLogService->finishActiveWorkingSession($task, $dto->causerUserId)) {
+            event(new TaskReturned($task, $dto));
+            $this->sendNotifications($task);
+        }
     }
 
     public function addComment(Task $task, AddCommentRequest $request): void
@@ -169,5 +166,12 @@ readonly class TasksService
             $this->centrifugoService->sendPrivateToFront($user->id, ['action' => 'common/loadNonViewedTasks']);
         }
         $this->sendNotifications($task);
+    }
+
+    private function sendNotifications(Task $task): void
+    {
+        foreach ($task->user_chain as $userId) {
+            $this->centrifugoService->sendPrivateToFront($userId, ['action' => 'deal/loadDealHistory']);
+        }
     }
 }

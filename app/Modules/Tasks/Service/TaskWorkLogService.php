@@ -19,14 +19,14 @@ class TaskWorkLogService
         return $log;
     }
 
-    public function finishActiveWorkingSession(Task $task, string $userId): void
+    public function finishActiveWorkingSession(Task $task, string $userId): bool
     {
         $logRecord = $this->getActiveWorkLogRecord($task, $userId);
         if (!$logRecord) {
-            return;
+            return false;
         }
-
         $this->finishSession($logRecord);
+        return true;
     }
 
     public function getActiveWorkLogRecord(Task $task, string $userId): ?TaskWorkLog

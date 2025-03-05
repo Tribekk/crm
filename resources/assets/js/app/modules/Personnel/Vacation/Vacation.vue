@@ -103,7 +103,6 @@ export default {
     },
     days() {
       let day = this.moment(new Date(this.year, this.month - 1, 1));
-      debugger
       let days = [];
       while ((day.month() + 1) === this.month) {
         days.push(WeekEnum.from(day.weekday() + 1).getShort());

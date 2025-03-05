@@ -33,7 +33,7 @@ class Test extends Command
             }
             $result = DB::select("SELECT * FROM crm_deal_agents_2 WHERE deal_id = ?", [$devDeal->id]);
             if (!empty($result)) {
-                DB::delete('DELETE FROM crm_deal_agents WHERE crm_deal_id = ?', [$deal->id]);
+                DB::delete('DELETE FROM crm_deal_agents WHERE deal_id = ?', [$deal->id]);
                 foreach ($result as $item) {
                     try {
                         CrmDealAgent::create([

@@ -2,10 +2,9 @@
 
 namespace App\Console\Commands\AmoCrm;
 
+use App\Models\Setting;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Log;
 use Modules\AmoCrmSync\DeletedLeadSyncService;
 use Modules\AmoCrmSync\LeadSyncService;
 
@@ -37,7 +36,7 @@ class LeadSync extends Command
     public function handle(): void
     {
         if ($this->option('clean') === 'true') {
-            Cache::forget('amo_crm_lead_sync_from');
+            Setting::where('name', 'AMO_CRM_LAST_SYNC')->delete();
         }
         $from = $this->from();
         $to = $this->to();
@@ -50,10 +49,14 @@ class LeadSync extends Command
         if ($this->option('from')) {
             return Carbon::parse($this->option('from'));
         }
-        $from = Cache::has('amo_crm_lead_sync_from')
-            ? Cache::get('amo_crm_lead_sync_from')
-            : Carbon::now()->addWeek(-1);
-        Cache::set('amo_crm_lead_sync_from', Carbon::now());
+        $from = Setting::getSetting('AMO_CRM_LAST_SYNC');
+        $from = $from ? Carbon::parse($from) : Carbon::now()->addWeek(-1);
+        Setting::updateOrCreate([
+            'name' => 'AMO_CRM_LAST_SYNC'
+        ], [
+            'name' => 'AMO_CRM_LAST_SYNC',
+            'value' => Carbon::now(),
+        ]);
         return $from;
     }
 

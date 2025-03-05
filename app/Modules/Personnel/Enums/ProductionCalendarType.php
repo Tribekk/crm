@@ -15,12 +15,14 @@ enum ProductionCalendarType: string implements HasTitle, HasPlainValues, HasExte
 
     case FREE = 'FREE';
     case SHORT = 'SHORT';
+    case WORKING = 'WORKING';
 
     public function getTitle(): string
     {
         return match ($this) {
             ProductionCalendarType::FREE => 'Выходной день',
             ProductionCalendarType::SHORT => 'Предпраздничный день, продолжительность работы сокращена на 1 час',
+            ProductionCalendarType::WORKING => 'Рабочий день',
         };
     }
 }

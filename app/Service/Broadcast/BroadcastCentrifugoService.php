@@ -78,10 +78,10 @@ class BroadcastCentrifugoService
                 $data
             );
         } catch (CentrifugoConnectionException|CentrifugoException $exception) {
-            Log::error(
-                'Ошибка отправки сообщения через WS: ' . $exception->getMessage(),
-                ['data' => $exception]
-            );
+//            Log::error(
+//                'Ошибка отправки сообщения через WS: ' . $exception->getMessage(),
+//                ['data' => $exception]
+//            );
         }
     }
 }

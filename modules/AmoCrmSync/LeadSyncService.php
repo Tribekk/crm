@@ -74,7 +74,7 @@ class LeadSyncService
             );
             $this->parseLeads(collect($response->_embedded->leads ?? []));
             $page += 1;
-        } while ($leads->isNotEmpty());
+        } while ($leads->count() >= 250);
     }
 
     /**

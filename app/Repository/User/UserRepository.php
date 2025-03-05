@@ -98,6 +98,10 @@ class UserRepository extends BaseAbstract
         return $this->query
             ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
             ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
+            ->where(function (Builder $query) {
+                $query->whereNull('users.is_blocked');
+                $query->orWhere('users.is_blocked', false);
+            })
             ->leftJoin('departments', 'departments.id', '=', 'users.department_id')
             ->orderBy('departments.created_at')
             ->orderBy('users.created_at')

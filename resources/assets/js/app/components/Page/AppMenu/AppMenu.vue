@@ -126,6 +126,26 @@
             </router-link>
           </div>
         </li>
+<!--        <li class="app-menu__navigation-list-item">-->
+<!--          <div class="navigation-list-item__block">-->
+<!--            <router-link :to="{name:'production-calendar'}" class="app-menu__navigation-list-item-button flex p-4">-->
+<!--              <i class="pi pi-calendar text-black mr-2"></i>-->
+<!--              <h4 class="app-menu__navigation-list-item-button__title">-->
+<!--                Производственный календарь-->
+<!--              </h4>-->
+<!--            </router-link>-->
+<!--          </div>-->
+<!--        </li>-->
+        <li class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name:'vacation'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-compass text-black mr-2"></i>
+              <h4 class="app-menu__navigation-list-item-button__title">
+                График отпусков
+              </h4>
+            </router-link>
+          </div>
+        </li>
       </ul>
 
       <!-- Базы -->

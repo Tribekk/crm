@@ -17,6 +17,34 @@ class MonthsEnum extends AbstractEnum {
   static DECEMBER = new MonthsEnum(12, 'Декабрь');
 }
 
+class WeekEnum extends AbstractEnum {
+  static MONDAY = new WeekEnum(1, 'Понедельник');
+  static TUESDAY = new WeekEnum(2, 'Вторник');
+  static WEDNESDAY = new WeekEnum(3, 'Среда');
+  static THURSDAY = new WeekEnum(4, 'Четверг');
+  static FRIDAY = new WeekEnum(5, 'Пятница');
+  static SATURDAY = new WeekEnum(6, 'Суббота');
+  static SUNDAY = new WeekEnum(7, 'Воскресенье');
+  getShort() {
+    switch (this.id) {
+      case 1:
+        return 'Пн';
+      case 2:
+        return 'Вт';
+      case 3:
+        return 'Ср';
+      case 4:
+        return 'Чт';
+      case 5:
+        return 'Пт';
+      case 6:
+        return 'Сб';
+      case 7:
+        return 'Вс';
+    }
+  }
+}
+
 class PeriodsEnum extends AbstractEnum {
   static TODAY = new PeriodsEnum('TODAY', 'Сегодня');
   static YESTERDAY = new PeriodsEnum('YESTERDAY', 'Вчера');
@@ -100,6 +128,7 @@ class WidgetEnum extends AbstractEnum {
 
 export {
   MonthsEnum,
+  WeekEnum,
   PeriodsEnum,
   CrmDealCustomerTypeEnum,
   IssuedPortal,

@@ -31,89 +31,24 @@ class Test extends Command
             if (!$deal) {
                 continue;
             }
-            $result = DB::select("SELECT * FROM crm_deal_commissions_2 WHERE deal_id = ?", [$devDeal->id]);
-            $result = $result[0] ?? null;
+            $result = DB::select("SELECT * FROM crm_deal_agents_2 WHERE deal_id = ?", [$devDeal->id]);
             if (!empty($result)) {
-                $commission = $deal->commission;
-                if (!$commission) {
-                    $commission = new CrmDealCommission();
-                }
-                $commission->deal_id = $deal->id;
-                $commission->budget_company = $result->budget_company;
-                $commission->rate = $result->rate;
-                $commission->commission = $result->commission;
-                $commission->budget = $result->budget;
-                $commission->income_manager = $result->income_manager;
-                $commission->income_leader = $result->income_leader;
-                $commission->agents_commission = $result->agents_commission;
-                $commission->income = $result->income;
-                $commission->net_income = $result->net_income;
-                $commission->vat = $result->vat;
-                $commission->vat_sum = $result->vat_sum;
-                $commission->price = $result->price;
-                $commission->commission_payment_status = $result->commission_payment_status;
-                $commission->budget_paid_for = $result->budget_paid_for;
-                $commission->income_by_budget = $result->income_by_budget;
-                $commission->income_manager_by_budget = $result->income_manager_by_budget;
-                $commission->income_leader_by_budget = $result->income_leader_by_budget;
-                $commission->net_income_by_budget = $result->net_income_by_budget;
-                $commission->income_by_commission = $result->income_by_commission;
-                $commission->income_manager_by_commission = $result->income_manager_by_commission;
-                $commission->income_leader_by_commission = $result->income_leader_by_commission;
-                $commission->net_income_by_commission = $result->net_income_by_commission;
-                try {
-                    $commission->save();
-                    Log::debug('сохранена комиссия ' . $result->deal_id);
-                } catch (\Exception $exception) {
-                    Log::error('НЕ СОХРАНЕНА КОМИССИЯ ' . $result->deal_id, [
-                        'exception' => $exception
-                    ]);
-                }
-            }
-
-            $result = DB::select("SELECT * FROM crm_deal_accounting_documents_2 WHERE crm_deal_id = ?", [$devDeal->id]);
-            if (!empty($result)) {
-                DB::delete('DELETE FROM crm_deal_accounting_documents WHERE crm_deal_id = ?', [$devDeal->id]);
+                DB::delete('DELETE FROM crm_deal_agents WHERE crm_deal_id = ?', [$deal->id]);
                 foreach ($result as $item) {
                     try {
-                        CrmDealAccountingDocument::create([
-                            'crm_deal_id' => $deal->id,
-                            'document_id' => $item->document_id,
-                            'document_generator_id' => $item->document_generator_id,
-                            'path' => $item->path,
-                            'creator_user_id' => $item->creator_user_id,
-                            'number' => $item->number,
-                            'date' => $item->date,
-                            'title' => $item->title,
+                        CrmDealAgent::create([
+                            'deal_id' => $deal->id,
+                            'agent_id' => $item->agent_id,
+                            'commission' => $item->commission,
+                            'payment_status' => $item->payment_status,
                         ]);
-                        Log::debug('сохранен док ' . $devDeal->id);
+                        Log::debug('сохранен агент ' . $devDeal->id);
                     } catch (\Exception $exception) {
-                        Log::error('НЕ СОХРАНЕН ДОК ' . $devDeal->id, [
+                        Log::error('НЕ СОХРАНЕН АГЕНТ ' . $devDeal->id, [
                             'exception' => $exception
                         ]);
                     }
 
-                }
-            }
-
-            $result = DB::select("SELECT * FROM crm_deal_agents_2 WHERE deal_id = ?", [$devDeal->id]);
-            $result = $result[0] ?? null;
-            if (!empty($result)) {
-                $agent = $deal->dealAgents;
-                if (!$agent) {
-                    $agent = new CrmDealAgent();
-                }
-                $agent->deal_id = $deal->id;
-                $agent->agent_id = $result->agent_id;
-                $agent->commission = $result->commission;
-                $agent->payment_status = $result->payment_status;
-                try {
-                    $agent->save();
-                    Log::debug('сохранен агент ' . $result->deal_id);
-                } catch (\Exception $exception) {
-                    Log::error('НЕ СОХРАНЕН АГЕНТ ' . $result->deal_id, [
-                        'exception' => $exception
-                    ]);
                 }
             }
         }

@@ -64,6 +64,10 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(base_path('routes/api/admin.php'));
 
             Route::middleware(['api', 'auth.check'])
+                ->prefix('api')
+                ->group(base_path('routes/api/personnel.php'));
+
+            Route::middleware(['api', 'auth.check'])
                 ->prefix('api/v1')
                 ->group(base_path('routes/api/file-cloud.php'));
 

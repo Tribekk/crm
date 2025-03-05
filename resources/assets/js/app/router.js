@@ -63,6 +63,8 @@ const CrmCompanies = () => import("@app/modules/CRM/Company/List/Companies.vue")
 const CrmCompany = () => import("@app/modules/CRM/Company/Company.vue");
 const FileCloud = () => import("@app/modules/CRM/FileCloud/FileCloud.vue");
 const Documents = () => import("@app/modules/Documents/Documents.vue");
+const ProductionCalendar = () => import("@app/modules/Personnel/ProductionCalendar/ProductionCalendar.vue");
+const Vacation = () => import("@app/modules/Personnel/Vacation/Vacation.vue");
 
 const router = new Router({
     mode: "history",
@@ -338,7 +340,7 @@ const router = new Router({
           title: 'Файловое хранилище',
         },
       },
-      // File Cloud
+      // Кадры и бухгалтерия
       {
         name: 'documents',
         path: '/documents',
@@ -346,6 +348,24 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'Документы',
+        },
+      },
+      {
+        name: 'production-calendar',
+        path: '/personnel/production-calendar',
+        component: ProductionCalendar,
+        meta: {
+          auth: true,
+          title: 'Производственный календарь',
+        },
+      },
+      {
+        name: 'vacation',
+        path: '/personnel/vacation',
+        component: Vacation,
+        meta: {
+          auth: true,
+          title: 'График отпусков',
         },
       },
       // CRM

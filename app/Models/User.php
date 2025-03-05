@@ -90,6 +90,7 @@ class User extends Authenticatable
         'date_employment',
         'curator_id',
         'entity_id',
+        'is_blocked',
     ];
 
     /**

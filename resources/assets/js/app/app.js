@@ -29,6 +29,14 @@ import OgrnInput from "@app/components/OgrnInput.vue";
 import GenderSelect from "@app/components/GenderSelect.vue";
 import VCalendar from 'v-calendar';
 
+import moment from 'moment';
+moment.locale('ru');
+moment.updateLocale('ru', {
+  week : {
+    dow : 1
+  }
+})
+
 Vue.use(PrimeVue, {
   locale: {
     clear: 'Очистить',
@@ -113,7 +121,7 @@ Vue.directive('click-outside', {
 
 Vue.prototype.$server = Server;
 Vue.prototype.$loader = GlobalBrandLoaderCircle;
-
+Vue.prototype.moment = moment;
 Vue.prototype.$isMobile = isMobile;
 
 new Vue({

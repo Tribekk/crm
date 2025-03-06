@@ -106,6 +106,7 @@ export default {
         ...this.filter,
         ...JSON.parse(localStorage.getItem('crm.tasks.task-filter'))
       }
+      this.onChange();
     }
   },
   methods: {

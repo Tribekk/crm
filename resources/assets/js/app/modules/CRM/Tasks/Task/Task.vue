@@ -47,7 +47,6 @@ export default {
   async created() {
     await this.loadTask(this.taskId)
     await (() => {
-      this.loadTaskTarget(this.taskId)
       this.loadTaskHistory(this.taskId)
       this.loadAssignableUsers()
     })()
@@ -61,7 +60,6 @@ export default {
     }),
     ...mapActions({
       loadTask: "task/loadTask",
-      loadTaskTarget: "task/loadTaskTarget",
       loadTaskHistory: "task/loadTaskHistory",
       loadAssignableUsers: 'tasks/loadAssignableUsers',
     }),

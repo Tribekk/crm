@@ -167,7 +167,7 @@ export default {
             }
             if (task.isOverdue) {
               notifications += '<i class="pi pi-stopwatch text-danger" title="просрочена по таймеру"></i>';
-            } else if(!task.isLittle) {
+            } else if(task.isLittle) {
               notifications += '<i class="pi pi-stopwatch text-warning" title="остается мало времени на исполнение"></i>';
             }
             return notifications + '</div>';

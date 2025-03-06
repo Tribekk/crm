@@ -122,9 +122,7 @@
             {{ task.finishDate | dateTimeSeconds }}
           </div>
         </div>
-        <template
-          v-if="task.target.type"
-        >
+        <template v-if="task.target.type">
           <div class="col-span-1 text-gray-400">Объект задачи</div>
           <div class="col-span-2">
             <div class="inline-text w-full relative">

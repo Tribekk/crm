@@ -20,7 +20,6 @@ use App\Modules\Tasks\Http\Requests\StartTaskRequest;
 use App\Modules\Tasks\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Tasks\Http\Resources\TaskListCollection;
 use App\Modules\Tasks\Http\Resources\TaskRawResource;
-use App\Modules\Tasks\Http\Resources\TaskTargetResource;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRawRepository;
@@ -49,11 +48,6 @@ class TasksController extends Controller
     public function getNonViewedTasks(TaskListRepository $repository): JsonResponse
     {
         return ApiResponse::success($repository->nonViewedTaskIdsForUser(Auth::user()->id));
-    }
-
-    public function getTarget(Task $task): JsonResponse
-    {
-        return ApiResponse::success(new TaskTargetResource($task->taskable));
     }
 
     public function getHistory(Task $task, TaskRepository $repository): JsonResponse

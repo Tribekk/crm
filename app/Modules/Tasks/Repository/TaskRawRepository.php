@@ -30,13 +30,6 @@ class TaskRawRepository extends RawAbstract
 
                     tasks.taskable_id as "target.id",
                     tasks.taskable_type as "target.type",
-                    (CASE
-                        WHEN crm_deals.title IS NOT NULL
-                            THEN crm_deals.title
-                        WHEN entities.short_name IS NOT NULL
-                            THEN entities.short_name
-                        ELSE entities.full_name
-                    END) as "target.title",
 
                     authors.id as "author.id",
                     authors.fio as "author.fio",

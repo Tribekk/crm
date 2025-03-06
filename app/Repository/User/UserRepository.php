@@ -104,6 +104,7 @@ class UserRepository extends BaseAbstract
             })
             ->join('departments', 'departments.id', '=', 'users.department_id')
             ->orderBy('departments.priority')
+            ->orderBy('users.created_at')
             ->get();
     }
 

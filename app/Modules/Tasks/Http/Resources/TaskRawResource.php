@@ -2,8 +2,11 @@
 
 namespace App\Modules\Tasks\Http\Resources;
 
+use App\Crm\Models\CrmCompany;
+use App\Crm\Models\CrmDeal;
 use App\Helper\ArrayDotBasedConverter;
 use App\Helper\FormatterHelper;
+use App\Models\User;
 use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -30,7 +33,38 @@ class TaskRawResource extends JsonResource
         }
 
         $resource['message'] = FormatterHelper::prepareHtmlText($resource['message'] ?? null);
+        $resource['target'] = $this->getTarget($resource['target']);
 
         return $resource;
+    }
+
+    /**
+     * @param array $target
+     *
+     * @return array
+     */
+    private function getTarget(array $target): array
+    {
+        if ($target['type'] === CrmDeal::class) {
+            return array_merge($target, [
+                'title' => CrmDeal::find($target['id'])->title ?? $target['id']
+            ]);
+        }
+        if ($target['type'] === CrmCompany::class) {
+            $entity = CrmCompany::select(['entities.short_name', 'entities.full_name'])
+                ->join('entities', 'entities.id', '=', 'crm_companies.entity_id')
+                ->find($target['id']);
+            return array_merge($target, [
+                'title' => $entity->short_name ?? $entity->full_name ?? $target['id']
+            ]);
+        }
+        if ($target['type'] === User::class) {
+            return array_merge($target, [
+                'title' => User::find($target['id'])->fio ?? $target['id']
+            ]);
+        }
+        return array_merge($target, [
+            'title' => $target['id']
+        ]);
     }
 }

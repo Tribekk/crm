@@ -29,6 +29,7 @@ class TaskRawRepository extends RawAbstract
                     tasks.user_chain as "userChain",
 
                     tasks.taskable_id as "target.id",
+                    tasks.taskable_type as "target.type",
 
                     authors.id as "author.id",
                     authors.fio as "author.fio",
@@ -50,6 +51,9 @@ class TaskRawRepository extends RawAbstract
             ->join('users as authors', 'authors.id', '=', 'tasks.author_id')
             ->join('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
             ->join('task_types as task_types', 'task_types.id', '=', 'tasks.type_id')
+            ->leftJoin('crm_deals', 'crm_deals.id', '=', 'tasks.taskable_id')
+            ->leftJoin('crm_companies', 'crm_companies.id', '=', 'tasks.taskable_id')
+            ->leftJoin('entities', 'entities.id', '=', 'crm_companies.entity_id')
             ->where('tasks.id', $id)
             ->first() ?? throw (new ModelNotFoundException())->setModel(Task::class);
     }

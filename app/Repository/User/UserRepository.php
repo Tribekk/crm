@@ -102,9 +102,8 @@ class UserRepository extends BaseAbstract
                 $query->whereNull('users.is_blocked');
                 $query->orWhere('users.is_blocked', false);
             })
-            ->leftJoin('departments', 'departments.id', '=', 'users.department_id')
-            ->orderBy('departments.created_at')
-            ->orderBy('users.created_at')
+            ->join('departments', 'departments.id', '=', 'users.department_id')
+            ->orderBy('departments.priority')
             ->get();
     }
 

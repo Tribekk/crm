@@ -25,7 +25,10 @@ class VacationRepository extends BaseAbstract
     public function getByYearAndMonth(int $year, int $month): Collection
     {
         return collect(
-            DB::select("SELECT * FROM personnel_vacations WHERE date_part('year', date) = :year AND date_part('month', date) = :month",
+            DB::select("SELECT * FROM personnel_vacations
+                JOIN users ON users.id = personnel_vacations.user_id
+                JOIN departments ON departments.id = users.department_id
+                WHERE date_part('year', date) = :year AND date_part('month', date) = :month",
                 [
                     'year' => $year,
                     'month' => $month,

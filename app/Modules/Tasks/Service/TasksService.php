@@ -160,6 +160,7 @@ readonly class TasksService
     {
         $task->stackEvent(new TaskIsUrgencyChanged($task, $dto));
         $this->taskRepository->changeIsUrgency($task, $dto);
+        $this->plannedDateManager->changeUrgency($task);
         $this->sendNotifications($task);
     }
 

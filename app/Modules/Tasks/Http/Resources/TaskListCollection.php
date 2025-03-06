@@ -18,19 +18,8 @@ class TaskListCollection extends JsonResource
 
     public function toArray($request): array
     {
-        $items = collect($this->paginator->items())->sort(function ($a, $b) {
-            Log::info($a->message . ' ИИИ ' . $b->message);
-            if (($a->status !== $b->status) && $a->status === TaskStatus::EXECUTING->value) {
-                Log::info($a->message . ' раньше ' . $b->message);
-                return -1;
-            }
-            if ($a->isUrgency === $b->isUrgency) {
-                return 0;
-            }
-            return $a->isUrgency > $b->isUrgency ? -1 : 1;
-        });
         return [
-            'items' => TaskRawItemResource::collection($items),
+            'items' => TaskRawItemResource::collection($this->paginator->items()),
             'perPage' => $this->paginator->perPage(),
             'currentPage' => $this->paginator->currentPage(),
             'total' => $this->paginator->total(),

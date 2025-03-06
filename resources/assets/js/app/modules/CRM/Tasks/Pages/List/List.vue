@@ -39,7 +39,10 @@
             </tr>
             </thead>
             <tbody>
-            <tr v-for="(task) in tasks" class="cursor-pointer" @click="openTask(task)">
+            <tr
+              v-for="(task) in tasks" class="cursor-pointer danger"
+              @click="openTask(task)"
+            >
               <td v-for="column in columns">
                 <span v-if="!!column.map" v-html="column.map(task)"/>
                 <span v-else></span>
@@ -154,10 +157,21 @@ export default {
           value: 'timeSpentString',
           map: task => task.timeSpentString
         },
-        isClosed24: {
-          label: 'Закрыта за 24ч.',
-          value: 'isClosed24',
-          map: task => task.isClosed24 ? 'Да' : 'Нет'
+        notifications: {
+          label: 'Уведомления',
+          value: 'notifications',
+          map: task => {
+            let notifications = '<div class="flex items-center gap-2">';
+            if (!task.isClosed24) {
+              notifications += '<div class="badge badge-danger badge-circle" title="не закрыта за 24 часа">24ч</div>';
+            }
+            if (task.isOverdue) {
+              notifications += '<i class="pi pi-stopwatch text-danger" title="просрочена по таймеру"></i>';
+            } else if(!task.isLittle) {
+              notifications += '<i class="pi pi-stopwatch text-warning" title="остается мало времени на исполнение"></i>';
+            }
+            return notifications + '</div>';
+          }
         },
       },
       debounced: _.debounce(this.loadTasks, 500, {trailing: true}),
@@ -383,15 +397,3 @@ export default {
   },
 }
 </script>
-
-<style lang="scss" scoped>
-.task {
-  a {
-    color: rgb(var(--color-black));
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-}
-</style>

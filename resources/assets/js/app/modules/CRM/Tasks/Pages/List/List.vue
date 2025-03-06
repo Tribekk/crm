@@ -115,37 +115,37 @@ export default {
         createdDate: {
           label: 'Дата создания',
           value: 'createdDate',
-          map: task => moment(task.createdDate).format('DD.MM.YYYY H:m:s')
+          map: task => moment(task.createdDate).format('DD.MM.YYYY HH:mm:ss')
         },
         plannedDate: {
           label: 'Плановая дата',
           value: 'plannedDate',
-          map: task => !!task.plannedDate ? moment(task.plannedDate).format('DD.MM.YYYY H:m:s') : '-'
+          map: task => !!task.plannedDate ? moment(task.plannedDate).format('DD.MM.YYYY HH:mm:ss') : '-'
         },
         plannedStartDate: {
           label: 'Плановая дата взятия',
           value: 'plannedStartDate',
-          map: task => !!task.plannedStartDate ? moment(task.plannedStartDate).format('DD.MM.YYYY H:m:s') : '-'
+          map: task => !!task.plannedStartDate ? moment(task.plannedStartDate).format('DD.MM.YYYY HH:mm:ss') : '-'
         },
         plannedFinishDate: {
           label: 'Плановая дата завершения',
           value: 'plannedFinishDate',
-          map: task => !!task.plannedFinishDate ? moment(task.plannedFinishDate).format('DD.MM.YYYY H:m:s') : '-'
+          map: task => !!task.plannedFinishDate ? moment(task.plannedFinishDate).format('DD.MM.YYYY HH:mm:ss') : '-'
         },
         responsibleDate: {
           label: 'Дата постановки',
           value: 'responsibleDate',
-          map: task => !!task.responsibleDate ? moment(task.responsibleDate).format('DD.MM.YYYY H:m:s') : '-'
+          map: task => !!task.responsibleDate ? moment(task.responsibleDate).format('DD.MM.YYYY HH:mm:ss') : '-'
         },
         startDate: {
           label: 'Дата начала',
           value: 'startDate',
-          map: task => !!task.startDate ? moment(task.startDate).format('DD.MM.YYYY H:m:s') : '-'
+          map: task => !!task.startDate ? moment(task.startDate).format('DD.MM.YYYY HH:mm:ss') : '-'
         },
         finishDate: {
           label: 'Дата завершения',
           value: 'finishDate',
-          map: task => !!task.finishDate ? moment(task.finishDate).format('DD.MM.YYYY H:m:s') : '-'
+          map: task => !!task.finishDate ? moment(task.finishDate).format('DD.MM.YYYY HH:mm:ss') : '-'
         },
         estimateInMinutes: {
           label: 'Оценка',

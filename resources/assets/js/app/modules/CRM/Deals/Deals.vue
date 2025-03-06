@@ -229,7 +229,7 @@ export default {
         createdAt: {
           label: 'Дата и время',
           value: 'createdAt',
-          map: deal => moment(deal.createdAt).format('DD.MM.YYYY H:m:s')
+          map: deal => moment(deal.createdAt).format('DD.MM.YYYY HH:mm:ss')
         },
         responsibleFio: {
           label: 'Ответственный по сделке',

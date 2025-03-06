@@ -162,12 +162,14 @@ final class UserController
      */
     public function getGroupByDepartment(): JsonResponse
     {
-        $data = $this->userRepository->getAllEmployeesWithDepartments()->groupBy('department_id')->map(function ($users, $departmentId) {
-            return [
-                'department' => $users[0]->department_name ?? 'Не указан',
-                'users' => $users
-            ];
-        })->values();
+        $data = $this->userRepository->getAllEmployeesWithDepartments()
+            ->groupBy('department_id')
+            ->map(function ($users, $departmentId) {
+                return [
+                    'department' => $users[0]->department_name ?? 'Не указан',
+                    'users' => $users
+                ];
+            })->values();
 
         return ApiResponse::success($data);
     }

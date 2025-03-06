@@ -173,6 +173,14 @@ export default {
             return notifications + '</div>';
           }
         },
+        urgency: {
+          label: 'Срочность',
+          value: 'urgency',
+          map: task => {
+            if (!task.isUrgency) return ''
+            return '<div class="badge badge-warning">срочно</div>'
+          }
+        },
       },
       debounced: _.debounce(this.loadTasks, 500, {trailing: true}),
       TaskStatus,

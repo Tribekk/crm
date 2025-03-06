@@ -47,7 +47,8 @@ class TaskRawResource extends JsonResource
     {
         if ($target['type'] === CrmDeal::class) {
             return array_merge($target, [
-                'title' => CrmDeal::find($target['id'])->title ?? $target['id']
+                'title' => CrmDeal::find($target['id'])->title ?? $target['id'],
+                'type' => 'deal'
             ]);
         }
         if ($target['type'] === CrmCompany::class) {
@@ -55,7 +56,8 @@ class TaskRawResource extends JsonResource
                 ->join('entities', 'entities.id', '=', 'crm_companies.entity_id')
                 ->find($target['id']);
             return array_merge($target, [
-                'title' => $entity->short_name ?? $entity->full_name ?? $target['id']
+                'title' => $entity->short_name ?? $entity->full_name ?? $target['id'],
+                'type' => 'company'
             ]);
         }
         if ($target['type'] === User::class) {

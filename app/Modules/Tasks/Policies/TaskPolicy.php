@@ -55,4 +55,10 @@ class TaskPolicy
     {
         return $task->status === TaskStatus::FINISHED;
     }
+
+    public function changeIsUrgency(User $user, Task $task): bool
+    {
+        return $task->status === TaskStatus::NEW
+            && $user->hasAnyPermission(['task.isUrgency']);
+    }
 }

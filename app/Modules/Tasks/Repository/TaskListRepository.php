@@ -111,6 +111,7 @@ class TaskListRepository extends RawAbstract
                 tasks.finish_date as "finishDate",
                 tasks.responsible_date as "responsibleDate",
                 tasks.has_error as "hasError",
+                tasks.is_urgency as "isUrgency",
                 tasks.estimate_in_minutes as "estimateInMinutes",
                 responsible_users.fio as "responsibleUser.fio",
                 authors.fio as "author.fio",

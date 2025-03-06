@@ -9,6 +9,7 @@ use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Http\Requests\ChangeEstimateRequest;
 use App\Modules\Tasks\Http\Requests\ChangeHasErrorRequest;
+use App\Modules\Tasks\Http\Requests\ChangeIsUrgencyRequest;
 use App\Modules\Tasks\Http\Requests\ChangeResponsibleUserRequest;
 use App\Modules\Tasks\Http\Requests\ChangeTaskTypeRequest;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
@@ -126,6 +127,16 @@ class TasksController extends Controller
     ): JsonResponse
     {
         $service->changeHasError($task, $request->transform());
+        return ApiResponse::success();
+    }
+
+    public function changeIsUrgency(
+        Task                   $task,
+        TasksService           $service,
+        ChangeIsUrgencyRequest $request,
+    ): JsonResponse
+    {
+        $service->changeIsUrgency($task, $request->transform());
         return ApiResponse::success();
     }
 

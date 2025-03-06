@@ -33,6 +33,14 @@
             {{ task.createdAt | dateTimeSeconds }}
           </div>
         </div>
+        <div class="col-span-1 text-gray-400">Срочная</div>
+        <div class="col-span-2">
+          <yo-checkbox
+              v-model="task.isUrgency"
+              @input="isUrgencyOnChange"
+              :disabled="!$store.getters['user/hasPermission']('task.isUrgency')"
+          />
+        </div>
         <div class="col-span-1 text-gray-400">Тип задачи</div>
         <div class="col-span-2">
           <div class="w-full">
@@ -232,6 +240,13 @@ export default {
     },
     hasErrorOnChange() {
       return TaskService.changeHasError(this.task.id, {hasError: this.task.hasError}).then(() => {
+        this.$emit('change')
+      }).catch(e => {
+        handleRequestException(e, this.$toast, true)
+      })
+    },
+    isUrgencyOnChange() {
+      return TaskService.changeIsUrgency(this.task.id, {isUrgency: this.task.isUrgency}).then(() => {
         this.$emit('change')
       }).catch(e => {
         handleRequestException(e, this.$toast, true)

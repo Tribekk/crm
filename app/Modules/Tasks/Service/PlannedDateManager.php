@@ -86,6 +86,19 @@ readonly class PlannedDateManager
         $this->recalculateAll($task->responsible_id, $previous, $task->responsible_date);
     }
 
+    public function changeUrgency(Task $task): void
+    {
+        $previous = Carbon::now();
+        /** @var Task $currentTask */
+        $currentTask = Task::where('status', TaskStatus::EXECUTING)
+            ->where('responsible_id', $task->responsible_id)
+            ->first();
+        if ($currentTask) {
+            $previous = Carbon::parse($currentTask->planned_finish_date);
+        }
+        $this->recalculateAll($task->responsible_id, $previous);
+    }
+
     /**
      * Пересчитать актуальные задачи.
      *
@@ -117,6 +130,12 @@ readonly class PlannedDateManager
      */
     private function recalculate(Collection $tasks, Carbon $previous): void
     {
+        $tasks = $tasks->sort(function ($a, $b) {
+            if ($a->is_urgency === $b->is_urgency) {
+                return 0;
+            }
+            return $a->is_urgency > $b->is_urgency ? -1 : 1;
+        });
         /** @var Task $task */
         foreach ($tasks as $task) {
             $task->planned_start_date = $previous->clone();

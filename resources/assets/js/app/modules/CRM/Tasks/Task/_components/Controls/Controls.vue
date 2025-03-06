@@ -95,6 +95,7 @@ import YoText from "@app/components/_ui/YoText.vue";
 import TaskService from "@/js/api/Tasks/TaskService";
 import {stopwatch} from "@/js/api/filters/filters";
 import YoFile from "@app/components/_ui/YoFile.vue";
+import ApiPersonnelService from "@/js/api/Personnel/PersonnelService";
 
 export default {
   name: "Controls",
@@ -105,7 +106,8 @@ export default {
       required: true,
     },
   },
-  created() {
+  async created() {
+    await this.loadTodayProductionCalendar()
     this.timeSpentInSeconds = this.task.timeSpentInSeconds
     this.tick()
   },
@@ -123,6 +125,11 @@ export default {
         || (this.task.status === TaskStatus.RETURNED.id && this.task.lastUserIdInChain === this.currentUserId)
     },
     canPaused() {
+      if (this.$store.getters['user/hasPermission']('task.useLimitPause')) {
+        if ((this.productionCalendar.type === 'WORKING' || this.productionCalendar.type === 'SHORT') && !this.isDayOf) {
+          return false;
+        }
+      }
       if (!this.useTimer) return false
       return [TaskStatus.NEW.id, TaskStatus.EXECUTING.id].includes(this.task.status)
     },
@@ -172,9 +179,35 @@ export default {
       targetStatus: null,
       timeSpentInSeconds: 0,
       isLock: false,
+      productionCalendar: {
+        type: null,
+        start: null,
+        end: null,
+      },
+      isDayOf: false,
     }
   },
   methods: {
+    async loadTodayProductionCalendar() {
+      await ApiPersonnelService.getProductionCalendarToday().then(response => {
+        this.productionCalendar = {
+          type: response.type,
+          start: this.moment(response.start),
+          end: this.moment(response.end),
+        }
+        this.calculateDayOf()
+      })
+    },
+    calculateDayOf() {
+      this.isDayOf = false;
+      if (this.productionCalendar.type === 'FREE') {
+        this.isDayOf = true;
+      } else {
+        const now = this.moment(new Date())
+        this.isDayOf = now < this.moment(this.productionCalendar.start)
+            || now > this.moment(this.productionCalendar.end)
+      }
+    },
     addComment() {
       return TaskService.addComment(this.task.id, this.comment, this.commentFiles).then(() => {
         this.comment = null
@@ -199,6 +232,8 @@ export default {
       this.isLock = true
       TaskService.finishTask(this.task.id).then(() => {
         this.$emit('change')
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно завершить работу')
       }).finally(() => this.isLock = false)
     },
     pauseTask() {
@@ -206,6 +241,8 @@ export default {
       this.isLock = true
       TaskService.pauseTask(this.task.id).then(() => {
         this.$emit('change')
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно поставить на паузу')
       }).finally(() => this.isLock = false)
     },
     returnTask() {
@@ -214,13 +251,16 @@ export default {
       const targetUserId = this.isAuthor ? this.lastChainUser.id : this.task.author.id;
       TaskService.returnTask(this.task.id, {targetUserId}).then(() => {
         this.$router.push({name: 'tasks'})
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно вернуть задачу')
       }).finally(() => this.isLock = false)
     },
     tick() {
       if (this.task.status !== TaskStatus.EXECUTING.id) {
         return;
       }
-      this.timeSpentInSeconds++;
+      this.timeSpentInSeconds++
+      this.calculateDayOf()
       setTimeout(this.tick, 1000)
     },
     uploadCommentFiles(e) {

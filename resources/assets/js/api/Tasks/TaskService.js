@@ -79,18 +79,24 @@ export default class TaskService {
   static async pauseTask(taskId, data) {
     return await Server.post(`/task/${taskId}/pause`, data).then(response => {
       return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
     })
   }
 
   static async returnTask(taskId, data) {
     return await Server.post(`/task/${taskId}/return`, data).then(response => {
       return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
     })
   }
 
   static async finishTask(taskId, data) {
     return await Server.post(`/task/${taskId}/finish`, data).then(response => {
       return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
     })
   }
 

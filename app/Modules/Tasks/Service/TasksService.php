@@ -6,6 +6,7 @@ use App\Crm\Models\CrmComment;
 use App\Crm\Models\CrmCommentFile;
 use App\Crm\Modules\Deal\Service\Document\DealAccountingDocumentHelper;
 use App\Models\User;
+use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
@@ -24,8 +25,10 @@ use App\Modules\Tasks\Events\TaskTypeChanged;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskRepository;
+use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use App\Service\Comment\CommentFileService;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -69,8 +72,17 @@ readonly class TasksService
         $this->sendNotifications($task);
     }
 
+    /**
+     * @throws UnacceptableStatusException
+     */
     public function pauseTask(Task $task, string $userId, ?string $message = null): void
     {
+        if (
+            $task->responsibleUser->hasAnyPermission(['task.useLimitPause'])
+            && !ProductionCalendarService::isDayOf()
+        ) {
+            throw new UnacceptableStatusException("Нельзя поставить задачу на паузу в рабочее время");
+        }
         $this->stateManager->pause($task);
         if ($this->taskWorkLogService->finishActiveWorkingSession($task, $userId)) {
             $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
@@ -78,6 +90,9 @@ readonly class TasksService
         }
     }
 
+    /**
+     * @throws UnacceptableStatusException
+     */
     public function finishTask(Task $task, string $userId, ?string $message = null): void
     {
         $this->stateManager->finish($task);
@@ -88,6 +103,9 @@ readonly class TasksService
         }
     }
 
+    /**
+     * @throws UnacceptableStatusException
+     */
     public function returnTask(Task $task, ReturnTaskDto $dto): void
     {
         if ($task->status !== TaskStatus::RETURNED) {

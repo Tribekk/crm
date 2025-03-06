@@ -35,7 +35,7 @@
           <tr>
             <th rowspan="3" class="row-1"></th>
             <th :colspan="daysCount" class="row-1">
-              <b>{{ title }}</b>
+              <div class="py-2"><b>{{ title }}</b></div>
             </th>
           </tr>
           <tr class="text-sm">
@@ -142,17 +142,8 @@ export default {
     },
     async vacation(userId, i) {
       if (!this.isEditable) return
-      let type = this.checkDay(userId, i)
-      if (type === 'holiday') {
-        this.$toast.error('День является праздничным')
-        return
-      }
-      if (type === 'weekend') {
-        this.$toast.error('День является выходным')
-        return
-      }
       let day = this.moment(new Date(this.year, (this.month - 1), i)).format('YYYY-MM-DD')
-      if (type === 'vacation') {
+      if (this.checkDay(userId, i) === 'vacation') {
         await ApiPersonnelService.removeVacations(userId, day)
         const i = this.vacations[userId].indexOf(day)
         this.vacations[userId].splice(i, 1)
@@ -184,13 +175,12 @@ export default {
     },
     getDayStyle(userId, i) {
       let type = this.checkDay(userId, i)
-      if (type === 'holiday' || type === 'weekend') {
-        return 'weekend';
+      return  {
+        editable: this.isEditable,
+        weekend: type === 'holiday' || type === 'weekend',
+        vacation: type === 'vacation',
+        working: type === 'working',
       }
-      if (type === 'vacation') {
-        return this.isEditable ? 'editable vacation' : 'vacation';
-      }
-      return this.isEditable ? 'editable' : 'working'
     },
     getDayTooltip(userId, i) {
       let type = this.checkDay(userId, i)
@@ -247,17 +237,21 @@ export default {
       position: sticky;
       position: -webkit-sticky;
       top: 0;
-      z-index: 10;
+      z-index: 50;
       border: 1px solid;
       background: rgb(var(--color-gray-100));
+      padding: 0 0.5rem;
       &.row-1 {
         top: 0;
+        border: 1px solid;
       }
       &.row-2 {
-        top: 18px;
+        top: 31.19px;
+        border: 1px solid;
       }
       &.row-3 {
-        top: 40px;
+        top: 51.19px;
+        border: 1px solid;
       }
       &:after {
         content: "";
@@ -278,11 +272,13 @@ export default {
       padding-right: 0.75rem;
       padding-top: 0.25rem;
       padding-bottom: 0.25rem;
+      position: relative;
       &.editable {
-        background: rgb(var(--color-white));
         cursor: pointer;
-        &.vacation {
-          background: rgb(var(--color-success));
+      }
+      &.working {
+        &.editable {
+          background: rgb(var(--color-white));
         }
       }
       &.weekend {

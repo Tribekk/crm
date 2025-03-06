@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use Carbon\Carbon;
@@ -16,9 +17,6 @@ class TaskPlannedDate extends Command
      * @var string
      */
     protected $signature = 'task-planned-date';
-
-    private const START_OF_DATE = 9;
-    private const END_OF_DATE = 18;
 
     /**
      * Execute the console command.
@@ -164,22 +162,19 @@ class TaskPlannedDate extends Command
      */
     private function checkWorkingHours(Carbon $date): Carbon
     {
-        $maxDate = $date->clone()->setHour(self::END_OF_DATE)->setMinute(0)->setSecond(0);
+        $maxDate = $date->clone()->setHour(ProductionCalendarService::getEndOfWorkingDayHour())->setMinute(0)->setSecond(0);
         if ($date > $maxDate) {
             $seconds = $date->diffInSeconds($maxDate);
             $date->addDay()
-                ->setHour(self::START_OF_DATE)
+                ->setHour(ProductionCalendarService::getStartOfWorkingDayHour())
                 ->setMinute(0)
                 ->setSecond(0)
                 ->addSeconds($seconds);
             return $this->checkWorkingHours($date);
         }
-        $minDate = $date->clone()->setHour(self::START_OF_DATE)->setMinute(0)->setSecond(0);
+        $minDate = ProductionCalendarService::getStartOfWorkingDay($date);
         if ($date < $minDate) {
-            $date->setHour(self::START_OF_DATE)
-                ->setMinute(0)
-                ->setSecond(0);
-            return $date;
+            return $minDate->clone();
         }
         return $date;
     }

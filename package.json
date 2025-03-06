@@ -24,6 +24,7 @@
         "lodash": "4.17.21",
         "mobile-device-detect": "^0.4.3",
         "moment": "^2.29.4",
+        "moment-timezone": "^0.5.47",
         "postcss": "8.4.31",
         "primeflex": "3.3.0",
         "primeicons": "6.0.1",

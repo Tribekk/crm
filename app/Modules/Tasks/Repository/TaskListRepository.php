@@ -12,7 +12,7 @@ class TaskListRepository extends RawAbstract
 {
     public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator
     {
-        return $this->allBuilder()
+        $builder = $this->allBuilder()
             ->when($criteria->filter->search, function (Builder $builder) use ($criteria) {
                 $builder->where(function (\Illuminate\Contracts\Database\Query\Builder $query) use ($criteria) {
                     $query->where('tasks.title', 'ilike', "%{$criteria->filter->search}%");
@@ -85,9 +85,13 @@ class TaskListRepository extends RawAbstract
             })
             ->when($criteria->filter->type ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('task_types.id', $criteria->filter->type);
-            })
-            ->orderBy($criteria->sort->column, $criteria->sort->direction)
-            ->paginate($criteria->limit ?: PHP_INT_MAX, page: $criteria->page);
+            });
+            if ($criteria->filter->isClosed) {
+                $builder->orderByDesc('responsible_date');
+            } else {
+                $builder->orderBy('responsible_date')->orderBy('tasks.created_at');
+            }
+            return $builder->paginate($criteria->limit ?: PHP_INT_MAX, page: $criteria->page);
     }
 
     private function allBuilder(): Builder

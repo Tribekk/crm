@@ -39,6 +39,12 @@ export default class TaskService {
     })
   }
 
+  static async changeIsUrgency(taskId, data) {
+    return await Server.patch(`task/${taskId}/is-urgency`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async getTask(id) {
     return await Server.get(`task/${id}`).then(response => {
       return Promise.resolve(response.data.data);

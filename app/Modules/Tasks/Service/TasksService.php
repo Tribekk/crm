@@ -10,6 +10,7 @@ use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeIsUrgency\ChangeIsUrgencyDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Dto\Request\ReturnTask\ReturnTaskDto;
@@ -18,6 +19,7 @@ use App\Modules\Tasks\Events\TaskCommentAdded;
 use App\Modules\Tasks\Events\TaskCreated;
 use App\Modules\Tasks\Events\TaskEstimateChanged;
 use App\Modules\Tasks\Events\TaskHasErrorChanged;
+use App\Modules\Tasks\Events\TaskIsUrgencyChanged;
 use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskReturned;
 use App\Modules\Tasks\Events\TaskStatusChanged;
@@ -151,6 +153,13 @@ readonly class TasksService
     {
         $task->stackEvent(new TaskHasErrorChanged($task, $dto));
         $this->taskRepository->changeHasError($task, $dto);
+        $this->sendNotifications($task);
+    }
+
+    public function changeIsUrgency(Task $task, ChangeIsUrgencyDto $dto): void
+    {
+        $task->stackEvent(new TaskIsUrgencyChanged($task, $dto));
+        $this->taskRepository->changeIsUrgency($task, $dto);
         $this->sendNotifications($task);
     }
 

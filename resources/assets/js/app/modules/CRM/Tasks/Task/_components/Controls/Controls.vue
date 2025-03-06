@@ -171,6 +171,7 @@ export default {
       commentFileNames: [],
       targetStatus: null,
       timeSpentInSeconds: 0,
+      isLock: false,
     }
   },
   methods: {
@@ -184,28 +185,36 @@ export default {
       })
     },
     startTask() {
+      if (this.isLock) return
+      this.isLock = true
       TaskService.startTask(this.task.id).then(() => {
         this.$emit('change')
         setTimeout(this.tick, 1000)
       }).catch((response) => {
         this.$toast.error(response.data.message ?? 'Невозможно взять задачу в работу')
-      })
+      }).finally(() => this.isLock = false)
     },
     finishTask() {
+      if (this.isLock) return
+      this.isLock = true
       TaskService.finishTask(this.task.id).then(() => {
         this.$emit('change')
-      })
+      }).finally(() => this.isLock = false)
     },
     pauseTask() {
+      if (this.isLock) return
+      this.isLock = true
       TaskService.pauseTask(this.task.id).then(() => {
         this.$emit('change')
-      })
+      }).finally(() => this.isLock = false)
     },
     returnTask() {
+      if (this.isLock) return
+      this.isLock = true
       const targetUserId = this.isAuthor ? this.lastChainUser.id : this.task.author.id;
       TaskService.returnTask(this.task.id, {targetUserId}).then(() => {
         this.$router.push({name: 'tasks'})
-      })
+      }).finally(() => this.isLock = false)
     },
     tick() {
       if (this.task.status !== TaskStatus.EXECUTING.id) {

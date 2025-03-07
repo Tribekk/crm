@@ -8,6 +8,12 @@
       </div>
       <div class="text-right flex gap-2 justify-end">
         <yo-select
+          v-model="department"
+          :list="departments"
+          option-key="title"
+          value-key="id"
+        />
+        <yo-select
           v-model="month"
           :list="months"
           option-key="title"
@@ -17,16 +23,18 @@
           v-model="year"
           :list="years"
         />
-        <yo-button
-          v-if="!isEditable"
-          label="Редактировать"
-          @click="isEditable = true"
-        />
-        <yo-button
-          v-else
-          label="Режим просмотра"
-          @click="isEditable = false"
-        />
+        <template v-if="$store.getters['user/hasPermission']('personnel.vacations.write')">
+          <yo-button
+            v-if="!isEditable"
+            label="Редактировать"
+            @click="isEditable = true"
+          />
+          <yo-button
+            v-else
+            label="Режим просмотра"
+            @click="isEditable = false"
+          />
+        </template>
       </div>
     </div>
     <div class="mt-4 table-container" id="tableContainer">
@@ -50,7 +58,7 @@
           </tr>
         </thead>
         <tbody>
-        <template v-for="employee in employees">
+        <template v-for="employee in filteredEmployees">
           <tr class="text-sm">
             <td class="fixed"><b>{{ employee.department }}</b></td>
             <td :colspan="daysCount"></td>
@@ -89,6 +97,8 @@ export default {
       isEditable: false,
       year: getIntegerStorage('personnel.vacation.year', this.moment(new Date()).year()),
       month: getIntegerStorage('personnel.vacation.month', this.moment(new Date()).month() + 1),
+      department: null,
+      departments: [],
       employees: [],
       months: Object.values(MonthsEnum),
       years: [2025, 2026, 2027],
@@ -120,6 +130,10 @@ export default {
       return this.productionCalendar.filter(day => (day.type === 'SHORT' && day.type === 'WORKING'))
         .map(day => day.date);
     },
+    filteredEmployees() {
+      if (!this.department) return this.employees
+      return this.employees.filter(item => item.department === this.department)
+    },
   },
   async mounted() {
     await this.loadEmployees();
@@ -130,6 +144,10 @@ export default {
   methods: {
     async loadEmployees() {
       await ApiUserService.getGroupByDepartment().then(list => this.employees = list);
+      this.departments = this.employees.map(item => {
+          return { title: item.department, id: item.department }
+      });
+      this.departments.push({ title: 'Все', id: null })
     },
     async loadProductionCalendar() {
       await ApiPersonnelService.getProductionCalendar(this.year).then(response => this.productionCalendar = response);

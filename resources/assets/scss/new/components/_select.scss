@@ -1,31 +1,25 @@
 
 select, .select {
   display: block;
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  font-size: 1rem;
+  padding: 0.7rem 0.75rem;
   font-weight: 400;
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
   background-clip: border-box;
   background-position: right 0.5rem center;
   background-repeat: no-repeat;
   background-size: 1.5em 1.5em;
-  padding-right: 2.5rem;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
   color-adjust: exact;
-
   appearance: none;
   border-color: #6b7280;
   border-width: 1px;
-  border-radius: 0.375rem;
+  border-radius: 0.5rem;
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   background-color: #fff;
   box-shadow: 0 3px 20px #0000000b;
-  line-height: 1.5;
-  height: 3rem;
+  line-height: 1rem;
   --yo-shadow: 0 0 #0000;
-
   &:focus {
     outline: 2px solid transparent;
     outline-offset: 2px;

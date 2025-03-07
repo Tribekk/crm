@@ -33,6 +33,8 @@ class PermissionsSeeder extends Seeder
             ['data' => ['name' => 'task.useLimitPause', 'section' => 'Задачи']],
             ['data' => ['name' => 'task.accessOnlyMy', 'section' => 'Задачи']],
             ['data' => ['name' => 'document.read', 'section' => 'Документы'], 'hasAdmin' => true],
+            ['data' => ['name' => 'personnel.vacations.read', 'section' => 'Сотрудники'], 'hasAdmin' => true],
+            ['data' => ['name' => 'personnel.vacations.write', 'section' => 'Сотрудники'], 'hasAdmin' => true],
             ['data' => ['name' => 'broker.read', 'section' => 'Интеграции'], 'hasAdmin' => true],
             ['data' => ['name' => 'analytic.read', 'section' => 'Аналитика'], 'hasAdmin' => true],
             ['data' => ['name' => 'user.read', 'section' => 'Пользователи'], 'hasAdmin' => true],

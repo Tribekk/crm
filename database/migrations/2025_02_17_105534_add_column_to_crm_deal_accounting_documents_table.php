@@ -1,6 +1,5 @@
 <?php
 
-use App\Crm\Models\CrmDealAccountingDocument;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;

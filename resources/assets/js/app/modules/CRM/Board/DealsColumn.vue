@@ -1,11 +1,11 @@
 <template>
-  <div class="flex leads-column">
+  <div class="flex leads-column mt-4">
     <div :class="stateStyle" class="leads-column-head">
-      {{ state.title }}
+      {{ value.state.title }}
       <div class="text-gray-500 font-light text-sm">
-        {{ stateCount }} заявок на
-        <span v-tooltip="{content: priceFilter(stateSum), trigger: 'hover'}">
-          {{ stateSum | humanPriceStringFilter }}
+        {{ boardStat[value.state.id].count }} заявок на
+        <span v-tooltip="{content: priceFilter(boardStat[value.state.id].sum), trigger: 'hover'}">
+          {{ boardStat[value.state.id].sum | humanPriceStringFilter }}
         </span>
       </div>
     </div>
@@ -61,12 +61,12 @@
 </template>
 <script>
 import {humanPriceStringFilter, priceFilter} from "@/js/api/filters/filters";
-import {mapGetters} from "vuex";
+import {mapActions, mapGetters} from "vuex";
 
 export default {
   name: "DealsColumn",
   props: {
-    state: {
+    value: {
       required: true,
       type: Object,
     }
@@ -78,25 +78,28 @@ export default {
   computed: {
     ...mapGetters({
       boardDeals: 'deals/deals',
+      boardStat: 'deals/boardStat',
       userId: 'user/id',
     }),
     deals() {
-      return this.boardDeals.filter(deal => deal.state === this.state.id);
+      return this.value.deals;
     },
     stateStyle() {
-      return 'leads-column-head__' + (this.state.color ?? 'blue');
+      return 'leads-column-head__' + (this.value.state.color ?? 'blue');
     },
-    stateCount() {
-      return this.deals.length;
-    },
-    stateSum() {
-      return this.deals.reduce((sum, deal) => sum + parseInt(deal.execSum, 10), 0);
-    },
+  },
+  created() {
+    window.addEventListener('scroll', (event) => {
+      this.checkScroll()
+    });
+  },
+  destroyed() {
+    window.onscroll = window.onresize = null
   },
   methods: {
     priceFilter,
-    openDeal(lead) {
-      this.$emit('openDeal', lead.id)
+    openDeal(deal) {
+      this.$emit('openDeal', deal.id)
     },
     taskCount(deal) {
       const count = deal.tasks.filter(task => task.responsible_id === this.userId).length;
@@ -115,6 +118,15 @@ export default {
       return {
         content: 'Назначено задач: ' + tasks.length + (newTasks.length > 0 ? ('<br/>' + 'Новых: ' + newTasks.length) : ''),
         html: true
+      }
+    },
+    checkScroll() {
+      if (this.value.on_last_page) return
+      const items = document.getElementsByClassName('deal-box');
+      if (items.length === 0) return
+      const lastItem = items[items.length - 1]
+      if ((document.body.clientHeight + document.body.scrollTop) >= lastItem.offsetTop) {
+        this.$emit('scroll', this.value)
       }
     },
   }

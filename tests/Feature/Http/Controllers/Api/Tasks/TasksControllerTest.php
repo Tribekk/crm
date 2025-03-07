@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Http\Controllers\Api\Tasks;
 
-use App\Crm\Database\Factories\DealFactory;
-use App\Crm\Models\CrmDeal;
 use App\Models\User;
+use App\Modules\Crm\Database\Factories\DealFactory;
+use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;

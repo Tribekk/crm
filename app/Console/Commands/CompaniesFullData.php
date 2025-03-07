@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Crm\Models\CrmCompany;
 use App\Jobs\EntityFullData\CrmCompanyFullData;
+use App\Modules\Crm\Models\CrmCompany;
 use Illuminate\Console\Command;
 
 class CompaniesFullData extends Command

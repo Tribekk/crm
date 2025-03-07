@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Analytics\Http\Resources;
 
-use App\Crm\Enums\DealIssuedChannel;
+use App\Modules\Crm\Enums\DealIssuedChannel;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

@@ -68,6 +68,18 @@ export default class CrmService {
     })
   }
 
+  static async getDealsForState(boardId, state, cursor, filter) {
+    return await Server.getSerializer(`crm/v1/board/${boardId}/deals?state=${state}&cursor=${cursor}`, {filter}).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getBoardStat(boardId, filter) {
+    return await Server.getSerializer(`crm/v1/board/${boardId}/deals/stat`, {filter}).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async createDeal(data) {
     return await Server.post('crm/v1/deal', data).then((response) => {
       return Promise.resolve(response.data.data);

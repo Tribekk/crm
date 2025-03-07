@@ -2,9 +2,9 @@
 
 namespace App\Jobs\Deal;
 
-use App\Crm\Models\CrmDeal;
-use App\Crm\Models\CrmDealMail;
-use App\Crm\Models\CrmDealMailAttachment;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmDealMail;
+use App\Modules\Crm\Models\CrmDealMailAttachment;
 use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

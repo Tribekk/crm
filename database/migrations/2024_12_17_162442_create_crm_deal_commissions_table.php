@@ -1,11 +1,11 @@
 <?php
 
-use App\Crm\Enums\DealAgentPaymentStatus;
-use App\Crm\Models\CrmDeal;
-use App\Crm\Models\CrmDealAgent;
-use App\Crm\Models\CrmDealCommission;
 use App\Enums\UserTypeEnum;
 use App\Models\User;
+use App\Modules\Crm\Enums\DealAgentPaymentStatus;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmDealAgent;
+use App\Modules\Crm\Models\CrmDealCommission;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Hash;

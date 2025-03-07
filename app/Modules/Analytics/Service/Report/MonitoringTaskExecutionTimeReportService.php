@@ -29,8 +29,11 @@ class MonitoringTaskExecutionTimeReportService extends AbstractAnalyticsReportSe
         'Взята в работу',
         'Закрыта',
         'Общее затраченное время',
+        'План',
         'Фактическое время выполнения',
+        'Закрытые за 24 часа',
         'Результат по сделке',
+        'Бюджет по сделке',
     ]];
 
     /**
@@ -63,8 +66,11 @@ class MonitoringTaskExecutionTimeReportService extends AbstractAnalyticsReportSe
                 $item->start_date ? Carbon::parse($item->start_date)->format('d.m.Y H:i:s') : '',
                 $item->finish_date ? Carbon::parse($item->finish_date)->format('d.m.Y H:i:s') : '',
                 $item->lead_time ? (new EstimateParser())->toString($item->lead_time) : '',
+                $item->estimate ? (new EstimateParser())->toString($item->estimate) : '',
                 $item->lead_time_fact ? (new EstimateParser())->toString($item->lead_time_fact) : '',
-                $item->is_paid ? 'Выдана' : 'Не выдана'
+                $item->is_closed_24 ? 'Да' : 'Нет',
+                $item->is_paid ? 'Выдана' : 'Не выдана',
+                $item->budget_company,
             ], $this->bodyStyle);
         }
 

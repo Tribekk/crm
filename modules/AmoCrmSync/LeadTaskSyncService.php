@@ -2,14 +2,17 @@
 
 namespace Modules\AmoCrmSync;
 
-use App\Crm\Enums\AmoCrmMapper;
-use App\Crm\Models\CrmComment;
-use App\Crm\Models\CrmDeal;
 use App\Models\TaskType;
+use App\Modules\Crm\Enums\AmoCrmMapper;
+use App\Modules\Crm\Models\CrmComment;
+use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLog;
+use App\Modules\Tasks\Service\PlannedDateManager;
+use App\Modules\Tasks\Service\TaskWorkLogService;
 use App\Source\AmoCrm\AmoCrmSource;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -64,6 +67,17 @@ class LeadTaskSyncService
     private function update(Task $task, TaskDto $dto): void
     {
         if (
+            $task->status === TaskStatus::EXECUTING
+            && $dto->status === TaskStatus::FINISHED->value
+        ) {
+            $taskWorkLogService = new TaskWorkLogService();
+            $plannedDateManager = new PlannedDateManager();
+            if ($taskWorkLogService->finishActiveWorkingSession($task, $task->responsibleUser)) {
+                $task->stackEvent(new TaskStatusChanged($task, $task->responsibleUser, 'Задача закрыта в AMO'));
+                $plannedDateManager->finishTask($task);
+            }
+        }
+        if (
             $task->status->value !== $dto->status
             || $task->type_id !== $dto->type_id
             || $task->responsible_id !== $dto->responsible_id
@@ -89,7 +103,9 @@ class LeadTaskSyncService
             $task->responsible_date = $dto->responsible_date;
             $task->created_at = $dto->created_at;
             $task->updated_at = $dto->updated_at;
-            $task->estimate_in_minutes = $dto->estimate_in_minutes;
+            if (empty($task->estimate_in_minutes)) {
+                $task->estimate_in_minutes = $dto->estimate_in_minutes;
+            }
             $task->user_chain = $dto->user_chain;
             $task->taskable_id = $dto->taskable_id;
             $task->taskable_type = $dto->taskable_type;

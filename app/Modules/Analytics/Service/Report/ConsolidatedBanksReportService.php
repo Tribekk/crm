@@ -2,7 +2,7 @@
 
 namespace App\Modules\Analytics\Service\Report;
 
-use App\Crm\Enums\DealIssuedChannel;
+use App\Modules\Crm\Enums\DealIssuedChannel;
 use OpenSpout\Common\Exception\IOException;
 use OpenSpout\Writer\Exception\WriterNotOpenedException;
 

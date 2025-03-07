@@ -2,12 +2,12 @@
 
 namespace Modules\AmoCrmSync\Dto;
 
-use App\Crm\Enums\DealClientType;
-use App\Crm\Enums\DealCustomerType;
-use App\Crm\Enums\DealProductType;
-use App\Crm\Enums\DealSourceChannel;
-use App\Crm\Enums\DealSourceType;
 use App\Models\Base\Traits\ArrayableDTO;
+use App\Modules\Crm\Enums\DealClientType;
+use App\Modules\Crm\Enums\DealCustomerType;
+use App\Modules\Crm\Enums\DealProductType;
+use App\Modules\Crm\Enums\DealSourceChannel;
+use App\Modules\Crm\Enums\DealSourceType;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
 

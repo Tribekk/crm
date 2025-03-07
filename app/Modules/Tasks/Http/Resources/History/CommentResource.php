@@ -2,8 +2,8 @@
 
 namespace App\Modules\Tasks\Http\Resources\History;
 
-use App\Crm\Models\CrmComment;
 use App\Helper\FormatterHelper;
+use App\Modules\Crm\Models\CrmComment;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\File;

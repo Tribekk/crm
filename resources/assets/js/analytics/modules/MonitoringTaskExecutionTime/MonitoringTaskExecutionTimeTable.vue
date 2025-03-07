@@ -15,8 +15,11 @@
         <th class="bg-second-0">Взята в работу</th>
         <th class="bg-second-0">Закрыта</th>
         <th class="bg-second-0">Общее затраченное время</th>
+        <th class="bg-second-0">План</th>
         <th class="bg-second-0">Фактическое время выполнения</th>
+        <th class="bg-second-0">Закрытые за 24 часа</th>
         <th class="bg-second-0">Результат по сделке</th>
+        <th class="bg-second-0">Бюджет по сделке</th>
       </tr>
       </thead>
       <tbody>
@@ -74,10 +77,19 @@
           {{ item.lead_time | stopwatch }}
         </td>
         <td>
+          {{ item.estimate | stopwatch }}
+        </td>
+        <td>
           {{ item.lead_time_fact | stopwatch }}
         </td>
         <td>
+          {{ item.is_closed_24 ? 'Да' : 'Нет' }}
+        </td>
+        <td>
           {{ item.is_paid ? 'Выдана' : 'Не выдана' }}
+        </td>
+        <td>
+          {{ item.budget_company | priceFilter }}
         </td>
       </tr>
       </tbody>
@@ -86,7 +98,7 @@
 </template>
 
 <script>
-import {dateTimeFilter, stopwatch} from "@/js/api/filters/filters";
+import {dateTimeFilter, stopwatch, priceFilter} from "@/js/api/filters/filters";
 
 export default {
   name: "MonitoringTaskExecutionTimeTable",
@@ -99,6 +111,7 @@ export default {
   filters: {
     dateTimeFilter,
     stopwatch,
+    priceFilter,
   },
   methods: {
     link(name, id) {

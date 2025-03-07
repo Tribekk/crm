@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Enums\Document;
 
-use App\Crm\Enums\Contracts\PlainValuesInterface;
-use App\Crm\Models\CrmDealAccountingDocument;
-use App\Crm\Traits\EnumPlainValues;
+use App\Modules\Crm\Enums\Contracts\PlainValuesInterface;
+use App\Modules\Crm\Models\CrmDealAccountingDocument;
+use App\Modules\Crm\Traits\EnumPlainValues;
 
 /**
  * Class DocumentTypeEnum

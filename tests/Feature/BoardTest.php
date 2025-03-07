@@ -3,10 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Modules\Crm\Database\Factories\DealFactory;
+use App\Modules\Crm\Models\CrmBoard;
+use App\Modules\Crm\Models\CrmDeal;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Crm\Database\Factories\DealFactory;
-use App\Crm\Models\CrmBoard;
-use App\Crm\Models\CrmDeal;
 use Tests\TestCase;
 
 class BoardTest extends TestCase

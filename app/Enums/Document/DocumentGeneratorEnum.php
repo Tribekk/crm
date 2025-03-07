@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Enums\Document;
 
-use App\Crm\Enums\Contracts\PlainValuesInterface;
-use App\Crm\Traits\EnumPlainValues;
+use App\Modules\Crm\Enums\Contracts\PlainValuesInterface;
+use App\Modules\Crm\Traits\EnumPlainValues;
 use Modules\DocumentGenerator\CrmDeal\CrmDealDocxGenerator;
 use Modules\DocumentGenerator\CrmDeal\InvoiceXmlGenerator;
 

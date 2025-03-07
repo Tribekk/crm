@@ -171,7 +171,7 @@ return [
         App\Providers\RouteServiceProvider::class,
 
         App\Service\HttpUserAgent\ServiceProvider::class,
-        App\Crm\ServiceProviders\CrmServiceProvider::class,
+        \App\Modules\Crm\ServiceProviders\CrmServiceProvider::class,
         App\Modules\Tasks\ServiceProvider\ServiceProvider::class,
     ])->toArray(),
 

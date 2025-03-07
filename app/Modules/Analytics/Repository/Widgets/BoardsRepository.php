@@ -2,8 +2,8 @@
 
 namespace App\Modules\Analytics\Repository\Widgets;
 
-use App\Crm\Modules\Boards\Repository\BoardRepository;
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Crm\Modules\Boards\Repository\BoardRepository;
 use Illuminate\Support\Facades\DB;
 
 class BoardsRepository

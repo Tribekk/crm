@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Http\Controllers\Api\FileCloud;
 
-use App\Crm\Database\Factories\CompanyFactory;
-use App\Crm\Models\CrmCompany;
 use App\Models\User;
+use App\Modules\Crm\Database\Factories\CompanyFactory;
+use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\UploadFileDto;
 use App\Modules\FileCloud\Service\CompanyBasedStorage;

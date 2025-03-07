@@ -2,9 +2,9 @@
 
 namespace App\Modules\Tasks\Models;
 
-use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
 use App\Models\Casts\CastJsonArray;
 use App\Models\User;
+use App\Modules\Crm\Modules\Base\Contracts\HistoryRecordInterface;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
 use Carbon\Carbon;

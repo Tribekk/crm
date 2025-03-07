@@ -2,8 +2,8 @@
 
 namespace App\Service\Comment;
 
-use App\Crm\Models\CrmComment;
-use App\Crm\Models\CrmCommentFile;
+use App\Modules\Crm\Models\CrmComment;
+use App\Modules\Crm\Models\CrmCommentFile;
 use Illuminate\Support\Facades\Storage;
 
 class CommentFileService

@@ -2,12 +2,11 @@
 
 namespace Modules\AmoCrmSync;
 
-use App\Crm\Models\CrmDeal;
-use App\Crm\Modules\Deal\Repository\DealRepository;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Source\AmoCrm\AmoCrmSource;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Log;
 
 /**
  * Class DeletedLeadSyncService

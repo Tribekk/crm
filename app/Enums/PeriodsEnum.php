@@ -2,8 +2,8 @@
 
 namespace App\Enums;
 
-use App\Crm\Enums\Contracts\PlainValuesInterface;
-use App\Crm\Traits\EnumPlainValues;
+use App\Modules\Crm\Enums\Contracts\PlainValuesInterface;
+use App\Modules\Crm\Traits\EnumPlainValues;
 
 enum PeriodsEnum: string implements PlainValuesInterface
 {

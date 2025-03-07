@@ -2,8 +2,8 @@
 
 namespace Modules\AmoCrmSync;
 
-use App\Crm\Models\CrmComment;
-use App\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmComment;
+use App\Modules\Crm\Models\CrmDeal;
 use App\Source\AmoCrm\AmoCrmSource;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;

@@ -6,15 +6,15 @@ workflow:
     # - if: $CI_COMMIT_TAG
     - if: $CI_COMMIT_BEFORE_SHA == "0000000000000000000000000000000000000000"
       when: never
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH      
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_PIPELINE_SOURCE == "push"
 
 variables:
   #TEST_IMAGE: git.tag24.ru:5555/tag/assist24:$CI_COMMIT_REF_NAME
   #RELEASE_IMAGE: git.tag24.ru:5555/tag/assist24:latest
-  POSTGRES_DB: assist24_test
-  POSTGRES_USER: postgres
-  POSTGRES_PASSWORD: 1123443255
+  POSTGRES_DB: fkc.test
+  POSTGRES_USER: fkc
+  POSTGRES_PASSWORD: Ael?k!7U1f7f
   POSTGRES_HOST_AUTH_METHOD: trust
   REDIS_HOST: redis
   REDIS_PORT: 6379
@@ -82,7 +82,7 @@ lint:push:
       git diff-tree --no-commit-id --name-only -r $CI_COMMIT_SHA | grep .php | xargs -r php -l
     fi
   needs:
-    - composer    
+    - composer
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       when: never
@@ -90,7 +90,7 @@ lint:push:
       changes:
         - "**/*.php"
       when: always
-    
+
 lint:MR:
   stage: test
   script:
@@ -101,7 +101,7 @@ lint:MR:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       when: always
     - when: never
-      
+
 # phpunit:
 #   stage: test
 #   services:
@@ -135,7 +135,7 @@ Development:
     # - phpunit
   dependencies:
     - composer
-    - npm  
+    - npm
   before_script:
     - apk add openssh-client rsync
     - eval $(ssh-agent -s)
@@ -152,7 +152,7 @@ Development:
   only:
     refs:
       - dev
-        
+
 # Production:
 #   stage: deploy
 #   environment:
@@ -165,7 +165,7 @@ Development:
 #     - phpunit
 #   dependencies:
 #     - composer
-#     - npm  
+#     - npm
 #   before_script:
 #     - apk add openssh-client rsync
 #     - eval $(ssh-agent -s)

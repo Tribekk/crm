@@ -87,7 +87,7 @@ class TaskListRepository extends RawAbstract
                 $builder->where('task_types.id', $criteria->filter->type);
             });
             if ($criteria->filter->isClosed) {
-                $builder->orderByDesc('planned_start_date');
+                $builder->orderByDesc('planned_start_date')->orderByDesc('start_date');
             } else {
                 $builder->orderBy('planned_start_date')->orderBy('tasks.created_at');
             }

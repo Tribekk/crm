@@ -114,9 +114,9 @@
         </li>
       </ul>
 
-      <!-- Документы -->
-      <ul v-if="$store.getters['user/hasPermission']('document.read')" class="app-menu__navigation-list app-menu__navigation-block mt-4">
-        <li class="app-menu__navigation-list-item">
+      <!-- Документы и персонал -->
+      <ul class="app-menu__navigation-list app-menu__navigation-block mt-4">
+        <li v-if="$store.getters['user/hasPermission']('document.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'documents'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-book text-black mr-2"></i>
@@ -136,7 +136,7 @@
 <!--            </router-link>-->
 <!--          </div>-->
 <!--        </li>-->
-        <li class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('personnel.vacations.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'vacation'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-compass text-black mr-2"></i>

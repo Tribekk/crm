@@ -12,8 +12,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         });
         Route::prefix('vacation')->name('vacation.')->group(function () {
             Route::get('/{year}/{month}', [VacationController::class, 'get'])->name('get');
-            Route::post('add', [VacationController::class, 'add'])->name('add');
-            Route::post('remove', [VacationController::class, 'remove'])->name('remove');
+            Route::post('add', [VacationController::class, 'add'])->name('add')->middleware(['can:personnel.vacations.write']);
+            Route::post('remove', [VacationController::class, 'remove'])->name('remove')->middleware(['can:personnel.vacations.write']);
         });
     });
 });

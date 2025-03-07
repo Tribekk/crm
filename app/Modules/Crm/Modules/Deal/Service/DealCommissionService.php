@@ -1,0 +1,254 @@
+<?php
+
+namespace App\Modules\Crm\Modules\Deal\Service;
+
+use App\Modules\Crm\Enums\ActiveClientState;
+use App\Modules\Crm\Enums\DealSourceType;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmDealCommission;
+use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
+use Illuminate\Contracts\Database\Query\Builder;
+
+class DealCommissionService
+{
+    /** @var int Процент менеджера */
+    private const MANAGER_PERCENT = 10;
+
+    /** @var int Повышенный процент менеджера */
+    private const MANAGER_INCREASED_PERCENT = 15;
+
+    /** @var int Процент менеджера, если есть выслуга лет */
+    private const SENIORITY_MANAGER_PERCENT = 25;
+
+    /** @var int Повышенный процент менеджера, если есть выслуга лет */
+    private const SENIORITY_MANAGER_INCREASED_PERCENT = 30;
+    private const LEADER_PERCENT = 8;
+    private const LEADER_INCREASED_PERCENT = 13;
+    private CrmDealCommission $commission;
+
+    public function __construct(
+        private readonly CrmDeal $deal
+    )
+    {
+        if (!$this->deal->commission) {
+            $this->commission = CrmDealCommission::create(['deal_id' => $this->deal->id]);
+        } else {
+            $this->commission = $this->deal->commission;
+        }
+    }
+
+    /**
+     * @param CommissionDto $dto
+     *
+     * @return void
+     */
+    public function calculate(CommissionDto $dto): void
+    {
+        $this->commission->rate = $dto->rate;
+        $this->commission->commission = $dto->commission;
+        $this->commission->commission_payment_status = $dto->commissionPaymentStatus ?? null;
+        $this->commission->budget = $dto->budget;
+        $this->commission->budget_paid_for = $dto->budgetPaidFor ?? null;
+        $this->recalculate();
+    }
+
+    /**
+     * @return void
+     */
+    public function recalculate(): void
+    {
+        if ($this->deal->dealAgents->isNotEmpty()) {
+            $this->commission->agents_commission = $this->deal->dealAgents->sum('commission');
+        }
+        $this->commission->budget_company = $this->commission->commission + $this->commission->budget;
+        $this->commission->income_by_budget = $this->getIncomeByBudget();
+        $this->commission->income_manager_by_budget = $this->getIncomeManager($this->commission->income_by_budget);
+        $this->commission->income_leader_by_budget = $this->getIncomeLeader($this->commission->income_by_budget);
+        $this->commission->net_income_by_budget = $this->getNetIncomeByBudget();
+        $this->commission->income_by_commission = $this->getIncomeByCommission();
+        $this->commission->income_manager_by_commission = $this->getIncomeManager($this->commission->income_by_commission);
+        $this->commission->income_leader_by_commission = $this->getIncomeLeader($this->commission->income_by_commission);
+        $this->commission->net_income_by_commission = $this->getNetIncomeByCommission();
+        $this->commission->income = $this->commission->income_by_budget + $this->commission->income_by_commission;
+        $this->commission->income_manager = $this->commission->income_manager_by_budget + $this->commission->income_manager_by_commission;
+        $this->commission->income_leader = $this->commission->income_leader_by_budget + $this->commission->income_leader_by_commission;
+        $this->commission->net_income = $this->commission->net_income_by_budget + $this->commission->net_income_by_commission;
+        $this->commission->vat = $this->getVat();
+        $this->commission->price = $this->getPrice();
+        $this->commission->vat_sum = $this->getVatSum();
+        $this->commission->save();
+    }
+
+    /**
+     * Доход: комиссия - комиссии агентов
+     * @return float
+     */
+    private function getIncomeByCommission(): float
+    {
+        return $this->commission->commission - $this->commission->agents_commission;
+    }
+
+    /**
+     * ЗП Менеджера
+     *
+     * @param float $income
+     *
+     * @return float
+     */
+    private function getIncomeManager(float $income): float
+    {
+        if (!($this->deal->manager->is_seniority ?? false)) {
+            return $this->isIncreasedPercent()
+                ? $income * (self::MANAGER_INCREASED_PERCENT / 100)
+                : $income * (self::MANAGER_PERCENT / 100);
+        }
+        return $this->isIncreasedPercent()
+            ? $income * (self::SENIORITY_MANAGER_INCREASED_PERCENT / 100)
+            : $income * (self::SENIORITY_MANAGER_PERCENT / 100);
+    }
+
+    /**
+     * Есть ли по сделке повышенный процент
+     *
+     * @return bool
+     */
+    private function isIncreasedPercent(): bool
+    {
+        // Если источник: любой из РОП
+        if (in_array($this->deal->source_type, [
+            DealSourceType::AGENTS_ROP,
+            DealSourceType::DIRECT_ROP,
+            DealSourceType::RECOMMENDATIONS_ROP,
+            DealSourceType::TS_ROP,
+        ])) {
+            return false;
+        }
+        // Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии,
+        // что не было выплат агенту
+        if (in_array($this->deal->source_type, [
+                DealSourceType::DIRECT,
+                DealSourceType::RECOMMENDATIONS,
+                DealSourceType::COLD_DIAL,
+                DealSourceType::TS,
+                DealSourceType::ENTRY_22,
+            ]) && empty($this->commission->agents_commission)) {
+            return true;
+        }
+        // Если для данного агента первая сделка по клиенту уже была и агент ничего себе не взял
+        if ($this->isEmptyAgentCommissionForFirstDeal()) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Ищем первую сделку для этого агента/агентов по данному клиенту
+     * и проверяем, взял ли он/они себе комиссию
+     *
+     * @return bool
+     */
+    private function isEmptyAgentCommissionForFirstDeal(): bool
+    {
+        foreach ($this->deal->dealAgents as $agent) {
+            /** @var CrmDeal $firstDeal */
+            $firstDeal = $agent->deal()
+                ->with(['company'])
+                ->where('state', ActiveClientState::PAID->value)
+                ->whereHas('company', function (Builder $query) {
+                    $query->where('inn', $this->deal->company->inn);
+                    $query->where('ogrn', $this->deal->company->ogrn);
+                })
+                ->whereNot('id', $this->deal->id)
+                ->orderBy('paid_for')
+                ->first();
+            if (!$firstDeal || !empty($firstDeal->commission->agents_commission)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * ЗП РОП
+     *
+     * @param float $income
+     *
+     * @return float
+     */
+    private function getIncomeLeader(float $income): float
+    {
+        // Если источник: любой из РОП
+        if (in_array($this->deal->source_type, [
+            DealSourceType::AGENTS_ROP,
+            DealSourceType::DIRECT_ROP,
+            DealSourceType::RECOMMENDATIONS_ROP,
+            DealSourceType::TS_ROP,
+        ])) {
+            return $income * (self::LEADER_INCREASED_PERCENT / 100);
+        }
+        return $income * (self::LEADER_PERCENT / 100);
+    }
+
+    /**
+     * Чистый доход компании (доход - ЗП менеджера - ЗП РОП)
+     *
+     * @return float
+     */
+    private function getNetIncomeByCommission(): float
+    {
+        return $this->commission->income_by_commission
+            - $this->commission->income_manager_by_commission
+            - $this->commission->income_leader_by_commission;
+    }
+
+    /**
+     * Доход: комиссия - комиссии агентов
+     * @return float
+     */
+    private function getIncomeByBudget(): float
+    {
+        return $this->commission->budget ?? 0.0;
+    }
+
+    /**
+     * Чистый доход компании (доход - ЗП менеджера - ЗП РОП)
+     *
+     * @return float
+     */
+    private function getNetIncomeByBudget(): float
+    {
+        return $this->commission->income_by_budget
+            - $this->commission->income_manager_by_budget
+            - $this->commission->income_leader_by_budget;
+    }
+
+    /**
+     * Размер НДС, %
+     *
+     * @return float
+     */
+    private function getVat(): float
+    {
+        return $this->deal->organization->vat ?? 0;
+    }
+
+    /**
+     * Стоимость услуг, без учета НДС
+     *
+     * @return float
+     */
+    private function getPrice(): float
+    {
+        return $this->commission->budget / (1 + ($this->commission->vat / 100));
+    }
+
+    /**
+     * Размер НДС, руб.
+     *
+     * @return float
+     */
+    private function getVatSum(): float
+    {
+        return $this->commission->price * ($this->commission->vat / 100);
+    }
+}

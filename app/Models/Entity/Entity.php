@@ -2,16 +2,13 @@
 
 namespace App\Models\Entity;
 
-use App\Crm\Models\CrmDealCommission;
 use App\Enums\AccountingTypeEnum;
-use App\Enums\PersonTypeEnum;
 use App\Enums\TaxationSystemEnum;
 use App\Helper\Helper;
 use App\Models\Base\Address;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Person\CastAccountingType;
 use App\Models\Casts\Person\CastTaxationSystem;
-use App\Models\Person;
 use Database\Factories\EntityFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;

@@ -2,10 +2,10 @@
 
 namespace App\Modules\FileCloud\Service;
 
-use App\Crm\Models\CrmCompany;
-use App\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Models\Department;
 use App\Models\User;
+use App\Modules\Crm\Models\CrmCompany;
+use App\Modules\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\CopyDirectoryDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\CopyFilesDto;
 use App\Modules\FileCloud\Dto\CompanyBased\Request\DirectoryPartialsDto;

@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Crm\Models\CrmEntity;
 use App\Models\Entity\Entity;
+use App\Modules\Crm\Models\CrmEntity;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

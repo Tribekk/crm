@@ -2,15 +2,14 @@
 
 namespace Modules\AmoCrmSync;
 
-use App\Crm\Models\CrmCompany;
-use App\Crm\Models\CrmEntity;
 use App\Jobs\EntityFullData\CrmCompanyFullData;
 use App\Models\Contact;
 use App\Models\Entity\Entity;
+use App\Modules\Crm\Models\CrmCompany;
+use App\Modules\Crm\Models\CrmEntity;
 use App\Source\AmoCrm\AmoCrmSource;
 use App\Source\Broker\BrokerSource;
 use Exception;
-use Illuminate\Support\Facades\Log;
 use Modules\AmoCrmSync\Helper\AmoCrmSyncHelper;
 
 /**

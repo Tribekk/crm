@@ -2,7 +2,7 @@
 
 namespace App\Modules\Tasks\Http\Resources\History;
 
-use App\Crm\Models\CrmComment;
+use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Tasks\Models\TaskLog;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;

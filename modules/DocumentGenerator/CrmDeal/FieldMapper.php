@@ -2,10 +2,10 @@
 
 namespace Modules\DocumentGenerator\CrmDeal;
 
-use App\Crm\Models\CrmDeal;
-use App\Crm\Models\CrmDealAccountingDocument;
 use App\Enums\Document\DocumentTypeEnum;
 use App\Helper\FormatterHelper;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use Carbon\Carbon;
 use Modules\DocumentGenerator\BaseFieldMapper;
 use Modules\DocumentGenerator\CrmDeal\Enum\FieldEnum;

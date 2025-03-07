@@ -1,13 +1,13 @@
 <?php
 
-use App\Crm\Modules\Base\Http\Controllers\AmoEventController;
-use App\Crm\Modules\Base\Http\Controllers\SearchEngineController;
-use App\Crm\Modules\Bid\Http\Controllers\DealBidController;
-use App\Crm\Modules\Boards\Http\Controllers\BoardController;
-use App\Crm\Modules\Company\Http\Controllers\CompanyController;
-use App\Crm\Modules\Deal\Http\Controllers\DealAccountingDocumentController;
-use App\Crm\Modules\Deal\Http\Controllers\DealController;
-use App\Crm\Modules\Document\Http\Controllers\AccountingDocumentController;
+use App\Modules\Crm\Modules\Base\Http\Controllers\AmoEventController;
+use App\Modules\Crm\Modules\Base\Http\Controllers\SearchEngineController;
+use App\Modules\Crm\Modules\Bid\Http\Controllers\DealBidController;
+use App\Modules\Crm\Modules\Boards\Http\Controllers\BoardController;
+use App\Modules\Crm\Modules\Company\Http\Controllers\CompanyController;
+use App\Modules\Crm\Modules\Deal\Http\Controllers\DealAccountingDocumentController;
+use App\Modules\Crm\Modules\Deal\Http\Controllers\DealController;
+use App\Modules\Crm\Modules\Document\Http\Controllers\AccountingDocumentController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {

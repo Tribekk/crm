@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Api\Comment;
 
-use App\Crm\Models\CrmCommentFile;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Modules\Crm\Models\CrmCommentFile;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 

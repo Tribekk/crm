@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Crm\Models\CrmDealAccountingDocument;
 use App\Enums\Document\DocumentTypeEnum;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
+use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use Illuminate\Database\Seeder;
 use Modules\DocumentGenerator\CrmDeal\CrmDealDocxGenerator;
 use Modules\DocumentGenerator\CrmDeal\InvoiceXmlGenerator;

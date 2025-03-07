@@ -2,8 +2,8 @@
 
 namespace Modules\AmoCrmSync\Dto;
 
-use App\Crm\Models\CrmDeal;
 use App\Models\Base\Traits\ArrayableDTO;
+use App\Modules\Crm\Models\CrmDeal;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
 

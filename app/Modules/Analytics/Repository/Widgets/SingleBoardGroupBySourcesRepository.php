@@ -2,8 +2,8 @@
 
 namespace App\Modules\Analytics\Repository\Widgets;
 
-use App\Crm\Enums\DealSourceType;
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Crm\Enums\DealSourceType;
 use Illuminate\Support\Facades\DB;
 
 class SingleBoardGroupBySourcesRepository extends AbstractSingleBoardRepository

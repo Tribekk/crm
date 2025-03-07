@@ -2,10 +2,9 @@
 
 namespace App\Http\Middleware;
 
-use App\Crm\Models\CrmDeal;
 use App\Http\ApiResponse;
 use App\Models\User;
-use App\Modules\Tasks\Models\Task;
+use App\Modules\Crm\Models\CrmDeal;
 use Closure;
 use Illuminate\Http\Request;
 

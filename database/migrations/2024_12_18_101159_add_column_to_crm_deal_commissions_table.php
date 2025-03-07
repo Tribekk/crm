@@ -1,7 +1,7 @@
 <?php
 
-use App\Crm\Models\CrmDeal;
-use App\Crm\Models\CrmDealCommission;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmDealCommission;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

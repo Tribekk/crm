@@ -2,14 +2,11 @@
 
 namespace App\Service\CompanySearch;
 
-use App\Crm\Enums\ActiveClientState;
-use App\Crm\Enums\DealState;
-use App\Crm\Models\CrmCompany;
-use App\Crm\Models\CrmDeal;
 use App\Enums\CompanySourceEnum;
-use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Entity\EntityFounder;
-use App\Repository\Entity\EntityFounderRepository;
+use App\Modules\Crm\Enums\ActiveClientState;
+use App\Modules\Crm\Models\CrmCompany;
+use App\Modules\Crm\Models\CrmDeal;
 use App\Service\CompanySearch\Dto\CompanyDto;
 use App\Service\CompanySearch\Dto\DirectorDto;
 use App\Service\CompanySearch\Dto\FounderDto;

@@ -2,10 +2,10 @@
 
 namespace Modules\DocumentGenerator\CrmDeal;
 
-use App\Crm\Models\CrmDeal;
-use App\Crm\Models\CrmDealAccountingDocument;
 use App\Enums\Document\DocumentTypeEnum;
 use App\Models\DocumentGenerator;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use Carbon\Carbon;
 use Modules\DocumentGenerator\BaseXmlGenerator;
 use Ramsey\Uuid\Uuid;

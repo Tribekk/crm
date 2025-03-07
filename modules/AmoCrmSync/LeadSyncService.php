@@ -2,22 +2,22 @@
 
 namespace Modules\AmoCrmSync;
 
-use App\Crm\Enums\ActiveClientState;
-use App\Crm\Enums\AmoCrmMapper;
-use App\Crm\Enums\BoardType;
-use App\Crm\Enums\DealClientType;
-use App\Crm\Enums\DealCustomerType;
-use App\Crm\Enums\DealProductType;
-use App\Crm\Enums\DealSourceChannel;
-use App\Crm\Enums\DealSourceType;
-use App\Crm\Models\CrmBoard;
-use App\Crm\Models\CrmComment;
-use App\Crm\Models\CrmDeal;
-use App\Crm\Models\CrmDealCommission;
 use App\Enums\UserTypeEnum;
 use App\Helper\FormatterHelper;
 use App\Models\Department;
 use App\Models\User;
+use App\Modules\Crm\Enums\ActiveClientState;
+use App\Modules\Crm\Enums\AmoCrmMapper;
+use App\Modules\Crm\Enums\BoardType;
+use App\Modules\Crm\Enums\DealClientType;
+use App\Modules\Crm\Enums\DealCustomerType;
+use App\Modules\Crm\Enums\DealProductType;
+use App\Modules\Crm\Enums\DealSourceChannel;
+use App\Modules\Crm\Enums\DealSourceType;
+use App\Modules\Crm\Models\CrmBoard;
+use App\Modules\Crm\Models\CrmComment;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmDealCommission;
 use App\Source\AmoCrm\AmoCrmSource;
 use App\Source\Telegram\TelegramSource;
 use Carbon\Carbon;

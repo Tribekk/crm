@@ -2,23 +2,23 @@
 
 namespace Tests\Feature\Crm\Modules\Deal\Http\Controllers;
 
-use App\Crm\Database\Factories\CompanyFactory;
-use App\Crm\Database\Factories\DealFactory;
-use App\Crm\Enums\DealClientType;
-use App\Crm\Enums\DealProductType;
-use App\Crm\Enums\DealSourceChannel;
-use App\Crm\Enums\DealSourceType;
-use App\Crm\Models\CrmBoard;
-use App\Crm\Models\CrmCompany;
-use App\Crm\Models\CrmDeal;
-use App\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
-use App\Crm\Modules\Deal\Dto\AddAttachments\Attachment;
-use App\Crm\Modules\Deal\Dto\SaveDeal\Department;
-use App\Crm\Modules\Deal\Service\DealService;
 use App\Models\Contact;
 use App\Models\File;
 use App\Models\TaskType;
 use App\Models\User;
+use App\Modules\Crm\Database\Factories\CompanyFactory;
+use App\Modules\Crm\Database\Factories\DealFactory;
+use App\Modules\Crm\Enums\DealClientType;
+use App\Modules\Crm\Enums\DealProductType;
+use App\Modules\Crm\Enums\DealSourceChannel;
+use App\Modules\Crm\Enums\DealSourceType;
+use App\Modules\Crm\Models\CrmBoard;
+use App\Modules\Crm\Models\CrmCompany;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
+use App\Modules\Crm\Modules\Deal\Dto\AddAttachments\Attachment;
+use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\Department;
+use App\Modules\Crm\Modules\Deal\Service\DealService;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\TaskLog;
 use Database\Factories\ContactFactory;

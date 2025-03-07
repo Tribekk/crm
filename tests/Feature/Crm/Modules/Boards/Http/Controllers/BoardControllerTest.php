@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Crm\Modules\Boards\Http\Controllers;
 
-use App\Crm\Database\Factories\BoardFactory;
-use App\Crm\Database\Factories\DealFactory;
-use App\Crm\Models\CrmBoard;
-use App\Crm\Models\CrmDeal;
+use App\Modules\Crm\Database\Factories\BoardFactory;
+use App\Modules\Crm\Database\Factories\DealFactory;
+use App\Modules\Crm\Models\CrmBoard;
+use App\Modules\Crm\Models\CrmDeal;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use Tests\Traits\UserTrait;

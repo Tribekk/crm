@@ -2,10 +2,9 @@
 
 namespace App\Console\Commands;
 
-use App\Crm\Models\CrmDealCommission;
-use App\Crm\Modules\Deal\Service\DealCommissionService;
+use App\Modules\Crm\Models\CrmDealCommission;
+use App\Modules\Crm\Modules\Deal\Service\DealCommissionService;
 use Illuminate\Console\Command;
-use Illuminate\Contracts\Database\Eloquent\Builder;
 
 class DealCommissionRecalculate extends Command
 {

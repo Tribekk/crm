@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Crm\Modules\Company\Http\Controllers;
 
-use App\Crm\Database\Factories\CompanyFactory;
-use App\Crm\Database\Factories\EntityFactory;
-use App\Crm\Models\CrmCompany;
+use App\Modules\Crm\Database\Factories\CompanyFactory;
+use App\Modules\Crm\Database\Factories\EntityFactory;
+use App\Modules\Crm\Models\CrmCompany;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use Tests\Traits\UserTrait;

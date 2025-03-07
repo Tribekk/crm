@@ -2,12 +2,12 @@
 
 namespace App\Modules\Tasks\Models;
 
-use App\Crm\Models\CrmComment;
-use App\Crm\Modules\Base\Contracts\HistoryRecordInterface;
-use App\Crm\Modules\Base\Traits\Commentable;
 use App\Models\TaskType;
 use App\Models\Traits\EventableModel;
 use App\Models\User;
+use App\Modules\Crm\Models\CrmComment;
+use App\Modules\Crm\Modules\Base\Contracts\HistoryRecordInterface;
+use App\Modules\Crm\Modules\Base\Traits\Commentable;
 use App\Modules\Tasks\Enums\TaskStatus;
 use Carbon\Carbon;
 use Database\Factories\TaskFactory;

@@ -2,12 +2,12 @@
 
 namespace App\Modules\Analytics\Service\Report;
 
-use App\Crm\Enums\DealAgentPaymentStatus;
-use App\Crm\Enums\DealClientType;
-use App\Crm\Enums\DealIssuedChannel;
-use App\Crm\Enums\DealProductType;
-use App\Crm\Enums\DealProfileType;
-use App\Crm\Enums\DealSourceType;
+use App\Modules\Crm\Enums\DealAgentPaymentStatus;
+use App\Modules\Crm\Enums\DealClientType;
+use App\Modules\Crm\Enums\DealIssuedChannel;
+use App\Modules\Crm\Enums\DealProductType;
+use App\Modules\Crm\Enums\DealProfileType;
+use App\Modules\Crm\Enums\DealSourceType;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use OpenSpout\Common\Exception\IOException;

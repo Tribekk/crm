@@ -2,10 +2,10 @@
 
 namespace Modules\AmoCrmSync;
 
-use App\Crm\Enums\AmoCrmMapper;
-use App\Crm\Models\CrmComment;
-use App\Crm\Models\CrmDeal;
 use App\Models\TaskType;
+use App\Modules\Crm\Enums\AmoCrmMapper;
+use App\Modules\Crm\Models\CrmComment;
+use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskStatusChanged;

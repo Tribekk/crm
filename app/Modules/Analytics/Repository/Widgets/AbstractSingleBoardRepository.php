@@ -2,8 +2,8 @@
 
 namespace App\Modules\Analytics\Repository\Widgets;
 
-use App\Crm\Models\CrmBoard;
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Crm\Models\CrmBoard;
 
 abstract class AbstractSingleBoardRepository
 {

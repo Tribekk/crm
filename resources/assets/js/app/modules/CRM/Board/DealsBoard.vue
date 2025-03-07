@@ -53,10 +53,11 @@
       </div>
       <div v-else class="leads-list mt-2">
         <deals-column
-          v-for="state in board.states"
-          :key="state.id"
-          :state="state"
+          v-for="dealsByState in dealsGroupByState"
+          :key="dealsByState.state.id"
+          :value="dealsByState"
           @openDeal="openDeal"
+          @scroll="scroll"
         />
       </div>
     </div>
@@ -82,14 +83,13 @@ export default {
   computed: {
     ...mapGetters({
       board: 'deals/board',
-      deals: 'deals/deals',
-      boardDeals: 'deals/deals',
+      dealsGroupByState: 'deals/dealsGroupByState',
     }),
     boardId() {
       return this.$route.params.id;
     },
     isEmpty() {
-      return !this.loading && this.boardDeals.length === 0;
+      return !this.loading && this.dealsGroupByState.length === 0;
     },
   },
   data() {
@@ -102,6 +102,7 @@ export default {
       onlyMyDealsFilter: false,
       searchFilter: null,
       debounce: _.debounce(this.reload, 300, {trailing: true}),
+      stateLoading: {},
     };
   },
   async mounted() {
@@ -110,7 +111,23 @@ export default {
   methods: {
     ...mapActions({
       loadDeals: 'deals/loadDealsForBoard',
+      loadDealsForState: 'deals/loadDealsForState',
     }),
+    async scroll(item) {
+      if (this.stateLoading[item.state.id]) return
+      this.stateLoading[item.state.id] = true
+      await this.loadDealsForState({
+        state: item.state.id,
+        cursor: item.next,
+        boardId: this.boardId,
+        filter: {
+          createdAt: this.createdAtFilter,
+          onlyMy: this.onlyMyDealsFilter,
+          search: this.searchFilter,
+        }
+      })
+      this.stateLoading[item.state.id] = false
+    },
     clearFilter() {
       this.createdAtFilter = {
         from: null,
@@ -130,9 +147,6 @@ export default {
       if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
         this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
       }
-      // if (localStorage.getItem('crm.deals.searchFilter')) {
-      //   this.searchFilter = localStorage.getItem('crm.deals.searchFilter');
-      // }
       this.reload();
     },
     openDeal(dealId) {
@@ -151,6 +165,11 @@ export default {
       });
       this.loading = false;
       this.$loader.hide()
+
+      this.stateLoading = {};
+      Object.keys(this.dealsGroupByState).forEach(key => {
+        this.stateLoading[key] = false;
+      })
     },
     createdAtFilterChange(value) {
       localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));

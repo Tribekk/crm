@@ -3,7 +3,9 @@
 namespace App\Modules\Crm\Models;
 
 use App\Modules\Crm\Database\Factories\BoardFactory;
+use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\BoardType;
+use App\Modules\Crm\Enums\InactiveClientState;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -36,5 +38,12 @@ class CrmBoard extends Model
     public function deals(): HasMany
     {
         return $this->hasMany(CrmDeal::class, 'board_id');
+    }
+
+    public function getStatusesEnum(): string
+    {
+        return $this->type === BoardType::ACTIVE_CLIENTS
+            ? ActiveClientState::class
+            : InactiveClientState::class;
     }
 }

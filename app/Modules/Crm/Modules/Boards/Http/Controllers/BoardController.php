@@ -8,11 +8,11 @@ use App\Modules\Crm\Enums\BoardType;
 use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Modules\Boards\Http\Requests\DealListRequest;
 use App\Modules\Crm\Modules\Boards\Http\Resources\BoardResource;
-use App\Modules\Crm\Modules\Boards\Http\Resources\DealResource;
+use App\Modules\Crm\Modules\Boards\Http\Resources\DealByBoardResource;
 use App\Modules\Crm\Modules\Boards\Http\Resources\ShortBoardResource;
 use App\Modules\Crm\Modules\Boards\Http\Resources\StateResource;
 use App\Modules\Crm\Modules\Boards\Repository\BoardRepository;
-use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
+use App\Modules\Crm\Modules\Deal\Service\DealService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 
@@ -42,10 +42,18 @@ class BoardController extends Controller
         return ApiResponse::success(BoardResource::collection($repository->getAll()));
     }
 
-    public function getDeals(CrmBoard $board, DealListRequest $request, DealRepository $repository): JsonResponse
+    public function getDeals(CrmBoard $board, DealListRequest $request, DealService $service): JsonResponse
     {
-        $list = DealResource::collection($repository->getAllWithRelationsByBoardId($board->id, $request->filter));
+        $result = $service->getDealsGroupByStatuses($board, $request->filter, $request->state);
+        return ApiResponse::success(
+            DealByBoardResource::collection($result)
+        );
+    }
 
-        return ApiResponse::success($list);
+    public function getDealsStat(CrmBoard $board, DealListRequest $request, DealService $service): JsonResponse
+    {
+        return ApiResponse::success(
+            $service->getDealsStatGroupByStatuses($board, $request->filter)
+        );
     }
 }

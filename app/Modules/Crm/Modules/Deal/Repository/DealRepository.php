@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Deal\Repository;
 
+use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use App\Modules\Crm\Models\CrmDealCommission;
@@ -12,6 +13,7 @@ use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Service\EstimateParser;
 use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\Builder;
+use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -48,12 +50,42 @@ class DealRepository extends AbstractRepository
         return collect(DB::select("SELECT TO_CHAR(crm_deals.created_at, 'YYYY') as year FROM crm_deals GROUP BY TO_CHAR(crm_deals.created_at, 'YYYY')"));
     }
 
-    public function getAllWithRelationsByBoardId(string $boarId, array $filter = []): Collection
+    /**
+     * @param string   $status
+     * @param array    $filter
+     * @param int|null $limit
+     *
+     * @return CursorPaginator
+     */
+    public function getAllWithRelationsByStatus(
+        string $status,
+        array $filter = [],
+        int|null $limit = 10
+    ): CursorPaginator
     {
         $builder = $this->getAllWithRelationsBuilder()
             ->select('crm_deals.*')
+            ->where('crm_deals.state', $status);
+        $this->filter($builder, $filter);
+        return $builder->cursorPaginate($limit);
+    }
+
+    /**
+     * @param string $boardId
+     * @param array  $filter
+     *
+     * @return Collection
+     */
+    public function getStatByStatus(
+        string $boardId,
+        array $filter = []
+    ): Collection
+    {
+        $builder = $this->getQuery()
+            ->selectRaw('crm_deals.state, COUNT(*), SUM(crm_deals.exec_sum + crm_deals.credit_sum)')
             ->join('crm_boards', 'crm_boards.id', '=', 'crm_deals.board_id')
-            ->where('crm_deals.board_id', $boarId);
+            ->where('crm_deals.board_id', $boardId)
+            ->groupBy('crm_deals.state');
         $this->filter($builder, $filter);
         return $builder->get();
     }

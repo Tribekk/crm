@@ -10,6 +10,7 @@ use Illuminate\Foundation\Http\FormRequest;
  * Class DealListRequest
  *
  * @property-read array|null $filter
+ * @property-read string|null $state
  */
 class DealListRequest extends FormRequest
 {
@@ -33,6 +34,8 @@ class DealListRequest extends FormRequest
             'filter.createdAt' => 'sometimes|array',
             'filter.createdAt.from' => 'nullable|string',
             'filter.createdAt.to' => 'nullable|string',
+            'state' => 'nullable|string',
+            'cursor' => 'nullable|string',
         ];
     }
 
@@ -46,7 +49,8 @@ class DealListRequest extends FormRequest
         $this->merge([
             'filter' => array_merge($this->filter, [
                 'onlyMy' => $this->filter['onlyMy'] === 'true'
-            ])
+            ]),
+            'state' => $this->get('state')
         ]);
     }
 }

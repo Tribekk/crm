@@ -5,6 +5,8 @@ namespace App\Modules\Crm\Modules\Deal\Service;
 use App\Models\File;
 use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealCustomerType;
+use App\Modules\Crm\Enums\InactiveClientState;
+use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Company\Service\BeneficiaryService;
@@ -23,6 +25,7 @@ use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateRuleService;
 use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
 use App\Service\Comment\CommentFileService;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File as SupportFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -36,6 +39,42 @@ readonly class DealService
         private DealStorage        $storage,
     )
     {
+    }
+
+    /**
+     * @param CrmBoard   $board
+     * @param array|null $filter
+     *
+     * @return Collection
+     */
+    public function getDealsGroupByStatuses(
+        CrmBoard $board,
+        array|null $filter,
+        string|null $state
+    ): Collection
+    {
+        /** @var ActiveClientState|InactiveClientState $enum */
+        $enum = $board->getStatusesEnum();
+        $statuses = collect($enum::cases());
+        if (!empty($state)) {
+            $statuses = $statuses->filter(fn($status) => $status->value === $state);
+        }
+        return collect($statuses)->map(function (ActiveClientState|InactiveClientState $status) use ($filter) {
+            $deals = $this->dealRepository->getAllWithRelationsByStatus($status->value, $filter);
+            return [
+                'state' => [
+                    'id' => $status->value,
+                    'title' => $status->getTitle(),
+                    'color' => $status->getColor()
+                ],
+                'deals' => $deals,
+            ];
+        })->keyBy('state.id');
+    }
+
+    public function getDealsStatGroupByStatuses(CrmBoard $board, array|null $filter): Collection
+    {
+        return collect($this->dealRepository->getStatByStatus($board->id, $filter))->keyBy('state');
     }
 
     public function update(CrmDeal $deal, SaveDealDto $dto): CrmDeal

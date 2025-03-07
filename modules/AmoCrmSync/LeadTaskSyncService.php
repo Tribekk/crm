@@ -76,6 +76,7 @@ class LeadTaskSyncService
                 $task->stackEvent(new TaskStatusChanged($task, $task->responsibleUser, 'Задача закрыта в AMO'));
                 $plannedDateManager->finishTask($task);
             }
+            $task->status = TaskStatus::FINISHED;
         }
         if (
             $task->status->value !== $dto->status
@@ -87,7 +88,9 @@ class LeadTaskSyncService
             || $task->estimate_in_minutes !== $dto->estimate_in_minutes
             || $task->amo_crm_updated_at !== $dto->amo_crm_updated_at
         ) {
-            $task->status = $dto->status;
+            if ($task->status !== TaskStatus::EXECUTING) {
+                $task->status = $dto->status;
+            }
             $task->type_id = $dto->type_id;
             $task->title = $dto->title;
             $task->message = $dto->message;

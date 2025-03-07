@@ -48,6 +48,14 @@
   }
 }
 
+.scroll-top {
+  overflow-x: auto;
+  transform: rotate(180deg);
+  & > * {
+    transform: rotate(180deg);
+  }
+}
+
 .overflow-x-auto {
   overflow-x: auto;
 }

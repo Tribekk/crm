@@ -51,14 +51,16 @@
           @click="clearFilter"
         />
       </div>
-      <div v-else class="leads-list mt-2">
-        <deals-column
-          v-for="dealsByState in dealsGroupByState"
-          :key="dealsByState.state.id"
-          :value="dealsByState"
-          @openDeal="openDeal"
-          @scroll="scroll"
-        />
+      <div v-else class="leads-list mt-2 scroll-top">
+        <div class="flex gap-5">
+          <deals-column
+            v-for="dealsByState in dealsGroupByState"
+            :key="dealsByState.state.id"
+            :value="dealsByState"
+            @openDeal="openDeal"
+            @scroll="scroll"
+          />
+        </div>
       </div>
     </div>
   </div>

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex leads-column">
+  <div class="flex leads-column mt-4">
     <div :class="stateStyle" class="leads-column-head">
       {{ value.state.title }}
       <div class="text-gray-500 font-light text-sm">

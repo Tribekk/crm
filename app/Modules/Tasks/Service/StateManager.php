@@ -2,15 +2,29 @@
 
 namespace App\Modules\Tasks\Service;
 
+use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 
-class StateManager
+readonly class StateManager
 {
-    public function __construct(private readonly TaskRepository $repository)
+    public function __construct(private TaskRepository $repository)
     {
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function ready(Task $task): Task
+    {
+        $status = TaskStatus::READY;
+        return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::RETURNED)
+            ->updateStatus($task, $status);
     }
 
     /**
@@ -22,9 +36,87 @@ class StateManager
     public function start(Task $task): Task
     {
         $status = TaskStatus::EXECUTING;
-
-        return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::RETURNED, TaskStatus::PAUSED)
+        return $this->assertStatus($task, $status, TaskStatus::READY, TaskStatus::PAUSED, TaskStatus::VERIFIED)
             ->checkSingleExecuting($task)
+            ->updateStatus($task, $status);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function pause(Task $task): Task
+    {
+        $status = TaskStatus::PAUSED;
+        return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
+            ->checkDayOff($task)
+            ->updateStatus($task, $status);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function finish(Task $task): Task
+    {
+        $status = TaskStatus::FINISHED;
+        return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
+            ->updateStatus($task, $status);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function return(Task $task): Task
+    {
+        $status = TaskStatus::RETURNED;
+        return $this->assertStatus($task, $status, TaskStatus::EXECUTING, TaskStatus::PAUSED)
+            ->updateStatus($task, $status);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function notRelevant(Task $task): Task
+    {
+        $status = TaskStatus::NOT_RELEVANT;
+        return $this->assertStatus($task, $status, TaskStatus::RETURNED)
+            ->updateStatus($task, $status);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function check(Task $task): Task
+    {
+        $status = TaskStatus::CHECK;
+        return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
+            ->updateStatus($task, $status);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function verified(Task $task): Task
+    {
+        $status = TaskStatus::VERIFIED;
+        return $this->assertStatus($task, $status, TaskStatus::CHECK)
             ->updateStatus($task, $status);
     }
 
@@ -83,42 +175,14 @@ class StateManager
     /**
      * @param Task $task
      *
-     * @return Task
+     * @return $this
      * @throws UnacceptableStatusException
      */
-    public function pause(Task $task): Task
+    private function checkDayOff(Task $task): static
     {
-        $status = TaskStatus::PAUSED;
-
-        return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::EXECUTING)
-            ->updateStatus($task, $status);
-    }
-
-    /**
-     * @param Task $task
-     *
-     * @return Task
-     * @throws UnacceptableStatusException
-     */
-    public function finish(Task $task): Task
-    {
-        $status = TaskStatus::FINISHED;
-
-        return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
-            ->updateStatus($task, $status);
-    }
-
-    /**
-     * @param Task $task
-     *
-     * @return Task
-     * @throws UnacceptableStatusException
-     */
-    public function return(Task $task): Task
-    {
-        $status = TaskStatus::RETURNED;
-
-        return $this->assertStatus($task, $status, TaskStatus::EXECUTING, TaskStatus::PAUSED)
-            ->updateStatus($task, $status);
+        if ($task->responsibleUser->hasAnyPermission(['task.useLimitPause']) && !ProductionCalendarService::isDayOf()) {
+            throw new UnacceptableStatusException('ННельзя поставить задачу на паузу в рабочее время');
+        }
+        return $this;
     }
 }

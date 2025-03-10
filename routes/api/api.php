@@ -10,7 +10,8 @@ use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\PurchaseSearchController;
 use App\Http\Controllers\Api\User\PermissionController;
 use App\Http\Controllers\Api\User\RoleController;
-use App\Modules\Tasks\Http\Controllers\TasksController;
+use App\Modules\Tasks\Http\Controllers\TaskController;
+use App\Modules\Tasks\Http\Controllers\TaskStatusController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
@@ -92,27 +93,31 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             });
     });
 
-    Route::get('task-statuses', [TasksController::class, 'statuses'])->name('task.statuses');
+    Route::get('task-statuses', [TaskStatusController::class, 'statuses'])->name('task.statuses');
 
     Route::prefix('tasks')->name('tasks.')->group(function () {
-        Route::get('/', [TasksController::class, 'list'])->name('list');
-        Route::get('non-viewed', [TasksController::class, 'getNonViewedTasks'])->name('show.non-viewed');
+        Route::get('/', [TaskController::class, 'list'])->name('list');
+        Route::get('non-viewed', [TaskController::class, 'getNonViewedTasks'])->name('show.non-viewed');
     });
     Route::prefix('task')->name('task.')->group(function () {
-        Route::post('/', [TasksController::class, 'create'])->name('create');
+        Route::post('/', [TaskController::class, 'create'])->name('create');
         Route::prefix('{task}')->middleware(['access-to-task'])->group(function () {
-            Route::get('/', [TasksController::class, 'show'])->name('show');
-            Route::get('history', [TasksController::class, 'getHistory'])->name('history');
-            Route::patch('responsible', [TasksController::class, 'changeResponsible'])->name('patch.responsible');
-            Route::patch('estimate', [TasksController::class, 'changeEstimate'])->name('patch.estimate');
-            Route::patch('has-error', [TasksController::class, 'changeHasError'])->name('patch.has-error');
-            Route::patch('is-urgency', [TasksController::class, 'changeIsUrgency'])->name('patch.is-urgency');
-            Route::patch('type', [TasksController::class, 'changeType'])->name('patch.type');
-            Route::post('comment', [TasksController::class, 'addComment'])->name('add-comment');
-            Route::post('start', [TasksController::class, 'start'])->name('start');
-            Route::post('pause', [TasksController::class, 'pause'])->name('pause');
-            Route::post('return', [TasksController::class, 'return'])->name('return');
-            Route::post('finish', [TasksController::class, 'finish'])->name('finish');
+            Route::get('/', [TaskController::class, 'show'])->name('show');
+            Route::get('history', [TaskController::class, 'getHistory'])->name('history');
+            Route::patch('responsible', [TaskController::class, 'changeResponsible'])->name('patch.responsible');
+            Route::patch('estimate', [TaskController::class, 'changeEstimate'])->name('patch.estimate');
+            Route::patch('has-error', [TaskController::class, 'changeHasError'])->name('patch.has-error');
+            Route::patch('is-urgency', [TaskController::class, 'changeIsUrgency'])->name('patch.is-urgency');
+            Route::patch('type', [TaskController::class, 'changeType'])->name('patch.type');
+            Route::post('comment', [TaskController::class, 'addComment'])->name('add-comment');
+            Route::post('ready', [TaskStatusController::class, 'ready'])->name('ready');
+            Route::post('start', [TaskStatusController::class, 'start'])->name('start');
+            Route::post('pause', [TaskStatusController::class, 'pause'])->name('pause');
+            Route::post('finish', [TaskStatusController::class, 'finish'])->name('finish');
+            Route::post('return', [TaskStatusController::class, 'return'])->name('return');
+            Route::post('not-relevant', [TaskStatusController::class, 'notRelevant'])->name('not-relevant');
+            Route::post('check', [TaskStatusController::class, 'check'])->name('check');
+            Route::post('verified', [TaskStatusController::class, 'verified'])->name('verified');
         });
     });
 

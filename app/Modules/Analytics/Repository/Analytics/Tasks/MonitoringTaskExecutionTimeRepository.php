@@ -54,6 +54,8 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
       AND tasks.status = 'FINISHED'
       AND tasks.finish_date >= :from
       AND tasks.finish_date <= :to
+      -- костыль
+      AND responsibles.fio != 'Заведение заявок'
     ";
 
     /**

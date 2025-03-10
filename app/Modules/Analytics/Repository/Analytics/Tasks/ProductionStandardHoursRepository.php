@@ -35,7 +35,7 @@ FROM users
 JOIN departments ON departments.id = users.department_id
 LEFT JOIN stat ON stat.responsible_id = users.id
 LEFT JOIN users as curators ON curators.id = stat.curator_id
-WHERE departments.is_analysts = true
+WHERE departments.is_analysts = true AND users.is_blocked = false
 ";
 
     /**

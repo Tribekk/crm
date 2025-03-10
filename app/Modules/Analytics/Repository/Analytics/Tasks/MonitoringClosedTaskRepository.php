@@ -42,6 +42,7 @@ class MonitoringClosedTaskRepository
     LEFT JOIN curators_closed_tasks ON curators_closed_tasks.curator_id = department_curators.user_id
     LEFT JOIN curators_closed_tasks_24 ON curators_closed_tasks_24.curator_id = department_curators.user_id
     WHERE departments.is_analysts = true
+        AND curators.is_blocked = false
 ";
 
     /**

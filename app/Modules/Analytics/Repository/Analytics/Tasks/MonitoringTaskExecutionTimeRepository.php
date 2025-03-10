@@ -28,9 +28,14 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
         EXTRACT(EPOCH FROM (tasks.finish_date - tasks.start_date)) as lead_time,
         CASE WHEN (EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60)) < 24 THEN true ELSE false END as is_closed_24,
         CASE WHEN crm_deals.state = 'PAID' THEN true ELSE false END as is_paid,
-        (
-            SELECT SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
+        (SELECT SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at)))
+            FROM task_work_logs
+            WHERE task_work_logs.task_id = tasks.id
         ) AS lead_time_fact,
+        (SELECT SUM(EXTRACT(EPOCH FROM(task_check_logs.finished_at - task_check_logs.started_at)))
+            FROM task_check_logs
+            WHERE task_check_logs.task_id = tasks.id
+        ) AS check_time_fact,
         crm_deal_commissions.budget_company
     FROM tasks
     JOIN crm_deals ON crm_deals.id = tasks.taskable_id
@@ -45,10 +50,10 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
     -- исполнитель задачи и его куратор
     JOIN users as responsibles ON responsibles.id = tasks.responsible_id
     LEFT JOIN users as responsible_curators ON responsible_curators.id = tasks.responsible_curator_id
-    WHERE tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+    WHERE tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
       AND tasks.status = 'FINISHED'
-      AND tasks.created_at >= :from
-      AND tasks.created_at <= :to
+      AND tasks.finish_date >= :from
+      AND tasks.finish_date <= :to
     ";
 
     /**

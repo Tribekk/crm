@@ -143,6 +143,14 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'task-actions' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/task-actions.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => 7,
+            'replace_placeholders' => true,
+        ],
+
         'amo-webhook' => [
             'driver' => 'daily',
             'path' => storage_path('logs/amo-webhook.log'),

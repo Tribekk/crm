@@ -151,6 +151,16 @@ class Task extends Model implements HistoryRecordInterface
         return $this->hasMany(TaskWorkLog::class);
     }
 
+    public function pauseLog(): HasMany
+    {
+        return $this->hasMany(TaskPauseLog::class);
+    }
+
+    public function checkLog(): HasMany
+    {
+        return $this->hasMany(TaskCheckLog::class);
+    }
+
     public function lastUserIdInChain(): string
     {
         return $this->user_chain[count($this->user_chain) - 1];

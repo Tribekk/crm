@@ -72,7 +72,7 @@ class LeadTaskSyncService
         ) {
             $taskWorkLogService = new TaskWorkLogService();
             $plannedDateManager = new PlannedDateManager();
-            if ($taskWorkLogService->finishActiveWorkingSession($task, $task->responsibleUser)) {
+            if ($taskWorkLogService->finish($task, $task->responsibleUser)) {
                 $task->stackEvent(new TaskStatusChanged($task, $task->responsibleUser, 'Задача закрыта в AMO'));
                 $plannedDateManager->finishTask($task);
             }

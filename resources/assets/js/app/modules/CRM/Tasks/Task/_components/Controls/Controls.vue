@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col w-full gap-2">
-    <template v-if="canPerform">
+    <template>
       <div class="flex items-center justify-space-between">
         <div class="status-change-container">
           <button
@@ -9,7 +9,7 @@
             class="btn btn-primary btn-sm mr-2"
             @click="startTask"
           >
-            Старт <i class="pi pi-caret-right ml-2 text-sm"/>
+            Старт
           </button>
           <button
             v-if="canPaused"
@@ -17,27 +17,55 @@
             class="btn btn-secondary btn-sm mr-2"
             @click="pauseTask"
           >
-            На паузу <i class="pi pi-pause ml-2 text-sm"/>
+            На паузу
+          </button>
+          <button
+            v-if="canCheck"
+            v-tooltip="{content:'Отправить куратору на проверку'}"
+            class="btn btn-secondary btn-sm mr-2"
+            @click="checkTask"
+          >
+            На проверку
+          </button>
+          <button
+            v-if="canVerified"
+            v-tooltip="{content:'Проверена. Отправить исполнителю'}"
+            class="btn btn-secondary btn-sm mr-2"
+            @click="verifiedTask"
+          >
+            Проверено
+          </button>
+          <button
+            v-if="canReady"
+            v-tooltip="{content:'Отправить на исполнение'}"
+            class="btn btn-secondary btn-sm mr-2"
+            @click="readyTask"
+          >
+            Готова к работе
+          </button>
+          <button
+            v-if="canNotRelevant"
+            v-tooltip="{content:'Не актуальна'}"
+            class="btn btn-secondary btn-sm mr-2"
+            @click="notRelevantTask"
+          >
+            Не актуальна
+          </button>
+          <button
+            v-if="canReturned"
+            v-tooltip="'Вернуть задачу на доработку автору'"
+            class="btn btn-secondary btn-sm mr-2"
+            @click="returnTask"
+          >
+            Вернуть
           </button>
           <button
             v-if="canFinished"
             v-tooltip="{content:'Завершить выполнение задачи'}"
-            class="btn btn-secondary btn-sm mr-2"
+            class="btn btn-primary btn-sm mr-2"
             @click="finishTask"
           >
-            Выполнить <i class="pi pi-check-circle ml-2 text-sm"/>
-          </button>
-          <button
-            v-if="canReturned"
-            v-tooltip="{
-              content: isAuthor
-                ? `Вернуть задачу исполнителю: ${lastChainUser.fio}`
-                : 'Вернуть задачу на доработку автору'
-            }"
-            class="btn btn-secondary btn-sm mr-2"
-            @click="returnTask"
-          >
-            Вернуть <i class="pi pi-replay ml-2 text-sm"/>
+            Выполнить
           </button>
         </div>
         <div
@@ -119,10 +147,14 @@ export default {
       assignableUsers: 'tasks/assignableUsers',
       currentUserId: "user/id",
     }),
+    canReady() {
+      return this.task.status === TaskStatus.RETURNED.id
+        && this.isAuthor
+    },
     canExecuting() {
-      if (!this.useTimer) return false
-      return [TaskStatus.NEW.id, TaskStatus.PAUSED.id].includes(this.task.status)
-        || (this.task.status === TaskStatus.RETURNED.id && this.task.lastUserIdInChain === this.currentUserId)
+      return this.useTimer
+        && [TaskStatus.READY.id, TaskStatus.PAUSED.id, TaskStatus.VERIFIED.id].includes(this.task.status)
+        && this.isResponsible
     },
     canPaused() {
       if (this.$store.getters['user/hasPermission']('task.useLimitPause')) {
@@ -130,29 +162,29 @@ export default {
           return false;
         }
       }
-      if (!this.useTimer) return false
-      return [TaskStatus.NEW.id, TaskStatus.EXECUTING.id].includes(this.task.status)
+      return this.useTimer
+        && [TaskStatus.EXECUTING.id].includes(this.task.status)
+        && this.isResponsible
+    },
+    canCheck() {
+      return this.task.status === TaskStatus.EXECUTING.id
+        && this.isResponsible
+    },
+    canVerified() {
+      return this.task.status === TaskStatus.CHECK.id
+        && this.isCurator
+    },
+    canNotRelevant() {
+      return this.task.status === TaskStatus.RETURNED.id
+        &&this.isAuthor
     },
     canFinished() {
-      if (this.task.status === TaskStatus.FINISHED.id) return false
-      if (!this.useTimer) return true
-      return [TaskStatus.EXECUTING.id].includes(this.task.status)
+      return (!this.useTimer || [TaskStatus.EXECUTING.id].includes(this.task.status))
+          && this.isResponsible
     },
     canReturned() {
-      if (!this.useTimer) return false
-      return [TaskStatus.EXECUTING.id, TaskStatus.RETURNED.id, TaskStatus.PAUSED.id].includes(this.task.status)
-        && (!this.isAuthor || !!this.lastChainUser)
-    },
-    lastChainUser() {
-      return _.last(this.returnableUsers);
-    },
-    returnableUsers() {
-      return this.assignableUsers.filter(user => this.task.userChain.includes(user.id) && user.id !== this.currentUserId)
-    },
-    canPerform() {
-      return (this.canExecuting || this.canPaused || this.canFinished || this.canReturned)
-        && this.currentUserId === this.task.responsibleUser.id
-        && (!!this.task.estimateString || !this.useTimer)
+      return [TaskStatus.EXECUTING.id, TaskStatus.PAUSED.id, TaskStatus.READY.id].includes(this.task.status)
+        && this.isResponsible
     },
     isLittle() {
       if (this.isOverdue) {
@@ -168,6 +200,12 @@ export default {
     },
     isAuthor() {
       return this.currentUserId === this.task.author.id
+    },
+    isResponsible() {
+      return this.currentUserId === this.task.responsibleUser.id
+    },
+    isCurator() {
+      return this.currentUserId === this.task.curatorUser.id
     },
   },
   data() {
@@ -217,6 +255,15 @@ export default {
         this.$emit('change')
       })
     },
+    readyTask() {
+      if (this.isLock) return
+      this.isLock = true
+      TaskService.readyTask(this.task.id).then(() => {
+        this.$emit('change')
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно сменить статус задаче')
+      }).finally(() => this.isLock = false)
+    },
     startTask() {
       if (this.isLock) return
       this.isLock = true
@@ -225,15 +272,6 @@ export default {
         setTimeout(this.tick, 1000)
       }).catch((response) => {
         this.$toast.error(response.data.message ?? 'Невозможно взять задачу в работу')
-      }).finally(() => this.isLock = false)
-    },
-    finishTask() {
-      if (this.isLock) return
-      this.isLock = true
-      TaskService.finishTask(this.task.id).then(() => {
-        this.$emit('change')
-      }).catch((response) => {
-        this.$toast.error(response.data.message ?? 'Невозможно завершить работу')
       }).finally(() => this.isLock = false)
     },
     pauseTask() {
@@ -245,14 +283,49 @@ export default {
         this.$toast.error(response.data.message ?? 'Невозможно поставить на паузу')
       }).finally(() => this.isLock = false)
     },
+    finishTask() {
+      if (this.isLock) return
+      this.isLock = true
+      TaskService.finishTask(this.task.id).then(() => {
+        this.$emit('change')
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно завершить работу')
+      }).finally(() => this.isLock = false)
+    },
     returnTask() {
       if (this.isLock) return
       this.isLock = true
-      const targetUserId = this.isAuthor ? this.lastChainUser.id : this.task.author.id;
-      TaskService.returnTask(this.task.id, {targetUserId}).then(() => {
+      TaskService.returnTask(this.task.id, {}).then(() => {
         this.$router.push({name: 'tasks'})
       }).catch((response) => {
         this.$toast.error(response.data.message ?? 'Невозможно вернуть задачу')
+      }).finally(() => this.isLock = false)
+    },
+    checkTask() {
+      if (this.isLock) return
+      this.isLock = true
+      TaskService.checkTask(this.task.id).then(() => {
+        this.$emit('change')
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно отправить на проверку')
+      }).finally(() => this.isLock = false)
+    },
+    verifiedTask() {
+      if (this.isLock) return
+      this.isLock = true
+      TaskService.verifiedTask(this.task.id).then(() => {
+        this.$emit('change')
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно сменить статус задаче')
+      }).finally(() => this.isLock = false)
+    },
+    notRelevantTask() {
+      if (this.isLock) return
+      this.isLock = true
+      TaskService.notRelevantTask(this.task.id).then(() => {
+        this.$emit('change')
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно сменить статус задаче')
       }).finally(() => this.isLock = false)
     },
     tick() {

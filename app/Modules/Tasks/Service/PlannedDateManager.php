@@ -22,7 +22,9 @@ readonly class PlannedDateManager
         $currentTask = Task::where('status', TaskStatus::EXECUTING)
             ->where('responsible_id', $responsibleId)
             ->first();
-        $previous = $currentTask->planned_finish_date ?? Carbon::now();
+        $previous = ($currentTask->planned_finish_date ?? null)
+            ? Carbon::parse($currentTask->planned_finish_date)
+            : Carbon::now();
 
         $query = Task::query()->whereIn('status', [TaskStatus::READY, TaskStatus::VERIFIED, TaskStatus::PAUSED])
             ->where('responsible_id', $responsibleId)

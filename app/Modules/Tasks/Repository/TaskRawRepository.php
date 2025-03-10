@@ -38,6 +38,9 @@ class TaskRawRepository extends RawAbstract
                     responsible_users.id as "responsibleUser.id",
                     responsible_users.fio as "responsibleUser.fio",
 
+                    curator_users.id as "curatorUser.id",
+                    curator_users.fio as "curatorUser.fio",
+
                     task_types.id as "type.id",
                     task_types.title as "type.title",
 
@@ -51,6 +54,7 @@ class TaskRawRepository extends RawAbstract
             )
             ->join('users as authors', 'authors.id', '=', 'tasks.author_id')
             ->join('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
+            ->join('users as curator_users', 'curator_users.id', '=', 'tasks.responsible_curator_id')
             ->join('task_types as task_types', 'task_types.id', '=', 'tasks.type_id')
             ->leftJoin('crm_deals', 'crm_deals.id', '=', 'tasks.taskable_id')
             ->leftJoin('crm_companies', 'crm_companies.id', '=', 'tasks.taskable_id')

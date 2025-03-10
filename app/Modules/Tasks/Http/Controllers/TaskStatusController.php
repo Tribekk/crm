@@ -5,8 +5,6 @@ namespace App\Modules\Tasks\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Tasks\Enums\TaskStatus;
-use App\Modules\Tasks\Http\Requests\FinishTaskRequest;
-use App\Modules\Tasks\Http\Requests\PauseTaskRequest;
 use App\Modules\Tasks\Http\Requests\ReturnTaskRequest;
 use App\Modules\Tasks\Http\Requests\StartTaskRequest;
 use App\Modules\Tasks\Http\Requests\TaskActionRequest;
@@ -38,12 +36,12 @@ class TaskStatusController extends Controller
     /**
      * Взять в работу
      *
-     * @param StartTaskRequest $request
+     * @param TaskActionRequest $request
      *
      * @return JsonResponse
      * @throws UnacceptableStatusException
      */
-    public function start(StartTaskRequest $request): JsonResponse
+    public function start(TaskActionRequest $request): JsonResponse
     {
         $this->service->start($request->getTask(), $request->getUserId(), $request->message);
         return ApiResponse::success();
@@ -52,12 +50,12 @@ class TaskStatusController extends Controller
     /**
      * На паузу
      *
-     * @param PauseTaskRequest $request
+     * @param TaskActionRequest $request
      *
      * @return JsonResponse
      * @throws UnacceptableStatusException
      */
-    public function pause(PauseTaskRequest $request): JsonResponse
+    public function pause(TaskActionRequest $request): JsonResponse
     {
         $this->service->pause($request->getTask(), $request->getUserId(), $request->message);
         return ApiResponse::success();
@@ -67,12 +65,12 @@ class TaskStatusController extends Controller
     /**
      * Завершена
      *
-     * @param FinishTaskRequest $request
+     * @param TaskActionRequest $request
      *
      * @return JsonResponse
      * @throws UnacceptableStatusException
      */
-    public function finish(FinishTaskRequest $request): JsonResponse
+    public function finish(TaskActionRequest $request): JsonResponse
     {
         $this->service->finish($request->getTask(), $request->getUserId(), $request->message);
         return ApiResponse::success();
@@ -81,21 +79,21 @@ class TaskStatusController extends Controller
     /**
      * Возвращена
      *
-     * @param ReturnTaskRequest $request
+     * @param TaskActionRequest $request
      *
      * @return JsonResponse
      * @throws UnacceptableStatusException
      */
-    public function return(ReturnTaskRequest $request): JsonResponse
+    public function return(TaskActionRequest $request): JsonResponse
     {
-        $this->service->return($request->getTask(), $request->transform());
+        $this->service->return($request->getTask(), $request->getUserId());
         return ApiResponse::success();
     }
 
     /**
      * Не актуальна
      *
-     * @param ReturnTaskRequest $request
+     * @param TaskActionRequest $request
      *
      * @return JsonResponse
      * @throws UnacceptableStatusException

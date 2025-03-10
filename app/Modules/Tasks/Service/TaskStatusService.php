@@ -54,13 +54,12 @@ readonly class TaskStatusService
      */
     public function start(Task $task, string $userId, ?string $message = null): void
     {
-        $previousStatus = $task->status;
+        if ($task->status === TaskStatus::READY) {
+            PlannedDateManager::recalculate($task->responsible_id);
+        }
         $this->stateManager->start($task);
         $this->taskWorkLogService->startWorkingSession($task, $userId);
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
-        if ($previousStatus === TaskStatus::READY) {
-            PlannedDateManager::recalculate($task->responsible_id);
-        }
         NotificationManager::send($task);
     }
 
@@ -98,24 +97,28 @@ readonly class TaskStatusService
     }
 
     /**
-     * Возврат.
+     * Возврат
      *
+     * @param Task   $task
+     * @param string $userId
+     *
+     * @return void
      * @throws UnacceptableStatusException
      */
-    public function return(Task $task, ReturnTaskDto $dto): void
+    public function return(Task $task, string $userId): void
     {
         DB::beginTransaction();
         $previousStatus = $task->status;
         $this->stateManager->return($task);
-        $this->taskRepository->setResponsible($task, $dto->targetUserId);
+        $this->taskRepository->setResponsible($task, $task->author_id);
         if (
             $previousStatus === TaskStatus::EXECUTING
-            && !$this->taskWorkLogService->finishActiveWorkingSession($task, $dto->causerUserId)
+            && !$this->taskWorkLogService->finishActiveWorkingSession($task, $userId)
         ) {
             DB::rollBack();
             return;
         }
-        $task->stackEvent(new TaskReturned($task, $dto));
+        $task->stackEvent(new TaskStatusChanged($task, $userId));
         PlannedDateManager::recalculate($task->responsible_id);
         DB::commit();
         NotificationManager::send($task);

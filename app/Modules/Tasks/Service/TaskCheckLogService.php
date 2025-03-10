@@ -34,7 +34,6 @@ class TaskCheckLogService
     {
         /** @var TaskCheckLog $logRecord */
         $logRecord = $task->checkLog()
-            ->where('user_id', $userId)
             ->whereNull('finished_at')
             ->first();
 

@@ -23,6 +23,7 @@ class TaskStatusController extends Controller
      * @param TaskActionRequest $request
      *
      * @return JsonResponse
+     * @throws UnacceptableStatusException
      */
     public function ready(TaskActionRequest $request): JsonResponse
     {
@@ -104,7 +105,7 @@ class TaskStatusController extends Controller
     /**
      * На проверке
      *
-     * @param ReturnTaskRequest $request
+     * @param TaskActionRequest $request
      *
      * @return JsonResponse
      * @throws UnacceptableStatusException
@@ -118,7 +119,7 @@ class TaskStatusController extends Controller
     /**
      * На проверке
      *
-     * @param ReturnTaskRequest $request
+     * @param TaskActionRequest $request
      *
      * @return JsonResponse
      * @throws UnacceptableStatusException

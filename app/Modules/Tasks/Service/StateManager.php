@@ -7,6 +7,7 @@ use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
+use Illuminate\Support\Facades\Log;
 
 readonly class StateManager
 {
@@ -152,6 +153,8 @@ readonly class StateManager
             $message = sprintf(
                 'Задача #%s. Попытка изменить статус на %s из %s', $task->id, $status->value, $task->status->value
             );
+            Log::channel('task-actions')
+                ->error('При смене статуса заявки произошла ошибка: ' . $message);
             throw new UnacceptableStatusException($message);
         }
 
@@ -181,7 +184,7 @@ readonly class StateManager
     private function checkDayOff(Task $task): static
     {
         if ($task->responsibleUser->hasAnyPermission(['task.useLimitPause']) && !ProductionCalendarService::isDayOf()) {
-            throw new UnacceptableStatusException('ННельзя поставить задачу на паузу в рабочее время');
+            throw new UnacceptableStatusException('Нельзя поставить задачу на паузу в рабочее время');
         }
         return $this;
     }

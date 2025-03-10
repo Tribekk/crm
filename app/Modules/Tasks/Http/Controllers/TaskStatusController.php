@@ -5,8 +5,6 @@ namespace App\Modules\Tasks\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Tasks\Enums\TaskStatus;
-use App\Modules\Tasks\Http\Requests\ReturnTaskRequest;
-use App\Modules\Tasks\Http\Requests\StartTaskRequest;
 use App\Modules\Tasks\Http\Requests\TaskActionRequest;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Modules\Tasks\Service\TaskStatusService;
@@ -22,10 +20,9 @@ class TaskStatusController extends Controller
     /**
      * Готова к работе
      *
-     * @param StartTaskRequest $request
+     * @param TaskActionRequest $request
      *
      * @return JsonResponse
-     * @throws UnacceptableStatusException
      */
     public function ready(TaskActionRequest $request): JsonResponse
     {

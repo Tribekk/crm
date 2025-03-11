@@ -334,7 +334,7 @@ export default {
       }
       this.timeSpentInSeconds++
       const now = this.moment(new Date())
-      if (now >= this.moment(this.productionCalendar.end)) {
+      if (now >= this.moment(this.productionCalendar.end) && this.$store.getters['user/hasPermission']('task.useAutoPause')) {
         this.$emit('change')
       }
       this.calculateDayOf()

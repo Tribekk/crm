@@ -76,6 +76,10 @@ class LeadTaskSyncService
                 PlannedDateManager::recalculate($task->responsible_id);
             }
             $task->status = TaskStatus::FINISHED;
+            $task->save();
+            Log::channel('lead-sync')->info('TASK FINISHED: ' . $task->id, [
+                'dto' => $dto
+            ]);
         }
         if (
             $task->status->value !== $dto->status
@@ -87,7 +91,10 @@ class LeadTaskSyncService
             || $task->estimate_in_minutes !== $dto->estimate_in_minutes
             || $task->amo_crm_updated_at !== $dto->amo_crm_updated_at
         ) {
-            if ($task->status !== TaskStatus::EXECUTING) {
+            if (
+                $task->status !== TaskStatus::EXECUTING
+                && $task->status !== TaskStatus::FINISHED
+            ) {
                 $task->status = $dto->status;
             }
             $task->type_id = $dto->type_id;
@@ -115,6 +122,9 @@ class LeadTaskSyncService
             $task->amo_crm_id = $dto->amo_crm_id;
             $task->amo_crm_updated_at = $dto->amo_crm_updated_at;
             $task->save();
+            Log::channel('lead-sync')->info('TASK UPDATE: ' . $task->id, [
+                'dto' => $dto
+            ]);
         }
         if (empty($dto->comment)) {
             return;
@@ -164,12 +174,10 @@ class LeadTaskSyncService
             'amo_crm_id' => $dto->amo_crm_id,
             'amo_crm_updated_at' => $dto->amo_crm_updated_at,
         ]);
-        if ($task->status === TaskStatus::NEW && !empty($task->estimate_in_minutes)) {
-            $task->status = TaskStatus::READY;
-            $task->save();
-        }
         $this->createTaskLog($task);
-        // Log::channel('lead-sync')->info('TASK CREATED: ' . $task->id);
+        Log::channel('lead-sync')->info('TASK CREATED: ' . $task->id, [
+            'dto' => $dto
+        ]);
         if (empty($dto->comment)) {
             return;
         }
@@ -213,6 +221,9 @@ class LeadTaskSyncService
         $dto->planned_date = $completeTill;
         $dto->estimate_in_minutes = AmoCrmMapper::getTaskEstimateInMinutes($task->task_type_id);
         $dto->status = $task->is_completed ? TaskStatus::FINISHED->value : TaskStatus::NEW->value;
+        if (!empty($dto->estimate_in_minutes) && $task->is_completed) {
+            $dto->status = TaskStatus::READY->value;
+        }
         if ($task->is_completed) {
             $dto->responsible_date = $createdAt;
             $dto->start_date = $createdAt;

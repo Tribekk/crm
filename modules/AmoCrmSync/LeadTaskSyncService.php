@@ -221,7 +221,7 @@ class LeadTaskSyncService
         $dto->planned_date = $completeTill;
         $dto->estimate_in_minutes = AmoCrmMapper::getTaskEstimateInMinutes($task->task_type_id);
         $dto->status = $task->is_completed ? TaskStatus::FINISHED->value : TaskStatus::NEW->value;
-        if (!empty($dto->estimate_in_minutes) && $task->is_completed) {
+        if (!empty($dto->estimate_in_minutes) && !$task->is_completed) {
             $dto->status = TaskStatus::READY->value;
         }
         if ($task->is_completed) {

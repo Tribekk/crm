@@ -84,7 +84,7 @@
         <div class="col-12 col-md-4">
           <div class="form-group">
             <label for="email">Часовой пояс</label>
-            <time-zone-select v-model="value.timeZone" :disabled="!isEditable" />
+            <time-zone-select v-model="value.timezone" :disabled="!isEditable" />
           </div>
         </div>
         <div class="row">

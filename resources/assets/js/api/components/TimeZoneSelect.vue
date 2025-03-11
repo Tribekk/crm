@@ -1,9 +1,9 @@
 <template>
   <div class="flex items-center">
-    <v-dropdown ref="timeZoneSelect">
+    <v-dropdown ref="timeZoneSelect" class="w-full">
       <button
         :disabled="disabled"
-        class="btn"
+        class="btn form-control"
       >
         <span v-if="!selected">Выбрать</span>
         <span v-else>{{ selectedLabel }}</span>

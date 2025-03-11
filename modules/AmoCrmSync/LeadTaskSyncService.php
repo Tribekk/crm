@@ -71,10 +71,9 @@ class LeadTaskSyncService
             && $dto->status === TaskStatus::FINISHED->value
         ) {
             $taskWorkLogService = new TaskWorkLogService();
-            $plannedDateManager = new PlannedDateManager();
             if ($taskWorkLogService->finish($task, $task->responsibleUser)) {
                 $task->stackEvent(new TaskStatusChanged($task, $task->responsibleUser, 'Задача закрыта в AMO'));
-                $plannedDateManager->finishTask($task);
+                PlannedDateManager::recalculate($task->responsible_id);
             }
             $task->status = TaskStatus::FINISHED;
         }
@@ -108,6 +107,7 @@ class LeadTaskSyncService
             $task->updated_at = $dto->updated_at;
             if (empty($task->estimate_in_minutes)) {
                 $task->estimate_in_minutes = $dto->estimate_in_minutes;
+                $task->status = $task->status === TaskStatus::NEW ? TaskStatus::READY : $task->status;
             }
             $task->user_chain = $dto->user_chain;
             $task->taskable_id = $dto->taskable_id;
@@ -164,6 +164,10 @@ class LeadTaskSyncService
             'amo_crm_id' => $dto->amo_crm_id,
             'amo_crm_updated_at' => $dto->amo_crm_updated_at,
         ]);
+        if ($task->status === TaskStatus::NEW && !empty($task->estimate_in_minutes)) {
+            $task->status = TaskStatus::READY;
+            $task->save();
+        }
         $this->createTaskLog($task);
         // Log::channel('lead-sync')->info('TASK CREATED: ' . $task->id);
         if (empty($dto->comment)) {

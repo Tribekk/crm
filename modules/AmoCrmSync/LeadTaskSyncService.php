@@ -112,9 +112,8 @@ class LeadTaskSyncService
             $task->responsible_date = $dto->responsible_date;
             $task->created_at = $dto->created_at;
             $task->updated_at = $dto->updated_at;
-            if (empty($task->estimate_in_minutes)) {
+            if (empty($task->estimate_in_minutes) && !empty($dto->estimate_in_minutes)) {
                 $task->estimate_in_minutes = $dto->estimate_in_minutes;
-                $task->status = $task->status === TaskStatus::NEW ? TaskStatus::READY : $task->status;
             }
             $task->user_chain = $dto->user_chain;
             $task->taskable_id = $dto->taskable_id;

@@ -33,6 +33,13 @@ class Kernel extends ConsoleKernel
         // Генерация таблицы с месячной нормой
         $schedule->command('user-production-rate')
             ->yearlyOn(1, 1, '01:00');
+        // Автоматическая установка задач на паузу
+        $schedule->command('task-auto-pause --short')
+            ->daily()
+            ->at('17:00');
+        $schedule->command('task-auto-pause')
+            ->daily()
+            ->at('18:00');
     }
 
     /**

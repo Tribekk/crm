@@ -38,7 +38,7 @@
           <yo-checkbox
               v-model="task.isUrgency"
               @input="isUrgencyOnChange"
-              :disabled="!$store.getters['user/hasPermission']('task.isUrgency')"
+              :disabled="!$store.getters['user/hasPermission']('task.isUrgency') || !isEditable"
           />
         </div>
         <div class="col-span-1 text-gray-400">Тип задачи</div>
@@ -70,7 +70,7 @@
               v-model="task.estimateString"
               :hasErrors="!task.estimateString"
               :list="estimateStringList"
-              :disabled="!isNew && !isReturned && !isEditable"
+              :disabled="!isEditable"
               option-key="title"
               value-key="value"
               @change="estimateStringOnChange"
@@ -86,7 +86,7 @@
             <user-select
               v-model="responsibleUserId"
               :options="assignableUserOptions"
-              :disabled="!isNew && !isReturned"
+              :disabled="!isEditable"
               @input="responsibleUserOnChange"
             />
           </div>
@@ -206,13 +206,19 @@ export default {
       taskTypes: 'tasks/types',
     }),
     isEditable() {
-      return this.$store.getters['user/hasPermission']('task.write');
+      if (!this.$store.getters['user/hasPermission']('task.write')) {
+        return false;
+      }
+      return this.isNew || this.isReturned || this.isReady;
     },
     isFinished() {
       return this.task.status === TaskStatus.FINISHED.id;
     },
     isNew() {
       return this.task.status === TaskStatus.NEW.id;
+    },
+    isReady() {
+      return this.task.status === TaskStatus.READY.id;
     },
     isReturned() {
       return this.task.status === TaskStatus.RETURNED.id;

@@ -10,7 +10,7 @@ use Carbon\Carbon;
 class ProductionCalendarService
 {
     private const START_OF_WORKING_DAY = 9;
-    private const END_OF_WORKING_DAY = 18;
+    private const END_OF_WORKING_DAY = 13;
     private const END_OF_SHORT_WORKING_DAY = 17;
 
     /**

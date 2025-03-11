@@ -39,7 +39,7 @@ class Kernel extends ConsoleKernel
             ->at('17:00');
         $schedule->command('task-auto-pause')
             ->daily()
-            ->at('18:00');
+            ->at('13:00');
     }
 
     /**

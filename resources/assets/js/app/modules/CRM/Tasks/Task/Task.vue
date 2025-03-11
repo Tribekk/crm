@@ -10,10 +10,7 @@
   >
     <template v-slot:body>
       <div class="h-full">
-        <div
-          v-if="isTaskLoaded"
-          class="flex h-full"
-        >
+        <div v-if="isTaskLoaded" class="flex h-full">
           <button @click.prevent="hide" v-tooltip="'Закрыть окно'" class="close-modal">
             <i class="pi pi-times"/>
           </button>

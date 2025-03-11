@@ -42,7 +42,7 @@ class ProductionCalendarService
     }
 
     /**
-     * Количество рабочих дней за период
+     * Количество рабочих часов за период
      *
      * @param Carbon $start
      * @param Carbon $finish
@@ -157,13 +157,24 @@ class ProductionCalendarService
             ->setSecond(0);
     }
 
+    /**
+     * Получить информацию о дне - рабочий, выходной или сокращенный
+     *
+     * @param Carbon|null $date
+     *
+     * @return ProductionCalendarType
+     */
     public static function getDayType(Carbon|null $date = null): ProductionCalendarType
     {
         if (is_null($date)) {
             $date = Carbon::now();
         }
         $repository = new ProductionCalendarRepository(new ProductionCalendar());
-        return $repository->getTypeByDay($date);
+        $type = $repository->getTypeByDay($date);
+        if ($type !== ProductionCalendarType::FREE && $date->isWeekend()) {
+            return ProductionCalendarType::FREE;
+        }
+        return $type;
     }
 
     /**

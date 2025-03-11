@@ -333,6 +333,10 @@ export default {
         return;
       }
       this.timeSpentInSeconds++
+      const now = this.moment(new Date())
+      if (now >= this.moment(this.productionCalendar.end)) {
+        this.$emit('change')
+      }
       this.calculateDayOf()
       setTimeout(this.tick, 1000)
     },

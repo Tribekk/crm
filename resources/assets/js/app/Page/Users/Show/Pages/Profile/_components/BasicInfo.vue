@@ -51,7 +51,7 @@
             >
           </div>
         </div>
-        <div class="col-12 col-md-6">
+        <div class="col-12 col-md-4">
           <div class="form-group">
             <label for="phone">Телефон</label>
             <input
@@ -64,7 +64,7 @@
             >
           </div>
         </div>
-        <div class="col-12 col-md-6">
+        <div class="col-12 col-md-4">
           <div class="form-group">
             <label for="email">Email</label>
             <validation-provider v-slot="v" name="email" rules="required">
@@ -81,13 +81,21 @@
             </validation-provider>
           </div>
         </div>
+        <div class="col-12 col-md-4">
+          <div class="form-group">
+            <label for="email">Часовой пояс</label>
+            <time-zone-select v-model="value.timeZone" :disabled="!isEditable" />
+          </div>
+        </div>
         <div class="row">
           <div class="col-12 col-md-6">
             <div class="form-group">
               <label>Пароль</label>
-              <validation-provider v-slot="v"
-                                   :rules='{ passwordSymbols: true, passwordLength: { min: 8, max: 20 } }'
-                                   name="password">
+              <validation-provider
+                v-slot="v"
+                :rules='{ passwordSymbols: true, passwordLength: { min: 8, max: 20 } }'
+                name="password"
+              >
                 <div class="input-group">
                   <input
                     v-model="value.password"
@@ -104,9 +112,11 @@
           <div class="col-12 col-md-6">
             <div class="form-group">
               <label>Подтверждение пароля</label>
-              <validation-provider v-slot="v"
-                                   :rules='{ passwordConfirmation: { password: value.password } }'
-                                   name="passwordConfirmation">
+              <validation-provider
+                v-slot="v"
+                :rules='{ passwordConfirmation: { password: value.password } }'
+                name="passwordConfirmation"
+              >
                 <div class="input-group">
                   <input
                     v-model="value.passwordConfirmation"
@@ -132,6 +142,7 @@ import {required} from 'vee-validate/dist/rules';
 import ru_not from '@app/util/validate/messages-empty.json';
 import {passwordConfirmation, passwordLength, passwordSymbols} from "@app/util/validate/custom-rules";
 import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
+import TimeZoneSelect from "@/js/api/components/TimeZoneSelect.vue";
 
 localize('ru_not', ru_not);
 extend('required', required);
@@ -147,6 +158,7 @@ export default {
     }
   },
   components: {
+    TimeZoneSelect,
     YoMultiSelect,
     ValidationProvider,
     ValidationObserver
@@ -159,6 +171,3 @@ export default {
 };
 </script>
 
-<style scoped>
-
-</style>

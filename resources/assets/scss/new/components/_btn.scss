@@ -11,8 +11,6 @@
   border-width: 1px;
   border-color: rgb(var(--color-gray-300));
   padding: 0.5rem 0.75rem;
-  font-weight: 500;
-  height: fit-content;
   text-decoration: none;
   --yo-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --yo-shadow-colored: 0 1px 2px 0 var(--yo-shadow-color);
@@ -21,7 +19,9 @@
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 200ms;
   color: inherit;
+  font-size: 0.875rem;
   line-height: 1rem;
+  font-weight: 400;
 
   &:focus {
     --yo-ring-offset-shadow: var(--yo-ring-inset) 0 0 0 var(--yo-ring-offset-width) var(--yo-ring-offset-color);
@@ -29,6 +29,11 @@
     box-shadow: var(--yo-ring-offset-shadow), var(--yo-ring-shadow), var(--yo-shadow, 0 0 #0000);
     --yo-ring-color: rgb(var(--color-primary) / var(--yo-ring-opacity));
     --yo-ring-opacity: 0.2;
+  }
+
+  &.form-control {
+    height: 3rem;
+    justify-content: left;
   }
 
 }

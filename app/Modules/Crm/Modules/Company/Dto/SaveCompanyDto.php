@@ -29,7 +29,12 @@ class SaveCompanyDto implements Arrayable
     public ?string $bankCorrespondentAccount = null;
 
     public string $currentUserId;
-    public EntityDirectorDto $director;
+    public EntityDirectorDto|null $director = null;
     /** @var Collection<EntityFounderDto> $founders */
     public Collection $founders;
+
+    public function __construct()
+    {
+        $this->founders = new Collection();
+    }
 }

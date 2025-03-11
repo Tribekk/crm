@@ -3,15 +3,12 @@
 
     <!-- Данные по компании -->
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="text-xl text-gray-400 col-span-3">
-        Компания
-      </div>
       <div class="col-span-1 text-gray-400">ИНН</div>
       <div class="col-span-2">
         <inn-input
           v-model="company.entity.inn"
           placeholder="Введите ИНН"
-          @change="searchCompany(company.entity.inn)"
+          @input="searchCompany(company.entity.inn)"
         />
       </div>
       <template v-if="!isNewCompany">
@@ -77,16 +74,9 @@
       </div>
       <div class="col-span-1 text-gray-400">Ответственный</div>
       <div class="col-span-2">
-        <yo-grouped-select
-          v-model="company.responsibleUser.id"
-          :disabled="!hasCompany"
-          :list="assignableUsers"
-          class="col-span-2"
-          group-by-path="department.id"
-          group-by-title-path="department.title"
-          option-key="fio"
-          placeholder="Выберите ответственного"
-          value-key="id"
+        <user-select
+          v-model="company.responsibleUserId"
+          :options="assignableUserOptions"
         />
       </div>
     </div>
@@ -200,10 +190,12 @@ import {handleRequestException, isIp} from "@app/util/helper";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
+import UserSelect from "@/js/api/components/UserSelect.vue";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "MainSection",
-  components: {YoGroupedSelect, YoSelect, ContactValues},
+  components: {UserSelect, YoGroupedSelect, YoSelect, ContactValues},
   data() {
     return {
       duplicate: null,
@@ -211,17 +203,21 @@ export default {
       newCompanyData: {
         id: null,
         title: null,
-      }
+      },
+      assignableUserOptions: [],
     };
   },
-  created() {
-    this.loadAssignableUsers();
+  async created() {
+    this.assignableUserOptions = await ApiUserService.getGroupByDepartment()
+    if (this.isNewCompany) {
+      this.company.responsibleUserId = this.userId
+    }
   },
   computed: {
     ...mapGetters({
+      userId: 'user/id',
       company: 'company/company',
       isCompanyModified: 'company/isCompanyModified',
-      assignableUsers: 'company/assignableUsers',
     }),
     isNewCompany() {
       return this.$route.name === 'crm-new-company'
@@ -246,7 +242,6 @@ export default {
       createCompany: 'company/createCompany',
       saveCompany: 'company/saveCompany',
       deleteCompany: 'company/deleteCompany',
-      loadAssignableUsers: 'company/loadAssignableUsers',
     }),
     async searchCompany(query) {
       if (!query) {

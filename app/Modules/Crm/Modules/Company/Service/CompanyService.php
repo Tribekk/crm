@@ -83,8 +83,10 @@ readonly class CompanyService
         $entity->bank_correspondent_account = $dto->bankCorrespondentAccount;
         $entity->save();
 
-        (new EntityDirectorRepository())
-            ->updateOrCreate($entity, $dto->director);
+        if ($dto->director) {
+            (new EntityDirectorRepository())
+                ->updateOrCreate($entity, $dto->director);
+        }
 
         /** @var EntityFounderDto $founder */
         foreach ($dto->founders as $founder) {

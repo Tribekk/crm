@@ -21,7 +21,7 @@ class PlanFactRepository
             GROUP BY tasks.id
         ) as tasks_lead_times ON tasks_lead_times.id = tasks.id
         WHERE tasks.status = 'FINISHED'
-          AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+          AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
           AND tasks.finish_date >= :from
           AND tasks.finish_date <= :to
         GROUP BY tasks.responsible_id, tasks.responsible_curator_id)
@@ -42,7 +42,7 @@ FROM users
 JOIN departments ON departments.id = users.department_id
 JOIN stat ON users.id = stat.responsible_id
 LEFT JOIN users as curators ON curators.id = stat.curator_id
-WHERE departments.is_analysts = true
+WHERE departments.is_analysts = true AND users.is_blocked = false
 ";
 
     /**

@@ -28,7 +28,7 @@ readonly class AnalystWorkloadRepository
                    planned_finish_date,
                    deals.id as deal_id
             FROM tasks
-            JOIN crm_deals as deals ON deals.id = tasks.taskable_id AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+            JOIN crm_deals as deals ON deals.id = tasks.taskable_id AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
             WHERE tasks.created_at >= :from
                 AND tasks.created_at <= :to
                 AND status != 'FINISHED'

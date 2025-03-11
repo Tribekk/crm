@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 use Tests\Traits\UserTrait;
 
-class TasksControllerTest extends TestCase
+class TaskControllerTest extends TestCase
 {
     use RefreshDatabase;
     use UserTrait;

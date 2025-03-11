@@ -51,7 +51,7 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
             GROUP BY tasks.id
         ) as tasks_lead_times_work ON tasks_lead_times_work.id = tasks.id
         WHERE tasks.status = 'FINISHED'
-        AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+        AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
         AND tasks.finish_date >= :from
         AND tasks.finish_date <= :to
         $leaderFilterRaw
@@ -62,7 +62,7 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
             FROM tasks
             JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND crm_deals.state = 'PAID'
             WHERE tasks.status = 'FINISHED'
-                AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+                AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
                 AND tasks.finish_date >= :from
                 AND tasks.finish_date <= :to
                 $leaderFilterRaw
@@ -74,7 +74,7 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
             FROM tasks
             JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND crm_deals.state != 'PAID'
             WHERE tasks.status = 'FINISHED'
-                AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+                AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
                 AND tasks.finish_date >= :from
                 AND tasks.finish_date <= :to
                 $leaderFilterRaw
@@ -100,6 +100,7 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
         JOIN stat ON stat.author_id = users.id
         LEFT JOIN stat_paid ON stat_paid.author_id = users.id
         LEFT JOIN stat_work ON stat_work.author_id = users.id
+        WHERE users.is_blocked = false
         ";
 
         $result = collect(DB::select($query, [

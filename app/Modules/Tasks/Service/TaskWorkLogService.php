@@ -7,7 +7,7 @@ use App\Modules\Tasks\Models\TaskWorkLog;
 
 class TaskWorkLogService
 {
-    public function startWorkingSession(Task $task, string $userId): TaskWorkLog
+    public function start(Task $task, string $userId): TaskWorkLog
     {
         $log = new TaskWorkLog();
 
@@ -19,13 +19,14 @@ class TaskWorkLogService
         return $log;
     }
 
-    public function finishActiveWorkingSession(Task $task, string $userId): bool
+    public function finish(Task $task, string $userId): bool
     {
         $logRecord = $this->getActiveWorkLogRecord($task, $userId);
         if (!$logRecord) {
             return false;
         }
-        $this->finishSession($logRecord);
+        $logRecord->finished_at = now();
+        $logRecord->save();
         return true;
     }
 
@@ -38,11 +39,5 @@ class TaskWorkLogService
             ->first();
 
         return $logRecord;
-    }
-
-    public function finishSession(TaskWorkLog $taskWorkLog): void
-    {
-        $taskWorkLog->finished_at = now();
-        $taskWorkLog->save();
     }
 }

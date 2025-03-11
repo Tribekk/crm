@@ -11,7 +11,7 @@ class MonitoringClosedTaskRepository
         SELECT tasks.responsible_curator_id as curator_id, COUNT(*)
         FROM tasks
         WHERE tasks.status = 'FINISHED'
-            AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+            AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
             AND tasks.finish_date >= :from
             AND tasks.finish_date <= :to
         GROUP BY tasks.responsible_curator_id
@@ -21,7 +21,7 @@ class MonitoringClosedTaskRepository
         SELECT tasks.responsible_curator_id as curator_id, COUNT(*)
         FROM tasks
         WHERE tasks.status = 'FINISHED'
-            AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+            AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
             AND tasks.finish_date >= :from
             AND tasks.finish_date <= :to
             AND ((EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60))) < 24
@@ -42,6 +42,7 @@ class MonitoringClosedTaskRepository
     LEFT JOIN curators_closed_tasks ON curators_closed_tasks.curator_id = department_curators.user_id
     LEFT JOIN curators_closed_tasks_24 ON curators_closed_tasks_24.curator_id = department_curators.user_id
     WHERE departments.is_analysts = true
+        AND curators.is_blocked = false
 ";
 
     /**

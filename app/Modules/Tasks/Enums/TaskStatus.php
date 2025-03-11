@@ -13,30 +13,55 @@ enum TaskStatus: string implements HasTitle, HasPlainValues, HasExtensions
     use WithPlainValues;
     use WithExtensions;
 
+    /** Новая */
     case NEW = 'NEW';
+
+    /** Готова к работе */
+    case READY = 'READY';
+
+    /** В работе */
     case EXECUTING = 'EXECUTING';
+
+    /** На паузе */
     case PAUSED = 'PAUSED';
+
+    /** Возвращена */
     case RETURNED = 'RETURNED';
+
+    /** На проверке */
+    case CHECK = 'CHECK';
+
+    /** Проверена */
+    case VERIFIED = 'VERIFIED';
+
+    /** Не актуально */
+    case NOT_RELEVANT = 'NOT_RELEVANT';
+
+    /** Завершена */
     case FINISHED = 'FINISHED';
 
     public function getTitle(): string
     {
         return match ($this) {
             TaskStatus::NEW => 'Новая',
+            TaskStatus::READY => 'Готова к работе',
             TaskStatus::EXECUTING => 'В работе',
             TaskStatus::PAUSED => 'Пауза',
             TaskStatus::RETURNED => 'Возврат',
+            TaskStatus::CHECK => 'На проверке',
+            TaskStatus::VERIFIED => 'Проверена',
             TaskStatus::FINISHED => 'Выполнена',
+            TaskStatus::NOT_RELEVANT => 'Не актуально',
         };
     }
 
     public function getColor(): string
     {
         return match ($this) {
-            TaskStatus::NEW => 'yellow',
+            TaskStatus::NEW, TaskStatus::PAUSED, TaskStatus::NOT_RELEVANT => 'gray',
+            TaskStatus::READY, TaskStatus::VERIFIED => 'yellow',
             TaskStatus::EXECUTING => 'blue',
-            TaskStatus::PAUSED => 'gray',
-            TaskStatus::RETURNED => 'orange',
+            TaskStatus::RETURNED, TaskStatus::CHECK => 'orange',
             TaskStatus::FINISHED => 'green',
         };
     }

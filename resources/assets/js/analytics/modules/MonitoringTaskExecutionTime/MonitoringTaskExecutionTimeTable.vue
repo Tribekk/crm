@@ -17,6 +17,7 @@
         <th class="bg-second-0">Общее затраченное время</th>
         <th class="bg-second-0">План</th>
         <th class="bg-second-0">Фактическое время выполнения</th>
+        <th class="bg-second-0">Время проверки</th>
         <th class="bg-second-0">Закрытые за 24 часа</th>
         <th class="bg-second-0">Результат по сделке</th>
         <th class="bg-second-0">Бюджет по сделке</th>
@@ -81,6 +82,9 @@
         </td>
         <td>
           {{ item.lead_time_fact | stopwatch }}
+        </td>
+        <td>
+          {{ item.check_time_fact | stopwatch }}
         </td>
         <td>
           {{ item.is_closed_24 ? 'Да' : 'Нет' }}

@@ -9,16 +9,9 @@ use Illuminate\Support\Facades\Auth;
 /**
  * @property-read ?string $message
  */
-abstract class TaskActionRequest extends FormRequest
+class TaskActionRequest extends FormRequest
 {
     private ?Task $task = null;
-
-    public function authorize(): bool
-    {
-        return Auth::user()->can($this->getActionName(), $this->getTask());
-    }
-
-    abstract protected function getActionName(): string;
 
     public function getTask(): Task
     {
@@ -32,7 +25,7 @@ abstract class TaskActionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'message' => ['required', 'string'],
+            'message' => ['nullable', 'string'],
         ];
     }
 

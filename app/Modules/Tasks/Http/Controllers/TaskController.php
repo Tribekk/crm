@@ -5,7 +5,6 @@ namespace App\Modules\Tasks\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Http\Requests\ChangeEstimateRequest;
 use App\Modules\Tasks\Http\Requests\ChangeHasErrorRequest;
@@ -13,11 +12,7 @@ use App\Modules\Tasks\Http\Requests\ChangeIsUrgencyRequest;
 use App\Modules\Tasks\Http\Requests\ChangeResponsibleUserRequest;
 use App\Modules\Tasks\Http\Requests\ChangeTaskTypeRequest;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
-use App\Modules\Tasks\Http\Requests\FinishTaskRequest;
 use App\Modules\Tasks\Http\Requests\GetTaskListRequest;
-use App\Modules\Tasks\Http\Requests\PauseTaskRequest;
-use App\Modules\Tasks\Http\Requests\ReturnTaskRequest;
-use App\Modules\Tasks\Http\Requests\StartTaskRequest;
 use App\Modules\Tasks\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Tasks\Http\Resources\TaskListCollection;
 use App\Modules\Tasks\Http\Resources\TaskRawResource;
@@ -29,7 +24,7 @@ use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 
-class TasksController extends Controller
+class TaskController extends Controller
 {
     public function list(GetTaskListRequest $request, TaskListRepository $repository): JsonResponse
     {
@@ -68,34 +63,6 @@ class TasksController extends Controller
         $task = $service->createTask($request->transform());
 
         return ApiResponse::success(new TaskRawResource($repository->find($task->id)));
-    }
-
-    public function start(TasksService $service, StartTaskRequest $request): JsonResponse
-    {
-        $service->startTask($request->getTask(), $request->getUserId(), $request->message);
-
-        return ApiResponse::success();
-    }
-
-    public function pause(TasksService $service, PauseTaskRequest $request): JsonResponse
-    {
-        $service->pauseTask($request->getTask(), $request->getUserId(), $request->message);
-
-        return ApiResponse::success();
-    }
-
-    public function finish(TasksService $service, FinishTaskRequest $request): JsonResponse
-    {
-        $service->finishTask($request->getTask(), $request->getUserId(), $request->message);
-
-        return ApiResponse::success();
-    }
-
-    public function return(TasksService $service, ReturnTaskRequest $request): JsonResponse
-    {
-        $service->returnTask($request->getTask(), $request->transform());
-
-        return ApiResponse::success();
     }
 
     public function changeResponsible(
@@ -149,17 +116,5 @@ class TasksController extends Controller
         $service->changeTaskType($task, $request->transform());
 
         return ApiResponse::success();
-    }
-
-    /**
-     * @return JsonResponse
-     */
-    public function statuses(): JsonResponse
-    {
-        $list = collect(TaskStatus::cases());
-        return ApiResponse::success($list->map(fn(TaskStatus $status) => [
-            'id' => $status->value,
-            'title' => $status->getTitle(),
-        ]));
     }
 }

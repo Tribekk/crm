@@ -74,6 +74,14 @@ export default class TaskService {
     })
   }
 
+  static async readyTask(taskId, data) {
+    return await Server.post(`/task/${taskId}/ready`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
   static async startTask(taskId, data) {
     return await Server.post(`/task/${taskId}/start`, data).then(response => {
       return Promise.resolve(response.data.data);
@@ -90,6 +98,14 @@ export default class TaskService {
     })
   }
 
+  static async finishTask(taskId, data) {
+    return await Server.post(`/task/${taskId}/finish`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
   static async returnTask(taskId, data) {
     return await Server.post(`/task/${taskId}/return`, data).then(response => {
       return Promise.resolve(response.data.data);
@@ -98,8 +114,24 @@ export default class TaskService {
     })
   }
 
-  static async finishTask(taskId, data) {
-    return await Server.post(`/task/${taskId}/finish`, data).then(response => {
+  static async checkTask(taskId, data) {
+    return await Server.post(`/task/${taskId}/check`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
+  static async verifiedTask(taskId, data) {
+    return await Server.post(`/task/${taskId}/verified`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
+  static async notRelevantTask(taskId, data) {
+    return await Server.post(`/task/${taskId}/not-relevant`, data).then(response => {
       return Promise.resolve(response.data.data);
     }).catch((error) => {
       return Promise.reject(error.response ?? null);

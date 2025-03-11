@@ -32,7 +32,7 @@ class SearchEngineRepository extends AbstractRepository
         (
             SELECT message
             FROM crm_comments
-            WHERE crm_comments.commentable_id = crm_deals.id AND crm_comments.commentable_type = 'App\Crm\Models\CrmDeal'
+            WHERE crm_comments.commentable_id = crm_deals.id AND crm_comments.commentable_type = 'App\Modules\Crm\Models\CrmDeal'
             ORDER BY crm_deals.created_at DESC
             LIMIT 1
         ) as comment,
@@ -90,7 +90,7 @@ class SearchEngineRepository extends AbstractRepository
         2 as priority,
         tasks.created_at
     FROM tasks
-    LEFT JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+    LEFT JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
     LEFT JOIN crm_companies ON crm_companies.id = crm_deals.company_id
     LEFT JOIN entities ON entities.id = crm_companies.entity_id
     LEFT JOIN crm_comments ON crm_comments.commentable_id = tasks.id AND crm_comments.commentable_type = 'App\Modules\Tasks\Models\Task'

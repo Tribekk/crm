@@ -101,10 +101,14 @@ class UserTypeEnum extends AbstractEnum {
 
 class TaskStatus extends AbstractEnum {
   static NEW = new TaskStatus('NEW', 'Новая');
+  static READY = new TaskStatus('READY', 'Готова к работе');
   static EXECUTING = new TaskStatus('EXECUTING', 'В работе', 'В работу');
   static PAUSED = new TaskStatus('PAUSED', 'Пауза', 'На паузу');
   static RETURNED = new TaskStatus('RETURNED', 'Возврат', 'Вернуть');
+  static CHECK = new TaskStatus('CHECK', 'На проверке');
+  static VERIFIED = new TaskStatus('VERIFIED', 'Проверена');
   static FINISHED = new TaskStatus('FINISHED', 'Выполнена', 'Выполнить');
+  static NOT_RELEVANT = new TaskStatus('NOT_RELEVANT', 'Не актуально');
 }
 
 class TaskLogEventType extends AbstractEnum {

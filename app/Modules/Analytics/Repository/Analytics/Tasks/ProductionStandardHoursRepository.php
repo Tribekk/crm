@@ -4,6 +4,7 @@ namespace App\Modules\Analytics\Repository\Analytics\Tasks;
 
 use App\Models\User\UserProductionRate;
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Service\User\UserProductionRateService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -21,7 +22,7 @@ class ProductionStandardHoursRepository
         GROUP BY tasks.id
     ) as tasks_lead_times ON tasks_lead_times.id = tasks.id
     WHERE tasks.status = 'FINISHED'
-      AND tasks.taskable_type = 'App\Crm\Models\CrmDeal'
+      AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
       AND tasks.finish_date >= :from
       AND tasks.finish_date <= :to
     GROUP BY tasks.responsible_id, tasks.responsible_curator_id)
@@ -35,7 +36,7 @@ FROM users
 JOIN departments ON departments.id = users.department_id
 LEFT JOIN stat ON stat.responsible_id = users.id
 LEFT JOIN users as curators ON curators.id = stat.curator_id
-WHERE departments.is_analysts = true
+WHERE departments.is_analysts = true AND users.is_blocked = false
 ";
 
     /**
@@ -54,10 +55,12 @@ WHERE departments.is_analysts = true
         $periods = $this->getPeriods($filter);
         $userIds = collect($result)->pluck('user_id')->toArray();
         $rates = $this->calculateUserProductionRates($userIds, $periods);
+        $workingDays = $this->getNumberWorkingDays($periods);
 
-        return collect($result)->map(function ($item) use ($rates) {
+        return collect($result)->map(function ($item) use ($rates, $workingDays) {
             $leadTime = $item->lead_time ?? 0;
             $rateTime = round(($rates[$item->user_id] ?? 0) * 60 * 60);
+            $rateTimeByDay = $rateTime / $workingDays;
             $deviation = $rateTime - $leadTime;
             return [
                 'user_id' => $item->user_id,
@@ -67,6 +70,8 @@ WHERE departments.is_analysts = true
                 'lead_time_in_hours' => round($leadTime / (60 * 60), 2),
                 'rate_time' => $rateTime,
                 'rate_time_in_hours' => round($rateTime / (60 * 60), 2),
+                'rate_time_by_day' => round($rateTimeByDay),
+                'rate_time_by_day_in_hours' => round($rateTimeByDay / (60 * 60), 2),
                 'deviation' => $deviation,
                 'deviation_in_hours' => round($deviation / (60 * 60), 2),
                 'deviation_in_percent' => round(empty($rateTime) ? 0 : (($deviation / $rateTime) * 100), 2),
@@ -125,4 +130,20 @@ WHERE departments.is_analysts = true
             })
             ->toArray();
     }
+
+    /**
+     * Количество рабочих дней за период
+     *
+     * @param array $periods
+     *
+     * @return int
+     */
+    private function getNumberWorkingDays(array $periods): int
+    {
+        return collect(array_keys($periods))->sum(function (string $period) {
+            $start = Carbon::create($period);
+            return ProductionCalendarService::getNumberWorkingDays($start, $start->clone()->endOfMonth());
+        });
+    }
+
 }

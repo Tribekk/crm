@@ -14,6 +14,66 @@ class ProductionCalendarService
     private const END_OF_SHORT_WORKING_DAY = 17;
 
     /**
+     * Количество рабочих дней за период
+     *
+     * @param Carbon $start
+     * @param Carbon $finish
+     *
+     * @return int
+     */
+    public static function getNumberWorkingDays(Carbon $start, Carbon $finish): int
+    {
+        $holidays = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
+            ->where('date', '<=', $finish->format('Y-m-d'))
+            ->where('type', ProductionCalendarType::FREE)
+            ->get()
+            ->pluck('date')
+            ->toArray();
+        $working = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
+            ->where('date', '<=', $finish->format('Y-m-d'))
+            ->whereIn('type', [ProductionCalendarType::SHORT, ProductionCalendarType::WORKING])
+            ->get()
+            ->pluck('date')
+            ->toArray();
+        return $start->diffInDaysFiltered(function (Carbon $date) use ($holidays, $working) {
+            return ($date->isWeekday() && !in_array($date, $holidays))
+                || ($date->isWeekend() && in_array($date, $working));
+        }, $finish);
+    }
+
+    /**
+     * Количество рабочих дней за период
+     *
+     * @param Carbon $start
+     * @param Carbon $finish
+     *
+     * @return int
+     */
+    public static function getNumberWorkingHours(Carbon $start, Carbon $finish): int
+    {
+        $holidays = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
+            ->where('date', '<=', $finish->format('Y-m-d'))
+            ->where('type', ProductionCalendarType::FREE)
+            ->get()
+            ->pluck('date')
+            ->toArray();
+        $working = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
+            ->where('date', '<=', $finish->format('Y-m-d'))
+            ->where('type', ProductionCalendarType::WORKING)
+            ->get()
+            ->pluck('date')
+            ->toArray();
+        $shorts = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
+            ->where('date', '<=', $finish->format('Y-m-d'))
+            ->where('type', ProductionCalendarType::SHORT)
+            ->get();
+        return ($start->diffInDaysFiltered(function (Carbon $date) use ($holidays, $working, $shorts) {
+            return ($date->isWeekday() && !in_array($date, $holidays) && !in_array($date, $holidays, $shorts))
+                || ($date->isWeekend() && in_array($date, $working));
+        }, $finish) * 8) + ($shorts->count() * 7);
+    }
+
+    /**
      * Час начала рабочего дня
      *
      * @return int

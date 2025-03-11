@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Modules\Tasks\Service;
+
+use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskCheckLog;
+
+class TaskCheckLogService
+{
+    public function start(Task $task, string $userId): TaskCheckLog
+    {
+        $log = new TaskCheckLog();
+
+        $log->started_at = now();
+        $log->task_id = $task->id;
+        $log->user_id = $userId;
+        $log->save();
+
+        return $log;
+    }
+
+    public function finish(Task $task, string $userId): bool
+    {
+        $logRecord = $this->getActiveRecord($task, $userId);
+        if (!$logRecord) {
+            return false;
+        }
+        $logRecord->finished_at = now();
+        $logRecord->save();
+        return true;
+    }
+
+    public function getActiveRecord(Task $task, string $userId): ?TaskCheckLog
+    {
+        /** @var TaskCheckLog $logRecord */
+        $logRecord = $task->checkLog()
+            ->whereNull('finished_at')
+            ->first();
+
+        return $logRecord;
+    }
+}

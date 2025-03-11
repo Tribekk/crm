@@ -37,17 +37,21 @@ class TaskPolicy
     public function changeResponsible(User $user, Task $task): bool
     {
         return $task->status === TaskStatus::NEW
+            || $task->status === TaskStatus::READY
             || $task->status === TaskStatus::RETURNED;
     }
 
     public function changeTaskType(User $user, Task $task): bool
     {
-        return $task->status === TaskStatus::NEW;
+        return $task->status === TaskStatus::NEW
+            || $task->status === TaskStatus::READY
+            || $task->status === TaskStatus::RETURNED;
     }
 
     public function changeEstimate(User $user, Task $task): bool
     {
         return $task->status === TaskStatus::NEW
+            || $task->status === TaskStatus::READY
             || $task->status === TaskStatus::RETURNED;
     }
 
@@ -58,7 +62,9 @@ class TaskPolicy
 
     public function changeIsUrgency(User $user, Task $task): bool
     {
-        return $task->status === TaskStatus::NEW
+        return ($task->status === TaskStatus::NEW
+                || $task->status === TaskStatus::READY
+                || $task->status === TaskStatus::RETURNED)
             && $user->hasAnyPermission(['task.isUrgency']);
     }
 }

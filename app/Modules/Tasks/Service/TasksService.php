@@ -10,6 +10,7 @@ use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeIsUrgency\ChangeIsUrgencyDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
+use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskCommentAdded;
 use App\Modules\Tasks\Events\TaskCreated;
 use App\Modules\Tasks\Events\TaskEstimateChanged;
@@ -64,7 +65,9 @@ readonly class TasksService
         $previousResponsibleId = $task->responsible_id;
         $this->taskRepository->changeResponsible($task, $dto);
         if ($task->estimate_in_minutes) {
-            $this->taskStatusService->ready($task, $dto->userId);
+            if ($task->status === TaskStatus::NEW) {
+                $this->taskStatusService->ready($task, $dto->userId);
+            }
         }
         PlannedDateManager::recalculate($previousResponsibleId);
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
@@ -77,7 +80,9 @@ readonly class TasksService
     {
         $this->taskRepository->changeEstimate($task, $dto);
         if ($task->responsible_id) {
-            $this->taskStatusService->ready($task, $dto->userId);
+            if ($task->status === TaskStatus::NEW) {
+                $this->taskStatusService->ready($task, $dto->userId);
+            }
         } else {
             PlannedDateManager::recalculate($task->responsible_id);
         }

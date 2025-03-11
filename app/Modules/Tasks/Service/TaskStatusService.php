@@ -7,6 +7,7 @@ use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
+use App\Modules\Tasks\Service\TimeSpent\TaskTimeSpentService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -43,6 +44,7 @@ readonly class TaskStatusService
         }
         $task->stackEvent(new TaskStatusChanged($task, $userId));
         PlannedDateManager::recalculate($task->responsible_id);
+        (new TaskTimeSpentService($task))->calculate();
         DB::commit();
         Log::channel('task-actions')
             ->debug('Успешная смена статуса на "Готова к работе": ' . $task->id);
@@ -109,6 +111,7 @@ readonly class TaskStatusService
         }
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         PlannedDateManager::recalculate($task->responsible_id);
+        (new TaskTimeSpentService($task))->calculate();
         DB::commit();
         Log::channel('task-actions')
             ->debug('Успешная смена статуса на "Завершена": ' . $task->id);
@@ -142,6 +145,7 @@ readonly class TaskStatusService
             throw new UnacceptableStatusException('Не удалось сделать запись о постановки задачи на паузу');
         }
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
+        (new TaskTimeSpentService($task))->calculate();
         DB::commit();
         Log::channel('task-actions')
             ->debug('Успешная статуса на "Пауза": ' . $task->id);
@@ -177,6 +181,7 @@ readonly class TaskStatusService
         }
         $task->stackEvent(new TaskStatusChanged($task, $userId));
         PlannedDateManager::recalculate($task->responsible_id);
+        (new TaskTimeSpentService($task))->calculate();
         DB::commit();
         Log::channel('task-actions')
             ->debug('Успешная смена статуса на "Возвращена": ' . $task->id);
@@ -199,6 +204,7 @@ readonly class TaskStatusService
             ->debug('Смена статуса на "Не актуальна": ' . $task->id);
         $this->stateManager->notRelevant($task);
         $task->stackEvent(new TaskStatusChanged($task, $userId));
+        (new TaskTimeSpentService($task))->calculate();
         DB::commit();
         Log::channel('task-actions')
             ->debug('Успешная смена статуса на "Не актуальна": ' . $task->id);
@@ -227,6 +233,7 @@ readonly class TaskStatusService
         }
         $task->stackEvent(new TaskStatusChanged($task, $userId));
         PlannedDateManager::recalculate($task->responsible_id);
+        (new TaskTimeSpentService($task))->calculate();
         DB::commit();
         Log::channel('task-actions')
             ->debug('Успешная смена статуса на "Проверка": ' . $task->id);
@@ -255,6 +262,7 @@ readonly class TaskStatusService
         }
         $task->stackEvent(new TaskStatusChanged($task, $userId));
         PlannedDateManager::recalculate($task->responsible_id);
+        (new TaskTimeSpentService($task))->calculate();
         DB::commit();
         Log::channel('task-actions')
             ->debug('Успешная смена статуса на "Проверена": ' . $task->id);

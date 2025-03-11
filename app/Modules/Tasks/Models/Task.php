@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
 
@@ -60,6 +61,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<TaskLog>     $logs
  * @property-read Collection<CrmComment>  $comments
  * @property-read Collection<TaskWorkLog> $workLogs
+ * @property-read TaskTime                $times
  */
 class Task extends Model implements HistoryRecordInterface
 {
@@ -188,5 +190,15 @@ class Task extends Model implements HistoryRecordInterface
             return null;
         }
         return $this->estimate_in_minutes - $this->getTimeSpentInMinutes();
+    }
+
+    /**
+     * Калькуляция затраченного времени
+     *
+     * @return HasOne
+     */
+    public function times(): HasOne
+    {
+        return $this->hasOne(TaskTime::class);
     }
 }

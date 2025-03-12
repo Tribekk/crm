@@ -170,12 +170,12 @@ class Task extends Model implements HistoryRecordInterface
 
     public function getTimeSpentInMinutes(): int
     {
-        return $this->workLogs->sum(function (TaskWorkLog $log) {
-            if ($log->finished_at === null) {
-                return 0;
-            }
-            return $log->duration_in_minutes;
-        });
+        return round(($this->times->time_spent ?? 0) / 60);
+    }
+
+    public function getCountedTimeSpentInMinutes(): int
+    {
+        return round(($this->times->counted ?? 0) / 60);
     }
 
     /**

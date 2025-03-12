@@ -11,7 +11,7 @@ use Illuminate\Queue\SerializesModels;
 /**
  * Class BidCreated
  *
- * @package App\Crm\Modules\Bid\Events
+ * @package App\Modules\Crm\Modules\Bid\Events
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */

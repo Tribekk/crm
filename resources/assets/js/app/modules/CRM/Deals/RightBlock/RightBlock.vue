@@ -103,7 +103,6 @@ import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import Task from './Main/Task/Task.vue'
 import TaskLog from "@app/modules/CRM/Deals/RightBlock/Main/Task/TaskLog.vue";
 import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/BidCreatedEvent.vue";
 import CommentEvent from "@app/modules/CRM/Deals/RightBlock/Main/Comment/CommentEvent.vue";
@@ -121,7 +120,7 @@ export default {
     RightBlockMail,
     RightBlockMenu,
     BidStatusChangeEvent,
-    Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, YoText, Task
+    Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, YoText
   },
   filters: {
     dateTimeSeconds(value) {

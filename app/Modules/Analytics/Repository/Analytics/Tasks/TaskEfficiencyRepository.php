@@ -31,22 +31,22 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
         LEFT JOIN crm_deals ON crm_deals.id = tasks.taskable_id
         LEFT JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
         LEFT JOIN (
-            SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
+            SELECT tasks.id, SUM(task_times.counted) AS lead_time
             FROM tasks
-            JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+            JOIN task_times ON task_times.task_id = tasks.id
             GROUP BY tasks.id
         ) as tasks_lead_times ON tasks_lead_times.id = tasks.id
         LEFT JOIN (
-            SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
+            SELECT tasks.id, SUM(task_times.counted) AS lead_time
             FROM tasks
-            JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+            JOIN task_times ON task_times.task_id = tasks.id
             JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
             GROUP BY tasks.id
         ) as tasks_lead_times_paid ON tasks_lead_times_paid.id = tasks.id
         LEFT JOIN (
-            SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
+            SELECT tasks.id, SUM(task_times.counted) AS lead_time
             FROM tasks
-            JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+            JOIN task_times ON task_times.task_id = tasks.id
             JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state != 'PAID'
             GROUP BY tasks.id
         ) as tasks_lead_times_work ON tasks_lead_times_work.id = tasks.id

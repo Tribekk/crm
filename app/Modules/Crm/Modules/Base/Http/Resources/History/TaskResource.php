@@ -19,9 +19,6 @@ class TaskResource extends JsonResource
 
     public function toArray(Request $request): array
     {
-        # TODO: нужно оптимизировать этот вызов
-        $timeSpentInMinutes = $this->task->getTimeSpentInMinutes();
-
         return [
             'id' => $this->task->id,
             'event' => 'task',
@@ -37,8 +34,10 @@ class TaskResource extends JsonResource
             ],
             'plannedDate' => $this->task->planned_date,
             'status' => $this->task->status,
-            'timeSpentInMinutes' => $timeSpentInMinutes,
-            'timeSpentString' => (new EstimateParser())->toString($timeSpentInMinutes * 60),
+            'timeSpentInMinutes' => $this->task->getTimeSpentInMinutes(),
+            'timeSpentString' => (new EstimateParser())->toString($this->task->times->time_spent ?? 0),
+            'countedTimeSpentInMinutes' => $this->task->getCountedTimeSpentInMinutes(),
+            'countedTimeSpentString' => (new EstimateParser())->toString($this->task->times->counted ?? 0),
         ];
     }
 }

@@ -41,11 +41,11 @@ test:
 
 .PHONY: deals
 deals:
-	@docker exec -it ${DOCKER_APP_CONTAINER_NAME} php artisan db:seed --class="App\Crm\Database\Seeds\TestDealsSeeder"
+	@docker exec -it ${DOCKER_APP_CONTAINER_NAME} php artisan db:seed --class="App\Modules\Crm\Database\Seeds\TestDealsSeeder"
 
 .PHONY: boards
 boards:
-	@docker exec -it ${DOCKER_APP_CONTAINER_NAME} php artisan db:seed --class="App\Crm\Database\Seeds\BoardsSeeder"
+	@docker exec -it ${DOCKER_APP_CONTAINER_NAME} php artisan db:seed --class="App\Modules\rm\Database\Seeds\BoardsSeeder"
 
 
 

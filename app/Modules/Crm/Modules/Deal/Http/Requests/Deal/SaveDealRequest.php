@@ -27,7 +27,7 @@ use Illuminate\Validation\Rule;
 /**
  * Class SaveDealRequest
  *
- * @package App\Crm\Modules\Deal\Http\Requests\Deal
+ * @package App\Modules\Crm\Modules\Deal\Http\Requests\Deal
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */

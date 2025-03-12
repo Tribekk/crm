@@ -11,15 +11,10 @@ class PlanFactRepository
         tasks.responsible_curator_id as curator_id,
         COUNT(*) as count,
         (SUM(tasks.estimate_in_minutes) * 60) AS estimate,
-        SUM(tasks_lead_times.lead_time) AS lead_time,
-        ((SUM(tasks.estimate_in_minutes) * 60) - SUM(tasks_lead_times.lead_time)) as deviation
+        SUM(task_times.counted) AS lead_time,
+        ((SUM(tasks.estimate_in_minutes) * 60) - SUM(task_times.counted)) as deviation
         FROM tasks
-        LEFT JOIN (
-            SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
-            FROM tasks
-                     JOIN task_work_logs ON task_work_logs.task_id = tasks.id
-            GROUP BY tasks.id
-        ) as tasks_lead_times ON tasks_lead_times.id = tasks.id
+        LEFT JOIN task_times ON task_times.task_id = tasks.id
         WHERE tasks.status = 'FINISHED'
           AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
           AND tasks.finish_date >= :from

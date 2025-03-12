@@ -28,10 +28,7 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
         EXTRACT(EPOCH FROM (tasks.finish_date - tasks.start_date)) as lead_time,
         CASE WHEN (EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60)) < 24 THEN true ELSE false END as is_closed_24,
         CASE WHEN crm_deals.state = 'PAID' THEN true ELSE false END as is_paid,
-        (SELECT SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at)))
-            FROM task_work_logs
-            WHERE task_work_logs.task_id = tasks.id
-        ) AS lead_time_fact,
+        task_times.counted AS lead_time_fact,
         (SELECT SUM(EXTRACT(EPOCH FROM(task_check_logs.finished_at - task_check_logs.started_at)))
             FROM task_check_logs
             WHERE task_check_logs.task_id = tasks.id
@@ -43,6 +40,7 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
     LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
     JOIN entities ON entities.id = crm_companies.entity_id
     JOIN task_types ON task_types.id = tasks.type_id
+    LEFT JOIN task_times ON task_times.task_id = tasks.id
     -- автор задачи и его руководитель
     JOIN users as authors ON authors.id = tasks.author_id
     LEFT JOIN departments as author_departments ON author_departments.id = authors.department_id

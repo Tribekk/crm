@@ -11,7 +11,7 @@ use App\Modules\Crm\Traits\EnumPlainValues;
  *
  * Типы продукта
  *
- * @package App\Crm\Enums
+ * @package App\Modules\Crm\Enums
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */

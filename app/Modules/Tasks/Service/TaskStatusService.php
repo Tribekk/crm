@@ -2,6 +2,7 @@
 
 namespace App\Modules\Tasks\Service;
 
+use App\Models\User;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
@@ -104,7 +105,7 @@ readonly class TaskStatusService
         Log::channel('task-actions')
             ->debug('Смена статуса на "Завершена": ' . $task->id);
         $this->stateManager->finish($task);
-        if (!$this->taskWorkLogService->finish($task, $userId)) {
+        if (User::find($userId)->hasPermissionTo('task.useTimer') && !$this->taskWorkLogService->finish($task, $userId)) {
             Log::channel('task-actions')
                 ->error('Не удалось найти запись о старте задачи: ' . $task->id);
             throw new UnacceptableStatusException('Не удалось найти запись о старте задачи');

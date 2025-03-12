@@ -15,6 +15,8 @@ use App\Modules\Crm\Enums\DealProfileType;
 use App\Modules\Crm\Enums\DealSourceChannel;
 use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmBoard;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use BackedEnum;
@@ -26,6 +28,8 @@ use Illuminate\Validation\Rule;
 
 /**
  * Class SaveDealRequest
+ *
+ * @property-read CrmDeal $deal
  *
  * @package App\Modules\Crm\Modules\Deal\Http\Requests\Deal
  *
@@ -140,10 +144,26 @@ class SaveDealRequest extends FormRequest
     public function toSaveDealDto(): SaveDealDto
     {
         $dto = (new Hydrator())->create(SaveDealDto::class, $this->all());
+        $dto->commission = $this->getCommissionDto();
         $currentUser = new CurrentUser();
         $currentUser->id = $this->user()->id;
         $dto->currentUser = $currentUser;
         return $dto;
     }
 
+    private function getCommissionDto(): CommissionDto
+    {
+        $dto = new CommissionDto();
+        $dto->rate = $this->commission['rate'];
+        $dto->commission = $this->commission['commission'];
+        $dto->commissionPaymentStatus = $this->commission['commissionPaymentStatus'];
+        if ($this->user()->hasPermissionTo('deal.commission.budget.write')) {
+            $dto->budget = $this->commission['budget'];
+            $dto->commissionPaymentStatus = $this->commission['commissionPaymentStatus'];
+        } else {
+            $dto->budget = $this->deal->commission->budget;
+            $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus;
+        }
+        return $dto;
+    }
 }

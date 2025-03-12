@@ -180,6 +180,15 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
             . $this->managerFilterRaw($filter)
             . $this->leaderFilterRaw($filter)
             . $this->profileTypeFilterRaw($filter)
-            . $this->issuedTypeFilterRaw($filter);
+            . $this->issuedTypeFilterRawByAgent($filter);
+    }
+
+    protected function issuedTypeFilterRawByAgent(FilterDTO $filter): string
+    {
+        if (!empty($filter->getIssuedTypes())) {
+            $types = $filter->getImplodeIssuedTypes();
+            return " AND 'AGENT' IN ($types) ";
+        }
+        return '';
     }
 }

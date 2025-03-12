@@ -310,16 +310,16 @@ class DealRepository extends AbstractRepository
     public function getStatistics(CrmDeal $deal): array
     {
         $timeSpentInSecondsResult = DB::select("SELECT
-                    SUM(EXTRACT(EPOCH FROM(
-                        (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END) - task_work_logs.started_at
-                    ))) AS time_spent_in_seconds
+                task_times.counted AS counted,
+                task_times.time_spent AS time_spent
                 FROM tasks
-                JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+                LEFT JOIN task_times ON task_times.task_id = tasks.id
                 WHERE taskable_type = ? AND taskable_id = ?", [CrmDeal::class, $deal->id]);
         return [
             'dayInWork' => $deal->created_at->diffInDays(($deal->paid_for ? $deal->paid_for : Carbon::now())),
             'numberOfNotes' => $deal->comments()->count(),
-            'timeSpent' => (new EstimateParser())->toString((float)($timeSpentInSecondsResult[0]->time_spent_in_seconds ?? 0))
+            'timeSpent' => (new EstimateParser())->toString((float)($timeSpentInSecondsResult[0]->time_spent ?? 0)),
+            'countedTimeSpent' => (new EstimateParser())->toString((float)($timeSpentInSecondsResult[0]->counted ?? 0))
         ];
     }
 }

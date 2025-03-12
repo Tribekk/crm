@@ -154,6 +154,12 @@
             {{ task.timeSpentString || '-' }}
           </div>
         </div>
+        <div class="col-span-1 text-gray-400">Учтённое время</div>
+        <div class="col-span-2">
+          <div class="inline-text w-full">
+            {{ task.countedTimeSpentString || '-' }}
+          </div>
+        </div>
         <template v-if="isFinished && $store.getters['user/hasPermission']('task.hasError')">
           <div class="col-span-1 text-gray-400">Отметка об ошибке</div>
           <div class="col-span-2">

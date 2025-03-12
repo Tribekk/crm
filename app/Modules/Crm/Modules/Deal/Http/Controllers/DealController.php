@@ -138,7 +138,6 @@ class DealController extends Controller
     ): JsonResponse
     {
         $task = $service->createTask($request->transform(), $deal);
-
         return ApiResponse::success(new ArrayBasedResource($repository->find($task->id)));
     }
 

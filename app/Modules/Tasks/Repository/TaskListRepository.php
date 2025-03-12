@@ -117,16 +117,13 @@ class TaskListRepository extends RawAbstract
                 authors.fio as "author.fio",
                 task_types.id as "type.id",
                 task_types.title as "type.title",
-                (
-                    SELECT SUM(EXTRACT(EPOCH FROM(
-                        (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END)
-                        - task_work_logs.started_at
-                    ))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
-                ) AS "timeSpentInSeconds",
+                task_times.time_spent AS "timeSpentInSeconds",
+                task_times.counted AS "countedTimeSpentInSeconds",
                 deals.title as "dealTitle",
                 companies.short_name as "companyTitle"
                 '
             )
+            ->leftJoin('task_times', 'task_times.task_id', '=', 'tasks.id')
             ->leftJoin('crm_deals as deals', 'deals.id', '=', 'tasks.taskable_id')
             ->leftJoin('crm_companies', 'crm_companies.id', '=', 'deals.company_id')
             ->leftJoin('entities as companies', 'companies.id', '=', 'crm_companies.entity_id')

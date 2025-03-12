@@ -17,7 +17,6 @@ use Ramsey\Uuid\Uuid;
  * @property Carbon   $started_at  Дата и время постановки на паузу
  * @property ?Carbon  $finished_at Дата и время снятия с паузы
  *
- * @property-read int $duration_in_minutes
  * @property-read User $user
  * @property-read Task $task
  */
@@ -41,15 +40,6 @@ class TaskPauseLog extends Model
     public function task(): BelongsTo
     {
         return $this->belongsTo(Task::class);
-    }
-
-    public function getDurationInMinutesAttribute(): int
-    {
-        if ($this->finished_at === null) {
-            return 0;
-        }
-
-        return $this->finished_at->diffInMinutes($this->started_at);
     }
 
     public function newUniqueId(): string

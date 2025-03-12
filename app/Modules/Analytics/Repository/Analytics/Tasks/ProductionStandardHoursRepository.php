@@ -16,9 +16,9 @@ class ProductionStandardHoursRepository
        SUM(tasks_lead_times.lead_time) AS lead_time
     FROM tasks
     LEFT JOIN (
-        SELECT tasks.id, SUM(EXTRACT(EPOCH FROM(task_work_logs.finished_at - task_work_logs.started_at))) AS lead_time
+        SELECT tasks.id, SUM(task_times.counted) AS lead_time
         FROM tasks
-                 JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+        JOIN task_times ON task_times.task_id = tasks.id
         GROUP BY tasks.id
     ) as tasks_lead_times ON tasks_lead_times.id = tasks.id
     WHERE tasks.status = 'FINISHED'

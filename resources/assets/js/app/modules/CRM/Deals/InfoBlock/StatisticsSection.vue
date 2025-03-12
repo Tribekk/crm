@@ -236,6 +236,10 @@
       <div class="col-span-2">
         {{ dealStatistics.timeSpent }}
       </div>
+      <div class="col-span-2 text-gray-400">Учтённое время работы</div>
+      <div class="col-span-2">
+        {{ dealStatistics.countedTimeSpent }}
+      </div>
     </div>
   </div>
 </template>

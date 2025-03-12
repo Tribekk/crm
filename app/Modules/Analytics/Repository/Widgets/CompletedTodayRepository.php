@@ -25,11 +25,9 @@ readonly class CompletedTodayRepository
                         SELECT COUNT(*) as count,
                                responsible_id,
                                responsible_curator_id,
-                               SUM(EXTRACT(EPOCH FROM(
-                                   (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END) - task_work_logs.started_at
-                               ))) AS time_spent_in_seconds
+                               SUM(task_times.counted) AS time_spent_in_seconds
                         FROM tasks
-                        LEFT JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+                        LEFT JOIN task_times ON task_times.task_id = tasks.id
                         WHERE tasks.finish_date >= :from
                           AND tasks.finish_date <= :to
                           AND status = 'FINISHED'
@@ -38,11 +36,9 @@ readonly class CompletedTodayRepository
                     stat as (
                         SELECT responsible_id,
                             responsible_curator_id,
-                            SUM(EXTRACT(EPOCH FROM(
-                                    (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END) - task_work_logs.started_at
-                                ))) AS time_spent_in_seconds
+                            SUM(task_times.counted) AS time_spent_in_seconds
                         FROM tasks
-                              LEFT JOIN task_work_logs ON task_work_logs.task_id = tasks.id
+                        LEFT JOIN task_times ON task_times.task_id = tasks.id
                         WHERE status != 'FINISHED'
                         GROUP BY responsible_id, responsible_curator_id
                     )

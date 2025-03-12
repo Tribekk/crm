@@ -157,6 +157,11 @@ export default {
           value: 'timeSpentString',
           map: task => task.timeSpentString
         },
+        countedTimeSpentString: {
+          label: 'Учтённое время',
+          value: 'countedTimeSpentString',
+          map: task => task.countedTimeSpentString
+        },
         notifications: {
           label: 'Уведомления',
           value: 'notifications',

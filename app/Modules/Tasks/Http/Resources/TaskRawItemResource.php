@@ -15,7 +15,9 @@ class TaskRawItemResource extends JsonResource
     {
         $resource = ArrayDotBasedConverter::convertItem($this->resource);
         $resource['timeSpentInSeconds'] = $this->timeSpentInSeconds($resource);
+        $resource['countedTimeSpentInSeconds'] = $this->countedTimeSpentInSeconds($resource);
         $resource['timeSpentString'] = $this->timeSpentString($resource);
+        $resource['countedTimeSpentString'] = $this->countedTimeSpentString($resource);
         // Просрочена ли задача по таймеру
         $resource['isOverdue'] = $this->isOverdue($resource);
         // Осталось мало времени для выполнения задачи по таймеру
@@ -40,12 +42,35 @@ class TaskRawItemResource extends JsonResource
      *
      * @return int|null
      */
+    private function countedTimeSpentInSeconds($resource): int|null
+    {
+        return empty($resource['countedTimeSpentInSeconds'] ?? null) ? (int)$resource['countedTimeSpentInSeconds'] : null;
+    }
+
+    /**
+     * @param $resource
+     *
+     * @return int|null
+     */
     private function timeSpentString($resource): int|null
     {
         if (empty($resource['timeSpentInSeconds'] ?? null)) {
             return null;
         }
         return (new EstimateParser())->toString($resource['timeSpentInSeconds']);
+    }
+
+    /**
+     * @param $resource
+     *
+     * @return int|null
+     */
+    private function countedTimeSpentString($resource): int|null
+    {
+        if (empty($resource['countedTimeSpentString'] ?? null)) {
+            return null;
+        }
+        return (new EstimateParser())->toString($resource['countedTimeSpentString']);
     }
 
     /**

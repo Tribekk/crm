@@ -12,7 +12,7 @@ use Illuminate\Http\UploadedFile;
  * @property-read array|null $prepareAttachments
  * @property-read string     $user_id
  *
- * @package App\Crm\Modules\Deal\Http\Requests\Deal
+ * @package App\Modules\Crm\Modules\Deal\Http\Requests\Deal
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */

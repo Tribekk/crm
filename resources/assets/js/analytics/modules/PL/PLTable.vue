@@ -42,7 +42,7 @@
         <td>{{ item.full_name }}</td>
         <td>{{ item.inn }}</td>
         <td>{{ item.product_type }}</td>
-        <td>{{ item.paid_for | dateFormat }}</td>
+        <td>{{ item.paid_for | dateTimeFilter }}</td>
         <td>{{ item.issued_type }}</td>
         <td>{{ item.profile_type }}</td>
         <td>{{ item.sum | priceFilter }}</td>
@@ -87,7 +87,7 @@
 </template>
 
 <script>
-import {dateFormat, numberFilter, priceFilter} from "@/js/api/filters/filters";
+import {dateFormat, dateTimeFilter, numberFilter, priceFilter} from "@/js/api/filters/filters";
 import {DealClientType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
@@ -129,6 +129,7 @@ export default {
     priceFilter,
     numberFilter,
     dateFormat,
+    dateTimeFilter,
     periodFilter(period) {
       const months = Object.values(MonthsEnum).map(m => m.title);
       return months[moment(period).format('M') - 1] + ', ' + moment(period).format('Y');

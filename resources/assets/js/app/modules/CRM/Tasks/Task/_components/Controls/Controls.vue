@@ -179,7 +179,11 @@ export default {
         &&this.isAuthor
     },
     canFinished() {
-      return (!this.useTimer || [TaskStatus.EXECUTING.id].includes(this.task.status))
+      if (!this.useTimer) {
+        return [TaskStatus.NEW.id, TaskStatus.READY.id].includes(this.task.status)
+          && this.isResponsible
+      }
+      return [TaskStatus.EXECUTING.id].includes(this.task.status)
           && this.isResponsible
     },
     canReturned() {

@@ -34,7 +34,7 @@ class TaskRawItemResource extends JsonResource
      */
     private function timeSpentInSeconds($resource): int|null
     {
-        return empty($resource['timeSpentInSeconds'] ?? null) ? (int)$resource['timeSpentInSeconds'] : null;
+        return !empty($resource['timeSpentInSeconds'] ?? null) ? (int)$resource['timeSpentInSeconds'] : null;
     }
 
     /**
@@ -44,7 +44,7 @@ class TaskRawItemResource extends JsonResource
      */
     private function countedTimeSpentInSeconds($resource): int|null
     {
-        return empty($resource['countedTimeSpentInSeconds'] ?? null) ? (int)$resource['countedTimeSpentInSeconds'] : null;
+        return !empty($resource['countedTimeSpentInSeconds'] ?? null) ? (int)$resource['countedTimeSpentInSeconds'] : null;
     }
 
     /**
@@ -52,7 +52,7 @@ class TaskRawItemResource extends JsonResource
      *
      * @return int|null
      */
-    private function timeSpentString($resource): int|null
+    private function timeSpentString($resource): string|null
     {
         if (empty($resource['timeSpentInSeconds'] ?? null)) {
             return null;
@@ -65,7 +65,7 @@ class TaskRawItemResource extends JsonResource
      *
      * @return int|null
      */
-    private function countedTimeSpentString($resource): int|null
+    private function countedTimeSpentString($resource): string|null
     {
         if (empty($resource['countedTimeSpentString'] ?? null)) {
             return null;

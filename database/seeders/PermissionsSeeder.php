@@ -22,6 +22,7 @@ class PermissionsSeeder extends Seeder
             ['data' => ['name' => 'deal.read', 'section' => 'Сделки'], 'hasAdmin' => true],
             ['data' => ['name' => 'deal.write', 'section' => 'Сделки'], 'hasAdmin' => true],
             ['data' => ['name' => 'deal.accessOnlyMyTask', 'section' => 'Сделки']],
+            ['data' => ['name' => 'deal.commission.budget.write', 'section' => 'Сделки']],
             ['data' => ['name' => 'company.read', 'section' => 'Компании'], 'hasAdmin' => true],
             ['data' => ['name' => 'company.write', 'section' => 'Компании'], 'hasAdmin' => true],
             ['data' => ['name' => 'company.contact.read', 'section' => 'Компании'], 'hasAdmin' => true],

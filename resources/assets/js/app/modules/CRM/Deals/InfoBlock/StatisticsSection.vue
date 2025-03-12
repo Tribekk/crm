@@ -199,7 +199,7 @@
         <yo-currency-input
           v-model="deal.commission.budget"
           @change="commissionOnChange"
-          :disabled="!isEditable"
+          :disabled="!isEditable || !$store.getters['user/hasPermission']('deal.commission.budget.write')"
         />
       </div>
       <div class="col-span-2 text-gray-400">Бюджет на компанию</div>
@@ -216,7 +216,7 @@
           format="DD.MM.YYYY"
           placeholder="дд.мм.гггг"
           position="right"
-          :disabled="!isEditable"
+          :disabled="!isEditable || !$store.getters['user/hasPermission']('deal.commission.budget.write')"
         />
       </div>
     </div>

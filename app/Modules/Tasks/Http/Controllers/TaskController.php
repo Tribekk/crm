@@ -37,7 +37,6 @@ class TaskController extends Controller
         /** @var User $user */
         $user = Auth::user();
         $service->markAsViewed($task, $user);
-
         return ApiResponse::success(new TaskRawResource($repository->find($task->id)));
     }
 

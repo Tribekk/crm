@@ -228,7 +228,7 @@ export default {
       return Object.values(UserTypeEnum).find(item => item.key === slug)?.title || '-';
     },
     getRoleTitle(role) {
-      return Object.values(this.roles).find(item => item.id === role)?.title || 'Не определена';
+      return Object.values(this.roles).find(item => item.id === role)?.name || 'Не определена';
     },
     clearFilter() {
       localStorage.removeItem('users.filter');

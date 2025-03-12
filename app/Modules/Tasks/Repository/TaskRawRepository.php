@@ -38,7 +38,12 @@ class TaskRawRepository extends RawAbstract
                     curator_users.fio as "curatorUser.fio",
                     task_types.id as "type.id",
                     task_types.title as "type.title",
-                    task_times.time_spent AS "timeSpentInSeconds",
+                    (
+                        SELECT SUM(EXTRACT(EPOCH FROM(
+                            (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END)
+                            - task_work_logs.started_at
+                        ))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
+                    ) AS "timeSpentInSeconds",
                     task_times.counted AS "countedTimeSpentInSeconds"
                 '
             )

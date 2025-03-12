@@ -64,7 +64,7 @@ export default {
     fio() {
       const users = this.options.reduce((b, a) => b.concat(a.users), [])
       const user = users.find(u => u.id === this.selected)
-      return user.fio ?? '-'
+      return user ? (user.fio ?? '-') : '-'
     },
   },
   data() {

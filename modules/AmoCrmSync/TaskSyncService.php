@@ -12,8 +12,11 @@ use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLog;
 use App\Modules\Tasks\Models\TaskWorkLog;
+use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\PlannedDateManager;
+use App\Modules\Tasks\Service\StateManager;
 use App\Modules\Tasks\Service\TaskActionService\TaskWorkLogService;
+use App\Modules\Tasks\Service\TaskStatusService;
 use App\Source\AmoCrm\AmoCrmSource;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -91,24 +94,37 @@ class TaskSyncService
 
     private function update(Task $task, TaskDto $dto): void
     {
-        if (
-            $task->status === TaskStatus::EXECUTING
-            && $dto->status === TaskStatus::FINISHED->value
-        ) {
-            $taskWorkLogService = new TaskWorkLogService(new TaskWorkLog());
-            if ($taskWorkLogService->finish($task, $task->responsibleUser)) {
-                $task->stackEvent(new TaskStatusChanged($task, $task->responsibleUser, 'Задача закрыта в AMO'));
-                PlannedDateManager::recalculate($task->responsible_id);
+        if ($task->status->value !== $dto->status) {
+            if ($dto->status === TaskStatus::READY->value) {
+                if ($task->status === TaskStatus::NEW) {
+                    $task->status = TaskStatus::READY;
+                    $task->save();
+                }
             }
-            $task->status = TaskStatus::FINISHED;
-            $task->save();
-            Log::channel('task-sync')->info('TASK FINISHED: ' . $task->id, [
-                'dto' => $dto
-            ]);
+            if ($dto->status === TaskStatus::FINISHED->value) {
+                $repository = new TaskRepository($task);
+                $service = new TaskStatusService($repository, new StateManager($repository));
+                if ($task->status === TaskStatus::EXECUTING) {
+                    $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
+                }
+                if ($task->status === TaskStatus::PAUSED || $task->status === TaskStatus::VERIFIED || $task->status === TaskStatus::READY) {
+                    $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
+                    $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
+                }
+                if ($task->status === TaskStatus::RETURNED || $task->status === TaskStatus::NEW) {
+                    $service->ready($task, $task->responsible_id);
+                    $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
+                    $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
+                }
+                if ($task->status === TaskStatus::CHECK) {
+                    $service->verified($task, $task->responsible_id);
+                    $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
+                    $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
+                }
+            }
         }
         if (
-            $task->status->value !== $dto->status
-            || $task->type_id !== $dto->type_id
+            $task->type_id !== $dto->type_id
             || $task->responsible_id !== $dto->responsible_id
             || $task->responsible_curator_id !== $dto->responsible_curator_id
             || $task->finish_date !== $dto->finish_date
@@ -116,12 +132,6 @@ class TaskSyncService
             || $task->estimate_in_minutes !== $dto->estimate_in_minutes
             || $task->amo_crm_updated_at !== $dto->amo_crm_updated_at
         ) {
-            if (
-                $task->status !== TaskStatus::EXECUTING
-                && $task->status !== TaskStatus::FINISHED
-            ) {
-                $task->status = $dto->status;
-            }
             $task->type_id = $dto->type_id;
             $task->title = $dto->title;
             $task->message = $dto->message;

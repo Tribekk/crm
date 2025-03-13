@@ -180,6 +180,7 @@ class TaskSyncService
         }
         if (
             $task->type_id !== $dto->type_id
+            || $task->responsible_date !== $dto->responsible_date
             || $task->responsible_curator_id !== $dto->responsible_curator_id
             || $task->finish_date !== $dto->finish_date
             || $task->updated_at !== $dto->updated_at

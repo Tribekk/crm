@@ -18,6 +18,9 @@ readonly class PlannedDateManager
      */
     public static function startLunch(Task $task): void
     {
+        if (empty($task->planned_finish_date)) {
+            return;
+        }
         $task->planned_finish_date = $task->planned_finish_date->clone()->addHour();
         $task->save();
     }
@@ -29,6 +32,9 @@ readonly class PlannedDateManager
      */
     public static function endLunch(Task $task): void
     {
+        if (empty($task->planned_finish_date)) {
+            return;
+        }
         $lunch = $task->responsibleUser->getLunchToday();
         if (!$lunch) {
             return;

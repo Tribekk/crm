@@ -9,10 +9,18 @@ use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskCheckLog;
 use App\Modules\Tasks\Models\TaskLog;
+use App\Modules\Tasks\Models\TaskLunchLog;
+use App\Modules\Tasks\Models\TaskPauseLog;
+use App\Modules\Tasks\Models\TaskWorkLog;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Modules\Tasks\Service\StateManager;
+use App\Modules\Tasks\Service\TaskActionService\TaskCheckLogService;
+use App\Modules\Tasks\Service\TaskActionService\TaskLunchLogService;
+use App\Modules\Tasks\Service\TaskActionService\TaskPauseLogService;
+use App\Modules\Tasks\Service\TaskActionService\TaskWorkLogService;
 use App\Modules\Tasks\Service\TaskStatusService;
 use App\Source\AmoCrm\AmoCrmSource;
 use Carbon\Carbon;
@@ -136,9 +144,42 @@ class TaskSyncService
                 ]);
             }
         }
+        if ($task->responsible_id !== $dto->responsible_id) {
+            $task->responsible_id = $dto->responsible_id;
+            if ($task->status === TaskStatus::EXECUTING) {
+                Log::channel('task-sync')
+                    ->info("TASK STATUS CHANGE (RESPONSIBLE) ({$task->status->value} => READY): " . $task->id);
+                (new TaskWorkLogService(new TaskWorkLog()))->finish($task, $task->responsible_id);
+                $task->status = TaskStatus::READY;
+                $task->save();
+            }
+            if ($task->status === TaskStatus::PAUSED) {
+                Log::channel('task-sync')
+                    ->info("TASK STATUS CHANGE (RESPONSIBLE) ({$task->status->value} => READY): " . $task->id);
+                (new TaskPauseLogService(new TaskPauseLog()))->finish($task, $task->responsible_id);
+                $task->status = TaskStatus::READY;
+                $task->save();
+            }
+            if ($task->status === TaskStatus::CHECK) {
+                Log::channel('task-sync')
+                    ->info("TASK STATUS CHANGE (RESPONSIBLE) ({$task->status->value} => READY): " . $task->id);
+                (new TaskCheckLogService(new TaskCheckLog()))->finish($task, $task->responsible_id);
+                $task->status = TaskStatus::READY;
+                $task->save();
+            }
+            if ($task->status === TaskStatus::LUNCH) {
+                Log::channel('task-sync')
+                    ->info("TASK STATUS CHANGE (RESPONSIBLE) ({$task->status->value} => READY): " . $task->id);
+                (new TaskLunchLogService(new TaskLunchLog()))->finish($task, $task->responsible_id);
+                $task->status = TaskStatus::READY;
+                $task->save();
+            }
+            $task->save();
+            Log::channel('task-sync')
+                ->info("TASK RESPONSIBLE CHANGE: " . $task->id);
+        }
         if (
             $task->type_id !== $dto->type_id
-            || $task->responsible_id !== $dto->responsible_id
             || $task->responsible_curator_id !== $dto->responsible_curator_id
             || $task->finish_date !== $dto->finish_date
             || $task->updated_at !== $dto->updated_at
@@ -150,7 +191,6 @@ class TaskSyncService
             $task->message = $dto->message;
             $task->author_id = $dto->author_id;
             $task->author_leader_id = $dto->author_leader_id;
-            $task->responsible_id = $dto->responsible_id;
             $task->responsible_curator_id = $dto->responsible_curator_id;
             $task->is_viewed_by_responsible_user = $dto->is_viewed_by_responsible_user;
             $task->is_viewed_by_author = $dto->is_viewed_by_author;

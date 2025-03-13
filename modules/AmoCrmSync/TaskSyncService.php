@@ -8,14 +8,11 @@ use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
-use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLog;
-use App\Modules\Tasks\Models\TaskWorkLog;
 use App\Modules\Tasks\Repository\TaskRepository;
-use App\Modules\Tasks\Service\PlannedDateManager;
+use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Modules\Tasks\Service\StateManager;
-use App\Modules\Tasks\Service\TaskActionService\TaskWorkLogService;
 use App\Modules\Tasks\Service\TaskStatusService;
 use App\Source\AmoCrm\AmoCrmSource;
 use Carbon\Carbon;
@@ -99,28 +96,44 @@ class TaskSyncService
                 if ($task->status === TaskStatus::NEW) {
                     $task->status = TaskStatus::READY;
                     $task->save();
+                    Log::channel('task-sync')
+                        ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
                 }
             }
-            if ($dto->status === TaskStatus::FINISHED->value) {
-                $repository = new TaskRepository($task);
-                $service = new TaskStatusService($repository, new StateManager($repository));
-                if ($task->status === TaskStatus::EXECUTING) {
-                    $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
+            try {
+                if ($dto->status === TaskStatus::FINISHED->value) {
+                    $repository = new TaskRepository($task);
+                    $service = new TaskStatusService($repository, new StateManager($repository));
+                    if ($task->status === TaskStatus::EXECUTING) {
+                        Log::channel('task-sync')
+                            ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
+                        $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
+                    }
+                    if ($task->status === TaskStatus::PAUSED || $task->status === TaskStatus::VERIFIED || $task->status === TaskStatus::READY) {
+                        Log::channel('task-sync')
+                            ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
+                        $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
+                        $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
+                    }
+                    if ($task->status === TaskStatus::RETURNED || $task->status === TaskStatus::NEW) {
+                        Log::channel('task-sync')
+                            ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
+                        $service->ready($task, $task->responsible_id);
+                        $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
+                        $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
+                    }
+                    if ($task->status === TaskStatus::CHECK) {
+                        Log::channel('task-sync')
+                            ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
+                        $service->verified($task, $task->responsible_id);
+                        $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
+                        $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
+                    }
                 }
-                if ($task->status === TaskStatus::PAUSED || $task->status === TaskStatus::VERIFIED || $task->status === TaskStatus::READY) {
-                    $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
-                    $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
-                }
-                if ($task->status === TaskStatus::RETURNED || $task->status === TaskStatus::NEW) {
-                    $service->ready($task, $task->responsible_id);
-                    $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
-                    $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
-                }
-                if ($task->status === TaskStatus::CHECK) {
-                    $service->verified($task, $task->responsible_id);
-                    $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
-                    $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
-                }
+            } catch (UnacceptableStatusException $exception) {
+                Log::channel('task-sync')->info('TASK STATUS CHANGE FAIL: ' . $task->id, [
+                    'exception' => $exception->getMessage()
+                ]);
             }
         }
         if (

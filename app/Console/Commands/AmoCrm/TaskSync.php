@@ -5,8 +5,6 @@ namespace App\Console\Commands\AmoCrm;
 use App\Models\Setting;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
-use Modules\AmoCrmSync\DeletedLeadSyncService;
-use Modules\AmoCrmSync\LeadSyncService;
 use Modules\AmoCrmSync\TaskSyncService;
 
 /**

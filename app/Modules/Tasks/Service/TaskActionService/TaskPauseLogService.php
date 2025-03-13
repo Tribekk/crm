@@ -11,7 +11,7 @@ readonly class TaskPauseLogService extends AbstractTaskActionLogService
     {
         /** @var TaskPauseLog $logRecord */
         $logRecord = $task->pauseLogs()
-            ->where('user_id', $userId)
+            // ->where('user_id', $userId)
             ->whereNull('finished_at')
             ->first();
         return $logRecord;

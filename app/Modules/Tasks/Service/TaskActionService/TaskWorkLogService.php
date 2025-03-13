@@ -11,7 +11,7 @@ readonly class TaskWorkLogService extends AbstractTaskActionLogService
     {
         /** @var TaskWorkLog $logRecord */
         $logRecord = $task->workLogs()
-            ->where('user_id', $userId)
+            // ->where('user_id', $userId)
             ->whereNull('finished_at')
             ->first();
         return $logRecord;

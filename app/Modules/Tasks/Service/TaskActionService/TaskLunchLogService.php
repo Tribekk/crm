@@ -11,7 +11,7 @@ readonly class TaskLunchLogService extends AbstractTaskActionLogService
     {
         /** @var TaskLunchLog $logRecord */
         $logRecord = $task->lunchLogs()
-            ->where('user_id', $userId)
+            // ->where('user_id', $userId)
             ->whereNull('finished_at')
             ->first();
         return $logRecord;

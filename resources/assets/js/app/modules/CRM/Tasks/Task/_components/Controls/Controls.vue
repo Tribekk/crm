@@ -9,7 +9,7 @@
             class="btn btn-primary btn-sm mr-2"
             @click="startTask"
           >
-            Старт
+            {{ (isLunch || isPause) ? 'Продолжить выполнение' : 'Старт' }}
           </button>
           <button
             v-if="canPaused"
@@ -18,6 +18,14 @@
             @click="pauseTask"
           >
             На паузу
+          </button>
+          <button
+            v-if="canLunch"
+            v-tooltip="{content:'Начало обеда'}"
+            class="btn btn-secondary btn-sm mr-2"
+            @click="lunchTask"
+          >
+            Обед
           </button>
           <button
             v-if="canCheck"
@@ -68,19 +76,26 @@
             Выполнить
           </button>
         </div>
+        <!-- Таймер исполнения задачи -->
         <div
-          v-if="task.status === TaskStatus.PAUSED.id || task.status === TaskStatus.EXECUTING.id"
+          v-if="isPause || isExecuting"
           :class="{
-            'text-gray-300': task.status === TaskStatus.PAUSED.id,
-            'text-success': task.status === TaskStatus.EXECUTING.id && !isOverdue && !isLittle,
-            'text-warning': task.status === TaskStatus.EXECUTING.id && isLittle,
-            'text-danger': task.status === TaskStatus.EXECUTING.id && isOverdue,
-            'font-bold': task.status === TaskStatus.EXECUTING.id,
+            'text-gray-300': isPause,
+            'text-success': isExecuting && !isOverdue && !isLittle,
+            'text-warning': isExecuting && isLittle,
+            'text-danger': isExecuting && isOverdue,
+            'font-bold': isExecuting,
           }"
           class="flex items-center gap-2"
         >
           <i class="pi pi-stopwatch"/>
           <p>{{ timeSpentInSeconds | stopwatch }}</p>
+        </div>
+        <!-- Таймер обеда -->
+        <div v-if="isLunch" class="flex items-center gap-2 text-warning font-bold">
+          Обед
+          <i class="pi pi-stopwatch"/>
+          <p>{{ restLunchInSeconds | stopwatch }}</p>
         </div>
       </div>
     </template>
@@ -137,6 +152,7 @@ export default {
   async created() {
     await this.loadTodayProductionCalendar()
     this.timeSpentInSeconds = this.task.timeSpentInSeconds
+    this.restLunchInSeconds = this.task.responsibleUser.restLunch
     this.tick()
   },
   filters: {
@@ -153,7 +169,7 @@ export default {
     },
     canExecuting() {
       return this.useTimer
-        && [TaskStatus.READY.id, TaskStatus.PAUSED.id, TaskStatus.VERIFIED.id].includes(this.task.status)
+        && [TaskStatus.READY.id, TaskStatus.PAUSED.id, TaskStatus.VERIFIED.id, TaskStatus.LUNCH.id].includes(this.task.status)
         && this.isResponsible
     },
     canPaused() {
@@ -165,6 +181,12 @@ export default {
       return this.useTimer
         && [TaskStatus.EXECUTING.id].includes(this.task.status)
         && this.isResponsible
+    },
+    canLunch() {
+      return this.useTimer
+        && [TaskStatus.EXECUTING.id].includes(this.task.status)
+        && this.isResponsible
+        && !this.task.responsibleUser.lunch
     },
     canCheck() {
       return this.task.status === TaskStatus.EXECUTING.id
@@ -189,6 +211,15 @@ export default {
     canReturned() {
       return [TaskStatus.EXECUTING.id, TaskStatus.PAUSED.id, TaskStatus.READY.id].includes(this.task.status)
         && this.isResponsible
+    },
+    isExecuting() {
+      return this.task.status === TaskStatus.EXECUTING.id
+    },
+    isLunch() {
+      return this.task.status === TaskStatus.LUNCH.id
+    },
+    isPause() {
+      return this.task.status === TaskStatus.PAUSED.id
     },
     isLittle() {
       if (this.isOverdue) {
@@ -220,6 +251,7 @@ export default {
       commentFileNames: [],
       targetStatus: null,
       timeSpentInSeconds: 0,
+      restLunchInSeconds: 0,
       isLock: false,
       productionCalendar: {
         type: null,
@@ -287,6 +319,15 @@ export default {
         this.$toast.error(response.data.message ?? 'Невозможно поставить на паузу')
       }).finally(() => this.isLock = false)
     },
+    lunchTask() {
+      if (this.isLock) return
+      this.isLock = true
+      TaskService.lunchTask(this.task.id).then(() => {
+        this.$emit('change')
+      }).catch((response) => {
+        this.$toast.error(response.data.message ?? 'Невозможно изменить статус')
+      }).finally(() => this.isLock = false)
+    },
     finishTask() {
       if (this.isLock) return
       this.isLock = true
@@ -333,6 +374,14 @@ export default {
       }).finally(() => this.isLock = false)
     },
     tick() {
+      if (this.task.status === TaskStatus.LUNCH.id) {
+        this.restLunchInSeconds--
+        if (this.restLunchInSeconds <= 0) {
+          this.$emit('change')
+        }
+        setTimeout(this.tick, 1000)
+        return;
+      }
       if (this.task.status !== TaskStatus.EXECUTING.id) {
         return;
       }
@@ -355,7 +404,10 @@ export default {
   watch: {
     'task.timeSpentInSeconds': function () {
       this.timeSpentInSeconds = this.task.timeSpentInSeconds;
-    }
+    },
+    'task.responsibleUser.restLunch': function () {
+      this.restLunchInSeconds = this.task.responsibleUser.restLunch;
+    },
   },
 }
 </script>

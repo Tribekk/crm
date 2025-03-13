@@ -83,7 +83,7 @@ readonly class TaskTimeSpentService
         $startOfDay = ProductionCalendarService::getStartOfWorkingDay($start);
         $endOfDay = $type === ProductionCalendarType::WORKING
             ? ProductionCalendarService::getEndOfWorkingDay($end)
-            : ProductionCalendarService::getEndOfShortWorkingDay($end);
+            : ProductionCalendarService::getEndOfShortingDay($end);
         if ($start > $endOfDay) {
             $intervals->push(new IntervalDto($start, $end, TimeSpentType::OUT));
             return $intervals;

@@ -111,6 +111,9 @@ export function timeDeviation(seconds) {
 export function stopwatch(seconds) {
   if (!seconds || seconds === 0) return '00:00';
 
+  const isNegative = seconds < 0;
+  seconds = seconds < 0 ? seconds * -1 : seconds;
+
   const days = Math.floor(seconds / (24 * 60 * 60));
   const hours = Math.floor((seconds - (days * 24 * 60 * 60)) / (60 * 60));
   const minutes = Math.floor((seconds - (days * 24 * 60 * 60) - (hours * 60 * 60)) / (60));
@@ -118,10 +121,10 @@ export function stopwatch(seconds) {
 
   const partials = [
     days ? `${days}д ` : null,
-    hours ? (`0${hours}`.slice(-2) + ':') : null,
+    `0${hours}`.slice(-2) + ':',
     `0${minutes}`.slice(-2) + ':',
     `0${seconds}`.slice(-2)
   ].filter(item => !!item);
 
-  return partials.join('');
+  return (isNegative ? '-' : '') + partials.join('');
 }

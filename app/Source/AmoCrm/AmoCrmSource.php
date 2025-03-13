@@ -337,6 +337,21 @@ class AmoCrmSource
     }
 
     /**
+     * Получить лиды
+     *
+     * @param array|null $query
+     *
+     * @return mixed
+     */
+    public function getTasks(?array $query = []): mixed
+    {
+        return $this->sendGetRequests(
+            '/api/v4/tasks',
+            $query
+        );
+    }
+
+    /**
      * @param int $companyId
      *
      * @return array

@@ -131,7 +131,15 @@ return [
             'driver' => 'daily',
             'path' => storage_path('logs/lead-sync.log'),
             'level' => env('LOG_LEVEL', 'debug'),
-            'days' => 7,
+            'days' => 5,
+            'replace_placeholders' => true,
+        ],
+
+        'task-sync' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/task-sync.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => 5,
             'replace_placeholders' => true,
         ],
 

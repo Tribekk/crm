@@ -2,26 +2,42 @@
 
 namespace App\Modules\Tasks\Service;
 
+use App\Jobs\Task\StartAfterLunchJob;
 use App\Models\User;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskCheckLog;
+use App\Modules\Tasks\Models\TaskLunchLog;
+use App\Modules\Tasks\Models\TaskPauseLog;
+use App\Modules\Tasks\Models\TaskWorkLog;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
+use App\Modules\Tasks\Service\TaskActionService\TaskCheckLogService;
+use App\Modules\Tasks\Service\TaskActionService\TaskLunchLogService;
+use App\Modules\Tasks\Service\TaskActionService\TaskPauseLogService;
+use App\Modules\Tasks\Service\TaskActionService\TaskWorkLogService;
 use App\Modules\Tasks\Service\TimeSpent\TaskTimeSpentService;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 readonly class TaskStatusService
 {
+    private TaskWorkLogService $taskWorkLogService;
+    private TaskPauseLogService $taskPauseLogService;
+    private TaskCheckLogService $taskCheckLogService;
+    private TaskLunchLogService $taskLunchLogService;
     public function __construct(
         private TaskRepository     $taskRepository,
-        private StateManager       $stateManager,
-        private TaskWorkLogService $taskWorkLogService,
-        private TaskPauseLogService $taskPauseLogService,
-        private TaskCheckLogService $taskCheckLogService,
+        private StateManager       $stateManager
     )
     {
+        $this->taskWorkLogService = new TaskWorkLogService(new TaskWorkLog());
+        $this->taskPauseLogService = new TaskPauseLogService(new TaskPauseLog());
+        $this->taskCheckLogService = new TaskCheckLogService(new TaskCheckLog());
+        $this->taskLunchLogService = new TaskLunchLogService(new TaskLunchLog());
     }
 
     /**
@@ -74,6 +90,14 @@ readonly class TaskStatusService
                 throw new UnacceptableStatusException('Не удалось найти запись о постановки задачи на паузу');
             }
         } elseif ($task->status === TaskStatus::READY) {
+            PlannedDateManager::recalculate($task->responsible_id);
+        } elseif ($task->status === TaskStatus::LUNCH) {
+            if (!$this->taskLunchLogService->finish($task, $userId)) {
+                Log::channel('task-actions')
+                    ->error('Не удалось найти запись о начале обеда: ' . $task->id);
+                throw new UnacceptableStatusException('Не удалось найти запись о начале обеда');
+            }
+            PlannedDateManager::endLunch($task);
             PlannedDateManager::recalculate($task->responsible_id);
         }
         $this->stateManager->start($task);
@@ -150,6 +174,45 @@ readonly class TaskStatusService
         DB::commit();
         Log::channel('task-actions')
             ->debug('Успешная статуса на "Пауза": ' . $task->id);
+        NotificationManager::send($task);
+    }
+
+    /**
+     * Обед.
+     *
+     * @param Task        $task
+     * @param string      $userId
+     *
+     * @return void
+     * @throws UnacceptableStatusException
+     */
+    public function lunch(Task $task, string $userId): void
+    {
+        DB::beginTransaction();
+        Log::channel('task-actions')
+            ->debug('Смена статуса на "Обед": ' . $task->id);
+        $this->stateManager->lunch($task);
+        if (!$this->taskWorkLogService->finish($task, $userId)) {
+            Log::channel('task-actions')
+                ->error('Не удалось найти запись о старте задачи: ' . $task->id);
+            throw new UnacceptableStatusException('Не удалось найти запись о старте задачи');
+        }
+        if (!$this->taskLunchLogService->start($task, $userId)) {
+            Log::channel('task-actions')
+                ->error('Не удалось сделать запись о начале обеда: ' . $task->id);
+            throw new UnacceptableStatusException('Не удалось сделать запись о начале обеда');
+        }
+        $task->stackEvent(new TaskStatusChanged($task, $userId));
+        PlannedDateManager::startLunch($task);
+        PlannedDateManager::recalculate($task->responsible_id);
+        (new TaskTimeSpentService($task))->calculate();
+        DB::commit();
+        Log::channel('task-actions')
+            ->debug('Успешная статуса на "Обед": ' . $task->id);
+        // Автоматическое возвращение с обеда
+        $job = (new StartAfterLunchJob($task))
+            ->delay(Carbon::now()->addSeconds(Config::get('work-process.lunch-duration')));
+        dispatch($job);
         NotificationManager::send($task);
     }
 

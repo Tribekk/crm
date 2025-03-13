@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Jobs\Task\StartAfterLunchJob;
 use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Service\TimeSpent\TaskTimeSpentService;
 use Illuminate\Console\Command;
 
 class Test extends Command
@@ -20,11 +20,12 @@ class Test extends Command
      */
     public function handle(): void
     {
-        $id = '9e65f130-2cd3-4823-a447-81ee23112b8e';
+        $id = '9e6baf59-0d86-43f5-9304-1dd30de7a3f2';
         /** @var Task $task */
         $task = Task::find($id);
-        $service = new TaskTimeSpentService($task);
-        $service->calculate();
-        dd($service->get());
+        StartAfterLunchJob::dispatch($task);
+//        $job = (new StartAfterLunchJob($task))
+//            ->delay(Carbon::now()->addSeconds(Config::get('work-process.lunch-duration')));
+//        dispatch($job);
     }
 }

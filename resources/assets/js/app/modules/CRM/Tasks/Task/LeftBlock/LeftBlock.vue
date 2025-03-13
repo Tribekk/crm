@@ -55,14 +55,14 @@
         </div>
         <div class="col-span-3"></div>
         <div
-          v-if="$store.getters['user/hasPermission']('task.useTimer')"
+          v-if="task.responsibleUser.useTimer"
           :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}"
           class="col-span-1"
         >
           Оценка
         </div>
         <div
-          v-if="$store.getters['user/hasPermission']('task.useTimer')"
+          v-if="task.responsibleUser.useTimer"
           class="col-span-2"
         >
           <div class="w-full border-b-0">

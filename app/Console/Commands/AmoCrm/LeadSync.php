@@ -28,7 +28,7 @@ class LeadSync extends Command
      *
      * @var string
      */
-    protected $description = 'Синхронизация лидов, компаний и задач с АМО СРМ';
+    protected $description = 'Синхронизация лидов, компаний с АМО СРМ';
 
     /**
      * Execute the console command.

@@ -11,6 +11,7 @@ use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLog;
+use App\Modules\Tasks\Models\TaskWorkLog;
 use App\Modules\Tasks\Service\PlannedDateManager;
 use App\Modules\Tasks\Service\TaskActionService\TaskWorkLogService;
 use App\Source\AmoCrm\AmoCrmSource;
@@ -70,7 +71,7 @@ class LeadTaskSyncService
             $task->status === TaskStatus::EXECUTING
             && $dto->status === TaskStatus::FINISHED->value
         ) {
-            $taskWorkLogService = new TaskWorkLogService();
+            $taskWorkLogService = new TaskWorkLogService(new TaskWorkLog());
             if ($taskWorkLogService->finish($task, $task->responsibleUser)) {
                 $task->stackEvent(new TaskStatusChanged($task, $task->responsibleUser, 'Задача закрыта в AMO'));
                 PlannedDateManager::recalculate($task->responsible_id);

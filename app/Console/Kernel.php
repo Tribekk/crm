@@ -18,17 +18,22 @@ class Kernel extends ConsoleKernel
                 ->everyFiveMinutes()
                 ->weekdays()
                 ->between('8:00', '20:00');
+            $schedule->command('amo-crm-task-sync')
+                ->withoutOverlapping()
+                ->everyFiveMinutes()
+                ->weekdays()
+                ->between('8:00', '20:00');
             $schedule->command('bp-gr-ru-import')
                 ->withoutOverlapping()
                 ->hourly()
                 ->weekdays()
                 ->between('8:00', '20:00');
         } else {
-            $schedule->command('amo-crm-lead-sync')
-                ->withoutOverlapping()
-                ->hourly()
-                ->weekdays()
-                ->between('8:00', '20:00');
+//            $schedule->command('amo-crm-lead-sync')
+//                ->withoutOverlapping()
+//                ->hourly()
+//                ->weekdays()
+//                ->between('8:00', '20:00');
         }
         // Генерация таблицы с месячной нормой
         $schedule->command('user-production-rate')

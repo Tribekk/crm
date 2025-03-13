@@ -72,7 +72,7 @@ class LeadSyncService
                 . ', страница ' . $page . ': '
                 . $leads->count()
             );
-            $this->parseLeads(collect($response->_embedded->leads ?? []));
+            $this->parseLeads($leads);
             $page += 1;
         } while ($leads->count() >= 250);
     }
@@ -108,7 +108,7 @@ class LeadSyncService
                     continue;
                 }
                 (new LeadCommentSyncService($dto->amo_crm_id))->start();
-                (new LeadTaskSyncService($dto->amo_crm_id))->start();
+                // (new LeadTaskSyncService($dto->amo_crm_id))->start();
                 continue;
             }
 
@@ -153,7 +153,7 @@ class LeadSyncService
 //            LeadCommentSyncJob::dispatch($dto);
 //            LeadTaskSyncJob::dispatch($dto);
             (new LeadCommentSyncService($dto->amo_crm_id))->start();
-            (new LeadTaskSyncService($dto->amo_crm_id))->start();
+            // (new LeadTaskSyncService($dto->amo_crm_id))->start();
         }
     }
 

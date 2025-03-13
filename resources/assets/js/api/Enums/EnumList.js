@@ -104,6 +104,7 @@ class TaskStatus extends AbstractEnum {
   static READY = new TaskStatus('READY', 'Готова к работе');
   static EXECUTING = new TaskStatus('EXECUTING', 'В работе', 'В работу');
   static PAUSED = new TaskStatus('PAUSED', 'Пауза', 'На паузу');
+  static LUNCH = new TaskStatus('LUNCH', 'Обед', 'Обед');
   static RETURNED = new TaskStatus('RETURNED', 'Возврат', 'Вернуть');
   static CHECK = new TaskStatus('CHECK', 'На проверке');
   static VERIFIED = new TaskStatus('VERIFIED', 'Проверена');

@@ -6,13 +6,10 @@ use App\Modules\Personnel\Enums\ProductionCalendarType;
 use App\Modules\Personnel\Http\Repository\ProductionCalendarRepository;
 use App\Modules\Personnel\Models\ProductionCalendar;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Config;
 
 class ProductionCalendarService
 {
-    private const START_OF_WORKING_DAY = 9;
-    private const END_OF_WORKING_DAY = 18;
-    private const END_OF_SHORT_WORKING_DAY = 17;
-
     /**
      * Количество рабочих дней за период
      *
@@ -74,16 +71,6 @@ class ProductionCalendarService
     }
 
     /**
-     * Час начала рабочего дня
-     *
-     * @return int
-     */
-    public static function getStartOfWorkingDayHour(): int
-    {
-        return self::START_OF_WORKING_DAY;
-    }
-
-    /**
      * Начало рабочего дня
      *
      * @param Carbon|null $date
@@ -96,19 +83,9 @@ class ProductionCalendarService
             $date = Carbon::now();
         }
         return $date->clone()
-            ->setHour(self::getStartOfWorkingDayHour())
+            ->setHour(Config::get('work-process.start-working-day'))
             ->setMinute(0)
             ->setSecond(0);
-    }
-
-    /**
-     * Час окончания рабочего дня
-     *
-     * @return int
-     */
-    public static function getEndOfWorkingDayHour(): int
-    {
-        return self::END_OF_WORKING_DAY;
     }
 
     /**
@@ -124,19 +101,9 @@ class ProductionCalendarService
             $date = Carbon::now();
         }
         return $date->clone()
-            ->setHour(self::getEndOfWorkingDayHour())
+            ->setHour(Config::get('work-process.end-working-day'))
             ->setMinute(0)
             ->setSecond(0);
-    }
-
-    /**
-     * Час окончания сокращенного рабочего дня
-     *
-     * @return int
-     */
-    public static function getEndOfShortWorkingDayHour(): int
-    {
-        return self::END_OF_SHORT_WORKING_DAY;
     }
 
     /**
@@ -146,13 +113,13 @@ class ProductionCalendarService
      *
      * @return Carbon
      */
-    public static function getEndOfShortWorkingDay(Carbon|null $date = null): Carbon
+    public static function getEndOfShortingDay(Carbon|null $date = null): Carbon
     {
         if (is_null($date)) {
             $date = Carbon::now();
         }
         return $date->clone()
-            ->setHour(self::getEndOfShortWorkingDayHour())
+            ->setHour(Config::get('work-process.end-shorting-day'))
             ->setMinute(0)
             ->setSecond(0);
     }
@@ -224,6 +191,6 @@ class ProductionCalendarService
     private static function isShortDayTimeOf(Carbon $date): bool
     {
         return $date < self::getStartOfWorkingDay($date)
-            || $date > self::getEndOfShortWorkingDay($date);
+            || $date > self::getEndOfShortingDay($date);
     }
 }

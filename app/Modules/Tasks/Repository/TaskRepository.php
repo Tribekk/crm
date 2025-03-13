@@ -11,8 +11,10 @@ use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleD
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskLunchLog;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Repository\BaseAbstract;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -123,6 +125,18 @@ class TaskRepository extends BaseAbstract
     {
         return $this->query->where('responsible_id', $responsibleId)
             ->where('status', TaskStatus::EXECUTING)
+            ->first();
+    }
+
+    /**
+     * @param string $responsibleId
+     *
+     * @return mixed
+     */
+    public function getLunchTaskByResponsible(string $responsibleId): mixed
+    {
+        return $this->query->where('responsible_id', $responsibleId)
+            ->where('status', TaskStatus::LUNCH)
             ->first();
     }
 

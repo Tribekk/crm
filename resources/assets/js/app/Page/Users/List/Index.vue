@@ -103,6 +103,13 @@
                 <button class="btn ml-1 btn-outline-secondary" @click="toggleBlocked(user)">
                   {{ user.blocked ? 'Разблокировать' : 'Заблокировать' }}
                 </button>
+                <button
+                  v-if="$store.getters['user/hasPermission']('user.auth')"
+                  class="btn ml-1 btn-outline-secondary"
+                  @click.prevent="getUserToken(user.id)"
+                >
+                  <i class="pi pi-link" />
+                </button>
               </div>
             </td>
           </tr>
@@ -233,6 +240,12 @@ export default {
     clearFilter() {
       localStorage.removeItem('users.filter');
       this.$refs.userFilterBlock.clearFilter();
+    },
+    async getUserToken(userId) {
+      ApiUserService.getUserToken(userId).then(response => {
+        this.$clipboard(window.location.origin + '/auth/token/' + response.hash)
+        this.$toast.success('Ссылка скопирована!')
+      })
     },
   },
 

@@ -59,6 +59,19 @@ class TaskStatusController extends Controller
         return ApiResponse::success();
     }
 
+    /**
+     * Обед
+     *
+     * @param TaskActionRequest $request
+     *
+     * @return JsonResponse
+     * @throws UnacceptableStatusException
+     */
+    public function lunch(TaskActionRequest $request): JsonResponse
+    {
+        $this->service->lunch($request->getTask(), $request->getUserId());
+        return ApiResponse::success();
+    }
 
     /**
      * Завершена

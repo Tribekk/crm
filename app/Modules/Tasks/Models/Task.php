@@ -53,15 +53,15 @@ use Illuminate\Support\Collection;
  * @property ?integer                     $amo_crm_id                   ИД задачи в АМО СРМ
  * @property ?Carbon                      $amo_crm_updated_at           Дата обновления из АМО СРМ
  *
- * @property-read User                    $author
- * @property-read User                    $responsibleUser
- * @property-read User                    $responsibleCuratorUser
- * @property-read TaskType                $type
- * @property-read Model                   $taskable
- * @property-read Collection<TaskLog>     $logs
- * @property-read Collection<CrmComment>  $comments
- * @property-read Collection<TaskWorkLog> $workLogs
- * @property-read TaskTime                $times
+ * @property-read User                      $author
+ * @property-read User                      $responsibleUser
+ * @property-read User                      $responsibleCuratorUser
+ * @property-read TaskType                  $type
+ * @property-read Model                     $taskable
+ * @property-read Collection<TaskLog>       $logs
+ * @property-read Collection<CrmComment>    $comments
+ * @property-read Collection<TaskWorkLog>   $workLogs
+ * @property-read TaskTime                  $times
  */
 class Task extends Model implements HistoryRecordInterface
 {
@@ -75,7 +75,9 @@ class Task extends Model implements HistoryRecordInterface
         'status' => TaskStatus::class,
         'planned_date' => 'datetime',
         'finish_date' => 'datetime',
+        'planned_finish_date' => 'datetime',
         'start_date' => 'datetime',
+        'planned_start_date' => 'datetime',
         'responsible_date' => 'datetime',
         'user_chain' => 'array',
         'has_error' => 'bool',
@@ -153,14 +155,19 @@ class Task extends Model implements HistoryRecordInterface
         return $this->hasMany(TaskWorkLog::class);
     }
 
-    public function pauseLog(): HasMany
+    public function pauseLogs(): HasMany
     {
         return $this->hasMany(TaskPauseLog::class);
     }
 
-    public function checkLog(): HasMany
+    public function checkLogs(): HasMany
     {
         return $this->hasMany(TaskCheckLog::class);
+    }
+
+    public function lunchLogs(): HasMany
+    {
+        return $this->hasMany(TaskLunchLog::class);
     }
 
     public function lastUserIdInChain(): string

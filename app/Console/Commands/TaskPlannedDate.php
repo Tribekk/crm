@@ -7,6 +7,7 @@ use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 
 class TaskPlannedDate extends Command
@@ -162,11 +163,13 @@ class TaskPlannedDate extends Command
      */
     private function checkWorkingHours(Carbon $date): Carbon
     {
-        $maxDate = $date->clone()->setHour(ProductionCalendarService::getEndOfWorkingDayHour())->setMinute(0)->setSecond(0);
+        $maxDate = $date->clone()->setHour(Config::get('work-process.end-working-day'))
+            ->setMinute(0)
+            ->setSecond(0);
         if ($date > $maxDate) {
             $seconds = $date->diffInSeconds($maxDate);
             $date->addDay()
-                ->setHour(ProductionCalendarService::getStartOfWorkingDayHour())
+                ->setHour(Config::get('work-process.start-working-day'))
                 ->setMinute(0)
                 ->setSecond(0)
                 ->addSeconds($seconds);

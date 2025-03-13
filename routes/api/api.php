@@ -113,6 +113,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::post('ready', [TaskStatusController::class, 'ready'])->name('ready');
             Route::post('start', [TaskStatusController::class, 'start'])->name('start');
             Route::post('pause', [TaskStatusController::class, 'pause'])->name('pause');
+            Route::post('lunch', [TaskStatusController::class, 'lunch'])->name('lunch');
             Route::post('finish', [TaskStatusController::class, 'finish'])->name('finish');
             Route::post('return', [TaskStatusController::class, 'return'])->name('return');
             Route::post('not-relevant', [TaskStatusController::class, 'notRelevant'])->name('not-relevant');

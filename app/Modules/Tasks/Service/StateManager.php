@@ -5,8 +5,10 @@ namespace App\Modules\Tasks\Service;
 use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskPauseLog;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 
 readonly class StateManager
@@ -37,8 +39,9 @@ readonly class StateManager
     public function start(Task $task): Task
     {
         $status = TaskStatus::EXECUTING;
-        return $this->assertStatus($task, $status, TaskStatus::READY, TaskStatus::PAUSED, TaskStatus::VERIFIED)
+        return $this->assertStatus($task, $status, TaskStatus::READY, TaskStatus::LUNCH, TaskStatus::PAUSED, TaskStatus::VERIFIED)
             ->checkSingleExecuting($task)
+            ->checkLunchTask($task)
             ->updateStatus($task, $status);
     }
 
@@ -53,6 +56,20 @@ readonly class StateManager
         $status = TaskStatus::PAUSED;
         return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
             ->checkDayOff($task)
+            ->updateStatus($task, $status);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    public function lunch(Task $task): Task
+    {
+        $status = TaskStatus::LUNCH;
+        return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
+            ->checkSingleLunch($task)
             ->updateStatus($task, $status);
     }
 
@@ -168,6 +185,34 @@ readonly class StateManager
     {
         if ($this->repository->getExecutingTaskByResponsible($task->responsible_id)) {
             throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. в работе находится другая задача');
+        }
+        return $this;
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return $this
+     * @throws UnacceptableStatusException
+     */
+    private function checkLunchTask(Task $task): static
+    {
+        if ($this->repository->getLunchTaskByResponsible($task->responsible_id)) {
+            throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. необходимо завершить задачу в статусе "Обед"');
+        }
+        return $this;
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return $this
+     * @throws UnacceptableStatusException
+     */
+    private function checkSingleLunch(Task $task): static
+    {
+        if ($task->responsibleUser->getLunchToday()) {
+            throw new UnacceptableStatusException('Вы уже использовали обед сегодня');
         }
         return $this;
     }

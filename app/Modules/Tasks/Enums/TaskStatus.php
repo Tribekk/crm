@@ -25,6 +25,9 @@ enum TaskStatus: string implements HasTitle, HasPlainValues, HasExtensions
     /** На паузе */
     case PAUSED = 'PAUSED';
 
+    /** Обед */
+    case LUNCH = 'LUNCH';
+
     /** Возвращена */
     case RETURNED = 'RETURNED';
 
@@ -47,6 +50,7 @@ enum TaskStatus: string implements HasTitle, HasPlainValues, HasExtensions
             TaskStatus::READY => 'Готова к работе',
             TaskStatus::EXECUTING => 'В работе',
             TaskStatus::PAUSED => 'Пауза',
+            TaskStatus::LUNCH => 'Обед',
             TaskStatus::RETURNED => 'Возврат',
             TaskStatus::CHECK => 'На проверке',
             TaskStatus::VERIFIED => 'Проверена',
@@ -58,7 +62,7 @@ enum TaskStatus: string implements HasTitle, HasPlainValues, HasExtensions
     public function getColor(): string
     {
         return match ($this) {
-            TaskStatus::NEW, TaskStatus::PAUSED, TaskStatus::NOT_RELEVANT => 'gray',
+            TaskStatus::NEW, TaskStatus::PAUSED, TaskStatus::LUNCH, TaskStatus::NOT_RELEVANT => 'gray',
             TaskStatus::READY, TaskStatus::VERIFIED => 'yellow',
             TaskStatus::EXECUTING => 'blue',
             TaskStatus::RETURNED, TaskStatus::CHECK => 'orange',

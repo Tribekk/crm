@@ -1,21 +1,23 @@
 <?php
 
-namespace App\Modules\Tasks\Service;
+namespace App\Modules\Tasks\Service\TaskActionService;
 
 use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Models\TaskCheckLog;
+use App\Modules\Tasks\Models\TaskActionLog;
 
-class TaskCheckLogService
+abstract readonly class AbstractTaskActionLogService
 {
-    public function start(Task $task, string $userId): TaskCheckLog
+    public function __construct(private TaskActionLog $model)
     {
-        $log = new TaskCheckLog();
+    }
 
+    public function start(Task $task, string $userId): TaskActionLog
+    {
+        $log = new $this->model();
         $log->started_at = now();
         $log->task_id = $task->id;
         $log->user_id = $userId;
         $log->save();
-
         return $log;
     }
 
@@ -30,13 +32,5 @@ class TaskCheckLogService
         return true;
     }
 
-    public function getActiveRecord(Task $task, string $userId): ?TaskCheckLog
-    {
-        /** @var TaskCheckLog $logRecord */
-        $logRecord = $task->checkLog()
-            ->whereNull('finished_at')
-            ->first();
-
-        return $logRecord;
-    }
+    abstract public function getActiveRecord(Task $task, string $userId): ?TaskActionLog;
 }

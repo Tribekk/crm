@@ -7,9 +7,11 @@ use App\Helper\FormatterHelper;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Tasks\Models\TaskLunchLog;
 use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Config;
 
 class TaskRawResource extends JsonResource
 {
@@ -39,6 +41,8 @@ class TaskRawResource extends JsonResource
 
         $resource['message'] = FormatterHelper::prepareHtmlText($resource['message'] ?? null);
         $resource['target'] = $this->getTarget($resource['target']);
+
+        $resource['responsibleUser'] = $this->getResponsibleUser($resource['responsibleUser']);
 
         return $resource;
     }
@@ -72,6 +76,28 @@ class TaskRawResource extends JsonResource
         }
         return array_merge($target, [
             'title' => $target['id']
+        ]);
+    }
+
+    /**
+     * @param $responsibleUser
+     *
+     * @return TaskLunchLog[]|array|bool[]|null[]
+     */
+    private function getResponsibleUser($responsibleUser): array
+    {
+        /** @var User $user */
+        $user = User::find($responsibleUser['id']);
+        if (!$user) {
+            return $responsibleUser;
+        }
+        $lunch = $user->getLunchToday();
+        return array_merge($responsibleUser, [
+            'lunch' => $lunch,
+            'restLunch' => ($lunch && !$lunch->finished_at)
+                ? Config::get('work-process.lunch-duration') - $lunch->inSeconds()
+                : null,
+            'useTimer' => $user->hasPermissionTo('task.useTimer'),
         ]);
     }
 }

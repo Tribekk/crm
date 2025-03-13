@@ -35,7 +35,7 @@ class ProductionCalendarController extends Controller
             'type' => $type,
             'start' => ProductionCalendarService::getStartOfWorkingDay(),
             'end' => $type === ProductionCalendarType::SHORT
-                ? ProductionCalendarService::getEndOfShortWorkingDay()
+                ? ProductionCalendarService::getEndOfShortingDay()
                 : ProductionCalendarService::getEndOfWorkingDay()
         ]);
     }

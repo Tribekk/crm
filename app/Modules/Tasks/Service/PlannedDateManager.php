@@ -5,10 +5,39 @@ namespace App\Modules\Tasks\Service;
 use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Repository\TaskRepository;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Config;
 
 readonly class PlannedDateManager
 {
+    /**
+     * @param Task $task
+     *
+     * @return void
+     */
+    public static function startLunch(Task $task): void
+    {
+        $task->planned_finish_date = $task->planned_finish_date->clone()->addHour();
+        $task->save();
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return void
+     */
+    public static function endLunch(Task $task): void
+    {
+        $lunch = $task->responsibleUser->getLunchToday();
+        if (!$lunch) {
+            return;
+        }
+        $duration = min(Config::get('work-process.lunch-duration'), $lunch->inSeconds());
+        $task->planned_finish_date = $task->planned_finish_date->clone()->addHours(-1)->addSeconds($duration);
+        $task->save();
+    }
+
     /**
      * Пересчитать актуальные задачи для исполнителя
      *
@@ -19,11 +48,11 @@ readonly class PlannedDateManager
     public static function recalculate(string $responsibleId): void
     {
         /** @var Task $currentTask */
-        $currentTask = Task::where('status', TaskStatus::EXECUTING)
+        $currentTask = Task::whereIn('status', [TaskStatus::EXECUTING, TaskStatus::LUNCH])
             ->where('responsible_id', $responsibleId)
             ->first();
         $previous = ($currentTask->planned_finish_date ?? null)
-            ? Carbon::parse($currentTask->planned_finish_date)
+            ? $currentTask->planned_finish_date
             : Carbon::now();
 
         $query = Task::query()->whereIn('status', [TaskStatus::READY, TaskStatus::VERIFIED, TaskStatus::PAUSED])
@@ -65,11 +94,13 @@ readonly class PlannedDateManager
      */
     private static function checkWorkingHours(Carbon $date): Carbon
     {
-        $maxDate = $date->clone()->setHour(ProductionCalendarService::getEndOfWorkingDayHour())->setMinute(0)->setSecond(0);
+        $maxDate = $date->clone()->setHour(Config::get('work-process.end-working-day'))
+            ->setMinute(0)
+            ->setSecond(0);
         if ($date > $maxDate) {
             $seconds = $date->diffInSeconds($maxDate);
             $date->addDay()
-                ->setHour(ProductionCalendarService::getStartOfWorkingDayHour())
+                ->setHour(Config::get('work-process.start-working-day'))
                 ->setMinute(0)
                 ->setSecond(0)
                 ->addSeconds($seconds);

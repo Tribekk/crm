@@ -12,7 +12,7 @@ use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLog;
 use App\Modules\Tasks\Service\PlannedDateManager;
-use App\Modules\Tasks\Service\TaskWorkLogService;
+use App\Modules\Tasks\Service\TaskActionService\TaskWorkLogService;
 use App\Source\AmoCrm\AmoCrmSource;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;

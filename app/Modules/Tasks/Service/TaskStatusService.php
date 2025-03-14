@@ -101,7 +101,7 @@ readonly class TaskStatusService
             PlannedDateManager::recalculate($task->responsible_id);
         }
         $this->stateManager->start($task);
-        if (!$this->taskWorkLogService->start($task, $userId)) {
+        if ($task->status !== TaskStatus::VERIFIED && !$this->taskWorkLogService->start($task, $userId)) {
             Log::channel('task-actions')
                 ->error('Не удалось сделать запись о старте задачи: ' . $task->id);
             throw new UnacceptableStatusException('Не удалось сделать запись о старте задачи');
@@ -294,11 +294,6 @@ readonly class TaskStatusService
             Log::channel('task-actions')
                 ->error('Не удалось сделать запись о начале проверки задачи: ' . $task->id);
             throw new UnacceptableStatusException('Не удалось сделать запись о начале проверки задачи');
-        }
-        if (!$this->taskWorkLogService->finish($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось найти запись о старте задачи: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось найти запись о старте задачи');
         }
         $task->stackEvent(new TaskStatusChanged($task, $userId));
         PlannedDateManager::recalculate($task->responsible_id);

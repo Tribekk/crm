@@ -69,4 +69,20 @@ enum TaskStatus: string implements HasTitle, HasPlainValues, HasExtensions
             TaskStatus::FINISHED => 'green',
         };
     }
+
+    public function getPriority(): int
+    {
+        return match ($this) {
+            TaskStatus::EXECUTING => 0,
+            TaskStatus::LUNCH => 1,
+            TaskStatus::VERIFIED => 2,
+            TaskStatus::PAUSED => 3,
+            TaskStatus::READY => 4,
+            TaskStatus::CHECK => 5,
+            TaskStatus::NEW => 6,
+            TaskStatus::RETURNED => 7,
+            TaskStatus::FINISHED => 8,
+            TaskStatus::NOT_RELEVANT => 9,
+        };
+    }
 }

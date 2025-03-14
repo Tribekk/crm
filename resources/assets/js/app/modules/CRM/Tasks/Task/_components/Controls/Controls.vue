@@ -78,9 +78,9 @@
         </div>
         <!-- Таймер исполнения задачи -->
         <div
-          v-if="isPause || isExecuting"
+          v-if="isPause || isExecuting || isCheck || isVerified"
           :class="{
-            'text-gray-300': isPause,
+            'text-gray-300': isPause || isCheck || isVerified,
             'text-success': isExecuting && !isOverdue && !isLittle,
             'text-warning': isExecuting && isLittle,
             'text-danger': isExecuting && isOverdue,
@@ -220,6 +220,12 @@ export default {
     },
     isPause() {
       return this.task.status === TaskStatus.PAUSED.id
+    },
+    isCheck() {
+      return this.task.status === TaskStatus.CHECK.id
+    },
+    isVerified() {
+      return this.task.status === TaskStatus.VERIFIED.id
     },
     isLittle() {
       if (this.isOverdue) {
@@ -382,7 +388,7 @@ export default {
         setTimeout(this.tick, 1000)
         return;
       }
-      if (this.task.status !== TaskStatus.EXECUTING.id) {
+      if (!this.isExecuting && !this.isPause && !this.isCheck && !this.isVerified) {
         return;
       }
       this.timeSpentInSeconds++

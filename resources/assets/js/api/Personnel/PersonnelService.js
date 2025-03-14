@@ -28,4 +28,14 @@ export default class ApiPersonnelService {
       return Promise.resolve(response.data.data);
     })
   }
+  static async getTimesheet(year, month) {
+    return await Server.get(`personnel/timesheet/${year}/${month}`).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+  static async updateTimesheet(userId, date, type, hours) {
+    return await Server.post(`personnel/timesheet`, {userId, date, type, hours}).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

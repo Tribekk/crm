@@ -2,6 +2,7 @@
 
 use App\Modules\Personnel\Http\Controllers\ProductionCalendarController;
 use App\Modules\Personnel\Http\Controllers\VacationController;
+use App\Modules\Personnel\Http\Controllers\TimeSheetController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
@@ -11,9 +12,13 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('/{year}', [ProductionCalendarController::class, 'get'])->name('get');
         });
         Route::prefix('vacation')->name('vacation.')->group(function () {
-            Route::get('/{year}/{month}', [VacationController::class, 'get'])->name('get');
+            Route::get('/{year}/{month}', [VacationController::class, 'get'])->name('get')->middleware(['can:personnel.vacations.read']);
             Route::post('add', [VacationController::class, 'add'])->name('add')->middleware(['can:personnel.vacations.write']);
             Route::post('remove', [VacationController::class, 'remove'])->name('remove')->middleware(['can:personnel.vacations.write']);
+        });
+        Route::prefix('timesheet')->name('timesheet.')->group(function () {
+            Route::get('/{year}/{month}', [TimeSheetController::class, 'get'])->name('get')->middleware(['can:personnel.timesheet.read']);
+            Route::post('/', [TimeSheetController::class, 'update'])->name('update')->middleware(['can:personnel.timesheet.write']);
         });
     });
 });

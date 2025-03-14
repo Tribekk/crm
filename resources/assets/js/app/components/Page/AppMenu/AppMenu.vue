@@ -136,6 +136,16 @@
 <!--            </router-link>-->
 <!--          </div>-->
 <!--        </li>-->
+        <li v-if="$store.getters['user/hasPermission']('personnel.timesheet.read')" class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name:'timesheet'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-users text-black mr-2"></i>
+              <h4 class="app-menu__navigation-list-item-button__title">
+                Табель учёта рабочего времени
+              </h4>
+            </router-link>
+          </div>
+        </li>
         <li v-if="$store.getters['user/hasPermission']('personnel.vacations.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name:'vacation'}" class="app-menu__navigation-list-item-button flex p-4">

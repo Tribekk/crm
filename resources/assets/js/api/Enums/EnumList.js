@@ -131,6 +131,24 @@ class WidgetEnum extends AbstractEnum {
   static COMPLETED_TODAY = new WidgetEnum('completedToday', 'Выполнено за сегодняшний день');
 }
 
+class ProductionCalendarType extends AbstractEnum {
+  static FREE = new ProductionCalendarType('FREE', 'Выходной день');
+  static SHORT = new ProductionCalendarType('SHORT', 'Предпраздничный день');
+  static WORKING = new ProductionCalendarType('WORKING', 'Рабочий день');
+}
+
+class TimeSheetType extends AbstractEnum {
+  static WORKING = new TimeSheetType('WORKING', 'Явка', 'Я');
+  static DAYOFF = new TimeSheetType('DAYOFF', 'Выходной', 'В');
+  static VACATION = new TimeSheetType('VACATION', 'Отпуск', 'ОТ');
+  static WORKING_OFF = new TimeSheetType('WORKING_OFF', 'Явка в выходной день', 'РП');
+  static MISSION = new TimeSheetType('MISSION', 'Командировка', 'К');
+  static TRAINING = new TimeSheetType('TRAINING', 'Повышение квалификации', 'ПК');
+  static EDUCATIONAL = new TimeSheetType('EDUCATIONAL', 'Учебный отпуск', 'У');
+  static SICK = new TimeSheetType('SICK', 'Больничный', 'Б');
+  static UNPAID_SICK = new TimeSheetType('UNPAID_SICK', 'Неоплачиваемый больничный', 'Т');
+}
+
 export {
   MonthsEnum,
   WeekEnum,
@@ -142,4 +160,6 @@ export {
   TaskStatus,
   TaskLogEventType,
   WidgetEnum,
+  ProductionCalendarType,
+  TimeSheetType,
 };

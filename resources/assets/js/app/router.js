@@ -65,6 +65,7 @@ const FileCloud = () => import("@app/modules/CRM/FileCloud/FileCloud.vue");
 const Documents = () => import("@app/modules/Documents/Documents.vue");
 const ProductionCalendar = () => import("@app/modules/Personnel/ProductionCalendar/ProductionCalendar.vue");
 const Vacation = () => import("@app/modules/Personnel/Vacation/Vacation.vue");
+const TimeSheet = () => import("@app/modules/Personnel/TimeSheet/TimeSheet.vue");
 
 const router = new Router({
     mode: "history",
@@ -366,6 +367,15 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'График отпусков',
+        },
+      },
+      {
+        name: 'timesheet',
+        path: '/personnel/timesheet',
+        component: TimeSheet,
+        meta: {
+          auth: true,
+          title: 'Табель учёта рабочего времени',
         },
       },
       // CRM

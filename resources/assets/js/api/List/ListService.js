@@ -65,4 +65,14 @@ export default class ApiListService {
       return Promise.resolve(response.data.data);
     })
   }
+
+  /**
+   * Типы для учета рабочего времени
+   * @returns {Promise<*>}
+   */
+  static async timeSheetType() {
+    return await Server.get('/list/timesheet-type').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

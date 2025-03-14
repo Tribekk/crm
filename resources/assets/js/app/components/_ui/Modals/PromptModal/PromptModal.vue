@@ -7,14 +7,18 @@
     </template>
     <template v-slot:body>
       <slot name="body">
-        <label
-          v-if="message"
-          for="prompt-modal-text"
-        >
+        <label v-if="message" for="prompt-modal-text">
           {{ message }}
         </label>
         <yo-input
-          v-if="isString"
+          v-if="type === 'string'"
+          id="prompt-modal-text"
+          v-model="model"
+          :placeholder="placeholder"
+          class="form-control mt-2"
+        />
+        <yo-currency-input
+          v-if="type === 'numeric'"
           id="prompt-modal-text"
           v-model="model"
           :placeholder="placeholder"
@@ -116,10 +120,10 @@ export default {
       required: false,
       default: true,
     },
-    isString: {
+    type: {
       required: false,
-      type: Boolean,
-      default: false,
+      type: String,
+      default: 'text',
     },
   },
 

@@ -77,7 +77,7 @@ export default {
         message: 'Введите наименование типа задачи',
         allowSendOnEmpty: false,
         declineText: 'Отмена',
-        isString: true,
+        type: 'string',
         confirmHandler: async title => {
           await this.createTaskType(title)
           this.$toast.success('Успешно')

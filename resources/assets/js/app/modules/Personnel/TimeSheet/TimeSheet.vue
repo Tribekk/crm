@@ -91,6 +91,7 @@ import Vue from "vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {getIntegerStorage} from "@app/util/helper";
 import ContextMenu from "@app/components/_ui/ContextMenu";
+import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ApiListService from "@/js/api/List/ListService";
 
 export default {
@@ -170,6 +171,7 @@ export default {
       const actions = Object.values(TimeSheetType).map(type => {
         return {label: type.title, handle: () => this.update(userId, i, type.id)}
       });
+      actions.push({label: 'Часы', handle: () => this.updateWithHours(userId, i)})
       ContextMenu.show(event, actions);
     },
     async update(userId, i, type) {
@@ -178,27 +180,29 @@ export default {
       await ApiPersonnelService.updateTimesheet(userId, day, type)
       await this.debounce()
     },
-    // async vacation(userId, i) {
-    //   if (!this.isEditable) return
-    //   let day = this.moment(new Date(this.year, (this.month - 1), i)).format('YYYY-MM-DD')
-    //   if (this.checkDay(userId, i) === 'vacation') {
-    //     await ApiPersonnelService.removeVacations(userId, day)
-    //     const i = this.vacations[userId].indexOf(day)
-    //     this.vacations[userId].splice(i, 1)
-    //   } else {
-    //     await ApiPersonnelService.addVacations(userId, day)
-    //     if (!this.vacations[userId]) {
-    //       this.vacations[userId] = [];
-    //     }
-    //     this.vacations[userId].push(day)
-    //   }
-    //   await this.debounce();
-    // },
+    async updateWithHours(userId, i) {
+      if (!this.isEditable) return
+      return PromptModal.show({
+        title: 'Отработано часов',
+        message: 'Укажите количество отработанных часов',
+        allowSendOnEmpty: false,
+        declineText: 'Отмена',
+        type: 'numeric',
+        declineHandler: () => PromptModal.hide(),
+        confirmHandler: async (hours) => {
+          let day = this.moment(new Date(this.year, (this.month - 1), i)).format('YYYY-MM-DD')
+          await ApiPersonnelService.updateTimesheet(userId, day, TimeSheetType.WORKING.id, hours)
+          await this.debounce()
+          PromptModal.hide();
+        },
+        clickOutside: true,
+      });
+    },
     checkDay(userId, i) {
       let day = this.moment(new Date(this.year, (this.month - 1), i));
       let formatDay = day.format('YYYY-MM-DD');
       if (!!this.timesheet[userId] && !!this.timesheet[userId][formatDay]) {
-        return this.timesheet[userId][formatDay]
+        return this.timesheet[userId][formatDay].type
       }
       if (this.holidays.includes(formatDay)) {
         return ProductionCalendarType.FREE.id;
@@ -218,9 +222,17 @@ export default {
     },
     getDayTitle(userId, i) {
       let day = this.moment(new Date(this.year, (this.month - 1), i))
+      let formatDay = day.format('YYYY-MM-DD')
       const type = this.checkDay(userId, i)
       if (day > this.moment(new Date()) && type === TimeSheetType.WORKING.id) {
         return ''
+      }
+      if (
+        !!this.timesheet[userId]
+        && !!this.timesheet[userId][formatDay]
+        && !!this.timesheet[userId][formatDay].hours
+      ) {
+        return this.timesheet[userId][formatDay].hours
       }
       return TimeSheetType.isValid(type)
         ? TimeSheetType.from(type).shortTitle

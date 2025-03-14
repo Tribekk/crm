@@ -311,7 +311,7 @@ export default {
         message: this.singleSelectedFile.type === 'folder' ? 'Введите новое имя папки' : 'Введите новое имя файла',
         allowSendOnEmpty: false,
         declineText: 'Отмена',
-        isString: true,
+        type: 'string',
         declineHandler: () => {
           PromptModal.hide();
         },

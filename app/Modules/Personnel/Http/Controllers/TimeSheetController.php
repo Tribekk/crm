@@ -25,7 +25,10 @@ class TimeSheetController extends Controller
         $result = $this->repository->getByYearAndMonth($year, $month)
             ->groupBy('user_id')
             ->map(function ($items) {
-                return collect($items)->keyBy('date')->map(fn($item) => $item->type);
+                return collect($items)->keyBy('date')->map(fn($item) => [
+                    'type' => $item->type,
+                    'hours' => $item->hours
+                ]);
             });
         return ApiResponse::success($result);
     }

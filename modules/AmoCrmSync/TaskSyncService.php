@@ -117,7 +117,12 @@ class TaskSyncService
                             ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
                         $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
                     }
-                    if ($task->status === TaskStatus::PAUSED || $task->status === TaskStatus::VERIFIED || $task->status === TaskStatus::READY) {
+                    if (
+                        $task->status === TaskStatus::PAUSED
+                        || $task->status === TaskStatus::VERIFIED
+                        || $task->status === TaskStatus::READY
+                        || $task->status === TaskStatus::LUNCH
+                    ) {
                         Log::channel('task-sync')
                             ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
                         $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');

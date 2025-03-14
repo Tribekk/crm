@@ -2,6 +2,7 @@
 
 namespace App\Jobs\Task;
 
+use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\StateManager;
@@ -31,6 +32,9 @@ class StartAfterLunchJob implements ShouldQueue
      */
     public function handle(): void
     {
+        if ($this->task->status !== TaskStatus::LUNCH) {
+            return;
+        }
         Log::channel('task-actions')
             ->debug('Автоматическое возвращение с обеда: ' . $this->task);
         $repository = new TaskRepository($this->task);

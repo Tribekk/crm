@@ -21,7 +21,8 @@ readonly class PlannedDateManager
         if (empty($task->planned_finish_date)) {
             return;
         }
-        $task->planned_finish_date = $task->planned_finish_date->clone()->addHour();
+        $task->planned_finish_date = $task->planned_finish_date->clone()
+            ->addSeconds(Config::get('work-process.lunch-duration'));
         $task->save();
     }
 
@@ -40,7 +41,12 @@ readonly class PlannedDateManager
             return;
         }
         $duration = min(Config::get('work-process.lunch-duration'), $lunch->inSeconds());
-        $task->planned_finish_date = $task->planned_finish_date->clone()->addHours(-1)->addSeconds($duration);
+        if ($duration === Config::get('work-process.lunch-duration')) {
+            return;
+        }
+        $task->planned_finish_date = $task->planned_finish_date->clone()
+            ->addSeconds(-1 * Config::get('work-process.lunch-duration'))
+            ->addSeconds($duration);
         $task->save();
     }
 

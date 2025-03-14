@@ -9,7 +9,7 @@
             class="btn btn-primary btn-sm mr-2"
             @click="startTask"
           >
-            {{ (isLunch || isPause) ? 'Продолжить выполнение' : 'Старт' }}
+            {{ isPause ? 'Продолжить выполнение' : 'Старт' }}
           </button>
           <button
             v-if="canPaused"
@@ -169,7 +169,7 @@ export default {
     },
     canExecuting() {
       return this.useTimer
-        && [TaskStatus.READY.id, TaskStatus.PAUSED.id, TaskStatus.VERIFIED.id, TaskStatus.LUNCH.id].includes(this.task.status)
+        && [TaskStatus.READY.id, TaskStatus.PAUSED.id, TaskStatus.VERIFIED.id].includes(this.task.status)
         && this.isResponsible
     },
     canPaused() {

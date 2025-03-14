@@ -24,6 +24,8 @@ return [
     // Сотрудники
     'personnel.vacations.read' => 'Просмотр графика отпусков',
     'personnel.vacations.write' => 'Редактирование графика отпусков',
+    'personnel.timesheet.read' => 'Просмотр табеля учета рабочего времени',
+    'personnel.timesheet.write' => 'Редактирование табеля учета рабочего времени',
     //
     'broker.read' => 'Доступ к базам: компании, победы',
     'analytic.read' => 'Доступ к аналитике',

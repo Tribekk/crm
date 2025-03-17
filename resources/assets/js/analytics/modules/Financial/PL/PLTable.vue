@@ -26,9 +26,9 @@
       </tr>
       <tr class="bg-second-0">
         <template v-for="i in maxAgentsCount">
-          <th class="bg-second-0">ФИО агента/клиента</th>
-          <th class="bg-second-0">Комиссионное вознаграждение, руб.</th>
-          <th class="bg-second-0">Статус оплаты, руб.</th>
+          <th class="bg-second-0 row-2">ФИО агента/клиента</th>
+          <th class="bg-second-0 row-2">Комиссионное вознаграждение, руб.</th>
+          <th class="bg-second-0 row-2">Статус оплаты, руб.</th>
         </template>
       </tr>
       </thead>
@@ -139,6 +139,16 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.table-analytics  {
+  .table {
+    th {
+      &.row-2 {
+        top: 32px;
+        border: 1px solid;
+      }
+    }
+  }
+}
 @media print {
   @page {
     size: landscape

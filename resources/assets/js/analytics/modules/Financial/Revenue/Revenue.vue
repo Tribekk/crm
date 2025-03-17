@@ -1,40 +1,43 @@
 <template>
   <div>
     <div class="flex items-center">
-      <h1>Выданные гарантии</h1>
+      <h1>Еженедельный отчет по выручке</h1>
       <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
       <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
     <div class="mt-4">
-      <month-and-year-filter @change="filterChange"/>
-      <empty-result v-if="isEmpty"/>
-      <issued-bg-table v-else :data="data" :from="from" :to="to"/>
+      <div>
+        <month-and-year-filter @change="filterChange"/>
+      </div>
+      <empty-result v-if="isEmpty" />
+      <revenue-table v-else :from="from" :items="items" :to="to"/>
     </div>
   </div>
 </template>
+
 <script>
 
-import IssuedBgTable from "@analytics/modules/IssuedBg/IssuedBgTable.vue";
-import moment from "moment/moment";
+import RevenueTable from "@/js/analytics/modules/Financial/Revenue/RevenueTable.vue";
+import moment from "moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 
 export default {
-  name: "IssuedBg",
-  components: {EmptyResult, MonthAndYearFilter, IssuedBgTable},
+  name: "Revenue",
+  components: {EmptyResult, MonthAndYearFilter, RevenueTable},
   data() {
     return {
       filter: {},
-      data: {items: []},
+      items: [],
     };
   },
   computed: {
     isEmpty() {
-      return this.data.items.length === 0;
+      return this.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getIssuedBgReport(this.filter);
+      return ApiAnalytics.getRevenueReport(this.filter);
     },
     from() {
       return `${this.filter.year}-${this.filter.month}-01`;
@@ -50,8 +53,7 @@ export default {
     },
     async getData() {
       this.$loader.show()
-      const response = await ApiAnalytics.getIssuedBg(this.filter);
-      this.data = {...response};
+      this.items = await ApiAnalytics.getRevenue(this.filter) ?? [];
       this.$emit('load')
       this.$loader.hide()
     },

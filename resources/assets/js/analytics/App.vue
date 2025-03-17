@@ -1,9 +1,6 @@
 <template>
   <div>
-    <analytics-menu />
-    <div class="p-4">
-      <router-view @load="onLoad"/>
-    </div>
+    <router-view @load="onLoad"/>
   </div>
 </template>
 
@@ -27,9 +24,9 @@ export default {
       Vue.nextTick(() => this.setTableAnalyticsHeight())
     },
     setTableAnalyticsHeight() {
-      document.getElementById("tableAnalytics").style.height = '100%'
       const table = document.getElementById("tableAnalytics");
       if (!table) return
+      table.style.height = '100%'
       const screen = document.body.clientHeight;
       const offsetTop = document.getElementById("tableAnalytics").offsetTop
         + document.body.scrollTop + 16

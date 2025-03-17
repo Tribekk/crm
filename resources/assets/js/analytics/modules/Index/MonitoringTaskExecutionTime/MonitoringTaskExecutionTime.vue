@@ -28,7 +28,7 @@
 
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import MonitoringTaskExecutionTimeTable
-  from "@analytics/modules/MonitoringTaskExecutionTime/MonitoringTaskExecutionTimeTable.vue";
+  from "@/js/analytics/modules/Index/MonitoringTaskExecutionTime/MonitoringTaskExecutionTimeTable.vue";
 import _ from "lodash";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 import PeriodFilter from "@/js/analytics/components/PeriodFilter.vue";

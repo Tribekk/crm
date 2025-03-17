@@ -1,42 +1,40 @@
 <template>
   <div>
     <div class="flex items-center">
-      <h1>Эффективность стажировки</h1>
+      <h1>Созданные заявки</h1>
       <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
       <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
     <div class="mt-4">
       <month-and-year-filter @change="filterChange"/>
-      <empty-result v-if="isEmpty"/>
-      <internship-effectiveness-table v-else :from="from" :managers="managers" :periods="periods" :to="to"/>
+      <empty-result v-if="isEmpty" />
+      <created-bids-table v-else :data="data" :from="from" :to="to"/>
     </div>
   </div>
 </template>
-
 <script>
 
 import moment from "moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import InternshipEffectivenessTable from "@analytics/modules/InternshipEffectiveness/InternshipEffectivenessTable.vue";
-import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
+import CreatedBidsTable from "@/js/analytics/modules/Index/CreatedBids/CreatedBidsTable.vue";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
+import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 
 export default {
-  name: "InternshipEffectiveness",
-  components: {MonthAndYearFilter, EmptyResult, InternshipEffectivenessTable},
+  name: "CreatedBids",
+  components: {EmptyResult, MonthAndYearFilter, CreatedBidsTable},
   data() {
     return {
       filter: {},
-      managers: [],
-      periods: [],
+      data: {items: []},
     };
   },
   computed: {
     isEmpty() {
-      return this.managers.length === 0;
+      return this.data.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getInternshipEffectivenessReport(this.filter);
+      return ApiAnalytics.getCreatedBidsReport(this.filter);
     },
     from() {
       return `${this.filter.year}-${this.filter.month}-01`;
@@ -52,9 +50,8 @@ export default {
     },
     async getData() {
       this.$loader.show()
-      const result = await ApiAnalytics.getInternshipEffectiveness(this.filter) ?? [];
-      this.managers = result.managers ?? [];
-      this.periods = result.periods ?? [];
+      const response = await ApiAnalytics.getCreatedBids(this.filter);
+      this.data = {...response};
       this.$emit('load')
       this.$loader.hide()
     },
@@ -64,3 +61,12 @@ export default {
   },
 }
 </script>
+
+<style lang="scss" scoped>
+@media print {
+  @page {
+    size: landscape;
+  }
+}
+</style>
+

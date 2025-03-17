@@ -3,138 +3,161 @@ import Router from "vue-router";
 
 Vue.use(Router);
 const Index = () => import('@analytics/modules/Index')
-const CreatedBids = () => import('@analytics/modules/CreatedBids')
-const IssuedBg = () => import('@analytics/modules/IssuedBg')
-const AdvertisingTraffic = () => import('@analytics/modules/AdvertisingTraffic')
-const PL = () => import('@analytics/modules/PL')
-const Revenue = () => import('@analytics/modules/Revenue')
-const ConsolidatedBanks = () => import('@analytics/modules/ConsolidatedBanks')
-const InternshipEffectiveness = () => import('@analytics/modules/InternshipEffectiveness')
-const MonitoringTaskExecutionTime = () => import('@analytics/modules/MonitoringTaskExecutionTime')
-const MonitoringClosedTask = () => import('@analytics/modules/MonitoringClosedTask')
-const PlanFact = () => import('@analytics/modules/PlanFact')
-const ProductionStandardHours = () => import('@analytics/modules/ProductionStandardHours')
-const TaskEfficiency = () => import('@analytics/modules/TaskEfficiency')
+const CreatedBids = () => import('@analytics/modules/Index/CreatedBids')
+const IssuedBg = () => import('@analytics/modules/Index/IssuedBg')
+const AdvertisingTraffic = () => import('@analytics/modules/Index/AdvertisingTraffic')
+const InternshipEffectiveness = () => import('@analytics/modules/Index/InternshipEffectiveness')
+const MonitoringTaskExecutionTime = () => import('@analytics/modules/Index/MonitoringTaskExecutionTime')
+const MonitoringClosedTask = () => import('@analytics/modules/Index/MonitoringClosedTask')
+const PlanFact = () => import('@analytics/modules/Index/PlanFact')
+const ProductionStandardHours = () => import('@analytics/modules/Index/ProductionStandardHours')
+const TaskEfficiency = () => import('@analytics/modules/Index/TaskEfficiency')
+const Financial = () => import('@analytics/modules/Financial')
+const PL = () => import('@analytics/modules/Financial/PL')
+const Revenue = () => import('@analytics/modules/Financial/Revenue')
+const ConsolidatedBanks = () => import('@analytics/modules/Financial/ConsolidatedBanks')
 
 const router = new Router({
   mode: "history",
   routes: [
     {
       name: "analytics",
-      path: "/analytics",
+      path: "/analytics/main",
       component: Index,
       meta: {
         title: "Аналитика",
         permissions: ["analytic.read"]
       },
+      children: [
+        {
+          path: "/",
+          redirect: {name: "created-bids"}
+        },
+        {
+          name: "created-bids",
+          path: "/analytics/created-bids",
+          component: CreatedBids,
+          meta: {
+            title: "Созданные заявки",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "issued-bg",
+          path: "/analytics/issued-bg",
+          component: IssuedBg,
+          meta: {
+            title: "Выданные гарантии",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "advertising-traffic",
+          path: "/analytics/advertising-traffic",
+          component: AdvertisingTraffic,
+          meta: {
+            title: "Рекламный трафик",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "internship-effectiveness",
+          path: "/analytics/internship-effectiveness",
+          component: InternshipEffectiveness,
+          meta: {
+            title: "Эффективность стажировки",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "monitoring-task-execution-time",
+          path: "/analytics/monitoring-task-execution-time",
+          component: MonitoringTaskExecutionTime,
+          meta: {
+            title: "Мониторинг времени выполнения задач",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "monitoring-closed-task",
+          path: "/analytics/monitoring-closed-task",
+          component: MonitoringClosedTask,
+          meta: {
+            title: "Задачи, закрытые за 24ч",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "plan-fact",
+          path: "/analytics/plan-fact",
+          component: PlanFact,
+          meta: {
+            title: "План/факт",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "production-standard-hours",
+          path: "/analytics/production-standard-hours",
+          component: ProductionStandardHours,
+          meta: {
+            title: "Выработка нормы часов за месяц",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "task-efficiency",
+          path: "/analytics/task-efficiency",
+          component: TaskEfficiency,
+          meta: {
+            title: "Эффективность задач, поставленных ОП в ОА",
+            permissions: ["analytic.read"]
+          },
+        },
+      ],
     },
+
     {
-      name: "created-bids",
-      path: "/analytics/created-bids",
-      component: CreatedBids,
+      name: "financial",
+      path: "/analytics/financial",
+      component: Financial,
       meta: {
-        title: "Созданные заявки",
+        title: "Фин. отчетность",
         permissions: ["analytic.read"]
       },
-    },
-    {
-      name: "issued-bg",
-      path: "/analytics/issued-bg",
-      component: IssuedBg,
-      meta: {
-        title: "Выданные гарантии",
-        permissions: ["analytic.read"]
-      },
-    },
-    {
-      name: "advertising-traffic",
-      path: "/analytics/advertising-traffic",
-      component: AdvertisingTraffic,
-      meta: {
-        title: "Рекламный трафик",
-        permissions: ["analytic.read"]
-      },
-    },
-    {
-      name: "pl",
-      path: "/analytics/pl",
-      component: PL,
-      meta: {
-        title: "P&L",
-        permissions: ["analytic.read"]
-      },
-    },
-    {
-      name: "revenue",
-      path: "/analytics/revenue",
-      component: Revenue,
-      meta: {
-        title: "Еженедельный отчет по выручке",
-        permissions: ["analytic.read"]
-      },
-    },
-    {
-      name: "consolidated-banks",
-      path: "/analytics/consolidated-banks",
-      component: ConsolidatedBanks,
-      meta: {
-        title: "Сводный отчет по банкам",
-        permissions: ["analytic.read"]
-      },
-    },
-    {
-      name: "internship-effectiveness",
-      path: "/analytics/internship-effectiveness",
-      component: InternshipEffectiveness,
-      meta: {
-        title: "Эффективность стажировки",
-        permissions: ["analytic.read"]
-      },
-    },
-    {
-      name: "monitoring-task-execution-time",
-      path: "/analytics/monitoring-task-execution-time",
-      component: MonitoringTaskExecutionTime,
-      meta: {
-        title: "Мониторинг времени выполнения задач",
-        permissions: ["analytic.read"]
-      },
-    },
-    {
-      name: "monitoring-closed-task",
-      path: "/analytics/monitoring-closed-task",
-      component: MonitoringClosedTask,
-      meta: {
-        title: "Задачи, закрытые за 24ч",
-        permissions: ["analytic.read"]
-      },
-    },
-    {
-      name: "plan-fact",
-      path: "/analytics/plan-fact",
-      component: PlanFact,
-      meta: {
-        title: "План/факт",
-        permissions: ["analytic.read"]
-      },
-    },
-    {
-      name: "production-standard-hours",
-      path: "/analytics/production-standard-hours",
-      component: ProductionStandardHours,
-      meta: {
-        title: "Выработка нормы часов за месяц",
-        permissions: ["analytic.read"]
-      },
-    },
-    {
-      name: "task-efficiency",
-      path: "/analytics/task-efficiency",
-      component: TaskEfficiency,
-      meta: {
-        title: "Эффективность задач, поставленных ОП в ОА",
-        permissions: ["analytic.read"]
-      },
+      children: [
+        {
+          path: "/",
+          redirect: {name: "pl"}
+        },
+        {
+          name: "pl",
+          path: "/analytics/financial/pl",
+          component: PL,
+          meta: {
+            title: "P&L",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "revenue",
+          path: "/analytics/financial/revenue",
+          component: Revenue,
+          meta: {
+            title: "Еженедельный отчет по выручке",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "consolidated-banks",
+          path: "/analytics/financial/consolidated-banks",
+          component: ConsolidatedBanks,
+          meta: {
+            title: "Сводный отчет по банкам",
+            permissions: ["analytic.read"]
+          },
+        },
+      ]
     },
   ]
 });

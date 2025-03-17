@@ -21,7 +21,7 @@
 
 <script>
 
-import PLTable from "@analytics/modules/PL/PLTable.vue";
+import PLTable from "@/js/analytics/modules/Financial/PL/PLTable.vue";
 import moment from "moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";

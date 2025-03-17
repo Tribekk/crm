@@ -1,43 +1,43 @@
 <template>
   <div>
     <div class="flex items-center">
-      <h1>Еженедельный отчет по выручке</h1>
+      <h1>Сводный отчет по банкам</h1>
       <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
       <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
     <div class="mt-4">
-      <div>
-        <month-and-year-filter @change="filterChange"/>
-      </div>
-      <empty-result v-if="isEmpty" />
-      <revenue-table v-else :from="from" :items="items" :to="to"/>
+      <month-and-year-filter @change="filterChange"/>
+      <empty-result v-if="isEmpty"/>
+      <consolidated-banks-table v-else :data="data" :from="from" :to="to"/>
     </div>
   </div>
 </template>
 
 <script>
 
-import RevenueTable from "@analytics/modules/Revenue/RevenueTable.vue";
 import moment from "moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
+import ConsolidatedBanksTable from "@/js/analytics/modules/Financial/ConsolidatedBanks/ConsolidatedBanksTable.vue";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 
 export default {
-  name: "Revenue",
-  components: {EmptyResult, MonthAndYearFilter, RevenueTable},
+  name: "ConsolidatedBanks",
+  components: {EmptyResult, MonthAndYearFilter, ConsolidatedBanksTable},
   data() {
     return {
       filter: {},
-      items: [],
+      data: {
+        items: [],
+      },
     };
   },
   computed: {
     isEmpty() {
-      return this.items.length === 0;
+      return this.data.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getRevenueReport(this.filter);
+      return ApiAnalytics.getConsolidatedBanksReport(this.filter);
     },
     from() {
       return `${this.filter.year}-${this.filter.month}-01`;
@@ -53,7 +53,7 @@ export default {
     },
     async getData() {
       this.$loader.show()
-      this.items = await ApiAnalytics.getRevenue(this.filter) ?? [];
+      this.data = await ApiAnalytics.getConsolidatedBanks(this.filter) ?? [];
       this.$emit('load')
       this.$loader.hide()
     },

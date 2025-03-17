@@ -1,33 +1,32 @@
 <template>
   <div>
     <div class="flex items-center">
-      <h1>План/факт</h1>
+      <h1>Выработка нормы часов за месяц</h1>
       <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
       <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
     <div class="mt-4">
       <period-filter @change="filterChange"/>
       <empty-result v-if="isEmpty"/>
-      <plan-fact-table v-else :from="from" :items="items" :to="to"/>
+      <production-standard-hours-table v-else :items="items"/>
     </div>
   </div>
 </template>
 
 <script>
 
-import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import PlanFactTable from "@analytics/modules/PlanFact/PlanFactTable.vue";
+import ProductionStandardHoursTable from "@/js/analytics/modules/Index/ProductionStandardHours/ProductionStandardHoursTable.vue";
 import _ from "lodash";
 import PeriodFilter from "@/js/analytics/components/PeriodFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 
 export default {
-  name: "PlanFact",
+  name: "ProductionStandardHours",
   components: {
     EmptyResult,
     PeriodFilter,
-    PlanFactTable
+    ProductionStandardHoursTable,
   },
   data() {
     return {
@@ -41,13 +40,7 @@ export default {
       return this.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getPlanFactReport(this.filter);
-    },
-    from() {
-      return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).from;
-    },
-    to() {
-      return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).to;
+      return ApiAnalytics.getProductionStandardHoursReport(this.filter);
     },
   },
   methods: {
@@ -58,7 +51,7 @@ export default {
     },
     async getData() {
       this.$loader.show()
-      this.items = await ApiAnalytics.getPlanFact(this.filter) ?? [];
+      this.items = await ApiAnalytics.getProductionStandardHours(this.filter) ?? [];
       this.$emit('load')
       this.$loader.hide()
     },

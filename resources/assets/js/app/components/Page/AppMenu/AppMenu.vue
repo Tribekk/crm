@@ -191,10 +191,21 @@
         <!-- Аналитика -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
-            <a href="/analytics" target="_blank" class="app-menu__navigation-list-item-button flex p-4">
+            <a href="/analytics/main" target="_blank" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-chart-line text-black mr-2"></i>
               <h5 class="app-menu__navigation-list-item-button__title">
                 Аналитика
+              </h5>
+            </a>
+          </div>
+        </li>
+        <!-- Фин. отчеты -->
+        <li class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <a href="/analytics/financial" target="_blank" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-dollar text-black mr-2"></i>
+              <h5 class="app-menu__navigation-list-item-button__title">
+                Фин. отчеты
               </h5>
             </a>
           </div>

@@ -254,9 +254,9 @@ export default {
         : ProductionCalendarType.from(type).title
     },
     setTableHeight() {
-      document.getElementById("tableContainer").style.height = '100%'
       const table = document.getElementById("tableContainer");
       if (!table) return
+      table.style.height = '100%'
       const screen = document.body.clientHeight;
       const offsetTop = document.getElementById("tableContainer").offsetTop
         + document.body.scrollTop + 16

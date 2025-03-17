@@ -1,28 +1,28 @@
 <template>
   <div>
     <div class="flex items-center">
-      <h1>Созданные заявки</h1>
+      <h1>Выданные гарантии</h1>
       <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
       <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
     <div class="mt-4">
       <month-and-year-filter @change="filterChange"/>
-      <empty-result v-if="isEmpty" />
-      <created-bids-table v-else :data="data" :from="from" :to="to"/>
+      <empty-result v-if="isEmpty"/>
+      <issued-bg-table v-else :data="data" :from="from" :to="to"/>
     </div>
   </div>
 </template>
 <script>
 
-import moment from "moment";
+import IssuedBgTable from "@/js/analytics/modules/Index/IssuedBg/IssuedBgTable.vue";
+import moment from "moment/moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import CreatedBidsTable from "@analytics/modules/CreatedBids/CreatedBidsTable.vue";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 
 export default {
-  name: "CreatedBids",
-  components: {EmptyResult, MonthAndYearFilter, CreatedBidsTable},
+  name: "IssuedBg",
+  components: {EmptyResult, MonthAndYearFilter, IssuedBgTable},
   data() {
     return {
       filter: {},
@@ -34,7 +34,7 @@ export default {
       return this.data.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getCreatedBidsReport(this.filter);
+      return ApiAnalytics.getIssuedBgReport(this.filter);
     },
     from() {
       return `${this.filter.year}-${this.filter.month}-01`;
@@ -50,7 +50,7 @@ export default {
     },
     async getData() {
       this.$loader.show()
-      const response = await ApiAnalytics.getCreatedBids(this.filter);
+      const response = await ApiAnalytics.getIssuedBg(this.filter);
       this.data = {...response};
       this.$emit('load')
       this.$loader.hide()
@@ -61,12 +61,3 @@ export default {
   },
 }
 </script>
-
-<style lang="scss" scoped>
-@media print {
-  @page {
-    size: landscape;
-  }
-}
-</style>
-

@@ -1,13 +1,10 @@
 import Vue from "vue";
 import Router from "vue-router";
-import Store from "./store/store";
 
 Vue.use(Router);
 
-
-let Error403 = () => import("@app/modules/Base/Errors/Error403.vue");
-let Error404 = () => import("@app/modules/Base/Errors/Error404.vue");
-let ErrorSessionAlreadyExists = () => import("@app/modules/Base/Errors/ErrorSessionAlreadyExists.vue");
+const Error403 = () => import("@/js/api/Pages/Errors/Error403.vue");
+const Error404 = () => import("@/js/api/Pages/Errors/Error404.vue");
 let Notification = () => import ('@app/modules/Base/Notification/Index.vue');
 let SettingsIndex = () => import ('@app/Page/Settings/Index.vue');
 let SettingsProfile = () => import ('@app/Page/Settings/SubPage/Profile.vue');
@@ -615,14 +612,6 @@ const router = new Router({
             component: BrokerWinner
           },
         ]
-      },
-      {
-        path: "/error/session-already-exists",
-        component: ErrorSessionAlreadyExists,
-        name: "session-already-exists",
-        meta: {
-          title: "Вы уже авторизованы"
-        }
       },
       {
         path: "/error/403",

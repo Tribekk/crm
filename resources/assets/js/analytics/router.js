@@ -16,6 +16,7 @@ const Financial = () => import('@analytics/modules/Financial')
 const PL = () => import('@analytics/modules/Financial/PL')
 const Revenue = () => import('@analytics/modules/Financial/Revenue')
 const ConsolidatedBanks = () => import('@analytics/modules/Financial/ConsolidatedBanks')
+const Error403 = () => import("@/js/api/Pages/Errors/Error403.vue");
 
 const router = new Router({
   mode: "history",
@@ -123,7 +124,7 @@ const router = new Router({
       component: Financial,
       meta: {
         title: "Фин. отчетность",
-        permissions: ["analytic.read"]
+        permissions: ["analytic.read", "analytic.financial.read"]
       },
       children: [
         {
@@ -136,7 +137,7 @@ const router = new Router({
           component: PL,
           meta: {
             title: "P&L",
-            permissions: ["analytic.read"]
+            permissions: ["analytic.read", "analytic.financial.read"]
           },
         },
         {
@@ -145,7 +146,7 @@ const router = new Router({
           component: Revenue,
           meta: {
             title: "Еженедельный отчет по выручке",
-            permissions: ["analytic.read"]
+            permissions: ["analytic.read", "analytic.financial.read"]
           },
         },
         {
@@ -154,12 +155,36 @@ const router = new Router({
           component: ConsolidatedBanks,
           meta: {
             title: "Сводный отчет по банкам",
-            permissions: ["analytic.read"]
+            permissions: ["analytic.read", "analytic.financial.read"]
           },
         },
       ]
     },
+    {
+      path: "/analytics/error/403",
+      component: Error403,
+      name: "error403",
+      meta: {
+        title: "Доступ запрещен"
+      }
+    },
   ]
+});
+
+const hasAllPermissions = (permissions) => {
+  return permissions.every(p => (window.user.permissions ?? []).includes(p))
+}
+
+const checkPermission = (to, from, next) => {
+  if (!!to.meta.permissions && !hasAllPermissions(to.meta.permissions)) {
+    next({name: 'error403'})
+    return;
+  }
+  next()
+}
+
+router.beforeEach(async (to, from, next) => {
+  checkPermission(to, from, next);
 });
 
 export default router;

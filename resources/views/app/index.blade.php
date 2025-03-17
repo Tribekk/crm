@@ -2,15 +2,15 @@
 @extends('layout.layout')
 @vite(['resources/assets/scss/app.scss', 'resources/assets/js/app/app.js'])
 
-@section('content')
-    <div id="app"></div>
-@endsection
-
 @push('scripts')
     <script>
         window.user = @json(AuthUserResources::make(Auth::user()), JSON_THROW_ON_ERROR);
     </script>
 @endpush
 
+
+@section('content')
+    <div id="app"></div>
+@endsection
 
 

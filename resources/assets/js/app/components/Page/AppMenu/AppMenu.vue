@@ -200,7 +200,7 @@
           </div>
         </li>
         <!-- Фин. отчеты -->
-        <li class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('analytic.financial.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <a href="/analytics/financial" target="_blank" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-dollar text-black mr-2"></i>

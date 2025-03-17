@@ -140,6 +140,12 @@ export default {
       return this.employees.filter(item => item.department === this.department)
     },
   },
+  created() {
+    window.addEventListener("resize", this.setTableHeight);
+  },
+  destroyed() {
+    window.onresize = null
+  },
   async mounted() {
     this.loadLists();
     await this.loadEmployees();
@@ -248,6 +254,7 @@ export default {
         : ProductionCalendarType.from(type).title
     },
     setTableHeight() {
+      document.getElementById("tableContainer").style.height = '100%'
       const table = document.getElementById("tableContainer");
       if (!table) return
       const screen = document.body.clientHeight;

@@ -27,6 +27,7 @@ export default {
       Vue.nextTick(() => this.setTableAnalyticsHeight())
     },
     setTableAnalyticsHeight() {
+      document.getElementById("tableAnalytics").style.height = '100%'
       const table = document.getElementById("tableAnalytics");
       if (!table) return
       const screen = document.body.clientHeight;

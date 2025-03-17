@@ -135,6 +135,12 @@ export default {
       return this.employees.filter(item => item.department === this.department)
     },
   },
+  created() {
+    window.addEventListener("resize", this.setTableHeight);
+  },
+  destroyed() {
+    window.onresize = null
+  },
   async mounted() {
     await this.loadEmployees();
     await this.loadProductionCalendar();
@@ -215,6 +221,7 @@ export default {
       return 'Рабочий день'
     },
     setTableHeight() {
+      document.getElementById("tableContainer").style.height = '100%'
       const table = document.getElementById("tableContainer");
       if (!table) return
       const screen = document.body.clientHeight;

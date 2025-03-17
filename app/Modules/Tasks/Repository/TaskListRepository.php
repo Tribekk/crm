@@ -13,6 +13,18 @@ class TaskListRepository extends RawAbstract
     public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator
     {
         $builder = $this->allBuilder()
+            ->when(!$criteria->filter->isClosed && ($criteria->filter->createdAt->from ?? false), function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.created_at', '>=', $criteria->filter->createdAt->from . ' 00:00:00');
+            })
+            ->when(!$criteria->filter->isClosed && ($criteria->filter->createdAt->to ?? false), function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.created_at', '<=', $criteria->filter->createdAt->to . ' 23:59:59');
+            })
+            ->when($criteria->filter->isClosed && ($criteria->filter->createdAt->from ?? false), function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.finish_date', '>=', $criteria->filter->createdAt->from . ' 00:00:00');
+            })
+            ->when($criteria->filter->isClosed && ($criteria->filter->createdAt->to ?? false), function (Builder $builder) use ($criteria) {
+                $builder->where('tasks.finish_date', '<=', $criteria->filter->createdAt->to . ' 23:59:59');
+            })
             ->when($criteria->filter->search, function (Builder $builder) use ($criteria) {
                 $builder->where(function (\Illuminate\Contracts\Database\Query\Builder $query) use ($criteria) {
                     $query->where('tasks.title', 'ilike', "%{$criteria->filter->search}%");
@@ -43,12 +55,6 @@ class TaskListRepository extends RawAbstract
             })
             ->when(!empty($criteria->filter->statuses ?? []), function (Builder $builder) use ($criteria) {
                 $builder->whereIn('tasks.status', $criteria->filter->statuses);
-            })
-            ->when($criteria->filter->createdAt->from ?? false, function (Builder $builder) use ($criteria) {
-                $builder->where('tasks.created_at', '>=', $criteria->filter->createdAt->from . ' 00:00:00');
-            })
-            ->when($criteria->filter->createdAt->to ?? false, function (Builder $builder) use ($criteria) {
-                $builder->where('tasks.created_at', '<=', $criteria->filter->createdAt->to . ' 23:59:59');
             })
             ->when($criteria->filter->plannedDate->from ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.planned_date', '>=', $criteria->filter->plannedDate->from . ' 00:00:00');

@@ -142,7 +142,7 @@ class TimeSheetType extends AbstractEnum {
   static DAYOFF = new TimeSheetType('DAYOFF', 'Выходной', 'В');
   static VACATION = new TimeSheetType('VACATION', 'Отпуск', 'ОТ');
   static SICK = new TimeSheetType('SICK', 'Больничный', 'Б');
-  static UNPAID_SICK = new TimeSheetType('UNPAID_SICK', 'Неоплачиваемый больничный', 'Т');
+  static UNPAID_SICK = new TimeSheetType('UNPAID_SICK', 'Неоплачиваемый день', 'Т');
 }
 
 export {

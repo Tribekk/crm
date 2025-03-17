@@ -26,7 +26,7 @@ enum TimeSheetType: string implements HasTitle, HasPlainValues, HasExtensions
             TimeSheetType::DAYOFF => 'Выходной',
             TimeSheetType::VACATION => 'Отпуск',
             TimeSheetType::SICK => 'Больничный с больничным листом',
-            TimeSheetType::UNPAID_SICK => 'Неоплачиваемый больничный без больничного листа',
+            TimeSheetType::UNPAID_SICK => 'Неоплачиваемый день',
         };
     }
 

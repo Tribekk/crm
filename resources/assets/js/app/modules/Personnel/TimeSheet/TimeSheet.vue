@@ -168,9 +168,12 @@ export default {
     },
     showMenu(event, userId, i) {
       if (!this.isEditable) return
-      const actions = Object.values(TimeSheetType).map(type => {
-        return {label: type.title, handle: () => this.update(userId, i, type.id)}
-      });
+      if (this.checkDay(userId, i) === TimeSheetType.VACATION.id) return
+      const actions = Object.values(TimeSheetType)
+        .filter(type => type.id !== TimeSheetType.VACATION.id)
+        .map(type => {
+          return {label: type.title, handle: () => this.update(userId, i, type.id)}
+        });
       actions.push({label: 'Часы', handle: () => this.updateWithHours(userId, i)})
       ContextMenu.show(event, actions);
     },
@@ -333,9 +336,17 @@ export default {
 
       &.free {
         background: rgb(var(--color-warning));
-
         &.editable {
           background: rgba(255, 168, 58, .1);
+        }
+      }
+
+      &.vacation {
+        background: rgb(var(--color-success));
+        color: white;
+        &.editable {
+          cursor: not-allowed;
+          opacity: .2;
         }
       }
 

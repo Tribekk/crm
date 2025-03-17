@@ -16,9 +16,6 @@ enum TimeSheetType: string implements HasTitle, HasPlainValues, HasExtensions
     case WORKING = 'WORKING';
     case DAYOFF = 'DAYOFF';
     case VACATION = 'VACATION';
-    case WORKING_OFF = 'WORKING_OFF';
-    case MISSION = 'MISSION';
-    case TRAINING = 'TRAINING';
     case EDUCATIONAL = 'EDUCATIONAL';
     case SICK = 'SICK';
     case UNPAID_SICK = 'UNPAID_SICK';
@@ -29,9 +26,6 @@ enum TimeSheetType: string implements HasTitle, HasPlainValues, HasExtensions
             TimeSheetType::WORKING => 'Явка (рабочий день)',
             TimeSheetType::DAYOFF => 'Выходной',
             TimeSheetType::VACATION => 'Отпуск',
-            TimeSheetType::WORKING_OFF => 'Явка в выходной день (отработка)',
-            TimeSheetType::MISSION => 'Командировка',
-            TimeSheetType::TRAINING => 'Повышение квалификации',
             TimeSheetType::EDUCATIONAL => 'Учебный отпуск с вызовом из образовательного учреждения',
             TimeSheetType::SICK => 'Больничный с больничным листом',
             TimeSheetType::UNPAID_SICK => 'Неоплачиваемый больничный без больничного листа',
@@ -44,9 +38,6 @@ enum TimeSheetType: string implements HasTitle, HasPlainValues, HasExtensions
             TimeSheetType::WORKING => 'Я',
             TimeSheetType::DAYOFF => 'В',
             TimeSheetType::VACATION => 'ОТ',
-            TimeSheetType::WORKING_OFF => 'РП',
-            TimeSheetType::MISSION => 'К',
-            TimeSheetType::TRAINING => 'ПК',
             TimeSheetType::EDUCATIONAL => 'У',
             TimeSheetType::SICK => 'Б',
             TimeSheetType::UNPAID_SICK => 'Т',

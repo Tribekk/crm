@@ -77,7 +77,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
     {
         return match ($field) {
             'commission' => parent::totalCalc($field, $items),
-            default => parent::totalCalc($field, $items) / 2,
+            default => parent::totalCalc($field, $items),
         };
     }
 

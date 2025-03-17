@@ -119,26 +119,26 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
             Carbon::parse($item['paid_for'])->format('d.m.Y'),
             $item['issued_channel'] ? DealIssuedChannel::from($item['issued_channel'])->getTitle() : '-',
             $item['profile_type'] ? DealProfileType::from($item['profile_type'])->getTitle() : '-',
-            $item['sum'],
-            $item['rate'],
-            $item['commission'],
+            (float)($item['sum'] ?? 0),
+            (float)($item['rate'] ?? 0),
+            (float)($item['commission'] ?? 0),
             $item['source_type'] ? DealSourceType::from($item['source_type'])->getTitle() : '-',
             $item['client_type'] === DealClientType::PAYMENT_PERFORMED->value ? 'повтор' : '',
         ];
         for ($i = 0; $i < $maxAgentCount; $i++) {
             $row = array_merge($row, [
                 $item['agents'][$i]['agent_fio'] ?? '',
-                $item['agents'][$i]['agent_commission'] ?? '',
+                (float)($item['agents'][$i]['agent_commission'] ?? 0),
                 !empty($item['agents'][$i]['payment_status'] ?? null) ? DealAgentPaymentStatus::from($item['agents'][$i]['payment_status'])->getTitle() : '',
             ]);
         }
         return array_merge($row, [
-            $item['income'],
+            (float)($item['income'] ?? 0),
             $item['manager_fio'],
-            $item['income_manager'],
+            (float)($item['income_manager'] ?? 0),
             $item['leader_fio'],
-            $item['income_leader'],
-            $item['company_income']
+            (float)($item['income_leader'] ?? 0),
+            (float)($item['company_income'] ?? 0),
         ]);
     }
 
@@ -154,21 +154,21 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
     {
         $row = [
             'ИТОГО', '', '', '', '', '', '',
-            $total['sum'],
-            $total['rate'],
-            $total['commission'],
+            (float)($total['sum'] ?? 0),
+            (float)($total['rate'] ?? 0),
+            (float)($total['commission'] ?? 0),
             '', '',
         ];
         for ($i = 0; $i < $maxAgentCount; $i++) {
             $row = array_merge($row, ['', '', '']);
         }
         return array_merge($row, [
-            $total['income'],
+            (float)($total['income'] ?? 0),
             '',
-            $total['income_manager'],
+            (float)($total['income_manager'] ?? 0),
             '',
-            $total['income_leader'],
-            $total['company_income']
+            (float)($total['income_leader'] ?? 0),
+            (float)($total['company_income'] ?? 0),
         ]);
     }
 }

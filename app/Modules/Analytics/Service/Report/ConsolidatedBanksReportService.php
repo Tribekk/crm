@@ -34,13 +34,13 @@ class ConsolidatedBanksReportService extends AbstractAnalyticsReportService
         foreach ($data['items'] as $item) {
             $this->addRow([
                 $item->issued_channel ? DealIssuedChannel::from($item->issued_channel)->getTitle() : 'Не указан',
-                $item->commission ?? 0,
+                (float)($item->commission ?? 0),
             ], $this->bodyStyle);
         }
 
         $this->addRow([
             'ИТОГО',
-            $data['commission'],
+            (float)($data['commission'] ?? 0),
         ], $this->totalStyle);
 
         $this->writer->close();

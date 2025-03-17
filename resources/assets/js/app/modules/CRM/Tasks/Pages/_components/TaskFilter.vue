@@ -59,7 +59,20 @@
     <div class="col-12 col-md-5">
       <div class="flex justify-end items-center">
         <date-range
+          v-if="filter.isClosed"
+          labelFrom="закрыты с"
+          v-model="filter.finishDate"
+          :disabled="disabled"
+          position-from="right"
+          position-to="right"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          @input="onChange"
+        />
+        <date-range
+          v-else
           v-model="filter.createdAt"
+          labelFrom="созданы с"
           :disabled="disabled"
           position-from="right"
           position-to="right"
@@ -97,6 +110,10 @@ export default {
           from: null,
           to: null,
         },
+        finishDate: {
+          from: null,
+          to: null,
+        },
       }
     }
   },
@@ -130,6 +147,11 @@ export default {
       this.onChange()
     },
     onChangeIsClosedFilter() {
+      if (this.filter.isClosed) {
+        this.filter = {...this.filter, createdAt: {from: null, to: null}}
+      } else {
+        this.filter = {...this.filter, finishDate: {from: null, to: null}}
+      }
       this.filter = {...this.filter, isClosed: !this.filter.isClosed}
       if (this.filter.isClosed) {
         this.filter = {...this.filter, isActive: false}
@@ -152,6 +174,10 @@ export default {
         isActive: false,
         isClosed: false,
         createdAt: {
+          from: null,
+          to: null,
+        },
+        finishDate: {
           from: null,
           to: null,
         },

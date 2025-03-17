@@ -13,17 +13,11 @@ class TaskListRepository extends RawAbstract
     public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator
     {
         $builder = $this->allBuilder()
-            ->when(!$criteria->filter->isClosed && ($criteria->filter->createdAt->from ?? false), function (Builder $builder) use ($criteria) {
+            ->when(($criteria->filter->createdAt->from ?? false), function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.created_at', '>=', $criteria->filter->createdAt->from . ' 00:00:00');
             })
-            ->when(!$criteria->filter->isClosed && ($criteria->filter->createdAt->to ?? false), function (Builder $builder) use ($criteria) {
+            ->when(($criteria->filter->createdAt->to ?? false), function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.created_at', '<=', $criteria->filter->createdAt->to . ' 23:59:59');
-            })
-            ->when($criteria->filter->isClosed && ($criteria->filter->createdAt->from ?? false), function (Builder $builder) use ($criteria) {
-                $builder->where('tasks.finish_date', '>=', $criteria->filter->createdAt->from . ' 00:00:00');
-            })
-            ->when($criteria->filter->isClosed && ($criteria->filter->createdAt->to ?? false), function (Builder $builder) use ($criteria) {
-                $builder->where('tasks.finish_date', '<=', $criteria->filter->createdAt->to . ' 23:59:59');
             })
             ->when($criteria->filter->search, function (Builder $builder) use ($criteria) {
                 $builder->where(function (\Illuminate\Contracts\Database\Query\Builder $query) use ($criteria) {

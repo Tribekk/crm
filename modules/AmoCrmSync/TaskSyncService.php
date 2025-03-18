@@ -125,21 +125,21 @@ class TaskSyncService
                     ) {
                         Log::channel('task-sync')
                             ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
-                        $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
+                        $service->start($task, $task->responsible_id, 'Автоматически взята в работу и закрыта: синхронизация с АМО');
                         $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
                     }
                     if ($task->status === TaskStatus::RETURNED || $task->status === TaskStatus::NEW) {
                         Log::channel('task-sync')
                             ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
                         $service->ready($task, $task->responsible_id);
-                        $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
+                        $service->start($task, $task->responsible_id, 'Автоматически взята в работу и закрыта: синхронизация с АМО');
                         $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
                     }
                     if ($task->status === TaskStatus::CHECK) {
                         Log::channel('task-sync')
                             ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
                         $service->verified($task, $task->responsible_id);
-                        $service->start($task, $task->responsible_id, 'Автоматически взята в работу: синхронизация с АМО');
+                        $service->start($task, $task->responsible_id, 'Автоматически взята в работу и закрыта: синхронизация с АМО');
                         $service->finish($task, $task->responsible_id, 'Автоматически закрыта: синхронизация с АМО');
                     }
                 }

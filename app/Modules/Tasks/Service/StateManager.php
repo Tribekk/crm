@@ -197,7 +197,8 @@ readonly class StateManager
      */
     private function checkLunchTask(Task $task): static
     {
-        if ($this->repository->getLunchTaskByResponsible($task->responsible_id)) {
+        $launchTask = $this->repository->getLunchTaskByResponsible($task->responsible_id);
+        if ($launchTask && $launchTask->id !== $task->id) {
             throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. необходимо завершить задачу в статусе "Обед"');
         }
         return $this;

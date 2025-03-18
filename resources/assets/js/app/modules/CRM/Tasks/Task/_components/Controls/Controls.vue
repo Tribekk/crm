@@ -169,6 +169,7 @@ export default {
     },
     canExecuting() {
       return this.useTimer
+        && (!this.task.responsibleUser.lunch || (this.task.responsibleUser.lunch?.finished_at ?? false))
         && [TaskStatus.READY.id, TaskStatus.PAUSED.id, TaskStatus.VERIFIED.id].includes(this.task.status)
         && this.isResponsible
     },
@@ -210,6 +211,7 @@ export default {
     },
     canReturned() {
       return [TaskStatus.EXECUTING.id, TaskStatus.PAUSED.id, TaskStatus.READY.id].includes(this.task.status)
+        && (!this.task.responsibleUser.lunch || (this.task.responsibleUser.lunch?.finished_at ?? false))
         && this.isResponsible
     },
     isExecuting() {

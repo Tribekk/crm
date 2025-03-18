@@ -123,7 +123,7 @@ class TaskRepository extends BaseAbstract
      */
     public function getExecutingTaskByResponsible(string $responsibleId): mixed
     {
-        return $this->query->where('responsible_id', $responsibleId)
+        return Task::where('responsible_id', $responsibleId)
             ->where('status', TaskStatus::EXECUTING)
             ->first();
     }
@@ -135,8 +135,8 @@ class TaskRepository extends BaseAbstract
      */
     public function getLunchTaskByResponsible(string $responsibleId): mixed
     {
-        return $this->query->where('responsible_id', $responsibleId)
-            ->where('status', TaskStatus::LUNCH)
+        return Task::where('responsible_id', $responsibleId)
+            ->where('status', TaskStatus::LUNCH->value)
             ->first();
     }
 

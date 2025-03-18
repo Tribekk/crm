@@ -7,7 +7,7 @@
           :disabled="disabled"
           autocomplete="off"
           class="form-control w-full box _md_small mr-2"
-          placeholder="Быстрый поиск по тексту или заголовку задачи"
+          placeholder="Быстрый поиск по тексту, заголовку задачи или по названию сделки"
           type="text"
           @input="onChange"
         >

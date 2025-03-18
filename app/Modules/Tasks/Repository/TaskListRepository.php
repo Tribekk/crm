@@ -23,6 +23,7 @@ class TaskListRepository extends RawAbstract
                 $builder->where(function (\Illuminate\Contracts\Database\Query\Builder $query) use ($criteria) {
                     $query->where('tasks.title', 'ilike', "%{$criteria->filter->search}%");
                     $query->orWhere('tasks.message', 'ilike', "%{$criteria->filter->search}%");
+                    $query->orWhere('deals.title', 'ilike', "%{$criteria->filter->search}%");
                 });
             })
             ->when($criteria->filter->isActive ?? false, function (Builder $builder) use ($criteria) {

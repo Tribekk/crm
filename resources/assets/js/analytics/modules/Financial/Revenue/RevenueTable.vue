@@ -26,7 +26,10 @@
             </a>
           </td>
           <td>{{ item.month_income | priceFilter }}</td>
-          <td :class="{'text-danger': item.avg_three_months_income < 680000, 'font-bold': item.avg_three_months_income < 680000}">
+          <td :class="{
+            'text-danger': item.avg_three_months_income >= 680000 && item.avg_three_months_income < 700000,
+            'font-bold': item.avg_three_months_income >= 680000 && item.avg_three_months_income < 700000,
+          }">
             {{ item.avg_three_months_income | priceFilter }}
           </td>
           <td>

@@ -59,6 +59,18 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND users.is_blocked = FALSE
                 AND departments.is_managers = TRUE
+            GROUP BY users.id),
+
+        growing_stat as (SELECT users.id, SUM (crm_deal_commissions.net_income) as net_income
+            FROM users
+            JOIN crm_deals ON crm_deals.manager_user_id = users.id
+            JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+            JOIN departments ON departments.id = users.department_id
+            WHERE crm_deals.state = 'PAID'
+                AND crm_deal_commissions.budget_paid_for IS NOT NULL
+                AND users.is_blocked = FALSE
+                AND departments.is_managers = TRUE
+                AND crm_deals.paid_for <= :to
             GROUP BY users.id)
 
         SELECT users.id,
@@ -68,8 +80,8 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
                (three_months_stat.income / 3) as avg_three_months_income, -- Средняя выручка за 3 мес., руб.
                stat.net_income as net_income,
                CASE
-                    WHEN stat.net_income > 0
-                        THEN (5000000 - (stat.net_income + users.balance))
+                    WHEN growing_stat.net_income > 0
+                        THEN (5000000 - (growing_stat.net_income + users.balance))
                     ELSE (5000000 - users.balance)
                END as left_net_income, -- До вступления в банк, руб.
                CASE
@@ -88,6 +100,7 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN three_months_stat ON three_months_stat.id = users.id
         LEFT JOIN half_year_stat ON half_year_stat.id = users.id
         LEFT JOIN stat ON stat.id = users.id
+        LEFT JOIN growing_stat ON growing_stat.id = users.id
         WHERE users.is_blocked = FALSE
             AND users.type = 'employee'
             AND users.is_leader = false

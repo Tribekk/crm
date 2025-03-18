@@ -32,6 +32,8 @@
             format="DD.MM.YYYY"
             placeholder="дд.мм.гггг"
             @input="createdAtFilterChange"
+            position-from="right"
+            position-to="right"
           />
         </div>
       </div>

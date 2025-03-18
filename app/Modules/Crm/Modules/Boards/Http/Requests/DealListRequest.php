@@ -49,7 +49,8 @@ class DealListRequest extends FormRequest
     {
         $this->merge([
             'filter' => array_merge($this->filter, [
-                'onlyMy' => $this->filter['onlyMy'] === 'true'
+                'onlyMy' => $this->filter['onlyMy'] === 'true',
+                'is_budget_paid_for' => $this->filter['is_budget_paid_for'] === 'true'
             ]),
             'state' => $this->get('state')
         ]);

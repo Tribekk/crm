@@ -160,9 +160,11 @@ class SaveDealRequest extends FormRequest
         if ($this->user()->hasPermissionTo('deal.commission.budget.write')) {
             $dto->budget = $this->commission['budget'];
             $dto->commissionPaymentStatus = $this->commission['commissionPaymentStatus'];
+            $dto->budgetPaidFor = $this->commission['budgetPaidFor'];
         } else {
             $dto->budget = $this->deal->commission->budget;
             $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus;
+            $dto->budgetPaidFor = $this->deal->commission->budget_paid_for;
         }
         return $dto;
     }

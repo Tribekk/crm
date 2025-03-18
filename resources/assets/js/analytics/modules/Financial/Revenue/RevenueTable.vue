@@ -90,6 +90,7 @@ export default {
       return '/app/crm-deals?' + qs.stringify({
         ...query,
         paid_for: `${this.from};${this.to}`,
+        is_budget_paid_for: true,
       });
     },
   }

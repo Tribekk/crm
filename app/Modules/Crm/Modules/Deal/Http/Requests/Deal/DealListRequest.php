@@ -64,6 +64,22 @@ class DealListRequest extends FormRequest
             'filter.task_author' => 'sometimes|array',
             'filter.task_responsible' => 'sometimes|array',
             'filter.task_statuses' => 'sometimes|array',
+            'filter.is_budget_paid_for' => 'sometimes|boolean',
         ];
+    }
+
+    /**
+     * Prepare inputs for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'filter' => array_merge($this->filter, [
+                'onlyMy' => $this->filter['onlyMy'] === 'true',
+                'is_budget_paid_for' => $this->filter['is_budget_paid_for'] === 'true'
+            ]),
+        ]);
     }
 }

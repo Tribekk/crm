@@ -34,6 +34,7 @@ class DealListRequest extends FormRequest
             'filter.createdAt' => 'sometimes|array',
             'filter.createdAt.from' => 'nullable|string',
             'filter.createdAt.to' => 'nullable|string',
+            'filter.is_budget_paid_for' => 'sometimes|boolean',
             'state' => 'nullable|string',
             'cursor' => 'nullable|string',
         ];

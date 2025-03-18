@@ -200,6 +200,7 @@ export default {
         task_statuses: {label: 'Статусы задач', value: 'task_statuses', type: 'multiselect', options: Object.values(TaskStatus).map(item => {
           return {label: item.title, value: item.id};
         })},
+        is_budget_paid_for: {label: 'Ананас оплачен', value: 'is_budget_paid_for', type: 'checkbox'},
       },
       columns: [
         {label: 'Наименование сделки', value: 'title', map: deal => deal.title},

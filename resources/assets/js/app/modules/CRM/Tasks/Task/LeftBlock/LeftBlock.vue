@@ -61,16 +61,13 @@
         >
           Оценка
         </div>
-        <div
-          v-if="task.responsibleUser.useTimer"
-          class="col-span-2"
-        >
+        <div v-if="task.responsibleUser.useTimer" class="col-span-2">
           <div class="w-full border-b-0">
             <yo-select
               v-model="task.estimateString"
               :hasErrors="!task.estimateString"
               :list="estimateStringList"
-              :disabled="!isEditable"
+              :disabled="!isEditableEstimate"
               option-key="title"
               value-key="value"
               @change="estimateStringOnChange"
@@ -216,6 +213,12 @@ export default {
         return false;
       }
       return this.isNew || this.isReturned || this.isReady;
+    },
+    isEditableEstimate() {
+      if (!this.$store.getters['user/hasPermission']('task.estimate.write')) {
+        return false;
+      }
+      return this.isNew || this.isReturned || this.isReady || this.$store.getters['user/hasPermission']('task.estimate.writeEver');
     },
     isFinished() {
       return this.task.status === TaskStatus.FINISHED.id;

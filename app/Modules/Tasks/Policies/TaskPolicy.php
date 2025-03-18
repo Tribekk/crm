@@ -52,7 +52,8 @@ class TaskPolicy
     {
         return $task->status === TaskStatus::NEW
             || $task->status === TaskStatus::READY
-            || $task->status === TaskStatus::RETURNED;
+            || $task->status === TaskStatus::RETURNED
+            || $user->hasPermissionTo('task.estimate.writeEver');
     }
 
     public function changeHasError(User $user, Task $task): bool

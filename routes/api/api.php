@@ -105,7 +105,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('/', [TaskController::class, 'show'])->name('show');
             Route::get('history', [TaskController::class, 'getHistory'])->name('history');
             Route::patch('responsible', [TaskController::class, 'changeResponsible'])->name('patch.responsible');
-            Route::patch('estimate', [TaskController::class, 'changeEstimate'])->name('patch.estimate');
+            Route::patch('estimate', [TaskController::class, 'changeEstimate'])->middleware(['can:task.estimate.write'])->name('patch.estimate');
             Route::patch('has-error', [TaskController::class, 'changeHasError'])->name('patch.has-error');
             Route::patch('is-urgency', [TaskController::class, 'changeIsUrgency'])->name('patch.is-urgency');
             Route::patch('type', [TaskController::class, 'changeType'])->name('patch.type');

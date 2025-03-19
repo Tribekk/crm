@@ -195,6 +195,7 @@ export default {
         sum_to: {label: 'Сумма (руб.), до', value: 'sum_to', type: 'price'},
         paid_for: {label: 'Сделка оплачена', value: 'paid_for', type: 'date-range'},
         task_closed_at: {label: 'Задача закрыта', value: 'task_closed_at', type: 'date-range'},
+        task_created_at: {label: 'Задача создана', value: 'task_created_at', type: 'date-range'},
         task_author: {label: 'Менеджер по задаче', value: 'task_author', type: 'multiselect', options: []},
         task_responsible: {label: 'Исполнитель по задаче', value: 'task_responsible', type: 'multiselect', options: []},
         task_statuses: {label: 'Статусы задач', value: 'task_statuses', type: 'multiselect', options: Object.values(TaskStatus).map(item => {

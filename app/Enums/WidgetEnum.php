@@ -26,6 +26,7 @@ enum WidgetEnum: string implements PlainValuesInterface
     case STATISTICS_TASK_TYPES = 'statisticsTaskTypes';
     case ANALYST_WORKLOAD = 'analystWorkload';
     case COMPLETED_TODAY = 'completedToday';
+    case TASKS_WITH_ERRORS = 'tasksWithErrors';
 
     /**
      * Размеры виджетов
@@ -44,6 +45,7 @@ enum WidgetEnum: string implements PlainValuesInterface
             WidgetEnum::STATISTICS_TASK_TYPES => 50,
             WidgetEnum::ANALYST_WORKLOAD => 50,
             WidgetEnum::COMPLETED_TODAY => 50,
+            WidgetEnum::TASKS_WITH_ERRORS => 50,
         };
     }
 }

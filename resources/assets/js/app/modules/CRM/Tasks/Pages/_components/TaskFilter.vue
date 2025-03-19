@@ -143,7 +143,11 @@ export default {
       this.onChange()
     },
     searchSet(search) {
-      this.filter = {...this.filter, search: search}
+      this.filter = {...this.filter, search}
+      this.onChange()
+    },
+    createdAtSet(createdAt) {
+      this.filter = {...this.filter, createdAt}
       this.onChange()
     },
     onChangeIsActiveFilter() {

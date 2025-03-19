@@ -130,6 +130,11 @@ export default {
           value: 'finishDate',
           type: 'date-range',
         },
+        hasError: {
+          label: 'С ошибками',
+          value: 'hasError',
+          type: 'checkbox',
+        },
       }
     },
     attributes() {

@@ -144,6 +144,11 @@ export default {
           value: 'finishDate',
           type: 'date-range',
         },
+        hasError: {
+          label: 'С ошибками',
+          value: 'hasError',
+          type: 'checkbox',
+        },
       }
     },
   },
@@ -214,6 +219,12 @@ export default {
       }
       if (!!this.query.search) {
         this.$refs.taskFilter.searchSet(this.query.search)
+      }
+      if (!!this.query.from || !!this.query.to) {
+        this.$refs.taskFilter.createdAtSet({
+          from: this.query.from ?? null,
+          to: this.query.to ?? null,
+        })
       }
     },
     timeDeviation(seconds) {

@@ -76,7 +76,11 @@ export default {
     }
   },
   async mounted() {
-    this.fillViewType(localStorage.getItem('crm.tasks.view') ?? 'table')
+    if (this.query.view ?? null) {
+      this.fillViewType(this.query.view)
+    } else {
+      this.fillViewType(localStorage.getItem('crm.tasks.view') ?? 'table')
+    }
     await this.loadTypes()
   },
   beforeDestroy() {

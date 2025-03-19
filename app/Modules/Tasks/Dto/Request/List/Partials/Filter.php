@@ -29,4 +29,5 @@ class Filter implements Arrayable
     public bool $isClosed = false;
     public ?string $responsibleId = null;
     public ?string $authorId = null;
+    public bool $hasError = false;
 }

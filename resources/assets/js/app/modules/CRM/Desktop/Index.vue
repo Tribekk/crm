@@ -57,11 +57,14 @@ import StatisticsTaskAnalytics from "@app/modules/CRM/Desktop/Widgets/Statistics
 import StatisticsTaskTypes from "@app/modules/CRM/Desktop/Widgets/StatisticsTaskTypes.vue";
 import AnalystWorkload from "@app/modules/CRM/Desktop/Widgets/AnalystWorkload.vue";
 import CompletedToday from "@app/modules/CRM/Desktop/Widgets/CompletedToday.vue";
+import TasksWithErrors from "@app/modules/CRM/Desktop/Widgets/TasksWithErrors.vue";
 
 export default {
   name: "Index",
   components: {
     WidgetsSetting,
+    UserSelect,
+    DateAwesomeRange,
     StatisticsActivePaidManagers,
     StatisticsActiveCreatedManagers,
     StatisticsActiveSources,
@@ -71,8 +74,7 @@ export default {
     DashboardStatuses,
     AnalystWorkload,
     CompletedToday,
-    UserSelect,
-    DateAwesomeRange,
+    TasksWithErrors,
   },
   computed: {
     ...mapGetters({

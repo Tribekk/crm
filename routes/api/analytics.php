@@ -43,5 +43,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/executing-tasks/types', [WidgetController::class, 'getExecutingTaskTypesStatistics'])->name('executing-task-types-statistics');
         Route::get('/analyst-workload', [WidgetController::class, 'getAnalystWorkload'])->name('analyst-workload');
         Route::get('/completed-today', [WidgetController::class, 'getCompletedToday'])->name('completed-today');
+        Route::get('/tasks-with-errors', [WidgetController::class, 'getTasksWithErrors'])->name('tasks-with-errors');
     });
 });

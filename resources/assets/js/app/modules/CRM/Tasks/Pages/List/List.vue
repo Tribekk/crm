@@ -273,6 +273,11 @@ export default {
           value: 'finishDate',
           type: 'date-range',
         },
+        hasError: {
+          label: 'С ошибками',
+          value: 'hasError',
+          type: 'checkbox',
+        },
       }
     },
   },
@@ -341,12 +346,19 @@ export default {
     },
     filterSetByQuery() {
       if (Object.values(this.query).length === 0) return false;
+      this.page = 1;
       const hasQueryFilter = this.$refs.taskTableManagement.queryFilter(this.query)
       if (hasQueryFilter) {
         this.$refs.taskFilter.clearFilter()
       }
       if (!!this.query.search) {
         this.$refs.taskFilter.searchSet(this.query.search)
+      }
+      if (!!this.query.from || !!this.query.to) {
+        this.$refs.taskFilter.createdAtSet({
+          from: this.query.from ?? null,
+          to: this.query.to ?? null,
+        })
       }
     },
     timeDeviation(seconds) {

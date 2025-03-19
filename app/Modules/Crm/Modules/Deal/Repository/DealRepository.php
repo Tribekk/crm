@@ -161,6 +161,16 @@ class DealRepository extends AbstractRepository
                 $query->whereDate('finish_date', '<=', $filter['task_closed_at']['to']);
             });
         }
+        if (!empty($filter['task_created_at']['from'] ?? null)) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                $query->whereDate('created_at', '>=', $filter['task_created_at']['from']);
+            });
+        }
+        if (!empty($filter['task_created_at']['to'] ?? null)) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                $query->whereDate('created_at', '<=', $filter['task_created_at']['to']);
+            });
+        }
         if (!empty($filter['client_types'])) {
             $builder->whereIn('crm_deals.client_type', $filter['client_types']);
         }

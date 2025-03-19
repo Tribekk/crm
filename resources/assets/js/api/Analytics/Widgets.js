@@ -111,4 +111,15 @@ export default class ApiWidgets {
       return Promise.resolve(response.data.data);
     })
   }
+
+  /**
+   * Виджет: Выполнено сегодня
+   *
+   * @returns {Promise<*>}
+   */
+  static async getTasksWithErrors(filter) {
+    return await Server.getSerializer('v1/widget/tasks-with-errors', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

@@ -9,27 +9,36 @@
     <div
       v-for="(task, key) in tasks"
       :key="key"
-      class="box task-box p-3 mb-2 text-sm cursor-pointer"
+      class="box task-box p-2 mb-2 text-sm cursor-pointer"
       @click="openTask(task)"
     >
-      <div class="flex text-gray-600 justify-space-between">
-        <div class="font-light flex items-center">
-          {{ task.author }}
-        </div>
-      </div>
-      <div v-if="task.dealTitle" class="mt-2">
-        <small class="text-gray-400">Сделка</small>
+      <div v-if="task.dealTitle" class="mt-1 flex gap-1">
+        <small class="text-gray-400 flex gap-2 items-center">
+          <i class="pi pi-bolt text-warning" v-if="task.isUrgency" v-tooltip="'Срочно'"/>
+          Сделка
+        </small>
         <small class="ml-1">{{ task.dealTitle }} с {{ task.companyTitle }}</small>
       </div>
-      <div class="mt-2">
+      <div class="mt-1">
+        <small class="text-gray-400">Автор</small>
+        <small class="ml-1">{{ task.author }}</small>
+      </div>
+      <div>
         <small class="text-gray-400">Исполнитель</small>
         <small class="ml-1">{{ task.responsible }}</small>
+      </div>
+      <div class="mt-1 flex items-center justify-space-between">
+        <small>{{ task.type }}</small>
+        <small class="text-gray-400">{{ task.estimate }}</small>
+      </div>
+      <div class="text-gray-400 border-l-2 pl-1 mt-2 mr-2">
+        <small>{{ moreTextFilter(task.message) }}</small>
       </div>
     </div>
   </div>
 </template>
 <script>
-import {humanPriceStringFilter, priceFilter} from "@/js/api/filters/filters";
+import {humanPriceStringFilter, priceFilter, moreTextFilter} from "@/js/api/filters/filters";
 import {mapGetters} from "vuex";
 
 export default {
@@ -84,6 +93,9 @@ export default {
         this.$emit('scroll', this.value)
       }
     },
+    moreTextFilter(v) {
+      return moreTextFilter(v, 100);
+    },
   }
 }
 </script>
@@ -130,6 +142,13 @@ export default {
     font-weight: 300;
     color: rgb(var(--color-gray-500));
     min-height: 60px;
+  }
+}
+.task-box {
+  transition: all .1s ease-in-out;
+  &:hover {
+    transform: translate(0, 1px);
+    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.06);
   }
 }
 

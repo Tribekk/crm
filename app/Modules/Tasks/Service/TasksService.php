@@ -3,8 +3,6 @@
 namespace App\Modules\Tasks\Service;
 
 use App\Models\User;
-use App\Modules\Crm\Enums\ActiveClientState;
-use App\Modules\Crm\Enums\InactiveClientState;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\List\CriteriaDto;
@@ -62,7 +60,13 @@ readonly class TasksService
 
     public function getStatsGroupByStatuses(CriteriaDto $criteria): Collection
     {
-        return collect($this->taskListRepository->getStatByStatus($criteria))->keyBy('status');
+        return collect($this->taskListRepository->getStatByStatus($criteria))
+            ->map(function ($item) {
+                return [
+                    'count' => $item->count,
+                    'status' => $item->status->value
+                ];
+            })->keyBy('status');
     }
 
     public function createTask(CreateTaskDto $dto, ?Model $model = null): Task

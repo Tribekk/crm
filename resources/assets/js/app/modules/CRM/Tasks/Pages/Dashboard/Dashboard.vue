@@ -166,7 +166,10 @@ export default {
       if (this.statusLoading[item.status.id]) return
       this.statusLoading[item.status.id] = true
       const response = await TaskService.getTasksByStatus(item.status.id, item.next, this.filter)
-      this.tasks[item.status.id].tasks = this.tasks[item.status.id].tasks.concat(response[item.status.id].tasks)
+      this.tasks[item.status.id] = {
+        ...response[item.status.id],
+        tasks: this.tasks[item.status.id].tasks.concat(response[item.status.id].tasks)
+      }
       this.statusLoading[item.status.id] = false
     },
     moreTextFilter(v) {

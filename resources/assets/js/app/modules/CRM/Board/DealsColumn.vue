@@ -197,6 +197,14 @@ export default {
     min-height: 60px;
   }
 }
+.deal-box {
+  transition: all .1s ease-in-out;
+  cursor: pointer;
+  &:hover {
+    transform: translate(0, 1px);
+    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.06);
+  }
+}
 
 @media (max-width: 480px) {
   .leads-column {

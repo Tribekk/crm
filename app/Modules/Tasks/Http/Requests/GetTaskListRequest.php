@@ -38,6 +38,8 @@ class GetTaskListRequest extends TransformableRequest
             'sort.column' => ['nullable', 'string'],
             'page' => ['nullable', 'integer', 'min:1'],
             'limit' => ['nullable', 'integer', 'min:1'],
+            'status' => 'nullable|string',
+            'cursor' => 'nullable|string',
         ];
     }
 
@@ -66,7 +68,8 @@ class GetTaskListRequest extends TransformableRequest
                 'isClosed' => ($this->filter['isClosed'] ?? null) === 'true',
                 'responsibleId' => $responsibleId,
                 'authorId' => $authorId,
-            ])
+            ]),
+            'status' => $this->get('status')
         ]);
     }
 }

@@ -19,7 +19,7 @@
         />
       </div>
       <div class="flex items-center mt-2">
-        <div class="btn-group w-auto mr-4">
+        <div v-if="showStatus" class="btn-group w-auto mr-4">
           <yo-button
             :class="{'btn-primary': filter.isActive}"
             :disabled="disabled"
@@ -96,7 +96,11 @@ export default {
     disabled: {
       type: Boolean,
       default: false
-    }
+    },
+    showStatus: {
+      type: Boolean,
+      default: true
+    },
   },
   data() {
     return {
@@ -129,6 +133,9 @@ export default {
   methods: {
     onChange() {
       localStorage.setItem('crm.tasks.task-filter', JSON.stringify(this.filter));
+      if (!this.showStatus) {
+        this.filter = { ...this.filter, isActive: false, isClosed: false}
+      }
       this.$emit('change', this.filter)
     },
     searchClear() {

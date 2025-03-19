@@ -3,8 +3,11 @@
 namespace App\Modules\Tasks\Service;
 
 use App\Models\User;
+use App\Modules\Crm\Enums\ActiveClientState;
+use App\Modules\Crm\Enums\InactiveClientState;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
+use App\Modules\Tasks\Dto\Request\List\CriteriaDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeIsUrgency\ChangeIsUrgencyDto;
@@ -20,20 +23,46 @@ use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskTypeChanged;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use App\Service\Comment\CommentFileService;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 readonly class TasksService
 {
     public function __construct(
         private TaskStatusService          $taskStatusService,
         private TaskRepository             $taskRepository,
+        private TaskListRepository         $taskListRepository,
         private BroadcastCentrifugoService $centrifugoService
     )
     {
+    }
+
+    public function getTasksGroupByStatuses(CriteriaDto $criteria, string|null $status): Collection
+    {
+        $statuses = !empty($status)
+            ? collect([TaskStatus::from($status)])
+            : collect(TaskStatus::cases());
+        return collect($statuses)->map(function (TaskStatus $status) use ($criteria) {
+            $tasks = $this->taskListRepository->allByCriteriaCursor($status->value, $criteria);
+            return [
+                'status' => [
+                    'id' => $status->value,
+                    'title' => $status->getTitle(),
+                    'color' => $status->getColor()
+                ],
+                'tasks' => $tasks,
+            ];
+        })->keyBy('status.id');
+    }
+
+    public function getStatsGroupByStatuses(CriteriaDto $criteria): Collection
+    {
+        return collect($this->taskListRepository->getStatByStatus($criteria))->keyBy('status');
     }
 
     public function createTask(CreateTaskDto $dto, ?Model $model = null): Task

@@ -4,16 +4,136 @@ namespace App\Modules\Tasks\Repository;
 
 use App\Modules\Tasks\Dto\Request\List\CriteriaDto;
 use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Models\Task;
 use App\Repository\RawAbstract;
+use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
 
 class TaskListRepository extends RawAbstract
 {
-    public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator
+    /**
+     * Все задачи с учетом фильтрации
+     * Курсорная пагинация
+     *
+     * @param string      $status
+     * @param CriteriaDto $criteria
+     * @param int|null    $limit
+     *
+     * @return CursorPaginator
+     */
+    public function allByCriteriaCursor(
+        string      $status,
+        CriteriaDto $criteria,
+        int|null    $limit = 10
+    ): CursorPaginator
     {
-        $builder = $this->allBuilder()
-            ->when(($criteria->filter->createdAt->from ?? false), function (Builder $builder) use ($criteria) {
+        $builder = Task::query()
+            ->with(['deal', 'responsibleUser', 'author', 'deal.company.entity'])
+            ->select('tasks.*')
+            ->where('tasks.status', $status);
+        return $builder->cursorPaginate($limit);
+    }
+
+    /**
+     * Все задачи с учетом фильтрации
+     * Обычная пагинация
+     *
+     * @param CriteriaDto $criteria
+     *
+     * @return LengthAwarePaginator
+     */
+    public function allByCriteriaPaginator(
+        CriteriaDto $criteria
+    ): LengthAwarePaginator
+    {
+        $builder = $this->allByCriteria($criteria);
+        if ($criteria->filter->isClosed) {
+            $builder->orderByDesc('finish_date');
+        } else {
+            $builder->orderBy('planned_start_date')->orderBy('tasks.created_at');
+        }
+        return $builder->paginate($criteria->limit ?: PHP_INT_MAX, page: $criteria->page);
+    }
+
+    /**
+     * @param CriteriaDto $criteria
+     *
+     * @return Collection
+     */
+    public function getStatByStatus(CriteriaDto $criteria): Collection
+    {
+        $query = $this->getQuery()
+            ->selectRaw('tasks.status, COUNT(*)')
+            ->leftJoin('task_times', 'task_times.task_id', '=', 'tasks.id')
+            ->leftJoin('crm_deals as deals', 'deals.id', '=', 'tasks.taskable_id')
+            ->leftJoin('crm_companies', 'crm_companies.id', '=', 'deals.company_id')
+            ->leftJoin('entities as companies', 'companies.id', '=', 'crm_companies.entity_id')
+            ->leftJoin('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
+            ->leftJoin('users as authors', 'authors.id', '=', 'tasks.author_id')
+            ->join('task_types', 'task_types.id', '=', 'tasks.type_id');
+        $query = $this->filter($query, $criteria);
+        return $query->groupBy('tasks.status')->get();
+    }
+
+    /**
+     * Все задачи с учетом фильтрации
+     *
+     * @param CriteriaDto $criteria
+     *
+     * @return Builder
+     */
+    public function allByCriteria(CriteriaDto $criteria): Builder
+    {
+        return $this->filter($this->allBuilder(), $criteria);
+    }
+
+    private function allBuilder(): Builder
+    {
+        return $this->getQuery()
+            ->selectRaw('
+                tasks.id as id,
+                tasks.title,
+                tasks.message,
+                tasks.status,
+                tasks.planned_date as "plannedDate",
+                tasks.created_at as "createdDate",
+                tasks.planned_start_date as "plannedStartDate",
+                tasks.start_date as "startDate",
+                tasks.planned_finish_date as "plannedFinishDate",
+                tasks.finish_date as "finishDate",
+                tasks.responsible_date as "responsibleDate",
+                tasks.has_error as "hasError",
+                tasks.is_urgency as "isUrgency",
+                tasks.estimate_in_minutes as "estimateInMinutes",
+                responsible_users.fio as "responsibleUser.fio",
+                authors.fio as "author.fio",
+                task_types.id as "type.id",
+                task_types.title as "type.title",
+                (
+                    SELECT SUM(EXTRACT(EPOCH FROM(
+                        (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END)
+                        - task_work_logs.started_at
+                    ))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
+                ) AS "timeSpentInSeconds",
+                task_times.counted AS "countedTimeSpentInSeconds",
+                deals.title as "dealTitle",
+                companies.short_name as "companyTitle"
+                '
+            )
+            ->leftJoin('task_times', 'task_times.task_id', '=', 'tasks.id')
+            ->leftJoin('crm_deals as deals', 'deals.id', '=', 'tasks.taskable_id')
+            ->leftJoin('crm_companies', 'crm_companies.id', '=', 'deals.company_id')
+            ->leftJoin('entities as companies', 'companies.id', '=', 'crm_companies.entity_id')
+            ->leftJoin('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
+            ->leftJoin('users as authors', 'authors.id', '=', 'tasks.author_id')
+            ->join('task_types', 'task_types.id', '=', 'tasks.type_id');
+    }
+
+    private function filter(Builder $query, CriteriaDto $criteria)
+    {
+        return $query->when(($criteria->filter->createdAt->from ?? false), function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.created_at', '>=', $criteria->filter->createdAt->from . ' 00:00:00');
             })
             ->when(($criteria->filter->createdAt->to ?? false), function (Builder $builder) use ($criteria) {
@@ -87,55 +207,6 @@ class TaskListRepository extends RawAbstract
             ->when($criteria->filter->type ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('task_types.id', $criteria->filter->type);
             });
-            if ($criteria->filter->isClosed) {
-                $builder->orderByDesc('finish_date');
-            } else {
-                $builder->orderBy('planned_start_date')->orderBy('tasks.created_at');
-            }
-            return $builder->paginate($criteria->limit ?: PHP_INT_MAX, page: $criteria->page);
-    }
-
-    private function allBuilder(): Builder
-    {
-        return $this->getQuery()
-            ->selectRaw(
-                '
-                tasks.id,
-                tasks.title,
-                tasks.message,
-                tasks.status,
-                tasks.planned_date as "plannedDate",
-                tasks.created_at as "createdDate",
-                tasks.planned_start_date as "plannedStartDate",
-                tasks.start_date as "startDate",
-                tasks.planned_finish_date as "plannedFinishDate",
-                tasks.finish_date as "finishDate",
-                tasks.responsible_date as "responsibleDate",
-                tasks.has_error as "hasError",
-                tasks.is_urgency as "isUrgency",
-                tasks.estimate_in_minutes as "estimateInMinutes",
-                responsible_users.fio as "responsibleUser.fio",
-                authors.fio as "author.fio",
-                task_types.id as "type.id",
-                task_types.title as "type.title",
-                (
-                    SELECT SUM(EXTRACT(EPOCH FROM(
-                        (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END)
-                        - task_work_logs.started_at
-                    ))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
-                ) AS "timeSpentInSeconds",
-                task_times.counted AS "countedTimeSpentInSeconds",
-                deals.title as "dealTitle",
-                companies.short_name as "companyTitle"
-                '
-            )
-            ->leftJoin('task_times', 'task_times.task_id', '=', 'tasks.id')
-            ->leftJoin('crm_deals as deals', 'deals.id', '=', 'tasks.taskable_id')
-            ->leftJoin('crm_companies', 'crm_companies.id', '=', 'deals.company_id')
-            ->leftJoin('entities as companies', 'companies.id', '=', 'crm_companies.entity_id')
-            ->leftJoin('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
-            ->leftJoin('users as authors', 'authors.id', '=', 'tasks.author_id')
-            ->join('task_types', 'task_types.id', '=', 'tasks.type_id');
     }
 
     public function nonViewedTaskIdsForUser(string $userId): array

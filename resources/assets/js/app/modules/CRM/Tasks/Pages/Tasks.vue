@@ -5,7 +5,7 @@
         <h1 class="inline-block vertical-align-middle mr-2">Задачи</h1>
         <view-style
           :value="viewType"
-          :includes="['table', 'calendar']"
+          :includes="['table', 'calendar', 'dashboard']"
           class="inline-block vertical-align-middle"
           @change="viewStyleChange"
         />
@@ -17,6 +17,7 @@
         />
       </div>
     </div>
+    <dashboard v-if="isDashboardView" />
     <list v-if="isTableView"/>
     <calendar-month v-if="isCalendarView"/>
     <new-task ref="createTaskModal"/>
@@ -30,10 +31,12 @@ import {mapActions, mapGetters, mapMutations} from "vuex";
 import List from "@app/modules/CRM/Tasks/Pages/List";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth/CalendarMonth.vue";
+import Dashboard from "@app/modules/CRM/Tasks/Pages/Dashboard/Dashboard.vue";
 
 export default {
   name: "Tasks",
   components: {
+    Dashboard,
     CalendarMonth,
     ViewStyle,
     List,
@@ -56,6 +59,9 @@ export default {
     query() {
       return this.$route.query
     },
+    isDashboardView() {
+      return this.viewType === 'dashboard'
+    },
     isTableView() {
       return this.viewType === 'table'
     },
@@ -70,7 +76,7 @@ export default {
     }
   },
   async mounted() {
-    this.fillViewType(this.query.viewType ?? 'table')
+    this.fillViewType(localStorage.getItem('crm.tasks.view') ?? 'table')
     await this.loadTypes()
   },
   beforeDestroy() {
@@ -88,6 +94,7 @@ export default {
       this.$refs.createTaskModal.show()
     },
     viewStyleChange(v) {
+      localStorage.setItem('crm.tasks.view', v)
       this.fillViewType(v)
     }
   },

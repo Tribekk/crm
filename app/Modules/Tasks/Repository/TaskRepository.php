@@ -4,6 +4,7 @@ namespace App\Modules\Tasks\Repository;
 
 use App\Models\User;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
+use App\Modules\Tasks\Dto\Request\List\CriteriaDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeIsUrgency\ChangeIsUrgencyDto;
@@ -15,6 +16,7 @@ use App\Modules\Tasks\Models\TaskLunchLog;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Repository\BaseAbstract;
 use Carbon\Carbon;
+use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;

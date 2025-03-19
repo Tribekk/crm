@@ -152,6 +152,24 @@ export default class TaskService {
     })
   }
 
+  static async getTasksGroupByStatuses(filter) {
+    return await Server.getSerializer(`/tasks/grouped`, {filter}).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getTasksStatsGroupByStatuses(filter) {
+    return await Server.getSerializer(`/tasks/grouped/stats`, {filter}).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getTasksByStatus(status, cursor, filter) {
+    return await Server.getSerializer(`/tasks/grouped?status=${status}&cursor=${cursor}`, {filter}).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async getNonViewedTasks() {
     return await Server.get('/tasks/non-viewed').then(response => {
       return Promise.resolve(response.data.data);

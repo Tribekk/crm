@@ -6,6 +6,7 @@ use App\Models\TaskType;
 use App\Models\Traits\EventableModel;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmComment;
+use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Base\Contracts\HistoryRecordInterface;
 use App\Modules\Crm\Modules\Base\Traits\Commentable;
 use App\Modules\Tasks\Enums\TaskStatus;
@@ -58,6 +59,7 @@ use Illuminate\Support\Collection;
  * @property-read User                      $responsibleCuratorUser
  * @property-read TaskType                  $type
  * @property-read Model                     $taskable
+ * @property-read CrmDeal                   $deal
  * @property-read Collection<TaskLog>       $logs
  * @property-read Collection<CrmComment>    $comments
  * @property-read Collection<TaskWorkLog>   $workLogs
@@ -112,6 +114,11 @@ class Task extends Model implements HistoryRecordInterface
     public function taskable(): MorphTo
     {
         return $this->morphTo(__FUNCTION__);
+    }
+
+    public function deal(): HasOne
+    {
+        return $this->hasOne(CrmDeal::class, 'id', 'taskable_id');
     }
 
     public function logs(): HasMany

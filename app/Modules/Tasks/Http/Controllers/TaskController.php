@@ -16,6 +16,7 @@ use App\Modules\Tasks\Http\Requests\GetTaskListRequest;
 use App\Modules\Tasks\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Tasks\Http\Resources\TaskListCollection;
 use App\Modules\Tasks\Http\Resources\TaskRawResource;
+use App\Modules\Tasks\Http\Resources\TasksListCursorResource;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRawRepository;
@@ -28,8 +29,23 @@ class TaskController extends Controller
 {
     public function list(GetTaskListRequest $request, TaskListRepository $repository): JsonResponse
     {
-        $list = $repository->allByCriteria($request->transform());
+        $list = $repository->allByCriteriaPaginator($request->transform());
         return ApiResponse::success(new TaskListCollection($list));
+    }
+
+    public function listGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
+    {
+        $result = $service->getTasksGroupByStatuses($request->transform(), $request->status);
+        return ApiResponse::success(
+            TasksListCursorResource::collection($result)
+        );
+    }
+
+    public function statsGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
+    {
+        return ApiResponse::success(
+            $service->getStatsGroupByStatuses($request->transform())
+        );
     }
 
     public function show(Task $task, TasksService $service, TaskRawRepository $repository): JsonResponse

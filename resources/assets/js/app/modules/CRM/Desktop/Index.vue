@@ -58,6 +58,7 @@ import StatisticsTaskTypes from "@app/modules/CRM/Desktop/Widgets/StatisticsTask
 import AnalystWorkload from "@app/modules/CRM/Desktop/Widgets/AnalystWorkload.vue";
 import CompletedToday from "@app/modules/CRM/Desktop/Widgets/CompletedToday.vue";
 import TasksWithErrors from "@app/modules/CRM/Desktop/Widgets/TasksWithErrors.vue";
+import TasksPlanFact from "@app/modules/CRM/Desktop/Widgets/TasksPlanFact.vue";
 
 export default {
   name: "Index",
@@ -75,6 +76,7 @@ export default {
     AnalystWorkload,
     CompletedToday,
     TasksWithErrors,
+    TasksPlanFact,
   },
   computed: {
     ...mapGetters({

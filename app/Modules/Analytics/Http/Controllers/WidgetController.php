@@ -14,6 +14,7 @@ use App\Modules\Analytics\Repository\Widgets\SingleBoardGroupByManagerRepository
 use App\Modules\Analytics\Repository\Widgets\SingleBoardGroupBySourcesRepository;
 use App\Modules\Analytics\Repository\Widgets\SingleBoardGroupByStatusesRepository;
 use App\Modules\Analytics\Repository\Widgets\TaskAnalyticsRepository;
+use App\Modules\Analytics\Repository\Widgets\TasksPlanFactRepository;
 use App\Modules\Analytics\Repository\Widgets\TasksWithErrorsRepository;
 use App\Modules\Analytics\Repository\Widgets\TaskTypesRepository;
 use Illuminate\Http\JsonResponse;
@@ -138,12 +139,25 @@ class WidgetController extends Controller
     /**
      * Виджет: Задачи с ошибками
      *
-     * @param WidgetRequest            $request
-     * @param CompletedTodayRepository $repository
+     * @param WidgetRequest             $request
+     * @param TasksWithErrorsRepository $repository
      *
      * @return JsonResponse
      */
     public function getTasksWithErrors(WidgetRequest $request, TasksWithErrorsRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->transform()));
+    }
+
+    /**
+     * Виджет: Задачи план/факт
+     *
+     * @param WidgetRequest             $request
+     * @param TasksPlanFactRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getTasksPlanFact(WidgetRequest $request, TasksPlanFactRepository $repository): JsonResponse
     {
         return ApiResponse::success($repository->analytics($request->transform()));
     }

@@ -113,12 +113,23 @@ export default class ApiWidgets {
   }
 
   /**
-   * Виджет: Выполнено сегодня
+   * Виджет: Задачи с ошибками
    *
    * @returns {Promise<*>}
    */
   static async getTasksWithErrors(filter) {
     return await Server.getSerializer('v1/widget/tasks-with-errors', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Виджет: Задачи план/факт
+   *
+   * @returns {Promise<*>}
+   */
+  static async getTasksPlanFact(filter) {
+    return await Server.getSerializer('v1/widget/tasks-plan-fact', filter).then(response => {
       return Promise.resolve(response.data.data);
     })
   }

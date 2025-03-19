@@ -112,9 +112,9 @@ export default {
       return timeDeviation(seconds)
     },
     showTasks(item, hasError) {
-      const period = PeriodsEnum.from(this.filter.period.type);
+      const period = PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to);
       let query = {
-        ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to),
+        finishDate: `${period.from};${period.to}`,
         responsible: item.id,
         statuses: `${TaskStatus.FINISHED.id}`,
         hasError
@@ -124,7 +124,7 @@ export default {
     showDeals(item) {
       const period = PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to);
       let query = {
-        task_created_at: `${period.from};${period.to}`,
+        task_closed_at: `${period.from};${period.to}`,
         task_responsible: item.id,
         task_statuses: `${TaskStatus.FINISHED.id}`,
       };

@@ -22,8 +22,8 @@ readonly class TasksWithErrorsRepository
                             responsible_curator_id,
                             COUNT(*) as count
                         FROM tasks
-                        WHERE tasks.created_at >= :from
-                            AND tasks.created_at <= :to
+                        WHERE tasks.finish_date >= :from
+                            AND tasks.finish_date <= :to
                             AND tasks.status = 'FINISHED'
                         GROUP BY responsible_id, responsible_curator_id
                     ), stat_with_errors as (
@@ -31,8 +31,8 @@ readonly class TasksWithErrorsRepository
                                responsible_curator_id,
                                COUNT(*) as count
                         FROM tasks
-                        WHERE tasks.created_at >= :from
-                            AND tasks.created_at <= :to
+                        WHERE tasks.finish_date >= :from
+                            AND tasks.finish_date <= :to
                             AND tasks.has_error = TRUE
                             AND tasks.status = 'FINISHED'
                         GROUP BY responsible_id, responsible_curator_id

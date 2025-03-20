@@ -198,7 +198,7 @@ class AnalyticsController extends Controller
      */
     public function getRevenue(AnalyticsRequest $request, RevenueAnalyticsRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->filter()));
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
     /**
@@ -219,7 +219,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->filter()),
+            $repository->analytics($request->filter(), $request->sort()),
             'Еженедельный отчет по выручке'
         );
     }
@@ -234,7 +234,7 @@ class AnalyticsController extends Controller
      */
     public function getConsolidatedBanks(AnalyticsRequest $request, ConsolidatedBanksRepository $repository): JsonResponse
     {
-        $analytics = $repository->analytics($request->filter());
+        $analytics = $repository->analytics($request->filter(), $request->sort());
         return ApiResponse::success([
             'rate' => $analytics['rate'],
             'commission' => $analytics['commission'],
@@ -260,7 +260,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->filter()),
+            $repository->analytics($request->filter(), $request->sort()),
             'Сводный отчет по банкам'
         );
     }

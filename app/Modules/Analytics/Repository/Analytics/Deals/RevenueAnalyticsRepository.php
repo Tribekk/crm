@@ -75,7 +75,7 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
             GROUP BY users.id)
 
         SELECT users.id,
-               users.fio,
+               users.fio, -- МОП
                month_stat.count as month_count, -- Общее кол-во сделок
                month_stat.income as month_income, -- Выручка на компанию, руб.
                (three_months_stat.income / 3) as avg_three_months_income, -- Средняя выручка за 3 мес., руб.
@@ -117,7 +117,7 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
     public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array
     {
         $from = Carbon::parse($filter->getFrom());
-        return DB::select($this->select, [
+        return DB::select($this->select . $this->sort($sort), [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
             'threeMonthsFrom' => $from->addMonths(-2)->format('Y-m-d H:i:s'),
@@ -125,5 +125,17 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
             'halfYearFrom' => $from->month >= 7 ? "{$from->year}-07-01 00:00:00" : "{$from->year}-01-01 00:00:00",
             'halfYearTo' => $from->month >= 7 ? "{$from->year}-12-31 23:59:59" : "{$from->year}-06-30 23:59:59",
         ]);
+    }
+
+    /**
+     * @param SortDTO|null $sort
+     *
+     * @return string
+     */
+    protected function sort(SortDTO|null $sort = null): string
+    {
+        return (is_null($sort) || $sort->isEmpty())
+            ? 'ORDER BY fio'
+            : parent::sort($sort);
     }
 }

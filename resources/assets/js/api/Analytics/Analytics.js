@@ -89,9 +89,10 @@ export default class ApiAnalytics {
    * Аналитика "Еженедельный отчет по выручке"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static async getRevenue(filter) {
-    return await Server.getSerializer('v1/analytics/revenue', {filter}).then(response => {
+  static async getRevenue(filter, sort) {
+    return await Server.getSerializer('v1/analytics/revenue', {filter, sort}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -100,18 +101,20 @@ export default class ApiAnalytics {
    * Excel "Еженедельный отчет по выручке"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static getRevenueReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/revenue/report', {filter})
+  static getRevenueReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/revenue/report', {filter, sort})
   }
 
   /**
    * Аналитика "Сводный отчет по банкам"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static async getConsolidatedBanks(filter) {
-    return await Server.getSerializer('v1/analytics/consolidated-banks', {filter}).then(response => {
+  static async getConsolidatedBanks(filter, sort) {
+    return await Server.getSerializer('v1/analytics/consolidated-banks', {filter, sort}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -120,9 +123,10 @@ export default class ApiAnalytics {
    * Excel "Сводный отчет по банкам"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static getConsolidatedBanksReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/consolidated-banks/report', {filter})
+  static getConsolidatedBanksReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/consolidated-banks/report', {filter, sort})
   }
 
   /**

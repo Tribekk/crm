@@ -10,7 +10,14 @@
         <month-and-year-filter @change="filterChange"/>
       </div>
       <empty-result v-if="isEmpty" />
-      <revenue-table v-else :from="from" :items="items" :to="to"/>
+      <revenue-table
+        v-else
+        :from="from"
+        :items="items"
+        :to="to"
+        :sort="sort"
+        @sort="sortChange"
+      />
     </div>
   </div>
 </template>
@@ -27,7 +34,11 @@ export default {
   name: "Revenue",
   components: {EmptyResult, MonthAndYearFilter, RevenueTable},
   data() {
+    const sort = localStorage.getItem('analytics.revenue.sort')
+      ? JSON.parse(localStorage.getItem('analytics.revenue.sort'))
+      : { column: null, direction: null };
     return {
+      sort,
       filter: {},
       items: [],
     };
@@ -37,7 +48,7 @@ export default {
       return this.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getRevenueReport(this.filter);
+      return ApiAnalytics.getRevenueReport(this.filter, this.sort);
     },
     from() {
       return `${this.filter.year}-${this.filter.month}-01`;
@@ -51,9 +62,14 @@ export default {
       this.filter = {...this.filter, ...filter};
       this.getData()
     },
+    sortChange(column, direction) {
+      this.sort = { column, direction };
+      localStorage.setItem('analytics.revenue.sort', JSON.stringify(this.sort))
+      this.getData()
+    },
     async getData() {
       this.$loader.show()
-      this.items = await ApiAnalytics.getRevenue(this.filter) ?? [];
+      this.items = await ApiAnalytics.getRevenue(this.filter, this.sort) ?? [];
       this.$emit('load')
       this.$loader.hide()
     },

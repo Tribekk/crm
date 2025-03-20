@@ -4,13 +4,55 @@
       <table class="table">
         <thead class="break-spaces">
         <tr class="bg-second-0">
-          <th class="bg-second-0">МОП</th>
-          <th class="bg-second-0">Общее кол-во сделок</th>
-          <th class="bg-second-0">Выручка на компанию, руб.</th>
-          <th class="bg-second-0">Средняя выручка за 3 мес., руб.</th>
-          <th class="bg-second-0">До вступления в банк, руб.</th>
-          <th class="bg-second-0">% по сделкам</th>
-          <th class="bg-second-0">Выручка на комп. за полугодие, руб.</th>
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="fio"
+            label="МОП"
+          />
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="month_count"
+            label="Общее кол-во сделок"
+          />
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="month_income"
+            label="Выручка на компанию, руб."
+          />
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="avg_three_months_income"
+            label="Средняя выручка за 3 мес., руб."
+          />
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="left_net_income"
+            label="До вступления в банк, руб."
+          />
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="percent"
+            label="% по сделкам"
+          />
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="half_year_net_income"
+            label="Выручка на комп. за полугодие, руб."
+          />
         </tr>
         </thead>
         <tbody>
@@ -51,9 +93,11 @@ import {DealClientType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList"
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import qs from "qs";
+import ThSort from "@/js/analytics/components/ThSort.vue";
 
 export default {
   name: "RevenueTable",
+  components: {ThSort},
   computed: {
     DealClientType() {
       return DealClientType
@@ -78,6 +122,10 @@ export default {
       type: String,
       required: true
     },
+    sort: {
+      type: Object,
+      required: true
+    },
   },
   filters: {
     priceFilter,
@@ -89,6 +137,9 @@ export default {
     },
   },
   methods: {
+    onSort(column, direction) {
+      this.$emit('sort', column, direction);
+    },
     link(query = {}) {
       return '/app/crm-deals?' + qs.stringify({
         ...query,

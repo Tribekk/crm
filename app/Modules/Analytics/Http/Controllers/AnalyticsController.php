@@ -5,7 +5,6 @@ namespace App\Modules\Analytics\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
-use App\Modules\Analytics\Http\Requests\PeriodsAnalyticsRequest;
 use App\Modules\Analytics\Http\Resources\ConsolidatedBanksAnalyticsResource;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
 use App\Modules\Analytics\Repository\Analytics\Deals\ConsolidatedBanksRepository;
@@ -49,7 +48,7 @@ class AnalyticsController extends Controller
      */
     public function getCreatedBids(AnalyticsRequest $request, CreatedDealsRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success($repository->analytics($request->filter()));
     }
 
     /**
@@ -70,7 +69,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            collect($repository->analytics($request->transform()))->toArray(),
+            collect($repository->analytics($request->filter()))->toArray(),
             'Созданные заявки'
         );
     }
@@ -85,7 +84,7 @@ class AnalyticsController extends Controller
      */
     public function getIssuedBg(AnalyticsRequest $request, PaidDealsRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success($repository->analytics($request->filter()));
     }
 
     /**
@@ -107,7 +106,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            collect($repository->analytics($request->transform()))->toArray(),
+            collect($repository->analytics($request->filter()))->toArray(),
             'Выданные гарантии'
         );
     }
@@ -122,7 +121,7 @@ class AnalyticsController extends Controller
      */
     public function getAdvertisingTraffic(AnalyticsRequest $request, EntrySourceTypeDealsRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success($repository->analytics($request->filter()));
     }
 
     /**
@@ -144,7 +143,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            collect($repository->analytics($request->transform()))->toArray(),
+            collect($repository->analytics($request->filter()))->toArray(),
             'Рекламный трафик'
         );
     }
@@ -159,7 +158,7 @@ class AnalyticsController extends Controller
      */
     public function getPL(AnalyticsRequest $request, PLRepository $repository): JsonResponse
     {
-        $result = $repository->analytics($request->transform());
+        $result = $repository->analytics($request->filter());
         return ApiResponse::success([
             'total' => $result['total'],
             'items' => PLAnalyticsResource::collection($result['items'])
@@ -184,7 +183,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->analytics($request->filter()),
             'P&L'
         );
     }
@@ -199,7 +198,7 @@ class AnalyticsController extends Controller
      */
     public function getRevenue(AnalyticsRequest $request, RevenueAnalyticsRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success($repository->analytics($request->filter()));
     }
 
     /**
@@ -220,7 +219,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->analytics($request->filter()),
             'Еженедельный отчет по выручке'
         );
     }
@@ -235,7 +234,7 @@ class AnalyticsController extends Controller
      */
     public function getConsolidatedBanks(AnalyticsRequest $request, ConsolidatedBanksRepository $repository): JsonResponse
     {
-        $analytics = $repository->analytics($request->transform());
+        $analytics = $repository->analytics($request->filter());
         return ApiResponse::success([
             'rate' => $analytics['rate'],
             'commission' => $analytics['commission'],
@@ -261,7 +260,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->analytics($request->filter()),
             'Сводный отчет по банкам'
         );
     }
@@ -276,7 +275,7 @@ class AnalyticsController extends Controller
      */
     public function getInternshipEffectiveness(AnalyticsRequest $request, InternshipEffectivenessRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success($repository->analytics($request->filter()));
     }
 
     /**
@@ -297,7 +296,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->analytics($request->filter()),
             'Годовая эффективность менеджеров'
         );
     }
@@ -305,37 +304,38 @@ class AnalyticsController extends Controller
     /**
      * Аналитика: Мониторинг времени выполнения задач
      *
-     * @param PeriodsAnalyticsRequest               $request
+     * @param AnalyticsRequest $request
      * @param MonitoringTaskExecutionTimeRepository $repository
      *
      * @return JsonResponse
      */
     public function getMonitoringTaskExecutionTime(
-        PeriodsAnalyticsRequest               $request,
+        AnalyticsRequest $request,
         MonitoringTaskExecutionTimeRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->setFilter($request->transform())->analytics());
+        return ApiResponse::success($repository->setFilter($request->filter())->analytics());
     }
 
     /**
      * Отчет: Мониторинг времени выполнения задач
      *
-     * @param PeriodsAnalyticsRequest                  $request
+     * @param AnalyticsRequest                         $request
      * @param MonitoringTaskExecutionTimeReportService $reportService
+     * @param MonitoringTaskExecutionTimeRepository    $repository
      *
      * @return void
      * @throws IOException
      * @throws WriterNotOpenedException
      */
     public function getMonitoringTaskExecutionTimeReport(
-        PeriodsAnalyticsRequest                  $request,
+        AnalyticsRequest $request,
         MonitoringTaskExecutionTimeReportService $reportService,
         MonitoringTaskExecutionTimeRepository    $repository
     ): void
     {
         $reportService->download(
-            $repository->setFilter($request->transform())->analytics(),
+            $repository->setFilter($request->filter())->analytics(),
             'Мониторинг времени выполнения задач'
         );
     }
@@ -343,23 +343,23 @@ class AnalyticsController extends Controller
     /**
      * Аналитика: Задачи, закрытые за 24ч
      *
-     * @param PeriodsAnalyticsRequest        $request
+     * @param AnalyticsRequest $request
      * @param MonitoringClosedTaskRepository $repository
      *
      * @return JsonResponse
      */
     public function getMonitoringClosedTask(
-        PeriodsAnalyticsRequest        $request,
+        AnalyticsRequest $request,
         MonitoringClosedTaskRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success($repository->analytics($request->filter()));
     }
 
     /**
      * Отчет: Задачи, закрытые за 24ч
      *
-     * @param PeriodsAnalyticsRequest           $request
+     * @param AnalyticsRequest $request
      * @param MonitoringClosedTaskRepository    $repository
      * @param MonitoringClosedTaskReportService $reportService
      *
@@ -368,13 +368,13 @@ class AnalyticsController extends Controller
      * @throws WriterNotOpenedException
      */
     public function getMonitoringClosedTaskReport(
-        PeriodsAnalyticsRequest           $request,
+        AnalyticsRequest $request,
         MonitoringClosedTaskRepository    $repository,
         MonitoringClosedTaskReportService $reportService
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->analytics($request->filter()),
             'Задачи, закрытые за 24ч'
         );
     }
@@ -382,23 +382,23 @@ class AnalyticsController extends Controller
     /**
      * Аналитика: План/факт
      *
-     * @param PeriodsAnalyticsRequest $request
+     * @param AnalyticsRequest $request
      * @param PlanFactRepository      $repository
      *
      * @return JsonResponse
      */
     public function getPlanFact(
-        PeriodsAnalyticsRequest $request,
+        AnalyticsRequest $request,
         PlanFactRepository      $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success($repository->analytics($request->filter()));
     }
 
     /**
      * Отчет: План/факт
      *
-     * @param PeriodsAnalyticsRequest $request
+     * @param AnalyticsRequest $request
      * @param PlanFactRepository      $repository
      * @param PlanFactReportService   $reportService
      *
@@ -407,13 +407,13 @@ class AnalyticsController extends Controller
      * @throws WriterNotOpenedException
      */
     public function getPlanFactReport(
-        PeriodsAnalyticsRequest $request,
+        AnalyticsRequest $request,
         PlanFactRepository      $repository,
         PlanFactReportService   $reportService
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->analytics($request->filter()),
             'План, факт'
         );
     }
@@ -421,23 +421,23 @@ class AnalyticsController extends Controller
     /**
      * Аналитика: Выработка нормы часов за месяц
      *
-     * @param PeriodsAnalyticsRequest           $request
+     * @param AnalyticsRequest $request
      * @param ProductionStandardHoursRepository $repository
      *
      * @return JsonResponse
      */
     public function getProductionStandardHours(
-        PeriodsAnalyticsRequest           $request,
+        AnalyticsRequest $request,
         ProductionStandardHoursRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        return ApiResponse::success($repository->analytics($request->filter()));
     }
 
     /**
      * Отчет: Выработка нормы часов за месяц
      *
-     * @param PeriodsAnalyticsRequest              $request
+     * @param AnalyticsRequest $request
      * @param ProductionStandardHoursRepository    $repository
      * @param ProductionStandardHoursReportService $reportService
      *
@@ -446,13 +446,13 @@ class AnalyticsController extends Controller
      * @throws WriterNotOpenedException
      */
     public function getProductionStandardHoursReport(
-        PeriodsAnalyticsRequest              $request,
+        AnalyticsRequest $request,
         ProductionStandardHoursRepository    $repository,
         ProductionStandardHoursReportService $reportService
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->transform()),
+            $repository->analytics($request->filter()),
             'Выработка нормы часов за месяц'
         );
     }
@@ -460,23 +460,23 @@ class AnalyticsController extends Controller
     /**
      * Аналитика: Эффективность задач, поставленных ОП в ОА
      *
-     * @param PeriodsAnalyticsRequest  $request
+     * @param AnalyticsRequest $request
      * @param TaskEfficiencyRepository $repository
      *
      * @return JsonResponse
      */
     public function getTaskEfficiency(
-        PeriodsAnalyticsRequest $request,
+        AnalyticsRequest $request,
         TaskEfficiencyRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->setFilter($request->transform())->analytics());
+        return ApiResponse::success($repository->setFilter($request->filter())->analytics());
     }
 
     /**
      * Отчет: Эффективность задач, поставленных ОП в ОА
      *
-     * @param PeriodsAnalyticsRequest     $request
+     * @param AnalyticsRequest $request
      * @param TaskEfficiencyReportService $reportService
      * @param TaskEfficiencyRepository    $repository
      *
@@ -485,13 +485,13 @@ class AnalyticsController extends Controller
      * @throws WriterNotOpenedException
      */
     public function getTaskEfficiencyReport(
-        PeriodsAnalyticsRequest     $request,
+        AnalyticsRequest $request,
         TaskEfficiencyReportService $reportService,
         TaskEfficiencyRepository $repository
     ): void
     {
         $reportService->download(
-            $repository->setFilter($request->transform())->analytics(),
+            $repository->setFilter($request->filter())->analytics(),
             'Эффективность задач, поставленных ОП в ОА'
         );
     }

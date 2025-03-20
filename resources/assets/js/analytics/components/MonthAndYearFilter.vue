@@ -21,7 +21,7 @@
 
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import moment from "moment/moment";
-import {MonthsEnum} from "@/js/api/Enums/EnumList";
+import {MonthsEnum, PeriodsEnum} from "@/js/api/Enums/EnumList";
 import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
@@ -47,12 +47,12 @@ export default {
     },
     changeYear() {
       localStorage.setItem('analytics.filter.month-year', JSON.stringify(this.filter));
-      this.$emit('change', this.filter)
+      this.change()
     },
     changeMonth(month) {
       this.filter = {...this.filter, month};
       localStorage.setItem('analytics.filter.month-year', JSON.stringify(this.filter));
-      this.$emit('change', this.filter)
+      this.change()
     },
     loadFilter() {
       const filter = localStorage.getItem('analytics.filter.month-year')
@@ -62,7 +62,17 @@ export default {
         year: filter.year ?? this.filter.year,
         month: filter.month ?? this.filter.month,
       }
-      this.$emit('change', this.filter)
+      this.change()
+    },
+    change() {
+      const from = `${this.filter.year}-` + `0${this.filter.month}`.slice(-2) + '-01';
+      this.$emit('change', {
+        period: {
+          from,
+          to: moment(from).endOf('month').format('YYYY-MM-DD'),
+          type: PeriodsEnum.CUSTOM.id,
+        }
+      })
     },
   },
 }

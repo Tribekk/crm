@@ -67,7 +67,7 @@
       </div>
       <div class="col-span-1 text-gray-400">
         Ссылка на закупку
-        <span v-if="!deal.purchaseContractNumber">*</span>
+        <span v-if="!deal.purchaseContractNumber && deal.productType !== DealProductType.KBG.id">*</span>
       </div>
       <div class="col-span-2">
         <yo-input
@@ -115,7 +115,12 @@
       </div>
       <div class="col-span-1 text-gray-400">ИНН *</div>
       <div class="col-span-2">
-        <inn-input v-model="deal.beneficiary.inn" :disabled="!isEditable"/>
+        <inn-search
+          ref="innSearch"
+          v-model="deal.beneficiary.inn"
+          @update="innUpdate"
+          :disabled="!isEditable"
+        />
       </div>
       <div class="col-span-1 text-gray-400">ОГРН *</div>
       <div class="col-span-2">
@@ -139,14 +144,17 @@ import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/Contac
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import {
+  CompanySourceType, DealClientType,
   DealProductType
 } from "@app/modules/CRM/Enum/EnumList";
 import ApiListService from "@/js/api/List/ListService";
 import KppInput from "@app/components/KppInput.vue";
+import InnSearch from "@app/components/InnSearch.vue";
 
 export default {
   name: "DealSection",
   components: {
+    InnSearch,
     KppInput,
     YoDatePicker,
     YoSelect,
@@ -177,6 +185,7 @@ export default {
       dealProductPurpose: [],
       DealProductType,
       companies: [],
+      sourceCompanyId: null,
     }
   },
   methods: {
@@ -187,6 +196,37 @@ export default {
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
+    innUpdate(companies) {
+      if (companies.length === 0) return;
+      this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
+      if (this.companies.length === 0) {
+        this.companies = companies;
+      }
+      const company = this.companies.find(item => item.source === 'CRM_COMPANY');
+      if (company) {
+        this.sourceCompanyId = company.id;
+      } else {
+        this.sourceCompanyId = this.companies[0].id;
+      }
+      this.selectCompany();
+    },
+    selectCompany() {
+      const company = this.companies.find(c => c.id === this.sourceCompanyId);
+      const beneficiary = {
+        ...this.deal.beneficiary,
+        inn: company.inn,
+        ogrn: company.ogrn,
+        kpp: company.kpp,
+        shortName: company.shortName,
+        fullName: company.fullName,
+        address: company.address,
+        registrationDate: company.registrationDate,
+      }
+      this.fillDeal({
+        ...this.deal,
+        beneficiary: beneficiary
+      })
+    },
     loadLists() {
       ApiListService.dealProductPurpose().then(list => this.dealProductPurpose = list)
     },

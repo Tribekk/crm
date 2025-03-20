@@ -162,9 +162,9 @@ class SaveDealRequest extends FormRequest
             $dto->commissionPaymentStatus = $this->commission['commissionPaymentStatus'];
             $dto->budgetPaidFor = $this->commission['budgetPaidFor'];
         } else {
-            $dto->budget = $this->deal->commission->budget;
-            $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus;
-            $dto->budgetPaidFor = $this->deal->commission->budget_paid_for;
+            $dto->budget = $this->deal->commission->budget ?? null;
+            $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus ?? null;
+            $dto->budgetPaidFor = $this->deal->commission->budget_paid_for ?? null;
         }
         return $dto;
     }

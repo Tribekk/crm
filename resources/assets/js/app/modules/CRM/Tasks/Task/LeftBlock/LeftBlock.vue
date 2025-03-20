@@ -127,13 +127,32 @@
             {{ task.finishDate | dateTimeSeconds }}
           </div>
         </div>
-        <template v-if="task.target.type">
-          <div class="col-span-1 text-gray-400">Объект задачи</div>
+        <template v-if="task.target.type === 'deal'">
+          <div class="col-span-1 text-gray-400">Сделка</div>
           <div class="col-span-2">
             <div class="inline-text w-full relative">
               {{ task.target.title }}
-              <router-link :to="{name: `crm-${task.target.type}`, params: {id: task.target.id}}"
-                           class="absolute top-0 right-0 target-link">
+              <router-link :to="{name: `crm-deal`, params: {id: task.target.id}}" class="absolute top-0 right-0 target-link">
+                <i class="pi pi-arrow-circle-right"/>
+              </router-link>
+            </div>
+          </div>
+          <div class="col-span-1 text-gray-400">Компания</div>
+          <div class="col-span-2">
+            <div class="inline-text w-full relative">
+              {{ task.target.company.title }}
+              <router-link :to="{name: `crm-company`, params: {id: task.target.company.id}}" class="absolute top-0 right-0 target-link">
+                <i class="pi pi-arrow-circle-right"/>
+              </router-link>
+            </div>
+          </div>
+        </template>
+        <template v-else-if="task.target.type === 'company'">
+          <div class="col-span-1 text-gray-400">Компания</div>
+          <div class="col-span-2">
+            <div class="inline-text w-full relative">
+              {{ task.target.title }}
+              <router-link :to="{name: `crm-company`, params: {id: task.target.id}}" class="absolute top-0 right-0 target-link">
                 <i class="pi pi-arrow-circle-right"/>
               </router-link>
             </div>

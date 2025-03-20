@@ -59,10 +59,18 @@ class TaskRawResource extends JsonResource
     private function getTarget(array $target): array
     {
         if ($target['type'] === CrmDeal::class) {
-            return array_merge($target, [
-                'title' => CrmDeal::find($target['id'])->title ?? $target['id'],
-                'type' => 'deal'
-            ]);
+            /** @var CrmDeal $deal */
+            $deal = CrmDeal::find($target['id']);
+            return $deal ? array_merge($target, [
+                'title' => $deal->title ?? $target['id'],
+                'type' => 'deal',
+                'company' => [
+                    'id' => $deal->company->id,
+                    'inn' => $deal->company->inn,
+                    'ogrn' => $deal->company->ogrn,
+                    'title' => $deal->company->entity->short_name ?? $deal->company->entity->full_name,
+                ]
+            ]) : $target;
         }
         if ($target['type'] === CrmCompany::class) {
             $entity = CrmCompany::select(['entities.short_name', 'entities.full_name'])

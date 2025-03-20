@@ -42,6 +42,7 @@
             <tr
               v-for="(task) in tasks" class="cursor-pointer danger"
               @click="openTask(task)"
+              :class="{'through': task.status === TaskStatus.FINISHED.id}"
             >
               <td v-for="column in columns">
                 <span v-if="!!column.map" v-html="column.map(task)"/>

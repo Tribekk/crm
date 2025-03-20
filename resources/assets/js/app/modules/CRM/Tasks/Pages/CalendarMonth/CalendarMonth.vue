@@ -198,6 +198,9 @@ export default {
       this.$router.push({name: 'task', params: {id: taskId}})
     },
     getBlockClass(status) {
+      if (status === TaskStatus.FINISHED.id) {
+        return `task-badge__${status} through`
+      }
       return `task-badge__${status}`
     },
     sortDayEvents(attributes) {

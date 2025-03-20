@@ -8,7 +8,14 @@
     <div class="mt-4">
       <month-and-year-filter @change="filterChange"/>
       <empty-result v-if="isEmpty"/>
-      <consolidated-banks-table v-else :data="data" :from="from" :to="to"/>
+      <consolidated-banks-table
+        v-else
+        :data="data"
+        :from="from"
+        :to="to"
+        :sort="sort"
+        @sort="sortChange"
+      />
     </div>
   </div>
 </template>
@@ -25,7 +32,11 @@ export default {
   name: "ConsolidatedBanks",
   components: {EmptyResult, MonthAndYearFilter, ConsolidatedBanksTable},
   data() {
+    const sort = localStorage.getItem('analytics.consolidatedBanks.sort')
+      ? JSON.parse(localStorage.getItem('analytics.consolidatedBanks.sort'))
+      : { column: null, direction: null };
     return {
+      sort,
       filter: {},
       data: {
         items: [],
@@ -37,7 +48,7 @@ export default {
       return this.data.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getConsolidatedBanksReport(this.filter);
+      return ApiAnalytics.getConsolidatedBanksReport(this.filter, this.sort);
     },
     from() {
       return `${this.filter.year}-${this.filter.month}-01`;
@@ -51,9 +62,14 @@ export default {
       this.filter = {...this.filter, ...filter};
       this.getData()
     },
+    sortChange(column, direction) {
+      this.sort = { column, direction };
+      localStorage.setItem('analytics.consolidatedBanks.sort', JSON.stringify(this.sort))
+      this.getData()
+    },
     async getData() {
       this.$loader.show()
-      this.data = await ApiAnalytics.getConsolidatedBanks(this.filter) ?? [];
+      this.data = await ApiAnalytics.getConsolidatedBanks(this.filter, this.sort) ?? [];
       this.$emit('load')
       this.$loader.hide()
     },

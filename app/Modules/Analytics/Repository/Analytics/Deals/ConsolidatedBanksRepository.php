@@ -17,7 +17,7 @@ class ConsolidatedBanksRepository extends AbstractDealAnalyticsRepository
           AND crm_deal_commissions.budget_paid_for IS NOT NULL
           AND crm_deals.paid_for >= :from
           AND crm_deals.paid_for <= :to
-        GROUP BY issued_channel";
+        GROUP BY issued_channel ";
 
     protected array $totalFields = [
         'rate',
@@ -32,12 +32,24 @@ class ConsolidatedBanksRepository extends AbstractDealAnalyticsRepository
      */
     public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array
     {
-        $result = DB::select($this->select, [
+        $result = DB::select($this->select . $this->sort($sort), [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
         ]);
         return array_merge($this->getTotal(collect($result)), [
             'items' => $result
         ]);
+    }
+
+    /**
+     * @param SortDTO|null $sort
+     *
+     * @return string
+     */
+    protected function sort(SortDTO|null $sort = null): string
+    {
+        return (is_null($sort) || $sort->isEmpty())
+            ? 'ORDER BY issued_channel'
+            : parent::sort($sort);
     }
 }

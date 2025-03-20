@@ -3,8 +3,20 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th class="bg-second-0">Банк</th>
-        <th class="bg-second-0">Сумма КВ</th>
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="issued_channel"
+          label="Банк"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="commission"
+          label="Сумма КВ"
+        />
       </tr>
       </thead>
       <tbody>
@@ -25,9 +37,11 @@
 
 <script>
 import {priceFilter} from "@/js/api/filters/filters";
+import ThSort from "@/js/analytics/components/ThSort.vue";
 
 export default {
   name: "ConsolidatedBanksTable",
+  components: {ThSort},
   props: {
     data: {
       type: Object,
@@ -41,10 +55,19 @@ export default {
       type: String,
       required: true
     },
+    sort: {
+      type: Object,
+      required: true
+    },
   },
   filters: {
     priceFilter
   },
+  methods: {
+    onSort(column, direction) {
+      this.$emit('sort', column, direction);
+    },
+  }
 }
 </script>
 

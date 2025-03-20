@@ -14,7 +14,14 @@
         <issued-channel-filter @change="filterChange" class="mr-1"/>
       </div>
       <empty-result v-if="isEmpty"/>
-      <p-l-table v-else :from="from" :data="data" :to="to"/>
+      <p-l-table
+        v-else
+        :from="from"
+        :data="data"
+        :to="to"
+        :sort="sort"
+        @sort="sortChange"
+      />
     </div>
   </div>
 </template>
@@ -36,9 +43,14 @@ export default {
   name: "PL",
   components: {
     IssuedChannelFilter,
-    ProfileTypeFilter, LeaderFilter, ManagerFilter, EmptyResult, MonthAndYearFilter, PLTable},
+    ProfileTypeFilter, LeaderFilter, ManagerFilter, EmptyResult, MonthAndYearFilter, PLTable
+  },
   data() {
+    const sort = localStorage.getItem('analytics.pl.sort')
+      ? JSON.parse(localStorage.getItem('analytics.pl.sort'))
+      : {column: null, direction: null};
     return {
+      sort,
       filter: {},
       data: { items: [] },
       debounce: _.debounce(this.getData, 300, {trailing: true}),
@@ -49,7 +61,7 @@ export default {
       return this.data.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getPLReport(this.filter);
+      return ApiAnalytics.getPLReport(this.filter, this.sort);
     },
     from() {
       return `${this.filter.year}-${this.filter.month}-01`;
@@ -64,9 +76,14 @@ export default {
       this.filter = {...filter}
       this.debounce()
     },
+    sortChange(column, direction) {
+      this.sort = { column, direction };
+      localStorage.setItem('analytics.pl.sort', JSON.stringify(this.sort))
+      this.debounce()
+    },
     async getData() {
       this.$loader.show()
-      this.data = await ApiAnalytics.getPL(this.filter) ?? {
+      this.data = await ApiAnalytics.getPL(this.filter, this.sort) ?? {
         items: []
       };
       this.$emit('load')

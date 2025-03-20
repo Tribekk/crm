@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Repository\Analytics\Deals;
 
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Analytics\Dto\SortDTO;
 use Illuminate\Support\Facades\DB;
 
 class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
@@ -347,11 +348,12 @@ class GroupByDepartmentsRepository extends AbstractDealAnalyticsRepository
     ];
 
     /**
-     * @param FilterDTO $filter
+     * @param FilterDTO    $filter
+     * @param SortDTO|null $sort
      *
      * @return array
      */
-    public function analytics(FilterDTO $filter): array
+    public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array
     {
         $result = DB::select("{$this->selectWith} {$this->select} {$this->join}", [
             'from' => $filter->getFrom(),

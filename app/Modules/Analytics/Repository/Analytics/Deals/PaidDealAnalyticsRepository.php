@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Repository\Analytics\Deals;
 
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Analytics\Dto\SortDTO;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -11,11 +12,12 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
     protected array $totalFields = ['sum', 'rate', 'commission', 'income', 'income_manager', 'income_leader', 'company_income'];
 
     /**
-     * @param FilterDTO $filter
+     * @param FilterDTO    $filter
+     * @param SortDTO|null $sort
      *
      * @return array
      */
-    public function analytics(FilterDTO $filter): array
+    public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array
     {
         $agentCommissionQuery = $this->agentCommissionQuery($filter);
         $budgetCommissionQuery = $this->budgetCommissionQuery($filter);
@@ -23,8 +25,8 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                 $agentCommissionQuery
                 UNION
                 $budgetCommissionQuery
-            ) as commissions
-            ORDER BY commissions.paid_for";
+            ) as commissions " . $this->sort($sort);
+
         $result = DB::select($query, [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
@@ -190,5 +192,17 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
             return " AND 'AGENT' IN ($types) ";
         }
         return '';
+    }
+
+    /**
+     * @param SortDTO|null $sort
+     *
+     * @return string
+     */
+    protected function sort(SortDTO|null $sort = null): string
+    {
+        return (is_null($sort) || $sort->isEmpty())
+            ? 'ORDER BY commissions.paid_for'
+            : parent::sort($sort);
     }
 }

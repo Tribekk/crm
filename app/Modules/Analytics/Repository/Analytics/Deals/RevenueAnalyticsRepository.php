@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Repository\Analytics\Deals;
 
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Analytics\Dto\SortDTO;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -108,11 +109,12 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
     ";
 
     /**
-     * @param FilterDTO $filter
+     * @param FilterDTO    $filter
+     * @param SortDTO|null $sort
      *
      * @return array
      */
-    public function analytics(FilterDTO $filter): array
+    public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array
     {
         $from = Carbon::parse($filter->getFrom());
         return DB::select($this->select, [

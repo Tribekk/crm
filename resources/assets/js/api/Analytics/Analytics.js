@@ -79,9 +79,10 @@ export default class ApiAnalytics {
    * Excel "P&L"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static getPLReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/pl/report', {filter})
+  static getPLReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/pl/report', {filter, sort})
   }
 
   /**

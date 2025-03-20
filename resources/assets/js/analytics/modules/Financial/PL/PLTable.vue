@@ -3,25 +3,151 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th rowspan="2" class="bg-second-0">Период</th>
-        <th rowspan="2" class="bg-second-0">Компания</th>
-        <th rowspan="2" class="bg-second-0">ИНН</th>
-        <th rowspan="2" class="bg-second-0">Продукт</th>
-        <th rowspan="2" class="bg-second-0">Дата выдачи продукта</th>
-        <th rowspan="2" class="bg-second-0">Банк/портал</th>
-        <th rowspan="2" class="bg-second-0">ЛК выдачи</th>
-        <th rowspan="2" class="bg-second-0">Сумма, руб.</th>
-        <th rowspan="2" class="bg-second-0">Тариф на банк/портал, руб.</th>
-        <th rowspan="2" class="bg-second-0">Сумма комиссионного вознаграждения, руб.</th>
-        <th rowspan="2" class="bg-second-0">Источник поступления заявки</th>
-        <th rowspan="2" class="bg-second-0">Первичная/повторная сделка</th>
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="period"
+          label="Период"
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="full_name"
+          label="Компания"
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="inn"
+          label="ИНН"
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="product_type"
+          label="Продукт"
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="paid_for"
+          label="Дата выдачи продукта"
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="issued_channel"
+          label="Банк/портал"
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="profile_type"
+          label="ЛК выдачи"
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="sum"
+          label="Сумма, руб."
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="rate"
+          label="Тариф на банк/портал, руб."
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="budget"
+          label="Сумма комиссионного вознаграждения, руб."
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="source_type"
+          label="Источник поступления заявки"
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="client_type"
+          label="Первичная/повторная сделка"
+        />
         <th :colspan="maxAgentsCount * 3" class="bg-second-0">Агенты</th>
-        <th rowspan="2" class="bg-second-0">Доход ФКЦ, руб.</th>
-        <th rowspan="2" class="bg-second-0">ФИО Менеджера</th>
-        <th rowspan="2" class="bg-second-0">ЗП Менеджера, руб.</th>
-        <th rowspan="2" class="bg-second-0">ФИО Руководителя</th>
-        <th rowspan="2" class="bg-second-0">ЗП РОП, руб.</th>
-        <th rowspan="2" class="bg-second-0">Доходы компании, руб.</th>
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="income"
+          label="Доход ФКЦ, руб."
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="manager_fio"
+          label="ФИО Менеджера"
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="income_manager"
+          label="ЗП Менеджера, руб."
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="leader_fio"
+          label="ФИО Руководителя"
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="income_leader"
+          label="ЗП РОП, руб."
+        />
+        <th-sort
+          :rowspan="2"
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="company_income"
+          label="Доходы компании, руб."
+        />
         <th rowspan="2" class="bg-second-0">Сделка</th>
       </tr>
       <tr class="bg-second-0">
@@ -91,9 +217,17 @@ import {dateFormat, dateTimeFilter, numberFilter, priceFilter} from "@/js/api/fi
 import {DealClientType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
+import _ from "lodash";
+import ThSort from "@/js/analytics/components/ThSort.vue";
 
 export default {
   name: "PLTable",
+  components: {ThSort},
+  data() {
+    return {
+      // sort: {column: null, direction: null},
+    };
+  },
   computed: {
     DealClientType() {
       return DealClientType
@@ -124,6 +258,10 @@ export default {
       type: String,
       required: true
     },
+    sort: {
+      type: Object,
+      required: true
+    },
   },
   filters: {
     priceFilter,
@@ -134,6 +272,11 @@ export default {
       const months = Object.values(MonthsEnum).map(m => m.title);
       return months[moment(period).format('M') - 1] + ', ' + moment(period).format('Y');
     },
+  },
+  methods: {
+    onSort(column, direction) {
+      this.$emit('sort', column, direction);
+    }
   },
 }
 </script>

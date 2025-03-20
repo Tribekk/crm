@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Repository\Analytics\Deals;
 
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Analytics\Dto\SortDTO;
 use Illuminate\Support\Facades\DB;
 
 class ConsolidatedBanksRepository extends AbstractDealAnalyticsRepository
@@ -24,11 +25,12 @@ class ConsolidatedBanksRepository extends AbstractDealAnalyticsRepository
     ];
 
     /**
-     * @param FilterDTO $filter
+     * @param FilterDTO    $filter
+     * @param SortDTO|null $sort
      *
      * @return array
      */
-    public function analytics(FilterDTO $filter): array
+    public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array
     {
         $result = DB::select($this->select, [
             'from' => $filter->getFrom(),

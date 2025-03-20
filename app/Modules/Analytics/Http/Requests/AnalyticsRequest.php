@@ -4,6 +4,7 @@ namespace App\Modules\Analytics\Http\Requests;
 
 use App\Enums\PeriodsEnum;
 use App\Modules\Analytics\Dto\AnalyticsFilterDTO;
+use App\Modules\Analytics\Dto\SortDTO;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -11,6 +12,7 @@ use Illuminate\Validation\Rule;
  * Class AnalyticsRequest
  *
  * @property-read array $filter
+ * @property-read array $sort
  *
  * @package App\Modules\Analytics\Http\Requests
  *
@@ -33,11 +35,20 @@ class AnalyticsRequest extends FormRequest
             'filter.profileTypes' => ['nullable', 'array'],
             'filter.issuedTypes' => ['nullable', 'array'],
             'filter.search' => ['nullable', 'string'],
+            'sort' => ['nullable', 'array'],
+            'sort.column' => ['nullable', 'string'],
+            'sort.direction' => ['nullable', Rule::in(['asc', 'desc'])],
         ];
     }
 
     public function filter(): AnalyticsFilterDTO
     {
         return new AnalyticsFilterDTO($this->get('filter'));
+    }
+
+    public function sort(): SortDTO
+    {
+        $sort = $this->get('sort');
+        return new SortDTO($sort['column'] ?? null, $sort['direction'] ?? null);
     }
 }

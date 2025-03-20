@@ -158,7 +158,7 @@ class AnalyticsController extends Controller
      */
     public function getPL(AnalyticsRequest $request, PLRepository $repository): JsonResponse
     {
-        $result = $repository->analytics($request->filter());
+        $result = $repository->analytics($request->filter(), $request->sort());
         return ApiResponse::success([
             'total' => $result['total'],
             'items' => PLAnalyticsResource::collection($result['items'])
@@ -183,7 +183,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->filter()),
+            $repository->analytics($request->filter(), $request->sort()),
             'P&L'
         );
     }

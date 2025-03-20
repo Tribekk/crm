@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Repository\Analytics\Deals;
 
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Analytics\Dto\SortDTO;
 use Illuminate\Support\Collection;
 
 abstract class AbstractDealAnalyticsRepository
@@ -12,11 +13,12 @@ abstract class AbstractDealAnalyticsRepository
     protected array $totalFields = [];
 
     /**
-     * @param FilterDTO $filter
+     * @param FilterDTO    $filter
+     * @param SortDTO|null $sort
      *
      * @return array
      */
-    abstract public function analytics(FilterDTO $filter): array;
+    abstract public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array;
 
     /**
      * @param Collection $items
@@ -77,5 +79,17 @@ abstract class AbstractDealAnalyticsRepository
             return " AND crm_deals.issued_channel IN ($types) ";
         }
         return '';
+    }
+
+    /**
+     * @param SortDTO|null $sort
+     *
+     * @return string
+     */
+    protected function sort(SortDTO|null $sort): string
+    {
+        return (is_null($sort) || $sort->isEmpty())
+            ? ''
+            : 'ORDER BY ' . $sort->getColumn() . ' ' . $sort->getDirection();
     }
 }

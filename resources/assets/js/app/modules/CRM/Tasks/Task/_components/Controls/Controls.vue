@@ -78,9 +78,9 @@
         </div>
         <!-- Таймер исполнения задачи -->
         <div
-          v-if="isPause || isExecuting || isCheck || isVerified"
+          v-if="isExecuting || isCheck || isVerified"
           :class="{
-            'text-gray-300': isPause || isCheck || isVerified,
+            'text-gray-300': isCheck || isVerified,
             'text-success': isExecuting && !isOverdue && !isLittle,
             'text-warning': isExecuting && isLittle,
             'text-danger': isExecuting && isOverdue,
@@ -90,6 +90,11 @@
         >
           <i class="pi pi-stopwatch"/>
           <p>{{ timeSpentInSeconds | stopwatch }}</p>
+        </div>
+        <!-- Таймер паузы  -->
+        <div v-else-if="isPause" class="text-gray-300 flex items-center gap-2">
+          <i class="pi pi-stopwatch"/>
+          <p>{{ pauseInSeconds | stopwatch }}</p>
         </div>
         <!-- Таймер обеда -->
         <div v-if="isLunch" class="flex items-center gap-2 text-warning font-bold">
@@ -153,6 +158,7 @@ export default {
     await this.loadTodayProductionCalendar()
     this.timeSpentInSeconds = this.task.timeSpentInSeconds
     this.restLunchInSeconds = this.task.responsibleUser.restLunch
+    this.pauseInSeconds = this.task.pauseInSeconds
     this.tick()
   },
   filters: {
@@ -260,6 +266,7 @@ export default {
       targetStatus: null,
       timeSpentInSeconds: 0,
       restLunchInSeconds: 0,
+      pauseInSeconds: 0,
       isLock: false,
       productionCalendar: {
         type: null,
@@ -267,6 +274,7 @@ export default {
         end: null,
       },
       isDayOf: false,
+      isTick: false,
     }
   },
   methods: {
@@ -313,7 +321,7 @@ export default {
       this.isLock = true
       TaskService.startTask(this.task.id).then(() => {
         this.$emit('change')
-        setTimeout(this.tick, 1000)
+        if (!this.isTick) setTimeout(this.tick, 1000)
       }).catch((response) => {
         this.$toast.error(response.data.message ?? 'Невозможно взять задачу в работу')
       }).finally(() => this.isLock = false)
@@ -382,7 +390,8 @@ export default {
       }).finally(() => this.isLock = false)
     },
     tick() {
-      if (this.task.status === TaskStatus.LUNCH.id) {
+      this.isTick = true
+      if (this.isLunch) {
         this.restLunchInSeconds--
         if (this.restLunchInSeconds <= 0) {
           this.$emit('change')
@@ -390,7 +399,13 @@ export default {
         setTimeout(this.tick, 1000)
         return;
       }
-      if (!this.isExecuting && !this.isPause && !this.isCheck && !this.isVerified) {
+      if (this.isPause) {
+        this.pauseInSeconds++
+        setTimeout(this.tick, 1000)
+        return;
+      }
+      if (!this.isExecuting && !this.isCheck && !this.isVerified) {
+        this.isTick = false
         return;
       }
       this.timeSpentInSeconds++
@@ -412,6 +427,9 @@ export default {
   watch: {
     'task.timeSpentInSeconds': function () {
       this.timeSpentInSeconds = this.task.timeSpentInSeconds;
+    },
+    'task.pauseInSeconds': function () {
+      this.pauseInSeconds = this.task.pauseInSeconds;
     },
     'task.responsibleUser.restLunch': function () {
       this.restLunchInSeconds = this.task.responsibleUser.restLunch;

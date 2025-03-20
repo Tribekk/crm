@@ -15,6 +15,7 @@ class TaskRawItemResource extends JsonResource
     {
         $resource = ArrayDotBasedConverter::convertItem($this->resource);
         $resource['timeSpentInSeconds'] = $this->timeSpentInSeconds($resource);
+        $resource['pauseInSeconds'] = $this->pauseInSeconds($resource);
         $resource['countedTimeSpentInSeconds'] = $this->countedTimeSpentInSeconds($resource);
         $resource['timeSpentString'] = $this->timeSpentString($resource);
         $resource['countedTimeSpentString'] = $this->countedTimeSpentString($resource);
@@ -35,6 +36,16 @@ class TaskRawItemResource extends JsonResource
     private function timeSpentInSeconds($resource): int|null
     {
         return !empty($resource['timeSpentInSeconds'] ?? null) ? (int)$resource['timeSpentInSeconds'] : null;
+    }
+
+    /**
+     * @param $resource
+     *
+     * @return int|null
+     */
+    private function pauseInSeconds($resource): int|null
+    {
+        return !empty($resource['pauseInSeconds'] ?? null) ? (int)$resource['pauseInSeconds'] : null;
     }
 
     /**

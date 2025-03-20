@@ -44,6 +44,12 @@ class TaskRawRepository extends RawAbstract
                             - task_work_logs.started_at
                         ))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
                     ) AS "timeSpentInSeconds",
+                    (
+                        SELECT SUM(EXTRACT(EPOCH FROM(
+                            (CASE WHEN task_pause_logs.finished_at IS NULL THEN now() ELSE task_pause_logs.finished_at END)
+                            - task_pause_logs.started_at
+                        ))) FROM task_pause_logs WHERE task_pause_logs.task_id = tasks.id
+                    ) AS "pauseInSeconds",
                     task_times.counted AS "countedTimeSpentInSeconds"
                 '
             )

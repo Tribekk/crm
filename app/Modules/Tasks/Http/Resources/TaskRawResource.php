@@ -34,6 +34,10 @@ class TaskRawResource extends JsonResource
             $resource['stopwatch'] = (new EstimateParser())->stopwatch($resource['timeSpentInSeconds']);
         }
 
+        if (array_key_exists('pauseInSeconds', $resource)) {
+            $resource['pauseInSeconds'] = (int)$resource['pauseInSeconds'];
+        }
+
         if (array_key_exists('countedTimeSpentInSeconds', $resource)) {
             $resource['countedTimeSpentInSeconds'] = (int)$resource['countedTimeSpentInSeconds'];
             $resource['countedTimeSpentString'] = (new EstimateParser())->toString($resource['countedTimeSpentInSeconds']);

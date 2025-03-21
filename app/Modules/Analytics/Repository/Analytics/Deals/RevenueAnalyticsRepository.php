@@ -120,7 +120,7 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
         return DB::select($this->select . $this->sort($sort), [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
-            'threeMonthsFrom' => $from->addMonths(-2)->format('Y-m-d H:i:s'),
+            'threeMonthsFrom' => $from->clone()->addMonths(-2)->format('Y-m-d H:i:s'),
             'threeMonthsTo' => $filter->getTo(),
             'halfYearFrom' => $from->month >= 7 ? "{$from->year}-07-01 00:00:00" : "{$from->year}-01-01 00:00:00",
             'halfYearTo' => $from->month >= 7 ? "{$from->year}-12-31 23:59:59" : "{$from->year}-06-30 23:59:59",

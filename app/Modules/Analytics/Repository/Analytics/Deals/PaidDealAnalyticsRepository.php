@@ -118,6 +118,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         JOIN crm_companies ON crm_companies.id = crm_deals.company_id
         JOIN entities ON entities.id = crm_companies.entity_id
         JOIN users as managers ON managers.id = crm_deals.manager_user_id
+        JOIN positions ON positions.id = managers.position_id
         JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
         LEFT JOIN departments ON departments.id = managers.department_id
         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
@@ -126,7 +127,10 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         WHERE crm_deals.state = 'PAID'
             AND crm_deal_commissions.commission_payment_status = 'PAID'
             AND crm_deals.paid_for >= :from
-            AND crm_deals.paid_for <= :to";
+            AND crm_deals.paid_for <= :to
+            AND managers.is_blocked = FALSE
+            AND positions.is_manager = TRUE
+            ";
         return $query
             . $this->managerFilterRaw($filter)
             . $this->leaderFilterRaw($filter)
@@ -169,6 +173,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         JOIN crm_companies ON crm_companies.id = crm_deals.company_id
         JOIN entities ON entities.id = crm_companies.entity_id
         JOIN users as managers ON managers.id = crm_deals.manager_user_id
+        JOIN positions ON positions.id = managers.position_id
         JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
         LEFT JOIN departments ON departments.id = managers.department_id
         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
@@ -177,7 +182,10 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         WHERE crm_deals.state = 'PAID'
             AND crm_deal_commissions.budget_paid_for IS NOT NULL
             AND crm_deal_commissions.budget_paid_for >= :from
-            AND crm_deal_commissions.budget_paid_for <= :to";
+            AND crm_deal_commissions.budget_paid_for <= :to
+            AND managers.is_blocked = FALSE
+            AND positions.is_manager = TRUE
+            ";
         return $query
             . $this->managerFilterRaw($filter)
             . $this->leaderFilterRaw($filter)

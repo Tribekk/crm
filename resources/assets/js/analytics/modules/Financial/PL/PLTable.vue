@@ -80,7 +80,7 @@
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="budget"
+          name="commission"
           label="Сумма комиссионного вознаграждения, руб."
         />
         <th-sort

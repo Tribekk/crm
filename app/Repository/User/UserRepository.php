@@ -96,13 +96,15 @@ class UserRepository extends BaseAbstract
     public function getAllEmployeesWithDepartments(): Collection
     {
         return $this->query
-            ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
+            ->select([
+                'users.id', 'email', 'fio',
+                'departments.id as department_id', 'departments.title as department_name',
+                'positions.id as position_id', 'positions.title as position_title',
+            ])
             ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
-            ->where(function (Builder $query) {
-                $query->whereNull('users.is_blocked');
-                $query->orWhere('users.is_blocked', false);
-            })
+            ->where('users.is_blocked', false)
             ->join('departments', 'departments.id', '=', 'users.department_id')
+            ->join('positions', 'positions.id', '=', 'users.position_id')
             ->orderBy('departments.priority')
             ->orderBy('users.created_at')
             ->get();

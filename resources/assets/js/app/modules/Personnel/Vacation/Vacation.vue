@@ -6,10 +6,18 @@
           График отпусков
         </h1>
       </div>
+    </div>
+    <div class="flex justify-space-between mt-2">
       <div class="text-right flex gap-2 justify-end">
         <yo-select
           v-model="department"
           :list="departments"
+          option-key="title"
+          value-key="id"
+        />
+        <yo-select
+          v-model="position"
+          :list="positions"
           option-key="title"
           value-key="id"
         />
@@ -64,7 +72,7 @@
             <td :colspan="daysCount"></td>
           </tr>
           <tr class="text-sm" v-for="user in employee.users">
-            <td class="nowrap fixed">{{ user.fio }}</td>
+            <td class="nowrap fixed">{{ user.fio }} ({{ user.position_title }})</td>
             <td
               v-for="(day, i) in days"
               @click="vacation(user.id, i + 1)"
@@ -88,6 +96,7 @@ import _ from "lodash";
 import Vue from "vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {getIntegerStorage} from "@app/util/helper";
+import ApiPositionService from "@/js/api/Directories/PositionService";
 
 export default {
   name: "Vacation",
@@ -99,6 +108,8 @@ export default {
       month: getIntegerStorage('personnel.vacation.month', this.moment(new Date()).month() + 1),
       department: null,
       departments: [],
+      position: null,
+      positions: [],
       employees: [],
       months: Object.values(MonthsEnum),
       years: [2025, 2026, 2027],
@@ -131,8 +142,15 @@ export default {
         .map(day => day.date);
     },
     filteredEmployees() {
-      if (!this.department) return this.employees
-      return this.employees.filter(item => item.department === this.department)
+      if (!this.department && !this.position) return this.employees
+      return this.employees
+        .map(department => {
+          return {
+            department: department.department,
+            users: department.users.filter(user => !this.position || user.position_id === this.position)
+          }
+        })
+        .filter(item => item.users.length !== 0 && (!this.department || item.department === this.department))
     },
   },
   created() {
@@ -143,6 +161,7 @@ export default {
   },
   async mounted() {
     await this.loadEmployees();
+    await this.loadPositions();
     await this.loadProductionCalendar();
     await this.loadVacations();
     Vue.nextTick(() => this.setTableHeight())
@@ -150,10 +169,18 @@ export default {
   methods: {
     async loadEmployees() {
       await ApiUserService.getGroupByDepartment().then(list => this.employees = list);
+      console.log(this.employees)
       this.departments = this.employees.map(item => {
           return { title: item.department, id: item.department }
       });
-      this.departments.push({ title: 'Все', id: null })
+      this.departments.push({ title: 'Все отделы', id: null })
+    },
+    async loadPositions() {
+      const response = await ApiPositionService.getPositions();
+      this.positions = response.map(item => {
+        return { title: item.title, id: item.id }
+      })
+      this.positions.push({ title: 'Все должности', id: null })
     },
     async loadProductionCalendar() {
       await ApiPersonnelService.getProductionCalendar(this.year).then(response => this.productionCalendar = response);

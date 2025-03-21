@@ -160,9 +160,9 @@ final class UserController
     {
         $data = $this->userRepository->getAllEmployeesWithDepartments()
             ->groupBy('department_id')
-            ->map(function ($users, $departmentId) {
+            ->map(function ($users) {
                 return [
-                    'department' => $users[0]->department_name ?? 'Не указан',
+                    'department' => $users[0]->department_name,
                     'users' => $users
                 ];
             })->values();

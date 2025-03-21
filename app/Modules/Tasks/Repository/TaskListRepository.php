@@ -83,7 +83,7 @@ class TaskListRepository extends RawAbstract
                 $builder->whereNot('tasks.status', TaskStatus::FINISHED);
             })
             ->when($criteria->filter->isCheck ?? false, function (EloquentBuilder $builder) use ($criteria) {
-                $builder->whereNot('tasks.status', TaskStatus::CHECK);
+                $builder->where('tasks.status', TaskStatus::CHECK);
             })
             ->when($criteria->filter->isClosed ?? false, function (EloquentBuilder $builder) use ($criteria) {
                 $builder->where('tasks.status', TaskStatus::FINISHED);
@@ -199,7 +199,7 @@ class TaskListRepository extends RawAbstract
                 $builder->whereNot('tasks.status', TaskStatus::FINISHED);
             })
             ->when($criteria->filter->isCheck ?? false, function (Builder $builder) use ($criteria) {
-                $builder->whereNot('tasks.status', TaskStatus::CHECK);
+                $builder->where('tasks.status', TaskStatus::CHECK);
             })
             ->when($criteria->filter->isClosed ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.status', TaskStatus::FINISHED);

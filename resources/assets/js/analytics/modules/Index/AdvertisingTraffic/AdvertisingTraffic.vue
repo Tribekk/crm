@@ -38,10 +38,10 @@ export default {
       return ApiAnalytics.getAdvertisingTrafficReport(this.filter);
     },
     from() {
-      return `${this.filter.year}-${this.filter.month}-01`;
+      return this.filter.period.from;
     },
     to() {
-      return moment(this.from).endOf('month').format('YYYY-MM-DD');
+      return this.filter.period.to;
     },
   },
   methods: {

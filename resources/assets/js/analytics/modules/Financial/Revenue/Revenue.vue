@@ -12,8 +12,8 @@
       <empty-result v-if="isEmpty" />
       <revenue-table
         v-else
-        :from="from"
         :items="items"
+        :from="from"
         :to="to"
         :sort="sort"
         @sort="sortChange"
@@ -51,10 +51,10 @@ export default {
       return ApiAnalytics.getRevenueReport(this.filter, this.sort);
     },
     from() {
-      return `${this.filter.year}-${this.filter.month}-01`;
+      return this.filter.period.from;
     },
     to() {
-      return moment(this.from).endOf('month').format('YYYY-MM-DD');
+      return this.filter.period.to;
     },
   },
   methods: {

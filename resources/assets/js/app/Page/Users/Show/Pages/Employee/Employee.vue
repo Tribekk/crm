@@ -174,7 +174,7 @@ export default {
     },
     loadCurators() {
       if (!this.user.departmentId) return
-      return ApiUserService.getCuratorsByDepartment(this.user.departmentId).then(list => this.curators = (list ?? []))
+      return ApiUserService.getCuratorUsers().then(list => this.curators = (list ?? []))
     },
     async loadProductionRates() {
       this.productionRates = await ApiUserService.getUserProductionRates(this.user.id) ?? []

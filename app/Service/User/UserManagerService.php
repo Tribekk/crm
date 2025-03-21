@@ -25,9 +25,9 @@ class UserManagerService
         return User::query()
             ->select(['departments.id as department_id', 'departments.title as department_title', 'users.id as manager_id', 'users.fio as manager_fio'])
             ->join('departments', 'departments.id', '=', 'users.department_id')
-            ->with('department')
-            ->whereHas('department', function (Builder $query) {
-                $query->where('is_managers', true);
+            ->with(['department', 'position'])
+            ->whereHas('position', function (Builder $query) {
+                $query->where('is_manager', true);
             })
             ->get()
             ->groupBy('department_id')

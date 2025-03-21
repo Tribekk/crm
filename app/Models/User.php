@@ -57,6 +57,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read AgentUser|null                 $agent
  * @property-read Entity|null                    $entity
  * @property-read Department                     $department        Отдел
+ * @property-read Position                       $position          Должность
  * @property-read User                           $curator           Куратор
  * @property-read Collection<User>               $curatorPeople     Подчиненные куратора
  * @property-read Collection<UserProductionRate> $productionRates   Нормативы выработки
@@ -86,6 +87,7 @@ class User extends Authenticatable
         'notification_settings',
         'timezone',
         'department_id',
+        'position_id',
         'is_seniority',
         'is_leader',
         'date_employment',
@@ -204,6 +206,16 @@ class User extends Authenticatable
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);
+    }
+
+    public function position(): BelongsTo
+    {
+        return $this->belongsTo(Position::class);
+    }
+
+    public function isCurator(): bool
+    {
+        return $this->position ? $this->position->is_curator : false;
     }
 
     public function curator(): HasOne

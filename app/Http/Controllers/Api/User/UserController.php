@@ -145,14 +145,10 @@ final class UserController
      * @param Department $department
      *
      * @return JsonResponse
-     * @throws ContainerExceptionInterface
-     * @throws NotFoundExceptionInterface
      */
     public function getUsersByDepartment(Department $department): JsonResponse
     {
-        $curators = (request()->get('curator') ?? false) === 'true';
-        $users = $curators ? $department->curators : $department->users;
-        return ApiResponse::success(UserShortResources::collection($users));
+        return ApiResponse::success(UserShortResources::collection($department->users));
     }
 
     /**

@@ -16,12 +16,9 @@ use Illuminate\Support\Collection;
  * @property string                $id                     ИД подразделения
  * @property string                $title                  Наименование подразделения
  * @property ?string               $leader_user_id         ИД руководителя подразделения
- * @property boolean               $is_managers            Признак: отдел менеджеров
- * @property boolean               $is_analysts            Признак: аналитический отдел
  *
  * @property-read Collection<User> $users                  Сотрудники подразделения
  * @property-read User             $leader                 Руководитель
- * @property-read Collection<User> $curators               Кураторы подразделения
  */
 class Department extends Model
 {
@@ -39,11 +36,6 @@ class Department extends Model
     public function users(): HasMany
     {
         return $this->hasMany(User::class);
-    }
-
-    public function curators(): BelongsToMany
-    {
-        return $this->belongsToMany(User::class, 'department_curators');
     }
 
     /**

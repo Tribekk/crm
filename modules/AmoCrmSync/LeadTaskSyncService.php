@@ -241,7 +241,7 @@ class LeadTaskSyncService
         $dto->author_id = $createdBy->id;
         $dto->author_leader_id = $createdBy->department->leader_user_id ?? null;
         $dto->responsible_id = $responsibleUser->id;
-        $dto->responsible_curator_id = $responsibleUser->curator_id ?? null;
+        $dto->responsible_curator_id = $responsibleUser->isCurator() ? $responsibleUser->id : null;
         $dto->user_chain = [$dto->author_id];
         if ($updatedBy->id !== $dto->author_id) {
             $dto->user_chain[] = $updatedBy->id;

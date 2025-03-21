@@ -11,7 +11,6 @@ class UpdateDepartmentRequest extends FormRequest
         return [
             'title' => ['nullable', 'string'],
             'leaderId' => ['nullable', 'string'],
-            'curators' => ['nullable', 'array'],
         ];
     }
 }

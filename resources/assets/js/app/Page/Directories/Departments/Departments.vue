@@ -73,8 +73,6 @@ export default {
         id: null,
         title: null,
         leader_user_id: null,
-        is_managers: false,
-        is_analysts: false,
       },
     }
   },
@@ -98,8 +96,6 @@ export default {
         id: null,
         title: null,
         leader_user_id: null,
-        is_managers: false,
-        is_analysts: false,
       };
       this.$refs.singleDepartment.show();
     },

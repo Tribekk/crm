@@ -45,7 +45,9 @@ class TaskRepository extends BaseAbstract
         $task->taskable_id = is_null($model) ? $dto->responsibleId : $model->getAttribute('id');
         $task->is_viewed_by_responsible_user = $dto->authorId === $dto->responsibleId;
         $task->user_chain = [$dto->authorId, $dto->responsibleId];
-        $task->responsible_curator_id = $task->responsibleUser->curator_id ?? null;
+        if ($task->responsibleUser->isCurator()) {
+            $task->responsible_curator_id = $task->responsibleUser->id;
+        }
 
         $task->save();
 

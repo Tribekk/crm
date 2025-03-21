@@ -16,61 +16,61 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
             FROM users
             JOIN crm_deals ON crm_deals.manager_user_id = users.id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-            JOIN departments ON departments.id = users.department_id
+            JOIN positions ON positions.id = users.position_id
             WHERE crm_deals.state = 'PAID'
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND crm_deals.paid_for >= :from
                 AND crm_deals.paid_for <= :to
                 AND users.is_blocked = FALSE
-                AND departments.is_managers = TRUE
+                AND positions.is_manager = TRUE
             GROUP BY users.id),
 
         three_months_stat as (SELECT users.id, SUM (crm_deal_commissions.income) as income
             FROM users
             JOIN crm_deals ON crm_deals.manager_user_id = users.id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-            JOIN departments ON departments.id = users.department_id
+            JOIN positions ON positions.id = users.position_id
             WHERE crm_deals.state = 'PAID'
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND crm_deals.paid_for >= :threeMonthsFrom
                 AND crm_deals.paid_for <= :threeMonthsTo
                 AND users.is_blocked = FALSE
-                AND departments.is_managers = TRUE
+                AND positions.is_manager = TRUE
             GROUP BY users.id),
 
         half_year_stat as (SELECT users.id, SUM (crm_deal_commissions.net_income) as net_income
             FROM users
             JOIN crm_deals ON crm_deals.manager_user_id = users.id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-            JOIN departments ON departments.id = users.department_id
+            JOIN positions ON positions.id = users.position_id
             WHERE crm_deals.state = 'PAID'
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND crm_deals.paid_for >= :halfYearFrom
                 AND crm_deals.paid_for <= :halfYearTo
                 AND users.is_blocked = FALSE
-                AND departments.is_managers = TRUE
+                AND positions.is_manager = TRUE
             GROUP BY users.id),
 
         stat as (SELECT users.id, SUM (crm_deal_commissions.net_income) as net_income
             FROM users
             JOIN crm_deals ON crm_deals.manager_user_id = users.id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-            JOIN departments ON departments.id = users.department_id
+            JOIN positions ON positions.id = users.position_id
             WHERE crm_deals.state = 'PAID'
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND users.is_blocked = FALSE
-                AND departments.is_managers = TRUE
+                AND positions.is_manager = TRUE
             GROUP BY users.id),
 
         growing_stat as (SELECT users.id, SUM (crm_deal_commissions.net_income) as net_income
             FROM users
             JOIN crm_deals ON crm_deals.manager_user_id = users.id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-            JOIN departments ON departments.id = users.department_id
+            JOIN positions ON positions.id = users.position_id
             WHERE crm_deals.state = 'PAID'
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND users.is_blocked = FALSE
-                AND departments.is_managers = TRUE
+                AND positions.is_manager = TRUE
                 AND crm_deals.paid_for <= :to
             GROUP BY users.id)
 
@@ -96,7 +96,7 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
                     ELSE 0
                END as half_year_net_income -- Выручка на комп. за полугодие, руб.
         FROM users
-        JOIN departments ON departments.id = users.department_id
+        JOIN positions ON positions.id = users.position_id
         LEFT JOIN month_stat ON month_stat.id = users.id
         LEFT JOIN three_months_stat ON three_months_stat.id = users.id
         LEFT JOIN half_year_stat ON half_year_stat.id = users.id
@@ -105,7 +105,7 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
         WHERE users.is_blocked = FALSE
             AND users.type = 'employee'
             AND users.is_leader = false
-            AND departments.is_managers = TRUE
+            AND positions.is_manager = TRUE
     ";
 
     /**

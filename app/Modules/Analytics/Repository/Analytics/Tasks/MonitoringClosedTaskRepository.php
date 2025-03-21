@@ -33,16 +33,15 @@ class MonitoringClosedTaskRepository
         curators.fio as curator_fio,
         curators_closed_tasks.count as closed_tasks_count,
         curators_closed_tasks_24.count as closed_tasks_24_count,
-        CASE WHEN curators_closed_tasks.count = 0 THEN 0
+        CASE
+            WHEN curators_closed_tasks.count = 0 THEN 0
              ELSE ((curators_closed_tasks_24.count * 100) / curators_closed_tasks.count)
         END closed_tasks_percent
-    FROM department_curators
-    JOIN departments ON departments.id = department_curators.department_id
-    JOIN users as curators ON curators.id = department_curators.user_id
+    FROM users as curators
+    JOIN positions ON positions.id = curators.position_id
     LEFT JOIN curators_closed_tasks ON curators_closed_tasks.curator_id = department_curators.user_id
     LEFT JOIN curators_closed_tasks_24 ON curators_closed_tasks_24.curator_id = department_curators.user_id
-    WHERE departments.is_analysts = true
-        AND curators.is_blocked = false
+    WHERE positions.is_analyst = TRUE AND curators.is_blocked = FALSE
 ";
 
     /**

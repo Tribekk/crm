@@ -113,8 +113,9 @@ class UserRepository extends BaseAbstract
         return $this->query
             ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
             ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
-            ->where('departments.is_managers', true)
+            ->where('positions.is_manager', true)
             ->join('departments', 'departments.id', '=', 'users.department_id')
+            ->join('positions', 'positions.id', '=', 'users.position_id')
             ->orderBy('departments.created_at')
             ->orderBy('users.created_at')
             ->get();
@@ -136,8 +137,9 @@ class UserRepository extends BaseAbstract
         return $this->query
             ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
             ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
-            ->where('departments.is_analysts', true)
+            ->where('positions.is_analyst', true)
             ->join('departments', 'departments.id', '=', 'users.department_id')
+            ->join('positions', 'positions.id', '=', 'users.position_id')
             ->orderBy('departments.created_at')
             ->orderBy('users.created_at')
             ->get();
@@ -148,7 +150,9 @@ class UserRepository extends BaseAbstract
         return $this->query
             ->select(['users.id', 'email', 'fio'])
             ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
-            ->join('department_curators', 'department_curators.user_id', '=', 'users.id')
+            ->where('users.is_blocked', false)
+            ->where('positions.is_curator', true)
+            ->join('positions', 'positions.id', '=', 'users.position_id')
             ->orderBy('users.created_at')
             ->get();
     }
@@ -159,7 +163,9 @@ class UserRepository extends BaseAbstract
             ->select(['users.id', 'email', 'fio'])
             ->with(['curatorPeople'])
             ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
-            ->join('department_curators', 'department_curators.user_id', '=', 'users.id')
+            ->where('users.is_blocked', false)
+            ->where('positions.is_curator', true)
+            ->join('positions', 'positions.id', '=', 'users.position_id')
             ->orderBy('users.created_at')
             ->get();
     }

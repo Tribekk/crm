@@ -41,9 +41,9 @@ class RevenueAnalyticsReportService extends AbstractAnalyticsReportService
                 (float)($item->month_count ?? 0),
                 (float)($item->month_income ?? 0),
                 (float)($item->avg_three_months_income ?? 0),
-                (float)($item->left_net_income ?? 0) <= 0 ? 'в банке' : (float)($item->left_net_income ?? 0),
+                (float)($item->left_income ?? 0) <= 0 ? 'в банке' : (float)($item->left_income ?? 0),
                 (float)($item->percent ?? 0),
-                (float)($item->half_year_net_income ?? 0),
+                (float)($item->half_year_income ?? 0),
             ], $this->bodyStyle);
         }
         $this->writer->close();

@@ -36,7 +36,7 @@
             :sort="sort"
             @sort="onSort"
             class="bg-second-0"
-            name="left_net_income"
+            name="left_income"
             label="До вступления в банк, руб."
           />
           <th-sort
@@ -50,7 +50,7 @@
             :sort="sort"
             @sort="onSort"
             class="bg-second-0"
-            name="half_year_net_income"
+            name="half_year_income"
             label="Выручка на комп. за полугодие, руб."
           />
         </tr>
@@ -75,11 +75,11 @@
             {{ item.avg_three_months_income | priceFilter }}
           </td>
           <td>
-            <span v-if="item.left_net_income <= 0" class="text-primary font-bold">в банке</span>
-            <span v-else>{{ item.left_net_income | priceFilter }}</span>
+            <span v-if="item.left_income <= 0" class="text-primary font-bold">в банке</span>
+            <span v-else>{{ item.left_income | priceFilter }}</span>
           </td>
           <td>{{ item.percent | priceFilter }}%</td>
-          <td>{{ item.half_year_net_income | priceFilter }}</td>
+          <td>{{ item.half_year_income | priceFilter }}</td>
         </tr>
         </tbody>
       </table>

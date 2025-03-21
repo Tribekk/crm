@@ -11,10 +11,13 @@ use Illuminate\Support\Facades\DB;
 
 class ProductionStandardHoursRepository
 {
-    protected string $select = "WITH stat as (SELECT tasks.responsible_id as responsible_id,
+    protected string $select = "WITH stat as (
+        SELECT tasks.responsible_id as responsible_id,
            tasks.responsible_curator_id as curator_id,
            SUM(tasks_lead_times.lead_time) AS lead_time
         FROM tasks
+        JOIN users ON users.id = tasks.responsible_id
+        JOIN positions ON positions.id = users.position_id
         LEFT JOIN (
             SELECT tasks.id, SUM(task_times.counted) AS lead_time
             FROM tasks
@@ -25,6 +28,8 @@ class ProductionStandardHoursRepository
           AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
           AND tasks.finish_date >= :from
           AND tasks.finish_date <= :to
+          AND users.is_blocked = FALSE
+          AND positions.is_analyst = TRUE
         GROUP BY tasks.responsible_id, tasks.responsible_curator_id)
 
     SELECT

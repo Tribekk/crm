@@ -7,19 +7,24 @@ use Illuminate\Support\Facades\DB;
 
 class PlanFactRepository
 {
-    protected string $select = "WITH stat as (SELECT tasks.responsible_id as responsible_id,
+    protected string $select = "WITH stat as (
+            SELECT tasks.responsible_id as responsible_id,
                 tasks.responsible_curator_id as curator_id,
                 COUNT(*) as count,
                 (SUM(tasks.estimate_in_minutes) * 60) AS estimate,
                 SUM(task_times.counted) AS lead_time,
                 ((SUM(tasks.estimate_in_minutes) * 60) - SUM(task_times.counted)) as deviation
-                FROM tasks
-                LEFT JOIN task_times ON task_times.task_id = tasks.id
-                WHERE tasks.status = 'FINISHED'
-                  AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-                  AND tasks.finish_date >= :from
-                  AND tasks.finish_date <= :to
-                GROUP BY tasks.responsible_id, tasks.responsible_curator_id)
+            FROM tasks
+            JOIN users ON users.id = tasks.responsible_id
+            JOIN positions ON positions.id = users.position_id
+            LEFT JOIN task_times ON task_times.task_id = tasks.id
+            WHERE tasks.status = 'FINISHED'
+              AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+              AND tasks.finish_date >= :from
+              AND tasks.finish_date <= :to
+              AND users.is_blocked = FALSE
+              AND positions.is_analyst = TRUE
+            GROUP BY tasks.responsible_id, tasks.responsible_curator_id)
 
         SELECT
             curators.id as curator_id,

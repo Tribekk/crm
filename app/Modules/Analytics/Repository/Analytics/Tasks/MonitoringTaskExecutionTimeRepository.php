@@ -47,14 +47,14 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
     LEFT JOIN users as author_leaders ON author_leaders.id = author_departments.leader_user_id
     -- исполнитель задачи и его куратор
     JOIN users as responsibles ON responsibles.id = tasks.responsible_id
+    JOIN positions as responsible_positions ON responsible_positions.id = responsibles.position_id
     LEFT JOIN users as responsible_curators ON responsible_curators.id = tasks.responsible_curator_id
     WHERE tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
       AND tasks.status = 'FINISHED'
       AND tasks.finish_date >= :from
       AND tasks.finish_date <= :to
-      AND responsibles.is_blocked = false
-      -- костыль
-      AND responsibles.fio != 'Заведение заявок'
+      AND responsibles.is_blocked = FALSE
+      AND responsible_positions.is_analyst = TRUE
     ";
 
     /**

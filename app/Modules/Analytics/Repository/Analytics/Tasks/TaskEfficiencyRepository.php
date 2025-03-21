@@ -20,42 +20,43 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
     {
         $leaderFilterRaw = $this->leaderFilterRaw();
 
-        $query = "WITH stat as (SELECT
-            author_id,
-            COUNT(*) as tasks_count,
-            COUNT(DISTINCT crm_deals.id) as deals_count,
-            SUM(tasks_lead_times.lead_time) AS lead_time,
-            SUM(tasks_lead_times_paid.lead_time) AS lead_time_paid,
-            SUM(tasks_lead_times_work.lead_time) AS lead_time_work
-        FROM tasks
-        LEFT JOIN crm_deals ON crm_deals.id = tasks.taskable_id
-        LEFT JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
-        LEFT JOIN (
-            SELECT tasks.id, SUM(task_times.counted) AS lead_time
+        $query = "WITH stat as (
+            SELECT
+                author_id,
+                COUNT(*) as tasks_count,
+                COUNT(DISTINCT crm_deals.id) as deals_count,
+                SUM(tasks_lead_times.lead_time) AS lead_time,
+                SUM(tasks_lead_times_paid.lead_time) AS lead_time_paid,
+                SUM(tasks_lead_times_work.lead_time) AS lead_time_work
             FROM tasks
-            JOIN task_times ON task_times.task_id = tasks.id
-            GROUP BY tasks.id
-        ) as tasks_lead_times ON tasks_lead_times.id = tasks.id
-        LEFT JOIN (
-            SELECT tasks.id, SUM(task_times.counted) AS lead_time
-            FROM tasks
-            JOIN task_times ON task_times.task_id = tasks.id
-            JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
-            GROUP BY tasks.id
-        ) as tasks_lead_times_paid ON tasks_lead_times_paid.id = tasks.id
-        LEFT JOIN (
-            SELECT tasks.id, SUM(task_times.counted) AS lead_time
-            FROM tasks
-            JOIN task_times ON task_times.task_id = tasks.id
-            JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state != 'PAID'
-            GROUP BY tasks.id
-        ) as tasks_lead_times_work ON tasks_lead_times_work.id = tasks.id
-        WHERE tasks.status = 'FINISHED'
-        AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-        AND tasks.finish_date >= :from
-        AND tasks.finish_date <= :to
-        $leaderFilterRaw
-        GROUP BY author_id),
+            LEFT JOIN crm_deals ON crm_deals.id = tasks.taskable_id
+            LEFT JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
+            LEFT JOIN (
+                SELECT tasks.id, SUM(task_times.counted) AS lead_time
+                FROM tasks
+                JOIN task_times ON task_times.task_id = tasks.id
+                GROUP BY tasks.id
+            ) as tasks_lead_times ON tasks_lead_times.id = tasks.id
+            LEFT JOIN (
+                SELECT tasks.id, SUM(task_times.counted) AS lead_time
+                FROM tasks
+                JOIN task_times ON task_times.task_id = tasks.id
+                JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
+                GROUP BY tasks.id
+            ) as tasks_lead_times_paid ON tasks_lead_times_paid.id = tasks.id
+            LEFT JOIN (
+                SELECT tasks.id, SUM(task_times.counted) AS lead_time
+                FROM tasks
+                JOIN task_times ON task_times.task_id = tasks.id
+                JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state != 'PAID'
+                GROUP BY tasks.id
+            ) as tasks_lead_times_work ON tasks_lead_times_work.id = tasks.id
+            WHERE tasks.status = 'FINISHED'
+            AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+            AND tasks.finish_date >= :from
+            AND tasks.finish_date <= :to
+            $leaderFilterRaw
+            GROUP BY author_id),
 
         stat_paid as (
             SELECT author_id, COUNT(DISTINCT crm_deals.id) as count

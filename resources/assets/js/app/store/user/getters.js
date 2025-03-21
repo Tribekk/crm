@@ -22,6 +22,7 @@ export default {
   isEmployee: state => state.type === UserTypeEnum.TYPE_EMPLOYEE.key,
   departmentId: state => state.departmentId,
   departmentName: state => state.departmentName,
+  position: state => state.position,
   hasPermission: state => permission => {
     if (!state.permissions || !permission) return false
     if (typeof permission === "string") {

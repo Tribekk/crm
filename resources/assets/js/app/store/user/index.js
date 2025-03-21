@@ -29,6 +29,7 @@ export let user = {
     receiveEmail: '',
     departmentId: null,
     departmentName: null,
+    position: {},
     widgets: [],
   },
   getters,

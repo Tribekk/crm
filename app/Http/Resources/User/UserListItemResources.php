@@ -38,6 +38,8 @@ class UserListItemResources extends JsonResource
             'createdAt' => $this->created_at,
             'departmentId' => $this->department_id,
             'departmentTitle' => $this->department->title ?? null,
+            'positionId' => $this->position_id,
+            'positionTitle' => $this->position->title ?? null,
         ];
     }
 

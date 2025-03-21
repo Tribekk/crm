@@ -51,12 +51,6 @@ export default class TaskService {
     })
   }
 
-  static async getTaskTarget(id) {
-    return await Server.get(`task/${id}/target`).then(response => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
   static async getTaskHistory(id) {
     return await Server.get(`task/${id}/history`).then(response => {
       return Promise.resolve(response.data.data);
@@ -160,6 +154,12 @@ export default class TaskService {
 
   static async getTasksStatsGroupByStatuses(filter) {
     return await Server.getSerializer(`/tasks/grouped/stats`, {filter}).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getCheckTaskCount() {
+    return await Server.get('/tasks/check-count').then(response => {
       return Promise.resolve(response.data.data);
     })
   }

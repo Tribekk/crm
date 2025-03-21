@@ -15,6 +15,7 @@ class UpdateUser
     public ?string $phone;
     public ?string $password = null;
     public ?string $departmentId = null;
+    public ?string $positionId = null;
     public ?bool $isSeniority = false;
     public string|null $dateEmployment = null;
     public string|null $curatorId = null;

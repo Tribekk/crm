@@ -45,6 +45,10 @@ class AuthUserResources extends JsonResource
             'isBlocked' => $this->is_blocked,
             'departmentId' => $this->department_id,
             'departmentName' => $this->department->title ?? '',
+            'position' => [
+                'title' => $this->position,
+                'isCurator' => $this->position->is_curator
+            ],
             'widgets' => $this->widgets->map(fn(User\UserWidget $widget) => [
                 'name' => $widget->widget,
                 'size' => $widget->size,

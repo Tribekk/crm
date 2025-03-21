@@ -50,6 +50,7 @@ class UpdateUserRequest extends FormRequest
             'password' => ['sometimes', 'nullable', 'string', 'min:6'],
             'passwordConfirmation' => ['required_with:password', 'nullable', 'string', 'min:6', 'same:password'],
             'departmentId' => 'nullable|string',
+            'positionId' => 'nullable|string',
             'isSeniority' => 'nullable|boolean',
             'dateEmployment' => 'nullable|date',
             'curatorId' => 'nullable|string',

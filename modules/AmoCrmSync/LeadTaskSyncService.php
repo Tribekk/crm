@@ -234,7 +234,6 @@ class LeadTaskSyncService
         $createdBy = AmoCrmSyncHelper::getOrCreateUser($task->created_by) ?? $updatedBy;
         $responsibleUser = AmoCrmSyncHelper::getOrCreateUser($task->responsible_user_id);
         if (empty($updatedBy) || empty($responsibleUser)) {
-            // Log::channel('lead-sync')->info('- UNKNOWN USERS: ' . $task->id);
             return null;
         }
 

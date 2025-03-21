@@ -35,6 +35,7 @@
           <tr>
             <th>ФИО</th>
             <th>Подразделение</th>
+            <th>Должность</th>
             <th>Роль</th>
             <th>Email</th>
             <th>Зарегистрирован</th>
@@ -51,6 +52,9 @@
             </td>
             <td>
               <div>{{ user.departmentTitle }}</div>
+            </td>
+            <td>
+              <div>{{ user.positionTitle }}</div>
             </td>
             <td data-col-name="role">
               <template v-if="user.roles">

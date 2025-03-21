@@ -92,6 +92,7 @@ class UserService
             'email' => $data->email,
             'timezone' => $data->timezone,
             'department_id' => $data->departmentId,
+            'position_id' => $data->positionId,
             'is_seniority' => $data->isSeniority,
             'date_employment' => $data->dateEmployment,
             'curator_id' => $data->curatorId,

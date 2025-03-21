@@ -28,6 +28,15 @@
             @click="onChangeIsActiveFilter"
           />
           <yo-button
+            v-if="position.isCurator"
+            :class="{'btn-primary': filter.isCheck}"
+            :disabled="disabled"
+            class="btn btn-sm"
+            label="На проверке"
+            @click="onChangeIsCheckFilter"
+            :badge="checkTaskCount"
+          />
+          <yo-button
             :class="{'btn-primary': filter.isClosed}"
             :disabled="disabled"
             class="btn btn-sm"
@@ -88,6 +97,8 @@
 
 
 import DateRange from "@app/components/_ui/DateRange.vue";
+import {mapGetters} from "vuex";
+import TaskService from "@/js/api/Tasks/TaskService";
 
 export default {
   name: "TaskFilter",
@@ -109,6 +120,7 @@ export default {
         iAmResponsible: false,
         iAmAuthor: false,
         isActive: false,
+        isCheck: false,
         isClosed: false,
         createdAt: {
           from: null,
@@ -118,8 +130,14 @@ export default {
           from: null,
           to: null,
         },
-      }
+      },
+      checkTaskCount: 0,
     }
+  },
+  computed: {
+    ...mapGetters({
+      position: 'user/position',
+    }),
   },
   mounted() {
     if (localStorage.getItem('crm.tasks.task-filter')) {
@@ -129,12 +147,16 @@ export default {
       }
       this.onChange();
     }
+    this.getCheckTaskCount()
   },
   methods: {
+    getCheckTaskCount() {
+      TaskService.getCheckTaskCount().then(response => this.checkTaskCount = response)
+    },
     onChange() {
       localStorage.setItem('crm.tasks.task-filter', JSON.stringify(this.filter));
       if (!this.showStatus) {
-        this.filter = { ...this.filter, isActive: false, isClosed: false}
+        this.filter = { ...this.filter, isActive: false, isCheck: false, isClosed: false}
       }
       this.$emit('change', this.filter)
     },
@@ -153,7 +175,14 @@ export default {
     onChangeIsActiveFilter() {
       this.filter = {...this.filter, isActive: !this.filter.isActive}
       if (this.filter.isActive) {
-        this.filter = {...this.filter, isClosed: false}
+        this.filter = {...this.filter, isCheck: false, isClosed: false}
+      }
+      this.onChange()
+    },
+    onChangeIsCheckFilter() {
+      this.filter = {...this.filter, isCheck: !this.filter.isCheck}
+      if (this.filter.isCheck) {
+        this.filter = {...this.filter, isActive: false, isClosed: false}
       }
       this.onChange()
     },
@@ -165,7 +194,7 @@ export default {
       }
       this.filter = {...this.filter, isClosed: !this.filter.isClosed}
       if (this.filter.isClosed) {
-        this.filter = {...this.filter, isActive: false}
+        this.filter = {...this.filter, isActive: false, isCheck: false}
       }
       this.onChange()
     },
@@ -183,6 +212,7 @@ export default {
         iAmResponsible: false,
         iAmAuthor: false,
         isActive: false,
+        isCheck: false,
         isClosed: false,
         createdAt: {
           from: null,

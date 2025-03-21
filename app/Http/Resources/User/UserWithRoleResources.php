@@ -49,6 +49,7 @@ class UserWithRoleResources extends JsonResource
             'createdAt' => $this->user->created_at,
             'roles' => $this->user->roles->pluck('name'),
             'departmentId' => $this->user->department_id,
+            'positionId' => $this->user->position_id,
             'isSeniority' => $this->user->is_seniority,
             'dateEmployment' => $this->user->date_employment?->format('d.m.Y'),
             'balance' => $this->user->balance,

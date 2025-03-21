@@ -27,7 +27,13 @@
             {{ task.author.fio }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Поставлена</div>
+        <div v-if="task.curatorUser.id" class="col-span-1 text-gray-400">Куратор</div>
+        <div v-if="task.curatorUser.id" class="col-span-2">
+          <div class="inline-text w-full">
+            {{ task.curatorUser.fio }}
+          </div>
+        </div>
+        <div class="col-span-1 text-gray-400">Создана</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.createdAt | dateTimeSeconds }}

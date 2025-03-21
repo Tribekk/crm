@@ -100,6 +100,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('grouped', [TaskController::class, 'listGroupByStatuses'])->name('list-by-statuses');
         Route::get('grouped/stats', [TaskController::class, 'statsGroupByStatuses'])->name('stats-by-statuses');
         Route::get('non-viewed', [TaskController::class, 'getNonViewedTasks'])->name('show.non-viewed');
+        Route::get('check-count', [TaskController::class, 'getCheckTaskCount'])->name('check-count');
     });
     Route::prefix('task')->name('task.')->group(function () {
         Route::post('/', [TaskController::class, 'create'])->name('create');

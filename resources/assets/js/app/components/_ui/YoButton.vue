@@ -2,13 +2,17 @@
   <component
     :is="tag"
     v-tooltip="tooltip"
-    class="yo-control yo-button btn "
+    class="yo-control yo-button btn"
+    :class="{'pr-6':!!badge}"
     v-bind="attributes"
     v-on="$listeners"
   >
     <slot name="before-icon"></slot>
     <loader v-if="loading" :background="true" height="30" width="30"/>
     <slot>{{ label }}</slot>
+    <div v-if="!!badge" class="badge badge-circle badge-warning">
+      {{ badge }}
+    </div>
   </component>
 </template>
 
@@ -33,11 +37,14 @@ export default {
       required: false,
       type: [String, Array, Object],
     },
-    // Если указана ссылка, то кнопка будет отрендерена в виде ссылки
     href: {
       required: false,
       type: String,
-    }
+    },
+    badge: {
+      required: false,
+      type: [String, Number]
+    },
   },
   computed: {
     isDisabled() {

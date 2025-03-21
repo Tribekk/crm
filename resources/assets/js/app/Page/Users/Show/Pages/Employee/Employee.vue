@@ -30,7 +30,7 @@
     <div class="box p-5 mt-5">
       <div class="w-100">
         <div class="row">
-          <div class="col-12 col-md-6">
+          <div class="col-12 col-md-4">
             <div class="form-group">
               <label for="position">Отдел</label>
               <yo-select
@@ -42,7 +42,16 @@
               </div>
             </div>
           </div>
-          <div v-if="curators.length !== 0" class="col-12 col-md-6">
+          <div class="col-12 col-md-4">
+            <div class="form-group">
+              <label for="position">Должность</label>
+              <yo-select
+                v-model="user.positionId"
+                :list="positions"
+              />
+            </div>
+          </div>
+          <div v-if="isAnalyst && curators.length !== 0" class="col-12 col-md-4">
             <div class="form-group">
               <label for="position">Куратор</label>
               <yo-select
@@ -113,6 +122,7 @@
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {mapMutations} from "vuex";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
+import ApiPositionService from "@/js/api/Directories/PositionService";
 import ApiUserService from "@/js/api/UserService";
 import {priceFilter} from "@/js/api/filters/filters";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
@@ -138,6 +148,13 @@ export default {
     selectedDepartment() {
       return this.rawDepartments.find(item => item.id === this.user.departmentId)
     },
+    positions() {
+      return this.rawPositions.map(item => ({label: item.title, value: item.id}))
+    },
+    isAnalyst() {
+      const position = this.rawPositions.find(item => item.id === this.user.positionId)
+      return position && position.isAnalyst
+    },
     productionRatesByYear() {
       return _.keyBy(this.productionRates.filter(i => i.year === this.currentYear), 'month')
     },
@@ -152,6 +169,7 @@ export default {
     return {
       originUser: {},
       rawDepartments: [],
+      rawPositions: [],
       curators: [],
       productionRates: [],
       productionRatesYears: [],
@@ -162,6 +180,7 @@ export default {
   created() {
     this.originUser = {...this.user};
     this.loadDepartments()
+    this.loadPositions()
     this.loadCurators()
     this.loadProductionRates()
   },
@@ -171,6 +190,9 @@ export default {
     }),
     loadDepartments() {
       return ApiDepartmentService.getDepartments().then(list => this.rawDepartments = list)
+    },
+    loadPositions() {
+      return ApiPositionService.getPositions().then(list => this.rawPositions = list)
     },
     loadCurators() {
       if (!this.user.departmentId) return
@@ -222,9 +244,6 @@ export default {
     },
   },
   watch: {
-    'user.departmentId': function () {
-      this.loadCurators()
-    },
     'user.id': function () {
       this.loadProductionRates()
     },

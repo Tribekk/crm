@@ -2,6 +2,7 @@
 
 namespace App\Modules\Tasks\Repository;
 
+use App\Models\User;
 use App\Modules\Tasks\Dto\Request\List\CriteriaDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
@@ -11,6 +12,7 @@ use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\HigherOrderWhenProxy;
 
 class TaskListRepository extends RawAbstract
@@ -79,6 +81,9 @@ class TaskListRepository extends RawAbstract
             })
             ->when($criteria->filter->isActive ?? false, function (EloquentBuilder $builder) use ($criteria) {
                 $builder->whereNot('tasks.status', TaskStatus::FINISHED);
+            })
+            ->when($criteria->filter->isCheck ?? false, function (EloquentBuilder $builder) use ($criteria) {
+                $builder->whereNot('tasks.status', TaskStatus::CHECK);
             })
             ->when($criteria->filter->isClosed ?? false, function (EloquentBuilder $builder) use ($criteria) {
                 $builder->where('tasks.status', TaskStatus::FINISHED);
@@ -192,6 +197,9 @@ class TaskListRepository extends RawAbstract
             })
             ->when($criteria->filter->isActive ?? false, function (Builder $builder) use ($criteria) {
                 $builder->whereNot('tasks.status', TaskStatus::FINISHED);
+            })
+            ->when($criteria->filter->isCheck ?? false, function (Builder $builder) use ($criteria) {
+                $builder->whereNot('tasks.status', TaskStatus::CHECK);
             })
             ->when($criteria->filter->isClosed ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.status', TaskStatus::FINISHED);
@@ -315,6 +323,22 @@ class TaskListRepository extends RawAbstract
             ->toArray();
 
         return array_unique($list);
+    }
+
+    /**
+     * Количество задач на проверке
+     *
+     * @param User $user
+     *
+     * @return int
+     */
+    public function getCheckTaskCount(User $user): int
+    {
+        $select = DB::select('SELECT COUNT(*) FROM tasks WHERE tasks.status = :status AND tasks.responsible_curator_id = :id', [
+            'status' => TaskStatus::CHECK->value,
+            'id' => $user->id
+        ]);
+        return $select[0]->count ?? 0;
     }
 
     protected function getTable(): string

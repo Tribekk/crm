@@ -33,6 +33,13 @@ class TaskController extends Controller
         return ApiResponse::success(new TaskListCollection($list));
     }
 
+    public function getCheckTaskCount(TaskListRepository $repository): JsonResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        return ApiResponse::success($repository->getCheckTaskCount($user));
+    }
+
     public function listGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
     {
         $result = $service->getTasksGroupByStatuses($request->transform(), $request->status);

@@ -8,4 +8,9 @@ export default class ApiTaskService {
       return Promise.resolve(response.data.data);
     })
   }
+  static async getCheckTaskCount() {
+    return await Server.get('/task', data).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

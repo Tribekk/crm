@@ -46,6 +46,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string                              $birth_date        Дата рождения
  * @property string                              $timezone          Часовой пояс
  * @property string                              $department_id     Отдел
+ * @property string                              $position_id       Должность
  * @property int                                 $amo_crm_id        ИД пользователя в АМО СРМ
  * @property boolean|null                        $is_seniority      Признак: есть надбавка за выслугу
  * @property boolean                             $is_leader         Признак: является РОП

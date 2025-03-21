@@ -76,7 +76,7 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
 
         SELECT users.id,
                users.fio, -- МОП
-               month_stat.count as month_count, -- Общее кол-во сделок
+               CASE WHEN month_stat.count IS NULL THEN 0 ELSE month_stat.count END as month_count, -- Общее кол-во сделок
                month_stat.income as month_income, -- Выручка на компанию, руб.
                (three_months_stat.income / 3) as avg_three_months_income, -- Средняя выручка за 3 мес., руб.
                stat.net_income as net_income,

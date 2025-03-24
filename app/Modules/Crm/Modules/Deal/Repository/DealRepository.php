@@ -269,6 +269,19 @@ class DealRepository extends AbstractRepository
     }
 
     /**
+     * @param array $filter
+     *
+     * @return float
+     */
+    public function getDealsSum(array $filter = []): float
+    {
+        $builder = $this->getAllWithRelationsBuilder();
+        $builder = $this->filter($builder, $filter);
+        $result = $builder->selectRaw('SUM(exec_sum + credit_sum) as sum')->get();
+        return $result[0]->sum ?? 0;
+    }
+
+    /**
      * @param CrmDeal $deal
      *
      * @return Collection

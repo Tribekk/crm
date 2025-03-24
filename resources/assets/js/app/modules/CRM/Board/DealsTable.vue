@@ -51,6 +51,13 @@
       </div>
     </div>
 
+    <div class="mt-4 text-right">
+      {{ pagination.total }} сделок на
+      <span v-tooltip="{content: priceFilter(dealsSum), trigger: 'hover'}">
+          {{ dealsSum | humanPriceStringFilter }}
+        </span>
+    </div>
+
     <template v-if="!loading">
       <template v-if="isEmpty">
         <div v-if="isEmpty" class="alert alert-secondary">
@@ -116,7 +123,7 @@
 <script>
 
 import CrmService from "@/js/api/CRM/CrmService";
-import {priceFilter} from "@/js/api/filters/filters";
+import {humanPriceStringFilter, priceFilter} from "@/js/api/filters/filters";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
@@ -316,6 +323,7 @@ export default {
         total: 0,
         lastPage: 0
       },
+      dealsSum: 0,
       debounce: _.debounce(this.loadDeals, 300, {trailing: true}),
     }
   },
@@ -332,6 +340,9 @@ export default {
     await this.loadAssignableUsers();
     await this.loadDepartments();
     await this.loadDeals();
+  },
+  filters: {
+    humanPriceStringFilter
   },
   computed: {
     ...mapGetters({
@@ -354,6 +365,9 @@ export default {
     },
   },
   methods: {
+    priceFilter(v) {
+      return priceFilter(v)
+    },
     clearFilter() {
       this.createdAtFilter = {
         from: null,
@@ -425,6 +439,7 @@ export default {
           total: response.total,
           lastPage: response.lastPage
         };
+        this.dealsSum = response.sum;
       });
       this.loading = false;
       this.$loader.hide()

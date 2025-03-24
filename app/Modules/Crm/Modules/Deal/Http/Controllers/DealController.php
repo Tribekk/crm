@@ -46,6 +46,7 @@ class DealController extends Controller
             'currentPage' => $result->currentPage(),
             'total' => $result->total(),
             'lastPage' => $result->lastPage(),
+            'sum' => $repository->getDealsSum($request->filter)
         ]);
     }
 

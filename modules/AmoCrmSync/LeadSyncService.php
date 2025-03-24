@@ -350,6 +350,7 @@ class LeadSyncService
         $user->email = "manager-$hash@temp.ru";
         $user->type = UserTypeEnum::TYPE_EMPLOYEE;
         $user->password = Hash::make('pHl?k9U1!f4A');
+        $user->is_blocked = true;
         $user->save();
 
         $chatId = env('ADMIN_TG_ID', null);

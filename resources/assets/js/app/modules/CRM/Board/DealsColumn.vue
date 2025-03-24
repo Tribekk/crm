@@ -3,7 +3,7 @@
     <div :class="stateStyle" class="leads-column-head">
       {{ value.state.title }}
       <div class="text-gray-500 font-light text-sm">
-        {{ boardStat[value.state.id].count }} заявок на
+        {{ boardStat[value.state.id].count }} сделок на
         <span v-tooltip="{content: priceFilter(boardStat[value.state.id].sum), trigger: 'hover'}">
           {{ boardStat[value.state.id].sum | humanPriceStringFilter }}
         </span>

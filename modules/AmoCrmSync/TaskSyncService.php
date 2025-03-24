@@ -3,6 +3,7 @@
 namespace Modules\AmoCrmSync;
 
 use App\Models\TaskType;
+use App\Models\User;
 use App\Modules\Crm\Enums\AmoCrmMapper;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
@@ -335,7 +336,6 @@ class TaskSyncService
         $createdBy = AmoCrmSyncHelper::getOrCreateUser($task->created_by) ?? $updatedBy;
         $responsibleUser = AmoCrmSyncHelper::getOrCreateUser($task->responsible_user_id);
         if (empty($updatedBy) || empty($responsibleUser)) {
-            // Log::channel('task-sync')->info('- UNKNOWN USERS: ' . $task->id);
             return null;
         }
 
@@ -403,5 +403,40 @@ class TaskSyncService
         $log->created_at = $task->created_at;
         $log->updated_at = $task->created_at;
         $log->save();
+    }
+
+    /**
+     * @param User $author
+     * @param User $responsible
+     *
+     * @return User|null
+     */
+    private function getCurator(User $author, User $responsible): User|null
+    {
+        // Если отдел Боровкой Тани, или Тришина Миши или автор - Кашкарова Наталья
+        // Куратор: Корепина Екатерина
+        if (
+            $author->department_id === '9e031350-89f1-4e18-acff-4bee3505bd44' // Боровкова Таня
+            || $author->department_id === '9e5d9513-2525-40f9-8820-ad3d85f7eab2' // Тришин Миша
+            || $author->id === '019482c1-f70e-718c-854f-5471100e5035' // Кашкарова Наталья
+        ) {
+            return User::find('0194bc09-12c3-733b-b1c5-4436b09aabb6');
+        }
+        // Если отдел Ральниковой Дарьи
+        // Куратор: Широких Мария
+        if (
+            $author->department_id === '9e5d9a70-e4f2-4021-be2f-bf65668f4f41' // Ральникова Дарья
+        ) {
+            return User::find('0194bc29-c0f1-7337-a842-b63af499472f');
+        }
+        // Если отдел Лосевой Юлии или Шпортало Анастасии
+        // Куратор: Захарова
+        if (
+            $author->department_id === '9e03134c-e887-48e3-9795-10d4ca3256d4' // Лосева Юля
+            || $author->department_id === '9e031346-2313-462a-b2e5-5c8f8ff53285' // Шпортало Анастасия
+        ) {
+            return User::find('0194bc29-8ba5-706a-bd83-cf12ff879e70');
+        }
+        return $responsible->curator ?? null;
     }
 }

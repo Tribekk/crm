@@ -109,6 +109,38 @@ class TaskSyncService
                         ->info("TASK STATUS CHANGE ({$task->status->value} => {$dto->status}): " . $task->id);
                 }
             }
+            if ($dto->title === 'Возврат') {
+                if ($task->status === TaskStatus::NEW) {
+                    $task->status = TaskStatus::RETURNED;
+                    $task->save();
+                    Log::channel('task-sync')
+                        ->info("TASK STATUS CHANGE ({$task->status->value} => Возврат): " . $task->id);
+                } elseif (in_array($task->status,[TaskStatus::READY, TaskStatus::PAUSED, TaskStatus::EXECUTING])) {
+                    $repository = new TaskRepository($task);
+                    $service = new TaskStatusService($repository, new StateManager($repository));
+                    try {
+                        Log::channel('task-sync')
+                            ->info("TASK STATUS CHANGE ({$task->status->value} => Возврат): " . $task->id);
+                        $service->return($task, $task->responsible_id);
+                    } catch (UnacceptableStatusException $exception) {
+                        Log::channel('task-sync')->info('TASK STATUS CHANGE FAIL: ' . $task->id, [
+                            'exception' => $exception->getMessage()
+                        ]);
+                    }
+                }
+            } elseif ($task->status === TaskStatus::RETURNED) {
+                $repository = new TaskRepository($task);
+                $service = new TaskStatusService($repository, new StateManager($repository));
+                try {
+                    Log::channel('task-sync')
+                        ->info("TASK STATUS CHANGE ({$task->status->value} => Готова к работе): " . $task->id);
+                    $service->ready($task, $task->author_id);
+                } catch (UnacceptableStatusException $exception) {
+                    Log::channel('task-sync')->info('TASK STATUS CHANGE FAIL: ' . $task->id, [
+                        'exception' => $exception->getMessage()
+                    ]);
+                }
+            }
             try {
                 if ($dto->status === TaskStatus::FINISHED->value) {
                     $repository = new TaskRepository($task);

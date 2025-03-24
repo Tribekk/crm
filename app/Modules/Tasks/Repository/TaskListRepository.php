@@ -77,6 +77,12 @@ class TaskListRepository extends RawAbstract
                     $query->orWhereHas('deal', function (EloquentBuilder $query) use ($criteria) {
                         $query->where('title', 'ilike', "%{$criteria->filter->search}%");
                     });
+                    $query->orWhereHas('deal.company.entity', function (EloquentBuilder $query) use ($criteria) {
+                        $query->where('short_name', 'ilike', "%{$criteria->filter->search}%");
+                        $query->orWhere('full_name', 'ilike', "%{$criteria->filter->search}%");
+                        $query->orWhere('inn', '=', $criteria->filter->search);
+                        $query->orWhere('ogrn', '=', $criteria->filter->search);
+                    });
                 });
             })
             ->when($criteria->filter->isActive ?? false, function (EloquentBuilder $builder) use ($criteria) {
@@ -193,6 +199,10 @@ class TaskListRepository extends RawAbstract
                     $query->where('tasks.title', 'ilike', "%{$criteria->filter->search}%");
                     $query->orWhere('tasks.message', 'ilike', "%{$criteria->filter->search}%");
                     $query->orWhere('deals.title', 'ilike', "%{$criteria->filter->search}%");
+                    $query->orWhere('companies.short_name', 'ilike', "%{$criteria->filter->search}%");
+                    $query->orWhere('companies.full_name', 'ilike', "%{$criteria->filter->search}%");
+                    $query->orWhere('companies.inn', '=', $criteria->filter->search);
+                    $query->orWhere('companies.ogrn', '=', $criteria->filter->search);
                 });
             })
             ->when($criteria->filter->isActive ?? false, function (Builder $builder) use ($criteria) {

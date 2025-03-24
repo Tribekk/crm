@@ -322,7 +322,14 @@ export default {
         await this.loadDealHistory()
         this.autofill();
       }
-    }
+    },
+    'deal.id': {
+      immediate: true,
+      async handler() {
+        this.section = 'main';
+        await this.loadDealHistory()
+      }
+    },
   },
 }
 </script>

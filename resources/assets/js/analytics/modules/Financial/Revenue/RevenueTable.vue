@@ -93,7 +93,7 @@ import {DealClientType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList"
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import qs from "qs";
-import ThSort from "@/js/analytics/components/ThSort.vue";
+import ThSort from "@/js/analytics/components/Table/ThSort.vue";
 
 export default {
   name: "RevenueTable",

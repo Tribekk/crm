@@ -37,7 +37,7 @@
 
 <script>
 import {priceFilter} from "@/js/api/filters/filters";
-import ThSort from "@/js/analytics/components/ThSort.vue";
+import ThSort from "@/js/analytics/components/Table/ThSort.vue";
 
 export default {
   name: "ConsolidatedBanksTable",

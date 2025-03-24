@@ -21,7 +21,7 @@
             <router-link :to="{name:'crm-deal-board', params: {id: deal.board.id}}" class="badge badge-secondary text-white">
               {{ deal.board.title }}
             </router-link>
-            <div :class="getStateStyle(deal)" class="badge badge-secondary ">
+            <div :class="getStateStyle(deal)" class="badge badge-secondary ml-1">
               {{ getStateTitle(deal) }}
             </div>
           </div>

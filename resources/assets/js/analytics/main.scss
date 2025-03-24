@@ -74,6 +74,10 @@
             background-color: rgb(var(--color-primary) / .1);
           }
         }
+
+        &.selected {
+          background-color: rgb(var(--color-primary) / .2);
+        }
       }
 
       &.total-0 {

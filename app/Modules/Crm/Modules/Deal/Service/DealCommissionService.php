@@ -134,6 +134,11 @@ class DealCommissionService
             ]) && empty($this->commission->agents_commission)) {
             return true;
         }
+        // Если первая сделка по этому клиенту имеет статус ВХОД и заведена после 1 июля 2024 года
+        // нет повышающего
+//        if (...) {
+//            return false;
+//    }
         // Если для данного агента первая сделка по клиенту уже была и агент ничего себе не взял
         if ($this->isEmptyAgentCommissionForFirstDeal()) {
             return true;

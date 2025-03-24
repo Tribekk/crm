@@ -159,11 +159,7 @@
       </tr>
       </thead>
       <tbody>
-      <tr
-        v-for="(item, i) in items"
-        :class="{'even': (i % 2 === 0)}"
-        class="interactive"
-      >
+      <tr-interactive v-for="(item, i) in items" :trCustomClass="{'even': (i % 2 === 0)}">
         <td>{{ item.period | periodFilter }}</td>
         <td>{{ item.full_name }}</td>
         <td>{{ item.inn }}</td>
@@ -192,7 +188,7 @@
             {{ item.deal_title }}
           </a>
         </td>
-      </tr>
+      </tr-interactive>
       <tr class="interactive total-1" >
         <td colspan="7">ИТОГО</td>
         <td>{{ total.sum | priceFilter }}</td>
@@ -217,12 +213,12 @@ import {dateFormat, dateTimeFilter, numberFilter, priceFilter} from "@/js/api/fi
 import {DealClientType, DealSourceChannel} from "@app/modules/CRM/Enum/EnumList";
 import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
-import _ from "lodash";
-import ThSort from "@/js/analytics/components/ThSort.vue";
+import ThSort from "@/js/analytics/components/Table/ThSort.vue";
+import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 
 export default {
   name: "PLTable",
-  components: {ThSort},
+  components: {TrInteractive, ThSort},
   data() {
     return {
       // sort: {column: null, direction: null},

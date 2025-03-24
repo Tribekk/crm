@@ -6,6 +6,7 @@ use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Models\CrmDealCommission;
 use App\Modules\Crm\Modules\Deal\Service\DealCommissionService;
 use Illuminate\Console\Command;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 
 class DealCommissionRecalculate extends Command
 {
@@ -24,7 +25,9 @@ class DealCommissionRecalculate extends Command
         $commissions = CrmDealCommission::with(['deal'])
             ->whereNotNull('income')
             ->where('created_at', '>=', '2025-01-01 00:00:00')
-            ->where('state', ActiveClientState::PAID->value)
+            ->whereHas('deal', function (Builder $query) {
+                $query->where('state', ActiveClientState::PAID->value);
+            })
             ->get();
         /** @var CrmDealCommission $commission */
         foreach ($commissions as $commission) {

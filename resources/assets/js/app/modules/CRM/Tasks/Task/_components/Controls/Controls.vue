@@ -331,6 +331,7 @@ export default {
       this.isLock = true
       TaskService.pauseTask(this.task.id).then(() => {
         this.$emit('change')
+        if (!this.isTick) setTimeout(this.tick, 1000)
       }).catch((response) => {
         this.$toast.error(response.data.message ?? 'Невозможно поставить на паузу')
       }).finally(() => this.isLock = false)
@@ -367,6 +368,7 @@ export default {
       this.isLock = true
       TaskService.checkTask(this.task.id).then(() => {
         this.$emit('change')
+        if (!this.isTick) setTimeout(this.tick, 1000)
       }).catch((response) => {
         this.$toast.error(response.data.message ?? 'Невозможно отправить на проверку')
       }).finally(() => this.isLock = false)

@@ -203,8 +203,14 @@ class DealCommissionService
     private function isReissue(): bool
     {
         return CrmDeal::where('company_id', $this->deal->company_id)
+            ->where('created_at', '<', '2022-07-01 23:59:59')
             ->where('state', ActiveClientState::PAID)
             ->where('manager_user_id', $this->deal->manager_user_id)
+            ->whereIn('source_type', [
+                DealSourceType::DIRECT->value,
+                DealSourceType::RECOMMENDATIONS->value,
+                DealSourceType::COLD_DIAL->value
+            ])
             ->whereNot('id', $this->deal->id)
             ->exists() && in_array($this->deal->source_type, [
                 DealSourceType::DIRECT,

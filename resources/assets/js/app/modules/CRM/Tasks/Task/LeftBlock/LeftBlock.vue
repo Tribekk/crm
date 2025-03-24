@@ -143,8 +143,8 @@
               </router-link>
             </div>
           </div>
-          <div class="col-span-1 text-gray-400">Компания</div>
-          <div class="col-span-2">
+          <div v-if="!!task.target.company" class="col-span-1 text-gray-400">Компания</div>
+          <div v-if="!!task.target.company" class="col-span-2">
             <div class="inline-text w-full relative">
               {{ task.target.company.title }}
               <router-link :to="{name: `crm-company`, params: {id: task.target.company.id}}" class="absolute top-0 right-0 target-link">

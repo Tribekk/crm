@@ -64,12 +64,12 @@ class TaskRawResource extends JsonResource
             return $deal ? array_merge($target, [
                 'title' => $deal->title ?? $target['id'],
                 'type' => 'deal',
-                'company' => [
+                'company' => $deal->company ? [
                     'id' => $deal->company->id,
                     'inn' => $deal->company->inn,
                     'ogrn' => $deal->company->ogrn,
                     'title' => $deal->company->entity->short_name ?? $deal->company->entity->full_name,
-                ]
+                ] : null
             ]) : $target;
         }
         if ($target['type'] === CrmCompany::class) {

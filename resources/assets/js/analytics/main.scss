@@ -77,6 +77,12 @@
 
         &.selected {
           background-color: rgb(var(--color-primary) / .2);
+          &.even {
+            background-color: rgb(var(--color-primary) / .2);
+            &:hover {
+              background-color: rgb(var(--color-primary) / .2);
+            }
+          }
         }
       }
 

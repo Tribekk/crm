@@ -4,6 +4,7 @@ namespace App\Modules\Crm\Modules\Deal\Service;
 
 use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealSourceType;
+use App\Modules\Crm\Enums\DealState;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealCommission;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
@@ -123,6 +124,14 @@ class DealCommissionService
         ])) {
             return false;
         }
+        // Если первая сделка по этому клиенту имеет статус ВХОД и заведена после 1 июля 2024 года
+        if ($this->hasSourceTypeEntryAndCreatedAfterJuly()) {
+            return false;
+        }
+        // Любая вторая сделка, со статусом прямой/рекомендация/холодный обзвон
+        if ($this->isReissue()) {
+            return true;
+        }
         // Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии,
         // что не было выплат агенту
         if (in_array($this->deal->source_type, [
@@ -134,11 +143,6 @@ class DealCommissionService
             ]) && empty($this->commission->agents_commission)) {
             return true;
         }
-        // Если первая сделка по этому клиенту имеет статус ВХОД и заведена после 1 июля 2024 года
-        // нет повышающего
-//        if (...) {
-//            return false;
-//    }
         // Если для данного агента первая сделка по клиенту уже была и агент ничего себе не взял
         if ($this->isEmptyAgentCommissionForFirstDeal()) {
             return true;
@@ -171,6 +175,42 @@ class DealCommissionService
             }
         }
         return true;
+    }
+
+    /**
+     * Существует ли для этого клиента сделка, заведенная после 1 июля 2024 года с источником "Вход"
+     *
+     * @return bool
+     */
+    private function hasSourceTypeEntryAndCreatedAfterJuly(): bool
+    {
+        return CrmDeal::where('company_id', $this->deal->company_id)
+            ->where('created_at', '>=', '2024-07-01 00:00:00')
+            ->where('source_type', DealSourceType::ENTRY)
+            ->where('state', ActiveClientState::PAID)
+            ->where('manager_user_id', $this->deal->manager_user_id)
+            ->whereNot('id', $this->deal->id)
+            ->exists();
+    }
+
+    /**
+     * Проверка на повторную выдачу:
+     * Любая вторая сделка, со статусом прямой/рекомендация/холодный обзвон, выданная после 01.07.2022 года
+     * Первая выдача могла быть с 2017 года по 01.07.2022г
+     *
+     * @return bool
+     */
+    private function isReissue(): bool
+    {
+        return CrmDeal::where('company_id', $this->deal->company_id)
+            ->where('state', ActiveClientState::PAID)
+            ->where('manager_user_id', $this->deal->manager_user_id)
+            ->whereNot('id', $this->deal->id)
+            ->exists() && in_array($this->deal->source_type, [
+                DealSourceType::DIRECT,
+                DealSourceType::RECOMMENDATIONS,
+                DealSourceType::COLD_DIAL
+            ]);
     }
 
     /**

@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Models\CrmDealCommission;
 use App\Modules\Crm\Modules\Deal\Service\DealCommissionService;
 use Illuminate\Console\Command;
@@ -21,7 +22,10 @@ class DealCommissionRecalculate extends Command
     public function handle()
     {
         $commissions = CrmDealCommission::with(['deal'])
-            ->whereNotNull('income')->get();
+            ->whereNotNull('income')
+            ->where('created_at', '>=', '2025-01-01 00:00:00')
+            ->where('state', ActiveClientState::PAID->value)
+            ->get();
         /** @var CrmDealCommission $commission */
         foreach ($commissions as $commission) {
             (new DealCommissionService($commission->deal))->recalculate();

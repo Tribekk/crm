@@ -15,12 +15,12 @@ class Kernel extends ConsoleKernel
         if (env('APP_MODE', 'development') === 'production') {
             $schedule->command('amo-crm-lead-sync')
                 ->withoutOverlapping()
-                ->everyFiveMinutes()
+                ->everyMinute()
                 ->weekdays()
                 ->between('8:00', '20:00');
             $schedule->command('amo-crm-task-sync')
                 ->withoutOverlapping()
-                ->everyFiveMinutes()
+                ->everyMinute()
                 ->weekdays()
                 ->between('8:00', '20:00');
             $schedule->command('bp-gr-ru-import')
@@ -28,12 +28,6 @@ class Kernel extends ConsoleKernel
                 ->hourly()
                 ->weekdays()
                 ->between('8:00', '20:00');
-        } else {
-//            $schedule->command('amo-crm-lead-sync')
-//                ->withoutOverlapping()
-//                ->hourly()
-//                ->weekdays()
-//                ->between('8:00', '20:00');
         }
         // Генерация таблицы с месячной нормой
         $schedule->command('user-production-rate')

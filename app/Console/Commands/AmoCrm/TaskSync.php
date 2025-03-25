@@ -21,7 +21,7 @@ class TaskSync extends Command
      *
      * @var string
      */
-    protected $signature = 'amo-crm-task-sync {--from=} {--to} {--clean}';
+    protected $signature = 'amo-crm-task-sync {--from=} {--to=} {--clean}';
     /**
      * The console command description.
      *

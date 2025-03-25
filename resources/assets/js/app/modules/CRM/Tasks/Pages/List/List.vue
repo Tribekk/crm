@@ -109,6 +109,7 @@ export default {
         message: {label: 'Текст задачи', value: 'message', map: task => this.moreTextFilter(task.message)},
         author: {label: 'Автор', value: 'author', map: task => task.author.fio},
         responsibleUser: {label: 'Исполнитель', value: 'responsibleUser', map: task => task.responsibleUser.fio},
+        curator: {label: 'Куратор', value: 'curator', map: task => task.curators.fio},
         companyTitle: {label: 'Компания', value: 'companyTitle', map: task => task.companyTitle},
         dealTitle: {label: 'Сделка', value: 'dealTitle', map: task => task.dealTitle},
         status: {label: 'Статус', value: 'status', map: task => TaskStatus.from(task.status).getTitle()},

@@ -89,7 +89,8 @@ class TaskListRepository extends RawAbstract
                 $builder->whereNot('tasks.status', TaskStatus::FINISHED);
             })
             ->when($criteria->filter->isCheck ?? false, function (EloquentBuilder $builder) use ($criteria) {
-                $builder->where('tasks.status', TaskStatus::CHECK);
+                $builder->where('tasks.status', TaskStatus::CHECK)
+                    ->where('tasks.responsible_curator_id', $criteria->userId);
             })
             ->when($criteria->filter->isClosed ?? false, function (EloquentBuilder $builder) use ($criteria) {
                 $builder->where('tasks.status', TaskStatus::FINISHED);
@@ -209,7 +210,8 @@ class TaskListRepository extends RawAbstract
                 $builder->whereNot('tasks.status', TaskStatus::FINISHED);
             })
             ->when($criteria->filter->isCheck ?? false, function (Builder $builder) use ($criteria) {
-                $builder->where('tasks.status', TaskStatus::CHECK);
+                $builder->where('tasks.status', TaskStatus::CHECK)
+                    ->where('tasks.responsible_curator_id', $criteria->userId);
             })
             ->when($criteria->filter->isClosed ?? false, function (Builder $builder) use ($criteria) {
                 $builder->where('tasks.status', TaskStatus::FINISHED);
@@ -294,6 +296,7 @@ class TaskListRepository extends RawAbstract
                 tasks.estimate_in_minutes as "estimateInMinutes",
                 responsible_users.fio as "responsibleUser.fio",
                 authors.fio as "author.fio",
+                curators.fio as "curators.fio",
                 task_types.id as "type.id",
                 task_types.title as "type.title",
                 (
@@ -313,6 +316,7 @@ class TaskListRepository extends RawAbstract
             ->leftJoin('entities as companies', 'companies.id', '=', 'crm_companies.entity_id')
             ->leftJoin('users as responsible_users', 'responsible_users.id', '=', 'tasks.responsible_id')
             ->leftJoin('users as authors', 'authors.id', '=', 'tasks.author_id')
+            ->leftJoin('users as curators', 'curators.id', '=', 'tasks.responsible_curator_id')
             ->join('task_types', 'task_types.id', '=', 'tasks.type_id');
     }
 

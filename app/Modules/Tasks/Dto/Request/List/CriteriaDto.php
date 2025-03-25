@@ -3,6 +3,7 @@
 namespace App\Modules\Tasks\Dto\Request\List;
 
 use App\Models\Base\Traits\ArrayableDTO;
+use App\Models\User;
 use App\Modules\Tasks\Dto\Request\List\Partials\Filter;
 use App\Modules\Tasks\Dto\Request\List\Partials\Sort;
 use Illuminate\Contracts\Support\Arrayable;
@@ -15,6 +16,7 @@ class CriteriaDto implements Arrayable
     public int $limit = 10;
     public Filter $filter;
     public Sort $sort;
+    public string $userId;
 
     public function __construct()
     {

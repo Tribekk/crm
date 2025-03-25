@@ -73,7 +73,8 @@ class GetTaskListRequest extends TransformableRequest
                 'responsibleId' => $responsibleId,
                 'authorId' => $authorId,
             ]),
-            'status' => $this->get('status')
+            'status' => $this->get('status'),
+            'userId' => $user->id
         ]);
     }
 }

@@ -5,31 +5,13 @@ namespace App\Http\Controllers\Api;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Notification\IndexRequest;
-use App\Http\Requests\Notification\UpdateRequest;
-use App\Http\Resources\Notification\NotificationSettingsResource;
 use App\Models\User;
 use App\Service\Notification\NotificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 
-/**
- * Class NotificationController
- *
- * @package App\Http\Controllers
- */
 class NotificationController extends Controller
 {
-    /**
-     * Получить настройки уведомлений пользователя
-     *
-     * @return JsonResponse
-     */
-    public function getNotificationSettings(): JsonResponse
-    {
-        $user = Auth::user();
-        return ApiResponse::success((new NotificationSettingsResource($user)));
-    }
-
     /**
      * Получить уведомления пользователя
      *
@@ -57,24 +39,6 @@ class NotificationController extends Controller
             $request->offset ?? 0,
             $request->search
         ));
-    }
-
-    /**
-     * Обновить настройки уведомлений
-     *
-     * @param UpdateRequest $request
-     *
-     * @return JsonResponse
-     */
-    public function update(UpdateRequest $request): JsonResponse
-    {
-        $user = Auth::user();
-        $data = $user->notification_settings;
-        $data[$request->field] = $request->value;
-        $user->notification_settings = $data;
-        $user->save();
-
-        return ApiResponse::success();
     }
 
     /**

@@ -2,9 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\UserTypeEnum;
-use App\Models\Entity\Entity;
-use App\Models\User\AgentUser;
 use App\Models\User\UserMailSetting;
 use App\Models\User\UserProductionRate;
 use App\Models\User\UserWidget;
@@ -31,19 +28,13 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string                              $last_name         Фамилия
  * @property string                              $first_name        Имя
  * @property string                              $middle_name       Отчество
- * @property string                              $gender            Пол
  * @property string                              $email             Email
  * @property string|null                         $phone             Номер телефона
- * @property string|null                         $type              Тип пользователя
  * @property string                              $password          Пароль
- * @property string                              $logo              Логотип агента
  * @property bool                                $is_blocked        Пользователь заблокирован
- * @property bool                                $receive_email     Пользователь согласен получать email уведомления
  * @property string|null                         $remember_token
- * @property object|array                        $notification_settings
  * @property Carbon|null                         $created_at
  * @property Carbon|null                         $updated_at
- * @property string                              $birth_date        Дата рождения
  * @property string                              $timezone          Часовой пояс
  * @property string                              $department_id     Отдел
  * @property string                              $position_id       Должность
@@ -53,10 +44,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property float                               $balance           Начальный баланс сотрудника (при переносе)
  * @property Carbon|null                         $date_employment   Дата приема на работу
  * @property string|null                         $curator_id        Куратор пользователя
- * @property string|null                         $entity_id         Связанная компания
  *
- * @property-read AgentUser|null                 $agent
- * @property-read Entity|null                    $entity
  * @property-read Department                     $department        Отдел
  * @property-read Position                       $position          Должность
  * @property-read User                           $curator           Куратор
@@ -79,13 +67,9 @@ class User extends Authenticatable
         'last_name',
         'first_name',
         'middle_name',
-        'gender',
         'phone',
-        'birth_date',
-        'type',
         'email',
         'password',
-        'notification_settings',
         'timezone',
         'department_id',
         'position_id',
@@ -93,7 +77,6 @@ class User extends Authenticatable
         'is_leader',
         'date_employment',
         'curator_id',
-        'entity_id',
         'is_blocked',
     ];
 
@@ -116,45 +99,9 @@ class User extends Authenticatable
         'password' => 'hashed',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
-        'notification_settings' => 'array',
         'is_seniority' => 'boolean',
         'date_employment' => 'datetime:Y-m-d',
     ];
-
-    /**
-     * @return bool
-     */
-    public function isClient(): bool
-    {
-        return UserTypeEnum::from($this->type)->equals(UserTypeEnum::TYPE_ENTITY());
-    }
-
-    /**
-     * @return bool
-     */
-    public function isAgent(): bool
-    {
-        return UserTypeEnum::from($this->type)->equals(UserTypeEnum::TYPE_AGENT());
-    }
-
-    /**
-     * Получение информации об агенте
-     *
-     * @return HasOne
-     */
-    public function agent()
-    {
-        return $this->hasOne(AgentUser::class, 'user_id');
-    }
-
-    /**
-     * @return bool
-     */
-    public function isEmployee(): bool
-    {
-        return UserTypeEnum::from($this->type)
-            ->equals(UserTypeEnum::TYPE_EMPLOYEE());
-    }
 
     /**
      * @return string
@@ -171,7 +118,7 @@ class User extends Authenticatable
      *
      * @return void
      */
-    public function sendPasswordResetNotification($token)
+    public function sendPasswordResetNotification($token): void
     {
         $this->notify(new ResetPasswordNotification($token));
     }
@@ -227,11 +174,6 @@ class User extends Authenticatable
     public function curatorPeople(): HasMany
     {
         return $this->hasMany(User::class, 'curator_id', 'id');
-    }
-
-    public function entity(): HasOne
-    {
-        return $this->hasOne(Entity::class, 'id', 'entity_id');
     }
 
     public function productionRates(): HasMany

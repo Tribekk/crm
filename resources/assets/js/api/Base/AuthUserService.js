@@ -11,24 +11,6 @@ export default class AuthUserService {
     });
   }
 
-  static async upload(data) {
-    const formData = new FormData();
-    formData.set('file', data.file);
-    return await Server.post('/auth/profile/image', formData).then(response => {
-      return response.status === 200;
-    }).catch((error) => {
-      return error.response ?? null;
-    });
-  }
-
-  static async removeImage() {
-    return await Server.delete('/auth/profile/image').then(response => {
-      return response.status === 200;
-    }).catch((error) => {
-      return error.response ?? null;
-    });
-  }
-
   static async changePassword(data) {
     return await Server.post('/auth/password/change', data).then(response => {
       return response.status === 200

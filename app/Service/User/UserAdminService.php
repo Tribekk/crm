@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Service\User;
 
-use App\Enums\UserTypeEnum;
 use App\Models\User;
 use App\Service\User\DTO\CreateAdminUser;
 use App\Service\User\DTO\CreateUser;
@@ -42,11 +41,8 @@ class UserAdminService
     {
         $userService = new UserService();
         $dto = ClassTransformer::transform(CreateUser::class, $data);
-        $dto->type = UserTypeEnum::TYPE_EMPLOYEE;
         $user = $userService->create($dto);
-
         $user->syncRoles($data->roles);
-
         return $user;
     }
 }

@@ -15,16 +15,12 @@ export default {
     state.middleName = user.middleName;
     state.timezone = user.timezone;
     state.fioStr = user.fioStr;
-    state.birthDate = user.birthDate;
-    state.gender = user.gender;
     state.type = user.type;
     state.email = user.email;
     state.phone = user.phone;
     state.role = user.role;
     state.permissions = user.permissions;
-    state.receiveEmail = user.receiveEmail;
     state.isBlocked = user.isBlocked;
-    state.logo = user.logo;
     state.departmentId = user.departmentId;
     state.departmentName = user.departmentName;
     state.position = user.position;

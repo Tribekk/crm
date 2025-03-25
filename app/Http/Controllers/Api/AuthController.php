@@ -8,23 +8,15 @@ use App\ActivityEvents\UserEvent;
 use App\Http\ApiResponse;
 use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Models\User;
-use App\Notifications\Events\AgentRegisteredNotification;
 use App\Service\Auth\AuthService;
-use App\Service\Auth\DTO\RegisterDTO;
-use App\Service\Broadcast\BroadcastNotificationService;
-use App\Service\User\UserAdminService;
-use ClassTransformer\ClassTransformer;
-use ClassTransformer\Exceptions\ClassNotFoundException;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
-use Throwable;
 
 /**
  * Class ApiAuthController
@@ -51,29 +43,6 @@ final class AuthController
 
         Auth::guard('web')->logout();
 
-        return ApiResponse::success();
-    }
-
-    /**
-     * Зарегистрировать нового пользователя
-     *
-     * @param RegisterUserRequest $request
-     *
-     * @return JsonResponse
-     * @throws ClassNotFoundException
-     * @throws Throwable
-     */
-    public function register(RegisterUserRequest $request): JsonResponse
-    {
-        $registerDTO = ClassTransformer::transform(RegisterDTO::class, $request->toArray());
-        $registerDTO->email_verify_at = $cacheEmail['email_verify_at'] ?? null;
-        $user = $this->authService->register($registerDTO);
-        UserAdminService::notify(
-            new AgentRegisteredNotification($user->agent)
-        );
-        Auth::login($user);
-        UserEvent::auth(Auth::user());
-        $request->session()->regenerate();
         return ApiResponse::success();
     }
 

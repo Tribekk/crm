@@ -41,7 +41,6 @@
 </template>
 
 <script>
-import UserTypeEnum from '@/js/api/Enums/UserTypeEnum';
 import BasicInfo from "./BasicInfo.vue";
 import AdminInfo from "./AdminInfo.vue";
 import ApiUserService from "@/js/api/UserService";
@@ -52,19 +51,11 @@ export default {
   data() {
     return {
       user: {
-        type: UserTypeEnum.TYPE_EMPLOYEE.key,
         roles: [],
         permissions: [],
       },
       token: null
     };
-  },
-  created() {
-  },
-  computed: {
-    userTypeEnum() {
-      return UserTypeEnum;
-    }
   },
   methods: {
     async create() {

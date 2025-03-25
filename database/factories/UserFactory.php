@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Enums\UserTypeEnum;
 use App\Helper\FormatterHelper;
 use App\Models\Department;
 use App\Models\User;
@@ -43,7 +42,6 @@ class UserFactory extends Factory
     public function employee(): static
     {
         return $this->state(fn(array $attributes) => [
-            'type' => UserTypeEnum::TYPE_EMPLOYEE,
             'department_id' => Department::factory(),
         ]);
     }

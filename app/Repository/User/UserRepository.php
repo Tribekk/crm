@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Repository\User;
 
-use App\Enums\UserTypeEnum;
 use App\Models\User;
 use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -62,9 +61,6 @@ class UserRepository extends BaseAbstract
                 $query->orWhere('users.fio', 'ILIKE', '%' . $request['filter']['search'] . '%');
             });
         }
-        if (!empty($request['filter']['types'])) {
-            $this->query->whereIn('users.type', $request['filter']['types']);
-        }
         if (!empty($request['filter']['departments'])) {
             $this->query->whereIn('users.department_id', $request['filter']['departments']);
         }
@@ -101,7 +97,6 @@ class UserRepository extends BaseAbstract
                 'departments.id as department_id', 'departments.title as department_name',
                 'positions.id as position_id', 'positions.title as position_title',
             ])
-            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
             ->where('users.is_blocked', false)
             ->join('departments', 'departments.id', '=', 'users.department_id')
             ->join('positions', 'positions.id', '=', 'users.position_id')
@@ -114,7 +109,6 @@ class UserRepository extends BaseAbstract
     {
         return $this->query
             ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
-            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
             ->where('positions.is_manager', true)
             ->join('departments', 'departments.id', '=', 'users.department_id')
             ->join('positions', 'positions.id', '=', 'users.position_id')
@@ -127,7 +121,6 @@ class UserRepository extends BaseAbstract
     {
         return $this->query
             ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
-            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
             ->join('departments', 'departments.leader_user_id', '=', 'users.id')
             ->orderBy('departments.created_at')
             ->orderBy('users.created_at')
@@ -138,7 +131,6 @@ class UserRepository extends BaseAbstract
     {
         return $this->query
             ->select(['users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'])
-            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
             ->where('positions.is_analyst', true)
             ->join('departments', 'departments.id', '=', 'users.department_id')
             ->join('positions', 'positions.id', '=', 'users.position_id')
@@ -151,7 +143,6 @@ class UserRepository extends BaseAbstract
     {
         return $this->query
             ->select(['users.id', 'email', 'fio'])
-            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
             ->where('users.is_blocked', false)
             ->where('positions.is_curator', true)
             ->join('positions', 'positions.id', '=', 'users.position_id')
@@ -164,19 +155,9 @@ class UserRepository extends BaseAbstract
         return $this->query
             ->select(['users.id', 'email', 'fio'])
             ->with(['curatorPeople'])
-            ->where('users.type', UserTypeEnum::TYPE_EMPLOYEE)
             ->where('users.is_blocked', false)
             ->where('positions.is_curator', true)
             ->join('positions', 'positions.id', '=', 'users.position_id')
-            ->orderBy('users.created_at')
-            ->get();
-    }
-
-    public function getAllAgents(): Collection
-    {
-        return $this->query
-            ->where('users.type', UserTypeEnum::TYPE_AGENT)
-            ->with(['entity'])
             ->orderBy('users.created_at')
             ->get();
     }

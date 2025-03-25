@@ -6,11 +6,9 @@ use App\ActivityEvents\UserEvent;
 use App\Http\ApiResponse;
 use App\Http\Requests\User\AttachToDepartmentRequest;
 use App\Http\Requests\User\CreateUserRequest;
-use App\Http\Requests\User\ToggleWidgetRequest;
 use App\Http\Requests\User\UpdateUserEntityRequest;
 use App\Http\Requests\User\UpdateUserPermissionRequest;
 use App\Http\Requests\User\UpdateUserRequest;
-use App\Http\Resources\User\AgentUserResource;
 use App\Http\Resources\User\UserListResources;
 use App\Http\Resources\User\UserShortResources;
 use App\Http\Resources\User\UserWithDepartmentResources;
@@ -128,18 +126,6 @@ final class UserController
     }
 
     /**
-     * Получить всех пользователей-агентов
-     *
-     * @param UserRepository $repository
-     *
-     * @return JsonResponse
-     */
-    public function getAgentsUsers(UserRepository $repository): JsonResponse
-    {
-        return ApiResponse::success(AgentUserResource::collection($repository->getAllAgents()));
-    }
-
-    /**
      * Получить список пользователей для отдела
      *
      * @param Department $department
@@ -210,20 +196,6 @@ final class UserController
     {
         $dto = (new Hydrator())->create(UpdateUser::class, $updateUserRequest->toArray());
         $this->userService->update($user, $dto);
-        return ApiResponse::success(UserWithRoleResources::make($user));
-    }
-
-    /**
-     * Изменить информацию об организации пользователя
-     *
-     * @param User                    $user
-     * @param UpdateUserEntityRequest $request
-     *
-     * @return JsonResponse
-     */
-    public function updateEntity(User $user, UpdateUserEntityRequest $request): JsonResponse
-    {
-        $user = $this->userService->updateOrCreateEntity($user, $request->toEntityDto());
         return ApiResponse::success(UserWithRoleResources::make($user));
     }
 

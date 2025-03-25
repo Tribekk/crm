@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\GenderEnum;
 use App\Enums\PersonDocumentTypeEnum;
 use App\Enums\PersonTypeEnum;
 use App\Models\Base\Address;
@@ -12,7 +11,6 @@ use App\Models\Casts\Person\CastPersonType;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Ramsey\Uuid\Uuid;
 
 /**
@@ -37,7 +35,6 @@ use Ramsey\Uuid\Uuid;
  * @property Address                $address                           Адрес прописки
  * @property Address                $real_address                      Фактический адрес
  * @property string|null            $real_address_status               Статус проживания по указанному адресу
- * @property ?GenderEnum            $gender                            Пол
  * @property string|null            $power_document                    Документ, подтверждающий полномочия
  *
  * @property-read string            $full_name                         Полное ФИО человека
@@ -56,7 +53,6 @@ class Person extends Model
     protected $casts = [
         'document_type' => CastDocumentType::class,
         'type' => CastPersonType::class,
-        'gender' => GenderEnum::class,
         'birth_place' => CastAddress::class,
         'address' => CastAddress::class,
         'real_address' => CastAddress::class,

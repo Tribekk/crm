@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\User;
 
-use App\Enums\UserTypeEnum;
 use App\Models\User;
 use App\Models\User\UserMailSetting;
 use Illuminate\Http\Request;
@@ -40,9 +39,7 @@ class UserWithRoleResources extends JsonResource
             'lastName' => $this->user->last_name,
             'firstName' => $this->user->first_name,
             'middleName' => $this->user->middle_name,
-            'gender' => $this->user->gender,
             'timezone' => $this->user->timezone,
-            'type' => $this->user->type,
             'email' => $this->user->email,
             'phone' => $this->user->phone,
             'blocked' => $this->user->is_blocked,
@@ -57,11 +54,6 @@ class UserWithRoleResources extends JsonResource
             'curator' => $this->user->curator,
             'mailSetting' => UserMailSettingResources::make($this->user->mailSetting ?? new UserMailSetting()),
         ];
-
-        if ($this->type === UserTypeEnum::TYPE_AGENT) {
-            $data['entity'] = $this->entity ? UserEntityResources::make($this->entity) : null;
-        }
-
         return $data;
     }
 

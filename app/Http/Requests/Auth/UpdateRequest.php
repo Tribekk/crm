@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Auth;
  * @property-read string $lastName
  * @property-read string $firstName
  * @property-read string $middleName
- * @property-read string $gender
  * @property-read string $email
  *
  * @package App\Http\Requests\Auth
@@ -42,7 +41,6 @@ class UpdateRequest extends FormRequest
             'lastName' => ['required', 'string', 'max:30'],
             'firstName' => ['required', 'string', 'max:30'],
             'middleName' => ['required', 'string', 'max:50'],
-            'gender' => ['nullable', 'string', 'max:50'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . Auth::id()],
             'timezone' => ['nullable', 'timezone'],
         ];

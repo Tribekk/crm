@@ -2,7 +2,6 @@
 
 namespace Modules\AmoCrmSync\Helper;
 
-use App\Enums\UserTypeEnum;
 use App\Helper\FormatterHelper;
 use App\Models\User;
 use App\Source\AmoCrm\AmoCrmSource;
@@ -75,7 +74,6 @@ class AmoCrmSyncHelper
         $user->last_name = $name['lastName'];
         $user->first_name = $name['firstName'];
         $user->email = $response->email;
-        $user->type = UserTypeEnum::TYPE_EMPLOYEE;
         $user->password = Hash::make('pHl?k9U1!f4A');
         $user->amo_crm_id = $amoCrmId;
         $user->is_blocked = true;

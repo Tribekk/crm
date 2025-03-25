@@ -5,7 +5,6 @@
 </template>
 
 <script>
-import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import AdminInfo from "./_components/AdminInfo.vue";
 
 export default {
@@ -15,11 +14,6 @@ export default {
   data() {
     return {};
   },
-  computed: {
-    userTypeEnum() {
-      return UserTypeEnum;
-    },
-  }
 }
 </script>
 

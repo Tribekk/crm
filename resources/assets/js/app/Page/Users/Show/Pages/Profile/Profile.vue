@@ -15,7 +15,6 @@
 </template>
 
 <script>
-import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import BasicInfo from "./_components/BasicInfo.vue";
 import AdditionalInfo from "./_components/AdditionalInfo.vue";
 import IntegrationSetting from "@app/Page/Users/Show/Pages/Profile/_components/IntegrationSetting.vue";
@@ -37,9 +36,6 @@ export default {
   computed: {
     isEditable() {
       return this.$store.getters['user/hasPermission'](['user.write'])
-    },
-    userTypeEnum() {
-      return UserTypeEnum;
     },
   },
   methods: {

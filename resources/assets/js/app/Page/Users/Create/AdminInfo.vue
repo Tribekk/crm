@@ -1,17 +1,6 @@
 <template>
   <div class="row">
-    <div class="col-12">
-      <div class="row">
-        <yo-select
-          v-model="user.type"
-          :list="userTypeList"
-          label="Тип пользователя"
-          option-key="title"
-          value-key="key"
-        />
-      </div>
-    </div>
-    <div v-if="user.type === userTypeEnum.TYPE_EMPLOYEE.key" class="col-12 mt-2">
+    <div class="col-12 mt-2">
       <label>Роли пользователя</label>
       <div class="row">
         <div v-for="role in roles" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
@@ -32,7 +21,6 @@
 
 <script>
 import ApiPermissionService from "@/js/api/PermissionService";
-import UserTypeEnum from '@/js/api/Enums/UserTypeEnum';
 import YoSelect from "@/js/api/components/YoSelect.vue";
 
 export default {
@@ -46,8 +34,6 @@ export default {
   data() {
     return {
       roles: [],
-      userTypeList: Object.values(UserTypeEnum),
-      userTypeEnum: UserTypeEnum,
     }
   },
   created() {

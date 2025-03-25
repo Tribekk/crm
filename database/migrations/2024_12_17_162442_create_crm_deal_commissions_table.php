@@ -1,14 +1,7 @@
 <?php
 
-use App\Enums\UserTypeEnum;
-use App\Models\User;
-use App\Modules\Crm\Enums\DealAgentPaymentStatus;
-use App\Modules\Crm\Models\CrmDeal;
-use App\Modules\Crm\Models\CrmDealAgent;
-use App\Modules\Crm\Models\CrmDealCommission;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
@@ -30,29 +23,6 @@ return new class extends Migration {
             $table->float('income_leader')->nullable()->comment('Доход руководителя');
             $table->timestamps();
         });
-
-        $user = new User();
-        $user->fio = 'Тестовый Агент';
-        $user->type = UserTypeEnum::TYPE_AGENT;
-        $user->email = "agent@temp.ru";
-        $user->password = Hash::make('pHl?k9U1!f4A');
-        $user->save();
-
-        $deals = CrmDeal::all();
-        foreach ($deals as $deal) {
-            CrmDealCommission::create([
-                'deal_id' => $deal->id,
-                'budget_company' => $deal->budget_company,
-                'rate' => $deal->rate,
-                'commission' => $deal->commission,
-            ]);
-            CrmDealAgent::create([
-                'deal_id' => $deal->id,
-                'agent_id' => $user->id,
-                'commission' => $deal->budget_agent,
-                'payment_status' => DealAgentPaymentStatus::PAID,
-            ]);
-        }
     }
 
     /**

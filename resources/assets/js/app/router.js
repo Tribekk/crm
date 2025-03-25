@@ -8,7 +8,6 @@ const Error404 = () => import("@/js/api/Pages/Errors/Error404.vue");
 let Notification = () => import ('@app/modules/Base/Notification/Index.vue');
 let SettingsIndex = () => import ('@app/Page/Settings/Index.vue');
 let SettingsProfile = () => import ('@app/Page/Settings/SubPage/Profile.vue');
-let SettingsNotifications = () => import ('@app/Page/Settings/SubPage/Notifications.vue');
 let SecurityPage = () => import ('@app/Page/Settings/SubPage/SecurityPage.vue');
 let UsersCreate = () => import ('@app/Page/Users/Create/Index.vue');
 let UsersList = () => import ('@app/Page/Users/List/Index.vue');
@@ -120,12 +119,6 @@ const router = new Router({
             title: "Профиль",
             name: "settings-view-profile",
             component: SettingsProfile
-          },
-          {
-            path: "notifications",
-            title: "Уведомления",
-            name: "settings-view-notifications",
-            component: SettingsNotifications
           },
           {
             path: "security",

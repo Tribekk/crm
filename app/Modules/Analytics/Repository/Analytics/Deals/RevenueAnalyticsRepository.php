@@ -90,7 +90,6 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN half_year_stat ON half_year_stat.id = users.id
         LEFT JOIN growing_stat ON growing_stat.id = users.id
         WHERE users.is_blocked = FALSE
-            AND users.type = 'employee'
             AND users.is_leader = false
             AND positions.is_manager = TRUE
     ";

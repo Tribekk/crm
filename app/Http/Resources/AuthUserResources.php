@@ -37,11 +37,8 @@ class AuthUserResources extends JsonResource
             'firstName' => $this->first_name,
             'middleName' => $this->middle_name,
             'timezone' => $this->timezone,
-            'gender' => $this->gender,
-            'type' => $this->type,
             'email' => $this->email,
             'phone' => $this->phone,
-            'receiveEmail' => $this->receive_email,
             'isBlocked' => $this->is_blocked,
             'departmentId' => $this->department_id,
             'departmentName' => $this->department->title ?? '',
@@ -54,18 +51,8 @@ class AuthUserResources extends JsonResource
                 'size' => $widget->size,
             ])
         ];
-
         $data['role'] = $this->getRoleNames();
         $data['permissions'] = $this->getAllPermissions()->pluck('name');
-
-        if ($this->logo && Storage::disk('local')->exists($this->logo)) {
-            $data['logo'] = 'data:image/'
-                . File::extension(Storage::disk('local')->path($this->logo))
-                . ';base64,'
-                . base64_encode(Storage::disk('local')->get($this->logo));
-        }
-
-        /** @var string $userId */
         $userId = $this->id;
         $broadcastTokens = (new BroadcastCentrifugoService())->getBroadcastTokens($userId);
         $data['broadcastPublicToken'] = $broadcastTokens['public'];

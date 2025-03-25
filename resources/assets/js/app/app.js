@@ -26,7 +26,6 @@ import YoCurrencyInput from "@app/components/_ui/YoCurrencyInput.vue";
 import PhoneInput from "@app/components/PhoneInput.vue";
 import InnInput from "@app/components/InnInput.vue";
 import OgrnInput from "@app/components/OgrnInput.vue";
-import GenderSelect from "@app/components/GenderSelect.vue";
 import VCalendar from 'v-calendar';
 
 import moment from 'moment';
@@ -72,7 +71,6 @@ Vue.component('OgrnInput', OgrnInput);
 Vue.component('PhoneInput', PhoneInput);
 Vue.component('YoCheckbox', YoCheckbox);
 Vue.component('YoCurrencyInput', YoCurrencyInput);
-Vue.component('GenderSelect', GenderSelect);
 
 const options = {
   position: "top-right",

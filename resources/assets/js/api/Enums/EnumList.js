@@ -1,5 +1,4 @@
 import AbstractEnum from './AbstractEnum';
-import UserTypes from './UserTypeEnum';
 import moment from "moment";
 
 class MonthsEnum extends AbstractEnum {
@@ -89,16 +88,6 @@ class IssuedPortal extends AbstractEnum {
   static YOFIN = new IssuedPortal('yofin', 'YoFin');
 }
 
-class GenderEnum extends AbstractEnum {
-  static MALE = new GenderEnum('MALE', 'Мужской');
-  static FEMALE = new GenderEnum('FEMALE', 'Женский');
-}
-
-class UserTypeEnum extends AbstractEnum {
-  static TYPE_ENTITY = new UserTypeEnum(UserTypes.TYPE_ENTITY.key, UserTypes.TYPE_ENTITY.title);
-  static TYPE_EMPLOYEE = new UserTypeEnum(UserTypes.TYPE_EMPLOYEE.key, UserTypes.TYPE_EMPLOYEE.title);
-}
-
 class TaskStatus extends AbstractEnum {
   static NEW = new TaskStatus('NEW', 'Новая');
   static READY = new TaskStatus('READY', 'Готова к работе');
@@ -153,8 +142,6 @@ export {
   PeriodsEnum,
   CrmDealCustomerTypeEnum,
   IssuedPortal,
-  GenderEnum,
-  UserTypeEnum,
   TaskStatus,
   TaskLogEventType,
   WidgetEnum,

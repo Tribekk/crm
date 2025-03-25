@@ -63,31 +63,6 @@
 
             </template>
           </v-dropdown>
-          <v-dropdown>
-            <div :class="{'_active-filter':filter.types.length > 0}" class="filter-button filter-tag">
-              Тип
-              <i class="pi pi-angle-down ml-2"/>
-            </div>
-
-            <template #popper>
-              <div class="dropdown-menu">
-                <div class="dropdown-content">
-                  <div class="property-list">
-                    <div class="form-group">
-                      <div>
-                        <input id="typesAll" :checked="selectedAllTypes" type="checkbox" @change="selectAllType">
-                        <label for="typesAll">Выбрать все</label>
-                      </div>
-                    </div>
-                    <div v-for="type in typeList" :key="'type'+type.key" class="form-group mt-2">
-                      <input :id="'type'+type.key" v-model="filter.types" :value="type.key" type="checkbox">
-                      <label :for="'type'+type.key">{{ type.title }}</label>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </template>
-          </v-dropdown>
           <div class="cbox-tag">
             <input id="checkboxOne" v-model="filter.hideBlock" type="checkbox">
             <label for="checkboxOne">Скрыть заблокированных</label>
@@ -102,8 +77,6 @@
 </template>
 
 <script>
-import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
-
 export default {
   name: "UserFilterBlock",
   props: {
@@ -131,12 +104,6 @@ export default {
         || this.filter.departments.length > 0
         || this.filter.hideBlock;
     },
-    typeList() {
-      return Object.values(UserTypeEnum)
-    },
-    selectedAllTypes() {
-      return this.filter.types.length === this.typeList.length
-    },
     selectedAllRoles() {
       return this.filter.roles.length === this.roles.length
     },
@@ -151,14 +118,6 @@ export default {
       this.filter.roles = [];
       this.filter.departments = [];
       this.filter.hideBlock = false;
-    },
-    selectAllType() {
-      let isSelectedAll = this.filter.types.length === this.typeList.length;
-      if (!isSelectedAll) {
-        this.filter.types = this.typeList.map(item => item.key);
-        return
-      }
-      this.filter.types = [];
     },
     selectAllRole() {
       let isSelectedAll = this.filter.roles.length === this.roles.length;

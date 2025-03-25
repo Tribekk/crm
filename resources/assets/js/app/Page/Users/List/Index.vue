@@ -46,9 +46,6 @@
           <tr v-for="user in items" :key="user.email">
             <td data-col-name="fio">
               <div>{{ user.fio }}</div>
-              <div class="tag tag-sm bg-primary mt-1">
-                {{ getUserTypeName(user.type) }}
-              </div>
             </td>
             <td>
               <div>{{ user.departmentTitle }}</div>
@@ -144,7 +141,6 @@ import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import UserFilterBlock from "./UserFilterBlock.vue";
 import ApiUserService from "@/js/api/UserService";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
-import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 import tableFilterMixin from "@app/mixins/table-filter";
 import ApiPermissionService from "@/js/api/PermissionService";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
@@ -234,9 +230,6 @@ export default {
     },
     async loadDepartments() {
       this.departments = await ApiDepartmentService.getDepartments() ?? [];
-    },
-    getUserTypeName(slug) {
-      return Object.values(UserTypeEnum).find(item => item.key === slug)?.title || '-';
     },
     getRoleTitle(role) {
       return Object.values(this.roles).find(item => item.id === role)?.name || 'Не определена';

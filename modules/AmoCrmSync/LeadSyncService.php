@@ -2,7 +2,6 @@
 
 namespace Modules\AmoCrmSync;
 
-use App\Enums\UserTypeEnum;
 use App\Helper\FormatterHelper;
 use App\Models\Department;
 use App\Models\User;
@@ -348,7 +347,6 @@ class LeadSyncService
         $user->last_name = $name['lastName'];
         $user->first_name = $name['firstName'];
         $user->email = "manager-$hash@temp.ru";
-        $user->type = UserTypeEnum::TYPE_EMPLOYEE;
         $user->password = Hash::make('pHl?k9U1!f4A');
         $user->is_blocked = true;
         $user->save();

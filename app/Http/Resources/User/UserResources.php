@@ -30,7 +30,6 @@ class UserResources extends JsonResource
         $data = [
             'id' => $this->id,
             'fio' => $this->fio,
-            'type' => $this->type,
             'email' => $this->email,
             'phone' => $this->phone,
             'blocked' => $this->is_blocked,

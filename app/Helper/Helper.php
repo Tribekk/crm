@@ -2,7 +2,6 @@
 
 namespace App\Helper;
 
-use App\Enums\GenderEnum;
 use App\Enums\PeriodsEnum;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
@@ -103,26 +102,6 @@ class Helper
     public static function isIP(string $inn): bool
     {
         return strlen($inn) === 12;
-    }
-
-    /**
-     * @param null|string $name
-     *
-     * @return GenderEnum
-     */
-    public static function getGenderFromName(?string $name): GenderEnum
-    {
-        if (!empty($name) && function_exists('morpher_get_gender')) {
-            $gender = morpher_get_gender($name);
-            if ($gender === 'm') {
-                return GenderEnum::MALE;
-            }
-
-            if ($gender === 'f') {
-                return GenderEnum::FEMALE;
-            }
-        }
-        return GenderEnum::UNKNOWN;
     }
 
     /**

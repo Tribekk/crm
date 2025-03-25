@@ -10,7 +10,6 @@
               <div class="ml-5">
                 <div class="truncate sm:whitespace-normal text-lg">
                   {{ user.fioStr }}
-                  <div class="text-slate-500 dark:text-gray-400 text-sm">{{ getUserTypeName(user.type) }}</div>
                 </div>
               </div>
             </div>
@@ -48,19 +47,7 @@
               Профиль
             </router-link>
           </li>
-          <li v-if="user.type === userTypeEnum.TYPE_AGENT.key" class="nav-item">
-            <router-link
-              :activeClass="'active'"
-              :to="{name:'users-entity'}"
-              class="nav-link py-4 flex items-center cursor-pointer"
-            >
-              Агент
-            </router-link>
-          </li>
-          <li
-            v-if="user.type === userTypeEnum.TYPE_EMPLOYEE.key"
-            class="nav-item"
-          >
+          <li class="nav-item">
             <router-link
               :activeClass="'active'"
               :to="{name:'users-employee'}"
@@ -69,10 +56,7 @@
               Сотрудник
             </router-link>
           </li>
-          <li
-            v-if="user.type === userTypeEnum.TYPE_EMPLOYEE.key"
-            class="nav-item"
-          >
+          <li class="nav-item">
             <router-link
               :activeClass="'active'"
               :to="{name:'users-permissions'}"
@@ -81,10 +65,7 @@
               Права доступа
             </router-link>
           </li>
-          <li
-            v-if="user.type === userTypeEnum.TYPE_EMPLOYEE.key"
-            class="nav-item"
-          >
+          <li class="nav-item">
             <router-link
               :activeClass="'active'"
               :to="{name:'user-mail'}"
@@ -107,7 +88,6 @@
 
 <script>
 import ApiUserService from "@/js/api/UserService";
-import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
 
 export default {
   name: "Index",
@@ -119,20 +99,12 @@ export default {
   created() {
     this.loadMainInfo();
   },
-  computed: {
-    userTypeEnum() {
-      return UserTypeEnum;
-    },
-  },
   methods: {
     async loadMainInfo() {
       const data = await ApiUserService.getUser(this.$route.params.id)
       if (data) {
         this.user = {...data};
       }
-    },
-    getUserTypeName(slug) {
-      return Object.values(UserTypeEnum).find(item => item.key === slug)?.title || '-';
     },
     async getUserToken() {
       ApiUserService.getUserToken(this.$route.params.id).then(response => {

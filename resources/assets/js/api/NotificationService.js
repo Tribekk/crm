@@ -11,14 +11,6 @@ export default class ApiNotificationService {
     });
   }
 
-  static async getNotificationSettings() {
-    return await Server.get('/settings/notification').then(response => {
-      return response.data.data
-    }).catch((error) => {
-      return Promise.reject(error.response ?? null);
-    });
-  }
-
   static async markRead() {
     return await Server.post('/notifications/mark-read').then(response => {
       return response.data.data

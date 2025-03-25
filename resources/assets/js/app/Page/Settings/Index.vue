@@ -1,9 +1,7 @@
 <template>
   <div class="content">
-
     <div class="page-head-card full-width__outer">
       <div class="full-width__inner">
-
         <div class="profile-dashboard">
           <div class="profile-dashboard-content">
             <div class="profile-dashboard-card">
@@ -17,43 +15,9 @@
               </div>
             </div>
           </div>
-
-          <div class="upload-image-block">
-            <img
-              v-if="avatar.blob"
-              :src="avatar.blob"
-              alt=""
-              class="upload-image-preview"/>
-            <img
-              v-else
-              alt=""
-              class="upload-image-preview"
-              src="@/images/agent/default.png"
-            />
-            <div>
-              <input
-                ref="imageUpload"
-                accept="jpg,jpeg,png"
-                class="file-input"
-                type="file"
-                @change="upload"
-              />
-              <div class="upload-image-preview-form">
-                <button class="btn btn-primary" @click="$refs.imageUpload.click()">
-                  <i class="pi pi-refresh"/>
-                </button>
-              </div>
-              <div v-tooltip="{content:'Удалить изображение'}" class="remove-image-preview-form absolute top-1 right-1">
-                <button class="btn btn-primary btn-sm" @click="remove()">
-                  <i class="pi pi-trash"/>
-                </button>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
-
     <ul class="nav nav-link-tabs flex-col sm:flex-row lg:justify-start text-center sm:px-5">
       <li class="nav-item">
         <router-link
@@ -68,17 +32,6 @@
       </li>
       <li class="nav-item">
         <router-link
-          :to="{name:'settings-view-notifications'}"
-          class="nav-link py-4 cursor-pointer"
-          exact
-          exact-active-class="active"
-        >
-          <i class="pi pi-info"/>
-          Уведомления
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
           :to="{name:'settings-view-security'}"
           class="nav-link py-4 cursor-pointer"
           exact
@@ -87,55 +40,16 @@
           <i class="pi pi-lock"/>
           Безопасность
         </router-link>
-
       </li>
-
     </ul>
-
     <router-view/>
-
   </div>
-
 </template>
 
 <script>
 
-import UserTypeEnum from "@/js/api/Enums/UserTypeEnum";
-import AuthUserService from "@/js/api/Base/AuthUserService";
-
 export default {
   name: 'Index',
-  data() {
-    return {
-      avatar: {
-        blob: null
-      }
-    };
-  },
-  created() {
-    this.avatar.blob = this.$store.getters["user/logo"] ?? null;
-  },
-  methods: {
-    getUserTypeName(slug) {
-      return Object.values(UserTypeEnum).find(item => item.key === slug)?.title || '-';
-    },
-    upload(e) {
-      const file = e.target.files[0];
-      let image = URL.createObjectURL(file);
-      this.avatar = {
-        blob: image,
-        file: file,
-        filename: file.name,
-      };
-      AuthUserService.upload({file: file});
-    },
-    remove() {
-      this.avatar = {
-        blob: null,
-      };
-      AuthUserService.removeImage();
-    },
-  },
 };
 </script>
 
@@ -223,64 +137,5 @@ export default {
 .profile-dashboard-description {
   margin-top: 12px;
 }
-
-
-.upload-image-block {
-  border-radius: 20px;
-  width: 150px;
-  height: 150px;
-  background-color: rgb(var(--color-gray-50));
-  position: relative;
-
-  &:not(:first-child) {
-    margin-left: 10px;
-  }
-
-  .file-input {
-    display: none;
-  }
-
-  .upload-image-preview-form {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    padding: 10px;
-    border-radius: 7px;
-    background-color: rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(1px);
-
-    &:hover {
-      background-color: rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(5px);
-      color: rgb(var(--color-gray-50));
-    }
-  }
-
-  .upload-image-preview {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 7px;
-  }
-
-  .remove-image-preview-form {
-    opacity: 0;
-    transition: opacity 0.2s ease-in-out, opacity 0.2s ease-in-out;
-  }
-
-  &:hover {
-    .remove-image-preview-form {
-      opacity: 1;
-    }
-  }
-}
-
 
 </style>

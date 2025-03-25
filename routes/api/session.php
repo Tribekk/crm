@@ -16,16 +16,12 @@ Route::prefix('auth')->group(function () {
 
     Route::prefix('profile')->group(function () {
         Route::post('update', [AuthUserController::class, 'update']);
-        Route::post('image', [AuthUserController::class, 'upload']);
-        Route::delete('image', [AuthUserController::class, 'removeImage']);
     });
 });
 
 Route::prefix('settings')->middleware(['can:setting'])->group(function () {
     Route::get('/', [SettingController::class, 'index']);
     Route::post('/', [SettingController::class, 'update']);
-    Route::get('/notification', [NotificationController::class, 'getNotificationSettings']);
-    Route::post('/notification', [NotificationController::class, 'update']);
 });
 
 Route::prefix('notifications')->group(function () {

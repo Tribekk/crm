@@ -2,7 +2,6 @@
 
 namespace App\Modules\Crm\Database\Seeds;
 
-use App\Enums\UserTypeEnum;
 use App\Models\User;
 use App\Modules\Crm\Database\Factories\BoardFactory;
 use App\Modules\Crm\Database\Factories\DealFactory;
@@ -19,7 +18,7 @@ class TestDealsSeeder extends Seeder
             ['type' => BoardType::INACTIVE_CLIENTS, 'title' => BoardType::INACTIVE_CLIENTS->getTitle(), 'priority' => 1],
         ];
 
-        $users = User::where('type', UserTypeEnum::TYPE_EMPLOYEE)->get();
+        $users = User::get();
 
         foreach ($data as $boardData) {
             $board = CrmBoard::query()->where('type', $boardData['type']->value)->first();

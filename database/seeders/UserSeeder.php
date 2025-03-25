@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Enums\GenderEnum;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
@@ -31,10 +30,8 @@ class UserSeeder extends Seeder
                 'last_name' => 'Полукова',
                 'first_name' => 'Елена',
                 'middle_name' => 'Игоревна',
-                'gender' => GenderEnum::FEMALE,
                 'phone' => '+79608554569',
                 'email' => 'leliaoff@ya.ru',
-                'type' => 'employee',
                 'password' => 'pHl?k9U1!f4A',
             ]
         );

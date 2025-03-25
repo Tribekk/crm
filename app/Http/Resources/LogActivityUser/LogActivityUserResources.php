@@ -24,12 +24,6 @@ class LogActivityUserResources extends JsonResource
     public function toArray($request): array
     {
         $subjectTypeTitle = $this['subject_type'];
-        if ($this['subject_type'] === 'App\Models\User\AgentUser') {
-            $subjectTypeTitle = 'Агент';
-        }
-        if ($this['subject_type'] === 'App\Models\AgentRate') {
-            $subjectTypeTitle = 'Сетка вознаграждений';
-        }
         if ($this['subject_type'] === 'App\Models\User') {
             $subjectTypeTitle = 'Пользователь';
         }
@@ -54,7 +48,6 @@ class LogActivityUserResources extends JsonResource
             'batchUuid' => $this['batch_uuid'],
             'causer' => $this['causer'],
             'causerId' => $this['causer_id'],
-            'causerType' => $this['causer_type'],
             'createdAt' => $this['created_at'],
             'description' => $this['description'],
             'event' => $this['event'],

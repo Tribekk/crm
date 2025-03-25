@@ -15,7 +15,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('leaders', [UserController::class, 'getLeadersUsers']);
             Route::get('analytics', [UserController::class, 'getAnalyticsUsers']);
             Route::get('curators', [UserController::class, 'getCuratorsUsers']);
-            Route::get('agents', [UserController::class, 'getAgentsUsers']);
             Route::get('department/{department}', [UserController::class, 'getUsersByDepartment']);
             Route::get('get-group-by-department', [UserController::class, 'getGroupByDepartment']);
             Route::post('create', [UserController::class, 'create'])->middleware(['can:user.write']);
@@ -25,7 +24,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 ->group(function () {
                     Route::get('/', [UserController::class, 'show']);
                     Route::post('/', [UserController::class, 'update'])->middleware(['can:user.write']);
-                    Route::post('/entity', [UserController::class, 'updateEntity'])->middleware(['can:user.write']);
                     Route::delete('/', [UserController::class, 'delete'])->middleware(['can:user.write']);
                     Route::post('/blocked', [UserController::class, 'toggleBlock'])->middleware(['can:user.write']);
                     Route::get('/auth/token', [UserController::class, 'getAuthToken'])->middleware(['can:user.auth']);

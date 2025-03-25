@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\User;
 
-use App\Enums\UserTypeEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -44,7 +43,6 @@ class CreateUserRequest extends FormRequest
             'phone' => 'sometimes|nullable|string',
             'password' => 'required|string|min:6',
             'passwordConfirmation' => 'required|string|min:6|same:password',
-            'type' => ['required', 'string', Rule::in(array_values(UserTypeEnum::toArray()))],
             'roles' => 'sometimes|array',
         ];
     }

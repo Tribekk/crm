@@ -49,13 +49,6 @@
             >
           </div>
           <div class="col-span-12 lg:col-span-6">
-            <label class="form-label" for="gender">Пол</label>
-            <gender-select
-              id="gender"
-              v-model="user.gender"
-            />
-          </div>
-          <div class="col-span-12 lg:col-span-6">
             <label class="form-label" for="email">
               Email
             </label>
@@ -136,7 +129,6 @@ export default {
         firstName: '',
         middleName: '',
         email: '',
-        gender: '',
         timezone: null,
       },
       changePassword: false,
@@ -160,7 +152,6 @@ export default {
     this.user.lastName = this.$store.getters["user/lastName"];
     this.user.firstName = this.$store.getters["user/firstName"];
     this.user.middleName = this.$store.getters["user/middleName"];
-    this.user.gender = this.$store.getters["user/gender"];
     this.user.email = this.$store.getters["user/email"];
     this.user.timezone = this.$store.getters["user/timezone"];
     this.timezone = this.timezones.find(i => i.timezone === this.user.timezone);

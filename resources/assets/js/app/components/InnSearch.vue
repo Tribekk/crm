@@ -12,7 +12,7 @@ export default {
   name: "InnSearch",
   props: {
     value: {
-      type: String,
+      type: String|null,
       required: true,
     },
     disabled: {
@@ -34,7 +34,7 @@ export default {
       this.debounce();
     },
     search() {
-      if (!isIp(this.inn) && !isUl(this.inn)) {
+      if (!this.inn || (!isIp(this.inn) && !isUl(this.inn))) {
         return;
       }
       this.$loader.show()

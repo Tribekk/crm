@@ -170,6 +170,9 @@ class DealCommissionService
      */
     private function isEmptyAgentCommissionForFirstDeal(): bool
     {
+        if (empty($this->deal->company)) {
+            return false;
+        }
         foreach ($this->deal->dealAgents as $agent) {
             /** @var CrmDeal $firstDeal */
             $firstDeal = $agent->deal()

@@ -218,7 +218,6 @@ export default {
         : 'main';
     }
     await this.loadAssignableUsers();
-    await this.loadAgentUsers();
     await this.loadBoards();
     await this.loadStates();
     this.autofill();
@@ -243,7 +242,6 @@ export default {
     }),
     ...mapActions({
       loadAssignableUsers: 'deal/loadAssignableUsers',
-      loadAgentUsers: 'deal/loadAgentUsers',
       loadDealHistory: 'deal/loadDealHistory',
       saveDeal: 'deal/saveDeal',
       deleteDeal: 'deal/deleteDeal',

@@ -56,7 +56,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                 'company_income' => $items[0]->company_income,
                 'agents' => collect($items)->map(function ($item) {
                     return [
-                        'agent_fio' => $item->agent_fio,
+                        'agent_name' => $item->agent_name,
                         'agent_commission' => $item->agent_commission,
                         'payment_status' => $item->payment_status,
                     ];
@@ -105,7 +105,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                 crm_deal_commissions.commission, -- Сумма комиссионного вознаграждения
                 crm_deals.source_type,
                 crm_deals.client_type,
-                agent.fio as agent_fio, -- ФИО Агента
+                agent_entity.short_name as agent_name, -- Наименование Агента
                 crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
                 crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
                 crm_deal_commissions.income_by_commission as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
@@ -123,7 +123,8 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN departments ON departments.id = managers.department_id
         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
         LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
-        LEFT JOIN users as agent ON agent.id = crm_deal_agents.agent_id
+        LEFT JOIN agents ON agents.id = crm_deal_agents.agent_id
+        LEFT JOIN entities as agent_entity ON agent_entity.id = agents.entity_id
         WHERE crm_deals.state = 'PAID'
             AND crm_deal_commissions.commission_payment_status = 'PAID'
             AND crm_deals.paid_for >= :from
@@ -160,7 +161,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                crm_deal_commissions.budget, -- Сумма комиссионного вознаграждения = ананас
                crm_deals.source_type,
                crm_deals.client_type,
-               NULL as agent_fio, -- ФИО Агента
+               NULL as agent_name, -- Наименование Агента
                NULL as agent_commission, -- Комиссионное вознаграждение агента/клиента
                NULL as payment_status, -- Статус оплаты агенту/клиенту
                crm_deal_commissions.income_by_budget as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
@@ -178,7 +179,6 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN departments ON departments.id = managers.department_id
         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
         LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
-        LEFT JOIN users as agent ON agent.id = crm_deal_agents.agent_id
         WHERE crm_deals.state = 'PAID'
             AND crm_deal_commissions.budget_paid_for IS NOT NULL
             AND crm_deal_commissions.budget_paid_for >= :from

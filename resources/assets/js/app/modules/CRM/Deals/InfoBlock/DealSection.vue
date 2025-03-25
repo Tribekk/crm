@@ -9,15 +9,18 @@
           :disabled="!isEditable"
         />
       </div>
-      <div v-if="!!deal.paidFor" class="col-span-1 text-gray-400">Дата оплаты *</div>
-      <div v-if="!!deal.paidFor" class="col-span-2">
-        <yo-date-picker
-          v-model="deal.paidFor"
-          format="DD.MM.YYYY"
-          placeholder="дд.мм.гггг"
-          position="right"
-          :disabled="true"
-        />
+      <div class="col-span-1 text-gray-400">Дата создания *</div>
+      <div class="col-span-2">
+        <span class="text-sm text-gray-400">{{ deal.createdAt | dateTimeFilter }}</span>
+      </div>
+      <div class="col-span-1 text-gray-400">Дата оплаты *</div>
+      <div class="col-span-2">
+        <span v-if="!!deal.paidFor" class="text-sm text-gray-400">
+          {{ deal.paidFor | dateTimeFilter }}
+        </span>
+        <span v-else class="text-sm text-gray-400">
+          -
+        </span>
       </div>
       <div v-if="!!deal.note" class="col-span-1 text-gray-400">Примечание</div>
       <div v-if="!!deal.note" class="col-span-2">
@@ -139,7 +142,7 @@
 </template>
 <script>
 import {mapActions, mapGetters, mapMutations} from "vuex";
-import {priceFilter} from "@/js/api/filters/filters";
+import {dateTimeFilter, priceFilter} from "@/js/api/filters/filters";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
@@ -162,6 +165,7 @@ export default {
   },
   filters: {
     priceFilter,
+    dateTimeFilter,
   },
   computed: {
     ...mapGetters({

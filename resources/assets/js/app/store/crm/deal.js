@@ -13,7 +13,6 @@ const getDefaultState = () => {
     dealMails: [],
     board: {},
     assignableUsers: [],
-    agentUsers: [],
     dealBlueprint: {
       title: null,
       state: null,
@@ -98,7 +97,6 @@ export default {
     isDealLoaded: state => Object.values(state.deal).length > 0,
     isBoardLoaded: state => state.board.id !== undefined,
     assignableUsers: state => state.assignableUsers,
-    agentUsers: state => state.agentUsers,
     isNewDeal: state => state.deal.id === undefined,
     isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal),
     dealAttachments: state => state.dealAttachments,
@@ -114,7 +112,6 @@ export default {
     fillDealMails: (state, payload) => state.dealMails = payload,
     fillBoard: (state, payload) => state.board = payload,
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
-    fillAgentUsers: (state, payload) => state.agentUsers = payload,
     fillDealFromBlueprint: state => {
       state.deal = _.cloneDeep(state.dealBlueprint)
       state.deal.state = state.board.states[0].id
@@ -165,9 +162,6 @@ export default {
     },
     loadAssignableUsers({commit}) {
       return ApiUserService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
-    },
-    loadAgentUsers({commit}) {
-      return ApiUserService.getAgentUsers().then(users => commit('fillAgentUsers', users));
     },
     loadBoard({commit}, boardId) {
       return CrmService.getBoard(boardId).then(boards => commit('fillBoard', boards))

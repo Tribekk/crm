@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AddressController;
+use App\Http\Controllers\Api\Agent\AgentController;
 use App\Http\Controllers\Api\Broker\CompaniesController;
 use App\Http\Controllers\Api\Broker\WinnersController;
 use App\Http\Controllers\Api\Comment\CommentFileController;
@@ -54,6 +55,11 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 Route::get('fms-unit', [AddressController::class, 'getFmsUnitSuggestions']);
             });
     });
+
+    Route::prefix('agents')
+        ->group(static function () {
+            Route::get('/', [AgentController::class, 'index']);
+        });
 
     Route::prefix('broker')->middleware(['can:broker.read'])->group(function () {
         Route::post('companies', [CompaniesController::class, 'index']);

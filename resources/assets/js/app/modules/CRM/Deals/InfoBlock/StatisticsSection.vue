@@ -118,9 +118,9 @@
           <div class="col-span-2">
             <yo-select
               v-model="agent.agent_id"
-              :list="availableAgentUsers(agent.agent_id)"
+              :list="availableAgents(agent.agent_id)"
               class="col-span-2"
-              option-key="fio"
+              option-key="name"
               placeholder="Выберите агента"
               value-key="id"
               :disabled="!isEditable"
@@ -258,6 +258,7 @@ import {
 } from "@app/modules/CRM/Enum/EnumList";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import moment from "moment";
+import ApiAgentService from "@/js/api/AgentService";
 
 export default {
   name: "StatisticsSection",
@@ -274,7 +275,6 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
       assignableUsers: 'deal/assignableUsers',
-      agentUsers: 'deal/agentUsers',
       departments: 'departments',
       dealStatistics: 'deal/dealStatistics',
     }),
@@ -286,10 +286,12 @@ export default {
     },
   },
   async created() {
+    await this.loadAgents();
     await this.loadDealStatistics();
   },
   data() {
     return {
+      agents: [],
       DealClientType,
       DealIssuedChannel,
       DealProfileType,
@@ -305,15 +307,18 @@ export default {
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
       loadDealStatistics: 'deal/loadDealStatistics',
     }),
+    async loadAgents() {
+      this.agents = await ApiAgentService.get()
+    },
     commissionOnChange() {
       this.deal.commission = {
         ...this.deal.commission,
         budgetCompany: this.deal.commission.commission + this.deal.commission.budget
       };
     },
-    availableAgentUsers(agentId) {
+    availableAgents(agentId) {
       const selectedAgents = this.deal.agents.filter(a => !!a.agent_id && a.agent_id !== agentId).map(a => a.agent_id);
-      return this.agentUsers.filter(a => !selectedAgents.includes(a.id));
+      return this.agents.filter(a => !selectedAgents.includes(a.id));
     },
     addAgent() {
       this.addAgentFromBlueprint()

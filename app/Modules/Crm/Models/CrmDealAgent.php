@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Models;
 
+use App\Models\Agent;
 use App\Models\Traits\Taskable;
 use App\Models\User;
 use App\Modules\Crm\Enums\DealAgentPaymentStatus;
@@ -21,7 +22,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property ?DealAgentPaymentStatus $payment_status        Статус оплаты
  *
  * @property-read CrmDeal            $deal
- * @property-read User               $agent
+ * @property-read Agent              $agent
  */
 class CrmDealAgent extends Model implements EventableInterface
 {
@@ -44,6 +45,6 @@ class CrmDealAgent extends Model implements EventableInterface
 
     public function agent(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'agent_id');
+        return $this->belongsTo(Agent::class, 'agent_id');
     }
 }

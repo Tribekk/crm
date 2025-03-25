@@ -42,12 +42,6 @@ export default class ApiUserService {
     })
   }
 
-  static async getAgentUsers() {
-    return await Server.get('users/agents').then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
   static async getUsersByDepartment(departmentId) {
     return await Server.get(`/users/department/${departmentId}`).then((response) => {
       return Promise.resolve(response.data.data);

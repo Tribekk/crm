@@ -127,7 +127,7 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
         ];
         for ($i = 0; $i < $maxAgentCount; $i++) {
             $row = array_merge($row, [
-                $item['agents'][$i]['agent_fio'] ?? '',
+                $item['agents'][$i]['agent_name'] ?? '',
                 (float)($item['agents'][$i]['agent_commission'] ?? 0),
                 !empty($item['agents'][$i]['payment_status'] ?? null) ? DealAgentPaymentStatus::from($item['agents'][$i]['payment_status'])->getTitle() : '',
             ]);

@@ -2,64 +2,25 @@
 
 namespace App\Repository\Agent;
 
-use App\Models\AgentSubUser;
-use App\Models\User;
-use App\Models\User\AgentUser;
+use App\Models\Agent;
 use App\Repository\BaseAbstract;
-use DateTime;
-use DateTimeZone;
-use Exception;
 
+/**
+ * Class AgentRepository
+ *
+ * @package App\Repository\Agent
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
 class AgentRepository extends BaseAbstract
 {
     /**
      * AgentRepository constructor.
      *
-     * @param null|AgentUser $agent
+     * @param Agent $agent
      */
-    public function __construct(AgentUser $agent = null)
+    public function __construct(Agent $agent)
     {
-        if (!$agent) {
-            $agent = new AgentUser();
-        }
         parent::__construct($agent);
-    }
-
-    /**
-     * @param int $userId
-     *
-     * @return array[]
-     * @throws Exception
-     */
-    public function getAgentInfoByUserId(int $userId): array
-    {
-        /** @var User $user */
-        $user = User::query()
-            ->withTrashed()
-            ->select(['fio', 'email', 'type', 'timezone'])
-            ->where('id', $userId)
-            ->first();
-
-        # Если суб-агент ищем user_id агента, чтобы получить данные по куратору
-        if ($user->type === 'sub_agent') {
-            /** @var AgentSubUser $subUser */
-            $subUser = AgentSubUser::query()->where('user_id', $userId)->first();
-            $agent = $subUser->parentAgent;
-        } else {
-            /** @var AgentUser $agent */
-            $agent = $this->query->where('user_id', $userId)->first();
-        }
-
-
-        return [
-            'agent' => [
-                'fio' => !empty(trim($agent->fio ?? '')) ? $agent->fio : $user->fio,
-                'email' => $user->email,
-                'timezone' => $user->timezone ? (new DateTime(timezone: new DateTimeZone($user->timezone)))->format('P') : null,
-            ],
-            'curator' => [
-                'fio' => $agent->curator->fio ?? null
-            ]
-        ];
     }
 }

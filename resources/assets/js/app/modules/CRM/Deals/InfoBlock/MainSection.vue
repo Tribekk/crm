@@ -110,9 +110,9 @@
       <div v-if="deal.sourceType === DealSourceType.AGENTS.id" class="col-span-2">
         <yo-select
             v-model="dealAgentId"
-            :list="agentUsers"
+            :list="agents"
             class="col-span-2"
-            option-key="fio"
+            option-key="name"
             placeholder="Выберите агента"
             value-key="id"
             @change="dealAgentChange"
@@ -134,6 +134,7 @@ import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import InnSearch from "@app/components/InnSearch.vue";
 import moment from "moment/moment";
+import ApiAgentService from "@/js/api/AgentService";
 
 export default {
   name: "MainSection",
@@ -152,7 +153,6 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
       agentBlueprint: 'deal/agentBlueprint',
-      agentUsers: 'deal/agentUsers',
       userId: 'user/id',
     }),
     isEditable() {
@@ -169,6 +169,7 @@ export default {
     },
   },
   async created() {
+    await this.loadAgents();
     if (this.isNewDeal) {
       if (this.$route.params.company) {
         this.deal.company = {...this.$route.params.company};
@@ -195,6 +196,7 @@ export default {
       DealSourceChannel,
       IssuedPortal,
       companies: [],
+      agents: [],
       sourceCompanyId: null,
       dealAgentId: null,
     }
@@ -204,6 +206,9 @@ export default {
       fillDeal: 'deal/fillDeal',
       setCompanyInn: 'deal/setCompanyInn',
     }),
+    async loadAgents() {
+      this.agents = await ApiAgentService.get()
+    },
     innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
@@ -257,7 +262,7 @@ export default {
           ? DealSourceChannel.MANAGER.id
           : null;
       this.dealAgentId = this.deal.sourceType === DealSourceType.AGENTS.id
-          ? (this.agentUsers[0]?.id ?? null)
+          ? (this.agents[0]?.id ?? null)
           : null;
     },
     dealAgentChange() {

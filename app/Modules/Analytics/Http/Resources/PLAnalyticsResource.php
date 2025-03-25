@@ -31,7 +31,7 @@ class PLAnalyticsResource extends JsonResource
     {
         $agents = array_map(function ($agent) {
             return [
-                'agent_fio' => $agent['agent_fio'],
+                'agent_name' => $agent['agent_name'],
                 'agent_commission' => $agent['agent_commission'],
                 'payment_status' => $agent['payment_status'] ? DealAgentPaymentStatus::from($agent['payment_status'])->getTitle() : '-',
             ];

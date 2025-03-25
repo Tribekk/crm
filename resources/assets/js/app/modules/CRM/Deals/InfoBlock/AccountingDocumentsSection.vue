@@ -28,7 +28,7 @@
           <yo-select
             v-model="agentId"
             :list="agents"
-            option-key="fio"
+            option-key="name"
             value-key="id"
             @change="selectAgent"
             :disabled="!isEditable"
@@ -242,9 +242,9 @@ import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoFile from "@app/components/_ui/YoFile.vue";
 import {isIp} from "@app/util/helper";
 import {CrmDealCustomerTypeEnum} from "@/js/api/Enums/EnumList";
-import ApiUserService from "@/js/api/UserService";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import KppInput from "@app/components/KppInput.vue";
+import ApiAgentService from "@/js/api/AgentService";
 
 export default {
   name: "AccountingDocumentsSection",
@@ -298,7 +298,7 @@ export default {
       this.documents = await CrmDocumentService.getAccountDocuments(this.deal.id) ?? [];
     },
     async loadAgent() {
-      const response = await ApiUserService.getAgentUsers() ?? [];
+      const response = await ApiAgentService.get() ?? [];
       this.agents = response.filter(a => !!a.entity);
     },
     selectCustomerType() {

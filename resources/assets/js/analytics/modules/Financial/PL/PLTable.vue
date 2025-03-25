@@ -173,7 +173,7 @@
         <td>{{ item.source_type }}</td>
         <td>{{ item.client_type }}</td>
         <template v-for="i in maxAgentsCount">
-          <td>{{ item.agents[i - 1]?.agent_fio ?? '' }}</td>
+          <td>{{ item.agents[i - 1]?.agent_name ?? '' }}</td>
           <td>{{ (item.agents[i - 1]?.agent_commission ?? '') | priceFilter }}</td>
           <td>{{ item.agents[i - 1]?.payment_status ?? '' }}</td>
         </template>

@@ -4,8 +4,6 @@ namespace App\Providers;
 
 use App\Listeners\Auth\LogFailedAuthenticationAttempt;
 use App\Listeners\Notification\ListenerNotificationSent;
-use App\Models\User\AgentUser;
-use App\Observers\AgentUserObserver;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -29,14 +27,6 @@ class EventServiceProvider extends ServiceProvider
             LogFailedAuthenticationAttempt::class,
         ],
     ];
-
-    /**
-     * Register any events for your application.
-     */
-    public function boot(): void
-    {
-        AgentUser::observe(AgentUserObserver::class);
-    }
 
     /**
      * Determine if events and listeners should be automatically discovered.

@@ -97,7 +97,7 @@ import ApiPersonnelService from "@/js/api/Personnel/PersonnelService";
 import _ from "lodash";
 import Vue from "vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
-import {getIntegerStorage} from "@app/util/helper";
+import {getInteger} from "@app/util/storage";
 import ContextMenu from "@app/components/_ui/ContextMenu";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ApiListService from "@/js/api/List/ListService";
@@ -109,8 +109,8 @@ export default {
   data() {
     return {
       isEditable: false,
-      year: getIntegerStorage('personnel.timesheet.year', this.moment(new Date()).year()),
-      month: getIntegerStorage('personnel.timesheet.month', this.moment(new Date()).month() + 1),
+      year: getInteger('personnel.timesheet.year', this.moment(new Date()).year()),
+      month: getInteger('personnel.timesheet.month', this.moment(new Date()).month() + 1),
       department: null,
       departments: [],
       position: null,

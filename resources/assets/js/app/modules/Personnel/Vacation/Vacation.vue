@@ -95,7 +95,7 @@ import ApiPersonnelService from "@/js/api/Personnel/PersonnelService";
 import _ from "lodash";
 import Vue from "vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
-import {getIntegerStorage} from "@app/util/helper";
+import {getInteger} from "@app/util/storage";
 import ApiPositionService from "@/js/api/Directories/PositionService";
 
 export default {
@@ -104,8 +104,8 @@ export default {
   data() {
     return {
       isEditable: false,
-      year: getIntegerStorage('personnel.vacation.year', this.moment(new Date()).year()),
-      month: getIntegerStorage('personnel.vacation.month', this.moment(new Date()).month() + 1),
+      year: getInteger('personnel.vacation.year', this.moment(new Date()).year()),
+      month: getInteger('personnel.vacation.month', this.moment(new Date()).month() + 1),
       department: null,
       departments: [],
       position: null,

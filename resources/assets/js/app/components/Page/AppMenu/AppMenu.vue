@@ -53,10 +53,9 @@
 
       <!-- Мои компании -->
       <ul
-        v-if="$store.getters['user/hasPermission']('company.read')"
         class="app-menu__navigation-list app-menu__navigation-block mt-4"
       >
-        <li class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission']('company.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name: 'crm-companies'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-verified text-black mr-2"></i>
@@ -76,6 +75,16 @@
                 </router-link>
               </li>
             </ul>
+          </div>
+        </li>
+        <li v-if="$store.getters['user/hasPermission']('agent.read')" class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name: 'agents'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-users text-black mr-2"></i>
+              <h4 class="app-menu__navigation-list-item-button__title">
+                Мои агенты
+              </h4>
+            </router-link>
           </div>
         </li>
       </ul>

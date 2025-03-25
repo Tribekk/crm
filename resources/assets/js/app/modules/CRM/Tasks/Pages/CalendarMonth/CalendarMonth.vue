@@ -51,7 +51,7 @@ import {moreTextFilter} from "@/js/api/filters/filters";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import TaskFilter from "@app/modules/CRM/Tasks/Pages/_components/TaskFilter.vue";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
-import {getIntegerStorage} from "@app/util/helper";
+import {getInteger} from "@app/util/storage";
 import ApiUserService from "@/js/api/UserService";
 
 export default {

@@ -33,12 +33,13 @@ class AgentCollectionResources extends JsonResource
     {
         return [
             'id' => $this->agent->id,
+            'name' => $this->agent->entity->short_name ?? $this->agent->entity->full_name,
             'last_name' => $this->agent->last_name,
             'middle_name' => $this->agent->middle_name,
             'first_name' => $this->agent->first_name,
             'position' => $this->agent->position,
-            'name' => $this->agent->entity->short_name ?? $this->agent->entity->full_name,
-            'inn' => $this->agent->entity->inn,
+            'birth_date' => $this->agent->birth_date,
+            'entity' => new AgentCollectionEntityResources($this->agent->entity)
         ];
     }
 

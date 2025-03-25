@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Api\Agent;
 
 use App\Http\ApiResponse;
+use App\Http\Requests\Agent\AgentListRequest;
+use App\Http\Resources\Agent\AgentCollectionPaginateResources;
 use App\Http\Resources\Agent\AgentCollectionResources;
 use App\Repository\Agent\AgentRepository;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Collection;
 
 /**
  * Class AgentController
@@ -23,12 +26,18 @@ final readonly class AgentController
     }
 
     /**
-     * Получить список
+     * Получить список агентов
+     *
+     * @param AgentListRequest $request
      *
      * @return JsonResponse
      */
-    public function index(): JsonResponse
+    public function index(AgentListRequest $request): JsonResponse
     {
-        return ApiResponse::success(AgentCollectionResources::collection($this->repository->all()));
+        $result = $this->repository->allByCriteria($request->transform());
+        if ($result instanceof Collection) {
+            return ApiResponse::success(AgentCollectionResources::collection($result));
+        }
+        return ApiResponse::success(new AgentCollectionPaginateResources($result));
     }
 }

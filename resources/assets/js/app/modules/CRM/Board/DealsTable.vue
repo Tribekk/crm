@@ -136,7 +136,7 @@ import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import ApiUserService from "@/js/api/UserService";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
-import {getIntegerStorage} from "@app/util/helper";
+import {getInteger} from "@app/util/storage";
 
 export default {
   name: "DealsTable",
@@ -328,8 +328,8 @@ export default {
     }
   },
   async mounted() {
-    this.page = getIntegerStorage('crm.deals.page', this.page)
-    this.page = getIntegerStorage('crm.deals.perPage', this.perPage)
+    this.page = getInteger('crm.deals.page', this.page)
+    this.page = getInteger('crm.deals.perPage', this.perPage)
     if (localStorage.getItem('crm.deals.createdAtFilter')) {
       this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
     }

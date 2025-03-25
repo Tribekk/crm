@@ -9,6 +9,7 @@ use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealCommission;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
 use Illuminate\Contracts\Database\Query\Builder;
+use Illuminate\Support\Facades\Log;
 
 class DealCommissionService
 {
@@ -115,6 +116,7 @@ class DealCommissionService
      */
     private function isIncreasedPercent(): bool
     {
+        $debug = "Вычисляем повышающий коэффициент [{$this->deal->id}]:" . PHP_EOL;
         // Если источник: любой из РОП
         if (in_array($this->deal->source_type, [
             DealSourceType::AGENTS_ROP,
@@ -122,16 +124,22 @@ class DealCommissionService
             DealSourceType::RECOMMENDATIONS_ROP,
             DealSourceType::TS_ROP,
         ])) {
+            Log::debug($debug . "- [Если источник: любой из РОП] - ДА => 25%");
             return false;
         }
-        // Если первая сделка по этому клиенту имеет статус ВХОД и заведена после 1 июля 2024 года
+        $debug .= "- [Если источник: любой из РОП] - НЕТ" . PHP_EOL;
+        // Существует ли для этого клиента сделка, заведенная после 1 июля 2024 года с источником "Вход"
         if ($this->hasSourceTypeEntryAndCreatedAfterJuly()) {
+            Log::debug($debug . "- [Существует ли для этого клиента сделка, заведенная после 1 июля 2024 года с источником \"Вход\"] - ДА => 25%");
             return false;
         }
+        $debug .= "- [Существует ли для этого клиента сделка, заведенная после 1 июля 2024 года с источником \"Вход\"] - НЕТ" . PHP_EOL;
         // Любая вторая сделка, со статусом прямой/рекомендация/холодный обзвон
         if ($this->isReissue()) {
+            Log::debug($debug . "- [Любая вторая сделка, со статусом прямой/рекомендация/холодный обзвон] - ДА => 30%");
             return true;
         }
+        $debug .= "- [Любая вторая сделка, со статусом прямой/рекомендация/холодный обзвон] - НЕТ" . PHP_EOL;
         // Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии,
         // что не было выплат агенту
         if (in_array($this->deal->source_type, [
@@ -141,12 +149,16 @@ class DealCommissionService
                 DealSourceType::TS,
                 DealSourceType::ENTRY_22,
             ]) && empty($this->commission->agents_commission)) {
+            Log::debug($debug . "- [Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии, что не было выплат агенту] - ДА => 30%");
             return true;
         }
+        $debug .= "- [Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии, что не было выплат агенту] - НЕТ" . PHP_EOL;
         // Если для данного агента первая сделка по клиенту уже была и агент ничего себе не взял
         if ($this->isEmptyAgentCommissionForFirstDeal()) {
+            Log::debug($debug . "- [Если для данного агента первая сделка по клиенту уже была и агент ничего себе не взял] - ДА => 30%");
             return true;
         }
+        Log::debug($debug . "- [Если для данного агента первая сделка по клиенту уже была и агент ничего себе не взял] - НЕТ => 25%" . PHP_EOL);
         return false;
     }
 

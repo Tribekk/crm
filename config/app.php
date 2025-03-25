@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Crm\ServiceProviders\CrmServiceProvider;
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\ServiceProvider;
 
@@ -171,7 +172,7 @@ return [
         App\Providers\RouteServiceProvider::class,
 
         App\Service\HttpUserAgent\ServiceProvider::class,
-        \App\Modules\Crm\ServiceProviders\CrmServiceProvider::class,
+        CrmServiceProvider::class,
         App\Modules\Tasks\ServiceProvider\ServiceProvider::class,
     ])->toArray(),
 

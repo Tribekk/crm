@@ -178,6 +178,8 @@ export default {
         && (!this.task.responsibleUser.lunch || (this.task.responsibleUser.lunch?.finished_at ?? false))
         && [TaskStatus.READY.id, TaskStatus.PAUSED.id, TaskStatus.VERIFIED.id].includes(this.task.status)
         && this.isResponsible
+        && !this.task.responsibleUser.checkTask
+        && (!this.task.responsibleUser.verifiedTask || this.task.responsibleUser.verifiedTask.id === this.task.id)
     },
     canPaused() {
       if (this.$store.getters['user/hasPermission']('task.useLimitPause')) {

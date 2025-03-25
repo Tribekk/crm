@@ -42,6 +42,7 @@ readonly class StateManager
         return $this->assertStatus($task, $status, TaskStatus::READY, TaskStatus::LUNCH, TaskStatus::PAUSED, TaskStatus::VERIFIED)
             ->checkSingleExecuting($task)
             ->checkLunchTask($task)
+            ->checkCheckTask($task)
             ->updateStatus($task, $status);
     }
 
@@ -200,6 +201,25 @@ readonly class StateManager
         $launchTask = $this->repository->getLunchTaskByResponsible($task->responsible_id);
         if ($launchTask && $launchTask->id !== $task->id) {
             throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. необходимо завершить задачу в статусе "Обед"');
+        }
+        return $this;
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return $this
+     * @throws UnacceptableStatusException
+     */
+    private function checkCheckTask(Task $task): static
+    {
+        $checkTask = $this->repository->getCheckTaskByResponsible($task->responsible_id);
+        if ($checkTask && $checkTask->id !== $task->id) {
+            throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. другая задача находится на проверке');
+        }
+        $verifiedTask = $this->repository->getVerifiedTaskByResponsible($task->responsible_id);
+        if ($verifiedTask && $verifiedTask->id !== $task->id) {
+            throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. в работу необходимо взять задачу в статусе "Проверена"');
         }
         return $this;
     }

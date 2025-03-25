@@ -142,10 +142,27 @@ class TaskRepository extends BaseAbstract
             ->first();
     }
 
-    public function getLastPlannedDateFinish(string $responsibleId)
+    /**
+     * @param string $responsibleId
+     *
+     * @return mixed
+     */
+    public function getCheckTaskByResponsible(string $responsibleId): mixed
     {
-        return collect($this->query->where('responsible_id', $responsibleId)
-            ->whereNotNull('planned_finish_date')
-            ->get())->max('planned_finish_date');
+        return Task::where('responsible_id', $responsibleId)
+            ->where('status', TaskStatus::CHECK->value)
+            ->first();
+    }
+
+    /**
+     * @param string $responsibleId
+     *
+     * @return mixed
+     */
+    public function getVerifiedTaskByResponsible(string $responsibleId): mixed
+    {
+        return Task::where('responsible_id', $responsibleId)
+            ->where('status', TaskStatus::VERIFIED->value)
+            ->first();
     }
 }

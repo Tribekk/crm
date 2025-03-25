@@ -7,7 +7,9 @@ use App\Helper\FormatterHelper;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLunchLog;
+use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -106,6 +108,8 @@ class TaskRawResource extends JsonResource
         $lunch = $user->getLunchToday();
         return array_merge($responsibleUser, [
             'lunch' => $lunch,
+            'checkTask' => (new TaskRepository(new Task()))->getCheckTaskByResponsible($responsibleUser['id']),
+            'verifiedTask' => (new TaskRepository(new Task()))->getVerifiedTaskByResponsible($responsibleUser['id']),
             'restLunch' => ($lunch && !$lunch->finished_at)
                 ? Config::get('work-process.lunch-duration') - $lunch->inSeconds()
                 : null,

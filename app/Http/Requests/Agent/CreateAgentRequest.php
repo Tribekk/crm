@@ -63,18 +63,18 @@ class CreateAgentRequest extends FormRequest
     public function toEntityDto(): EntityDto
     {
         $dto = new EntityDto();
-        $dto->inn = $this->entity['inn'];
-        $dto->kpp = $this->entity['kpp'];
-        $dto->ogrn = $this->entity['ogrn'];
-        $dto->shortName = $this->entity['short_name'];
-        $dto->address = $this->entity['address'];
-        $dto->contactEmail = $this->entity['contact_email'];
-        $dto->contactPhone = $this->entity['contact_phone'];
-        $dto->contactSite = $this->entity['contact_site'];
-        $dto->bankName = $this->entity['bank_name'];
-        $dto->bankBik = $this->entity['bank_bik'];
-        $dto->bankAccountNumber = $this->entity['bank_account_number'];
-        $dto->bankCorrespondentAccount = $this->entity['bank_correspondent_account'];
+        $dto->inn = $this->entity['inn'] ?? null;
+        $dto->kpp = $this->entity['kpp'] ?? null;
+        $dto->ogrn = $this->entity['ogrn'] ?? null;
+        $dto->shortName = $this->entity['short_name'] ?? null;
+        $dto->address = $this->entity['address'] ?? null;
+        $dto->contactEmail = $this->entity['contact_email'] ?? null;
+        $dto->contactPhone = $this->entity['contact_phone'] ?? null;
+        $dto->contactSite = $this->entity['contact_site'] ?? null;
+        $dto->bankName = $this->entity['bank_name'] ?? null;
+        $dto->bankBik = $this->entity['bank_bik'] ?? null;
+        $dto->bankAccountNumber = $this->entity['bank_account_number'] ?? null;
+        $dto->bankCorrespondentAccount = $this->entity['bank_correspondent_account'] ?? null;
         return $dto;
     }
 }

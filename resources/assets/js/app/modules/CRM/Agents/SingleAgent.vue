@@ -6,10 +6,10 @@
     <!-- Шапка -->
     <div class="box px-5 mt-4">
       <div class="border-b py-5">
-        <div class="text-lg">{{ agent.name }}</div>
+        <div class="text-lg">{{ isNewAgent ? 'Создание нового агента' : agent.name }}</div>
       </div>
       <div class="py-5 flex items-center gap-1">
-        <span class="text-sm text-gray-400">ИНН</span> {{ agent.entity.inn }}
+        <span class="text-sm text-gray-400">ИНН</span> {{ agent.entity.inn ?? '-' }}
         <i
           v-if="agent.entity.inn"
           v-clipboard="() => agent.entity.inn"
@@ -18,7 +18,7 @@
           class="pi pi-copy text-gray-400 cursor-pointer"
           @click.prevent
         />
-        <span class="text-sm text-gray-400 ml-5">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</span> {{ agent.entity.ogrn }}
+        <span class="text-sm text-gray-400 ml-5">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</span> {{ agent.entity.ogrn ?? '-' }}
         <i
           v-if="agent.entity.ogrn"
           v-clipboard="() => agent.entity.ogrn"
@@ -297,12 +297,19 @@ export default {
     },
     async update() {
       if (this.isNewAgent) {
+        this.create()
         return
       }
       this.$loader.show();
       const response = await ApiAgentService.update(this.agentId, this.agent)
       this.agent = {...response}
       this.$loader.hide();
+    },
+    async create() {
+      this.$loader.show();
+      const response = await ApiAgentService.create(this.agent)
+      this.$loader.hide()
+      this.$router.push({name: 'agent', params: {id: response.id} })
     },
     innUpdate(companies) {
       if (companies.length === 0) return;
@@ -324,7 +331,14 @@ export default {
         address: company.address,
         short_name: company.shortName,
       }
-      this.agent = {...this.agent, entity}
+      this.agent = {
+        ...this.agent,
+        last_name: company.director.lastName ?? null,
+        first_name: company.director.firstName ?? null,
+        middle_name: company.director.middleName ?? null,
+        position: company.director.position ?? null,
+        entity
+      }
     },
     loadBankByBik() {
       this.agent.entity = {

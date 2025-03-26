@@ -4,12 +4,12 @@
       <div>
         <h1 class="inline-block vertical-align-middle">Мои агенты</h1>
       </div>
-<!--      <div class="text-right">-->
-<!--        <yo-button-->
-<!--          label="Добавить агента"-->
-<!--          @click="showAddCompanyModal"-->
-<!--        />-->
-<!--      </div>-->
+      <div class="text-right">
+        <yo-button
+          label="Добавить агента"
+          @click="create"
+        />
+      </div>
     </div>
     <div class="row form-group items-center my-4">
       <div class="col-6">
@@ -151,6 +151,9 @@ export default {
     },
     show(agent) {
       this.$router.push({name: 'agent', params: {id: agent.id} })
+    },
+    create() {
+      this.$router.push({name: 'create-agent'})
     },
     pageChange(value) {
       this.debounced();

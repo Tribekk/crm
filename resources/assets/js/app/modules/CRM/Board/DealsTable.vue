@@ -284,26 +284,12 @@ export default {
         },
         entityContactPhone: {
           label: 'Раб. телефон контактного лица', value: 'entityContactPhone', map: deal => {
-            if (deal.company.entity.contacts.length === 0) {
-              return '';
-            }
-            if (deal.company.entity.contacts[0].phones.length === 0) {
-              return '';
-            }
-            return deal.company.entity.contacts[0].phones[0].value;
+            return deal.company.entity.contacts[0]?.phone ?? '';
           }
         },
         entityContactEmail: {
-          label: 'Email контактного лица',
-          value: 'entityContactEmail',
-          map: deal => {
-            if (deal.company.entity.contacts.length === 0) {
-              return '';
-            }
-            if (deal.company.entity.contacts[0].emails.length === 0) {
-              return '';
-            }
-            return deal.company.entity.contacts[0].emails[0].value;
+          label: 'Email контактного лица', value: 'entityContactEmail', map: deal => {
+            return deal.company.entity.contacts[0]?.email ?? '';
           }
         },
         state: {

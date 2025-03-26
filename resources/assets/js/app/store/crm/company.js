@@ -21,9 +21,8 @@ const getDefaultState = () => {
     assignableUsers: [],
     contactBlueprint: {
       fio: null,
-      phones: [{value: null}],
-      emails: [{value: null}],
-      position: null,
+      phone: null,
+      email: null,
     },
   }
   data.originalCompany = _.cloneDeep(data.company)

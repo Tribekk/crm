@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $contactable_id
  * @property string $contactable_type
  * @property ?string $fio
+ * @property ?string $phone
+ * @property ?string $email
  * @property array  $phones
  * @property array  $emails
  * @property string $position

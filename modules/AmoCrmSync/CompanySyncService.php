@@ -102,14 +102,10 @@ class CompanySyncService
             $contact->contactable_type = CrmEntity::class;
             $contact->contactable_id = $entity->id;
             if ($phone) {
-                $contact->phones = [
-                    'value' => $phone
-                ];
+                $contact->phone = $phone;
             }
             if ($email) {
-                $contact->emails = [
-                    'value' => $email
-                ];
+                $contact->email = $email;
             }
             $contact->save();
         }

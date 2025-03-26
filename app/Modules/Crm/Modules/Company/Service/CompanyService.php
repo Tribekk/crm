@@ -99,10 +99,8 @@ readonly class CompanyService
         foreach ($dto->contacts as $contactDto) {
             $contact = new Contact();
             $contact->fio = $contactDto['fio'];
-            $contact->position = $contactDto['position'];
-            $contact->phones = $contactDto['phones'];
-            $contact->emails = $contactDto['emails'];
-
+            $contact->phone = $contactDto['phone'];
+            $contact->email = $contactDto['email'];
             if ($entity->wasRecentlyCreated || !($contactDto['id'] ?? null)) {
                 $contact = $entity->contacts()->save($contact);
                 $contactIds[] = $contact->getAttribute('id');
@@ -111,10 +109,8 @@ readonly class CompanyService
                 $contactIds[] = $contactDto['id'];
             }
         }
-
         $entity->contacts()->whereNotIn('id', $contactIds)->delete();
         $entity->refresh();
-
         return $entity;
     }
 

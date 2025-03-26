@@ -14,27 +14,18 @@
         <div class="col-span-2">
           <yo-input v-model="contact.fio" :disabled="!isEditable"/>
         </div>
-        <contact-values
-          :collection-name="'phones'"
-          :contact="contact"
-          class="col-span-3"
-          label="Раб. тел"
-
-        >
-          <template v-slot="props">
-            <phone-input v-model="props.item.value" :disabled="!isEditable"/>
-          </template>
-        </contact-values>
-        <contact-values
-          :collection-name="'emails'"
-          :contact="contact"
-          class="col-span-3"
-          label="Email"
-        >
-          <template v-slot="props">
-            <yo-input v-model="props.item.value" type="email" :disabled="!isEditable"/>
-          </template>
-        </contact-values>
+        <div class="col-span-1 text-gray-400">
+          Телефон
+        </div>
+        <div class="col-span-2">
+          <phone-input v-model="contact.phone" :disabled="!isEditable"/>
+        </div>
+        <div class="col-span-1 text-gray-400">
+          Email
+        </div>
+        <div class="col-span-2">
+          <yo-input v-model="contact.email" type="email" :disabled="!isEditable"/>
+        </div>
         <div v-if="isEditable" class="col-span-3 text-right">
           <button class="btn-light text-danger cursor-pointer" @click="deleteContact(index)">
             удалить контакт

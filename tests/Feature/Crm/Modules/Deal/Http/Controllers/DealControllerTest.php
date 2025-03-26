@@ -77,15 +77,13 @@ class DealControllerTest extends TestCase
                     'contacts' => [
                         [
                             'fio' => $this->faker->name,
-                            'position' => $this->faker->jobTitle,
-                            'phones' => [['value' => $this->faker->phoneNumber], ['value' => $this->faker->phoneNumber]],
-                            'emails' => [['value' => $this->faker->email], ['value' => $this->faker->email]],
+                            'phone' => $this->faker->phoneNumber,
+                            'email' => $this->faker->email,
                         ],
                         [
                             'fio' => $this->faker->name,
-                            'position' => $this->faker->jobTitle,
-                            'phones' => [['value' => $this->faker->phoneNumber], ['value' => $this->faker->phoneNumber]],
-                            'emails' => [['value' => $this->faker->email], ['value' => $this->faker->email]],
+                            'phone' => $this->faker->phoneNumber,
+                            'email' => $this->faker->email,
                         ],
                     ]
                 ]

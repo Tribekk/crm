@@ -127,30 +127,20 @@
             ФИО
           </div>
           <div class="col-span-2">
-            <yo-input
-              v-model="contact.fio"
-            />
+            <yo-input v-model="contact.fio"/>
           </div>
-          <contact-values
-            :collection-name="'phones'"
-            :contact="contact"
-            class="col-span-3"
-            label="Раб. тел"
-          >
-            <template v-slot="props">
-              <phone-input v-model="props.item.value"/>
-            </template>
-          </contact-values>
-          <contact-values
-            :collection-name="'emails'"
-            :contact="contact"
-            class="col-span-3"
-            label="Email"
-          >
-            <template v-slot="props">
-              <yo-input v-model="props.item.value" type="email"/>
-            </template>
-          </contact-values>
+          <div class="col-span-1 text-gray-400">
+            Телефон
+          </div>
+          <div class="col-span-2">
+            <phone-input v-model="contact.phone"/>
+          </div>
+          <div class="col-span-1 text-gray-400">
+            Email
+          </div>
+          <div class="col-span-2">
+            <yo-input v-model="contact.email" type="email"/>
+          </div>
           <hr class="col-span-3 my-3">
         </template>
       </div>

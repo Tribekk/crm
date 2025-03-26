@@ -14,9 +14,8 @@ class ContactFactory extends Factory
     {
         return [
             'fio' => $this->faker->lastName . ' ' . $this->faker->firstName,
-            'position' => $this->faker->jobTitle,
-            'phones' => [['value' => $this->faker->phoneNumber], ['value' => $this->faker->phoneNumber]],
-            'emails' => [['value' => $this->faker->email], ['value' => $this->faker->email]],
+            'phone' => $this->faker->phoneNumber,
+            'email' => $this->faker->email,
         ];
     }
 

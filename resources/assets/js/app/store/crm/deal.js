@@ -54,9 +54,8 @@ const getDefaultState = () => {
     },
     contactBlueprint: {
       fio: null,
-      phones: [{value: null}],
-      emails: [{value: null}],
-      position: null,
+      phone: null,
+      email: null,
     },
     agentBlueprint: {
       agent_id: null,

@@ -180,17 +180,17 @@ class DealCommissionService
         if (empty($this->deal->company)) {
             return false;
         }
-        foreach ($this->deal->dealAgents as $agent) {
+        foreach ($this->deal->dealAgents as $dealAgent) {
             /** @var CrmDeal $firstDeal */
-            $firstDeal = $agent->deal()
+            $firstDeal = $dealAgent->agent->deals()
                 ->with(['company'])
-                ->where('state', ActiveClientState::PAID->value)
+                ->where('crm_deals.state', ActiveClientState::PAID->value)
                 ->whereHas('company', function (Builder $query) {
                     $query->where('inn', $this->deal->company->inn);
                     $query->where('ogrn', $this->deal->company->ogrn);
                 })
-                ->whereNot('id', $this->deal->id)
-                ->orderBy('paid_for')
+                 ->whereNot('crm_deals.id', $this->deal->id)
+                 ->orderBy('crm_deals.paid_for')
                 ->first();
             if (!$firstDeal || !empty($firstDeal->commission->agents_commission)) {
                 return false;

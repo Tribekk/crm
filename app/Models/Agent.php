@@ -3,11 +3,14 @@
 namespace App\Models;
 
 use App\Models\Entity\Entity;
+use App\Modules\Crm\Models\CrmDeal;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Collection;
 
 /**
  * @property string      $id                                ИД
@@ -19,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property string      $entity_id                         ИД Организации агента
  *
  * @property-read Entity $entity                            Организация агента
+ * @property-read Collection<CrmDeal> $deals                Сделки
  */
 class Agent extends Model
 {
@@ -27,5 +31,10 @@ class Agent extends Model
     public function entity(): HasOne
     {
         return $this->hasOne(Entity::class, 'id', 'entity_id');
+    }
+
+    public function deals(): BelongsToMany
+    {
+        return $this->belongsToMany(CrmDeal::class, 'crm_deal_agents', 'agent_id', 'deal_id');
     }
 }

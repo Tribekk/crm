@@ -4,6 +4,7 @@ namespace App\Repository\Agent;
 
 use App\Http\Dto\Agent\CriteriaDto;
 use App\Models\Agent;
+use App\Repository\Agent\Dto\AgentDto;
 use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -39,12 +40,39 @@ class AgentRepository extends BaseAbstract
     public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator|Collection
     {
         $builder = $this->query
+            ->select(['agents.*', 'entities.short_name', 'entities.inn'])
             ->join('entities', 'entities.id', '=', 'agents.entity_id');
         $this->filter($builder, $criteria);
         $this->sort($builder, $criteria);
         return $criteria->paginate
             ? $builder->paginate($criteria->paginate->limit, ['*'], 'page', $criteria->paginate->page)
             : $builder->get();
+    }
+
+    public function create(AgentDto $dto): Agent
+    {
+        $agent = new Agent();
+
+        $agent->position = $dto->position;
+        $agent->last_name = $dto->last_name;
+        $agent->first_name = $dto->first_name;
+        $agent->middle_name = $dto->middle_name;
+        $agent->birth_date = $dto->birth_date;
+        $agent->entity_id = $dto->entity_id;
+        $agent->save();
+
+        return $agent;
+    }
+
+    public function update(Agent $agent, AgentDto $dto): Agent
+    {
+        $agent->position = $dto->position ?? $agent->position;
+        $agent->last_name = $dto->last_name ?? $agent->last_name;
+        $agent->first_name = $dto->first_name ?? $agent->first_name;
+        $agent->middle_name = $dto->middle_name ?? $agent->middle_name;
+        $agent->birth_date = $dto->birth_date ?? $agent->birth_date;
+        $agent->save();
+        return $agent;
     }
 
     /**

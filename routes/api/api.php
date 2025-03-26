@@ -2,11 +2,11 @@
 
 use App\Http\Controllers\Api\AddressController;
 use App\Http\Controllers\Api\Agent\AgentController;
+use App\Http\Controllers\Api\BankSearchController;
 use App\Http\Controllers\Api\Broker\CompaniesController;
 use App\Http\Controllers\Api\Broker\WinnersController;
 use App\Http\Controllers\Api\Comment\CommentFileController;
 use App\Http\Controllers\Api\CompanySearchController;
-use App\Http\Controllers\Api\BankSearchController;
 use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\PurchaseSearchController;
 use App\Http\Controllers\Api\User\PermissionController;
@@ -59,6 +59,12 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::prefix('agents')
         ->group(static function () {
             Route::get('/', [AgentController::class, 'index']);
+            Route::post('/', [AgentController::class, 'store']);
+            Route::prefix('{agent}')
+                ->group(function () {
+                    Route::get('/', [AgentController::class, 'get']);
+                    Route::patch('/', [AgentController::class, 'update']);
+                });
         });
 
     Route::prefix('broker')->middleware(['can:broker.read'])->group(function () {

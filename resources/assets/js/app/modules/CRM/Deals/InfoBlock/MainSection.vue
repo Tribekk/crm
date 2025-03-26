@@ -216,11 +216,7 @@ export default {
         this.companies = companies;
       }
       const company = this.companies.find(item => item.source === 'CRM_COMPANY');
-      if (company) {
-        this.sourceCompanyId = company.id;
-      } else {
-        this.sourceCompanyId = this.companies[0].id;
-      }
+      this.sourceCompanyId = !!company ? company.id : this.companies[0].id;
       this.selectCompany();
     },
     selectCompany() {

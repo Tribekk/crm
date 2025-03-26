@@ -17,4 +17,28 @@ export default class ApiAgentService {
       return Promise.reject(error.response ?? null);
     });
   }
+
+  static async find(agentId) {
+    return await Server.get(`/agents/${agentId}`).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    });
+  }
+
+  static async update(agentId, data) {
+    return await Server.patch(`/agents/${agentId}`, data).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    });
+  }
+
+  static async create(data) {
+    return await Server.post('/agents', data).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    });
+  }
 }

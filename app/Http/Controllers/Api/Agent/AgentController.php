@@ -4,9 +4,13 @@ namespace App\Http\Controllers\Api\Agent;
 
 use App\Http\ApiResponse;
 use App\Http\Requests\Agent\AgentListRequest;
+use App\Http\Requests\Agent\CreateAgentRequest;
+use App\Http\Requests\Agent\UpdateAgentRequest;
 use App\Http\Resources\Agent\AgentCollectionPaginateResources;
 use App\Http\Resources\Agent\AgentCollectionResources;
-use App\Repository\Agent\AgentRepository;
+use App\Http\Resources\Agent\AgentResources;
+use App\Models\Agent;
+use App\Service\Agent\AgentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 
@@ -20,7 +24,7 @@ use Illuminate\Support\Collection;
 final readonly class AgentController
 {
     public function __construct(
-        private AgentRepository $repository
+        private AgentService $service
     )
     {
     }
@@ -34,10 +38,47 @@ final readonly class AgentController
      */
     public function index(AgentListRequest $request): JsonResponse
     {
-        $result = $this->repository->allByCriteria($request->transform());
+        $result = $this->service->list($request->transform());
         if ($result instanceof Collection) {
             return ApiResponse::success(AgentCollectionResources::collection($result));
         }
         return ApiResponse::success(new AgentCollectionPaginateResources($result));
+    }
+
+    /**
+     * Получить агента
+     *
+     * @param Agent $agent
+     *
+     * @return JsonResponse
+     */
+    public function get(Agent $agent): JsonResponse
+    {
+        return ApiResponse::success(new AgentResources($agent));
+    }
+
+    /**
+     * Создать агента
+     *
+     * @param CreateAgentRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function store(CreateAgentRequest $request): JsonResponse
+    {
+        return ApiResponse::success(new AgentResources($this->service->create($request)));
+    }
+
+    /**
+     * Сохранить данные агента
+     *
+     * @param Agent              $agent
+     * @param UpdateAgentRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function update(Agent $agent, UpdateAgentRequest $request): JsonResponse
+    {
+        return ApiResponse::success(new AgentResources($this->service->update($agent, $request)));
     }
 }

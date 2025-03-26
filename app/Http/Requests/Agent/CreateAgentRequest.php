@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Http\Requests\Agent;
+
+use App\Http\Dto\Entity\EntityDto;
+use App\Http\Rules\InnRule;
+use App\Http\Rules\OgrnRule;
+use App\Repository\Agent\Dto\AgentDto;
+use App\Repository\Organization\Dto\OrganizationDto;
+use Illuminate\Foundation\Http\FormRequest;
+
+/**
+ * Class CreateAgentRequest
+ *
+ * @property-read   string|null $position
+ * @property-read   string|null $last_name
+ * @property-read   string|null $first_name
+ * @property-read   string|null $middle_name
+ * @property-read   string|null $birth_date
+ * @property-read   array       $entity
+ *
+ * @package App\Http\Requests\Agent
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
+class CreateAgentRequest extends FormRequest
+{
+    public function rules(): array
+    {
+        return [
+            'position' => ['nullable', 'string'],
+            'last_name' => ['nullable', 'string'],
+            'first_name' => ['nullable', 'string'],
+            'middle_name' => ['nullable', 'string'],
+            'birth_date' => ['nullable', 'string'],
+            'entity' => ['required', 'array'],
+            'entity.short_name' => ['nullable', 'string'],
+            'entity.inn' => ['nullable', 'string', new InnRule()],
+            'entity.kpp' => ['nullable', 'string'],
+            'entity.ogrn' => ['nullable', 'string', new OgrnRule()],
+            'entity.address' => ['nullable', 'string'],
+            'entity.bank_account_number' => ['nullable', 'string'],
+            'entity.bank_bik' => ['nullable', 'string'],
+            'entity.bank_correspondent_account' => ['nullable', 'string'],
+            'entity.bank_name' => ['nullable', 'string'],
+            'entity.contact_email' => ['nullable', 'string'],
+            'entity.contact_phone' => ['nullable', 'string'],
+            'entity.contact_site' => ['nullable', 'string'],
+        ];
+    }
+
+    public function toAgentDto(): AgentDto
+    {
+        $dto = new AgentDto();
+        $dto->position = $this->position;
+        $dto->last_name = $this->last_name;
+        $dto->first_name = $this->first_name;
+        $dto->middle_name = $this->middle_name;
+        $dto->birth_date = $this->birth_date;
+        return $dto;
+    }
+
+    public function toEntityDto(): EntityDto
+    {
+        $dto = new EntityDto();
+        $dto->inn = $this->entity['inn'];
+        $dto->kpp = $this->entity['kpp'];
+        $dto->ogrn = $this->entity['ogrn'];
+        $dto->shortName = $this->entity['short_name'];
+        $dto->address = $this->entity['address'];
+        $dto->contactEmail = $this->entity['contact_email'];
+        $dto->contactPhone = $this->entity['contact_phone'];
+        $dto->contactSite = $this->entity['contact_site'];
+        $dto->bankName = $this->entity['bank_name'];
+        $dto->bankBik = $this->entity['bank_bik'];
+        $dto->bankAccountNumber = $this->entity['bank_account_number'];
+        $dto->bankCorrespondentAccount = $this->entity['bank_correspondent_account'];
+        return $dto;
+    }
+}

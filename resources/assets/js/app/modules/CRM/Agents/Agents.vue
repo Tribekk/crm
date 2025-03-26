@@ -44,7 +44,7 @@
           </tr>
           </thead>
           <tbody>
-          <tr v-for="(agent) in agents" class="cursor-pointer">
+          <tr v-for="(agent) in agents" class="cursor-pointer" @click="show(agent)">
             <td>
               {{ agent.entity.short_name }}
             </td>
@@ -148,6 +148,9 @@ export default {
         lastPage: response.lastPage
       };
       this.$loader.hide();
+    },
+    show(agent) {
+      this.$router.push({name: 'agent', params: {id: agent.id} })
     },
     pageChange(value) {
       this.debounced();

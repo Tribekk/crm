@@ -8,6 +8,7 @@ use App\Modules\Crm\Enums\DealState;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealCommission;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
+use Carbon\Carbon;
 use Illuminate\Contracts\Database\Query\Builder;
 use Illuminate\Support\Facades\Log;
 
@@ -128,6 +129,12 @@ class DealCommissionService
             return false;
         }
         $debug .= "- [Если источник: любой из РОП] - НЕТ" . PHP_EOL;
+        // Если у сделки источник - "Вход" и она заведена после 1 июля 2024 года
+        if ($this->deal->source_type === DealSourceType::ENTRY && $this->deal->created_at >= Carbon::parse('2024-07-01 00:00:00')) {
+            Log::debug($debug . "- [Если у сделки источник - \"Вход\" и она заведена после 1 июля 2024 года] - ДА => 25%");
+            return false;
+        }
+        $debug .= "- [Если у сделки источник - \"Вход\" и она заведена после 1 июля 2024 года] - НЕТ" . PHP_EOL;
         // Существует ли для этого клиента сделка, заведенная после 1 июля 2024 года с источником "Вход"
         if ($this->hasSourceTypeEntryAndCreatedAfterJuly()) {
             Log::debug($debug . "- [Существует ли для этого клиента сделка, заведенная после 1 июля 2024 года с источником \"Вход\"] - ДА => 25%");

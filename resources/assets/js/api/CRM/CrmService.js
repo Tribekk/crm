@@ -45,6 +45,12 @@ export default class CrmService {
     })
   }
 
+  static async recalculateDeal(dealId) {
+    return await Server.get(`crm/v1/deal/${dealId}/recalculate`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async getDealMails(dealId) {
     return await Server.get(`crm/v1/deal/${dealId}/mails`).then((response) => {
       return Promise.resolve(response.data.data);

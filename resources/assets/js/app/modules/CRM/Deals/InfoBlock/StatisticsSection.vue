@@ -166,8 +166,11 @@
       </template>
     </div>
     <div class="p-4 mt-2 grid grid-cols-4 gap-2">
-      <div class="text-xl text-gray-400 col-span-3">
+      <div class="text-xl text-gray-400 col-span-4 flex items-center gap-2 justify-space-between">
         Комиссия
+        <span v-if="isEditable" v-tooltip="{content:'Пересчитать'}" class="pointer" @click="recalculate">
+          <i class="pi pi-refresh text-lg mr-2"/>
+        </span>
       </div>
       <div class="col-span-2 text-gray-400">Тариф на банк/портал</div>
       <div class="col-span-2">
@@ -257,8 +260,8 @@ import {
   DealAgentPaymentStatus,
 } from "@app/modules/CRM/Enum/EnumList";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
-import moment from "moment";
 import ApiAgentService from "@/js/api/AgentService";
+import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "StatisticsSection",
@@ -306,6 +309,7 @@ export default {
     ...mapActions({
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
       loadDealStatistics: 'deal/loadDealStatistics',
+      loadDeal: 'deal/loadDeal',
     }),
     async loadAgents() {
       this.agents = await ApiAgentService.get()
@@ -322,6 +326,10 @@ export default {
     },
     addAgent() {
       this.addAgentFromBlueprint()
+    },
+    async recalculate() {
+      await CrmService.recalculateDeal(this.deal.id)
+      await this.loadDeal(this.deal.id)
     },
   },
 }

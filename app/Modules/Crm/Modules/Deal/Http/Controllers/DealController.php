@@ -22,6 +22,7 @@ use App\Modules\Crm\Modules\Deal\Http\Resources\DealMailCollectionResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\RelatedDealResource;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
+use App\Modules\Crm\Modules\Deal\Service\DealCommissionService;
 use App\Modules\Crm\Modules\Deal\Service\DealMailService;
 use App\Modules\Crm\Modules\Deal\Service\DealService;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
@@ -48,6 +49,12 @@ class DealController extends Controller
             'lastPage' => $result->lastPage(),
             'sum' => $repository->getDealsSum($request->filter)
         ]);
+    }
+
+    public function recalculate(CrmDeal $deal): JsonResponse
+    {
+        (new DealCommissionService($deal))->recalculate();
+        return ApiResponse::success();
     }
 
     public function related(CrmDeal $deal, DealRepository $repository): JsonResponse

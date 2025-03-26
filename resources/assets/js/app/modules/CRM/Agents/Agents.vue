@@ -148,6 +148,11 @@ export default {
         lastPage: response.lastPage
       };
       this.$loader.hide();
+      if (this.page > this.pagination.lastPage) {
+        this.page = 1
+        localStorage.setItem('crm.agents.page', this.page)
+        await this.loadAgents()
+      }
     },
     show(agent) {
       this.$router.push({name: 'agent', params: {id: agent.id} })
@@ -166,6 +171,7 @@ export default {
       localStorage.setItem('crm.agents.page', this.page)
     },
     searchFilterChange() {
+      localStorage.setItem('crm.agents.page', this.page)
       this.debounced()
     },
     searchFilterClear() {

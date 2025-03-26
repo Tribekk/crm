@@ -43,6 +43,11 @@ export default {
       }).finally(() => this.$loader.hide());
     },
   },
+  watch: {
+    value() {
+      this.inn = this.value;
+    },
+  }
 }
 </script>
 

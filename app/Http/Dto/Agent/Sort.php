@@ -9,7 +9,7 @@ class Sort implements Arrayable
 {
     use ArrayableDTO;
 
-    public string $direction = 'desc';
-    public string $column = 'created_at';
+    public string $direction = 'asc';
+    public string $column = 'entities.short_name';
 }
 

@@ -105,8 +105,8 @@ export default {
         search: null,
       },
       sort: {
-        direction: 'desc',
-        column: 'created_at',
+        direction: 'asc',
+        column: 'entities.short_name',
       },
       page: 1,
       perPage: 10,

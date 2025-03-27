@@ -144,8 +144,8 @@ export default {
     },
   },
   created() {
-    if (localStorage.getItem('broker.company.events.filter')) {
-      this.filter = JSON.parse(localStorage.getItem('broker.company.events.filter'));
+    if (sessionStorage.getItem('broker.company.events.filter')) {
+      this.filter = JSON.parse(sessionStorage.getItem('broker.company.events.filter'));
     }
   },
   filters: {
@@ -159,7 +159,7 @@ export default {
     filter: {
       deep: true,
       handler(filter) {
-        localStorage.setItem('broker.company.events.filter', JSON.stringify(filter));
+        sessionStorage.setItem('broker.company.events.filter', JSON.stringify(filter));
       }
     },
   },

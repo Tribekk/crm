@@ -71,8 +71,8 @@ export default {
     };
   },
   created() {
-    this.isShowFilter = (localStorage.getItem(this.storageKeyFilterShow) ?? 'false') === 'true';
-    this.isShowColumns = (localStorage.getItem(this.storageKeyColumnsShow) ?? 'false') === 'true';
+    this.isShowFilter = (sessionStorage.getItem(this.storageKeyFilterShow) ?? 'false') === 'true';
+    this.isShowColumns = (sessionStorage.getItem(this.storageKeyColumnsShow) ?? 'false') === 'true';
   },
   computed: {
     storageKeyFilterShow() {
@@ -91,11 +91,11 @@ export default {
     },
     toggleShowFilter() {
       this.isShowFilter = !this.isShowFilter;
-      localStorage.setItem(this.storageKeyFilterShow, this.isShowFilter);
+      sessionStorage.setItem(this.storageKeyFilterShow, this.isShowFilter);
     },
     toggleShowColumns() {
       this.isShowColumns = !this.isShowColumns;
-      localStorage.setItem(this.storageKeyColumnsShow, this.isShowColumns);
+      sessionStorage.setItem(this.storageKeyColumnsShow, this.isShowColumns);
     },
     filterTypes(type) {
       const used = this.items.filter(item => item.filter !== type).map(item => item.filter);

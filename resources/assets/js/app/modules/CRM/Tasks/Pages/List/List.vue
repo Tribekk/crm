@@ -329,7 +329,7 @@ export default {
       this.smartFilter = { ...value };
       this.fillFilter({...this.taskFilter, ...value})
       this.pagination.page = 1;
-      localStorage.setItem('crm.tasks.page', this.pagination.page)
+      sessionStorage.setItem('crm.tasks.page', this.pagination.page)
       this.debounced();
     },
     taskFilterChange(value) {
@@ -339,7 +339,7 @@ export default {
       this.taskFilter = { ...value };
       this.fillFilter({...this.smartFilter, ...value})
       this.pagination.page = 1;
-      localStorage.setItem('crm.tasks.page', this.pagination.page)
+      sessionStorage.setItem('crm.tasks.page', this.pagination.page)
       this.debounced();
     },
     clearFilter() {
@@ -409,14 +409,14 @@ export default {
     },
     pageChange() {
       this.loadTasks()
-      localStorage.setItem('crm.tasks.page', this.pagination.page)
+      sessionStorage.setItem('crm.tasks.page', this.pagination.page)
     },
     perPageChange(value) {
       this.fillPage(1)
       this.fillItemsPerPage(value)
       this.loadTasks()
-      localStorage.setItem('crm.tasks.perPage', value);
-      localStorage.setItem('crm.tasks.page', this.pagination.page);
+      sessionStorage.setItem('crm.tasks.perPage', value);
+      sessionStorage.setItem('crm.tasks.page', this.pagination.page);
     },
   },
   watch: {

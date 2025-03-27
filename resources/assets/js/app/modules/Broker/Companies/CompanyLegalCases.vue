@@ -191,8 +191,8 @@ export default {
     };
   },
   created() {
-    if (localStorage.getItem('broker.company.legal-cases.filter')) {
-      this.filter = JSON.parse(localStorage.getItem('broker.company.legal-cases.filter'));
+    if (sessionStorage.getItem('broker.company.legal-cases.filter')) {
+      this.filter = JSON.parse(sessionStorage.getItem('broker.company.legal-cases.filter'));
     }
   },
   props: {
@@ -265,7 +265,7 @@ export default {
     filter: {
       deep: true,
       handler(filter) {
-        localStorage.setItem('broker.company.legal-cases.filter', JSON.stringify(filter));
+        sessionStorage.setItem('broker.company.legal-cases.filter', JSON.stringify(filter));
       }
     },
   },

@@ -212,9 +212,9 @@ export default {
   },
   async created() {
     this.state = this.deal.state;
-    if (!this.isNewDeal && localStorage.getItem('crm.deals.info-block')) {
-      this.section = (this.sections[localStorage.getItem('crm.deals.info-block')].isShow ?? true)
-        ? localStorage.getItem('crm.deals.info-block')
+    if (!this.isNewDeal && sessionStorage.getItem('crm.deals.info-block')) {
+      this.section = (this.sections[sessionStorage.getItem('crm.deals.info-block')].isShow ?? true)
+        ? sessionStorage.getItem('crm.deals.info-block')
         : 'main';
     }
     await this.loadAssignableUsers();
@@ -309,7 +309,7 @@ export default {
   },
   watch: {
     section(value) {
-      localStorage.setItem('crm.deals.info-block', value);
+      sessionStorage.setItem('crm.deals.info-block', value);
     },
     isNewDeal: {
       immediate: true,

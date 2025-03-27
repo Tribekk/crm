@@ -215,16 +215,16 @@ export default {
       this.onlyMyDealsFilter = false;
       this.searchFilter = null;
       this.reload();
-      localStorage.removeItem('crm.deals.createdAtFilter');
-      localStorage.removeItem('crm.deals.onlyMyDealsFilter');
-      localStorage.removeItem('crm.deals.searchFilter');
+      sessionStorage.removeItem('crm.deals.createdAtFilter');
+      sessionStorage.removeItem('crm.deals.onlyMyDealsFilter');
+      sessionStorage.removeItem('crm.deals.searchFilter');
     },
     init() {
-      if (localStorage.getItem('crm.deals.createdAtFilter')) {
-        this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
+      if (sessionStorage.getItem('crm.deals.createdAtFilter')) {
+        this.createdAtFilter = JSON.parse(sessionStorage.getItem('crm.deals.createdAtFilter'));
       }
-      if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
-        this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
+      if (sessionStorage.getItem('crm.deals.onlyMyDealsFilter')) {
+        this.onlyMyDealsFilter = sessionStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
       }
       this.reload();
     },
@@ -251,25 +251,25 @@ export default {
       })
     },
     createdAtFilterChange(value) {
-      localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));
+      sessionStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));
       this.debounce();
     },
     onlyMyDealsFilterChange(value) {
       this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
-      localStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
+      sessionStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
       this.debounce();
     },
     filterChange() {
-      // localStorage.setItem('crm.deals.searchFilter', this.searchFilter);
+      // sessionStorage.setItem('crm.deals.searchFilter', this.searchFilter);
       // this.debounce();
     },
     searchFilterChange() {
-      localStorage.setItem('crm.deals.searchFilter', this.searchFilter);
+      sessionStorage.setItem('crm.deals.searchFilter', this.searchFilter);
       this.debounce();
     },
     searchFilterClear() {
       this.searchFilter = null;
-      localStorage.removeItem('crm.deals.searchFilter');
+      sessionStorage.removeItem('crm.deals.searchFilter');
       this.loadDeals();
     },
   },

@@ -206,15 +206,6 @@ class Task extends Model implements HistoryRecordInterface
         return $this->estimate_in_minutes - $this->getTimeSpentInMinutes();
     }
 
-    public function getPauseInSeconds()
-    {
-        return $this->pauseLogs->map(function (TaskPauseLog $log) {
-            return $log->finished_at
-                ? $log->finished_at->diffInSeconds($log->started_at)
-                : Carbon::now()->diffInSeconds($log->started_at);
-        })->sum();
-    }
-
     public function getWorkInSeconds()
     {
         return $this->workLogs->map(function (TaskWorkLog $log) {

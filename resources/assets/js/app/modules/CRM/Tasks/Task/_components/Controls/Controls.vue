@@ -91,11 +91,6 @@
           <i class="pi pi-stopwatch"/>
           <p>{{ timeSpentInSeconds | stopwatch }}</p>
         </div>
-        <!-- Таймер паузы  -->
-        <div v-else-if="isPause" class="text-gray-300 flex items-center gap-2">
-          <i class="pi pi-stopwatch"/>
-          <p>{{ pauseInSeconds | stopwatch }}</p>
-        </div>
         <!-- Таймер обеда -->
         <div v-if="isLunch" class="flex items-center gap-2 text-warning font-bold">
           Обед
@@ -158,7 +153,6 @@ export default {
     await this.loadTodayProductionCalendar()
     this.timeSpentInSeconds = this.task.timeSpentInSeconds
     this.restLunchInSeconds = this.task.responsibleUser.restLunch
-    this.pauseInSeconds = this.task.pauseInSeconds
     this.tick()
   },
   filters: {
@@ -268,7 +262,6 @@ export default {
       targetStatus: null,
       timeSpentInSeconds: 0,
       restLunchInSeconds: 0,
-      pauseInSeconds: 0,
       isLock: false,
       productionCalendar: {
         type: null,
@@ -403,11 +396,6 @@ export default {
         setTimeout(this.tick, 1000)
         return;
       }
-      if (this.isPause) {
-        this.pauseInSeconds++
-        setTimeout(this.tick, 1000)
-        return;
-      }
       if (!this.isExecuting && !this.isCheck && !this.isVerified) {
         this.isTick = false
         return;
@@ -431,9 +419,6 @@ export default {
   watch: {
     'task.timeSpentInSeconds': function () {
       this.timeSpentInSeconds = this.task.timeSpentInSeconds;
-    },
-    'task.pauseInSeconds': function () {
-      this.pauseInSeconds = this.task.pauseInSeconds;
     },
     'task.responsibleUser.restLunch': function () {
       this.restLunchInSeconds = this.task.responsibleUser.restLunch;

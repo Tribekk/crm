@@ -316,11 +316,11 @@ export default {
   async mounted() {
     this.page = getInteger('crm.deals.page', this.page)
     this.page = getInteger('crm.deals.perPage', this.perPage)
-    if (localStorage.getItem('crm.deals.createdAtFilter')) {
-      this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
+    if (sessionStorage.getItem('crm.deals.createdAtFilter')) {
+      this.createdAtFilter = JSON.parse(sessionStorage.getItem('crm.deals.createdAtFilter'));
     }
-    if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
-      this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
+    if (sessionStorage.getItem('crm.deals.onlyMyDealsFilter')) {
+      this.onlyMyDealsFilter = sessionStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
     }
     await this.loadStates();
     await this.loadAssignableUsers();
@@ -365,11 +365,11 @@ export default {
       this.itemsPerPage = 10;
       this.$refs.dealsTableManagement.clearFilter();
       this.loadDeals();
-      localStorage.removeItem('crm.deals.createdAtFilter');
-      localStorage.removeItem('crm.deals.onlyMyDealsFilter');
-      localStorage.removeItem('crm.deals.searchFilter');
-      localStorage.removeItem('crm.deals.perPage');
-      localStorage.removeItem('crm.deals.page');
+      sessionStorage.removeItem('crm.deals.createdAtFilter');
+      sessionStorage.removeItem('crm.deals.onlyMyDealsFilter');
+      sessionStorage.removeItem('crm.deals.searchFilter');
+      sessionStorage.removeItem('crm.deals.perPage');
+      sessionStorage.removeItem('crm.deals.page');
     },
     openDeal(lead) {
       this.$router.push({name: 'crm-deal', params: {id: lead.id}})
@@ -432,13 +432,13 @@ export default {
     },
     pageChange(value) {
       this.debounce();
-      localStorage.setItem('crm.deals.page', value);
+      sessionStorage.setItem('crm.deals.page', value);
     },
     perPageChange(value) {
       this.page = 1;
       this.debounce();
-      localStorage.setItem('crm.deals.perPage', value);
-      localStorage.setItem('crm.deals.page', this.page);
+      sessionStorage.setItem('crm.deals.perPage', value);
+      sessionStorage.setItem('crm.deals.page', this.page);
     },
     filterChange(value) {
       if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
@@ -448,21 +448,21 @@ export default {
       this.debounce();
     },
     searchFilterChange() {
-      localStorage.setItem('crm.deals.searchFilter', this.searchFilter);
+      sessionStorage.setItem('crm.deals.searchFilter', this.searchFilter);
       this.debounce();
     },
     searchFilterClear() {
       this.searchFilter = null;
-      localStorage.removeItem('crm.deals.searchFilter');
+      sessionStorage.removeItem('crm.deals.searchFilter');
       this.debounce();
     },
     onlyMyDealsFilterChange(value) {
       this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
-      localStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
+      sessionStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
       this.debounce();
     },
     createdAtFilterChange(value) {
-      localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));
+      sessionStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));
       this.debounce();
     },
     columnsChange(value) {

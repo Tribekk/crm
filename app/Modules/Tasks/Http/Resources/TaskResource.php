@@ -42,7 +42,6 @@ class TaskResource extends JsonResource
             'countedTimeSpentString' => (new EstimateParser())->toString($this->task->times->counted ?? 0),
             'estimateInMinutes' => $this->task->estimate_in_minutes,
             'estimateString' => (new EstimateParser())->toString($this->task->estimate_in_minutes * 60),
-            'pauseInSeconds' => $this->task->getPauseInSeconds(),
             'timeSpentInSeconds' => $this->task->getWorkInSeconds(),
             'timeSpentString' => (new EstimateParser())->toString($this->task->getWorkInSeconds()),
             'stopwatch' => (new EstimateParser())->stopwatch($this->task->getWorkInSeconds()),

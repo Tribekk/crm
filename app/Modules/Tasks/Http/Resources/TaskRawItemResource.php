@@ -67,10 +67,10 @@ class TaskRawItemResource extends JsonResource
      */
     private function countedTimeSpentString($resource): string|null
     {
-        if (empty($resource['countedTimeSpentString'] ?? null)) {
+        if (empty($resource['countedTimeSpentInSeconds'] ?? null)) {
             return null;
         }
-        return (new EstimateParser())->toString($resource['countedTimeSpentString']);
+        return (new EstimateParser())->toString($resource['countedTimeSpentInSeconds']);
     }
 
     /**

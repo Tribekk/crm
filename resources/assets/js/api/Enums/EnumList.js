@@ -71,7 +71,7 @@ class PeriodsEnum extends AbstractEnum {
       case 'MONTH':
         return {
           from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
-          to: moment(new Date()).endOf('month').format('YYYY-MM-DD'),
+          to: moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
         };
     }
     return {from, to};

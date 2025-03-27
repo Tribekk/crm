@@ -65,7 +65,7 @@ class PeriodsEnum extends AbstractEnum {
         };
       case 'WEEK':
         return {
-          from: moment(new Date()).startOf('week').add(1, 'd').format('YYYY-MM-DD'),
+          from: moment(new Date()).startOf('week').format('YYYY-MM-DD'),
           to: moment(new Date()).endOf('week').add(1, 'd').format('YYYY-MM-DD'),
         };
       case 'MONTH':

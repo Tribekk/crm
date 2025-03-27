@@ -297,7 +297,6 @@ export default {
     setInterval(this.debounced, 60000)
   },
   destroyed() {
-    debugger
     this.autoLoad = false;
   },
   methods: {

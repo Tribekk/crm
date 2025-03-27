@@ -107,7 +107,7 @@ export default {
       let query = {
         ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to),
         responsible: item.id,
-        statuses: `${TaskStatus.NEW.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id}`,
+        statuses: `${TaskStatus.NEW.id},${TaskStatus.READY.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id},${TaskStatus.LUNCH.id},${TaskStatus.CHECK.id},${TaskStatus.VERIFIED.id}`,
         hasEstimate: true,
         hasPlannedFinishDate: true,
       };

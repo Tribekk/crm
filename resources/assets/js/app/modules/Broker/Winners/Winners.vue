@@ -427,10 +427,10 @@ export default {
     },
   },
   created() {
-    this.cursor = sessionStorage.getItem('broker.winners.cursor') ?? this.cursor;
+    this.cursor = localStorage.getItem('broker.winners.cursor') ?? this.cursor;
     this.perPage = getInteger('broker.winners.perPage', this.perPage)
-    if (sessionStorage.getItem('broker.winners.sort')) {
-      this.sort = JSON.parse(sessionStorage.getItem('broker.winners.sort'));
+    if (localStorage.getItem('broker.winners.sort')) {
+      this.sort = JSON.parse(localStorage.getItem('broker.winners.sort'));
     }
   },
   methods: {
@@ -458,11 +458,11 @@ export default {
     cursorChange(value) {
       this.cursor = value;
       this.getWinners();
-      sessionStorage.setItem('broker.winners.cursor', value);
+      localStorage.setItem('broker.winners.cursor', value);
     },
     perPageChange(value) {
       this.getWinners();
-      sessionStorage.setItem('broker.winners.perPage', value);
+      localStorage.setItem('broker.winners.perPage', value);
     },
     sortByKey(key) {
       if (this.sort.order_by === key) {
@@ -475,7 +475,7 @@ export default {
       this.previous = null;
       this.cursor = null;
       this.getWinners();
-      sessionStorage.setItem('broker.winners.sort', JSON.stringify(this.sort));
+      localStorage.setItem('broker.winners.sort', JSON.stringify(this.sort));
     },
     getSortClass(key) {
       if (this.sort.order_by === key) {

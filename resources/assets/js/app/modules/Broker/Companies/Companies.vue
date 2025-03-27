@@ -221,7 +221,7 @@ export default {
     };
   },
   created() {
-    this.cursor = sessionStorage.getItem('broker.companies.cursor') ?? this.cursor;
+    this.cursor = localStorage.getItem('broker.companies.cursor') ?? this.cursor;
     this.perPage = getInteger('broker.companies.perPage', 50)
   },
   methods: {
@@ -249,7 +249,7 @@ export default {
     cursorChange(value) {
       this.cursor = value;
       this.getCompanies();
-      sessionStorage.setItem('broker.companies.cursor', value);
+      localStorage.setItem('broker.companies.cursor', value);
     },
     statusFormat(company) {
       switch (company.status) {
@@ -277,7 +277,7 @@ export default {
   watch: {
     perPage() {
       this.getCompanies();
-      sessionStorage.setItem('broker.companies.perPage', this.perPage);
+      localStorage.setItem('broker.companies.perPage', this.perPage);
     },
   },
 };

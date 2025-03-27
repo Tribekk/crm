@@ -69,7 +69,7 @@ export default {
   },
   data() {
     return {
-      section: sessionStorage.getItem('crm.company.info-block') ?? 'main',
+      section: localStorage.getItem('crm.company.info-block') ?? 'main',
     };
   },
   computed: {

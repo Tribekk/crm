@@ -178,10 +178,10 @@ export default {
     },
   },
   async created() {
-    if (sessionStorage.getItem('users.filter')) {
+    if (localStorage.getItem('users.filter')) {
       this.filter = {
         ...this.filter,
-        ...JSON.parse(sessionStorage.getItem('users.filter'))
+        ...JSON.parse(localStorage.getItem('users.filter'))
       }
     }
     this.blockWatcher = true;
@@ -192,7 +192,7 @@ export default {
   },
   methods: {
     async loadItems() {
-      sessionStorage.setItem('users.filter', JSON.stringify(this.filter));
+      localStorage.setItem('users.filter', JSON.stringify(this.filter));
       this.$loader.show()
       const result = await ApiUserService.getList({
         page: this.page,
@@ -235,7 +235,7 @@ export default {
       return Object.values(this.roles).find(item => item.id === role)?.name || 'Не определена';
     },
     clearFilter() {
-      sessionStorage.removeItem('users.filter');
+      localStorage.removeItem('users.filter');
       this.$refs.userFilterBlock.clearFilter();
     },
     async getUserToken(userId) {

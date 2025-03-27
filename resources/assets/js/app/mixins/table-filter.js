@@ -91,8 +91,8 @@ export default {
      */
     resetFilter() {
       this.filter = {...this.defaultFilter};
-      sessionStorage.setItem(this.cacheName + '.filter', JSON.stringify(this.filter));
-      sessionStorage.setItem(this.cacheName + '.itemsPerPage', 10);
+      localStorage.setItem(this.cacheName + '.filter', JSON.stringify(this.filter));
+      localStorage.setItem(this.cacheName + '.itemsPerPage', 10);
     },
 
     /**
@@ -100,7 +100,7 @@ export default {
      */
     resetSort() {
       this.sort = {...this.defaultSort};
-      sessionStorage.setItem(this.cacheName + '.sort', JSON.stringify(this.sort));
+      localStorage.setItem(this.cacheName + '.sort', JSON.stringify(this.sort));
       this.loadItems();
     },
 
@@ -112,7 +112,7 @@ export default {
         this.sort.direction = 'desc';
       }
       this.loadItems()
-      sessionStorage.setItem(this.cacheName + '.sort', JSON.stringify(this.sort));
+      localStorage.setItem(this.cacheName + '.sort', JSON.stringify(this.sort));
     },
     getSortDirection(key) {
       if (this.sort.order_by === key) {

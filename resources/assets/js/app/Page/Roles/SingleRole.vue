@@ -97,14 +97,14 @@ export default {
     },
     async loadPermissions() {
       this.permissionSections = await ApiPermissionService.getPermissionList()
-      this.currentSection = sessionStorage.getItem('singleRole.currentSection') ?? null;
+      this.currentSection = localStorage.getItem('singleRole.currentSection') ?? null;
       if (!this.currentSection || !Object.keys(this.permissionSections).includes(this.currentSection)) {
         this.currentSection = Object.keys(this.permissionSections)[0] ?? null;
       }
     },
     setSection(section) {
       this.currentSection = section;
-      sessionStorage.setItem('singleRole.currentSection', this.currentSection);
+      localStorage.setItem('singleRole.currentSection', this.currentSection);
     },
     async save() {
       if (this.isCreatorRole) {

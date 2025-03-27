@@ -114,14 +114,14 @@ export default {
     LineLoader
   },
   mounted() {
-    if (sessionStorage.getItem('roles.page')) {
-      this.page = parseInt(sessionStorage.getItem('roles.page'), 10);
+    if (localStorage.getItem('roles.page')) {
+      this.page = parseInt(localStorage.getItem('roles.page'), 10);
     }
-    if (sessionStorage.getItem('roles.limit')) {
-      this.limit = parseInt(sessionStorage.getItem('roles.limit'), 10);
+    if (localStorage.getItem('roles.limit')) {
+      this.limit = parseInt(localStorage.getItem('roles.limit'), 10);
     }
-    // if (sessionStorage.getItem('roles.searchFilter')) {
-    //   this.searchFilter = sessionStorage.getItem('roles.searchFilter');
+    // if (localStorage.getItem('roles.searchFilter')) {
+    //   this.searchFilter = localStorage.getItem('roles.searchFilter');
     // }
     this.reload();
   },
@@ -161,24 +161,24 @@ export default {
       })
     },
     searchFilterChange() {
-      sessionStorage.setItem('roles.searchFilter', this.searchFilter);
+      localStorage.setItem('roles.searchFilter', this.searchFilter);
       this.page = 1;
       this.debounce();
     },
     searchFilterClear() {
       this.page = 1;
       this.searchFilter = null;
-      sessionStorage.removeItem('roles.searchFilter');
+      localStorage.removeItem('roles.searchFilter');
       this.debounce();
     },
   },
   watch: {
     page: function () {
-      sessionStorage.setItem('roles.page', this.page);
+      localStorage.setItem('roles.page', this.page);
       this.debounce();
     },
     limit: function () {
-      sessionStorage.setItem('roles.limit', this.limit);
+      localStorage.setItem('roles.limit', this.limit);
       this.debounce();
     },
   }

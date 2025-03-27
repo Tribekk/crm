@@ -140,10 +140,10 @@ export default {
     }),
   },
   mounted() {
-    if (sessionStorage.getItem('crm.tasks.task-filter')) {
+    if (localStorage.getItem('crm.tasks.task-filter')) {
       this.filter = {
         ...this.filter,
-        ...JSON.parse(sessionStorage.getItem('crm.tasks.task-filter'))
+        ...JSON.parse(localStorage.getItem('crm.tasks.task-filter'))
       }
       this.onChange();
     }
@@ -154,7 +154,7 @@ export default {
       TaskService.getCheckTaskCount().then(response => this.checkTaskCount = response)
     },
     onChange() {
-      sessionStorage.setItem('crm.tasks.task-filter', JSON.stringify(this.filter));
+      localStorage.setItem('crm.tasks.task-filter', JSON.stringify(this.filter));
       if (!this.showStatus) {
         this.filter = { ...this.filter, isActive: false, isCheck: false, isClosed: false}
       }

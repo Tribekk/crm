@@ -141,9 +141,9 @@ export default {
     };
   },
   created() {
-    this.isShow = (sessionStorage.getItem(this.storageKeyShow) ?? 'false') === 'true';
-    if (sessionStorage.getItem(this.storageKeyItems)) {
-      this.items = JSON.parse(sessionStorage.getItem(this.storageKeyItems));
+    this.isShow = (localStorage.getItem(this.storageKeyShow) ?? 'false') === 'true';
+    if (localStorage.getItem(this.storageKeyItems)) {
+      this.items = JSON.parse(localStorage.getItem(this.storageKeyItems));
     }
     this.setFilter();
   },
@@ -188,7 +188,7 @@ export default {
       this.$emit('change', this.filter);
     },
     saveAndSetFilter() {
-      sessionStorage.setItem(this.storageKeyItems, JSON.stringify(this.items));
+      localStorage.setItem(this.storageKeyItems, JSON.stringify(this.items));
       this.setFilter();
     },
     clearFilter() {
@@ -206,7 +206,7 @@ export default {
     },
     toggleFilter() {
       this.isShow = !this.isShow;
-      sessionStorage.setItem(this.storageKeyShow, this.isShow);
+      localStorage.setItem(this.storageKeyShow, this.isShow);
     },
     filterTypes(type) {
       const used = this.items.filter(item => item.filter !== type).map(item => item.filter);

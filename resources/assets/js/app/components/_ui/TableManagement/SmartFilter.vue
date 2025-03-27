@@ -125,8 +125,8 @@ export default {
     };
   },
   created() {
-    if (this.items.length === 0 && sessionStorage.getItem(this.storageKeyItems)) {
-      this.items = JSON.parse(sessionStorage.getItem(this.storageKeyItems));
+    if (this.items.length === 0 && localStorage.getItem(this.storageKeyItems)) {
+      this.items = JSON.parse(localStorage.getItem(this.storageKeyItems));
     }
     this.items = this.items.filter(item => !!this.list[item.filter])
     this.setFilter();
@@ -170,7 +170,7 @@ export default {
       this.$emit('change', this.filter);
     },
     saveAndSetFilter() {
-      sessionStorage.setItem(this.storageKeyItems, JSON.stringify(this.items));
+      localStorage.setItem(this.storageKeyItems, JSON.stringify(this.items));
       this.setFilter();
     },
     addFilter() {

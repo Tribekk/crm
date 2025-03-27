@@ -99,6 +99,7 @@
 import DateRange from "@app/components/_ui/DateRange.vue";
 import {mapGetters} from "vuex";
 import TaskService from "@/js/api/Tasks/TaskService";
+import {hasStorage, objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "TaskFilter",
@@ -140,10 +141,10 @@ export default {
     }),
   },
   mounted() {
-    if (localStorage.getItem('crm.tasks.task-filter')) {
+    if (hasStorage('crm.tasks.task-filter')) {
       this.filter = {
         ...this.filter,
-        ...JSON.parse(localStorage.getItem('crm.tasks.task-filter'))
+        ...objectStorage('crm.tasks.task-filter', {})
       }
       this.onChange();
     }

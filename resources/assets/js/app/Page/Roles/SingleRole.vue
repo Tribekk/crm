@@ -61,6 +61,7 @@
 
 import ReturnRoute from "@app/components/ReturnRoute.vue";
 import ApiPermissionService from "@/js/api/PermissionService";
+import {storage} from "@/js/api/utils/storage";
 
 export default {
   name: 'SingleRole',
@@ -97,7 +98,7 @@ export default {
     },
     async loadPermissions() {
       this.permissionSections = await ApiPermissionService.getPermissionList()
-      this.currentSection = localStorage.getItem('singleRole.currentSection') ?? null;
+      this.currentSection = storage('singleRole.currentSection', null);
       if (!this.currentSection || !Object.keys(this.permissionSections).includes(this.currentSection)) {
         this.currentSection = Object.keys(this.permissionSections)[0] ?? null;
       }

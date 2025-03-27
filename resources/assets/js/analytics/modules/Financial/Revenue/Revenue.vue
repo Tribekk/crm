@@ -29,14 +29,13 @@ import moment from "moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
+import {objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "Revenue",
   components: {EmptyResult, MonthAndYearFilter, RevenueTable},
   data() {
-    const sort = localStorage.getItem('analytics.revenue.sort')
-      ? JSON.parse(localStorage.getItem('analytics.revenue.sort'))
-      : { column: null, direction: null };
+    const sort = objectStorage('analytics.revenue.sort', { column: null, direction: null })
     return {
       sort,
       filter: {},

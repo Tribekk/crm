@@ -91,6 +91,7 @@ import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
+import {integerStorage} from "@/js/api/utils/storage";
 
 export default {
   name: 'Roles',
@@ -114,15 +115,8 @@ export default {
     LineLoader
   },
   mounted() {
-    if (localStorage.getItem('roles.page')) {
-      this.page = parseInt(localStorage.getItem('roles.page'), 10);
-    }
-    if (localStorage.getItem('roles.limit')) {
-      this.limit = parseInt(localStorage.getItem('roles.limit'), 10);
-    }
-    // if (localStorage.getItem('roles.searchFilter')) {
-    //   this.searchFilter = localStorage.getItem('roles.searchFilter');
-    // }
+    this.page = integerStorage('roles.page', this.page)
+    this.limit = integerStorage('roles.limit', this.limit)
     this.reload();
   },
   computed: {

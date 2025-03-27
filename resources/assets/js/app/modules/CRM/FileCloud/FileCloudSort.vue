@@ -32,6 +32,7 @@
 <script>
 
 import {mapGetters, mapMutations} from "vuex";
+import {hasStorage, objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "FileCloudSort",
@@ -84,12 +85,13 @@ export default {
     };
   },
   mounted() {
-    if (localStorage.getItem('file-cloud.sort')) {
-      const sort = JSON.parse(localStorage.getItem('file-cloud.sort'));
-      this.setSortBy(sort.sortBy);
-      this.setSortDirection(sort.direction);
-      this.$emit('change');
+    if (!hasStorage('file-cloud.sort')) {
+      return
     }
+    const sort = objectStorage('file-cloud.sort');
+    this.setSortBy(sort.sortBy);
+    this.setSortDirection(sort.direction);
+    this.$emit('change');
   },
 }
 </script>

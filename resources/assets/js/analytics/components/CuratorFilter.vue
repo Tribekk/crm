@@ -16,6 +16,7 @@
 
 import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 import ApiUserService from "@/js/api/UserService";
+import {objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "CuratorFilter",
@@ -42,9 +43,7 @@ export default {
       this.emit()
     },
     loadFilter() {
-      const users = localStorage.getItem('analytics.filter.curators')
-        ? JSON.parse(localStorage.getItem('analytics.filter.curators'))
-        : this.users;
+      const users = objectStorage('analytics.filter.curators', this.users)
       this.users = users.filter(item => !!this.options.find(o => o.value === item.value))
       this.emit()
     },

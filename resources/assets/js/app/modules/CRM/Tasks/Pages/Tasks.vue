@@ -32,6 +32,7 @@ import List from "@app/modules/CRM/Tasks/Pages/List";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth/CalendarMonth.vue";
 import Dashboard from "@app/modules/CRM/Tasks/Pages/Dashboard/Dashboard.vue";
+import {storage} from "@/js/api/utils/storage";
 
 export default {
   name: "Tasks",
@@ -79,7 +80,7 @@ export default {
     if (this.query.view ?? null) {
       this.fillViewType(this.query.view)
     } else {
-      this.fillViewType(localStorage.getItem('crm.tasks.view') ?? 'table')
+      this.fillViewType(storage('crm.tasks.view', 'table'))
     }
     await this.loadTypes()
   },

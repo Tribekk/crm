@@ -89,6 +89,7 @@ import {format, parseISO} from "date-fns";
 import {priceFilter} from "@/js/api/filters/filters";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
+import {objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: 'CompanyEvents',
@@ -144,9 +145,7 @@ export default {
     },
   },
   created() {
-    if (localStorage.getItem('broker.company.events.filter')) {
-      this.filter = JSON.parse(localStorage.getItem('broker.company.events.filter'));
-    }
+    this.filter = objectStorage('broker.company.events.filter', this.filter);
   },
   filters: {
     priceFilter,

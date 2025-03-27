@@ -16,6 +16,7 @@
 
 import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 import {DealProfileType} from "@app/modules/CRM/Enum/EnumList";
+import {objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "ProfileTypeFilter",
@@ -35,9 +36,7 @@ export default {
       this.emit()
     },
     loadFilter() {
-      const items = localStorage.getItem('analytics.filter.profile-type')
-        ? JSON.parse(localStorage.getItem('analytics.filter.profile-type'))
-        : this.items;
+      const items = objectStorage('analytics.filter.profile-type', this.items)
       this.items = items.filter(item => !!this.options.find(o => o.value === item.value))
       this.emit()
     },

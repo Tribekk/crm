@@ -16,6 +16,7 @@
 import moment from "moment/moment";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import DateAwesomeRange from "@/js/api/components/DateAwesomeRange.vue";
+import {objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "PeriodFilter",
@@ -38,9 +39,7 @@ export default {
       this.emit()
     },
     loadFilter() {
-      const period = localStorage.getItem('analytics.filter.period')
-        ? JSON.parse(localStorage.getItem('analytics.filter.period'))
-        : this.period;
+      const period = objectStorage('analytics.filter.period', this.period)
       this.period = {
         from: period.from ?? this.period.from,
         to: period.to ?? this.period.to,

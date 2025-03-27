@@ -136,7 +136,7 @@ import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import ApiUserService from "@/js/api/UserService";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
-import {getInteger} from "@app/util/storage";
+import {booleanStorage, integerStorage, objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "DealsTable",
@@ -314,14 +314,10 @@ export default {
     }
   },
   async mounted() {
-    this.page = getInteger('crm.deals.page', this.page)
-    this.page = getInteger('crm.deals.perPage', this.perPage)
-    if (localStorage.getItem('crm.deals.createdAtFilter')) {
-      this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
-    }
-    if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
-      this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
-    }
+    this.page = integerStorage('crm.deals.page', this.page)
+    this.page = integerStorage('crm.deals.perPage', this.perPage)
+    this.createdAtFilter = objectStorage('crm.deals.createdAtFilter', this.createdAtFilter)
+    this.onlyMyDealsFilter = booleanStorage('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter)
     await this.loadStates();
     await this.loadAssignableUsers();
     await this.loadDepartments();

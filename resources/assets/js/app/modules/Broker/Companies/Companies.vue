@@ -114,7 +114,7 @@ import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
-import {getInteger} from "@app/util/storage";
+import {integerStorage, storage} from "@/js/api/utils/storage";
 
 export default {
   name: 'Companies',
@@ -221,8 +221,8 @@ export default {
     };
   },
   created() {
-    this.cursor = localStorage.getItem('broker.companies.cursor') ?? this.cursor;
-    this.perPage = getInteger('broker.companies.perPage', 50)
+    this.cursor = storage('broker.companies.cursor', this.cursor);
+    this.perPage = integerStorage('broker.companies.perPage', 50)
   },
   methods: {
     async getCompanies() {

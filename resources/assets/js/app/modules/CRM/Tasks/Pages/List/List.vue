@@ -77,7 +77,7 @@ import {TaskStatus} from "@/js/api/Enums/EnumList";
 import moment from "moment/moment";
 import {dateTimeFilter, moreTextFilter, priceFilter, timeDeviation} from "@/js/api/filters/filters";
 import TaskStatusBadge from "@app/modules/CRM/_components/TaskStatusBadge.vue";
-import {getInteger} from "@app/util/storage";
+import {integerStorage} from "@/js/api/utils/storage";
 import TaskFilter from "@app/modules/CRM/Tasks/Pages/_components/TaskFilter.vue";
 import _ from "lodash";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
@@ -286,8 +286,8 @@ export default {
   async mounted() {
     await this.loadUsers()
     this.filterSetByQuery();
-    this.fillItemsPerPage(getInteger('crm.tasks.perPage', this.pagination.itemsPerPage))
-    this.fillPage(getInteger('crm.tasks.page', this.pagination.page))
+    this.fillItemsPerPage(integerStorage('crm.tasks.perPage', this.pagination.itemsPerPage))
+    this.fillPage(integerStorage('crm.tasks.page', this.pagination.page))
     await this.debounced();
   },
   methods: {

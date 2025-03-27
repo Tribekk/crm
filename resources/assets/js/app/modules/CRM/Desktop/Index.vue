@@ -59,6 +59,7 @@ import AnalystWorkload from "@app/modules/CRM/Desktop/Widgets/AnalystWorkload.vu
 import CompletedToday from "@app/modules/CRM/Desktop/Widgets/CompletedToday.vue";
 import TasksWithErrors from "@app/modules/CRM/Desktop/Widgets/TasksWithErrors.vue";
 import TasksPlanFact from "@app/modules/CRM/Desktop/Widgets/TasksPlanFact.vue";
+import {objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "Index",
@@ -101,9 +102,7 @@ export default {
     }
   },
   mounted() {
-    if (localStorage.getItem('crm.desktop.filter')) {
-      this.filter = JSON.parse(localStorage.getItem('crm.desktop.filter'));
-    }
+    this.filter = objectStorage('crm.desktop.filter', this.filter)
     this.refresh();
   },
   methods: {

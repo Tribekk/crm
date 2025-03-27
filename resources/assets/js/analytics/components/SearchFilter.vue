@@ -12,6 +12,8 @@
 
 <script>
 
+import {storage} from "@/js/api/utils/storage";
+
 export default {
   name: "SearchFilter",
   props: {
@@ -34,7 +36,7 @@ export default {
       this.emit()
     },
     loadFilter() {
-      this.search = localStorage.getItem('analytics.filter.search') ?? null
+      this.search = storage('analytics.filter.search', null)
       this.emit()
     },
     emit() {

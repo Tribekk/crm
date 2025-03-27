@@ -216,7 +216,7 @@ import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPaginat
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import {mapGetters} from "vuex";
 import {DealProductType} from "@app/modules/CRM/Enum/EnumList";
-import {getInteger} from "@app/util/storage";
+import {integerStorage, objectStorage, storage} from "@/js/api/utils/storage";
 
 export default {
   name: 'Winners',
@@ -427,11 +427,9 @@ export default {
     },
   },
   created() {
-    this.cursor = localStorage.getItem('broker.winners.cursor') ?? this.cursor;
-    this.perPage = getInteger('broker.winners.perPage', this.perPage)
-    if (localStorage.getItem('broker.winners.sort')) {
-      this.sort = JSON.parse(localStorage.getItem('broker.winners.sort'));
-    }
+    this.cursor = storage('broker.winners.cursor', this.cursor);
+    this.perPage = integerStorage('broker.winners.perPage', this.perPage)
+    this.sort = objectStorage('broker.winners.sort', this.sort);
   },
   methods: {
     async getWinners() {

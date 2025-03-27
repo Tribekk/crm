@@ -87,6 +87,7 @@ import _ from "lodash";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
+import {booleanStorage, objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: 'DealsBoard',
@@ -220,12 +221,8 @@ export default {
       localStorage.removeItem('crm.deals.searchFilter');
     },
     init() {
-      if (localStorage.getItem('crm.deals.createdAtFilter')) {
-        this.createdAtFilter = JSON.parse(localStorage.getItem('crm.deals.createdAtFilter'));
-      }
-      if (localStorage.getItem('crm.deals.onlyMyDealsFilter')) {
-        this.onlyMyDealsFilter = localStorage.getItem('crm.deals.onlyMyDealsFilter') === 'true';
-      }
+      this.createdAtFilter = objectStorage('crm.deals.createdAtFilter', this.createdAtFilter)
+      this.onlyMyDealsFilter = booleanStorage('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter)
       this.reload();
     },
     openDeal(dealId) {

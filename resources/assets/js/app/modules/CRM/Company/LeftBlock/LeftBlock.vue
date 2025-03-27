@@ -57,6 +57,7 @@ import YoSelect from "@/js/api/components/YoSelect.vue";
 import {mapGetters} from "vuex";
 import MainSection from "@app/modules/CRM/Company/LeftBlock/MainSection.vue";
 import DealsSection from "@app/modules/CRM/Company/LeftBlock/DealsSection.vue";
+import {storage} from "@/js/api/utils/storage";
 
 export default {
   name: "LeftBlock",
@@ -69,7 +70,7 @@ export default {
   },
   data() {
     return {
-      section: localStorage.getItem('crm.company.info-block') ?? 'main',
+      section: storage('crm.company.info-block', 'main'),
     };
   },
   computed: {

@@ -32,7 +32,7 @@ export default {
     },
   },
   async mounted() {
-    const view = localStorage.getItem('ui.view-style') ?? this.includes[0];
+    const view = storage('ui.view-style', this.includes[0]);
     if (view !== this.value) {
       this.update(view);
     }

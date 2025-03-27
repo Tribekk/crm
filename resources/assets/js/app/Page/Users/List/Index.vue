@@ -145,6 +145,7 @@ import tableFilterMixin from "@app/mixins/table-filter";
 import ApiPermissionService from "@/js/api/PermissionService";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
+import {hasStorage, objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: 'Index',
@@ -178,10 +179,10 @@ export default {
     },
   },
   async created() {
-    if (localStorage.getItem('users.filter')) {
+    if (hasStorage('users.filter')) {
       this.filter = {
         ...this.filter,
-        ...JSON.parse(localStorage.getItem('users.filter'))
+        ...objectStorage('users.filter', {})
       }
     }
     this.blockWatcher = true;

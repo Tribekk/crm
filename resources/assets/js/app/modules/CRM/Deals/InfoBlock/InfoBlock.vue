@@ -114,6 +114,7 @@ import DealSection from "@app/modules/CRM/Deals/InfoBlock/DealSection.vue";
 import StatisticsSection from "@app/modules/CRM/Deals/InfoBlock/StatisticsSection.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import RelatedDealSection from "@app/modules/CRM/Deals/InfoBlock/RelatedDealSection.vue";
+import {hasStorage, storage} from "@/js/api/utils/storage";
 
 export default {
   name: "InfoBlock",
@@ -212,10 +213,9 @@ export default {
   },
   async created() {
     this.state = this.deal.state;
-    if (!this.isNewDeal && localStorage.getItem('crm.deals.info-block')) {
-      this.section = (this.sections[localStorage.getItem('crm.deals.info-block')].isShow ?? true)
-        ? localStorage.getItem('crm.deals.info-block')
-        : 'main';
+    if (!this.isNewDeal) {
+      const sectionName = storage('crm.deals.info-block', 'main')
+      this.section = (this.sections[sectionName].isShow ?? true) ? sectionName : 'main';
     }
     await this.loadAssignableUsers();
     await this.loadBoards();

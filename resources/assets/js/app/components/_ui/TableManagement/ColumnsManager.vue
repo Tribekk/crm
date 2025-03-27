@@ -34,6 +34,7 @@ import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import DateRange from "@app/components/_ui/DateRange.vue";
+import {objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: 'ColumnsManager',
@@ -68,11 +69,7 @@ export default {
     };
   },
   created() {
-    let items = this.default;
-    if (localStorage.getItem(this.storageKeyItems)) {
-      items = JSON.parse(localStorage.getItem(this.storageKeyItems));
-    }
-    this.items = items;
+    this.items = objectStorage(this.storageKeyItems, this.default);
     this.set();
   },
   computed: {

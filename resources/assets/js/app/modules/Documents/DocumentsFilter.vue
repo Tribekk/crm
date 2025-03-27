@@ -54,6 +54,7 @@
 
 import DateRange from "@app/components/_ui/DateRange.vue";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
+import {objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "DocumentsFilter",
@@ -78,11 +79,9 @@ export default {
   },
   async mounted() {
     await this.loadOrganizations();
-    if (!!localStorage.getItem('documents.filter')) {
-      this.filter = {
-        ...this.filter,
-        ...JSON.parse(localStorage.getItem('documents.filter'))
-      }
+    this.filter = {
+      ...this.filter,
+      ...objectStorage('documents.filter', {})
     }
   },
   methods: {

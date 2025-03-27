@@ -143,7 +143,7 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
-import {getInteger} from "@app/util/storage";
+import {booleanStorage, integerStorage, objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "Companies",
@@ -182,15 +182,11 @@ export default {
     dateTimeFilter
   },
   async mounted() {
-    this.page = getInteger('crm.companies.page', this.page)
-    this.perPage = getInteger('crm.companies.perPage', this.perPage)
-    if (localStorage.getItem('crm.companies.sort')) {
-      this.sort = JSON.parse(localStorage.getItem('crm.companies.sort'));
-    }
+    this.page = integerStorage('crm.companies.page', this.page)
+    this.perPage = integerStorage('crm.companies.perPage', this.perPage)
+    this.sort = objectStorage('crm.companies.sort', this.sort)
     this.searchFilter = this.query.search ?? null;
-    if (localStorage.getItem('crm.companies.onlyMyCompaniesFilter')) {
-      this.onlyMyCompaniesFilter = localStorage.getItem('crm.companies.onlyMyCompaniesFilter') === 'true';
-    }
+    this.onlyMyCompaniesFilter = booleanStorage('crm.companies.onlyMyCompaniesFilter', this.onlyMyCompaniesFilter)
     await this.loadCompanies()
   },
   computed: {

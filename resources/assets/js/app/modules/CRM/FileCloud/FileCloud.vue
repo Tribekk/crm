@@ -57,6 +57,7 @@ import DepartmentDirectory from "@app/modules/CRM/FileCloud/DepartmentDirectory.
 import UserDirectory from "@app/modules/CRM/FileCloud/UserDirectory.vue";
 import CompanyDirectory from "@app/modules/CRM/FileCloud/CompanyDirectory.vue";
 import FileCloudSort from "@app/modules/CRM/FileCloud/FileCloudSort.vue";
+import {hasStorage, objectStorage} from "@/js/api/utils/storage";
 
 export default {
   name: "FileCloud",
@@ -181,17 +182,17 @@ export default {
       this.uploadFiles(e.dataTransfer.files);
     },
     restoreStorage() {
-      if (localStorage.getItem('file-cloud.department')) {
-        this.setDepartment(JSON.parse(localStorage.getItem('file-cloud.department')))
+      if (hasStorage('file-cloud.department')) {
+        this.setDepartment(objectStorage('file-cloud.department'))
       }
-      if (localStorage.getItem('file-cloud.user')) {
-        this.setUser(JSON.parse(localStorage.getItem('file-cloud.user')))
+      if (hasStorage('file-cloud.user')) {
+        this.setUser(objectStorage('file-cloud.user'))
       }
-      if (localStorage.getItem('file-cloud.company')) {
-        this.setCompany(JSON.parse(localStorage.getItem('file-cloud.company')))
+      if (hasStorage('file-cloud.company')) {
+        this.setCompany(objectStorage('file-cloud.company'))
       }
-      if (localStorage.getItem('file-cloud.folder')) {
-        this.setFolder(JSON.parse(localStorage.getItem('file-cloud.folder')))
+      if (hasStorage('file-cloud.folder')) {
+        this.setFolder(objectStorage('file-cloud.folder'))
       }
     },
     setStorage() {

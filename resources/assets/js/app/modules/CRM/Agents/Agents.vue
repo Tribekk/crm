@@ -91,7 +91,7 @@
 import _ from 'lodash';
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
-import {getInteger, getObject} from "@app/util/storage";
+import {integerStorage, objectStorage} from "@/js/api/utils/storage";
 import ApiAgentService from "@/js/api/AgentService";
 import ThSort from "@/js/api/components/Table/ThSort.vue";
 import {dateFormat} from "@/js/api/filters/filters";
@@ -127,10 +127,10 @@ export default {
     YoPagination,
   },
   async mounted() {
-    this.page = getInteger('crm.agents.page', this.page)
-    this.perPage = getInteger('crm.agents.perPage', this.perPage)
-    this.sort = getObject('crm.agents.sort', this.sort)
-    this.filter = getObject('crm.agents.filter', this.filter)
+    this.page = integerStorage('crm.agents.page', this.page)
+    this.perPage = integerStorage('crm.agents.perPage', this.perPage)
+    this.sort = objectStorage('crm.agents.sort', this.sort)
+    this.filter = objectStorage('crm.agents.filter', this.filter)
     await this.loadAgents()
   },
   methods: {

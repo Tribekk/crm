@@ -327,10 +327,12 @@ export default {
         return;
       }
       this.smartFilter = { ...value };
-      this.fillFilter({...this.taskFilter, ...value})
+      this.fillFilter({...value, ...this.taskFilter})
       this.pagination.page = 1;
       remember('crm.tasks.page', this.pagination.page)
       this.debounced();
+      console.log('filterChange')
+      console.log({...value, ...this.taskFilter})
     },
     taskFilterChange(value) {
       if (JSON.stringify({...value}) === JSON.stringify(this.taskFilter)) {
@@ -341,6 +343,8 @@ export default {
       this.pagination.page = 1;
       remember('crm.tasks.page', this.pagination.page)
       this.debounced();
+      console.log('taskFilterChange')
+      console.log({...this.smartFilter, ...value})
     },
     clearFilter() {
       this.$refs.taskFilter.clearFilter()
@@ -349,19 +353,8 @@ export default {
     filterSetByQuery() {
       if (Object.values(this.query).length === 0) return false;
       this.page = 1;
-      const hasQueryFilter = this.$refs.taskTableManagement.queryFilter(this.query)
-      if (hasQueryFilter) {
-        this.$refs.taskFilter.clearFilter()
-      }
-      if (!!this.query.search) {
-        this.$refs.taskFilter.searchSet(this.query.search)
-      }
-      if (!!this.query.from || !!this.query.to) {
-        this.$refs.taskFilter.createdAtSet({
-          from: this.query.from ?? null,
-          to: this.query.to ?? null,
-        })
-      }
+      this.$refs.taskTableManagement.queryFilter(this.query)
+      this.$refs.taskFilter.queryFilter(this.query)
     },
     timeDeviation(seconds) {
       return timeDeviation(seconds)

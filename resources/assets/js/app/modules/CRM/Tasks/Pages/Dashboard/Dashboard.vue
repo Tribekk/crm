@@ -213,19 +213,8 @@ export default {
     },
     filterSetByQuery() {
       if (Object.values(this.query).length === 0) return false;
-      const hasQueryFilter = this.$refs.taskTableManagement.queryFilter(this.query)
-      if (hasQueryFilter) {
-        this.$refs.taskFilter.clearFilter()
-      }
-      if (!!this.query.search) {
-        this.$refs.taskFilter.searchSet(this.query.search)
-      }
-      if (!!this.query.from || !!this.query.to) {
-        this.$refs.taskFilter.createdAtSet({
-          from: this.query.from ?? null,
-          to: this.query.to ?? null,
-        })
-      }
+      this.$refs.taskTableManagement.queryFilter(this.query)
+      this.$refs.taskFilter.queryFilter(this.query)
     },
     timeDeviation(seconds) {
       return timeDeviation(seconds)

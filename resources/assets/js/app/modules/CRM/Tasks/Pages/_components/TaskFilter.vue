@@ -165,14 +165,6 @@ export default {
       this.filter = {...this.filter, search: null}
       this.onChange()
     },
-    searchSet(search) {
-      this.filter = {...this.filter, search}
-      this.onChange()
-    },
-    createdAtSet(createdAt) {
-      this.filter = {...this.filter, createdAt}
-      this.onChange()
-    },
     onChangeIsActiveFilter() {
       this.filter = {...this.filter, isActive: !this.filter.isActive}
       if (this.filter.isActive) {
@@ -223,6 +215,25 @@ export default {
           from: null,
           to: null,
         },
+      }
+      this.onChange()
+    },
+    queryFilter(query) {
+      if (!!query.search) {
+        this.filter = {...this.filter, search: query.search}
+      }
+      if (!!query.from || !!query.to) {
+        this.filter = {...this.filter, createdAt: {
+            from: query.from ?? null,
+            to: query.to ?? null,
+          }}
+      }
+      if (!!query.finishDate) {
+        const options = query.finishDate.split(';');
+        this.filter = {...this.filter, finishDate: {
+            from: options[0] ?? null,
+            to: options[1] ?? null,
+          }}
       }
       this.onChange()
     },

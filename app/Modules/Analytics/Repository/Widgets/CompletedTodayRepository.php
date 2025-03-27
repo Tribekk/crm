@@ -39,7 +39,6 @@ readonly class CompletedTodayRepository
                             SUM(task_times.counted) AS time_spent_in_seconds
                         FROM tasks
                         LEFT JOIN task_times ON task_times.task_id = tasks.id
-                        WHERE status != 'FINISHED'
                         GROUP BY responsible_id, responsible_curator_id
                     )
                     SELECT

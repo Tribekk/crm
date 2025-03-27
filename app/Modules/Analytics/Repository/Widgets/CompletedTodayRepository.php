@@ -38,9 +38,9 @@ readonly class CompletedTodayRepository
                             responsible_curator_id,
                             SUM(task_times.counted) AS time_spent_in_seconds
                         FROM tasks
+                        LEFT JOIN task_times ON task_times.task_id = tasks.id
                         WHERE tasks.created_at >= :from
                           AND tasks.created_at <= :to
-                        LEFT JOIN task_times ON task_times.task_id = tasks.id
                         GROUP BY responsible_id, responsible_curator_id
                     )
                     SELECT

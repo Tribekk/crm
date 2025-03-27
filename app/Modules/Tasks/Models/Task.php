@@ -217,7 +217,7 @@ class Task extends Model implements HistoryRecordInterface
 
     public function getWorkInSeconds()
     {
-        return $this->workLogs->map(function (TaskPauseLog $log) {
+        return $this->workLogs->map(function (TaskWorkLog $log) {
             return $log->finished_at
                 ? $log->finished_at->diffInSeconds($log->started_at)
                 : Carbon::now()->diffInSeconds($log->started_at);

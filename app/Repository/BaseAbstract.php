@@ -57,4 +57,14 @@ abstract class BaseAbstract
             return false;
         }
     }
+
+    public function deleteById(string $id): bool
+    {
+        try {
+            $model = $this->model->find($id);
+            return $model && $this->delete($model);
+        } catch (\Exception $exception) {
+            return false;
+        }
+    }
 }

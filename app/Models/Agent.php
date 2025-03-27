@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Collection;
+use App\Models\Traits\Contactable;
 
 /**
  * @property string      $id                                ИД
@@ -23,10 +24,12 @@ use Illuminate\Support\Collection;
  *
  * @property-read Entity $entity                            Организация агента
  * @property-read Collection<CrmDeal> $deals                Сделки
+ * @property-read Collection<Contact> $contacts             Контакты
  */
 class Agent extends Model
 {
     use HasFactory, HasUuids;
+    use Contactable;
 
     public function entity(): HasOne
     {

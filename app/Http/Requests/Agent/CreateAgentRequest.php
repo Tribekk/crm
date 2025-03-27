@@ -2,12 +2,14 @@
 
 namespace App\Http\Requests\Agent;
 
+use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
+use App\Models\Agent;
 use App\Repository\Agent\Dto\AgentDto;
-use App\Repository\Organization\Dto\OrganizationDto;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Collection;
 
 /**
  * Class CreateAgentRequest
@@ -18,6 +20,7 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read   string|null $middle_name
  * @property-read   string|null $birth_date
  * @property-read   array       $entity
+ * @property-read   array       $contacts
  *
  * @package App\Http\Requests\Agent
  *
@@ -46,6 +49,11 @@ class CreateAgentRequest extends FormRequest
             'entity.contact_email' => ['nullable', 'string'],
             'entity.contact_phone' => ['nullable', 'string'],
             'entity.contact_site' => ['nullable', 'string'],
+            'contacts' => ['nullable', 'array'],
+            'contacts.*.id' => ['nullable', 'string'],
+            'contacts.*.fio' => ['nullable', 'string'],
+            'contacts.*.phone' => ['nullable', 'string'],
+            'contacts.*.removable' => ['nullable', 'boolean'],
         ];
     }
 
@@ -76,5 +84,20 @@ class CreateAgentRequest extends FormRequest
         $dto->bankAccountNumber = $this->entity['bank_account_number'] ?? null;
         $dto->bankCorrespondentAccount = $this->entity['bank_correspondent_account'] ?? null;
         return $dto;
+    }
+
+    public function toContactDtoCollection(): Collection
+    {
+        $contacts = new Collection();
+        foreach (($this->contacts ?? []) as $contact) {
+            $dto = new ContactDto();
+            $dto->id = $contact['id'] ?? null;
+            $dto->fio = $contact['fio'] ?? null;
+            $dto->phone = $contact['phone'] ?? null;
+            $dto->email = $contact['email'] ?? null;
+            $dto->removable = $contact['removable'] ?? false;
+            $contacts->push($dto);
+        }
+        return $contacts;
     }
 }

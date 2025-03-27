@@ -10,6 +10,7 @@ use App\Http\Requests\Agent\UpdateAgentRequest;
 use App\Jobs\EntityFullData\OrganizationFullData;
 use App\Models\Agent;
 use App\Repository\Agent\AgentRepository;
+use App\Repository\Contact\ContactRepository;
 use App\Repository\Entity\EntityRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -18,7 +19,8 @@ readonly class AgentService
 {
     public function __construct(
         private AgentRepository  $repository,
-        private EntityRepository $entityRepository
+        private EntityRepository $entityRepository,
+        private ContactRepository $contactRepository
     )
     {
     }
@@ -44,7 +46,9 @@ readonly class AgentService
         OrganizationFullData::dispatch($entity);
         $dto = $request->toAgentDto();
         $dto->entity_id = $entity->id;
-        return $this->repository->create($dto);
+        $agent = $this->repository->create($dto);
+        $this->contactRepository->sync(Agent::class, $agent->id, $request->toContactDtoCollection());
+        return $agent;
     }
 
     /**
@@ -57,6 +61,8 @@ readonly class AgentService
     {
         $this->entityRepository->update($agent->entity, $request->toEntityDto());
         OrganizationFullData::dispatch($agent->entity);
-        return $this->repository->update($agent, $request->toAgentDto());
+        $agent = $this->repository->update($agent, $request->toAgentDto());
+        $this->contactRepository->sync(Agent::class, $agent->id, $request->toContactDtoCollection());
+        return $agent;
     }
 }

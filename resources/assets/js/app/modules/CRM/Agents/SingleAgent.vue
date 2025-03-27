@@ -240,6 +240,62 @@
       </div>
     </div>
 
+    <!-- Менеджеры -->
+    <div class="box p-5 mt-5">
+      <div class="border-b mb-4">
+        <div class="text-gray-400">Менеджеры</div>
+      </div>
+      <div v-if="agent.contacts.length === 0" class="alert alert-secondary">
+        Для агента не создано ни одного менеджера.
+        Вы можете <button class="text-underline cursor-pointer" @click="addContact">создать менеджера</button> прям сейчас
+      </div>
+      <div v-for="(contact, i) in agent.contacts" class="row">
+        <div class="col-12 col-md-6 mt-2" :class="{'opacity-25':!!contact.removable}">
+          <div class="form-group">
+            <label>ФИО</label>
+            <input v-model="contact.fio" class="form-control" type="text" :disabled="!!contact.removable">
+          </div>
+        </div>
+        <div class="col-12 col-md-3 mt-2" :class="{'opacity-25':!!contact.removable}">
+          <div class="form-group">
+            <label>Телефон</label>
+            <phone-input v-model="contact.phone"  :disabled="!!contact.removable"/>
+          </div>
+        </div>
+        <div class="col-12 col-md-3 mt-2" :class="{'opacity-25':!!contact.removable}">
+          <div class="form-group">
+            <label>Email</label>
+            <input v-model="contact.email" class="form-control" type="email" :disabled="!!contact.removable">
+          </div>
+        </div>
+        <div class="col-12 text-right text-sm">
+          <button
+            v-if="!!contact.removable"
+            @click="restoreContact(i)"
+            class="text-warning cursor-pointer"
+            v-tooltip="'Восстановить менеджера'"
+          >
+            Восстановить
+          </button>
+          <button
+            v-else
+            @click="removeContact(i)"
+            class="text-danger cursor-pointer"
+            v-tooltip="'Удалить менеджера'"
+          >
+            Удалить
+          </button>
+        </div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-12 text-right">
+          <button class="btn btn-sm" @click="addContact">
+            Добавить менеджера
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div class="mt-5 flex items-center gap-1 justify-end">
       <button @click="update" class="btn btn-primary">
         Сохранить
@@ -265,7 +321,8 @@ export default {
       agent: {
         entity: {
           inn: null
-        }
+        },
+        contacts: [],
       },
       companies: [],
       sourceCompanyId: null,
@@ -310,6 +367,17 @@ export default {
       const response = await ApiAgentService.create(this.agent)
       this.$loader.hide()
       this.$router.push({name: 'agent', params: {id: response.id} })
+    },
+    addContact() {
+      this.agent.contacts.push({})
+    },
+    removeContact(i) {
+      const contact =  { ...this.agent.contacts[i], removable: true };
+      this.agent.contacts.splice(i, 1, contact)
+    },
+    restoreContact(i) {
+      const contact =  { ...this.agent.contacts[i], removable: false };
+      this.agent.contacts.splice(i, 1, contact)
     },
     innUpdate(companies) {
       if (companies.length === 0) return;

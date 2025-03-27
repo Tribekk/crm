@@ -320,7 +320,6 @@ export default {
           director: { },
           ...this.deal.customer
         };
-        console.log(this.deal.customer);
       }
     },
     selectAgent() {

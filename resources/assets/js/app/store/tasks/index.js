@@ -84,11 +84,5 @@ export default {
         commit('fillPagination', response)
       }).finally(() => commit('fillIsTaskListLoading', false))
     },
-    loadTasksGroupByStatus({commit, getters}) {
-      return TaskService.getTasks(state.filter, state.pagination.page, state.pagination.itemsPerPage, state.sort).then(response => {
-        commit('fillTasks', response.items)
-        commit('fillPagination', response)
-      }).finally(() => commit('fillIsTaskListLoading', false))
-    },
   }
 }

@@ -70,9 +70,13 @@ export default {
         return { label: status.title, value: status.id}
       }),
       availableColumns: TaskStatus,
-      debounced: _.debounce(this.reload, 500, {trailing: true}),
+      debounced: _.debounce(() => {
+        if (!this.autoLoad) return
+        this.reload()
+      }, 500, {trailing: true}),
       statusLoading: {},
       TaskStatus,
+      autoLoad: true,
     }
   },
   computed: {
@@ -155,7 +159,13 @@ export default {
   async mounted() {
     await this.loadUsers()
     this.filterSetByQuery();
+    this.autoLoad = true;
     await this.debounced();
+    setInterval(this.debounced, 10000)
+  },
+  destroyed() {
+    debugger
+    this.autoLoad = false;
   },
   methods: {
     async reload() {

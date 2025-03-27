@@ -183,7 +183,6 @@ export default {
     fioChange(i) {
       let founder = { ...this.deal.company.entity.founders[i] };
       let fio = fioSplit(founder.lastName);
-      console.log(fio)
       if (!fio) return;
       founder.lastName = fio.lastName;
       founder.firstName = fio.firstName;

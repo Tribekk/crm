@@ -169,7 +169,6 @@ export default {
   methods: {
     async loadEmployees() {
       await ApiUserService.getGroupByDepartment().then(list => this.employees = list);
-      console.log(this.employees)
       this.departments = this.employees.map(item => {
           return { title: item.department, id: item.department }
       });

@@ -149,7 +149,13 @@ export default {
   },
   async mounted() {
     await this.loadUsers()
+    this.autoLoad = true;
     await this.debounced();
+    setInterval(this.debounced, 10000)
+  },
+  destroyed() {
+    debugger
+    this.autoLoad = false;
   },
   data() {
     return {
@@ -160,7 +166,10 @@ export default {
         curatorsUsers: [],
         weekdays: 'WWW',
       },
-      debounced: _.debounce(this.loadTasks, 500, {trailing: true}),
+      debounced: _.debounce(() => {
+        if (!this.autoLoad) return
+        this.loadTasks()
+      }, 500, {trailing: true}),
     };
   },
   methods: {

@@ -189,8 +189,12 @@ export default {
           }
         },
       },
-      debounced: _.debounce(this.loadTasks, 500, {trailing: true}),
+      debounced: _.debounce(() => {
+        if (!this.autoLoad) return
+        this.loadTasks()
+      }, 500, {trailing: true}),
       TaskStatus,
+      autoLoad: true,
     }
   },
   computed: {
@@ -288,7 +292,13 @@ export default {
     this.filterSetByQuery();
     this.fillItemsPerPage(integerStorage('crm.tasks.perPage', this.pagination.itemsPerPage))
     this.fillPage(integerStorage('crm.tasks.page', this.pagination.page))
+    this.autoLoad = true;
     await this.debounced();
+    setInterval(this.debounced, 60000)
+  },
+  destroyed() {
+    debugger
+    this.autoLoad = false;
   },
   methods: {
     ...mapMutations({
@@ -331,8 +341,6 @@ export default {
       this.pagination.page = 1;
       remember('crm.tasks.page', this.pagination.page)
       this.debounced();
-      console.log('filterChange')
-      console.log({...value, ...this.taskFilter})
     },
     taskFilterChange(value) {
       if (JSON.stringify({...value}) === JSON.stringify(this.taskFilter)) {
@@ -343,8 +351,6 @@ export default {
       this.pagination.page = 1;
       remember('crm.tasks.page', this.pagination.page)
       this.debounced();
-      console.log('taskFilterChange')
-      console.log({...this.smartFilter, ...value})
     },
     clearFilter() {
       this.$refs.taskFilter.clearFilter()

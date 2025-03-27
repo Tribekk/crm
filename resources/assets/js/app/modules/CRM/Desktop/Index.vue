@@ -99,14 +99,21 @@ export default {
         managers: [],
       },
       loading: false,
+      autoLoad: true,
     }
   },
   mounted() {
     this.filter = objectStorage('crm.desktop.filter', this.filter)
-    this.refresh();
+    this.autoLoad = true
+    this.refresh()
+    setInterval(this.refresh, 60000)
+  },
+  destroyed() {
+    this.autoLoad = false;
   },
   methods: {
     async refresh() {
+      if (!this.autoLoad) return
       this.loading = true;
       for (const widget of this.widgets) {
         const component = this.$refs[widget.name][0] ?? null;

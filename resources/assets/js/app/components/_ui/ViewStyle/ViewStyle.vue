@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import {remember} from "@/js/api/utils/storage";
+import {remember, storage} from "@/js/api/utils/storage";
 
 export default {
   name: 'ViewStyle',

@@ -61,7 +61,7 @@
 
 import ReturnRoute from "@app/components/ReturnRoute.vue";
 import ApiPermissionService from "@/js/api/PermissionService";
-import {storage} from "@/js/api/utils/storage";
+import {remember, storage} from "@/js/api/utils/storage";
 
 export default {
   name: 'SingleRole',
@@ -105,7 +105,7 @@ export default {
     },
     setSection(section) {
       this.currentSection = section;
-      localStorage.setItem('singleRole.currentSection', this.currentSection);
+      remember('singleRole.currentSection', this.currentSection);
     },
     async save() {
       if (this.isCreatorRole) {

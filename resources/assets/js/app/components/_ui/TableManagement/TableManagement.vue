@@ -35,7 +35,7 @@
 
 import SmartFilter from "@app/components/_ui/TableManagement/SmartFilter.vue";
 import ColumnsManager from "@app/components/_ui/TableManagement/ColumnsManager.vue";
-import {booleanStorage} from "@/js/api/utils/storage";
+import {booleanStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: 'TableManagement',
@@ -92,11 +92,11 @@ export default {
     },
     toggleShowFilter() {
       this.isShowFilter = !this.isShowFilter;
-      localStorage.setItem(this.storageKeyFilterShow, this.isShowFilter);
+      remember(this.storageKeyFilterShow, this.isShowFilter);
     },
     toggleShowColumns() {
       this.isShowColumns = !this.isShowColumns;
-      localStorage.setItem(this.storageKeyColumnsShow, this.isShowColumns);
+      remember(this.storageKeyColumnsShow, this.isShowColumns);
     },
     filterTypes(type) {
       const used = this.items.filter(item => item.filter !== type).map(item => item.filter);

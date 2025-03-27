@@ -114,7 +114,7 @@ import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
-import {integerStorage, storage} from "@/js/api/utils/storage";
+import {integerStorage, remember, storage} from "@/js/api/utils/storage";
 
 export default {
   name: 'Companies',
@@ -249,7 +249,7 @@ export default {
     cursorChange(value) {
       this.cursor = value;
       this.getCompanies();
-      localStorage.setItem('broker.companies.cursor', value);
+      remember('broker.companies.cursor', value)
     },
     statusFormat(company) {
       switch (company.status) {
@@ -277,7 +277,7 @@ export default {
   watch: {
     perPage() {
       this.getCompanies();
-      localStorage.setItem('broker.companies.perPage', this.perPage);
+      remember('broker.companies.perPage', this.perPage)
     },
   },
 };

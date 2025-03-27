@@ -143,7 +143,7 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
-import {booleanStorage, integerStorage, objectStorage} from "@/js/api/utils/storage";
+import {booleanStorage, forget, integerStorage, objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "Companies",
@@ -212,18 +212,18 @@ export default {
     },
     onlyMyCompaniesFilterChange(value) {
       this.onlyMyCompaniesFilter = !this.onlyMyCompaniesFilter;
-      localStorage.setItem('crm.companies.onlyMyCompaniesFilter', this.onlyMyCompaniesFilter);
+      remember('crm.companies.onlyMyCompaniesFilter', this.onlyMyCompaniesFilter);
       this.loadCompaniesDebounced();
     },
     pageChange(value) {
       this.loadCompaniesDebounced();
-      localStorage.setItem('crm.companies.page', value);
+      remember('crm.companies.page', value);
     },
     perPageChange(value) {
       this.page = 1;
       this.loadCompaniesDebounced();
-      localStorage.setItem('crm.companies.perPage', value);
-      localStorage.setItem('crm.companies.page', this.page);
+      remember('crm.companies.perPage', value);
+      remember('crm.companies.page', this.page);
     },
     filterChange(value) {
       if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
@@ -234,12 +234,12 @@ export default {
       this.loadCompaniesDebounced();
     },
     searchFilterChange() {
-      localStorage.setItem('crm.companies.searchFilter', this.searchFilter);
+      remember('crm.companies.searchFilter', this.searchFilter);
       this.loadCompaniesDebounced();
     },
     searchFilterClear() {
       this.searchFilter = null;
-      localStorage.removeItem('crm.companies.searchFilter');
+      forget('crm.companies.searchFilter');
       this.$router.push({name: 'crm-companies'})
       this.loadCompaniesDebounced();
     },
@@ -251,7 +251,7 @@ export default {
         this.sort.direction = 'desc';
       }
       this.loadCompaniesDebounced();
-      localStorage.setItem('crm.companies.sort', JSON.stringify(this.sort));
+      remember('crm.companies.sort', this.sort)
     },
     getSortClass(key) {
       if (this.sort.column === key) {

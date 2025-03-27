@@ -164,7 +164,7 @@ import {format, parseISO} from "date-fns";
 import {priceFilter} from "@/js/api/filters/filters";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
-import {objectStorage} from "@/js/api/utils/storage";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: 'CompanyLegalCases',
@@ -264,7 +264,7 @@ export default {
     filter: {
       deep: true,
       handler(filter) {
-        localStorage.setItem('broker.company.legal-cases.filter', JSON.stringify(filter));
+        remember('broker.company.legal-cases.filter', filter)
       }
     },
   },

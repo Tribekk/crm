@@ -145,7 +145,7 @@ import tableFilterMixin from "@app/mixins/table-filter";
 import ApiPermissionService from "@/js/api/PermissionService";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
-import {hasStorage, objectStorage} from "@/js/api/utils/storage";
+import {forget, hasStorage, objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: 'Index',
@@ -193,7 +193,7 @@ export default {
   },
   methods: {
     async loadItems() {
-      localStorage.setItem('users.filter', JSON.stringify(this.filter));
+      remember('users.filter', this.filter)
       this.$loader.show()
       const result = await ApiUserService.getList({
         page: this.page,
@@ -236,7 +236,7 @@ export default {
       return Object.values(this.roles).find(item => item.id === role)?.name || 'Не определена';
     },
     clearFilter() {
-      localStorage.removeItem('users.filter');
+      forget('users.filter');
       this.$refs.userFilterBlock.clearFilter();
     },
     async getUserToken(userId) {

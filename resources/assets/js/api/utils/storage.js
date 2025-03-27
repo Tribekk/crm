@@ -1,3 +1,16 @@
+export const remember = (key, value) => {
+  if (typeof value === 'object') {
+    sessionStorage.setItem(key, JSON.stringify(value))
+    localStorage.setItem(key, JSON.stringify(value))
+    return
+  }
+  sessionStorage.setItem(key, value)
+  localStorage.setItem(key, value)
+}
+export const forget = (key) => {
+  sessionStorage.removeItem(key)
+  localStorage.removeItem(key)
+}
 export const hasStorage = (key) => {
   return sessionStorage.getItem(key) || localStorage.getItem(key)
 }

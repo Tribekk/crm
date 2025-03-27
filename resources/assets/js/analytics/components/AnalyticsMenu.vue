@@ -18,6 +18,8 @@
 
 <script>
 
+import {remember} from "@/js/api/utils/storage";
+
 export default {
   name: "AnalyticsMenu",
   props: {
@@ -31,7 +33,7 @@ export default {
       return this.$route.name === name
     },
     go(name) {
-      localStorage.setItem('analytics.name', name)
+      remember('analytics.name', name)
       this.$router.push({name})
     },
   },

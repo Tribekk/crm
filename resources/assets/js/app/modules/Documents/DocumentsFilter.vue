@@ -54,7 +54,7 @@
 
 import DateRange from "@app/components/_ui/DateRange.vue";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
-import {objectStorage} from "@/js/api/utils/storage";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "DocumentsFilter",
@@ -101,7 +101,7 @@ export default {
       deep: true,
       handler() {
         this.$emit('change', this.filter);
-        localStorage.setItem('documents.filter', JSON.stringify(this.filter));
+        remember('documents.filter', this.filter)
       }
     }
   },

@@ -87,7 +87,7 @@ import _ from "lodash";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
-import {booleanStorage, objectStorage} from "@/js/api/utils/storage";
+import {booleanStorage, forget, objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: 'DealsBoard',
@@ -216,9 +216,9 @@ export default {
       this.onlyMyDealsFilter = false;
       this.searchFilter = null;
       this.reload();
-      localStorage.removeItem('crm.deals.createdAtFilter');
-      localStorage.removeItem('crm.deals.onlyMyDealsFilter');
-      localStorage.removeItem('crm.deals.searchFilter');
+      forget('crm.deals.createdAtFilter');
+      forget('crm.deals.onlyMyDealsFilter');
+      forget('crm.deals.searchFilter');
     },
     init() {
       this.createdAtFilter = objectStorage('crm.deals.createdAtFilter', this.createdAtFilter)
@@ -248,25 +248,21 @@ export default {
       })
     },
     createdAtFilterChange(value) {
-      localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));
+      remember('crm.deals.createdAtFilter', value)
       this.debounce();
     },
     onlyMyDealsFilterChange(value) {
       this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
-      localStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
+      remember('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter)
       this.debounce();
     },
-    filterChange() {
-      // localStorage.setItem('crm.deals.searchFilter', this.searchFilter);
-      // this.debounce();
-    },
     searchFilterChange() {
-      localStorage.setItem('crm.deals.searchFilter', this.searchFilter);
+      remember('crm.deals.searchFilter', this.searchFilter);
       this.debounce();
     },
     searchFilterClear() {
       this.searchFilter = null;
-      localStorage.removeItem('crm.deals.searchFilter');
+      forget('crm.deals.searchFilter');
       this.loadDeals();
     },
   },

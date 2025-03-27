@@ -91,7 +91,7 @@
 import _ from 'lodash';
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
-import {integerStorage, objectStorage} from "@/js/api/utils/storage";
+import {integerStorage, objectStorage, remember} from "@/js/api/utils/storage";
 import ApiAgentService from "@/js/api/AgentService";
 import ThSort from "@/js/api/components/Table/ThSort.vue";
 import {dateFormat} from "@/js/api/filters/filters";
@@ -150,7 +150,7 @@ export default {
       this.$loader.hide();
       if (this.page > this.pagination.lastPage) {
         this.page = 1
-        localStorage.setItem('crm.agents.page', this.page)
+        remember('crm.agents.page', this.page)
         await this.loadAgents()
       }
     },
@@ -162,16 +162,16 @@ export default {
     },
     pageChange(value) {
       this.debounced();
-      localStorage.setItem('crm.agents.page', value);
+      remember('crm.agents.page', value);
     },
     perPageChange(value) {
       this.page = 1
       this.debounced()
-      localStorage.setItem('crm.agents.perPage', value)
-      localStorage.setItem('crm.agents.page', this.page)
+      remember('crm.agents.perPage', value)
+      remember('crm.agents.page', this.page)
     },
     searchFilterChange() {
-      localStorage.setItem('crm.agents.page', this.page)
+      remember('crm.agents.page', this.page)
       this.debounced()
     },
     searchFilterClear() {

@@ -216,7 +216,7 @@ import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPaginat
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import {mapGetters} from "vuex";
 import {DealProductType} from "@app/modules/CRM/Enum/EnumList";
-import {integerStorage, objectStorage, storage} from "@/js/api/utils/storage";
+import {integerStorage, objectStorage, remember, storage} from "@/js/api/utils/storage";
 
 export default {
   name: 'Winners',
@@ -456,11 +456,11 @@ export default {
     cursorChange(value) {
       this.cursor = value;
       this.getWinners();
-      localStorage.setItem('broker.winners.cursor', value);
+      remember('broker.winners.cursor', value);
     },
     perPageChange(value) {
       this.getWinners();
-      localStorage.setItem('broker.winners.perPage', value);
+      remember('broker.winners.perPage', value);
     },
     sortByKey(key) {
       if (this.sort.order_by === key) {
@@ -473,7 +473,7 @@ export default {
       this.previous = null;
       this.cursor = null;
       this.getWinners();
-      localStorage.setItem('broker.winners.sort', JSON.stringify(this.sort));
+      remember('broker.winners.sort', this.sort)
     },
     getSortClass(key) {
       if (this.sort.order_by === key) {

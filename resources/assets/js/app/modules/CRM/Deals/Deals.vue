@@ -129,7 +129,7 @@ import moment from "moment";
 import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
-import {booleanStorage, integerStorage, objectStorage} from "@/js/api/utils/storage";
+import {booleanStorage, forget, integerStorage, objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "Deals",
@@ -368,11 +368,11 @@ export default {
       this.itemsPerPage = 10;
       this.$refs.dealsTableManagement.clearFilter();
       this.loadDeals();
-      localStorage.removeItem('crm.deals.createdAtFilter');
-      localStorage.removeItem('crm.deals.onlyMyDealsFilter');
-      localStorage.removeItem('crm.deals.searchFilter');
-      localStorage.removeItem('crm.deals.perPage');
-      localStorage.removeItem('crm.deals.page');
+      forget('crm.deals.createdAtFilter');
+      forget('crm.deals.onlyMyDealsFilter');
+      forget('crm.deals.searchFilter');
+      forget('crm.deals.perPage');
+      forget('crm.deals.page');
     },
     openDeal(lead) {
       this.$router.push({name: 'crm-deal', params: {id: lead.id}})
@@ -422,13 +422,13 @@ export default {
     },
     pageChange(value) {
       this.debounce();
-      localStorage.setItem('crm.deals.page', value);
+      remember('crm.deals.page', value);
     },
     perPageChange(value) {
       this.page = 1;
       this.debounce();
-      localStorage.setItem('crm.deals.perPage', value);
-      localStorage.setItem('crm.deals.page', this.page);
+      remember('crm.deals.perPage', value);
+      remember('crm.deals.page', this.page);
     },
     filterChange(value) {
       if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
@@ -438,22 +438,22 @@ export default {
       this.debounce();
     },
     searchFilterChange() {
-      localStorage.setItem('crm.deals.searchFilter', this.searchFilter);
+      remember('crm.deals.searchFilter', this.searchFilter)
       this.debounce();
     },
     searchFilterClear() {
       this.searchFilter = null;
-      localStorage.removeItem('crm.deals.searchFilter');
+      forget('crm.deals.searchFilter');
       this.$router.push({name: 'crm-deals'})
       this.debounce();
     },
     onlyMyDealsFilterChange(value) {
       this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
-      localStorage.setItem('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
+      remember('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
       this.debounce();
     },
     createdAtFilterChange(value) {
-      localStorage.setItem('crm.deals.createdAtFilter', JSON.stringify(value));
+      remember('crm.deals.createdAtFilter', value)
       this.debounce();
     },
     columnsChange(value) {

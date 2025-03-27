@@ -97,7 +97,7 @@ import ApiPersonnelService from "@/js/api/Personnel/PersonnelService";
 import _ from "lodash";
 import Vue from "vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
-import {integerStorage} from "@/js/api/utils/storage";
+import {integerStorage, remember} from "@/js/api/utils/storage";
 import ContextMenu from "@app/components/_ui/ContextMenu";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ApiListService from "@/js/api/List/ListService";
@@ -295,11 +295,11 @@ export default {
   },
   watch: {
     year() {
-      localStorage.setItem('personnel.timesheet.year', this.year);
+      remember('personnel.timesheet.year', this.year);
       this.loadTimeSheet();
     },
     month() {
-      localStorage.setItem('personnel.timesheet.month', this.month);
+      remember('personnel.timesheet.month', this.month);
       this.loadTimeSheet();
     },
   },

@@ -12,7 +12,7 @@
 
 <script>
 
-import {storage} from "@/js/api/utils/storage";
+import {remember, storage} from "@/js/api/utils/storage";
 
 export default {
   name: "SearchFilter",
@@ -32,7 +32,7 @@ export default {
   },
   methods: {
     input() {
-      localStorage.setItem('analytics.filter.search', this.search);
+      remember('analytics.filter.search', this.search);
       this.emit()
     },
     loadFilter() {

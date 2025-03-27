@@ -32,7 +32,7 @@ import List from "@app/modules/CRM/Tasks/Pages/List";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth/CalendarMonth.vue";
 import Dashboard from "@app/modules/CRM/Tasks/Pages/Dashboard/Dashboard.vue";
-import {storage} from "@/js/api/utils/storage";
+import {remember, storage} from "@/js/api/utils/storage";
 
 export default {
   name: "Tasks",
@@ -99,15 +99,9 @@ export default {
       this.$refs.createTaskModal.show()
     },
     viewStyleChange(v) {
-      localStorage.setItem('crm.tasks.view', v)
+      remember('crm.tasks.view', v)
       this.fillViewType(v)
     }
   },
-  // watch: {
-  //   'query.search': function () {
-  //     this.searchFilter = this.query.search ?? null;
-  //     this.loadTasksDebounced()
-  //   }
-  // },
 }
 </script>

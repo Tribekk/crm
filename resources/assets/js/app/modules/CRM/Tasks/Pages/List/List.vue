@@ -77,7 +77,7 @@ import {TaskStatus} from "@/js/api/Enums/EnumList";
 import moment from "moment/moment";
 import {dateTimeFilter, moreTextFilter, priceFilter, timeDeviation} from "@/js/api/filters/filters";
 import TaskStatusBadge from "@app/modules/CRM/_components/TaskStatusBadge.vue";
-import {integerStorage} from "@/js/api/utils/storage";
+import {integerStorage, remember} from "@/js/api/utils/storage";
 import TaskFilter from "@app/modules/CRM/Tasks/Pages/_components/TaskFilter.vue";
 import _ from "lodash";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
@@ -329,7 +329,7 @@ export default {
       this.smartFilter = { ...value };
       this.fillFilter({...this.taskFilter, ...value})
       this.pagination.page = 1;
-      localStorage.setItem('crm.tasks.page', this.pagination.page)
+      remember('crm.tasks.page', this.pagination.page)
       this.debounced();
     },
     taskFilterChange(value) {
@@ -339,7 +339,7 @@ export default {
       this.taskFilter = { ...value };
       this.fillFilter({...this.smartFilter, ...value})
       this.pagination.page = 1;
-      localStorage.setItem('crm.tasks.page', this.pagination.page)
+      remember('crm.tasks.page', this.pagination.page)
       this.debounced();
     },
     clearFilter() {
@@ -409,22 +409,15 @@ export default {
     },
     pageChange() {
       this.loadTasks()
-      localStorage.setItem('crm.tasks.page', this.pagination.page)
+      remember('crm.tasks.page', this.pagination.page)
     },
     perPageChange(value) {
       this.fillPage(1)
       this.fillItemsPerPage(value)
       this.loadTasks()
-      localStorage.setItem('crm.tasks.perPage', value);
-      localStorage.setItem('crm.tasks.page', this.pagination.page);
+      remember('crm.tasks.perPage', value);
+      remember('crm.tasks.page', this.pagination.page);
     },
-  },
-  watch: {
-    // 'query.search': function () {
-    //   if ("")
-    //   this.searchFilter = this.query.search ?? null;
-    //   this.loadTasksDebounced()
-    // }
   },
 }
 </script>

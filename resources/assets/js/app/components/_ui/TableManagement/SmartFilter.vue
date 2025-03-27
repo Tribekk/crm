@@ -95,7 +95,7 @@ import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import DateRange from "@app/components/_ui/DateRange.vue";
-import {hasStorage, objectStorage} from "@/js/api/utils/storage";
+import {hasStorage, objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: 'SmartFilter',
@@ -171,7 +171,7 @@ export default {
       this.$emit('change', this.filter);
     },
     saveAndSetFilter() {
-      localStorage.setItem(this.storageKeyItems, JSON.stringify(this.items));
+      remember(this.storageKeyItems, this.items)
       this.setFilter();
     },
     addFilter() {

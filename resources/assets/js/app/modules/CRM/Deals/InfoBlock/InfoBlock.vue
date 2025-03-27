@@ -114,7 +114,7 @@ import DealSection from "@app/modules/CRM/Deals/InfoBlock/DealSection.vue";
 import StatisticsSection from "@app/modules/CRM/Deals/InfoBlock/StatisticsSection.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import RelatedDealSection from "@app/modules/CRM/Deals/InfoBlock/RelatedDealSection.vue";
-import {hasStorage, storage} from "@/js/api/utils/storage";
+import {hasStorage, remember, storage} from "@/js/api/utils/storage";
 
 export default {
   name: "InfoBlock",
@@ -309,7 +309,7 @@ export default {
   },
   watch: {
     section(value) {
-      localStorage.setItem('crm.deals.info-block', value);
+      remember('crm.deals.info-block', value)
     },
     isNewDeal: {
       immediate: true,

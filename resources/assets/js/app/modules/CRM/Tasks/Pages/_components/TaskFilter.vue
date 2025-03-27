@@ -99,7 +99,7 @@
 import DateRange from "@app/components/_ui/DateRange.vue";
 import {mapGetters} from "vuex";
 import TaskService from "@/js/api/Tasks/TaskService";
-import {hasStorage, objectStorage} from "@/js/api/utils/storage";
+import {hasStorage, objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "TaskFilter",
@@ -155,7 +155,7 @@ export default {
       TaskService.getCheckTaskCount().then(response => this.checkTaskCount = response)
     },
     onChange() {
-      localStorage.setItem('crm.tasks.task-filter', JSON.stringify(this.filter));
+      remember('crm.tasks.task-filter', this.filter)
       if (!this.showStatus) {
         this.filter = { ...this.filter, isActive: false, isCheck: false, isClosed: false}
       }

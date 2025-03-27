@@ -95,7 +95,7 @@ import ApiPersonnelService from "@/js/api/Personnel/PersonnelService";
 import _ from "lodash";
 import Vue from "vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
-import {integerStorage} from "@/js/api/utils/storage";
+import {integerStorage, remember} from "@/js/api/utils/storage";
 import ApiPositionService from "@/js/api/Directories/PositionService";
 
 export default {
@@ -263,11 +263,11 @@ export default {
   },
   watch: {
     year() {
-      localStorage.setItem('personnel.vacation.year', this.year);
+      remember('personnel.vacation.year', this.year);
       this.loadVacations();
     },
     month() {
-      localStorage.setItem('personnel.vacation.month', this.month);
+      remember('personnel.vacation.month', this.month);
       this.loadVacations();
     },
   },

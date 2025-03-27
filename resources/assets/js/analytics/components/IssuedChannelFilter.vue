@@ -16,7 +16,7 @@
 
 import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 import {DealIssuedChannel} from "@app/modules/CRM/Enum/EnumList";
-import {objectStorage} from "@/js/api/utils/storage";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "IssuedChannelFilter",
@@ -32,7 +32,7 @@ export default {
   },
   methods: {
     selected() {
-      localStorage.setItem('analytics.filter.issued-channel', JSON.stringify(this.items));
+      remember('analytics.filter.issued-channel', this.items)
       this.emit()
     },
     loadFilter() {

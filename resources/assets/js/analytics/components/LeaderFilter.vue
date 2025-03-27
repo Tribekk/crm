@@ -16,7 +16,7 @@
 
 import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 import ApiUserService from "@/js/api/UserService";
-import {objectStorage} from "@/js/api/utils/storage";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "LeaderFilter",
@@ -39,7 +39,7 @@ export default {
       })
     },
     selected() {
-      localStorage.setItem('analytics.filter.leaders', JSON.stringify(this.users));
+      remember('analytics.filter.leaders', this.users)
       this.emit()
     },
     loadFilter() {

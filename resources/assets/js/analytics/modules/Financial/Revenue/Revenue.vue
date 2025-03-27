@@ -29,7 +29,7 @@ import moment from "moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
-import {objectStorage} from "@/js/api/utils/storage";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "Revenue",
@@ -63,7 +63,7 @@ export default {
     },
     sortChange(column, direction) {
       this.sort = { column, direction };
-      localStorage.setItem('analytics.revenue.sort', JSON.stringify(this.sort))
+      remember('analytics.revenue.sort', this.sort)
       this.getData()
     },
     async getData() {

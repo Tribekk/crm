@@ -27,7 +27,7 @@ import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import ConsolidatedBanksTable from "@/js/analytics/modules/Financial/ConsolidatedBanks/ConsolidatedBanksTable.vue";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
-import {objectStorage} from "@/js/api/utils/storage";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "ConsolidatedBanks",
@@ -63,7 +63,7 @@ export default {
     },
     sortChange(column, direction) {
       this.sort = { column, direction };
-      localStorage.setItem('analytics.consolidatedBanks.sort', JSON.stringify(this.sort))
+      remember('analytics.consolidatedBanks.sort', this.sort)
       this.getData()
     },
     async getData() {

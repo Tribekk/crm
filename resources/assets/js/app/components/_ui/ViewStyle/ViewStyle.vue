@@ -19,6 +19,8 @@
 </template>
 
 <script>
+import {remember} from "@/js/api/utils/storage";
+
 export default {
   name: 'ViewStyle',
   props: {
@@ -53,8 +55,8 @@ export default {
       return this.includes.includes(view)
     },
     update(view) {
-      localStorage.setItem('ui.view-style', view);
-      this.$emit('change', view);
+      remember('ui.view-style', view)
+      this.$emit('change', view)
     },
   },
 }

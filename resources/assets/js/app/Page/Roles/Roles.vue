@@ -91,7 +91,7 @@ import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
-import {integerStorage} from "@/js/api/utils/storage";
+import {forget, integerStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: 'Roles',
@@ -155,24 +155,24 @@ export default {
       })
     },
     searchFilterChange() {
-      localStorage.setItem('roles.searchFilter', this.searchFilter);
+      remember('roles.searchFilter', this.searchFilter);
       this.page = 1;
       this.debounce();
     },
     searchFilterClear() {
       this.page = 1;
       this.searchFilter = null;
-      localStorage.removeItem('roles.searchFilter');
+      forget('roles.searchFilter');
       this.debounce();
     },
   },
   watch: {
     page: function () {
-      localStorage.setItem('roles.page', this.page);
+      remember('roles.page', this.page);
       this.debounce();
     },
     limit: function () {
-      localStorage.setItem('roles.limit', this.limit);
+      remember('roles.limit', this.limit);
       this.debounce();
     },
   }

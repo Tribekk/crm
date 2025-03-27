@@ -32,7 +32,7 @@
 <script>
 
 import {mapGetters, mapMutations} from "vuex";
-import {hasStorage, objectStorage} from "@/js/api/utils/storage";
+import {hasStorage, objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "FileCloudSort",
@@ -50,7 +50,7 @@ export default {
       this.sortChange();
     },
     sortChange() {
-      localStorage.setItem('file-cloud.sort', JSON.stringify(this.sort));
+      remember('file-cloud.sort', this.sort)
       this.$emit('change');
       this.$refs.dropdown.hide()
     },

@@ -38,7 +38,7 @@ import LeaderFilter from "@/js/analytics/components/LeaderFilter.vue";
 import _ from "lodash";
 import ProfileTypeFilter from "@/js/analytics/components/ProfileTypeFilter.vue";
 import IssuedChannelFilter from "@/js/analytics/components/IssuedChannelFilter.vue";
-import {objectStorage} from "@/js/api/utils/storage";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "PL",
@@ -77,7 +77,7 @@ export default {
     },
     sortChange(column, direction) {
       this.sort = { column, direction };
-      localStorage.setItem('analytics.pl.sort', JSON.stringify(this.sort))
+      remember('analytics.pl.sort', this.sort)
       this.debounce()
     },
     async getData() {

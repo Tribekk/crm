@@ -57,7 +57,7 @@ import DepartmentDirectory from "@app/modules/CRM/FileCloud/DepartmentDirectory.
 import UserDirectory from "@app/modules/CRM/FileCloud/UserDirectory.vue";
 import CompanyDirectory from "@app/modules/CRM/FileCloud/CompanyDirectory.vue";
 import FileCloudSort from "@app/modules/CRM/FileCloud/FileCloudSort.vue";
-import {hasStorage, objectStorage} from "@/js/api/utils/storage";
+import {hasStorage, objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "FileCloud",
@@ -196,10 +196,10 @@ export default {
       }
     },
     setStorage() {
-      localStorage.setItem('file-cloud.department', JSON.stringify(this.department));
-      localStorage.setItem('file-cloud.user', JSON.stringify(this.user));
-      localStorage.setItem('file-cloud.company', JSON.stringify(this.company));
-      localStorage.setItem('file-cloud.folder', JSON.stringify(this.folder));
+      remember('file-cloud.department', this.department)
+      remember('file-cloud.user', this.user)
+      remember('file-cloud.company', this.company)
+      remember('file-cloud.folder', this.folder)
     },
   },
   watch: {

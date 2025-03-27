@@ -59,7 +59,7 @@ import AnalystWorkload from "@app/modules/CRM/Desktop/Widgets/AnalystWorkload.vu
 import CompletedToday from "@app/modules/CRM/Desktop/Widgets/CompletedToday.vue";
 import TasksWithErrors from "@app/modules/CRM/Desktop/Widgets/TasksWithErrors.vue";
 import TasksPlanFact from "@app/modules/CRM/Desktop/Widgets/TasksPlanFact.vue";
-import {objectStorage} from "@/js/api/utils/storage";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "Index",
@@ -121,7 +121,7 @@ export default {
       return widget.size === 50 ? 'col-span-1' : 'col-span-2';
     },
     filterChange() {
-      localStorage.setItem('crm.desktop.filter', JSON.stringify(this.filter));
+      remember('crm.desktop.filter', this.filter)
       this.refresh();
     },
   },

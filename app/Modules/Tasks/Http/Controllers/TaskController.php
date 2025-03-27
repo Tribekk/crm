@@ -15,11 +15,10 @@ use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
 use App\Modules\Tasks\Http\Requests\GetTaskListRequest;
 use App\Modules\Tasks\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Tasks\Http\Resources\TaskListCollection;
-use App\Modules\Tasks\Http\Resources\TaskRawResource;
+use App\Modules\Tasks\Http\Resources\TaskResource;
 use App\Modules\Tasks\Http\Resources\TasksListCursorResource;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskListRepository;
-use App\Modules\Tasks\Repository\TaskRawRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
@@ -55,12 +54,12 @@ class TaskController extends Controller
         );
     }
 
-    public function show(Task $task, TasksService $service, TaskRawRepository $repository): JsonResponse
+    public function show(Task $task, TasksService $service, TaskRepository $repository): JsonResponse
     {
         /** @var User $user */
         $user = Auth::user();
         $service->markAsViewed($task, $user);
-        return ApiResponse::success(new TaskRawResource($repository->find($task->id)));
+        return ApiResponse::success(new TaskResource($repository->get($task)));
     }
 
     public function getNonViewedTasks(TaskListRepository $repository): JsonResponse
@@ -80,11 +79,10 @@ class TaskController extends Controller
         return ApiResponse::success();
     }
 
-    public function create(CreateTaskRequest $request, TasksService $service, TaskRawRepository $repository): JsonResponse
+    public function create(CreateTaskRequest $request, TasksService $service): JsonResponse
     {
         $task = $service->createTask($request->transform());
-
-        return ApiResponse::success(new TaskRawResource($repository->find($task->id)));
+        return ApiResponse::success(new TaskResource($task));
     }
 
     public function changeResponsible(

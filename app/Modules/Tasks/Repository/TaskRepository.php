@@ -29,6 +29,11 @@ class TaskRepository extends BaseAbstract
         parent::__construct($task);
     }
 
+    public function get(Task $task): Task
+    {
+        return $task->load(['author', 'responsibleUser', 'responsibleCuratorUser', 'type', 'times']);
+    }
+
     public function create(CreateTaskDto $dto, ?Model $model = null): Task
     {
         $task = new Task();

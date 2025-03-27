@@ -2,7 +2,6 @@
 
 namespace App\Modules\Crm\Modules\Company\Http\Controllers;
 
-use App\Core\Http\Resources\ArrayBasedResource;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Crm\Models\CrmCompany;
@@ -18,7 +17,7 @@ use App\Modules\Crm\Modules\Company\Repository\CompanyRepository;
 use App\Modules\Crm\Modules\Company\Service\CompanyService;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
-use App\Modules\Tasks\Repository\TaskRawRepository;
+use App\Modules\Tasks\Http\Resources\TaskResource;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
 use Throwable;
@@ -98,12 +97,10 @@ class CompanyController extends Controller
     public function createTask(
         CrmCompany        $company,
         CreateTaskRequest $request,
-        TasksService      $service,
-        TaskRawRepository $repository
+        TasksService $service
     ): JsonResponse
     {
         $task = $service->createTask($request->transform(), $company);
-
-        return ApiResponse::success(new ArrayBasedResource($repository->find($task->id)));
+        return ApiResponse::success(new TaskResource($task));
     }
 }

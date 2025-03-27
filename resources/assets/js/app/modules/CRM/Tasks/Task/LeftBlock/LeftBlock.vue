@@ -27,8 +27,8 @@
             {{ task.author.fio }}
           </div>
         </div>
-        <div v-if="task.curatorUser.id" class="col-span-1 text-gray-400">Куратор</div>
-        <div v-if="task.curatorUser.id" class="col-span-2">
+        <div v-if="!!task.curatorUser" class="col-span-1 text-gray-400">Куратор</div>
+        <div v-if="!!task.curatorUser" class="col-span-2">
           <div class="inline-text w-full">
             {{ task.curatorUser.fio }}
           </div>

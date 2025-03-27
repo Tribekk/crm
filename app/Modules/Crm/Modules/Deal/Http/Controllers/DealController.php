@@ -2,7 +2,6 @@
 
 namespace App\Modules\Crm\Modules\Deal\Http\Controllers;
 
-use App\Core\Http\Resources\ArrayBasedResource;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Models\File;
@@ -26,7 +25,7 @@ use App\Modules\Crm\Modules\Deal\Service\DealCommissionService;
 use App\Modules\Crm\Modules\Deal\Service\DealMailService;
 use App\Modules\Crm\Modules\Deal\Service\DealService;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
-use App\Modules\Tasks\Repository\TaskRawRepository;
+use App\Modules\Tasks\Http\Resources\TaskResource;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Storage;
@@ -145,12 +144,11 @@ class DealController extends Controller
     public function createTask(
         CrmDeal           $deal,
         CreateTaskRequest $request,
-        TasksService      $service,
-        TaskRawRepository $repository
+        TasksService $service
     ): JsonResponse
     {
         $task = $service->createTask($request->transform(), $deal);
-        return ApiResponse::success(new ArrayBasedResource($repository->find($task->id)));
+        return ApiResponse::success(new TaskResource($task));
     }
 
     public function getAttachments(CrmDeal $deal): JsonResponse

@@ -32,7 +32,7 @@ readonly class AnalystWorkloadRepository
             WHERE tasks.created_at >= :from
                 AND tasks.created_at <= :to
                 AND status != 'FINISHED'
-                AND estimate_in_minutes IS NOT NULL";
+                AND estimate_in_minutes IS NOT NULL ";
 
         if (!empty($filter->getManagers())) {
             $managers = $filter->getImplodeManagers();

@@ -77,7 +77,7 @@ readonly class AnalystWorkloadRepository
                 'id' => $curator->id,
                 'fio' => $curator->fio,
                 'people' => $people,
-                'task_count' => $people->count(),
+                'task_count' => $people->sum('task_count'),
                 'estimate_sum' => $people->sum('estimate_sum'),
                 'estimate_in_hour_sum' => $people->sum('estimate_in_hour_sum'),
             ];

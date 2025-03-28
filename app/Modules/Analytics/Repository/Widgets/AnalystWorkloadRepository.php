@@ -39,7 +39,7 @@ readonly class AnalystWorkloadRepository
             $select .= " AND tasks.responsible_id IN ($managers) ";
         }
 
-        $select .= "ORDER BY planned_finish_date, created_at";
+        $select .= "ORDER BY planned_finish_date, tasks.created_at";
 
         return $this->prepare(
             DB::select($select, [

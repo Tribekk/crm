@@ -146,6 +146,17 @@ export default {
         ...this.filter,
         ...objectStorage('crm.tasks.task-filter', {})
       }
+      if (!this.filter.isClosed) {
+        this.filter = {
+          ...this.filter,
+          finishDate: {from: null, to: null}
+        }
+      } else {
+        this.filter = {
+          ...this.filter,
+          createdAt: {from: null, to: null}
+        }
+      }
       this.onChange();
     }
     this.getCheckTaskCount()
@@ -166,14 +177,14 @@ export default {
       this.onChange()
     },
     onChangeIsActiveFilter() {
-      this.filter = {...this.filter, isActive: !this.filter.isActive}
+      this.filter = {...this.filter, isActive: !this.filter.isActive, finishDate: {from: null, to: null}}
       if (this.filter.isActive) {
         this.filter = {...this.filter, isCheck: false, isClosed: false}
       }
       this.onChange()
     },
     onChangeIsCheckFilter() {
-      this.filter = {...this.filter, isCheck: !this.filter.isCheck}
+      this.filter = {...this.filter, isCheck: !this.filter.isCheck, finishDate: {from: null, to: null}}
       if (this.filter.isCheck) {
         this.filter = {...this.filter, isActive: false, isClosed: false}
       }

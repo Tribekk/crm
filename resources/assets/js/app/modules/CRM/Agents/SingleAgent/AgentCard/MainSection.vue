@@ -7,6 +7,7 @@
           :list="partnerType"
           option-key="title"
           value-key="id"
+          :disabled="readonly"
         />
       </div>
       <div class="col-span-3 text-gray-400 my-2 font-bold">Основной контакт</div>
@@ -17,6 +18,7 @@
           autocomplete="off"
           class="form-control"
           type="text"
+          :disabled="readonly"
         >
       </div>
       <div class="col-span-1 text-gray-400">Имя *</div>
@@ -26,6 +28,7 @@
           autocomplete="off"
           class="form-control"
           type="text"
+          :disabled="readonly"
         >
       </div>
       <div class="col-span-1 text-gray-400">Отчество</div>
@@ -35,16 +38,18 @@
           autocomplete="off"
           class="form-control"
           type="text"
+          :disabled="readonly"
         >
       </div>
       <div class="col-span-1 text-gray-400">Дата рождения</div>
       <div class="col-span-2">
-        <input
+        <yo-date-picker
           v-model="agent.birth_date"
-          autocomplete="off"
-          class="form-control"
-          type="text"
-        >
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+          :disabled="readonly"
+        />
       </div>
       <div class="col-span-1 text-gray-400">Должность</div>
       <div class="col-span-2">
@@ -53,6 +58,7 @@
           autocomplete="off"
           class="form-control"
           type="text"
+          :disabled="readonly"
         >
       </div>
       <div class="col-span-1 text-gray-400">Email</div>
@@ -62,12 +68,14 @@
           autocomplete="off"
           class="form-control"
           type="text"
+          :disabled="readonly"
         >
       </div>
       <div class="col-span-1 text-gray-400">Телефон</div>
       <div class="col-span-2">
         <phone-input
           v-model="agent.contact_phone"
+          :disabled="readonly"
         />
       </div>
       <div class="col-span-1 text-gray-400">Сайт</div>
@@ -77,6 +85,7 @@
           autocomplete="off"
           class="form-control"
           type="text"
+          :disabled="readonly"
         >
       </div>
       <template v-if="isOrg">
@@ -87,6 +96,7 @@
             ref="innSearch"
             v-model="agent.entity.inn"
             @update="innUpdate"
+            :disabled="readonly"
           />
         </div>
         <div class="col-span-1 text-gray-400">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
@@ -96,6 +106,7 @@
             autocomplete="off"
             class="form-control"
             type="text"
+            :disabled="readonly"
           >
         </div>
         <div v-if="!isIP" class="col-span-1 text-gray-400">КПП</div>
@@ -105,6 +116,7 @@
             autocomplete="off"
             class="form-control"
             type="text"
+            :disabled="readonly"
           >
         </div>
         <div class="col-span-1 text-gray-400">Наименование (сокращенное)</div>
@@ -114,6 +126,7 @@
             autocomplete="off"
             class="form-control"
             type="text"
+            :disabled="readonly"
           >
         </div>
         <div class="col-span-1 text-gray-400">Адрес</div>
@@ -123,6 +136,7 @@
             autocomplete="off"
             class="form-control"
             type="text"
+            :disabled="readonly"
           >
         </div>
         <div class="col-span-1 text-gray-400">БИК банка</div>
@@ -133,6 +147,7 @@
             autocomplete="off"
             class="form-control"
             type="text"
+            :disabled="readonly"
           >
         </div>
         <div class="col-span-1 text-gray-400">Банк</div>
@@ -159,6 +174,7 @@
             v-model="agent.entity.bank_account_number"
             class="form-control"
             type="text"
+            :disabled="readonly"
           >
         </div>
       </template>
@@ -171,10 +187,11 @@ import InnSearch from "@app/components/InnSearch.vue";
 import {isIp} from "@app/util/helper";
 import {PartnerType} from "@/js/api/Enums/EnumList";
 import YoSelect from "@/js/api/components/YoSelect.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "MainSection",
-  components: {YoSelect, InnSearch},
+  components: {YoDatePicker, YoSelect, InnSearch},
   props: {
     agent: {
       type: Object,
@@ -203,14 +220,11 @@ export default {
     isOrg() {
       return this.agent.type === PartnerType.ORG.id
     },
+    readonly() {
+      return !this.$store.getters['user/hasPermission']('agent.write')
+    },
   },
   methods: {
-    onFL() {
-      this.$emit('change', { ...this.agent, type: PartnerType.FL.id })
-    },
-    onOrg() {
-      this.$emit('change', { ...this.agent, type: PartnerType.ORG.id })
-    },
     innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')

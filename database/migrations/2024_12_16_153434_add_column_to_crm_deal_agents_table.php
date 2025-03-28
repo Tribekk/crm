@@ -13,7 +13,7 @@ return new class extends Migration {
         Schema::table('crm_deal_agents', function (Blueprint $table) {
             $table->uuid('deal_id')->comment('ИД сделки');
             $table->foreign('deal_id')->references('id')->on('crm_deals');
-            $table->uuid('agent_id')->comment('ИД агента');
+            $table->uuid( 'agent_id')->comment('ИД агента');
             $table->foreign('agent_id')->references('id')->on('users');
             $table->float('commission')->nullable()->comment('Комиссионное вознаграждение');
             $table->string('payment_status')->nullable()->comment('Статус оплаты');

@@ -75,7 +75,7 @@
     </div>
 
     <!-- Подвал -->
-    <div v-if="isModified" class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
+    <div v-if="isModified && !readonly" class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
       <yo-button
         class-list="btn-sm bg-white text-black"
         label="Сохранить"
@@ -170,6 +170,9 @@ export default {
     },
     isModified() {
       return JSON.stringify(this.agent) !== JSON.stringify(this.originalAgent)
+    },
+    readonly() {
+      return !this.$store.getters['user/hasPermission']('agent.write')
     },
   },
   methods: {

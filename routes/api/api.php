@@ -59,15 +59,15 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::prefix('agents')
         ->group(static function () {
             Route::get('/', [AgentController::class, 'index']);
-            Route::post('/', [AgentController::class, 'store']);
+            Route::post('/', [AgentController::class, 'store'])->middleware(['can:agent.write']);
             Route::prefix('{agent}')
                 ->group(function () {
                     Route::get('/', [AgentController::class, 'get']);
                     Route::get('/deals', [AgentController::class, 'getDeals']);
                     Route::get('/deal-statistics', [AgentController::class, 'getDealStatistics']);
-                    Route::patch('/', [AgentController::class, 'update']);
+                    Route::patch('/', [AgentController::class, 'update'])->middleware(['can:agent.write']);
                 });
-        });
+        })->middleware(['can:agent.read']);
 
     Route::prefix('broker')->middleware(['can:broker.read'])->group(function () {
         Route::post('companies', [CompaniesController::class, 'index']);

@@ -4,7 +4,7 @@
       <div>
         <h1 class="inline-block vertical-align-middle">Мои агенты</h1>
       </div>
-      <div class="text-right">
+      <div v-if="$store.getters['user/hasPermission']('agent.write')" class="text-right">
         <yo-button
           label="Добавить агента"
           @click="create"

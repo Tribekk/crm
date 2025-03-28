@@ -173,7 +173,7 @@ export default {
   },
   watch: {
     section(value) {
-      remember('crm.deals.info-block', value)
+      remember('crm.agents.modal', value)
     },
   },
 }

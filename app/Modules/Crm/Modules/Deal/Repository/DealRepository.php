@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Deal\Repository;
 
+use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealAccountingDocument;
@@ -307,6 +308,21 @@ class DealRepository extends AbstractRepository
         $builder = $builder->whereHas('dealAgents', function (Builder $query) use ($agentId) {
             $query->where('agent_id', $agentId);
         });
+        return $builder->get();
+    }
+
+    /**
+     * @param string $agentId
+     *
+     * @return Collection
+     */
+    public function getPaidByAgent(string $agentId): Collection
+    {
+        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
+        $builder = $builder->whereHas('dealAgents', function (Builder $query) use ($agentId) {
+            $query->where('agent_id', $agentId);
+        });
+        $builder->where('state', ActiveClientState::PAID->value);
         return $builder->get();
     }
 

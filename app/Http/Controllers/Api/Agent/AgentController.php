@@ -71,6 +71,18 @@ final readonly class AgentController
     }
 
     /**
+     * Получить сделки Агента
+     *
+     * @param Agent $agent
+     *
+     * @return JsonResponse
+     */
+    public function getDealStatistics(Agent $agent): JsonResponse
+    {
+        return ApiResponse::success($this->service->getDealStatistics($agent));
+    }
+
+    /**
      * Создать агента
      *
      * @param CreateAgentRequest $request

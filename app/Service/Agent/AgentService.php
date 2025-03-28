@@ -9,6 +9,7 @@ use App\Http\Requests\Agent\CreateAgentRequest;
 use App\Http\Requests\Agent\UpdateAgentRequest;
 use App\Jobs\EntityFullData\OrganizationFullData;
 use App\Models\Agent;
+use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Repository\Agent\AgentRepository;
 use App\Repository\Contact\ContactRepository;
@@ -45,6 +46,28 @@ readonly class AgentService
     public function getDeals(Agent $agent): Collection
     {
         return $this->dealRepository->getByAgent($agent->id);
+    }
+
+    /**
+     * @param Agent $agent
+     *
+     * @return array
+     */
+    public function getDealStatistics(Agent $agent): array
+    {
+        $deals = $this->dealRepository->getPaidByAgent($agent->id);
+        $sum = $deals->sum(function (CrmDeal $deal) {
+            return $deal->exec_sum + $deal->credit_sum;
+        });
+        $budgetCompanySum = $deals->sum(function (CrmDeal $deal) {
+            return $deal->commission->budget_company;
+        });
+        return [
+            'count' => $deals->count(),
+            'sum' => $sum,
+            'budgetCompanySum' => $budgetCompanySum,
+            'conversion' => round(($budgetCompanySum / $sum) * 100, 2),
+        ];
     }
 
     /**

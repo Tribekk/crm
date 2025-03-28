@@ -64,6 +64,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 ->group(function () {
                     Route::get('/', [AgentController::class, 'get']);
                     Route::get('/deals', [AgentController::class, 'getDeals']);
+                    Route::get('/deal-statistics', [AgentController::class, 'getDealStatistics']);
                     Route::patch('/', [AgentController::class, 'update']);
                 });
         });

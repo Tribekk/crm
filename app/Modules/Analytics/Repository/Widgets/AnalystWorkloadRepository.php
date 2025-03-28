@@ -32,15 +32,14 @@ readonly class AnalystWorkloadRepository
             WHERE tasks.created_at >= :from
                 AND tasks.created_at <= :to
                 AND status != 'FINISHED'
-                AND estimate_in_minutes IS NOT NULL
-                AND planned_finish_date IS NOT NULL ";
+                AND estimate_in_minutes IS NOT NULL";
 
         if (!empty($filter->getManagers())) {
             $managers = $filter->getImplodeManagers();
             $select .= " AND tasks.responsible_id IN ($managers) ";
         }
 
-        $select .= "ORDER BY planned_finish_date";
+        $select .= "ORDER BY planned_finish_date, created_at";
 
         return $this->prepare(
             DB::select($select, [

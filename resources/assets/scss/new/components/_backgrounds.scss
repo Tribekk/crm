@@ -12,10 +12,6 @@
   background-color: rgb(var(--color-primary) / var(--yo-bg-opacity));
   color: rgb(var(--text-primary));
   border: none;
-
-  &:hover {
-    background-color: rgb(var(--color-primary) / .8);
-  }
 }
 
 .bg-primary-0 {

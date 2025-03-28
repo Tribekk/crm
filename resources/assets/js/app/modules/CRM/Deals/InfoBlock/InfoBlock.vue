@@ -4,6 +4,8 @@
     class="left-block flex flex-col relative"
   >
     <div class="inputs-section overflow-y-auto h-full">
+
+      <!-- Шапка -->
       <div class="p-4 bg-primary">
         <yo-button
           v-if="deal.id && isEditable"
@@ -43,6 +45,7 @@
         </div>
       </div>
 
+      <!-- Меню -->
       <div class="flex flex-wrap">
         <div
           v-for="s in sections"
@@ -88,7 +91,7 @@
       />
       <yo-button
         class-list="btn-sm"
-        label="Отмена"
+        label="Отменить"
         @click="performReset"
       />
     </div>
@@ -336,13 +339,5 @@ export default {
   position: absolute;
   top: 16px;
   right: 24px;
-}
-.bg-primary {
-  &:hover {
-    background: rgb(var(--color-primary));
-  }
-}
-.actions-panel {
-  width: 460px;
 }
 </style>

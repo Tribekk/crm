@@ -58,7 +58,7 @@ const CrmDeal = () => import("@app/modules/CRM/Deals/Deal.vue");
 const CrmCompanies = () => import("@app/modules/CRM/Company/List/Companies.vue");
 const CrmCompany = () => import("@app/modules/CRM/Company/Company.vue");
 const Agents = () => import("@app/modules/CRM/Agents/Agents.vue");
-const SingleAgent = () => import("@app/modules/CRM/Agents/SingleAgent.vue");
+const AgentModal = () => import("@app/modules/CRM/Agents/SingleAgent/AgentModal.vue");
 const FileCloud = () => import("@app/modules/CRM/FileCloud/FileCloud.vue");
 const Documents = () => import("@app/modules/Documents/Documents.vue");
 const ProductionCalendar = () => import("@app/modules/Personnel/ProductionCalendar/ProductionCalendar.vue");
@@ -452,7 +452,7 @@ const router = new Router({
       {
         name: 'create-agent',
         path: '/agent/create',
-        component: SingleAgent,
+        component: AgentModal,
         meta: {
           auth: true,
           title: 'Создание агента',
@@ -461,7 +461,7 @@ const router = new Router({
       {
         name: 'agent',
         path: '/agent/:id',
-        component: SingleAgent,
+        component: AgentModal,
         meta: {
           auth: true,
           title: 'Карточка агента',

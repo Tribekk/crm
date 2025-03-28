@@ -126,5 +126,5 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-@import "@app/modules/CRM/_styles/overlay-modal";
+@import "@app/styles/overlay-modal";
 </style>

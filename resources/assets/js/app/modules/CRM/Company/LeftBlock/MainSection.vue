@@ -154,7 +154,7 @@
       />
       <yo-button
         class-list="btn-sm"
-        label="Отмена"
+        label="Отменить"
         @click="performReset"
       />
     </div>

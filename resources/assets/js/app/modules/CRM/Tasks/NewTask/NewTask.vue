@@ -47,7 +47,7 @@
             @click="add"
           />
           <yo-button
-            label="Отмена"
+            label="Отменить"
             @click="hide"
           />
         </div>

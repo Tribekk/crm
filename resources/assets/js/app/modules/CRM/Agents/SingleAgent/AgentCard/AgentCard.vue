@@ -1,0 +1,180 @@
+<template>
+  <div class="left-block flex flex-col relative left-block__is-modified">
+    <div class="inputs-section overflow-y-auto h-full">
+
+      <!-- Шапка -->
+      <div class="p-4 bg-primary">
+        <div class="flex items-center gap-10">
+          <div>
+            <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'">
+              <i class="pi pi-arrow-left text-white"/>
+            </a>
+          </div>
+          <div>
+            <div class="text-xl flex items-center gap-2">
+              {{ isNewAgent ? 'Создание нового агента' : agent.name }}
+            </div>
+            <div v-if="!isNewAgent" class="flex gap-2 items-center">
+              #{{ agentId }}
+              <i
+                v-clipboard="() => agentId"
+                v-clipboard:success="()=>{$toast.success('ID скопирован')}"
+                v-tooltip="{content:'Скопировать ID'}"
+                class="pi pi-copy cursor-pointer"
+                @click.prevent
+              />
+            </div>
+          </div>
+        </div>
+        <div class="mt-2">
+          <span class="text-sm">ИНН</span> {{ agent.entity.inn ?? '-' }}
+          <i
+            v-if="agent.entity.inn"
+            v-clipboard="() => agent.entity.inn"
+            v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+            v-tooltip="{content:'Скопировать ИНН'}"
+            class="pi pi-copy cursor-pointer"
+            @click.prevent
+          />
+          <span class="text-sm ml-2">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</span> {{ agent.entity.ogrn ?? '-' }}
+          <i
+            v-if="agent.entity.ogrn"
+            v-clipboard="() => agent.entity.ogrn"
+            v-clipboard:success="()=>{$toast.success(isIP?'ОГРНИП скопирован':'ОГРН скопирован')}"
+            v-tooltip="{content:isIP?'Скопировать ОГРНИП':'Скопировать ОГРН'}"
+            class="pi pi-copy cursor-pointer"
+            @click.prevent
+          />
+        </div>
+        <div v-if="!!agent.entity.kpp">
+          <span class="text-sm">КПП</span> {{ agent.entity.kpp }}
+          <i
+            v-clipboard="() => agent.entity.kpp"
+            v-clipboard:success="()=>{$toast.success('КПП скопирован')}"
+            v-tooltip="{content:'Скопировать КПП'}"
+            class="pi pi-copy cursor-pointer"
+            @click.prevent
+          />
+        </div>
+      </div>
+
+      <!-- Меню -->
+      <div class="flex flex-wrap">
+        <div
+          v-for="s in sections"
+          :key="s.name"
+          :class="{'bg-primary': section === s.name}"
+          class="p-2 px-4 cursor-pointer text-xs"
+          @click="section = s.name"
+          v-html="s.title"
+        />
+      </div>
+      <!-- Содержимое -->
+      <component :is="section" :ref="section" :agent="agent"/>
+    </div>
+
+    <!-- Подвал -->
+    <div v-if="isModified" class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
+      <yo-button
+        class-list="btn-sm bg-white text-black"
+        label="Сохранить"
+        @click="update"
+      />
+      <yo-button
+        class-list="btn-sm"
+        label="Отменить"
+        @click="cancel"
+      />
+    </div>
+  </div>
+</template>
+<script>
+
+import {isIp} from "@app/util/helper";
+import {remember, storage} from "@/js/api/utils/storage";
+import MainSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/MainSection.vue";
+import ContactsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/ContactsSection.vue";
+import DealsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/DealsSection.vue";
+import StatisticsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/StatisticsSection.vue";
+import DocumentsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/DocumentsSection.vue";
+import _ from "lodash";
+
+export default {
+  name: "AgentCard",
+  components: {
+    MainSection,
+    ContactsSection,
+    DealsSection,
+    StatisticsSection,
+    DocumentsSection
+  },
+  props: {
+    agent: {
+      type: Object,
+      required: true
+    },
+  },
+  data() {
+    return {
+      originalAgent: {},
+      section: 'MainSection',
+      sections: {
+        main: {
+          name: 'MainSection',
+          title: 'Агент',
+        },
+        company: {
+          name: 'ContactsSection',
+          title: 'Менеджеры'
+        },
+        deal: {
+          name: 'DealsSection',
+          title: 'История сделок'
+        },
+        statistics: {
+          name: 'StatisticsSection',
+          title: 'Статистика'
+        },
+        documents: {
+          name: 'DocumentsSection',
+          title: 'Документы'
+        },
+      },
+    };
+  },
+  async mounted() {
+    if (!this.isNewAgent) {
+      this.section = storage('crm.agents.modal', 'MainSection')
+    }
+    this.originalAgent = _.cloneDeep(this.agent)
+  },
+  computed: {
+    agentId() {
+      return this.$route.params.id
+    },
+    isNewAgent() {
+      return !this.agentId
+    },
+    isIP() {
+      return isIp(this.agent.entity.inn)
+    },
+    isModified() {
+      return JSON.stringify(this.agent) !== JSON.stringify(this.originalAgent)
+    },
+  },
+  methods: {
+    update() {
+      this.$emit('update')
+      this.originalAgent = _.cloneDeep(this.agent)
+    },
+    cancel() {
+      this.$emit('cancel')
+    },
+  },
+  watch: {
+    section(value) {
+      remember('crm.deals.info-block', value)
+    },
+  },
+}
+</script>

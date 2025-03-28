@@ -36,37 +36,32 @@
         <table class="table table-report table-agents max-md:table-adaptive sm:mt-2">
           <thead>
           <tr>
-            <th-sort :sort="sort" @sort="onSort" name="entities.short_name" label="Наименование" />
-            <th-sort :sort="sort" @sort="onSort" name="entities.inn" label="ИНН" />
-            <th-sort :sort="sort" @sort="onSort" name="last_name" label="Фамилия" />
-            <th-sort :sort="sort" @sort="onSort" name="first_name" label="Имя" />
-            <th-sort :sort="sort" @sort="onSort" name="birth_date" label="Дата рождения" />
+            <th-sort :sort="sort" @sort="onSort" name="name" label="Наименование" />
+            <th-sort :sort="sort" @sort="onSort" name="fio" label="Контакт" />
+            <th-sort :sort="sort" @sort="onSort" name="contact_phone" label="Телефон" />
           </tr>
           </thead>
           <tbody>
           <tr v-for="(agent) in agents" class="cursor-pointer" @click="show(agent)">
             <td>
-              {{ agent.entity.short_name }}
+              {{ agent.name }}
+              <div v-if="agent.entity.inn" class="text-sm text-gray-400 mt-2">
+                ИНН {{ agent.entity.inn }}
+                <i
+                  v-if="agent.entity.inn"
+                  v-clipboard="() => agent.entity.inn"
+                  v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+                  v-tooltip="{content:'Скопировать ИНН'}"
+                  class="pi pi-copy text-gray-400 cursor-pointer"
+                  @click.prevent
+                />
+              </div>
             </td>
             <td>
-              {{ agent.entity.inn }}
-              <i
-                v-if="agent.entity.inn"
-                v-clipboard="() => agent.entity.inn"
-                v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
-                v-tooltip="{content:'Скопировать ИНН'}"
-                class="pi pi-copy text-gray-400 cursor-pointer"
-                @click.prevent
-              />
+              {{ agent.last_name }} {{ agent.first_name }} {{ agent.middlename }}
             </td>
             <td>
-              {{ agent.last_name }}
-            </td>
-            <td>
-              {{ agent.first_name }}
-            </td>
-            <td>
-              {{ agent.birth_date | dateFormat }}
+              {{ agent.contact_phone }}
             </td>
           </tr>
           </tbody>
@@ -106,7 +101,7 @@ export default {
       },
       sort: {
         direction: 'asc',
-        column: 'entities.short_name',
+        column: 'name',
       },
       page: 1,
       perPage: 10,

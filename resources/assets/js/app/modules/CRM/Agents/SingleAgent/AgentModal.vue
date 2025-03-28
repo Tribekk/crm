@@ -14,7 +14,7 @@
           <button @click.prevent="hide" v-tooltip="'Закрыть окно'" class="close-modal">
             <i class="pi pi-times"/>
           </button>
-          <agent-card :agent="agent" @cancel="cancel" @update="update" />
+          <agent-card :agent="agent" @cancel="cancel" @update="update" @change="change"/>
           <agent-history />
         </div>
       </template>
@@ -26,6 +26,7 @@ import ApiAgentService from "@/js/api/AgentService";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import AgentCard from "@app/modules/CRM/Agents/SingleAgent/AgentCard/AgentCard.vue";
 import AgentHistory from "@app/modules/CRM/Agents/SingleAgent/AgentHistory.vue";
+import {PartnerType} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "AgentModal",
@@ -37,6 +38,7 @@ export default {
           inn: null
         },
         contacts: [],
+        type: PartnerType.FL.id,
       },
       loading: false,
     };
@@ -74,6 +76,9 @@ export default {
       } else {
         this.$router.push({name: 'agents'})
       }
+    },
+    change(agent) {
+      this.agent = { ...agent };
     },
     async update() {
       if (this.isNewAgent) {

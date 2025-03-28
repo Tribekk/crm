@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Agent;
 
+use App\Enums\PartnerTypeEnum;
+use App\Enums\PeriodsEnum;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Rules\InnRule;
@@ -10,15 +12,20 @@ use App\Models\Agent;
 use App\Repository\Agent\Dto\AgentDto;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\Rule;
 
 /**
  * Class CreateAgentRequest
  *
+ * @property-read   string      $type
  * @property-read   string|null $position
  * @property-read   string|null $last_name
  * @property-read   string|null $first_name
  * @property-read   string|null $middle_name
  * @property-read   string|null $birth_date
+ * @property-read   string|null $contact_email
+ * @property-read   string|null $contact_phone
+ * @property-read   string|null $contact_site
  * @property-read   array       $entity
  * @property-read   array       $contacts
  *
@@ -36,6 +43,10 @@ class CreateAgentRequest extends FormRequest
             'first_name' => ['nullable', 'string'],
             'middle_name' => ['nullable', 'string'],
             'birth_date' => ['nullable', 'string'],
+            'contact_email' => ['nullable', 'string'],
+            'contact_phone' => ['nullable', 'string'],
+            'contact_site' => ['nullable', 'string'],
+            'type' => ['required', 'string', Rule::in(PartnerTypeEnum::plain())],
             'entity' => ['required', 'array'],
             'entity.short_name' => ['nullable', 'string'],
             'entity.inn' => ['nullable', 'string', new InnRule()],
@@ -46,9 +57,6 @@ class CreateAgentRequest extends FormRequest
             'entity.bank_bik' => ['nullable', 'string'],
             'entity.bank_correspondent_account' => ['nullable', 'string'],
             'entity.bank_name' => ['nullable', 'string'],
-            'entity.contact_email' => ['nullable', 'string'],
-            'entity.contact_phone' => ['nullable', 'string'],
-            'entity.contact_site' => ['nullable', 'string'],
             'contacts' => ['nullable', 'array'],
             'contacts.*.id' => ['nullable', 'string'],
             'contacts.*.fio' => ['nullable', 'string'],
@@ -60,10 +68,14 @@ class CreateAgentRequest extends FormRequest
     public function toAgentDto(): AgentDto
     {
         $dto = new AgentDto();
+        $dto->type = PartnerTypeEnum::from($this->type);
         $dto->position = $this->position;
         $dto->last_name = $this->last_name;
         $dto->first_name = $this->first_name;
         $dto->middle_name = $this->middle_name;
+        $dto->contact_email = $this->contact_email;
+        $dto->contact_phone = $this->contact_phone;
+        $dto->contact_site = $this->contact_site;
         $dto->birth_date = $this->birth_date;
         return $dto;
     }
@@ -75,10 +87,11 @@ class CreateAgentRequest extends FormRequest
         $dto->kpp = $this->entity['kpp'] ?? null;
         $dto->ogrn = $this->entity['ogrn'] ?? null;
         $dto->shortName = $this->entity['short_name'] ?? null;
+        $dto->fullName = $this->entity['short_name'] ?? null;
         $dto->address = $this->entity['address'] ?? null;
-        $dto->contactEmail = $this->entity['contact_email'] ?? null;
-        $dto->contactPhone = $this->entity['contact_phone'] ?? null;
-        $dto->contactSite = $this->entity['contact_site'] ?? null;
+        $dto->contactEmail = $this->contact_email ?? null;
+        $dto->contactPhone = $this->contact_phone ?? null;
+        $dto->contactSite = $this->contact_site ?? null;
         $dto->bankName = $this->entity['bank_name'] ?? null;
         $dto->bankBik = $this->entity['bank_bik'] ?? null;
         $dto->bankAccountNumber = $this->entity['bank_account_number'] ?? null;

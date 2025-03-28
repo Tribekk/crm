@@ -41,7 +41,7 @@ class AgentRepository extends BaseAbstract
     {
         $builder = $this->query
             ->select(['agents.*', 'entities.short_name', 'entities.inn'])
-            ->join('entities', 'entities.id', '=', 'agents.entity_id');
+            ->leftJoin('entities', 'entities.id', '=', 'agents.entity_id');
         $this->filter($builder, $criteria);
         $this->sort($builder, $criteria);
         return $criteria->paginate
@@ -53,12 +53,15 @@ class AgentRepository extends BaseAbstract
     {
         $agent = new Agent();
 
-        $agent->position = $dto->position;
+        $agent->type = $dto->type;
         $agent->last_name = $dto->last_name;
         $agent->first_name = $dto->first_name;
         $agent->middle_name = $dto->middle_name;
         $agent->birth_date = $dto->birth_date;
         $agent->entity_id = $dto->entity_id;
+        $agent->contact_email = $dto->contact_email;
+        $agent->contact_phone = $dto->contact_phone;
+        $agent->contact_site = $dto->contact_site;
         $agent->save();
 
         return $agent;
@@ -66,11 +69,16 @@ class AgentRepository extends BaseAbstract
 
     public function update(Agent $agent, AgentDto $dto): Agent
     {
+        $agent->type = $dto->type;
         $agent->position = $dto->position ?? $agent->position;
         $agent->last_name = $dto->last_name ?? $agent->last_name;
         $agent->first_name = $dto->first_name ?? $agent->first_name;
         $agent->middle_name = $dto->middle_name ?? $agent->middle_name;
         $agent->birth_date = $dto->birth_date ?? $agent->birth_date;
+        $agent->contact_email = $dto->contact_email ?? $agent->contact_email;
+        $agent->contact_phone = $dto->contact_phone ?? $agent->contact_phone;
+        $agent->contact_site = $dto->contact_site ?? $agent->contact_site;
+        $agent->entity_id = $dto->entity_id ?? $agent->entity_id;
         $agent->save();
         return $agent;
     }
@@ -104,6 +112,18 @@ class AgentRepository extends BaseAbstract
      */
     private function sort(EloquentBuilder $query, CriteriaDto $criteria): void
     {
+        if ($criteria->sort->column === 'name') {
+            $criteria->sort->direction === 'desc'
+                ? $query->orderByDesc('entities.short_name')->orderByDesc('last_name')
+                : $query->orderBy('entities.short_name')->orderBy('last_name');
+            return;
+        }
+        if ($criteria->sort->column === 'fio') {
+            $criteria->sort->direction === 'desc'
+                ? $query->orderByDesc('last_name')->orderByDesc('first_name')->orderByDesc('middle_name')
+                : $query->orderBy('last_name')->orderBy('first_name')->orderBy('middle_name');
+            return;
+        }
         $criteria->sort->direction === 'desc'
             ? $query->orderByDesc($criteria->sort->column)
             : $query->orderBy($criteria->sort->column);

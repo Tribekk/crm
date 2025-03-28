@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Service\Agent;
 
+use App\Enums\PartnerTypeEnum;
 use App\Http\Dto\Agent\CriteriaDto;
 use App\Http\Requests\Agent\CreateAgentRequest;
 use App\Http\Requests\Agent\UpdateAgentRequest;
 use App\Jobs\EntityFullData\OrganizationFullData;
 use App\Models\Agent;
+use App\Models\Entity\Entity;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Repository\Agent\AgentRepository;
@@ -77,11 +79,13 @@ readonly class AgentService
      */
     public function create(CreateAgentRequest $request): Agent
     {
-        $entity = $this->entityRepository->create($request->toEntityDto());
-        OrganizationFullData::dispatch($entity);
-        $dto = $request->toAgentDto();
-        $dto->entity_id = $entity->id;
-        $agent = $this->repository->create($dto);
+        $agentDto = $request->toAgentDto();
+        if ($agentDto->type === PartnerTypeEnum::ORG) {
+            $entity = $this->entityRepository->create($request->toEntityDto());
+            $agentDto->entity_id = $entity->id;
+            OrganizationFullData::dispatch($entity);
+        }
+        $agent = $this->repository->create($agentDto);
         $this->contactRepository->sync(Agent::class, $agent->id, $request->toContactDtoCollection());
         return $agent;
     }
@@ -94,9 +98,16 @@ readonly class AgentService
      */
     public function update(Agent $agent, UpdateAgentRequest $request): Agent
     {
-        $this->entityRepository->update($agent->entity, $request->toEntityDto());
-        OrganizationFullData::dispatch($agent->entity);
-        $agent = $this->repository->update($agent, $request->toAgentDto());
+        $agentDto = $request->toAgentDto();
+        if ($agentDto->type === PartnerTypeEnum::ORG) {
+            $entity = $this->entityRepository->update($agent->entity ?? new Entity(), $request->toEntityDto());
+            $agentDto->entity_id = $entity->id;
+            OrganizationFullData::dispatch($entity);
+        } elseif ($agent->entity) {
+            $agent->entity->delete();
+            $agentDto->entity_id = null;
+        }
+        $agent = $this->repository->update($agent, $agentDto);
         $this->contactRepository->sync(Agent::class, $agent->id, $request->toContactDtoCollection());
         return $agent;
     }

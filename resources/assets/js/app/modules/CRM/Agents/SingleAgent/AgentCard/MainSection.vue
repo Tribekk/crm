@@ -1,6 +1,14 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+      <div class="col-span-3">
+        <yo-select
+          v-model="agent.type"
+          :list="partnerType"
+          option-key="title"
+          value-key="id"
+        />
+      </div>
       <div class="col-span-3 text-gray-400 my-2 font-bold">Основной контакт</div>
       <div class="col-span-1 text-gray-400">Фамилия *</div>
       <div class="col-span-2">
@@ -59,99 +67,101 @@
       <div class="col-span-1 text-gray-400">Телефон</div>
       <div class="col-span-2">
         <phone-input
-          v-model="agent.entity.contact_phone"
+          v-model="agent.contact_phone"
         />
       </div>
       <div class="col-span-1 text-gray-400">Сайт</div>
       <div class="col-span-2">
         <input
-          v-model="agent.entity.contact_site"
+          v-model="agent.contact_site"
           autocomplete="off"
           class="form-control"
           type="text"
         >
       </div>
-      <div class="col-span-3 text-gray-400 my-2 font-bold">Организация агента</div>
-      <div class="col-span-1 text-gray-400">ИНН</div>
-      <div class="col-span-2">
-        <inn-search
-          ref="innSearch"
-          v-model="agent.entity.inn"
-          @update="innUpdate"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
-      <div class="col-span-2">
-        <input
-          v-model="agent.entity.ogrn"
-          autocomplete="off"
-          class="form-control"
-          type="text"
-        >
-      </div>
-      <div v-if="!isIP" class="col-span-1 text-gray-400">КПП</div>
-      <div v-if="!isIP" class="col-span-2">
-        <input
-          v-model="agent.entity.kpp"
-          autocomplete="off"
-          class="form-control"
-          type="text"
-        >
-      </div>
-      <div class="col-span-1 text-gray-400">Наименование (сокращенное)</div>
-      <div class="col-span-2">
-        <input
-          v-model="agent.entity.short_name"
-          autocomplete="off"
-          class="form-control"
-          type="text"
-        >
-      </div>
-      <div class="col-span-1 text-gray-400">Адрес</div>
-      <div class="col-span-2">
-        <input
-          v-model="agent.entity.address"
-          autocomplete="off"
-          class="form-control"
-          type="text"
-        >
-      </div>
-      <div class="col-span-1 text-gray-400">БИК банка</div>
-      <div class="col-span-2">
-        <input
-          v-model="agent.entity.bank_bik"
-          @change="loadBankByBik"
-          autocomplete="off"
-          class="form-control"
-          type="text"
-        >
-      </div>
-      <div class="col-span-1 text-gray-400">Банк</div>
-      <div class="col-span-2">
-        <input
-          v-model="agent.entity.bank_name"
-          class="form-control"
-          type="text"
-          disabled
-        >
-      </div>
-      <div class="col-span-1 text-gray-400">Корреспондентский счет</div>
-      <div class="col-span-2">
-        <input
-          v-model="agent.entity.bank_correspondent_account"
-          class="form-control"
-          type="text"
-          disabled
-        >
-      </div>
-      <div class="col-span-1 text-gray-400">Расчетный счет</div>
-      <div class="col-span-2">
-        <input
-          v-model="agent.entity.bank_account_number"
-          class="form-control"
-          type="text"
-        >
-      </div>
+      <template v-if="isOrg">
+        <div class="col-span-3 text-gray-400 my-2 font-bold">Организация агента</div>
+        <div class="col-span-1 text-gray-400">ИНН</div>
+        <div class="col-span-2">
+          <inn-search
+            ref="innSearch"
+            v-model="agent.entity.inn"
+            @update="innUpdate"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
+        <div class="col-span-2">
+          <input
+            v-model="agent.entity.ogrn"
+            autocomplete="off"
+            class="form-control"
+            type="text"
+          >
+        </div>
+        <div v-if="!isIP" class="col-span-1 text-gray-400">КПП</div>
+        <div v-if="!isIP" class="col-span-2">
+          <input
+            v-model="agent.entity.kpp"
+            autocomplete="off"
+            class="form-control"
+            type="text"
+          >
+        </div>
+        <div class="col-span-1 text-gray-400">Наименование (сокращенное)</div>
+        <div class="col-span-2">
+          <input
+            v-model="agent.entity.short_name"
+            autocomplete="off"
+            class="form-control"
+            type="text"
+          >
+        </div>
+        <div class="col-span-1 text-gray-400">Адрес</div>
+        <div class="col-span-2">
+          <input
+            v-model="agent.entity.address"
+            autocomplete="off"
+            class="form-control"
+            type="text"
+          >
+        </div>
+        <div class="col-span-1 text-gray-400">БИК банка</div>
+        <div class="col-span-2">
+          <input
+            v-model="agent.entity.bank_bik"
+            @change="loadBankByBik"
+            autocomplete="off"
+            class="form-control"
+            type="text"
+          >
+        </div>
+        <div class="col-span-1 text-gray-400">Банк</div>
+        <div class="col-span-2">
+          <input
+            v-model="agent.entity.bank_name"
+            class="form-control"
+            type="text"
+            disabled
+          >
+        </div>
+        <div class="col-span-1 text-gray-400">Корреспондентский счет</div>
+        <div class="col-span-2">
+          <input
+            v-model="agent.entity.bank_correspondent_account"
+            class="form-control"
+            type="text"
+            disabled
+          >
+        </div>
+        <div class="col-span-1 text-gray-400">Расчетный счет</div>
+        <div class="col-span-2">
+          <input
+            v-model="agent.entity.bank_account_number"
+            class="form-control"
+            type="text"
+          >
+        </div>
+      </template>
     </div>
   </div>
 </template>
@@ -159,10 +169,12 @@
 
 import InnSearch from "@app/components/InnSearch.vue";
 import {isIp} from "@app/util/helper";
+import {PartnerType} from "@/js/api/Enums/EnumList";
+import YoSelect from "@/js/api/components/YoSelect.vue";
 
 export default {
   name: "MainSection",
-  components: {InnSearch},
+  components: {YoSelect, InnSearch},
   props: {
     agent: {
       type: Object,
@@ -173,6 +185,7 @@ export default {
     return {
       companies: [],
       sourceCompanyId: null,
+      partnerType: Object.values(PartnerType)
     };
   },
   async mounted() {
@@ -187,8 +200,17 @@ export default {
     isIP() {
       return isIp(this.agent.entity.inn)
     },
+    isOrg() {
+      return this.agent.type === PartnerType.ORG.id
+    },
   },
   methods: {
+    onFL() {
+      this.$emit('change', { ...this.agent, type: PartnerType.FL.id })
+    },
+    onOrg() {
+      this.$emit('change', { ...this.agent, type: PartnerType.ORG.id })
+    },
     innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
@@ -209,28 +231,34 @@ export default {
         address: company.address,
         short_name: company.shortName,
       }
-      this.agent = {
+      this.$emit('change', {
         ...this.agent,
         last_name: company.director.lastName ?? null,
         first_name: company.director.firstName ?? null,
         middle_name: company.director.middleName ?? null,
         position: company.director.position ?? null,
         entity
-      }
+      })
     },
     loadBankByBik() {
-      this.agent.entity = {
-        ...this.agent.entity,
-        bank_name: null,
-        bank_correspondent_account: null,
-      }
+      this.$emit('change', {
+        ...this.agent,
+        entity: {
+          ...this.agent.entity,
+          bank_name: null,
+          bank_correspondent_account: null,
+        }
+      })
       this.$loader.show()
       this.$server.get('/bank/search/' + this.agent.entity.bank_bik).then(response => {
-        this.agent.entity = {
-          ...this.agent.entity,
-          bank_name: response.data.data.name,
-          bank_correspondent_account: response.data.data.ks,
-        }
+        this.$emit('change', {
+          ...this.agent,
+          entity: {
+            ...this.agent.entity,
+            bank_name: response.data.data.name,
+            bank_correspondent_account: response.data.data.ks,
+          }
+        })
       }).finally(() => this.$loader.hide());
     },
   },

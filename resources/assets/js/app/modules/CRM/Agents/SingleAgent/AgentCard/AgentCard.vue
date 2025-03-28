@@ -26,7 +26,7 @@
             </div>
           </div>
         </div>
-        <div class="mt-2">
+        <div v-if="isOrg" class="mt-2">
           <span class="text-sm">ИНН</span> {{ agent.entity.inn ?? '-' }}
           <i
             v-if="agent.entity.inn"
@@ -46,7 +46,7 @@
             @click.prevent
           />
         </div>
-        <div v-if="!!agent.entity.kpp">
+        <div v-if="isOrg && !!agent.entity.kpp">
           <span class="text-sm">КПП</span> {{ agent.entity.kpp }}
           <i
             v-clipboard="() => agent.entity.kpp"
@@ -62,6 +62,7 @@
       <div class="flex flex-wrap">
         <div
           v-for="s in sections"
+          v-if="(s.isShow ?? true)"
           :key="s.name"
           :class="{'bg-primary': section === s.name}"
           class="p-2 px-4 cursor-pointer text-xs"
@@ -70,7 +71,7 @@
         />
       </div>
       <!-- Содержимое -->
-      <component :is="section" :ref="section" :agent="agent"/>
+      <component :is="section" :ref="section" :agent="agent" @change="onChange"/>
     </div>
 
     <!-- Подвал -->
@@ -98,6 +99,7 @@ import DealsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/DealsSec
 import StatisticsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/StatisticsSection.vue";
 import DocumentsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/DocumentsSection.vue";
 import _ from "lodash";
+import {PartnerType} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "AgentCard",
@@ -118,7 +120,17 @@ export default {
     return {
       originalAgent: {},
       section: 'MainSection',
-      sections: {
+    };
+  },
+  async mounted() {
+    if (!this.isNewAgent) {
+      this.section = storage('crm.agents.modal', 'MainSection')
+    }
+    this.originalAgent = _.cloneDeep(this.agent)
+  },
+  computed: {
+    sections() {
+      return {
         main: {
           name: 'MainSection',
           title: 'Агент',
@@ -129,31 +141,29 @@ export default {
         },
         deal: {
           name: 'DealsSection',
-          title: 'История сделок'
+          title: 'История сделок',
+          isShow: !this.isNewAgent,
         },
         statistics: {
           name: 'StatisticsSection',
-          title: 'Статистика'
+          title: 'Статистика',
+          isShow: !this.isNewAgent,
         },
         documents: {
           name: 'DocumentsSection',
-          title: 'Документы'
+          title: 'Документы',
+          isShow: !this.isNewAgent,
         },
-      },
-    };
-  },
-  async mounted() {
-    if (!this.isNewAgent) {
-      this.section = storage('crm.agents.modal', 'MainSection')
-    }
-    this.originalAgent = _.cloneDeep(this.agent)
-  },
-  computed: {
+      };
+    },
     agentId() {
       return this.$route.params.id
     },
     isNewAgent() {
       return !this.agentId
+    },
+    isOrg() {
+      return this.agent.type === PartnerType.ORG.id
     },
     isIP() {
       return isIp(this.agent.entity.inn)
@@ -163,6 +173,9 @@ export default {
     },
   },
   methods: {
+    onChange(agent) {
+      this.$emit('change', agent)
+    },
     update() {
       this.$emit('update')
       this.originalAgent = _.cloneDeep(this.agent)

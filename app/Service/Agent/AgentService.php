@@ -9,6 +9,7 @@ use App\Http\Requests\Agent\CreateAgentRequest;
 use App\Http\Requests\Agent\UpdateAgentRequest;
 use App\Jobs\EntityFullData\OrganizationFullData;
 use App\Models\Agent;
+use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Repository\Agent\AgentRepository;
 use App\Repository\Contact\ContactRepository;
 use App\Repository\Entity\EntityRepository;
@@ -20,7 +21,8 @@ readonly class AgentService
     public function __construct(
         private AgentRepository  $repository,
         private EntityRepository $entityRepository,
-        private ContactRepository $contactRepository
+        private ContactRepository $contactRepository,
+        private DealRepository    $dealRepository
     )
     {
     }
@@ -33,6 +35,16 @@ readonly class AgentService
     public function list(CriteriaDto $criteriaDto): Collection|LengthAwarePaginator
     {
         return $this->repository->allByCriteria($criteriaDto);
+    }
+
+    /**
+     * @param Agent $agent
+     *
+     * @return Collection
+     */
+    public function getDeals(Agent $agent): Collection
+    {
+        return $this->dealRepository->getByAgent($agent->id);
     }
 
     /**

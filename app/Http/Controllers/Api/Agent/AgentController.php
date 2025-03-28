@@ -8,6 +8,7 @@ use App\Http\Requests\Agent\CreateAgentRequest;
 use App\Http\Requests\Agent\UpdateAgentRequest;
 use App\Http\Resources\Agent\AgentCollectionPaginateResources;
 use App\Http\Resources\Agent\AgentCollectionResources;
+use App\Http\Resources\Agent\AgentDealsResource;
 use App\Http\Resources\Agent\AgentResources;
 use App\Models\Agent;
 use App\Service\Agent\AgentService;
@@ -55,6 +56,18 @@ final readonly class AgentController
     public function get(Agent $agent): JsonResponse
     {
         return ApiResponse::success(new AgentResources($agent));
+    }
+
+    /**
+     * Получить сделки Агента
+     *
+     * @param Agent $agent
+     *
+     * @return JsonResponse
+     */
+    public function getDeals(Agent $agent): JsonResponse
+    {
+        return ApiResponse::success(AgentDealsResource::collection($this->service->getDeals($agent)));
     }
 
     /**

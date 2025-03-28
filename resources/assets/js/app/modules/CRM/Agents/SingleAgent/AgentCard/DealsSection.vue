@@ -1,10 +1,43 @@
 <template>
   <div>
-    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+    <div class="p-4 mt-2">
+      <div v-if="deals.length === 0" class="alert alert-secondary">
+        Сделок не обнаружено
+      </div>
+      <div v-else v-for="deal in deals" class="flex gap-3 flex-col mt-4">
+        <div class="flex flex-col border p-2 comment-block">
+          <div class="flex justify-space-between gap-3">
+            <router-link :to="{name:'crm-deal', params: {id: deal.id}}" class="flex gap-4 text-black text-decoration-none">
+              <b>{{ deal.title }}</b>
+              <div class="text-gray-400">₽ {{ deal.budgetCompany | priceFilter }}</div>
+            </router-link>
+            <div class="text-gray-400">{{ deal.createdAt | dateFormat }}</div>
+          </div>
+          <div class="mt-2 text-sm text-gray-400 flex items-center">
+            <i class="pi pi-user mr-2" v-tooltip="'Ответственный по сделке'"/>
+            <span v-tooltip="'Ответственный по сделке'">{{ deal.responsibleUser.fio }}</span>
+          </div>
+          <div class="flex mt-4">
+            <router-link :to="{name:'crm-deal-board', params: {id: deal.board.id}}" class="badge badge-secondary text-white">
+              {{ deal.board.title }}
+            </router-link>
+            <div :class="getStateStyle(deal)" class="badge badge-secondary ml-1">
+              {{ getStateTitle(deal) }}
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-gray-400 flex items-center">
+            {{ deal.hasTasks ? 'Есть задачи по сделке' : 'Задач по сделке нет' }}
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 <script>
+
+import ApiAgentService from "@/js/api/AgentService";
+import {dateFormat, moreTextFilter, priceFilter} from "@/js/api/filters/filters";
+import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "DealsSection",
@@ -14,15 +47,51 @@ export default {
       required: true
     },
   },
+  filters: {
+    priceFilter,
+    dateFormat,
+  },
   data() {
     return {
+      deals: [],
+      states: [],
     };
   },
   async mounted() {
+    await this.loadBoards();
+    await this.getDeals();
   },
   computed: {
+    agentId() {
+      return this.$route.params.id
+    },
+    isNewAgent() {
+      return !this.agentId
+    },
   },
-  methods: {},
+  methods: {
+    async loadBoards() {
+      await CrmService.getBoardsVerbose().then((response) => {
+        response.forEach(board => {
+          this.states = this.states.concat(board.states);
+        });
+      });
+    },
+    async getDeals() {
+      this.deals = await ApiAgentService.getDeals(this.agentId)
+    },
+    moreTextFilter(v) {
+      return moreTextFilter(v, 100);
+    },
+    getStateTitle(deal) {
+      const state = this.states.find(s => s.id === deal.state);
+      return !!state ? state.title : deal.state;
+    },
+    getStateStyle(deal) {
+      const state = this.states.find(s => s.id === deal.state);
+      return 'deal-badge__' + (!!state ? state.color : 'blue');
+    },
+  },
   watch: {
   },
 }

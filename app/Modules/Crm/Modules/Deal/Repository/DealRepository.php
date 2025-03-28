@@ -296,6 +296,20 @@ class DealRepository extends AbstractRepository
         return $builder->get();
     }
 
+    /**
+     * @param string $agentId
+     *
+     * @return Collection
+     */
+    public function getByAgent(string $agentId): Collection
+    {
+        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
+        $builder = $builder->whereHas('dealAgents', function (Builder $query) use ($agentId) {
+            $query->where('agent_id', $agentId);
+        });
+        return $builder->get();
+    }
+
     public function changeState(ChangeStateDto $dto): void
     {
         $this->performUpdateById($dto);

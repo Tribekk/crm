@@ -42,10 +42,9 @@
 </template>
 <script>
 import {mapActions, mapGetters} from "vuex";
-import {priceFilter, dateFormat, moreTextFilter} from "@/js/api/filters/filters";
+import {dateFormat, moreTextFilter, priceFilter} from "@/js/api/filters/filters";
 import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import CrmService from "@/js/api/CRM/CrmService";
-import qs from "qs";
 
 export default {
   name: "RelatedDealSection",

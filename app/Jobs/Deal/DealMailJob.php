@@ -54,7 +54,7 @@ class DealMailJob implements ShouldQueue
     {
         ini_set('max_execution_time', 1800);
         $manager = $this->deal->manager;
-        if (empty($manager->mailSetting ?? null)) {
+        if (empty($manager->mailSetting ?? null) || $manager->mailSetting->isEmpty()) {
             return;
         }
         $source = new ImapSource(

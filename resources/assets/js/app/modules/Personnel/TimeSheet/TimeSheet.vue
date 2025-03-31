@@ -200,12 +200,9 @@ export default {
     },
     showMenu(event, userId, i) {
       if (!this.isEditable) return
-      if (this.checkDay(userId, i) === TimeSheetType.VACATION.id) return
-      const actions = Object.values(TimeSheetType)
-        .filter(type => type.id !== TimeSheetType.VACATION.id)
-        .map(type => {
-          return {label: type.title, handle: () => this.update(userId, i, type.id)}
-        });
+      const actions = Object.values(TimeSheetType).map(type => {
+        return {label: type.title, handle: () => this.update(userId, i, type.id)}
+      });
       actions.push({label: 'Часы', handle: () => this.updateWithHours(userId, i)})
       ContextMenu.show(event, actions);
     },

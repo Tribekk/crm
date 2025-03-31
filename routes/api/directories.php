@@ -12,19 +12,19 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::get('organizations', [OrganizationController::class, 'index'])->name('organizations.index');
     Route::prefix('organizations')->name('organizations.')->group(function () {
-        Route::post('/', [OrganizationController::class, 'create'])->name('create')->middleware(['can:directory.write']);
+        Route::post('/', [OrganizationController::class, 'create'])->name('create')->middleware(['permissions:directory.write']);
         Route::prefix('{organization}')->group(function () {
-            Route::patch('/', [OrganizationController::class, 'update'])->name('update')->middleware(['can:directory.write']);
-            Route::delete('/', [OrganizationController::class, 'delete'])->name('delete')->middleware(['can:directory.write']);
+            Route::patch('/', [OrganizationController::class, 'update'])->name('update')->middleware(['permissions:directory.write']);
+            Route::delete('/', [OrganizationController::class, 'delete'])->name('delete')->middleware(['permissions:directory.write']);
         });
     });
 
     Route::get('departments', [DepartmentController::class, 'index'])->name('departments.index');
     Route::prefix('department')->name('department.')->group(function () {
-        Route::post('/', [DepartmentController::class, 'create'])->name('create')->middleware(['can:directory.write']);
+        Route::post('/', [DepartmentController::class, 'create'])->name('create')->middleware(['permissions:directory.write']);
         Route::prefix('{department}')->group(function () {
-            Route::patch('/', [DepartmentController::class, 'update'])->name('update')->middleware(['can:directory.write']);
-            Route::delete('/', [DepartmentController::class, 'delete'])->name('delete')->middleware(['can:directory.write']);
+            Route::patch('/', [DepartmentController::class, 'update'])->name('update')->middleware(['permissions:directory.write']);
+            Route::delete('/', [DepartmentController::class, 'delete'])->name('delete')->middleware(['permissions:directory.write']);
         });
     });
 
@@ -32,21 +32,21 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::get('task-types', [TaskTypesController::class, 'index'])->name('task-types.index');
     Route::prefix('task-type')->name('task-type.')->group(function () {
-        Route::post('', [TaskTypesController::class, 'create'])->name('create')->middleware(['can:directory.write']);
+        Route::post('', [TaskTypesController::class, 'create'])->name('create')->middleware(['permissions:directory.write']);
         Route::prefix('{taskType}')->group(function () {
-            Route::patch('', [TaskTypesController::class, 'update'])->name('update')->middleware(['can:directory.write']);
-            Route::delete('', [TaskTypesController::class, 'delete'])->name('delete')->middleware(['can:directory.write']);
+            Route::patch('', [TaskTypesController::class, 'update'])->name('update')->middleware(['permissions:directory.write']);
+            Route::delete('', [TaskTypesController::class, 'delete'])->name('delete')->middleware(['permissions:directory.write']);
         });
     });
 
     Route::get('documents', [DocumentController::class, 'index'])->name('documents.index');
     Route::prefix('documents')->name('documents.')->group(function () {
-        Route::post('/', [DocumentController::class, 'create'])->name('create')->middleware(['can:directory.write']);
-        Route::post('/priority', [DocumentController::class, 'priority'])->name('priority')->middleware(['can:directory.write']);
+        Route::post('/', [DocumentController::class, 'create'])->name('create')->middleware(['permissions:directory.write']);
+        Route::post('/priority', [DocumentController::class, 'priority'])->name('priority')->middleware(['permissions:directory.write']);
         Route::prefix('{document}')->group(function () {
-            Route::get('/', [DocumentController::class, 'get'])->name('get')->middleware(['can:directory.read']);
-            Route::patch('/', [DocumentController::class, 'update'])->name('update')->middleware(['can:directory.write']);
-            Route::delete('/', [DocumentController::class, 'delete'])->name('delete')->middleware(['can:directory.write']);
+            Route::get('/', [DocumentController::class, 'get'])->name('get')->middleware(['permissions:directory.read']);
+            Route::patch('/', [DocumentController::class, 'update'])->name('update')->middleware(['permissions:directory.write']);
+            Route::delete('/', [DocumentController::class, 'delete'])->name('delete')->middleware(['permissions:directory.write']);
         });
     });
 

@@ -17,19 +17,19 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('curators', [UserController::class, 'getCuratorsUsers']);
             Route::get('department/{department}', [UserController::class, 'getUsersByDepartment']);
             Route::get('get-group-by-department', [UserController::class, 'getGroupByDepartment']);
-            Route::post('create', [UserController::class, 'create'])->middleware(['can:user.write']);
+            Route::post('create', [UserController::class, 'create'])->middleware(['permissions:user.write']);
             Route::prefix('{user}')
                 ->name('user.')
-                ->middleware(['can:user.read'])
+                ->middleware(['permissions:user.read'])
                 ->group(function () {
                     Route::get('/', [UserController::class, 'show']);
-                    Route::post('/', [UserController::class, 'update'])->middleware(['can:user.write']);
-                    Route::delete('/', [UserController::class, 'delete'])->middleware(['can:user.write']);
-                    Route::post('/blocked', [UserController::class, 'toggleBlock'])->middleware(['can:user.write']);
-                    Route::get('/auth/token', [UserController::class, 'getAuthToken'])->middleware(['can:user.auth']);
+                    Route::post('/', [UserController::class, 'update'])->middleware(['permissions:user.write']);
+                    Route::delete('/', [UserController::class, 'delete'])->middleware(['permissions:user.write']);
+                    Route::post('/blocked', [UserController::class, 'toggleBlock'])->middleware(['permissions:user.write']);
+                    Route::get('/auth/token', [UserController::class, 'getAuthToken'])->middleware(['permissions:user.auth']);
 
                     Route::get('/access', [UserController::class, 'getPermissionByUser']);
-                    Route::post('/access/save', [UserController::class, 'updatePermissionUser'])->middleware(['can:user.write']);
+                    Route::post('/access/save', [UserController::class, 'updatePermissionUser'])->middleware(['permissions:user.write']);
 
                     Route::get('/production-rates', [UserProductionRateController::class, 'get']);
                     Route::post('/production-rates', [UserProductionRateController::class, 'addYear']);

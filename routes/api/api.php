@@ -22,14 +22,14 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::get('company/broker/{id}', [CompanySearchController::class, 'broker']);
     Route::post('purchase/search', [PurchaseSearchController::class, 'search']);
 
-    Route::prefix('roles')->middleware(['can:role.read'])
+    Route::prefix('roles')->middleware(['permissions:role.read'])
         ->group(static function () {
             Route::get('/', [RoleController::class, 'index']);
-            Route::post('/', [RoleController::class, 'store'])->middleware(['can:role.write']);
+            Route::post('/', [RoleController::class, 'store'])->middleware(['permissions:role.write']);
             Route::prefix('{role}')->name('role.')->group(function () {
                 Route::get('/', [RoleController::class, 'get'])->name('get');
-                Route::put('/', [RoleController::class, 'update'])->name('update')->middleware(['can:role.write']);
-                Route::delete('/', [RoleController::class, 'destroy'])->name('destroy')->middleware(['can:role.write']);
+                Route::put('/', [RoleController::class, 'update'])->name('update')->middleware(['permissions:role.write']);
+                Route::delete('/', [RoleController::class, 'destroy'])->name('destroy')->middleware(['permissions:role.write']);
             });
         });
 
@@ -37,7 +37,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/permissions', [PermissionController::class, 'permissionList']);
     });
 
-    Route::prefix('logs')->middleware(['can:history'])
+    Route::prefix('logs')->middleware(['permissions:history'])
         ->group(static function () {
             Route::get('/activity/users', [LogActivityUserController::class, 'index']);
         });
@@ -57,19 +57,20 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     });
 
     Route::prefix('agents')
+        ->middleware(['permissions:agent.read|agent.accessOnlyDepartment|agent.accessOnlyMy'])
         ->group(static function () {
             Route::get('/', [AgentController::class, 'index']);
-            Route::post('/', [AgentController::class, 'store'])->middleware(['can:agent.write']);
+            Route::post('/', [AgentController::class, 'store'])->middleware(['permissions:agent.write']);
             Route::prefix('{agent}')
                 ->group(function () {
                     Route::get('/', [AgentController::class, 'get']);
                     Route::get('/deals', [AgentController::class, 'getDeals']);
                     Route::get('/deal-statistics', [AgentController::class, 'getDealStatistics']);
-                    Route::patch('/', [AgentController::class, 'update'])->middleware(['can:agent.write']);
+                    Route::patch('/', [AgentController::class, 'update'])->middleware(['permissions:agent.write']);
                 });
-        })->middleware(['can:agent.read']);
+        });
 
-    Route::prefix('broker')->middleware(['can:broker.read'])->group(function () {
+    Route::prefix('broker')->middleware(['permissions:broker.read'])->group(function () {
         Route::post('companies', [CompaniesController::class, 'index']);
         Route::get('company/find/{inn}/{ogrn?}', [CompaniesController::class, 'find']);
         Route::prefix('company')
@@ -122,7 +123,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('/', [TaskController::class, 'show'])->name('show');
             Route::get('history', [TaskController::class, 'getHistory'])->name('history');
             Route::patch('responsible', [TaskController::class, 'changeResponsible'])->name('patch.responsible');
-            Route::patch('estimate', [TaskController::class, 'changeEstimate'])->middleware(['can:task.estimate.write'])->name('patch.estimate');
+            Route::patch('estimate', [TaskController::class, 'changeEstimate'])->middleware(['permissions:task.estimate.write'])->name('patch.estimate');
             Route::patch('has-error', [TaskController::class, 'changeHasError'])->name('patch.has-error');
             Route::patch('is-urgency', [TaskController::class, 'changeIsUrgency'])->name('patch.is-urgency');
             Route::patch('type', [TaskController::class, 'changeType'])->name('patch.type');

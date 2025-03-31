@@ -4,6 +4,7 @@ namespace App\Repository\Agent;
 
 use App\Http\Dto\Agent\CriteriaDto;
 use App\Models\Agent;
+use App\Models\User;
 use App\Repository\Agent\Dto\AgentDto;
 use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Database\Eloquent\Builder as EloquentBuilder;
@@ -42,6 +43,7 @@ class AgentRepository extends BaseAbstract
         $builder = $this->query
             ->select(['agents.*', 'entities.short_name', 'entities.inn'])
             ->leftJoin('entities', 'entities.id', '=', 'agents.entity_id');
+        $this->access($builder, $criteria);
         $this->filter($builder, $criteria);
         $this->sort($builder, $criteria);
         return $criteria->paginate
@@ -81,6 +83,22 @@ class AgentRepository extends BaseAbstract
         $agent->entity_id = $dto->entity_id ?? $agent->entity_id;
         $agent->save();
         return $agent;
+    }
+
+    private function access(EloquentBuilder $query, CriteriaDto $criteria): void
+    {
+        /** @var User $user */
+        $user = User::find($criteria->userId);
+        if ($user->hasPermissionTo('agent.read')) {
+            return;
+        }
+        if ($user->hasPermissionTo('agent.accessOnlyDepartment')) {
+            $query->join('agent_employees', 'agent_employees.agent_id', '=', 'agents.id')
+                ->whereIn('agent_employees.user_id', $user->department->users->pluck('id'));
+            return;
+        }
+        $query->join('agent_employees', 'agent_employees.agent_id', '=', 'agents.id')
+            ->where('agent_employees.user_id', $user->id);
     }
 
     /**

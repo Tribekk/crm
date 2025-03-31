@@ -19,7 +19,7 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-Route::prefix('settings')->middleware(['can:setting'])->group(function () {
+Route::prefix('settings')->middleware(['permissions:setting'])->group(function () {
     Route::get('/', [SettingController::class, 'index']);
     Route::post('/', [SettingController::class, 'update']);
 });

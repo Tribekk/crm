@@ -5,7 +5,7 @@ use App\Modules\Analytics\Http\Controllers\WidgetController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
-    Route::prefix('analytics')->middleware(['can:analytic.read'])->name('analytics.')->group(function () {
+    Route::prefix('analytics')->middleware(['permissions:analytic.read'])->name('analytics.')->group(function () {
         Route::get('/created-bids', [AnalyticsController::class, 'getCreatedBids'])->name('created-bids');
         Route::get('/created-bids/report', [AnalyticsController::class, 'getCreatedBidsReport'])->name('created-bids.report');
         Route::get('/issued-bg', [AnalyticsController::class, 'getIssuedBg'])->name('issued-bg');
@@ -25,7 +25,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/task-efficiency', [AnalyticsController::class, 'getTaskEfficiency'])->name('task-efficiency');
         Route::get('/task-efficiency/report', [AnalyticsController::class, 'getTaskEfficiencyReport'])->name('task-efficiency.report');
     });
-    Route::prefix('analytics')->middleware(['can:analytic.financial.read'])->name('analytics.')->group(function () {
+    Route::prefix('analytics')->middleware(['permissions:analytic.financial.read'])->name('analytics.')->group(function () {
         Route::get('/pl', [AnalyticsController::class, 'getPL'])->name('pl');
         Route::get('/pl/report', [AnalyticsController::class, 'getPLReport'])->name('pl.report');
         Route::get('/revenue', [AnalyticsController::class, 'getRevenue'])->name('revenue');

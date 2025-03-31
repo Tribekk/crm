@@ -5,6 +5,7 @@ namespace App\Http;
 use App\Http\Middleware\AccessToDeal;
 use App\Http\Middleware\AccessToTask;
 use App\Http\Middleware\Authenticate;
+use App\Http\Middleware\CheckPermissions;
 use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\ClientProcessMiddleware;
 use App\Http\Middleware\EncryptCookies;
@@ -84,6 +85,7 @@ class Kernel extends HttpKernel
         'auth.session' => AuthenticateSession::class,
         'cache.headers' => SetCacheHeaders::class,
         'can' => Authorize::class,
+        'permissions' => CheckPermissions::class,
         'guest' => RedirectIfAuthenticated::class,
         'password.confirm' => RequirePassword::class,
         //'precognitive' => \Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests::class,

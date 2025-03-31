@@ -31,6 +31,7 @@ use Illuminate\Support\Collection;
  * @property-read Entity $entity                            Организация агента
  * @property-read Collection<CrmDeal> $deals                Сделки
  * @property-read Collection<Contact> $contacts             Контакты
+ * @property-read Collection<User>    $managers             Менеджеры, за которыми закреплен агент
  */
 class Agent extends Model
 {
@@ -49,6 +50,11 @@ class Agent extends Model
     public function deals(): BelongsToMany
     {
         return $this->belongsToMany(CrmDeal::class, 'crm_deal_agents', 'agent_id', 'deal_id');
+    }
+
+    public function managers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'agent_employees');
     }
 
     public function getAgentName(): string

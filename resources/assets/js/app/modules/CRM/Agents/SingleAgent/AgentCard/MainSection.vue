@@ -88,6 +88,26 @@
           :disabled="readonly"
         >
       </div>
+      <template v-if="editableUsers">
+        <div class="col-span-1 text-gray-400 mt-1">Список МОП</div>
+        <div class="col-span-2">
+          <user-multi-select
+            v-model="managerSelectedValue"
+            :options="userMultiSelectOptions"
+            :showAllButton="false"
+            @input="managersChange"
+          />
+        </div>
+        <div v-if="agent.managers.length > 0" class="col-span-1 text-gray-400"></div>
+        <div v-if="agent.managers.length > 0" class="col-span-2 text-sm text-gray-400">
+          {{ managersList }}
+        </div>
+        <div v-else class="col-span-3 text-sm text-gray-400 mt-2">
+          <div class="alert alert-warning">
+            Агент не прикреплен ни к одному из менеджеров
+          </div>
+        </div>
+      </template>
       <template v-if="isOrg">
         <div class="col-span-3 text-gray-400 my-2 font-bold">Организация агента</div>
         <div class="col-span-1 text-gray-400">ИНН</div>
@@ -188,10 +208,13 @@ import {isIp} from "@app/util/helper";
 import {PartnerType} from "@/js/api/Enums/EnumList";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import ApiAgentService from "@/js/api/AgentService";
+import ApiUserService from "@/js/api/UserService";
+import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
 
 export default {
   name: "MainSection",
-  components: {YoDatePicker, YoSelect, InnSearch},
+  components: {UserMultiSelect, YoDatePicker, YoSelect, InnSearch},
   props: {
     agent: {
       type: Object,
@@ -202,10 +225,13 @@ export default {
     return {
       companies: [],
       sourceCompanyId: null,
-      partnerType: Object.values(PartnerType)
+      partnerType: Object.values(PartnerType),
+      managerSelectedValue: {selected: [], type: 'list'},
+      userMultiSelectOptions: [],
     };
   },
   async mounted() {
+    await this.loadManagersOptions();
   },
   computed: {
     agentId() {
@@ -223,8 +249,26 @@ export default {
     readonly() {
       return !this.$store.getters['user/hasPermission']('agent.write')
     },
+    editableUsers() {
+      return this.$store.getters['user/hasPermission']('agent.write.users')
+    },
+    managersList() {
+      return this.agent.managers.map(item => item.fio).join(', ')
+    },
   },
   methods: {
+    managersChange(selectedManagers) {
+      let managers = [];
+      this.userMultiSelectOptions.forEach((department => {
+          const users = department.users
+            .filter(user => selectedManagers.selected.includes(user.id))
+            .map(user => {
+              return {id: user.id, fio: user.fio}
+            })
+        managers = managers.concat(users);
+      }))
+      this.agent.managers = managers
+    },
     innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
@@ -274,6 +318,15 @@ export default {
           }
         })
       }).finally(() => this.$loader.hide());
+    },
+    async loadManagersOptions() {
+      this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({
+        managers: true
+      })
+      this.managerSelectedValue = {
+        ...this.managerSelectedValue,
+        selected: this.agent.managers.map(item => item.id),
+      }
     },
   },
   watch: {},

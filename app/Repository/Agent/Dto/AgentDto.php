@@ -18,4 +18,5 @@ class AgentDto
     public string|null $contact_phone = null;
     public string|null $contact_site = null;
     public string|null $entity_id = null;
+    public array $managers = [];
 }

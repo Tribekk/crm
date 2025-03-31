@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Agent;
 
+use App\Http\Resources\User\UserShortResources;
 use App\Models\Agent;
 use App\Models\Entity\Entity;
 use Illuminate\Http\Request;
@@ -45,7 +46,8 @@ class AgentResources extends JsonResource
             'birth_date' => $this->agent->birth_date,
             'type' => $this->agent->type,
             'entity' => new AgentEntityResources($this->agent->entity ?? new Entity()),
-            'contacts' => AgentContactResources::collection(($this->agent->contacts))
+            'contacts' => AgentContactResources::collection(($this->agent->contacts)),
+            'managers' => UserShortResources::collection($this->agent->managers)
         ];
     }
 

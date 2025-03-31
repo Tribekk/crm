@@ -3,12 +3,10 @@
 namespace App\Http\Requests\Agent;
 
 use App\Enums\PartnerTypeEnum;
-use App\Enums\PeriodsEnum;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
-use App\Models\Agent;
 use App\Repository\Agent\Dto\AgentDto;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
@@ -27,7 +25,8 @@ use Illuminate\Validation\Rule;
  * @property-read   string|null $contact_phone
  * @property-read   string|null $contact_site
  * @property-read   array       $entity
- * @property-read   array       $contacts
+ * @property-read   array|null  $contacts
+ * @property-read   array|null  $managers
  *
  * @package App\Http\Requests\Agent
  *
@@ -62,6 +61,9 @@ class CreateAgentRequest extends FormRequest
             'contacts.*.fio' => ['nullable', 'string'],
             'contacts.*.phone' => ['nullable', 'string'],
             'contacts.*.removable' => ['nullable', 'boolean'],
+            'managers' => ['nullable', 'array'],
+            'managers.*.id' => ['nullable', 'string'],
+            'managers.*.fio' => ['nullable', 'string'],
         ];
     }
 
@@ -77,6 +79,7 @@ class CreateAgentRequest extends FormRequest
         $dto->contact_phone = $this->contact_phone;
         $dto->contact_site = $this->contact_site;
         $dto->birth_date = $this->birth_date;
+        $dto->managers = collect($this->managers ?? [])->map(fn($manager) => $manager['id'])->toArray();
         return $dto;
     }
 

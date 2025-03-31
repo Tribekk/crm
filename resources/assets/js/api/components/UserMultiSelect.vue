@@ -1,6 +1,7 @@
 <template>
   <div class="flex items-end items-start">
     <button
+      v-if="showAllButton"
       :class="{ 'btn-primary': type === 'all', 'btn-outline-secondary': type !== 'all'}"
       :disabled="disabled"
       class="btn ml-1 btn-sm"
@@ -9,6 +10,7 @@
       Все
     </button>
     <button
+      v-if="showAllButton"
       :class="{ 'btn-primary': type === 'my', 'btn-outline-secondary': type !== 'my'}"
       :disabled="disabled"
       class="btn ml-1 btn-sm"
@@ -33,9 +35,13 @@
             </div>
             <div class="property-list">
               <div v-for="(department, i) in filterOptions" :key="i">
-                <div class="dropdown-group font-bold">{{ department.department }}</div>
+                <div class="dropdown-group font-bold cursor-pointer" @click="selectDepartment(department)">
+                  <span class="px-3">{{ department.department }}</span>
+                </div>
                 <div v-for="(user, j) in department.users" :key="j" @click="select(user.id)">
-                  <div :class="{selected:isSelected(user.id)}" class="dropdown-item">{{ user.fio }}</div>
+                  <div :class="{selected:isSelected(user.id)}" class="dropdown-item">
+                    <span class="px-5">{{ user.fio }}</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -52,14 +58,20 @@ import ApiUserService from "@/js/api/UserService";
 import {mapGetters} from "vuex";
 
 export default {
-  name: "UserSelect",
+  name: "UserMultiSelect",
   props: {
+    options: {
+      required: true
+    },
     value: {
       required: true
     },
     disabled: {
       required: false,
       default: false,
+    },
+    showAllButton: {
+      default: true
     },
   },
   computed: {
@@ -80,13 +92,11 @@ export default {
   data() {
     return {
       optionsQuery: '',
-      options: [],
       selected: [],
       type: 'my',
     }
   },
   async created() {
-    this.options = await ApiUserService.getGroupByDepartment();
     this.init();
   },
   methods: {
@@ -102,6 +112,11 @@ export default {
         this.selected = [this.userId];
       }
       this.emit();
+    },
+    selectDepartment(department) {
+      Object.values(department.users).forEach((user) => {
+        this.select(user.id)
+      })
     },
     select(userId) {
       const i = this.selected.indexOf(userId);

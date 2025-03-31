@@ -51,7 +51,7 @@ export default class ApiUserService {
   }
 
   static async getGroupByDepartment(data) {
-    return await Server.get('/users/get-group-by-department').then((response) => {
+    return await Server.getSerializer('/users/get-group-by-department', data).then((response) => {
       return Promise.resolve(response.data.data);
     }).catch(() => {
       return false;

@@ -89,16 +89,19 @@ class UserRepository extends BaseAbstract
         ];
     }
 
-    public function getAllEmployeesWithDepartments(): Collection
+    public function getAllEmployeesWithDepartments(bool $isManagers = false): Collection
     {
-        return $this->query
+        $query = $this->query
             ->select([
                 'users.id', 'email', 'fio',
                 'departments.id as department_id', 'departments.title as department_name',
                 'positions.id as position_id', 'positions.title as position_title',
             ])
-            ->where('users.is_blocked', false)
-            ->join('departments', 'departments.id', '=', 'users.department_id')
+            ->where('users.is_blocked', false);
+        if ($isManagers) {
+            $query->where('positions.is_manager', true);
+        }
+        return $query->join('departments', 'departments.id', '=', 'users.department_id')
             ->join('positions', 'positions.id', '=', 'users.position_id')
             ->orderBy('departments.priority')
             ->orderBy('users.created_at')

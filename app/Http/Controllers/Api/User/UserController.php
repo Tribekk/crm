@@ -144,7 +144,8 @@ final class UserController
      */
     public function getGroupByDepartment(): JsonResponse
     {
-        $data = $this->userRepository->getAllEmployeesWithDepartments()
+        $isManagers = request()->managers === 'true';
+        $data = $this->userRepository->getAllEmployeesWithDepartments($isManagers)
             ->groupBy('department_id')
             ->map(function ($users) {
                 return [

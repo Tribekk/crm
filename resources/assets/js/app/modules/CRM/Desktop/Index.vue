@@ -12,8 +12,9 @@
       <div class="col-12">
         <div class="flex justify-end items-center">
           <span class="border-r pr-3 mr-2">
-            <user-select
+            <user-multi-select
               v-model="filter.managers"
+              :options="userMultiSelectOptions"
               :disabled="loading"
               @input="filterChange"
             />
@@ -45,7 +46,7 @@ import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import moment from "moment";
 import DateAwesomeRange from "@/js/api/components/DateAwesomeRange.vue";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
-import UserSelect from "@app/components/_ui/UserSelect.vue";
+import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
 import {mapGetters} from "vuex";
 import WidgetsSetting from "@app/modules/CRM/Desktop/WidgetsSetting.vue";
 import DashboardStatuses from "@app/modules/CRM/Desktop/Widgets/DashboardStatuses.vue";
@@ -60,12 +61,13 @@ import CompletedToday from "@app/modules/CRM/Desktop/Widgets/CompletedToday.vue"
 import TasksWithErrors from "@app/modules/CRM/Desktop/Widgets/TasksWithErrors.vue";
 import TasksPlanFact from "@app/modules/CRM/Desktop/Widgets/TasksPlanFact.vue";
 import {objectStorage, remember} from "@/js/api/utils/storage";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "Index",
   components: {
+    UserMultiSelect,
     WidgetsSetting,
-    UserSelect,
     DateAwesomeRange,
     StatisticsActivePaidManagers,
     StatisticsActiveCreatedManagers,
@@ -100,12 +102,14 @@ export default {
       },
       loading: false,
       autoLoad: true,
+      userMultiSelectOptions: [],
     }
   },
-  mounted() {
+  async mounted() {
+    this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment();
     this.filter = objectStorage('crm.desktop.filter', this.filter)
     this.autoLoad = true
-    this.refresh()
+    await this.refresh()
     setInterval(this.refresh, 60000)
   },
   destroyed() {

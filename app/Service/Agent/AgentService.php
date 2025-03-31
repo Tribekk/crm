@@ -86,6 +86,7 @@ readonly class AgentService
             OrganizationFullData::dispatch($entity);
         }
         $agent = $this->repository->create($agentDto);
+        $agent->managers()->sync($agentDto->managers);
         $this->contactRepository->sync(Agent::class, $agent->id, $request->toContactDtoCollection());
         return $agent;
     }
@@ -108,6 +109,7 @@ readonly class AgentService
             $agentDto->entity_id = null;
         }
         $agent = $this->repository->update($agent, $agentDto);
+        $agent->managers()->sync($agentDto->managers);
         $this->contactRepository->sync(Agent::class, $agent->id, $request->toContactDtoCollection());
         return $agent;
     }

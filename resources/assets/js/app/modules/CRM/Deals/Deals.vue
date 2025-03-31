@@ -32,13 +32,12 @@
         </div>
       </div>
       <div class="col-6">
-        <div class="flex justify-end items-center">
-          <yo-button
-            :class="{'btn-primary':onlyMyDealsFilter}"
+        <div class="flex justify-end items-center gap-2">
+          <user-multi-select
+            v-model="managersFilter"
+            :options="userMultiSelectOptions"
             :disabled="loading"
-            class="btn btn-sm mr-4"
-            label="Только мои сделки"
-            @click="onlyMyDealsFilterChange"
+            @input="managersFilterChange"
           />
           <date-range
             v-model="createdAtFilter"
@@ -130,27 +129,31 @@ import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import {booleanStorage, forget, integerStorage, objectStorage, remember} from "@/js/api/utils/storage";
+import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
 
 export default {
   name: "Deals",
-  components: {DateRange, TableManagement, LineLoader, YoPagination, YoNumberItemsPerPage},
+  components: {UserMultiSelect, DateRange, TableManagement, LineLoader, YoPagination, YoNumberItemsPerPage},
   data() {
     return {
       DealClientType,
       deals: [],
       loading: true,
       states: [],
+      userMultiSelectOptions: [],
       filter: {},
+      managersFilter: {
+        type: 'my',
+        selected: [],
+      },
       createdAtFilter: {
         from: null,
         to: null,
       },
-      onlyMyDealsFilter: false,
       searchFilter: null,
       filterList: {
         states: {label: 'Статусы', value: 'states', type: 'multiselect', options: [],},
         states_not: {label: 'Все статусы, кроме', value: 'states_not', type: 'multiselect', options: [],},
-        managers: {label: 'Менеджер', value: 'managers', type: 'multiselect', options: []},
         departments: {label: 'Отдел', value: 'departments', type: 'multiselect', options: []},
         client_types: {
           label: 'Тип клиента',
@@ -307,6 +310,7 @@ export default {
     }
   },
   async mounted() {
+    this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({managers: true});
     this.page = this.query.page ?? integerStorage('crm.deals.page', this.page)
     this.perPage = this.query.perPage ?? integerStorage('crm.deals.perPage', this.perPage)
     if (this.query.from && this.query.to) {
@@ -318,7 +322,7 @@ export default {
       this.createdAtFilter = objectStorage('crm.deals.createdAtFilter', this.createdAtFilter);
     }
     this.searchFilter = this.query.search ?? null;
-    this.onlyMyDealsFilter = booleanStorage('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter)
+    this.managersFilter = objectStorage('crm.deals.managersFilter', this.managersFilter)
 
     await this.loadStates();
     await this.loadAssignableUsers();
@@ -362,14 +366,16 @@ export default {
         from: null,
         to: null,
       };
-      this.onlyMyDealsFilter = false;
+      this.managersFilter = {
+        type: 'my', selected: []
+      }
       this.searchFilter = null;
       this.page = 1;
       this.itemsPerPage = 10;
       this.$refs.dealsTableManagement.clearFilter();
       this.loadDeals();
       forget('crm.deals.createdAtFilter');
-      forget('crm.deals.onlyMyDealsFilter');
+      forget('crm.deals.managersFilter');
       forget('crm.deals.searchFilter');
       forget('crm.deals.perPage');
       forget('crm.deals.page');
@@ -388,9 +394,6 @@ export default {
     },
     async loadAssignableUsers() {
       const result = await ApiUserService.getAssignableUsers();
-      this.filterList.managers.options = result.map(state => {
-        return {label: state.fio, value: state.id};
-      });
       this.filterList.task_author.options = result.map(state => {
         return {label: state.fio, value: state.id};
       });
@@ -409,7 +412,7 @@ export default {
       await CrmService.getDeals({
         ...this.filter,
         createdAt: this.createdAtFilter,
-        onlyMy: this.onlyMyDealsFilter,
+        managers: this.managersFilter,
         search: this.searchFilter,
       }, this.page, this.itemsPerPage).then((response) => {
         this.deals = response.items;
@@ -447,9 +450,8 @@ export default {
       this.$router.push({name: 'crm-deals'})
       this.debounce();
     },
-    onlyMyDealsFilterChange(value) {
-      this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
-      remember('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter);
+    managersFilterChange(value) {
+      remember('crm.deals.managersFilter', value);
       this.debounce();
     },
     createdAtFilterChange(value) {

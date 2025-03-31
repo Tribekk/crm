@@ -125,9 +125,6 @@ class DealRepository extends AbstractRepository
                 $query->orWhereRaw('crm_deals.company_id::text = ?', $filter['search']);
             });
         }
-        if (($filter['onlyMy'] ?? false) && auth()->check()) {
-            $builder->where('responsible_user_id', auth()->user()->id ?? null);
-        }
         if (!empty($filter['createdAt']['from'] ?? null)) {
             $builder->whereDate('crm_deals.created_at', '>=', $filter['createdAt']['from']);
         }
@@ -140,8 +137,11 @@ class DealRepository extends AbstractRepository
         if (!empty($filter['states_not'])) {
             $builder->whereNotIn('crm_deals.state', $filter['states_not']);
         }
-        if (!empty($filter['managers'])) {
-            $builder->whereIn('crm_deals.manager_user_id', $filter['managers']);
+        if (($filter['managers']['type'] === 'my')) {
+            $builder->where('responsible_user_id', auth()->user()->id ?? null);
+        }
+        if (($filter['managers']['type'] === 'list') && !empty($filter['managers']['selected'] ?? [])) {
+            $builder->whereIn('crm_deals.manager_user_id', $filter['managers']['selected']);
         }
         if (!empty($filter['departments'])) {
             $builder->whereIn('crm_deals.department_id', $filter['departments']);

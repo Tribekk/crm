@@ -6,7 +6,6 @@
       :list="filterList"
       class="mt-4"
       name="crm.tasks"
-      @change="filterChange"
     />
     <div class="row form-group items-center my-4">
       <div class="col-6">
@@ -28,12 +27,12 @@
         </div>
       </div>
       <div class="col-6">
-        <div class="flex justify-end items-center">
-          <yo-button
-            :class="{'btn-primary':onlyMyDealsFilter}"
-            class="btn btn-sm mr-4"
-            label="Только мои сделки"
-            @click="onlyMyDealsFilterChange"
+        <div class="flex justify-end items-center gap-2">
+          <user-multi-select
+            v-model="managersFilter"
+            :options="userMultiSelectOptions"
+            :disabled="loading"
+            @input="managersFilterChange"
           />
           <date-range
             v-model="createdAtFilter"
@@ -88,10 +87,13 @@ import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import {booleanStorage, forget, objectStorage, remember} from "@/js/api/utils/storage";
+import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
+import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: 'DealsBoard',
   components: {
+    UserMultiSelect,
     SmartFilter,
     DateRange,
     TableManagement,
@@ -112,16 +114,19 @@ export default {
   data() {
     return {
       loading: false,
+      userMultiSelectOptions: [],
       createdAtFilter: {
         from: null,
         to: null,
       },
-      onlyMyDealsFilter: false,
+      managersFilter: {
+        type: 'my',
+        selected: [],
+      },
       searchFilter: null,
       filterList: {
         states: {label: 'Статусы', value: 'states', type: 'multiselect', options: [],},
         states_not: {label: 'Все статусы, кроме', value: 'states_not', type: 'multiselect', options: [],},
-        managers: {label: 'Менеджер', value: 'managers', type: 'multiselect', options: []},
         departments: {label: 'Отдел', value: 'departments', type: 'multiselect', options: []},
         client_types: {
           label: 'Тип клиента',
@@ -186,6 +191,7 @@ export default {
     };
   },
   async mounted() {
+    this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({managers: true});
     this.init();
   },
   methods: {
@@ -202,8 +208,8 @@ export default {
         boardId: this.boardId,
         filter: {
           createdAt: this.createdAtFilter,
-          onlyMy: this.onlyMyDealsFilter,
           search: this.searchFilter,
+          managers: this.managersFilter,
         }
       })
       this.stateLoading[item.state.id] = false
@@ -213,16 +219,18 @@ export default {
         from: null,
         to: null,
       };
-      this.onlyMyDealsFilter = false;
+      this.managersFilter = {
+        type: 'my', selected: []
+      }
       this.searchFilter = null;
       this.reload();
       forget('crm.deals.createdAtFilter');
-      forget('crm.deals.onlyMyDealsFilter');
+      forget('crm.deals.managersFilter');
       forget('crm.deals.searchFilter');
     },
     init() {
       this.createdAtFilter = objectStorage('crm.deals.createdAtFilter', this.createdAtFilter)
-      this.onlyMyDealsFilter = booleanStorage('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter)
+      this.managersFilter = objectStorage('crm.deals.managersFilter', this.managersFilter)
       this.reload();
     },
     openDeal(dealId) {
@@ -235,8 +243,8 @@ export default {
         boardId: this.boardId,
         filter: {
           createdAt: this.createdAtFilter,
-          onlyMy: this.onlyMyDealsFilter,
           search: this.searchFilter,
+          managers: this.managersFilter,
         }
       });
       this.loading = false;
@@ -251,9 +259,8 @@ export default {
       remember('crm.deals.createdAtFilter', value)
       this.debounce();
     },
-    onlyMyDealsFilterChange(value) {
-      this.onlyMyDealsFilter = !this.onlyMyDealsFilter;
-      remember('crm.deals.onlyMyDealsFilter', this.onlyMyDealsFilter)
+    managersFilterChange(value) {
+      remember('crm.deals.managersFilter', value);
       this.debounce();
     },
     searchFilterChange() {

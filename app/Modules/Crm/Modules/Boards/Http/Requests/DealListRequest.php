@@ -30,7 +30,6 @@ class DealListRequest extends FormRequest
         return [
             'filter' => 'sometimes|array',
             'filter.search' => 'nullable|string',
-            'filter.onlyMy' => 'sometimes|boolean',
             'filter.createdAt' => 'sometimes|array',
             'filter.createdAt.from' => 'nullable|string',
             'filter.createdAt.to' => 'nullable|string',
@@ -49,7 +48,6 @@ class DealListRequest extends FormRequest
     {
         $this->merge([
             'filter' => array_merge($this->filter, [
-                'onlyMy' => $this->filter['onlyMy'] === 'true',
                 'is_budget_paid_for' => ($this->filter['is_budget_paid_for'] ?? null) === 'true'
             ]),
             'state' => $this->get('state')

@@ -320,9 +320,7 @@ export default {
       }).finally(() => this.$loader.hide());
     },
     async loadManagersOptions() {
-      this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({
-        managers: true
-      })
+      this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({managers: true})
       this.managerSelectedValue = {
         ...this.managerSelectedValue,
         selected: this.agent.managers.map(item => item.id),

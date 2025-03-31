@@ -35,7 +35,7 @@
             </div>
             <div class="property-list">
               <div v-for="(department, i) in filterOptions" :key="i">
-                <div class="dropdown-group font-bold cursor-pointer" @click="selectDepartment(department)">
+                <div class="dropdown-group font-bold cursor-pointer" :class="{selected:isSelectedDepartments(department)}" @click="selectDepartment(department)">
                   <span class="px-3">{{ department.department }}</span>
                 </div>
                 <div v-for="(user, j) in department.users" :key="j" @click="select(user.id)">
@@ -54,7 +54,6 @@
 
 <script>
 
-import ApiUserService from "@/js/api/UserService";
 import {mapGetters} from "vuex";
 
 export default {
@@ -113,10 +112,20 @@ export default {
       }
       this.emit();
     },
+    isSelectedDepartments(department) {
+      return Object.values(department.users)
+        .filter(user => this.selected.indexOf(user.id) === -1)
+        .length === 0
+    },
     selectDepartment(department) {
-      Object.values(department.users).forEach((user) => {
-        this.select(user.id)
-      })
+      const ids = department.users.map(user => user.id)
+      if (this.isSelectedDepartments(department)) {
+        this.selected = this.selected.filter(x => !ids.includes(x));
+      } else {
+        this.selected = this.selected.concat(ids)
+      }
+      this.checkType()
+      this.emit()
     },
     select(userId) {
       const i = this.selected.indexOf(userId);
@@ -125,6 +134,10 @@ export default {
       } else {
         this.selected.splice(i, 1);
       }
+      this.checkType()
+      this.emit()
+    },
+    checkType() {
       if (this.selected.length === 0) {
         this.type = 'all';
       } else if (this.selected.length === 1 && this.isSelected(this.userId)) {
@@ -132,7 +145,6 @@ export default {
       } else {
         this.type = 'list';
       }
-      this.emit();
     },
     isSelected(userId) {
       return this.selected.includes(userId);

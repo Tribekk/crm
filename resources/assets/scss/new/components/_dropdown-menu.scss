@@ -28,6 +28,18 @@
       transition-duration: .3s;
       transition-timing-function: cubic-bezier(.4, 0, .2, 1);
       user-select: none;
+
+      &:hover {
+        background-color: rgba(203, 203, 203, 0.2);
+      }
+
+      &.selected {
+        background-color: rgba(203, 203, 203, 0.4);
+
+        &:hover {
+          background-color: rgba(203, 203, 203, 0.6);
+        }
+      }
     }
 
     .dropdown-item {
@@ -41,16 +53,16 @@
       cursor: pointer;
       color: inherit;
 
+      &:hover {
+        background-color: rgba(203, 203, 203, 0.2);
+      }
+
       &.selected {
         background-color: rgba(203, 203, 203, 0.4);
 
         &:hover {
           background-color: rgba(203, 203, 203, 0.6);
         }
-      }
-
-      &:hover {
-        background-color: rgba(203, 203, 203, 0.2);
       }
     }
 

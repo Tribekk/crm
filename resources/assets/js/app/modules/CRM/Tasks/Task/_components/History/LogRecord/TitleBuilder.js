@@ -44,14 +44,24 @@ export default class {
     switch (status) {
       case TaskStatus.NEW.id :
         return 'Задача создана'
+      case TaskStatus.READY.id :
+        return 'Готова к работе'
       case TaskStatus.EXECUTING.id :
         return 'Задача взята в работу'
       case TaskStatus.PAUSED.id :
         return 'Задача поставлена на паузу'
+      case TaskStatus.LUNCH.id :
+        return 'Обед'
       case TaskStatus.FINISHED.id :
         return 'Задача завершена'
       case TaskStatus.RETURNED.id :
         return 'Задача возвращена'
+      case TaskStatus.CHECK.id :
+        return 'Задача на проверке'
+      case TaskStatus.VERIFIED.id :
+        return 'Проверена'
+      case TaskStatus.NOT_RELEVANT.id :
+        return 'Не актуально'
     }
 
     return record.type

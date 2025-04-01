@@ -14,6 +14,7 @@ use App\Modules\Tasks\Models\TaskCheckLog;
 use App\Modules\Tasks\Models\TaskLog;
 use App\Modules\Tasks\Models\TaskLunchLog;
 use App\Modules\Tasks\Models\TaskPauseLog;
+use App\Modules\Tasks\Models\TaskTime;
 use App\Modules\Tasks\Models\TaskWorkLog;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
@@ -22,6 +23,7 @@ use App\Modules\Tasks\Service\TaskActionService\TaskCheckLogService;
 use App\Modules\Tasks\Service\TaskActionService\TaskLunchLogService;
 use App\Modules\Tasks\Service\TaskActionService\TaskPauseLogService;
 use App\Modules\Tasks\Service\TaskActionService\TaskWorkLogService;
+use App\Modules\Tasks\Service\TasksService;
 use App\Modules\Tasks\Service\TaskStatusService;
 use App\Source\AmoCrm\AmoCrmSource;
 use Carbon\Carbon;
@@ -183,6 +185,10 @@ class TaskSyncService
             }
         }
         if ($task->responsible_id !== $dto->responsible_id) {
+            TasksService::cleanTaskTimes($task);
+            $task->start_date = null;
+            $task->finish_date = null;
+            $task->save();
             $task->responsible_id = $dto->responsible_id;
             if ($task->status === TaskStatus::EXECUTING) {
                 Log::channel('task-sync')

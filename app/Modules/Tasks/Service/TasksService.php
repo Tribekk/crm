@@ -109,7 +109,7 @@ readonly class TasksService
         DB::beginTransaction();
         $previousResponsibleId = $task->responsible_id;
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
-        $this->cleanTaskTimes($task);
+        TasksService::cleanTaskTimes($task);
         if ($task->status === TaskStatus::EXECUTING) {
             $this->taskStatusService->ready($task, $dto->userId);
         }
@@ -192,7 +192,7 @@ readonly class TasksService
      *
      * @return void
      */
-    private function cleanTaskTimes(Task $task): void
+    public static function cleanTaskTimes(Task $task): void
     {
         TaskWorkLog::where('task_id', $task->id)->delete();
         TaskLunchLog::where('task_id', $task->id)->delete();

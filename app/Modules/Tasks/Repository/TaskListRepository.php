@@ -173,7 +173,7 @@ class TaskListRepository extends RawAbstract
     {
         $builder = $this->allByCriteria($criteria);
         if ($criteria->filter->isClosed) {
-            $builder->orderByDesc('finish_date');
+            $builder->orderByRaw("CASE WHEN finish_date IS NULL THEN 0 ELSE 1 END DESC")->orderByDesc('finish_date');
         } else {
             $builder->orderBy('planned_start_date')->orderBy('tasks.created_at');
         }

@@ -108,12 +108,12 @@ readonly class TasksService
         DB::beginTransaction();
         $previousResponsibleId = $task->responsible_id;
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
+        TaskWorkLog::where('task_id', $task->id)->delete();
+        TaskLunchLog::where('task_id', $task->id)->delete();
+        TaskPauseLog::where('task_id', $task->id)->delete();
+        TaskCheckLog::where('task_id', $task->id)->delete();
         if ($task->status === TaskStatus::EXECUTING) {
             $this->taskStatusService->ready($task, $dto->userId);
-            TaskWorkLogService::clean($task);
-            TaskLunchLogService::clean($task);
-            TaskPauseLogService::clean($task);
-            TaskCheckLogService::clean($task);
         }
         $this->taskRepository->changeResponsible($task, $dto);
         if ($task->estimate_in_minutes) {

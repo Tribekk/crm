@@ -220,7 +220,6 @@ class TaskSyncService
             $task->type_id !== $dto->type_id
             || $task->responsible_date !== $dto->responsible_date
             || $task->responsible_curator_id !== $dto->responsible_curator_id
-            || $task->finish_date !== $dto->finish_date
             || $task->updated_at !== $dto->updated_at
             || $task->estimate_in_minutes !== $dto->estimate_in_minutes
             || $task->amo_crm_updated_at !== $dto->amo_crm_updated_at
@@ -234,8 +233,6 @@ class TaskSyncService
             $task->is_viewed_by_responsible_user = $dto->is_viewed_by_responsible_user;
             $task->is_viewed_by_author = $dto->is_viewed_by_author;
             $task->planned_date = $dto->planned_date;
-            $task->finish_date = $dto->finish_date;
-            $task->start_date = $dto->start_date;
             $task->responsible_date = $dto->responsible_date;
             $task->created_at = $dto->created_at;
             $task->updated_at = $dto->updated_at;
@@ -288,8 +285,6 @@ class TaskSyncService
             'is_viewed_by_responsible_user' => $dto->is_viewed_by_responsible_user,
             'is_viewed_by_author' => $dto->is_viewed_by_author,
             'planned_date' => $dto->planned_date,
-            'finish_date' => $dto->finish_date,
-            'start_date' => $dto->start_date,
             'responsible_date' => $dto->responsible_date,
             'created_at' => $dto->created_at,
             'updated_at' => $dto->updated_at,
@@ -360,8 +355,6 @@ class TaskSyncService
         }
         if ($task->is_completed) {
             $dto->responsible_date = $createdAt;
-            $dto->start_date = $createdAt;
-            $dto->finish_date = $updatedAt;
         }
 
         $updatedBy = AmoCrmSyncHelper::getOrCreateUser($task->updated_by);

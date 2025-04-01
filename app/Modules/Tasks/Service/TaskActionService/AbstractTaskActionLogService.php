@@ -11,6 +11,16 @@ abstract readonly class AbstractTaskActionLogService
     {
     }
 
+    /**
+     * @param Task $task
+     *
+     * @return void
+     */
+    public static function clean(Task $task): void
+    {
+        TaskActionLog::where('task_id', $task->id)->delete();
+    }
+
     public function start(Task $task, string $userId): TaskActionLog
     {
         $log = new $this->model();

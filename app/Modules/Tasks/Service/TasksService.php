@@ -41,7 +41,6 @@ use Illuminate\Support\Facades\Log;
 
 readonly class TasksService
 {
-    private TaskWorkLogService $taskWorkLogService;
     public function __construct(
         private TaskStatusService          $taskStatusService,
         private TaskRepository             $taskRepository,
@@ -49,7 +48,6 @@ readonly class TasksService
         private BroadcastCentrifugoService $centrifugoService
     )
     {
-        $this->taskWorkLogService = new TaskWorkLogService(new TaskWorkLog());
     }
 
     public function getTasksGroupByStatuses(CriteriaDto $criteria, string|null $status): Collection
@@ -112,11 +110,10 @@ readonly class TasksService
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
         if ($task->status === TaskStatus::EXECUTING) {
             $this->taskStatusService->ready($task, $dto->userId);
-            if (!$this->taskWorkLogService->finish($task, $previousResponsibleId)) {
-                Log::channel('task-actions')
-                    ->error('Не удалось найти запись о старте задачи: ' . $task->id);
-                throw new UnacceptableStatusException('Не удалось найти запись о старте задачи');
-            }
+            TaskWorkLogService::clean($task);
+            TaskLunchLogService::clean($task);
+            TaskPauseLogService::clean($task);
+            TaskCheckLogService::clean($task);
         }
         $this->taskRepository->changeResponsible($task, $dto);
         if ($task->estimate_in_minutes) {

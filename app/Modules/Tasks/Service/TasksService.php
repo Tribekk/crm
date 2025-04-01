@@ -24,6 +24,7 @@ use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskCheckLog;
 use App\Modules\Tasks\Models\TaskLunchLog;
 use App\Modules\Tasks\Models\TaskPauseLog;
+use App\Modules\Tasks\Models\TaskTime;
 use App\Modules\Tasks\Models\TaskWorkLog;
 use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
@@ -108,10 +109,7 @@ readonly class TasksService
         DB::beginTransaction();
         $previousResponsibleId = $task->responsible_id;
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
-        TaskWorkLog::where('task_id', $task->id)->delete();
-        TaskLunchLog::where('task_id', $task->id)->delete();
-        TaskPauseLog::where('task_id', $task->id)->delete();
-        TaskCheckLog::where('task_id', $task->id)->delete();
+        $this->cleanTaskTimes($task);
         if ($task->status === TaskStatus::EXECUTING) {
             $this->taskStatusService->ready($task, $dto->userId);
         }
@@ -187,5 +185,22 @@ readonly class TasksService
             $this->centrifugoService->sendPrivateToFront($user->id, ['action' => 'common/loadNonViewedTasks']);
         }
         NotificationManager::send($task);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return void
+     */
+    private function cleanTaskTimes(Task $task): void
+    {
+        TaskWorkLog::where('task_id', $task->id)->delete();
+        TaskLunchLog::where('task_id', $task->id)->delete();
+        TaskPauseLog::where('task_id', $task->id)->delete();
+        TaskCheckLog::where('task_id', $task->id)->delete();
+        TaskTime::where('task_id', $task->id)->delete();
+        $task->start_date = null;
+        $task->finish_date = null;
+        $task->save();
     }
 }

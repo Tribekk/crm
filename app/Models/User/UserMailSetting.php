@@ -3,6 +3,7 @@
 namespace App\Models\User;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
 
 /**
  * @property string      $id                   ID
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
  * @property string|null $password             Пароль
  *
  */
-class UserMailSetting
+class UserMailSetting extends Model
 {
     use HasUuids;
 

@@ -26,7 +26,7 @@ readonly class StateManager
     public function ready(Task $task): Task
     {
         $status = TaskStatus::READY;
-        return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::RETURNED)
+        return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::RETURNED, TaskStatus::EXECUTING)
             ->updateStatus($task, $status);
     }
 

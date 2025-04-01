@@ -92,7 +92,6 @@ class TaskController extends Controller
     ): JsonResponse
     {
         $service->changeResponsibleUser($task, $request->transform());
-
         return ApiResponse::success();
     }
 

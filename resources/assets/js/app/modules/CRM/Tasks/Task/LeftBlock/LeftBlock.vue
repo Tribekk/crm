@@ -89,7 +89,7 @@
             <user-select
               v-model="responsibleUserId"
               :options="assignableUserOptions"
-              :disabled="!isEditable"
+              :disabled="!isEditableResponsible"
               @input="responsibleUserOnChange"
             />
           </div>
@@ -244,6 +244,12 @@ export default {
         return false;
       }
       return this.isNew || this.isReturned || this.isReady || this.$store.getters['user/hasPermission']('task.estimate.writeEver');
+    },
+    isEditableResponsible() {
+      if (!this.$store.getters['user/hasPermission']('task.responsible.write')) {
+        return false;
+      }
+      return this.isNew || this.isReturned || this.isReady || this.$store.getters['user/hasPermission']('task.responsible.writeEver');
     },
     isFinished() {
       return this.task.status === TaskStatus.FINISHED.id;

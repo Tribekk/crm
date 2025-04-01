@@ -36,9 +36,13 @@ class TaskPolicy
 
     public function changeResponsible(User $user, Task $task): bool
     {
+        if (!$user->hasPermissionTo('task.responsible.write')) {
+            return false;
+        }
         return $task->status === TaskStatus::NEW
             || $task->status === TaskStatus::READY
-            || $task->status === TaskStatus::RETURNED;
+            || $task->status === TaskStatus::RETURNED
+            || $user->hasPermissionTo('task.responsible.writeEver');
     }
 
     public function changeTaskType(User $user, Task $task): bool

@@ -41,6 +41,8 @@ class PermissionsSeeder extends Seeder
             ['data' => ['name' => 'task.accessOnlyMy', 'section' => 'Задачи']],
             ['data' => ['name' => 'task.estimate.write', 'section' => 'Задачи'], 'hasAdmin' => true],
             ['data' => ['name' => 'task.estimate.writeEver', 'section' => 'Задачи']],
+            ['data' => ['name' => 'task.responsible.write', 'section' => 'Задачи'], 'hasAdmin' => true],
+            ['data' => ['name' => 'task.responsible.writeEver', 'section' => 'Задачи'], 'hasAdmin' => true],
             ['data' => ['name' => 'document.read', 'section' => 'Документы'], 'hasAdmin' => true],
             ['data' => ['name' => 'personnel.vacations.read', 'section' => 'Сотрудники'], 'hasAdmin' => true],
             ['data' => ['name' => 'personnel.vacations.write', 'section' => 'Сотрудники'], 'hasAdmin' => true],

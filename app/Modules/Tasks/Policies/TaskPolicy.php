@@ -58,7 +58,7 @@ class TaskPolicy
 
     public function changeHasError(User $user, Task $task): bool
     {
-        return $task->status === TaskStatus::FINISHED;
+        return $user->hasPermissionTo('task.hasError');
     }
 
     public function changeIsUrgency(User $user, Task $task): bool

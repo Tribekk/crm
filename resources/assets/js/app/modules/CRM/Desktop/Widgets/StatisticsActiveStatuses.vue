@@ -85,7 +85,7 @@ export default {
 <style lang="scss" scoped>
 .table {
   td {
-    padding: 0.25rem;
+    padding: 0.15rem;
   }
 }
 </style>

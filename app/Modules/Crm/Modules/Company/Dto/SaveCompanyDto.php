@@ -16,6 +16,10 @@ class SaveCompanyDto implements Arrayable
     public string $fullName;
     public string $inn;
     public string $ogrn;
+    public ?string $sourceType = null;
+    public ?string $sourceChannel = null;
+    public ?string $sourceAgentId = null;
+    public ?string $sourceAgentContactId = null;
     public ?string $contactEmail = null;
     public ?string $contactPhone = null;
     public ?string $contactSite = null;

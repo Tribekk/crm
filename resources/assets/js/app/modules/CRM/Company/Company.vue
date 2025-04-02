@@ -14,7 +14,7 @@
           <button @click.prevent="hide" v-tooltip="'Закрыть окно'" class="close-modal">
             <i class="pi pi-times"/>
           </button>
-          <left-block/>
+          <company-card />
           <right-block/>
         </div>
       </template>
@@ -23,13 +23,13 @@
 </template>
 <script>
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
-import LeftBlock from "@app/modules/CRM/Company/LeftBlock/LeftBlock.vue";
+import CompanyCard from "@app/modules/CRM/Company/CompanyCard/CompanyCard.vue";
 import RightBlock from "@app/modules/CRM/Company/RightBlock/RightBlock.vue";
 import {mapActions, mapGetters} from "vuex";
 
 export default {
   name: "Company",
-  components: {RightBlock, LeftBlock, Modal},
+  components: {RightBlock, CompanyCard, Modal},
   computed: {
     ...mapGetters({
       hasPreviousPage: 'hasPreviousPage',

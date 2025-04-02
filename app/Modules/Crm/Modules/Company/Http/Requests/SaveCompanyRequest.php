@@ -4,10 +4,13 @@ namespace App\Modules\Crm\Modules\Company\Http\Requests;
 
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
+use App\Modules\Crm\Enums\DealSourceChannel;
+use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Modules\Company\Dto\SaveCompanyDto;
 use ClassTransformer\Hydrator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class SaveCompanyRequest extends FormRequest
 {
@@ -27,6 +30,10 @@ class SaveCompanyRequest extends FormRequest
             'warnings' => ['sometimes', 'array'],
             'tags' => ['sometimes', 'array'],
             'responsibleUserId' => ['required', 'string'],
+            'sourceAgentContactId' => ['nullable', 'string'],
+            'sourceAgentId' => ['nullable', 'string'],
+            'sourceChannel' => ['nullable', 'string', Rule::in(DealSourceChannel::plain())],
+            'sourceType' => ['nullable', 'string', Rule::in(DealSourceType::plain())],
         ];
     }
 

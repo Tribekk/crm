@@ -128,3 +128,14 @@ export function stopwatch(seconds) {
 
   return (isNegative ? '-' : '') + partials.join('');
 }
+
+export function whatsapp(phone) {
+  if (!phone) return null;
+  phone = phone.replace(/[\(\)\s\+']+/g,'')
+  return `https://wa.me/${phone}`
+}
+
+export function mailto(email) {
+  if (!email) return null;
+  return `mailto:${email}`
+}

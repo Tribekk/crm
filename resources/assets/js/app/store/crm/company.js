@@ -15,6 +15,7 @@ const getDefaultState = () => {
         id: null,
       }
     },
+    duplicate: null,
     originalCompany: {},
     companyHistory: [],
     companyDeals: [],
@@ -37,6 +38,7 @@ export default {
   state,
   getters: {
     company: state => state.company,
+    duplicate: state => state.duplicate,
     companyHistory: state => state.companyHistory,
     companyDeals: state => state.companyDeals,
     isCompanyLoaded: state => Object.values(state.company).length > 0,
@@ -58,6 +60,7 @@ export default {
       state.company = _.cloneDeep(state.originalCompany)
     },
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
+    setDuplicate: (state, payload) => state.duplicate = payload,
   },
   actions: {
     resetCompany({commit}) {
@@ -74,11 +77,13 @@ export default {
       };
       commit('fillCompany', emptyCompany)
       commit('fillOriginalCompany', _.cloneDeep(emptyCompany))
+      commit('setDuplicate', null)
     },
     loadCompany({commit}, companyId) {
       return CrmCompanyService.getCompany(companyId).then(company => {
         commit('fillCompany', company)
         commit('fillOriginalCompany', _.cloneDeep(company))
+        commit('setDuplicate', null)
       })
     },
     loadCompanyHistory({getters, commit}, companyId) {
@@ -99,6 +104,7 @@ export default {
     },
     async saveCompany({commit, getters}) {
       await CrmCompanyService.updateCompany(getters.company.id, {
+        ...getters.company,
         ...getters.company.entity,
         responsibleUserId: getters.company.responsibleUser.id
       })

@@ -58,6 +58,9 @@ class SaveDealDto implements Arrayable
         $dto->inn = $this->company->entity->inn;
         $dto->ogrn = $this->company->entity->ogrn;
         $dto->fullName = $this->company->entity->fullName;
+        $dto->sourceType = $this->sourceType;
+        $dto->sourceChannel = $this->sourceChannel;
+        $dto->sourceAgentId = $this->agents[0]['agent_id'] ?? null;
         $dto->contactPhone = $this->company->entity->contactPhone;
         $dto->contactEmail = $this->company->entity->contactEmail;
         $dto->contactSite = $this->company->entity->contactSite;

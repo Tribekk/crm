@@ -2,10 +2,14 @@
 
 namespace App\Modules\Crm\Models;
 
+use App\Models\Agent;
 use App\Models\Casts\CastJsonArray;
+use App\Models\Contact;
 use App\Models\Traits\Taskable;
 use App\Models\User;
 use App\Modules\Crm\Database\Factories\CompanyFactory;
+use App\Modules\Crm\Enums\DealSourceChannel;
+use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Modules\Crm\Modules\Base\Traits\Commentable;
 use App\Modules\Crm\Modules\Base\Traits\Eventable;
@@ -24,12 +28,16 @@ use Illuminate\Support\Collection;
  * @property string                      $entity_id
  * @property string                      $inn
  * @property string                      $ogrn
- * @property array                       $warnings             Проблемы
- * @property string                      $responsible_user_id  Ответственный
- * @property string                      $creator_user_id      Пользователь, создавший сделку
+ * @property array                       $warnings                  Проблемы
+ * @property string                      $responsible_user_id       Ответственный
+ * @property string                      $creator_user_id           Пользователь, создавший компанию
  * @property array                       $tags
  * @property Carbon                      $created_at
- * @property int                         $amo_crm_id           ИД компании в АМО СРМ
+ * @property int                         $amo_crm_id                ИД компании в АМО СРМ
+ * @property ?DealSourceType             $source_type               Источник
+ * @property ?DealSourceChannel          $source_channel            Канал источника
+ * @property ?string                     $source_agent_id           Агент
+ * @property ?string                     $source_agent_contact_id   Менеджера агента (контакт)
  *
  * @property-read CrmEntity              $entity
  * @property-read Collection<CrmEvent>   $events
@@ -38,6 +46,8 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmDeal>    $deals
  * @property-read User                   $responsibleUser
  * @property-read User                   $creatorUser
+ * @property-read Agent|null             $sourceAgent
+ * @property-read Contact|null           $sourceAgentContact
  */
 class CrmCompany extends Model implements EventableInterface
 {
@@ -53,6 +63,8 @@ class CrmCompany extends Model implements EventableInterface
         'warnings' => CastJsonArray::class,
         'tags' => CastJsonArray::class,
         'created_at' => 'datetime',
+        'source_type' => DealSourceType::class,
+        'source_channel' => DealSourceChannel::class,
     ];
 
     protected static function newFactory(): Factory
@@ -78,5 +90,15 @@ class CrmCompany extends Model implements EventableInterface
     public function creatorUser(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_user_id');
+    }
+
+    public function sourceAgent(): BelongsTo
+    {
+        return $this->belongsTo(Agent::class, 'source_agent_id');
+    }
+
+    public function sourceAgentContact(): BelongsTo
+    {
+        return $this->belongsTo(Contact::class, 'source_agent_contact_id');
     }
 }

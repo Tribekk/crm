@@ -5,6 +5,7 @@ namespace App\Modules\Crm\Modules\Company\Service;
 use App\Http\Dto\Entity\EntityFounderDto;
 use App\Jobs\EntityFullData\CrmCompanyFullData;
 use App\Models\Contact;
+use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmEntity as Entity;
 use App\Modules\Crm\Modules\Company\Dto\AddCommentDto;
@@ -39,8 +40,6 @@ readonly class CompanyService
             $company = $this->update($company, $companyDto);
         }
 
-        CrmCompanyFullData::dispatch($company->entity);
-
         return $company;
     }
 
@@ -58,8 +57,20 @@ readonly class CompanyService
         $company->tags = $companyDto->tags;
         $company->creator_user_id = $companyDto->currentUserId;
         $company->responsible_user_id = $companyDto->currentUserId;
+        $company->source_type = $companyDto->sourceType;
+        $company->source_channel = $company->source_type === DealSourceType::ENTRY
+            ? $companyDto->sourceChannel
+            : null;
+        $company->source_agent_id = $company->source_type === DealSourceType::AGENTS
+            ? $companyDto->sourceAgentId
+            : null;
+        $company->source_agent_contact_id = ($company->source_type === DealSourceType::AGENTS && $company->source_agent_id)
+            ? $companyDto->sourceAgentContactId
+            : null;
 
         $company->save();
+
+        CrmCompanyFullData::dispatch($company->entity);
 
         return $company;
     }
@@ -123,11 +134,23 @@ readonly class CompanyService
         $company->warnings = $companyDto->warnings;
         $company->tags = $companyDto->tags;
         $company->responsible_user_id = $companyDto->responsibleUserId;
+        $company->source_type = $companyDto->sourceType;
+        $company->source_channel = $company->source_type === DealSourceType::ENTRY
+            ? $companyDto->sourceChannel
+            : null;
+        $company->source_agent_id = $company->source_type === DealSourceType::AGENTS
+            ? $companyDto->sourceAgentId
+            : null;
+        $company->source_agent_contact_id = ($company->source_type === DealSourceType::AGENTS && $company->source_agent_id)
+            ? $companyDto->sourceAgentContactId
+            : null;
 
         $company->entity->stackEvent(new CompanyUpdated($company->entity, $companyDto->currentUserId));
         $this->updateEntity($company->entity, $companyDto);
 
         $company->save();
+
+        CrmCompanyFullData::dispatch($company->entity);
 
         return $company;
     }

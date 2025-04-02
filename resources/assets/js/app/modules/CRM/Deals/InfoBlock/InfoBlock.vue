@@ -7,14 +7,6 @@
 
       <!-- Шапка -->
       <div class="p-4 bg-primary">
-        <yo-button
-          v-if="deal.id && isEditable"
-          @click="deleteDealConfirm"
-          v-tooltip="'Удалить сделку'"
-          class-list="btn-link btn-sm text-white btn-delete-deal"
-        >
-          <i v-tooltip="'Удалить сделку'" class="pi pi-trash" />
-        </yo-button>
         <div class="flex items-center gap-10">
           <div>
             <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'">
@@ -24,6 +16,12 @@
           <div>
             <div class="text-xl flex items-center gap-2">
               {{ deal.title ?? 'Новая сделка' }}
+              <i
+                v-if="deal.id && isEditable"
+                @click="deleteDealConfirm"
+                v-tooltip="'Удалить сделку'"
+                class="pi pi-trash cursor-pointer ml-2"
+              />
             </div>
             <div v-if="deal.id" class="mt-2">
               #{{ deal.id }}
@@ -334,10 +332,4 @@ export default {
   },
 }
 </script>
-<style lang="scss" scoped>
-.btn-delete-deal {
-  position: absolute;
-  top: 16px;
-  right: 24px;
-}
-</style>
+

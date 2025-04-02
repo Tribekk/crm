@@ -172,7 +172,7 @@
             <td data-col-name="winner-date">
               <button
                 v-if="!!winner.inn && !!winner.purchase_number && hasCrmBoards"
-                v-tooltip="'Создать заявку'"
+                v-tooltip="'Создать сделку'"
                 class="btn btn-success btn-sm"
                 @click.prevent="createDeal(winner)"
               >

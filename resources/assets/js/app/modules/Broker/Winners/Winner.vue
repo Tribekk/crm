@@ -74,7 +74,7 @@
           </div>
           <div v-if="hasCrmBoards" class="text-right mt-4">
             <button class="btn btn-success" @click="createDeal">
-              Создать заявку <i class="pi pi-plus-circle ml-2"></i>
+              Создать сделку <i class="pi pi-plus-circle ml-2"></i>
             </button>
           </div>
           <div class="box mt-4">

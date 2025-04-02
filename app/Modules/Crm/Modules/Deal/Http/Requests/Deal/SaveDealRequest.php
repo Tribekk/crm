@@ -102,6 +102,8 @@ class SaveDealRequest extends FormRequest
             'commission.budgetCompany' => ['nullable', 'numeric'],
             'commission.budget' => ['nullable', 'numeric'],
             'commission.budgetPaidFor' => ['nullable', 'string'],
+            'company' => ['nullable', 'array'],
+            'company.entity' => ['required', 'array'],
             'company.entity.inn' => ['nullable', 'string', new InnRule()],
             'company.entity.ogrn' => ['nullable', 'string', new OgrnRule()],
             'company.entity.fullName' => ['nullable', 'string'],
@@ -114,15 +116,18 @@ class SaveDealRequest extends FormRequest
             'company.entity.bank_account_number' => ['nullable', 'string'],
             'company.entity.bank_name' => ['nullable', 'string'],
             'company.entity.bank_correspondent_account' => ['nullable', 'string'],
+            'company.entity.director' => ['nullable', 'array'],
             'company.entity.director.first_name' => ['nullable', 'string'],
             'company.entity.director.last_name' => ['nullable', 'string'],
             'company.entity.director.middle_name' => ['nullable', 'string'],
             'company.entity.director.position' => ['nullable', 'string'],
             'company.entity.director.power_document' => ['nullable', 'string'],
+            'company.entity.contacts' => ['nullable', 'array'],
             'company.entity.contacts.*.id' => ['nullable', 'string'],
             'company.entity.contacts.*.fio' => ['nullable', 'string'],
             'company.entity.contacts.*.phone' => ['nullable', 'string'],
             'company.entity.contacts.*.email' => ['nullable', 'string', 'email'],
+            'company.entity.founders' => ['nullable', 'array'],
             'company.entity.founders.*.lastName' => ['nullable', 'string'],
             'company.entity.founders.*.firstName' => ['nullable', 'string'],
             'company.entity.founders.*.middleName' => ['nullable', 'string'],
@@ -146,12 +151,15 @@ class SaveDealRequest extends FormRequest
 
     public function toSaveDealDto(): SaveDealDto
     {
-        $dto = (new Hydrator())->create(SaveDealDto::class, $this->all());
+        $data = $this->all();
+        unset($data['company']);
+        unset($data['commission']);
+        $dto = (new Hydrator())->create(SaveDealDto::class, $data);
         $dto->commission = $this->toCommissionDto();
+        $dto->company = $this->toCompanyDto();
         $currentUser = new CurrentUser();
         $currentUser->id = $this->user()->id;
         $dto->currentUser = $currentUser;
-        $dto->company = $this->toCompanyDto();
         return $dto;
     }
 
@@ -198,11 +206,11 @@ class SaveDealRequest extends FormRequest
     private function toEntityDirectorDto(): EntityDirectorDto
     {
         $director = new EntityDirectorDto();
-        $director->firstName = $this->company['entity']['director']['first_name'];
-        $director->lastName = $this->company['entity']['director']['last_name'];
-        $director->middleName = $this->company['entity']['director']['middle_name'];
+        $director->firstName = $this->company['entity']['director']['firstName'];
+        $director->lastName = $this->company['entity']['director']['lastName'];
+        $director->middleName = $this->company['entity']['director']['middleName'];
         $director->position = $this->company['entity']['director']['position'];
-        $director->powerDocument = $this->company['entity']['director']['power_document'];
+        $director->powerDocument = $this->company['entity']['director']['powerDocument'];
         return $director;
     }
 

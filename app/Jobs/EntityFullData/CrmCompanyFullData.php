@@ -5,6 +5,7 @@ namespace App\Jobs\EntityFullData;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Entity\Entity;
+use App\Models\Entity\EntityDirector;
 use App\Models\Entity\EntityFounder;
 use App\Repository\Entity\EntityDirectorRepository;
 use App\Repository\Entity\EntityFounderRepository;
@@ -118,12 +119,15 @@ class CrmCompanyFullData implements ShouldQueue
             return;
         }
 
+        $director = $this->entity->director ?? new EntityDirector();
+
         $dto = new EntityDirectorDto();
-        $dto->firstName = $data->person->first_name ?? null;
-        $dto->lastName = $data->person->last_name ?? null;
-        $dto->middleName = $data->person->middle_name ?? null;
-        $dto->inn = $data->person->inn ?? null;
-        $dto->position = $data->position ?? null;
+        $dto->firstName = $director->person->first_name ?? $data->person->first_name ?? null;
+        $dto->lastName = $director->person->last_name ?? $data->person->last_name ?? null;
+        $dto->middleName = $director->person->middle_name ?? $data->person->middle_name ?? null;
+        $dto->inn = $director->person->inn ?? $data->person->inn ?? null;
+        $dto->position = $director->position ?? $data->position ?? null;
+        $dto->powerDocument = $director->power_document ?? null;
         (new EntityDirectorRepository())->updateOrCreate($this->entity, $dto);
     }
 

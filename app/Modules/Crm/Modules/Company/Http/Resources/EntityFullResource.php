@@ -30,6 +30,10 @@ class EntityFullResource extends JsonResource
             'contactPhone' => $this->entity->contact_phone,
             'contactEmail' => $this->entity->contact_email,
             'contactSite' => $this->entity->contact_site,
+            'bankBik' => $this->entity->bank_bik,
+            'bankName' => $this->entity->bank_name,
+            'bankCorrespondentAccount' => $this->entity->bank_correspondent_account,
+            'bankAccountNumber' => $this->entity->bank_account_number,
             'contacts' => ContactResource::collection($this->entity->contacts),
             'director' => DirectorResource::make($this->entity->director ?? new EntityDirector())
         ];

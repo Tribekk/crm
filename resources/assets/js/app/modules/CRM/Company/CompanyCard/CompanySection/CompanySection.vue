@@ -60,6 +60,12 @@
         />
       </div>
     </div>
+    <!-- Расчетный счет -->
+    <bank-account-section/>
+    <!-- Директор -->
+    <director-section v-if="!isNewCompany"/>
+    <!-- Учредители -->
+    <founders-section v-if="!isNewCompany"/>
     <!-- Контактные данные -->
     <contacts-section v-if="!isNewCompany"/>
   </div>
@@ -70,10 +76,13 @@ import {mapGetters} from "vuex";
 import {isIp} from "@app/util/helper";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import ContactsSection from "@app/modules/CRM/Company/CompanyCard/CompanySection/ContactsSection.vue";
+import BankAccountSection from "@app/modules/CRM/Company/CompanyCard/CompanySection/BankAccountSection.vue";
+import DirectorSection from "@app/modules/CRM/Company/CompanyCard/CompanySection/DirectorSection.vue";
+import FoundersSection from "@app/modules/CRM/Company/CompanyCard/CompanySection/FoundersSection.vue";
 
 export default {
   name: "CompanySection",
-  components: {ContactsSection, YoDatePicker},
+  components: {FoundersSection, DirectorSection, BankAccountSection, ContactsSection, YoDatePicker},
   data() {
     return {
 

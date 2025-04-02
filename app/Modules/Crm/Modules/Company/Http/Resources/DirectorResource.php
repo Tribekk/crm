@@ -18,11 +18,11 @@ class DirectorResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'first_name' => $this->director->person->first_name ?? null,
-            'last_name' => $this->director->person->last_name ?? null,
-            'middle_name' => $this->director->person->middle_name ?? null,
+            'firstName' => $this->director->person->first_name ?? null,
+            'lastName' => $this->director->person->last_name ?? null,
+            'middleName' => $this->director->person->middle_name ?? null,
             'position' => $this->director->position ?? null,
-            'power_document' => $this->director->power_document ?? null,
+            'powerDocument' => $this->director->power_document ?? null,
         ];
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Modules\Crm\Modules\Company\Http\Requests;
 
 use App\Http\Dto\Contact\ContactDto;
+use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
@@ -89,9 +90,25 @@ class UpdateCompanyRequest extends FormRequest
         $dto->contactEmail = $this->entity['contactEmail'] ?? null;
         $dto->contactPhone = $this->entity['contactPhone'] ?? null;
         $dto->contactSite = $this->entity['contactSite'] ?? null;
+        $dto->bankBik = $this->entity['bankBik'] ?? null;
+        $dto->bankCorrespondentAccount = $this->entity['bankCorrespondentAccount'] ?? null;
+        $dto->bankAccountNumber = $this->entity['bankAccountNumber'] ?? null;
+        $dto->bankName = $this->entity['bankName'] ?? null;
         $dto->contacts = $this->toContactDtoCollection();
+        $dto->director = $this->toEntityDirectorDto();
 
         return $dto;
+    }
+
+    private function toEntityDirectorDto(): EntityDirectorDto
+    {
+        $director = new EntityDirectorDto();
+        $director->firstName = $this->entity['director']['firstName'];
+        $director->lastName = $this->entity['director']['lastName'];
+        $director->middleName = $this->entity['director']['middleName'];
+        $director->position = $this->entity['director']['position'];
+        $director->powerDocument = $this->entity['director']['powerDocument'];
+        return $director;
     }
 
     private function toContactDtoCollection(): Collection

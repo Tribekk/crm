@@ -54,7 +54,21 @@ export default {
       const contact = _.cloneDeep(state.contactBlueprint)
       state.company.entity.contacts.push(contact)
     },
-    deleteEntityContactByIndex: (state, index) => state.company.entity.contacts.splice(index, 1),
+    deleteEntityContactByIndex: (state, index) => {
+      state.company.entity.contacts.splice(
+        index,
+        1,
+        {...state.company.entity.contacts[index], removable: true}
+      )
+    },
+    restoreEntityContactByIndex: (state, index) => {
+
+      state.company.entity.contacts.splice(
+        index,
+        1,
+        {...state.company.entity.contacts[index], removable: false}
+      )
+    },
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
     resetCompanyToOriginal: state => {
       state.company = _.cloneDeep(state.originalCompany)

@@ -214,61 +214,6 @@
         </template>
       </template>
     </div>
-
-    <!-- Контактные данные -->
-    <template v-if="!isNewCompany">
-      <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-        <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
-          Контакты
-          <span v-tooltip="{content:'Создать новый контакт'}" class="pointer" @click="addContact">
-            <i class="pi pi-plus-circle text-lg mr-2"/>
-          </span>
-        </div>
-        <template
-          v-for="(contact, index) in company.entity.contacts"
-        >
-          <div class="col-span-3 text-right">
-            <v-dropdown :placement="'bottom-end'" class="inline-block">
-              <a class="dropdown-toggle w-5 h-5 block">
-                <i class="pi pi-ellipsis-h" />
-              </a>
-              <template #popper>
-                <div class="dropdown-menu">
-                  <div class="dropdown-content">
-                    <div
-                      class="dropdown-item cursor-pointer"
-                      @click="deleteContact(index)"
-                    >
-                      Удалить контакт
-                    </div>
-                  </div>
-                </div>
-
-              </template>
-            </v-dropdown>
-          </div>
-          <div class="col-span-1 text-gray-400">
-            ФИО
-          </div>
-          <div class="col-span-2">
-            <yo-input v-model="contact.fio"/>
-          </div>
-          <div class="col-span-1 text-gray-400">
-            Телефон
-          </div>
-          <div class="col-span-2">
-            <phone-input v-model="contact.phone"/>
-          </div>
-          <div class="col-span-1 text-gray-400">
-            Email
-          </div>
-          <div class="col-span-2">
-            <yo-input v-model="contact.email" type="email"/>
-          </div>
-          <hr class="col-span-3 my-3">
-        </template>
-      </div>
-    </template>
   </div>
 </template>
 <script>
@@ -351,8 +296,6 @@ export default {
   methods: {
     ...mapMutations({
       setDuplicate: 'company/setDuplicate',
-      addContactFromBlueprint: 'company/addContactFromBlueprint',
-      deleteEntityContactByIndex: 'company/deleteEntityContactByIndex',
     }),
     async loadAssignableUsers() {
       this.assignableUserOptions = await ApiUserService.getGroupByDepartment()
@@ -429,12 +372,6 @@ export default {
     },
     mailto(phone) {
       return mailto(phone)
-    },
-    addContact() {
-      this.addContactFromBlueprint()
-    },
-    deleteContact(index) {
-      this.deleteEntityContactByIndex(index)
     },
   },
 }

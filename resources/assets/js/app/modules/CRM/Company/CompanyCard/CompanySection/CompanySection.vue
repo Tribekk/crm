@@ -60,6 +60,8 @@
         />
       </div>
     </div>
+    <!-- Контактные данные -->
+    <contacts-section v-if="!isNewCompany"/>
   </div>
 </template>
 <script>
@@ -67,10 +69,11 @@
 import {mapGetters} from "vuex";
 import {isIp} from "@app/util/helper";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import ContactsSection from "@app/modules/CRM/Company/CompanyCard/CompanySection/ContactsSection.vue";
 
 export default {
   name: "CompanySection",
-  components: {YoDatePicker},
+  components: {ContactsSection, YoDatePicker},
   data() {
     return {
 
@@ -88,6 +91,9 @@ export default {
       return !this.duplicate
         && this.company.entity.inn
         && this.company.entity.ogrn;
+    },
+    isNewCompany() {
+      return this.$route.name === 'crm-new-company'
     },
   },
   methods: {

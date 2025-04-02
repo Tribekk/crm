@@ -118,14 +118,13 @@ import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import MainSection from "@app/modules/CRM/Company/CompanyCard/MainSection.vue";
-import CompanySection from "@app/modules/CRM/Company/CompanyCard/CompanySection.vue";
+import CompanySection from "@app/modules/CRM/Company/CompanyCard/CompanySection/CompanySection.vue";
 import DealsSection from "@app/modules/CRM/Company/CompanyCard/DealsSection.vue";
 import DocumentsSection from "@app/modules/CRM/Company/CompanyCard/DocumentsSection.vue";
 import StatisticsSection from "@app/modules/CRM/Company/CompanyCard/StatisticsSection.vue";
 import AccountingDocumentsSection from "@app/modules/CRM/Company/CompanyCard/AccountingDocumentsSection.vue";
 import {remember, storage} from "@/js/api/utils/storage";
 import {handleRequestException, isIp} from "@app/util/helper";
-import _ from "lodash";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 
 export default {
@@ -148,7 +147,7 @@ export default {
   },
   async mounted() {
     if (!this.isNewCompany) {
-      this.section = storage('crm.agents.info-block', 'MainSection')
+      this.section = storage('crm.company.info-block', 'MainSection')
     }
   },
   computed: {
@@ -210,6 +209,7 @@ export default {
       resetCompanyToOriginal: 'company/resetCompanyToOriginal',
     }),
     ...mapActions({
+      loadCompany: 'company/loadCompany',
       loadCompanyHistory: 'company/loadCompanyHistory',
       createCompany: 'company/createCompany',
       saveCompany: 'company/saveCompany',
@@ -228,6 +228,7 @@ export default {
         return handleRequestException(e, this.$toast, true)
       }
       this.$toast.success('Успешно')
+      await this.loadCompany(this.company.id)
       await this.loadCompanyHistory(this.company.id)
     },
     cancel() {

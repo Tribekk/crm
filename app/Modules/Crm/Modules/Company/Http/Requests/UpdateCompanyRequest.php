@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Modules\Crm\Modules\Company\Http\Requests;
+
+use App\Http\Dto\Contact\ContactDto;
+use App\Http\Dto\Entity\EntityDto;
+use App\Http\Rules\InnRule;
+use App\Http\Rules\OgrnRule;
+use App\Modules\Crm\Enums\DealSourceChannel;
+use App\Modules\Crm\Enums\DealSourceType;
+use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+
+/**
+ * Class UpdateCompanyRequest
+ *
+ * @property-read   string      $inn
+ * @property-read   string      $ogrn
+ * @property-read   string      $responsibleUserId
+ * @property-read   string|null $sourceAgentContactId
+ * @property-read   string|null $sourceAgentId
+ * @property-read   string|null $sourceChannel
+ * @property-read   string|null $sourceType
+ * @property-read   array       $entity
+ *
+ * @package App\Modules\Crm\Modules\Company\Http\Requests
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
+class UpdateCompanyRequest extends FormRequest
+{
+    public function rules(): array
+    {
+        return [
+            'inn' => ['required', 'string', new InnRule()],
+            'ogrn' => ['required', 'string', new OgrnRule()],
+            'responsibleUserId' => ['required', 'string'],
+            'sourceAgentContactId' => ['nullable', 'string'],
+            'sourceAgentId' => ['nullable', 'string'],
+            'sourceChannel' => ['nullable', 'string', Rule::in(DealSourceChannel::plain())],
+            'sourceType' => ['nullable', 'string', Rule::in(DealSourceType::plain())],
+            'entity' => ['nullable', 'array'],
+            'entity.fullName' => ['nullable', 'string'],
+            'entity.shortName' => ['nullable', 'string'],
+            'entity.inn' => ['nullable', 'string', new InnRule()],
+            'entity.kpp' => ['nullable', 'string'],
+            'entity.ogrn' => ['nullable', 'string', new OgrnRule()],
+            'entity.address' => ['nullable', 'string'],
+            'entity.registrationDate' => ['nullable', 'string'],
+            'entity.contactPhone' => ['nullable', 'string'],
+            'entity.contactEmail' => ['nullable', 'string', 'email'],
+            'entity.contactSite' => ['nullable', 'string'],
+            'entity.contacts' => ['nullable', 'array'],
+            'entity.contacts.*.id' => ['nullable', 'string'],
+            'entity.contacts.*.fio' => ['nullable', 'string'],
+            'entity.contacts.*.phone' => ['nullable', 'string'],
+            'entity.contacts.*.email' => ['nullable', 'string', 'email'],
+        ];
+    }
+
+    public function toCompanyDto(): CompanyDto
+    {
+        $dto = new CompanyDto();
+        $dto->inn = $this->inn;
+        $dto->ogrn = $this->ogrn;
+        $dto->responsible_user_id = $this->responsibleUserId;
+        $dto->user_id = Auth::user()->id;
+        $dto->source_type = DealSourceType::tryFrom($this->sourceType);
+        $dto->source_channel = DealSourceChannel::tryFrom($this->sourceChannel);
+        $dto->source_agent_id = $this->sourceAgentId;
+        $dto->source_agent_contact_id = $this->sourceAgentContactId;
+        $dto->entity = $this->toEntityDto();
+        return $dto;
+    }
+
+    private function toEntityDto(): EntityDto
+    {
+        $dto = new EntityDto();
+        $dto->inn = $this->inn ?? null;
+        $dto->ogrn = $this->ogrn ?? null;
+        $dto->kpp = $this->entity['kpp'] ?? null;
+        $dto->shortName = $this->entity['short_name'] ?? null;
+        $dto->fullName = $this->entity['short_name'] ?? null;
+        $dto->address = $this->entity['address'] ?? null;
+        $dto->registrationDate = $this->entity['registrationDate'] ?? null;
+        $dto->contactEmail = $this->entity['contactEmail'] ?? null;
+        $dto->contactPhone = $this->entity['contactPhone'] ?? null;
+        $dto->contactSite = $this->entity['contactSite'] ?? null;
+        $dto->contacts = $this->toContactDtoCollection();
+
+        return $dto;
+    }
+
+    private function toContactDtoCollection(): Collection
+    {
+        $contacts = new Collection();
+        foreach (($this->entity['contacts'] ?? []) as $contact) {
+            $dto = new ContactDto();
+            $dto->id = $contact['id'] ?? null;
+            $dto->fio = $contact['fio'] ?? null;
+            $dto->phone = $contact['phone'] ?? null;
+            $dto->email = $contact['email'] ?? null;
+            $dto->removable = $contact['removable'] ?? false;
+            $contacts->push($dto);
+        }
+        return $contacts;
+    }
+}

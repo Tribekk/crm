@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Dto\Entity;
 
+use App\Http\Dto\Contact\ContactDto;
+use Illuminate\Support\Collection;
+
 class EntityDto
 {
     public ?string $inn = null;
@@ -12,6 +15,7 @@ class EntityDto
     public ?string $fullName = null;
     public ?string $shortName = null;
     public ?string $address = null;
+    public ?string $registrationDate = null;
     public ?string $contactEmail = null;
     public ?string $contactPhone = null;
     public ?string $contactSite = null;
@@ -21,4 +25,14 @@ class EntityDto
     public ?string $bankCorrespondentAccount = null;
     public EntityDirectorDto|null $director = null;
     public EntityAccountantDto|null $accountant = null;
+    /** @var Collection<EntityFounderDto> */
+    public Collection $founders;
+    /** @var Collection<ContactDto> */
+    public Collection $contacts;
+
+    public function __construct()
+    {
+        $this->contacts = new Collection();
+        $this->founders = new Collection();
+    }
 }

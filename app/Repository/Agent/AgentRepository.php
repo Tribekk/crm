@@ -54,19 +54,7 @@ class AgentRepository extends BaseAbstract
     public function create(AgentDto $dto): Agent
     {
         $agent = new Agent();
-
-        $agent->type = $dto->type;
-        $agent->last_name = $dto->last_name;
-        $agent->first_name = $dto->first_name;
-        $agent->middle_name = $dto->middle_name;
-        $agent->birth_date = $dto->birth_date;
-        $agent->entity_id = $dto->entity_id;
-        $agent->contact_email = $dto->contact_email;
-        $agent->contact_phone = $dto->contact_phone;
-        $agent->contact_site = $dto->contact_site;
-        $agent->save();
-
-        return $agent;
+        return $this->update($agent, $dto);
     }
 
     public function update(Agent $agent, AgentDto $dto): Agent

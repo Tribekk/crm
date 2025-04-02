@@ -84,7 +84,6 @@ class DealController extends Controller
     public function createDeal(SaveDealRequest $request, DealService $dealService): JsonResponse
     {
         $deal = $dealService->create($request->toSaveDealDto());
-
         return ApiResponse::success(new DealFullResource($deal));
     }
 

@@ -2,6 +2,10 @@
 
 namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal;
 
+use App\Http\Dto\Contact\ContactDto;
+use App\Http\Dto\Entity\EntityDirectorDto;
+use App\Http\Dto\Entity\EntityDto;
+use App\Http\Dto\Entity\EntityFounderDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
 use App\Modules\Crm\Enums\DealAgentPaymentStatus;
@@ -15,6 +19,8 @@ use App\Modules\Crm\Enums\DealSourceChannel;
 use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Modules\Company\Http\Requests\UpdateCompanyRequest;
+use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
@@ -22,6 +28,8 @@ use BackedEnum;
 use ClassTransformer\Hydrator;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 /**
@@ -97,6 +105,8 @@ class SaveDealRequest extends FormRequest
             'company.entity.inn' => ['nullable', 'string', new InnRule()],
             'company.entity.ogrn' => ['nullable', 'string', new OgrnRule()],
             'company.entity.fullName' => ['nullable', 'string'],
+            'company.entity.address' => ['nullable', 'string'],
+            'company.entity.registrationDate' => ['nullable', 'string'],
             'company.entity.contactPhone' => ['nullable', 'string'],
             'company.entity.contactEmail' => ['nullable', 'string', 'email'],
             'company.entity.contactSite' => ['nullable', 'string'],
@@ -137,14 +147,102 @@ class SaveDealRequest extends FormRequest
     public function toSaveDealDto(): SaveDealDto
     {
         $dto = (new Hydrator())->create(SaveDealDto::class, $this->all());
-        $dto->commission = $this->getCommissionDto();
+        $dto->commission = $this->toCommissionDto();
         $currentUser = new CurrentUser();
         $currentUser->id = $this->user()->id;
         $dto->currentUser = $currentUser;
+        $dto->company = $this->toCompanyDto();
         return $dto;
     }
 
-    private function getCommissionDto(): CommissionDto
+    private function toCompanyDto(): CompanyDto|null
+    {
+        if (empty($this->company['entity']['inn'] ?? null)) {
+            return null;
+        }
+        $dto = new CompanyDto();
+        $dto->inn = $this->company['entity']['inn'];
+        $dto->ogrn = $this->company['entity']['ogrn'] ?? null;
+        $dto->responsible_user_id = $this->responsibleUser['id'] ?? null;
+        $dto->user_id = Auth::user()->id;
+        $dto->source_type = $this->sourceType;
+        $dto->source_channel = $this->sourceChannel;
+        $dto->source_agent_id = $this->agents[0]['agent_id'] ?? null;
+        $dto->entity = $this->toEntityDto();
+        return $dto;
+    }
+
+    private function toEntityDto(): EntityDto
+    {
+        $dto = new EntityDto();
+        $dto->inn = $this->company['entity']['inn'] ?? null;
+        $dto->kpp = $this->company['entity']['kpp'] ?? null;
+        $dto->ogrn = $this->company['entity']['ogrn'] ?? null;
+        $dto->shortName = $this->company['entity']['fullName'] ?? null;
+        $dto->fullName = $this->company['entity']['fullName'] ?? null;
+        $dto->address = $this->company['entity']['address'] ?? null;
+        $dto->registrationDate = $this->company['entity']['registrationDate'] ?? null;
+        $dto->contactEmail = $this->company['entity']['contactEmail'] ?? null;
+        $dto->contactPhone = $this->company['entity']['contactPhone'] ?? null;
+        $dto->contactSite = $this->company['entity']['contactSite'] ?? null;
+        $dto->bankBik = $this->company['entity']['bank_bik'] ?? null;
+        $dto->bankName = $this->company['entity']['bank_name'] ?? null;
+        $dto->bankCorrespondentAccount = $this->company['entity']['bank_correspondent_account'] ?? null;
+        $dto->bankAccountNumber = $this->company['entity']['bank_account_number'] ?? null;
+        $dto->director = $this->toEntityDirectorDto();
+        $dto->founders = $this->toFounderDtoCollection();
+        $dto->contacts = $this->toContactDtoCollection();
+        return $dto;
+    }
+
+    private function toEntityDirectorDto(): EntityDirectorDto
+    {
+        $director = new EntityDirectorDto();
+        $director->firstName = $this->company['entity']['director']['first_name'];
+        $director->lastName = $this->company['entity']['director']['last_name'];
+        $director->middleName = $this->company['entity']['director']['middle_name'];
+        $director->position = $this->company['entity']['director']['position'];
+        $director->powerDocument = $this->company['entity']['director']['power_document'];
+        return $director;
+    }
+
+    private function toFounderDtoCollection(): Collection
+    {
+        $founders = new Collection();
+        foreach (($this->company['entity']['founders'] ?? []) as $founder) {
+            $founderDto = new EntityFounderDto();
+            $founderDto->lastName = $founder['lastName'];
+            $founderDto->firstName = $founder['firstName'];
+            $founderDto->middleName = $founder['middleName'];
+            $founderDto->inn = $founder['inn'];
+            $founderDto->documentSeries = $founder['documentSeries'];
+            $founderDto->documentNumber = $founder['documentNumber'];
+            $founderDto->documentCode = $founder['documentCode'];
+            $founderDto->documentIssued = $founder['documentIssued'];
+            $founderDto->documentDate = $founder['documentDate'];
+            $founderDto->share = $founder['share'];
+            $founderDto->removable = $founder['removable'] ?? false;
+            $founders->push($founderDto);
+        }
+        return $founders;
+    }
+
+    private function toContactDtoCollection(): Collection
+    {
+        $contacts = new Collection();
+        foreach (($this->company['entity']['contacts'] ?? []) as $contact) {
+            $dto = new ContactDto();
+            $dto->id = $contact['id'] ?? null;
+            $dto->fio = $contact['fio'] ?? null;
+            $dto->phone = $contact['phone'] ?? null;
+            $dto->email = $contact['email'] ?? null;
+            $dto->removable = $contact['removable'] ?? false;
+            $contacts->push($dto);
+        }
+        return $contacts;
+    }
+
+    private function toCommissionDto(): CommissionDto
     {
         $dto = new CommissionDto();
         $dto->rate = $this->commission['rate'];

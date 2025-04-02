@@ -25,6 +25,8 @@ class EntityFullResource extends JsonResource
             'shortName' => $this->entity->short_name,
             'inn' => $this->entity->inn,
             'ogrn' => $this->entity->ogrn,
+            'address' => $this->entity->address,
+            'registrationDate' => $this->entity->registration_date,
             'contactPhone' => $this->entity->contact_phone,
             'contactEmail' => $this->entity->contact_email,
             'contactSite' => $this->entity->contact_site,

@@ -9,6 +9,13 @@
           @input="searchCompany(company.entity.inn)"
         />
       </div>
+      <div class="col-span-1 text-gray-400">ОГРН</div>
+      <div class="col-span-2">
+        <ogrn-input
+          v-model="company.entity.ogrn"
+          disabled
+        />
+      </div>
       <template v-if="!isNewCompany">
         <div class="col-span-1 text-gray-400">Наименование</div>
         <div class="col-span-2 relative">
@@ -57,38 +64,6 @@
           </template>
         </div>
       </template>
-      <div class="col-span-1 text-gray-400">ОГРН</div>
-      <div class="col-span-2">
-        <ogrn-input
-          v-model="company.entity.ogrn"
-          disabled
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Раб. тел</div>
-      <div class="col-span-2">
-        <phone-input
-          v-model="company.entity.contactPhone"
-          :disabled="!hasCompany"
-          placeholder="Введите номер телефона"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Email</div>
-      <div class="col-span-2">
-        <yo-input
-          v-model="company.entity.contactEmail"
-          :disabled="!hasCompany"
-          placeholder="Введите email"
-          type="email"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">Веб сайт</div>
-      <div class="col-span-2">
-        <yo-input
-          v-model="company.entity.contactSite"
-          :disabled="!hasCompany"
-          placeholder="Введите сайт"
-        />
-      </div>
       <div class="col-span-1 text-gray-400">Ответственный</div>
       <div class="col-span-2">
         <user-select

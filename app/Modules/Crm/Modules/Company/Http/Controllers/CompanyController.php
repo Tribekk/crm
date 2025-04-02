@@ -8,7 +8,7 @@ use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Crm\Modules\Company\Http\Requests\AddCommentRequest;
 use App\Modules\Crm\Modules\Company\Http\Requests\CompanyListRequest;
-use App\Modules\Crm\Modules\Company\Http\Requests\SaveCompanyRequest;
+use App\Modules\Crm\Modules\Company\Http\Requests\UpdateCompanyRequest;
 use App\Modules\Crm\Modules\Company\Http\Requests\SearchCompanyRequest;
 use App\Modules\Crm\Modules\Company\Http\Resources\CompanyFullResource;
 use App\Modules\Crm\Modules\Company\Http\Resources\CompanyResource;
@@ -24,13 +24,6 @@ use Throwable;
 
 class CompanyController extends Controller
 {
-    public function create(SaveCompanyRequest $request, CompanyService $service): JsonResponse
-    {
-        $company = $service->create($request->toSaveCompanyDto());
-
-        return ApiResponse::success(new CreateCompanyResource($company));
-    }
-
     public function list(CompanyListRequest $request, CompanyRepository $repository): JsonResponse
     {
         $result = $repository->paginateAllWithRelations(
@@ -58,10 +51,15 @@ class CompanyController extends Controller
         return ApiResponse::success(new CompanyFullResource($company));
     }
 
-    public function updateCompany(CrmCompany $company, SaveCompanyRequest $request, CompanyService $service): JsonResponse
+    public function store(UpdateCompanyRequest $request, CompanyService $service): JsonResponse
     {
-        $service->update($company, $request->toSaveCompanyDto());
+        $company = $service->create($request->toCompanyDto());
+        return ApiResponse::success(new CreateCompanyResource($company));
+    }
 
+    public function update(CrmCompany $company, UpdateCompanyRequest $request, CompanyService $service): JsonResponse
+    {
+        $service->update($company, $request->toCompanyDto());
         return ApiResponse::success();
     }
 

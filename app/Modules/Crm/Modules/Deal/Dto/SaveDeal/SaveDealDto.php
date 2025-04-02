@@ -3,13 +3,11 @@
 namespace App\Modules\Crm\Modules\Deal\Dto\SaveDeal;
 
 use App\Http\Dto\Entity\EntityDirectorDto;
-use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use App\Modules\Crm\Modules\Company\Dto\SaveBeneficiaryDto;
-use App\Modules\Crm\Modules\Company\Dto\SaveCompanyDto;
 use App\Modules\Crm\Modules\Company\Dto\SaveCustomerDto;
+use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
 use Illuminate\Contracts\Support\Arrayable;
-use Illuminate\Support\Collection;
 
 class SaveDealDto implements Arrayable
 {
@@ -39,7 +37,6 @@ class SaveDealDto implements Arrayable
     public ?string $procurementObject = null;
     public ?string $customerType = null;
     public Board $board;
-    public Company $company;
     public DealUser $responsibleUser;
     public CurrentUser $currentUser;
     public ?DealUser $manager = null;
@@ -47,54 +44,7 @@ class SaveDealDto implements Arrayable
     public CommissionDto $commission;
     public Entity $customer;
     public Entity $beneficiary;
-
-    public function toSaveCompanyDto(): SaveCompanyDto|null
-    {
-        if (empty($this->company->entity->inn ?? null)) {
-            return null;
-        }
-        $dto = new SaveCompanyDto();
-
-        $dto->inn = $this->company->entity->inn;
-        $dto->ogrn = $this->company->entity->ogrn;
-        $dto->fullName = $this->company->entity->fullName;
-        $dto->sourceType = $this->sourceType;
-        $dto->sourceChannel = $this->sourceChannel;
-        $dto->sourceAgentId = $this->agents[0]['agent_id'] ?? null;
-        $dto->contactPhone = $this->company->entity->contactPhone;
-        $dto->contactEmail = $this->company->entity->contactEmail;
-        $dto->contactSite = $this->company->entity->contactSite;
-        $dto->contacts = $this->company->entity->contacts;
-        $dto->currentUserId = $this->currentUser->id;
-        $dto->responsibleUserId = $this->responsibleUser->id;
-        $dto->bankBik = $this->company->entity->bankBik;
-        $dto->bankAccountNumber = $this->company->entity->bankAccountNumber;
-        $dto->bankName = $this->company->entity->bankName;
-        $dto->bankCorrespondentAccount = $this->company->entity->bankCorrespondentAccount;
-        $dto->director = new EntityDirectorDto();
-        $dto->director->firstName = $this->company->entity->director->firstName;
-        $dto->director->lastName = $this->company->entity->director->lastName;
-        $dto->director->middleName = $this->company->entity->director->middleName;
-        $dto->director->position = $this->company->entity->director->position;
-        $dto->director->powerDocument = $this->company->entity->director->powerDocument;
-        $dto->founders = new Collection();
-        foreach ($this->company->entity->founders as $founder) {
-            $founderDto = new EntityFounderDto();
-            $founderDto->firstName = $founder['firstName'];
-            $founderDto->lastName = $founder['lastName'];
-            $founderDto->middleName = $founder['middleName'];
-            $founderDto->inn = $founder['inn'];
-            $founderDto->documentSeries = $founder['documentSeries'];
-            $founderDto->documentNumber = $founder['documentNumber'];
-            $founderDto->documentCode = $founder['documentCode'];
-            $founderDto->documentIssued = $founder['documentIssued'];
-            $founderDto->documentDate = $founder['documentDate'];
-            $founderDto->share = $founder['share'];
-            $founderDto->removable = $founder['removable'] ?? false;
-            $dto->founders->push($founderDto);
-        }
-        return $dto;
-    }
+    public CompanyDto|null $company;
 
     public function toSaveCustomerDto(): SaveCustomerDto|null
     {

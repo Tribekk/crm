@@ -2,34 +2,56 @@
 
 namespace App\Modules\Crm\Modules\Company\Repository;
 
+use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmCompany;
-use App\Modules\Crm\Modules\Base\Repository\AbstractRepository;
-use App\Modules\Crm\Modules\Company\Dto\SaveCompanyDto;
+use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
+use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Database\Query\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Support\Collection;
 
-class CompanyRepository extends AbstractRepository
+class CompanyRepository extends BaseAbstract
 {
-    public function getModelClass(): string
+    public function __construct(CrmCompany $company)
     {
-        return CrmCompany::class;
+        parent::__construct($company);
     }
 
-    public function create(SaveCompanyDto $dto): CrmCompany
+    public function create(CompanyDto $dto): CrmCompany
     {
-        /** @var CrmCompany $model */
-        $model = $this->performCreate($dto);
+        $company = new CrmCompany();
 
-        return $model;
+        $company->entity_id = $dto->entity_id;
+        $company->creator_user_id = $dto->user_id;
+
+        return $this->update($company, $dto);
+    }
+
+    public function update(CrmCompany $company, CompanyDto $dto): CrmCompany
+    {
+        $company->inn = $dto->inn;
+        $company->ogrn = $dto->ogrn;
+        $company->responsible_user_id = $dto->responsible_user_id;
+        $company->source_type = $dto->source_type;
+        $company->source_channel = $company->source_type === DealSourceType::ENTRY
+            ? $dto->source_channel
+            : null;
+        $company->source_agent_id = $company->source_type === DealSourceType::AGENTS
+            ? $dto->source_agent_id
+            : null;
+        $company->source_agent_contact_id = ($company->source_type === DealSourceType::AGENTS && $company->source_agent_id)
+            ? $dto->source_agent_contact_id
+            : null;
+        $company->save();
+
+        return $company;
     }
 
     public function findBy(string $inn, string $ogrn): ?CrmCompany
     {
         /** @var CrmCompany $company */
-        $company = $this->findByCriteria(compact('inn', 'ogrn'));
-
+        $company = $this->query->where('inn', $inn)->where('ogrn', $ogrn)->first();
         return $company;
     }
 
@@ -40,12 +62,12 @@ class CompanyRepository extends AbstractRepository
      */
     public function findByIds(array $ids): Collection
     {
-        return $this->getQuery()->whereIn('id', $ids)->get();
+        return $this->query->whereIn('id', $ids)->get();
     }
 
     public function searchByNameAndInn(string $query, int $limit = 10): Collection
     {
-        return $this->getQuery()
+        return $this->query
             ->whereHas('entity', function (EloquentBuilder $builder) use ($query) {
                 $builder->where('full_name', 'ilike', "%{$query}%");
                 $builder->orWhere('short_name', 'ilike', "%{$query}%");
@@ -65,14 +87,9 @@ class CompanyRepository extends AbstractRepository
         return $events->sortBy('created_at');
     }
 
-    public function getAllWithRelations(): Collection
-    {
-        return $this->getAllWithRelationsBuilder()->get();
-    }
-
     private function getAllWithRelationsBuilder(): Builder
     {
-        return $this->getQuery()
+        return $this->query
             ->select([
                 'crm_companies.*',
             ])

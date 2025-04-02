@@ -77,22 +77,26 @@ readonly class DealService
         return collect($this->dealRepository->getStatByStatus($board->id, $filter))->keyBy('state');
     }
 
+    /**
+     * @throws \Exception
+     */
+    public function create(SaveDealDto $dto): CrmDeal
+    {
+        $deal = new CrmDeal();
+        $deal->stackEvent(new DealCreated($deal, $dto->currentUser->id));
+        $deal->creator_user_id = $dto->currentUser->id;
+        return $this->performUpdate($deal, $dto);
+    }
+
+    /**
+     * @throws \Exception
+     */
     public function update(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         $deal->stackEvent(new DealUpdated($deal, $dto->currentUser->id));
         $result = $this->performUpdate($deal, $dto);
         $this->generateAllDocuments($deal);
         return $result;
-    }
-
-    public function create(SaveDealDto $dto): CrmDeal
-    {
-        $deal = new CrmDeal();
-
-        $deal->stackEvent(new DealCreated($deal, $dto->currentUser->id));
-        $deal->creator_user_id = $dto->currentUser->id;
-
-        return $this->performUpdate($deal, $dto);
     }
 
     /**
@@ -207,8 +211,8 @@ readonly class DealService
      */
     private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
-        if ($companyDto = $dto->toSaveCompanyDto()) {
-            $company = $this->companyService->updateOrCreate($companyDto);
+        if ($dto->company) {
+            $company = $this->companyService->updateOrCreate($dto->company);
         }
 
         $deal = DealStateService::stateUpdate($deal, $dto);

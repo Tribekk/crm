@@ -3,13 +3,13 @@
 namespace App\Repository\Entity;
 
 use App\Http\Dto\Entity\EntityDto;
+use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Entity\Entity;
 use App\Repository\BaseAbstract;
 use Illuminate\Database\Eloquent\Model;
 
 class EntityRepository extends BaseAbstract
 {
-
     public function __construct(Entity $entity)
     {
         parent::__construct($entity);
@@ -18,32 +18,7 @@ class EntityRepository extends BaseAbstract
     public function create(EntityDto $dto): Entity
     {
         $entity = new Entity();
-
-        $entity->inn = $dto->inn;
-        $entity->kpp = $dto->kpp;
-        $entity->ogrn = $dto->ogrn;
-        $entity->full_name = $dto->fullName;
-        $entity->short_name = $dto->shortName;
-        $entity->bank_name = $dto->bankName;
-        $entity->bank_bik = $dto->bankBik;
-        $entity->bank_account_number = $dto->bankAccountNumber;
-        $entity->bank_correspondent_account = $dto->bankCorrespondentAccount;
-        $entity->address = $dto->address;
-        $entity->contact_email = $dto->contactEmail;
-        $entity->contact_phone = $dto->contactPhone;
-        $entity->save();
-
-        if ($dto->director) {
-            (new EntityDirectorRepository())
-                ->updateOrCreate($entity, $dto->director);
-        }
-
-        if ($dto->accountant) {
-            (new EntityAccountantRepository())
-                ->updateOrCreate($entity, $dto->accountant);
-        }
-
-        return $entity;
+        return $this->update($entity, $dto);
     }
 
     public function update(Entity $entity, EntityDto $dto): Entity
@@ -60,7 +35,7 @@ class EntityRepository extends BaseAbstract
         $entity->address = $dto->address ?? $entity->address;
         $entity->contact_email = $dto->contactEmail ?? $entity->contact_email;
         $entity->contact_phone = $dto->contactPhone ?? $entity->contact_phone;
-        $entity->contact_site = $dto->contactSite ?? $entity->contact_phone;
+        $entity->contact_site = $dto->contactSite ?? $entity->contact_site;
         $entity->save();
 
         if ($dto->director) {
@@ -73,6 +48,13 @@ class EntityRepository extends BaseAbstract
                 ->updateOrCreate($entity, $dto->accountant);
         }
 
+        if ($dto->founders->isNotEmpty()) {
+            /** @var EntityFounderDto $founder */
+            foreach ($dto->founders as $founder) {
+                (new EntityFounderRepository())
+                    ->updateOrCreate($entity, $founder);
+            }
+        }
         return $entity;
     }
 

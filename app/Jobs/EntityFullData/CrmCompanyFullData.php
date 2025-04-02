@@ -74,16 +74,19 @@ class CrmCompanyFullData implements ShouldQueue
         }
 
         $data = $response->data;
-
         $this->entity->status = $data->status ?? null;
         $this->entity->egrul_status_name = $data->egrul_status_name ?? null;
         $this->entity->date_end = $data->date_end ?? null;
         $this->entity->short_name = $data->short_name ?? $data->full_name ?? null;
         $this->entity->full_name = $this->entity->full_name ?? $data->full_name ?? $data->short_name ?? null;
         $this->entity->kpp = $data->kpp ?? null;
-        $this->entity->address = $data->address->str ?? null;
+        if (empty($this->entity->address)) {
+            $this->entity->address = $data->address->str ?? null;
+        }
+        if (empty($this->entity->registration_date)) {
+            $this->entity->registration_date = $data->date_reg ?? null;
+        }
         $this->entity->legal_form = $data->okopf_name ?? null;
-        $this->entity->registration_date = $data->date_reg ?? null;
         $this->entity->okpo = $data->okpo ?? null;
         $this->entity->okato = $data->okato ?? null;
         $this->entity->okopf = $data->okopf ?? null;

@@ -13,7 +13,7 @@
         <div class="col-span-1 text-gray-400">Наименование</div>
         <div class="col-span-2 relative">
           <yo-input
-            v-model="company.entity.fullName"
+            v-model="company.entity.shortName"
             :disabled="true"
             placeholder="Введите наименование"
           />

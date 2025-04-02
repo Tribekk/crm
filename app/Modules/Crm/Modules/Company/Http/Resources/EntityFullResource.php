@@ -22,6 +22,7 @@ class EntityFullResource extends JsonResource
             'id' => $this->entity->id,
             'brokerId' => $this->entity->broker_id,
             'fullName' => $this->entity->full_name,
+            'shortName' => $this->entity->short_name,
             'inn' => $this->entity->inn,
             'ogrn' => $this->entity->ogrn,
             'contactPhone' => $this->entity->contact_phone,

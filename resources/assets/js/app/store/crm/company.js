@@ -25,6 +25,19 @@ const getDefaultState = () => {
       phone: null,
       email: null,
     },
+    founderBlueprint: {
+      fio: 'Новый учредитель',
+      documentCode: null,
+      documentDate: null,
+      documentIssued: null,
+      documentNumber: null,
+      documentSeries: null,
+      firstName: null,
+      inn: null,
+      lastName: null,
+      middleName: null,
+      share: 0
+    },
   }
   data.originalCompany = _.cloneDeep(data.company)
 
@@ -75,6 +88,18 @@ export default {
     },
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),
     setDuplicate: (state, payload) => state.duplicate = payload,
+    addFounderFromBlueprint: state => {
+      const founder = _.cloneDeep(state.founderBlueprint)
+      state.company.entity.founders.push(founder)
+    },
+    restoreFounderByIndex: (state, index) => {
+      const item = {...state.company.entity.founders[index], removable: false};
+      state.company.entity.founders.splice(index, 1, item);
+    },
+    removeFounderByIndex: (state, index) => {
+      const item = {...state.company.entity.founders[index], removable: true};
+      state.company.entity.founders.splice(index, 1, item);
+    },
   },
   actions: {
     resetCompany({commit}) {

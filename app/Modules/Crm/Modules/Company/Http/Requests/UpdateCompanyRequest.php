@@ -5,6 +5,7 @@ namespace App\Modules\Crm\Modules\Company\Http\Requests;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
+use App\Http\Dto\Entity\EntityFounderDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
 use App\Modules\Crm\Enums\DealSourceChannel;
@@ -94,8 +95,9 @@ class UpdateCompanyRequest extends FormRequest
         $dto->bankCorrespondentAccount = $this->entity['bankCorrespondentAccount'] ?? null;
         $dto->bankAccountNumber = $this->entity['bankAccountNumber'] ?? null;
         $dto->bankName = $this->entity['bankName'] ?? null;
-        $dto->contacts = $this->toContactDtoCollection();
         $dto->director = $this->toEntityDirectorDto();
+        $dto->founders = $this->toFounderDtoCollection();
+        $dto->contacts = $this->toContactDtoCollection();
 
         return $dto;
     }
@@ -109,6 +111,27 @@ class UpdateCompanyRequest extends FormRequest
         $director->position = $this->entity['director']['position'];
         $director->powerDocument = $this->entity['director']['powerDocument'];
         return $director;
+    }
+
+    private function toFounderDtoCollection(): Collection
+    {
+        $founders = new Collection();
+        foreach (($this->entity['founders'] ?? []) as $founder) {
+            $founderDto = new EntityFounderDto();
+            $founderDto->lastName = $founder['lastName'];
+            $founderDto->firstName = $founder['firstName'];
+            $founderDto->middleName = $founder['middleName'];
+            $founderDto->inn = $founder['inn'];
+            $founderDto->documentSeries = $founder['documentSeries'];
+            $founderDto->documentNumber = $founder['documentNumber'];
+            $founderDto->documentCode = $founder['documentCode'];
+            $founderDto->documentIssued = $founder['documentIssued'];
+            $founderDto->documentDate = $founder['documentDate'];
+            $founderDto->share = $founder['share'];
+            $founderDto->removable = $founder['removable'] ?? false;
+            $founders->push($founderDto);
+        }
+        return $founders;
     }
 
     private function toContactDtoCollection(): Collection

@@ -4,6 +4,7 @@ namespace App\Modules\Crm\Modules\Company\Http\Resources;
 
 use App\Models\Entity\EntityDirector;
 use App\Modules\Crm\Models\CrmEntity;
+use App\Modules\Crm\Modules\Deal\Http\Resources\FounderResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -35,7 +36,8 @@ class EntityFullResource extends JsonResource
             'bankCorrespondentAccount' => $this->entity->bank_correspondent_account,
             'bankAccountNumber' => $this->entity->bank_account_number,
             'contacts' => ContactResource::collection($this->entity->contacts),
-            'director' => DirectorResource::make($this->entity->director ?? new EntityDirector())
+            'director' => DirectorResource::make($this->entity->director ?? new EntityDirector()),
+            'founders' => FounderResource::collection($this->entity->actualFounders),
         ];
     }
 }

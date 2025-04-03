@@ -160,7 +160,7 @@ readonly class TaskStatusService
             ->debug('Смена статуса на "Пауза": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->pause($task);
-        if ($task->status === TaskStatus::EXECUTING) {
+        if ($task->status === TaskStatus::EXECUTING || $task->status === TaskStatus::VERIFIED) {
             if (!$this->taskWorkLogService->finish($task, $userId)) {
                 Log::channel('task-actions')
                     ->error('Не удалось найти запись о старте задачи: ' . $task->id);

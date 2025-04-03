@@ -41,7 +41,7 @@ class TaskAutoPause extends Command
             JOIN model_has_roles ON model_has_roles.model_id = tasks.responsible_id
             JOIN role_has_permissions ON role_has_permissions.role_id = model_has_roles.role_id
             JOIN permissions ON permissions.id = role_has_permissions.permission_id
-            WHERE status = 'EXECUTING' AND permissions.name = 'task.useAutoPause'");
+            WHERE (status = 'EXECUTING' OR status = 'VERIFIED') AND permissions.name = 'task.useAutoPause'");
         foreach ($tasks as $item) {
             /** @var Task $task */
             $task = Task::find($item->id);

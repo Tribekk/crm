@@ -55,7 +55,7 @@ readonly class StateManager
     public function pause(Task $task): Task
     {
         $status = TaskStatus::PAUSED;
-        return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
+        return $this->assertStatus($task, $status, TaskStatus::EXECUTING, TaskStatus::LUNCH, TaskStatus::CHECK)
             ->checkDayOff($task)
             ->updateStatus($task, $status);
     }

@@ -160,10 +160,20 @@ readonly class TaskStatusService
             ->debug('Смена статуса на "Пауза": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->pause($task);
-        if (!$this->taskWorkLogService->finish($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось найти запись о старте задачи: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось найти запись о старте задачи');
+        if ($task->status === TaskStatus::EXECUTING) {
+            if (!$this->taskWorkLogService->finish($task, $userId)) {
+                Log::channel('task-actions')
+                    ->error('Не удалось найти запись о старте задачи: ' . $task->id);
+                throw new UnacceptableStatusException('Не удалось найти запись о старте задачи');
+            }
+        } elseif ($task->status === TaskStatus::LUNCH) {
+            if (!$this->taskLunchLogService->finish($task, $userId)) {
+                Log::channel('task-actions')
+                    ->error('Не удалось найти запись о начале обеда: ' . $task->id);
+                throw new UnacceptableStatusException('Не удалось найти запись о начале обеда');
+            }
+            PlannedDateManager::endLunch($task);
+            PlannedDateManager::recalculate($task->responsible_id);
         }
         if (!$this->taskPauseLogService->start($task, $userId)) {
             Log::channel('task-actions')

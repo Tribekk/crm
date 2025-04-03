@@ -4,12 +4,16 @@ namespace App\Modules\Crm\Modules\Company\Repository;
 
 use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmCompany;
+use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
+use App\Modules\Tasks\Service\EstimateParser;
 use App\Repository\BaseAbstract;
+use Carbon\Carbon;
 use Illuminate\Contracts\Database\Query\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class CompanyRepository extends BaseAbstract
 {
@@ -108,6 +112,24 @@ class CompanyRepository extends BaseAbstract
         $builder = $this->filter($builder, $filter);
         $builder = $this->sort($builder, $sort);
         return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
+    }
+
+    public function getStatistics(CrmCompany $company): array
+    {
+        $budgetQuery = DB::select("SELECT SUM(crm_deal_commissions.budget_company) as budget FROM crm_deals
+            JOIN crm_deal_commissions ON crm_deals.id = crm_deal_commissions.deal_id
+            JOIN crm_companies ON crm_deals.company_id = crm_companies.id
+            WHERE crm_companies.id = ?", [$company->id]);
+        $hoursQuery = DB::select("SELECT COUNT(task_times.time_spent) as time_spent FROM crm_deals
+            JOIN tasks ON crm_deals.id = tasks.taskable_id AND tasks.taskable_type = ?
+            LEFT JOIN task_times ON task_times.task_id = tasks.id
+            JOIN crm_companies ON crm_deals.company_id = crm_companies.id
+            WHERE crm_companies.id = ?;", [CrmDeal::class, $company->id]);
+        return [
+            'createdAt' => $company->created_at,
+            'budget' => $budgetQuery[0]->budget ?? 0,
+            'hours' => (new EstimateParser())->toString((float)($hoursQuery[0]->time_spent ?? 0)),
+        ];
     }
 
     private function filter(Builder $builder, ?array $filter = []): Builder

@@ -75,10 +75,15 @@ class CompanyController extends Controller
         return ApiResponse::success(DealResource::collection($company->deals));
     }
 
+    public function statistics(CrmCompany $company, CompanyRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->getStatistics($company));
+    }
+
     public function deleteCompany(CrmCompany $company, CompanyRepository $repository): JsonResponse
     {
         try {
-            $repository->performDeleteById($company->id);
+            $repository->deleteById($company->id);
         } catch (Throwable $exception) {
             return ApiResponse::success('Невозможно удалить компанию, т.к. для неё создана одна или несколько сделок');
         }

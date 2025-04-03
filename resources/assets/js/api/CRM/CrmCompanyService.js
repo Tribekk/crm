@@ -52,6 +52,12 @@ export default class CrmCompanyService {
     })
   }
 
+  static async getCompanyStatistics(companyId) {
+    return await Server.get(`crm/v1/company/${companyId}/statistics`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async createTaskFromCompany(companyId, data) {
     return await Server.post(`crm/v1/company/${companyId}/task`, data).then((response) => {
       return Promise.resolve(response.data.data);

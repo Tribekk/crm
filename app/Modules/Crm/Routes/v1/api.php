@@ -34,6 +34,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::delete('/', [CompanyController::class, 'deleteCompany'])->name('destroy');
             Route::get('history', [CompanyController::class, 'getHistory'])->name('history');
             Route::get('deals', [CompanyController::class, 'getDeals'])->name('company-deals');
+            Route::get('statistics', [CompanyController::class, 'statistics'])->name('company-statistics');
             Route::post('comment', [CompanyController::class, 'addComment'])->name('add-comment');
             Route::post('task', [CompanyController::class, 'createTask'])->name('create-task');
         });

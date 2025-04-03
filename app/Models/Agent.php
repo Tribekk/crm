@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PartnerTypeEnum;
+use App\Enums\PlatformEnum;
 use App\Helper\Helper;
 use App\Models\Entity\Entity;
 use App\Models\Traits\Contactable;
@@ -16,19 +17,20 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Collection;
 
 /**
- * @property string      $id                                ИД
- * @property ?string     $position                          Должность
- * @property ?string     $last_name                         Фамилия
- * @property ?string     $first_name                        Имя
- * @property ?string     $middle_name                       Отчество
- * @property Carbon      $birth_date                        Дата рождения
- * @property string      $entity_id                         ИД Организации агента
- * @property PartnerTypeEnum $type                          Тип: ФЛ или организация
- * @property ?string $contact_phone                         Телефон
- * @property ?string $contact_email                         Email
- * @property ?string $contact_site                          Сайт
+ * @property string          $id                                    ИД
+ * @property ?string         $position                              Должность
+ * @property ?string         $last_name                             Фамилия
+ * @property ?string         $first_name                            Имя
+ * @property ?string         $middle_name                           Отчество
+ * @property Carbon          $birth_date                            Дата рождения
+ * @property string          $entity_id                             ИД Организации агента
+ * @property PartnerTypeEnum $type                                  Тип: ФЛ или организация
+ * @property PlatformEnum    $platform                              Источник
+ * @property ?string         $contact_phone                         Телефон
+ * @property ?string         $contact_email                         Email
+ * @property ?string         $contact_site                          Сайт
  *
- * @property-read Entity $entity                            Организация агента
+ * @property-read Entity     $entity                                Организация агента
  * @property-read Collection<CrmDeal> $deals                Сделки
  * @property-read Collection<Contact> $contacts             Контакты
  * @property-read Collection<User>    $managers             Менеджеры, за которыми закреплен агент
@@ -40,6 +42,7 @@ class Agent extends Model
 
     protected $casts = [
         'type' => PartnerTypeEnum::class,
+        'source_type' => PlatformEnum::class,
     ];
 
     public function entity(): HasOne

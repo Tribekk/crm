@@ -6,6 +6,11 @@ class PartnerType extends AbstractEnum {
   static ORG = new PartnerType('ORG', 'ЮЛ/ИП');
 }
 
+class PlatformType extends AbstractEnum {
+  static YOFIN = new PlatformType('YOFIN', 'YoFin');
+  static TENDERTECH = new PlatformType('TENDERTECH', 'Тендертех');
+}
+
 class MonthsEnum extends AbstractEnum {
   static JANUARY = new MonthsEnum(1, 'Январь');
   static FEBRUARY = new MonthsEnum(2, 'Февраль');
@@ -143,6 +148,7 @@ class TimeSheetType extends AbstractEnum {
 
 export {
   PartnerType,
+  PlatformType,
   MonthsEnum,
   WeekEnum,
   PeriodsEnum,

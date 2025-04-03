@@ -60,6 +60,7 @@ class AgentRepository extends BaseAbstract
     public function update(Agent $agent, AgentDto $dto): Agent
     {
         $agent->type = $dto->type;
+        $agent->platform = $dto->platform;
         $agent->position = $dto->position ?? $agent->position;
         $agent->last_name = $dto->last_name ?? $agent->last_name;
         $agent->first_name = $dto->first_name ?? $agent->first_name;

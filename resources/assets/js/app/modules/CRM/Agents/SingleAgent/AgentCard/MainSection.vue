@@ -1,10 +1,21 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-3">
+      <div class="col-span-1 text-gray-400">Тип</div>
+      <div class="col-span-2">
         <yo-select
           v-model="agent.type"
           :list="partnerType"
+          option-key="title"
+          value-key="id"
+          :disabled="readonly"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">Источник</div>
+      <div class="col-span-2">
+        <yo-select
+          v-model="agent.platform"
+          :list="platformType"
           option-key="title"
           value-key="id"
           :disabled="readonly"
@@ -19,6 +30,7 @@
           class="form-control"
           type="text"
           :disabled="readonly"
+          @input="fioChange(agent.last_name)"
         >
       </div>
       <div class="col-span-1 text-gray-400">Имя *</div>
@@ -98,8 +110,8 @@
             @input="managersChange"
           />
         </div>
-        <div v-if="agent.managers.length > 0" class="col-span-1 text-gray-400"></div>
-        <div v-if="agent.managers.length > 0" class="col-span-2 text-sm text-gray-400">
+        <div v-if="!isNewAgent && agent.managers.length > 0" class="col-span-1 text-gray-400"></div>
+        <div v-if="!isNewAgent && agent.managers.length > 0" class="col-span-2 text-sm text-gray-400">
           {{ managersList }}
         </div>
         <div v-else class="col-span-3 text-sm text-gray-400 mt-2">
@@ -204,11 +216,10 @@
 <script>
 
 import InnSearch from "@app/components/InnSearch.vue";
-import {isIp} from "@app/util/helper";
-import {PartnerType} from "@/js/api/Enums/EnumList";
+import {fioSplit, isIp} from "@app/util/helper";
+import {PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
-import ApiAgentService from "@/js/api/AgentService";
 import ApiUserService from "@/js/api/UserService";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
 
@@ -222,10 +233,17 @@ export default {
     },
   },
   data() {
+    let platformType = Object.values(PlatformType).map(item => {
+      return {
+        id: item.id, title: item.title
+      }
+    });
+    platformType.push({id: null, title: 'Не задано'})
     return {
       companies: [],
       sourceCompanyId: null,
       partnerType: Object.values(PartnerType),
+      platformType,
       managerSelectedValue: {selected: [], type: 'list'},
       userMultiSelectOptions: [],
     };
@@ -257,6 +275,14 @@ export default {
     },
   },
   methods: {
+    fioChange(string) {
+      let fio = fioSplit(string);
+      if (!fio) return
+      this.$emit('change', {
+        ...this.agent,
+        last_name: fio.lastName, first_name: fio.firstName, middle_name: fio.middleName
+      })
+    },
     managersChange(selectedManagers) {
       let managers = [];
       this.userMultiSelectOptions.forEach((department => {
@@ -320,6 +346,7 @@ export default {
       }).finally(() => this.$loader.hide());
     },
     async loadManagersOptions() {
+      if (this.isNewAgent) return
       this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({managers: true})
       this.managerSelectedValue = {
         ...this.managerSelectedValue,

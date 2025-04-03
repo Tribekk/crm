@@ -235,6 +235,11 @@ class DealRepository extends AbstractRepository
                 $query->whereIn('responsible_id', $filter['task_responsible']);
             });
         }
+        if (!empty($filter['task_curator'] ?? [])) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                $query->whereIn('responsible_curator_id', $filter['task_curator']);
+            });
+        }
         if (!empty($filter['is_budget_paid_for'] ?? [])) {
             $builder->whereHas('commission', function (Builder $query) use ($filter) {
                 $query->whereNotNull('budget_paid_for');

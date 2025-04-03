@@ -26,7 +26,7 @@
           <tr v-for="user in curator.people">
             <td>
               <router-link
-                :to="showTasks(user)"
+                :to="showTasks(user, curator)"
                 class="text-black text-underline"
                 v-tooltip="'Список задач'"
                 target="_blank"
@@ -36,7 +36,7 @@
             </td>
             <td>
               <router-link
-                :to="showTasks(user)"
+                :to="showTasks(user, curator)"
                 class="text-black text-underline"
                 v-tooltip="'Список задач'"
                 target="_blank"
@@ -48,7 +48,7 @@
             <td>{{ user.planned_finish_date | dateTimeFilter }}</td>
             <td class="text-right">
               <router-link
-                :to="showDeals(user)"
+                :to="showDeals(user, curator)"
                 class="text-black text-underline"
                 v-tooltip="'Список сделок'"
                 target="_blank"
@@ -102,22 +102,24 @@ export default {
     getEstimateTooltip(seconds) {
       return timeDeviation(seconds)
     },
-    showTasks(item) {
+    showTasks(item, curator) {
       const period = PeriodsEnum.from(this.filter.period.type);
       let query = {
         ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to),
+        curator: curator.id,
         responsible: item.id,
         statuses: `${TaskStatus.NEW.id},${TaskStatus.READY.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id},${TaskStatus.LUNCH.id},${TaskStatus.CHECK.id},${TaskStatus.VERIFIED.id}`,
         hasEstimate: true,
       };
       return {name: 'tasks', query};
     },
-    showDeals(item) {
+    showDeals(item, curator) {
       const period = PeriodsEnum.from(this.filter.period.type);
       let query = {
         ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to),
         task_responsible: item.id,
-        task_statuses: `${TaskStatus.NEW.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id}`,
+        task_curator: curator.id,
+        task_statuses: `${TaskStatus.NEW.id},${TaskStatus.READY.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id},${TaskStatus.LUNCH.id},${TaskStatus.CHECK.id},${TaskStatus.VERIFIED.id}`,
       };
       return {name: 'crm-deals', query};
     },

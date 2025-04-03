@@ -242,9 +242,18 @@ export default {
       if (!!query.finishDate) {
         const options = query.finishDate.split(';');
         this.filter = {...this.filter, finishDate: {
-            from: options[0] ?? null,
-            to: options[1] ?? null,
-          }}
+          from: options[0] ?? null,
+          to: options[1] ?? null,
+        }}
+      }
+      if (!!query.statuses) {
+        this.filter = {...this.filter, isActive: false, isClosed: false, isCheck: false}
+        if (!query.finishDate) {
+          this.filter = {...this.filter, finishDate: {from: null, to: null}}
+        }
+        if (!query.from && !query.to) {
+          this.filter = {...this.filter, createdAt: {from: null, to: null}}
+        }
       }
       this.onChange()
     },

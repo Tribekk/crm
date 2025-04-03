@@ -65,6 +65,7 @@ class DealListRequest extends FormRequest
             'filter.title' => 'sometimes|string',
             'filter.task_author' => 'sometimes|array',
             'filter.task_responsible' => 'sometimes|array',
+            'filter.task_curator' => 'sometimes|array',
             'filter.task_statuses' => 'sometimes|array',
             'filter.is_budget_paid_for' => 'sometimes|boolean',
         ];

@@ -181,6 +181,7 @@ export default {
         task_created_at: {label: 'Задача создана', value: 'task_created_at', type: 'date-range'},
         task_author: {label: 'Менеджер по задаче', value: 'task_author', type: 'multiselect', options: []},
         task_responsible: {label: 'Исполнитель по задаче', value: 'task_responsible', type: 'multiselect', options: []},
+        task_curator: {label: 'Куратор по задаче', value: 'task_curator', type: 'multiselect', options: []},
         task_statuses: {label: 'Статусы задач', value: 'task_statuses', type: 'multiselect', options: Object.values(TaskStatus).map(item => {
             return {label: item.title, value: item.id};
           })},

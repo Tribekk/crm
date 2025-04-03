@@ -11,6 +11,12 @@
             {{ dealsSum | humanPriceStringFilter }}
           </span>
         </div>
+        <div class="text-right text-gray-400 text-sm">
+          бюджет по компании:
+          <span v-tooltip="{content: getPriceFilter(dealsBudget), trigger: 'hover'}">
+            {{ dealsBudget | humanPriceStringFilter }}
+          </span>
+        </div>
         <div v-for="deal in deals" class="flex gap-3 flex-col mt-4">
           <div class="flex flex-col border p-2 comment-block">
             <div class="flex justify-space-between gap-3">
@@ -92,6 +98,9 @@ export default {
     },
     dealsSum() {
       return this.deals.reduce((partialSum, a) => partialSum + a.sum, 0);
+    },
+    dealsBudget() {
+      return this.deals.filter(d => d.state === 'PAID').reduce((partialSum, a) => partialSum + a.budgetCompany, 0);
     },
   },
   mounted() {

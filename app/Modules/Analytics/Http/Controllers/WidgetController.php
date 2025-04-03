@@ -113,14 +113,14 @@ class WidgetController extends Controller
     /**
      * Виджет: Нагрузка аналитиков
      *
-     * @param WidgetRequest             $request
-     * @param AnalystWorkloadRepository $repository
+     * @param WidgetRequest $request
      *
      * @return JsonResponse
      */
-    public function getAnalystWorkload(WidgetRequest $request, AnalystWorkloadRepository $repository): JsonResponse
+    public function getAnalystWorkload(WidgetRequest $request): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        $repository = new AnalystWorkloadRepository($request->transform());
+        return ApiResponse::success($repository->analytics());
     }
 
     /**

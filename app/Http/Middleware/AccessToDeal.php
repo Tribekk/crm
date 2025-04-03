@@ -23,7 +23,7 @@ class AccessToDeal
         }
         /** @var User $user */
         $user = auth()->user();
-        if ($user->hasAnyPermission('deal.accessOnlyMyTask')) {
+        if ($user->hasAnyPermission('deal.limit.task')) {
             $deal = $request->route('deal');
             if (is_string($deal)) {
                 /** @var CrmDeal $deal */

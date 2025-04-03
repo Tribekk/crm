@@ -23,6 +23,7 @@ class RelatedDealResource extends JsonResource
             'title' => $this->deal->title,
             'execSum' => round($this->deal->exec_sum, 2),
             'creditSum' => round($this->deal->credit_sum, 2),
+            'sum' => round($this->deal->exec_sum + $this->deal->credit_sum, 2),
             'clientType' => $this->deal->client_type,
             'productType' => $this->deal->product_type,
             'productPurpose' => $this->deal->product_purpose,

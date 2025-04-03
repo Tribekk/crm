@@ -53,8 +53,8 @@
     <div class="mt-4 text-right">
       {{ pagination.total }} сделок на
       <span v-tooltip="{content: priceFilter(dealsSum), trigger: 'hover'}">
-          {{ dealsSum | humanPriceStringFilter }}
-        </span>
+        {{ dealsSum | humanPriceStringFilter }}
+      </span>
     </div>
 
     <template v-if="!loading">
@@ -223,8 +223,8 @@ export default {
       },
       columns: [
         {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
-        {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company.entity.inn},
-        {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company.entity.ogrn},
+        {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company?.entity?.inn ?? null },
+        {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company?.entity?.ogrn ?? null },
         {label: 'Ответственный по сделке', value: 'responsibleFio', map: deal => deal.responsibleUser.fio},
       ],
       availableColumns: {
@@ -270,30 +270,30 @@ export default {
         entityFullName: {
           label: 'Наименование организации',
           value: 'entityFullName',
-          map: deal => deal.company.entity.fullName
+          map: deal => deal.company?.entity?.fullName ?? null
         },
-        entityInn: {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company.entity.inn},
-        entityOgrn: {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company.entity.ogrn},
-        entityEmail: {label: 'Email организации', value: 'entityEmail', map: deal => deal.company.entity.contactEmail},
+        entityInn: {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company?.entity?.inn ?? null },
+        entityOgrn: {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company?.entity?.ogrn ?? null },
+        entityEmail: {label: 'Email организации', value: 'entityEmail', map: deal => deal.company?.entity?.contactEmail ?? null },
         entityPhone: {
           label: 'Телефон организации',
           value: 'entityPhone',
-          map: deal => deal.company.entity.contactPhone
+          map: deal => deal.company?.entity?.contactPhone ?? null
         },
-        entitySite: {label: 'Сайт организации', value: 'entitySite', map: deal => deal.company.entity.contactSite},
+        entitySite: {label: 'Сайт организации', value: 'entitySite', map: deal => deal.company?.entity?.contactSite ?? null },
         entityContactFio: {
           label: 'ФИО контактного лица',
           value: 'entityContactFio',
-          map: deal => deal.company.entity.contacts.length ? deal.company.entity.contacts[0].fio : ''
+          map: deal => deal.company?.entity?.contacts?.length ? deal.company?.entity?.contacts[0].fio : ''
         },
         entityContactPhone: {
           label: 'Раб. телефон контактного лица', value: 'entityContactPhone', map: deal => {
-            return deal.company.entity.contacts[0]?.phone ?? '';
+            return deal.company?.entity?.contacts[0]?.phone ?? '';
           }
         },
         entityContactEmail: {
           label: 'Email контактного лица', value: 'entityContactEmail', map: deal => {
-            return deal.company.entity.contacts[0]?.email ?? '';
+            return deal.company?.entity?.contacts[0]?.email ?? '';
           }
         },
         state: {
@@ -481,7 +481,7 @@ export default {
       });
     },
     taskCount(deal) {
-      const count = deal.tasks.filter(task => task.responsible_id === this.userId).length;
+      const count = (deal.tasks ?? []).filter(task => task.responsible_id === this.userId).length;
       return count >= 100 ? '99+' : count;
     },
     taskStyle(deal) {

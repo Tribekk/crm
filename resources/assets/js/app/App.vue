@@ -25,7 +25,6 @@ export default {
       if (!user || !user.id) {
         return;
       }
-      debugger
       const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'wss://localhost:8000'}/connection/websocket`
       const centrifuge = new Centrifuge(endpoint, {
         token: user.broadcastPublicToken
@@ -35,6 +34,7 @@ export default {
       })
       privateChannel.subscribe()
       privateChannel.on('publication', ({data}) => {
+        debugger
         this.$store.dispatch('broadcastProcess', data);
       });
       centrifuge.connect();

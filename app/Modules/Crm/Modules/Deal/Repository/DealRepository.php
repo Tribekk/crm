@@ -239,10 +239,14 @@ class DealRepository extends AbstractRepository
         $user = User::find($filter['userId'] ?? null);
         if ($user->hasPermissionTo('deal.limit.my')) {
             $builder->where('responsible_user_id', $user->id);
-            return;
         }
         if ($user->hasPermissionTo('deal.limit.department')) {
             $builder->whereIn('responsible_user_id', $user->department->users->pluck('id'));
+        }
+        if ($user->hasPermissionTo('deal.limit.task')) {
+            $builder->whereHas('tasks', function (Builder $query) use ($user) {
+                $query->where('responsible_id', $user->id);
+            });
         }
     }
 

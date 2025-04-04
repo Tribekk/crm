@@ -147,10 +147,16 @@ class CompanyRepository extends BaseAbstract
         $user = User::find($filter['userId'] ?? null);
         if ($user->hasPermissionTo('company.limit.my')) {
             $builder->where('responsible_user_id', $user->id);
-            return;
         }
         if ($user->hasPermissionTo('company.limit.department')) {
             $builder->whereIn('responsible_user_id', $user->department->users->pluck('id'));
+        }
+        if ($user->hasPermissionTo('company.limit.task')) {
+            $builder->whereHas('dealTasks', function (EloquentBuilder $query) use ($user) {
+                $query->where('responsible_id', $user->id);
+            })->orWhereHas('tasks', function (EloquentBuilder $query) use ($user) {
+                $query->where('responsible_id', $user->id);
+            });
         }
     }
 

@@ -4,6 +4,7 @@ namespace App\Modules\Tasks\Service;
 
 use App\Jobs\Task\StartAfterLunchJob;
 use App\Models\User;
+use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
@@ -341,5 +342,8 @@ readonly class TaskStatusService
         Log::channel('task-actions')
             ->debug('Успешная смена статуса на "Проверена": ' . $task->id);
         NotificationManager::send($task);
+        if (ProductionCalendarService::isDayOf()) {
+            $this->pause($task, $userId);
+        }
     }
 }

@@ -25,15 +25,15 @@ export default {
       if (!user || !user.id) {
         return;
       }
-      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'wss://localhost:8000'}/connection/websocket`
+      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
       const centrifuge = new Centrifuge(endpoint, {
         token: user.broadcastPublicToken
       })
-      console.log('centrifuge.newSubscription: ' + `user-${user.id}`)
       const privateChannel = centrifuge.newSubscription(`user-${user.id}`, {
         token: user.broadcastPrivateToken
       })
       privateChannel.subscribe()
+      console.log('subscribe: ' + `user-${user.id}`)
       privateChannel.on('publication', ({data}) => {
         console.log('publication')
         console.log(data)
@@ -46,6 +46,7 @@ export default {
         console.log(`disconnected: ${ctx.code}, ${ctx.reason}`);
       });
       centrifuge.connect();
+      console.log('connect')
     },
   },
 };

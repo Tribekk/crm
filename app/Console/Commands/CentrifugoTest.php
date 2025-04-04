@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
+use App\Service\Broadcast\BroadcastCentrifugoService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use Opekunov\Centrifugo\Centrifugo;
@@ -30,6 +31,9 @@ class CentrifugoTest extends Command
             $centrifugo = new Centrifugo();
             $centrifugo->publish("yobox:user-{$user->id}", ['action' => 'centrifugoTest']);
             $this->info("Отправлен ws: yobox:user-{$user->id}");
+            $centrifugoService = new BroadcastCentrifugoService();
+            $centrifugoService->sendPrivateToFront($user->id, ['action' => 'centrifugoTest']);
+            $this->info("Отправлен ws через BroadcastCentrifugoService: yobox:user-{$user->id}");
         } catch (Throwable $exception) {
             $this->warn("Ошибка отправки ws: yobox:user-{$user->id}");
             $this->warn($exception->getMessage());

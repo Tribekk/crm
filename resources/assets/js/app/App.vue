@@ -29,12 +29,14 @@ export default {
       const centrifuge = new Centrifuge(endpoint, {
         token: user.broadcastPublicToken
       })
+      console.log('centrifuge.newSubscription: ' + `user-${user.id}`)
       const privateChannel = centrifuge.newSubscription(`user-${user.id}`, {
         token: user.broadcastPrivateToken
       })
       privateChannel.subscribe()
       privateChannel.on('publication', ({data}) => {
-        debugger
+        console.log('centrifuge.on')
+        console.log(data)
         this.$store.dispatch('broadcastProcess', data);
       });
       centrifuge.connect();

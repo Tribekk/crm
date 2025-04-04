@@ -284,7 +284,7 @@ export default {
         entityContactFio: {
           label: 'ФИО контактного лица',
           value: 'entityContactFio',
-          map: deal => deal.company?.entity?.contacts?.length ? deal.company?.entity?.contacts[0].fio : ''
+          map: deal => deal.company?.entity?.contacts[0]?.fio ?? ''
         },
         entityContactPhone: {
           label: 'Раб. телефон контактного лица', value: 'entityContactPhone', map: deal => {

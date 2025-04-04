@@ -32,15 +32,15 @@
       </div>
       <div class="mt-2">
         <i class="pi pi-building mr-1 inline-block vertical-align-middle"/>
-        <span>{{ deal.company.entity.fullName }}</span>
+        <span>{{ (deal.company?.entity?.fullName ?? '') }}</span>
       </div>
       <div class="mt-2">
         <small class="text-gray-400">ИНН</small>
-        <small class="ml-1">{{ deal.company.entity.inn }}</small>
+        <small class="ml-1">{{ (deal.company?.entity?.inn ?? '') }}</small>
       </div>
       <div class="mt-2">
         <small class="text-gray-400">ОГРН</small>
-        <small class="ml-1">{{ deal.company.entity.ogrn }}</small>
+        <small class="ml-1">{{ (deal.company?.entity?.ogrn ?? '') }}</small>
       </div>
       <div class="mt-4">
         <i class="pi pi-user mr-1 inline-block vertical-align-middle"/>

@@ -159,7 +159,6 @@ readonly class TaskStatusService
         Log::channel('task-actions')
             ->debug('Смена статуса на "Пауза": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
-        $this->stateManager->pause($task);
         if ($task->status === TaskStatus::EXECUTING || $task->status === TaskStatus::VERIFIED) {
             if (!$this->taskWorkLogService->finish($task, $userId)) {
                 Log::channel('task-actions')
@@ -175,6 +174,7 @@ readonly class TaskStatusService
             PlannedDateManager::endLunch($task);
             PlannedDateManager::recalculate($task->responsible_id);
         }
+        $this->stateManager->pause($task);
         if (!$this->taskPauseLogService->start($task, $userId)) {
             Log::channel('task-actions')
                 ->error('Не удалось сделать запись о постановки задачи на паузу: ' . $task->id);

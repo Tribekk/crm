@@ -77,7 +77,7 @@
             </ul>
           </div>
         </li>
-        <li v-if="$store.getters['user/hasPermission'](['agent.read', 'agent.accessOnlyMy', 'agent.accessOnlyDepartment'])" class="app-menu__navigation-list-item">
+        <li v-if="$store.getters['user/hasPermission'](['agent.read'])" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name: 'agents'}" class="app-menu__navigation-list-item-button flex p-4">
               <i class="pi pi-users text-black mr-2"></i>

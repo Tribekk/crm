@@ -78,16 +78,17 @@ class AgentRepository extends BaseAbstract
     {
         /** @var User $user */
         $user = User::find($criteria->userId);
-        if ($user->hasPermissionTo('agent.read')) {
-            return;
-        }
         if ($user->hasPermissionTo('agent.limit.department')) {
             $query->join('agent_employees', 'agent_employees.agent_id', '=', 'agents.id')
                 ->whereIn('agent_employees.user_id', $user->department->users->pluck('id'));
             return;
         }
-        $query->join('agent_employees', 'agent_employees.agent_id', '=', 'agents.id')
-            ->where('agent_employees.user_id', $user->id);
+        if ($user->hasPermissionTo('agent.limit.my')) {
+            $query->join('agent_employees', 'agent_employees.agent_id', '=', 'agents.id')
+                ->where('agent_employees.user_id', $user->id);
+            return;
+        }
+        return;
     }
 
     /**

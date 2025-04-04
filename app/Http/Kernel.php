@@ -7,6 +7,7 @@ use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\CheckPermissions;
 use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\ClientProcessMiddleware;
+use App\Http\Middleware\Company\AccessToCompany;
 use App\Http\Middleware\Deal\AccessToDeal;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
@@ -95,5 +96,6 @@ class Kernel extends HttpKernel
         'permissions' => CheckPermissions::class,
         'access-to-task' => AccessToTask::class,
         'access-to-deal' => AccessToDeal::class,
+        'access-to-company' => AccessToCompany::class,
     ];
 }

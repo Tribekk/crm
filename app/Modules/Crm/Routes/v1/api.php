@@ -26,17 +26,16 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     });
 
     Route::prefix('company')->group(static function () {
-        Route::post('/', [CompanyController::class, 'store'])->name('crm.company.store');
-
-        Route::prefix('{company}')->name('crm.company.')->group(static function () {
+        Route::post('/', [CompanyController::class, 'store'])->name('crm.company.store')->middleware(['permissions:company.write']);
+        Route::prefix('{company}')->middleware(['access-to-company'])->name('crm.company.')->group(static function () {
             Route::get('/', [CompanyController::class, 'show'])->name('show');
-            Route::patch('/', [CompanyController::class, 'update'])->name('update');
-            Route::delete('/', [CompanyController::class, 'deleteCompany'])->name('destroy');
+            Route::patch('/', [CompanyController::class, 'update'])->name('update')->middleware(['permissions:company.write']);
+            Route::delete('/', [CompanyController::class, 'deleteCompany'])->name('destroy')->middleware(['permissions:company.write']);
             Route::get('history', [CompanyController::class, 'getHistory'])->name('history');
             Route::get('deals', [CompanyController::class, 'getDeals'])->name('company-deals');
             Route::get('statistics', [CompanyController::class, 'statistics'])->name('company-statistics');
-            Route::post('comment', [CompanyController::class, 'addComment'])->name('add-comment');
-            Route::post('task', [CompanyController::class, 'createTask'])->name('create-task');
+            Route::post('comment', [CompanyController::class, 'addComment'])->name('add-comment')->middleware(['permissions:company.write']);
+            Route::post('task', [CompanyController::class, 'createTask'])->name('create-task')->middleware(['permissions:task.write']);
         });
     });
 

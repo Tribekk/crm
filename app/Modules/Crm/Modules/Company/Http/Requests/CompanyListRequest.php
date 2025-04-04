@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Crm\Modules\Company\Http\Requests;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -51,8 +52,11 @@ class CompanyListRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
+        /** @var User $user */
+        $user = $this->user();
         $this->merge([
             'filter' => array_merge($this->filter, [
+                'userId' => $user->id,
                 'onlyMy' => $this->filter['onlyMy'] === 'true'
             ])
         ]);

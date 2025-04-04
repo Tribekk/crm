@@ -81,6 +81,6 @@ class AccessToDeal
         if (!$user->hasAnyPermission('deal.limit.my')) {
             return true;
         }
-        return $deal->responsible_user_id !== $user->id;
+        return $deal->responsible_user_id === $user->id;
     }
 }

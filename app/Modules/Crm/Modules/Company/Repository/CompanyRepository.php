@@ -2,13 +2,13 @@
 
 namespace App\Modules\Crm\Modules\Company\Repository;
 
+use App\Models\User;
 use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
 use App\Modules\Tasks\Service\EstimateParser;
 use App\Repository\BaseAbstract;
-use Carbon\Carbon;
 use Illuminate\Contracts\Database\Query\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
@@ -109,8 +109,9 @@ class CompanyRepository extends BaseAbstract
     ): LengthAwarePaginator
     {
         $builder = $this->getAllWithRelationsBuilder();
-        $builder = $this->filter($builder, $filter);
-        $builder = $this->sort($builder, $sort);
+        $this->access($builder, $filter);
+        $this->filter($builder, $filter);
+        $this->sort($builder, $sort);
         return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
     }
 
@@ -132,10 +133,31 @@ class CompanyRepository extends BaseAbstract
         ];
     }
 
-    private function filter(Builder $builder, ?array $filter = []): Builder
+
+
+    /**
+     * @param \Illuminate\Contracts\Database\Eloquent\Builder $builder
+     * @param array                                           $filter
+     *
+     * @return void
+     */
+    private function access(Builder $builder, array $filter = []): void
+    {
+        /** @var User $user */
+        $user = User::find($filter['userId'] ?? null);
+        if ($user->hasPermissionTo('company.limit.my')) {
+            $builder->where('responsible_user_id', $user->id);
+            return;
+        }
+        if ($user->hasPermissionTo('company.limit.department')) {
+            $builder->whereIn('responsible_user_id', $user->department->users->pluck('id'));
+        }
+    }
+
+    private function filter(Builder $builder, ?array $filter = []): void
     {
         if (empty($filter)) {
-            return $builder;
+            return;
         }
         if (($filter['onlyMy'] ?? false) && auth()->check()) {
             $builder->where('responsible_user_id', auth()->user()->id ?? null);
@@ -163,23 +185,20 @@ class CompanyRepository extends BaseAbstract
                 $query->where('ogrn', $filter['ogrn']);
             });
         }
-        return $builder;
     }
 
-    private function sort(Builder $builder, ?array $sort = []): Builder
+    private function sort(Builder $builder, ?array $sort = []): void
     {
         if (empty($sort) || empty($sort['column']) || empty($sort['direction'])) {
-            return $builder->orderBy('created_at', 'desc');
+            $builder->orderBy('created_at', 'desc');
+        } elseif ($sort['column'] === 'inn') {
+            $builder->orderBy('entities.inn', $sort['direction']);
+        } elseif ($sort['column'] === 'ogrn') {
+            $builder->orderBy('entities.ogrn', $sort['direction']);
+        } elseif ($sort['column'] === 'name') {
+            $builder->orderBy('entities.full_name', $sort['direction']);
+        } else {
+            $builder->orderBy('created_at', $sort['direction']);
         }
-        if ($sort['column'] === 'inn') {
-            return $builder->orderBy('entities.inn', $sort['direction']);
-        }
-        if ($sort['column'] === 'ogrn') {
-            return $builder->orderBy('entities.ogrn', $sort['direction']);
-        }
-        if ($sort['column'] === 'name') {
-            return $builder->orderBy('entities.full_name', $sort['direction']);
-        }
-        return $builder->orderBy('created_at', $sort['direction']);
     }
 }

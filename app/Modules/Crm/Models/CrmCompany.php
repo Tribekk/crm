@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
@@ -44,6 +45,7 @@ use Illuminate\Support\Collection;
  * @property-read Collection<CrmComment> $comments
  * @property-read Collection<Task>       $tasks
  * @property-read Collection<CrmDeal>    $deals
+ * @property-read Collection<Task>       $dealTasks
  * @property-read User                   $responsibleUser
  * @property-read User                   $creatorUser
  * @property-read Agent|null             $sourceAgent
@@ -80,6 +82,11 @@ class CrmCompany extends Model implements EventableInterface
     public function deals(): HasMany
     {
         return $this->hasMany(CrmDeal::class, 'company_id');
+    }
+
+    public function dealTasks(): BelongsToMany
+    {
+        return $this->belongsToMany(Task::class, 'crm_deals', 'company_id', 'id', 'id', 'taskable_id');
     }
 
     public function responsibleUser(): BelongsTo

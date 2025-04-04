@@ -35,9 +35,15 @@ export default {
       })
       privateChannel.subscribe()
       privateChannel.on('publication', ({data}) => {
-        console.log('centrifuge.on')
+        console.log('publication')
         console.log(data)
         this.$store.dispatch('broadcastProcess', data);
+      }).on('connecting', function (ctx) {
+        console.log(`connecting: ${ctx.code}, ${ctx.reason}`);
+      }).on('connected', function (ctx) {
+        console.log(`connected over ${ctx.transport}`);
+      }).on('disconnected', function (ctx) {
+        console.log(`disconnected: ${ctx.code}, ${ctx.reason}`);
       });
       centrifuge.connect();
     },

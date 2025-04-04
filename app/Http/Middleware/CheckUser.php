@@ -18,10 +18,26 @@ class CheckUser
      */
     public function handle(Request $request, Closure $next): mixed
     {
-        if (auth()->check() && auth()->user()->is_blocked) {
+        if ($message = $this->checkAuth()) {
             Auth::guard('web')->logout();
-            return ApiResponse::forbidden('Пользователь заблокирован');
+            return ApiResponse::forbidden($message);
         }
         return $next($request);
+    }
+
+    /**
+     * @return string|null
+     */
+    protected function checkAuth(): ?string
+    {
+        if (!auth()->check()) {
+            Auth::guard('web')->logout();
+            return 'Пользователь не авторизован';
+        }
+        if (auth()->check() && auth()->user()->is_blocked) {
+            Auth::guard('web')->logout();
+            return 'Пользователь заблокирован';
+        }
+        return null;
     }
 }

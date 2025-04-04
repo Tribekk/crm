@@ -60,37 +60,37 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     });
 
     Route::prefix('deal')->name('crm.deal.')->group(static function () {
-        Route::post('/', [DealController::class, 'createDeal'])->name('store');
+        Route::post('/', [DealController::class, 'createDeal'])->name('store')->middleware(['permissions:deal.write']);
         Route::prefix('{deal}')->middleware(['access-to-deal'])->group(static function () {
             Route::get('/', [DealController::class, 'show'])->name('show');
-            Route::get('recalculate', [DealController::class, 'recalculate'])->name('show');
+            Route::get('recalculate', [DealController::class, 'recalculate'])->name('show')->middleware(['permissions:deal.write']);
             Route::get('related', [DealController::class, 'related'])->name('related');
             Route::get('history', [DealController::class, 'getHistory'])->name('history');
             Route::get('statistics', [DealController::class, 'statistics'])->name('statistics');
             Route::get('mails', [DealController::class, 'mails'])->name('mails');
             Route::get('mails/attachment/{attachment}', [DealController::class, 'downloadMailAttachment'])->name('download-mail-attachment');
-            Route::post('state', [DealController::class, 'changeState'])->name('change-state');
-            Route::post('comment', [DealController::class, 'addComment'])->name('add-comment');
-            Route::post('task', [DealController::class, 'createTask'])->name('create-task');
+            Route::post('state', [DealController::class, 'changeState'])->name('change-state')->middleware(['permissions:deal.write']);
+            Route::post('comment', [DealController::class, 'addComment'])->name('add-comment')->middleware(['permissions:deal.write']);
+            Route::post('task', [DealController::class, 'createTask'])->name('create-task')->middleware(['permissions:task.write']);
             Route::prefix('attachments')->name('attachments.')->group(static function () {
                 Route::get('/', [DealController::class, 'getAttachments'])->name('get');
-                Route::post('/', [DealController::class, 'addAttachments'])->name('add');
-                Route::post('from-cloud', [DealController::class, 'addAttachmentFromCloud'])->name('add.from-cloud');
-                Route::post('delete', [DealController::class, 'deleteAttachments'])->name('delete');
+                Route::post('/', [DealController::class, 'addAttachments'])->name('add')->middleware(['permissions:deal.write']);
+                Route::post('from-cloud', [DealController::class, 'addAttachmentFromCloud'])->name('add.from-cloud')->middleware(['permissions:deal.write']);
+                Route::post('delete', [DealController::class, 'deleteAttachments'])->name('delete')->middleware(['permissions:deal.write']);
                 Route::get('{attachment}', [DealController::class, 'download'])->name('download');
             });
             Route::prefix('accounting-documents')->name('accounting-documents.')->group(static function () {
                 Route::get('/', [DealAccountingDocumentController::class, 'index'])->name('list');
-                Route::post('/', [DealAccountingDocumentController::class, 'upload'])->name('upload');
+                Route::post('/', [DealAccountingDocumentController::class, 'upload'])->name('upload')->middleware(['permissions:deal.write']);
                 Route::get('{document}', [DealAccountingDocumentController::class, 'download'])->name('download');
-                Route::put('{document}', [DealAccountingDocumentController::class, 'generate'])->name('generate');
-                Route::put('document/{document}', [DealAccountingDocumentController::class, 'generateByDocument'])->name('generate');
-                Route::delete('{document}', [DealAccountingDocumentController::class, 'delete'])->name('delete');
+                Route::put('{document}', [DealAccountingDocumentController::class, 'generate'])->name('generate')->middleware(['permissions:deal.write']);
+                Route::put('document/{document}', [DealAccountingDocumentController::class, 'generateByDocument'])->name('generate')->middleware(['permissions:deal.write']);
+                Route::delete('{document}', [DealAccountingDocumentController::class, 'delete'])->name('delete')->middleware(['permissions:deal.write']);
             });
             Route::delete('/', [DealController::class, 'deleteDeal'])->name('destroy');
-            Route::patch('/', [DealController::class, 'updateDeal'])->name('update');
+            Route::patch('/', [DealController::class, 'updateDeal'])->name('update')->middleware(['permissions:deal.write']);
             Route::get('bids', [DealBidController::class, 'get'])->name('bids.get');
-            Route::post('bids', [DealBidController::class, 'create'])->name('bids.create');
+            Route::post('bids', [DealBidController::class, 'create'])->name('bids.create')->middleware(['permissions:deal.write']);
         });
     });
 

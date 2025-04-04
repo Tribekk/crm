@@ -2,8 +2,8 @@
 
 namespace App\Modules\Crm\Modules\Deal\Repository;
 
+use App\Models\User;
 use App\Modules\Crm\Enums\ActiveClientState;
-use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use App\Modules\Crm\Models\CrmDealCommission;
@@ -67,6 +67,7 @@ class DealRepository extends AbstractRepository
         $builder = $this->getAllWithRelationsBuilder()
             ->select('crm_deals.*')
             ->where('crm_deals.state', $status);
+        $this->access($builder, $filter);
         $this->filter($builder, $filter);
         return $builder->cursorPaginate($limit);
     }
@@ -87,6 +88,7 @@ class DealRepository extends AbstractRepository
             ->join('crm_boards', 'crm_boards.id', '=', 'crm_deals.board_id')
             ->where('crm_deals.board_id', $boardId)
             ->groupBy('crm_deals.state');
+        $this->access($builder, $filter);
         $this->filter($builder, $filter);
         return $builder->get();
     }
@@ -98,15 +100,162 @@ class DealRepository extends AbstractRepository
     }
 
     /**
+     * @param array    $filter
+     * @param int|null $page
+     * @param int|null $limit
+     *
+     * @return LengthAwarePaginator
+     */
+    public function paginateAllWithRelations(array $filter = [], ?int $page = null, ?int $limit = null): LengthAwarePaginator
+    {
+        $builder = $this->getAllWithRelationsBuilder();
+        $this->access($builder, $filter);
+        $this->filter($builder, $filter);
+        return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
+    }
+
+    /**
+     * @param array $filter
+     *
+     * @return float
+     */
+    public function getDealsSum(array $filter = []): float
+    {
+        $builder = $this->getAllWithRelationsBuilder();
+        $this->access($builder, $filter);
+        $this->filter($builder, $filter);
+        $result = $builder->selectRaw('SUM(exec_sum + credit_sum) as sum')->get();
+        return $result[0]->sum ?? 0;
+    }
+
+    /**
+     * @param CrmDeal $deal
+     *
+     * @return Collection
+     */
+    public function getRelated(CrmDeal $deal): Collection
+    {
+        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
+        $builder = $builder->whereHas('company', function (Builder $query) use ($deal) {
+            $query->where('id', $deal->company_id);
+        });
+        $builder->whereNot('id', $deal->id);
+        return $builder->get();
+    }
+
+    /**
+     * @param string $agentId
+     *
+     * @return Collection
+     */
+    public function getByAgent(string $agentId): Collection
+    {
+        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
+        $builder = $builder->whereHas('dealAgents', function (Builder $query) use ($agentId) {
+            $query->where('agent_id', $agentId);
+        });
+        return $builder->get();
+    }
+
+    /**
+     * @param string $agentId
+     *
+     * @return Collection
+     */
+    public function getPaidByAgent(string $agentId): Collection
+    {
+        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
+        $builder = $builder->whereHas('dealAgents', function (Builder $query) use ($agentId) {
+            $query->where('agent_id', $agentId);
+        });
+        $builder->where('state', ActiveClientState::PAID->value);
+        return $builder->get();
+    }
+
+    public function changeState(ChangeStateDto $dto): void
+    {
+        $this->performUpdateById($dto);
+    }
+
+    public function getHistory(CrmDeal $deal): Collection
+    {
+        $events = $deal->events
+            ->merge($deal->company->events ?? new Collection())
+            ->merge($deal->company->entity->events ?? new Collection())
+            ->merge($deal->comments()->with(['user', 'files'])->get() ?? new Collection());
+
+        $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
+
+        $tasksComments = new Collection();
+        /** @var Task $task */
+        foreach ($tasks as $task) {
+            $tasksComments = $tasksComments->merge($task->logs()->with(['task', 'user'])->get());
+        }
+        $events = $events->merge($tasksComments);
+
+        // Заявки и статусы заявок
+        foreach ($deal->bids as $bid) {
+            $events = $events->merge($bid->events);
+            foreach ($bid->statuses as $status) {
+                $events = $events->merge($status->events);
+            }
+        }
+
+        return $events->sortBy('created_at');
+    }
+
+    /**
+     * Статистика по сделке
+     *
+     * @param CrmDeal $deal
+     *
+     * @return array
+     */
+    public function getStatistics(CrmDeal $deal): array
+    {
+        $timeSpentInSecondsResult = DB::select("SELECT
+                task_times.counted AS counted,
+                task_times.time_spent AS time_spent
+                FROM tasks
+                LEFT JOIN task_times ON task_times.task_id = tasks.id
+                WHERE taskable_type = ? AND taskable_id = ?", [CrmDeal::class, $deal->id]);
+        return [
+            'dayInWork' => $deal->created_at->diffInDays(($deal->paid_for ? $deal->paid_for : Carbon::now())),
+            'numberOfNotes' => $deal->comments()->count(),
+            'timeSpent' => (new EstimateParser())->toString((float)($timeSpentInSecondsResult[0]->time_spent ?? 0)),
+            'countedTimeSpent' => (new EstimateParser())->toString((float)($timeSpentInSecondsResult[0]->counted ?? 0))
+        ];
+    }
+
+    /**
      * @param Builder $builder
      * @param array   $filter
      *
-     * @return Builder
+     * @return void
      */
-    private function filter(Builder $builder, array $filter = []): Builder
+    private function access(Builder $builder, array $filter = []): void
+    {
+        /** @var User $user */
+        $user = User::find($filter['userId'] ?? null);
+        if ($user->hasPermissionTo('deal.limit.my')) {
+            $builder->where('responsible_user_id', $user->id);
+            return;
+        }
+        if ($user->hasPermissionTo('deal.limit.department')) {
+            $builder->whereIn('responsible_user_id', $user->department->users->pluck('id'));
+        }
+    }
+
+    /**
+     * @param Builder $builder
+     * @param array   $filter
+     *
+     * @return void
+     */
+    private function filter(Builder $builder, array $filter = []): void
     {
         if (empty($filter)) {
-            return $builder;
+            return;
         }
         if (!empty($filter['board'] ?? null)) {
             $builder->where('board_id', $filter['board']);
@@ -245,144 +394,5 @@ class DealRepository extends AbstractRepository
                 $query->whereNotNull('budget_paid_for');
             });
         }
-        return $builder;
-    }
-
-    /**
-     * @param array $filter
-     *
-     * @return Collection
-     */
-    public function getAllWithRelations(array $filter = []): Collection
-    {
-        $builder = $this->getAllWithRelationsBuilder();
-        $builder = $this->filter($builder, $filter);
-        return $builder->get();
-    }
-
-    /**
-     * @param array    $filter
-     * @param int|null $page
-     * @param int|null $limit
-     *
-     * @return LengthAwarePaginator
-     */
-    public function paginateAllWithRelations(array $filter = [], ?int $page = null, ?int $limit = null): LengthAwarePaginator
-    {
-        $builder = $this->getAllWithRelationsBuilder();
-        $builder = $this->filter($builder, $filter);
-        return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
-    }
-
-    /**
-     * @param array $filter
-     *
-     * @return float
-     */
-    public function getDealsSum(array $filter = []): float
-    {
-        $builder = $this->getAllWithRelationsBuilder();
-        $builder = $this->filter($builder, $filter);
-        $result = $builder->selectRaw('SUM(exec_sum + credit_sum) as sum')->get();
-        return $result[0]->sum ?? 0;
-    }
-
-    /**
-     * @param CrmDeal $deal
-     *
-     * @return Collection
-     */
-    public function getRelated(CrmDeal $deal): Collection
-    {
-        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
-        $builder = $builder->whereHas('company', function (Builder $query) use ($deal) {
-            $query->where('id', $deal->company_id);
-        });
-        $builder->whereNot('id', $deal->id);
-        return $builder->get();
-    }
-
-    /**
-     * @param string $agentId
-     *
-     * @return Collection
-     */
-    public function getByAgent(string $agentId): Collection
-    {
-        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
-        $builder = $builder->whereHas('dealAgents', function (Builder $query) use ($agentId) {
-            $query->where('agent_id', $agentId);
-        });
-        return $builder->get();
-    }
-
-    /**
-     * @param string $agentId
-     *
-     * @return Collection
-     */
-    public function getPaidByAgent(string $agentId): Collection
-    {
-        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
-        $builder = $builder->whereHas('dealAgents', function (Builder $query) use ($agentId) {
-            $query->where('agent_id', $agentId);
-        });
-        $builder->where('state', ActiveClientState::PAID->value);
-        return $builder->get();
-    }
-
-    public function changeState(ChangeStateDto $dto): void
-    {
-        $this->performUpdateById($dto);
-    }
-
-    public function getHistory(CrmDeal $deal): Collection
-    {
-        $events = $deal->events
-            ->merge($deal->company->events ?? new Collection())
-            ->merge($deal->company->entity->events ?? new Collection())
-            ->merge($deal->comments()->with(['user', 'files'])->get() ?? new Collection());
-
-        $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
-
-        $tasksComments = new Collection();
-        /** @var Task $task */
-        foreach ($tasks as $task) {
-            $tasksComments = $tasksComments->merge($task->logs()->with(['task', 'user'])->get());
-        }
-        $events = $events->merge($tasksComments);
-
-        // Заявки и статусы заявок
-        foreach ($deal->bids as $bid) {
-            $events = $events->merge($bid->events);
-            foreach ($bid->statuses as $status) {
-                $events = $events->merge($status->events);
-            }
-        }
-
-        return $events->sortBy('created_at');
-    }
-
-    /**
-     * Статистика по сделке
-     *
-     * @param CrmDeal $deal
-     *
-     * @return array
-     */
-    public function getStatistics(CrmDeal $deal): array
-    {
-        $timeSpentInSecondsResult = DB::select("SELECT
-                task_times.counted AS counted,
-                task_times.time_spent AS time_spent
-                FROM tasks
-                LEFT JOIN task_times ON task_times.task_id = tasks.id
-                WHERE taskable_type = ? AND taskable_id = ?", [CrmDeal::class, $deal->id]);
-        return [
-            'dayInWork' => $deal->created_at->diffInDays(($deal->paid_for ? $deal->paid_for : Carbon::now())),
-            'numberOfNotes' => $deal->comments()->count(),
-            'timeSpent' => (new EstimateParser())->toString((float)($timeSpentInSecondsResult[0]->time_spent ?? 0)),
-            'countedTimeSpent' => (new EstimateParser())->toString((float)($timeSpentInSecondsResult[0]->counted ?? 0))
-        ];
     }
 }

@@ -42,6 +42,13 @@ class BoardController extends Controller
         return ApiResponse::success(BoardResource::collection($repository->getAll()));
     }
 
+    /**
+     * @param CrmBoard        $board
+     * @param DealListRequest $request
+     * @param DealService     $service
+     *
+     * @return JsonResponse
+     */
     public function getDeals(CrmBoard $board, DealListRequest $request, DealService $service): JsonResponse
     {
         $result = $service->getDealsGroupByStatuses($board, $request->filter, $request->state);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -78,8 +79,11 @@ class DealListRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
+        /** @var User $user */
+        $user = $this->user();
         $this->merge([
             'filter' => array_merge($this->filter, [
+                'userId' => $user->id,
                 'is_budget_paid_for' => ($this->filter['is_budget_paid_for'] ?? null) === 'true'
             ]),
         ]);

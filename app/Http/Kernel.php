@@ -2,12 +2,12 @@
 
 namespace App\Http;
 
-use App\Http\Middleware\AccessToDeal;
 use App\Http\Middleware\AccessToTask;
 use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\CheckPermissions;
 use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\ClientProcessMiddleware;
+use App\Http\Middleware\Deal\AccessToDeal;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
@@ -85,7 +85,6 @@ class Kernel extends HttpKernel
         'auth.session' => AuthenticateSession::class,
         'cache.headers' => SetCacheHeaders::class,
         'can' => Authorize::class,
-        'permissions' => CheckPermissions::class,
         'guest' => RedirectIfAuthenticated::class,
         'password.confirm' => RequirePassword::class,
         //'precognitive' => \Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests::class,
@@ -93,6 +92,7 @@ class Kernel extends HttpKernel
         'throttle' => ThrottleRequests::class,
         'verified' => EnsureEmailIsVerified::class,
         'auth.check' => CheckUser::class,
+        'permissions' => CheckPermissions::class,
         'access-to-task' => AccessToTask::class,
         'access-to-deal' => AccessToDeal::class,
     ];

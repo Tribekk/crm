@@ -33,6 +33,12 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class DealController extends Controller
 {
+    /**
+     * @param DealListRequest $request
+     * @param DealRepository  $repository
+     *
+     * @return JsonResponse
+     */
     public function list(DealListRequest $request, DealRepository $repository): JsonResponse
     {
         $result = $repository->paginateAllWithRelations(

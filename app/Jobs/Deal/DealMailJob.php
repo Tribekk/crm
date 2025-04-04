@@ -156,10 +156,10 @@ class DealMailJob implements ShouldQueue
     {
         try {
             $centrifugo = new Centrifugo();
-            $centrifugo->publish("yobox:deal-{$this->deal->id}", ['action' => 'deal/loadDealAttachments']);
-            Log::error("Отправлен ws: yobox:deal-{$this->deal->id}" . PHP_EOL);
+            $centrifugo->publish("fkc:deal-{$this->deal->id}", ['action' => 'deal/loadDealAttachments']);
+            Log::error("Отправлен ws: fkc:deal-{$this->deal->id}" . PHP_EOL);
         } catch (Throwable $exception) {
-            Log::error("Ошибка отправки ws: yobox:deal-{$this->deal->id}" . PHP_EOL . $exception->getMessage(), [
+            Log::error("Ошибка отправки ws: fkc:deal-{$this->deal->id}" . PHP_EOL . $exception->getMessage(), [
                 'exception' => $exception
             ]);
         }

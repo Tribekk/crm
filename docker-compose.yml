@@ -36,7 +36,7 @@ services:
         ports:
             - ${DOCKER_DB_PORT}:5432
         volumes:
-            - 'pgdata-yobox:/var/lib/postgresql/data'
+            - 'pgdata-fkc:/var/lib/postgresql/data'
             - './temp:/temp'
         networks:
             - yobox-box

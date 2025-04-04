@@ -72,7 +72,7 @@ class DealFullResource extends JsonResource
         $centrifugo = new Centrifugo();
         return [
             'public' => $centrifugo->generateConnectionToken($dealId, $expire),
-            'private' => $centrifugo->generateSubscriptionToken($dealId, "yobox:deal-{$dealId}", $expire),
+            'private' => $centrifugo->generateSubscriptionToken($dealId, "fkc:deal-{$dealId}", $expire),
         ];
     }
 }

@@ -10,7 +10,7 @@ use Opekunov\Centrifugo\Exceptions\CentrifugoException;
 
 class BroadcastCentrifugoService
 {
-    public const BROADCAST_NAMESPACE = 'yobox';
+    public const BROADCAST_NAMESPACE = 'fkc';
 
     private Centrifugo $centrifugo;
 

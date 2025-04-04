@@ -129,11 +129,11 @@ class DealBidService
 
         try {
             $centrifugo = new Centrifugo();
-            $centrifugo->publish("yobox:deal-{$bid->crm_deal_id}", ['action' => 'deal/loadBids']);
-            $centrifugo->publish("yobox:deal-{$bid->crm_deal_id}", ['action' => 'deal/loadDealHistory']);
-            Log::error("Отправлен ws: yobox:deal-{$bid->crm_deal_id}" . PHP_EOL);
+            $centrifugo->publish("fkc:deal-{$bid->crm_deal_id}", ['action' => 'deal/loadBids']);
+            $centrifugo->publish("fkc:deal-{$bid->crm_deal_id}", ['action' => 'deal/loadDealHistory']);
+            Log::error("Отправлен ws: fkc:deal-{$bid->crm_deal_id}" . PHP_EOL);
         } catch (Throwable $exception) {
-            Log::error("Ошибка отправки ws: yobox:deal-{$bid->crm_deal_id}" . PHP_EOL . $exception->getMessage(), [
+            Log::error("Ошибка отправки ws: fkc:deal-{$bid->crm_deal_id}" . PHP_EOL . $exception->getMessage(), [
                 'exception' => $exception
             ]);
         }

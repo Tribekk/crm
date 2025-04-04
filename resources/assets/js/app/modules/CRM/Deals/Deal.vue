@@ -97,7 +97,7 @@ export default {
       const centrifuge = new Centrifuge(endpoint, {
         token: this.deal.tokenPublic
       })
-      const privateChannel = centrifuge.newSubscription(`yobox:deal-${this.dealId}`, {
+      const privateChannel = centrifuge.newSubscription(`fkc:deal-${this.dealId}`, {
         token: this.deal.tokenPrivate
       })
       privateChannel.subscribe()

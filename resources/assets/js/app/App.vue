@@ -29,7 +29,7 @@ export default {
       const centrifuge = new Centrifuge(endpoint, {
         token: user.broadcastPublicToken
       })
-      const privateChannel = centrifuge.newSubscription(`yobox:user-${user.id}`, {
+      const privateChannel = centrifuge.newSubscription(`fkc:user-${user.id}`, {
         token: user.broadcastPrivateToken
       })
       privateChannel.subscribe()

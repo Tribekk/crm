@@ -29,15 +29,15 @@ class CentrifugoTest extends Command
         }
         try {
             $centrifugo = new Centrifugo();
-            $centrifugo->publish("yobox:user-{$user->id}", ['action' => 'centrifugoTest']);
-            $this->info("Отправлен ws: yobox:user-{$user->id}");
+            $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'centrifugoTest']);
+            $this->info("Отправлен ws: fkc:user-{$user->id}");
             $centrifugoService = new BroadcastCentrifugoService();
             $centrifugoService->sendPrivateToFront($user->id, ['action' => 'centrifugoTest']);
-            $this->info("Отправлен ws через BroadcastCentrifugoService: yobox:user-{$user->id}");
+            $this->info("Отправлен ws через BroadcastCentrifugoService: fkc:user-{$user->id}");
         } catch (Throwable $exception) {
-            $this->warn("Ошибка отправки ws: yobox:user-{$user->id}");
+            $this->warn("Ошибка отправки ws: fkc:user-{$user->id}");
             $this->warn($exception->getMessage());
-            Log::error("Ошибка отправки ws: yobox:user-{$user->id}" . PHP_EOL . $exception->getMessage(), [
+            Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL . $exception->getMessage(), [
                 'exception' => $exception
             ]);
         }

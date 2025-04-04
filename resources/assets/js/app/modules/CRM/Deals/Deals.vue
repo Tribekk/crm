@@ -476,7 +476,7 @@ export default {
       });
     },
     taskCount(deal) {
-      const count = deal.tasks.filter(task => task.responsible_id === this.userId).length;
+      const count = (deal.tasks ?? []).filter(task => task.responsible_id === this.userId).length;
       return count >= 100 ? '99+' : count;
     },
     taskStyle(deal) {

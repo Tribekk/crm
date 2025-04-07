@@ -3,9 +3,11 @@
 namespace App\Modules\Crm\Modules\Deal\Http\Resources;
 
 use App\Models\Entity\EntityDirector;
+use App\Models\User;
 use App\Modules\Crm\Models\CrmEntity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Auth;
 
 class EntityFullResource extends JsonResource
 {
@@ -18,6 +20,8 @@ class EntityFullResource extends JsonResource
 
     public function toArray(Request $request): array
     {
+        /** @var User $user */
+        $user = Auth::user();
         return [
             'id' => $this->entity->id,
             'brokerId' => $this->entity->broker_id,
@@ -35,7 +39,7 @@ class EntityFullResource extends JsonResource
             'bankAccountNumber' => $this->entity->bank_account_number,
             'bankName' => $this->entity->bank_name,
             'bankCorrespondentAccount' => $this->entity->bank_correspondent_account,
-            'contacts' => ContactResource::collection($this->entity->contacts),
+            'contacts' => ContactResource::collection($this->entity->getAllowedContacts($user)),
             'director' => DirectorResource::make($this->entity->director ?? new EntityDirector()),
             'founders' => FounderResource::collection($this->entity->actualFounders),
         ];

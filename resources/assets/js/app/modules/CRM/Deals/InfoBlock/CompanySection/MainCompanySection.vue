@@ -40,16 +40,16 @@
             :disabled="!isEditable"
         />
       </div>
-      <div v-if="$store.getters['user/hasPermission']('company.read.contact')" class="col-span-1 text-gray-400">Раб. тел *</div>
-      <div v-if="$store.getters['user/hasPermission']('company.read.contact')" class="col-span-2">
+      <div class="col-span-1 text-gray-400">Раб. тел *</div>
+      <div class="col-span-2">
         <phone-input
             v-model="deal.company.entity.contactPhone"
             placeholder="Введите номер телефона"
             :disabled="!isEditable"
         />
       </div>
-      <div v-if="$store.getters['user/hasPermission']('company.read.contact')" class="col-span-1 text-gray-400">Email *</div>
-      <div v-if="$store.getters['user/hasPermission']('company.read.contact')" class="col-span-2">
+      <div class="col-span-1 text-gray-400">Email *</div>
+      <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.contactEmail"
             placeholder="Введите email"

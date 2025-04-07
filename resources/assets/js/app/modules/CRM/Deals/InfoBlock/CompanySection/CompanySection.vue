@@ -4,7 +4,7 @@
     <bank-account-company-section />
     <director-company-section />
     <founders-company-section />
-    <contacts-company-section v-if="$store.getters['user/hasPermission']('company.read.contact')" />
+    <contacts-company-section />
   </div>
 </template>
 <script>

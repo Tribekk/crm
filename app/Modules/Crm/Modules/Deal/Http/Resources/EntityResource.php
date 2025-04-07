@@ -25,7 +25,7 @@ class EntityResource extends JsonResource
             'contactPhone' => $this->entity->contact_phone,
             'contactEmail' => $this->entity->contact_email,
             'contactSite' => $this->entity->contact_site,
-            'contacts' => ContactResource::collection($this->entity->contacts),
+            'contacts' => ContactResource::collection($this->entity->getAllowedContacts()),
         ];
     }
 }

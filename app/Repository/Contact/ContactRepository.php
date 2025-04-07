@@ -6,6 +6,7 @@ use App\Http\Dto\Agent\CriteriaDto;
 use App\Http\Dto\Contact\ContactDto;
 use App\Models\Agent;
 use App\Models\Contact;
+use App\Models\User;
 use App\Repository\Agent\Dto\AgentDto;
 use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Database\Eloquent\Builder as EloquentBuilder;
@@ -37,13 +38,17 @@ class ContactRepository extends BaseAbstract
      * @param string     $model
      * @param string     $id
      * @param Collection $contacts
+     * @param User       $user
      *
      * @return void
      */
-    public function sync(string $model, string $id, Collection $contacts): void
+    public function sync(string $model, string $id, Collection $contacts, User $user): void
     {
         /** @var ContactDto $dto */
         foreach ($contacts as $dto) {
+            if ($user->id !== $dto->ownerId && !is_null($dto->ownerId)) {
+                continue;
+            }
             if ($dto->removable) {
                 if (!empty($dto->id)) {
                     $this->deleteById($dto->id);
@@ -56,6 +61,7 @@ class ContactRepository extends BaseAbstract
             $contact->fio = $dto->fio;
             $contact->phone = $dto->phone;
             $contact->email = $dto->email;
+            $contact->owner_id = $dto->ownerId;
             $contact->save();
         }
     }

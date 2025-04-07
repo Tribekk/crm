@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * @property string $id
@@ -20,8 +21,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property array  $phones
  * @property array  $emails
  * @property string $position
+ * @property string $owner_id
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ *
+ * @property-read User $owner               Владелец
  */
 class Contact extends Model
 {
@@ -35,5 +39,10 @@ class Contact extends Model
     protected static function newFactory(): Factory
     {
         return ContactFactory::new();
+    }
+
+    public function owner(): HasOne
+    {
+        return $this->hasOne(User::class, 'id', 'owner_id');
     }
 }

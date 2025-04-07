@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
 /**
@@ -32,13 +33,11 @@ use Illuminate\Support\Collection;
  *
  * @property-read Entity     $entity                                Организация агента
  * @property-read Collection<CrmDeal> $deals                Сделки
- * @property-read Collection<Contact> $contacts             Контакты
  * @property-read Collection<User>    $managers             Менеджеры, за которыми закреплен агент
  */
 class Agent extends Model
 {
     use HasFactory, HasUuids;
-    use Contactable;
 
     protected $casts = [
         'type' => PartnerTypeEnum::class,
@@ -66,5 +65,21 @@ class Agent extends Model
             return Helper::uniteFio($this->first_name, $this->last_name, $this->middle_name);
         }
         return $this->entity->short_name ?? $this->entity->full_name ?? Helper::uniteFio($this->first_name, $this->last_name, $this->middle_name);
+    }
+
+    public function getAllowedContacts(User $user): Collection
+    {
+        if ($user->hasPermissionTo('agent.read.contact')) {
+            return $this->morphMany(Contact::class, 'contactable')->get();
+        }
+        return $this->morphMany(Contact::class, 'contactable')
+            ->whereNull('owner_id')
+            ->orWhere('owner_id', $user->id)
+            ->get();
+    }
+
+    private function contacts(): MorphMany
+    {
+        return $this->morphMany(Contact::class, 'contactable');
     }
 }

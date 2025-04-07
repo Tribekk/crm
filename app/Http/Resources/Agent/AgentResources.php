@@ -7,8 +7,10 @@ namespace App\Http\Resources\Agent;
 use App\Http\Resources\User\UserShortResources;
 use App\Models\Agent;
 use App\Models\Entity\Entity;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class AgentCollectionResources
@@ -33,6 +35,8 @@ class AgentResources extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        /** @var User $user */
+        $user = Auth::user();
         return [
             'id' => $this->agent->id,
             'name' => $this->agent->getAgentName(),
@@ -47,9 +51,8 @@ class AgentResources extends JsonResource
             'type' => $this->agent->type,
             'platform' => $this->agent->platform,
             'entity' => new AgentEntityResources($this->agent->entity ?? new Entity()),
-            'contacts' => AgentContactResources::collection(($this->agent->contacts)),
+            'contacts' => AgentContactResources::collection(($this->agent->getAllowedContacts($user))),
             'managers' => UserShortResources::collection($this->agent->managers)
         ];
     }
-
 }

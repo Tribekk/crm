@@ -11,6 +11,7 @@ use App\Http\Requests\Agent\UpdateAgentRequest;
 use App\Jobs\EntityFullData\OrganizationFullData;
 use App\Models\Agent;
 use App\Models\Entity\Entity;
+use App\Models\User;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Repository\Agent\AgentRepository;
@@ -74,10 +75,11 @@ readonly class AgentService
 
     /**
      * @param UpdateAgentRequest $request
+     * @param User               $user
      *
      * @return Agent
      */
-    public function create(CreateAgentRequest $request): Agent
+    public function create(CreateAgentRequest $request, User $user): Agent
     {
         $agentDto = $request->toAgentDto();
         if ($agentDto->type === PartnerTypeEnum::ORG) {
@@ -87,7 +89,12 @@ readonly class AgentService
         }
         $agent = $this->repository->create($agentDto);
         $agent->managers()->sync($agentDto->managers);
-        $this->contactRepository->sync(Agent::class, $agent->id, $request->toContactDtoCollection());
+        $this->contactRepository->sync(
+            Agent::class,
+            $agent->id,
+            $request->toContactDtoCollection(),
+            $user
+        );
         return $agent;
     }
 
@@ -97,7 +104,7 @@ readonly class AgentService
      *
      * @return Agent
      */
-    public function update(Agent $agent, UpdateAgentRequest $request): Agent
+    public function update(Agent $agent, UpdateAgentRequest $request, User $user): Agent
     {
         $agentDto = $request->toAgentDto();
         if ($agentDto->type === PartnerTypeEnum::ORG) {
@@ -110,7 +117,12 @@ readonly class AgentService
         }
         $agent = $this->repository->update($agent, $agentDto);
         $agent->managers()->sync($agentDto->managers);
-        $this->contactRepository->sync(Agent::class, $agent->id, $request->toContactDtoCollection());
+        $this->contactRepository->sync(
+            Agent::class,
+            $agent->id,
+            $request->toContactDtoCollection(),
+            $user
+        );
         return $agent;
     }
 }

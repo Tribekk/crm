@@ -8,9 +8,11 @@ use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
+use App\Models\User;
 use App\Repository\Agent\Dto\AgentDto;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 /**
@@ -107,6 +109,8 @@ class CreateAgentRequest extends FormRequest
 
     public function toContactDtoCollection(): Collection
     {
+        /** @var User $user */
+        $owner = Auth::user();
         $contacts = new Collection();
         foreach (($this->contacts ?? []) as $contact) {
             $dto = new ContactDto();
@@ -114,6 +118,7 @@ class CreateAgentRequest extends FormRequest
             $dto->fio = $contact['fio'] ?? null;
             $dto->phone = $contact['phone'] ?? null;
             $dto->email = $contact['email'] ?? null;
+            $dto->ownerId = $owner->id;
             $dto->removable = $contact['removable'] ?? false;
             $contacts->push($dto);
         }

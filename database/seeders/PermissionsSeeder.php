@@ -47,6 +47,7 @@ class PermissionsSeeder extends Seeder
             ['data' => ['name' => 'company.limit.task', 'section' => 'Компании']],
             // Мои агенты
             ['data' => ['name' => 'agent.read', 'section' => 'Мои агенты'], 'hasAdmin' => true],
+            ['data' => ['name' => 'agent.read.contact', 'section' => 'Мои агенты'], 'hasAdmin' => true],
             ['data' => ['name' => 'agent.write', 'section' => 'Мои агенты'], 'hasAdmin' => true],
             ['data' => ['name' => 'agent.write.users', 'section' => 'Мои агенты'], 'hasAdmin' => true],
             ['data' => ['name' => 'agent.limit.my', 'section' => 'Мои агенты']],

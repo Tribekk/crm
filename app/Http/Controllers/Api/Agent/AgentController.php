@@ -12,9 +12,11 @@ use App\Http\Resources\Agent\AgentDealsResource;
 use App\Http\Resources\Agent\AgentResources;
 use App\Http\Resources\User\UserShortResources;
 use App\Models\Agent;
+use App\Models\User;
 use App\Service\Agent\AgentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class AgentController
@@ -68,7 +70,9 @@ final readonly class AgentController
      */
     public function store(CreateAgentRequest $request): JsonResponse
     {
-        return ApiResponse::success(new AgentResources($this->service->create($request)));
+        /** @var User $user */
+        $user = Auth::user();
+        return ApiResponse::success(new AgentResources($this->service->create($request, $user)));
     }
 
     /**
@@ -81,7 +85,9 @@ final readonly class AgentController
      */
     public function update(Agent $agent, UpdateAgentRequest $request): JsonResponse
     {
-        return ApiResponse::success(new AgentResources($this->service->update($agent, $request)));
+        /** @var User $user */
+        $user = Auth::user();
+        return ApiResponse::success(new AgentResources($this->service->update($agent, $request, $user)));
     }
 
     /**

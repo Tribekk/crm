@@ -4,6 +4,7 @@ namespace App\Modules\Crm\Modules\Company\Http\Controllers;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Crm\Modules\Company\Http\Requests\AddCommentRequest;
@@ -20,6 +21,7 @@ use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
 use App\Modules\Tasks\Http\Resources\TaskResource;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 use Throwable;
 
 class CompanyController extends Controller
@@ -53,13 +55,17 @@ class CompanyController extends Controller
 
     public function store(UpdateCompanyRequest $request, CompanyService $service): JsonResponse
     {
-        $company = $service->create($request->toCompanyDto());
+        /** @var User $user */
+        $user = Auth::user();
+        $company = $service->create($request->toCompanyDto(), $user);
         return ApiResponse::success(new CreateCompanyResource($company));
     }
 
     public function update(CrmCompany $company, UpdateCompanyRequest $request, CompanyService $service): JsonResponse
     {
-        $service->update($company, $request->toCompanyDto());
+        /** @var User $user */
+        $user = Auth::user();
+        $service->update($company, $request->toCompanyDto(), $user);
         return ApiResponse::success();
     }
 

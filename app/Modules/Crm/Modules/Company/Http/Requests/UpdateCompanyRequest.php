@@ -8,6 +8,7 @@ use App\Http\Dto\Entity\EntityDto;
 use App\Http\Dto\Entity\EntityFounderDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
+use App\Models\User;
 use App\Modules\Crm\Enums\DealSourceChannel;
 use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
@@ -136,6 +137,8 @@ class UpdateCompanyRequest extends FormRequest
 
     private function toContactDtoCollection(): Collection
     {
+        /** @var User $user */
+        $owner = Auth::user();
         $contacts = new Collection();
         foreach (($this->entity['contacts'] ?? []) as $contact) {
             $dto = new ContactDto();
@@ -144,6 +147,7 @@ class UpdateCompanyRequest extends FormRequest
             $dto->phone = $contact['phone'] ?? null;
             $dto->email = $contact['email'] ?? null;
             $dto->removable = $contact['removable'] ?? false;
+            $dto->ownerId = $owner->id;
             $contacts->push($dto);
         }
         return $contacts;

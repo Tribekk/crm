@@ -77,9 +77,4 @@ class Agent extends Model
             ->orWhere('owner_id', $user->id)
             ->get();
     }
-
-    private function contacts(): MorphMany
-    {
-        return $this->morphMany(Contact::class, 'contactable');
-    }
 }

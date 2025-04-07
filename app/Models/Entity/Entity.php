@@ -9,6 +9,8 @@ use App\Models\Base\Address;
 use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Person\CastAccountingType;
 use App\Models\Casts\Person\CastTaxationSystem;
+use App\Models\Contact;
+use App\Models\User;
 use Database\Factories\EntityFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -17,6 +19,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 use Ramsey\Uuid\Uuid;
 
@@ -145,5 +148,16 @@ class Entity extends Model
     public function uniqueIds(): array
     {
         return ['id'];
+    }
+
+    public function getAllowedContacts(User $user): Collection
+    {
+        if ($user->hasPermissionTo('company.read.contact')) {
+            return $this->morphMany(Contact::class, 'contactable')->get();
+        }
+        return $this->morphMany(Contact::class, 'contactable')
+            ->whereNull('owner_id')
+            ->orWhere('owner_id', $user->id)
+            ->get();
     }
 }

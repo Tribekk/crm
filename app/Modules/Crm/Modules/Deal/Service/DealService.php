@@ -3,6 +3,7 @@
 namespace App\Modules\Crm\Modules\Deal\Service;
 
 use App\Models\File;
+use App\Models\User;
 use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealCustomerType;
 use App\Modules\Crm\Enums\InactiveClientState;
@@ -212,7 +213,8 @@ readonly class DealService
     private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         if ($dto->company) {
-            $company = $this->companyService->updateOrCreate($dto->company);
+            $user = User::find($dto->currentUser->id);
+            $company = $this->companyService->updateOrCreate($dto->company, $user);
         }
 
         $deal = DealStateService::stateUpdate($deal, $dto);

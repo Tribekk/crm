@@ -13,12 +13,10 @@ use Illuminate\Support\Collection;
 
 /**
  * @property-read Collection<CrmEvent> $events
- * @property-read Collection<Contact>  $contacts
  */
 class CrmEntity extends Entity implements EventableInterface
 {
     use Eventable;
-    use Contactable;
 
     protected static function newFactory(): Factory
     {

@@ -8,6 +8,7 @@ use App\Http\Dto\Entity\EntityDto;
 use App\Http\Dto\Entity\EntityFounderDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
+use App\Models\User;
 use App\Modules\Crm\Enums\DealAgentPaymentStatus;
 use App\Modules\Crm\Enums\DealClientType;
 use App\Modules\Crm\Enums\DealCommissionPaymentStatus;
@@ -237,6 +238,8 @@ class SaveDealRequest extends FormRequest
 
     private function toContactDtoCollection(): Collection
     {
+        /** @var User $user */
+        $owner = Auth::user();
         $contacts = new Collection();
         foreach (($this->company['entity']['contacts'] ?? []) as $contact) {
             $dto = new ContactDto();
@@ -245,6 +248,7 @@ class SaveDealRequest extends FormRequest
             $dto->phone = $contact['phone'] ?? null;
             $dto->email = $contact['email'] ?? null;
             $dto->removable = $contact['removable'] ?? false;
+            $dto->ownerId = $owner->id;
             $contacts->push($dto);
         }
         return $contacts;

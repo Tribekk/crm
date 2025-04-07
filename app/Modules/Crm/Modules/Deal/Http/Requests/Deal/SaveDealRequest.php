@@ -174,8 +174,8 @@ class SaveDealRequest extends FormRequest
         $dto->ogrn = $this->company['entity']['ogrn'] ?? null;
         $dto->responsible_user_id = $this->responsibleUser['id'] ?? null;
         $dto->user_id = Auth::user()->id;
-        $dto->source_type = $this->sourceType;
-        $dto->source_channel = $this->sourceChannel;
+        $dto->source_type = DealSourceType::tryFrom($this->sourceType);
+        $dto->source_channel = DealSourceChannel::tryFrom($this->sourceChannel);
         $dto->source_agent_id = $this->agents[0]['agent_id'] ?? null;
         $dto->entity = $this->toEntityDto();
         return $dto;

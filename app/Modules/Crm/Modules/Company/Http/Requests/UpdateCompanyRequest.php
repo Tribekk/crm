@@ -54,13 +54,13 @@ class UpdateCompanyRequest extends FormRequest
             'entity.address' => ['nullable', 'string'],
             'entity.registrationDate' => ['nullable', 'string'],
             'entity.contactPhone' => ['nullable', 'string'],
-            'entity.contactEmail' => ['nullable', 'string', 'email'],
+            'entity.contactEmail' => ['nullable', 'string'],
             'entity.contactSite' => ['nullable', 'string'],
             'entity.contacts' => ['nullable', 'array'],
             'entity.contacts.*.id' => ['nullable', 'string'],
             'entity.contacts.*.fio' => ['nullable', 'string'],
             'entity.contacts.*.phone' => ['nullable', 'string'],
-            'entity.contacts.*.email' => ['nullable', 'string', 'email'],
+            'entity.contacts.*.email' => ['nullable', 'string'],
         ];
     }
 

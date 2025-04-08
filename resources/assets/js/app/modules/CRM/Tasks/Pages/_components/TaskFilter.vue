@@ -115,23 +115,25 @@ export default {
     },
   },
   data() {
-    return {
-      filter: {
-        search: null,
-        iAmResponsible: false,
-        iAmAuthor: false,
-        isActive: false,
-        isCheck: false,
-        isClosed: false,
-        createdAt: {
-          from: null,
-          to: null,
-        },
-        finishDate: {
-          from: null,
-          to: null,
-        },
+    const defaultFilter = {
+      search: null,
+      iAmResponsible: false,
+      iAmAuthor: false,
+      isActive: false,
+      isCheck: false,
+      isClosed: false,
+      createdAt: {
+        from: null,
+        to: null,
       },
+      finishDate: {
+        from: null,
+        to: null,
+      },
+    };
+    return {
+      filter: defaultFilter,
+      defaultFilter,
       checkTaskCount: 0,
     }
   },
@@ -211,33 +213,18 @@ export default {
       this.onChange()
     },
     clearFilter() {
-      this.filter = {
-        search: null,
-        iAmResponsible: false,
-        iAmAuthor: false,
-        isActive: false,
-        isCheck: false,
-        isClosed: false,
-        createdAt: {
-          from: null,
-          to: null,
-        },
-        finishDate: {
-          from: null,
-          to: null,
-        },
-      }
+      this.filter = this.defaultFilter
       this.onChange()
     },
     queryFilter(query) {
-      if (!!query.search) {
-        this.filter = {...this.filter, search: query.search}
-      }
-      if (!!query.from || !!query.to) {
-        this.filter = {...this.filter, createdAt: {
-            from: query.from ?? null,
-            to: query.to ?? null,
-          }}
+      this.clearFilter()
+      this.filter = {
+        ...this.filter,
+        search: query.search ?? this.filter.search,
+        createdAt: {
+          from: query.from ?? this.createdAt.from,
+          to: query.to ?? this.createdAt.to,
+        },
       }
       if (!!query.finishDate) {
         const options = query.finishDate.split(';');
@@ -245,18 +232,6 @@ export default {
           from: options[0] ?? null,
           to: options[1] ?? null,
         }}
-      }
-      if (!!query.statuses) {
-        this.filter = {...this.filter, isActive: false, isClosed: false, isCheck: false}
-        if (!query.finishDate) {
-          this.filter = {...this.filter, finishDate: {from: null, to: null}}
-        }
-        if (!query.from && !query.to) {
-          this.filter = {...this.filter, createdAt: {from: null, to: null}}
-        }
-      }
-      if (!!query.responsible) {
-        this.filter = {...this.filter, iAmResponsible: false, iAmAuthor: false}
       }
       this.onChange()
     },

@@ -1,15 +1,17 @@
 {
-    "token_hmac_secret_key": "6upoylyH02PwtZNb",
-    "api_key": "huxp5JliXGJ2toIG",
-    "admin_password": "password",
-    "admin_secret": "secret",
-    "admin": true,
-    "allowed_origins": "*",
-    "presence": true,
-    "client_insecure": true,
-    "namespaces": [
-        {
-            "name": "fkc"
-        }
-    ]
+  "token_hmac_secret_key": "6upoylyH02PwtZNb",
+  "api_key": "huxp5JliXGJ2toIG",
+  "admin": {
+    "enabled": true,
+    "password": "admin",
+    "secret": "secret"
+  },
+  "allowed_origins": "*",
+  "presence": true,
+  "client_insecure": true,
+  "namespaces": [
+    {
+      "name": "fkc"
+    }
+  ]
 }

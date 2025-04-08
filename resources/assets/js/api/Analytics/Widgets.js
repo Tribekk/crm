@@ -75,7 +75,7 @@ export default class ApiWidgets {
    */
   static async getExecutingTaskAnalyticsStatistics() {
     return await Server.getSerializer('v1/widget/executing-tasks/analytics').then(response => {
-      return Promise.resolve(response.data.data);
+      return Promise.resolve(response.data.data ?? []);
     })
   }
 
@@ -86,7 +86,7 @@ export default class ApiWidgets {
    */
   static async getExecutingTaskTypesStatistics() {
     return await Server.getSerializer('v1/widget/executing-tasks/types').then(response => {
-      return Promise.resolve(response.data.data);
+      return Promise.resolve(response.data.data ?? []);
     })
   }
 

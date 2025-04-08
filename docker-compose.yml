@@ -36,7 +36,7 @@ services:
         ports:
             - ${DOCKER_DB_PORT}:5432
         volumes:
-            - 'pgdata-fkc:/var/lib/postgresql/data'
+            - 'pgdata-yobox:/var/lib/postgresql/data'
             - './temp:/temp'
         networks:
             - yobox-box
@@ -71,9 +71,9 @@ services:
         image: centrifugo/centrifugo:latest
         volumes:
             - ./centrifugo/config.json:/centrifugo/config.json
-        command: centrifugo -c config.json --port=8888 --admin
+        command: centrifugo -c config.json
         ports:
-            - ${DOCKER_CENTRIFUGO_PORT:-8888}:8888
+            - 9000:8000
         ulimits:
             nofile:
                 soft: 65535

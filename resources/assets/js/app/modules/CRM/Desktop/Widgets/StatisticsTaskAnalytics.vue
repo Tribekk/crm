@@ -124,7 +124,6 @@ export default {
     },
     async getStatistics() {
       this.data = await ApiWidgets.getExecutingTaskAnalyticsStatistics();
-      console.log(this.data)
     },
   },
 }

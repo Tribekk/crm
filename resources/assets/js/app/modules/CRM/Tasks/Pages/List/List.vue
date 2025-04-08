@@ -297,7 +297,7 @@ export default {
     this.fillPage(integerStorage('crm.tasks.page', this.pagination.page))
     this.autoLoad = true;
     await this.debounced();
-    setInterval(this.debounced, 60000)
+    setInterval(this.debounced, 10000)
   },
   destroyed() {
     this.autoLoad = false;

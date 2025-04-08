@@ -16,9 +16,9 @@ readonly class NotificationManager
      */
     public static function send(Task $task): void
     {
-        $centrifugoService = new BroadcastCentrifugoService();
-        foreach ($task->user_chain as $userId) {
-            $centrifugoService->sendPrivateToFront($userId, ['action' => 'deal/loadDealHistory']);
-        }
+//        $centrifugoService = new BroadcastCentrifugoService();
+//        foreach ($task->user_chain as $userId) {
+//            $centrifugoService->sendPrivateToFront($userId, ['action' => 'deal/loadDealHistory']);
+//        }
     }
 }

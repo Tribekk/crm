@@ -30,10 +30,14 @@ class TaskAutoPause extends Command
     public function handle(): void
     {
         $type = ProductionCalendarService::getDayType();
+        Log::channel('task-actions')
+            ->debug('Конец рабочего дня: ' . Carbon::now()->format('d.m.Y H:i:s') . ' ; тип ' . $type->getTitle());
         if ($this->option('short') && $type !== ProductionCalendarType::SHORT) {
+            Log::channel('task-actions')->debug('отмена - день не сокращенный');
             return;
         }
         if ($type !== ProductionCalendarType::WORKING) {
+            Log::channel('task-actions')->debug('отмена - день не рабочий');
             return;
         }
         $tasks = DB::select("SELECT tasks.id

@@ -211,6 +211,9 @@ export default {
     query() {
       return this.$route.query
     },
+    hasFilterQuery() {
+      return Object.values(this.filterList).filter(item => !!this.query[item.value]).length !== 0
+    },
     columnsList() {
       return Object.values(this.availableColumns).map(item => {
         return {
@@ -356,7 +359,7 @@ export default {
       this.$refs.taskTableManagement.clearFilter()
     },
     filterSetByQuery() {
-      if (Object.values(this.query).length === 0) return false;
+      if (!this.hasFilterQuery) return false;
       this.page = 1;
       this.$refs.taskTableManagement.queryFilter(this.query)
       this.$refs.taskFilter.queryFilter(this.query)

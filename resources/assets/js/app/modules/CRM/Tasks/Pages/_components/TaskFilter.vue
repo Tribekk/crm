@@ -255,6 +255,9 @@ export default {
           this.filter = {...this.filter, createdAt: {from: null, to: null}}
         }
       }
+      if (!!query.responsible) {
+        this.filter = {...this.filter, iAmResponsible: false, iAmAuthor: false}
+      }
       this.onChange()
     },
   },

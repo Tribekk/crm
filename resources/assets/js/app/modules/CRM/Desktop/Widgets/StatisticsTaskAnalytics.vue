@@ -7,6 +7,7 @@
       <v-chart
         :autoresize="true"
         :option="option"
+        @click="onClick"
         class="chart"
       />
     </div>
@@ -23,6 +24,7 @@ import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import _ from "lodash";
 import ApiWidgets from "@/js/api/Analytics/Widgets";
 import VChart from "vue-echarts";
+import {TaskStatus} from "@/js/api/Enums/EnumList";
 
 use([
   SVGRenderer,
@@ -63,13 +65,13 @@ export default {
       return this.data.length * 40 + 70;
     },
     source() {
-      return this.data.map(item => [item.responsibles_fio, item.count]);
+      return this.data.map(item => [item.responsibles_fio, item.count, item.responsible_id]);
     },
     option() {
       return {
         dataset: [
           {
-            dimensions: ['fio', 'count'],
+            dimensions: ['fio', 'count', 'responsible_id'],
             source: this.source,
           },
           {
@@ -109,22 +111,20 @@ export default {
     },
   },
   methods: {
+    onClick(value) {
+      this.$router.push({
+        name: 'tasks', query: {
+          responsible: value.data[2],
+          statuses: `${TaskStatus.EXECUTING.id}`,
+        }
+      })
+    },
     async refresh() {
       this.debounce();
     },
     async getStatistics() {
       this.data = await ApiWidgets.getExecutingTaskAnalyticsStatistics();
-    },
-    getRouteLink(query = {}) {
-      // const period = PeriodsEnum.from(this.filter.period.type);
-      // query = {
-      //   ...query,
-      //   ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to)
-      // };
-      // if ((this.filter.managers.selected?.length ?? 0) !== 0) {
-      //   query.managers = this.filter.managers.selected.join();
-      // }
-      // return {name: 'crm-deals', query};
+      console.log(this.data)
     },
   },
 }

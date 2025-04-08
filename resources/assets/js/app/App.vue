@@ -35,7 +35,7 @@ export default {
       }).on('disconnected', function (ctx) {
         console.log(`disconnected: ${ctx.code}, ${ctx.reason}`);
       });
-      const privateChannel = centrifuge.newSubscription(`user-${user.id}`, {
+      const privateChannel = centrifuge.newSubscription(`fkc:user-${user.id}`, {
         token: user.broadcastPrivateToken
       })
       privateChannel.subscribe()

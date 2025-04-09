@@ -5,6 +5,7 @@ namespace App\Jobs\Deal;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealMail;
 use App\Modules\Crm\Models\CrmDealMailAttachment;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -12,6 +13,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Modules\Imap\Source\Dto\ImapAttachmentDto;
 use Modules\Imap\Source\Dto\ImapConfigDto;
@@ -52,7 +54,12 @@ class DealMailJob implements ShouldQueue
      */
     public function handle(): void
     {
-        return;
+        $lastRequest = Cache::get('EMAIL_LAST_SYNC:' . $this->deal->id);
+        if ($lastRequest && Carbon::now()->diffInMinutes($lastRequest) < 10) {
+            return;
+        }
+        Cache::set('EMAIL_LAST_SYNC:' . $this->deal->id, Carbon::now());
+
         ini_set('max_execution_time', 1800);
         $manager = $this->deal->manager;
         if (empty($manager->mailSetting ?? null) || $manager->mailSetting->isEmpty()) {
@@ -68,12 +75,18 @@ class DealMailJob implements ShouldQueue
             'dealId' => $this->deal->id,
             'emails' => $this->emails,
         ]);
-        // $this->import($source);
+        try {
+            $this->import($source);
+        } catch (AuthFailedException|ConnectionFailedException|FolderFetchingException|GetMessagesFailedException|ImapBadRequestException|ImapServerErrorException|ResponseException|RuntimeException $e) {
+            Log::error("Ошибка экспорта email: " . $e->getMessage(), [
+                'dealId' => $this->deal->id,
+                'emails' => $this->emails,
+                'exception' => $e
+            ]);
+        }
         if ($this->isCreate) {
             $this->publish();
         }
-        sleep(10);
-        $this->publish();
     }
 
     /**
@@ -156,7 +169,7 @@ class DealMailJob implements ShouldQueue
     {
         try {
             $centrifugo = new Centrifugo();
-            $centrifugo->publish("fkc:deal-{$this->deal->id}", ['action' => 'deal/loadDealAttachments']);
+            $centrifugo->publish("fkc:deal-{$this->deal->id}", ['action' => 'deal/loadDealMails']);
             Log::error("Отправлен ws: fkc:deal-{$this->deal->id}" . PHP_EOL);
         } catch (Throwable $exception) {
             Log::error("Ошибка отправки ws: fkc:deal-{$this->deal->id}" . PHP_EOL . $exception->getMessage(), [

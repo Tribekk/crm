@@ -25,6 +25,7 @@ export default class Server {
       if ((error.response?.status ?? null) === 403) {
         window.location.href = '/app/error/403';
       }
+      return Promise.reject(error);
     })
   }
 
@@ -37,6 +38,7 @@ export default class Server {
       if ((error.response?.status ?? null) === 403) {
         window.location.href = '/app/error/403';
       }
+      return Promise.reject(error);
     })
   }
 

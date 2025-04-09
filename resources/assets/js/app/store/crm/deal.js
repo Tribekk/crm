@@ -11,6 +11,7 @@ const getDefaultState = () => {
     dealRelated: [],
     dealStatistics: [],
     dealMails: [],
+    dealMailsMessage: null,
     board: {},
     assignableUsers: [],
     dealBlueprint: {
@@ -92,6 +93,7 @@ export default {
     dealRelated: state => state.dealRelated,
     dealStatistics: state => state.dealStatistics,
     dealMails: state => state.dealMails,
+    dealMailsMessage: state => state.dealMailsMessage,
     board: state => state.board,
     isDealLoaded: state => Object.values(state.deal).length > 0,
     isBoardLoaded: state => state.board.id !== undefined,
@@ -109,6 +111,7 @@ export default {
     fillDealRelated: (state, payload) => state.dealRelated = payload,
     fillDealStatistics: (state, payload) => state.dealStatistics = payload,
     fillDealMails: (state, payload) => state.dealMails = payload,
+    fillDealMailsMessage: (state, payload) => state.dealMailsMessage = payload,
     fillBoard: (state, payload) => state.board = payload,
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
     fillDealFromBlueprint: state => {
@@ -181,8 +184,9 @@ export default {
       return CrmService.getDealStatistics(getters.deal.id).then(response => commit('fillDealStatistics', response));
     },
     loadDealMails({commit}, dealId) {
-      return CrmService.getDealMails(dealId).then(list => {
-        commit('fillDealMails', list)
+      return CrmService.getDealMails(dealId).then(response => {
+        commit('fillDealMails', response.list ?? [])
+        commit('fillDealMailsMessage', response.message ?? null)
       })
     },
     async saveDeal({commit, getters}) {

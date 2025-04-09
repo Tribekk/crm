@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Deal\Http\Controllers;
 
+use App\Exceptions\MailSettingNotFoundException;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Models\File;
@@ -78,7 +79,10 @@ class DealController extends Controller
     {
         /** @var User $user */
         $user = Auth::user();
-        return ApiResponse::success(DealMailCollectionResource::collection($service->getMails($deal, $user)));
+        return ApiResponse::success([
+            'list' => DealMailCollectionResource::collection($service->getMails($deal, $user)),
+            'message' => $service->checkMails($deal)
+        ]);
     }
 
     public function downloadMailAttachment(CrmDeal $deal, CrmDealMailAttachment $attachment): BinaryFileResponse

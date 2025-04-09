@@ -26,12 +26,15 @@ class DealMailResource extends JsonResource
     }
 
     /**
-     * @param string $body
+     * @param string|null $body
      *
      * @return string
      */
-    private function parseBody(string $body): string
+    private function parseBody(?string $body): string
     {
+        if (empty($body)) {
+            return '';
+        }
         $body = str_replace("\r\n", " ", $body);
         $body = preg_replace('/[\s]{2,}/', ' ', $body);
         $body = preg_replace('/<style\b[^>]*>.*?<\/style>/si', '', $body);

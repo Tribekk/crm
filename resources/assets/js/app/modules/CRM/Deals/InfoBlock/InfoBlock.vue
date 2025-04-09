@@ -290,8 +290,10 @@ export default {
         return handleRequestException(e, this.$toast, true)
       }
       this.$toast.success('Успешно')
-      this.$refs.accountingDocumentsSection.loadDocuments();
       await this.loadDealHistory();
+      if (this.showAccountingDocuments) {
+        await this.$refs.accountingDocumentsSection.loadDocuments()
+      }
     },
     performReset() {
       this.resetDealToOriginal()

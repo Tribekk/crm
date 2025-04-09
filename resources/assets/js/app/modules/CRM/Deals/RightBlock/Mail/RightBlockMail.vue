@@ -1,6 +1,9 @@
 <template>
   <div>
-    <div v-if="mails.length === 0" class="alert alert-secondary">
+    <div v-if="mails.length === 0 && dealMailsMessage" class="alert alert-secondary">
+      {{ dealMailsMessage }}
+    </div>
+    <div v-else-if="mails.length === 0" class="alert alert-secondary">
       Электронных сообщений с адресатом <b>{{ value }}</b> не обнаружено
     </div>
     <div
@@ -50,6 +53,7 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
       dealMails: 'deal/dealMails',
+      dealMailsMessage: 'deal/dealMailsMessage',
     }),
     mails() {
       return this.dealMails.find(item => item.email === this.value).items ?? [];
@@ -79,6 +83,10 @@ export default {
       font-size: 0.875rem;
       line-height: 1.25rem;
       color: rgb(var(--color-black));
+      background: initial;
+    }
+    img {
+      max-width: 100%;
     }
   }
 

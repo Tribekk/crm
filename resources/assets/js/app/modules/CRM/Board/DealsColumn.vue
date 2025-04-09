@@ -3,9 +3,9 @@
     <div :class="stateStyle" class="leads-column-head">
       {{ value.state.title }}
       <div class="text-gray-500 font-light text-sm">
-        {{ boardStat[value.state.id].count }} сделок на
-        <span v-tooltip="{content: priceFilter(boardStat[value.state.id].sum), trigger: 'hover'}">
-          {{ boardStat[value.state.id].sum | humanPriceStringFilter }}
+        {{ (boardStat[value.state.id]?.count || 0) }} сделок на
+        <span v-tooltip="{content: priceFilter(boardStat[value.state.id]?.sum ?? 0), trigger: 'hover'}">
+          {{ (boardStat[value.state.id]?.sum || 0) | humanPriceStringFilter }}
         </span>
       </div>
     </div>

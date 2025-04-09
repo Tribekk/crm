@@ -28,14 +28,14 @@ class TestJob implements ShouldQueue
     /**
      * Execute the job.
      */
-    public function handle(): void
+    public function handle(array $config = null): void
     {
         Log::debug('[TestJob] START', [
-            Config::get('broadcasting.connections.centrifugo')
+            $config
         ]);
 
         try {
-            $centrifugo = new Centrifugo();
+            $centrifugo = new Centrifugo($config);
             $centrifugo->publish("fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413", [
                 'action' => 'deal/loadDealMails',
                 'data' => '9ea1e5ac-016b-429a-8806-b78fe33b0413',

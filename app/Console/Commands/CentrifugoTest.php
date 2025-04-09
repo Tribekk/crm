@@ -48,6 +48,6 @@ class CentrifugoTest extends Command
             ]);
         }
         Log::debug('[TestJob] DISPATCH');
-        TestJob::dispatch();
+        TestJob::dispatch(Config::get('broadcasting.connections.centrifugo'));
     }
 }

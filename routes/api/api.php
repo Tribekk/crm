@@ -121,6 +121,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::post('/', [TaskController::class, 'create'])->name('create');
         Route::prefix('{task}')->middleware(['access-to-task'])->group(function () {
             Route::get('/', [TaskController::class, 'show'])->name('show');
+            Route::get('recalculate', [TaskController::class, 'recalculateTimes'])->name('recalculate');
             Route::get('history', [TaskController::class, 'getHistory'])->name('history');
             Route::patch('responsible', [TaskController::class, 'changeResponsible'])->name('patch.responsible');
             Route::patch('estimate', [TaskController::class, 'changeEstimate'])->middleware(['permissions:task.estimate.write'])->name('patch.estimate');

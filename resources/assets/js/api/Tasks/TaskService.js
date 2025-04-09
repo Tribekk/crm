@@ -51,6 +51,12 @@ export default class TaskService {
     })
   }
 
+  static async recalculateTimes(id) {
+    return await Server.get(`task/${id}/recalculate`).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async getTaskHistory(id) {
     return await Server.get(`task/${id}/history`).then(response => {
       return Promise.resolve(response.data.data);

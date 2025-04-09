@@ -35,6 +35,9 @@ export default {
     loadTask({commit}, id) {
       return TaskService.getTask(id).then(data => commit('fillTask', data))
     },
+    recalculateTimes({commit}, id) {
+      return TaskService.recalculateTimes(id).then(data => commit('fillTask', data))
+    },
     loadTaskHistory({commit}, id) {
       return TaskService.getTaskHistory(id).then(data => commit('fillTaskHistory', data))
     },

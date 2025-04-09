@@ -21,6 +21,7 @@ use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\TasksService;
+use App\Modules\Tasks\Service\TimeSpent\TaskTimeSpentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 
@@ -135,5 +136,14 @@ class TaskController extends Controller
         $service->changeTaskType($task, $request->transform());
 
         return ApiResponse::success();
+    }
+
+    public function recalculateTimes(
+        Task           $task,
+        TaskRepository $repository
+    ): JsonResponse
+    {
+        (new TaskTimeSpentService($task))->calculate();
+        return ApiResponse::success(new TaskResource($repository->get($task)));
     }
 }

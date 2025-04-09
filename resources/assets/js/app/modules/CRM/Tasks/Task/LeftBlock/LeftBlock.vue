@@ -178,8 +178,9 @@
         </div>
         <div class="col-span-1 text-gray-400">Учтённое время</div>
         <div class="col-span-2">
-          <div class="inline-text w-full">
+          <div class="inline-text w-full relative">
             {{ task.countedTimeSpentString || '-' }}
+            <i class="absolute top-0 right-0 target-link pi pi-refresh cursor-pointer" @click="recalculate"/>
           </div>
         </div>
         <template v-if="$store.getters['user/hasPermission']('task.hasError')">
@@ -267,7 +268,11 @@ export default {
   methods: {
     ...mapActions({
       loadTaskTypes: 'tasks/loadTypes',
+      recalculateTimes: 'task/recalculateTimes',
     }),
+    recalculate() {
+      this.recalculateTimes(this.task.id);
+    },
     changeTaskType() {
       return TaskService.changeType(this.task.id, {
         typeId: this.task.type.id,

@@ -6,6 +6,7 @@ use App\Jobs\TestJob;
 use App\Models\User;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 use Opekunov\Centrifugo\Centrifugo;
 use Throwable;
@@ -24,6 +25,10 @@ class CentrifugoTest extends Command
      */
     public function handle(): void
     {
+        Log::debug('[TestJob] START', [
+            Config::get('broadcasting.connections.centrifugo')
+        ]);
+
         $user = User::where('email', 'leliaoff@ya.ru')->first();
         if (!$user) {
             return;

@@ -9,6 +9,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 use Opekunov\Centrifugo\Centrifugo;
 use Throwable;
@@ -29,7 +30,9 @@ class TestJob implements ShouldQueue
      */
     public function handle(): void
     {
-        Log::debug('[TestJob] START');
+        Log::debug('[TestJob] START', [
+            Config::get('broadcasting.connections.centrifugo')
+        ]);
 
         try {
             $centrifugo = new Centrifugo();

@@ -10,6 +10,8 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use Opekunov\Centrifugo\Centrifugo;
+use Throwable;
 
 class TestJob implements ShouldQueue
 {
@@ -27,12 +29,26 @@ class TestJob implements ShouldQueue
      */
     public function handle(): void
     {
-        Log::debug('NOW: ' . Carbon::now()->format('d.m.Y H:i:s'));
+        Log::debug('[TestJob] START');
+
+        try {
+            $centrifugo = new Centrifugo();
+            $centrifugo->publish("fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413", [
+                'action' => 'deal/loadDealMails',
+                'data' => '9ea1e5ac-016b-429a-8806-b78fe33b0413',
+            ]);
+            Log::debug("Отправлен ws: fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413" . PHP_EOL);
+        } catch (Throwable $exception) {
+            Log::error("Ошибка отправки ws: fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413" . PHP_EOL . $exception->getMessage(), [
+                'exception' => $exception
+            ]);
+        }
+        Log::debug('[TestJob] FINISH');
     }
 
     public function failed(Exception $e = null)
     {
-        Log::error($e->getMessage() . PHP_EOL, [
+        Log::error('[TestJob] FAILED: ' . $e->getMessage() . PHP_EOL, [
             'e' => $e
         ]);
     }

@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Jobs\TestJob;
 use App\Models\User;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use Illuminate\Console\Command;
@@ -41,19 +42,7 @@ class CentrifugoTest extends Command
                 'exception' => $exception
             ]);
         }
-        try {
-            $centrifugo = new Centrifugo();
-            $centrifugo->publish("fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413", [
-                'action' => 'deal/loadDealMails',
-                'data' => '9ea1e5ac-016b-429a-8806-b78fe33b0413',
-            ]);
-            $this->info("Отправлен ws: fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413" . PHP_EOL);
-        } catch (Throwable $exception) {
-            $this->warn("Ошибка отправки ws: fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413");
-            $this->warn($exception->getMessage());
-            Log::error("Ошибка отправки ws: fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413" . PHP_EOL . $exception->getMessage(), [
-                'exception' => $exception
-            ]);
-        }
+        Log::debug('[TestJob] DISPATCH');
+        TestJob::dispatch();
     }
 }

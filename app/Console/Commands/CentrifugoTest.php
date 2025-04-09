@@ -43,7 +43,10 @@ class CentrifugoTest extends Command
         }
         try {
             $centrifugo = new Centrifugo();
-            $centrifugo->publish("fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413", ['action' => 'deal/loadDealMails']);
+            $centrifugo->publish("fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413", [
+                'action' => 'deal/loadDealMails',
+                'data' => '9ea1e5ac-016b-429a-8806-b78fe33b0413',
+            ]);
             $this->info("Отправлен ws: fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413" . PHP_EOL);
         } catch (Throwable $exception) {
             $this->warn("Ошибка отправки ws: fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413");

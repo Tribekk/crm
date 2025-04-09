@@ -5,6 +5,7 @@ namespace App\Jobs\Deal;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealMail;
 use App\Modules\Crm\Models\CrmDealMailAttachment;
+use App\Service\Notification\NotificationService;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Bus\Queueable;
@@ -169,7 +170,10 @@ class DealMailJob implements ShouldQueue
     {
         try {
             $centrifugo = new Centrifugo();
-            $centrifugo->publish("fkc:deal-{$this->deal->id}", ['action' => 'deal/loadDealMails']);
+            $centrifugo->publish("fkc:deal-{$this->deal->id}", [
+                'action' => 'deal/loadDealMails',
+                'data' => $this->deal->id,
+            ]);
             Log::error("Отправлен ws: fkc:deal-{$this->deal->id}" . PHP_EOL);
         } catch (Throwable $exception) {
             Log::error("Ошибка отправки ws: fkc:deal-{$this->deal->id}" . PHP_EOL . $exception->getMessage(), [

@@ -18,24 +18,27 @@ class TestJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    protected ?array $config = null;
+
     /**
      * Create a new job instance.
      */
-    public function __construct()
+    public function __construct(array $config = null)
     {
+        $this->config = $config;
     }
 
     /**
      * Execute the job.
      */
-    public function handle(array $config = null): void
+    public function handle(): void
     {
         Log::debug('[TestJob] START', [
-            $config
+            $this->config
         ]);
 
         try {
-            $centrifugo = new Centrifugo($config);
+            $centrifugo = new Centrifugo($this->config);
             $centrifugo->publish("fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413", [
                 'action' => 'deal/loadDealMails',
                 'data' => '9ea1e5ac-016b-429a-8806-b78fe33b0413',

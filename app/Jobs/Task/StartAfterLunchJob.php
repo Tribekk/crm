@@ -40,14 +40,14 @@ class StartAfterLunchJob implements ShouldQueue
         }
 
         Log::channel('task-actions')
-            ->debug('Автоматическое возвращение с обеда: ' . $this->task);
+            ->debug('Автоматическое возвращение с обеда: ' . $this->task->id);
         $repository = new TaskRepository($this->task);
         $service = new TaskStatusService($repository, new StateManager($repository));
 
         if (ProductionCalendarService::isDayOf()) {
             $service->pause($this->task, $this->task->responsible_id);
             Log::channel('task-actions')
-                ->debug('Задача с обеда поставлена на паузу: ' . $this->task);
+                ->debug('Задача с обеда поставлена на паузу: ' . $this->task->id);
             return;
         }
 

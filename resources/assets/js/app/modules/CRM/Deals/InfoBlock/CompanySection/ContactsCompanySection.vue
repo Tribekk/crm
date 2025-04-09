@@ -8,26 +8,29 @@
         </span>
       </div>
       <template v-for="(contact, index) in deal.company.entity.contacts">
-        <div class="col-span-1 text-gray-400">
+        <div class="col-span-1 text-gray-400" :class="{'opacity-25':!!contact.removable}">
           ФИО
         </div>
-        <div class="col-span-2">
-          <yo-input v-model="contact.fio" :disabled="!isEditable"/>
+        <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
+          <yo-input v-model="contact.fio" :disabled="!isEditable || !!contact.removable"/>
         </div>
-        <div class="col-span-1 text-gray-400">
+        <div class="col-span-1 text-gray-400" :class="{'opacity-25':!!contact.removable}">
           Телефон
         </div>
-        <div class="col-span-2">
-          <phone-input v-model="contact.phone" :disabled="!isEditable"/>
+        <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
+          <phone-input v-model="contact.phone" :disabled="!isEditable || !!contact.removable"/>
         </div>
-        <div class="col-span-1 text-gray-400">
+        <div class="col-span-1 text-gray-400" :class="{'opacity-25':!!contact.removable}">
           Email
         </div>
-        <div class="col-span-2">
-          <yo-input v-model="contact.email" type="email" :disabled="!isEditable"/>
+        <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
+          <yo-input v-model="contact.email" type="email" :disabled="!isEditable|| !!contact.removable"/>
         </div>
         <div v-if="isEditable" class="col-span-3 text-right">
-          <button class="btn-light text-danger cursor-pointer" @click="deleteContact(index)">
+          <button v-if="!!contact.removable" class="btn-light text-warning cursor-pointer" @click="restoreContact(index)">
+            восстановить контакт
+          </button>
+          <button v-else class="btn-light text-danger cursor-pointer" @click="deleteContact(index)">
             удалить контакт
           </button>
         </div>
@@ -57,12 +60,16 @@ export default {
     ...mapMutations({
       addContactFromBlueprint: 'deal/addContactFromBlueprint',
       deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
+      restoreEntityContactByIndex: 'deal/restoreEntityContactByIndex',
     }),
     addContact() {
       this.addContactFromBlueprint()
     },
     deleteContact(index) {
       this.deleteEntityContactByIndex(index)
+    },
+    restoreContact(index) {
+      this.restoreEntityContactByIndex(index)
     },
   },
 }

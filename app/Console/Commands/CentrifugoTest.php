@@ -25,7 +25,7 @@ class CentrifugoTest extends Command
      */
     public function handle(): void
     {
-        Log::debug('[TestJob] START', [
+        Log::debug('[CentrifugoTest] START', [
             Config::get('broadcasting.connections.centrifugo')
         ]);
 

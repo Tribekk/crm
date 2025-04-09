@@ -45,7 +45,8 @@ class DealMailJob implements ShouldQueue
      */
     public function __construct(
         private readonly CrmDeal $deal,
-        private readonly Collection $emails
+        private readonly Collection $emails,
+        protected ?array $config = null
     )
     {
     }
@@ -169,7 +170,7 @@ class DealMailJob implements ShouldQueue
     private function publish(): void
     {
         try {
-            $centrifugo = new Centrifugo();
+            $centrifugo = new Centrifugo($this->config);
             $centrifugo->publish("fkc:deal-{$this->deal->id}", [
                 'action' => 'deal/loadDealMails',
                 'data' => $this->deal->id,

@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Deal\Repository\DealMailRepository;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Config;
 
 readonly class DealMailService
 {
@@ -45,7 +46,7 @@ readonly class DealMailService
                 'items' => $this->repository->getByDealAndEmail($deal, $email)
             ]);
         }
-        DealMailJob::dispatch($deal, $emails);
+        DealMailJob::dispatch($deal, $emails, Config::get('broadcasting.connections.centrifugo'));
         return $result;
     }
 

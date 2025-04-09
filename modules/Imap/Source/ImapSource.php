@@ -142,6 +142,10 @@ class ImapSource
                 $result->push($dto);
             }
         }
+        Log::debug("ImapSource" . PHP_EOL, [
+            'filter' => $filter,
+            'result' => $result
+        ]);
 
         return $result;
     }

@@ -175,7 +175,7 @@ class DealMailJob implements ShouldQueue
                 'action' => 'deal/loadDealMails',
                 'data' => $this->deal->id,
             ]);
-            Log::error("Отправлен ws: fkc:deal-{$this->deal->id}" . PHP_EOL);
+            Log::debug("Отправлен ws: fkc:deal-{$this->deal->id}" . PHP_EOL);
         } catch (Throwable $exception) {
             Log::error("Ошибка отправки ws: fkc:deal-{$this->deal->id}" . PHP_EOL . $exception->getMessage(), [
                 'exception' => $exception

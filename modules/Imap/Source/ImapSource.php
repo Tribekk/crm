@@ -110,17 +110,16 @@ class ImapSource
         }
 
         $folders = $this->client->getFolders($hierarchical = false);
-
         /** @var Folder $folder */
         foreach ($folders as $folder) {
             // Входящие
-            $query = $folder->messages()->from($filter->email)->since($filter->since);
-            if (!empty($filter->before)) {
-                $query->before($filter->before);
-            }
-            $messages = $query->get();
+            $messages = $folder->messages()->from($filter->email)->get();
             /** @var Message $message */
             foreach ($messages as $message) {
+                $date = $message->getDate()->toDate();
+                if ($date < $filter->since || ($filter->before && $date > $filter->before)) {
+                    continue;
+                }
                 $dto = $this->importMessage($message);
                 $dto->from = $filter->email;
                 $dto->to = $this->username;
@@ -128,13 +127,13 @@ class ImapSource
                 $result->push($dto);
             }
             // Исходящие
-            $query = $folder->messages()->to($filter->email)->since($filter->since);
-            if (!empty($filter->before)) {
-                $query->before($filter->before);
-            }
-            $messages = $query->get();
+            $messages = $folder->messages()->to($filter->email)->get();
             /** @var Message $message */
             foreach ($messages as $message) {
+                $date = $message->getDate()->toDate();
+                if ($date < $filter->since || ($filter->before && $date > $filter->before)) {
+                    continue;
+                }
                 $dto = $this->importMessage($message);
                 $dto->from = $this->username;
                 $dto->to = $filter->email;

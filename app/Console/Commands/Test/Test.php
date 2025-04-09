@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\Test;
 
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskTime;

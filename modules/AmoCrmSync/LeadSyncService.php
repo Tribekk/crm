@@ -97,8 +97,6 @@ class LeadSyncService
                 $deal = new CrmDeal();
                 $deal->customer_type = $dto->customer_type;
             } elseif ($this->isEqual($deal, $dto)) {
-//                LeadCommentSyncJob::dispatch($dto);
-//                LeadTaskSyncJob::dispatch($dto);
                 if ($dto->paid_for && ($dto->paid_for->diffInDays(Carbon::now()) > 5)) {
                     Log::channel('lead-sync')->info('Лид ' . $dto->amo_crm_id
                         . ' закрыт ' . $dto->paid_for->format('d.m.Y')
@@ -107,7 +105,6 @@ class LeadSyncService
                     continue;
                 }
                 (new LeadCommentSyncService($dto->amo_crm_id))->start();
-                // (new LeadTaskSyncService($dto->amo_crm_id))->start();
                 continue;
             }
 

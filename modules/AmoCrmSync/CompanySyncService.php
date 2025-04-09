@@ -37,7 +37,6 @@ class CompanySyncService
     public function getCompany(): CrmCompany|null
     {
         if (empty($this->companyId)) {
-            // Log::channel('lead-sync')->info('- EMPTY AMO CRM ID');
             return null;
         }
         $company = CrmCompany::where('amo_crm_id', $this->companyId)->first();
@@ -47,7 +46,6 @@ class CompanySyncService
 
         $response = $this->source->getCompanyById($this->companyId);
         if (!$response || !($response->name ?? null)) {
-            // Log::channel('lead-sync')->info('- EMPTY AMO CRM COMPANY');
             return null;
         }
 
@@ -83,12 +81,11 @@ class CompanySyncService
         $brokerCompany = $brokerCompany->data[0];
 
         if (empty($brokerCompany->ogrn)) {
-            // Log::channel('lead-sync')->info('- EMPTY OGRN COMPANY: ' . $inn);
             return null;
         }
 
         $entity = new Entity();
-        $entity->broker_id = $response->id;
+        $entity->broker_id = $brokerCompany->id;
         $entity->full_name = $response->name;
         $entity->short_name = $response->name;
         $entity->inn = $inn;

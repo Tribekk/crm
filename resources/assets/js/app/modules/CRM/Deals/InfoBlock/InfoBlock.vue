@@ -244,6 +244,7 @@ export default {
     ...mapActions({
       loadAssignableUsers: 'deal/loadAssignableUsers',
       loadDealHistory: 'deal/loadDealHistory',
+      loadDealMails: 'deal/loadDealMails',
       saveDeal: 'deal/saveDeal',
       deleteDeal: 'deal/deleteDeal',
     }),
@@ -291,6 +292,7 @@ export default {
       }
       this.$toast.success('Успешно')
       await this.loadDealHistory();
+      await this.loadDealMails(this.deal.id);
       if (this.showAccountingDocuments) {
         await this.$refs.accountingDocumentsSection.loadDocuments()
       }

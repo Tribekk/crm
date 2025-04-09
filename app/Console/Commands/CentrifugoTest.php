@@ -35,9 +35,20 @@ class CentrifugoTest extends Command
             $centrifugoService->sendPrivateToFront($user->id, ['action' => 'centrifugoTest']);
             $this->info("Отправлен ws через BroadcastCentrifugoService: fkc:user-{$user->id}");
         } catch (Throwable $exception) {
-            $this->warn("Ошибка отправки ws: user-{$user->id}");
+            $this->warn("Ошибка отправки ws: fkc:user-{$user->id}");
             $this->warn($exception->getMessage());
-            Log::error("Ошибка отправки ws: user-{$user->id}" . PHP_EOL . $exception->getMessage(), [
+            Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL . $exception->getMessage(), [
+                'exception' => $exception
+            ]);
+        }
+        try {
+            $centrifugo = new Centrifugo();
+            $centrifugo->publish("fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413", ['action' => 'deal/loadDealMails']);
+            $this->info("Отправлен ws: fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413" . PHP_EOL);
+        } catch (Throwable $exception) {
+            $this->warn("Ошибка отправки ws: fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413");
+            $this->warn($exception->getMessage());
+            Log::error("Ошибка отправки ws: fkc:deal-9ea1e5ac-016b-429a-8806-b78fe33b0413" . PHP_EOL . $exception->getMessage(), [
                 'exception' => $exception
             ]);
         }

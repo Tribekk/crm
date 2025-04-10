@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Modules\Crm\Models;
+
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * @property string $id
+ * @property string $sipuni_id                      ИД записи SIPUNI
+ * @property string $crm_deal_id                    ИД сделки
+ * @property string $type                           Тип
+ * @property string $status                         Статус
+ * @property Carbon $date                           Дата и время звонка
+ * @property string $scheme                         Схема
+ * @property string $from                           Отправитель
+ * @property string $to                             Получатель
+ * @property int    $call_duration                  Длительность звонка, сек.
+ * @property int    $conversation_duration          Длительность разговора
+ * @property int    $response_time                  Время ответа, сек.
+ * @property string $label                          Метка
+ * @property string $initiator                      Инициатор
+ * @property string $path                           Запись звонка
+ * @property bool   $is_new_client                  Признак: новый клиент
+ */
+class CrmDealSipuni extends Model
+{
+    use HasUuids;
+
+    protected $table = 'crm_deal_sipuni';
+
+    protected $guarded = ['id'];
+}

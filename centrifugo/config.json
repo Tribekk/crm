@@ -6,7 +6,9 @@
     "password": "admin",
     "secret": "secret"
   },
-  "allowed_origins": "*",
+  "allowed_origins": [
+    "http://localhost"
+  ],
   "presence": true,
   "client_insecure": true,
   "namespaces": [

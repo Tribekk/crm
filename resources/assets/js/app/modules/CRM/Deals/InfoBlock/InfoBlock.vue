@@ -245,6 +245,7 @@ export default {
       loadAssignableUsers: 'deal/loadAssignableUsers',
       loadDealHistory: 'deal/loadDealHistory',
       loadDealMails: 'deal/loadDealMails',
+      loadDealCalls: 'deal/loadDealCalls',
       saveDeal: 'deal/saveDeal',
       deleteDeal: 'deal/deleteDeal',
     }),
@@ -291,8 +292,9 @@ export default {
         return handleRequestException(e, this.$toast, true)
       }
       this.$toast.success('Успешно')
-      await this.loadDealHistory();
-      await this.loadDealMails(this.deal.id);
+      await this.loadDealHistory()
+      await this.loadDealMails(this.deal.id)
+      await this.loadDealCalls(this.deal.id)
       if (this.showAccountingDocuments) {
         await this.$refs.accountingDocumentsSection.loadDocuments()
       }

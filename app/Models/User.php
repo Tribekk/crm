@@ -44,6 +44,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property float                               $balance           Начальный баланс сотрудника (при переносе)
  * @property Carbon|null                         $date_employment   Дата приема на работу
  * @property string|null                         $curator_id        Куратор пользователя
+ * @property integer|null                        $sipuni_number     Номер сотрудника в SIPUNI
  *
  * @property-read Department                     $department        Отдел
  * @property-read Position                       $position          Должность
@@ -78,6 +79,7 @@ class User extends Authenticatable
         'date_employment',
         'curator_id',
         'is_blocked',
+        'sipuni_number',
     ];
 
     /**
@@ -101,6 +103,7 @@ class User extends Authenticatable
         'updated_at' => 'datetime',
         'is_seniority' => 'boolean',
         'date_employment' => 'datetime:Y-m-d',
+        'sipuni_number' => 'integer',
     ];
 
     /**

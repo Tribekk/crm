@@ -75,6 +75,7 @@ export default {
       loadDeal: 'deal/loadDeal',
       loadDepartments: 'loadDepartments',
       loadDealMails: 'deal/loadDealMails',
+      loadDealCalls: 'deal/loadDealCalls',
       loadTaskTypes: 'tasks/loadTypes',
       loadTaskAssignableUsers: 'tasks/loadAssignableUsers',
     }),
@@ -117,6 +118,7 @@ export default {
         if (!this.isNewDeal && dealId) {
           await this.loadDeal(dealId)
           await this.loadDealMails(dealId)
+          await this.loadDealCalls(dealId)
           await this.loadBoard(this.boardId)
           this.centrifuge();
         }

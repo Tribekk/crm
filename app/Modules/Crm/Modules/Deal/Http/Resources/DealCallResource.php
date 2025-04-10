@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Modules\Crm\Modules\Deal\Http\Resources;
+
+use App\Modules\Crm\Models\CrmDealSipuni;
+use App\Modules\Tasks\Service\EstimateParser;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class DealCallResource extends JsonResource
+{
+    public function __construct(private readonly CrmDealSipuni $call)
+    {
+        parent::__construct($call);
+    }
+
+    public function toArray(Request $request): array
+    {
+        return [
+            'type' => $this->call->type,
+            'status' => $this->call->status,
+            'date' => $this->call->date,
+            'scheme' => $this->call->scheme,
+            'from' => $this->call->from,
+            'to' => $this->call->to,
+            'call_duration' => (new EstimateParser())->toString($this->call->call_duration),
+            'conversation_duration' => (new EstimateParser())->toString($this->call->conversation_duration),
+            'response_time' => (new EstimateParser())->toString($this->call->response_time),
+            'label' => $this->call->label,
+            'initiator' => $this->call->initiator,
+            'path' => $this->call->path,
+            'is_new_client' => $this->call->is_new_client,
+        ];
+    }
+}

@@ -18,5 +18,6 @@ class UpdateUser
     public ?bool $isSeniority = false;
     public string|null $dateEmployment = null;
     public string|null $curatorId = null;
+    public int|null $sipuniNumber = null;
     public UpdateUserMailSetting|null $mailSetting = null;
 }

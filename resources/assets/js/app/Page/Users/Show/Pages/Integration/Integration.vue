@@ -1,7 +1,11 @@
 <template>
   <div>
+    <!-- Электронная почта -->
     <div class="box p-5 mt-5">
-      <div class="w-100">
+      <div class="border-b pb-5 -mx-5 px-5">
+        <div class="truncate ml-5">Электронная почта</div>
+      </div>
+      <div class="w-100 py-5">
         <div class="row">
           <div class="col-4">
             <div class="form-group">
@@ -30,6 +34,24 @@
         </div>
       </div>
     </div>
+    <!-- SIPUNI -->
+    <div class="box p-5 mt-5">
+      <div class="border-b pb-5 -mx-5 px-5">
+        <div class="truncate ml-5">SIPUNI</div>
+      </div>
+      <div class="w-100 py-5">
+        <div class="row">
+          <div class="col-4">
+            <div class="form-group">
+              <label for="position">Номер сотрудника</label>
+              <div>
+                <yo-input v-model="user.sipuniNumber"/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div v-if="isEditable" class="flex gap-2 mt-4 justify-end">
       <button class="btn btn-primary" @click="save">Сохранить</button>
       <button class="btn" @click="reset">Отмена</button>
@@ -42,7 +64,7 @@
 import ApiUserService from "@/js/api/UserService";
 
 export default {
-  name: "Mail",
+  name: "Integration",
   props: ['user'],
   computed: {
     isEditable() {

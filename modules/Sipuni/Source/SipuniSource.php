@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Sipuni\Source;
+
+use Carbon\Carbon;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
+use Modules\Sipuni\Source\Dto\SipuniExportDto;
+use Modules\Sipuni\Source\Dto\SipuniExportRequest;
+
+/**
+ * Class SipuniSource
+ *
+ * @package App\Source\Email
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
+class SipuniSource
+{
+    private const URL_EXPORT = 'https://sipuni.com/api/statistic/export';
+    private const URL_RECORD = 'https://sipuni.com/api/statistic/record';
+
+    /**
+     * @param SipuniExportRequest $request
+     *
+     * @return Collection
+     */
+    public function import(SipuniExportRequest $request): Collection
+    {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, self::URL_EXPORT);
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($request->toArray()));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        $output = curl_exec($ch);
+        curl_close($ch);
+        return $this->parse($output);
+    }
+
+    private function parse(string|null $output): Collection
+    {
+        $calls = new Collection();
+        if (!$output) {
+            return $calls;
+        }
+
+        $report = explode("\n", $output);
+        foreach ($report as $i => $row) {
+            if ($i === 0 || empty($row)) {
+                continue;
+            }
+            $data = explode(';', $row);
+            $call = new SipuniExportDto();
+            $call->sipuniId = $data[12];
+            $call->type = $data[0];
+            $call->status = $data[1];
+            $call->date = Carbon::createFromFormat('d.m.Y H:i:s', $data[2]);
+            $call->scheme = $data[3];
+            $call->from = preg_replace('/[^0-9]/', '', $data[5]);
+            $call->to = preg_replace('/[^0-9]/', '', $data[6]);
+            $call->callDuration = (int)($data[8] ?? 0);
+            $call->conversationDuration = (int)($data[9] ?? 0);
+            $call->responseTime = (int)($data[10] ?? 0);
+            $call->label = $data[13];
+            $call->initiator = $data[15];
+            $call->isNewClient = $data[18] === '1';
+            $calls->push($call);
+        }
+
+        return $calls;
+    }
+
+    public function record(string $id, string $user, string $secret, string $path): string
+    {
+        $hash = md5(join('+', array($id, $user, $secret)));
+
+        $query = http_build_query([
+            'id' => $id,
+            'user' => $user,
+            'hash' => $hash,
+        ]);
+
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, self::URL_RECORD);
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $query);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        $output = curl_exec($ch);
+        curl_close($ch);
+        Storage::put("$path/$id.mp3", $output);
+        return "$path/$id.mp3";
+    }
+}

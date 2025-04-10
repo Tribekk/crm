@@ -18,11 +18,13 @@ use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealListRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DeleteAttachmentsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\SaveDealRequest;
 use App\Modules\Crm\Modules\Deal\Http\Resources\AttachmentResource;
+use App\Modules\Crm\Modules\Deal\Http\Resources\DealCallCollectionResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealFullResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealMailCollectionResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\RelatedDealResource;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
+use App\Modules\Crm\Modules\Deal\Service\DealCallService;
 use App\Modules\Crm\Modules\Deal\Service\DealCommissionService;
 use App\Modules\Crm\Modules\Deal\Service\DealMailService;
 use App\Modules\Crm\Modules\Deal\Service\DealService;
@@ -82,6 +84,16 @@ class DealController extends Controller
         return ApiResponse::success([
             'list' => DealMailCollectionResource::collection($service->getMails($deal, $user)),
             'message' => $service->checkMails($deal)
+        ]);
+    }
+
+    public function calls(CrmDeal $deal, DealCallService $service): JsonResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        return ApiResponse::success([
+            'list' => DealCallCollectionResource::collection($service->getCalls($deal, $user)),
+            'message' => $service->checkCalls($deal)
         ]);
     }
 

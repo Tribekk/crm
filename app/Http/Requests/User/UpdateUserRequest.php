@@ -52,6 +52,7 @@ class UpdateUserRequest extends FormRequest
             'isSeniority' => 'nullable|boolean',
             'dateEmployment' => 'nullable|date',
             'curatorId' => 'nullable|string',
+            'sipuniNumber' => 'nullable|numeric',
             'mailSetting' => 'nullable|array',
             'mailSetting.host' => 'nullable|string',
             'mailSetting.port' => 'nullable|numeric',

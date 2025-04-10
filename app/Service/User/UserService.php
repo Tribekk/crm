@@ -85,6 +85,7 @@ class UserService
             'is_seniority' => $data->isSeniority,
             'date_employment' => $data->dateEmployment,
             'curator_id' => $data->curatorId,
+            'sipuni_number' => $data->sipuniNumber,
         ];
         if (!empty($data->password)) {
             $newUserData['password'] = Hash::make($data->password);

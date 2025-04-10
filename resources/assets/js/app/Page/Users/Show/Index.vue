@@ -68,10 +68,10 @@
           <li class="nav-item">
             <router-link
               :activeClass="'active'"
-              :to="{name:'user-mail'}"
+              :to="{name:'user-integration'}"
               class="nav-link py-4 flex items-center cursor-pointer"
             >
-              Почта
+              Интеграции
             </router-link>
           </li>
         </ul>

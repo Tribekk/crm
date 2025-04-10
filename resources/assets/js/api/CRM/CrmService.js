@@ -59,6 +59,14 @@ export default class CrmService {
     })
   }
 
+  static async getDealCalls(dealId) {
+    return await Server.get(`crm/v1/deal/${dealId}/calls`).then((response) => {
+      if (response) return Promise.resolve(response.data?.data ?? []);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    })
+  }
+
   static async downloadDealMailAttachment(dealId, attachment) {
     const url = `crm/v1/deal/${dealId}/mails/attachment/${attachment.id}?t=${Date.now()}`;
     return Server.download(url, attachment.title);

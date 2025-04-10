@@ -44,7 +44,7 @@
             </div>
           </div>
           <div class="text-right mt-4">
-            <audio v-if="!!call.path" :src="getAudio(call)" controls="controls"></audio>
+            <audio v-if="!!call.url" :src="call.url" controls="controls"></audio>
           </div>
         </div>
       </div>
@@ -71,18 +71,13 @@ export default {
     }),
     calls() {
       return this.dealCalls.find(item => item.phone === this.value).items ?? [];
-    }
+    },
   },
   data() {
     return {}
   },
   filters: {
     dateTimeFilterAwesome
-  },
-  methods: {
-    getAudio(call) {
-      return `http://localhost:89/api/crm/v1/deal/${this.deal.id}/calls/audio/${call.id}?t=${Date.now()}`
-    },
   },
 }
 </script>

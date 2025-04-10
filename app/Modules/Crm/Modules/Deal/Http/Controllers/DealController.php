@@ -9,6 +9,7 @@ use App\Models\File;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealMailAttachment;
+use App\Modules\Crm\Models\CrmDealSipuni;
 use App\Modules\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsFromCloudRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsRequest;
@@ -87,6 +88,11 @@ class DealController extends Controller
         ]);
     }
 
+    public function downloadMailAttachment(CrmDeal $deal, CrmDealMailAttachment $attachment): BinaryFileResponse
+    {
+        return ApiResponse::download(Storage::disk('local')->path($attachment->path));
+    }
+
     public function calls(CrmDeal $deal, DealCallService $service): JsonResponse
     {
         /** @var User $user */
@@ -97,9 +103,9 @@ class DealController extends Controller
         ]);
     }
 
-    public function downloadMailAttachment(CrmDeal $deal, CrmDealMailAttachment $attachment): BinaryFileResponse
+    public function getAudio(CrmDeal $deal, CrmDealSipuni $call): BinaryFileResponse
     {
-        return ApiResponse::download(Storage::disk('local')->path($attachment->path));
+        return ApiResponse::download(Storage::disk('local')->path($call->path));
     }
 
     public function show(CrmDeal $deal): JsonResponse

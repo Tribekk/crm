@@ -18,6 +18,7 @@ class DealCallResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->call->id,
             'type' => $this->call->type,
             'status' => $this->call->status,
             'date' => $this->call->date,
@@ -30,7 +31,7 @@ class DealCallResource extends JsonResource
             'response_time' => (new EstimateParser())->toString($this->call->response_time),
             'label' => $this->call->label,
             'initiator' => $this->call->initiator,
-            'path' => $this->call->path ? Storage::path($this->call->path) : null,
+            'path' => $this->call->path ? Storage::disk('public')->path($this->call->path) : null,
             'is_new_client' => $this->call->is_new_client,
         ];
     }

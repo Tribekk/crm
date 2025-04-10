@@ -43,7 +43,9 @@
               <div>Метка: {{ call.label }}</div>
             </div>
           </div>
-<!--          <audio v-if="!!call.path" :src="call.path"></audio>-->
+          <div class="text-right mt-4">
+            <audio v-if="!!call.path" :src="getAudio(call)" controls="controls"></audio>
+          </div>
         </div>
       </div>
     </div>
@@ -77,10 +79,10 @@ export default {
   filters: {
     dateTimeFilterAwesome
   },
-  // methods: {
-  //   download(attachment) {
-  //     CrmService.downloadDealMailAttachment(this.deal.id, attachment);
-  //   },
-  // },
+  methods: {
+    getAudio(call) {
+      return `http://localhost:89/api/crm/v1/deal/${this.deal.id}/calls/audio/${call.id}?t=${Date.now()}`
+    },
+  },
 }
 </script>

@@ -6,6 +6,7 @@ use App\Modules\Crm\Models\CrmDealSipuni;
 use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class DealCallResource extends JsonResource
 {
@@ -23,12 +24,13 @@ class DealCallResource extends JsonResource
             'scheme' => $this->call->scheme,
             'from' => $this->call->from,
             'to' => $this->call->to,
+            'to_answer' => $this->call->to_answer,
             'call_duration' => (new EstimateParser())->toString($this->call->call_duration),
             'conversation_duration' => (new EstimateParser())->toString($this->call->conversation_duration),
             'response_time' => (new EstimateParser())->toString($this->call->response_time),
             'label' => $this->call->label,
             'initiator' => $this->call->initiator,
-            'path' => $this->call->path,
+            'path' => $this->call->path ? Storage::path($this->call->path) : null,
             'is_new_client' => $this->call->is_new_client,
         ];
     }

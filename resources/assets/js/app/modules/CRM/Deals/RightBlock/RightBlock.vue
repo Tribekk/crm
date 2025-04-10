@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 pt-20 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
+  <div class="p-4 pt-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
     <right-block-menu @change="selectSection"/>
     <template v-if="currentSection === 'main'">
       <div class="flex-grow-1 gap-3 flex flex-col">
@@ -90,8 +90,11 @@
         </template>
       </div>
     </template>
-    <template v-else>
+    <template v-else-if="isCurrentSectionMail">
       <right-block-mail v-model="currentSection" />
+    </template>
+    <template v-else>
+      <right-block-call v-model="currentSection" />
     </template>
   </div>
 </template>
@@ -112,10 +115,12 @@ import RightBlockMenu from "@app/modules/CRM/Deals/RightBlock/RightBlockMenu.vue
 import RightBlockMail from "@app/modules/CRM/Deals/RightBlock/Mail/RightBlockMail.vue";
 import UserSelect from "@/js/api/components/UserSelect.vue";
 import ApiUserService from "@/js/api/UserService";
+import RightBlockCall from "@app/modules/CRM/Deals/RightBlock/Call/RightBlockCall.vue";
 
 export default {
   name: "RightBlock",
   components: {
+    RightBlockCall,
     UserSelect,
     RightBlockMail,
     RightBlockMenu,
@@ -137,7 +142,12 @@ export default {
       assignableUsers: 'deal/assignableUsers',
       taskTypes: 'tasks/types',
       taskTitleById: 'tasks/titleById',
+      dealMails: 'deal/dealMails',
+      dealCalls: 'deal/dealCalls',
     }),
+    isCurrentSectionMail() {
+      return !!this.dealMails[this.currentSection]
+    },
     isCommentingDisabled() {
       return !this.deal.id;
     },

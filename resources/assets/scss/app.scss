@@ -66,14 +66,10 @@ h1 {
   white-space: nowrap;
   border-radius: 8px;
   font-size: 12px;
-  background-color: #0072d6;
-  color: #fff;
+  background-color: #f9fafb;
+  color: #000;
   padding: 2px 8px;
   text-align: center;
-
-  //&:not(:first-child) {
-  //  margin-left: 5px;
-  //}
 
   &.badge-primary {
     background-color: rgb(var(--color-primary));
@@ -86,7 +82,8 @@ h1 {
   }
 
   &.badge-success {
-    background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
+    background-color: rgb(var(--color-success));
+    color: white;
   }
 
   &.badge-warning {
@@ -109,6 +106,8 @@ h1 {
     line-height: 28px;
     text-align: center;
     padding: 0;
+    border: 1px solid rgb(var(--color-gray-100));
+    box-shadow: 0 0 4px 4px rgba(0, 0, 0, 0.04);
   }
 
   &.badge-count {

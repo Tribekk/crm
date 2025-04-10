@@ -60,6 +60,7 @@ class SipuniSource
             $call->scheme = $data[3];
             $call->from = preg_replace('/[^0-9]/', '', $data[5]);
             $call->to = preg_replace('/[^0-9]/', '', $data[6]);
+            $call->toAnswer = $data[7];
             $call->callDuration = (int)($data[8] ?? 0);
             $call->conversationDuration = (int)($data[9] ?? 0);
             $call->responseTime = (int)($data[10] ?? 0);

@@ -13,6 +13,7 @@ class SipuniExportDto
     public string $scheme;
     public string $from;
     public string $to;
+    public string $toAnswer;
     public int $callDuration;
     public int $conversationDuration;
     public int $responseTime;

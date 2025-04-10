@@ -1,20 +1,34 @@
 <template>
-  <div class="flex right-block-menu p-4 pr-16">
+  <div class="flex flex-wrap gap-1 right-block-menu p-4 pr-16">
     <button class="btn btn-sm" :class="{'btn-primary': section === 'main'}" @click="select('main')">
       История сделки
     </button>
     <button
       v-for="mail in dealMails"
       @click="select(mail.email)"
-      class="btn btn-sm ml-4 block-menu-item"
+      class="btn btn-sm block-menu-item"
       :class="{'pr-4': mail.items.length !== 0, 'btn-primary': section === mail.email }"
     >
       {{ mail.email }}
       <div
         v-if="mail.items.length !== 0"
-        class="ml-4 text-sm badge badge-circle counter badge-primary"
+        class="text-sm badge badge-circle counter badge-primary-2"
       >
         {{ mail.items.length > 99 ? '99+' : mail.items.length }}
+      </div>
+    </button>
+    <button
+      v-for="call in dealCalls"
+      @click="select(call.phone)"
+      class="btn btn-sm block-menu-item"
+      :class="{'pr-4': call.items.length !== 0, 'btn-primary': section === call.phone }"
+    >
+      {{ call.phone }}
+      <div
+        v-if="call.items.length !== 0"
+        class="text-sm badge badge-circle counter badge-primary-2"
+      >
+        {{ call.items.length > 99 ? '99+' : call.items.length }}
       </div>
     </button>
   </div>
@@ -28,6 +42,7 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
       dealMails: 'deal/dealMails',
+      dealCalls: 'deal/dealCalls',
     }),
   },
   data() {

@@ -15,8 +15,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $status                         Статус
  * @property Carbon $date                           Дата и время звонка
  * @property string $scheme                         Схема
- * @property string $from                           Отправитель
- * @property string $to                             Получатель
+ * @property string $from                           Откуда
+ * @property string $to                             Куда
+ * @property string $to_answer                      Кто ответил
  * @property int    $call_duration                  Длительность звонка, сек.
  * @property int    $conversation_duration          Длительность разговора
  * @property int    $response_time                  Время ответа, сек.

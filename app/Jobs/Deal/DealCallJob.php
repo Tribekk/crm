@@ -60,9 +60,9 @@ class DealCallJob implements ShouldQueue
     public function handle(): void
     {
         $lastRequest = Cache::get('CALL_LAST_SYNC:' . $this->deal->manager_user_id);
-        if ($lastRequest && Carbon::now()->diffInMinutes($lastRequest) < 10) {
-            return;
-        }
+//        if ($lastRequest && Carbon::now()->diffInMinutes($lastRequest) < 10) {
+//            return;
+//        }
         Cache::set('CALL_LAST_SYNC:' . $this->deal->manager_user_id, Carbon::now());
 
         if (empty($this->deal->manager->sipuni_number ?? null)) {
@@ -135,6 +135,7 @@ class DealCallJob implements ShouldQueue
                 'scheme' => $dto->scheme,
                 'from' => $dto->from,
                 'to' => $dto->to,
+                'to_answer' => $dto->toAnswer,
                 'call_duration' => $dto->callDuration,
                 'conversation_duration' => $dto->conversationDuration,
                 'response_time' => $dto->responseTime,

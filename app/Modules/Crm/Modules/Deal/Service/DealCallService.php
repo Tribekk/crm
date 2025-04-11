@@ -46,7 +46,12 @@ readonly class DealCallService
                 'items' => $this->repository->getByDealAndPhone($deal, $phone)
             ]);
         }
-        DealCallJob::dispatch($deal, $phones, Config::get('sipuni'));
+        DealCallJob::dispatch(
+            $deal,
+            $phones,
+            Config::get('sipuni'),
+            Config::get('broadcasting.connections.centrifugo')
+        );
         return $result;
     }
 

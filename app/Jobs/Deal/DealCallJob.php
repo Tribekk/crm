@@ -33,7 +33,8 @@ class DealCallJob implements ShouldQueue
     public function __construct(
         private readonly CrmDeal $deal,
         private readonly Collection $phones,
-        protected array $config
+        protected array $sipuniConfig,
+        protected array $centrifugoConfig
     )
     {
     }
@@ -53,7 +54,7 @@ class DealCallJob implements ShouldQueue
             return;
         }
 
-        $source = new SipuniSource($this->config['user'], $this->config['secret']);
+        $source = new SipuniSource($this->sipuniConfig['user'], $this->sipuniConfig['secret']);
         Log::debug('[DealCallJob] start' . PHP_EOL, [
             'dealId' => $this->deal->id,
         ]);
@@ -140,7 +141,7 @@ class DealCallJob implements ShouldQueue
     private function publish(): void
     {
         try {
-            $centrifugo = new Centrifugo($this->config);
+            $centrifugo = new Centrifugo($this->centrifugoConfig);
             $centrifugo->publish("fkc:deal-{$this->deal->id}", [
                 'action' => 'deal/loadDealCalls',
                 'data' => $this->deal->id,

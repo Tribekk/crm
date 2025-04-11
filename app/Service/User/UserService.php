@@ -97,7 +97,9 @@ class UserService
             $mailSetting->user_id = $user->id;
             $mailSetting->host = $data->mailSetting->host ?? null;
             $mailSetting->port = $data->mailSetting->port ?? null;
-            $mailSetting->password = $data->mailSetting->password ?? null;
+            if (!empty($data->mailSetting->password ?? null)) {
+                $mailSetting->password = $data->mailSetting->password ?? null;
+            }
             $mailSetting->save();
         }
 

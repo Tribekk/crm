@@ -124,7 +124,7 @@ class DealCallJob implements ShouldQueue
                 'is_new_client' => $dto->isNewClient,
             ]);
 
-            Log::debug('[DealCallJob] save mail' . PHP_EOL, [
+            Log::debug('[DealCallJob] saved' . PHP_EOL, [
                 'call' => $call
             ]);
 

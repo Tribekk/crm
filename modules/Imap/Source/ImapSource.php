@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Imap\Source;
 
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Modules\Imap\Source\Dto\ImapAttachmentDto;
@@ -99,6 +100,10 @@ class ImapSource
      */
     public function importByFilter(ImapFilterDto $filter, ImapConfigDto|null $config = null): Collection
     {
+        if (Cache::get('EMAIL_EXPORT:' . $filter->getHash())) {
+            return Cache::get('EMAIL_EXPORT:' . $filter->getHash());
+        }
+
         $result = new Collection();
         try {
             $this->client->checkConnection();
@@ -145,6 +150,7 @@ class ImapSource
             'filter' => $filter,
             'result' => $result
         ]);
+        Cache::set('EMAIL_EXPORT:' . $filter->getHash(), $result, 5 * 60);
 
         return $result;
     }

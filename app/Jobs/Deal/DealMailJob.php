@@ -56,12 +56,6 @@ class DealMailJob implements ShouldQueue
      */
     public function handle(): void
     {
-        $lastRequest = Cache::get('EMAIL_LAST_SYNC:' . $this->deal->id);
-        if ($lastRequest && Carbon::now()->diffInMinutes($lastRequest) < 10) {
-            return;
-        }
-        Cache::set('EMAIL_LAST_SYNC:' . $this->deal->id, Carbon::now());
-
         ini_set('max_execution_time', 1800);
         $manager = $this->deal->manager;
         if (empty($manager->mailSetting ?? null) || $manager->mailSetting->isEmpty()) {

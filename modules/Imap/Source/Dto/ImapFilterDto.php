@@ -13,4 +13,13 @@ class ImapFilterDto
     )
     {
     }
+
+    public function getHash(): string
+    {
+        return md5(join('+', array(
+            $this->email,
+            $this->since->format('d.m.Y'),
+            !empty($this->before) ? $this->before->format('d.m.Y') : ''
+        )));
+    }
 }

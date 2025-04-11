@@ -96,6 +96,7 @@
     <template v-else>
       <right-block-call v-model="currentSection" />
     </template>
+    {{ isCurrentSectionMail }}
   </div>
 </template>
 <script>
@@ -146,7 +147,7 @@ export default {
       dealCalls: 'deal/dealCalls',
     }),
     isCurrentSectionMail() {
-      return !!this.dealMails[this.currentSection]
+      return !!this.dealMails.find(item => item.email === this.currentSection)
     },
     isCommentingDisabled() {
       return !this.deal.id;

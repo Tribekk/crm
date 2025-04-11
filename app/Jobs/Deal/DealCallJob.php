@@ -44,16 +44,9 @@ class DealCallJob implements ShouldQueue
      */
     public function handle(): void
     {
-        $lastRequest = Cache::get('CALL_LAST_SYNC:' . $this->deal->id);
-        if ($lastRequest && Carbon::now()->diffInMinutes($lastRequest) < 5) {
-            return;
-        }
-        Cache::set('CALL_LAST_SYNC:' . $this->deal->id, Carbon::now());
-
         if (empty($this->deal->manager->sipuni_channels ?? [])) {
             return;
         }
-
         $source = new SipuniSource($this->sipuniConfig['user'], $this->sipuniConfig['secret']);
         Log::debug('[DealCallJob] start' . PHP_EOL, [
             'dealId' => $this->deal->id,

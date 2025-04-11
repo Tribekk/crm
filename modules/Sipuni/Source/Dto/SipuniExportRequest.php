@@ -65,18 +65,11 @@ class SipuniExportRequest
     /**
      * @return string
      */
-    public function getUser(): string
+    public function getHash(): string
     {
-        return $this->user;
+        return $this->hash;
     }
 
-    /**
-     * @return string
-     */
-    public function getSecret(): string
-    {
-        return $this->secret;
-    }
     /**
      * @return array
      */

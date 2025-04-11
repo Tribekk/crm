@@ -6,6 +6,7 @@ namespace Modules\Sipuni\Source;
 
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Modules\Sipuni\Source\Dto\SipuniExportDto;
 use Modules\Sipuni\Source\Dto\SipuniExportRequest;
@@ -38,6 +39,10 @@ class SipuniSource
     {
         $request = new SipuniExportRequest($this->user, $this->secret, $from, $to, $tree);
 
+        if (Cache::get('SIPUNI_EXPORT:' . $request->getHash())) {
+            return $this->parse(Cache::get('SIPUNI_EXPORT:' . $request->getHash()));
+        }
+
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, self::URL_EXPORT);
         curl_setopt($ch, CURLOPT_POST, 1);
@@ -45,6 +50,8 @@ class SipuniSource
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         $output = curl_exec($ch);
         curl_close($ch);
+
+        Cache::set('SIPUNI_EXPORT:' . $request->getHash(), $output, 5 * 60);
 
         return $this->parse($output);
     }

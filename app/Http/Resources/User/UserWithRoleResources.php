@@ -51,7 +51,7 @@ class UserWithRoleResources extends JsonResource
             'dateEmployment' => $this->user->date_employment?->format('d.m.Y'),
             'balance' => $this->user->balance,
             'curatorId' => $this->user->curator_id,
-            'sipuniChannels' => implode("\n", $this->user->sipuni_channels),
+            'sipuniChannels' => implode("\n", $this->user->sipuni_channels ?? []),
             'curator' => $this->user->curator,
             'mailSetting' => UserMailSettingResources::make($this->user->mailSetting ?? new UserMailSetting()),
         ];

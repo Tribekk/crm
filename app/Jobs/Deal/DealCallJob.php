@@ -81,7 +81,7 @@ class DealCallJob implements ShouldQueue
         foreach ($this->deal->manager->sipuni_channels as $channel) {
             $calls = $source->import(
                 $this->deal->created_at->clone()->startOfDay(),
-                $this->deal->paid_for ? $this->deal->paid_for->clone()->endOfDay() : null,
+                !empty($this->deal->paid_for) ? $this->deal->paid_for->clone()->endOfDay() : null,
                 $channel
             );
             // Log::debug('[DealCallJob] calls' . PHP_EOL, $calls->toArray());

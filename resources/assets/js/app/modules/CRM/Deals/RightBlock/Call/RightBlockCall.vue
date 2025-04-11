@@ -91,7 +91,7 @@ export default {
       dealCallsMessage: 'deal/dealCallsMessage',
     }),
     calls() {
-      return this.dealCalls.find(item => item.phone === this.value).items ?? [];
+      return this.dealCalls.find(item => item.phone === this.value)?.items ?? [];
     },
   },
   data() {

@@ -25,26 +25,47 @@
               <div v-if="call.is_new_client" class="badge badge-success">
                 новый клиент
               </div>
+              <div v-if="call.label" class="badge badge-info flex items-center gap-1" v-tooltip="'Метка'">
+                <i class="pi pi-info-circle text-sm"/>
+                {{ call.label }}
+              </div>
             </div>
           </div>
-          <div class="text-gray-400 text-sm mt-2 flex items-center">
-            {{ call.from }} <i class="pi pi-angle-right"></i> {{ call.to }}
-            <span v-if="!!call.to_answer">: {{ call.to_answer }}</span>
+          <div class="text-gray-400 text-sm mt-2 flex items-center gap-2">
+            <span v-tooltip="'Откуда'">{{ call.from }}</span>
+            <i class="pi pi-arrow-right"></i>
+            <span v-tooltip="'Куда'">{{ call.to }}</span>
+            <div v-if="!!call.to_answer" class="badge badge-info flex items-center gap-1" v-tooltip="'Ответил'">
+              <i class="pi pi-arrow-circle-right text-sm"/>
+              {{ call.to_answer }}
+            </div>
           </div>
           <div class="flex gap-8 mt-4">
-            <div>
-              <div>Длительность звонка: {{ call.call_duration }}</div>
-              <div>Длительность разговора: {{ call.conversation_duration }}</div>
-              <div>Время ответа: {{ call.response_time }}</div>
+            <div class="flex items-center gap-2">
+              <span class="text-gray-400">Схема</span>
+              <span class="text-decoration-underline">{{ call.scheme }}</span>
             </div>
-            <div>
-              <div>Схема: {{ call.scheme }}</div>
-              <div>Инициатор: {{ call.initiator }}</div>
-              <div>Метка: {{ call.label }}</div>
+            <div class="flex items-center gap-2">
+              <span class="text-gray-400">Инициатор</span>
+              <span class="text-decoration-underline">{{ call.initiator }}</span>
             </div>
           </div>
           <div class="text-right mt-4">
             <audio v-if="!!call.url" :src="call.url" controls="controls"></audio>
+          </div>
+          <div class="flex items-center gap-2 justify-end mt-1 text-sm">
+            <div class="flex items-center gap-2" v-tooltip="'Длительность звонка'">
+              <span class="text-gray-400">Звонок</span>
+              {{ call.call_duration }}
+            </div>
+            <div class="flex items-center gap-2" v-tooltip="'Длительность разговора'">
+              <span class="text-gray-400">Разговор</span>
+              {{ call.conversation_duration }}
+            </div>
+            <div class="flex items-center gap-2" v-tooltip="'Ожидание ответа'">
+              <span class="text-gray-400">Ожидание</span>
+              {{ call.response_time }}
+            </div>
           </div>
         </div>
       </div>

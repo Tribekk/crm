@@ -22,13 +22,13 @@ class SipuniTest extends Command
     {
         // https://sipuni.com/ru_RU/statistic?ch=&section[]=s_284&from=06.03.2025&to=10.04.2025
         $user = '017220';
-        $from = Carbon::parse('2025-03-06')->format('d.m.Y');
+        $from = Carbon::parse('2025-04-10')->format('d.m.Y');
         $to = Carbon::parse('2025-04-10')->format('d.m.Y');
         $type = '0';
         $state = '0';
         $timeFrom = "";
         $timeTo = "";
-        $tree = '';
+        $tree = '000-2114313';
         $rating = '';
         $showTreeId = '0';
         $fromNumber = '';
@@ -37,7 +37,7 @@ class SipuniTest extends Command
         $names = 1;
         $outgoingLine = 1;
         $toNumber = '';
-        $toAnswer = '284';
+        $toAnswer = '';
         $anonymous = '1';
         $firstTime = '0';
         $dtmfUserAnswer = 0;

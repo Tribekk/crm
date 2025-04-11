@@ -24,8 +24,8 @@ readonly class DealCallService
      */
     public function checkCalls(CrmDeal $deal): ?string
     {
-        if (empty($deal->manager->sipuni_number)) {
-            return 'Необходимо указать номер менеджера в SIPUNI';
+        if (empty($deal->manager->sipuni_channels)) {
+            return 'Необходимо указать каналы менеджера в SIPUNI';
         }
         return null;
     }

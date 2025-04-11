@@ -3,8 +3,6 @@
 namespace App\Jobs\Deal;
 
 use App\Modules\Crm\Models\CrmDeal;
-use App\Modules\Crm\Models\CrmDealMail;
-use App\Modules\Crm\Models\CrmDealMailAttachment;
 use App\Modules\Crm\Models\CrmDealSipuni;
 use Carbon\Carbon;
 use Exception;
@@ -16,24 +14,10 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
-use Modules\Imap\Source\Dto\ImapAttachmentDto;
-use Modules\Imap\Source\Dto\ImapConfigDto;
-use Modules\Imap\Source\Dto\ImapFilterDto;
-use Modules\Imap\Source\Dto\ImapImportDto;
-use Modules\Imap\Source\ImapSource;
 use Modules\Sipuni\Source\Dto\SipuniExportDto;
-use Modules\Sipuni\Source\Dto\SipuniExportRequest;
 use Modules\Sipuni\Source\SipuniSource;
 use Opekunov\Centrifugo\Centrifugo;
 use Throwable;
-use Webklex\PHPIMAP\Exceptions\AuthFailedException;
-use Webklex\PHPIMAP\Exceptions\ConnectionFailedException;
-use Webklex\PHPIMAP\Exceptions\FolderFetchingException;
-use Webklex\PHPIMAP\Exceptions\GetMessagesFailedException;
-use Webklex\PHPIMAP\Exceptions\ImapBadRequestException;
-use Webklex\PHPIMAP\Exceptions\ImapServerErrorException;
-use Webklex\PHPIMAP\Exceptions\ResponseException;
-use Webklex\PHPIMAP\Exceptions\RuntimeException;
 
 class DealCallJob implements ShouldQueue
 {
@@ -60,16 +44,16 @@ class DealCallJob implements ShouldQueue
     public function handle(): void
     {
         $lastRequest = Cache::get('CALL_LAST_SYNC:' . $this->deal->manager_user_id);
-//        if ($lastRequest && Carbon::now()->diffInMinutes($lastRequest) < 10) {
-//            return;
-//        }
+        if ($lastRequest && Carbon::now()->diffInMinutes($lastRequest) < 5) {
+            return;
+        }
         Cache::set('CALL_LAST_SYNC:' . $this->deal->manager_user_id, Carbon::now());
 
-        if (empty($this->deal->manager->sipuni_number ?? null)) {
+        if (empty($this->deal->manager->sipuni_channels ?? [])) {
             return;
         }
 
-        $source = new SipuniSource();
+        $source = new SipuniSource($this->config['user'], $this->config['secret']);
         Log::debug('[DealCallJob] start' . PHP_EOL, [
             'dealId' => $this->deal->id,
         ]);
@@ -93,15 +77,15 @@ class DealCallJob implements ShouldQueue
      */
     public function import(SipuniSource $source): void
     {
-        $request = new SipuniExportRequest(
-            $this->config['user'],
-            $this->config['secret'],
-            $this->deal->manager->sipuni_number,
-            $this->deal->created_at->startOfDay(),
-            $this->deal->paid_for ? $this->deal->paid_for->endOfDay() : null
-        );
-        $calls = $source->import($request);
-        $this->save($source, $calls);
+        foreach ($this->deal->manager->sipuni_channels as $channel) {
+            $calls = $source->import(
+                $this->deal->created_at->clone()->startOfDay(),
+                $this->deal->paid_for ? $this->deal->paid_for->clone()->endOfDay() : null,
+                $channel
+            );
+            // Log::debug('[DealCallJob] calls' . PHP_EOL, $calls->toArray());
+            $this->save($source, $calls);
+        }
     }
 
     /**
@@ -120,12 +104,7 @@ class DealCallJob implements ShouldQueue
             if (CrmDealSipuni::where('sipuni_id', $dto->sipuniId)->where('crm_deal_id', $this->deal->id)->first()) {
                 continue;
             }
-            $path = $source->record(
-                $dto->sipuniId,
-                $this->config['user'],
-                $this->config['secret'],
-                "deals/{$this->deal->id}/call"
-            );
+            $path = $source->record($dto->sipuniId, "deals/{$this->deal->id}/call");
             $call = CrmDealSipuni::create([
                 'sipuni_id' => $dto->sipuniId,
                 'crm_deal_id' => $this->deal->id,

@@ -41,11 +41,16 @@
       </div>
       <div class="w-100 py-5">
         <div class="row">
-          <div class="col-4">
+          <div class="col-12">
             <div class="form-group">
-              <label for="position">Номер сотрудника</label>
+              <label for="position">Каналы сотрудника (каждый канал на новой строке)</label>
               <div>
-                <yo-input v-model="user.sipuniNumber"/>
+                <textarea
+                  v-model="user.sipuniChannels"
+                  class="form-control mt-2 w-full"
+                  rows="5"
+                >
+                </textarea>
               </div>
             </div>
           </div>

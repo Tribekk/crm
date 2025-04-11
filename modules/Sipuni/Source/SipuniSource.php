@@ -22,13 +22,22 @@ class SipuniSource
     private const URL_EXPORT = 'https://sipuni.com/api/statistic/export';
     private const URL_RECORD = 'https://sipuni.com/api/statistic/record';
 
+    public function __construct(private readonly string $user, private readonly string $secret)
+    {
+
+    }
+
     /**
-     * @param SipuniExportRequest $request
+     * @param Carbon|null $from
+     * @param Carbon|null $to
+     * @param string      $tree
      *
      * @return Collection
      */
-    public function import(SipuniExportRequest $request): Collection
+    public function import(?Carbon $from = null, ?Carbon $to = null, string $tree = ''): Collection
     {
+        $request = new SipuniExportRequest($this->user, $this->secret, $from, $to, $tree);
+
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, self::URL_EXPORT);
         curl_setopt($ch, CURLOPT_POST, 1);
@@ -36,7 +45,28 @@ class SipuniSource
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         $output = curl_exec($ch);
         curl_close($ch);
+
         return $this->parse($output);
+    }
+
+    public function record(string $id, string $path): string
+    {
+        $query = http_build_query([
+            'id' => $id,
+            'user' => $this->user,
+            'hash' => md5(join('+', array($id, $this->user, $this->secret))),
+        ]);
+
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, self::URL_RECORD);
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $query);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        $output = curl_exec($ch);
+        curl_close($ch);
+
+        Storage::put("$path/$id.mp3", $output);
+        return "$path/$id.mp3";
     }
 
     private function parse(string|null $output): Collection
@@ -71,26 +101,5 @@ class SipuniSource
         }
 
         return $calls;
-    }
-
-    public function record(string $id, string $user, string $secret, string $path): string
-    {
-        $hash = md5(join('+', array($id, $user, $secret)));
-
-        $query = http_build_query([
-            'id' => $id,
-            'user' => $user,
-            'hash' => $hash,
-        ]);
-
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, self::URL_RECORD);
-        curl_setopt($ch, CURLOPT_POST, 1);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, $query);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        $output = curl_exec($ch);
-        curl_close($ch);
-        Storage::put("$path/$id.mp3", $output);
-        return "$path/$id.mp3";
     }
 }

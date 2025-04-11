@@ -10,7 +10,6 @@ class SipuniExportRequest
     private string $state = '0';
     private string $timeFrom = '';
     private string $timeTo = '';
-    private string $tree = '';
     private string $rating = '';
     private string $showTreeId = '0';
     private string $fromNumber = '';
@@ -24,13 +23,14 @@ class SipuniExportRequest
     private int $dtmfUserAnswer = 0;
     private string $hangupinitor = '1';
     private string $ignoreSpecChar = '1';
+    private string $toAnswer = '';
     private string $hash;
     public function __construct(
         private string $user,
         private string $secret,
-        private string $toAnswer,
         private Carbon|null $from = null,
-        private Carbon|null $to = null
+        private Carbon|null $to = null,
+        private string $tree = ''
     )
     {
         $this->from = empty($from) ? Carbon::now() : $this->from;

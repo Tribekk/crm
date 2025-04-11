@@ -1,6 +1,6 @@
 <template>
   <div class="content">
-
+    <return-route route="users-index" title="Список пользователей"/>
     <div v-if="user" class="content-wrapper content_lg-width">
       <div class="intro-y box px-5 pt-5 mt-5">
         <div class="flex">
@@ -88,9 +88,11 @@
 
 <script>
 import ApiUserService from "@/js/api/UserService";
+import ReturnRoute from "@app/components/ReturnRoute.vue";
 
 export default {
   name: "Index",
+  components: {ReturnRoute},
   data() {
     return {
       user: null,

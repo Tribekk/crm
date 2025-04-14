@@ -67,7 +67,7 @@ class TasksPlanFactRepository extends AbstractTasksRepository
             'estimate_in_hours' => round($estimate / (60 * 60), 0),
             'counted' => $counted,
             'counted_in_hours' => round($counted / (60 * 60), 0),
-            'percent' => empty($estimate) ? 0 : round(($counted / $estimate) * 100),
+            'percent' => empty($counted) ? 0 : round(100 - ($estimate / $counted) * 100),
         ]);
     }
 }

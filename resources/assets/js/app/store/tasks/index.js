@@ -74,11 +74,11 @@ export default {
     loadAssignableUsers({commit}) {
       return ApiUserService.getAssignableUsers().then(users => commit('fillAssignableUsers', users))
     },
-    loadTasks({commit, getters}) {
+    loadTasks({commit, getters}, silent = false) {
       if (getters.viewType === 'calendar') {
         commit('prepareCriteriaForCalendarView')
       }
-      commit('fillIsTaskListLoading', true)
+      if (!silent) commit('fillIsTaskListLoading', true)
       return TaskService.getTasks(state.filter, state.pagination.page, state.pagination.itemsPerPage, state.sort).then(response => {
         commit('fillTasks', response.items)
         commit('fillPagination', response)

@@ -296,8 +296,8 @@ export default {
     this.fillItemsPerPage(integerStorage('crm.tasks.perPage', this.pagination.itemsPerPage))
     this.fillPage(integerStorage('crm.tasks.page', this.pagination.page))
     this.autoLoad = true;
-    await this.debounced();
-    setInterval(this.debounced, 10000)
+    await this.loadTasks();
+    setInterval(() => this.loadTasks(true), 10000)
   },
   destroyed() {
     this.autoLoad = false;

@@ -222,8 +222,8 @@ export default {
         ...this.filter,
         search: query.search ?? this.filter.search,
         createdAt: {
-          from: query.from ?? this.createdAt.from,
-          to: query.to ?? this.createdAt.to,
+          from: query.from ?? this.filter.createdAt.from,
+          to: query.to ?? this.filter.createdAt.to,
         },
       }
       if (!!query.finishDate) {

@@ -128,7 +128,7 @@ import moment from "moment";
 import _ from "lodash";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
-import {booleanStorage, forget, integerStorage, objectStorage, remember} from "@/js/api/utils/storage";
+import {forget, integerStorage, objectStorage, remember} from "@/js/api/utils/storage";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
 
 export default {
@@ -255,13 +255,9 @@ export default {
         clientType: {label: 'Тип клиента', value: 'clientType', map: deal => DealClientType[deal.clientType].title},
         execSum: {label: 'Сумма БГ', value: 'execSum', map: deal => priceFilter(deal.execSum)},
         creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum)},
-        productType: {label: 'Вид БГ', value: 'productType', map: deal => DealProductType[deal.productType].title},
-        sourceType: {label: 'Источник', value: 'sourceType', map: deal => DealSourceType[deal.sourceType].title},
-        sourceChannel: {
-          label: 'Канал источника',
-          value: 'sourceChannel',
-          map: deal => DealSourceChannel[deal.sourceChannel].title
-        },
+        productType: {label: 'Вид БГ', value: 'productType', map: deal => deal.productTypeTitle},
+        sourceType: {label: 'Источник', value: 'sourceType', map: deal => deal.sourceTypeTitle},
+        sourceChannel: {label: 'Канал источника', value: 'sourceChannel', map: deal => deal.sourceChannelTitle},
         managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager?.fio ?? ''},
         departmentTitle: {label: 'Отдел', value: 'departmentTitle', map: deal => deal.department.title},
         hasBeenInAnalytics: {

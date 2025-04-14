@@ -232,7 +232,7 @@ class TaskListRepository extends RawAbstract
             ->when($criteria->filter->hasPlannedFinishDate ?? false, function (Builder $builder) {
                 $builder->whereNotNull('tasks.planned_finish_date');
             })
-            ->when($criteria->filter->hasError ?? false, function (EloquentBuilder $builder) {
+            ->when($criteria->filter->hasError ?? false, function (Builder $builder) {
                 $builder->where('tasks.has_error', true);
             })
             ->when(!empty($criteria->filter->statuses ?? []), function (Builder $builder) use ($criteria) {

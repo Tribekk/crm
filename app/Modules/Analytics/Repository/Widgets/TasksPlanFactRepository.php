@@ -44,7 +44,7 @@ class TasksPlanFactRepository extends AbstractTasksRepository
                 CASE
                     WHEN stat.estimate IS NULL THEN 0
                     WHEN stat.estimate = 0 THEN 0
-                    ELSE ROUND((stat.counted::numeric / stat.estimate::numeric) * 100, 2)
+                    ELSE ROUND(100 - ((stat.estimate::numeric / stat.counted::numeric) * 100), 2)
                 END as percent
             FROM users
             JOIN users as curators ON curators.id = users.curator_id

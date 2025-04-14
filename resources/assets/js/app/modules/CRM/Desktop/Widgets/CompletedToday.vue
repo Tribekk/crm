@@ -22,7 +22,7 @@
             <td v-tooltip="getEstimateTooltip(curator.estimate)">{{ curator.estimate_in_hour }}</td>
             <td></td>
           </tr>
-          <tr v-for="user in curator.people">
+          <tr v-for="user in curator.persons">
             <td>
               <router-link
                 :to="showTasks(user)"

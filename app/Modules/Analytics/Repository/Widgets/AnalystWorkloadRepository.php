@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\DB;
 readonly class AnalystWorkloadRepository extends AbstractTasksRepository
 {
     /**
-     * @return array
+     * @return Collection
      */
-    public function analytics(): array
+    public function analytics(): Collection
     {
         $select = "SELECT tasks.id,
                    estimate_in_minutes,
@@ -27,13 +27,6 @@ readonly class AnalystWorkloadRepository extends AbstractTasksRepository
                 AND status != 'FINISHED'
                 AND estimate_in_minutes IS NOT NULL ";
 
-        if (!empty($this->filter->getManagers())) {
-            $managers = $this->filter->getImplodeManagers();
-            $select .= " AND tasks.responsible_id IN ($managers) ";
-        }
-
-        $select .= "ORDER BY planned_finish_date, tasks.created_at";
-
         return $this->prepare(
             DB::select($select, [
                 'from' => $this->filter->getFrom(),
@@ -45,9 +38,9 @@ readonly class AnalystWorkloadRepository extends AbstractTasksRepository
     /**
      * @param array $result
      *
-     * @return array
+     * @return Collection
      */
-    private function prepare(array $result): array
+    private function prepare(array $result): Collection
     {
         $result = collect($result)->groupBy(['curator_id', 'responsible_id'])
             ->filter(function ($responsible, $curatorId) {
@@ -68,47 +61,57 @@ readonly class AnalystWorkloadRepository extends AbstractTasksRepository
                 return [
                     'id' => $curatorId,
                     'fio' => $this->curators[$curatorId]['fio'],
-                    'people' => $responsible,
+                    'persons' => $responsible,
                     'task_count' => $responsible->sum('task_count'),
                     'estimate_sum' => $responsible->sum('estimate_sum'),
                     'estimate_in_hour_sum' => $responsible->sum('estimate_in_hour_sum'),
                 ];
-            })->toArray();
-        return $this->prepareWithAllPersons($result);
+            });
+        $result = $this->prepareWithAllPersons($result->toArray());
+        return $this->managersFilter($result);
     }
 
     /**
      * @param array $result
      *
-     * @return array
+     * @return Collection
      */
-    private function prepareWithAllPersons(array $result): array
+    private function prepareWithAllPersons(array $result): Collection
     {
-        foreach ($this->curators as $curatorId => $curator) {
-            if (empty($result[$curatorId])) {
-                $result[$curatorId] = [
-                    'id' => $curatorId,
-                    'fio' => $curator['fio'],
-                    'people' => [],
+        $curators = $this->getScheme();
+        foreach ($result as $curatorId => $curator) {
+            if (empty($curators[$curatorId])) {
+                $curators[$curatorId] = $curator;
+            }
+            foreach ($curator['persons'] as $personId => $person) {
+                $result[$curatorId]['persons'][$personId] = $person;
+            }
+        }
+        return collect($curators);
+    }
+
+    private function getScheme(): Collection
+    {
+        return $this->curators->map(function ($curator, $curatorId) {
+            $persons = $curator['persons']->map(function ($person, $personId) {
+                return [
+                    'id' => $personId,
+                    'fio' => $person['fio'],
                     'task_count' => 0,
                     'estimate_sum' => 0,
                     'estimate_in_hour_sum' => 0,
+                    'planned_finish_date' => null,
+                    'tasks' => new Collection()
                 ];
-            }
-            foreach ($curator['persons'] as $personId => $person) {
-                if (empty($result[$curatorId]['people'][$personId] ?? [])) {
-                    $result[$curatorId]['people'][$personId] = [
-                        'id' => $personId,
-                        'fio' => $person['fio'],
-                        'task_count' => 0,
-                        'estimate_sum' => 0,
-                        'estimate_in_hour_sum' => 0,
-                        'planned_finish_date' => null,
-                        'tasks' => new Collection()
-                    ];
-                }
-            }
-        }
-        return $result;
+            });
+            return [
+                'id' => $curatorId,
+                'fio' => $curator['fio'],
+                'persons' => $persons,
+                'task_count' => 0,
+                'estimate_sum' => 0,
+                'estimate_in_hour_sum' => 0,
+            ];
+        });
     }
 }

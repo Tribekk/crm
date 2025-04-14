@@ -126,14 +126,14 @@ class WidgetController extends Controller
     /**
      * Виджет: Выполнено за сегодняшний день
      *
-     * @param WidgetRequest            $request
-     * @param CompletedTodayRepository $repository
+     * @param WidgetRequest $request
      *
      * @return JsonResponse
      */
-    public function getCompletedToday(WidgetRequest $request, CompletedTodayRepository $repository): JsonResponse
+    public function getCompletedToday(WidgetRequest $request): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        $repository = new CompletedTodayRepository($request->transform());
+        return ApiResponse::success($repository->analytics());
     }
 
     /**

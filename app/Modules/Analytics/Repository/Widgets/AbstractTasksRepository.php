@@ -16,7 +16,13 @@ abstract readonly class AbstractTasksRepository
     {
         $this->currentUser = $this->filter->getUser();
         $this->curators = collect((new UserRepository())->getAllCuratorWithPeople())->sort(function ($a, $b) {
-            return $a->id === $this->currentUser->id ? -1 : ($b->id === $this->currentUser->id ? 1 : 0);
+            if ($a->id === $this->currentUser->id) {
+                return -1;
+            }
+            if ($b->id === $this->currentUser->id) {
+                return 1;
+            }
+            return $a->fio > $b->fio;
         })->keyBy('id')->map(function (User $curator) {
             return [
                 'fio' => $curator->fio,
@@ -30,7 +36,24 @@ abstract readonly class AbstractTasksRepository
     }
 
     /**
-     * @return array
+     * @return Collection
      */
-    abstract public function analytics(): array;
+    abstract public function analytics(): Collection;
+
+    protected function managersFilter(Collection $curators): Collection
+    {
+        if (empty($this->filter->getManagers())) {
+            return $curators;
+        }
+        return $curators->map(function ($curator) {
+            $curator['persons'] = $curator['persons']->filter(function ($person) {
+                return in_array($person['id'], $this->filter->getManagers());
+            });
+            return $curator;
+        })->filter(function ($curator) {
+            return $curator['persons']->isNotEmpty();
+        });
+//        $managers = $this->filter->getImplodeManagers();
+//        return " AND tasks.responsible_id IN ($managers) ";
+    }
 }

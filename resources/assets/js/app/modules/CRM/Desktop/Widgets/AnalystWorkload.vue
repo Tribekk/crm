@@ -23,7 +23,7 @@
             <td></td>
             <td></td>
           </tr>
-          <tr v-for="user in curator.people">
+          <tr v-for="user in curator.persons">
             <td>
               <router-link
                 :to="showTasks(user, curator)"

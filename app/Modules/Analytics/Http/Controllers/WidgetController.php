@@ -152,13 +152,13 @@ class WidgetController extends Controller
     /**
      * Виджет: Задачи план/факт
      *
-     * @param WidgetRequest             $request
-     * @param TasksPlanFactRepository $repository
+     * @param WidgetRequest $request
      *
      * @return JsonResponse
      */
-    public function getTasksPlanFact(WidgetRequest $request, TasksPlanFactRepository $repository): JsonResponse
+    public function getTasksPlanFact(WidgetRequest $request): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        $repository = new TasksPlanFactRepository($request->transform());
+        return ApiResponse::success($repository->analytics());
     }
 }

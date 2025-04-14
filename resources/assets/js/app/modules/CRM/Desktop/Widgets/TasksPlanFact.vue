@@ -23,10 +23,10 @@
             <td>{{ curator.percent | numberFilter }}%</td>
             <td></td>
           </tr>
-          <tr v-for="user in curator.people">
+          <tr v-for="user in curator.persons">
             <td>
               <router-link
-                :to="showTasks(user)"
+                :to="showTasks(user, curator)"
                 class="text-black text-underline"
                 v-tooltip="'Список задач'"
                 target="_blank"
@@ -36,7 +36,7 @@
             </td>
             <td v-tooltip="getEstimateTooltip(user.estimate)">
               <router-link
-                :to="showTasks(user)"
+                :to="showTasks(user, curator)"
                 class="text-black text-underline"
                 v-tooltip="'Список задач'"
                 target="_blank"
@@ -50,7 +50,7 @@
             <td>{{ user.percent | numberFilter }}%</td>
             <td class="text-right">
               <router-link
-                :to="showDeals(user)"
+                :to="showDeals(user, curator)"
                 class="text-black text-underline"
                 v-tooltip="'Список сделок'"
                 target="_blank"
@@ -104,20 +104,22 @@ export default {
     getEstimateTooltip(seconds) {
       return timeDeviation(seconds)
     },
-    showTasks(item) {
+    showTasks(user, curator) {
       const period = PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to);
       let query = {
         finishDate: `${period.from};${period.to}`,
-        responsible: item.id,
+        responsible: user.id,
+        curator: curator.id,
         statuses: `${TaskStatus.FINISHED.id}`,
       };
       return {name: 'tasks', query};
     },
-    showDeals(item) {
+    showDeals(user, curator) {
       const period = PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to);
       let query = {
         task_closed_at: `${period.from};${period.to}`,
-        task_responsible: item.id,
+        task_responsible: user.id,
+        task_curator: curator.id,
         task_statuses: `${TaskStatus.FINISHED.id}`,
       };
       return {name: 'crm-deals', query};

@@ -112,6 +112,8 @@ readonly class TasksWithErrorsRepository extends AbstractTasksRepository
         return $this->curators->map(function ($curator, $curatorId) {
             $persons = $curator['persons']->map(function ($person, $personId) {
                 return [
+                    'id' => $personId,
+                    'fio' => $person['fio'],
                     'count' => 0,
                     'with_errors_count' => 0,
                     'percent' => 0,

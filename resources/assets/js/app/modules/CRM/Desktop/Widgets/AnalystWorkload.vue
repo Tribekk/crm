@@ -103,9 +103,7 @@ export default {
       return timeDeviation(seconds)
     },
     showTasks(user, curator) {
-      const period = PeriodsEnum.from(this.filter.period.type);
       let query = {
-        ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to),
         curator: curator.id,
         responsible: user.id,
         statuses: `${TaskStatus.NEW.id},${TaskStatus.READY.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id},${TaskStatus.LUNCH.id},${TaskStatus.CHECK.id},${TaskStatus.VERIFIED.id}`,
@@ -114,9 +112,7 @@ export default {
       return {name: 'tasks', query};
     },
     showDeals(item, curator) {
-      const period = PeriodsEnum.from(this.filter.period.type);
       let query = {
-        ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to),
         task_responsible: item.id,
         task_curator: curator.id,
         task_statuses: `${TaskStatus.NEW.id},${TaskStatus.READY.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id},${TaskStatus.LUNCH.id},${TaskStatus.CHECK.id},${TaskStatus.VERIFIED.id}`,

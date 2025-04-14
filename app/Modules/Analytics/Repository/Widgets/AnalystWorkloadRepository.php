@@ -26,9 +26,7 @@ class AnalystWorkloadRepository extends AbstractTasksRepository
                    SUM(estimate_in_minutes) as estimate_in_minutes,
                    MAX(planned_finish_date) as planned_finish_date
             FROM tasks
-            WHERE tasks.created_at >= :from
-              AND tasks.created_at <= :to
-              AND tasks.status = 'FINISHED'
+            WHERE tasks.status != 'FINISHED'
               AND estimate_in_minutes IS NOT NULL
             GROUP BY responsible_id, responsible_curator_id
         )
@@ -44,10 +42,7 @@ class AnalystWorkloadRepository extends AbstractTasksRepository
         FROM users
              JOIN users as curators ON curators.id = users.curator_id
              LEFT JOIN stat ON stat.responsible_id = users.id AND stat.responsible_curator_id = users.curator_id";
-        return $this->prepare(DB::select($select, [
-            'from' => $this->filter->getFrom(),
-            'to' => $this->filter->getTo()
-        ]));
+        return $this->prepare(DB::select($select));
     }
 
     protected function sum(array $curator): array

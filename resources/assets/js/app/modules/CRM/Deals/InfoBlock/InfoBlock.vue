@@ -23,9 +23,6 @@
                 class="pi pi-trash cursor-pointer ml-2"
               />
             </div>
-            <div v-if="deal.id" class="mt-2">
-              #{{ deal.id }}
-            </div>
           </div>
         </div>
         <div class="mt-2">

@@ -11,9 +11,6 @@
           <div class="text-xl">
             Задача: {{ task.title }}
           </div>
-          <div v-if="task.id" class="mt-2">
-            #{{ task.id }}
-          </div>
         </div>
       </div>
 

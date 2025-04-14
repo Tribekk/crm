@@ -24,7 +24,7 @@ readonly class DealMailService
      */
     public function checkMails(CrmDeal $deal): ?string
     {
-        if ($deal->manager->mailSetting->isEmpty()) {
+        if (empty($deal->manager->mailSetting) || $deal->manager->mailSetting->isEmpty()) {
             return 'Необходимо настроить почту менеджера';
         }
         return null;

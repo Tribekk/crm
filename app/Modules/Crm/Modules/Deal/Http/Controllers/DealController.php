@@ -2,7 +2,6 @@
 
 namespace App\Modules\Crm\Modules\Deal\Http\Controllers;
 
-use App\Exceptions\MailSettingNotFoundException;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Models\File;

@@ -39,6 +39,8 @@ class DealResource extends JsonResource
             'rate' => round($this->deal->commission->rate, 2),
             'commission' => round($this->deal->commission->commission, 2),
             'budgetCompany' => round($this->deal->commission->budget_company, 2),
+            'company' => new CompanyFullResource($this->deal->company ?? new CrmCompany()),
+            'manager' => new DealUserResource($this->deal->manager ?? new User()),
         ];
     }
 }

@@ -259,7 +259,7 @@ export default {
           value: 'sourceChannel',
           map: deal => DealSourceChannel[deal.sourceChannel].title
         },
-        managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager.fio},
+        managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager?.fio ?? '' },
         departmentTitle: {label: 'Отдел', value: 'departmentTitle', map: deal => deal.department.title},
         hasBeenInAnalytics: {
           label: 'Была в отделе аналитики',

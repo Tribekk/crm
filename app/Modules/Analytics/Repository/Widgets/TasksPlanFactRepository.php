@@ -42,8 +42,8 @@ class TasksPlanFactRepository extends AbstractTasksRepository
                 CASE WHEN stat.counted IS NULL THEN 0 ELSE stat.counted END as counted,
                 CASE WHEN stat.counted IS NULL THEN 0 ELSE ROUND(stat.counted::numeric / (60 * 60), 0) END as counted_in_hours,
                 CASE
-                    WHEN stat.estimate IS NULL THEN 0
-                    WHEN stat.estimate = 0 THEN 0
+                    WHEN stat.counted IS NULL THEN 0
+                    WHEN stat.counted = 0 THEN 0
                     ELSE ROUND(100 - ((stat.estimate::numeric / stat.counted::numeric) * 100), 2)
                 END as percent
             FROM users

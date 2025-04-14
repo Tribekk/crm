@@ -102,12 +102,12 @@ export default {
     getEstimateTooltip(seconds) {
       return timeDeviation(seconds)
     },
-    showTasks(item, curator) {
+    showTasks(user, curator) {
       const period = PeriodsEnum.from(this.filter.period.type);
       let query = {
         ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to),
         curator: curator.id,
-        responsible: item.id,
+        responsible: user.id,
         statuses: `${TaskStatus.NEW.id},${TaskStatus.READY.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id},${TaskStatus.LUNCH.id},${TaskStatus.CHECK.id},${TaskStatus.VERIFIED.id}`,
         hasEstimate: true,
       };

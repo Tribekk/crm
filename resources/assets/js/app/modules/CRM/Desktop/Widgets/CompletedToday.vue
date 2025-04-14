@@ -25,7 +25,7 @@
           <tr v-for="user in curator.persons">
             <td>
               <router-link
-                :to="showTasks(user)"
+                :to="showTasks(user, curator)"
                 class="text-black text-underline"
                 v-tooltip="'Список задач'"
                 target="_blank"
@@ -35,7 +35,7 @@
             </td>
             <td>
               <router-link
-                :to="showTasks(user)"
+                :to="showTasks(user, curator)"
                 class="text-black text-underline"
                 v-tooltip="'Список задач'"
                 target="_blank"
@@ -47,7 +47,7 @@
             <td v-tooltip="getEstimateTooltip(user.estimate)">{{ user.estimate_in_hour }}</td>
             <td class="text-right">
               <router-link
-                :to="showDeals(user)"
+                :to="showDeals(user, curator)"
                 class="text-black text-underline"
                 v-tooltip="'Список сделок'"
                 target="_blank"
@@ -101,20 +101,22 @@ export default {
     getEstimateTooltip(seconds) {
       return timeDeviation(seconds)
     },
-    showTasks(item) {
+    showTasks(user, curator) {
       const period = PeriodsEnum.TODAY.getFromAndToDate();
       let query = {
         finishDate: `${period.from};${period.to}`,
-        responsible: item.id,
+        responsible: user.id,
+        curator: curator.id,
         statuses: `${TaskStatus.FINISHED.id}`,
       };
       return {name: 'tasks', query};
     },
-    showDeals(item) {
+    showDeals(user, curator) {
       const period = PeriodsEnum.TODAY.getFromAndToDate();
       let query = {
         task_closed_at: `${period.from};${period.to}`,
-        task_responsible: item.id,
+        task_responsible: user.id,
+        task_curator: curator.id,
         task_statuses: `${TaskStatus.FINISHED.id}`,
       };
       return {name: 'crm-deals', query};

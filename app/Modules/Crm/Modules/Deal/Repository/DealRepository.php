@@ -305,26 +305,6 @@ class DealRepository extends AbstractRepository
         if (!empty($filter['paid_for']['to'] ?? null)) {
             $builder->whereDate('crm_deals.paid_for', '<=', $filter['paid_for']['to']);
         }
-        if (!empty($filter['task_closed_at']['from'] ?? null)) {
-            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
-                $query->whereDate('finish_date', '>=', $filter['task_closed_at']['from']);
-            });
-        }
-        if (!empty($filter['task_closed_at']['to'] ?? null)) {
-            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
-                $query->whereDate('finish_date', '<=', $filter['task_closed_at']['to']);
-            });
-        }
-        if (!empty($filter['task_created_at']['from'] ?? null)) {
-            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
-                $query->whereDate('created_at', '>=', $filter['task_created_at']['from']);
-            });
-        }
-        if (!empty($filter['task_created_at']['to'] ?? null)) {
-            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
-                $query->whereDate('created_at', '<=', $filter['task_created_at']['to']);
-            });
-        }
         if (!empty($filter['client_types'])) {
             $builder->whereIn('crm_deals.client_type', $filter['client_types']);
         }
@@ -336,16 +316,6 @@ class DealRepository extends AbstractRepository
         }
         if (!empty($filter['source_channels'])) {
             $builder->whereIn('crm_deals.source_channel', $filter['source_channels']);
-        }
-        if (!empty($filter['budget_company_from'])) {
-            $builder->whereHas('commission', function (Builder $query) use ($filter) {
-                $query->where('budget_company', '>', $filter['budget_company_from']);
-            });
-        }
-        if (!empty($filter['budget_company_to'])) {
-            $builder->whereHas('commission', function (Builder $query) use ($filter) {
-                $query->where('budget_company', '<=', $filter['budget_company_from']);
-            });
         }
         if (!empty($filter['sum_from'])) {
             $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) > ?', [$filter['sum_from']]);
@@ -378,25 +348,79 @@ class DealRepository extends AbstractRepository
                 $query->orWhere('short_name', 'ilike', "%{$filter['company_name']}%");
             });
         }
-        if (!empty($filter['task_author'] ?? [])) {
-            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
-                $query->whereIn('author_id', $filter['task_author']);
-            });
-        }
-        if (!empty($filter['task_responsible'] ?? [])) {
-            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
-                $query->whereIn('responsible_id', $filter['task_responsible']);
-            });
-        }
-        if (!empty($filter['task_curator'] ?? [])) {
-            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
-                $query->whereIn('responsible_curator_id', $filter['task_curator']);
-            });
-        }
-        if (!empty($filter['is_budget_paid_for'] ?? [])) {
+
+        // Фильтр по комиссии
+        if ($this->hasCommissionCondition($filter)) {
             $builder->whereHas('commission', function (Builder $query) use ($filter) {
-                $query->whereNotNull('budget_paid_for');
+                if (!empty($filter['is_budget_paid_for'] ?? [])) {
+                    $query->whereNotNull('budget_paid_for');
+                }
+                if (!empty($filter['budget_company_from'] ?? null)) {
+                    $query->where('budget_company', '>', $filter['budget_company_from']);
+                }
+                if (!empty($filter['budget_company_to'] ?? null)) {
+                    $query->where('budget_company', '<=', $filter['budget_company_from']);
+                }
             });
         }
+
+        // Фильтр по задачам
+        if ($this->hasTaskCondition($filter)) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                if (!empty($filter['task_closed_at']['from'] ?? null)) {
+                    $query->whereDate('finish_date', '>=', $filter['task_closed_at']['from']);
+                }
+                if (!empty($filter['task_closed_at']['to'] ?? null)) {
+                    $query->whereDate('finish_date', '<=', $filter['task_closed_at']['to']);
+                }
+                if (!empty($filter['task_created_at']['from'] ?? null)) {
+                    $query->whereDate('created_at', '>=', $filter['task_created_at']['from']);
+                }
+                if (!empty($filter['task_created_at']['to'] ?? null)) {
+                    $query->whereDate('created_at', '<=', $filter['task_created_at']['to']);
+                }
+                if (!empty($filter['task_author'] ?? [])) {
+                    $query->whereIn('author_id', $filter['task_author']);
+                }
+                if (!empty($filter['task_responsible'] ?? [])) {
+                    $query->whereIn('responsible_id', $filter['task_responsible']);
+                }
+                if (!empty($filter['task_curator'] ?? [])) {
+                    $query->whereIn('responsible_curator_id', $filter['task_curator']);
+                }
+                if (!empty($filter['task_statuses'] ?? [])) {
+                    $query->whereIn('status', $filter['task_statuses']);
+                }
+            });
+        }
+    }
+
+    /**
+     * @param array $filter
+     *
+     * @return bool
+     */
+    private function hasCommissionCondition(array $filter = []): bool
+    {
+        return !empty($filter['is_budget_paid_for'] ?? [])
+            || !empty($filter['budget_company_from'] ?? null)
+            || !empty($filter['budget_company_to'] ?? null);
+    }
+
+    /**
+     * @param array $filter
+     *
+     * @return bool
+     */
+    private function hasTaskCondition(array $filter = []): bool
+    {
+        return !empty($filter['task_closed_at']['from'] ?? null)
+            || !empty($filter['task_closed_at']['to'] ?? null)
+            || !empty($filter['task_created_at']['from'] ?? null)
+            || !empty($filter['task_created_at']['to'] ?? null)
+            || !empty($filter['task_author'] ?? [])
+            || !empty($filter['task_responsible'] ?? [])
+            || !empty($filter['task_curator'] ?? [])
+            || !empty($filter['task_statuses'] ?? []);
     }
 }

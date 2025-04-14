@@ -139,14 +139,14 @@ class WidgetController extends Controller
     /**
      * Виджет: Задачи с ошибками
      *
-     * @param WidgetRequest             $request
-     * @param TasksWithErrorsRepository $repository
+     * @param WidgetRequest $request
      *
      * @return JsonResponse
      */
-    public function getTasksWithErrors(WidgetRequest $request, TasksWithErrorsRepository $repository): JsonResponse
+    public function getTasksWithErrors(WidgetRequest $request): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->transform()));
+        $repository = new TasksWithErrorsRepository($request->transform());
+        return ApiResponse::success($repository->analytics());
     }
 
     /**

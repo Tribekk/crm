@@ -8,10 +8,11 @@ use App\Repository\User\UserRepository;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-abstract readonly class AbstractTasksRepository
+abstract class AbstractTasksRepository
 {
     protected Collection $curators;
     protected User $currentUser;
+    protected array $scheme;
     public function __construct(protected FilterDTO $filter)
     {
         $this->currentUser = $this->filter->getUser();
@@ -39,6 +40,45 @@ abstract readonly class AbstractTasksRepository
      * @return Collection
      */
     abstract public function analytics(): Collection;
+
+    /**
+     * @param Collection $result
+     *
+     * @return Collection
+     */
+    protected function prepareWithAllPersons(Collection $result): Collection
+    {
+        $curators = $this->getScheme();
+        foreach ($result as $curatorId => $curator) {
+            if (empty($curators[$curatorId])) {
+                $curators[$curatorId] = $curator;
+            }
+            foreach ($curator['persons'] as $person) {
+                $curators[$curatorId]['persons'][$person->id] = $person;
+            }
+        }
+        return collect($curators);
+    }
+
+    /**
+     * @return array
+     */
+    protected function getScheme(): array
+    {
+        return $this->curators->map(function ($curator, $curatorId) {
+            $persons = $curator['persons']->map(function ($person, $personId) {
+                return array_merge([
+                    'id' => $personId,
+                    'fio' => $person['fio'],
+                ], $this->scheme);
+            });
+            return array_merge([
+                'id' => $curatorId,
+                'fio' => $curator['fio'],
+                'persons' => $persons,
+            ], $this->scheme);
+        })->toArray();
+    }
 
     protected function managersFilter(Collection $curators): Collection
     {

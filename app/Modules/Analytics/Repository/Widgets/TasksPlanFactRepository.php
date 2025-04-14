@@ -2,12 +2,19 @@
 
 namespace App\Modules\Analytics\Repository\Widgets;
 
-use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-readonly class TasksPlanFactRepository extends AbstractTasksRepository
+class TasksPlanFactRepository extends AbstractTasksRepository
 {
+    protected array $scheme = [
+        'estimate' => 0,
+        'estimate_in_hours' => 0,
+        'counted' => 0,
+        'counted_in_hours' => 0,
+        'percent' => 0,
+    ];
+
     /**
      * @return Collection
      */
@@ -58,12 +65,11 @@ readonly class TasksPlanFactRepository extends AbstractTasksRepository
      */
     private function prepare(array $result): Collection
     {
-
         $result = collect($result)->groupBy(['curator_id'])
             ->filter(function ($responsible, $curatorId) {
                 return $this->curators[$curatorId] ?? null;
             })
-            ->map(function ($responsible, $curatorId) {
+            ->map(function ($responsible) {
                 $estimate = $responsible->sum('estimate');
                 $counted = $responsible->sum('counted');
                 return [
@@ -79,51 +85,5 @@ readonly class TasksPlanFactRepository extends AbstractTasksRepository
             });
         $result = $this->prepareWithAllPersons($result);
         return $this->managersFilter($result);
-    }
-
-    /**
-     * @param Collection $result
-     *
-     * @return Collection
-     */
-    private function prepareWithAllPersons(Collection $result): Collection
-    {
-        $curators = $this->getScheme()->toArray();
-        foreach ($result as $curatorId => $curator) {
-            if (empty($curators[$curatorId])) {
-                $curators[$curatorId] = $curator;
-            }
-            foreach ($curator['persons'] as $person) {
-                $curators[$curatorId]['persons'][$person->id] = $person;
-            }
-        }
-        return collect($curators);
-    }
-
-    private function getScheme(): Collection
-    {
-        return $this->curators->map(function ($curator, $curatorId) {
-            $persons = $curator['persons']->map(function ($person, $personId) {
-                return [
-                    'id' => $personId,
-                    'fio' => $person['fio'],
-                    'estimate' => 0,
-                    'estimate_in_hours' => 0,
-                    'counted' => 0,
-                    'counted_in_hours' => 0,
-                    'percent' => 0,
-                ];
-            });
-            return [
-                'id' => $curatorId,
-                'fio' => $curator['fio'],
-                'persons' => $persons,
-                'estimate' => 0,
-                'estimate_in_hours' => 0,
-                'counted' => 0,
-                'counted_in_hours' => 0,
-                'percent' => 0,
-            ];
-        });
     }
 }

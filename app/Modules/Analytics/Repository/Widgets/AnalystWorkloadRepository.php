@@ -5,8 +5,16 @@ namespace App\Modules\Analytics\Repository\Widgets;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-readonly class AnalystWorkloadRepository extends AbstractTasksRepository
+class AnalystWorkloadRepository extends AbstractTasksRepository
 {
+    protected array $scheme = [
+        'task_count' => 0,
+        'estimate_sum' => 0,
+        'estimate_in_hour_sum' => 0,
+        'planned_finish_date' => null,
+        'tasks' => null,
+    ];
+
     /**
      * @return Collection
      */
@@ -76,9 +84,9 @@ readonly class AnalystWorkloadRepository extends AbstractTasksRepository
      *
      * @return Collection
      */
-    private function prepareWithAllPersons(Collection $result): Collection
+    protected function prepareWithAllPersons(Collection $result): Collection
     {
-        $curators = $this->getScheme()->toArray();
+        $curators = $this->getScheme();
         foreach ($result as $curatorId => $curator) {
             if (empty($curators[$curatorId])) {
                 $curators[$curatorId] = $curator;
@@ -88,30 +96,5 @@ readonly class AnalystWorkloadRepository extends AbstractTasksRepository
             }
         }
         return collect($curators);
-    }
-
-    private function getScheme(): Collection
-    {
-        return $this->curators->map(function ($curator, $curatorId) {
-            $persons = $curator['persons']->map(function ($person, $personId) {
-                return [
-                    'id' => $personId,
-                    'fio' => $person['fio'],
-                    'task_count' => 0,
-                    'estimate_sum' => 0,
-                    'estimate_in_hour_sum' => 0,
-                    'planned_finish_date' => null,
-                    'tasks' => new Collection()
-                ];
-            });
-            return [
-                'id' => $curatorId,
-                'fio' => $curator['fio'],
-                'persons' => $persons,
-                'task_count' => 0,
-                'estimate_sum' => 0,
-                'estimate_in_hour_sum' => 0,
-            ];
-        });
     }
 }

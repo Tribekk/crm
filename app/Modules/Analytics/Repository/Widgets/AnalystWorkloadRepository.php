@@ -67,24 +67,24 @@ readonly class AnalystWorkloadRepository extends AbstractTasksRepository
                     'estimate_in_hour_sum' => $responsible->sum('estimate_in_hour_sum'),
                 ];
             });
-        $result = $this->prepareWithAllPersons($result->toArray());
+        $result = $this->prepareWithAllPersons($result);
         return $this->managersFilter($result);
     }
 
     /**
-     * @param array $result
+     * @param Collection $result
      *
      * @return Collection
      */
-    private function prepareWithAllPersons(array $result): Collection
+    private function prepareWithAllPersons(Collection $result): Collection
     {
-        $curators = $this->getScheme();
+        $curators = $this->getScheme()->toArray();
         foreach ($result as $curatorId => $curator) {
             if (empty($curators[$curatorId])) {
                 $curators[$curatorId] = $curator;
             }
             foreach ($curator['persons'] as $personId => $person) {
-                $result[$curatorId]['persons'][$personId] = $person;
+                $curators[$curatorId]['persons'][$personId] = $person;
             }
         }
         return collect($curators);

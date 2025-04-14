@@ -53,7 +53,5 @@ abstract readonly class AbstractTasksRepository
         })->filter(function ($curator) {
             return $curator['persons']->isNotEmpty();
         });
-//        $managers = $this->filter->getImplodeManagers();
-//        return " AND tasks.responsible_id IN ($managers) ";
     }
 }

@@ -36,8 +36,8 @@ readonly class CompletedTodayRepository extends AbstractTasksRepository
                 GROUP BY responsible_id, responsible_curator_id
             )
             SELECT
-                users.id as responsible_id,
-                users.fio as responsible_fio,
+                users.id as id,
+                users.fio as fio,
                 users.curator_id as curator_id,
                 curators.fio as curator_fio,
                 stat_finished.count as count,
@@ -83,24 +83,24 @@ readonly class CompletedTodayRepository extends AbstractTasksRepository
                     'estimate_in_hour' => round($timeSpentInSeconds / (60 * 60)),
                 ];
             });
-        $result = $this->prepareWithAllPersons($result->toArray());
+        $result = $this->prepareWithAllPersons($result);
         return $this->managersFilter($result);
     }
 
     /**
-     * @param array $result
+     * @param Collection $result
      *
      * @return Collection
      */
-    private function prepareWithAllPersons(array $result): Collection
+    private function prepareWithAllPersons(Collection $result): Collection
     {
-        $curators = $this->getScheme();
+        $curators = $this->getScheme()->toArray();
         foreach ($result as $curatorId => $curator) {
             if (empty($curators[$curatorId])) {
                 $curators[$curatorId] = $curator;
             }
-            foreach ($curator['persons'] as $personId => $person) {
-                $result[$curatorId]['persons'][$personId] = $person;
+            foreach ($curator['persons'] as $person) {
+                $curators[$curatorId]['persons'][$person->id] = $person;
             }
         }
         return collect($curators);

@@ -67,30 +67,14 @@ class TasksWithErrorsRepository extends AbstractTasksRepository
         );
     }
 
-    /**
-     * @param array $result
-     *
-     * @return Collection
-     */
-    private function prepare(array $result): Collection
+    protected function sum(array $curator): array
     {
-        $result = collect($result)->groupBy(['curator_id'])
-            ->filter(function ($responsible, $curatorId) {
-                return $this->curators[$curatorId] ?? null;
-            })
-            ->map(function ($responsible) {
-                $count = $responsible->sum('count');
-                $withErrorsCount = $responsible->sum('with_errors_count');
-                return [
-                    'id' => $responsible[0]->curator_id,
-                    'fio' => $responsible[0]->curator_fio,
-                    'persons' => $responsible,
-                    'count' => $count,
-                    'with_errors_count' => $withErrorsCount,
-                    'percent' => empty($count) ? 0 : round(($withErrorsCount / $count) * 100),
-                ];
-            });
-        $result = $this->prepareWithAllPersons($result);
-        return $this->managersFilter($result);
+        $count = $curator['persons']->sum('count');
+        $withErrorsCount = $curator['persons']->sum('with_errors_count');
+        return array_merge($curator, [
+            'count' => $count,
+            'with_errors_count' => $withErrorsCount,
+            'percent' => empty($count) ? 0 : round(($withErrorsCount / $count) * 100),
+        ]);
     }
 }

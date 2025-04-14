@@ -18,7 +18,7 @@
         <template v-for="curator in data">
           <tr class="font-bold">
             <td>{{ curator.fio }}</td>
-            <td>{{ curator.task_count | numberFilter }}</td>
+            <td>{{ curator.count | numberFilter }}</td>
             <td v-tooltip="getEstimateTooltip(curator.estimate_sum)">{{ curator.estimate_in_hour_sum }}</td>
             <td></td>
             <td></td>
@@ -41,7 +41,7 @@
                 v-tooltip="'Список задач'"
                 target="_blank"
               >
-                {{ user.task_count | numberFilter }}
+                {{ user.count | numberFilter }}
               </router-link>
             </td>
             <td v-tooltip="getEstimateTooltip(user.estimate_sum)">{{ user.estimate_in_hour_sum }}</td>

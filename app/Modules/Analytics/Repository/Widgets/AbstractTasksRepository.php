@@ -41,6 +41,31 @@ abstract class AbstractTasksRepository
      */
     abstract public function analytics(): Collection;
 
+    abstract protected function sum(array $curator): array;
+
+    /**
+     * @param array $result
+     *
+     * @return Collection
+     */
+    protected function prepare(array $result): Collection
+    {
+        $result = collect($result)->groupBy(['curator_id'])->filter(function ($responsible, $curatorId) {
+            return $this->curators[$curatorId] ?? null;
+        })->map(function ($responsible) {
+            return [
+                'id' => $responsible[0]->curator_id,
+                'fio' => $responsible[0]->curator_fio,
+                'persons' => $responsible,
+            ];
+        });
+        $result = $this->prepareWithAllPersons($result);
+        $result = $this->managersFilter($result);
+        return $result->map(function ($curator) {
+            return $this->sum($curator);
+        });
+    }
+
     /**
      * @param Collection $result
      *

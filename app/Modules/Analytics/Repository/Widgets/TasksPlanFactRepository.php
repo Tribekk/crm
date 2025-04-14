@@ -58,32 +58,16 @@ class TasksPlanFactRepository extends AbstractTasksRepository
         );
     }
 
-    /**
-     * @param array $result
-     *
-     * @return Collection
-     */
-    private function prepare(array $result): Collection
+    protected function sum(array $curator): array
     {
-        $result = collect($result)->groupBy(['curator_id'])
-            ->filter(function ($responsible, $curatorId) {
-                return $this->curators[$curatorId] ?? null;
-            })
-            ->map(function ($responsible) {
-                $estimate = $responsible->sum('estimate');
-                $counted = $responsible->sum('counted');
-                return [
-                    'id' => $responsible[0]->curator_id,
-                    'fio' => $responsible[0]->curator_fio,
-                    'persons' => $responsible,
-                    'estimate' => $estimate,
-                    'estimate_in_hours' => round($estimate / (60 * 60), 0),
-                    'counted' => $counted,
-                    'counted_in_hours' => round($counted / (60 * 60), 0),
-                    'percent' => empty($estimate) ? 0 : round(($counted / $estimate) * 100),
-                ];
-            });
-        $result = $this->prepareWithAllPersons($result);
-        return $this->managersFilter($result);
+        $estimate = $curator['persons']->sum('estimate');
+        $counted = $curator['persons']->sum('counted');
+        return array_merge($curator, [
+            'estimate' => $estimate,
+            'estimate_in_hours' => round($estimate / (60 * 60), 0),
+            'counted' => $counted,
+            'counted_in_hours' => round($counted / (60 * 60), 0),
+            'percent' => empty($estimate) ? 0 : round(($counted / $estimate) * 100),
+        ]);
     }
 }

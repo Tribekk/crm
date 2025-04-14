@@ -66,32 +66,16 @@ class CompletedTodayRepository extends AbstractTasksRepository
         );
     }
 
-    /**
-     * @param Collection $result
-     *
-     * @return Collection
-     */
-    private function prepare(array $result): Collection
+    protected function sum(array $curator): array
     {
-        $result = collect($result)->groupBy(['curator_id'])
-            ->filter(function ($responsible, $curatorId) {
-                return $this->curators[$curatorId] ?? null;
-            })
-            ->map(function ($responsible, $curatorId) {
-                $timeSpentInSecondsByFinished = $responsible->sum('finished_estimate');
-                $timeSpentInSeconds = $responsible->sum('estimate');
-                return [
-                    'id' => $curatorId,
-                    'fio' => $this->curators[$curatorId]['fio'],
-                    'persons' => $responsible,
-                    'count' => $responsible->sum('count'),
-                    'finished_estimate' => $timeSpentInSecondsByFinished,
-                    'finished_estimate_in_hour' => round($timeSpentInSecondsByFinished / (60 * 60)),
-                    'estimate' => $timeSpentInSeconds,
-                    'estimate_in_hour' => round($timeSpentInSeconds / (60 * 60)),
-                ];
-            });
-        $result = $this->prepareWithAllPersons($result);
-        return $this->managersFilter($result);
+        $timeSpentInSecondsByFinished = $curator['persons']->sum('finished_estimate');
+        $timeSpentInSeconds = $curator['persons']->sum('estimate');
+        return array_merge($curator, [
+            'count' => $curator['persons']->sum('count'),
+            'finished_estimate' => $timeSpentInSecondsByFinished,
+            'finished_estimate_in_hour' => round($timeSpentInSecondsByFinished / (60 * 60)),
+            'estimate' => $timeSpentInSeconds,
+            'estimate_in_hour' => round($timeSpentInSeconds / (60 * 60)),
+        ]);
     }
 }

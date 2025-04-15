@@ -156,10 +156,6 @@ export default {
     shouldDisplayActions() {
       return this.isDealModified
     },
-    showAccountingDocuments() {
-      return this.originalDeal.state === 'APPROVED'
-        || this.originalDeal.state === 'PAID';
-    },
     leftBlockClasses() {
       return {
         'left-block__is-modified': this.isDealModified && this.isEditable,
@@ -198,7 +194,7 @@ export default {
         'accounting-documents': {
           name: 'accounting-documents',
           title: 'Бух. документы',
-          isShow: this.showAccountingDocuments,
+          isShow: !this.isNewDeal,
         },
         // yofin: {
         //   name: 'yofin',
@@ -290,9 +286,7 @@ export default {
       await this.loadDealHistory()
       await this.loadDealMails(this.deal.id)
       await this.loadDealCalls(this.deal.id)
-      if (this.showAccountingDocuments) {
-        await this.$refs.accountingDocumentsSection.loadDocuments()
-      }
+      await this.$refs.accountingDocumentsSection.loadDocuments()
     },
     performReset() {
       this.resetDealToOriginal()

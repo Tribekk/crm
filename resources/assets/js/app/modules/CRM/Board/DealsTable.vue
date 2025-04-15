@@ -256,7 +256,7 @@ export default {
         sourceType: {label: 'Источник', value: 'sourceType', map: deal => deal.sourceTypeTitle},
         sourceChannel: {label: 'Канал источника', value: 'sourceChannel', map: deal => deal.sourceChannelTitle},
         managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager?.fio ?? '' },
-        departmentTitle: {label: 'Отдел', value: 'departmentTitle', map: deal => deal.department.title},
+        managerDepartment: {label: 'Отдел', value: 'managerDepartment', map: deal => deal.managerDepartment ?? '' },
         hasBeenInAnalytics: {
           label: 'Была в отделе аналитики',
           value: 'hasBeenInAnalytics',

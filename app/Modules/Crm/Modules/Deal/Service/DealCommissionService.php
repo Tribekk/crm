@@ -123,7 +123,6 @@ class DealCommissionService
             DealSourceType::AGENTS_ROP,
             DealSourceType::DIRECT_ROP,
             DealSourceType::RECOMMENDATIONS_ROP,
-            DealSourceType::TS_ROP,
         ])) {
             Log::debug($debug . "- [Если источник: любой из РОП] - ДА => 25%");
             return false;
@@ -255,7 +254,6 @@ class DealCommissionService
             DealSourceType::AGENTS_ROP,
             DealSourceType::DIRECT_ROP,
             DealSourceType::RECOMMENDATIONS_ROP,
-            DealSourceType::TS_ROP,
         ])) {
             return $income * (self::LEADER_INCREASED_PERCENT / 100);
         }

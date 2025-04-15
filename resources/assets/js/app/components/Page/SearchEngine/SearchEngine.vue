@@ -23,21 +23,23 @@
         </button>
       </div>
       <template v-for="item in companies">
-        <div class="flex items-center">
+        <div>
           <div @click="toCompany(item)">
             <search-engine-item
               class="cursor-pointer"
               :value="item"
             />
           </div>
-          <button
-            v-if="hasCrmBoards"
-            @click="createDeal(item)"
-            class="btn btn-sm ml-2"
-            v-tooltip='`Создать сделку для "${item.title}"`'
-          >
-            создать сделку
-          </button>
+          <div class="text-right">
+            <button
+              v-if="hasCrmBoards"
+              @click="createDeal(item)"
+              class="btn btn-sm ml-2"
+              v-tooltip='`Создать сделку для "${item.title}"`'
+            >
+              создать сделку
+            </button>
+          </div>
         </div>
       </template>
       <div v-if="companies.length > 0" class="text-right">

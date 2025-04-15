@@ -1,24 +1,33 @@
 <template>
-  <div class="search-engine-item flex items-start gap-2 p-2">
-    <div class="badge badge-info">
-      {{ value.type | typeFilter }}
+  <div class="search-engine-item p-2">
+    <div class="flex items-center justify-space-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="badge badge-info">
+          {{ value.type | typeFilter }}
+        </div>
+        <div class="text-sm text-gray-400 nowrap">
+          {{ value.created_at | dateTimeFilterAwesome }}
+        </div>
+      </div>
+      <div v-if="!!value.user_fio" class="flex items-center items-start gap-2 text-sm text-gray-400">
+        <i class="pi pi-user" />
+        {{ value.user_fio }}
+      </div>
     </div>
-    <div class="font-bold white-space-nowrap">
-      {{ value.title | moreTextFilter }}
-    </div>
-    <div v-if="value.state" :class="`badge badge-color__${value.color}`">
-      {{ value.state_title }}
-    </div>
-    <div v-if="value.description" class="search-engine-item-description text-sm text-gray-400 word-break-all flex items-center gap-2">
-      {{ value.description | moreTextFilter150 }}
-    </div>
-    <div class="text-sm text-gray-200 ml-2 nowrap">
-      <i class="pi pi-calendar" />
-      {{ value.created_at | dateTimeFilterAwesome }}
-    </div>
-    <div v-if="!!value.comment" class="text-sm ml-2 nowrap flex items-center gap-2">
-      <i class="pi pi-comment" />
-      {{ value.comment | moreTextFilter }}
+    <div class="flex items-center items-start gap-2 mt-1">
+      <div class="font-bold white-space-nowrap">
+        {{ value.title | moreTextFilter }}
+      </div>
+      <div v-if="value.state" :class="`badge badge-color__${value.color}`">
+        {{ value.state_title }}
+      </div>
+      <div v-if="value.description" class="search-engine-item-description text-sm text-gray-400 word-break-all flex items-center gap-2">
+        {{ value.description | moreTextFilter150 }}
+      </div>
+      <div v-if="!!value.comment" class="text-sm ml-2 nowrap flex items-center gap-2">
+        <i class="pi pi-comment" />
+        {{ value.comment | moreTextFilter }}
+      </div>
     </div>
   </div>
 </template>

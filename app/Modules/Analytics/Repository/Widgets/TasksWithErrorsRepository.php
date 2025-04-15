@@ -2,10 +2,6 @@
 
 namespace App\Modules\Analytics\Repository\Widgets;
 
-use App\Models\User;
-use App\Modules\Analytics\Dto\FilterDTO;
-use App\Repository\User\UserRepository;
-use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 

@@ -54,8 +54,6 @@ import StatisticsActiveStatuses from "@app/modules/CRM/Desktop/Widgets/Statistic
 import StatisticsActiveSources from "@app/modules/CRM/Desktop/Widgets/StatisticsActiveSources.vue";
 import StatisticsActiveCreatedManagers from "@app/modules/CRM/Desktop/Widgets/StatisticsActiveCreatedManagers.vue";
 import StatisticsActivePaidManagers from "@app/modules/CRM/Desktop/Widgets/StatisticsActivePaidManagers.vue";
-import StatisticsTaskAnalytics from "@app/modules/CRM/Desktop/Widgets/StatisticsTaskAnalytics.vue";
-import StatisticsTaskTypes from "@app/modules/CRM/Desktop/Widgets/StatisticsTaskTypes.vue";
 import AnalystWorkload from "@app/modules/CRM/Desktop/Widgets/AnalystWorkload.vue";
 import CompletedToday from "@app/modules/CRM/Desktop/Widgets/CompletedToday.vue";
 import TasksWithErrors from "@app/modules/CRM/Desktop/Widgets/TasksWithErrors.vue";
@@ -73,8 +71,6 @@ export default {
     StatisticsActiveCreatedManagers,
     StatisticsActiveSources,
     StatisticsActiveStatuses,
-    StatisticsTaskAnalytics,
-    StatisticsTaskTypes,
     DashboardStatuses,
     AnalystWorkload,
     CompletedToday,

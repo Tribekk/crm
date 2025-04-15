@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Enums\WidgetEnum;
 use App\Models\User;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use Illuminate\Http\Request;
@@ -46,10 +47,11 @@ class AuthUserResources extends JsonResource
                 'title' => $this->position,
                 'isCurator' => $this->position->is_curator
             ],
-            'widgets' => $this->widgets->map(fn(User\UserWidget $widget) => [
-                'name' => $widget->widget,
-                'size' => $widget->size,
-            ])
+            'widgets' => $this->widgets->filter(fn (User\UserWidget $widget) => WidgetEnum::tryFrom($widget->widget))
+                ->map(fn(User\UserWidget $widget) => [
+                    'name' => $widget->widget,
+                    'size' => $widget->size,
+                ])
         ];
         $data['role'] = $this->getRoleNames();
         $data['permissions'] = $this->getAllPermissions()->pluck('name');

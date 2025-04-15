@@ -124,8 +124,6 @@ class WidgetEnum extends AbstractEnum {
   static STATISTICS_ACTIVE_SOURCES = new WidgetEnum('statisticsActiveSources', 'Источники сделок (клиенты в активной работе)');
   static STATISTICS_ACTIVE_CREATED_MANAGERS = new WidgetEnum('statisticsActiveCreatedManagers', 'Сделки по менеджерам (клиенты в активной работе)');
   static STATISTICS_ACTIVE_PAID_MANAGERS = new WidgetEnum('statisticsActivePaidManagers', 'Продажи по менеджерам (клиенты в активной работе)');
-  static STATISTICS_TASK_ANALYTICS = new WidgetEnum('statisticsTaskAnalytics', 'Задачи аналитиков');
-  static STATISTICS_TASK_TYPES = new WidgetEnum('statisticsTaskTypes', 'Задачи аналитиков (типы)');
   static ANALYST_WORKLOAD = new WidgetEnum('analystWorkload', 'Нагрузка аналитиков');
   static COMPLETED_TODAY = new WidgetEnum('completedToday', 'Выполнено за сегодняшний день');
   static TASKS_WITH_ERRORS = new WidgetEnum('tasksWithErrors', 'Задачи с ошибками');

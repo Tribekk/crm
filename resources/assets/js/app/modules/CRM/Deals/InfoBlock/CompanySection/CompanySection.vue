@@ -4,7 +4,6 @@
     <bank-account-company-section />
     <director-company-section />
     <founders-company-section />
-    <contacts-company-section />
   </div>
 </template>
 <script>
@@ -12,7 +11,7 @@ import {mapGetters, mapMutations} from "vuex";
 import MainCompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/MainCompanySection.vue";
 import BankAccountCompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/BankAccountCompanySection.vue";
 import DirectorCompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/DirectorCompanySection.vue";
-import ContactsCompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/ContactsCompanySection.vue";
+import ContactsCompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanyContactsSection.vue";
 import FoundersCompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/FoundersCompanySection.vue";
 
 export default {

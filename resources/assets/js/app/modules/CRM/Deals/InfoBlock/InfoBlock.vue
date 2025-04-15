@@ -100,7 +100,6 @@ import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import {handleRequestException} from "@app/util/helper";
-import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection.vue";
 import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
@@ -127,7 +126,6 @@ export default {
     FilesSection,
     MainSection,
     YoInputDropDownV2,
-    ContactValues,
     YoGroupedSelect,
     YoSelect
   },

@@ -143,11 +143,9 @@
 <script>
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import {dateTimeFilter, priceFilter} from "@/js/api/filters/filters";
-import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import {
-  CompanySourceType, DealClientType,
   DealProductType
 } from "@app/modules/CRM/Enum/EnumList";
 import ApiListService from "@/js/api/List/ListService";
@@ -161,7 +159,6 @@ export default {
     KppInput,
     YoDatePicker,
     YoSelect,
-    ContactValues,
   },
   filters: {
     priceFilter,

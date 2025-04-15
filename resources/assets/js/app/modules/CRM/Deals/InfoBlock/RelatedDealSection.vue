@@ -51,14 +51,10 @@
 <script>
 import {mapActions, mapGetters} from "vuex";
 import {dateFormat, humanPriceStringFilter, moreTextFilter, priceFilter} from "@/js/api/filters/filters";
-import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "RelatedDealSection",
-  components: {
-    ContactValues,
-  },
   filters: {
     priceFilter,
     humanPriceStringFilter,

@@ -16,7 +16,7 @@ use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddCommentRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\ChangeStateRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealListRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DeleteAttachmentsRequest;
-use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\SaveDealRequest;
+use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\UpdateDealRequest;
 use App\Modules\Crm\Modules\Deal\Http\Resources\AttachmentResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealCallCollectionResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealFullResource;
@@ -112,16 +112,16 @@ class DealController extends Controller
         return ApiResponse::success(new DealFullResource($deal));
     }
 
-    public function createDeal(SaveDealRequest $request, DealService $dealService): JsonResponse
+    public function createDeal(UpdateDealRequest $request, DealService $dealService): JsonResponse
     {
         $deal = $dealService->create($request->toSaveDealDto());
         return ApiResponse::success(new DealFullResource($deal));
     }
 
     public function updateDeal(
-        CrmDeal $deal,
-        SaveDealRequest $request,
-        DealService $dealService
+        CrmDeal           $deal,
+        UpdateDealRequest $request,
+        DealService       $dealService
     ): JsonResponse
     {
         $deal = $dealService->update($deal, $request->toSaveDealDto());

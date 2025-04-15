@@ -42,7 +42,7 @@ use Illuminate\Validation\Rule;
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */
-class SaveDealRequest extends FormRequest
+class UpdateDealRequest extends FormRequest
 {
     public function rules(): array
     {
@@ -146,6 +146,12 @@ class SaveDealRequest extends FormRequest
             'agents.*.commission' => ['nullable', 'numeric'],
             'agents.*.payment_status' => ['nullable', 'string', Rule::in(DealAgentPaymentStatus::plain())],
             'agents.*.removable' => ['nullable', 'boolean'],
+            'agents.*.contacts' => ['nullable', 'array'],
+            'agents.*.contacts.*.id' => ['nullable', 'string'],
+            'agents.*.contacts.*.fio' => ['nullable', 'string'],
+            'agents.*.contacts.*.email' => ['nullable', 'string'],
+            'agents.*.contacts.*.phone' => ['nullable', 'string'],
+            'agents.*.contacts.*.removable' => ['nullable', 'boolean'],
             'organizationId' => ['nullable', 'string'],
         ];
     }

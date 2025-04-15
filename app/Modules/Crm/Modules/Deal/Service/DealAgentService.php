@@ -2,27 +2,36 @@
 
 namespace App\Modules\Crm\Modules\Deal\Service;
 
+use App\Http\Dto\Contact\ContactDto;
+use App\Models\Agent;
+use App\Models\Contact;
+use App\Models\User;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealAgent;
+use App\Repository\Contact\ContactRepository;
 
-class DealAgentService
+readonly class DealAgentService
 {
     public function __construct(
-        private readonly CrmDeal $deal
+        private CrmDeal $deal
     )
     {
     }
 
     /**
      * @param array $items
+     * @param User  $user
      *
      * @return void
      */
-    public function sync(array $items): void
+    public function sync(array $items, User $user): void
     {
         collect($items)
             ->filter(fn($item) => !empty($item['agent_id']) && !($item['removable'] ?? false))
-            ->each(fn($item) => $this->updateOrCreate($item));
+            ->each(function($item) use ($user) {
+                $this->updateOrCreate($item);
+                $this->contactsSync($item, $user);
+            });
         $removable = collect($items)
             ->filter(fn($item) => !empty($item['id']) && ($item['removable'] ?? false))
             ->pluck('id');
@@ -45,5 +54,30 @@ class DealAgentService
             'commission' => $data['commission'],
             'payment_status' => $data['payment_status'],
         ]);
+    }
+
+    /**
+     * @param array $data
+     * @param User  $user
+     *
+     * @return void
+     */
+    private function contactsSync(array $data, User $user): void
+    {
+        $contacts = collect($data['contacts'])->map(function ($contact) use ($user) {
+            $dto = new ContactDto();
+            $dto->id = $contact['id'] ?? null;
+            $dto->fio = $contact['fio'] ?? null;
+            $dto->phone = $contact['phone'] ?? null;
+            $dto->email = $contact['email'] ?? null;
+            $dto->ownerId = $user->id;
+            $dto->removable = $contact['removable'] ?? false;
+            return $dto;
+        });
+        if ($contacts->isEmpty()) {
+            return;
+        }
+        $contactRepository = new ContactRepository(new Contact());
+        $contactRepository->sync(Agent::class, $data['agent_id'], $contacts, $user);
     }
 }

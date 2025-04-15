@@ -36,6 +36,7 @@ class AgentContactResources extends JsonResource
             'fio' => $this->contact->fio,
             'phone' => $this->contact->phone,
             'email' => $this->contact->email,
+            'ownerId' => $this->contact->owner_id,
         ];
     }
 

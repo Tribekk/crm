@@ -212,8 +212,8 @@ readonly class DealService
      */
     private function performUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
+        $user = User::find($dto->currentUser->id);
         if ($dto->company) {
-            $user = User::find($dto->currentUser->id);
             $company = $this->companyService->updateOrCreate($dto->company, $user);
         }
 
@@ -248,7 +248,7 @@ readonly class DealService
         $deal = $this->beneficiaryUpdate($deal, $dto);
         $deal->save();
 
-        (new DealAgentService($deal))->sync($dto->agents);
+        (new DealAgentService($deal))->sync($dto->agents, $user);
         (new DealCommissionService($deal))->calculate($dto->commission);
 
         $deal->refresh();

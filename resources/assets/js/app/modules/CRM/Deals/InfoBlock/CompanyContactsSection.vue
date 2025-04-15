@@ -2,7 +2,7 @@
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
-        Контакты
+        Контакты клиента
         <span v-if="isEditable" v-tooltip="{content:'Создать новый контакт'}" class="pointer" @click="addContact">
           <i class="pi pi-plus-circle text-lg mr-2"/>
         </span>
@@ -26,7 +26,7 @@
         <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
           <yo-input v-model="contact.email" type="email" :disabled="!isEditable|| !!contact.removable"/>
         </div>
-        <div v-if="isEditable" class="col-span-3 text-right">
+        <div v-if="isEditable" class="col-span-3 text-right text-sm">
           <button v-if="!!contact.removable" class="btn-light text-warning cursor-pointer" @click="restoreContact(index)">
             восстановить контакт
           </button>
@@ -34,20 +34,15 @@
             удалить контакт
           </button>
         </div>
-        <hr v-if="index !== (deal.company.entity.contacts.length - 1)" class="col-span-3 my-3">
       </template>
     </div>
   </div>
 </template>
 <script>
 import {mapGetters, mapMutations} from "vuex";
-import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 
 export default {
-  name: "ContactsCompanySection",
-  components: {
-    ContactValues,
-  },
+  name: "CompanyContactsSection",
   computed: {
     ...mapGetters({
       deal: 'deal/deal',

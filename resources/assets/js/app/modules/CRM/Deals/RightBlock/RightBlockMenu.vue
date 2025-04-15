@@ -1,7 +1,13 @@
 <template>
   <div class="flex flex-wrap gap-1 right-block-menu p-4 pr-16">
-    <button class="btn btn-sm" :class="{'btn-primary': section === 'main'}" @click="select('main')">
+    <button class="btn btn-sm block-menu-item" :class="{'btn-primary': section === 'main'}" @click="select('main')">
       История сделки
+    </button>
+    <button class="btn btn-sm block-menu-item" :class="{'btn-primary': section === 'tasks'}" @click="select('tasks')">
+      Задачи
+      <div v-if="taskCount !== 0" class="text-sm badge badge-circle counter badge-primary-2">
+        {{ taskCount > 99 ? '99+' : taskCount }}
+      </div>
     </button>
     <button
       v-for="mail in dealMails"
@@ -10,10 +16,7 @@
       :class="{'pr-4': mail.items.length !== 0, 'btn-primary': section === mail.email }"
     >
       {{ mail.email }}
-      <div
-        v-if="mail.items.length !== 0"
-        class="text-sm badge badge-circle counter badge-primary-2"
-      >
+      <div v-if="mail.items.length !== 0" class="text-sm badge badge-circle counter badge-primary-2">
         {{ mail.items.length > 99 ? '99+' : mail.items.length }}
       </div>
     </button>
@@ -44,6 +47,9 @@ export default {
       dealMails: 'deal/dealMails',
       dealCalls: 'deal/dealCalls',
     }),
+    taskCount() {
+      return this.deal.taskCount
+    },
   },
   data() {
     return {
@@ -68,5 +74,6 @@ export default {
   position: absolute;
   top: -12px;
   right: -12px;
+  z-index: 11;
 }
 </style>

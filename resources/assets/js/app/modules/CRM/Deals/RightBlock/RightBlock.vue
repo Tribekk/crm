@@ -5,7 +5,7 @@
       <div class="flex-grow-1 gap-3 flex flex-col">
         <div v-for="record in history" class="flex gap-3 flex-col">
           <comment-event v-if="record.event === 'comment'" :record="record"/>
-          <task-log v-else-if="record.event === 'task-log-record'" :record="record"/>
+          <!--task-log v-else-if="record.event === 'task-log-record'" :record="record"/-->
           <bid-created-event v-else-if="record.event === 'bid-created'" :record="record"/>
           <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record"/>
           <event v-else :record="record"/>
@@ -90,13 +90,9 @@
         </template>
       </div>
     </template>
-    <template v-else-if="isCurrentSectionMail">
-      <right-block-mail v-model="currentSection" />
-    </template>
-    <template v-else>
-      <right-block-call v-model="currentSection" />
-    </template>
-    {{ isCurrentSectionMail }}
+    <right-block-task v-else-if="currentSection === 'tasks'" />
+    <right-block-mail v-else-if="isCurrentSectionMail" v-model="currentSection" />
+    <right-block-call v-else v-model="currentSection" />
   </div>
 </template>
 <script>
@@ -107,7 +103,7 @@ import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import TaskLog from "@app/modules/CRM/Deals/RightBlock/Main/Task/TaskLog.vue";
+import TaskLog from "@app/modules/CRM/Deals/RightBlock/Task/TaskLog.vue";
 import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/BidCreatedEvent.vue";
 import CommentEvent from "@app/modules/CRM/Deals/RightBlock/Main/Comment/CommentEvent.vue";
 import Event from "@app/modules/CRM/Deals/RightBlock/Main/Event.vue";
@@ -117,10 +113,12 @@ import RightBlockMail from "@app/modules/CRM/Deals/RightBlock/Mail/RightBlockMai
 import UserSelect from "@/js/api/components/UserSelect.vue";
 import ApiUserService from "@/js/api/UserService";
 import RightBlockCall from "@app/modules/CRM/Deals/RightBlock/Call/RightBlockCall.vue";
+import RightBlockTask from "@app/modules/CRM/Deals/RightBlock/Task/RightBlockTask.vue";
 
 export default {
   name: "RightBlock",
   components: {
+    RightBlockTask,
     RightBlockCall,
     UserSelect,
     RightBlockMail,

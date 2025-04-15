@@ -61,6 +61,8 @@ class DealFullResource extends JsonResource
             'customerType' => $this->deal->customer_type,
             'customer' => EntityFullResource::make($this->deal->customer ?? new CrmEntity()),
             'taskCount' => $this->deal->tasks->count(),
+            'mailCount' => $this->deal->mails->count(),
+            'callCount' => $this->deal->calls->count(),
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

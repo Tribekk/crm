@@ -3,35 +3,43 @@
     <button class="btn btn-sm block-menu-item" :class="{'btn-primary': section === 'main'}" @click="select('main')">
       История сделки
     </button>
-    <button class="btn btn-sm block-menu-item" :class="{'btn-primary': section === 'tasks'}" @click="select('tasks')">
+    <button
+      class="btn btn-sm block-menu-item"
+      :class="{
+        'btn-primary': section === 'tasks',
+        'mr-3': taskCount !== 0,
+      }"
+      @click="select('tasks')"
+    >
       Задачи
       <div v-if="taskCount !== 0" class="text-sm badge badge-circle counter badge-primary-2">
         {{ taskCount > 99 ? '99+' : taskCount }}
       </div>
     </button>
     <button
-      v-for="mail in dealMails"
-      @click="select(mail.email)"
       class="btn btn-sm block-menu-item"
-      :class="{'pr-4': mail.items.length !== 0, 'btn-primary': section === mail.email }"
+      :class="{
+        'btn-primary': section === 'mails',
+        'mr-3': mailCount !== 0,
+      }"
+      @click="select('mails')"
     >
-      {{ mail.email }}
-      <div v-if="mail.items.length !== 0" class="text-sm badge badge-circle counter badge-primary-2">
-        {{ mail.items.length > 99 ? '99+' : mail.items.length }}
+      Email
+      <div v-if="mailCount !== 0" class="text-sm badge badge-circle counter badge-primary-2">
+        {{ mailCount > 99 ? '99+' : mailCount }}
       </div>
     </button>
     <button
-      v-for="call in dealCalls"
-      @click="select(call.phone)"
       class="btn btn-sm block-menu-item"
-      :class="{'pr-4': call.items.length !== 0, 'btn-primary': section === call.phone }"
+      :class="{
+        'btn-primary': section === 'calls',
+        'mr-3': callCount !== 0,
+      }"
+      @click="select('calls')"
     >
-      {{ call.phone }}
-      <div
-        v-if="call.items.length !== 0"
-        class="text-sm badge badge-circle counter badge-primary-2"
-      >
-        {{ call.items.length > 99 ? '99+' : call.items.length }}
+      Звонки
+      <div v-if="callCount !== 0" class="text-sm badge badge-circle counter badge-primary-2">
+        {{ callCount > 99 ? '99+' : callCount }}
       </div>
     </button>
   </div>
@@ -44,11 +52,15 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
-      dealMails: 'deal/dealMails',
-      dealCalls: 'deal/dealCalls',
     }),
     taskCount() {
-      return this.deal.taskCount
+      return this.deal.taskCount ?? 0
+    },
+    mailCount() {
+      return this.deal.mailCount ?? 0
+    },
+    callCount() {
+      return this.deal.callCount ?? 0
     },
   },
   data() {

@@ -91,8 +91,8 @@
       </div>
     </template>
     <right-block-task v-else-if="currentSection === 'tasks'" />
-    <right-block-mail v-else-if="isCurrentSectionMail" v-model="currentSection" />
-    <right-block-call v-else v-model="currentSection" />
+    <right-block-mail v-else-if="currentSection === 'mails'" />
+    <right-block-call v-else-if="currentSection === 'calls'" />
   </div>
 </template>
 <script>
@@ -144,9 +144,6 @@ export default {
       dealMails: 'deal/dealMails',
       dealCalls: 'deal/dealCalls',
     }),
-    isCurrentSectionMail() {
-      return !!this.dealMails.find(item => item.email === this.currentSection)
-    },
     isCommentingDisabled() {
       return !this.deal.id;
     },

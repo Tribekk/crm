@@ -88,6 +88,8 @@ use Illuminate\Support\Collection;
  * @property-read CrmEntity                             $beneficiary
  * @property-read CrmEntity                             $customer
  * @property-read Collection<CrmDealAccountingDocument> $accountingDocuments
+ * @property-read Collection<CrmDealMail>               $mails                  Электронные письма
+ * @property-read Collection<CrmDealSipuni>             $calls                  Звонки
  */
 class CrmDeal extends Model implements EventableInterface
 {
@@ -191,6 +193,16 @@ class CrmDeal extends Model implements EventableInterface
     public function accountingDocuments(): HasMany
     {
         return $this->hasMany(CrmDealAccountingDocument::class, 'crm_deal_id')->orderBy('created_at');
+    }
+
+    public function mails(): HasMany
+    {
+        return $this->hasMany(CrmDealMail::class, 'crm_deal_id')->orderBy('created_at');
+    }
+
+    public function calls(): HasMany
+    {
+        return $this->hasMany(CrmDealSipuni::class, 'crm_deal_id')->orderBy('created_at');
     }
 
     public function customer(): HasOne

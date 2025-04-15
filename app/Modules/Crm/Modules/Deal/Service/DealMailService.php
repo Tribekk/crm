@@ -52,12 +52,10 @@ readonly class DealMailService
 
     private function getEmails($deal, User $user): Collection
     {
-        $emails = collect([$deal->company->entity->contact_email ?? null]);
-        if ($deal->company ?? null) {
-            $emails = $emails->merge(
-                $deal->company->entity->getAllowedContacts($user)->pluck('email')
-            );
+        if (!$deal->company) {
+            return new Collection();
         }
+        $emails = $deal->company->entity->getAllowedContacts($user)->pluck('email');
         return $emails->filter(fn($item) => !empty($item) && preg_match('/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/', $item));
     }
 }

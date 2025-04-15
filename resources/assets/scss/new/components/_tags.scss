@@ -52,7 +52,7 @@
   &_bg-danger {
     border: none;
     background-color: rgb(var(--color-danger) / var(--yo-bg-opacity));
-    color: rgb(var(--text-primary));
+    color: rgb(var(--text-white));
 
     &:hover {
       background-color: rgb(var(--color-primary) / .8);

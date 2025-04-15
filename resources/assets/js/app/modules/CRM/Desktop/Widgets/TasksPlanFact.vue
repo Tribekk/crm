@@ -20,7 +20,9 @@
             <td>{{ curator.fio }}</td>
             <td v-tooltip="getEstimateTooltip(curator.estimate)">{{ curator.estimate_in_hours | numberFilter }}</td>
             <td v-tooltip="getEstimateTooltip(curator.counted)">{{ curator.counted_in_hours | numberFilter }}</td>
-            <td>{{ curator.percent | numberFilter }}%</td>
+            <td :class="{'bg-danger': curator.percent > 10}">
+              {{ curator.percent | numberFilter }}%
+            </td>
             <td></td>
           </tr>
           <tr v-for="user in curator.persons">
@@ -47,7 +49,9 @@
             <td v-tooltip="getEstimateTooltip(user.counted)">
               {{ user.counted_in_hours | numberFilter }}
             </td>
-            <td>{{ user.percent | numberFilter }}%</td>
+            <td :class="{'bg-danger': user.percent > 10}">
+              {{ user.percent | numberFilter }}%
+            </td>
             <td class="text-right">
               <router-link
                 :to="showDeals(user, curator)"

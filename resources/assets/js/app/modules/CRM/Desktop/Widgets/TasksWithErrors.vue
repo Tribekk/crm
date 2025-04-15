@@ -20,7 +20,14 @@
             <td>{{ curator.fio }}</td>
             <td>{{ curator.count | numberFilter }}</td>
             <td>{{ curator.with_errors_count | numberFilter }}</td>
-            <td>{{ curator.percent | numberFilter }}%</td>
+            <td :class="{'bg-danger': curator.with_errors_count !== 0 && curator.percent < 90}">
+              <span v-if="curator.with_errors_count !== 0">
+                {{ curator.percent | numberFilter }}%
+              </span>
+              <span v-else>
+                -
+              </span>
+            </td>
             <td></td>
           </tr>
           <tr v-for="user in curator.persons">
@@ -54,7 +61,14 @@
                 {{ user.with_errors_count | numberFilter }}
               </router-link>
             </td>
-            <td>{{ user.percent | numberFilter }}%</td>
+            <td :class="{'bg-danger': user.with_errors_count !== 0 && user.percent < 90}">
+              <span v-if="user.with_errors_count !== 0">
+                {{ user.percent | numberFilter }}%
+              </span>
+              <span v-else>
+                -
+              </span>
+            </td>
             <td class="text-right">
               <router-link
                 :to="showDeals(user, curator)"

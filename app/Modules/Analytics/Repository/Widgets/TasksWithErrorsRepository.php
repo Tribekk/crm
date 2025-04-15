@@ -52,7 +52,7 @@ class TasksWithErrorsRepository extends AbstractTasksRepository
                 CASE
                     WHEN stat.count IS NULL THEN 0
                     WHEN stat.count = 0 THEN 0
-                    ELSE ROUND((stat_with_errors.count::numeric / stat.count::numeric) * 100, 2)
+                    ELSE ROUND(((stat.count::numeric - stat_with_errors.count::numeric) / stat.count::numeric) * 100, 2)
                 END as percent
             FROM users
             JOIN users as curators ON curators.id = users.curator_id
@@ -74,7 +74,7 @@ class TasksWithErrorsRepository extends AbstractTasksRepository
         return array_merge($curator, [
             'count' => $count,
             'with_errors_count' => $withErrorsCount,
-            'percent' => empty($count) ? 0 : round(($withErrorsCount / $count) * 100),
+            'percent' => empty($count) ? 0 : round((($count - $withErrorsCount) / $count) * 100),
         ]);
     }
 }

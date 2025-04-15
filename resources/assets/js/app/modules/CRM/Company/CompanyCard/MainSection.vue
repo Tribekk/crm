@@ -221,7 +221,6 @@
 import {mapGetters, mapMutations} from "vuex";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
-import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import {isIp} from "@app/util/helper";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
@@ -233,7 +232,7 @@ import {whatsapp, mailto} from "@/js/api/filters/filters";
 
 export default {
   name: "MainSection",
-  components: {UserSelect, YoGroupedSelect, YoSelect, ContactValues},
+  components: {UserSelect, YoGroupedSelect, YoSelect},
   data() {
     return {
       companies: [],

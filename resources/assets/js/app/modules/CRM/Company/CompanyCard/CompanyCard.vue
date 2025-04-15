@@ -113,7 +113,6 @@
   </div>
 </template>
 <script>
-import ContactValues from "@app/modules/CRM/Deals/InfoBlock/ContactValues/ContactValues.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
@@ -137,8 +136,7 @@ export default {
     StatisticsSection,
     AccountingDocumentsSection,
     YoSelect,
-    YoGroupedSelect,
-    ContactValues
+    YoGroupedSelect
   },
   data() {
     return {

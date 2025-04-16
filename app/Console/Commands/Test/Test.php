@@ -30,10 +30,10 @@ class Test extends Command
             ->get();
         $count = $tasks->count();
         foreach ($tasks as $i => $task) {
+            $amoCrmTask = $source->getTask($task->amo_crm_id);
             if (empty($amoCrmTask->id ?? null)) {
                 continue;
             }
-            $amoCrmTask = $source->getTask($task->amo_crm_id);
             $updatedAt = $amoCrmTask->updated_at ?? $amoCrmTask->created_at ?? null;
             if (empty($updatedAt)) {
                 $this->warn($amoCrmTask->id);

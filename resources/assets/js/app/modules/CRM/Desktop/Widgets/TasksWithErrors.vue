@@ -8,17 +8,13 @@
         <thead>
         <tr>
           <td>ФИО куратора/аналитика</td>
-          <td>Кол-во задач, шт.</td>
-          <td>Кол-во задач с ошибкой, шт.</td>
-          <td>%</td>
+          <td>% без ошибок</td>
         </tr>
         </thead>
         <tbody>
         <template v-for="curator in data">
           <tr class="font-bold">
             <td>{{ curator.fio }}</td>
-            <td>{{ curator.count | numberFilter }}</td>
-            <td>{{ curator.with_errors_count | numberFilter }}</td>
             <td :class="{'bg-danger': curator.with_errors_count !== 0 && curator.percent < 90}">
               <span v-if="curator.with_errors_count !== 0">
                 {{ curator.percent | numberFilter }}%
@@ -27,17 +23,10 @@
                 -
               </span>
             </td>
-            <td></td>
           </tr>
           <tr v-for="user in curator.persons">
             <td>
               {{ user.fio }}
-            </td>
-            <td>
-              {{ user.count | numberFilter }}
-            </td>
-            <td>
-              {{ user.with_errors_count | numberFilter }}
             </td>
             <td :class="{'bg-danger': user.with_errors_count !== 0 && user.percent < 90}">
               <span v-if="user.with_errors_count !== 0">

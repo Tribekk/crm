@@ -31,7 +31,11 @@ class Test extends Command
         $count = $tasks->count();
         foreach ($tasks as $i => $task) {
             $amoCrmTask = $source->getTask($task->amo_crm_id);
-            $task->finish_date = Carbon::createFromTimestamp($amoCrmTask->updated_at, 'Europe/Moscow');
+            $updatedAt = $amoCrmTask->updated_at ?? $amoCrmTask->created_at;
+            if (empty($updatedAt)) {
+                continue;
+            }
+            $task->finish_date = Carbon::createFromTimestamp($updatedAt, 'Europe/Moscow');
             $task->save();
             $this->line(($i + 1) . " / " . $count);
         }

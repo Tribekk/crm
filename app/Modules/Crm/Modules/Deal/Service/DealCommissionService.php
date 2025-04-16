@@ -152,7 +152,6 @@ class DealCommissionService
                 DealSourceType::DIRECT,
                 DealSourceType::RECOMMENDATIONS,
                 DealSourceType::COLD_DIAL,
-                DealSourceType::TS,
                 DealSourceType::ENTRY_22,
             ]) && empty($this->commission->agents_commission)) {
             Log::debug($debug . "- [Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии, что не было выплат агенту] - ДА => 30%");

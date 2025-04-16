@@ -83,7 +83,7 @@ class AmoCrmMapper
             'Вход' => DealSourceType::ENTRY,
             'Холодный обзвон' => DealSourceType::COLD_DIAL,
             'Рекомендация' => DealSourceType::RECOMMENDATIONS,
-            'ТС' => DealSourceType::TS,
+            'ТС' => DealSourceType::AGENTS,
             default => null
         };
     }

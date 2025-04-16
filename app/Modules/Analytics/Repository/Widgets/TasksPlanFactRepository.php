@@ -24,31 +24,37 @@ class TasksPlanFactRepository extends AbstractTasksRepository
                 SELECT responsible_id,
                        responsible_curator_id,
                        SUM(tasks.estimate_in_minutes) * 60 as estimate,
-                       SUM(task_times.counted) as counted
+                       SUM(task_times.counted) as lead_time
                 FROM tasks
+                JOIN users ON users.id = tasks.responsible_id
+                JOIN positions ON positions.id = users.position_id
                 LEFT JOIN task_times ON task_times.task_id = tasks.id
                 WHERE tasks.finish_date >= :from
                   AND tasks.finish_date <= :to
                   AND tasks.status = 'FINISHED'
+                  AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+                  AND users.is_blocked = FALSE
+                  AND positions.is_analyst = TRUE
                 GROUP BY responsible_id, responsible_curator_id
             )
             SELECT
                 users.id as id,
                 users.fio as fio,
                 users.curator_id as curator_id,
+                curators.id as curator_id,
                 curators.fio as curator_fio,
                 CASE WHEN stat.estimate IS NULL THEN 0 ELSE stat.estimate END as estimate,
                 CASE WHEN stat.estimate IS NULL THEN 0 ELSE ROUND(stat.estimate::numeric / (60 * 60), 0) END as estimate_in_hours,
-                CASE WHEN stat.counted IS NULL THEN 0 ELSE stat.counted END as counted,
-                CASE WHEN stat.counted IS NULL THEN 0 ELSE ROUND(stat.counted::numeric / (60 * 60), 0) END as counted_in_hours,
+                CASE WHEN stat.lead_time IS NULL THEN 0 ELSE stat.lead_time END as counted,
+                CASE WHEN stat.lead_time IS NULL THEN 0 ELSE ROUND(stat.lead_time::numeric / (60 * 60), 0) END as counted_in_hours,
                 CASE
-                    WHEN stat.counted IS NULL THEN 0
-                    WHEN stat.counted = 0 THEN 0
-                    ELSE ROUND(100 - ((stat.estimate::numeric / stat.counted::numeric) * 100), 2)
+                    WHEN stat.estimate IS NULL THEN 0
+                    WHEN stat.estimate = 0 THEN 0
+                    ELSE ROUND(((stat.lead_time::numeric / stat.estimate::numeric) * 100) - 100, 2)
                 END as percent
             FROM users
-            JOIN users as curators ON curators.id = users.curator_id
-            LEFT JOIN stat ON stat.responsible_id = users.id AND stat.responsible_curator_id = users.curator_id";
+            JOIN stat ON stat.responsible_id = users.id
+            LEFT JOIN users as curators ON curators.id = stat.responsible_curator_id";
 
         return $this->prepare(
             DB::select($select, [

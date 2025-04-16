@@ -8,21 +8,16 @@
         <thead>
         <tr>
           <td>ФИО куратора/аналитика</td>
-          <td>Оценка, ч</td>
-          <td>Время выполнения, ч</td>
-          <td>%</td>
+          <td>% отклонения</td>
         </tr>
         </thead>
         <tbody>
         <template v-for="curator in data">
           <tr class="font-bold">
             <td>{{ curator.fio }}</td>
-            <td v-tooltip="getEstimateTooltip(curator.estimate)">{{ curator.estimate_in_hours | numberFilter }}</td>
-            <td v-tooltip="getEstimateTooltip(curator.counted)">{{ curator.counted_in_hours | numberFilter }}</td>
             <td :class="{'bg-danger': curator.percent > 10}">
               {{ curator.percent | numberFilter }}%
             </td>
-            <td></td>
           </tr>
           <tr v-for="user in curator.persons">
             <td>

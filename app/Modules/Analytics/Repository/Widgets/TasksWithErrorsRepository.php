@@ -41,7 +41,7 @@ class TasksWithErrorsRepository extends AbstractTasksRepository
             SELECT
                 users.id as id,
                 users.fio as fio,
-                users.curator_id as curator_id,
+                curators.id as curator_id,
                 curators.fio as curator_fio,
                 CASE WHEN stat.count IS NULL THEN 0 ELSE stat.count END as count,
                 CASE WHEN stat_with_errors.count IS NULL THEN 0 ELSE stat_with_errors.count END as with_errors_count,
@@ -51,9 +51,9 @@ class TasksWithErrorsRepository extends AbstractTasksRepository
                     ELSE ROUND(((stat.count::numeric - stat_with_errors.count::numeric) / stat.count::numeric) * 100, 2)
                 END as percent
             FROM users
-            JOIN users as curators ON curators.id = users.curator_id
-            LEFT JOIN stat_with_errors ON stat_with_errors.responsible_id = users.id AND stat_with_errors.responsible_curator_id = users.curator_id
-            LEFT JOIN stat ON stat.responsible_id = users.id AND stat.responsible_curator_id = users.curator_id";
+            JOIN stat_with_errors ON stat_with_errors.responsible_id = users.id
+            JOIN stat ON stat.responsible_id = users.id
+            LEFT JOIN users as curators ON curators.id = stat.responsible_curator_id";
 
         return $this->prepare(
             DB::select($select, [

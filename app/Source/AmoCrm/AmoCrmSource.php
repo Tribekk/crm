@@ -342,7 +342,21 @@ class AmoCrmSource
     }
 
     /**
-     * Получить лиды
+     * Получить задачу
+     *
+     * @param int $id
+     *
+     * @return mixed
+     */
+    public function getTask(int $id): mixed
+    {
+        return $this->sendGetRequests(
+            "/api/v4/tasks/$id"
+        );
+    }
+
+    /**
+     * Получить задачи
      *
      * @param array|null $query
      *

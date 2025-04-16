@@ -2,13 +2,11 @@
 
 namespace App\Console\Commands\Test;
 
+use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Models\TaskTime;
-use App\Modules\Tasks\Models\TaskWorkLog;
-use App\Modules\Tasks\Service\TimeSpent\TaskTimeSpentService;
+use App\Source\AmoCrm\AmoCrmSource;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class Test extends Command
 {
@@ -24,15 +22,16 @@ class Test extends Command
      */
     public function handle(): void
     {
-        $logs = DB::select("SELECT * FROM task_work_logs WHERE user_id != (SELECT responsible_id FROM tasks WHERE tasks.id = task_work_logs.task_id)");
-        foreach ($logs as $log) {
-            $before = TaskTime::where('task_id', $log->task_id)->first();
-            TaskWorkLog::find($log->id)->delete();
-            $after = (new TaskTimeSpentService(Task::find($log->task_id)))->calculate()->get();
-            Log::debug("TASK " . $log->task_id . ' RECALCULATE' . PHP_EOL, [
-                'before' => $before,
-                'after' => $after
-            ]);
+        $source = new AmoCrmSource();
+        $tasks = Task::whereNull('finish_date')
+            ->where('status', TaskStatus::FINISHED->value)
+            ->whereNotNull('amo_crm_id')
+            ->where('created_at', '>', '2025-04-01 00:00:00')
+            ->get();
+        foreach ($tasks as $task) {
+            $amoCrmTask = $source->getTask($task->amo_crm_id);
+            $task->finish_date = Carbon::createFromTimestamp($amoCrmTask->updated_at, 'Europe/Moscow');
+            $task->save();
         }
     }
 }

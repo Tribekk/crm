@@ -225,6 +225,7 @@ class TaskSyncService
         if (
             $task->type_id !== $dto->type_id
             || $task->responsible_date !== $dto->responsible_date
+            || $task->finish_date !== $dto->finish_date
             || $task->responsible_curator_id !== $dto->responsible_curator_id
             || $task->updated_at !== $dto->updated_at
             || $task->estimate_in_minutes !== $dto->estimate_in_minutes
@@ -240,6 +241,7 @@ class TaskSyncService
             $task->is_viewed_by_author = $dto->is_viewed_by_author;
             $task->planned_date = $dto->planned_date;
             $task->responsible_date = $dto->responsible_date;
+            $task->finish_date = $dto->finish_date;
             $task->created_at = $dto->created_at;
             $task->updated_at = $dto->updated_at;
             if (empty($task->estimate_in_minutes) && !empty($dto->estimate_in_minutes)) {
@@ -292,6 +294,7 @@ class TaskSyncService
             'is_viewed_by_author' => $dto->is_viewed_by_author,
             'planned_date' => $dto->planned_date,
             'responsible_date' => $dto->responsible_date,
+            'finish_date' => $dto->finish_date,
             'created_at' => $dto->created_at,
             'updated_at' => $dto->updated_at,
             'estimate_in_minutes' => $dto->estimate_in_minutes,
@@ -322,9 +325,9 @@ class TaskSyncService
 
     private function toDto(mixed $task): ?TaskDto
     {
-        $createdAt = $task->created_at ? Carbon::parse($task->created_at) : Carbon::now();
-        $updatedAt = $task->updated_at ? Carbon::parse($task->updated_at) : $createdAt;
-        $completeTill = $task->complete_till ? Carbon::parse($task->complete_till) : $createdAt;
+        $createdAt = $task->created_at ? Carbon::createFromTimestamp($task->created_at, 'Europe/Moscow') : Carbon::now();
+        $updatedAt = $task->updated_at ? Carbon::createFromTimestamp($task->updated_at, 'Europe/Moscow') : $createdAt;
+        $completeTill = $task->complete_till ? Carbon::createFromTimestamp($task->complete_till, 'Europe/Moscow') : $createdAt;
 
         if (empty($task->text ?? null)) {
             return null;
@@ -361,6 +364,7 @@ class TaskSyncService
         }
         if ($task->is_completed) {
             $dto->responsible_date = $createdAt;
+            $dto->finish_date = $updatedAt;
         }
 
         $updatedBy = AmoCrmSyncHelper::getOrCreateUser($task->updated_by);

@@ -23,12 +23,6 @@
             <td>
               {{ user.fio }}
             </td>
-            <td v-tooltip="getEstimateTooltip(user.estimate)">
-              {{ user.estimate_in_hours | numberFilter }}
-            </td>
-            <td v-tooltip="getEstimateTooltip(user.counted)">
-              {{ user.counted_in_hours | numberFilter }}
-            </td>
             <td :class="{'bg-danger': user.percent > 10}">
               {{ user.percent | numberFilter }}%
             </td>

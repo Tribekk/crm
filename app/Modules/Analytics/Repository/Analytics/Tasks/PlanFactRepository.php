@@ -9,7 +9,6 @@ class PlanFactRepository
 {
     protected string $select = "WITH stat as (
             SELECT tasks.responsible_id as responsible_id,
-                tasks.responsible_curator_id as curator_id,
                 COUNT(*) as count,
                 (SUM(tasks.estimate_in_minutes) * 60) AS estimate,
                 SUM(task_times.counted) AS lead_time,
@@ -24,7 +23,7 @@ class PlanFactRepository
               AND tasks.finish_date <= :to
               AND users.is_blocked = FALSE
               AND positions.is_analyst = TRUE
-            GROUP BY tasks.responsible_id, tasks.responsible_curator_id)
+            GROUP BY tasks.responsible_id)
 
         SELECT
             curators.id as curator_id,
@@ -41,7 +40,7 @@ class PlanFactRepository
         FROM users
         JOIN positions ON positions.id = users.position_id
         JOIN stat ON users.id = stat.responsible_id
-        LEFT JOIN users as curators ON curators.id = stat.curator_id
+        LEFT JOIN users as curators ON curators.id = users.curator_id
         WHERE positions.is_analyst = TRUE AND users.is_blocked = FALSE
 ";
 

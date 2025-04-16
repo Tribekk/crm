@@ -181,7 +181,7 @@ class TaskSyncService
             }
         }
         if ($task->responsible_id !== $dto->responsible_id) {
-            if (env('ADMIN_TG_ID', null)) {
+            if (env('ADMIN_TG_ID', null) && $task->status === TaskStatus::EXECUTING) {
                 TelegramSource::send(
                     env('ADMIN_TG_ID', null),
                     'AMO CRM: смена исполнителя, необходима проверка ' . $task->id . PHP_EOL

@@ -86,7 +86,7 @@ export default {
     link(query = {}) {
       return '/app/tasks?' + qs.stringify({
         ...query,
-        createdAt: `${this.from};${this.to}`,
+        finishDate: `${this.from};${this.to}`,
       });
     },
   },

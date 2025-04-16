@@ -233,6 +233,13 @@ export default {
           to: options[1] ?? null,
         }}
       }
+      if (!!query.createdAt) {
+        const options = query.createdAt.split(';');
+        this.filter = {...this.filter, createdAt: {
+          from: options[0] ?? null,
+          to: options[1] ?? null,
+        }}
+      }
       this.onChange()
     },
   },

@@ -31,17 +31,18 @@ class PlanFactRepository
             users.id as user_id,
             users.fio as user_fio,
             stat.count as count,
-            stat.estimate as estimate,
-            stat.lead_time as lead_time,
+            ROUND(stat.estimate::numeric / (60 * 60), 2) as estimate,
+            ROUND(stat.lead_time::numeric / (60 * 60), 2) as lead_time,
             stat.deviation as deviation,
             (stat.deviation / (60 * 60)) as deviation_in_hours,
-            CASE WHEN stat.estimate != 0 THEN ((stat.deviation / stat.estimate) * 100) ELSE 0 END as deviation_percent,
+            CASE WHEN stat.estimate != 0 THEN ((stat.lead_time * 100 / stat.estimate) - 100) ELSE 0 END as deviation_percent,
             CASE WHEN stat.deviation > 0 THEN true ELSE false END as is_positive
         FROM users
         JOIN positions ON positions.id = users.position_id
         JOIN stat ON users.id = stat.responsible_id
         LEFT JOIN users as curators ON curators.id = users.curator_id
         WHERE positions.is_analyst = TRUE AND users.is_blocked = FALSE
+        ORDER BY curators.fio, users.fio
 ";
 
     /**

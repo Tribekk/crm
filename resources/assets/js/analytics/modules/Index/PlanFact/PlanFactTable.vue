@@ -25,16 +25,16 @@
             {{ item.count | priceFilter }}
           </a>
         </td>
-        <td>{{ item.estimate | stopwatch }}</td>
-        <td>{{ item.lead_time | stopwatch }}</td>
+        <td>{{ item.estimate | priceFilter }}</td>
+        <td>{{ item.lead_time | priceFilter }}</td>
         <td>
           <span v-tooltip="getDeviationTooltip(item)" :class="getDeviationStyle(item)">
-            {{ item.deviation_in_hours | deviationFilter }}
+            {{ item.deviation_in_hours }}
           </span>
         </td>
         <td>
           <span v-tooltip="getDeviationTooltip(item)" :class="getDeviationStyle(item)">
-            {{ item.deviation_percent | deviationFilter }}%
+            {{ item.deviation_percent }}%
           </span>
         </td>
       </tr>
@@ -44,7 +44,7 @@
 </template>
 
 <script>
-import {priceFilter, stopwatch, timeDeviation} from "@/js/api/filters/filters";
+import {priceFilter, timeDeviation} from "@/js/api/filters/filters";
 import qs from "qs";
 
 export default {
@@ -65,7 +65,6 @@ export default {
   },
   filters: {
     priceFilter,
-    stopwatch,
     timeDeviation,
     deviationFilter(v) {
       v = Math.abs(v);
@@ -74,7 +73,7 @@ export default {
   },
   methods: {
     getDeviationStyle(item) {
-      return item.is_positive
+      return item.deviation_percent <= 10
         ? 'text-success font-bold'
         : 'text-danger font-bold';
     },

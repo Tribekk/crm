@@ -12,30 +12,30 @@ use Illuminate\Support\Facades\DB;
 class ProductionStandardHoursRepository
 {
     protected string $select = "WITH stat as (
-        SELECT tasks.responsible_id as responsible_id,
-           SUM(tasks.estimate_in_minutes) * 60 AS lead_time
-        FROM tasks
-        JOIN users ON users.id = tasks.responsible_id
-        JOIN positions ON positions.id = users.position_id
-        WHERE tasks.status = 'FINISHED'
-          AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-          AND tasks.finish_date >= :from
-          AND tasks.finish_date <= :to
-          AND users.is_blocked = FALSE
-          AND positions.is_analyst = TRUE
-        GROUP BY tasks.responsible_id)
+            SELECT tasks.responsible_id as responsible_id,
+               SUM(tasks.estimate_in_minutes) * 60 AS lead_time
+            FROM tasks
+            JOIN users ON users.id = tasks.responsible_id
+            JOIN positions ON positions.id = users.position_id
+            WHERE tasks.status = 'FINISHED'
+              AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+              AND tasks.finish_date >= :from
+              AND tasks.finish_date <= :to
+              AND users.is_blocked = FALSE
+              AND positions.is_analyst = TRUE
+            GROUP BY tasks.responsible_id)
 
-    SELECT
-        users.id as user_id,
-        curators.fio as curator_fio,
-        users.fio as user_fio,
-        stat.lead_time as lead_time
-    FROM users
-    JOIN positions ON positions.id = users.position_id
-    LEFT JOIN stat ON stat.responsible_id = users.id
-    LEFT JOIN users as curators ON curators.id = users.curator_id
-    WHERE positions.is_analyst = TRUE AND users.is_blocked = FALSE
-    ";
+        SELECT
+            users.id as user_id,
+            curators.fio as curator_fio,
+            users.fio as user_fio,
+            stat.lead_time as lead_time
+        FROM users
+        JOIN positions ON positions.id = users.position_id
+        LEFT JOIN stat ON stat.responsible_id = users.id
+        LEFT JOIN users as curators ON curators.id = users.curator_id
+        WHERE positions.is_analyst = TRUE AND users.is_blocked = FALSE
+        ORDER BY curators.fio, users.fio";
 
     /**
      * @param FilterDTO $filter

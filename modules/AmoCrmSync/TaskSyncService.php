@@ -7,27 +7,23 @@ use App\Models\User;
 use App\Modules\Crm\Enums\AmoCrmMapper;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Models\TaskCheckLog;
 use App\Modules\Tasks\Models\TaskLog;
-use App\Modules\Tasks\Models\TaskLunchLog;
-use App\Modules\Tasks\Models\TaskPauseLog;
-use App\Modules\Tasks\Models\TaskTime;
-use App\Modules\Tasks\Models\TaskWorkLog;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
+use App\Modules\Tasks\Service\PlannedDateManager;
 use App\Modules\Tasks\Service\StateManager;
-use App\Modules\Tasks\Service\TaskActionService\TaskCheckLogService;
-use App\Modules\Tasks\Service\TaskActionService\TaskLunchLogService;
-use App\Modules\Tasks\Service\TaskActionService\TaskPauseLogService;
-use App\Modules\Tasks\Service\TaskActionService\TaskWorkLogService;
 use App\Modules\Tasks\Service\TasksService;
 use App\Modules\Tasks\Service\TaskStatusService;
 use App\Source\AmoCrm\AmoCrmSource;
+use App\Source\Telegram\TelegramSource;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Modules\AmoCrmSync\Dto\TaskDto;
 use Modules\AmoCrmSync\Helper\AmoCrmSyncHelper;
@@ -185,40 +181,36 @@ class TaskSyncService
             }
         }
         if ($task->responsible_id !== $dto->responsible_id) {
+            if (env('ADMIN_TG_ID', null)) {
+                TelegramSource::send(
+                    env('ADMIN_TG_ID', null),
+                    'AMO CRM: смена исполнителя, необходима проверка ' . $task->id
+                );
+            }
+
+            $changeResponsibleDto = new ChangeResponsibleDto();
+            $changeResponsibleDto->responsibleUser = User::find($dto->responsible_id);
+            $changeResponsibleDto->userId = $dto->author_id;
+
+            DB::beginTransaction();
+            $previousResponsibleId = $task->responsible_id;
+            $task->stackEvent(new TaskResponsibleChanged($task, $changeResponsibleDto));
             TasksService::cleanTaskTimes($task);
-            $task->start_date = null;
-            $task->finish_date = null;
-            $task->save();
-            $task->responsible_id = $dto->responsible_id;
+            $repository = new TaskRepository($task);
             if ($task->status === TaskStatus::EXECUTING) {
-                Log::channel('task-sync')
-                    ->info("TASK STATUS CHANGE (RESPONSIBLE) ({$task->status->value} => READY): " . $task->id);
-                (new TaskWorkLogService(new TaskWorkLog()))->finish($task, $task->responsible_id);
-                $task->status = TaskStatus::READY;
-                $task->save();
+                $service = new TaskStatusService($repository, new StateManager($repository));
+                $service->ready($task, $changeResponsibleDto->userId);
             }
-            if ($task->status === TaskStatus::PAUSED) {
-                Log::channel('task-sync')
-                    ->info("TASK STATUS CHANGE (RESPONSIBLE) ({$task->status->value} => READY): " . $task->id);
-                (new TaskPauseLogService(new TaskPauseLog()))->finish($task, $task->responsible_id);
-                $task->status = TaskStatus::READY;
-                $task->save();
+            $repository->changeResponsible($task, $changeResponsibleDto);
+            if ($task->estimate_in_minutes) {
+                if ($task->status === TaskStatus::NEW) {
+                    $service = new TaskStatusService($repository, new StateManager($repository));
+                    $service->ready($task, $changeResponsibleDto->userId);
+                }
             }
-            if ($task->status === TaskStatus::CHECK) {
-                Log::channel('task-sync')
-                    ->info("TASK STATUS CHANGE (RESPONSIBLE) ({$task->status->value} => READY): " . $task->id);
-                (new TaskCheckLogService(new TaskCheckLog()))->finish($task, $task->responsible_id);
-                $task->status = TaskStatus::READY;
-                $task->save();
-            }
-            if ($task->status === TaskStatus::LUNCH) {
-                Log::channel('task-sync')
-                    ->info("TASK STATUS CHANGE (RESPONSIBLE) ({$task->status->value} => READY): " . $task->id);
-                (new TaskLunchLogService(new TaskLunchLog()))->finish($task, $task->responsible_id);
-                $task->status = TaskStatus::READY;
-                $task->save();
-            }
-            $task->save();
+            PlannedDateManager::recalculate($previousResponsibleId);
+            DB::commit();
+
             Log::channel('task-sync')
                 ->info("TASK RESPONSIBLE CHANGE: " . $task->id);
         }

@@ -189,7 +189,9 @@ class TaskSyncService
             }
 
             $changeResponsibleDto = new ChangeResponsibleDto();
-            $changeResponsibleDto->responsibleUser = User::find($dto->responsible_id);
+            $user = new \App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\Partials\User();
+            $user->id = $dto->responsible_id;
+            $changeResponsibleDto->responsibleUser = $user;
             $changeResponsibleDto->userId = $dto->author_id;
 
             DB::beginTransaction();

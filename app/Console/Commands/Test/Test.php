@@ -26,12 +26,14 @@ class Test extends Command
         $tasks = Task::whereNull('finish_date')
             ->where('status', TaskStatus::FINISHED->value)
             ->whereNotNull('amo_crm_id')
-            ->where('created_at', '>', '2025-04-01 00:00:00')
+            ->where('created_at', '>', '2025-03-30 00:00:00')
             ->get();
-        foreach ($tasks as $task) {
+        $count = $tasks->count();
+        foreach ($tasks as $i => $task) {
             $amoCrmTask = $source->getTask($task->amo_crm_id);
             $task->finish_date = Carbon::createFromTimestamp($amoCrmTask->updated_at, 'Europe/Moscow');
             $task->save();
+            $this->line(($i + 1) . " / " . $count);
         }
     }
 }

@@ -22,6 +22,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/plan-fact/report', [AnalyticsController::class, 'getPlanFactReport'])->name('plan-fact.report');
         Route::get('/production-standard-hours', [AnalyticsController::class, 'getProductionStandardHours'])->name('production-standard-hours');
         Route::get('/production-standard-hours/report', [AnalyticsController::class, 'getProductionStandardHoursReport'])->name('production-standard-hours.report');
+        Route::get('/error-report', [AnalyticsController::class, 'getErrorReport'])->name('error-report');
+        Route::get('/error-report/report', [AnalyticsController::class, 'getErrorReportReport'])->name('error-report.report');
         Route::get('/task-efficiency', [AnalyticsController::class, 'getTaskEfficiency'])->name('task-efficiency');
         Route::get('/task-efficiency/report', [AnalyticsController::class, 'getTaskEfficiencyReport'])->name('task-efficiency.report');
     });

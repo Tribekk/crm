@@ -49,6 +49,10 @@ export default {
           title: "Выработка нормы часов за месяц",
         },
         {
+          name: "error-report",
+          title: "Отчёт по ошибкам",
+        },
+        {
           name: "task-efficiency",
           title: "Эффективность задач, поставленных ОП в ОА",
         },

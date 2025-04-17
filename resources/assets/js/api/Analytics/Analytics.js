@@ -230,6 +230,26 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "Отчёт по ошибкам"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getErrorReport(filter) {
+    return await Server.getSerializer('v1/analytics/error-report', {filter}).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Отчёт по ошибкам"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getErrorReportReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/error-report/report', {filter})
+  }
+
+  /**
    * Аналитика "Эффективность задач, поставленных ОП в ОА"
    * @returns {Promise<*>}
    * @param filter

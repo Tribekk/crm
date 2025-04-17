@@ -14,6 +14,7 @@ use App\Modules\Analytics\Repository\Analytics\Deals\InternshipEffectivenessRepo
 use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealAnalyticsRepository as PLRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\RevenueAnalyticsRepository;
+use App\Modules\Analytics\Repository\Analytics\Tasks\ErrorReportRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringClosedTaskRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringTaskExecutionTimeRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\PlanFactRepository;
@@ -22,6 +23,7 @@ use App\Modules\Analytics\Repository\Analytics\Tasks\TaskEfficiencyRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\ErrorReportService;
 use App\Modules\Analytics\Service\Report\InternshipEffectivenessReportService;
 use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\MonitoringClosedTaskReportService;
@@ -454,6 +456,45 @@ class AnalyticsController extends Controller
         $reportService->download(
             $repository->analytics($request->filter()),
             'Выработка нормы часов за месяц'
+        );
+    }
+
+    /**
+     * Аналитика: Отчёт по ошибкам
+     *
+     * @param AnalyticsRequest $request
+     * @param ErrorReportRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getErrorReport(
+        AnalyticsRequest $request,
+        ErrorReportRepository $repository
+    ): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->filter()));
+    }
+
+    /**
+     * Отчет: Отчёт по ошибкам
+     *
+     * @param AnalyticsRequest $request
+     * @param ErrorReportRepository    $repository
+     * @param ErrorReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getErrorReportReport(
+        AnalyticsRequest $request,
+        ErrorReportRepository    $repository,
+        ErrorReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->filter()),
+            'Отчет по ошибкам'
         );
     }
 

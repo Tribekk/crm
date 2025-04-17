@@ -11,6 +11,7 @@ const MonitoringTaskExecutionTime = () => import('@analytics/modules/Index/Monit
 const MonitoringClosedTask = () => import('@analytics/modules/Index/MonitoringClosedTask')
 const PlanFact = () => import('@analytics/modules/Index/PlanFact')
 const ProductionStandardHours = () => import('@analytics/modules/Index/ProductionStandardHours')
+const ErrorReport = () => import('@analytics/modules/Index/ErrorReport')
 const TaskEfficiency = () => import('@analytics/modules/Index/TaskEfficiency')
 const Financial = () => import('@analytics/modules/Financial')
 const PL = () => import('@analytics/modules/Financial/PL')
@@ -103,6 +104,15 @@ const router = new Router({
           component: ProductionStandardHours,
           meta: {
             title: "Выработка нормы часов за месяц",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "error-report",
+          path: "/analytics/error-report",
+          component: ErrorReport,
+          meta: {
+            title: "Отчет по ошибкам",
             permissions: ["analytic.read"]
           },
         },

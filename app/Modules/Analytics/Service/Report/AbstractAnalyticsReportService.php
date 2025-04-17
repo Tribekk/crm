@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Service\Report;
 
 use Carbon\Carbon;
+use OpenSpout\Common\Entity\Cell;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Common\Entity\Style\CellVerticalAlignment;
 use OpenSpout\Common\Entity\Style\Color;
@@ -57,7 +58,6 @@ abstract class AbstractAnalyticsReportService
      * @param string $name
      *
      * @throws IOException
-     * @throws InvalidArgumentException
      * @throws WriterNotOpenedException
      */
     public function download(array $data, string $name): void
@@ -122,6 +122,27 @@ abstract class AbstractAnalyticsReportService
     {
         $row = Row::fromValues($item, $style);
         $this->writer->addRow($row);
+    }
+
+    /**
+     * Добавляет строку таблицы с разными стилями
+     *
+     * @param array $items
+     * @param Style $style
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    protected function addRows(array $items, Style $style): void
+    {
+        foreach ($items as $row) {
+            $cells = collect($row)
+                ->map(fn($item) => Cell::fromValue($item['value'], $item['style'] ?? $style))
+                ->toArray();
+            $row = new Row($cells);
+            $this->writer->addRow($row);
+        }
     }
 
     /**

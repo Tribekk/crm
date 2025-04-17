@@ -140,6 +140,12 @@ class DealCommissionService
             return false;
         }
         $debug .= "- [Существует ли для этого клиента сделка, заведенная после 1 июля 2024 года с источником \"Вход\"] - НЕТ" . PHP_EOL;
+        // Если клиент "постоянный" (до 01.07.2022 выдали более 2 или более раз)
+        if ($this->isRegularCustomer()) {
+            Log::debug($debug . "- [Постоянный клиент] - ДА => 25");
+            return false;
+        }
+        $debug .= "- [Постоянный клиент] - НЕТ" . PHP_EOL;
         // Любая вторая сделка, со статусом прямой/рекомендация/холодный обзвон
         if ($this->isReissue()) {
             Log::debug($debug . "- [Любая вторая сделка, со статусом прямой/рекомендация/холодный обзвон] - ДА => 30%");
@@ -214,6 +220,21 @@ class DealCommissionService
     }
 
     /**
+     * Проверка клиента на статус "постоянный":
+     * Если клиенту до 01.07.2022 года было выдано 2 или более гарантий
+     *
+     * @return bool
+     */
+    private function isRegularCustomer(): bool
+    {
+        return CrmDeal::where('company_id', $this->deal->company_id)
+                ->where('paid_for', '<', '2022-07-01 00:00:00')
+                ->where('state', ActiveClientState::PAID)
+                ->whereNot('id', $this->deal->id)
+                ->count() > 1;
+    }
+
+    /**
      * Проверка на повторную выдачу:
      * Любая вторая сделка, со статусом прямой/рекомендация/холодный обзвон, выданная после 01.07.2022 года
      * Первая выдача могла быть с 2017 года по 01.07.2022г
@@ -223,7 +244,7 @@ class DealCommissionService
     private function isReissue(): bool
     {
         return CrmDeal::where('company_id', $this->deal->company_id)
-            ->where('created_at', '<', '2022-07-01 23:59:59')
+            ->where('created_at', '>=', '2022-07-01 00:00:00')
             ->where('state', ActiveClientState::PAID)
             ->where('manager_user_id', $this->deal->manager_user_id)
             ->whereIn('source_type', [

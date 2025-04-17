@@ -9,7 +9,7 @@
         <th class="bg-second-0" colspan="4">Вернувшийся</th>
         <th class="bg-third-2" colspan="4">Новые клиенты</th>
         <th class="bg-second-0" colspan="10">Продукты</th>
-        <th class="bg-third-2" colspan="12">Источник</th>
+        <th class="bg-third-2" colspan="10">Источник</th>
         <th class="bg-second-0" colspan="10">Диапазон продукта</th>
       </tr>
       <tr>
@@ -39,7 +39,6 @@
         <th class="bg-third-1" colspan="2">Холодный обзвон</th>
         <th class="bg-third-1" colspan="2">Прямой</th>
         <th class="bg-third-1" colspan="2">Вход</th>
-        <th class="bg-third-1" colspan="2">ТС</th>
         <th class="bg-second-1" colspan="2">до 1 млн. руб</th>
         <th class="bg-second-1" colspan="2">от 1 до 10 млн. руб</th>
         <th class="bg-second-1" colspan="2">от 10 до 30 млн. руб</th>
@@ -57,8 +56,6 @@
         <th class="bg-second-1">Бюджет</th>
         <th class="bg-second-1">Кол-во</th>
         <th class="bg-second-1">Бюджет</th>
-        <th class="bg-third-1">Кол-во</th>
-        <th class="bg-third-1">Бюджет</th>
         <th class="bg-third-1">Кол-во</th>
         <th class="bg-third-1">Бюджет</th>
         <th class="bg-third-1">Кол-во</th>
@@ -196,13 +193,6 @@
           </a>
         </td>
         <td>{{ data.deals_entry_budget_company | priceFilter }}</td>
-        <!-- ТС -->
-        <td>
-          <a target="_blank" :href="link({source_types: DealSourceType.TS.id})" class="text-underline text-black">
-            {{ data.deals_ts_count | numberFilter }}
-          </a>
-        </td>
-        <td>{{ data.deals_ts_budget_company | priceFilter }}</td>
         <!-- до 1 млн. руб -->
         <td>
           <a target="_blank" :href="link({sum_to: 1000000})" class="text-underline text-black">
@@ -406,17 +396,6 @@
             </a>
           </td>
           <td>{{ department.deals_entry_budget_company | priceFilter }}</td>
-          <!-- ТС -->
-          <td>
-            <a
-              target="_blank"
-              :href="link({departments: department.id, source_types: DealSourceType.TS.id})"
-              class="text-underline text-black"
-            >
-              {{ department.deals_ts_count | numberFilter }}
-            </a>
-          </td>
-          <td>{{ department.deals_ts_budget_company | priceFilter }}</td>
           <!-- до 1 млн. руб -->
           <td>
             <a
@@ -638,17 +617,6 @@
             </a>
           </td>
           <td>{{ manager.deals_entry_budget_company | priceFilter }}</td>
-          <!-- ТС -->
-          <td>
-            <a
-              target="_blank"
-              :href="link({managers: manager.id, departments: department.id, source_types: DealSourceType.TS.id})"
-              class="text-underline text-black"
-            >
-              {{ manager.deals_ts_count | numberFilter }}
-            </a>
-          </td>
-          <td>{{ manager.deals_ts_budget_company | priceFilter }}</td>
           <!-- до 1 млн. руб -->
           <td>
             <a

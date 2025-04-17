@@ -85,7 +85,6 @@ class CreatedBidsAnalyticsReportService extends AbstractAnalyticsReportService
                 $department['deals_cold_deal_count'], $department['deals_cold_deal_budget_company'],
                 $department['deals_direct_count'], $department['deals_direct_budget_company'],
                 $department['deals_entry_count'], $department['deals_entry_budget_company'],
-                $department['deals_ts_count'], $department['deals_ts_budget_company'], // 39
                 // диапазон продукта
                 $department['deals_up_to_1_m_count'], $department['deals_up_to_1_m_budget_company'],
                 $department['deals_up_to_10_m_count'], $department['deals_up_to_10_m_budget_company'],
@@ -119,7 +118,6 @@ class CreatedBidsAnalyticsReportService extends AbstractAnalyticsReportService
                     $manager['deals_cold_deal_count'], $manager['deals_cold_deal_budget_company'],
                     $manager['deals_direct_count'], $manager['deals_direct_budget_company'],
                     $manager['deals_entry_count'], $manager['deals_entry_budget_company'],
-                    $manager['deals_ts_count'], $manager['deals_ts_budget_company'], // 39
                     // диапазон продукта
                     $manager['deals_up_to_1_m_count'], $manager['deals_up_to_1_m_budget_company'],
                     $manager['deals_up_to_10_m_count'], $manager['deals_up_to_10_m_budget_company'],
@@ -152,7 +150,6 @@ class CreatedBidsAnalyticsReportService extends AbstractAnalyticsReportService
             $data['deals_cold_deal_count'], $data['deals_cold_deal_budget_company'],
             $data['deals_direct_count'], $data['deals_direct_budget_company'],
             $data['deals_entry_count'], $data['deals_entry_budget_company'],
-            $data['deals_ts_count'], $data['deals_ts_budget_company'], // 39
             // диапазон продукта
             $data['deals_up_to_1_m_count'], $data['deals_up_to_1_m_budget_company'],
             $data['deals_up_to_10_m_count'], $data['deals_up_to_10_m_budget_company'],

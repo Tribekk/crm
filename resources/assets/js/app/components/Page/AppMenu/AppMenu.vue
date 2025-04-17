@@ -77,6 +77,16 @@
             </ul>
           </div>
         </li>
+        <li v-if="$store.getters['user/hasPermission'](['company.read'])" class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <router-link :to="{name: 'contacts'}" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-book text-black mr-2"></i>
+              <h4 class="app-menu__navigation-list-item-button__title">
+                Мои контакты
+              </h4>
+            </router-link>
+          </div>
+        </li>
         <li v-if="$store.getters['user/hasPermission'](['agent.read'])" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <router-link :to="{name: 'agents'}" class="app-menu__navigation-list-item-button flex p-4">

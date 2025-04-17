@@ -74,64 +74,64 @@ class AgentRepository extends BaseAbstract
         return $agent;
     }
 
-    private function access(EloquentBuilder $query, CriteriaDto $criteria): void
+    private function access(EloquentBuilder $builder, CriteriaDto $criteria): void
     {
         /** @var User $user */
         $user = User::find($criteria->userId);
         if ($user->hasPermissionTo('agent.limit.my')) {
-            $query->join('agent_employees', 'agent_employees.agent_id', '=', 'agents.id')
+            $builder->join('agent_employees', 'agent_employees.agent_id', '=', 'agents.id')
                 ->where('agent_employees.user_id', $user->id);
             return;
         }
         if ($user->hasPermissionTo('agent.limit.department')) {
-            $query->join('agent_employees', 'agent_employees.agent_id', '=', 'agents.id')
+            $builder->join('agent_employees', 'agent_employees.agent_id', '=', 'agents.id')
                 ->whereIn('agent_employees.user_id', $user->department->users->pluck('id'));
         }
     }
 
     /**
-     * @param EloquentBuilder $query
+     * @param EloquentBuilder $builder
      * @param CriteriaDto     $criteria
      *
      * @return void
      */
-    private function filter(EloquentBuilder $query, CriteriaDto $criteria): void
+    private function filter(EloquentBuilder $builder, CriteriaDto $criteria): void
     {
-        $query->when(($criteria->filter->search), function (EloquentBuilder $builder) use ($criteria) {
-            $builder->where(function (EloquentBuilder $query) use ($criteria) {
-                $query->where('last_name', 'ilike', "%{$criteria->filter->search}%");
-                $query->orWhere('first_name', 'ilike', "%{$criteria->filter->search}%");
-                $query->orWhere('middle_name', 'ilike', "%{$criteria->filter->search}%");
-                $query->orWhere('entities.short_name', 'ilike', "%{$criteria->filter->search}%");
-                $query->orWhere('entities.full_name', 'ilike', "%{$criteria->filter->search}%");
-                $query->orWhere('entities.inn', '=', $criteria->filter->search);
-                $query->orWhere('entities.ogrn', '=', $criteria->filter->search);
+        $builder->when(($criteria->filter->search), function (EloquentBuilder $eloquentBuilder) use ($criteria) {
+            $eloquentBuilder->where(function (EloquentBuilder $eloquentSubBuilder) use ($criteria) {
+                $eloquentSubBuilder->where('last_name', 'ilike', "%{$criteria->filter->search}%");
+                $eloquentSubBuilder->orWhere('first_name', 'ilike', "%{$criteria->filter->search}%");
+                $eloquentSubBuilder->orWhere('middle_name', 'ilike', "%{$criteria->filter->search}%");
+                $eloquentSubBuilder->orWhere('entities.short_name', 'ilike', "%{$criteria->filter->search}%");
+                $eloquentSubBuilder->orWhere('entities.full_name', 'ilike', "%{$criteria->filter->search}%");
+                $eloquentSubBuilder->orWhere('entities.inn', '=', $criteria->filter->search);
+                $eloquentSubBuilder->orWhere('entities.ogrn', '=', $criteria->filter->search);
             });
         });
     }
 
     /**
-     * @param EloquentBuilder $query
+     * @param EloquentBuilder $builder
      * @param CriteriaDto     $criteria
      *
      * @return void
      */
-    private function sort(EloquentBuilder $query, CriteriaDto $criteria): void
+    private function sort(EloquentBuilder $builder, CriteriaDto $criteria): void
     {
         if ($criteria->sort->column === 'name') {
             $criteria->sort->direction === 'desc'
-                ? $query->orderByDesc('entities.short_name')->orderByDesc('last_name')
-                : $query->orderBy('entities.short_name')->orderBy('last_name');
+                ? $builder->orderByDesc('entities.short_name')->orderByDesc('last_name')
+                : $builder->orderBy('entities.short_name')->orderBy('last_name');
             return;
         }
         if ($criteria->sort->column === 'fio') {
             $criteria->sort->direction === 'desc'
-                ? $query->orderByDesc('last_name')->orderByDesc('first_name')->orderByDesc('middle_name')
-                : $query->orderBy('last_name')->orderBy('first_name')->orderBy('middle_name');
+                ? $builder->orderByDesc('last_name')->orderByDesc('first_name')->orderByDesc('middle_name')
+                : $builder->orderBy('last_name')->orderBy('first_name')->orderBy('middle_name');
             return;
         }
         $criteria->sort->direction === 'desc'
-            ? $query->orderByDesc($criteria->sort->column)
-            : $query->orderBy($criteria->sort->column);
+            ? $builder->orderByDesc($criteria->sort->column)
+            : $builder->orderBy($criteria->sort->column);
     }
 }

@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\Broker\CompaniesController;
 use App\Http\Controllers\Api\Broker\WinnersController;
 use App\Http\Controllers\Api\Comment\CommentFileController;
 use App\Http\Controllers\Api\CompanySearchController;
+use App\Http\Controllers\Api\Contact\ContactController;
 use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\PurchaseSearchController;
 use App\Http\Controllers\Api\User\PermissionController;
@@ -55,6 +56,20 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 Route::get('fms-unit', [AddressController::class, 'getFmsUnitSuggestions']);
             });
     });
+
+    Route::prefix('contacts')
+        ->group(static function () {
+            Route::get('/', [ContactController::class, 'index']);
+//            Route::post('/', [AgentController::class, 'store'])->middleware(['permissions:agent.write']);
+//            Route::prefix('{agent}')
+//                ->middleware(['permissions:agent.read'])
+//                ->group(function () {
+//                    Route::get('/', [AgentController::class, 'get']);
+//                    Route::get('/deals', [AgentController::class, 'getDeals']);
+//                    Route::get('/deal-statistics', [AgentController::class, 'getDealStatistics']);
+//                    Route::patch('/', [AgentController::class, 'update'])->middleware(['permissions:agent.write']);
+//                });
+        });
 
     Route::prefix('agents')
         ->group(static function () {

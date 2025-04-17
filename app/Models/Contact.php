@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Casts\CastJsonArray;
+use App\Modules\Crm\Models\CrmEntity;
 use Carbon\Carbon;
 use Database\Factories\ContactFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * @property string $id
@@ -25,7 +27,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
- * @property-read User $owner               Владелец
+ * @property-read User              $owner          Владелец
+ * @property-read CrmEntity|Agent   $contactable
  */
 class Contact extends Model
 {
@@ -44,5 +47,15 @@ class Contact extends Model
     public function owner(): HasOne
     {
         return $this->hasOne(User::class, 'id', 'owner_id');
+    }
+
+    /**
+     * Объект контакта
+     *
+     * @return MorphTo
+     */
+    public function contactable(): MorphTo
+    {
+        return $this->morphTo();
     }
 }

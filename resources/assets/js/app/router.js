@@ -59,6 +59,8 @@ const CrmCompanies = () => import("@app/modules/CRM/Company/List/Companies.vue")
 const CrmCompany = () => import("@app/modules/CRM/Company/Company.vue");
 const Agents = () => import("@app/modules/CRM/Agents/Agents.vue");
 const AgentModal = () => import("@app/modules/CRM/Agents/SingleAgent/AgentModal.vue");
+const Contacts = () => import("@app/modules/CRM/Contacts/Contacts.vue");
+const ContactModal = () => import("@app/modules/CRM/Contacts/SingleContact/ContactModal.vue");
 const FileCloud = () => import("@app/modules/CRM/FileCloud/FileCloud.vue");
 const Documents = () => import("@app/modules/Documents/Documents.vue");
 const ProductionCalendar = () => import("@app/modules/Personnel/ProductionCalendar/ProductionCalendar.vue");
@@ -465,6 +467,34 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'Карточка агента',
+        },
+      },
+      // Мои контакты
+      {
+        name: 'contacts',
+        path: '/contacts',
+        component: Contacts,
+        meta: {
+          auth: true,
+          title: 'Мои контакты',
+        },
+      },
+      {
+        name: 'create-contact',
+        path: '/contact/create',
+        component: ContactModal,
+        meta: {
+          auth: true,
+          title: 'Создание контакта',
+        },
+      },
+      {
+        name: 'contact',
+        path: '/contact/:id',
+        component: ContactModal,
+        meta: {
+          auth: true,
+          title: 'Карточка контакта',
         },
       },
       // Брокер

@@ -133,4 +133,26 @@ export default class ApiWidgets {
       return Promise.resolve(response.data.data);
     })
   }
+
+  /**
+   * Виджет: Выработка
+   *
+   * @returns {Promise<*>}
+   */
+  static async getProduction(filter) {
+    return await Server.getSerializer('v1/widget/production', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Виджет: Закрытые за 24 часа
+   *
+   * @returns {Promise<*>}
+   */
+  static async getTasks24(filter) {
+    return await Server.getSerializer('v1/widget/tasks-24', filter).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

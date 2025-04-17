@@ -30,7 +30,7 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-2 gap-2 mt-4">
+    <div class="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-2 mt-4">
       <template v-for="widget in widgets">
         <div v-if="isShow(widget)" :class="size(widget)">
           <component :is="widget.name" :ref="widget.name" v-bind:filter="filter" />
@@ -49,15 +49,17 @@ import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
 import {mapGetters} from "vuex";
 import WidgetsSetting from "@app/modules/CRM/Desktop/WidgetsSetting.vue";
-import DashboardStatuses from "@app/modules/CRM/Desktop/Widgets/DashboardStatuses.vue";
-import StatisticsActiveStatuses from "@app/modules/CRM/Desktop/Widgets/StatisticsActiveStatuses.vue";
-import StatisticsActiveSources from "@app/modules/CRM/Desktop/Widgets/StatisticsActiveSources.vue";
-import StatisticsActiveCreatedManagers from "@app/modules/CRM/Desktop/Widgets/StatisticsActiveCreatedManagers.vue";
-import StatisticsActivePaidManagers from "@app/modules/CRM/Desktop/Widgets/StatisticsActivePaidManagers.vue";
-import AnalystWorkload from "@app/modules/CRM/Desktop/Widgets/AnalystWorkload.vue";
-import CompletedToday from "@app/modules/CRM/Desktop/Widgets/CompletedToday.vue";
-import TasksWithErrors from "@app/modules/CRM/Desktop/Widgets/TasksWithErrors.vue";
-import TasksPlanFact from "@app/modules/CRM/Desktop/Widgets/TasksPlanFact.vue";
+import DashboardStatuses from "@app/modules/CRM/Desktop/Widgets/Deal/DashboardStatuses.vue";
+import StatisticsActiveStatuses from "@app/modules/CRM/Desktop/Widgets/Deal/StatisticsActiveStatuses.vue";
+import StatisticsActiveSources from "@app/modules/CRM/Desktop/Widgets/Deal/StatisticsActiveSources.vue";
+import StatisticsActiveCreatedManagers from "@app/modules/CRM/Desktop/Widgets/Deal/StatisticsActiveCreatedManagers.vue";
+import StatisticsActivePaidManagers from "@app/modules/CRM/Desktop/Widgets/Deal/StatisticsActivePaidManagers.vue";
+import AnalystWorkload from "@app/modules/CRM/Desktop/Widgets/Task/AnalystWorkload.vue";
+import CompletedToday from "@app/modules/CRM/Desktop/Widgets/Task/CompletedToday.vue";
+import TasksWithErrors from "@app/modules/CRM/Desktop/Widgets/Task/TasksWithErrors.vue";
+import TasksPlanFact from "@app/modules/CRM/Desktop/Widgets/Task/TasksPlanFact.vue";
+import Production from "@app/modules/CRM/Desktop/Widgets/Task/Production.vue";
+import Tasks24 from "@app/modules/CRM/Desktop/Widgets/Task/Tasks24.vue";
 import {objectStorage, remember} from "@/js/api/utils/storage";
 import ApiUserService from "@/js/api/UserService";
 
@@ -76,6 +78,8 @@ export default {
     CompletedToday,
     TasksWithErrors,
     TasksPlanFact,
+    Production,
+    Tasks24,
   },
   computed: {
     ...mapGetters({
@@ -125,7 +129,9 @@ export default {
       return this.widgets.includes(widget);
     },
     size(widget) {
-      return widget.size === 50 ? 'col-span-1' : 'col-span-2';
+      if (widget.size === 2) return 'md:col-span-2 col-span-1'
+      if (widget.size === 3) return 'xl:col-span-3 md:col-span-2 col-span-1'
+      return 'col-span-1'
     },
     filterChange() {
       remember('crm.desktop.filter', this.filter)

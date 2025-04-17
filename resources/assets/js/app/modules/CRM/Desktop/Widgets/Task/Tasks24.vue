@@ -1,14 +1,14 @@
 <template>
   <div class="pr-2">
     <div class="col-12 mt-6">
-      <b>Задачи: план/факт</b>
+      <b>Задачи за 24 часа</b>
     </div>
     <div class="col-12 mt-4">
       <table class="table text-sm">
         <thead>
         <tr>
           <td>ФИО куратора/аналитика</td>
-          <td>% отклонения</td>
+          <td>% закрытых задач</td>
         </tr>
         </thead>
         <tbody>
@@ -23,7 +23,7 @@
             <td>
               {{ user.fio }}
             </td>
-            <td :class="{'bg-danger': user.percent > 10}">
+            <td>
               {{ user.percent | numberFilter }}%
             </td>
           </tr>
@@ -41,7 +41,7 @@ import ApiWidgets from "@/js/api/Analytics/Widgets";
 import {PeriodsEnum, TaskStatus} from "@/js/api/Enums/EnumList";
 
 export default {
-  name: "TasksPlanFact",
+  name: "Tasks24",
   filters: {
     priceFilter,
     numberFilter,
@@ -67,10 +67,7 @@ export default {
       this.debounce();
     },
     async getStatistics() {
-      this.data = await ApiWidgets.getTasksPlanFact(this.filter);
-    },
-    getEstimateTooltip(seconds) {
-      return timeDeviation(seconds)
+      this.data = await ApiWidgets.getTasks24(this.filter);
     },
   },
 }

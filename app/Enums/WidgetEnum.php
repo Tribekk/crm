@@ -26,6 +26,8 @@ enum WidgetEnum: string implements PlainValuesInterface
     case COMPLETED_TODAY = 'completedToday';
     case TASKS_WITH_ERRORS = 'tasksWithErrors';
     case TASKS_PLAN_FACT = 'tasksPlanFact';
+    case PRODUCTION = 'production';
+    case TASKS_24 = 'tasks24';
 
     /**
      * Размеры виджетов
@@ -35,15 +37,17 @@ enum WidgetEnum: string implements PlainValuesInterface
     public function getSize(): int
     {
         return match ($this) {
-            WidgetEnum::DASHBOARD_STATUSES => 100,
-            WidgetEnum::STATISTICS_ACTIVE_STATUSES => 50,
-            WidgetEnum::STATISTICS_ACTIVE_SOURCES => 50,
-            WidgetEnum::STATISTICS_ACTIVE_CREATED_MANAGERS => 50,
-            WidgetEnum::STATISTICS_ACTIVE_PAID_MANAGERS => 50,
-            WidgetEnum::ANALYST_WORKLOAD => 50,
-            WidgetEnum::COMPLETED_TODAY => 50,
-            WidgetEnum::TASKS_WITH_ERRORS => 50,
-            WidgetEnum::TASKS_PLAN_FACT => 50,
+            WidgetEnum::DASHBOARD_STATUSES => 3,
+            WidgetEnum::STATISTICS_ACTIVE_STATUSES => 1,
+            WidgetEnum::STATISTICS_ACTIVE_SOURCES => 1,
+            WidgetEnum::STATISTICS_ACTIVE_CREATED_MANAGERS => 1,
+            WidgetEnum::STATISTICS_ACTIVE_PAID_MANAGERS => 1,
+            WidgetEnum::ANALYST_WORKLOAD => 1,
+            WidgetEnum::COMPLETED_TODAY => 1,
+            WidgetEnum::TASKS_WITH_ERRORS => 1,
+            WidgetEnum::TASKS_PLAN_FACT => 1,
+            WidgetEnum::PRODUCTION => 1,
+            WidgetEnum::TASKS_24 => 1,
         };
     }
 }

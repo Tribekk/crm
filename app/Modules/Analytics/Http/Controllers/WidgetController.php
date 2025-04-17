@@ -4,16 +4,17 @@ namespace App\Modules\Analytics\Http\Controllers;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Modules\Analytics\Http\Requests\WidgetRequest;
 use App\Modules\Analytics\Repository\Widgets\AnalystWorkloadRepository;
 use App\Modules\Analytics\Repository\Widgets\BoardsRepository;
 use App\Modules\Analytics\Repository\Widgets\CompletedTodayRepository;
+use App\Modules\Analytics\Repository\Widgets\ProductionRepository;
 use App\Modules\Analytics\Repository\Widgets\SingleBoardByStatePaidGroupByManagerRepository;
 use App\Modules\Analytics\Repository\Widgets\SingleBoardGroupByManagerRepository;
 use App\Modules\Analytics\Repository\Widgets\SingleBoardGroupBySourcesRepository;
 use App\Modules\Analytics\Repository\Widgets\SingleBoardGroupByStatusesRepository;
 use App\Modules\Analytics\Repository\Widgets\TaskAnalyticsRepository;
+use App\Modules\Analytics\Repository\Widgets\Tasks24Repository;
 use App\Modules\Analytics\Repository\Widgets\TasksPlanFactRepository;
 use App\Modules\Analytics\Repository\Widgets\TasksWithErrorsRepository;
 use App\Modules\Analytics\Repository\Widgets\TaskTypesRepository;
@@ -159,6 +160,32 @@ class WidgetController extends Controller
     public function getTasksPlanFact(WidgetRequest $request): JsonResponse
     {
         $repository = new TasksPlanFactRepository($request->transform());
+        return ApiResponse::success($repository->analytics());
+    }
+
+    /**
+     * Виджет: Выработка
+     *
+     * @param WidgetRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function getProduction(WidgetRequest $request): JsonResponse
+    {
+        $repository = new ProductionRepository($request->transform());
+        return ApiResponse::success($repository->analytics());
+    }
+
+    /**
+     * Виджет: Закрытые за 24 часа
+     *
+     * @param WidgetRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function getTasks24(WidgetRequest $request): JsonResponse
+    {
+        $repository = new Tasks24Repository($request->transform());
         return ApiResponse::success($repository->analytics());
     }
 }

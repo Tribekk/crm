@@ -128,6 +128,8 @@ class WidgetEnum extends AbstractEnum {
   static COMPLETED_TODAY = new WidgetEnum('completedToday', 'Выполнено за сегодняшний день');
   static TASKS_WITH_ERRORS = new WidgetEnum('tasksWithErrors', 'Задачи с ошибками');
   static TASKS_PLAN_FACT = new WidgetEnum('tasksPlanFact', 'Задачи: план/факт');
+  static PRODUCTION = new WidgetEnum('production', 'Выработка');
+  static TASKS_24 = new WidgetEnum('tasks24', 'Задачи за 24 часа');
 }
 
 class ProductionCalendarType extends AbstractEnum {

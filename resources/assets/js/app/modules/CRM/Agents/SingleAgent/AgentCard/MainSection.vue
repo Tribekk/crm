@@ -100,7 +100,7 @@
           :disabled="readonly"
         >
       </div>
-      <template v-if="editableUsers">
+      <template v-if="editableUsers && !isNewAgent">
         <div class="col-span-1 text-gray-400 mt-1">Список МОП</div>
         <div class="col-span-2">
           <user-multi-select
@@ -110,8 +110,8 @@
             @input="managersChange"
           />
         </div>
-        <div v-if="!isNewAgent && agent.managers.length > 0" class="col-span-1 text-gray-400"></div>
-        <div v-if="!isNewAgent && agent.managers.length > 0" class="col-span-2 text-sm text-gray-400">
+        <div v-if="agent.managers.length > 0" class="col-span-1 text-gray-400"></div>
+        <div v-if="agent.managers.length > 0" class="col-span-2 text-sm text-gray-400">
           {{ managersList }}
         </div>
         <div v-else class="col-span-3 text-sm text-gray-400 mt-2">

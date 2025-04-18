@@ -4,12 +4,12 @@
       <div>
         <h1 class="inline-block vertical-align-middle">Мои контакты</h1>
       </div>
-<!--      <div v-if="$store.getters['user/hasPermission']('agent.write')" class="text-right">-->
-<!--        <yo-button-->
-<!--          label="Добавить агента"-->
-<!--          @click="create"-->
-<!--        />-->
-<!--      </div>-->
+      <div v-if="$store.getters['user/hasPermission']('company.write')" class="text-right">
+        <yo-button
+          label="Добавить контакт"
+          @click="create"
+        />
+      </div>
     </div>
     <div class="row form-group items-center my-4">
       <div class="col-6">

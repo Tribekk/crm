@@ -3,6 +3,9 @@
 namespace App\Http\Requests\Contact;
 
 use App\Http\Dto\Contact\ContactDto;
+use App\Http\Dto\Entity\EntityAccountantDto;
+use App\Http\Dto\Entity\EntityDirectorDto;
+use App\Http\Dto\Entity\EntityDto;
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -39,6 +42,18 @@ class CreateContactRequest extends FormRequest
         $dto->phone = $this->phone ?? null;
         $dto->email = $this->email ?? null;
         $dto->ownerId = $owner->id;
+        return $dto;
+    }
+
+    public function toEntityDto(): EntityDto
+    {
+        $dto = new EntityDto();
+        $dto->inn = $this->entity['inn'];
+        $dto->kpp = $this->entity['kpp'];
+        $dto->ogrn = $this->entity['ogrn'];
+        $dto->address = $this->entity['address'];
+        $dto->shortName = $this->entity['short_name'];
+        $dto->fullName = $this->entity['short_name'];
         return $dto;
     }
 }

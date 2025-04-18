@@ -9,7 +9,9 @@ use App\Http\Requests\Contact\CreateContactRequest;
 use App\Http\Requests\Contact\UpdateContactRequest;
 use App\Http\Resources\Contact\ContactResources;
 use App\Models\Contact;
+use App\Modules\Crm\Models\CrmEntity;
 use App\Repository\Contact\ContactRepository;
+use App\Repository\Entity\EntityRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
@@ -23,7 +25,8 @@ use Illuminate\Support\Collection;
 readonly class ContactService
 {
     public function __construct(
-        private ContactRepository $repository
+        private ContactRepository $repository,
+        private EntityRepository $entityRepository
     )
     {
     }
@@ -45,7 +48,8 @@ readonly class ContactService
      */
     public function create(CreateContactRequest $request): Contact
     {
-        return $this->repository->create($request->toContactDto());
+        $entity = $this->entityRepository->updateOrCreate($request->toEntityDto());
+        return $this->repository->create($request->toContactDto(), CrmEntity::class, $entity->id);
     }
 
     /**

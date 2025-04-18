@@ -310,9 +310,7 @@ export default {
       this.selectedAgent = {...response}
     },
     async searchCompany(query) {
-      if (!query) {
-        return
-      }
+      if (!query) return
       this.$loader.show()
       const result = await CrmCompanyService.searchCompanies(query);
       this.setDuplicate((result && result.length > 0)

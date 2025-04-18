@@ -15,6 +15,12 @@ class EntityRepository extends BaseAbstract
         parent::__construct($entity);
     }
 
+    public function updateOrCreate(EntityDto $dto): Entity
+    {
+        $entity = Entity::where('inn', $dto->inn)->where('ogrn', $dto->ogrn)->first();
+        return $entity ? $this->update($entity, $dto) : $this->create($dto);
+    }
+
     public function create(EntityDto $dto): Entity
     {
         $entity = new Entity();

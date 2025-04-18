@@ -89,9 +89,9 @@ export default {
     },
     async create() {
       this.$loader.show();
-      // const response = await ApiContactService.create(this.contact)
+      const response = await ApiContactService.create(this.contact)
       this.$loader.hide()
-      // this.$router.push({name: 'contact', params: {id: response.id} })
+      this.$router.push({name: 'contact', params: {id: response.id} })
     },
     cancel() {
       this.loadContact();

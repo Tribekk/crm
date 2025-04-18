@@ -33,4 +33,12 @@ export default class ApiContactService {
       return Promise.reject(error.response ?? null);
     });
   }
+
+  static async getDeals(contactId) {
+    return await Server.get(`/contacts/${contactId}/deals`).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    });
+  }
 }

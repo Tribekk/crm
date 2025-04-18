@@ -8,12 +8,14 @@ use App\Models\Organization;
 use App\Models\Traits\Taskable;
 use App\Models\User;
 use App\Modules\Crm\Database\Factories\DealFactory;
+use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealClientType;
 use App\Modules\Crm\Enums\DealIssuedChannel;
 use App\Modules\Crm\Enums\DealProductPurpose;
 use App\Modules\Crm\Enums\DealProductType;
 use App\Modules\Crm\Enums\DealSourceChannel;
 use App\Modules\Crm\Enums\DealSourceType;
+use App\Modules\Crm\Enums\InactiveClientState;
 use App\Modules\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Modules\Crm\Modules\Base\Traits\Commentable;
 use App\Modules\Crm\Modules\Base\Traits\Eventable;
@@ -215,5 +217,33 @@ class CrmDeal extends Model implements EventableInterface
         return $this->hasMany(Task::class, 'taskable_id')
             ->whereNot('status', TaskStatus::FINISHED)
             ->orderBy('created_at');
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getStateTitle(): ?string
+    {
+        if (ActiveClientState::tryFrom($this->state)) {
+            return ActiveClientState::from($this->state)->getTitle();
+        }
+        if (InactiveClientState::tryFrom($this->state)) {
+            return InactiveClientState::from($this->state)->getTitle();
+        }
+        return null;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getStateColor(): ?string
+    {
+        if (ActiveClientState::tryFrom($this->state)) {
+            return ActiveClientState::from($this->state)->getColor();
+        }
+        if (InactiveClientState::tryFrom($this->state)) {
+            return InactiveClientState::from($this->state)->getColor();
+        }
+        return null;
     }
 }

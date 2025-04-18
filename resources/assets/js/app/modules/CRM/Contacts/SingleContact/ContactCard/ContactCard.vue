@@ -88,12 +88,16 @@ import _ from "lodash";
 import {mapGetters} from "vuex";
 import MainSection from "@app/modules/CRM/Contacts/SingleContact/ContactCard/MainSection.vue";
 import CompanySection from "@app/modules/CRM/Contacts/SingleContact/ContactCard/CompanySection/CompanySection.vue";
+import CompanyDocumentsSection from "@app/modules/CRM/Contacts/SingleContact/ContactCard/CompanyDocumentsSection.vue";
+import DealsSection from "@app/modules/CRM/Contacts/SingleContact/ContactCard/DealsSection.vue";
 
 export default {
   name: "ContactCard",
   components: {
     MainSection,
     CompanySection,
+    CompanyDocumentsSection,
+    DealsSection,
   },
   props: {
     contact: {
@@ -126,6 +130,16 @@ export default {
         company: {
           name: 'CompanySection',
           title: 'Компания',
+          isShow: !this.isNewContact,
+        },
+        documents: {
+          name: 'CompanyDocumentsSection',
+          title: 'Документы по компании',
+          isShow: !this.isNewContact,
+        },
+        deals: {
+          name: 'DealsSection',
+          title: 'История сделок',
           isShow: !this.isNewContact,
         },
       };

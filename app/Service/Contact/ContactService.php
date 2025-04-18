@@ -7,10 +7,12 @@ namespace App\Service\Contact;
 use App\Http\Dto\Contact\CriteriaDto;
 use App\Http\Requests\Contact\CreateContactRequest;
 use App\Http\Requests\Contact\UpdateContactRequest;
-use App\Http\Resources\Contact\ContactResources;
 use App\Jobs\EntityFullData\OrganizationFullData;
+use App\Models\Agent;
 use App\Models\Contact;
+use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmEntity;
+use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Repository\Contact\ContactRepository;
 use App\Repository\Entity\EntityRepository;
 use App\Repository\Person\PersonRepository;
@@ -29,7 +31,8 @@ readonly class ContactService
     public function __construct(
         private ContactRepository $repository,
         private EntityRepository $entityRepository,
-        private PersonRepository $personRepository
+        private PersonRepository $personRepository,
+        private DealRepository   $dealRepository
     )
     {
     }
@@ -77,5 +80,23 @@ readonly class ContactService
         $this->entityRepository->updateOrCreate($request->toEntityDto());
         $contact->refresh();
         return $this->repository->update($contact, $contactDto);
+    }
+
+    /**
+     * @param Contact $contact
+     *
+     * @return Collection
+     */
+    public function getDeals(Contact $contact): Collection
+    {
+        if (!($contact->contactable instanceof CrmEntity)) {
+            return new Collection();
+        }
+        /** @var CrmCompany $company */
+        $company = CrmCompany::where('entity_id', $contact->contactable_id)->first();
+        if (!$company) {
+            return new Collection();
+        }
+        return $this->dealRepository->getByCompany($company->id);
     }
 }

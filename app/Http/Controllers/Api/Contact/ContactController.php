@@ -6,8 +6,11 @@ use App\Http\ApiResponse;
 use App\Http\Requests\Contact\ContactListRequest;
 use App\Http\Requests\Contact\CreateContactRequest;
 use App\Http\Requests\Contact\UpdateContactRequest;
+use App\Http\Resources\Agent\AgentDealsResource;
 use App\Http\Resources\Contact\ContactCollectionPaginateResources;
+use App\Http\Resources\Contact\ContactDealsResource;
 use App\Http\Resources\Contact\ContactResources;
+use App\Models\Agent;
 use App\Models\Contact;
 use App\Service\Contact\ContactService;
 use Illuminate\Http\JsonResponse;
@@ -77,27 +80,15 @@ final readonly class ContactController
         return ApiResponse::success(new ContactResources($this->service->update($contact, $request)));
     }
 
-//    /**
-//     * Получить сделки Агента
-//     *
-//     * @param Agent $agent
-//     *
-//     * @return JsonResponse
-//     */
-//    public function getDeals(Agent $agent): JsonResponse
-//    {
-//        return ApiResponse::success(AgentDealsResource::collection($this->service->getDeals($agent)));
-//    }
-//
-//    /**
-//     * Получить сделки Агента
-//     *
-//     * @param Agent $agent
-//     *
-//     * @return JsonResponse
-//     */
-//    public function getDealStatistics(Agent $agent): JsonResponse
-//    {
-//        return ApiResponse::success($this->service->getDealStatistics($agent));
-//    }
+    /**
+     * Получить сделки
+     *
+     * @param Contact $contact
+     *
+     * @return JsonResponse
+     */
+    public function getDeals(Contact $contact): JsonResponse
+    {
+        return ApiResponse::success(ContactDealsResource::collection($this->service->getDeals($contact)));
+    }
 }

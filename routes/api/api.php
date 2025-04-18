@@ -65,8 +65,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 ->middleware(['permissions:company.read', 'permissions:company.read.contact', 'access-to-contact'])
                 ->group(function () {
                     Route::get('/', [ContactController::class, 'get']);
-//                    Route::get('/deals', [AgentController::class, 'getDeals']);
-//                    Route::get('/deal-statistics', [AgentController::class, 'getDealStatistics']);
+                    Route::get('/deals', [ContactController::class, 'getDeals']);
                     Route::patch('/', [ContactController::class, 'update'])->middleware(['permissions:company.write', 'access-to-contact:write']);
                 });
         });

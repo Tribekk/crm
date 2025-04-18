@@ -158,6 +158,18 @@ class DealRepository extends AbstractRepository
     }
 
     /**
+     * @param string $companyId
+     *
+     * @return Collection
+     */
+    public function getByCompany(string $companyId): Collection
+    {
+        $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
+        $builder->where('company_id', $companyId);
+        return $builder->get();
+    }
+
+    /**
      * @param string $agentId
      *
      * @return Collection

@@ -3,11 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PersonDocumentTypeEnum;
-use App\Enums\PersonTypeEnum;
-use App\Models\Base\Address;
-use App\Models\Casts\Common\CastAddress;
 use App\Models\Casts\Person\CastDocumentType;
-use App\Models\Casts\Person\CastPersonType;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -22,7 +18,7 @@ use Ramsey\Uuid\Uuid;
  * @property string|null            $inn                               ИНН
  * @property string|null            $citizenship                       Гражданство
  * @property string|null            $birth_date                        Дата рождения
- * @property Address                $birth_place                       Место рождения
+ * @property string|null            $birth_place                       Место рождения
  * @property PersonDocumentTypeEnum $document_type                     Тип документа удостоверяющего личность
  * @property string|null            $document_series                   Серия документа удостоверяющего личность
  * @property string|null            $document_number                   Номер документа удостоверяющего личность
@@ -30,11 +26,7 @@ use Ramsey\Uuid\Uuid;
  * @property string|null            $document_expiration_date          Дата истечения документа удостоверяющего личность
  * @property string|null            $document_code                     Код подразделения, выдавшего документ, подтверждающий право пребывания в РФ
  * @property string|null            $document_issued                   Место, где выдали документ, подтверждающий право пребывания в РФ
- * @property string|null            $position                          Должность
- * @property PersonTypeEnum         $type                              Тип ФЛ
- * @property Address                $address                           Адрес прописки
- * @property Address                $real_address                      Фактический адрес
- * @property string|null            $real_address_status               Статус проживания по указанному адресу
+ * @property string|null            $address                           Адрес прописки
  * @property string|null            $power_document                    Документ, подтверждающий полномочия
  *
  * @property-read string            $full_name                         Полное ФИО человека
@@ -52,10 +44,6 @@ class Person extends Model
 
     protected $casts = [
         'document_type' => CastDocumentType::class,
-        'type' => CastPersonType::class,
-        'birth_place' => CastAddress::class,
-        'address' => CastAddress::class,
-        'real_address' => CastAddress::class,
     ];
 
     /**

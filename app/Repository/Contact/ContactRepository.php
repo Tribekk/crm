@@ -58,6 +58,7 @@ class ContactRepository extends BaseAbstract
         $contact->owner_id = $dto->ownerId;
         $contact->contactable_type = $model;
         $contact->contactable_id = $id;
+        $contact->person_id = $dto->personId;
         return $this->update($contact, $dto);
     }
 
@@ -67,6 +68,8 @@ class ContactRepository extends BaseAbstract
         $contact->phone = $dto->phone ?? $contact->phone;
         $contact->email = $dto->email ?? $contact->email;
         $contact->owner_id = $contact->owner_id ?? $dto->ownerId;
+        $contact->person_id = $contact->person_id ?? $dto->personId;
+        $contact->position = $dto->position ?? $contact->position;
         $contact->save();
         return $contact;
     }

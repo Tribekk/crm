@@ -43,7 +43,7 @@ class ContactCollectionResources extends JsonResource
             'fio' => $this->contact->fio,
             'phone' => $this->contact->phone,
             'email' => $this->contact->email,
-            'entity' => $entity ? new ContactCollectionEntityResources($entity) : null
+            'entity' => $entity ? new ContactCollectionEntityResources($entity) : null,
         ];
     }
 

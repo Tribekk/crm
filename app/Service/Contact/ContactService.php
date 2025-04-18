@@ -12,6 +12,7 @@ use App\Models\Contact;
 use App\Modules\Crm\Models\CrmEntity;
 use App\Repository\Contact\ContactRepository;
 use App\Repository\Entity\EntityRepository;
+use App\Repository\Person\PersonRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
@@ -26,7 +27,8 @@ readonly class ContactService
 {
     public function __construct(
         private ContactRepository $repository,
-        private EntityRepository $entityRepository
+        private EntityRepository $entityRepository,
+        private PersonRepository $personRepository
     )
     {
     }
@@ -49,7 +51,10 @@ readonly class ContactService
     public function create(CreateContactRequest $request): Contact
     {
         $entity = $this->entityRepository->updateOrCreate($request->toEntityDto());
-        return $this->repository->create($request->toContactDto(), CrmEntity::class, $entity->id);
+        $person = $this->personRepository->create($request->toPersonDto());
+        $contactDto = $request->toContactDto();
+        $contactDto->personId = $person->id;
+        return $this->repository->create($contactDto, CrmEntity::class, $entity->id);
     }
 
     /**
@@ -60,6 +65,13 @@ readonly class ContactService
      */
     public function update(Contact $contact, UpdateContactRequest $request): Contact
     {
-        return $this->repository->update($contact, $request->toContactDto());
+        $contactDto = $request->toContactDto();
+        if (empty($contact->person_id)) {
+            $person = $this->personRepository->create($request->toPersonDto());
+            $contactDto->personId = $person->id;
+        } else {
+            $this->personRepository->update($contact->person, $request->toPersonDto());
+        }
+        return $this->repository->update($contact, $contactDto);
     }
 }

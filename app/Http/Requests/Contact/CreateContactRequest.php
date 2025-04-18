@@ -2,11 +2,13 @@
 
 namespace App\Http\Requests\Contact;
 
+use App\Helper\FormatterHelper;
+use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;
-use App\Http\Dto\Entity\EntityAccountantDto;
-use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
+use App\Http\Dto\Person\PersonDto;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,6 +18,8 @@ use Illuminate\Support\Facades\Auth;
  * @property-read   string|null $fio
  * @property-read   string|null $phone
  * @property-read   string|null $email
+ * @property-read   array       $entity
+ * @property-read   array       $person
  *
  * @package App\Http\Requests\Contact
  *
@@ -29,6 +33,16 @@ class CreateContactRequest extends FormRequest
             'fio' => ['nullable', 'string'],
             'phone' => ['nullable', 'string'],
             'email' => ['nullable', 'string'],
+            'position' => ['nullable', 'string'],
+            'entity' => ['required', 'array'],
+            'entity.inn' => ['nullable', 'string'],
+            'entity.kpp' => ['nullable', 'string'],
+            'entity.ogrn' => ['nullable', 'string'],
+            'entity.address' => ['nullable', 'string'],
+            'entity.short_name' => ['nullable', 'string'],
+            'person' => ['required', 'array'],
+            'person.address' => ['nullable', 'string'],
+            'person.birth_date' => ['nullable', 'string'],
         ];
     }
 
@@ -42,6 +56,7 @@ class CreateContactRequest extends FormRequest
         $dto->phone = $this->phone ?? null;
         $dto->email = $this->email ?? null;
         $dto->ownerId = $owner->id;
+        $dto->position = $this->position ?? null;
         return $dto;
     }
 
@@ -54,6 +69,18 @@ class CreateContactRequest extends FormRequest
         $dto->address = $this->entity['address'];
         $dto->shortName = $this->entity['short_name'];
         $dto->fullName = $this->entity['short_name'];
+        return $dto;
+    }
+
+    public function toPersonDto(): PersonDto
+    {
+        $dto = new PersonDto();
+        $dto->birthDate = $this->person['birth_date'] ? Carbon::parse($this->person['birth_date']) : null;
+        $dto->address = $this->person['address'];
+        $fio = FormatterHelper::getFioClient($this->fio ?? null);
+        $dto->lastName = $fio['lastName'];
+        $dto->firstName = $fio['firstName'];
+        $dto->middleName = $fio['middleName'];
         return $dto;
     }
 }

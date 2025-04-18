@@ -51,6 +51,36 @@
           :disabled="readonly"
         >
       </div>
+      <div class="col-span-1 text-gray-400">Должность</div>
+      <div class="col-span-2">
+        <input
+          v-model="contact.position"
+          autocomplete="off"
+          class="form-control"
+          type="text"
+          :disabled="readonly"
+        >
+      </div>
+      <div class="col-span-1 text-gray-400">Адрес</div>
+      <div class="col-span-2">
+        <input
+          v-model="contact.person.address"
+          autocomplete="off"
+          class="form-control"
+          type="text"
+          :disabled="readonly"
+        >
+      </div>
+      <div class="col-span-1 text-gray-400">Дата рождения</div>
+      <div class="col-span-2">
+        <yo-date-picker
+          v-model="contact.person.birth_date"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+          :disabled="readonly"
+        />
+      </div>
     </div>
   </div>
 </template>

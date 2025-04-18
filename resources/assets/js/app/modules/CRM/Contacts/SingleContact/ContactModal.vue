@@ -36,6 +36,9 @@ export default {
         entity: {
           inn: null
         },
+        person: {
+          id: null,
+        },
       },
       loading: false,
     };

@@ -42,6 +42,10 @@ class ContactResources extends JsonResource
             'phone' => $this->contact->phone,
             'owner_id' => $this->contact->owner_id,
             'entity' => new ContactEntityResources($entity),
+            'person' => $this->contact->person ? new ContactPersonResources($this->contact->person) : [
+                'id' => null
+            ],
+            'position' => $this->contact->position
         ];
     }
 }

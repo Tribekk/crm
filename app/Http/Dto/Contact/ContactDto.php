@@ -11,5 +11,7 @@ class ContactDto
     public ?string $phone = null;
     public ?string $email = null;
     public ?string $ownerId = null;
+    public ?string $personId = null;
+    public ?string $position = null;
     public bool $removable = false;
 }

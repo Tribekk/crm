@@ -73,9 +73,9 @@ class FormatterHelper
      * @return array{firstName: ?string, lastName: ?string, middleName: ?string}
      *
      */
-    public static function getFioClient(string $fio): array
+    public static function getFioClient(string|null $fio): array
     {
-        $resultFIO = explode(' ', $fio);
+        $resultFIO = explode(' ', ($fio ?? ''));
         $object = [
             'lastName' => $resultFIO[0] ?? null,
             'firstName' => $resultFIO[1] ?? null,

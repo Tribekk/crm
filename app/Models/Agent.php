@@ -59,7 +59,7 @@ class Agent extends Model
         return $this->belongsToMany(User::class, 'agent_employees');
     }
 
-    public function getAgentName(): string
+    public function getAgentName(): string|null
     {
         if ($this->type === PartnerTypeEnum::FL) {
             return Helper::uniteFio($this->first_name, $this->last_name, $this->middle_name);

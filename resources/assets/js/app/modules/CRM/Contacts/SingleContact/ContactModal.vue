@@ -1,103 +1,100 @@
 <template>
   <div class="h-full">
     <modal
-      ref="agentModal"
+      ref="contactModal"
       :clickOutside="false"
       :scrollable="false"
       class="no-padding"
       position="right"
       size="full"
-      @hide="onHideAgent"
+      @hide="onHide"
     >
       <template v-slot:body>
         <div v-if="!loading" class="flex h-full">
           <button @click.prevent="hide" v-tooltip="'Закрыть окно'" class="close-modal">
             <i class="pi pi-times"/>
           </button>
-          <agent-card :agent="agent" @cancel="cancel" @update="update" @change="change"/>
-          <agent-history />
+          <contact-card :contact="contact" @cancel="cancel" @update="update" @change="change"/>
+          <contact-history/>
         </div>
       </template>
     </modal>
   </div>
 </template>
 <script>
-import ApiAgentService from "@/js/api/AgentService";
+import ApiContactService from "@/js/api/ContactService";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
-import AgentCard from "@app/modules/CRM/Agents/SingleAgent/AgentCard/AgentCard.vue";
-import AgentHistory from "@app/modules/CRM/Agents/SingleAgent/AgentHistory.vue";
-import {PartnerType} from "@/js/api/Enums/EnumList";
+import ContactHistory from "@app/modules/CRM/Contacts/SingleContact/ContactHistory.vue";
+import ContactCard from "@app/modules/CRM/Contacts/SingleContact/ContactCard/ContactCard.vue";
 
 export default {
   name: "ContactModal",
-  components: {AgentHistory, AgentCard, Modal},
+  components: {ContactCard, ContactHistory, Modal},
   data() {
     return {
-      agent: {
+      contact: {
         entity: {
           inn: null
         },
-        contacts: [],
-        type: PartnerType.FL.id,
       },
       loading: false,
     };
   },
   async mounted() {
-    await this.loadAgent()
-    this.$refs.agentModal.show()
+    await this.loadContact()
+    this.$refs.contactModal.show()
   },
   computed: {
-    agentId() {
+    contactId() {
       return this.$route.params.id
     },
-    isNewAgent() {
-      return !this.agentId
+    isNewContact() {
+      return !this.contactId
     },
   },
   methods: {
-    async loadAgent() {
-      if (this.isNewAgent) {
+    async loadContact() {
+      if (this.isNewContact) {
         return
       }
       this.loading = true;
       this.$loader.show();
-      const response = await ApiAgentService.find(this.agentId)
-      this.agent = {...response}
+      const response = await ApiContactService.show(this.contactId)
+      this.contact = {...response}
       this.$loader.hide();
       this.loading = false;
     },
     hide() {
-      this.$refs.agentModal.hide();
+      this.$refs.contactModal.hide();
     },
-    onHideAgent() {
+    onHide() {
       if (this.hasPreviousPage) {
         this.$router.go(-1)
       } else {
-        this.$router.push({name: 'agents'})
+        this.$router.push({name: 'contacts'})
       }
     },
-    change(agent) {
-      this.agent = { ...agent };
+    change(contact) {
+      this.contact = {...contact};
     },
     async update() {
-      if (this.isNewAgent) {
+      if (this.isNewContact) {
         await this.create()
         return
       }
       this.$loader.show();
-      const response = await ApiAgentService.update(this.agentId, this.agent)
-      this.agent = {...response}
+      const response = await ApiContactService.update(this.contactId, this.contact)
+      this.contact = {...response}
       this.$loader.hide();
     },
     async create() {
       this.$loader.show();
-      const response = await ApiAgentService.create(this.agent)
+      // const response = await ApiContactService.create(this.contact)
       this.$loader.hide()
-      this.$router.push({name: 'agent', params: {id: response.id} })
+      // this.$router.push({name: 'contact', params: {id: response.id} })
     },
     cancel() {
-      this.loadAgent();
+      this.loadContact();
     },
   },
 }

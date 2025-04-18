@@ -60,15 +60,15 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::prefix('contacts')
         ->group(static function () {
             Route::get('/', [ContactController::class, 'index']);
-//            Route::post('/', [AgentController::class, 'store'])->middleware(['permissions:agent.write']);
-//            Route::prefix('{agent}')
-//                ->middleware(['permissions:agent.read'])
-//                ->group(function () {
-//                    Route::get('/', [AgentController::class, 'get']);
+            Route::post('/', [ContactController::class, 'store'])->middleware(['permissions:company.write']);
+            Route::prefix('{contact}')
+                ->middleware(['permissions:company.read', 'permissions:company.read.contact', 'access-to-contact'])
+                ->group(function () {
+                    Route::get('/', [ContactController::class, 'get']);
 //                    Route::get('/deals', [AgentController::class, 'getDeals']);
 //                    Route::get('/deal-statistics', [AgentController::class, 'getDealStatistics']);
-//                    Route::patch('/', [AgentController::class, 'update'])->middleware(['permissions:agent.write']);
-//                });
+                    Route::patch('/', [ContactController::class, 'update'])->middleware(['permissions:company.write', 'access-to-contact:write']);
+                });
         });
 
     Route::prefix('agents')

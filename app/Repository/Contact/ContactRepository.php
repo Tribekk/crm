@@ -52,6 +52,25 @@ class ContactRepository extends BaseAbstract
             : $builder->get();
     }
 
+    public function create(ContactDto $dto, string $model, string $id): Contact
+    {
+        $contact = new Contact();
+        $contact->owner_id = $dto->ownerId;
+        $contact->contactable_type = $model;
+        $contact->contactable_id = $id;
+        return $this->update($contact, $dto);
+    }
+
+    public function update(Contact $contact, ContactDto $dto): Contact
+    {
+        $contact->fio = $dto->fio ?? $contact->fio;
+        $contact->phone = $dto->phone ?? $contact->phone;
+        $contact->email = $dto->email ?? $contact->email;
+        $contact->owner_id = $contact->owner_id ?? $dto->ownerId;
+        $contact->save();
+        return $contact;
+    }
+
     /**
      * @param string     $model
      * @param string     $id
@@ -70,17 +89,15 @@ class ContactRepository extends BaseAbstract
                 }
                 continue;
             }
-            $contact = empty($dto->id) ? new Contact() : Contact::find($dto->id);
-            if (!is_null($contact->owner_id) && $contact->owner_id !== $user->id) {
-                continue;
+            if (empty($dto->id)) {
+                $this->create($dto, $model, $id);
+            } else {
+                $contact = Contact::find($dto->id);
+                if (!is_null($contact->owner_id) && $contact->owner_id !== $user->id) {
+                    continue;
+                }
+                $this->update($contact, $dto);
             }
-            $contact->contactable_type = $model;
-            $contact->contactable_id = $id;
-            $contact->fio = $dto->fio;
-            $contact->phone = $dto->phone;
-            $contact->email = $dto->email;
-            $contact->owner_id = $dto->ownerId;
-            $contact->save();
         }
     }
 
@@ -135,8 +152,8 @@ class ContactRepository extends BaseAbstract
     }
 
     /**
-     * @param EloquentBuilder                 $builder
-     * @param \App\Http\Dto\Agent\CriteriaDto $criteria
+     * @param EloquentBuilder $builder
+     * @param CriteriaDto     $criteria
      *
      * @return void
      */

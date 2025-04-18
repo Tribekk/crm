@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Api\Contact;
 
 use App\Http\ApiResponse;
 use App\Http\Requests\Contact\ContactListRequest;
+use App\Http\Requests\Contact\CreateContactRequest;
+use App\Http\Requests\Contact\UpdateContactRequest;
 use App\Http\Resources\Contact\ContactCollectionPaginateResources;
-use App\Service\Agent\AgentService;
+use App\Http\Resources\Contact\ContactResources;
+use App\Models\Contact;
 use App\Service\Contact\ContactService;
 use Illuminate\Http\JsonResponse;
 
@@ -36,48 +39,44 @@ final readonly class ContactController
         $result = $this->service->list($request->transform());
         return ApiResponse::success(new ContactCollectionPaginateResources($result));
     }
-//
-//    /**
-//     * Получить агента
-//     *
-//     * @param Agent $agent
-//     *
-//     * @return JsonResponse
-//     */
-//    public function get(Agent $agent): JsonResponse
-//    {
-//        return ApiResponse::success(new AgentResources($agent));
-//    }
-//
-//    /**
-//     * Создать агента
-//     *
-//     * @param CreateAgentRequest $request
-//     *
-//     * @return JsonResponse
-//     */
-//    public function store(CreateAgentRequest $request): JsonResponse
-//    {
-//        /** @var User $user */
-//        $user = Auth::user();
-//        return ApiResponse::success(new AgentResources($this->service->create($request, $user)));
-//    }
-//
-//    /**
-//     * Сохранить данные агента
-//     *
-//     * @param Agent              $agent
-//     * @param UpdateAgentRequest $request
-//     *
-//     * @return JsonResponse
-//     */
-//    public function update(Agent $agent, UpdateAgentRequest $request): JsonResponse
-//    {
-//        /** @var User $user */
-//        $user = Auth::user();
-//        return ApiResponse::success(new AgentResources($this->service->update($agent, $request, $user)));
-//    }
-//
+
+    /**
+     * Получить агента
+     *
+     * @param Contact $contact
+     *
+     * @return JsonResponse
+     */
+    public function get(Contact $contact): JsonResponse
+    {
+        return ApiResponse::success(new ContactResources($contact));
+    }
+
+    /**
+     * Создать контакта
+     *
+     * @param CreateContactRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function store(CreateContactRequest $request): JsonResponse
+    {
+        return ApiResponse::success(new ContactResources($this->service->create($request)));
+    }
+
+    /**
+     * Сохранить данные контакта
+     *
+     * @param Contact              $contact
+     * @param UpdateContactRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function update(Contact $contact, UpdateContactRequest $request): JsonResponse
+    {
+        return ApiResponse::success(new ContactResources($this->service->update($contact, $request)));
+    }
+
 //    /**
 //     * Получить сделки Агента
 //     *

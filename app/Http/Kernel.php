@@ -8,6 +8,7 @@ use App\Http\Middleware\CheckPermissions;
 use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\ClientProcessMiddleware;
 use App\Http\Middleware\Company\AccessToCompany;
+use App\Http\Middleware\Contact\AccessToContact;
 use App\Http\Middleware\Deal\AccessToDeal;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
@@ -88,7 +89,6 @@ class Kernel extends HttpKernel
         'can' => Authorize::class,
         'guest' => RedirectIfAuthenticated::class,
         'password.confirm' => RequirePassword::class,
-        //'precognitive' => \Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests::class,
         'signed' => ValidateSignature::class,
         'throttle' => ThrottleRequests::class,
         'verified' => EnsureEmailIsVerified::class,
@@ -97,5 +97,6 @@ class Kernel extends HttpKernel
         'access-to-task' => AccessToTask::class,
         'access-to-deal' => AccessToDeal::class,
         'access-to-company' => AccessToCompany::class,
+        'access-to-contact' => AccessToContact::class,
     ];
 }

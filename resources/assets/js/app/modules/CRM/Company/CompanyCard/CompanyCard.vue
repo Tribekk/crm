@@ -21,16 +21,6 @@
                 class="pi pi-trash cursor-pointer ml-2"
               />
             </div>
-            <div v-if="!isNewCompany" class="flex gap-2 items-center">
-              #{{ companyId }}
-              <i
-                v-clipboard="() => companyId"
-                v-clipboard:success="()=>{$toast.success('ID скопирован')}"
-                v-tooltip="{content:'Скопировать ID'}"
-                class="pi pi-copy cursor-pointer"
-                @click.prevent
-              />
-            </div>
           </div>
         </div>
         <div class="mt-2">

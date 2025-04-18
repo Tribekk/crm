@@ -14,16 +14,6 @@
             <div class="text-xl flex items-center gap-2">
               {{ isNewAgent ? 'Создание нового агента' : agent.name }}
             </div>
-            <div v-if="!isNewAgent" class="flex gap-2 items-center">
-              #{{ agentId }}
-              <i
-                v-clipboard="() => agentId"
-                v-clipboard:success="()=>{$toast.success('ID скопирован')}"
-                v-tooltip="{content:'Скопировать ID'}"
-                class="pi pi-copy cursor-pointer"
-                @click.prevent
-              />
-            </div>
           </div>
         </div>
         <div v-if="isOrg" class="mt-2">

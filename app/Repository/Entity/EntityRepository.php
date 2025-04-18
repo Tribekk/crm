@@ -6,6 +6,7 @@ use App\Http\Dto\Entity\EntityDto;
 use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Entity\Entity;
 use App\Repository\BaseAbstract;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class EntityRepository extends BaseAbstract
@@ -34,6 +35,9 @@ class EntityRepository extends BaseAbstract
         $entity->ogrn = $dto->ogrn ?? $entity->ogrn;
         $entity->full_name = $dto->fullName ?? $entity->full_name;
         $entity->short_name = $dto->shortName ?? $entity->short_name;
+        $entity->registration_date = ($dto->registrationDate ?? $entity->registration_date)
+            ? Carbon::parse($dto->registrationDate ?? $entity->registration_date)
+            : null;
         $entity->bank_name = $dto->bankName ?? $entity->bank_name;
         $entity->bank_bik = $dto->bankBik ?? $entity->bank_bik;
         $entity->bank_account_number = $dto->bankAccountNumber ?? $entity->bank_account_number;

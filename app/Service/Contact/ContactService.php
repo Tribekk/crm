@@ -8,6 +8,7 @@ use App\Http\Dto\Contact\CriteriaDto;
 use App\Http\Requests\Contact\CreateContactRequest;
 use App\Http\Requests\Contact\UpdateContactRequest;
 use App\Http\Resources\Contact\ContactResources;
+use App\Jobs\EntityFullData\OrganizationFullData;
 use App\Models\Contact;
 use App\Modules\Crm\Models\CrmEntity;
 use App\Repository\Contact\ContactRepository;
@@ -51,6 +52,7 @@ readonly class ContactService
     public function create(CreateContactRequest $request): Contact
     {
         $entity = $this->entityRepository->updateOrCreate($request->toEntityDto());
+        OrganizationFullData::dispatch($entity);
         $person = $this->personRepository->create($request->toPersonDto());
         $contactDto = $request->toContactDto();
         $contactDto->personId = $person->id;
@@ -72,6 +74,8 @@ readonly class ContactService
         } else {
             $this->personRepository->update($contact->person, $request->toPersonDto());
         }
+        $this->entityRepository->updateOrCreate($request->toEntityDto());
+        $contact->refresh();
         return $this->repository->update($contact, $contactDto);
     }
 }

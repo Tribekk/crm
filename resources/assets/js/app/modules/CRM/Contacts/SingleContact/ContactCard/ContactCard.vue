@@ -87,11 +87,13 @@ import {remember, storage} from "@/js/api/utils/storage";
 import _ from "lodash";
 import {mapGetters} from "vuex";
 import MainSection from "@app/modules/CRM/Contacts/SingleContact/ContactCard/MainSection.vue";
+import CompanySection from "@app/modules/CRM/Contacts/SingleContact/ContactCard/CompanySection/CompanySection.vue";
 
 export default {
   name: "ContactCard",
   components: {
-    MainSection
+    MainSection,
+    CompanySection,
   },
   props: {
     contact: {
@@ -121,25 +123,11 @@ export default {
           name: 'MainSection',
           title: 'Общая информация',
         },
-        // company: {
-        //   name: 'ContactsSection',
-        //   title: 'Менеджеры'
-        // },
-        // deal: {
-        //   name: 'DealsSection',
-        //   title: 'История сделок',
-        //   isShow: !this.isNewContact,
-        // },
-        // statistics: {
-        //   name: 'StatisticsSection',
-        //   title: 'Статистика',
-        //   isShow: !this.isNewContact,
-        // },
-        // documents: {
-        //   name: 'DocumentsSection',
-        //   title: 'Документы',
-        //   isShow: !this.isNewContact,
-        // },
+        company: {
+          name: 'CompanySection',
+          title: 'Компания',
+          isShow: !this.isNewContact,
+        },
       };
     },
     contactId() {

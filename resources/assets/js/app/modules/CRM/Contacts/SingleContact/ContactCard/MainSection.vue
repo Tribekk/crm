@@ -10,17 +10,17 @@
           :disabled="!isNewContact || readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Наименование компании</div>
-      <div class="col-span-2">
-        <yo-input :value="contact.entity.short_name" :disabled="true"/>
-      </div>
       <div class="col-span-1 text-gray-400">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
       <div class="col-span-2">
-        <yo-input :value="contact.entity.ogrn" :disabled="true"/>
+        <yo-input v-model="contact.entity.ogrn" />
       </div>
       <div v-if="!isIP" class="col-span-1 text-gray-400">КПП</div>
       <div v-if="!isIP" class="col-span-2">
-        <yo-input :value="contact.entity.kpp" :disabled="true"/>
+        <yo-input v-model="contact.entity.kpp" />
+      </div>
+      <div class="col-span-1 text-gray-400">Наименование компании</div>
+      <div class="col-span-2">
+        <yo-input v-model="contact.entity.short_name" />
       </div>
       <div class="col-span-1 text-gray-400">ФИО</div>
       <div class="col-span-2">

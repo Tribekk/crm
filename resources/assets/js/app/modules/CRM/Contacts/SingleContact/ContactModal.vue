@@ -34,7 +34,7 @@ export default {
     return {
       contact: {
         entity: {
-          inn: null
+          inn: null,
         },
         person: {
           id: null,

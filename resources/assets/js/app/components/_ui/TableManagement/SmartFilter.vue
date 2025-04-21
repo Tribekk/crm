@@ -192,6 +192,8 @@ export default {
       this.saveAndSetFilter();
     },
     queryFilter(query) {
+      console.log(Object.keys(query))
+      console.log(this.list)
       this.items = Object.keys(query).filter(key => !!this.list[key]).map(key => {
         let value = query[key];
         if (this.list[key].type === 'multiselect') {

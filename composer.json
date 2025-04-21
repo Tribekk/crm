@@ -10,7 +10,6 @@
   "require": {
     "php": "^8.2",
     "ext-iconv": "*",
-    "ext-imap": "*",
     "arcanedev/log-viewer": "~10.0.0",
     "bacon/bacon-qr-code": "2.0.8",
     "darkaonline/l5-swagger": "^8.5.1",

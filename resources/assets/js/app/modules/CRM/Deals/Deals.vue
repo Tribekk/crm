@@ -308,18 +308,9 @@ export default {
   },
   async mounted() {
     this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({managers: true});
+    if (!this.filterSetByQuery()) this.filterSetByStorage()
     this.page = this.query.page ?? integerStorage('crm.deals.page', this.page)
     this.perPage = this.query.perPage ?? integerStorage('crm.deals.perPage', this.perPage)
-    if (this.query.from && this.query.to) {
-      this.createdAtFilter = {
-        from: this.query.from,
-        to: this.query.to
-      }
-    } else {
-      this.createdAtFilter = objectStorage('crm.deals.createdAtFilter', this.createdAtFilter);
-    }
-    this.searchFilter = this.query.search ?? null;
-    this.managersFilter = objectStorage('crm.deals.managersFilter', this.managersFilter)
 
     await this.loadStates();
     await this.loadAssignableUsers();
@@ -327,7 +318,6 @@ export default {
     await this.loadDepartments();
     this.loading = false;
 
-    this.filterSetByQuery();
     await this.loadDeals();
   },
   computed: {
@@ -336,6 +326,9 @@ export default {
     }),
     query() {
       return this.$route.query
+    },
+    hasFilterQuery() {
+      return Object.values(this.filterList).filter(item => !!this.query[item.value]).length !== 0
     },
     columnsList() {
       return Object.values(this.availableColumns).map(item => {
@@ -351,13 +344,24 @@ export default {
   },
   methods: {
     filterSetByQuery() {
-      if (Object.values(this.query).length === 0) return
+      if (!this.hasFilterQuery) return false;
       this.page = 1;
+      this.$refs.dealsTableManagement.queryFilter(this.query)
+      this.searchFilter = null
+      const managers = this.query.managers ? [ this.query.managers ] : []
+      this.managersFilter = {
+        type: managers.length === 0 ? 'all' : 'list',
+        selected: managers,
+      }
       this.createdAtFilter = {
         from: this.query.from ?? null,
         to: this.query.to ?? null,
       }
-      this.$refs.dealsTableManagement.queryFilter(this.query);
+      return true
+    },
+    filterSetByStorage() {
+      this.createdAtFilter = objectStorage('crm.deals.createdAtFilter', this.createdAtFilter)
+      this.managersFilter = objectStorage('crm.deals.managersFilter', this.managersFilter)
     },
     clearFilter() {
       this.createdAtFilter = {

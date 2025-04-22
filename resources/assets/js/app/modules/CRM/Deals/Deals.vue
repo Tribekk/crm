@@ -307,17 +307,17 @@ export default {
     }
   },
   async mounted() {
-    this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({managers: true});
-    if (!this.filterSetByQuery()) this.filterSetByStorage()
-    this.page = this.query.page ?? integerStorage('crm.deals.page', this.page)
-    this.perPage = this.query.perPage ?? integerStorage('crm.deals.perPage', this.perPage)
-
+    this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({managers: true})
     await this.loadStates();
     await this.loadAssignableUsers();
     await this.loadCuratorUsers();
     await this.loadDepartments();
-    this.loading = false;
 
+    if (!this.filterSetByQuery()) this.filterSetByStorage()
+    this.page = this.query.page ?? integerStorage('crm.deals.page', this.page)
+    this.perPage = this.query.perPage ?? integerStorage('crm.deals.perPage', this.perPage)
+
+    this.loading = false;
     await this.loadDeals();
   },
   computed: {

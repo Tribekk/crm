@@ -44,6 +44,9 @@ class BoardsRepository
         $groupsResult = collect($result)->filter(fn($item) => !empty($item->state))->groupBy(['board_id', 'state']);
         $result = [];
         (new BoardRepository())->getAll()->each(function ($board) use ($groupsResult, &$result) {
+
+//            dd($data);
+            $items = [];
             foreach ($board->type->getStates() as $state) {
                 $data = [
                     'board_id' => $board->id,
@@ -57,8 +60,17 @@ class BoardsRepository
                     $data['count'] = $value->count;
                     $data['sum'] = $value->sum;
                 }
-                $result[] = $data;
+                $items[] = $data;
             }
+            $result[] = [
+                'board_id' => $board->id,
+                'board_title' => $board->title,
+                'state' => null,
+                'state_title' => 'Всего',
+                'count' => collect($items)->sum('count'),
+                'sum' => collect($items)->sum('sum'),
+            ];
+            $result = array_merge($result, $items);
         });
         return collect($result)->groupBy('board_id')
             ->map(function ($items) {

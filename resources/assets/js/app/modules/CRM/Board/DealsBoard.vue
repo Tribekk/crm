@@ -114,6 +114,7 @@ export default {
   data() {
     return {
       loading: false,
+      states: [],
       userMultiSelectOptions: [],
       createdAtFilter: {
         from: null,
@@ -193,6 +194,7 @@ export default {
   },
   async mounted() {
     this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({managers: true});
+    await this.loadStates();
     this.init();
   },
   methods: {
@@ -236,6 +238,24 @@ export default {
     },
     openDeal(dealId) {
       this.$router.push({name: 'crm-deal', params: {id: dealId}})
+    },
+    loadStates() {
+      if (!this.board.states) {
+        return;
+      }
+      this.states = this.board.states;
+      this.filterList.states.options = this.board.states.map(state => {
+        return {
+          label: state.title,
+          value: state.id,
+        };
+      });
+      this.filterList.states_not.options = this.board.states.map(state => {
+        return {
+          label: state.title,
+          value: state.id,
+        };
+      });
     },
     async reload() {
       this.$loader.show()

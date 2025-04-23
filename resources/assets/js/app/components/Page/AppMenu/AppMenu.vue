@@ -207,6 +207,17 @@
       <!-- Аналитика -->
       <ul v-if="$store.getters['user/hasPermission']('analytic.read')"
           class="app-menu__navigation-list app-menu__navigation-block mt-4">
+        <!-- Продажи -->
+        <li v-if="$store.getters['user/hasPermission']('analytic.sales.read')" class="app-menu__navigation-list-item">
+          <div class="navigation-list-item__block">
+            <a href="/analytics/sales" target="_blank" class="app-menu__navigation-list-item-button flex p-4">
+              <i class="pi pi-dollar text-black mr-2"></i>
+              <h5 class="app-menu__navigation-list-item-button__title">
+                Продажи
+              </h5>
+            </a>
+          </div>
+        </li>
         <!-- Аналитика -->
         <li class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
@@ -222,7 +233,7 @@
         <li v-if="$store.getters['user/hasPermission']('analytic.financial.read')" class="app-menu__navigation-list-item">
           <div class="navigation-list-item__block">
             <a href="/analytics/financial" target="_blank" class="app-menu__navigation-list-item-button flex p-4">
-              <i class="pi pi-dollar text-black mr-2"></i>
+              <i class="pi pi-calculator text-black mr-2"></i>
               <h5 class="app-menu__navigation-list-item-button__title">
                 Фин. отчеты
               </h5>

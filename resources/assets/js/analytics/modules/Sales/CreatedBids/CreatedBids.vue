@@ -16,7 +16,7 @@
 
 import moment from "moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import CreatedBidsTable from "@/js/analytics/modules/Index/CreatedBids/CreatedBidsTable.vue";
+import CreatedBidsTable from "@/js/analytics/modules/Sales/CreatedBids/CreatedBidsTable.vue";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 

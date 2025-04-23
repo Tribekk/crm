@@ -6,14 +6,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
     Route::prefix('analytics')->middleware(['permissions:analytic.read'])->name('analytics.')->group(function () {
-        Route::get('/created-bids', [AnalyticsController::class, 'getCreatedBids'])->name('created-bids');
-        Route::get('/created-bids/report', [AnalyticsController::class, 'getCreatedBidsReport'])->name('created-bids.report');
-        Route::get('/issued-bg', [AnalyticsController::class, 'getIssuedBg'])->name('issued-bg');
-        Route::get('/issued-bg/report', [AnalyticsController::class, 'getIssuedBgReport'])->name('issued-bg.report');
-        Route::get('/advertising-traffic', [AnalyticsController::class, 'getAdvertisingTraffic'])->name('advertising-traffic');
-        Route::get('/advertising-traffic/report', [AnalyticsController::class, 'getAdvertisingTrafficReport'])->name('advertising-traffic.report');
-        Route::get('/internship-effectiveness', [AnalyticsController::class, 'getInternshipEffectiveness'])->name('internship-effectiveness');
-        Route::get('/internship-effectiveness/report', [AnalyticsController::class, 'getInternshipEffectivenessReport'])->name('internship-effectiveness.report');
         Route::get('/monitoring-task-execution-time', [AnalyticsController::class, 'getMonitoringTaskExecutionTime'])->name('monitoring-task-execution-time');
         Route::get('/monitoring-task-execution-time/report', [AnalyticsController::class, 'getMonitoringTaskExecutionTimeReport'])->name('monitoring-task-execution-time.report');
         Route::get('/monitoring-closed-task', [AnalyticsController::class, 'getMonitoringClosedTask'])->name('monitoring-closed-task');
@@ -26,6 +18,16 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/error-report/report', [AnalyticsController::class, 'getErrorReportReport'])->name('error-report.report');
         Route::get('/task-efficiency', [AnalyticsController::class, 'getTaskEfficiency'])->name('task-efficiency');
         Route::get('/task-efficiency/report', [AnalyticsController::class, 'getTaskEfficiencyReport'])->name('task-efficiency.report');
+    });
+    Route::prefix('analytics')->middleware(['permissions:analytic.sales.read'])->name('analytics.')->group(function () {
+        Route::get('/created-bids', [AnalyticsController::class, 'getCreatedBids'])->name('created-bids');
+        Route::get('/created-bids/report', [AnalyticsController::class, 'getCreatedBidsReport'])->name('created-bids.report');
+        Route::get('/issued-bg', [AnalyticsController::class, 'getIssuedBg'])->name('issued-bg');
+        Route::get('/issued-bg/report', [AnalyticsController::class, 'getIssuedBgReport'])->name('issued-bg.report');
+        Route::get('/advertising-traffic', [AnalyticsController::class, 'getAdvertisingTraffic'])->name('advertising-traffic');
+        Route::get('/advertising-traffic/report', [AnalyticsController::class, 'getAdvertisingTrafficReport'])->name('advertising-traffic.report');
+        Route::get('/internship-effectiveness', [AnalyticsController::class, 'getInternshipEffectiveness'])->name('internship-effectiveness');
+        Route::get('/internship-effectiveness/report', [AnalyticsController::class, 'getInternshipEffectivenessReport'])->name('internship-effectiveness.report');
     });
     Route::prefix('analytics')->middleware(['permissions:analytic.financial.read'])->name('analytics.')->group(function () {
         Route::get('/pl', [AnalyticsController::class, 'getPL'])->name('pl');

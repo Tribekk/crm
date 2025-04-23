@@ -3,10 +3,6 @@ import Router from "vue-router";
 
 Vue.use(Router);
 const Index = () => import('@analytics/modules/Index')
-const CreatedBids = () => import('@analytics/modules/Index/CreatedBids')
-const IssuedBg = () => import('@analytics/modules/Index/IssuedBg')
-const AdvertisingTraffic = () => import('@analytics/modules/Index/AdvertisingTraffic')
-const InternshipEffectiveness = () => import('@analytics/modules/Index/InternshipEffectiveness')
 const MonitoringTaskExecutionTime = () => import('@analytics/modules/Index/MonitoringTaskExecutionTime')
 const MonitoringClosedTask = () => import('@analytics/modules/Index/MonitoringClosedTask')
 const PlanFact = () => import('@analytics/modules/Index/PlanFact')
@@ -17,6 +13,11 @@ const Financial = () => import('@analytics/modules/Financial')
 const PL = () => import('@analytics/modules/Financial/PL')
 const Revenue = () => import('@analytics/modules/Financial/Revenue')
 const ConsolidatedBanks = () => import('@analytics/modules/Financial/ConsolidatedBanks')
+const Sales = () => import('@analytics/modules/Sales')
+const CreatedBids = () => import('@analytics/modules/Sales/CreatedBids')
+const IssuedBg = () => import('@analytics/modules/Sales/IssuedBg')
+const AdvertisingTraffic = () => import('@analytics/modules/Sales/AdvertisingTraffic')
+const InternshipEffectiveness = () => import('@analytics/modules/Sales/InternshipEffectiveness')
 const Error403 = () => import("@/js/api/Pages/Errors/Error403.vue");
 
 const router = new Router({
@@ -33,43 +34,7 @@ const router = new Router({
       children: [
         {
           path: "/",
-          redirect: {name: "created-bids"}
-        },
-        {
-          name: "created-bids",
-          path: "/analytics/created-bids",
-          component: CreatedBids,
-          meta: {
-            title: "Созданные заявки",
-            permissions: ["analytic.read"]
-          },
-        },
-        {
-          name: "issued-bg",
-          path: "/analytics/issued-bg",
-          component: IssuedBg,
-          meta: {
-            title: "Выданные гарантии",
-            permissions: ["analytic.read"]
-          },
-        },
-        {
-          name: "advertising-traffic",
-          path: "/analytics/advertising-traffic",
-          component: AdvertisingTraffic,
-          meta: {
-            title: "Рекламный трафик",
-            permissions: ["analytic.read"]
-          },
-        },
-        {
-          name: "internship-effectiveness",
-          path: "/analytics/internship-effectiveness",
-          component: InternshipEffectiveness,
-          meta: {
-            title: "Эффективность стажировки",
-            permissions: ["analytic.read"]
-          },
+          redirect: {name: "monitoring-task-execution-time"}
         },
         {
           name: "monitoring-task-execution-time",
@@ -170,6 +135,59 @@ const router = new Router({
         },
       ]
     },
+
+    {
+      name: "sales",
+      path: "/analytics/sales",
+      component: Sales,
+      meta: {
+        title: "Продажи",
+        permissions: ["analytic.read", "analytic.sales.read"]
+      },
+      children: [
+        {
+          path: "/",
+          redirect: {name: "created-bids"}
+        },
+        {
+          name: "created-bids",
+          path: "/analytics/sales/created-bids",
+          component: CreatedBids,
+          meta: {
+            title: "Созданные заявки",
+            permissions: ["analytic.read", "analytic.sales.read"]
+          },
+        },
+        {
+          name: "issued-bg",
+          path: "/analytics/sales/issued-bg",
+          component: IssuedBg,
+          meta: {
+            title: "Выданные гарантии",
+            permissions: ["analytic.read", "analytic.sales.read"]
+          },
+        },
+        {
+          name: "advertising-traffic",
+          path: "/analytics/sales/advertising-traffic",
+          component: AdvertisingTraffic,
+          meta: {
+            title: "Рекламный трафик",
+            permissions: ["analytic.read", "analytic.sales.read"]
+          },
+        },
+        {
+          name: "internship-effectiveness",
+          path: "/analytics/sales/internship-effectiveness",
+          component: InternshipEffectiveness,
+          meta: {
+            title: "Эффективность стажировки",
+            permissions: ["analytic.read", "analytic.sales.read"]
+          },
+        },
+      ]
+    },
+
     {
       path: "/analytics/error/403",
       component: Error403,

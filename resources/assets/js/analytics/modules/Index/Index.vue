@@ -17,22 +17,6 @@ export default {
     return {
       items: [
         {
-          name: 'created-bids',
-          title: 'Созданные заявки'
-        },
-        {
-          name: "issued-bg",
-          title: "Выданные гарантии",
-        },
-        {
-          name: "advertising-traffic",
-          title: "Рекламный трафик",
-        },
-        {
-          name: "internship-effectiveness",
-          title: "Эффективность стажировки",
-        },
-        {
           name: "monitoring-task-execution-time",
           title: "Мониторинг времени выполнения задач",
         },

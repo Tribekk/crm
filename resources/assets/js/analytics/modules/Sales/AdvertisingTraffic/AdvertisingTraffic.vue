@@ -15,7 +15,7 @@
 
 <script>
 
-import AdvertisingTrafficTable from "@/js/analytics/modules/Index/AdvertisingTraffic/AdvertisingTrafficTable.vue";
+import AdvertisingTrafficTable from "@/js/analytics/modules/Sales/AdvertisingTraffic/AdvertisingTrafficTable.vue";
 import moment from "moment";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";

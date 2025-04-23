@@ -77,6 +77,7 @@ class PermissionsSeeder extends Seeder
             ['data' => ['name' => 'broker.read', 'section' => 'Интеграции'], 'hasAdmin' => true],
             ['data' => ['name' => 'analytic.read', 'section' => 'Аналитика'], 'hasAdmin' => true],
             ['data' => ['name' => 'analytic.financial.read', 'section' => 'Аналитика'], 'hasAdmin' => true],
+            ['data' => ['name' => 'analytic.sales.read', 'section' => 'Аналитика'], 'hasAdmin' => true],
             ['data' => ['name' => 'user.read', 'section' => 'Пользователи'], 'hasAdmin' => true],
             ['data' => ['name' => 'user.write', 'section' => 'Пользователи'], 'hasAdmin' => true],
             ['data' => ['name' => 'user.auth', 'section' => 'Пользователи'], 'hasAdmin' => true],

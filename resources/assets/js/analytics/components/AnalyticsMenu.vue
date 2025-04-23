@@ -6,6 +6,7 @@
     <div class="menu-items">
       <button
         v-for="item in items"
+        v-if="(item.isShow ?? true) === true"
         @click.prevent="go(item.name)"
         :class="{'btn-primary': isCurrent(item.name), 'btn-outline-secondary': !isCurrent(item.name)}"
         class="btn btn-sm m-1 "

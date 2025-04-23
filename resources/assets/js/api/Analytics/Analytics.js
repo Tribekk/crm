@@ -152,6 +152,28 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Отчет "Зарплата МОП"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static async getSalary(filter, sort) {
+    return await Server.getSerializer('v1/analytics/salary', {filter, sort}).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Зарплата МОП"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static getSalaryReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/salary/report', {filter, sort})
+  }
+
+  /**
    * Аналитика "Мониторинг времени выполнения задач"
    * @returns {Promise<*>}
    * @param filter

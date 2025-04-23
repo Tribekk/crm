@@ -14,6 +14,7 @@ const PL = () => import('@analytics/modules/Financial/PL')
 const Revenue = () => import('@analytics/modules/Financial/Revenue')
 const ConsolidatedBanks = () => import('@analytics/modules/Financial/ConsolidatedBanks')
 const InternshipEffectiveness = () => import('@analytics/modules/Financial/InternshipEffectiveness')
+const Salary = () => import('@analytics/modules/Financial/Salary')
 const Sales = () => import('@analytics/modules/Sales')
 const CreatedBids = () => import('@analytics/modules/Sales/CreatedBids')
 const IssuedBg = () => import('@analytics/modules/Sales/IssuedBg')
@@ -139,6 +140,15 @@ const router = new Router({
           component: InternshipEffectiveness,
           meta: {
             title: "Год работы",
+            permissions: ["analytic.read", "analytic.financial.read"]
+          },
+        },
+        {
+          name: "salary",
+          path: "/analytics/financial/salary",
+          component: Salary,
+          meta: {
+            title: "Зарплата МОП",
             permissions: ["analytic.read", "analytic.financial.read"]
           },
         },

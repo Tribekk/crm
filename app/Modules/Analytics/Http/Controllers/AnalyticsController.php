@@ -304,6 +304,42 @@ class AnalyticsController extends Controller
     }
 
     /**
+     * Отчет "Зарпалата МОП"
+     *
+     * @param AnalyticsRequest                  $request
+     * @param InternshipEffectivenessRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getSalary(AnalyticsRequest $request, InternshipEffectivenessRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
+    }
+
+    /**
+     * Excel "Зарпалата МОП"
+     *
+     * @param AnalyticsRequest                     $request
+     * @param InternshipEffectivenessRepository    $repository
+     * @param InternshipEffectivenessReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getSalaryReport(
+        AnalyticsRequest                     $request,
+        InternshipEffectivenessRepository    $repository,
+        InternshipEffectivenessReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->filter(), $request->sort()),
+            'Год работы'
+        );
+    }
+
+    /**
      * Аналитика: Мониторинг времени выполнения задач
      *
      * @param AnalyticsRequest $request

@@ -32,6 +32,11 @@ export default {
           name: "internship-effectiveness",
           title: "Год работы",
         },
+        {
+          name: "salary",
+          title: "Зарплата МОП",
+          isShow: this.$store.getters['user/hasPermission']('analytic.financial.read.salary')
+        },
       ],
     };
   },

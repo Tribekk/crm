@@ -6,6 +6,7 @@ import {VTooltip} from "floating-vue";
 import 'floating-vue/dist/style.css'
 import PrimeVue from 'primevue/config';
 import Calendar from 'primevue/calendar/calendar.common';
+import store from '@analytics/store/store';
 
 Vue.directive('tooltip', VTooltip);
 Vue.prototype.$loader = GlobalBrandLoaderCircle;
@@ -34,5 +35,9 @@ Vue.component('Calendar', Calendar);
 new Vue({
   el: '#app',
   router,
+  store,
+  async created() {
+    this.$store.commit('user/fillUser', window.user)
+  },
   render: h => h(App)
 });

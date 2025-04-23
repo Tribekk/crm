@@ -13,11 +13,11 @@ const Financial = () => import('@analytics/modules/Financial')
 const PL = () => import('@analytics/modules/Financial/PL')
 const Revenue = () => import('@analytics/modules/Financial/Revenue')
 const ConsolidatedBanks = () => import('@analytics/modules/Financial/ConsolidatedBanks')
+const InternshipEffectiveness = () => import('@analytics/modules/Financial/InternshipEffectiveness')
 const Sales = () => import('@analytics/modules/Sales')
 const CreatedBids = () => import('@analytics/modules/Sales/CreatedBids')
 const IssuedBg = () => import('@analytics/modules/Sales/IssuedBg')
 const AdvertisingTraffic = () => import('@analytics/modules/Sales/AdvertisingTraffic')
-const InternshipEffectiveness = () => import('@analytics/modules/Sales/InternshipEffectiveness')
 const Error403 = () => import("@/js/api/Pages/Errors/Error403.vue");
 
 const router = new Router({
@@ -133,6 +133,15 @@ const router = new Router({
             permissions: ["analytic.read", "analytic.financial.read"]
           },
         },
+        {
+          name: "internship-effectiveness",
+          path: "/analytics/financial/internship-effectiveness",
+          component: InternshipEffectiveness,
+          meta: {
+            title: "Год работы",
+            permissions: ["analytic.read", "analytic.financial.read"]
+          },
+        },
       ]
     },
 
@@ -173,15 +182,6 @@ const router = new Router({
           component: AdvertisingTraffic,
           meta: {
             title: "Рекламный трафик",
-            permissions: ["analytic.read", "analytic.sales.read"]
-          },
-        },
-        {
-          name: "internship-effectiveness",
-          path: "/analytics/sales/internship-effectiveness",
-          component: InternshipEffectiveness,
-          meta: {
-            title: "Эффективность стажировки",
             permissions: ["analytic.read", "analytic.sales.read"]
           },
         },

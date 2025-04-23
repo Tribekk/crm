@@ -28,10 +28,6 @@ export default {
           name: "advertising-traffic",
           title: "Рекламный трафик",
         },
-        {
-          name: "internship-effectiveness",
-          title: "Эффективность стажировки",
-        },
       ],
     };
   },

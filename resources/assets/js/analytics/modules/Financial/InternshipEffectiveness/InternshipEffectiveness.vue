@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex items-center">
-      <h1>Эффективность стажировки</h1>
+      <h1>Год работы</h1>
       <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
       <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
     </div>
@@ -16,7 +16,7 @@
 <script>
 
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import InternshipEffectivenessTable from "@/js/analytics/modules/Sales/InternshipEffectiveness/InternshipEffectivenessTable.vue";
+import InternshipEffectivenessTable from "@/js/analytics/modules/Financial/InternshipEffectiveness/InternshipEffectivenessTable.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
 

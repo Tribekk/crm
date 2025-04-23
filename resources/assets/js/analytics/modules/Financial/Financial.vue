@@ -28,6 +28,10 @@ export default {
           name: "consolidated-banks",
           title: "Сводный отчет по банкам",
         },
+        {
+          name: "internship-effectiveness",
+          title: "Год работы",
+        },
       ],
     };
   },

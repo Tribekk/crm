@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Modules\Personnel\Http\Repository\Dto;
+
+use Carbon\Carbon;
+
+class SalaryDto
+{
+    public float|null $salary = null;
+    public float|null $advance = null;
+    public string|null $advancePaidFor = null;
+    public float|null $officialSalary = null;
+    public float|null $balance = null;
+    public float|null $paid = null;
+    public string|null $paidFor = null;
+
+    public function __construct(
+        public string $userId,
+        public string $period
+    )
+    {
+    }
+}

@@ -7,29 +7,77 @@
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="issued_channel"
-          label="Банк"
+          name="fio"
+          label="МОП"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="commission"
-          label="Сумма КВ"
+          name="salary"
+          label="з/п"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="advance"
+          label="Аванс"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="advance"
+          label="Дата выплаты"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="official_salary"
+          label="Оф. з/п"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="balance"
+          label="Остаток"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="paid"
+          label="Выплачено"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="paid"
+          label="Дата выплаты"
         />
       </tr>
       </thead>
       <tbody>
       <tr v-for="(item, i) in data.items" :class="{'even': (i % 2 === 0)}" class="interactive">
-        <td>{{ item.issuedChannel }}</td>
-        <td>{{ item.commission | priceFilter }}</td>
+        <td>{{ item.fio }}</td>
+        <td>{{ item.salary | priceFilter }}</td>
+        <td>{{ item.advance | priceFilter }}</td>
+        <td>{{ item.advance_paid_for }}</td>
+        <td>{{ item.official_salary }}</td>
+        <td>{{ item.balance }}</td>
+        <td>{{ item.paid }}</td>
+        <td>{{ item.paid_for }}</td>
       </tr>
       </tbody>
       <tfoot>
-      <tr class="total-1 cursor-pointer font-bold">
-        <td>ИТОГО</td>
-        <td>{{ data.commission | priceFilter }}</td>
-      </tr>
+<!--      <tr class="total-1 cursor-pointer font-bold">-->
+<!--        <td>ИТОГО</td>-->
+<!--        <td>{{ data.commission | priceFilter }}</td>-->
+<!--      </tr>-->
       </tfoot>
     </table>
   </div>

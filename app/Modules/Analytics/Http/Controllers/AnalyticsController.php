@@ -14,6 +14,7 @@ use App\Modules\Analytics\Repository\Analytics\Deals\InternshipEffectivenessRepo
 use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealAnalyticsRepository as PLRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\RevenueAnalyticsRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\SalaryRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\ErrorReportRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringClosedTaskRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringTaskExecutionTimeRepository;
@@ -33,6 +34,8 @@ use App\Modules\Analytics\Service\Report\PlanFactReportService;
 use App\Modules\Analytics\Service\Report\ProductionStandardHoursReportService;
 use App\Modules\Analytics\Service\Report\RevenueAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\TaskEfficiencyReportService;
+use App\Modules\Personnel\Services\SalaryCalculateService;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use OpenSpout\Common\Exception\InvalidArgumentException;
 use OpenSpout\Common\Exception\IOException;
@@ -311,8 +314,14 @@ class AnalyticsController extends Controller
      *
      * @return JsonResponse
      */
-    public function getSalary(AnalyticsRequest $request, InternshipEffectivenessRepository $repository): JsonResponse
+    public function getSalary(
+        AnalyticsRequest $request,
+        SalaryCalculateService $service,
+        SalaryRepository $repository
+    ): JsonResponse
     {
+        $filter = $request->filter();
+        $service->calculateByPeriod(Carbon::parse($filter->getFrom()));
         return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 

@@ -240,7 +240,10 @@ class TaskSyncService
             $task->finish_date = $dto->finish_date;
             $task->created_at = $dto->created_at;
             $task->updated_at = $dto->updated_at;
-            if (empty($task->estimate_in_minutes) && !empty($dto->estimate_in_minutes)) {
+            if (
+                $task->estimate_in_minutes !== $dto->estimate_in_minutes
+                && !empty($dto->estimate_in_minutes)
+            ) {
                 $task->estimate_in_minutes = $dto->estimate_in_minutes;
             }
             $task->user_chain = $dto->user_chain;

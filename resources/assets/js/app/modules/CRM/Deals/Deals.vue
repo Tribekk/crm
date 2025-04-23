@@ -147,8 +147,8 @@ export default {
         selected: [],
       },
       createdAtFilter: {
-        from: null,
-        to: null,
+        from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
+        to: moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
       },
       searchFilter: null,
       filterList: {
@@ -354,8 +354,8 @@ export default {
         selected: managers,
       }
       this.createdAtFilter = {
-        from: this.query.from ?? null,
-        to: this.query.to ?? null,
+        from: this.query.from ?? moment(new Date()).startOf('month').format('YYYY-MM-DD'),
+        to: this.query.to ?? moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
       }
       return true
     },
@@ -365,8 +365,8 @@ export default {
     },
     clearFilter() {
       this.createdAtFilter = {
-        from: null,
-        to: null,
+        from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
+        to: moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
       };
       this.managersFilter = {
         type: 'my', selected: []

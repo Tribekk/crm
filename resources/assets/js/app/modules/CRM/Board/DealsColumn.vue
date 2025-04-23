@@ -3,9 +3,9 @@
     <div :class="stateStyle" class="leads-column-head">
       {{ value.state.title }}
       <div class="text-gray-500 font-light text-sm">
-        {{ (boardStat[value.state.id]?.count || 0) }} сделок на
-        <span v-tooltip="{content: priceFilter(boardStat[value.state.id]?.sum ?? 0), trigger: 'hover'}">
-          {{ (boardStat[value.state.id]?.sum || 0) | humanPriceStringFilter }}
+        {{ (statGroupByStatuses[value.state.id]?.count || 0) }} сделок на
+        <span v-tooltip="{content: priceFilter(statGroupByStatuses[value.state.id]?.sum ?? 0), trigger: 'hover'}">
+          {{ (statGroupByStatuses[value.state.id]?.sum || 0) | humanPriceStringFilter }}
         </span>
       </div>
     </div>
@@ -81,6 +81,9 @@ export default {
       boardStat: 'deals/boardStat',
       userId: 'user/id',
     }),
+    statGroupByStatuses() {
+      return this.boardStat.items ?? [];
+    },
     deals() {
       return this.value.deals;
     },

@@ -51,10 +51,7 @@
     </div>
 
     <div class="mt-4 text-right">
-      {{ pagination.total }} сделок на
-      <span v-tooltip="{content: priceFilter(dealsSum), trigger: 'hover'}">
-        {{ dealsSum | humanPriceStringFilter }}
-      </span>
+      {{ pagination.total }} сделок на {{ priceFilter(preliminaryBudget) }}
     </div>
 
     <template v-if="!loading">
@@ -122,7 +119,7 @@
 <script>
 
 import CrmService from "@/js/api/CRM/CrmService";
-import {humanPriceStringFilter, priceFilter} from "@/js/api/filters/filters";
+import {priceFilter} from "@/js/api/filters/filters";
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
@@ -154,8 +151,8 @@ export default {
         selected: [],
       },
       createdAtFilter: {
-        from: null,
-        to: null,
+        from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
+        to: moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
       },
       searchFilter: null,
       filterList: {
@@ -309,7 +306,7 @@ export default {
         total: 0,
         lastPage: 0
       },
-      dealsSum: 0,
+      preliminaryBudget: 0,
       debounce: _.debounce(this.loadDeals, 300, {trailing: true}),
     }
   },
@@ -324,9 +321,6 @@ export default {
     await this.loadCuratorUsers();
     await this.loadDepartments();
     await this.loadDeals();
-  },
-  filters: {
-    humanPriceStringFilter
   },
   computed: {
     ...mapGetters({
@@ -354,8 +348,8 @@ export default {
     },
     clearFilter() {
       this.createdAtFilter = {
-        from: null,
-        to: null,
+        from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
+        to: moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
       };
       this.managersFilter = {
         type: 'my', selected: []
@@ -428,7 +422,7 @@ export default {
           total: response.total,
           lastPage: response.lastPage
         };
-        this.dealsSum = response.sum;
+        this.preliminaryBudget = response.preliminaryBudget;
       });
       this.loading = false;
       this.$loader.hide()

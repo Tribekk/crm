@@ -45,6 +45,11 @@
         </div>
       </div>
     </div>
+
+    <div class="mt-4 text-right">
+      {{ boardStatTotal.count }} сделок на {{ priceFilter(boardStatTotal.sum) }}
+    </div>
+
     <div v-if="!loading" class="content-wrapper overflow-x-auto mt-6">
       <div v-if="isEmpty" class="alert alert-secondary">
         Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
@@ -89,6 +94,7 @@ import {TaskStatus} from "@/js/api/Enums/EnumList";
 import {booleanStorage, forget, objectStorage, remember} from "@/js/api/utils/storage";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
 import ApiUserService from "@/js/api/UserService";
+import {priceFilter} from "@/js/api/filters/filters";
 
 export default {
   name: 'DealsBoard',
@@ -102,8 +108,12 @@ export default {
   computed: {
     ...mapGetters({
       board: 'deals/board',
+      boardStat: 'deals/boardStat',
       dealsGroupByState: 'deals/dealsGroupByState',
     }),
+    boardStatTotal() {
+      return this.boardStat.total ?? {};
+    },
     boardId() {
       return this.$route.params.id;
     },
@@ -117,8 +127,8 @@ export default {
       states: [],
       userMultiSelectOptions: [],
       createdAtFilter: {
-        from: null,
-        to: null,
+        from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
+        to: moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
       },
       managersFilter: {
         type: 'my',
@@ -183,9 +193,14 @@ export default {
         task_author: {label: 'Менеджер по задаче', value: 'task_author', type: 'multiselect', options: []},
         task_responsible: {label: 'Исполнитель по задаче', value: 'task_responsible', type: 'multiselect', options: []},
         task_curator: {label: 'Куратор по задаче', value: 'task_curator', type: 'multiselect', options: []},
-        task_statuses: {label: 'Статусы задач', value: 'task_statuses', type: 'multiselect', options: Object.values(TaskStatus).map(item => {
+        task_statuses: {
+          label: 'Статусы задач',
+          value: 'task_statuses',
+          type: 'multiselect',
+          options: Object.values(TaskStatus).map(item => {
             return {label: item.title, value: item.id};
-          })},
+          })
+        },
         is_budget_paid_for: {label: 'Ананас оплачен', value: 'is_budget_paid_for', type: 'checkbox'},
       },
       debounce: _.debounce(this.reload, 300, {trailing: true}),
@@ -202,6 +217,9 @@ export default {
       loadDeals: 'deals/loadDealsForBoard',
       loadDealsForState: 'deals/loadDealsForState',
     }),
+    priceFilter(v) {
+      return priceFilter(v)
+    },
     async scroll(item) {
       if (this.stateLoading[item.state.id]) return
       this.stateLoading[item.state.id] = true
@@ -219,8 +237,8 @@ export default {
     },
     clearFilter() {
       this.createdAtFilter = {
-        from: null,
-        to: null,
+        from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
+        to: moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
       };
       this.managersFilter = {
         type: 'my', selected: []

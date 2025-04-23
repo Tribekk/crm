@@ -76,6 +76,26 @@ class DealRepository extends AbstractRepository
      * @param string $boardId
      * @param array  $filter
      *
+     * @return CrmDeal
+     */
+    public function getStat(
+        string $boardId,
+        array $filter = []
+    ): CrmDeal
+    {
+        $builder = $this->getQuery()
+            ->selectRaw('COUNT(*), SUM(crm_deals.preliminary_budget)')
+            ->join('crm_boards', 'crm_boards.id', '=', 'crm_deals.board_id')
+            ->where('crm_deals.board_id', $boardId);
+        $this->access($builder, $filter);
+        $this->filter($builder, $filter);
+        return $builder->get()[0];
+    }
+
+    /**
+     * @param string $boardId
+     * @param array  $filter
+     *
      * @return Collection
      */
     public function getStatByStatus(
@@ -119,13 +139,13 @@ class DealRepository extends AbstractRepository
      *
      * @return float
      */
-    public function getDealsSum(array $filter = []): float
+    public function getDealsPreliminaryBudget(array $filter = []): float
     {
         $builder = $this->getAllWithRelationsBuilder();
         $this->access($builder, $filter);
         $this->filter($builder, $filter);
-        $result = $builder->selectRaw('SUM(exec_sum + credit_sum) as sum')->get();
-        return $result[0]->sum ?? 0;
+        $result = $builder->selectRaw('SUM(preliminary_budget) as preliminary_budget')->get();
+        return $result[0]->preliminary_budget ?? 0;
     }
 
     /**

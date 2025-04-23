@@ -73,6 +73,11 @@ readonly class DealService
         })->keyBy('state.id');
     }
 
+    public function getDealsStat(CrmBoard $board, array|null $filter): CrmDeal
+    {
+        return $this->dealRepository->getStat($board->id, $filter);
+    }
+
     public function getDealsStatGroupByStatuses(CrmBoard $board, array|null $filter): Collection
     {
         return collect($this->dealRepository->getStatByStatus($board->id, $filter))->keyBy('state');

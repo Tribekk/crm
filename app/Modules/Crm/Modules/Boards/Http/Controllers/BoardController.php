@@ -59,8 +59,9 @@ class BoardController extends Controller
 
     public function getDealsStat(CrmBoard $board, DealListRequest $request, DealService $service): JsonResponse
     {
-        return ApiResponse::success(
-            $service->getDealsStatGroupByStatuses($board, $request->filter)
-        );
+        return ApiResponse::success([
+            'items' => $service->getDealsStatGroupByStatuses($board, $request->filter),
+            'total' => $service->getDealsStat($board, $request->filter),
+        ]);
     }
 }

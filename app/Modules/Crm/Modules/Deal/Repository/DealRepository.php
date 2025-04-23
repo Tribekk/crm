@@ -84,7 +84,7 @@ class DealRepository extends AbstractRepository
     ): Collection
     {
         $builder = $this->getQuery()
-            ->selectRaw('crm_deals.state, COUNT(*), SUM(crm_deals.exec_sum + crm_deals.credit_sum)')
+            ->selectRaw('crm_deals.state, COUNT(*), SUM(crm_deals.preliminary_budget)')
             ->join('crm_boards', 'crm_boards.id', '=', 'crm_deals.board_id')
             ->where('crm_deals.board_id', $boardId)
             ->groupBy('crm_deals.state');

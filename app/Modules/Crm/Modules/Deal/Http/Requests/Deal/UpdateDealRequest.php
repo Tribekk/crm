@@ -64,6 +64,7 @@ class UpdateDealRequest extends FormRequest
         return [
             'title' => ['required', 'string'],
             'plannedDate' => ['nullable', 'string'],
+            'paidFor' => ['nullable', 'string'],
             'preliminaryBudget' => ['nullable', 'numeric'],
             'execSum' => ['nullable', 'numeric'],
             'creditSum' => ['nullable', 'numeric'],
@@ -167,6 +168,9 @@ class UpdateDealRequest extends FormRequest
         $currentUser = new CurrentUser();
         $currentUser->id = $this->user()->id;
         $dto->currentUser = $currentUser;
+        if (!$this->user()->hasPermissionTo('deal.write.paid_for')) {
+            $dto->paidFor = $this->deal->paid_for ?? null;
+        }
         return $dto;
     }
 

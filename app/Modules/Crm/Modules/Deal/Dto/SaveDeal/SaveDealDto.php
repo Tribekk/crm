@@ -16,6 +16,7 @@ class SaveDealDto implements Arrayable
     public string $title;
     public ?float $preliminaryBudget = null;
     public ?string $plannedDate = null;
+    public ?string $paidFor = null;
     public ?float $execSum = null;
     public ?float $creditSum = null;
     public ?string $clientType = null;

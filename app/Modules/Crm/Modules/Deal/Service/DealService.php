@@ -227,6 +227,7 @@ readonly class DealService
         $deal->title = $dto->title;
         $deal->preliminary_budget = $dto->preliminaryBudget;
         $deal->planned_date = $dto->plannedDate;
+        $deal->paid_for = $dto->paidFor;
         $deal->exec_sum = $dto->execSum;
         $deal->credit_sum = $dto->creditSum;
         $deal->client_type = $dto->clientType;

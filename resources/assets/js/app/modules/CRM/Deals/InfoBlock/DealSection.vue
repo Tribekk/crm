@@ -15,12 +15,13 @@
       </div>
       <div class="col-span-1 text-gray-400">Дата оплаты *</div>
       <div class="col-span-2">
-        <span v-if="!!deal.paidFor" class="text-sm text-gray-400">
-          {{ deal.paidFor | dateTimeFilter }}
-        </span>
-        <span v-else class="text-sm text-gray-400">
-          -
-        </span>
+        <yo-date-picker
+          v-model="deal.paidFor"
+          format="DD.MM.YYYY"
+          placeholder="дд.мм.гггг"
+          position="right"
+          :disabled="!isEditable || !$store.getters['user/hasPermission']('deal.write.paid_for')"
+        />
       </div>
       <div v-if="!!deal.note" class="col-span-1 text-gray-400">Примечание</div>
       <div v-if="!!deal.note" class="col-span-2">

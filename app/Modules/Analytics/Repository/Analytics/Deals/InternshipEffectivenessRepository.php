@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Repository\Analytics\Deals;
 
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Analytics\Dto\SortDTO;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -48,14 +49,15 @@ SELECT
 FROM users
 JOIN term ON term.id = users.id
 LEFT JOIN effectiveness ON effectiveness.id = users.id
+ORDER BY users.date_employment
 ";
 
     /**
      * @param FilterDTO $filter
-     *
+     * @param SortDTO|null $sort
      * @return array
      */
-    public function analytics(FilterDTO $filter): array
+    public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array
     {
         $from = Carbon::parse($filter->getFrom())->addMonths(-11);
         $to = Carbon::parse($filter->getTo());
@@ -73,13 +75,18 @@ LEFT JOIN effectiveness ON effectiveness.id = users.id
             $from->addMonth();
         }
 
+        $result = collect($analytics)
+            ->groupBy('id')
+            ->map(fn($effectiveness) => $this->prepareManager($effectiveness, $to, $periods));
+        if  (!is_null($sort) && !$sort->isEmpty()) {
+            $result = $sort->isAscDirection()
+                ? $result->sortBy($sort->getColumn())
+                : $result->sortByDesc($sort->getColumn());
+        }
+
         return [
             'periods' => array_values($periods),
-            'managers' => collect($analytics)
-                ->groupBy('id')
-                ->map(fn($effectiveness) => $this->prepareManager($effectiveness, $to, $periods))
-                ->values()
-                ->toArray()
+            'managers' => $result->values()->toArray()
         ];
     }
 

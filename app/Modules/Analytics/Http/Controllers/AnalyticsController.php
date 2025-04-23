@@ -268,7 +268,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Эффективность работников на этапе стажировки
+     * Аналитика: Год работы
      *
      * @param AnalyticsRequest                  $request
      * @param InternshipEffectivenessRepository $repository
@@ -277,11 +277,11 @@ class AnalyticsController extends Controller
      */
     public function getInternshipEffectiveness(AnalyticsRequest $request, InternshipEffectivenessRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->filter()));
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
     /**
-     * Отчет: Эффективность работников на этапе стажировки
+     * Отчет: Год работы
      *
      * @param AnalyticsRequest                     $request
      * @param InternshipEffectivenessRepository    $repository
@@ -298,8 +298,8 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->filter()),
-            'Годовая эффективность менеджеров'
+            $repository->analytics($request->filter(), $request->sort()),
+            'Год работы'
         );
     }
 

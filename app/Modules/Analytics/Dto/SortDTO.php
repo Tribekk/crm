@@ -25,6 +25,14 @@ class SortDTO
     }
 
     /**
+     * @return string
+     */
+    public function isAscDirection(): string
+    {
+        return $this->getDirection() === 'asc';
+    }
+
+    /**
      * @return bool
      */
     public function isEmpty(): bool

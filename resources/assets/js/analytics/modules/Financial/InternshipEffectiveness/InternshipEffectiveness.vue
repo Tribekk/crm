@@ -8,7 +8,15 @@
     <div class="mt-4">
       <month-and-year-filter @change="filterChange"/>
       <empty-result v-if="isEmpty"/>
-      <internship-effectiveness-table v-else :from="from" :managers="managers" :periods="periods" :to="to"/>
+      <internship-effectiveness-table
+        v-else
+        :from="from"
+        :managers="managers"
+        :periods="periods"
+        :to="to"
+        :sort="sort"
+        @sort="sortChange"
+      />
     </div>
   </div>
 </template>
@@ -19,12 +27,16 @@ import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import InternshipEffectivenessTable from "@/js/analytics/modules/Financial/InternshipEffectiveness/InternshipEffectivenessTable.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
+import ConsolidatedBanksTable from "@/js/analytics/modules/Financial/ConsolidatedBanks/ConsolidatedBanksTable.vue";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "InternshipEffectiveness",
-  components: {MonthAndYearFilter, EmptyResult, InternshipEffectivenessTable},
+  components: {ConsolidatedBanksTable, MonthAndYearFilter, EmptyResult, InternshipEffectivenessTable},
   data() {
+    const sort = objectStorage('analytics.internshipEffectiveness.sort', { column: null, direction: null })
     return {
+      sort,
       filter: {},
       managers: [],
       periods: [],
@@ -35,7 +47,7 @@ export default {
       return this.managers.length === 0;
     },
     excel() {
-      return ApiAnalytics.getInternshipEffectivenessReport(this.filter);
+      return ApiAnalytics.getInternshipEffectivenessReport(this.filter, this.sort);
     },
     from() {
       return this.filter.period.from;
@@ -49,9 +61,14 @@ export default {
       this.filter = {...this.filter, ...filter};
       this.getData()
     },
+    sortChange(column, direction) {
+      this.sort = { column, direction };
+      remember('analytics.internshipEffectiveness.sort', this.sort)
+      this.getData()
+    },
     async getData() {
       this.$loader.show()
-      const result = await ApiAnalytics.getInternshipEffectiveness(this.filter) ?? [];
+      const result = await ApiAnalytics.getInternshipEffectiveness(this.filter, this.sort) ?? [];
       this.managers = result.managers ?? [];
       this.periods = result.periods ?? [];
       this.$emit('load')

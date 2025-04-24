@@ -11,36 +11,43 @@
         <leader-filter @change="filterChange" class="mr-1"/>
       </div>
       <empty-result v-if="isEmpty"/>
-      <task-efficiency-table v-else :from="from" :data="data" :to="to"/>
+      <task-efficiency-table
+        v-else
+        :from="from"
+        :data="data"
+        :to="to"
+        :sort="sort"
+        @sort="sortChange"
+      />
     </div>
   </div>
 </template>
 
 <script>
 
-import YoSelect from "@/js/api/components/YoSelect.vue";
-import moment from "moment";
 import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import ApiAnalytics from "@/js/api/Analytics/Analytics";
-import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import TaskEfficiencyTable from "@/js/analytics/modules/Index/TaskEfficiency/TaskEfficiencyTable.vue";
-import DateAwesomeRange from "@/js/api/components/DateAwesomeRange.vue";
 import _ from "lodash";
-import RevenueTable from "@/js/analytics/modules/Financial/Revenue/RevenueTable.vue";
 import PeriodFilter from "@/js/analytics/components/PeriodFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 import LeaderFilter from "@/js/analytics/components/LeaderFilter.vue";
+import ErrorReportTable from "@/js/analytics/modules/Index/ErrorReport/ErrorReportTable.vue";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "TaskEfficiency",
   components: {
+    ErrorReportTable,
     LeaderFilter,
     EmptyResult,
     PeriodFilter,
     TaskEfficiencyTable
   },
   data() {
+    const sort = objectStorage('analytics.taskEfficiency.sort', {column: null, direction: null})
     return {
+      sort,
       filter: {},
       data: {
         items: []
@@ -53,7 +60,7 @@ export default {
       return this.data.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getTaskEfficiencyReport(this.filter);
+      return ApiAnalytics.getTaskEfficiencyReport(this.filter, this.sort);
     },
     from() {
       return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).from;
@@ -68,9 +75,14 @@ export default {
       this.filter = {...filter}
       this.debounce()
     },
+    sortChange(column, direction) {
+      this.sort = {column, direction};
+      remember('analytics.taskEfficiency.sort', this.sort)
+      this.getData()
+    },
     async getData() {
       this.$loader.show()
-      this.data = await ApiAnalytics.getTaskEfficiency(this.filter) ?? {
+      this.data = await ApiAnalytics.getTaskEfficiency(this.filter, this.sort) ?? {
         items: []
       };
       this.$emit('load')

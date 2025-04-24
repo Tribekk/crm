@@ -361,7 +361,10 @@ class AnalyticsController extends Controller
         MonitoringTaskExecutionTimeRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->setFilter($request->filter())->analytics());
+        return ApiResponse::success($repository->setFilter($request->filter())
+                ->setSort($request->sort())
+                ->analytics()
+        );
     }
 
     /**
@@ -382,7 +385,9 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->setFilter($request->filter())->analytics(),
+            $repository->setFilter($request->filter())
+                ->setSort($request->sort())
+                ->analytics(),
             'Мониторинг времени выполнения задач'
         );
     }
@@ -400,7 +405,7 @@ class AnalyticsController extends Controller
         MonitoringClosedTaskRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->filter()));
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
     /**
@@ -421,7 +426,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->filter()),
+            $repository->analytics($request->filter(), $request->sort()),
             'Задачи, закрытые за 24ч'
         );
     }
@@ -439,7 +444,7 @@ class AnalyticsController extends Controller
         PlanFactRepository      $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->filter()));
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
     /**
@@ -460,7 +465,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->filter()),
+            $repository->analytics($request->filter(), $request->sort()),
             'План, факт'
         );
     }
@@ -478,7 +483,7 @@ class AnalyticsController extends Controller
         ProductionStandardHoursRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->filter()));
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
     /**
@@ -499,7 +504,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->filter()),
+            $repository->analytics($request->filter(), $request->sort()),
             'Выработка нормы часов за месяц'
         );
     }
@@ -517,7 +522,7 @@ class AnalyticsController extends Controller
         ErrorReportRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->analytics($request->filter()));
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
     /**
@@ -538,7 +543,7 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->analytics($request->filter()),
+            $repository->analytics($request->filter(), $request->sort()),
             'Отчет по ошибкам'
         );
     }
@@ -556,7 +561,10 @@ class AnalyticsController extends Controller
         TaskEfficiencyRepository $repository
     ): JsonResponse
     {
-        return ApiResponse::success($repository->setFilter($request->filter())->analytics());
+        return ApiResponse::success($repository->setFilter($request->filter())
+            ->setSort($request->sort())
+            ->analytics()
+        );
     }
 
     /**
@@ -577,7 +585,9 @@ class AnalyticsController extends Controller
     ): void
     {
         $reportService->download(
-            $repository->setFilter($request->filter())->analytics(),
+            $repository->setFilter($request->filter())
+                ->setSort($request->sort())
+                ->analytics(),
             'Эффективность задач, поставленных ОП в ОА'
         );
     }

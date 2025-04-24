@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Repository\Analytics\Tasks;
 
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Analytics\Dto\SortDTO;
 use Illuminate\Support\Collection;
 
 abstract class AbstractTaskRepository
@@ -10,6 +11,7 @@ abstract class AbstractTaskRepository
     protected array $totalFields = [];
 
     protected FilterDTO $filter;
+    protected SortDTO $sort;
 
     public function __construct()
     {
@@ -26,6 +28,17 @@ abstract class AbstractTaskRepository
     public function setFilter(FilterDTO $filterDTO): self
     {
         $this->filter = $filterDTO;
+        return $this;
+    }
+
+    /**
+     * @param SortDTO $sortDTO
+     *
+     * @return self
+     */
+    public function setSort(SortDTO $sortDTO): self
+    {
+        $this->sort = $sortDTO;
         return $this;
     }
 
@@ -88,5 +101,15 @@ abstract class AbstractTaskRepository
             return " AND tasks.responsible_curator_id IN ($curators)";
         }
         return '';
+    }
+
+    /**
+     * @return string
+     */
+    protected function sort(): string
+    {
+        return ($this->sort->isEmpty())
+            ? ''
+            : 'ORDER BY ' . $this->sort->getColumn() . ' ' . $this->sort->getDirection();
     }
 }

@@ -3,17 +3,59 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th class="bg-second-0">Куратор отдела аналитики</th>
-        <th class="bg-second-0">Аналитик</th>
-        <th class="bg-second-0">Кол-во закрытых задач</th>
-        <th class="bg-second-0">Время плановое, итого</th>
-        <th class="bg-second-0">Время фактическое, итого</th>
-        <th class="bg-second-0">Отклонение, ч.</th>
-        <th class="bg-second-0">Отклонение, %</th>
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="curator_fio"
+          label="Куратор отдела аналитики"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="user_fio"
+          label="Аналитик"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="count"
+          label="Кол-во закрытых задач"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="estimate"
+          label="Время плановое, итого"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="lead_time"
+          label="Время фактическое, итого"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="deviation_in_hours"
+          label="Отклонение, ч."
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="deviation_percent"
+          label="Отклонение, %"
+        />
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
+      <tr-interactive v-for="(item, i) in items" :trCustomClass="{'even': (i % 2 === 0)}">
         <td>{{ item.curator_fio }}</td>
         <td>{{ item.user_fio }}</td>
         <td>
@@ -37,7 +79,7 @@
             {{ item.deviation_percent }}%
           </span>
         </td>
-      </tr>
+      </tr-interactive>
       </tbody>
     </table>
   </div>
@@ -46,9 +88,12 @@
 <script>
 import {priceFilter, timeDeviation} from "@/js/api/filters/filters";
 import qs from "qs";
+import ThSort from "@/js/analytics/components/Table/ThSort.vue";
+import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 
 export default {
   name: "PlanFactTable",
+  components: {TrInteractive, ThSort},
   props: {
     items: {
       type: Array,
@@ -62,6 +107,10 @@ export default {
       type: String,
       required: true
     },
+    sort: {
+      type: Object,
+      required: true
+    },
   },
   filters: {
     priceFilter,
@@ -72,6 +121,9 @@ export default {
     }
   },
   methods: {
+    onSort(column, direction) {
+      this.$emit('sort', column, direction);
+    },
     getDeviationStyle(item) {
       return item.deviation_percent <= 10
         ? 'text-success font-bold'

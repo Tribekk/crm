@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Repository\Analytics\Tasks;
 
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Analytics\Dto\SortDTO;
 use Illuminate\Support\Facades\DB;
 
 class ErrorReportRepository
@@ -45,14 +46,28 @@ class ErrorReportRepository
 
     /**
      * @param FilterDTO $filter
+     * @param SortDTO   $sort
      *
      * @return array
      */
-    public function analytics(FilterDTO $filter): array
+    public function analytics(FilterDTO $filter, SortDTO $sort): array
     {
-        return DB::select($this->select, [
+        $query = "SELECT * FROM ({$this->select}) as tasks " . $this->sort($sort);
+        return DB::select($query, [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
         ]);
+    }
+
+    /**
+     * @param SortDTO|null $sort
+     *
+     * @return string
+     */
+    protected function sort(SortDTO $sort = null): string
+    {
+        return $sort->isEmpty()
+            ? ''
+            : 'ORDER BY ' . $sort->getColumn() . ' ' . $sort->getDirection();
     }
 }

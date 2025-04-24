@@ -3,15 +3,45 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th class="bg-second-0">Куратор</th>
-        <th class="bg-second-0">Аналитик</th>
-        <th class="bg-second-0">Количество закрытых задач</th>
-        <th class="bg-second-0">Количество задач с ошибками</th>
-        <th class="bg-second-0">% без ошибок</th>
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="curator_fio"
+          label="Куратор"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="fio"
+          label="Аналитик"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="count"
+          label="Количество закрытых задач"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="with_errors_count"
+          label="Количество задач с ошибками"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="percent"
+          label="% без ошибок"
+        />
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
+      <tr-interactive v-for="(item, i) in items" :trCustomClass="{'even': (i % 2 === 0)}">
         <td>{{ item.curator_fio }}</td>
         <td>{{ item.fio }}</td>
         <td>
@@ -30,7 +60,7 @@
           </span>
           <span v-else>-</span>
         </td>
-      </tr>
+      </tr-interactive>
       </tbody>
     </table>
   </div>
@@ -39,9 +69,12 @@
 <script>
 import {numberFilter} from "@/js/api/filters/filters";
 import qs from "qs";
+import ThSort from "@/js/analytics/components/Table/ThSort.vue";
+import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 
 export default {
   name: "ErrorReportTable",
+  components: {TrInteractive, ThSort},
   props: {
     items: {
       type: Array,
@@ -55,11 +88,18 @@ export default {
       type: String,
       required: true
     },
+    sort: {
+      type: Object,
+      required: true
+    },
   },
   filters: {
     numberFilter,
   },
   methods: {
+    onSort(column, direction) {
+      this.$emit('sort', column, direction);
+    },
     getPercentStyle(item) {
       return item.percent >= 90
         ? 'text-success font-bold'

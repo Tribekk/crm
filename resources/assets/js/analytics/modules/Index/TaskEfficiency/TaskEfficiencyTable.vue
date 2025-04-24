@@ -3,18 +3,66 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th class="bg-second-0">РОП</th>
-        <th class="bg-second-0">МОП</th>
-        <th class="bg-second-0">Кол-во сделок</th>
-        <th class="bg-second-0">Кол-во часов</th>
-        <th class="bg-second-0">Кол-во сделок выданных</th>
-        <th class="bg-second-0">Кол-во часов для выданных сделок</th>
-        <th class="bg-second-0">Кол-во сделок не выданных</th>
-        <th class="bg-second-0">Кол-во часов для не выданных сделок</th>
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="leader_fio"
+          label="РОП"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="user_fio"
+          label="МОП"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="deals_count"
+          label="Кол-во сделок"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="lead_time_in_hours"
+          label="Кол-во часов"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="deals_paid_count"
+          label="Кол-во сделок выданных"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="lead_time_paid_in_hours"
+          label="Кол-во часов для выданных сделок"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="deals_work_count"
+          label="Кол-во сделок не выданных"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="lead_time_work_in_hours"
+          label="Кол-во часов для не выданных сделок"
+        />
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
+      <tr-interactive v-for="(item, i) in items" :trCustomClass="{'even': (i % 2 === 0)}">
         <td>{{ item.leader_fio }}</td>
         <td>{{ item.user_fio }}</td>
         <td>
@@ -59,7 +107,7 @@
             {{ item.lead_time_work_in_hours | priceFilter }}
           </span>
         </td>
-      </tr>
+      </tr-interactive>
       <tr class="total-1">
         <td colspan="2">ИТОГО</td>
         <td>
@@ -113,9 +161,12 @@
 <script>
 import {numberFilter, priceFilter, timeDeviation} from "@/js/api/filters/filters";
 import qs from "qs";
+import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
+import ThSort from "@/js/analytics/components/Table/ThSort.vue";
 
 export default {
   name: "TaskEfficiencyTable",
+  components: {ThSort, TrInteractive},
   props: {
     data: {
       type: Object,
@@ -127,6 +178,10 @@ export default {
     },
     to: {
       type: String,
+      required: true
+    },
+    sort: {
+      type: Object,
       required: true
     },
   },
@@ -143,6 +198,9 @@ export default {
     priceFilter
   },
   methods: {
+    onSort(column, direction) {
+      this.$emit('sort', column, direction);
+    },
     getDeviationTooltip(deviation) {
       return timeDeviation(Math.abs(deviation))
     },

@@ -8,7 +8,12 @@
     <div class="mt-4">
       <period-filter @change="filterChange"/>
       <empty-result v-if="isEmpty"/>
-      <production-standard-hours-table v-else :items="items"/>
+      <production-standard-hours-table
+        v-else
+        :items="items"
+        :sort="sort"
+        @sort="sortChange"
+      />
     </div>
   </div>
 </template>
@@ -20,16 +25,21 @@ import ProductionStandardHoursTable from "@/js/analytics/modules/Index/Productio
 import _ from "lodash";
 import PeriodFilter from "@/js/analytics/components/PeriodFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
+import PlanFactTable from "@/js/analytics/modules/Index/PlanFact/PlanFactTable.vue";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "ProductionStandardHours",
   components: {
+    PlanFactTable,
     EmptyResult,
     PeriodFilter,
     ProductionStandardHoursTable,
   },
   data() {
+    const sort = objectStorage('analytics.productionStandardHours.sort', { column: null, direction: null })
     return {
+      sort,
       filter: {},
       items: [],
       debounce: _.debounce(this.getData, 300, {trailing: true}),
@@ -40,7 +50,7 @@ export default {
       return this.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getProductionStandardHoursReport(this.filter);
+      return ApiAnalytics.getProductionStandardHoursReport(this.filter, this.sort);
     },
   },
   methods: {
@@ -49,9 +59,14 @@ export default {
       this.filter = {...filter}
       this.debounce()
     },
+    sortChange(column, direction) {
+      this.sort = { column, direction };
+      remember('analytics.productionStandardHours.sort', this.sort)
+      this.getData()
+    },
     async getData() {
       this.$loader.show()
-      this.items = await ApiAnalytics.getProductionStandardHours(this.filter) ?? [];
+      this.items = await ApiAnalytics.getProductionStandardHours(this.filter, this.sort) ?? [];
       this.$emit('load')
       this.$loader.hide()
     },

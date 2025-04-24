@@ -91,7 +91,8 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
                (stat.lead_time / (60 * 60)) as lead_time_in_hours,
                stat_paid.count as deals_paid_count,
                stat.lead_time_paid as lead_time_paid,
-               (stat.lead_time_paid / (60 * 60)) as lead_time_paid_in_hours,
+               CASE WHEN stat.lead_time_paid IS NULL THEN 0
+               ELSE (stat.lead_time_paid / (60 * 60)) END as lead_time_paid_in_hours,
                stat_work.count as deals_work_count,
                stat.lead_time_work as lead_time_work,
                (stat.lead_time_work / (60 * 60)) as lead_time_work_in_hours
@@ -103,6 +104,8 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
         LEFT JOIN stat_work ON stat_work.author_id = users.id
         WHERE users.is_blocked = false
         ";
+
+        $query = "SELECT * FROM ($query) as tasks " . $this->sort();
 
         $result = collect(DB::select($query, [
             'from' => $this->filter->getFrom(),

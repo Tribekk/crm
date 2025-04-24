@@ -3,16 +3,52 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th class="bg-second-0">Куратор</th>
-        <th class="bg-second-0">Аналитик</th>
-        <th class="bg-second-0">Норма часов</th>
-        <th class="bg-second-0">Отработанное время</th>
-        <th class="bg-second-0">Отклонение, ч</th>
-        <th class="bg-second-0">Отклонение, %</th>
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="curator_fio"
+          label="Куратор"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="user_fio"
+          label="Аналитик"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="rate_time_in_hours"
+          label="Норма часов"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="lead_time_in_hours"
+          label="Отработанное время"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="deviation_in_hours"
+          label="Отклонение, ч"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="deviation_in_percent"
+          label="Отклонение, %"
+        />
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
+      <tr-interactive v-for="(item, i) in items" :trCustomClass="{'even': (i % 2 === 0)}">
         <td>{{ item.curator_fio }}</td>
         <td>{{ item.user_fio }}</td>
         <td>{{ item.rate_time_in_hours | priceFilter }}</td>
@@ -27,7 +63,7 @@
             {{ item.deviation_in_percent | deviationFilter }}%
           </span>
         </td>
-      </tr>
+      </tr-interactive>
       </tbody>
     </table>
   </div>
@@ -35,12 +71,19 @@
 
 <script>
 import {numberFilter, priceFilter, timeDeviation} from "@/js/api/filters/filters";
+import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
+import ThSort from "@/js/analytics/components/Table/ThSort.vue";
 
 export default {
   name: "ProductionStandardHoursTable",
+  components: {ThSort, TrInteractive},
   props: {
     items: {
       type: Array,
+      required: true
+    },
+    sort: {
+      type: Object,
       required: true
     },
   },
@@ -53,6 +96,9 @@ export default {
     }
   },
   methods: {
+    onSort(column, direction) {
+      this.$emit('sort', column, direction);
+    },
     getDeviationStyle(item) {
       return item.deviation < 0
         ? 'text-success font-bold'

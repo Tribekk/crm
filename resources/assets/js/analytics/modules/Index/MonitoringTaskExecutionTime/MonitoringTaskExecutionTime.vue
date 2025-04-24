@@ -19,7 +19,12 @@
         </div>
       </div>
       <empty-result v-if="isEmpty"/>
-      <monitoring-task-execution-time-table v-else :items="items"/>
+      <monitoring-task-execution-time-table
+        v-else
+        :items="items"
+        :sort="sort"
+        @sort="sortChange"
+      />
     </div>
   </div>
 </template>
@@ -37,15 +42,20 @@ import ManagerFilter from "@/js/analytics/components/ManagerFilter.vue";
 import AnalyticFilter from "@/js/analytics/components/AnalyticFilter.vue";
 import CuratorFilter from "@/js/analytics/components/CuratorFilter.vue";
 import SearchFilter from "@/js/analytics/components/SearchFilter.vue";
+import SalaryTable from "@/js/analytics/modules/Financial/Salary/SalaryTable.vue";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "MonitoringTaskExecutionTime",
   components: {
+    SalaryTable,
     SearchFilter,
     CuratorFilter,
     AnalyticFilter, ManagerFilter, LeaderFilter, PeriodFilter, EmptyResult, MonitoringTaskExecutionTimeTable},
   data() {
+    const sort = objectStorage('analytics.monitoringTaskExecutionTime.sort', { column: null, direction: null })
     return {
+      sort,
       filter: {},
       items: [],
       debounce: _.debounce(this.getData, 500, {trailing: true}),
@@ -56,7 +66,7 @@ export default {
       return this.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getMonitoringTaskExecutionTimeReport(this.filter);
+      return ApiAnalytics.getMonitoringTaskExecutionTimeReport(this.filter, this.sort);
     },
   },
   methods: {
@@ -65,9 +75,14 @@ export default {
       this.filter = {...filter}
       this.debounce()
     },
+    sortChange(column, direction) {
+      this.sort = { column, direction };
+      remember('analytics.monitoringTaskExecutionTime.sort', this.sort)
+      this.getData()
+    },
     async getData() {
       this.$loader.show()
-      this.items = await ApiAnalytics.getMonitoringTaskExecutionTime(this.filter) ?? [];
+      this.items = await ApiAnalytics.getMonitoringTaskExecutionTime(this.filter, this.sort) ?? [];
       this.$emit('load')
       this.$loader.hide()
     },

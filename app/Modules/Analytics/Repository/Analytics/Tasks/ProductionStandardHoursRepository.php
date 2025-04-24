@@ -4,6 +4,7 @@ namespace App\Modules\Analytics\Repository\Analytics\Tasks;
 
 use App\Models\User\UserProductionRate;
 use App\Modules\Analytics\Dto\FilterDTO;
+use App\Modules\Analytics\Dto\SortDTO;
 use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Service\User\UserProductionRateService;
 use Carbon\Carbon;
@@ -39,12 +40,12 @@ class ProductionStandardHoursRepository
 
     /**
      * @param FilterDTO $filter
+     * @param SortDTO   $sort
      *
      * @return array
      */
-    public function analytics(FilterDTO $filter): array
+    public function analytics(FilterDTO $filter, SortDTO $sort): array
     {
-
         $result = DB::select($this->select, [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
@@ -55,7 +56,7 @@ class ProductionStandardHoursRepository
         $rates = $this->calculateUserProductionRates($userIds, $periods);
         $workingDays = $this->getNumberWorkingDays($periods);
 
-        return collect($result)->map(function ($item) use ($rates, $workingDays) {
+        $result = collect($result)->map(function ($item) use ($rates, $workingDays) {
             $leadTime = $item->lead_time ?? 0;
             $rateTime = round(($rates[$item->user_id] ?? 0) * 60 * 60);
             $rateTimeByDay = $rateTime / $workingDays;
@@ -74,7 +75,15 @@ class ProductionStandardHoursRepository
                 'deviation_in_hours' => round($deviation / (60 * 60), 2),
                 'deviation_in_percent' => round(empty($rateTime) ? 0 : (($deviation / $rateTime) * 100), 2),
             ];
-        })->toArray();
+        });
+
+        if ($sort->isAscDirection()) {
+            $result = $result->sortBy($sort->getColumn());
+        } else {
+            $result = $result->sortByDesc($sort->getColumn());
+        }
+
+        return $result->values()->toArray();
     }
 
     /**

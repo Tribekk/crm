@@ -83,6 +83,8 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
             $bindings['isearch'] = $this->filter->getISearch();
         }
 
+        $query = "SELECT * FROM ({$query}) as tasks " . $this->sort();
+
         return DB::select($query, $bindings);
     }
 }

@@ -8,7 +8,14 @@
     <div class="mt-4">
       <period-filter @change="filterChange"/>
       <empty-result v-if="isEmpty"/>
-      <plan-fact-table v-else :from="from" :items="items" :to="to"/>
+      <plan-fact-table
+        v-else
+        :from="from"
+        :items="items"
+        :to="to"
+        :sort="sort"
+        @sort="sortChange"
+      />
     </div>
   </div>
 </template>
@@ -21,16 +28,21 @@ import PlanFactTable from "@/js/analytics/modules/Index/PlanFact/PlanFactTable.v
 import _ from "lodash";
 import PeriodFilter from "@/js/analytics/components/PeriodFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
+import MonitoringClosedTaskTable from "@/js/analytics/modules/Index/MonitoringClosedTask/MonitoringClosedTaskTable.vue";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "PlanFact",
   components: {
+    MonitoringClosedTaskTable,
     EmptyResult,
     PeriodFilter,
     PlanFactTable
   },
   data() {
+    const sort = objectStorage('analytics.planFact.sort', { column: null, direction: null })
     return {
+      sort,
       filter: {},
       items: [],
       debounce: _.debounce(this.getData, 300, {trailing: true}),
@@ -41,7 +53,7 @@ export default {
       return this.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getPlanFactReport(this.filter);
+      return ApiAnalytics.getPlanFactReport(this.filter, this.sort);
     },
     from() {
       return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).from;
@@ -56,9 +68,14 @@ export default {
       this.filter = {...filter}
       this.debounce()
     },
+    sortChange(column, direction) {
+      this.sort = { column, direction };
+      remember('analytics.planFact.sort', this.sort)
+      this.getData()
+    },
     async getData() {
       this.$loader.show()
-      this.items = await ApiAnalytics.getPlanFact(this.filter) ?? [];
+      this.items = await ApiAnalytics.getPlanFact(this.filter, this.sort) ?? [];
       this.$emit('load')
       this.$loader.hide()
     },

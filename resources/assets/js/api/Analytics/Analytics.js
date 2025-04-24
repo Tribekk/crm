@@ -177,9 +177,10 @@ export default class ApiAnalytics {
    * Аналитика "Мониторинг времени выполнения задач"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static async getMonitoringTaskExecutionTime(filter) {
-    return await Server.getSerializer('v1/analytics/monitoring-task-execution-time', {filter}).then(response => {
+  static async getMonitoringTaskExecutionTime(filter, sort) {
+    return await Server.getSerializer('v1/analytics/monitoring-task-execution-time', {filter, sort}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -188,18 +189,20 @@ export default class ApiAnalytics {
    * Excel "Мониторинг времени выполнения задач"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static getMonitoringTaskExecutionTimeReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/monitoring-task-execution-time/report', {filter})
+  static getMonitoringTaskExecutionTimeReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/monitoring-task-execution-time/report', {filter, sort})
   }
 
   /**
    * Аналитика "Задачи, закрытые за 24ч"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static async getMonitoringClosedTask(filter) {
-    return await Server.getSerializer('v1/analytics/monitoring-closed-task', {filter}).then(response => {
+  static async getMonitoringClosedTask(filter, sort) {
+    return await Server.getSerializer('v1/analytics/monitoring-closed-task', {filter, sort}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -208,18 +211,20 @@ export default class ApiAnalytics {
    * Excel "Задачи, закрытые за 24ч"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static getMonitoringClosedTaskReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/monitoring-closed-task/report', {filter})
+  static getMonitoringClosedTaskReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/monitoring-closed-task/report', {filter, sort})
   }
 
   /**
    * Аналитика "План/факт"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static async getPlanFact(filter) {
-    return await Server.getSerializer('v1/analytics/plan-fact', {filter}).then(response => {
+  static async getPlanFact(filter, sort) {
+    return await Server.getSerializer('v1/analytics/plan-fact', {filter, sort}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -228,18 +233,20 @@ export default class ApiAnalytics {
    * Excel "План/факт"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static getPlanFactReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/plan-fact/report', {filter})
+  static getPlanFactReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/plan-fact/report', {filter, sort})
   }
 
   /**
    * Аналитика "Выработка нормы часов за месяц"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static async getProductionStandardHours(filter) {
-    return await Server.getSerializer('v1/analytics/production-standard-hours', {filter}).then(response => {
+  static async getProductionStandardHours(filter, sort) {
+    return await Server.getSerializer('v1/analytics/production-standard-hours', {filter, sort}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -248,18 +255,20 @@ export default class ApiAnalytics {
    * Excel "Выработка нормы часов за месяц"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static getProductionStandardHoursReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/production-standard-hours/report', {filter})
+  static getProductionStandardHoursReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/production-standard-hours/report', {filter, sort})
   }
 
   /**
    * Аналитика "Отчёт по ошибкам"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static async getErrorReport(filter) {
-    return await Server.getSerializer('v1/analytics/error-report', {filter}).then(response => {
+  static async getErrorReport(filter, sort) {
+    return await Server.getSerializer('v1/analytics/error-report', {filter, sort}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -268,18 +277,20 @@ export default class ApiAnalytics {
    * Excel "Отчёт по ошибкам"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static getErrorReportReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/error-report/report', {filter})
+  static getErrorReportReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/error-report/report', {filter, sort})
   }
 
   /**
    * Аналитика "Эффективность задач, поставленных ОП в ОА"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static async getTaskEfficiency(filter) {
-    return await Server.getSerializer('v1/analytics/task-efficiency', {filter}).then(response => {
+  static async getTaskEfficiency(filter, sort) {
+    return await Server.getSerializer('v1/analytics/task-efficiency', {filter, sort}).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -288,8 +299,9 @@ export default class ApiAnalytics {
    * Excel "Эффективность задач, поставленных ОП в ОА"
    * @returns {Promise<*>}
    * @param filter
+   * @param sort
    */
-  static getTaskEfficiencyReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/task-efficiency/report', {filter})
+  static getTaskEfficiencyReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/task-efficiency/report', {filter, sort})
   }
 }

@@ -3,14 +3,38 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th class="bg-second-0">ФИО куратора</th>
-        <th class="bg-second-0">Кол-во закрытых задач</th>
-        <th class="bg-second-0">Кол-во закрытых задач за 24 часа</th>
-        <th class="bg-second-0">Доля закрытых за 24 часа задач, %</th>
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="curator_fio"
+          label="ФИО куратора"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="closed_tasks_count"
+          label="Кол-во закрытых задач"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="closed_tasks_24_count"
+          label="Кол-во закрытых задач за 24 часа"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="closed_tasks_percent"
+          label="Доля закрытых за 24 часа задач, %"
+        />
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
+      <tr-interactive v-for="(item, i) in items" :trCustomClass="{'even': (i % 2 === 0)}">
         <td>{{ item.curator_fio }}</td>
         <td>
           <a target="_blank" :href="link({curator: item.curator_id})" class="text-underline text-black">
@@ -23,7 +47,7 @@
           </a>
         </td>
         <td>{{ item.closed_tasks_percent | numberFilter }}</td>
-      </tr>
+      </tr-interactive>
       </tbody>
     </table>
   </div>
@@ -32,9 +56,12 @@
 <script>
 import {numberFilter} from "@/js/api/filters/filters";
 import qs from "qs";
+import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
+import ThSort from "@/js/analytics/components/Table/ThSort.vue";
 
 export default {
   name: "MonitoringClosedTaskTable",
+  components: {ThSort, TrInteractive},
   props: {
     items: {
       type: Array,
@@ -48,11 +75,18 @@ export default {
       type: String,
       required: true
     },
+    sort: {
+      type: Object,
+      required: true
+    },
   },
   filters: {
     numberFilter,
   },
   methods: {
+    onSort(column, direction) {
+      this.$emit('sort', column, direction);
+    },
     link(query = {}) {
       return '/app/tasks?' + qs.stringify({
         ...query,

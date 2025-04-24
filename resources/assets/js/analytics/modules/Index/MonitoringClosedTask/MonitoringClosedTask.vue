@@ -8,7 +8,14 @@
     <div class="mt-4">
       <period-filter @change="filterChange"/>
       <empty-result v-if="isEmpty"/>
-      <monitoring-closed-task-table v-else :from="from" :items="items" :to="to"/>
+      <monitoring-closed-task-table
+        v-else
+        :from="from"
+        :items="items"
+        :to="to"
+        :sort="sort"
+        @sort="sortChange"
+      />
     </div>
   </div>
 </template>
@@ -21,16 +28,22 @@ import MonitoringClosedTaskTable from "@/js/analytics/modules/Index/MonitoringCl
 import _ from "lodash";
 import PeriodFilter from "@/js/analytics/components/PeriodFilter.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
+import MonitoringTaskExecutionTimeTable
+  from "@/js/analytics/modules/Index/MonitoringTaskExecutionTime/MonitoringTaskExecutionTimeTable.vue";
+import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "MonitoringClosedTask",
   components: {
+    MonitoringTaskExecutionTimeTable,
     EmptyResult,
     PeriodFilter,
     MonitoringClosedTaskTable,
   },
   data() {
+    const sort = objectStorage('analytics.monitoringClosedTask.sort', { column: null, direction: null })
     return {
+      sort,
       filter: {},
       items: [],
       debounce: _.debounce(this.getData, 300, {trailing: true}),
@@ -41,7 +54,7 @@ export default {
       return this.items.length === 0;
     },
     excel() {
-      return ApiAnalytics.getMonitoringClosedTaskReport(this.filter);
+      return ApiAnalytics.getMonitoringClosedTaskReport(this.filter, this.sort);
     },
     from() {
       return PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to).from;
@@ -56,9 +69,14 @@ export default {
       this.filter = {...filter}
       this.debounce()
     },
+    sortChange(column, direction) {
+      this.sort = { column, direction };
+      remember('analytics.monitoringClosedTask.sort', this.sort)
+      this.getData()
+    },
     async getData() {
       this.$loader.show()
-      this.items = await ApiAnalytics.getMonitoringClosedTask(this.filter) ?? [];
+      this.items = await ApiAnalytics.getMonitoringClosedTask(this.filter, this.sort) ?? [];
       this.$emit('load')
       this.$loader.hide()
     },

@@ -3,28 +3,172 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th class="bg-second-0">Сделка</th>
-        <th class="bg-second-0">Компания</th>
-        <th class="bg-second-0">ИНН</th>
-        <th class="bg-second-0">Менеджер</th>
-        <th class="bg-second-0">РОП</th>
-        <th class="bg-second-0">Куратор</th>
-        <th class="bg-second-0">Аналитик</th>
-        <th class="bg-second-0">Тип задачи</th>
-        <th class="bg-second-0">Время постановки задачи</th>
-        <th class="bg-second-0">Взята в работу</th>
-        <th class="bg-second-0">Закрыта</th>
-        <th class="bg-second-0">Общее затраченное время</th>
-        <th class="bg-second-0">План</th>
-        <th class="bg-second-0">Фактическое время выполнения</th>
-        <th class="bg-second-0">Время проверки</th>
-        <th class="bg-second-0">Закрытые за 24 часа</th>
-        <th class="bg-second-0">Результат по сделке</th>
-        <th class="bg-second-0">Бюджет по сделке</th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="deal_title"
+            label="Сделка"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="full_name"
+            label="Компания"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="inn"
+            label="ИНН"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="authors_fio"
+            label="Менеджер"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="author_leaders_fio"
+            label="РОП"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="responsible_curator_fio"
+            label="Куратор"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="responsible_fio"
+            label="Аналитик"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="task_types_title"
+            label="Тип задачи"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="responsible_date"
+            label="Время постановки задачи"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="start_date"
+            label="Взята в работу"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="finish_date"
+            label="Закрыта"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="lead_time"
+            label="Общее затраченное время"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="estimate"
+            label="План"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="lead_time_fact"
+            label="Фактическое время выполнения"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="check_time_fact"
+            label="Время проверки"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="is_closed_24"
+            label="Закрытые за 24 часа"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="is_paid"
+            label="Результат по сделке"
+          />
+        </th>
+        <th class="bg-second-0">
+          <th-sort
+            :sort="sort"
+            @sort="onSort"
+            class="bg-second-0"
+            name="budget_company"
+            label="Бюджет по сделке"
+          />
+        </th>
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
+      <tr-interactive v-for="(item, i) in items" :trCustomClass="{'even': (i % 2 === 0)}">
         <td>
           <a
             target="_blank"
@@ -95,7 +239,7 @@
         <td>
           {{ item.budget_company | priceFilter }}
         </td>
-      </tr>
+      </tr-interactive>
       </tbody>
     </table>
   </div>
@@ -103,12 +247,19 @@
 
 <script>
 import {dateTimeFilter, stopwatch, priceFilter} from "@/js/api/filters/filters";
+import ThSort from "@/js/analytics/components/Table/ThSort.vue";
+import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 
 export default {
   name: "MonitoringTaskExecutionTimeTable",
+  components: {TrInteractive, ThSort},
   props: {
     items: {
       type: Array,
+      required: true
+    },
+    sort: {
+      type: Object,
       required: true
     },
   },
@@ -118,6 +269,9 @@ export default {
     priceFilter,
   },
   methods: {
+    onSort(column, direction) {
+      this.$emit('sort', column, direction);
+    },
     link(name, id) {
       return `/app/${name}/${id}`;
     },

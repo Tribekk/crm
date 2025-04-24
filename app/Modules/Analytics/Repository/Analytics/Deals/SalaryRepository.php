@@ -6,8 +6,10 @@ use App\Modules\Analytics\Dto\FilterDTO;
 use App\Modules\Analytics\Dto\SortDTO;
 use Illuminate\Support\Facades\DB;
 
-class SalaryRepository
+class SalaryRepository extends AbstractDealAnalyticsRepository
 {
+    protected array $totalFields = ['advance', 'balance', 'official_salary', 'paid', 'salary'];
+
     protected string $select = "SELECT personnel_salary.user_id,
                users.fio,
                personnel_salary.salary,
@@ -19,7 +21,7 @@ class SalaryRepository
                personnel_salary.paid_for
         FROM personnel_salary
         JOIN users ON users.id = personnel_salary.user_id
-        WHERE period = :from";
+        WHERE period = :from ";
 
     /**
      * @param FilterDTO $filter
@@ -28,11 +30,15 @@ class SalaryRepository
      */
     public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array
     {
-        $result = DB::select($this->select, [
+        $query = $this->select . $this->sort($sort);
+        $items = DB::select($query, [
             'from' => $filter->getFrom(),
         ]);
+        $items = collect($items);
+
         return [
-            'items' => $result
+            'items' => $items,
+            'total' => $this->getTotal($items),
         ];
     }
 }

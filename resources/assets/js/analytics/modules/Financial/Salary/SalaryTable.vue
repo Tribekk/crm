@@ -66,25 +66,31 @@
         <td>{{ item.fio }}</td>
         <td>{{ item.salary | priceFilter }}</td>
         <td>{{ item.advance | priceFilter }}</td>
-        <td>{{ item.advance_paid_for }}</td>
-        <td>{{ item.official_salary }}</td>
-        <td>{{ item.balance }}</td>
-        <td>{{ item.paid }}</td>
-        <td>{{ item.paid_for }}</td>
+        <td>{{ item.advance_paid_for | dateFormat }}</td>
+        <td>{{ item.official_salary | priceFilter }}</td>
+        <td>{{ item.balance | priceFilter }}</td>
+        <td>{{ item.paid | priceFilter }}</td>
+        <td>{{ item.paid_for | dateFormat }}</td>
       </tr>
       </tbody>
       <tfoot>
-<!--      <tr class="total-1 cursor-pointer font-bold">-->
-<!--        <td>ИТОГО</td>-->
-<!--        <td>{{ data.commission | priceFilter }}</td>-->
-<!--      </tr>-->
+      <tr class="total-1 cursor-pointer font-bold">
+        <td>ИТОГО</td>
+        <td>{{ data.total.salary | priceFilter }}</td>
+        <td>{{ data.total.advance | priceFilter }}</td>
+        <td>-</td>
+        <td>{{ data.total.official_salary | priceFilter }}</td>
+        <td>{{ data.total.balance | priceFilter }}</td>
+        <td>{{ data.total.paid | priceFilter }}</td>
+        <td>-</td>
+      </tr>
       </tfoot>
     </table>
   </div>
 </template>
 
 <script>
-import {priceFilter} from "@/js/api/filters/filters";
+import {priceFilter, dateFormat} from "@/js/api/filters/filters";
 import ThSort from "@/js/analytics/components/Table/ThSort.vue";
 
 export default {
@@ -109,7 +115,8 @@ export default {
     },
   },
   filters: {
-    priceFilter
+    priceFilter,
+    dateFormat
   },
   methods: {
     onSort(column, direction) {

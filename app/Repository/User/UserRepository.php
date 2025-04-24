@@ -120,6 +120,18 @@ class UserRepository extends BaseAbstract
             ->get();
     }
 
+    public function getManagerWhereHasSalary(): Collection
+    {
+        return $this->query
+            ->select(['users.*'])
+            ->where('positions.is_manager', true)
+            ->where('users.has_salary', true)
+            ->whereNotNull('users.date_employment')
+            ->join('positions', 'positions.id', '=', 'users.position_id')
+            ->orderBy('users.created_at')
+            ->get();
+    }
+
     public function getAllLeaderWithDepartments(): Collection
     {
         return $this->query

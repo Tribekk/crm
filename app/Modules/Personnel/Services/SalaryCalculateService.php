@@ -2,17 +2,21 @@
 
 namespace App\Modules\Personnel\Services;
 
-use App\Modules\Crm\Modules\Deal\Repository\DealSalaryRepository;
+use App\Modules\Crm\Modules\Deal\Repository\DealCommissionRepository;
+use App\Modules\Personnel\Enums\SalaryType;
 use App\Modules\Personnel\Http\Repository\Dto\SalaryDto;
 use App\Modules\Personnel\Http\Repository\SalaryRepository;
 use App\Modules\Personnel\Models\Salary;
+use App\Repository\User\UserRepository;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
 readonly class SalaryCalculateService
 {
     public function __construct(
-        private DealSalaryRepository $dealSalaryRepository,
-        private SalaryRepository     $salaryRepository,
+        private DealCommissionRepository $dealCommissionRepository,
+        private SalaryRepository         $salaryRepository,
+        private UserRepository           $userRepository
     )
     {
     }
@@ -27,7 +31,20 @@ readonly class SalaryCalculateService
     public function calculateByPeriod(Carbon $period): void
     {
         $period = $period->startOfMonth();
-        $managers = $this->dealSalaryRepository->getManagerSalaryByPeriod(
+        $this->calculateProductionByPeriod($period);
+        $this->calculateFixedByPeriod($period);
+    }
+
+    /**
+     * Подсчет ЗП по выработке для МОПов за период
+     *
+     * @param Carbon $period
+     *
+     * @return void
+     */
+    private function calculateProductionByPeriod(Carbon $period): void
+    {
+        $managers = $this->dealCommissionRepository->getCommissionByPeriodGroupByManager(
             $period->startOfMonth(),
             $period->clone()->endOfMonth()
         );
@@ -36,7 +53,9 @@ readonly class SalaryCalculateService
                 $manager->id, $period->format('Y-m-d')
             );
             $salaryDto = new SalaryDto($manager->id, $period);
-            $salaryDto->salary = $manager->sum;
+            $salaryDto->salary = $manager->income_manager;
+            $salaryDto->income = $manager->income;
+            $salaryDto->type = SalaryType::PRODUCTION;
             if (!$salary) {
                 $salaryDto->balance = $salaryDto->salary;
                 $this->salaryRepository->create($salaryDto);
@@ -45,6 +64,23 @@ readonly class SalaryCalculateService
             $salaryDto->balance = $salaryDto->salary - $salaryDto->advance;
             $this->salaryRepository->update($salary, $salaryDto);
         }
+    }
+
+    /**
+     * Подсчет фиксированной ЗП за период
+     *
+     * @param Carbon $period
+     *
+     * @return void
+     */
+    private function calculateFixedByPeriod(Carbon $period): void
+    {
+//        $managerIncomes = collect($this->dealCommissionRepository->getCommissionGroupByPeriodAndManager())
+//            ->groupBy('manager_user_id');
+//        $managers = $this->userRepository->getManagerWhereHasSalary();
+//        foreach ($managers as $manager) {
+//            (new UserSalaryCalculateService($manager))->calculate($period, $managerIncomes[$manager->id] ?? new Collection());
+//        }
     }
 
     /**
@@ -57,7 +93,7 @@ readonly class SalaryCalculateService
      */
     public function calculateOnUpdate(Salary $salary, SalaryDto $dto): Salary
     {
-        $sum = $this->dealSalaryRepository->getManagerSalaryByPeriodAndUser(
+        $sum = $this->dealCommissionRepository->getManagerSalaryByPeriodAndUser(
             $salary->period->clone()->startOfMonth(),
             $salary->period->clone()->endOfMonth(),
             $salary->user_id

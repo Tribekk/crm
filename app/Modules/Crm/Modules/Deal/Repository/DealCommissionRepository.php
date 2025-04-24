@@ -5,11 +5,20 @@ namespace App\Modules\Crm\Modules\Deal\Repository;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
-class DealSalaryRepository
+class DealCommissionRepository
 {
-    public function getManagerSalaryByPeriod(Carbon $from, Carbon $to): array
+    /**
+     * Получить ЗП Менеджеров и доход, который они принесли за период
+     *
+     * @param Carbon $from
+     * @param Carbon $to
+     *
+     * @return array
+     */
+    public function getCommissionByPeriodGroupByManager(Carbon $from, Carbon $to): array
     {
         return DB::select("WITH stat as ((SELECT crm_deals.manager_user_id,
+                 crm_deal_commissions.income_by_commission as income,  -- Доход ФКЦ
                  crm_deal_commissions.income_manager_by_commission as income_manager -- ЗП Менеджера
             FROM crm_deals
             JOIN users as managers ON managers.id = crm_deals.manager_user_id
@@ -24,8 +33,9 @@ class DealSalaryRepository
               AND positions.is_manager = TRUE)
             UNION
             (SELECT crm_deals.manager_user_id,
-                 crm_deal_commissions.income_manager_by_budget as income_manager -- ЗП Менеджера
-             FROM crm_deals
+                crm_deal_commissions.income_by_budget as income,  -- Доход ФКЦ
+                crm_deal_commissions.income_manager_by_budget as income_manager -- ЗП Менеджера
+            FROM crm_deals
             JOIN users as managers ON managers.id = crm_deals.manager_user_id
             JOIN positions ON positions.id = managers.position_id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
@@ -38,10 +48,14 @@ class DealSalaryRepository
                AND positions.is_manager = TRUE))
 
             SELECT users.id,
-                   CASE
-                       WHEN SUM(stat.income_manager) IS NULL THEN 0
-                       ELSE SUM(stat.income_manager)
-                   END
+               CASE
+                   WHEN SUM(stat.income) IS NULL THEN 0
+                   ELSE SUM(stat.income)
+               END as income,
+               CASE
+                   WHEN SUM(stat.income_manager) IS NULL THEN 0
+                   ELSE SUM(stat.income_manager)
+               END as income_manager
             FROM users
             JOIN positions ON positions.id = users.position_id
             LEFT JOIN stat ON stat.manager_user_id = users.id
@@ -51,6 +65,44 @@ class DealSalaryRepository
                 'from' => $from->format('Y-m-d'),
                 'to' => $to->format('Y-m-d'),
         ]);
+    }
+
+    /**
+     * Получить доход, который принесли менеджеры, сгруппированный по периодам:
+     * МЕНЕДЖЕР - ПЕРИОД - ДОХОД
+     *
+     * @return array
+     */
+    public function getCommissionGroupByPeriodAndManager(): array
+    {
+        return DB::select("SELECT manager_user_id, period, SUM(income) as income
+            FROM ((SELECT crm_deals.id as id,
+                        CONCAT(TO_CHAR(crm_deals.paid_for, 'YYYY-MM'), '-01') as period,
+                        crm_deals.manager_user_id as manager_user_id,
+                        crm_deal_commissions.income_by_commission as income -- Доход ФКЦ
+                    FROM crm_deals
+                    JOIN users as managers ON managers.id = crm_deals.manager_user_id
+                    JOIN positions ON positions.id = managers.position_id
+                    JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+                    JOIN departments ON departments.id = managers.department_id
+                    WHERE crm_deals.state = 'PAID'
+                        AND crm_deal_commissions.commission_payment_status = 'PAID'
+                        AND managers.is_blocked = FALSE
+                        AND positions.is_manager = TRUE
+                ) UNION (SELECT crm_deals.id as id,
+                        CONCAT(TO_CHAR(crm_deal_commissions.budget_paid_for, 'YYYY-MM'), '-01') as period,
+                        crm_deals.manager_user_id as manager_user_id,
+                        crm_deal_commissions.income_by_budget as income -- Доход ФКЦ
+                    FROM crm_deals
+                        JOIN users as managers ON managers.id = crm_deals.manager_user_id
+                        JOIN positions ON positions.id = managers.position_id
+                        JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+                        LEFT JOIN departments ON departments.id = managers.department_id
+                    WHERE crm_deals.state = 'PAID'
+                        AND crm_deal_commissions.budget_paid_for IS NOT NULL
+                        AND managers.is_blocked = FALSE
+                        AND positions.is_manager = TRUE)) as comission
+            GROUP BY manager_user_id, period ORDER BY period");
     }
 
     public function getManagerSalaryByPeriodAndUser(Carbon $from, Carbon $to, string $userId): float

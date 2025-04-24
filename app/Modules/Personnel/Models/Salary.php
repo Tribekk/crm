@@ -2,6 +2,7 @@
 
 namespace App\Modules\Personnel\Models;
 
+use App\Modules\Personnel\Enums\SalaryType;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -17,6 +18,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property float|null  $balance                 Остаток
  * @property float|null  $paid                    Выплачено
  * @property Carbon|null $paid_for                Дата выплаты
+ * @property SalaryType  $type                    Тип зарплаты: выработка или фиксированный оклад
+ * @property float|null  $income                  Принесенный доход нарастающим итогом
  */
 class Salary extends Model
 {
@@ -28,7 +31,14 @@ class Salary extends Model
 
     protected $casts = [
         'period' => 'datetime:Y-m-d',
+        'salary' => 'float',
+        'advance' => 'float',
         'advance_paid_for' => 'datetime:Y-m-d',
+        'official_salary' => 'float',
+        'balance' => 'float',
+        'paid' => 'float',
         'paid_for' => 'datetime:Y-m-d',
+        'type' => SalaryType::class,
+        'income' => 'float'
     ];
 }

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Personnel\Http\Repository\Dto;
 
+use App\Modules\Personnel\Enums\SalaryType;
 use Carbon\Carbon;
 
 class SalaryDto
@@ -13,6 +14,8 @@ class SalaryDto
     public float|null $balance = null;
     public float|null $paid = null;
     public string|null $paidFor = null;
+    public float $income = 0;
+    public SalaryType $type = SalaryType::PRODUCTION;
 
     public function __construct(
         public string $userId,

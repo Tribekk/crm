@@ -13,12 +13,19 @@
           </div>
           <div class="col-12 mt-4">
             <div class="form-group">
-              <label for="position">Надбавки</label>
-              <yo-checkbox
-                v-model="user.isSeniority"
-                class="mt-2"
-                label="Выслуга"
-              />
+              <label for="position">Расчет заработной платы</label>
+              <div class="flex gap-4 items-center">
+                <yo-checkbox
+                  v-model="user.hasSalary"
+                  class="mt-2"
+                  label="Фиксированный оклад"
+                />
+                <yo-checkbox
+                  v-model="user.isSeniority"
+                  class="mt-2"
+                  label="Выслуга"
+                />
+              </div>
             </div>
           </div>
           <div class="col-12 mt-5 text-right text-sm text-gray-400">

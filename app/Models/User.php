@@ -45,6 +45,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Carbon|null                         $date_employment   Дата приема на работу
  * @property string|null                         $curator_id        Куратор пользователя
  * @property array                               $sipuni_channels   Каналы в SIPUNI
+ * @property boolean                             $has_salary        Имеет ли сотрудник оклад
  *
  * @property-read Department                     $department        Отдел
  * @property-read Position                       $position          Должность
@@ -80,6 +81,7 @@ class User extends Authenticatable
         'curator_id',
         'is_blocked',
         'sipuni_channels',
+        'has_salary',
     ];
 
     /**
@@ -104,6 +106,7 @@ class User extends Authenticatable
         'is_seniority' => 'boolean',
         'date_employment' => 'datetime:Y-m-d',
         'sipuni_channels' => 'array',
+        'has_salary' => 'boolean',
     ];
 
     /**

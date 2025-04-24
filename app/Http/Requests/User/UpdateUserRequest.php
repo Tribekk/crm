@@ -51,6 +51,7 @@ class UpdateUserRequest extends FormRequest
             'departmentId' => 'nullable|string',
             'positionId' => 'nullable|string',
             'isSeniority' => 'nullable|boolean',
+            'hasSalary' => 'nullable|boolean',
             'dateEmployment' => 'nullable|date',
             'curatorId' => 'nullable|string',
             'sipuniChannels' => 'nullable|array',

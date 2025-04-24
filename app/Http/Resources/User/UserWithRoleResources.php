@@ -48,6 +48,7 @@ class UserWithRoleResources extends JsonResource
             'departmentId' => $this->user->department_id,
             'positionId' => $this->user->position_id,
             'isSeniority' => $this->user->is_seniority,
+            'hasSalary' => $this->user->has_salary,
             'dateEmployment' => $this->user->date_employment?->format('d.m.Y'),
             'balance' => $this->user->balance,
             'curatorId' => $this->user->curator_id,

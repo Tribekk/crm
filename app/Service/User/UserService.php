@@ -83,6 +83,7 @@ class UserService
             'department_id' => $data->departmentId,
             'position_id' => $data->positionId,
             'is_seniority' => $data->isSeniority,
+            'has_salary' => $data->hasSalary,
             'date_employment' => $data->dateEmployment,
             'curator_id' => $data->curatorId,
             'sipuni_channels' => $data->sipuniChannels,

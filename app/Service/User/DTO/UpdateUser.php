@@ -16,6 +16,7 @@ class UpdateUser
     public ?string $departmentId = null;
     public ?string $positionId = null;
     public ?bool $isSeniority = false;
+    public ?bool $hasSalary = false;
     public string|null $dateEmployment = null;
     public string|null $curatorId = null;
     public array $sipuniChannels = [];

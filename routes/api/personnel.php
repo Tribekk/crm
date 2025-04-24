@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Personnel\Http\Controllers\ProductionCalendarController;
+use App\Modules\Personnel\Http\Controllers\SalaryController;
 use App\Modules\Personnel\Http\Controllers\VacationController;
 use App\Modules\Personnel\Http\Controllers\TimeSheetController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,9 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::prefix('timesheet')->name('timesheet.')->group(function () {
             Route::get('/{year}/{month}', [TimeSheetController::class, 'get'])->name('get')->middleware(['permissions:personnel.timesheet.read']);
             Route::post('/', [TimeSheetController::class, 'update'])->name('update')->middleware(['permissions:personnel.timesheet.write']);
+        });
+        Route::prefix('salary')->name('salary.')->group(function () {
+            Route::patch('/{salary}', [SalaryController::class, 'update'])->name('update')->middleware(['permissions:personnel.salary.write']);
         });
     });
 });

@@ -73,11 +73,11 @@ class PermissionsSeeder extends Seeder
             ['data' => ['name' => 'personnel.vacations.write', 'section' => 'Сотрудники'], 'hasAdmin' => true],
             ['data' => ['name' => 'personnel.timesheet.read', 'section' => 'Сотрудники'], 'hasAdmin' => true],
             ['data' => ['name' => 'personnel.timesheet.write', 'section' => 'Сотрудники'], 'hasAdmin' => true],
+            ['data' => ['name' => 'personnel.salary.write', 'section' => 'Сотрудники']],
             // Отчеты
             ['data' => ['name' => 'analytic.read', 'section' => 'Аналитика'], 'hasAdmin' => true],
             ['data' => ['name' => 'analytic.financial.read', 'section' => 'Аналитика'], 'hasAdmin' => true],
             ['data' => ['name' => 'analytic.financial.read.salary', 'section' => 'Аналитика']],
-            ['data' => ['name' => 'analytic.financial.write.salary', 'section' => 'Аналитика']],
             ['data' => ['name' => 'analytic.sales.read', 'section' => 'Аналитика'], 'hasAdmin' => true],
             //
             ['data' => ['name' => 'broker.read', 'section' => 'Интеграции'], 'hasAdmin' => true],

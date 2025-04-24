@@ -46,4 +46,24 @@ readonly class SalaryCalculateService
             $this->salaryRepository->update($salary, $salaryDto);
         }
     }
+
+    /**
+     * Перерасчет после изменения аванса
+     *
+     * @param Salary    $salary
+     * @param SalaryDto $dto
+     *
+     * @return Salary
+     */
+    public function calculateOnUpdate(Salary $salary, SalaryDto $dto): Salary
+    {
+        $sum = $this->dealSalaryRepository->getManagerSalaryByPeriodAndUser(
+            $salary->period->clone()->startOfMonth(),
+            $salary->period->clone()->endOfMonth(),
+            $salary->user_id
+        );
+        $dto->salary = $sum;
+        $dto->balance = round($dto->salary - $dto->advance, 2);
+        return $this->salaryRepository->update($salary, $dto);
+    }
 }

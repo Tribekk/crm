@@ -10,15 +10,17 @@ class SalaryRepository extends AbstractDealAnalyticsRepository
 {
     protected array $totalFields = ['advance', 'balance', 'official_salary', 'paid', 'salary'];
 
-    protected string $select = "SELECT personnel_salary.user_id,
-               users.fio,
-               personnel_salary.salary,
-               personnel_salary.advance,
-               personnel_salary.advance_paid_for,
-               personnel_salary.official_salary,
-               personnel_salary.balance,
-               personnel_salary.paid,
-               personnel_salary.paid_for
+    protected string $select = "SELECT personnel_salary.id,
+            personnel_salary.period,
+            personnel_salary.user_id,
+            users.fio,
+            personnel_salary.salary,
+            personnel_salary.advance,
+            personnel_salary.advance_paid_for,
+            personnel_salary.official_salary,
+            personnel_salary.balance,
+            personnel_salary.paid,
+            personnel_salary.paid_for
         FROM personnel_salary
         JOIN users ON users.id = personnel_salary.user_id
         WHERE period = :from ";

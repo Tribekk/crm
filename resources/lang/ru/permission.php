@@ -43,11 +43,11 @@ return [
     'personnel.vacations.write' => 'Редактирование графика отпусков',
     'personnel.timesheet.read' => 'Просмотр табеля учета рабочего времени',
     'personnel.timesheet.write' => 'Редактирование табеля учета рабочего времени',
+    'personnel.salary.write' => 'Редактирование зарплаты',
     // Отчеты
     'analytic.read' => 'Доступ к аналитике',
     'analytic.financial.read' => 'Доступ к разделу "Фин. отчеты"',
     'analytic.financial.read.salary' => 'Доступ к отчету "Зарплата МОП"',
-    'analytic.financial.write.salary' => 'Изменение отчета "Зарплата МОП"',
     'analytic.sales.read' => 'Доступ к разделу "Продажи"',
     //
     'broker.read' => 'Доступ к базам: компании, победы',

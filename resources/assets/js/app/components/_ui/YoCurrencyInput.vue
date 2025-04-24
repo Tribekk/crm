@@ -1,11 +1,11 @@
 <template>
-  <div :class="wrapperClasses" class="yo-control yo-currency-input">
+  <div :class="wrapperClass" class="yo-control yo-currency-input">
     <slot>
       <label v-if="label" :for="fieldId" v-html="label"></label>
     </slot>
     <currency-input
       :id="fieldId"
-      :class="{'_error' : this.hasErrors}"
+      :class="inputClass"
       :disabled="disabled"
       :placeholder="finalPlaceholder"
       :precision="precision"
@@ -15,11 +15,11 @@
       class="form-control"
       type="text"
       @blur="$emit('blur')"
-      @change="value => $emit('change', value)"
+      @change="v => $emit('change', v)"
       @focus="$emit('focus')"
-      @input="value => $emit('input', value)"
+      @input="v => $emit('input', v)"
     />
-    <loader v-if="loading" background="true" height="30" width="30"/>
+    <loader v-if="loading" :background="true" height="30" width="30"/>
   </div>
 </template>
 
@@ -51,6 +51,11 @@ export default {
       required: false,
       default: null
     },
+    customClass: {
+      type: [Object, String],
+      required: false,
+      default: () => {}
+    },
   },
   computed: {
     finalPlaceholder() {
@@ -60,12 +65,14 @@ export default {
       const text = (this.label || 'значение').toLocaleLowerCase();
       return `Введите ${text}`
     },
-    wrapperClasses() {
-      const classes = {};
-      if (this.loading) {
-        classes['_loading'] = true;
+    wrapperClass() {
+      return { '_loading': this.loading}
+    },
+    inputClass() {
+      if (typeof this.customClass === 'string') {
+        return this.customClass + (this.hasErrors ? ' _error' : '');
       }
-      return classes;
+      return { ...this.customClass, '_error' : this.hasErrors }
     },
   },
   data() {

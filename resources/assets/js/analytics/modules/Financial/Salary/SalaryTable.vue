@@ -65,12 +65,70 @@
       <tr v-for="(item, i) in data.items" :class="{'even': (i % 2 === 0)}" class="interactive">
         <td>{{ item.fio }}</td>
         <td>{{ item.salary | priceFilter }}</td>
-        <td>{{ item.advance | priceFilter }}</td>
-        <td>{{ item.advance_paid_for | dateFormat }}</td>
-        <td>{{ item.official_salary | priceFilter }}</td>
-        <td>{{ item.balance | priceFilter }}</td>
-        <td>{{ item.paid | priceFilter }}</td>
-        <td>{{ item.paid_for | dateFormat }}</td>
+        <td>
+          <yo-currency-input
+            v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
+            v-model="item.advance"
+            customClass="form-control-sm"
+            @change="salaryOnChange(i)"
+          />
+          <template v-else>
+            {{ item.advance | priceFilter }}
+          </template>
+        </td>
+        <td>
+          <yo-date-picker
+            v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
+            v-model="item.advance_paid_for"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+            position="right"
+            customClass="_md_small"
+            @change="salaryOnChange(i)"
+          />
+          <template v-else>
+            {{ item.advance_paid_for | dateFormat }}
+          </template>
+        </td>
+        <td>
+          <yo-currency-input
+            v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
+            v-model="item.official_salary"
+            customClass="form-control-sm"
+            @change="salaryOnChange(i)"
+          />
+          <template v-else>
+            {{ item.official_salary | priceFilter }}
+          </template>
+        </td>
+        <td>
+          {{ item.balance | priceFilter }}
+        </td>
+        <td>
+          <yo-currency-input
+            v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
+            v-model="item.paid"
+            customClass="form-control-sm"
+            @change="salaryOnChange(i)"
+          />
+          <template v-else>
+            {{ item.paid | priceFilter }}
+          </template>
+        </td>
+        <td>
+          <yo-date-picker
+            v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
+            v-model="item.paid_for"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+            position="right"
+            customClass="_md_small"
+            @change="salaryOnChange(i)"
+          />
+          <template v-else>
+            {{ item.paid_for | dateFormat }}
+          </template>
+        </td>
       </tr>
       </tbody>
       <tfoot>
@@ -92,10 +150,12 @@
 <script>
 import {priceFilter, dateFormat} from "@/js/api/filters/filters";
 import ThSort from "@/js/analytics/components/Table/ThSort.vue";
+import ApiPersonnelService from "@/js/api/Personnel/PersonnelService";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "SalaryTable",
-  components: {ThSort},
+  components: {YoDatePicker, ThSort},
   props: {
     data: {
       type: Object,
@@ -118,9 +178,23 @@ export default {
     priceFilter,
     dateFormat
   },
+  data() {
+    return {
+      loading: false
+    }
+  },
   methods: {
     onSort(column, direction) {
       this.$emit('sort', column, direction);
+    },
+    async salaryOnChange(index) {
+      if (this.loading) return
+      this.loading = true
+      let salary = await ApiPersonnelService.updateSalary(this.data.items[index].id, this.data.items[index])
+      salary.fio = this.data.items[index].fio
+      this.data.items.splice(index, 1, salary)
+      this.loading = false
+      this.$emit('update')
     },
   }
 }

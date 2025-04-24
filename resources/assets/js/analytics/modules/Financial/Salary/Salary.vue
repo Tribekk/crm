@@ -15,6 +15,7 @@
         :to="to"
         :sort="sort"
         @sort="sortChange"
+        @update="onUpdate"
       />
     </div>
   </div>
@@ -70,6 +71,13 @@ export default {
       this.data = await ApiAnalytics.getSalary(this.filter, this.sort) ?? [];
       this.$emit('load')
       this.$loader.hide()
+    },
+    async onUpdate() {
+      const response = await ApiAnalytics.getSalary(this.filter, this.sort) ?? [];
+      this.data = {
+        ...this.data,
+        total: response.total
+      }
     },
     print() {
       window.print();

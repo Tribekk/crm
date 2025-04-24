@@ -1,12 +1,14 @@
-import Vue from 'vue';
+import Vue from 'vue'
 import router from './router.js'
 import App from './App.vue'
-import GlobalBrandLoaderCircle from '@/js/api/components/GlobalBrandLoaderCircle/index'
-import {VTooltip} from "floating-vue";
 import 'floating-vue/dist/style.css'
-import PrimeVue from 'primevue/config';
-import Calendar from 'primevue/calendar/calendar.common';
-import store from '@analytics/store/store';
+import {VTooltip} from "floating-vue"
+import PrimeVue from 'primevue/config'
+import store from '@analytics/store/store'
+import VueCurrencyInput from 'vue-currency-input'
+import Calendar from 'primevue/calendar/calendar.common'
+import YoCurrencyInput from "@app/components/_ui/YoCurrencyInput.vue"
+import GlobalBrandLoaderCircle from '@/js/api/components/GlobalBrandLoaderCircle/index'
 
 Vue.directive('tooltip', VTooltip);
 Vue.prototype.$loader = GlobalBrandLoaderCircle;
@@ -30,7 +32,17 @@ Vue.use(PrimeVue, {
     dateFormat: 'dd-mm-yy',
   }
 })
+Vue.use(VueCurrencyInput, {
+  globalOptions: {
+    distractionFree: {
+      hideCurrencySymbol: true,
+    },
+    currency: false,
+    locale: 'ru',
+  }
+})
 Vue.component('Calendar', Calendar);
+Vue.component('YoCurrencyInput', YoCurrencyInput);
 
 new Vue({
   el: '#app',

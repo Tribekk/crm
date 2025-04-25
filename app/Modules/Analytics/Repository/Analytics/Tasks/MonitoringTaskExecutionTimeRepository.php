@@ -20,16 +20,16 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
         responsible_curators.fio as responsible_curator_fio,
         task_types.id as task_types_id,
         task_types.title as task_types_title,
-        tasks.estimate_in_minutes * 60 as estimate,
+        tasks.estimate_in_minutes as estimate,
         tasks.created_at,
         tasks.responsible_date,
         tasks.start_date,
         tasks.finish_date,
-        EXTRACT(EPOCH FROM (tasks.finish_date - tasks.start_date)) as lead_time,
+        ROUND((EXTRACT(EPOCH FROM (tasks.finish_date - tasks.start_date))) / 60) as lead_time,
         CASE WHEN (EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60)) < 24 THEN true ELSE false END as is_closed_24,
         CASE WHEN crm_deals.state = 'PAID' THEN true ELSE false END as is_paid,
-        task_times.counted AS lead_time_fact,
-        (SELECT SUM(EXTRACT(EPOCH FROM(task_check_logs.finished_at - task_check_logs.started_at)))
+        ROUND(task_times.counted / 60) AS lead_time_fact,
+        (SELECT ROUND(SUM(EXTRACT(EPOCH FROM(task_check_logs.finished_at - task_check_logs.started_at))) / 60)
             FROM task_check_logs
             WHERE task_check_logs.task_id = tasks.id
         ) AS check_time_fact,

@@ -3,168 +3,132 @@
     <table class="table">
       <thead class="break-spaces">
       <tr class="bg-second-0">
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="deal_title"
-            label="Сделка"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="full_name"
-            label="Компания"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="inn"
-            label="ИНН"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="authors_fio"
-            label="Менеджер"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="author_leaders_fio"
-            label="РОП"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="responsible_curator_fio"
-            label="Куратор"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="responsible_fio"
-            label="Аналитик"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="task_types_title"
-            label="Тип задачи"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="responsible_date"
-            label="Время постановки задачи"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="start_date"
-            label="Взята в работу"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="finish_date"
-            label="Закрыта"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="lead_time"
-            label="Общее затраченное время"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="estimate"
-            label="План"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="lead_time_fact"
-            label="Фактическое время выполнения"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="check_time_fact"
-            label="Время проверки"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="is_closed_24"
-            label="Закрытые за 24 часа"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="is_paid"
-            label="Результат по сделке"
-          />
-        </th>
-        <th class="bg-second-0">
-          <th-sort
-            :sort="sort"
-            @sort="onSort"
-            class="bg-second-0"
-            name="budget_company"
-            label="Бюджет по сделке"
-          />
-        </th>
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="deal_title"
+          label="Сделка"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="full_name"
+          label="Компания"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="inn"
+          label="ИНН"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="authors_fio"
+          label="Менеджер"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="author_leaders_fio"
+          label="РОП"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="responsible_curator_fio"
+          label="Куратор"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="responsible_fio"
+          label="Аналитик"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="task_types_title"
+          label="Тип задачи"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="responsible_date"
+          label="Время постановки задачи"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="start_date"
+          label="Взята в работу"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="finish_date"
+          label="Закрыта"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="lead_time"
+          label="Общее затраченное время"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="estimate"
+          label="План"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="lead_time_fact"
+          label="Фактическое время выполнения"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="check_time_fact"
+          label="Время проверки"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="is_closed_24"
+          label="Закрытые за 24 часа"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="is_paid"
+          label="Результат по сделке"
+        />
+        <th-sort
+          :sort="sort"
+          @sort="onSort"
+          class="bg-second-0"
+          name="budget_company"
+          label="Бюджет по сделке"
+        />
       </tr>
       </thead>
       <tbody>
@@ -219,16 +183,16 @@
           {{ item.finish_date | dateTimeFilter }}
         </td>
         <td>
-          {{ item.lead_time | stopwatch }}
+          {{ item.lead_time | stopwatchInMinutes }}
         </td>
         <td>
-          {{ item.estimate | stopwatch }}
+          {{ item.estimate | stopwatchInMinutes }}
         </td>
         <td>
-          {{ item.lead_time_fact | stopwatch }}
+          {{ item.lead_time_fact | stopwatchInMinutes }}
         </td>
         <td>
-          {{ item.check_time_fact | stopwatch }}
+          {{ item.check_time_fact | stopwatchInMinutes }}
         </td>
         <td>
           {{ item.is_closed_24 ? 'Да' : 'Нет' }}
@@ -246,7 +210,7 @@
 </template>
 
 <script>
-import {dateTimeFilter, stopwatch, priceFilter} from "@/js/api/filters/filters";
+import {dateTimeFilter, priceFilter, stopwatchInMinutes} from "@/js/api/filters/filters";
 import ThSort from "@/js/analytics/components/Table/ThSort.vue";
 import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 
@@ -265,7 +229,7 @@ export default {
   },
   filters: {
     dateTimeFilter,
-    stopwatch,
+    stopwatchInMinutes,
     priceFilter,
   },
   methods: {

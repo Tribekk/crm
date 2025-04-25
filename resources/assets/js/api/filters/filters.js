@@ -129,6 +129,23 @@ export function stopwatch(seconds) {
   return (isNegative ? '-' : '') + partials.join('');
 }
 
+export function stopwatchInMinutes(minutes) {
+  if (!minutes || minutes === 0) return '00:00';
+
+  const isNegative = minutes < 0;
+  minutes = minutes < 0 ? minutes * -1 : minutes;
+
+  const hours = Math.floor(minutes / 60);
+  minutes = minutes - (hours * 60);
+
+  const partials = [
+    `0${hours}`.slice(-2) + ':',
+    `0${minutes}`.slice(-2),
+  ].filter(item => !!item);
+
+  return (isNegative ? '-' : '') + partials.join('');
+}
+
 export function whatsapp(phone) {
   if (!phone) return null;
   phone = phone.replace(/[\(\)\s\+']+/g,'')

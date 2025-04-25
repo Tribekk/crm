@@ -313,7 +313,7 @@ export default {
   async mounted() {
     this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({managers: true});
     this.page = integerStorage('crm.deals.page', this.page)
-    this.page = integerStorage('crm.deals.perPage', this.perPage)
+    this.itemsPerPage = integerStorage('crm.deals.itemsPerPage', this.itemsPerPage)
     this.createdAtFilter = objectStorage('crm.deals.createdAtFilter', this.createdAtFilter)
     this.managersFilter = objectStorage('crm.deals.managersFilter', this.managersFilter)
     await this.loadStates();
@@ -362,7 +362,7 @@ export default {
       forget('crm.deals.createdAtFilter');
       forget('crm.deals.managersFilter');
       forget('crm.deals.searchFilter');
-      forget('crm.deals.perPage');
+      forget('crm.deals.itemsPerPage');
       forget('crm.deals.page');
     },
     openDeal(lead) {
@@ -434,7 +434,7 @@ export default {
     perPageChange(value) {
       this.page = 1;
       this.debounce();
-      remember('crm.deals.perPage', value);
+      remember('crm.deals.itemsPerPage', value);
       remember('crm.deals.page', this.page);
     },
     filterChange(value) {

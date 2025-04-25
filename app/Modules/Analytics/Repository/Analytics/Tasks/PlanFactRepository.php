@@ -23,7 +23,7 @@ class PlanFactRepository
               AND tasks.finish_date >= :from
               AND tasks.finish_date <= :to
               AND users.is_blocked = FALSE
-              AND positions.is_analyst = TRUE
+              AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
             GROUP BY tasks.responsible_id)
 
         SELECT
@@ -42,7 +42,8 @@ class PlanFactRepository
         JOIN positions ON positions.id = users.position_id
         JOIN stat ON users.id = stat.responsible_id
         LEFT JOIN users as curators ON curators.id = users.curator_id
-        WHERE positions.is_analyst = TRUE AND users.is_blocked = FALSE
+        WHERE (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+            AND users.is_blocked = FALSE
         ORDER BY curators.fio, users.fio
 ";
 

@@ -28,14 +28,14 @@
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="lead_time_in_hours"
+          name="lead_time"
           label="Отработанное время"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="deviation_in_hours"
+          name="deviation"
           label="Отклонение, ч"
         />
         <th-sort
@@ -52,10 +52,10 @@
         <td>{{ item.curator_fio }}</td>
         <td>{{ item.user_fio }}</td>
         <td>{{ item.rate_time_in_hours | priceFilter }}</td>
-        <td>{{ item.lead_time_in_hours | priceFilter }}</td>
+        <td>{{ item.lead_time | priceFilter }}</td>
         <td>
           <span v-tooltip="getDeviationTooltip(item)" :class="getDeviationStyle(item)">
-          {{ item.deviation_in_hours | deviationFilter }}
+          {{ item.deviation | priceFilter }}
           </span>
         </td>
         <td>

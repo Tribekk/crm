@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\User\UserProductionRate;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class UserProductionRateService
@@ -22,11 +23,15 @@ class UserProductionRateService
     /**
      * @param array $userIds
      *
-     * @return Collection
+     * @return \Illuminate\Support\Collection
      */
-    public function getByUsers(array $userIds): Collection
+    public function getByUsersAndPeriod(array $userIds, array $periods): \Illuminate\Support\Collection
     {
-        return UserProductionRate::whereIn('user_id', $userIds)->get();
+        $periods = array_map(fn($period) => "'$period'", $periods);
+        $userIds = array_map(fn($id) => "'$id'", $userIds);
+        return collect(DB::select("SELECT * FROM user_production_rates
+            WHERE user_id IN (" . implode(',', $userIds) . ")
+            AND CONCAT(year, '-', month) IN (" . implode(',', $periods) . ")"));
     }
 
     /**

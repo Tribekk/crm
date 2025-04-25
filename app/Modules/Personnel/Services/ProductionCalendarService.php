@@ -2,9 +2,12 @@
 
 namespace App\Modules\Personnel\Services;
 
+use App\Models\User;
 use App\Modules\Personnel\Enums\ProductionCalendarType;
+use App\Modules\Personnel\Enums\TimeSheetType;
 use App\Modules\Personnel\Http\Repository\ProductionCalendarRepository;
 use App\Modules\Personnel\Models\ProductionCalendar;
+use App\Modules\Personnel\Models\TimeSheet;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Config;
 
@@ -18,7 +21,7 @@ class ProductionCalendarService
      *
      * @return int
      */
-    public static function getNumberWorkingDays(Carbon $start, Carbon $finish): int
+    public static function getCountWorkingDays(Carbon $start, Carbon $finish): int
     {
         $holidays = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
             ->where('date', '<=', $finish->format('Y-m-d'))
@@ -35,6 +38,44 @@ class ProductionCalendarService
         return $start->diffInDaysFiltered(function (Carbon $date) use ($holidays, $working) {
             return ($date->isWeekday() && !in_array($date, $holidays))
                 || ($date->isWeekend() && in_array($date, $working));
+        }, $finish);
+    }
+
+    /**
+     * Количество рабочих дней за период для пользователя
+     * Исключаются праздничные дни, отпуск, болезни
+     * Включаются рабочие в выходной дни
+     *
+     * @param Carbon $start
+     * @param Carbon $finish
+     * @param string $userId
+     *
+     * @return int
+     */
+    public static function getCountWorkingDaysByUser(Carbon $start, Carbon $finish, string $userId): int
+    {
+        $holidays = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
+            ->where('date', '<=', $finish->format('Y-m-d'))
+            ->where('type', ProductionCalendarType::FREE)
+            ->get()
+            ->pluck('date')
+            ->toArray();
+        $working = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
+            ->where('date', '<=', $finish->format('Y-m-d'))
+            ->whereIn('type', [ProductionCalendarType::SHORT, ProductionCalendarType::WORKING])
+            ->get()
+            ->pluck('date')
+            ->toArray();
+        $dayoffs = TimeSheet::where('date', '>=', $start->format('Y-m-d'))
+            ->where('date', '<=', $finish->format('Y-m-d'))
+            ->where('user_id', $userId)
+            ->whereIn('type', [TimeSheetType::VACATION, TimeSheetType::SICK])
+            ->get()
+            ->pluck('date')
+            ->toArray();
+        return $start->diffInDaysFiltered(function (Carbon $date) use ($holidays, $working, $dayoffs) {
+            return !in_array($date, $dayoffs)
+                && (($date->isWeekday() && !in_array($date, $holidays)) || ($date->isWeekend() && in_array($date, $working)));
         }, $finish);
     }
 

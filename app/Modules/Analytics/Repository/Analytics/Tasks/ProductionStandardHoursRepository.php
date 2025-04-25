@@ -8,6 +8,7 @@ use App\Modules\Analytics\Dto\SortDTO;
 use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Service\User\UserProductionRateService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 
 class ProductionStandardHoursRepository
@@ -23,7 +24,7 @@ class ProductionStandardHoursRepository
               AND tasks.finish_date >= :from
               AND tasks.finish_date <= :to
               AND users.is_blocked = FALSE
-              AND positions.is_analyst = TRUE
+              AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
             GROUP BY tasks.responsible_id)
 
         SELECT
@@ -35,7 +36,8 @@ class ProductionStandardHoursRepository
         JOIN positions ON positions.id = users.position_id
         LEFT JOIN stat ON stat.responsible_id = users.id
         LEFT JOIN users as curators ON curators.id = users.curator_id
-        WHERE positions.is_analyst = TRUE AND users.is_blocked = FALSE
+        WHERE (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+            AND users.is_blocked = FALSE
         ORDER BY curators.fio, users.fio";
 
     /**
@@ -51,28 +53,23 @@ class ProductionStandardHoursRepository
             'to' => $filter->getTo(),
         ]);
 
-        $periods = $this->getPeriods($filter);
-        $userIds = collect($result)->pluck('user_id')->toArray();
-        $rates = $this->calculateUserProductionRates($userIds, $periods);
-        $workingDays = $this->getNumberWorkingDays($periods);
+        $from = Carbon::parse($filter->getFrom());
+        $to = Carbon::parse($filter->getTo());
 
-        $result = collect($result)->map(function ($item) use ($rates, $workingDays) {
-            $leadTime = $item->lead_time ?? 0;
-            $rateTime = round(($rates[$item->user_id] ?? 0) * 60 * 60);
-            $rateTimeByDay = $rateTime / $workingDays;
+        $result = collect($result)->map(function ($item) use ($from, $to) {
+            $rateTime = ProductionCalendarService::getCountWorkingDaysByUser($from, $to, $item->user_id) * Config::get('work-process.daily-rate-of-hours');
+            $leadTime = round(($item->lead_time ?? 0) / (60 * 60), 2);
             $deviation = $rateTime - $leadTime;
             return [
                 'user_id' => $item->user_id,
                 'user_fio' => $item->user_fio,
                 'curator_fio' => $item->curator_fio,
+                // Норма часов
+                'rate_time_in_hours' => $rateTime,
+                // Отработанное время
                 'lead_time' => $leadTime,
-                'lead_time_in_hours' => round($leadTime / (60 * 60), 2),
-                'rate_time' => $rateTime,
-                'rate_time_in_hours' => round($rateTime / (60 * 60), 2),
-                'rate_time_by_day' => round($rateTimeByDay),
-                'rate_time_by_day_in_hours' => round($rateTimeByDay / (60 * 60), 2),
+                // Отклонение
                 'deviation' => $deviation,
-                'deviation_in_hours' => round($deviation / (60 * 60), 2),
                 'deviation_in_percent' => round(empty($rateTime) ? 0 : (($deviation / $rateTime) * 100), 2),
             ];
         });
@@ -85,72 +82,4 @@ class ProductionStandardHoursRepository
 
         return $result->values()->toArray();
     }
-
-    /**
-     * @param FilterDTO $filter
-     *
-     * @return array
-     */
-    private function getPeriods(FilterDTO $filter): array
-    {
-        $from = Carbon::parse($filter->getFrom());
-        $to = Carbon::parse($filter->getTo());
-
-        $periods = [];
-        while ($from < $to) {
-            $end = $from->clone()->endOfMonth();
-            if ($end > $to) {
-                $end = $to->clone();
-            }
-            $start = $from->clone();
-            $periods[$start->year . '-' . $start->month] = [
-                'percent' => ($end->diff($start)->days + 1) / $start->daysInMonth
-            ];
-            $from->addMonth()->startOfMonth();
-        }
-
-        return $periods;
-    }
-
-    /**
-     * @param array $userIds
-     * @param array $periods
-     *
-     * @return array
-     */
-    private function calculateUserProductionRates(array $userIds, array $periods): array
-    {
-        return (new UserProductionRateService())
-            ->getByUsers($userIds)
-            ->filter(function (UserProductionRate $rate) use ($periods) {
-                return !empty($periods["{$rate->year}-{$rate->month}"]);
-            })
-            ->map(function (UserProductionRate $rate) use ($periods) {
-                return [
-                    'user_id' => $rate->user_id,
-                    'value' => $rate->value * $periods["{$rate->year}-{$rate->month}"]['percent'],
-                ];
-            })
-            ->groupBy('user_id')
-            ->map(function ($rates) {
-                return collect($rates)->sum('value');
-            })
-            ->toArray();
-    }
-
-    /**
-     * Количество рабочих дней за период
-     *
-     * @param array $periods
-     *
-     * @return int
-     */
-    private function getNumberWorkingDays(array $periods): int
-    {
-        return collect(array_keys($periods))->sum(function (string $period) {
-            $start = Carbon::create($period);
-            return ProductionCalendarService::getNumberWorkingDays($start, $start->clone()->endOfMonth());
-        });
-    }
-
 }

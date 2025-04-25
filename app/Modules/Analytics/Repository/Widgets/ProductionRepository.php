@@ -3,9 +3,11 @@
 namespace App\Modules\Analytics\Repository\Widgets;
 
 use App\Models\User\UserProductionRate;
+use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Service\User\UserProductionRateService;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 
 class ProductionRepository extends AbstractTasksRepository
@@ -23,7 +25,7 @@ class ProductionRepository extends AbstractTasksRepository
     {
         $select = "WITH stat as (SELECT tasks.responsible_id as responsible_id,
                     tasks.responsible_curator_id as responsible_curator_id,
-                    SUM(tasks.estimate_in_minutes) * 60 AS lead_time
+                    ROUND(SUM(tasks.estimate_in_minutes) / 60, 2) AS lead_time
                 FROM tasks
                 JOIN users ON users.id = tasks.responsible_id
                 WHERE tasks.status = 'FINISHED'
@@ -49,13 +51,13 @@ class ProductionRepository extends AbstractTasksRepository
             'from' => $this->filter->getFrom(),
             'to' => $this->filter->getTo()
         ]);
-        $periods = $this->getPeriods();
-        $userIds = collect($result)->pluck('id')->toArray();
-        $rates = $this->calculateUserProductionRates($userIds, $periods);
 
-        $result = collect($result)->map(function ($row) use ($rates) {
-            $leadTime = $row->lead_time ?? 0;
-            $rateTime = round(($rates[$row->id] ?? 0) * 60 * 60);
+        $from = Carbon::parse($this->filter->getFrom());
+        $to = Carbon::parse($this->filter->getTo());
+
+        $result = collect($result)->map(function ($row) use ($from, $to) {
+            $leadTime = $row->lead_time;
+            $rateTime = ProductionCalendarService::getCountWorkingDaysByUser($from, $to, $row->id) * Config::get('work-process.daily-rate-of-hours');
             $row->lead_time = $leadTime;
             $row->rate_time = $rateTime;
             $row->percent = round(empty($rateTime) ? 0 : ((($rateTime - $leadTime) / $rateTime) * 100), 2);
@@ -109,7 +111,7 @@ class ProductionRepository extends AbstractTasksRepository
     private function calculateUserProductionRates(array $userIds, array $periods): array
     {
         return (new UserProductionRateService())
-            ->getByUsers($userIds)
+            ->getByUsersAndPeriod($userIds)
             ->filter(function (UserProductionRate $rate) use ($periods) {
                 return !empty($periods["{$rate->year}-{$rate->month}"]);
             })

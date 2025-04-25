@@ -354,8 +354,8 @@ export default {
         selected: managers,
       }
       this.createdAtFilter = {
-        from: this.query.from ?? moment(new Date()).startOf('month').format('YYYY-MM-DD'),
-        to: this.query.to ?? moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
+        from: this.query.from ?? null,
+        to: this.query.to ?? null,
       }
       return true
     },

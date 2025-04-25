@@ -9,8 +9,7 @@ class AnalystWorkloadRepository extends AbstractTasksRepository
 {
     protected array $scheme = [
         'count' => 0,
-        'estimate_sum' => 0,
-        'estimate_in_hour_sum' => 0,
+        'estimate' => 0,
         'planned_finish_date' => null,
     ];
 
@@ -23,7 +22,7 @@ class AnalystWorkloadRepository extends AbstractTasksRepository
             SELECT responsible_id,
                    responsible_curator_id,
                    COUNT(*) as count,
-                   SUM(estimate_in_minutes) as estimate_in_minutes,
+                   SUM(estimate_in_minutes) as estimate,
                    MAX(planned_finish_date) as planned_finish_date
             FROM tasks
             WHERE tasks.status != 'FINISHED'
@@ -36,8 +35,7 @@ class AnalystWorkloadRepository extends AbstractTasksRepository
             users.curator_id as curator_id,
             curators.fio as curator_fio,
             CASE WHEN stat.count IS NULL THEN 0 ELSE stat.count END as count,
-            CASE WHEN stat.estimate_in_minutes IS NULL THEN 0 ELSE (stat.estimate_in_minutes * 60) END as estimate_sum,
-            CASE WHEN stat.estimate_in_minutes IS NULL THEN 0 ELSE CEIL(stat.estimate_in_minutes / 60) END as estimate_in_hour_sum,
+            CASE WHEN stat.estimate IS NULL THEN 0 ELSE stat.estimate END as estimate,
             stat.planned_finish_date as planned_finish_date
         FROM users
              JOIN users as curators ON curators.id = users.curator_id
@@ -49,8 +47,7 @@ class AnalystWorkloadRepository extends AbstractTasksRepository
     {
         return array_merge($curator, [
             'count' => $curator['persons']->sum('count'),
-            'estimate_sum' => $curator['persons']->sum('estimate_sum'),
-            'estimate_in_hour_sum' => ceil($curator['persons']->sum('estimate_sum') / (60 * 60)),
+            'estimate' => $curator['persons']->sum('estimate'),
             'planned_finish_date' => $curator['persons']->max('planned_finish_date'),
         ]);
     }

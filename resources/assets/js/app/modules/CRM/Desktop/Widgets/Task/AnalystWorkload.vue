@@ -19,7 +19,7 @@
           <tr class="font-bold">
             <td>{{ curator.fio }}</td>
             <td>{{ curator.count | numberFilter }}</td>
-            <td v-tooltip="getEstimateTooltip(curator.estimate_sum)">{{ curator.estimate_in_hour_sum }}</td>
+            <td>{{ curator.estimate | stopwatchInMinutes }}</td>
             <td></td>
             <td></td>
           </tr>
@@ -44,7 +44,7 @@
                 {{ user.count | numberFilter }}
               </router-link>
             </td>
-            <td v-tooltip="getEstimateTooltip(user.estimate_sum)">{{ user.estimate_in_hour_sum }}</td>
+            <td>{{ user.estimate | stopwatchInMinutes }}</td>
             <td>{{ user.planned_finish_date | dateTimeFilter }}</td>
             <td class="text-right">
               <router-link
@@ -65,7 +65,14 @@
 </template>
 <script>
 
-import {numberFilter, priceFilter, timeDeviation, dateTimeFilter} from "@/js/api/filters/filters";
+import {
+  numberFilter,
+  priceFilter,
+  timeDeviation,
+  dateTimeFilter,
+  stopwatch,
+  stopwatchInMinutes
+} from "@/js/api/filters/filters";
 import _ from "lodash";
 import ApiWidgets from "@/js/api/Analytics/Widgets";
 import {PeriodsEnum, TaskStatus} from "@/js/api/Enums/EnumList";
@@ -76,6 +83,7 @@ export default {
     priceFilter,
     numberFilter,
     dateTimeFilter,
+    stopwatchInMinutes,
   },
   props: {
     filter: {
@@ -93,14 +101,12 @@ export default {
     this.debounce();
   },
   methods: {
+    stopwatch,
     async refresh() {
       this.debounce();
     },
     async getStatistics() {
       this.data = await ApiWidgets.getAnalystWorkload(this.filter);
-    },
-    getEstimateTooltip(seconds) {
-      return timeDeviation(seconds)
     },
     showTasks(user, curator) {
       let query = {

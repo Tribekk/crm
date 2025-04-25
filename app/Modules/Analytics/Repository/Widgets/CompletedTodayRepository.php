@@ -11,9 +11,7 @@ class CompletedTodayRepository extends AbstractTasksRepository
     protected array $scheme = [
         'count' => 0,
         'finished_estimate' => 0,
-        'finished_estimate_in_hour' => 0,
         'estimate' => 0,
-        'estimate_in_hour' => 0,
     ];
 
     /**
@@ -49,10 +47,8 @@ class CompletedTodayRepository extends AbstractTasksRepository
                 users.curator_id as curator_id,
                 curators.fio as curator_fio,
                 stat_finished.count as count,
-                stat_finished.time_spent_in_seconds as finished_estimate,
-                round(stat_finished.time_spent_in_seconds / (60 * 60)) as finished_estimate_in_hour,
-                stat.time_spent_in_seconds as estimate,
-                round(stat.time_spent_in_seconds / (60 * 60)) as estimate_in_hour
+                ROUND((stat_finished.time_spent_in_seconds / 60), 2) as finished_estimate,
+                ROUND((stat.time_spent_in_seconds / 60), 2) as estimate
             FROM users
             JOIN users as curators ON curators.id = users.curator_id
             LEFT JOIN stat_finished ON stat_finished.responsible_id = users.id AND stat_finished.responsible_curator_id = users.curator_id
@@ -68,14 +64,10 @@ class CompletedTodayRepository extends AbstractTasksRepository
 
     protected function sum(array $curator): array
     {
-        $timeSpentInSecondsByFinished = $curator['persons']->sum('finished_estimate');
-        $timeSpentInSeconds = $curator['persons']->sum('estimate');
         return array_merge($curator, [
             'count' => $curator['persons']->sum('count'),
-            'finished_estimate' => $timeSpentInSecondsByFinished,
-            'finished_estimate_in_hour' => round($timeSpentInSecondsByFinished / (60 * 60)),
-            'estimate' => $timeSpentInSeconds,
-            'estimate_in_hour' => round($timeSpentInSeconds / (60 * 60)),
+            'finished_estimate' => $curator['persons']->sum('finished_estimate'),
+            'estimate' => $curator['persons']->sum('estimate'),
         ]);
     }
 }

@@ -18,8 +18,8 @@
           <tr class="font-bold">
             <td>{{ curator.fio }}</td>
             <td>{{ curator.count | numberFilter }}</td>
-            <td v-tooltip="getEstimateTooltip(curator.finished_estimate)">{{ curator.finished_estimate_in_hour }}</td>
-            <td v-tooltip="getEstimateTooltip(curator.estimate)">{{ curator.estimate_in_hour }}</td>
+            <td>{{ curator.finished_estimate | stopwatchInMinutes }}</td>
+            <td>{{ curator.estimate | stopwatchInMinutes }}</td>
             <td></td>
           </tr>
           <tr v-for="user in curator.persons">
@@ -43,8 +43,8 @@
                 {{ user.count | numberFilter }}
               </router-link>
             </td>
-            <td v-tooltip="getEstimateTooltip(user.finished_estimate)">{{ user.finished_estimate_in_hour }}</td>
-            <td v-tooltip="getEstimateTooltip(user.estimate)">{{ user.estimate_in_hour }}</td>
+            <td>{{ user.finished_estimate | stopwatchInMinutes }}</td>
+            <td>{{ user.estimate | stopwatchInMinutes }}</td>
             <td class="text-right">
               <router-link
                 :to="showDeals(user, curator)"
@@ -64,7 +64,7 @@
 </template>
 <script>
 
-import {numberFilter, priceFilter, timeDeviation, dateTimeFilter} from "@/js/api/filters/filters";
+import {numberFilter, priceFilter, timeDeviation, dateTimeFilter, stopwatchInMinutes} from "@/js/api/filters/filters";
 import _ from "lodash";
 import ApiWidgets from "@/js/api/Analytics/Widgets";
 import {PeriodsEnum, TaskStatus} from "@/js/api/Enums/EnumList";
@@ -75,6 +75,7 @@ export default {
     priceFilter,
     numberFilter,
     dateTimeFilter,
+    stopwatchInMinutes
   },
   props: {
     filter: {
@@ -97,9 +98,6 @@ export default {
     },
     async getStatistics() {
       this.data = await ApiWidgets.getCompletedToday(this.filter);
-    },
-    getEstimateTooltip(seconds) {
-      return timeDeviation(seconds)
     },
     showTasks(user, curator) {
       const period = PeriodsEnum.TODAY.getFromAndToDate();

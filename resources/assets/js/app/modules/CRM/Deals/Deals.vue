@@ -314,7 +314,6 @@ export default {
     await this.loadDepartments();
 
     if (!this.filterSetByQuery()) this.filterSetByStorage()
-    this.page = integerStorage('crm.deals.page', this.page)
     this.itemsPerPage = integerStorage('crm.deals.itemsPerPage', this.itemsPerPage)
 
     this.loading = false;
@@ -362,6 +361,7 @@ export default {
     filterSetByStorage() {
       this.createdAtFilter = objectStorage('crm.deals.createdAtFilter', this.createdAtFilter)
       this.managersFilter = objectStorage('crm.deals.managersFilter', this.managersFilter)
+      this.page = integerStorage('crm.deals.page', this.page)
     },
     clearFilter() {
       this.createdAtFilter = {

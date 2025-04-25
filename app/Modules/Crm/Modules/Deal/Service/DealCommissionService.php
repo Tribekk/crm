@@ -64,13 +64,13 @@ class DealCommissionService
         }
         $this->commission->budget_company = $this->commission->commission + $this->commission->budget;
         $this->commission->income_by_budget = $this->getIncomeByBudget();
-        $this->commission->income_manager_by_budget = $this->getIncomeManager($this->commission->income_by_budget);
-        $this->commission->income_leader_by_budget = $this->getIncomeLeader($this->commission->income_by_budget);
-        $this->commission->net_income_by_budget = $this->getNetIncomeByBudget();
+        $this->commission->income_manager_by_budget = round($this->getIncomeManager($this->commission->income_by_budget), 2);
+        $this->commission->income_leader_by_budget = round($this->getIncomeLeader($this->commission->income_by_budget), 2);
+        $this->commission->net_income_by_budget = round($this->getNetIncomeByBudget(), 2);
         $this->commission->income_by_commission = $this->getIncomeByCommission();
-        $this->commission->income_manager_by_commission = $this->getIncomeManager($this->commission->income_by_commission);
-        $this->commission->income_leader_by_commission = $this->getIncomeLeader($this->commission->income_by_commission);
-        $this->commission->net_income_by_commission = $this->getNetIncomeByCommission();
+        $this->commission->income_manager_by_commission = round($this->getIncomeManager($this->commission->income_by_commission), 2);
+        $this->commission->income_leader_by_commission = round($this->getIncomeLeader($this->commission->income_by_commission), 2);
+        $this->commission->net_income_by_commission = round($this->getNetIncomeByCommission(), 2);
         $this->commission->income = $this->commission->income_by_budget + $this->commission->income_by_commission;
         $this->commission->income_manager = $this->commission->income_manager_by_budget + $this->commission->income_manager_by_commission;
         $this->commission->income_leader = $this->commission->income_leader_by_budget + $this->commission->income_leader_by_commission;

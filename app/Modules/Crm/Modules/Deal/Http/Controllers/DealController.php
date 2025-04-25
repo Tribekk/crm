@@ -61,6 +61,23 @@ class DealController extends Controller
         ]);
     }
 
+    public function show(CrmDeal $deal): JsonResponse
+    {
+        return ApiResponse::success(new DealFullResource($deal));
+    }
+
+    public function createDeal(UpdateDealRequest $request, DealService $dealService): JsonResponse
+    {
+        $deal = $dealService->create($request->toSaveDealDto());
+        return ApiResponse::success(new DealFullResource($deal));
+    }
+
+    public function updateDeal(CrmDeal $deal, UpdateDealRequest $request, DealService $dealService): JsonResponse
+    {
+        $deal = $dealService->update($deal, $request->toSaveDealDto());
+        return ApiResponse::success(new DealFullResource($deal));
+    }
+
     public function recalculate(CrmDeal $deal): JsonResponse
     {
         (new DealCommissionService($deal))->recalculate();
@@ -105,27 +122,6 @@ class DealController extends Controller
     public function getAudio(CrmDeal $deal, CrmDealSipuni $call): BinaryFileResponse
     {
         return ApiResponse::download(Storage::disk('local')->path($call->path));
-    }
-
-    public function show(CrmDeal $deal): JsonResponse
-    {
-        return ApiResponse::success(new DealFullResource($deal));
-    }
-
-    public function createDeal(UpdateDealRequest $request, DealService $dealService): JsonResponse
-    {
-        $deal = $dealService->create($request->toSaveDealDto());
-        return ApiResponse::success(new DealFullResource($deal));
-    }
-
-    public function updateDeal(
-        CrmDeal           $deal,
-        UpdateDealRequest $request,
-        DealService       $dealService
-    ): JsonResponse
-    {
-        $deal = $dealService->update($deal, $request->toSaveDealDto());
-        return ApiResponse::success(new DealFullResource($deal));
     }
 
     /**

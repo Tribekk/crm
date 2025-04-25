@@ -212,6 +212,7 @@ class DealRepository extends AbstractRepository
     public function getHistory(CrmDeal $deal): Collection
     {
         $events = $deal->events
+            ->merge($deal->commission->events ?? new Collection())
             ->merge($deal->company->events ?? new Collection())
             ->merge($deal->company->entity->events ?? new Collection())
             ->merge($deal->comments()->with(['user', 'files'])->get() ?? new Collection());

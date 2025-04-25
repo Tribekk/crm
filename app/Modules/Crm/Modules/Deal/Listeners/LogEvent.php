@@ -7,6 +7,7 @@ use App\Modules\Crm\Modules\Deal\Events\LoggableEventInterface;
 use BackedEnum;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Facades\Log;
 use stdClass;
 
 class LogEvent
@@ -25,12 +26,11 @@ class LogEvent
         if (empty($content)) {
             $initialState = $this->prepareData($model->getOriginal());
             if (!empty($initialState)) {
-                $currentState = $this->prepareData($model->toArray());
+                $currentState = $this->prepareData($model->getAttributes());
                 $diff = Helper::diffResult($initialState, $currentState);
                 $content = $diff;
             }
         }
-
 
         return ['event' => $event->getSlug(), 'user_id' => $event->userId, 'content' => $content];
     }
@@ -40,11 +40,11 @@ class LogEvent
         return collect($data)->filter(function ($item, $key) {
             return !in_array($key, ['created_at', 'updated_at']);
         })->map(function ($item, $key) {
+            if ($item instanceof Carbon) {
+                return $item->format('Y-m-d H:i:s');
+            }
             if (is_array($item)) {
                 return $item;
-            }
-            if ($item instanceof Carbon) {
-                return $item->toString();
             }
             if ($item instanceof stdClass) {
                 return (array)$item;

@@ -26,6 +26,7 @@ use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use BackedEnum;
+use Carbon\Carbon;
 use ClassTransformer\Hydrator;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
@@ -273,7 +274,7 @@ class UpdateDealRequest extends FormRequest
         if ($this->user()->hasPermissionTo('deal.write.commission.budget')) {
             $dto->budget = $this->commission['budget'];
             $dto->commissionPaymentStatus = $this->commission['commissionPaymentStatus'];
-            $dto->budgetPaidFor = $this->commission['budgetPaidFor'];
+            $dto->budgetPaidFor = $this->commission['budgetPaidFor'] ? Carbon::parse($this->commission['budgetPaidFor']) : null;
         } else {
             $dto->budget = $this->deal->commission->budget ?? null;
             $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus ?? null;

@@ -18,6 +18,7 @@ use App\Modules\Crm\Modules\Deal\Dto\AddAttachmentsFromCloud\AddAttachmentsDto a
 use App\Modules\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Modules\Crm\Modules\Deal\Dto\DeleteAttachmentsDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
+use App\Modules\Crm\Modules\Deal\Events\DealCommissionUpdated;
 use App\Modules\Crm\Modules\Deal\Events\DealCreated;
 use App\Modules\Crm\Modules\Deal\Events\DealUpdated;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddCommentRequest;
@@ -100,6 +101,7 @@ readonly class DealService
     public function update(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         $deal->stackEvent(new DealUpdated($deal, $dto->currentUser->id));
+        $deal->commission->stackEvent(new DealCommissionUpdated($deal->commission, $dto->currentUser->id));
         $result = $this->performUpdate($deal, $dto);
         $this->generateAllDocuments($deal);
         return $result;
@@ -285,8 +287,18 @@ readonly class DealService
 
     private function beneficiaryUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
-        $beneficiary = $this->beneficiaryService->create($dto->toSaveBeneficiaryDto());
-        $deal->beneficiary_id = $beneficiary->id;
+        if (empty($deal->beneficiary_id)) {
+            $beneficiary = $this->beneficiaryService->create($dto->toSaveBeneficiaryDto());
+            $deal->beneficiary_id = $beneficiary->id;
+        } else {
+            $dto = $dto->toSaveBeneficiaryDto();
+            $beneficiary = $deal->beneficiary;
+            $beneficiary->inn = $dto->inn;
+            $beneficiary->ogrn = $dto->ogrn;
+            $beneficiary->kpp = $dto->kpp;
+            $beneficiary->full_name = $dto->fullName;
+            $beneficiary->save();
+        }
         return $deal;
     }
 }

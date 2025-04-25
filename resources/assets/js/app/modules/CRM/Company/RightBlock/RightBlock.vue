@@ -57,9 +57,9 @@
             v-if="isExpanded(record)"
             class="border border-gray-300 p-3"
           >
-            <div v-for="(value, key) in record.content">
+            <div v-for="(value, key) in record.content" class="mt-3">
               <div>Изменено поле: <b>{{ key }}</b></div>
-              <div class="mt-2">
+              <div class="mt-1">
                 <div><span class="text-gray-400">Было:</span> {{ parseValue(value[0]) }}</div>
                 <div><span class="text-gray-400">Стало:</span> {{ parseValue(value[1]) }}</div>
               </div>

@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Collection;
 
 /**
  * @property string                       $id
@@ -40,6 +41,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property ?float                       $net_income                                 Чистый доход итоговый
  *
  * @property-read CrmDeal                 $deal
+ * @property-read Collection<CrmEvent>    $events
  */
 class CrmDealCommission extends Model implements EventableInterface
 {

@@ -160,7 +160,7 @@ export default {
     },
     isAnalyst() {
       const position = this.rawPositions.find(item => item.id === this.user.positionId)
-      return position && position.isAnalyst
+      return position && (position.isAnalyst || position.isAnalystBo)
     },
     productionRatesByYear() {
       return _.keyBy(this.productionRates.filter(i => i.year === this.currentYear), 'month')

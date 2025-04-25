@@ -28,7 +28,7 @@
             @click="onChangeIsActiveFilter"
           />
           <yo-button
-            v-if="position.isCurator"
+            v-if="position.isCurator || position.isCuratorBo"
             :class="{'btn-primary': filter.isCheck}"
             :disabled="disabled"
             class="btn btn-sm"

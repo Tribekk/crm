@@ -23,6 +23,8 @@ class PositionResource extends JsonResource
             'isManager' => $this->position->is_manager,
             'isAnalyst' => $this->position->is_analyst,
             'isCurator' => $this->position->is_curator,
+            'isAnalystBo' => $this->position->is_analyst_bo,
+            'isCuratorBo' => $this->position->is_curator_bo,
         ];
     }
 }

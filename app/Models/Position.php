@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool   $is_manager             Признак: менеджер
  * @property bool   $is_analyst             Признак: аналитик
  * @property bool   $is_curator             Признак: куратор
+ * @property bool   $is_analyst_bo          Признак: аналитик БО
+ * @property bool   $is_curator_bo          Признак: куратор БО
  */
 class Position extends Model
 {

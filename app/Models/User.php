@@ -169,7 +169,7 @@ class User extends Authenticatable
 
     public function isCurator(): bool
     {
-        return $this->position ? $this->position->is_curator : false;
+        return $this->position ? ($this->position->is_curator || $this->position->is_curator_bo) : false;
     }
 
     public function curator(): HasOne

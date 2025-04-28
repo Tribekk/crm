@@ -25,10 +25,19 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
         tasks.responsible_date,
         tasks.start_date,
         tasks.finish_date,
-        ROUND((EXTRACT(EPOCH FROM (tasks.finish_date - tasks.start_date))) / 60) as lead_time,
-        CASE WHEN (EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60)) < 24 THEN true ELSE false END as is_closed_24,
+        CASE
+            WHEN (tasks.finish_date IS NULL OR tasks.start_date IS NULL)
+                THEN 0
+            ELSE
+                ROUND((EXTRACT(EPOCH FROM (tasks.finish_date - tasks.start_date))) / 60)
+        END as lead_time,
+        CASE
+            WHEN (EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60)) < 24
+                THEN true
+            ELSE false
+        END as is_closed_24,
         CASE WHEN crm_deals.state = 'PAID' THEN true ELSE false END as is_paid,
-        ROUND(task_times.counted / 60) AS lead_time_fact,
+        CASE WHEN task_times.counted IS NULL THEN 0 ELSE ROUND(task_times.counted / 60) END as lead_time_fact,
         (SELECT ROUND(SUM(EXTRACT(EPOCH FROM(task_check_logs.finished_at - task_check_logs.started_at))) / 60)
             FROM task_check_logs
             WHERE task_check_logs.task_id = tasks.id

@@ -21,6 +21,7 @@ use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringTaskExecutionTime
 use App\Modules\Analytics\Repository\Analytics\Tasks\PlanFactRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\ProductionStandardHoursRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\TaskEfficiencyRepository;
+use App\Modules\Analytics\Repository\Analytics\Tasks\TaskSummaryRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
@@ -34,6 +35,7 @@ use App\Modules\Analytics\Service\Report\PlanFactReportService;
 use App\Modules\Analytics\Service\Report\ProductionStandardHoursReportService;
 use App\Modules\Analytics\Service\Report\RevenueAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\TaskEfficiencyReportService;
+use App\Modules\Analytics\Service\Report\TaskSummaryReportService;
 use App\Modules\Personnel\Services\SalaryCalculateService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -589,6 +591,45 @@ class AnalyticsController extends Controller
                 ->setSort($request->sort())
                 ->analytics(),
             'Эффективность задач, поставленных ОП в ОА'
+        );
+    }
+
+    /**
+     * Аналитика: сводка
+     *
+     * @param AnalyticsRequest      $request
+     * @param TaskSummaryRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getTaskSummary(
+        AnalyticsRequest      $request,
+        TaskSummaryRepository $repository
+    ): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
+    }
+
+    /**
+     * Отчет: Эффективность задач, поставленных ОП в ОА
+     *
+     * @param AnalyticsRequest         $request
+     * @param TaskSummaryReportService $reportService
+     * @param TaskSummaryRepository    $repository
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getTaskSummaryReport(
+        AnalyticsRequest         $request,
+        TaskSummaryReportService $reportService,
+        TaskSummaryRepository    $repository
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->filter(), $request->sort()),
+            'Сводка'
         );
     }
 }

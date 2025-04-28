@@ -9,6 +9,7 @@ const PlanFact = () => import('@analytics/modules/Index/PlanFact')
 const ProductionStandardHours = () => import('@analytics/modules/Index/ProductionStandardHours')
 const ErrorReport = () => import('@analytics/modules/Index/ErrorReport')
 const TaskEfficiency = () => import('@analytics/modules/Index/TaskEfficiency')
+const TaskSummary = () => import('@analytics/modules/Index/TaskSummary')
 const Financial = () => import('@analytics/modules/Financial')
 const PL = () => import('@analytics/modules/Financial/PL')
 const Revenue = () => import('@analytics/modules/Financial/Revenue')
@@ -88,6 +89,15 @@ const router = new Router({
           component: TaskEfficiency,
           meta: {
             title: "Эффективность задач, поставленных ОП в ОА",
+            permissions: ["analytic.read"]
+          },
+        },
+        {
+          name: "task-summary",
+          path: "/analytics/task-summary",
+          component: TaskSummary,
+          meta: {
+            title: "Сводка",
             permissions: ["analytic.read"]
           },
         },

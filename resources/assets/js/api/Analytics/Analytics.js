@@ -304,4 +304,26 @@ export default class ApiAnalytics {
   static getTaskEfficiencyReport(filter, sort) {
     return Server.downloadUrl('api/v1/analytics/task-efficiency/report', {filter, sort})
   }
+
+  /**
+   * Аналитика "Сводка"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static async getTaskSummary(filter, sort) {
+    return await Server.getSerializer('v1/analytics/task-summary', {filter, sort}).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Сводка"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static getTaskSummaryReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/task-summary/report', {filter, sort})
+  }
 }

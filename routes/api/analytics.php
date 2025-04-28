@@ -18,6 +18,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/error-report/report', [AnalyticsController::class, 'getErrorReportReport'])->name('error-report.report');
         Route::get('/task-efficiency', [AnalyticsController::class, 'getTaskEfficiency'])->name('task-efficiency');
         Route::get('/task-efficiency/report', [AnalyticsController::class, 'getTaskEfficiencyReport'])->name('task-efficiency.report');
+        Route::get('/task-summary', [AnalyticsController::class, 'getTaskSummary'])->name('task-summary');
+        Route::get('/task-summary/report', [AnalyticsController::class, 'getTaskSummaryReport'])->name('task-summary.report');
     });
     Route::prefix('analytics')->middleware(['permissions:analytic.sales.read'])->name('analytics.')->group(function () {
         Route::get('/created-bids', [AnalyticsController::class, 'getCreatedBids'])->name('created-bids');

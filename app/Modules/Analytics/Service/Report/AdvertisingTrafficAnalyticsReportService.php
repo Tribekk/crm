@@ -57,7 +57,7 @@ class AdvertisingTrafficAnalyticsReportService extends AbstractAnalyticsReportSe
                 $department['deals_paid_new_returned_client_count'], $department['deals_paid_new_returned_client_conversion'], $department['deals_paid_new_returned_client_exec_credit_sum'], $department['deals_paid_new_returned_client_budget_company'],
                 $department['deals_paid_payment_performed_count'], $department['deals_paid_payment_performed_exec_credit_sum'], $department['deals_paid_payment_performed_budget_company'],
             ];
-            $this->addRow($row, $this->totalDepartmentStyle);
+            $this->addRow($row, $this->subTotalStyle);
 
             foreach ($department['items'] as $manager) {
                 $manager = (array)$manager;

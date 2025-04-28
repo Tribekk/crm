@@ -27,7 +27,7 @@ abstract class AbstractAnalyticsReportService
     protected Style $headStyle;
     protected Style $bodyStyle;
     protected Style $totalStyle;
-    protected Style $totalDepartmentStyle;
+    protected Style $subTotalStyle;
 
     /**
      * @throws InvalidArgumentException
@@ -46,7 +46,7 @@ abstract class AbstractAnalyticsReportService
         $this->totalStyle = (new Style())->setFontSize(11)->setFontBold()
             ->setBackgroundColor(Color::rgb(220, 220, 220))
             ->setFormat('0.00');
-        $this->totalDepartmentStyle = (new Style())->setFontSize(11)
+        $this->subTotalStyle = (new Style())->setFontSize(11)
             ->setBackgroundColor(Color::rgb(240, 240, 240))
             ->setFormat('0.00');
     }

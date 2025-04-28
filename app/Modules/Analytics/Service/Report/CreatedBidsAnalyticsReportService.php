@@ -92,7 +92,7 @@ class CreatedBidsAnalyticsReportService extends AbstractAnalyticsReportService
                 $department['deals_up_to_50_m_count'], $department['deals_up_to_50_m_budget_company'],
                 $department['deals_more_than_50_m_count'], $department['deals_more_than_50_m_budget_company'], // 49
             ];
-            $this->addRow($row, $this->totalDepartmentStyle);
+            $this->addRow($row, $this->subTotalStyle);
 
             foreach ($department['items'] as $manager) {
                 $manager = (array)$manager;

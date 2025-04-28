@@ -40,6 +40,10 @@ export default {
           name: "task-efficiency",
           title: "Эффективность задач, поставленных ОП в ОА",
         },
+        {
+          name: "task-summary",
+          title: "Сводка",
+        },
       ],
     };
   },

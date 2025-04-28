@@ -110,6 +110,6 @@ return [
     |
     */
 
-    'password_timeout' => 60 * 60 * 24 * 365,
+    'password_timeout' => (60 * 60 * 24 * 365),
 
 ];

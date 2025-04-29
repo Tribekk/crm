@@ -20,7 +20,8 @@ class SalaryRepository extends AbstractDealAnalyticsRepository
             personnel_salary.official_salary,
             personnel_salary.balance,
             personnel_salary.paid,
-            personnel_salary.paid_for
+            personnel_salary.paid_for,
+            personnel_salary.type
         FROM personnel_salary
         JOIN users ON users.id = personnel_salary.user_id
         WHERE period = :from ";
@@ -36,7 +37,7 @@ class SalaryRepository extends AbstractDealAnalyticsRepository
         $items = DB::select($query, [
             'from' => $filter->getFrom(),
         ]);
-        $items = collect($items);
+        $items = collect($items)->groupBy('user_id');
 
         return [
             'items' => $items,

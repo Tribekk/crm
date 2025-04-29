@@ -34,6 +34,7 @@ use App\Modules\Analytics\Service\Report\PLAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\PlanFactReportService;
 use App\Modules\Analytics\Service\Report\ProductionStandardHoursReportService;
 use App\Modules\Analytics\Service\Report\RevenueAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\SalaryReportService;
 use App\Modules\Analytics\Service\Report\TaskEfficiencyReportService;
 use App\Modules\Analytics\Service\Report\TaskSummaryReportService;
 use App\Modules\Personnel\Services\SalaryCalculateService;
@@ -332,8 +333,8 @@ class AnalyticsController extends Controller
      * Excel "Зарплата МОП"
      *
      * @param AnalyticsRequest                     $request
-     * @param InternshipEffectivenessRepository    $repository
-     * @param InternshipEffectivenessReportService $reportService
+     * @param SalaryRepository                     $repository
+     * @param SalaryReportService                  $reportService
      *
      * @return void
      * @throws IOException
@@ -341,13 +342,13 @@ class AnalyticsController extends Controller
      */
     public function getSalaryReport(
         AnalyticsRequest                     $request,
-        InternshipEffectivenessRepository    $repository,
-        InternshipEffectivenessReportService $reportService
+        SalaryRepository    $repository,
+        SalaryReportService $reportService
     ): void
     {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
-            'Год работы'
+            'Зарплата МОП'
         );
     }
 

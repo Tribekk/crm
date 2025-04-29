@@ -10,7 +10,6 @@ use App\Modules\Personnel\Http\Repository\SalaryRepository;
 use App\Modules\Personnel\Models\Salary;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Config;
 
 class UserSalaryCalculateService
 {
@@ -38,6 +37,11 @@ class UserSalaryCalculateService
      */
     public function calculate(Carbon $period, Collection $incomes): Salary|null
     {
+        // Если принят на работу позже, чем период расчета
+        if ($this->user->date_employment > $period->clone()->endOfMonth()) {
+            return null;
+        }
+
         if (
             empty($this->salaryIncome)
             || empty($this->min)
@@ -47,6 +51,7 @@ class UserSalaryCalculateService
         ) {
             return null;
         }
+
         $lastSalary = $this->salaryRepository->getFixedByUserAndPeriod(
             $this->user->id, $period->clone()->addMonths(-1)->format('Y-m-d')
         );

@@ -75,6 +75,14 @@
           }
         }
 
+        &.warning {
+          background-color: rgb(var(--color-warning) / .5);
+
+          &:hover {
+            background-color: rgb(var(--color-warning) / .7);
+          }
+        }
+
         &.selected {
           background-color: rgb(var(--color-primary) / .2);
           &.even {

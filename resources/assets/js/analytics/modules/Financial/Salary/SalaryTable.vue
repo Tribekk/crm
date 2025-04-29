@@ -71,7 +71,7 @@
               v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
               v-model="item.advance"
               customClass="form-control-sm"
-              @change="salaryOnChange(i)"
+              @change="salaryOnChange(id, i)"
             />
             <template v-else>
               {{ item.advance | priceFilter }}
@@ -85,7 +85,7 @@
               placeholder="дд.мм.гггг"
               position="right"
               customClass="_md_small"
-              @change="salaryOnChange(i)"
+              @change="salaryOnChange(id, i)"
             />
             <template v-else>
               {{ item.advance_paid_for | dateFormat }}
@@ -96,7 +96,7 @@
               v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
               v-model="item.official_salary"
               customClass="form-control-sm"
-              @change="salaryOnChange(i)"
+              @change="salaryOnChange(id, i)"
             />
             <template v-else>
               {{ item.official_salary | priceFilter }}
@@ -110,7 +110,7 @@
               v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
               v-model="item.paid"
               customClass="form-control-sm"
-              @change="salaryOnChange(i)"
+              @change="salaryOnChange(id, i)"
             />
             <template v-else>
               {{ item.paid | priceFilter }}
@@ -124,7 +124,7 @@
               placeholder="дд.мм.гггг"
               position="right"
               customClass="_md_small"
-              @change="salaryOnChange(i)"
+              @change="salaryOnChange(id, i)"
             />
             <template v-else>
               {{ item.paid_for | dateFormat }}
@@ -155,6 +155,7 @@ import ThSort from "@/js/analytics/components/Table/ThSort.vue";
 import ApiPersonnelService from "@/js/api/Personnel/PersonnelService";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
+import _ from "lodash";
 
 export default {
   name: "SalaryTable",
@@ -190,12 +191,16 @@ export default {
     onSort(column, direction) {
       this.$emit('sort', column, direction);
     },
-    async salaryOnChange(index) {
+    async salaryOnChange(userId, index) {
       if (this.loading) return
       this.loading = true
-      let salary = await ApiPersonnelService.updateSalary(this.data.items[index].id, this.data.items[index])
-      salary.fio = this.data.items[index].fio
-      this.data.items.splice(index, 1, salary)
+      let salary = await ApiPersonnelService.updateSalary(this.data.items[userId][index].id, this.data.items[userId][index])
+      salary.fio = this.data.items[userId][index].fio
+
+      let userItems = this.data.items[userId]
+      userItems.splice(index, 1, salary)
+      _.set(this.data.items, userId, userItems)
+
       this.loading = false
       this.$emit('update')
     },

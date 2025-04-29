@@ -96,12 +96,7 @@ readonly class SalaryCalculateService
      */
     public function calculateOnUpdate(Salary $salary, SalaryDto $dto): Salary
     {
-        $sum = $this->dealCommissionRepository->getManagerSalaryByPeriodAndUser(
-            $salary->period->clone()->startOfMonth(),
-            $salary->period->clone()->endOfMonth(),
-            $salary->user_id
-        );
-        $dto->salary = $sum;
+        $dto->type = $salary->type;
         $dto->balance = round($dto->salary - $dto->advance, 2);
         return $this->salaryRepository->update($salary, $dto);
     }

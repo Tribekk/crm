@@ -309,10 +309,11 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет "Зарпалата МОП"
+     * Отчет "Зарплата МОП"
      *
-     * @param AnalyticsRequest                  $request
-     * @param InternshipEffectivenessRepository $repository
+     * @param AnalyticsRequest       $request
+     * @param SalaryCalculateService $service
+     * @param SalaryRepository       $repository
      *
      * @return JsonResponse
      */
@@ -328,7 +329,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Excel "Зарпалата МОП"
+     * Excel "Зарплата МОП"
      *
      * @param AnalyticsRequest                     $request
      * @param InternshipEffectivenessRepository    $repository

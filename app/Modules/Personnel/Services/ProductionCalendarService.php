@@ -42,7 +42,7 @@ class ProductionCalendarService
     }
 
     /**
-     * Количество рабочих дней за период для пользователя
+     * Количество рабочих дней за период для пользователя.
      * Исключаются праздничные дни, отпуск, болезни
      * Включаются рабочие в выходной дни
      *
@@ -77,38 +77,6 @@ class ProductionCalendarService
             return !in_array($date, $dayoffs)
                 && (($date->isWeekday() && !in_array($date, $holidays)) || ($date->isWeekend() && in_array($date, $working)));
         }, $finish);
-    }
-
-    /**
-     * Количество рабочих часов за период
-     *
-     * @param Carbon $start
-     * @param Carbon $finish
-     *
-     * @return int
-     */
-    public static function getNumberWorkingHours(Carbon $start, Carbon $finish): int
-    {
-        $holidays = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
-            ->where('date', '<=', $finish->format('Y-m-d'))
-            ->where('type', ProductionCalendarType::FREE)
-            ->get()
-            ->pluck('date')
-            ->toArray();
-        $working = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
-            ->where('date', '<=', $finish->format('Y-m-d'))
-            ->where('type', ProductionCalendarType::WORKING)
-            ->get()
-            ->pluck('date')
-            ->toArray();
-        $shorts = ProductionCalendar::where('date', '>=', $start->format('Y-m-d'))
-            ->where('date', '<=', $finish->format('Y-m-d'))
-            ->where('type', ProductionCalendarType::SHORT)
-            ->get();
-        return ($start->diffInDaysFiltered(function (Carbon $date) use ($holidays, $working, $shorts) {
-            return ($date->isWeekday() && !in_array($date, $holidays) && !in_array($date, $holidays, $shorts))
-                || ($date->isWeekend() && in_array($date, $working));
-        }, $finish) * 8) + ($shorts->count() * 7);
     }
 
     /**

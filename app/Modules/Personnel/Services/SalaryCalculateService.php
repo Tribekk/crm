@@ -49,7 +49,7 @@ readonly class SalaryCalculateService
             $period->clone()->endOfMonth()
         );
         foreach ($managers as $manager) {
-            $salary = $this->salaryRepository->getByUserAndPeriod(
+            $salary = $this->salaryRepository->getProductionByUserAndPeriod(
                 $manager->id, $period->format('Y-m-d')
             );
             $salaryDto = new SalaryDto($manager->id, $period);
@@ -61,6 +61,7 @@ readonly class SalaryCalculateService
                 $this->salaryRepository->create($salaryDto);
                 continue;
             }
+            $salaryDto->advance = $salary->advance;
             $salaryDto->balance = $salaryDto->salary - $salaryDto->advance;
             $this->salaryRepository->update($salary, $salaryDto);
         }
@@ -75,12 +76,14 @@ readonly class SalaryCalculateService
      */
     private function calculateFixedByPeriod(Carbon $period): void
     {
-//        $managerIncomes = collect($this->dealCommissionRepository->getCommissionGroupByPeriodAndManager())
-//            ->groupBy('manager_user_id');
-//        $managers = $this->userRepository->getManagerWhereHasSalary();
-//        foreach ($managers as $manager) {
-//            (new UserSalaryCalculateService($manager))->calculate($period, $managerIncomes[$manager->id] ?? new Collection());
-//        }
+        $managerIncomes = collect($this->dealCommissionRepository->getCommissionGroupByPeriodAndManager())
+            ->groupBy('manager_user_id')
+            ->map(fn($incomes) => collect($incomes)->keyBy('period'));
+        $managers = $this->userRepository->getManagerWhereHasSalary();
+        foreach ($managers as $manager) {
+            (new UserSalaryCalculateService($manager, $this->salaryRepository))
+                ->calculate($period, $managerIncomes[$manager->id] ?? new Collection());
+        }
     }
 
     /**

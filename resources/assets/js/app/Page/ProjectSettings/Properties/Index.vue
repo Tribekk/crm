@@ -39,15 +39,8 @@
           </div>
           <div class="col-span-12 lg:col-span-12 2xl:col-span-12">
             <yo-input
-              v-model="settings.PERSONNEL_SALARY_MONTH"
-              label="Количество месяцев, в течении которых расчитывается средний доход"
-              @change="save('PERSONNEL_SALARY_MONTH', settings.PERSONNEL_SALARY_MONTH)"
-            />
-          </div>
-          <div class="col-span-12 lg:col-span-12 2xl:col-span-12">
-            <yo-input
               v-model="settings.PERSONNEL_SALARY_INCOME_LIMIT"
-              label="Значение дохода, которое сбрасывает оклад на минимум"
+              label="Значение среднего дохода, которое сбрасывает оклад на минимум"
               @change="save('PERSONNEL_SALARY_INCOME_LIMIT', settings.PERSONNEL_SALARY_INCOME_LIMIT)"
             />
           </div>

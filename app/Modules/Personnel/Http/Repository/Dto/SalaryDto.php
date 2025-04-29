@@ -8,6 +8,7 @@ use Carbon\Carbon;
 class SalaryDto
 {
     public float|null $salary = null;
+    public float|null $fullTimeSalary = null;
     public float|null $advance = null;
     public string|null $advancePaidFor = null;
     public float|null $officialSalary = null;
@@ -15,6 +16,9 @@ class SalaryDto
     public float|null $paid = null;
     public string|null $paidFor = null;
     public float $income = 0;
+    public float|null $incomeSum = null;
+    public float|null $incomeAvg = null;
+    public int|null $step = null;
     public SalaryType $type = SalaryType::PRODUCTION;
 
     public function __construct(

@@ -42,6 +42,10 @@ use Spatie\Permission\Traits\HasRoles;
  * @property boolean|null                        $is_seniority      Признак: есть надбавка за выслугу
  * @property boolean                             $is_leader         Признак: является РОП
  * @property float                               $balance           Начальный баланс сотрудника (при переносе)
+ * @property float                               $income_start      Принесенный суммарный доход на 01.01.2025
+ * @property float                               $step_start        Кол-во выполненных "планов" на 01.01.2025
+ * @property float                               $income_12_24      Принесенный доход в декабре 2024
+ * @property float                               $income_11_24      Принесенный доход в ноябре 2024
  * @property Carbon|null                         $date_employment   Дата приема на работу
  * @property string|null                         $curator_id        Куратор пользователя
  * @property array                               $sipuni_channels   Каналы в SIPUNI

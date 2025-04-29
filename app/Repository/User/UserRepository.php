@@ -126,7 +126,6 @@ class UserRepository extends BaseAbstract
             ->select(['users.*'])
             ->where('positions.is_manager', true)
             ->where('users.has_salary', true)
-            ->whereNotNull('users.date_employment')
             ->join('positions', 'positions.id', '=', 'users.position_id')
             ->orderBy('users.created_at')
             ->get();

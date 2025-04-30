@@ -72,7 +72,7 @@ export default {
       return TaskService.getTypes().then(list => commit('fillTypes', list))
     },
     loadAssignableUsers({commit}) {
-      return ApiUserService.getAssignableUsers().then(users => commit('fillAssignableUsers', users))
+      return ApiUserService.getEmployees().then(users => commit('fillAssignableUsers', users))
     },
     loadTasks({commit, getters}, silent = false) {
       if (getters.viewType === 'calendar') {

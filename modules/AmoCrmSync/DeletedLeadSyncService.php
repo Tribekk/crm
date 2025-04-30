@@ -23,7 +23,7 @@ class DeletedLeadSyncService
     public function __construct(private readonly Carbon $from, private readonly Carbon|null $to)
     {
         $this->source = new AmoCrmSource();
-        $this->repository = new DealRepository();
+        $this->repository = new DealRepository(new CrmDeal());
     }
 
     /**
@@ -63,9 +63,8 @@ class DeletedLeadSyncService
             /** @var CrmDeal $deal */
             $deal = CrmDeal::where('amo_crm_id', $lead->id)->first();
             if ($deal) {
-                $this->repository->performDeleteById($deal->id);
+                $this->repository->deleteById($deal->id);
             }
-            // Log::channel('lead-sync')->info('DELETE: ' . $lead->id);
         }
     }
 }

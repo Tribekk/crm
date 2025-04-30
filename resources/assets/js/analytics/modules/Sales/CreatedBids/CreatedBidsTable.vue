@@ -740,8 +740,7 @@ export default {
     link(query = {}) {
       return '/app/crm-deals?' + qs.stringify({
         ...query,
-        from: this.from,
-        to: this.to,
+        createdAt: `${this.from};${this.to}`,
       });
     },
   },

@@ -124,7 +124,8 @@ export default {
   methods: {
     onSort(column, direction) {
       this.$emit('sort', column, direction);
-    },},
+    },
+  },
 }
 </script>
 

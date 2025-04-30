@@ -14,7 +14,7 @@ use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsFromCloudReque
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddCommentRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\ChangeStateRequest;
-use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealListRequest;
+use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DeleteAttachmentsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\UpdateDealRequest;
 use App\Modules\Crm\Modules\Deal\Http\Resources\AttachmentResource;
@@ -23,6 +23,7 @@ use App\Modules\Crm\Modules\Deal\Http\Resources\DealFullResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealMailCollectionResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\RelatedDealResource;
+use App\Modules\Crm\Modules\Deal\Repository\DealListRepository;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Modules\Crm\Modules\Deal\Service\DealCallService;
 use App\Modules\Crm\Modules\Deal\Service\DealCommissionService;
@@ -39,25 +40,21 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 class DealController extends Controller
 {
     /**
-     * @param DealListRequest $request
-     * @param DealRepository  $repository
+     * @param DealsRequest       $request
+     * @param DealListRepository $repository
      *
      * @return JsonResponse
      */
-    public function list(DealListRequest $request, DealRepository $repository): JsonResponse
+    public function index(DealsRequest $request, DealListRepository $repository): JsonResponse
     {
-        $result = $repository->paginateAllWithRelations(
-            $request->filter,
-            $request->page ?? null,
-            $request->limit ?? null
-        );
+        $response = $repository->allByCriteriaPaginate($request->transform());
         return ApiResponse::success([
-            'items' => DealResource::collection($result),
-            'perPage' => $result->perPage(),
-            'currentPage' => $result->currentPage(),
-            'total' => $result->total(),
-            'lastPage' => $result->lastPage(),
-            'preliminaryBudget' => $repository->getDealsPreliminaryBudget($request->filter)
+            'items' => DealResource::collection($response),
+            'perPage' => $response->perPage(),
+            'currentPage' => $response->currentPage(),
+            'total' => $response->total(),
+            'lastPage' => $response->lastPage(),
+            // 'preliminaryBudget' => $repository->getDealsPreliminaryBudget($request->filter)
         ]);
     }
 
@@ -149,8 +146,7 @@ class DealController extends Controller
 
     public function deleteDeal(CrmDeal $deal, DealRepository $repository): JsonResponse
     {
-        $repository->performDeleteById($deal->id);
-
+        $repository->deleteById($deal->id);
         return ApiResponse::success();
     }
 

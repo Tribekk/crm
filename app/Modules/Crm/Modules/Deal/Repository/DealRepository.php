@@ -7,11 +7,10 @@ use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use App\Modules\Crm\Models\CrmDealCommission;
-use App\Modules\Crm\Modules\Base\Repository\AbstractRepository;
 use App\Modules\Crm\Modules\Deal\Dto\ChangeStateDto;
-use App\Modules\Crm\Modules\Deal\Dto\CreateDealDto;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Service\EstimateParser;
+use App\Repository\BaseAbstract;
 use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Contracts\Pagination\CursorPaginator;
@@ -19,26 +18,18 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class DealRepository extends AbstractRepository
+class DealRepository extends BaseAbstract
 {
-    public function getModelClass(): string
+    public function __construct(CrmDeal $deal)
     {
-        return CrmDeal::class;
+        parent::__construct($deal);
     }
 
-    public function performDeleteById(mixed $id): void
+    public function deleteById(string $id): bool
     {
         CrmDealCommission::where('deal_id', $id)->delete();
         CrmDealAccountingDocument::where('crm_deal_id', $id)->delete();
-        $this->getQuery()->where('id', $id)->delete();
-    }
-
-    public function create(CreateDealDto $dto): CrmDeal
-    {
-        /** @var CrmDeal $model */
-        $model = $this->performCreate($dto);
-
-        return $model;
+        return parent::deleteById($id);
     }
 
     /**
@@ -206,7 +197,7 @@ class DealRepository extends AbstractRepository
 
     public function changeState(ChangeStateDto $dto): void
     {
-        $this->performUpdateById($dto);
+        $this->performUpdate($dto, $dto->getId());
     }
 
     public function getHistory(CrmDeal $deal): Collection

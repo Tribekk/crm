@@ -39,5 +39,5 @@ export const objectStorage = (key, defaultValue) => {
   if (sessionStorage.getItem(key)) return JSON.parse(sessionStorage.getItem(key))
   return localStorage.getItem(key)
     ? JSON.parse(localStorage.getItem(key))
-    : defaultValue;
+    : (defaultValue ?? {});
 }

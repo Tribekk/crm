@@ -42,7 +42,7 @@ export default {
       return TaskService.getTaskHistory(id).then(data => commit('fillTaskHistory', data))
     },
     loadAssignableUsers({commit}) {
-      return ApiUserService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
+      return ApiUserService.getEmployees().then(users => commit('fillAssignableUsers', users));
     },
   }
 }

@@ -132,7 +132,7 @@ export default {
       return CrmCompanyService.getCompanyDeals(companyId).then(history => commit('fillCompanyDeals', history));
     },
     loadAssignableUsers({commit}) {
-      return ApiUserService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
+      return ApiUserService.getEmployees().then(users => commit('fillAssignableUsers', users));
     },
     async createCompany({commit, getters}) {
       commit('fillOriginalCompany', _.cloneDeep(getters.company))

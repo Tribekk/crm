@@ -81,10 +81,10 @@ export default {
       this.data = await ApiWidgets.getActiveClientsPaidManagersStatistics(this.filter);
     },
     getRouteLink(query = {}) {
-      const period = PeriodsEnum.from(this.filter.period.type);
+      const period = PeriodsEnum.from(this.filter.period.type).getFromAndToDate(this.filter.period.from, this.filter.period.to)
       query = {
         ...query,
-        ...period.getFromAndToDate(this.filter.period.from, this.filter.period.to)
+        createdAt: `${period.from};${period.to}`,
       };
       if ((this.filter.managers.selected?.length ?? 0) !== 0) {
         query.managers = this.filter.managers.selected.join();

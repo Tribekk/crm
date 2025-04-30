@@ -3,6 +3,7 @@
     <label v-if="label" :for="fieldId" v-html="label"></label>
     <multi-select
       :id="fieldId"
+      :class="customClass"
       v-model="model"
       :label="optionKey"
       :placeholder="placeholder"
@@ -45,6 +46,10 @@ export default {
     valueKey: {
       required: false,
       default: 'value',
+    },
+    customClass: {
+      required: false,
+      default: '',
     },
   },
 
@@ -112,6 +117,29 @@ export default {
     }
   }
 
+  &.multiselect-sm {
+    max-width: 250px;
+    .multiselect__tags {
+      min-height: 30px;
+      .multiselect__placeholder {
+        margin: 0;
+      }
+      .multiselect__input {
+        height: 24px;
+      }
+    }
+    .multiselect__option {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      padding: .25rem;
+      min-height: auto;
+    }
+  }
+
+  .multiselect__content-wrapper {
+    width: max-content;
+  }
+
   .multiselect__tags-wrap {
     display: flex;
     flex-wrap: wrap;
@@ -125,6 +153,25 @@ export default {
       .multiselect__tag-icon {
         &:after {
           line-height: 28px;
+        }
+      }
+    }
+  }
+
+  &.multiselect-sm {
+    .multiselect__tags-wrap {
+      gap: 0.15rem;
+      .multiselect__tag {
+        height: auto;
+        font-size: 0.75rem;
+        line-height: 1rem;
+        padding: .25rem 20px .25rem .25rem;
+        border-radius: 6px;
+        .multiselect__tag-icon {
+          &:after {
+            line-height: 23px;
+            border-radius: 6px;
+          }
         }
       }
     }

@@ -34,7 +34,7 @@ export default class CrmService {
   }
 
   static async getDeals(filter, page, limit) {
-    return await Server.post('crm/v1/deals', {filter, page, limit}).then((response) => {
+    return await Server.getSerializer('crm/v1/deals', {filter, page, limit}).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

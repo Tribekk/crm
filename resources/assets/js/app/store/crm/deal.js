@@ -182,7 +182,7 @@ export default {
       })
     },
     loadAssignableUsers({commit}) {
-      return ApiUserService.getAssignableUsers().then(users => commit('fillAssignableUsers', users));
+      return ApiUserService.getEmployees().then(users => commit('fillAssignableUsers', users));
     },
     loadBoard({commit}, boardId) {
       return CrmService.getBoard(boardId).then(boards => commit('fillBoard', boards))

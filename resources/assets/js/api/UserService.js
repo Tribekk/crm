@@ -12,7 +12,7 @@ export default class ApiUserService {
     })
   }
 
-  static async getAssignableUsers() {
+  static async getEmployees() {
     return await Server.get('users/employees').then((response) => {
       return Promise.resolve(response.data.data);
     })

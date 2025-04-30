@@ -318,7 +318,7 @@ export default {
       return moreTextFilter(v, 50);
     },
     async loadUsers() {
-      this.assignableUsers = (await ApiUserService.getAssignableUsers()).map(state => {
+      this.assignableUsers = (await ApiUserService.getEmployees()).map(state => {
         return {label: state.fio, value: state.id};
       });
       this.curatorsUsers = (await ApiUserService.getCuratorUsers()).map(state => {

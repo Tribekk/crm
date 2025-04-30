@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal;
 
+use App\Core\Http\Requests\TransformableRequest;
 use App\Models\User;
-use Illuminate\Foundation\Http\FormRequest;
+use App\Modules\Crm\Modules\Deal\Dto\List\CriteriaDto;
 
 /**
- * Class DealListRequest
+ * Class DealsRequest
  *
  * @property-read int        $page
  * @property-read int        $limit
  * @property-read array|null $filter
  */
-class DealListRequest extends FormRequest
+class DealsRequest extends TransformableRequest
 {
     /**
      * @return bool
@@ -72,6 +73,11 @@ class DealListRequest extends FormRequest
         ];
     }
 
+    public function getTransformerClass(): string
+    {
+        return CriteriaDto::class;
+    }
+
     /**
      * Prepare inputs for validation.
      *
@@ -82,10 +88,7 @@ class DealListRequest extends FormRequest
         /** @var User $user */
         $user = $this->user();
         $this->merge([
-            'filter' => array_merge($this->filter, [
-                'userId' => $user->id,
-                'is_budget_paid_for' => ($this->filter['is_budget_paid_for'] ?? null) === 'true'
-            ]),
+            'userId' => $user->id,
         ]);
     }
 }

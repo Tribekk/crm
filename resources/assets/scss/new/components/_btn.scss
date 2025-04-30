@@ -249,6 +249,15 @@
   --yo-border-opacity: 0;
   border: none;
   box-shadow: none;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-absolute {
+  position: absolute;
+  top: 50%;
+  right: 0;
 }
 
 .hide-text {

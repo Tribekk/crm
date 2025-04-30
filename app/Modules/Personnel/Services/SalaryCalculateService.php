@@ -10,6 +10,7 @@ use App\Modules\Personnel\Models\Salary;
 use App\Repository\User\UserRepository;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 
 readonly class SalaryCalculateService
 {

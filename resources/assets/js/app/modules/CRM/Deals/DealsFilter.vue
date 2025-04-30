@@ -1,0 +1,431 @@
+<template>
+  <div class="mb-4">
+    <div class="row form-group items-center">
+      <div class="col-6">
+        <div class="text-right relative">
+          <input
+            v-model="filter.search.value"
+            :disabled="loading"
+            autocomplete="off"
+            class="form-control w-full box mr-2"
+            placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
+            type="text"
+            @input="filterOnChange"
+            @click="isShow = !isShow"
+          >
+          <i
+            v-show="!!filter.search.value"
+            class="pi pi-times absolute"
+            :class="{disabled:loading}"
+            @click="filter.search.value = null"
+          />
+          <template v-if="isShow">
+            <div class="filter-content box mt-2 p-2 text-left">
+              <button class="pi pi-times filter-closed" v-tooltip="'Закрыть'" @click="isShow = false"/>
+              <div class="grid grid-cols-2 gap-8">
+                <div class="col-span-1">
+                  <deals-filter-section title="Сделка" :filter="dealFilter" @change="filterOnChange"/>
+                </div>
+                <div class="col-span-1">
+                  <deals-filter-section title="Компания" :filter="companyFilter" @change="filterOnChange"/>
+                  <deals-filter-section title="Задачи" :filter="tasksFilter" class="mt-2" @change="filterOnChange"/>
+                </div>
+              </div>
+            </div>
+            <div class="filter-wrapper" @click="isShow = false"></div>
+          </template>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="flex justify-end items-center gap-2">
+          <user-multi-select
+            v-model="filter.managers.value"
+            :options="filter.managers.options"
+            :disabled="loading"
+            @input="filterOnChange"
+          />
+          <date-range
+            v-model="filter.createdAt.value"
+            :disabled="loading"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+            @input="filterOnChange"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+
+import DateRange from "@app/components/_ui/DateRange.vue";
+import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
+import MultiSelect from "@/js/api/components/MultiSelect.vue";
+import moment from "moment/moment";
+import ApiUserService from "@/js/api/UserService";
+import {forget, objectStorage, remember} from "@/js/api/utils/storage";
+import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
+import YoSelect from "@/js/api/components/YoSelect.vue";
+import CrmService from "@/js/api/CRM/CrmService";
+import CurrencyRange from "@app/components/_ui/CurrencyRange.vue";
+import DealsFilterSection from "@app/modules/CRM/Deals/DealsFilterSection.vue";
+import {TaskStatus} from "@/js/api/Enums/EnumList";
+import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
+import _ from "lodash";
+
+export default {
+  name: "DealsFilter",
+  components: {DealsFilterSection, CurrencyRange, YoSelect, UserMultiSelect, DateRange, MultiSelect},
+  props: {
+    loading: {
+      type: Boolean,
+      default: false,
+    }
+  },
+  mounted() {
+    Promise.all([
+      this.loadEmployees(),
+      this.loadManagers(),
+      this.loadDepartments(),
+      this.loadStates(),
+      this.loadBoards(),
+    ]).then(async () => {
+      this.init()
+    })
+  },
+  computed: {
+    query() {
+      return this.$route.query
+    },
+    hasQuery() {
+      return Object.values(this.$route.query).length !== 0
+    },
+    dealFilter() {
+      return Object.values(this.filter).filter(item => item.section === 'deal')
+    },
+    companyFilter() {
+      return Object.values(this.filter).filter(item => item.section === 'company')
+    },
+    tasksFilter() {
+      return Object.values(this.filter).filter(item => item.section === 'tasks')
+    },
+    prepareFilter() {
+      const filter = {};
+      Object.keys(this.filter).filter(key => {
+        return this.filter[key].type === 'UserMultiSelect'
+          || (this.filter[key].type === 'DateRange' && (this.filter[key].value.from || this.filter[key].value.to))
+          || (this.filter[key].type === 'CurrencyRange' && (this.filter[key].value.from || this.filter[key].value.to))
+          || (this.filter[key].type === 'MultiSelect' && this.filter[key].value && this.filter[key].value.length > 0)
+          || (this.filter[key].type === 'String' && this.filter[key].value)
+      }).forEach(key => {
+        if (this.filter[key].type === 'MultiSelect') {
+          filter[key] = this.filter[key].value.map(item => item.value)
+        } else {
+          filter[key] = this.filter[key].value
+        }
+      })
+      return filter
+    },
+  },
+  data() {
+    const defaultFilter = {
+      search: {
+        value: null,
+        type: 'String',
+        section: 'main',
+      },
+      managers: {
+        value: {type: 'all', selected: []},
+        type: 'UserMultiSelect',
+        options: [],
+        section: 'main',
+      },
+      createdAt: {
+        value: {from: null, to: null},
+        type: 'DateRange',
+        section: 'main',
+      },
+      title: {value: null, type: 'String', section: 'deal', label: 'Наименование сделки'},
+      boards: {value: [], type: 'MultiSelect', options: [], section: 'deal', label: 'Доски'},
+      states: {value: [], type: 'MultiSelect', options: [], section: 'deal', label: 'Статусы'},
+      statesNot: {value: [], type: 'MultiSelect', options: [], section: 'deal', label: 'Все статусы, кроме'},
+      departments: {value: [], type: 'MultiSelect', options: [], section: 'deal', label: 'Отдел'},
+      clientTypes: {
+        value: [],
+        type: 'MultiSelect',
+        options: Object.values(DealClientType).map(item => {
+          return {label: item.title, value: item.id};
+        }),
+        section: 'deal',
+        label: 'Тип клиента'
+      },
+      productTypes: {
+        value: [],
+        type: 'MultiSelect',
+        options: Object.values(DealProductType).map(item => {
+          return {label: item.title, value: item.id};
+        }),
+        section: 'deal',
+        label: 'Тип продукта'
+      },
+      sourceTypes: {
+        value: [],
+        type: 'MultiSelect',
+        options: Object.values(DealSourceType).map(item => {
+          return {label: item.title, value: item.id};
+        }),
+        section: 'deal',
+        label: 'Источник'
+      },
+      sourceChannels: {
+        value: [],
+        type: 'MultiSelect',
+        options: Object.values(DealSourceChannel).map(item => {
+          return {label: item.title, value: item.id};
+        }),
+        section: 'deal',
+        label: 'Канал источника'
+      },
+      budgetCompany: {
+        value: {from: null, to: null},
+        type: 'CurrencyRange',
+        section: 'deal',
+        label: 'бюджет компании',
+      },
+      sum: {
+        value: {from: null, to: null},
+        type: 'CurrencyRange',
+        section: 'deal',
+        label: 'сумма',
+      },
+      paidFor: {
+        value: {from: null, to: null},
+        type: 'DateRange',
+        section: 'deal',
+        label: 'сделка оплачена',
+      },
+      isBudgetPaidFor: {
+        value: null,
+        type: 'MultiSelect',
+        section: 'deal',
+        label: 'Ананас оплачен?',
+        options: [
+          {label: 'Оплачен', value: true},
+          {label: 'Не оплачен', value: false},
+        ],
+      },
+      budgetPaidFor: {
+        value: {from: null, to: null},
+        type: 'DateRange',
+        section: 'deal',
+        label: 'ананас оплачен',
+      },
+      companyInn: {value: null, type: 'String', section: 'company', label: 'ИНН'},
+      companyOgrn: {value: null, type: 'String', section: 'company', label: 'ОГРН'},
+      companyName: {value: null, type: 'String', section: 'company', label: 'Наименование'},
+      tasksCreatedAt: {
+        value: {from: null, to: null},
+        type: 'DateRange',
+        section: 'tasks',
+        label: 'создана'
+      },
+      tasksClosedAt: {
+        value: {from: null, to: null},
+        type: 'DateRange',
+        section: 'tasks',
+        label: 'закрыта'
+      },
+      tasksAuthor: {
+        value: [],
+        type: 'MultiSelect',
+        options: [],
+        section: 'tasks',
+        label: 'Автор'
+      },
+      tasksResponsible: {
+        value: [],
+        type: 'MultiSelect',
+        options: [],
+        section: 'tasks',
+        label: 'Исполнитель'
+      },
+      tasksCurator: {
+        value: [],
+        type: 'MultiSelect',
+        options: [],
+        section: 'tasks',
+        label: 'Куратор'
+      },
+      tasksStatuses: {
+        value: [],
+        type: 'MultiSelect',
+        options: Object.values(TaskStatus).map(item => {
+          return {label: item.title, value: item.id};
+        }),
+        section: 'tasks',
+        label: 'Статусы'
+      },
+    }
+    return {
+      defaultFilter,
+      filter: _.cloneDeep(defaultFilter),
+      isShow: false,
+    }
+  },
+  methods: {
+    init() {
+      this.hasQuery
+        ? this.setFilterByQuery()
+        : this.setFilterByStorage()
+    },
+    setFilterByStorage() {
+      let filter = _.cloneDeep(this.defaultFilter)
+      filter = {
+        ...filter,
+        managers: {
+          value: {type: 'my', selected: []},
+          type: 'UserMultiSelect',
+          options: [],
+        },
+        createdAt: {
+          value: {
+            from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
+            to: moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
+          },
+          type: 'DateRange'
+        },
+      }
+      const values = objectStorage('crm.deals.filter');
+      Object.keys(values).forEach(key => {
+        if (filter[key].type === 'MultiSelect') {
+          filter[key].value = filter[key].options.filter(option => values[key].includes(option.value))
+        } else {
+          filter[key].value = values[key]
+        }
+      })
+      this.filter = { ...filter }
+    },
+    setFilterByQuery() {
+      const filter = {...this.filter}
+      Object.keys(this.query).filter(key => !!this.filter[key]).forEach(key => {
+        filter[key].value = this.query[key];
+        if (this.filter[key].type === 'DateRange') {
+          const options = this.query[key].split(';')
+          filter[key].value = {
+            from: options[0] ?? null,
+            to: options[1] ?? null
+          }
+        } else if (this.filter[key].type === 'UserMultiSelect') {
+          const options = this.query[key].split(',')
+          filter[key].value = {
+            type: 'list',
+            selected: this.filter[key].options.filter(option => options.includes(option.value)),
+          }
+        }
+      });
+      this.filter = {...filter}
+    },
+    filterOnChange() {
+      if (!this.hasQuery) remember('crm.deals.filter', this.prepareFilter)
+      this.$emit('change', this.prepareFilter)
+    },
+    clear() {
+      forget('crm.deals.filter')
+      if (this.hasQuery) {
+        this.$router.push({name: 'crm-deals'})
+        return
+      }
+      this.setFilterByStorage()
+      this.filterOnChange()
+    },
+    async loadBoards() {
+      const response = await CrmService.getBoards();
+      this.filter.boards = { ...this.filter.boards, options: response.map(board => {
+        return {label: board.title, value: board.id};
+      }) }
+    },
+    async loadStates() {
+      const response = await CrmService.getAllStates();
+      const options = response.map(item => {
+        return {label: item.title, value: item.id};
+      });
+      this.filter.states = { ...this.filter.states, options }
+      this.filter.statesNot = { ...this.filter.statesNot, options }
+    },
+    async loadEmployees() {
+      const response = await ApiUserService.getEmployees()
+      this.filter.tasksAuthor.options = response.map(item => {
+        return {label: item.fio, value: item.id};
+      })
+      this.filter.tasksResponsible.options = response.map(item => {
+        return {label: item.fio, value: item.id};
+      })
+    },
+    async loadManagers() {
+      this.filter.managers.options = await ApiUserService.getGroupByDepartment({managers: true})
+    },
+    async loadCurators() {
+      const response = await ApiUserService.getCuratorUsers()
+      this.filter.tasksCurator.options = response.map(item => {
+        return {label: item.fio, value: item.id};
+      })
+    },
+    async loadDepartments() {
+      const response = await ApiDepartmentService.getDepartments()
+      this.filter.departments.options = response.map(item => {
+        return {label: item.title, value: item.id};
+      })
+    },
+  },
+}
+</script>
+
+<style scoped lang="scss">
+.pi-times {
+  top: 50%;
+  right: 16px;
+  margin-top: -9px;
+  cursor: pointer;
+
+  &.disabled {
+    opacity: .5;
+    cursor: default;
+  }
+}
+
+.filter-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgb(var(--color-black));
+  opacity: .1;
+  z-index: 1111;
+}
+
+.filter-content {
+  position: absolute;
+  max-width: calc(90vw);
+  min-width: 300px;
+  width: max-content;
+  z-index: 1112;
+}
+
+.filter-closed {
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  z-index: 10;
+  border-radius: 50%;
+  transition: opacity .1s ease-out;
+  color: rgb(var(--color-white));
+
+  &:hover {
+    opacity: .5;
+  }
+}
+</style>

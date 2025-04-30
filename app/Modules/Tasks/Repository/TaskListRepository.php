@@ -177,7 +177,7 @@ class TaskListRepository extends RawAbstract
         } else {
             $builder->orderBy('planned_start_date')->orderBy('tasks.created_at');
         }
-        return $builder->paginate($criteria->limit ?: PHP_INT_MAX, page: $criteria->page);
+        return $builder->paginate($criteria->limit ?: PHP_INT_MAX, $criteria->page);
     }
 
     /**

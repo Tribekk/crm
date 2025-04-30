@@ -387,7 +387,7 @@ export default {
       });
     },
     async loadAssignableUsers() {
-      const result = await ApiUserService.getAssignableUsers();
+      const result = await ApiUserService.getEmployees();
       this.filterList.task_author.options = result.map(state => {
         return {label: state.fio, value: state.id};
       });

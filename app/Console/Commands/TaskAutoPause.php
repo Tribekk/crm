@@ -37,7 +37,7 @@ class TaskAutoPause extends Command
             Log::channel('task-actions')->debug('отмена - день не сокращенный');
             return;
         }
-        if ($type !== ProductionCalendarType::WORKING) {
+        if (!$this->option('short') && $type !== ProductionCalendarType::WORKING) {
             Log::channel('task-actions')->debug('отмена - день не рабочий');
             return;
         }

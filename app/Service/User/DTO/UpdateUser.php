@@ -18,6 +18,7 @@ class UpdateUser
     public ?bool $isSeniority = false;
     public ?bool $hasSalary = false;
     public string|null $dateEmployment = null;
+    public string|null $dateDismissal = null;
     public string|null $curatorId = null;
     public array $sipuniChannels = [];
     public UpdateUserMailSetting|null $mailSetting = null;

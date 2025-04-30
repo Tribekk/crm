@@ -3,11 +3,19 @@
     <div class="box p-5 mt-5">
       <div class="w-100">
         <div class="row">
-          <div class="col-12">
+          <div class="col-6">
             <div class="form-group">
               <label for="position">Дата приема на работу</label>
               <div>
-                <Calendar v-model="user.dateEmployment" dateFormat="dd.mm.yy" @date-select="changeDate($event)"/>
+                <Calendar v-model="user.dateEmployment" dateFormat="dd.mm.yy" @date-select="changeDateEmployment($event)"/>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="form-group">
+              <label for="position">Дата увольнения</label>
+              <div>
+                <Calendar v-model="user.dateDismissal" dateFormat="dd.mm.yy" @date-select="changeDateDismissal($event)"/>
               </div>
             </div>
           </div>
@@ -209,9 +217,14 @@ export default {
       this.productionRates = await ApiUserService.getUserProductionRates(this.user.id) ?? []
       this.productionRatesYears = [...new Set(this.productionRates.map(i => i.year))]
     },
-    changeDate(date) {
+    changeDateEmployment(date) {
       if (date) {
         this.user.dateEmployment = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+      }
+    },
+    changeDateDismissal(date) {
+      if (date) {
+        this.user.dateDismissal = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
       }
     },
     async setLeader() {

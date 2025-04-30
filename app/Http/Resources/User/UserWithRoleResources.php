@@ -50,6 +50,7 @@ class UserWithRoleResources extends JsonResource
             'isSeniority' => $this->user->is_seniority,
             'hasSalary' => $this->user->has_salary,
             'dateEmployment' => $this->user->date_employment?->format('d.m.Y'),
+            'dateDismissal' => $this->user->date_dismissal?->format('d.m.Y'),
             'balance' => $this->user->balance,
             'curatorId' => $this->user->curator_id,
             'sipuniChannels' => implode("\n", $this->user->sipuni_channels ?? []),

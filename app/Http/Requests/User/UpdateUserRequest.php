@@ -18,6 +18,8 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read string $password
  * @property-read string $passwordConfirmation
  * @property-read string $sipuniChannels
+ * @property-read Carbon|null $dateEmployment
+ * @property-read Carbon|null $dateDismissal
  * @package App\Http\Requests\User
  */
 class UpdateUserRequest extends FormRequest
@@ -53,6 +55,7 @@ class UpdateUserRequest extends FormRequest
             'isSeniority' => 'nullable|boolean',
             'hasSalary' => 'nullable|boolean',
             'dateEmployment' => 'nullable|date',
+            'dateDismissal' => 'nullable|date',
             'curatorId' => 'nullable|string',
             'sipuniChannels' => 'nullable|array',
             'mailSetting' => 'nullable|array',
@@ -72,6 +75,7 @@ class UpdateUserRequest extends FormRequest
         $this->merge([
             'sipuniChannels' => explode("\n", $this->sipuniChannels),
             'dateEmployment' => $this->dateEmployment ? Carbon::parse($this->dateEmployment)->format('Y-m-d') : null,
+            'dateDismissal' => $this->dateDismissal ? Carbon::parse($this->dateDismissal)->format('Y-m-d') : null,
         ]);
     }
 }

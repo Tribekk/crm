@@ -335,7 +335,7 @@ export default {
       this.filter = {...filter}
     },
     filterOnChange() {
-      if (!this.hasQuery) remember('crm.deals.filter', this.prepareFilter)
+      remember('crm.deals.filter', this.prepareFilter)
       this.$emit('change', this.prepareFilter)
     },
     clear() {

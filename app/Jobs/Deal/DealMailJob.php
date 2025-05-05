@@ -101,6 +101,10 @@ class DealMailJob implements ShouldQueue
     public function import(ImapSource $source): void
     {
         foreach ($this->emails as $email) {
+            Log::debug('PAID FOR ' . $this->deal->id, [
+                'paid_for' => $this->deal->paid_for,
+                '!empty' => !empty($this->deal->paid_for) ? 'not empty' : 'empty',
+            ]);
             $filter = new ImapFilterDto(
                 $email,
                 $this->deal->created_at->subDays(2)->startOfDay(),

@@ -3,6 +3,7 @@
 namespace App\Modules\Crm\Modules\Deal\Repository;
 
 use App\Enums\Criteria\UserCriteriaTypeEnum;
+use App\Models\User;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaDto;
 use App\Repository\BaseAbstract;
@@ -24,8 +25,60 @@ class DealListRepository extends BaseAbstract
     public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator
     {
         $builder = $this->getQuery()->select('*')->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
+        $this->access($builder, $criteria);
         $this->filter($builder, $criteria);
         return $builder->paginate($criteria->limit ?: PHP_INT_MAX, $criteria->page);
+    }
+
+    /**
+     * @param CriteriaDto $criteria
+     *
+     * @return float
+     */
+    public function preliminaryBudgetSum(CriteriaDto $criteria): float
+    {
+        $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
+        $this->access($builder, $criteria);
+        $this->filter($builder, $criteria);
+        $result = $builder->selectRaw('SUM(preliminary_budget) as preliminary_budget')->get();
+        return $result[0]->preliminary_budget ?? 0;
+    }
+
+    /**
+     * @param CriteriaDto $criteria
+     *
+     * @return float
+     */
+    public function count(CriteriaDto $criteria): float
+    {
+        $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
+        $this->access($builder, $criteria);
+        $this->filter($builder, $criteria);
+        $result = $builder->selectRaw('COUNT(*) as count')->get();
+        return $result[0]->count ?? 0;
+    }
+
+    /**
+     * @param Builder     $builder
+     * @param CriteriaDto $criteria
+     *
+     * @return void
+     */
+    private function access(Builder $builder, CriteriaDto $criteria): void
+    {
+        /** @var User $user */
+        $user = User::find($criteria->userId);
+        if ($user->hasPermissionTo('deal.limit.my')) {
+            $builder->where('responsible_user_id', $user->id);
+        }
+        if ($user->hasPermissionTo('deal.limit.department')) {
+            $builder->whereIn('responsible_user_id', $user->department->users->pluck('id'));
+        }
+        if ($user->hasPermissionTo('deal.limit.task')) {
+            $builder->whereHas('tasks', function (Builder $query) use ($user) {
+                $query->where('responsible_id', $user->id);
+            });
+        }
     }
 
     private function filter(Builder $builder, CriteriaDto $criteria): void

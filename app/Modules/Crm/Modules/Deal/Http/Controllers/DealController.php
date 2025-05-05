@@ -47,14 +47,18 @@ class DealController extends Controller
      */
     public function index(DealsRequest $request, DealListRepository $repository): JsonResponse
     {
-        $response = $repository->allByCriteria($request->transform());
+        $criteria = $request->transform();
+        $response = $repository->allByCriteria($criteria);
         return ApiResponse::success([
             'items' => DealResource::collection($response),
             'perPage' => $response->perPage(),
             'currentPage' => $response->currentPage(),
             'total' => $response->total(),
             'lastPage' => $response->lastPage(),
-            // 'preliminaryBudget' => $repository->getDealsPreliminaryBudget($request->filter)
+            'stat' => [
+                'preliminaryBudget' => $repository->preliminaryBudgetSum($criteria),
+                'count' => $repository->count($criteria),
+            ],
         ]);
     }
 

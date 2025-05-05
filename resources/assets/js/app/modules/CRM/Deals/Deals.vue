@@ -1,6 +1,9 @@
 <template>
   <div class="pr-2">
     <deals-filter ref="dealsFilter" :loading="loading" @change="filterOnChange"/>
+    <div class="text-right text-gray-400">
+      {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.preliminaryBudget) }}
+    </div>
     <template v-if="!loading">
       <template v-if="isEmpty">
         <div class="alert alert-secondary">
@@ -95,6 +98,10 @@ export default {
     return {
       DealClientType,
       deals: [],
+      stat: {
+        preliminaryBudget: 0,
+        count: 0,
+      },
       loading: true,
       states: [],
       filter: {},
@@ -237,6 +244,7 @@ export default {
           total: response.total,
           lastPage: response.lastPage
         };
+        this.stat = { ...response.stat }
       });
       this.$loader.hide()
     },
@@ -284,6 +292,9 @@ export default {
         content: 'Назначено задач: ' + tasks.length + (newTasks.length > 0 ? ('<br/>' + 'Новых: ' + newTasks.length) : ''),
         html: true
       }
+    },
+    priceFilter(v) {
+      return priceFilter(v)
     },
   },
 }

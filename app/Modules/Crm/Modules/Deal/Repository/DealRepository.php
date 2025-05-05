@@ -111,21 +111,6 @@ class DealRepository extends BaseAbstract
     }
 
     /**
-     * @param array    $filter
-     * @param int|null $page
-     * @param int|null $limit
-     *
-     * @return LengthAwarePaginator
-     */
-    public function paginateAllWithRelations(array $filter = [], ?int $page = null, ?int $limit = null): LengthAwarePaginator
-    {
-        $builder = $this->getAllWithRelationsBuilder();
-        $this->access($builder, $filter);
-        $this->filter($builder, $filter);
-        return $builder->paginate($limit ?? 10, ['*'], 'page', $page ?? 1);
-    }
-
-    /**
      * @param array $filter
      *
      * @return float

@@ -2,7 +2,7 @@
   <div>
     <template v-for="board in data">
       <div class="col-12 mt-6">
-        <router-link :to="{name:'crm-deals', query: {boardId: board.board_id}}" class="text-black text-underline">
+        <router-link :to="getRouteLink({boards: board.board_id})" class="text-black text-underline">
           <b>{{ board.board_title }}</b>
         </router-link>
       </div>

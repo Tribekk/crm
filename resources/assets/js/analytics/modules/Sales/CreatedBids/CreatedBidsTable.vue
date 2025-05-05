@@ -92,7 +92,7 @@
         <td>{{ data.deals_budget_company | priceFilter }}</td>
         <!-- Была оплата -->
         <td>
-          <a target="_blank" :href="link({client_types: DealClientType.PAYMENT_PERFORMED.id})"
+          <a target="_blank" :href="link({clientTypes: DealClientType.PAYMENT_PERFORMED.id})"
                        class="text-underline text-black">
             {{ data.deals_payment_performed_count | numberFilter }}
           </a>
@@ -102,7 +102,7 @@
         <td>{{ data.deals_payment_performed_budget_company | priceFilter }}</td>
         <!-- Вернувшийся -->
         <td>
-          <a target="_blank" :href="link({client_types: DealClientType.RETURNED_CLIENT.id})"
+          <a target="_blank" :href="link({clientTypes: DealClientType.RETURNED_CLIENT.id})"
                        class="text-underline text-black">
             {{ data.deals_returned_client_count | numberFilter }}
           </a>
@@ -112,7 +112,7 @@
         <td>{{ data.deals_returned_client_budget_company | priceFilter }}</td>
         <!-- Новые клиенты -->
         <td>
-          <a target="_blank" :href="link({client_types: DealClientType.NEW_CLIENT.id})"
+          <a target="_blank" :href="link({clientTypes: DealClientType.NEW_CLIENT.id})"
                        class="text-underline text-black">
             {{ data.deals_new_client_count | numberFilter }}
           </a>
@@ -122,7 +122,7 @@
         <td>{{ data.deals_new_client_budget_company | priceFilter }}</td>
         <!-- 44 ФЗ / 615 ФЗ -->
         <td>
-          <a target="_blank" :href="link({product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
+          <a target="_blank" :href="link({productTypes: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
                        class="text-underline text-black">
             {{ data.deals_fz_44_615_count | numberFilter }}
           </a>
@@ -130,42 +130,42 @@
         <td>{{ data.deals_fz_44_615_budget_company | priceFilter }}</td>
         <!-- 223 ФЗ -->
         <td>
-          <a target="_blank" :href="link({product_types: DealProductType.FZ_223.id})" class="text-underline text-black">
+          <a target="_blank" :href="link({productTypes: DealProductType.FZ_223.id})" class="text-underline text-black">
             {{ data.deals_fz_223_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_fz_223_budget_company | priceFilter }}</td>
         <!-- КБГ -->
         <td>
-          <a target="_blank" :href="link({product_types: DealProductType.KBG.id})" class="text-underline text-black">
+          <a target="_blank" :href="link({productTypes: DealProductType.KBG.id})" class="text-underline text-black">
             {{ data.deals_kbg_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_kbg_budget_company | priceFilter }}</td>
         <!-- Кредит -->
         <td>
-          <a target="_blank" :href="link({product_types: DealProductType.CREDIT.id})" class="text-underline text-black">
+          <a target="_blank" :href="link({productTypes: DealProductType.CREDIT.id})" class="text-underline text-black">
             {{ data.deals_credit_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_credit_budget_company | priceFilter }}</td>
         <!-- ТЗ -->
         <td>
-          <a target="_blank" :href="link({product_types: DealProductType.TZ.id})" class="text-underline text-black">
+          <a target="_blank" :href="link({productTypes: DealProductType.TZ.id})" class="text-underline text-black">
             {{ data.deals_tz_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_tz_budget_company | priceFilter }}</td>
         <!-- Агенты -->
         <td>
-          <a target="_blank" :href="link({source_types: DealSourceType.AGENTS.id})" class="text-underline text-black">
+          <a target="_blank" :href="link({sourceTypes: DealSourceType.AGENTS.id})" class="text-underline text-black">
             {{ data.deals_agents_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_agents_budget_company | priceFilter }}</td>
         <!-- Рекомендация -->
         <td>
-          <a target="_blank" :href="link({source_types: DealSourceType.RECOMMENDATIONS.id})"
+          <a target="_blank" :href="link({sourceTypes: DealSourceType.RECOMMENDATIONS.id})"
                        class="text-underline text-black">
             {{ data.deals_recommendations_count | numberFilter }}
           </a>
@@ -173,7 +173,7 @@
         <td>{{ data.deals_recommendations_budget_company | priceFilter }}</td>
         <!-- Холодный обзвон -->
         <td>
-          <a target="_blank" :href="link({source_types: DealSourceType.COLD_DIAL.id})"
+          <a target="_blank" :href="link({sourceTypes: DealSourceType.COLD_DIAL.id})"
                        class="text-underline text-black">
             {{ data.deals_cold_deal_count | numberFilter }}
           </a>
@@ -181,49 +181,49 @@
         <td>{{ data.deals_cold_deal_budget_company | priceFilter }}</td>
         <!-- Прямой -->
         <td>
-          <a target="_blank" :href="link({source_types: DealSourceType.DIRECT.id})" class="text-underline text-black">
+          <a target="_blank" :href="link({sourceTypes: DealSourceType.DIRECT.id})" class="text-underline text-black">
             {{ data.deals_direct_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_direct_budget_company | priceFilter }}</td>
         <!-- Вход -->
         <td>
-          <a target="_blank" :href="link({source_types: DealSourceType.ENTRY.id})" class="text-underline text-black">
+          <a target="_blank" :href="link({sourceTypes: DealSourceType.ENTRY.id})" class="text-underline text-black">
             {{ data.deals_entry_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_entry_budget_company | priceFilter }}</td>
         <!-- до 1 млн. руб -->
         <td>
-          <a target="_blank" :href="link({sum_to: 1000000})" class="text-underline text-black">
+          <a target="_blank" :href="link({sum: `;1000000`})" class="text-underline text-black">
             {{ data.deals_up_to_1_m_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_up_to_1_m_budget_company | priceFilter }}</td>
         <!-- от 1 до 10 млн. руб -->
         <td>
-          <a target="_blank" :href="link({sum_from: 1000000, sum_to: 10000000})" class="text-underline text-black">
+          <a target="_blank" :href="link({sum: `1000000;10000000`})" class="text-underline text-black">
             {{ data.deals_up_to_10_m_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_up_to_10_m_budget_company | priceFilter }}</td>
         <!-- от 10 до 30 млн. руб	 -->
         <td>
-          <a target="_blank" :href="link({sum_from: 10000000, sum_to: 30000000})" class="text-underline text-black">
+          <a target="_blank" :href="link({sum: `10000000;30000000`})" class="text-underline text-black">
             {{ data.deals_up_to_30_m_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_up_to_30_m_budget_company | priceFilter }}</td>
         <!-- от 30 до 50 млн. руб	 -->
         <td>
-          <a target="_blank" :href="link({sum_from: 30000000, sum_to: 50000000})" class="text-underline text-black">
+          <a target="_blank" :href="link({sum: `30000000;50000000`})" class="text-underline text-black">
             {{ data.deals_up_to_50_m_count | numberFilter }}
           </a>
         </td>
         <td>{{ data.deals_up_to_50_m_budget_company | priceFilter }}</td>
         <!-- более 50 млн. руб -->
         <td>
-          <a target="_blank" :href="link({sum_from: 50000000})" class="text-underline text-black">
+          <a target="_blank" :href="link({sum: `50000000;`})" class="text-underline text-black">
             {{ data.deals_more_than_50_m_count | numberFilter }}
           </a>
         </td>
@@ -251,7 +251,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, client_types: DealClientType.PAYMENT_PERFORMED.id})"
+              :href="link({departments: department.id, clientTypes: DealClientType.PAYMENT_PERFORMED.id})"
               class="text-underline text-black"
             >
               {{ department.deals_payment_performed_count | numberFilter }}
@@ -264,7 +264,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, client_types: DealClientType.RETURNED_CLIENT.id})"
+              :href="link({departments: department.id, clientTypes: DealClientType.RETURNED_CLIENT.id})"
               class="text-underline text-black"
             >
               {{ department.deals_returned_client_count | numberFilter }}
@@ -277,7 +277,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, client_types: DealClientType.NEW_CLIENT.id})"
+              :href="link({departments: department.id, clientTypes: DealClientType.NEW_CLIENT.id})"
               class="text-underline text-black"
             >
               {{ department.deals_new_client_count | numberFilter }}
@@ -290,7 +290,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
+              :href="link({departments: department.id, productTypes: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
               class="text-underline text-black"
             >
               {{ department.deals_fz_44_615_count | numberFilter }}
@@ -301,7 +301,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, product_types: DealProductType.FZ_223.id})"
+              :href="link({departments: department.id, productTypes: DealProductType.FZ_223.id})"
               class="text-underline text-black"
             >
               {{ department.deals_fz_223_count | numberFilter }}
@@ -312,7 +312,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, product_types: DealProductType.KBG.id})"
+              :href="link({departments: department.id, productTypes: DealProductType.KBG.id})"
               class="text-underline text-black"
             >
               {{ department.deals_kbg_count | numberFilter }}
@@ -323,7 +323,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, product_types: DealProductType.CREDIT.id})"
+              :href="link({departments: department.id, productTypes: DealProductType.CREDIT.id})"
               class="text-underline text-black"
             >
               {{ department.deals_credit_count | numberFilter }}
@@ -334,7 +334,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, product_types: DealProductType.TZ.id})"
+              :href="link({departments: department.id, productTypes: DealProductType.TZ.id})"
               class="text-underline text-black"
             >
               {{ department.deals_tz_count | numberFilter }}
@@ -345,7 +345,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, source_types: DealSourceType.AGENTS.id})"
+              :href="link({departments: department.id, sourceTypes: DealSourceType.AGENTS.id})"
               class="text-underline text-black"
             >
               {{ department.deals_agents_count | numberFilter }}
@@ -356,7 +356,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, source_types: DealSourceType.RECOMMENDATIONS.id})"
+              :href="link({departments: department.id, sourceTypes: DealSourceType.RECOMMENDATIONS.id})"
               class="text-underline text-black"
             >
               {{ department.deals_recommendations_count | numberFilter }}
@@ -367,7 +367,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, source_types: DealSourceType.COLD_DIAL.id})"
+              :href="link({departments: department.id, sourceTypes: DealSourceType.COLD_DIAL.id})"
               class="text-underline text-black"
             >
               {{ department.deals_cold_deal_count | numberFilter }}
@@ -378,7 +378,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, source_types: DealSourceType.DIRECT.id})"
+              :href="link({departments: department.id, sourceTypes: DealSourceType.DIRECT.id})"
               class="text-underline text-black"
             >
               {{ department.deals_direct_count | numberFilter }}
@@ -389,7 +389,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, source_types: DealSourceType.ENTRY.id})"
+              :href="link({departments: department.id, sourceTypes: DealSourceType.ENTRY.id})"
               class="text-underline text-black"
             >
               {{ department.deals_entry_count | numberFilter }}
@@ -400,7 +400,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, sum_to: 1000000})"
+              :href="link({departments: department.id, sum: `;1000000`})"
               class="text-underline text-black"
             >
               {{ department.deals_up_to_1_m_count | numberFilter }}
@@ -411,7 +411,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, sum_from: 1000000, sum_to: 10000000})"
+              :href="link({departments: department.id, sum: `1000000;10000000`})"
               class="text-underline text-black"
             >
               {{ department.deals_up_to_10_m_count | numberFilter }}
@@ -422,7 +422,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, sum_from: 10000000, sum_to: 30000000})"
+              :href="link({departments: department.id, sum: `10000000;30000000`})"
               class="text-underline text-black"
             >
               {{ department.deals_up_to_30_m_count | numberFilter }}
@@ -433,7 +433,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, sum_from: 30000000, sum_to: 50000000})"
+              :href="link({departments: department.id, sum: `30000000;50000000`})"
               class="text-underline text-black"
             >
               {{ department.deals_up_to_50_m_count | numberFilter }}
@@ -444,7 +444,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({departments: department.id, sum_from: 50000000})"
+              :href="link({departments: department.id, sum: `50000000;`})"
               class="text-underline text-black"
             >
               {{ department.deals_more_than_50_m_count | numberFilter }}
@@ -472,7 +472,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, client_types: DealClientType.PAYMENT_PERFORMED.id})"
+              :href="link({managers: manager.id, departments: department.id, clientTypes: DealClientType.PAYMENT_PERFORMED.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_payment_performed_count | numberFilter }}
@@ -485,7 +485,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, client_types: DealClientType.RETURNED_CLIENT.id})"
+              :href="link({managers: manager.id, departments: department.id, clientTypes: DealClientType.RETURNED_CLIENT.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_returned_client_count | numberFilter }}
@@ -498,7 +498,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, client_types: DealClientType.NEW_CLIENT.id})"
+              :href="link({managers: manager.id, departments: department.id, clientTypes: DealClientType.NEW_CLIENT.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_new_client_count | numberFilter }}
@@ -511,7 +511,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, product_types: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
+              :href="link({managers: manager.id, departments: department.id, productTypes: `${DealProductType.FZ_44.id},${DealProductType.FZ_615.id}`})"
               class="text-underline text-black"
             >
               {{ manager.deals_fz_44_615_count | numberFilter }}
@@ -522,7 +522,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, product_types: DealProductType.FZ_223.id})"
+              :href="link({managers: manager.id, departments: department.id, productTypes: DealProductType.FZ_223.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_fz_223_count | numberFilter }}
@@ -533,7 +533,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, product_types: DealProductType.KBG.id})"
+              :href="link({managers: manager.id, departments: department.id, productTypes: DealProductType.KBG.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_kbg_count | numberFilter }}
@@ -544,7 +544,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, product_types: DealProductType.CREDIT.id})"
+              :href="link({managers: manager.id, departments: department.id, productTypes: DealProductType.CREDIT.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_credit_count | numberFilter }}
@@ -555,7 +555,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, product_types: DealProductType.TZ.id})"
+              :href="link({managers: manager.id, departments: department.id, productTypes: DealProductType.TZ.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_tz_count | numberFilter }}
@@ -566,7 +566,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, source_types: DealSourceType.AGENTS.id})"
+              :href="link({managers: manager.id, departments: department.id, sourceTypes: DealSourceType.AGENTS.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_agents_count | numberFilter }}
@@ -577,7 +577,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, source_types: DealSourceType.RECOMMENDATIONS.id})"
+              :href="link({managers: manager.id, departments: department.id, sourceTypes: DealSourceType.RECOMMENDATIONS.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_recommendations_count | numberFilter }}
@@ -588,7 +588,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, source_types: DealSourceType.COLD_DIAL.id})"
+              :href="link({managers: manager.id, departments: department.id, sourceTypes: DealSourceType.COLD_DIAL.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_cold_deal_count | numberFilter }}
@@ -599,7 +599,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, source_types: DealSourceType.DIRECT.id})"
+              :href="link({managers: manager.id, departments: department.id, sourceTypes: DealSourceType.DIRECT.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_direct_count | numberFilter }}
@@ -610,7 +610,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, source_types: DealSourceType.ENTRY.id})"
+              :href="link({managers: manager.id, departments: department.id, sourceTypes: DealSourceType.ENTRY.id})"
               class="text-underline text-black"
             >
               {{ manager.deals_entry_count | numberFilter }}
@@ -621,7 +621,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, sum_to: 1000000})"
+              :href="link({managers: manager.id, departments: department.id, sum: `;1000000`})"
               class="text-underline text-black"
             >
               {{ manager.deals_up_to_1_m_count | numberFilter }}
@@ -632,7 +632,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, sum_from: 1000000, sum_to: 10000000})"
+              :href="link({managers: manager.id, departments: department.id, sum: `1000000;10000000`})"
               class="text-underline text-black"
             >
               {{ manager.deals_up_to_10_m_count | numberFilter }}
@@ -643,7 +643,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, sum_from: 10000000, sum_to: 30000000})"
+              :href="link({managers: manager.id, departments: department.id, sum: `10000000;30000000`})"
               class="text-underline text-black"
             >
               {{ manager.deals_up_to_30_m_count | numberFilter }}
@@ -654,7 +654,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, sum_from: 30000000, sum_to: 50000000})"
+              :href="link({managers: manager.id, departments: department.id, sum: `30000000;50000000`})"
               class="text-underline text-black"
             >
               {{ manager.deals_up_to_50_m_count | numberFilter }}
@@ -665,7 +665,7 @@
           <td>
             <a
               target="_blank"
-              :href="link({managers: manager.id, departments: department.id, sum_from: 50000000})"
+              :href="link({managers: manager.id, departments: department.id, sum: `50000000;`})"
               class="text-underline text-black"
             >
               {{ manager.deals_more_than_50_m_count | numberFilter }}

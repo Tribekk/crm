@@ -119,9 +119,9 @@ export default {
     },
     showDeals(item, curator) {
       let query = {
-        task_responsible: item.id,
-        task_curator: curator.id,
-        task_statuses: `${TaskStatus.NEW.id},${TaskStatus.READY.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id},${TaskStatus.LUNCH.id},${TaskStatus.CHECK.id},${TaskStatus.VERIFIED.id}`,
+        tasksResponsible: item.id,
+        tasksCurator: curator.id,
+        tasksStatuses: `${TaskStatus.NEW.id},${TaskStatus.READY.id},${TaskStatus.PAUSED.id},${TaskStatus.RETURNED.id},${TaskStatus.EXECUTING.id},${TaskStatus.LUNCH.id},${TaskStatus.CHECK.id},${TaskStatus.VERIFIED.id}`,
       };
       return {name: 'crm-deals', query};
     },

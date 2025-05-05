@@ -149,7 +149,7 @@ export default {
       this.clear();
     },
     allDeals() {
-      this.$router.push({name: 'crm-deals', query: {search: this.text.trim() }})
+      this.$router.push({name: 'crm-deals', query: {search: this.text.trim()}})
       this.clear();
     },
     toCompany(item) {

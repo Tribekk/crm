@@ -112,10 +112,10 @@ export default {
     showDeals(user, curator) {
       const period = PeriodsEnum.TODAY.getFromAndToDate();
       let query = {
-        task_closed_at: `${period.from};${period.to}`,
-        task_responsible: user.id,
-        task_curator: curator.id,
-        task_statuses: `${TaskStatus.FINISHED.id}`,
+        tasksClosedAt: `${period.from};${period.to}`,
+        tasksResponsible: user.id,
+        tasksCurator: curator.id,
+        tasksStatuses: `${TaskStatus.FINISHED.id}`,
       };
       return {name: 'crm-deals', query};
     },

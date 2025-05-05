@@ -201,7 +201,7 @@ export default {
     await this.loadStates();
     this.itemsPerPage = integerStorage('crm.deals.itemsPerPage', this.itemsPerPage)
     this.loading = false;
-    await this.loadDeals();
+    // await this.loadDeals();
   },
   computed: {
     ...mapGetters({

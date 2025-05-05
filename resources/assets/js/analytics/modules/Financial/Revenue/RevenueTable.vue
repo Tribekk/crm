@@ -143,8 +143,8 @@ export default {
     link(query = {}) {
       return '/app/crm-deals?' + qs.stringify({
         ...query,
-        paid_for: `${this.from};${this.to}`,
-        is_budget_paid_for: true,
+        paidFor: `${this.from};${this.to}`,
+        isBudgetPaidFor: true,
       });
     },
   }

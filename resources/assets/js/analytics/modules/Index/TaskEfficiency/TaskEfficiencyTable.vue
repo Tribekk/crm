@@ -68,7 +68,7 @@
         <td>
           <a
             target="_blank"
-            :href="link({task_author: item.user_id, task_statuses: 'FINISHED'})"
+            :href="link({tasksAuthor: item.user_id, tasksStatuses: 'FINISHED'})"
             class="text-underline text-black"
           >
             {{ item.deals_count | numberFilter }}
@@ -82,7 +82,7 @@
         <td>
           <a
             target="_blank"
-            :href="link({task_author: item.user_id, states: 'PAID', task_statuses: 'FINISHED'})"
+            :href="link({tasksAuthor: item.user_id, states: 'PAID', tasksStatuses: 'FINISHED'})"
             class="text-underline text-black"
           >
             {{ item.deals_paid_count | numberFilter }}
@@ -96,7 +96,7 @@
         <td>
           <a
             target="_blank"
-            :href="link({task_author: item.user_id, states_not: 'PAID', task_statuses: 'FINISHED'})"
+            :href="link({tasksAuthor: item.user_id, statesNot: 'PAID', tasksStatuses: 'FINISHED'})"
             class="text-underline text-black"
           >
             {{ item.deals_work_count | numberFilter }}
@@ -141,7 +141,7 @@
         <td>
           <a
             target="_blank"
-            :href="link({states_not: 'PAID'})"
+            :href="link({statesNot: 'PAID'})"
             class="text-underline text-black"
           >
             {{ total.deals_work_count | numberFilter }}
@@ -207,9 +207,7 @@ export default {
     link(query = {}) {
       return '/app/crm-deals?' + qs.stringify({
         ...query,
-        from: null,
-        to: null,
-        task_closed_at: `${this.from};${this.to}`,
+        tasksClosedAt: `${this.from};${this.to}`,
       });
     },
   }

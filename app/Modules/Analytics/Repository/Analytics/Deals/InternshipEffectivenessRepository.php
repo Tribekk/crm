@@ -11,46 +11,47 @@ use Illuminate\Support\Facades\DB;
 class InternshipEffectivenessRepository
 {
     protected string $select = "WITH effectiveness AS (SELECT manager.id,
-   TO_CHAR(crm_deals.paid_for, 'YYYY-MM') as period,
-   SUM(crm_deal_commissions.net_income) as net_income
-FROM crm_deals
-JOIN users as manager ON manager.id = crm_deals.manager_user_id
-JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-WHERE crm_deals.state = 'PAID'
-  AND crm_deal_commissions.budget_paid_for IS NOT NULL
-  AND crm_deals.paid_for >= :from
-  AND crm_deals.paid_for <= :to
-GROUP BY manager.id, TO_CHAR(crm_deals.paid_for, 'YYYY-MM')),
+               TO_CHAR(crm_deals.paid_for, 'YYYY-MM') as period,
+               SUM(crm_deal_commissions.net_income) as net_income
+            FROM crm_deals
+            JOIN users as manager ON manager.id = crm_deals.manager_user_id
+            JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+            WHERE crm_deals.deleted_at IS NULL
+                AND crm_deals.state = 'PAID'
+                AND crm_deal_commissions.budget_paid_for IS NOT NULL
+                AND crm_deals.paid_for >= :from
+                AND crm_deals.paid_for <= :to
+            GROUP BY manager.id, TO_CHAR(crm_deals.paid_for, 'YYYY-MM')),
 
-term as (SELECT users.id,
-    CASE WHEN TO_CHAR(users.date_employment, 'DD')::float > 15 THEN
-    (
-        EXTRACT(MONTH FROM AGE(:to, TO_CHAR(users.date_employment, 'YYYY-MM-DD')::date))
-        + EXTRACT(YEAR FROM AGE(:to, TO_CHAR(users.date_employment, 'YYYY-MM-DD')::date)) * 12
-    )
-    ELSE
-    (
-        EXTRACT(MONTH FROM AGE(:to, TO_CHAR(users.date_employment, 'YYYY-MM-DD')::date))
-        + EXTRACT(YEAR FROM AGE(:to, TO_CHAR(users.date_employment, 'YYYY-MM-DD')::date)) * 12
-    ) + 1
-    END AS months,
-    (TO_CHAR(users.date_employment, 'DD')::float > 15) as has_incomplete_month
-    FROM users
-    WHERE users.date_employment IS NOT NULL)
+            term as (SELECT users.id,
+                CASE WHEN TO_CHAR(users.date_employment, 'DD')::float > 15 THEN
+                (
+                    EXTRACT(MONTH FROM AGE(:to, TO_CHAR(users.date_employment, 'YYYY-MM-DD')::date))
+                    + EXTRACT(YEAR FROM AGE(:to, TO_CHAR(users.date_employment, 'YYYY-MM-DD')::date)) * 12
+                )
+                ELSE
+                (
+                    EXTRACT(MONTH FROM AGE(:to, TO_CHAR(users.date_employment, 'YYYY-MM-DD')::date))
+                    + EXTRACT(YEAR FROM AGE(:to, TO_CHAR(users.date_employment, 'YYYY-MM-DD')::date)) * 12
+                ) + 1
+                END AS months,
+                (TO_CHAR(users.date_employment, 'DD')::float > 15) as has_incomplete_month
+                FROM users
+                WHERE users.date_employment IS NOT NULL)
 
-SELECT
-    users.id,
-    users.fio,
-    term.months,
-    term.has_incomplete_month,
-    users.date_employment,
-    effectiveness.period,
-    effectiveness.net_income
-FROM users
-JOIN term ON term.id = users.id
-LEFT JOIN effectiveness ON effectiveness.id = users.id
-ORDER BY users.date_employment
-";
+            SELECT
+                users.id,
+                users.fio,
+                term.months,
+                term.has_incomplete_month,
+                users.date_employment,
+                effectiveness.period,
+                effectiveness.net_income
+            FROM users
+            JOIN term ON term.id = users.id
+            LEFT JOIN effectiveness ON effectiveness.id = users.id
+            ORDER BY users.date_employment
+            ";
 
     /**
      * @param FilterDTO $filter

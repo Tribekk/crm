@@ -17,7 +17,8 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
             JOIN crm_deals ON crm_deals.manager_user_id = users.id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             JOIN positions ON positions.id = users.position_id
-            WHERE crm_deals.state = 'PAID'
+            WHERE crm_deals.deleted_at IS NULL
+                AND crm_deals.state = 'PAID'
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND crm_deals.paid_for >= :from
                 AND crm_deals.paid_for <= :to

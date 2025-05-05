@@ -210,8 +210,8 @@ export default {
         section: 'deal',
         label: 'Ананас оплачен?',
         options: [
-          {label: 'Оплачен', value: true},
-          {label: 'Не оплачен', value: false},
+          {label: 'Оплачен', value: 'true'},
+          {label: 'Не оплачен', value: 'false'},
         ],
       },
       budgetPaidFor: {
@@ -277,6 +277,7 @@ export default {
       this.hasQuery
         ? this.setFilterByQuery()
         : this.setFilterByStorage()
+      this.filterOnChange()
     },
     setFilterByStorage() {
       let filter = _.cloneDeep(this.defaultFilter)
@@ -315,12 +316,20 @@ export default {
             from: options[0] ?? null,
             to: options[1] ?? null
           }
+        } else if (this.filter[key].type === 'CurrencyRange') {
+          const options = this.query[key].split(';')
+          filter[key].value = {
+            from: options[0] ?? null,
+            to: options[1] ?? null
+          }
         } else if (this.filter[key].type === 'UserMultiSelect') {
-          const options = this.query[key].split(',')
           filter[key].value = {
             type: 'list',
-            selected: this.filter[key].options.filter(option => options.includes(option.value)),
+            selected: this.query[key].split(','),
           }
+        } else if (this.filter[key].type === 'MultiSelect') {
+          const options = this.query[key].split(',')
+          filter[key].value = this.filter[key].options.filter(option => options.includes(option.value))
         }
       });
       this.filter = {...filter}

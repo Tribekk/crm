@@ -209,9 +209,7 @@ export default {
     link(query = {}) {
       return '/app/crm-deals?' + qs.stringify({
         ...query,
-        from: null,
-        to: null,
-        task_closed_at: `${this.from};${this.to}`,
+        tasksClosedAt: `${this.from};${this.to}`,
       });
     },
   }

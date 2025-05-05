@@ -51,10 +51,11 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
                 JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state != 'PAID'
                 GROUP BY tasks.id
             ) as tasks_lead_times_work ON tasks_lead_times_work.id = tasks.id
-            WHERE tasks.status = 'FINISHED'
-            AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-            AND tasks.finish_date >= :from
-            AND tasks.finish_date <= :to
+            WHERE crm_deals.deleted_at IS NULL
+                AND tasks.status = 'FINISHED'
+                AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+                AND tasks.finish_date >= :from
+                AND tasks.finish_date <= :to
             $leaderFilterRaw
             GROUP BY author_id),
 
@@ -62,7 +63,8 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
             SELECT author_id, COUNT(DISTINCT crm_deals.id) as count
             FROM tasks
             JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND crm_deals.state = 'PAID'
-            WHERE tasks.status = 'FINISHED'
+            WHERE crm_deals.deleted_at IS NULL
+                AND tasks.status = 'FINISHED'
                 AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
                 AND tasks.finish_date >= :from
                 AND tasks.finish_date <= :to

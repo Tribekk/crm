@@ -20,7 +20,7 @@
         <tr v-for="item in data">
           <td>{{ item.source_title }}</td>
           <td>
-            <router-link :to="getRouteLink({ source_types: item.source })" class="text-black text-underline">
+            <router-link :to="getRouteLink({ sourceTypes: item.source })" class="text-black text-underline">
               {{ item.count | numberFilter }}
             </router-link>
           </td>

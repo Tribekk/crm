@@ -17,7 +17,9 @@ class BoardsRepository
     {
         $select = "WITH stat as (SELECT COUNT(*) as count, SUM(exec_sum + credit_sum) as sum, board_id, state
             FROM crm_deals
-            WHERE crm_deals.created_at >= :from AND crm_deals.created_at <= :to ";
+            WHERE crm_deals.deleted_at IS NULL
+                AND crm_deals.created_at >= :from
+                AND crm_deals.created_at <= :to ";
         if (!empty($filter->getManagers())) {
             $managers = $filter->getImplodeManagers();
             $select .= " AND crm_deals.manager_user_id IN ($managers) ";

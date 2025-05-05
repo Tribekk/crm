@@ -6,7 +6,7 @@ namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal;
 
 use App\Core\Http\Requests\TransformableRequest;
 use App\Models\User;
-use App\Modules\Crm\Modules\Deal\Dto\List\CriteriaDto;
+use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaDto;
 
 /**
  * Class DealsRequest

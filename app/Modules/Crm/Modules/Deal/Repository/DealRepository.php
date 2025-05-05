@@ -282,111 +282,111 @@ class DealRepository extends BaseAbstract
      */
     private function filter(Builder $builder, array $filter = []): void
     {
-        if (empty($filter)) {
-            return;
-        }
-        if (!empty($filter['board'] ?? null)) {
-            $builder->where('board_id', $filter['board']);
-        }
-        if (!empty($filter['search'] ?? null)) {
-            $builder->where(function (Builder $query) use ($filter) {
-                $query->whereHas('company.entity', function (Builder $query) use ($filter) {
-                    $query->where('full_name', 'ilike', "%{$filter['search']}%");
-                    $query->orWhere('short_name', 'ilike', "%{$filter['search']}%");
-                    $query->orWhere('inn', 'ilike', "%{$filter['search']}%");
-                    $query->orWhere('kpp', 'ilike', "%{$filter['search']}%");
-                    $query->orWhere('ogrn', 'ilike', "%{$filter['search']}%");
-                });
-                $query->orWhere('crm_deals.title', 'ilike', "%{$filter['search']}%");
-                $query->orWhereRaw('crm_deals.id::text = ?', $filter['search']);
-                $query->orWhereRaw('crm_deals.company_id::text = ?', $filter['search']);
-            });
-        }
-        if (!empty($filter['createdAt']['from'] ?? null)) {
-            $builder->whereDate('crm_deals.created_at', '>=', $filter['createdAt']['from']);
-        }
-        if (!empty($filter['createdAt']['to'] ?? null)) {
-            $builder->whereDate('crm_deals.created_at', '<=', $filter['createdAt']['to']);
-        }
-        if (!empty($filter['states'])) {
-            $builder->whereIn('crm_deals.state', $filter['states']);
-        }
-        if (!empty($filter['states_not'])) {
-            $builder->whereNotIn('crm_deals.state', $filter['states_not']);
-        }
-        if (($filter['managers']['type'] === 'my')) {
-            $builder->where('responsible_user_id', auth()->user()->id ?? null);
-        }
-        if (($filter['managers']['type'] === 'list') && !empty($filter['managers']['selected'] ?? [])) {
-            $builder->whereIn('crm_deals.manager_user_id', $filter['managers']['selected']);
-        }
-        if (!empty($filter['departments'])) {
-            $builder->whereIn('crm_deals.department_id', $filter['departments']);
-        }
-        if (!empty($filter['paid_for']['from'] ?? null)) {
-            $builder->whereDate('crm_deals.paid_for', '>=', $filter['paid_for']['from']);
-        }
-        if (!empty($filter['paid_for']['to'] ?? null)) {
-            $builder->whereDate('crm_deals.paid_for', '<=', $filter['paid_for']['to']);
-        }
-        if (!empty($filter['client_types'])) {
-            $builder->whereIn('crm_deals.client_type', $filter['client_types']);
-        }
-        if (!empty($filter['product_types'])) {
-            $builder->whereIn('crm_deals.product_type', $filter['product_types']);
-        }
-        if (!empty($filter['source_types'])) {
-            $builder->whereIn('crm_deals.source_type', $filter['source_types']);
-        }
-        if (!empty($filter['source_channels'])) {
-            $builder->whereIn('crm_deals.source_channel', $filter['source_channels']);
-        }
-        if (!empty($filter['sum_from'])) {
-            $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) > ?', [$filter['sum_from']]);
-        }
-        if (!empty($filter['sum_to'])) {
-            $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) <= ?', [$filter['sum_to']]);
-        }
-        if (!empty($filter['title'])) {
-            $builder->where('crm_deals.title', 'ilike', "%{$filter['title']}%");
-        }
-        if (!empty($filter['responsible'])) {
-            $builder->whereHas('responsibleUser', function (Builder $query) use ($filter) {
-                $query->where('fio', 'ilike', "%{$filter['responsible']}%");
-                $query->orWhere('email', 'ilike', "%{$filter['responsible']}%");
-            });
-        }
-        if (!empty($filter['inn'])) {
-            $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
-                $query->where('inn', $filter['inn']);
-            });
-        }
-        if (!empty($filter['ogrn'])) {
-            $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
-                $query->where('ogrn', $filter['ogrn']);
-            });
-        }
-        if (!empty($filter['company_name'])) {
-            $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
-                $query->where('full_name', 'ilike', "%{$filter['company_name']}%");
-                $query->orWhere('short_name', 'ilike', "%{$filter['company_name']}%");
-            });
-        }
+//        if (empty($filter)) {
+//            return;
+//        }
+//        if (!empty($filter['board'] ?? null)) {
+//            $builder->where('board_id', $filter['board']);
+//        }
+//        if (!empty($filter['search'] ?? null)) {
+//            $builder->where(function (Builder $query) use ($filter) {
+//                $query->whereHas('company.entity', function (Builder $query) use ($filter) {
+//                    $query->where('full_name', 'ilike', "%{$filter['search']}%");
+//                    $query->orWhere('short_name', 'ilike', "%{$filter['search']}%");
+//                    $query->orWhere('inn', 'ilike', "%{$filter['search']}%");
+//                    $query->orWhere('kpp', 'ilike', "%{$filter['search']}%");
+//                    $query->orWhere('ogrn', 'ilike', "%{$filter['search']}%");
+//                });
+//                $query->orWhere('crm_deals.title', 'ilike', "%{$filter['search']}%");
+//                $query->orWhereRaw('crm_deals.id::text = ?', $filter['search']);
+//                $query->orWhereRaw('crm_deals.company_id::text = ?', $filter['search']);
+//            });
+//        }
+//        if (!empty($filter['createdAt']['from'] ?? null)) {
+//            $builder->whereDate('crm_deals.created_at', '>=', $filter['createdAt']['from']);
+//        }
+//        if (!empty($filter['createdAt']['to'] ?? null)) {
+//            $builder->whereDate('crm_deals.created_at', '<=', $filter['createdAt']['to']);
+//        }
+//        if (!empty($filter['states'])) {
+//            $builder->whereIn('crm_deals.state', $filter['states']);
+//        }
+//        if (!empty($filter['states_not'])) {
+//            $builder->whereNotIn('crm_deals.state', $filter['states_not']);
+//        }
+//        if (($filter['managers']['type'] === 'my')) {
+//            $builder->where('responsible_user_id', auth()->user()->id ?? null);
+//        }
+//        if (($filter['managers']['type'] === 'list') && !empty($filter['managers']['selected'] ?? [])) {
+//            $builder->whereIn('crm_deals.manager_user_id', $filter['managers']['selected']);
+//        }
+//        if (!empty($filter['departments'])) {
+//            $builder->whereIn('crm_deals.department_id', $filter['departments']);
+//        }
+//        if (!empty($filter['paid_for']['from'] ?? null)) {
+//            $builder->whereDate('crm_deals.paid_for', '>=', $filter['paid_for']['from']);
+//        }
+//        if (!empty($filter['paid_for']['to'] ?? null)) {
+//            $builder->whereDate('crm_deals.paid_for', '<=', $filter['paid_for']['to']);
+//        }
+//        if (!empty($filter['client_types'])) {
+//            $builder->whereIn('crm_deals.client_type', $filter['client_types']);
+//        }
+//        if (!empty($filter['product_types'])) {
+//            $builder->whereIn('crm_deals.product_type', $filter['product_types']);
+//        }
+//        if (!empty($filter['source_types'])) {
+//            $builder->whereIn('crm_deals.source_type', $filter['source_types']);
+//        }
+//        if (!empty($filter['source_channels'])) {
+//            $builder->whereIn('crm_deals.source_channel', $filter['source_channels']);
+//        }
+//        if (!empty($filter['sum_from'])) {
+//            $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) > ?', [$filter['sum_from']]);
+//        }
+//        if (!empty($filter['sum_to'])) {
+//            $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) <= ?', [$filter['sum_to']]);
+//        }
+//        if (!empty($filter['title'])) {
+//            $builder->where('crm_deals.title', 'ilike', "%{$filter['title']}%");
+//        }
+//        if (!empty($filter['responsible'])) {
+//            $builder->whereHas('responsibleUser', function (Builder $query) use ($filter) {
+//                $query->where('fio', 'ilike', "%{$filter['responsible']}%");
+//                $query->orWhere('email', 'ilike', "%{$filter['responsible']}%");
+//            });
+//        }
+//        if (!empty($filter['inn'])) {
+//            $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
+//                $query->where('inn', $filter['inn']);
+//            });
+//        }
+//        if (!empty($filter['ogrn'])) {
+//            $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
+//                $query->where('ogrn', $filter['ogrn']);
+//            });
+//        }
+//        if (!empty($filter['company_name'])) {
+//            $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
+//                $query->where('full_name', 'ilike', "%{$filter['company_name']}%");
+//                $query->orWhere('short_name', 'ilike', "%{$filter['company_name']}%");
+//            });
+//        }
 
-        // Фильтр по комиссии
-        if ($this->hasCommissionCondition($filter)) {
-            $builder->whereHas('commission', function (Builder $query) use ($filter) {
-                if (!empty($filter['is_budget_paid_for'] ?? [])) {
-                    $query->whereNotNull('budget_paid_for');
-                }
-                if (!empty($filter['budget_company_from'] ?? null)) {
-                    $query->where('budget_company', '>', $filter['budget_company_from']);
-                }
-                if (!empty($filter['budget_company_to'] ?? null)) {
-                    $query->where('budget_company', '<=', $filter['budget_company_from']);
-                }
-            });
-        }
+//        // Фильтр по комиссии
+//        if ($this->hasCommissionCondition($filter)) {
+//            $builder->whereHas('commission', function (Builder $query) use ($filter) {
+//                if (!empty($filter['is_budget_paid_for'] ?? [])) {
+//                    $query->whereNotNull('budget_paid_for');
+//                }
+//                if (!empty($filter['budget_company_from'] ?? null)) {
+//                    $query->where('budget_company', '>', $filter['budget_company_from']);
+//                }
+//                if (!empty($filter['budget_company_to'] ?? null)) {
+//                    $query->where('budget_company', '<=', $filter['budget_company_from']);
+//                }
+//            });
+//        }
 
         // Фильтр по задачам
         if ($this->hasTaskCondition($filter)) {

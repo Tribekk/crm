@@ -240,7 +240,6 @@ readonly class DealService
         $deal->issued_channel = $dto->issuedChannel;
         $deal->profile_type = $dto->profileType;
         $deal->refusal_reason = $dto->refusalReason;
-        $deal->board_id = $dto->board->id;
         $deal->company_id = $company->id ?? null;
         $deal->responsible_user_id = $dto->responsibleUser->id;
         $deal->manager_user_id = $dto->manager->id ?? null;

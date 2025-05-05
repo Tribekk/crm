@@ -278,7 +278,7 @@
               </router-link>
             </div>
           </div>
-          <div v-if="hasCrmBoards" class="mt-4 text-right">
+          <div class="mt-4 text-right">
             <button
               class="button-shaking btn btn-success text-2xl font-medium"
               @click="createDeal"
@@ -325,12 +325,6 @@ export default {
     ReturnRoute,
   },
   computed: {
-    ...mapGetters({
-      crmBoards: 'crmBoards',
-    }),
-    hasCrmBoards() {
-      return this.crmBoards.length > 0;
-    },
     companyId() {
       return this.$route.params.id;
     },
@@ -670,7 +664,6 @@ export default {
         const entity = response.data.data;
         this.$router.push({
           name: 'crm-new-deal',
-          query: {boardId: this.crmBoards[0].id},
           params: {company: {entity}}
         })
       }).finally(() => this.$loader.hide());

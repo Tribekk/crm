@@ -32,7 +32,6 @@
           </div>
           <div class="text-right">
             <button
-              v-if="hasCrmBoards"
               @click="createDeal(item)"
               class="btn btn-sm ml-2"
               v-tooltip='`Создать сделку для "${item.title}"`'
@@ -67,7 +66,6 @@
             />
           </div>
           <button
-              v-if="hasCrmBoards"
               @click="createDealByBroker(item)"
               class="btn btn-sm ml-2"
               v-tooltip='`Создать сделку для "${item.title}"`'
@@ -105,12 +103,6 @@ export default {
     };
   },
   computed: {
-    ...mapGetters({
-      crmBoards: 'crmBoards',
-    }),
-    hasCrmBoards() {
-      return this.crmBoards.length > 0;
-    },
     isEmpty() {
       return this.list.length === 0;
     },
@@ -178,7 +170,6 @@ export default {
       this.$loader.hide()
       await this.$router.push({
         name: 'crm-new-deal',
-        query: {boardId: this.crmBoards[0].id},
         params: {company}
       })
       this.clear()
@@ -189,7 +180,6 @@ export default {
         const entity = response.data.data;
         this.$router.push({
           name: 'crm-new-deal',
-          query: {boardId: this.crmBoards[0].id},
           params: {company: {entity}}
         })
       }).finally(() => this.$loader.hide());

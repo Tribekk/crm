@@ -46,4 +46,9 @@ class CrmBoard extends Model
             ? ActiveClientState::class
             : InactiveClientState::class;
     }
+
+    public static function getDefault(): CrmBoard
+    {
+        return CrmBoard::where('type', BoardType::ACTIVE_CLIENTS)->first();
+    }
 }

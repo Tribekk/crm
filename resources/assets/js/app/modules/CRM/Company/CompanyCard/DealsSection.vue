@@ -46,15 +46,7 @@
       </template>
     </div>
     <div v-if="this.boards.length !== 0" class="p-4 bg-primary absolute bottom-0 w-full flex gap-2 items-center justify-space-between">
-      <yo-select
-        v-model="boardId"
-        :list="boards"
-        option-key="title"
-        placeholder="Выберите воронку"
-        value-key="id"
-      />
       <yo-button
-        :disabled="!boardId"
         class-list="btn-sm bg-white text-black"
         label="Создать сделку"
         @click="addDeal"
@@ -75,8 +67,6 @@ export default {
   components: {YoSelect},
   data() {
     return {
-      boardId: null,
-      boards: [],
       states: [],
     };
   },
@@ -109,11 +99,9 @@ export default {
   methods: {
     async loadBoards() {
       await CrmService.getBoardsVerbose().then((response) => {
-        this.boards = response;
         response.forEach(board => {
           this.states = this.states.concat(board.states);
         });
-        this.boardId = this.boards.length !== 0 ? this.boards[0].id : null;
       });
     },
     getStateTitle(deal) {
@@ -128,7 +116,6 @@ export default {
       this.$router.push({
         name: 'crm-new-deal',
         params: {
-          boardId: String(this.boardId),
           company: this.company,
         }
       })

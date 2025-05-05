@@ -25,10 +25,10 @@
             </div>
           </div>
         </div>
-        <div class="mt-2">
+        <div v-if="!isNewDeal" class="mt-2">
           {{ deal.board.title }}
         </div>
-        <div>
+        <div v-if="!isNewDeal">
           <deal-state-select
             v-if="isEditable"
             v-model="state"

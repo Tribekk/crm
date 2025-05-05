@@ -112,7 +112,6 @@ export default {
     showAddDealModal() {
       this.$router.push({
         name: 'crm-new-deal',
-        query: { boardId: String(this.deal.board.id) },
         params: { company: this.deal.company }
       })
     },

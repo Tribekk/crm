@@ -1,9 +1,25 @@
 <template>
-  <div class="pr-2">
+  <div class="content">
+    <div class="flex justify-space-between mb-4">
+      <div>
+        <h1 class="inline-block vertical-align-middle">Сделки</h1>
+      </div>
+      <div class="text-right flex item-center gap-2">
+        <button @click="showAddDealModal" class="yo-control yo-button btn" v-tooltip="'Добавить сделку'">
+          Добавить сделку
+        </button>
+        <button class="yo-control yo-button btn" v-tooltip="'Настройка внешнего вида'">
+          <i class="pi pi-ellipsis-v"/>
+        </button>
+      </div>
+    </div>
+    <!-- Фильтр -->
     <deals-filter ref="dealsFilter" :loading="loading" @change="filterOnChange"/>
+    <!-- Статистика -->
     <div class="text-right text-gray-400">
       {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.preliminaryBudget) }}
     </div>
+    <!-- Список -->
     <template v-if="!loading">
       <template v-if="isEmpty">
         <div class="alert alert-secondary">
@@ -102,7 +118,7 @@ export default {
         preliminaryBudget: 0,
         count: 0,
       },
-      loading: true,
+      loading: false,
       states: [],
       filter: {},
       columns: [
@@ -207,8 +223,6 @@ export default {
   async mounted() {
     await this.loadStates();
     this.itemsPerPage = integerStorage('crm.deals.itemsPerPage', this.itemsPerPage)
-    this.loading = false;
-    // await this.loadDeals();
   },
   computed: {
     ...mapGetters({
@@ -237,6 +251,7 @@ export default {
       this.states = await CrmService.getAllStates()
     },
     async loadDeals() {
+      this.loading = true
       this.$loader.show()
       await CrmService.getDeals(this.filter, this.page, this.itemsPerPage).then((response) => {
         this.deals = response.items;
@@ -247,6 +262,10 @@ export default {
         this.stat = { ...response.stat }
       });
       this.$loader.hide()
+      this.loading = false
+    },
+    showAddDealModal() {
+      this.$router.push({name: 'crm-new-deal',})
     },
     pageChange(value) {
       this.debounce();

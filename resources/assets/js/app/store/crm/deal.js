@@ -121,8 +121,6 @@ export default {
     fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
     fillDealFromBlueprint: state => {
       state.deal = _.cloneDeep(state.dealBlueprint)
-      state.deal.state = state.board.states[0].id
-      state.deal.board.id = state.board.id
     },
     resetCompany: state => {
       state.deal.company = _.cloneDeep(state.dealBlueprint.company)

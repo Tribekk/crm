@@ -14,6 +14,7 @@ use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsFromCloudReque
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddCommentRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\ChangeStateRequest;
+use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\CreateDealRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DeleteAttachmentsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\UpdateDealRequest;
@@ -67,7 +68,7 @@ class DealController extends Controller
         return ApiResponse::success(new DealFullResource($deal));
     }
 
-    public function createDeal(UpdateDealRequest $request, DealService $dealService): JsonResponse
+    public function createDeal(CreateDealRequest $request, DealService $dealService): JsonResponse
     {
         $deal = $dealService->create($request->toSaveDealDto());
         return ApiResponse::success(new DealFullResource($deal));

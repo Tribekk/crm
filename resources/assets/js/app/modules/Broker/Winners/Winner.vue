@@ -72,7 +72,7 @@
               </div>
             </div>
           </div>
-          <div v-if="hasCrmBoards" class="text-right mt-4">
+          <div class="text-right mt-4">
             <button class="btn btn-success" @click="createDeal">
               Создать сделку <i class="pi pi-plus-circle ml-2"></i>
             </button>
@@ -199,12 +199,6 @@ export default {
     };
   },
   computed: {
-    ...mapGetters({
-      crmBoards: 'crmBoards',
-    }),
-    hasCrmBoards() {
-      return this.crmBoards.length > 0;
-    },
     winnerId() {
       return this.$route.params.id;
     },
@@ -231,7 +225,6 @@ export default {
         const entity = response.data.data;
         this.$router.push({
           name: 'crm-new-deal',
-          query: {boardId: this.crmBoards[0].id},
           params: {
             company: {entity},
             title: `БГ на ${this.winner.guarantee}`,

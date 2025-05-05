@@ -26,10 +26,10 @@
           <div class="text-right">
             <router-link
               v-if="deal.company.id && $store.getters['user/hasPermission']('company.read')"
-              class="mr-4"
+              class="mr-2"
               :to="{name:'crm-company', params: {id: deal.company.id}}"
             >
-              Карточка
+              карточка
             </router-link>
             <router-link
               v-if="deal.company.entity.brokerId && $store.getters['user/hasPermission']('broker.read')"

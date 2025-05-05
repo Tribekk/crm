@@ -27,6 +27,7 @@ import RightBlock from "./RightBlock/RightBlock.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import {Centrifuge} from "centrifuge";
+import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "Deal",
@@ -40,12 +41,6 @@ export default {
     }),
     dealId() {
       return this.$route.params.id
-    },
-    boardId() {
-      if (this.isNewDeal) {
-        return this.$route.query.boardId
-      }
-      return this.deal.board.id
     },
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'
@@ -63,8 +58,9 @@ export default {
   async mounted() {
     this.$refs.dealModal.show()
     if (this.isNewDeal) {
-      await this.loadBoard(this.boardId)
       this.fillDealFromBlueprint()
+    } else {
+      await this.loadBoard(this.deal.board.id)
     }
   },
   methods: {
@@ -85,11 +81,7 @@ export default {
       this.$refs.dealModal.hide();
     },
     onHideDeal() {
-      if (this.hasPreviousPage) {
-        this.$router.go(-1)
-      } else {
-        this.$router.push({name: 'crm-deals', query: {boards: this.boardId}})
-      }
+      this.$router.go(-1)
     },
     centrifuge() {
       const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
@@ -117,7 +109,7 @@ export default {
           await this.loadDeal(dealId)
           await this.loadDealMails(dealId)
           await this.loadDealCalls(dealId)
-          await this.loadBoard(this.boardId)
+          await this.loadBoard(this.deal.board.id)
           this.centrifuge();
         }
       }

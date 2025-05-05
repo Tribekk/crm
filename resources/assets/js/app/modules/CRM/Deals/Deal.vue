@@ -35,7 +35,6 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
       isDealLoaded: 'deal/isDealLoaded',
-      isBoardLoaded: 'deal/isBoardLoaded',
       hasPreviousPage: 'hasPreviousPage',
       isTaskTypesLoaded: 'tasks/isTypesLoaded',
     }),
@@ -53,7 +52,6 @@ export default {
     },
     shouldDisplayDeal() {
       return this.isDealLoaded
-        && this.isBoardLoaded
         && this.isTaskTypesLoaded
     },
   },
@@ -90,7 +88,7 @@ export default {
       if (this.hasPreviousPage) {
         this.$router.go(-1)
       } else {
-        this.$router.push({name: 'crm-deal-board', params: {id: this.boardId}})
+        this.$router.push({name: 'crm-deals', query: {boards: this.boardId}})
       }
     },
     centrifuge() {

@@ -25,7 +25,7 @@
               <span v-tooltip="'Ответственный по сделке'">{{ deal.responsibleUser.fio }}</span>
             </div>
             <div class="flex mt-4">
-              <router-link :to="{name:'crm-deal-board', params: {id: deal.board.id}}" class="badge badge-secondary text-white">
+              <router-link :to="{name:'crm-deals', query: {boards: deal.board.id}}" class="badge badge-secondary text-white">
                 {{ deal.board.title }}
               </router-link>
               <div :class="getStateStyle(deal)" class="badge badge-secondary ml-1">

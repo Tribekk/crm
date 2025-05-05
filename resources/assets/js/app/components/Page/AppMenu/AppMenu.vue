@@ -38,7 +38,7 @@
           <div class="navigation-list-item__menu">
             <ul class="app-menu__navigation-list sub-menu">
               <li v-for="board in crmBoards" :key="board.id" class="sub-menu__item">
-                <router-link :to="{name:'crm-deal-board', params: {id: board.id}}"
+                <router-link :to="{name:'crm-deals', query: {boards: board.id}}"
                              class="app-menu__navigation-list-item-button flex p-4">
                   <h5 class="sub-menu__item__button__title">
                     {{ board.title }}

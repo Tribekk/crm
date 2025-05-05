@@ -98,7 +98,7 @@ export default {
       return this.$route.query
     },
     hasQuery() {
-      return Object.values(this.$route.query).length !== 0
+      return Object.values(this.query).length !== 0
     },
     dealFilter() {
       return Object.values(this.filter).filter(item => item.section === 'deal')
@@ -386,6 +386,15 @@ export default {
       })
     },
   },
+  watch: {
+    query: {
+      deep: true,
+      handler() {
+        this.setFilterByQuery()
+        this.filterOnChange()
+      }
+    }
+  }
 }
 </script>
 

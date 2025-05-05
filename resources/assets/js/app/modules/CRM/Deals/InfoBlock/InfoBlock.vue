@@ -263,12 +263,12 @@ export default {
         message: `Вы уверены, что хотите удалить сделку "${this.deal.title}"?`,
         confirmText: 'Да',
         confirmHandler: async () => {
-          this.deleteDeal(this.deal.id);
+          await this.deleteDeal(this.deal.id);
           this.$toast.success('Сделка успешно удалена');
           ConfirmModal.hide();
-          this.$router.push({
-            name: 'crm-deal-board',
-            params: {id: this.deal.board.id},
+          await this.$router.push({
+            name: 'crm-deals',
+            query: {boards: this.deal.board.id},
           });
         },
       })

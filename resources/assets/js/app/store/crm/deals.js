@@ -17,7 +17,6 @@ export default {
   getters: {
     board: state => state.board,
     boardStat: state => state.boardStat,
-    isBoardLoaded: state => state.board.id !== undefined,
     deals: state => state.deals,
     dealsGroupByState: state => state.dealsGroupByState,
   },

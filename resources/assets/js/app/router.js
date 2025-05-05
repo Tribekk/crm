@@ -53,7 +53,6 @@ const Tasks = () => import("@app/modules/CRM/Tasks/Pages/Tasks.vue");
 const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
 const CrmDesktop = () => import("@app/modules/CRM/Desktop/Index.vue");
 const CrmDeals = () => import("@app/modules/CRM/Deals/Deals.vue");
-const CrmBoard = () => import("@app/modules/CRM/Board/Board.vue");
 const CrmDeal = () => import("@app/modules/CRM/Deals/Deal.vue");
 const CrmCompanies = () => import("@app/modules/CRM/Company/List/Companies.vue");
 const CrmCompany = () => import("@app/modules/CRM/Company/Company.vue");
@@ -380,15 +379,6 @@ const router = new Router({
         meta: {
           auth: true,
           title: 'Все сделки',
-        },
-      },
-      {
-        name: 'crm-deal-board',
-        path: '/crm-deal-board/:id',
-        component: CrmBoard,
-        meta: {
-          auth: true,
-          title: 'Доска',
         },
       },
       {

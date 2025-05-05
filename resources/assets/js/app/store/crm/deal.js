@@ -100,7 +100,6 @@ export default {
     dealCallsMessage: state => state.dealCallsMessage,
     board: state => state.board,
     isDealLoaded: state => Object.values(state.deal).length > 0,
-    isBoardLoaded: state => state.board.id !== undefined,
     assignableUsers: state => state.assignableUsers,
     isNewDeal: state => state.deal.id === undefined,
     isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal),

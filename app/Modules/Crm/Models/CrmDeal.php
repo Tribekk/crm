@@ -59,7 +59,7 @@ use Illuminate\Support\Collection;
  * @property Carbon                                     $created_at
  * @property Carbon                                     $updated_at
  * @property Carbon                                     $planned_date             Планируемая дата
- * @property Carbon                                     $paid_for
+ * @property ?Carbon                                    $paid_for
  * @property ?integer                                   $amo_crm_id               ИД сделки в АМО СРМ
  * @property ?Carbon                                    $amo_crm_updated_at       Дата обновления из АМО СРМ
  * @property ?DealIssuedChannel                         $issued_channel           Канал выдачи выдачи

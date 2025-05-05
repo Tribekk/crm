@@ -20,7 +20,7 @@
             @click="filter.search.value = null"
           />
           <template v-if="isShow">
-            <div class="filter-content box mt-2 p-2 text-left">
+            <div class="filter-content box mt-2 p-6 text-left">
               <button class="pi pi-times filter-closed" v-tooltip="'Закрыть'" @click="isShow = false"/>
               <div class="grid grid-cols-2 gap-8">
                 <div class="col-span-1">

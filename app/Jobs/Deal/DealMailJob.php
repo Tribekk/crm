@@ -104,7 +104,7 @@ class DealMailJob implements ShouldQueue
             $filter = new ImapFilterDto(
                 $email,
                 $this->deal->created_at->subDays(2)->startOfDay(),
-                $this->deal->paid_for ? $this->deal->paid_for->addDays(2)->endOfDay() : null
+                !empty($this->deal->paid_for) ? $this->deal->paid_for->addDays(2)->endOfDay() : null
             );
             $config = new ImapConfigDto("deals/{$this->deal->id}/email");
             $items = $source->importByFilter($filter, $config);

@@ -115,6 +115,7 @@ class CrmDeal extends Model implements EventableInterface
         'issued_channel' => DealIssuedChannel::class,
         'warranty_end_date' => 'datetime:Y-m-d',
         'planned_date' => 'datetime:Y-m-d',
+        'paid_for' => 'datetime:Y-m-d',
     ];
 
     protected static function newFactory(): Factory

@@ -2,10 +2,6 @@
 
 namespace App\Console\Commands\Test;
 
-use App\Models\User;
-use App\Modules\Personnel\Services\ProductionCalendarService;
-use App\Modules\Personnel\Services\TimeSheetService;
-use Carbon\Carbon;
 use Illuminate\Console\Command;
 
 class Test extends Command
@@ -22,6 +18,5 @@ class Test extends Command
      */
     public function handle(): void
     {
-
     }
 }

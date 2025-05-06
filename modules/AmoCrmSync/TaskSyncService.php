@@ -11,6 +11,7 @@ use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleD
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskResponsibleChanged;
+use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLog;
 use App\Modules\Tasks\Repository\TaskRepository;
@@ -109,6 +110,7 @@ class TaskSyncService
             }
             if ($dto->title === 'Возврат') {
                 if ($task->status === TaskStatus::NEW) {
+                    $task->stackEvent(new TaskStatusChanged($task, $task->responsible_id));
                     $task->status = TaskStatus::RETURNED;
                     $task->save();
                     Log::channel('task-sync')

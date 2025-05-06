@@ -191,7 +191,7 @@ class Task extends Model implements HistoryRecordInterface
         return $this->hasMany(TaskStatusLog::class)->where('status', TaskStatus::EXECUTING->value);
     }
 
-    public function getWorkInSeconds()
+    public function getExecutingTimesInSeconds()
     {
         return $this->executingLogs->map(function (TaskStatusLog $log) {
             return $log->finished_at

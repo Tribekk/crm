@@ -55,17 +55,11 @@ class CompanyContactsSync extends Command
                 if (!$response || !($response->name ?? null) || ($response->is_deleted ?? false)) {
                     continue;
                 }
-                Log::debug(' - найден контакт ' . $contactId);
 
                 $person = Person::where('amo_crm_id', $contactId)->first() ?? new Person();
                 $person->first_name = $response->first_name ?? null;
                 $person->last_name = $response->last_name ?? null;
                 $person->amo_crm_id = $contactId;
-
-                $birthDate = AmoCrmSyncHelper::getFieldValueByType($response, 'birthday');
-                if ($birthDate) {
-                    $person->birth_date = Carbon::createFromTimestamp($birthDate, 'Europe/Moscow');
-                }
                 $person->save();
 
                 $fields = AmoCrmSyncHelper::getFieldValues($response, 'Телефон');

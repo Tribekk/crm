@@ -66,13 +66,19 @@
         </div>
         <div v-if="task.responsibleUser.useTimer" class="col-span-2">
           <div class="w-full border-b-0">
-            <yo-select
+<!--            <yo-select-->
+<!--              v-model="task.estimateString"-->
+<!--              :hasErrors="!task.estimateString"-->
+<!--              :list="estimateStringList"-->
+<!--              :disabled="!isEditableEstimate"-->
+<!--              option-key="title"-->
+<!--              value-key="value"-->
+<!--              @change="estimateStringOnChange"-->
+<!--            />-->
+            <yo-input
+              v-mask="timeMask"
+              placeholder="00ч 00м"
               v-model="task.estimateString"
-              :hasErrors="!task.estimateString"
-              :list="estimateStringList"
-              :disabled="!isEditableEstimate"
-              option-key="title"
-              value-key="value"
               @change="estimateStringOnChange"
             />
             <div v-if="!task.estimateString" class="error_text text-right">
@@ -203,10 +209,12 @@ import TaskService from "@/js/api/Tasks/TaskService";
 import {handleRequestException} from "@app/util/helper";
 import UserSelect from "@/js/api/components/UserSelect.vue";
 import ApiUserService from "@/js/api/UserService";
+import {mask} from 'vue-the-mask';
 
 export default {
   name: "LeftBlock",
   components: {UserSelect, YoSelect, YoGroupedSelect},
+  directives: {mask},
   filters: {
     dateTimeSeconds(value) {
       if (!value) {
@@ -231,6 +239,9 @@ export default {
       task: 'task/task',
       taskTypes: 'tasks/types',
     }),
+    timeMask() {
+      return ['##ч ##м']
+    },
     isEditable() {
       if (!this.$store.getters['user/hasPermission']('task.write')) {
         return false;
@@ -312,10 +323,15 @@ export default {
         handleRequestException(e, this.$toast, true)
       })
     },
+    taskEstimateOnChange() {
+
+    },
   },
   data() {
     return {
       TaskStatus,
+      taskEstimateHours: 0,
+      taskEstimateMinutes: 0,
       estimateStringList: [
         {value: '15м', title: '15 минут'},
         {value: '30м', title: '30 минут'},

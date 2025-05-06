@@ -166,6 +166,14 @@ return [
             'days' => 7,
             'replace_placeholders' => true,
         ],
+
+        'temp' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/temp.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => 7,
+            'replace_placeholders' => true,
+        ],
     ],
 
 ];

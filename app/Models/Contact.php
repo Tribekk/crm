@@ -14,21 +14,21 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
- * @property string $id
- * @property string $contactable_id
- * @property string $contactable_type
- * @property ?string $fio
- * @property ?string $phone
- * @property ?string $email
- * @property ?string $owner_id
- * @property Carbon $created_at
- * @property Carbon $updated_at
- * @property ?string $person_id
- * @property ?string $position
+ * @property string               $id
+ * @property string               $contactable_id
+ * @property string               $contactable_type
+ * @property ?string              $fio
+ * @property ?string              $phone
+ * @property ?string              $email
+ * @property ?string              $owner_id
+ * @property Carbon               $created_at
+ * @property Carbon               $updated_at
+ * @property ?string              $person_id
+ * @property ?string              $position
  *
- * @property-read User              $owner          Владелец
- * @property-read Person            $person         ФЛ
- * @property-read CrmEntity|Agent   $contactable
+ * @property-read User            $owner          Владелец
+ * @property-read Person          $person         ФЛ
+ * @property-read CrmEntity|Agent $contactable
  */
 class Contact extends Model
 {

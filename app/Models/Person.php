@@ -28,6 +28,7 @@ use Ramsey\Uuid\Uuid;
  * @property string|null            $document_issued                   Место, где выдали документ, подтверждающий право пребывания в РФ
  * @property string|null            $address                           Адрес прописки
  * @property string|null            $power_document                    Документ, подтверждающий полномочия
+ * @property ?int                   $amo_crm_id
  *
  * @property-read string            $full_name                         Полное ФИО человека
  */

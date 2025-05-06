@@ -25,6 +25,19 @@ class AmoCrmSyncHelper
 
     /**
      * @param        $item
+     * @param string $fieldType
+     *
+     * @return string|null
+     */
+    public static function getFieldValueByType($item, string $fieldType): ?string
+    {
+        $field = collect($item->custom_fields_values)->first(fn($field) => $field->field_type === $fieldType);
+        $value = collect($field->values ?? [])->first();
+        return $value->value ?? null;
+    }
+
+    /**
+     * @param        $item
      * @param string $fieldName
      *
      * @return Collection

@@ -468,7 +468,7 @@ class AmoCrmSource
      */
     public function getCompanyById(int $id): mixed
     {
-        return $this->sendGetRequests("/api/v4/companies/{$id}");
+        return $this->sendGetRequests("/api/v4/companies/{$id}?with=contacts");
     }
 
     /**
@@ -658,6 +658,16 @@ class AmoCrmSource
                 return null;
             }
         } while (true);
+    }
+
+    /**
+     * @param int $id
+     *
+     * @return mixed
+     */
+    public function getContact(int $id): mixed
+    {
+        return $this->sendGetRequests("/api/v4/contacts/{$id}");
     }
 
     /**

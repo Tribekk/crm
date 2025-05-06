@@ -142,7 +142,7 @@ class CompanySyncService
     private function contacts(CrmCompany $company, mixed $response): void
     {
         $contacts = $response->_embedded->contacts ?? [];
-        Log::debug('Получаем контакты для ' . $company->id . ': ' . count($contacts));
+        // Log::debug('Получаем контакты для ' . $company->id . ': ' . count($contacts));
         foreach ($contacts as $contact) {
             $contactId = $contact->id ?? null;
             if (!$contactId) continue;
@@ -152,7 +152,7 @@ class CompanySyncService
                 continue;
             }
 
-            Log::debug('Контакты ' . $contactId);
+            // Log::debug('Контакты ' . $contactId);
 
             $person = Person::where('amo_crm_id', $contactId)->first() ?? new Person();
             $person->first_name = $response->first_name ?? null;
@@ -229,7 +229,7 @@ class CompanySyncService
         }
 
         if (!(strlen($inn) === 10 || strlen($inn) === 12)) {
-            // Log::channel('lead-sync')->info('- INN FAIL: ' . $this->companyId . ' | ' . strlen($inn));
+            // // Log::channel('lead-sync')->info('- INN FAIL: ' . $this->companyId . ' | ' . strlen($inn));
             return null;
         }
 

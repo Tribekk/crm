@@ -301,9 +301,9 @@ class TaskListRepository extends RawAbstract
                 task_types.title as "type.title",
                 (
                     SELECT SUM(EXTRACT(EPOCH FROM(
-                        (CASE WHEN task_work_logs.finished_at IS NULL THEN now() ELSE task_work_logs.finished_at END)
-                        - task_work_logs.started_at
-                    ))) FROM task_work_logs WHERE task_work_logs.task_id = tasks.id
+                        (CASE WHEN task_status_logs.finished_at IS NULL THEN now() ELSE task_status_logs.finished_at END)
+                        - task_status_logs.started_at
+                    ))) FROM task_status_logs WHERE task_status_logs.task_id = tasks.id AND task_status_logs.status = \'EXECUTING\'
                 ) AS "timeSpentInSeconds",
                 task_times.counted AS "countedTimeSpentInSeconds",
                 deals.title as "dealTitle",

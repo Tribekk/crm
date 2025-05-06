@@ -5,10 +5,8 @@ namespace App\Modules\Tasks\Service;
 use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Models\TaskPauseLog;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 
 readonly class StateManager
@@ -18,129 +16,151 @@ readonly class StateManager
     }
 
     /**
-     * @param Task $task
+     * @param Task        $task
+     * @param string|null $userId
      *
      * @return Task
      * @throws UnacceptableStatusException
      */
-    public function ready(Task $task): Task
+    public function ready(Task $task, ?string $userId = null): Task
     {
         $status = TaskStatus::READY;
         return $this->assertStatus($task, $status, TaskStatus::NEW, TaskStatus::RETURNED, TaskStatus::EXECUTING)
-            ->updateStatus($task, $status);
+            ->updateStatus($task, $status, $userId);
     }
 
     /**
-     * @param Task $task
+     * @param Task        $task
+     * @param string|null $userId
      *
      * @return Task
      * @throws UnacceptableStatusException
      */
-    public function start(Task $task): Task
+    public function start(Task $task, ?string $userId = null): Task
     {
         $status = TaskStatus::EXECUTING;
         return $this->assertStatus($task, $status, TaskStatus::READY, TaskStatus::LUNCH, TaskStatus::PAUSED, TaskStatus::VERIFIED)
             ->checkSingleExecuting($task)
             ->checkLunchTask($task)
             ->checkCheckTask($task)
-            ->updateStatus($task, $status);
+            ->updateStatus($task, $status, $userId);
     }
 
     /**
-     * @param Task $task
+     * @param Task        $task
+     * @param string|null $userId
      *
      * @return Task
      * @throws UnacceptableStatusException
      */
-    public function pause(Task $task): Task
+    public function pause(Task $task, ?string $userId = null): Task
     {
         $status = TaskStatus::PAUSED;
         return $this->assertStatus($task, $status, TaskStatus::EXECUTING, TaskStatus::LUNCH, TaskStatus::VERIFIED)
             ->checkDayOff($task)
-            ->updateStatus($task, $status);
+            ->updateStatus($task, $status, $userId);
     }
 
     /**
-     * @param Task $task
+     * @param Task        $task
+     * @param string|null $userId
      *
      * @return Task
      * @throws UnacceptableStatusException
      */
-    public function lunch(Task $task): Task
+    public function lunch(Task $task, ?string $userId = null): Task
     {
         $status = TaskStatus::LUNCH;
         return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
             ->checkSingleLunch($task)
-            ->updateStatus($task, $status);
+            ->updateStatus($task, $status, $userId);
     }
 
     /**
-     * @param Task $task
+     * @param Task        $task
+     * @param string|null $userId
      *
      * @return Task
      * @throws UnacceptableStatusException
      */
-    public function finish(Task $task): Task
+    public function finish(Task $task, ?string $userId = null): Task
     {
         $status = TaskStatus::FINISHED;
         return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
-            ->updateStatus($task, $status);
+            ->updateStatus($task, $status, $userId);
     }
 
     /**
-     * @param Task $task
+     * @param Task        $task
+     * @param string|null $userId
      *
      * @return Task
      * @throws UnacceptableStatusException
      */
-    public function return(Task $task): Task
+    public function return(Task $task, ?string $userId = null): Task
     {
         $status = TaskStatus::RETURNED;
         return $this->assertStatus($task, $status, TaskStatus::EXECUTING, TaskStatus::PAUSED, TaskStatus::READY)
-            ->updateStatus($task, $status);
+            ->updateStatus($task, $status, $userId);
     }
 
     /**
-     * @param Task $task
+     * @param Task        $task
+     * @param string|null $userId
      *
      * @return Task
      * @throws UnacceptableStatusException
      */
-    public function notRelevant(Task $task): Task
+    public function notRelevant(Task $task, ?string $userId = null): Task
     {
         $status = TaskStatus::NOT_RELEVANT;
         return $this->assertStatus($task, $status, TaskStatus::RETURNED)
-            ->updateStatus($task, $status);
+            ->updateStatus($task, $status, $userId);
     }
 
     /**
-     * @param Task $task
+     * @param Task        $task
+     * @param string|null $userId
      *
      * @return Task
      * @throws UnacceptableStatusException
      */
-    public function check(Task $task): Task
+    public function check(Task $task, ?string $userId = null): Task
     {
         $status = TaskStatus::CHECK;
         return $this->assertStatus($task, $status, TaskStatus::EXECUTING)
-            ->updateStatus($task, $status);
+            ->updateStatus($task, $status, $userId);
     }
 
     /**
-     * @param Task $task
+     * @param Task        $task
+     * @param string|null $userId
      *
      * @return Task
      * @throws UnacceptableStatusException
      */
-    public function verified(Task $task): Task
+    public function verified(Task $task, ?string $userId = null): Task
     {
         $status = TaskStatus::VERIFIED;
         return $this->assertStatus($task, $status, TaskStatus::CHECK)
-            ->updateStatus($task, $status);
+            ->updateStatus($task, $status, $userId);
     }
 
-    private function updateStatus(Task $task, TaskStatus $status): Task
+    /**
+     * @param Task        $task
+     * @param TaskStatus  $status
+     * @param string|null $userId
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
+    private function updateStatus(Task $task, TaskStatus $status, ?string $userId): Task
     {
+        if (!TaskStatusLogService::log($task, $userId, $status, $task->status)) {
+            Log::channel('task-actions')
+                ->error('Не удалось найти время установки статуса "' . $task->status->getTitle() . '": ' . $task->id);
+            throw new UnacceptableStatusException('Не удалось найти время установки статуса "' . $task->status->getTitle() . '"');
+        }
         $task->status = $status;
         if ($status === TaskStatus::EXECUTING) {
             $task->start_date = $task->start_date ?? now();

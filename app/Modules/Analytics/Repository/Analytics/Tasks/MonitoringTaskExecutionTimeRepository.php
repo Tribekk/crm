@@ -38,9 +38,9 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
         END as is_closed_24,
         CASE WHEN crm_deals.state = 'PAID' THEN true ELSE false END as is_paid,
         CASE WHEN task_times.counted IS NULL THEN 0 ELSE ROUND(task_times.counted / 60) END as lead_time_fact,
-        (SELECT ROUND(SUM(EXTRACT(EPOCH FROM(task_check_logs.finished_at - task_check_logs.started_at))) / 60)
-            FROM task_check_logs
-            WHERE task_check_logs.task_id = tasks.id
+        (SELECT ROUND(SUM(EXTRACT(EPOCH FROM(task_status_logs.finished_at - task_status_logs.started_at))) / 60)
+            FROM task_status_logs
+            WHERE task_status_logs.task_id = tasks.id AND task_status_logs.status = 'CHECK'
         ) AS check_time_fact,
         crm_deal_commissions.budget_company
     FROM tasks

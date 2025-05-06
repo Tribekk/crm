@@ -21,24 +21,14 @@ use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskTypeChanged;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Models\TaskCheckLog;
-use App\Modules\Tasks\Models\TaskLunchLog;
-use App\Modules\Tasks\Models\TaskPauseLog;
-use App\Modules\Tasks\Models\TaskTime;
-use App\Modules\Tasks\Models\TaskWorkLog;
 use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
-use App\Modules\Tasks\Service\TaskActionService\TaskCheckLogService;
-use App\Modules\Tasks\Service\TaskActionService\TaskLunchLogService;
-use App\Modules\Tasks\Service\TaskActionService\TaskPauseLogService;
-use App\Modules\Tasks\Service\TaskActionService\TaskWorkLogService;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 use App\Service\Comment\CommentFileService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 readonly class TasksService
 {
@@ -110,17 +100,14 @@ readonly class TasksService
         $previousResponsibleId = $task->responsible_id;
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
         TasksService::cleanTaskTimes($task);
-        if ($task->status === TaskStatus::EXECUTING) {
+        $task->status = TaskStatus::NEW;
+        $this->taskRepository->changeResponsible($task, $dto);
+        DB::commit();
+
+        if ($task->estimate_in_minutes) {
             $this->taskStatusService->ready($task, $dto->userId);
         }
-        $this->taskRepository->changeResponsible($task, $dto);
-        if ($task->estimate_in_minutes) {
-            if ($task->status === TaskStatus::NEW) {
-                $this->taskStatusService->ready($task, $dto->userId);
-            }
-        }
         PlannedDateManager::recalculate($previousResponsibleId);
-        DB::commit();
     }
 
     /**
@@ -194,11 +181,7 @@ readonly class TasksService
      */
     public static function cleanTaskTimes(Task $task): void
     {
-        TaskWorkLog::where('task_id', $task->id)->delete();
-        TaskLunchLog::where('task_id', $task->id)->delete();
-        TaskPauseLog::where('task_id', $task->id)->delete();
-        TaskCheckLog::where('task_id', $task->id)->delete();
-        TaskTime::where('task_id', $task->id)->delete();
+        TaskStatusLogService::clear($task);
         $task->start_date = null;
         $task->finish_date = null;
         $task->save();

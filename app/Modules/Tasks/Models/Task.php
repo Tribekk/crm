@@ -23,36 +23,36 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
 
 /**
- * @property string                       $id
- * @property TaskStatus                   $status                        Статус задачи
- * @property string                       $type_id                       Идентификатор типа задачи
- * @property string                       $title                         Заголовок задачи
- * @property string                       $message                       Сообщение/Описание задачи
- * @property string                       $author_id                     Автор задачи
- * @property string                       $author_leader_id              Руководитель автора задачи
- * @property string                       $responsible_id                Ответственный по задаче
- * @property string                       $responsible_curator_id        Куратор ответственного по задаче
- * @property bool                         $is_viewed_by_responsible_user Была просмотрена исполнителем
- * @property bool                         $is_viewed_by_author           Была просмотрена автором
+ * @property string                         $id
+ * @property TaskStatus                     $status                        Статус задачи
+ * @property string                         $type_id                       Идентификатор типа задачи
+ * @property string                         $title                         Заголовок задачи
+ * @property string                         $message                       Сообщение/Описание задачи
+ * @property string                         $author_id                     Автор задачи
+ * @property string                         $author_leader_id              Руководитель автора задачи
+ * @property string                         $responsible_id                Ответственный по задаче
+ * @property string                         $responsible_curator_id        Куратор ответственного по задаче
+ * @property bool                           $is_viewed_by_responsible_user Была просмотрена исполнителем
+ * @property bool                           $is_viewed_by_author           Была просмотрена автором
  *
- * @property Carbon                       $planned_date                  Запланированные дата и время задачи
- * @property ?Carbon                      $planned_start_date            Плановое время взятия задачи в работу
- * @property ?Carbon                      $start_date                    Дата и время начала работы
- * @property ?Carbon                      $planned_finish_date           Плановое время исполнения задачи
- * @property ?Carbon                      $finish_date                   Дата и время выполнения задачи
- * @property ?Carbon                      $responsible_date              Дата и время, когда задача была поставлена конкретному исполнителю
- * @property Carbon                       $created_at
- * @property Carbon                       $updated_at
- * @property ?int                         $estimate_in_minutes           Оценка задачи в минутах
- * @property array                        $user_chain                    Пользователи, которые участвуют в работе с задачей
- * @property bool                         $has_error                     Признак: есть ошибка
- * @property bool                         $is_urgency                    Признак: срочная
+ * @property Carbon                         $planned_date                  Запланированные дата и время задачи
+ * @property ?Carbon                        $planned_start_date            Плановое время взятия задачи в работу
+ * @property ?Carbon                        $start_date                    Дата и время начала работы
+ * @property ?Carbon                        $planned_finish_date           Плановое время исполнения задачи
+ * @property ?Carbon                        $finish_date                   Дата и время выполнения задачи
+ * @property ?Carbon                        $responsible_date              Дата и время, когда задача была поставлена конкретному исполнителю
+ * @property Carbon                         $created_at
+ * @property Carbon                         $updated_at
+ * @property ?int                           $estimate_in_minutes           Оценка задачи в минутах
+ * @property array                          $user_chain                    Пользователи, которые участвуют в работе с задачей
+ * @property bool                           $has_error                     Признак: есть ошибка
+ * @property bool                           $is_urgency                    Признак: срочная
  *
- * @property string                       $taskable_id
- * @property string                       $taskable_type
+ * @property string                         $taskable_id
+ * @property string                         $taskable_type
  *
- * @property ?integer                     $amo_crm_id                   ИД задачи в АМО СРМ
- * @property ?Carbon                      $amo_crm_updated_at           Дата обновления из АМО СРМ
+ * @property ?integer                       $amo_crm_id                    ИД задачи в АМО СРМ
+ * @property ?Carbon                        $amo_crm_updated_at            Дата обновления из АМО СРМ
  *
  * @property-read User                      $author
  * @property-read User                      $responsibleUser
@@ -62,7 +62,7 @@ use Illuminate\Support\Collection;
  * @property-read CrmDeal                   $deal
  * @property-read Collection<TaskLog>       $logs
  * @property-read Collection<CrmComment>    $comments
- * @property-read Collection<TaskWorkLog>   $workLogs
+ * @property-read Collection<TaskStatusLog> $executingLogs
  * @property-read TaskTime                  $times
  */
 class Task extends Model implements HistoryRecordInterface
@@ -157,26 +157,6 @@ class Task extends Model implements HistoryRecordInterface
         return $this->estimate_in_minutes !== null;
     }
 
-    public function workLogs(): HasMany
-    {
-        return $this->hasMany(TaskWorkLog::class);
-    }
-
-    public function pauseLogs(): HasMany
-    {
-        return $this->hasMany(TaskPauseLog::class);
-    }
-
-    public function checkLogs(): HasMany
-    {
-        return $this->hasMany(TaskCheckLog::class);
-    }
-
-    public function lunchLogs(): HasMany
-    {
-        return $this->hasMany(TaskLunchLog::class);
-    }
-
     public function lastUserIdInChain(): string
     {
         return $this->user_chain[count($this->user_chain) - 1];
@@ -206,9 +186,14 @@ class Task extends Model implements HistoryRecordInterface
         return $this->estimate_in_minutes - $this->getTimeSpentInMinutes();
     }
 
+    public function executingLogs(): HasMany
+    {
+        return $this->hasMany(TaskStatusLog::class)->where('status', TaskStatus::EXECUTING->value);
+    }
+
     public function getWorkInSeconds()
     {
-        return $this->workLogs->map(function (TaskWorkLog $log) {
+        return $this->executingLogs->map(function (TaskStatusLog $log) {
             return $log->finished_at
                 ? $log->finished_at->diffInSeconds($log->started_at)
                 : Carbon::now()->diffInSeconds($log->started_at);

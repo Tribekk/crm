@@ -6,8 +6,8 @@ use App\Modules\Personnel\Enums\ProductionCalendarType;
 use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Enums\TimeSpentType;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskStatusLog;
 use App\Modules\Tasks\Models\TaskTime;
-use App\Modules\Tasks\Models\TaskWorkLog;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
@@ -22,7 +22,7 @@ readonly class TaskTimeSpentService
      */
     public function calculate(): static
     {
-        $intervals = $this->breakInto(collect($this->task->workLogs));
+        $intervals = $this->breakInto(collect($this->task->executingLogs));
         $taskTime = $this->get();
         $taskTime->working = $intervals->filter(fn(IntervalDto $dto) => $dto->type === TimeSpentType::WORKING)->sum('timeSpent');
         $taskTime->out = $intervals->filter(fn(IntervalDto $dto) => $dto->type === TimeSpentType::OUT)->sum('timeSpent');
@@ -53,7 +53,7 @@ readonly class TaskTimeSpentService
     private function breakInto(Collection $logs): Collection
     {
         $intervals = new Collection();
-        /** @var TaskWorkLog $log */
+        /** @var TaskStatusLog $log */
         foreach ($logs as $log) {
             $start = $log->started_at->clone();
             $finishedAt = $log->finished_at ?? Carbon::now();

@@ -14,7 +14,7 @@ return new class extends Migration {
     public function up(): void
     {
         $tasks = Task::where('status', '!=', TaskStatus::NEW)
-            ->whereHas('workLogs', function (Builder $query) {
+            ->whereHas('executingLogs', function (Builder $query) {
                 $query->whereNotNull('finished_at');
             })
             ->get();

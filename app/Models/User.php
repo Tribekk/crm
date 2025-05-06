@@ -5,7 +5,8 @@ namespace App\Models;
 use App\Models\User\UserMailSetting;
 use App\Models\User\UserProductionRate;
 use App\Models\User\UserWidget;
-use App\Modules\Tasks\Models\TaskLunchLog;
+use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Models\TaskStatusLog;
 use App\Notifications\Events\ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -209,12 +210,13 @@ class User extends Authenticatable
     }
 
     /**
-     * @return TaskLunchLog|null
+     * @return TaskStatusLog|null
      */
-    public function getLunchToday(): TaskLunchLog|null
+    public function getLunchToday(): TaskStatusLog|null
     {
-        /** @var TaskLunchLog $logRecord */
-        $logRecord = TaskLunchLog::where('user_id', $this->id)
+        /** @var TaskStatusLog $logRecord */
+        $logRecord = TaskStatusLog::where('user_id', $this->id)
+            ->where('status', TaskStatus::LUNCH->value)
             ->whereDate('started_at', Carbon::now())
             ->first();
         return $logRecord;

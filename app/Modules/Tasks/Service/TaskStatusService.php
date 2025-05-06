@@ -3,21 +3,12 @@
 namespace App\Modules\Tasks\Service;
 
 use App\Jobs\Task\StartAfterLunchJob;
-use App\Models\User;
 use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Models\TaskCheckLog;
-use App\Modules\Tasks\Models\TaskLunchLog;
-use App\Modules\Tasks\Models\TaskPauseLog;
-use App\Modules\Tasks\Models\TaskWorkLog;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
-use App\Modules\Tasks\Service\TaskActionService\TaskCheckLogService;
-use App\Modules\Tasks\Service\TaskActionService\TaskLunchLogService;
-use App\Modules\Tasks\Service\TaskActionService\TaskPauseLogService;
-use App\Modules\Tasks\Service\TaskActionService\TaskWorkLogService;
 use App\Modules\Tasks\Service\TimeSpent\TaskTimeSpentService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Config;
@@ -26,19 +17,11 @@ use Illuminate\Support\Facades\Log;
 
 readonly class TaskStatusService
 {
-    private TaskWorkLogService $taskWorkLogService;
-    private TaskPauseLogService $taskPauseLogService;
-    private TaskCheckLogService $taskCheckLogService;
-    private TaskLunchLogService $taskLunchLogService;
     public function __construct(
         private TaskRepository     $taskRepository,
         private StateManager       $stateManager
     )
     {
-        $this->taskWorkLogService = new TaskWorkLogService(new TaskWorkLog());
-        $this->taskPauseLogService = new TaskPauseLogService(new TaskPauseLog());
-        $this->taskCheckLogService = new TaskCheckLogService(new TaskCheckLog());
-        $this->taskLunchLogService = new TaskLunchLogService(new TaskLunchLog());
     }
 
     /**
@@ -57,7 +40,7 @@ readonly class TaskStatusService
         Log::channel('task-actions')
             ->debug('Смена статуса на "Готова к работе": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId));
-        $this->stateManager->ready($task);
+        $this->stateManager->ready($task, $userId);
         if ($previousStatus === TaskStatus::RETURNED) {
             $this->taskRepository->setResponsible($task, collect($task->user_chain)->last());
         }
@@ -84,30 +67,14 @@ readonly class TaskStatusService
         DB::beginTransaction();
         Log::channel('task-actions')
             ->debug('Смена статуса на "В работе": ' . $task->id);
-        if ($task->status === TaskStatus::PAUSED) {
-            if (!$this->taskPauseLogService->finish($task, $userId)) {
-                Log::channel('task-actions')
-                    ->error('Не удалось найти запись о постановки задачи на паузу: ' . $task->id);
-                throw new UnacceptableStatusException('Не удалось найти запись о постановки задачи на паузу');
-            }
-        } elseif ($task->status === TaskStatus::READY) {
+        if ($task->status === TaskStatus::READY) {
             PlannedDateManager::recalculate($task->responsible_id);
         } elseif ($task->status === TaskStatus::LUNCH) {
-            if (!$this->taskLunchLogService->finish($task, $userId)) {
-                Log::channel('task-actions')
-                    ->error('Не удалось найти запись о начале обеда: ' . $task->id);
-                throw new UnacceptableStatusException('Не удалось найти запись о начале обеда');
-            }
             PlannedDateManager::endLunch($task);
             PlannedDateManager::recalculate($task->responsible_id);
         }
-        if ($task->status !== TaskStatus::VERIFIED && !$this->taskWorkLogService->start($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось сделать запись о старте задачи: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось сделать запись о старте задачи');
-        }
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
-        $this->stateManager->start($task);
+        $this->stateManager->start($task, $userId);
         DB::commit();
         Log::channel('task-actions')
             ->debug('Успешная смена статуса на "В работе": ' . $task->id);
@@ -130,12 +97,7 @@ readonly class TaskStatusService
         Log::channel('task-actions')
             ->debug('Смена статуса на "Завершена": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
-        $this->stateManager->finish($task);
-        if (User::find($userId)->hasPermissionTo('task.useTimer') && !$this->taskWorkLogService->finish($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось найти запись о старте задачи: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось найти запись о старте задачи');
-        }
+        $this->stateManager->finish($task, $userId);
         PlannedDateManager::recalculate($task->responsible_id);
         (new TaskTimeSpentService($task))->calculate();
         DB::commit();
@@ -160,27 +122,11 @@ readonly class TaskStatusService
         Log::channel('task-actions')
             ->debug('Смена статуса на "Пауза": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
-        if ($task->status === TaskStatus::EXECUTING || $task->status === TaskStatus::VERIFIED) {
-            if (!$this->taskWorkLogService->finish($task, $userId)) {
-                Log::channel('task-actions')
-                    ->error('Не удалось найти запись о старте задачи: ' . $task->id);
-                throw new UnacceptableStatusException('Не удалось найти запись о старте задачи');
-            }
-        } elseif ($task->status === TaskStatus::LUNCH) {
-            if (!$this->taskLunchLogService->finish($task, $userId)) {
-                Log::channel('task-actions')
-                    ->error('Не удалось найти запись о начале обеда: ' . $task->id);
-                throw new UnacceptableStatusException('Не удалось найти запись о начале обеда');
-            }
+        if ($task->status === TaskStatus::LUNCH) {
             PlannedDateManager::endLunch($task);
             PlannedDateManager::recalculate($task->responsible_id);
         }
-        $this->stateManager->pause($task);
-        if (!$this->taskPauseLogService->start($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось сделать запись о постановки задачи на паузу: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось сделать запись о постановки задачи на паузу');
-        }
+        $this->stateManager->pause($task, $userId);
         (new TaskTimeSpentService($task))->calculate();
         DB::commit();
         Log::channel('task-actions')
@@ -203,17 +149,7 @@ readonly class TaskStatusService
         Log::channel('task-actions')
             ->debug('Смена статуса на "Обед": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId));
-        $this->stateManager->lunch($task);
-        if (!$this->taskWorkLogService->finish($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось найти запись о старте задачи: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось найти запись о старте задачи');
-        }
-        if (!$this->taskLunchLogService->start($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось сделать запись о начале обеда: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось сделать запись о начале обеда');
-        }
+        $this->stateManager->lunch($task, $userId);
         PlannedDateManager::startLunch($task);
         PlannedDateManager::recalculate($task->responsible_id);
         (new TaskTimeSpentService($task))->calculate();
@@ -241,20 +177,9 @@ readonly class TaskStatusService
         DB::beginTransaction();
         Log::channel('task-actions')
             ->debug('Смена статуса на "Возвращена": ' . $task->id);
-        $previousStatus = $task->status;
         $task->stackEvent(new TaskStatusChanged($task, $userId));
-        $this->stateManager->return($task);
+        $this->stateManager->return($task, $userId);
         $this->taskRepository->setResponsible($task, $task->author_id);
-        if ($previousStatus === TaskStatus::EXECUTING && !$this->taskWorkLogService->finish($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось найти запись о старте задачи: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось найти запись о старте задачи');
-        }
-        if ($previousStatus === TaskStatus::PAUSED && !$this->taskPauseLogService->finish($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось найти запись о постановки задачи на паузу: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось найти запись о постановки задачи на паузу');
-        }
         PlannedDateManager::recalculate($task->responsible_id);
         (new TaskTimeSpentService($task))->calculate();
         DB::commit();
@@ -278,7 +203,7 @@ readonly class TaskStatusService
         Log::channel('task-actions')
             ->debug('Смена статуса на "Не актуальна": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId));
-        $this->stateManager->notRelevant($task);
+        $this->stateManager->notRelevant($task, $userId);
         (new TaskTimeSpentService($task))->calculate();
         DB::commit();
         Log::channel('task-actions')
@@ -301,12 +226,7 @@ readonly class TaskStatusService
         Log::channel('task-actions')
             ->debug('Смена статуса на "Проверка": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId));
-        $this->stateManager->check($task);
-        if (!$this->taskCheckLogService->start($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось сделать запись о начале проверки задачи: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось сделать запись о начале проверки задачи');
-        }
+        $this->stateManager->check($task, $userId);
         PlannedDateManager::recalculate($task->responsible_id);
         (new TaskTimeSpentService($task))->calculate();
         DB::commit();
@@ -330,12 +250,7 @@ readonly class TaskStatusService
         Log::channel('task-actions')
             ->debug('Смена статуса на "Проверена": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId));
-        $this->stateManager->verified($task);
-        if (!$this->taskCheckLogService->finish($task, $userId)) {
-            Log::channel('task-actions')
-                ->error('Не удалось найти запись о начале проверки задачи: ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось найти запись о начале проверки задачи');
-        }
+        $this->stateManager->verified($task, $userId);
         PlannedDateManager::recalculate($task->responsible_id);
         (new TaskTimeSpentService($task))->calculate();
         DB::commit();

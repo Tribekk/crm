@@ -156,11 +156,7 @@ readonly class StateManager
      */
     private function updateStatus(Task $task, TaskStatus $status, ?string $userId): Task
     {
-        if (!TaskStatusLogService::log($task, $userId, $status, $task->status)) {
-            Log::channel('task-actions')
-                ->error('Не удалось найти время установки статуса "' . $task->status->getTitle() . '": ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось найти время установки статуса "' . $task->status->getTitle() . '"');
-        }
+        $this->log($task, $status, $userId);
         $task->status = $status;
         if ($status === TaskStatus::EXECUTING) {
             $task->start_date = $task->start_date ?? now();
@@ -169,6 +165,24 @@ readonly class StateManager
         }
         $task->save();
         return $task;
+    }
+
+    /**
+     * @param Task        $task
+     * @param TaskStatus  $status
+     * @param string|null $userId
+     *
+     * @return void
+     * @throws UnacceptableStatusException
+     */
+    private function log(Task $task, TaskStatus $status, ?string $userId): void
+    {
+        $currentStatus = $status === TaskStatus::CHECK ? null : $task->status;
+        if (!TaskStatusLogService::log($task, $userId, $status, $currentStatus)) {
+            Log::channel('task-actions')
+                ->error('Не удалось найти время установки статуса "' . $task->status->getTitle() . '": ' . $task->id);
+            throw new UnacceptableStatusException('Не удалось найти время установки статуса "' . $task->status->getTitle() . '"');
+        }
     }
 
     /**

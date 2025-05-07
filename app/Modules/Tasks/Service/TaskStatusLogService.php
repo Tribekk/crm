@@ -24,23 +24,32 @@ class TaskStatusLogService
      *
      * @return TaskStatusLog|null
      */
-    public static function log(
+    public static function toggle(
         Task        $task,
         ?string     $userId,
         TaskStatus  $status,
         ?TaskStatus $oldStatus = null
     ): TaskStatusLog|null
     {
-        if ($oldStatus) {
-            $log = self::getActiveRecord($task, $oldStatus);
-            if ($log) {
-                $log->finished_at = now();
-                $log->save();
-            }
-            if (!$log && in_array($oldStatus, self::MANDATORY_COMPLETION)) {
-                return null;
-            }
+        if ($oldStatus && !self::finish($task, $oldStatus)) {
+            return null;
         }
+        return self::start($task, $userId, $status);
+    }
+
+    /**
+     * @param Task        $task
+     * @param string|null $userId
+     * @param TaskStatus  $status
+     *
+     * @return TaskStatusLog
+     */
+    public static function start(
+        Task       $task,
+        ?string    $userId,
+        TaskStatus $status
+    ): TaskStatusLog
+    {
         $log = new TaskStatusLog();
         $log->started_at = now();
         $log->task_id = $task->id;
@@ -48,6 +57,28 @@ class TaskStatusLogService
         $log->status = $status;
         $log->save();
         return $log;
+    }
+
+    /**
+     * @param Task       $task
+     * @param TaskStatus $status
+     *
+     * @return bool
+     */
+    public static function finish(
+        Task       $task,
+        TaskStatus $status
+    ): bool
+    {
+        $log = self::getActiveRecord($task, $status);
+        if ($log) {
+            $log->finished_at = now();
+            $log->save();
+        }
+        if (!$log && in_array($status, self::MANDATORY_COMPLETION)) {
+            return false;
+        }
+        return true;
     }
 
     /**

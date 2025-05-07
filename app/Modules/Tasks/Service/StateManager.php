@@ -177,11 +177,16 @@ readonly class StateManager
      */
     private function log(Task $task, TaskStatus $status, ?string $userId): void
     {
-        $currentStatus = $status === TaskStatus::CHECK ? null : $task->status;
-        if (!TaskStatusLogService::log($task, $userId, $status, $currentStatus)) {
-            Log::channel('task-actions')
-                ->error('Не удалось найти время установки статуса "' . $task->status->getTitle() . '": ' . $task->id);
-            throw new UnacceptableStatusException('Не удалось найти время установки статуса "' . $task->status->getTitle() . '"');
+        if ($status === TaskStatus::CHECK) {
+            TaskStatusLogService::start($task, $userId, $status);
+        } elseif ($task->status === TaskStatus::VERIFIED) {
+            TaskStatusLogService::finish($task, $task->status);
+        } else {
+            if (!TaskStatusLogService::toggle($task, $userId, $status, $task->status)) {
+                Log::channel('task-actions')
+                    ->error('Не удалось найти время установки статуса "' . $task->status->getTitle() . '": ' . $task->id);
+                throw new UnacceptableStatusException('Не удалось найти время установки статуса "' . $task->status->getTitle() . '"');
+            }
         }
     }
 

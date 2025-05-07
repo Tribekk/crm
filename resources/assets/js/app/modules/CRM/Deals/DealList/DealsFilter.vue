@@ -5,7 +5,6 @@
         <div class="text-right relative">
           <input
             v-model="filter.search.value"
-            :disabled="loading"
             autocomplete="off"
             class="form-control w-full box mr-2"
             placeholder="Быстрый поиск по наименованию сделки, компании, ИНН, КПП"
@@ -16,7 +15,6 @@
           <i
             v-show="!!filter.search.value"
             class="pi pi-times absolute"
-            :class="{disabled:loading}"
             @click="filter.search.value = null"
           />
           <template v-if="isShow">
@@ -51,12 +49,10 @@
           <user-multi-select
             v-model="filter.managers.value"
             :options="filter.managers.options"
-            :disabled="loading"
             @input="filterOnChange"
           />
           <date-range
             v-model="filter.createdAt.value"
-            :disabled="loading"
             format="DD.MM.YYYY"
             placeholder="дд.мм.гггг"
             @input="filterOnChange"
@@ -86,12 +82,6 @@ import _ from "lodash";
 export default {
   name: "DealsFilter",
   components: {DealsFilterSection, CurrencyRange, YoSelect, UserMultiSelect, DateRange, MultiSelect},
-  props: {
-    loading: {
-      type: Boolean,
-      default: false,
-    }
-  },
   mounted() {
     Promise.all([
       this.loadEmployees(),

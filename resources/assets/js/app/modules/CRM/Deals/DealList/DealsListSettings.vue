@@ -18,9 +18,9 @@
             <button class="btn btn-sm" :class="{'btn-primary': viewType === 'table'}" @click="viewOnChange('table')">
               Таблица
             </button>
-<!--            <button class="btn btn-sm" :class="{'btn-primary': viewType === 'kanban'}" @click="viewOnChange('kanban')">-->
-<!--              Канбан-->
-<!--            </button>-->
+            <button class="btn btn-sm" :class="{'btn-primary': viewType === 'kanban'}" @click="viewOnChange('kanban')">
+              Канбан
+            </button>
           </div>
           <div class="text-sm text-gray-400 mt-2">
             Отображаемые данные

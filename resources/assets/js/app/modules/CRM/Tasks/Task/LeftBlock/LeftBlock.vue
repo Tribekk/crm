@@ -66,21 +66,25 @@
         </div>
         <div v-if="task.responsibleUser.useTimer" class="col-span-2">
           <div class="w-full border-b-0">
-<!--            <yo-select-->
-<!--              v-model="task.estimateString"-->
-<!--              :hasErrors="!task.estimateString"-->
-<!--              :list="estimateStringList"-->
-<!--              :disabled="!isEditableEstimate"-->
-<!--              option-key="title"-->
-<!--              value-key="value"-->
-<!--              @change="estimateStringOnChange"-->
-<!--            />-->
-            <yo-input
-              v-mask="timeMask"
-              placeholder="00ч 00м"
-              v-model="task.estimateString"
-              @change="estimateStringOnChange"
-            />
+            <div class="flex gap-2 items-center">
+              <yo-input
+                v-mask="'##'"
+                placeholder="00"
+                v-model="taskEstimateHours"
+                @change="estimateStringOnChange"
+                :disabled="!isEditableEstimate"
+              />
+              ч.
+              <yo-input
+                v-mask="'##'"
+                placeholder="00"
+                v-model="taskEstimateMinutes"
+                @change="estimateStringOnChange"
+                class="ml-4"
+                :disabled="!isEditableEstimate"
+              />
+              мин.
+            </div>
             <div v-if="!task.estimateString" class="error_text text-right">
               Необходимо оценить задачу
             </div>
@@ -100,12 +104,6 @@
             {{ task.responsibleUser.fio }}
           </div>
         </div>
-<!--        <div class="col-span-1 text-gray-400">Срок выполнения</div>-->
-<!--        <div class="col-span-2">-->
-<!--          <div class="inline-text w-full">-->
-<!--            {{ task.plannedDate | dateTime }}-->
-<!--          </div>-->
-<!--        </div>-->
         <div class="col-span-1 text-gray-400">Задача поставлена</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
@@ -232,16 +230,17 @@ export default {
   async mounted() {
     this.assignableUserOptions = await ApiUserService.getGroupByDepartment();
     this.responsibleUserId = this.task.responsibleUser.id
-    this.loadTaskTypes();
+    if (this.task.estimateInMinutes) {
+      this.taskEstimateHours = Math.floor(this.task.estimateInMinutes / 60)
+      this.taskEstimateMinutes = this.task.estimateInMinutes - (this.taskEstimateHours * 60)
+    }
+    await this.loadTaskTypes();
   },
   computed: {
     ...mapGetters({
       task: 'task/task',
       taskTypes: 'tasks/types',
     }),
-    timeMask() {
-      return ['##ч ##м']
-    },
     isEditable() {
       if (!this.$store.getters['user/hasPermission']('task.write')) {
         return false;
@@ -291,6 +290,7 @@ export default {
       })
     },
     estimateStringOnChange() {
+      this.task.estimateString = `${this.taskEstimateHours}ч ${this.taskEstimateMinutes}мин`
       return TaskService.changeEstimate(this.task.id, {estimateString: this.task.estimateString}).then(() => {
         this.$emit('change')
       }).catch(e => {
@@ -323,32 +323,12 @@ export default {
         handleRequestException(e, this.$toast, true)
       })
     },
-    taskEstimateOnChange() {
-
-    },
   },
   data() {
     return {
       TaskStatus,
       taskEstimateHours: 0,
       taskEstimateMinutes: 0,
-      estimateStringList: [
-        {value: '15м', title: '15 минут'},
-        {value: '30м', title: '30 минут'},
-        {value: '1ч', title: '1 час'},
-        {value: '1ч 30м', title: '1 час 30 минут'},
-        {value: '2ч', title: '2 часа'},
-        {value: '3ч', title: '3 часа'},
-        {value: '4ч', title: '4 часа'},
-        {value: '5ч', title: '5 часов'},
-        {value: '6ч', title: '6 часов'},
-        {value: '7ч', title: '7 часов'},
-        {value: '8ч', title: '8 часов'},
-        {value: '9ч', title: '9 часов'},
-        {value: '12ч', title: '12 часов'},
-        {value: '15ч', title: '15 часов'},
-        {value: '18ч', title: '18 часов'},
-      ],
       responsibleUserId: null,
       assignableUserOptions: [],
     }

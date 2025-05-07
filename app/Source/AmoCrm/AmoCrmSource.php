@@ -793,11 +793,23 @@ class AmoCrmSource
     {
         $data = ['url' => $url, 'query' => $query];
         if ($exception instanceof RequestException) {
+            $response = $exception->getResponse();
+            if (!$response) {
+                $data['content'] = $exception->getMessage();
+                if ($this->telegramChatId) {
+                    TelegramSource::send(
+                        $this->telegramChatId,
+                        "AMO CRM [$url]: " . $exception->getMessage()
+                    );
+                    Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getMessage() . PHP_EOL, $data);
+                }
+                return;
+            }
             $data['content'] = $exception->getResponse()->getBody()->getContents();
             if ($this->telegramChatId && $exception->getResponse()->getStatusCode() !== 404) {
                 TelegramSource::send(
                     $this->telegramChatId,
-                    'AMO CRM: ' . $exception->getResponse()->getStatusCode()
+                    "AMO CRM [$url]: " . $exception->getResponse()->getStatusCode()
                 );
                 Log::error("Запрос в AMO CRM произошел с ошибкой: " . $exception->getResponse()->getStatusCode() . PHP_EOL, $data);
                 Log::error($exception->getMessage() . PHP_EOL);

@@ -86,7 +86,7 @@ class TaskListRepository extends RawAbstract
                 });
             })
             ->when($criteria->filter->isActive ?? false, function (EloquentBuilder $builder) use ($criteria) {
-                $builder->whereNot('tasks.status', TaskStatus::FINISHED);
+                $builder->whereNotIn('tasks.status', [TaskStatus::FINISHED, TaskStatus::NOT_RELEVANT]);
             })
             ->when($criteria->filter->isCheck ?? false, function (EloquentBuilder $builder) use ($criteria) {
                 $builder->where('tasks.status', TaskStatus::CHECK)

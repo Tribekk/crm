@@ -116,8 +116,8 @@ class DealListRepository extends BaseAbstract
             $builder->where('crm_deals.title', 'ilike', "%{$criteria->filter->title}%");
         }
         // Доска
-        if (!empty($criteria->filter->boards)) {
-            $builder->whereIn('crm_deals.board_id', $criteria->filter->boards);
+        if (!empty($criteria->filter->board)) {
+            $builder->where('crm_deals.board_id', $criteria->filter->board);
         }
         // Статус
         if (!empty($criteria->filter->states)) {

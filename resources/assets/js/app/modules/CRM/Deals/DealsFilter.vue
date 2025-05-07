@@ -1,7 +1,7 @@
 <template>
   <div class="mb-4">
     <div class="row form-group items-center">
-      <div class="col-6">
+      <div class="col-12">
         <div class="text-right relative">
           <input
             v-model="filter.search.value"
@@ -36,7 +36,17 @@
           </template>
         </div>
       </div>
-      <div class="col-6">
+      <div class="col-6 mt-2">
+        <yo-select
+          v-model="filter.board.value"
+          :list="filter.board.options"
+          option-key="label"
+          value-key="value"
+          @change="filterOnChange"
+          selectClass="form-control-sm"
+        />
+      </div>
+      <div class="col-6 mt-2">
         <div class="flex justify-end items-center gap-2">
           <user-multi-select
             v-model="filter.managers.value"
@@ -117,6 +127,7 @@ export default {
           || (this.filter[key].type === 'CurrencyRange' && (this.filter[key].value.from || this.filter[key].value.to))
           || (this.filter[key].type === 'MultiSelect' && this.filter[key].value && this.filter[key].value.length > 0)
           || (this.filter[key].type === 'String' && this.filter[key].value)
+          || (this.filter[key].type === 'Select' && this.filter[key].value)
       }).forEach(key => {
         if (this.filter[key].type === 'MultiSelect') {
           filter[key] = this.filter[key].value.map(item => item.value)
@@ -145,8 +156,8 @@ export default {
         type: 'DateRange',
         section: 'main',
       },
+      board: {value: null, type: 'Select', options: [], section: 'main', label: 'Доски'},
       title: {value: null, type: 'String', section: 'deal', label: 'Наименование сделки'},
-      boards: {value: [], type: 'MultiSelect', options: [], section: 'deal', label: 'Доски'},
       states: {value: [], type: 'MultiSelect', options: [], section: 'deal', label: 'Статусы'},
       statesNot: {value: [], type: 'MultiSelect', options: [], section: 'deal', label: 'Все статусы, кроме'},
       departments: {value: [], type: 'MultiSelect', options: [], section: 'deal', label: 'Отдел'},
@@ -349,9 +360,11 @@ export default {
     },
     async loadBoards() {
       const response = await CrmService.getBoards();
-      this.filter.boards = { ...this.filter.boards, options: response.map(board => {
+      let options = response.map(board => {
         return {label: board.title, value: board.id};
-      }) }
+      })
+      options.push({label: 'Все доски', value: null})
+      this.filter.board = { ...this.filter.board, options }
     },
     async loadStates() {
       const response = await CrmService.getAllStates();

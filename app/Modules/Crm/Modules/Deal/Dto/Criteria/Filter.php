@@ -16,7 +16,7 @@ class Filter implements Arrayable
     public ?ManagerCriteria $managers = null;
     public ?DateRangeCriteria $createdAt = null;
     public ?string $title = null;
-    public ?array $boards = null;
+    public ?string $board = null;
     public ?array $states = null;
     public ?array $statesNot = null;
     public ?array $departments = null;

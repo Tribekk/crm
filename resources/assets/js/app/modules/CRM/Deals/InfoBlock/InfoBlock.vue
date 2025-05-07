@@ -268,7 +268,7 @@ export default {
           ConfirmModal.hide();
           await this.$router.push({
             name: 'crm-deals',
-            query: {boards: this.deal.board.id},
+            query: {board: this.deal.board.id},
           });
         },
       })

@@ -78,7 +78,7 @@ import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 import CurrencyRange from "@app/components/_ui/CurrencyRange.vue";
-import DealsFilterSection from "@app/modules/CRM/Deals/DealsFilterSection.vue";
+import DealsFilterSection from "@app/modules/CRM/Deals/DealList/DealsFilterSection.vue";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import _ from "lodash";

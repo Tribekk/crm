@@ -70,7 +70,7 @@ class LeadTaskSyncService
             $task->status === TaskStatus::EXECUTING
             && $dto->status === TaskStatus::FINISHED->value
         ) {
-            $result = TaskStatusLogService::log(
+            $result = TaskStatusLogService::toggle(
                 $task,
                 $task->responsibleUser,
                 TaskStatus::FINISHED,

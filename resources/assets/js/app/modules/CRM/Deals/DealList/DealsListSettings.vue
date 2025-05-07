@@ -1,0 +1,250 @@
+<template>
+  <div class="relative">
+    <button
+      class="btn btn-sm"
+      v-tooltip="'Настройка внешнего вида'"
+      @click="isShow = !isShow"
+    >
+      <i class="pi pi-ellipsis-v"/>
+    </button>
+    <template v-if="isShow">
+      <div class="setting-content box mt-2 p-6 text-left">
+        <button class="pi pi-times pi-times-close setting-closed" v-tooltip="'Закрыть'" @click="isShow = false"/>
+        <div>
+          <div class="text-sm text-gray-400">
+            Формат списка
+          </div>
+          <div class="py-3 flex gap-2 items-center">
+            <button class="btn btn-sm" :class="{'btn-primary': viewType === 'table'}" @click="viewOnChange('table')">
+              Таблица
+            </button>
+<!--            <button class="btn btn-sm" :class="{'btn-primary': viewType === 'kanban'}" @click="viewOnChange('kanban')">-->
+<!--              Канбан-->
+<!--            </button>-->
+          </div>
+          <div class="text-sm text-gray-400 mt-2">
+            Отображаемые данные
+          </div>
+          <div class="py-3 w-full">
+            <draggable v-model="columns" @end="columnsOnChange">
+              <transition-group class="flex gap-2 items-center flex-wrap">
+                <div v-for="(element, i) in columns" :key="element.value" class="draggable-item draggable-item-primary flex items-center gap-2">
+                  <div>{{ element.label }}</div>
+                  <i class="pi pi-times text-sm" v-tooltip="'Скрыть данные'" @click="remove(i)"></i>
+                </div>
+              </transition-group>
+            </draggable>
+          </div>
+          <div class="text-sm text-gray-400 mt-2">
+            Доступные для отображения данные
+          </div>
+          <div class="py-3 w-full flex flex-wrap items-center gap-2">
+            <div
+              v-for="(element, i) in availableColumnList"
+              :key="element.value"
+              class="draggable-item flex items-center gap-2"
+              @click="add(i)"
+            >
+              {{ element.label }}
+              <i class="pi pi-plus text-sm" v-tooltip="'Отобразить данные'"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="setting-wrapper" @click="isShow = false"></div>
+    </template>
+  </div>
+</template>
+<script>
+
+import DealsFilterSection from "@app/modules/CRM/Deals/DealList/DealsFilterSection.vue";
+import Draggable from 'vuedraggable'
+import moment from "moment/moment";
+import {priceFilter} from "@/js/api/filters/filters";
+import {DealClientType} from "@app/modules/CRM/Enum/EnumList";
+import {objectStorage, remember, storage} from "@/js/api/utils/storage";
+
+export default {
+  name: "DealListSettings",
+  components: {DealsFilterSection, Draggable},
+  data() {
+    return {
+      isShow: false,
+      viewType: 'table',
+      columns: [
+        {label: 'Наименование сделки', value: 'title'},
+        {label: 'ИНН организации', value: 'entityInn'},
+        {label: 'ОГРН организации', value: 'entityOgrn'},
+        {label: 'Ответственный по сделке', value: 'responsibleFio'},
+      ],
+      availableColumns: {
+        title: {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
+        createdAt: {
+          label: 'Дата и время',
+          value: 'createdAt',
+          map: deal => moment(deal.createdAt).format('DD.MM.YYYY HH:mm:ss')
+        },
+        responsibleFio: {
+          label: 'Ответственный по сделке',
+          value: 'responsibleFio',
+          map: deal => deal.responsibleUser.fio
+        },
+        responsibleEmail: {
+          label: 'Email ответственного',
+          value: 'responsibleEmail',
+          map: deal => deal.responsibleUser.email
+        },
+        budgetCompany: {
+          label: 'Бюджет на компанию',
+          value: 'budgetCompany',
+          map: deal => priceFilter(deal.budgetCompany)
+        },
+        clientType: {label: 'Тип клиента', value: 'clientType', map: deal => DealClientType[deal.clientType].title},
+        execSum: {label: 'Сумма БГ', value: 'execSum', map: deal => priceFilter(deal.execSum)},
+        creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum)},
+        productType: {label: 'Вид БГ', value: 'productType', map: deal => deal.productTypeTitle},
+        sourceType: {label: 'Источник', value: 'sourceType', map: deal => deal.sourceTypeTitle},
+        sourceChannel: {label: 'Канал источника', value: 'sourceChannel', map: deal => deal.sourceChannelTitle},
+        managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager?.fio ?? '' },
+        managerDepartment: {label: 'Отдел', value: 'managerDepartment', map: deal => deal.managerDepartment ?? '' },
+        hasBeenInAnalytics: {
+          label: 'Была в отделе аналитики',
+          value: 'hasBeenInAnalytics',
+          map: deal => deal.hasBeenInAnalytics ? 'Да' : 'Нет'
+        },
+        refusalReason: {label: 'Причина отказа', value: 'refusalReason', map: deal => deal.refusalReason},
+        entityFullName: {
+          label: 'Наименование организации',
+          value: 'entityFullName',
+          map: deal => deal.company?.entity?.fullName ?? null
+        },
+        entityInn: {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company?.entity?.inn ?? null },
+        entityOgrn: {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company?.entity?.ogrn ?? null },
+        entityEmail: {label: 'Email организации', value: 'entityEmail', map: deal => deal.company?.entity?.contactEmail ?? null },
+        entityPhone: {
+          label: 'Телефон организации',
+          value: 'entityPhone',
+          map: deal => deal.company?.entity?.contactPhone ?? null
+        },
+        entitySite: {label: 'Сайт организации', value: 'entitySite', map: deal => deal.company?.entity?.contactSite ?? null },
+        entityContactFio: {
+          label: 'ФИО контактного лица',
+          value: 'entityContactFio',
+          map: deal => deal.company?.entity?.contacts[0]?.fio ?? ''
+        },
+        entityContactPhone: {
+          label: 'Раб. телефон контактного лица', value: 'entityContactPhone', map: deal => {
+            return deal.company?.entity?.contacts[0]?.phone ?? '';
+          }
+        },
+        entityContactEmail: {
+          label: 'Email контактного лица', value: 'entityContactEmail', map: deal => {
+            return deal.company?.entity?.contacts[0]?.email ?? '';
+          }
+        },
+        state: {
+          label: 'Статус', value: 'state', map: deal => {
+            return `<div class="deal-state deal-state__${deal.state.color}">${deal.state.title}</div>`;
+          }
+        },
+      },
+    }
+  },
+  computed: {
+    selectedList() {
+      return this.columns.map(item => item.value)
+    },
+    prepareColumns() {
+      return Object.values(this.availableColumns)
+        .filter(item => this.selectedList.includes(item.value))
+        .sort((a, b) => {
+          return this.selectedList.indexOf(a.value) - this.selectedList.indexOf(b.value)
+        })
+    },
+    availableColumnList() {
+      return Object.values(this.availableColumns).filter(item => !this.selectedList.includes(item.value))
+    },
+  },
+  mounted() {
+    this.columns = objectStorage('crm.deals.columns', this.columns)
+    this.viewType = storage('crm.deals.viewType', this.viewType)
+    this.onChange()
+  },
+  methods: {
+    viewOnChange(viewType) {
+      this.viewType = viewType
+      remember('crm.deals.viewType', this.viewType)
+      this.onChange()
+    },
+    remove(i) {
+      this.columns.splice(i, 1)
+      this.columnsOnChange()
+    },
+    add(i) {
+      this.columns.push(this.availableColumnList[i])
+      this.columnsOnChange()
+    },
+    columnsOnChange() {
+      remember('crm.deals.columns', this.columns)
+      this.onChange()
+    },
+    onChange() {
+      this.$emit('change', {
+        viewType: this.viewType,
+        columns: this.prepareColumns
+      })
+    },
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.pi-times-close {
+  top: 50%;
+  right: 16px;
+  margin-top: -9px;
+  cursor: pointer;
+
+  &.disabled {
+    opacity: .5;
+    cursor: default;
+  }
+}
+
+.setting-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgb(var(--color-black));
+  opacity: .1;
+  z-index: 1111;
+}
+
+.setting-content {
+  position: absolute;
+  right: 0;
+  max-width: calc(70vw);
+  min-width: 300px;
+  width: max-content;
+  z-index: 1112;
+}
+
+.setting-closed {
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  z-index: 10;
+  border-radius: 50%;
+  transition: opacity .1s ease-out;
+  color: rgb(var(--color-white));
+
+  &:hover {
+    opacity: .5;
+  }
+}
+</style>

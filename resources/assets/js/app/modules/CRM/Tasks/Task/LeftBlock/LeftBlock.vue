@@ -66,28 +66,31 @@
         </div>
         <div v-if="task.responsibleUser.useTimer" class="col-span-2">
           <div class="w-full border-b-0">
-            <div class="flex gap-2 items-center">
-              <yo-input
-                v-mask="'##'"
-                placeholder="00"
-                v-model="taskEstimateHours"
-                @change="estimateStringOnChange"
-                :disabled="!isEditableEstimate"
-              />
-              ч.
-              <yo-input
-                v-mask="'##'"
-                placeholder="00"
-                v-model="taskEstimateMinutes"
-                @change="estimateStringOnChange"
-                class="ml-4"
-                :disabled="!isEditableEstimate"
-              />
-              мин.
-            </div>
-            <div v-if="!task.estimateString" class="error_text text-right">
-              Необходимо оценить задачу
-            </div>
+            <template v-if="isEditableEstimate">
+              <div class="flex gap-2 items-center">
+                <yo-input
+                  v-mask="'##'"
+                  placeholder="00"
+                  v-model="taskEstimateHours"
+                  @change="estimateStringOnChange"
+                />
+                ч.
+                <yo-input
+                  v-mask="'##'"
+                  placeholder="00"
+                  v-model="taskEstimateMinutes"
+                  @change="estimateStringOnChange"
+                  class="ml-4"
+                />
+                мин.
+              </div>
+              <div v-if="!task.estimateString" class="error_text text-right">
+                Необходимо оценить задачу
+              </div>
+            </template>
+            <template v-else>
+              {{ task.estimateString }}
+            </template>
           </div>
         </div>
         <div class="col-span-1 text-gray-400">Исполнитель</div>

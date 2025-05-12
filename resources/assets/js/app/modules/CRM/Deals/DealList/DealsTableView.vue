@@ -17,6 +17,11 @@
         />
       </div>
       <template v-else>
+        <!-- Статистика -->
+        <div class="text-right text-gray-400">
+          {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.preliminaryBudget) }}
+        </div>
+        <!-- Таблица -->
         <div class="overflow-x-auto px-2">
           <table class="table table-report table-agents max-md:table-adaptive sm:mt-2">
             <thead>
@@ -69,6 +74,8 @@ import {mapGetters} from "vuex";
 import _ from "lodash";
 import {integerStorage, remember} from "@/js/api/utils/storage";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
+import {priceFilter} from "@/js/api/filters/filters";
+
 
 export default {
   name: "DealsTableView",
@@ -149,6 +156,9 @@ export default {
         content: 'Назначено задач: ' + tasks.length + (newTasks.length > 0 ? ('<br/>' + 'Новых: ' + newTasks.length) : ''),
         html: true
       }
+    },
+    priceFilter(v) {
+      return priceFilter(v)
     },
     openDeal(lead) {
       this.$router.push({name: 'crm-deal', params: {id: lead.id}})

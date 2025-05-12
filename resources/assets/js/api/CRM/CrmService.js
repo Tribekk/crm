@@ -39,6 +39,12 @@ export default class CrmService {
     })
   }
 
+  static async getDealsWithCursor(filter, cursor = null, state = null) {
+    return await Server.getSerializer('crm/v1/deals/cursor', {filter, cursor, state}).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async getDeal(dealId) {
     return await Server.get(`crm/v1/deal/${dealId}`).then((response) => {
       return Promise.resolve(response.data.data);

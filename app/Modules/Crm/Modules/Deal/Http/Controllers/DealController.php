@@ -15,19 +15,19 @@ use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddCommentRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\ChangeStateRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\CreateDealRequest;
-use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealsRequest;
+use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealsCursorRequest;
+use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealsPaginatorRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DeleteAttachmentsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\UpdateDealRequest;
 use App\Modules\Crm\Modules\Deal\Http\Resources\AttachmentResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealCallCollectionResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealFullResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealMailCollectionResource;
-use App\Modules\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\RelatedDealResource;
-use App\Modules\Crm\Modules\Deal\Repository\DealListRepository;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Modules\Crm\Modules\Deal\Service\DealCallService;
 use App\Modules\Crm\Modules\Deal\Service\DealCommissionService;
+use App\Modules\Crm\Modules\Deal\Service\DealListService;
 use App\Modules\Crm\Modules\Deal\Service\DealMailService;
 use App\Modules\Crm\Modules\Deal\Service\DealService;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
@@ -41,26 +41,25 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 class DealController extends Controller
 {
     /**
-     * @param DealsRequest       $request
-     * @param DealListRepository $repository
+     * @param DealsPaginatorRequest    $request
+     * @param DealListService $service
      *
      * @return JsonResponse
      */
-    public function index(DealsRequest $request, DealListRepository $repository): JsonResponse
+    public function index(DealsPaginatorRequest $request, DealListService $service): JsonResponse
     {
-        $criteria = $request->transform();
-        $response = $repository->allByCriteria($criteria);
-        return ApiResponse::success([
-            'items' => DealResource::collection($response),
-            'perPage' => $response->perPage(),
-            'currentPage' => $response->currentPage(),
-            'total' => $response->total(),
-            'lastPage' => $response->lastPage(),
-            'stat' => [
-                'preliminaryBudget' => $repository->preliminaryBudgetSum($criteria),
-                'count' => $repository->count($criteria),
-            ],
-        ]);
+        return ApiResponse::success($service->getListWithPaginator($request->transform()));
+    }
+
+    /**
+     * @param DealsCursorRequest    $request
+     * @param DealListService $service
+     *
+     * @return JsonResponse
+     */
+    public function cursor(DealsCursorRequest $request, DealListService $service): JsonResponse
+    {
+        return ApiResponse::success($service->getListGroupByStateWithCursor($request->transform()));
     }
 
     public function show(CrmDeal $deal): JsonResponse

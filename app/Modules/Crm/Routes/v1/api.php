@@ -48,13 +48,12 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::prefix('board')->group(static function () {
         Route::prefix('{board}')->group(static function () {
             Route::get('/', [BoardController::class, 'show'])->name('crm.board.show');
-            Route::get('deals', [BoardController::class, 'getDeals'])->name('crm.board.deals');
-            Route::get('deals/stat', [BoardController::class, 'getDealsStat'])->name('crm.board.deals.stat');
         });
     });
 
     Route::prefix('deals')->group(static function () {
         Route::get('/', [DealController::class, 'index'])->name('crm.deals.index');
+        Route::get('/cursor', [DealController::class, 'cursor'])->name('crm.deals.cursor');
         Route::get('/years', [DealController::class, 'years'])->name('crm.deals.years');
     });
 

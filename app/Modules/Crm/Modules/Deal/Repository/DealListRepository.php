@@ -5,9 +5,12 @@ namespace App\Modules\Crm\Modules\Deal\Repository;
 use App\Enums\Criteria\UserCriteriaTypeEnum;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmDeal;
-use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaDto;
+use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaCursorDto;
+use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaPaginatorDto;
+use App\Modules\Crm\Modules\Deal\Dto\Criteria\Filter;
 use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Database\Eloquent\Builder;
+use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class DealListRepository extends BaseAbstract
@@ -18,56 +21,80 @@ class DealListRepository extends BaseAbstract
     }
 
     /**
-     * @param CriteriaDto $criteria
+     * @param CriteriaPaginatorDto $criteria
      *
      * @return LengthAwarePaginator
      */
-    public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator
+    public function allByCriteria(CriteriaPaginatorDto $criteria): LengthAwarePaginator
     {
         $builder = $this->getQuery()->select('*')->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
-        $this->access($builder, $criteria);
-        $this->filter($builder, $criteria);
+        $this->access($builder, $criteria->userId);
+        $this->filter($builder, $criteria->filter);
         return $builder->paginate($criteria->limit ?: PHP_INT_MAX, $criteria->page);
     }
 
     /**
-     * @param CriteriaDto $criteria
+     * @param CriteriaCursorDto $criteria
+     * @param string            $state
+     *
+     * @return CursorPaginator
+     */
+    public function allByCriteriaAnsStateCursor(CriteriaCursorDto $criteria, string $state): CursorPaginator
+    {
+        $builder = $this->getQuery()->select('*')
+            ->where('crm_deals.state', $state)
+            ->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
+        $this->access($builder, $criteria->userId);
+        $this->filter($builder, $criteria->filter);
+        return $builder->cursorPaginate($criteria->limit ?: PHP_INT_MAX);
+    }
+
+    /**
+     * @param CriteriaPaginatorDto|CriteriaCursorDto $criteria
+     * @param string|null                            $state
      *
      * @return float
      */
-    public function preliminaryBudgetSum(CriteriaDto $criteria): float
+    public function preliminaryBudgetSum(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $state = null): float
     {
         $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
-        $this->access($builder, $criteria);
-        $this->filter($builder, $criteria);
+        if (!empty($state)) {
+            $builder->where('crm_deals.state', $state);
+        }
+        $this->access($builder, $criteria->userId);
+        $this->filter($builder, $criteria->filter);
         $result = $builder->selectRaw('SUM(preliminary_budget) as preliminary_budget')->get();
         return $result[0]->preliminary_budget ?? 0;
     }
 
     /**
-     * @param CriteriaDto $criteria
+     * @param CriteriaPaginatorDto|CriteriaCursorDto $criteria
+     * @param string|null                            $state
      *
      * @return float
      */
-    public function count(CriteriaDto $criteria): float
+    public function count(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $state = null): float
     {
         $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
-        $this->access($builder, $criteria);
-        $this->filter($builder, $criteria);
+        if (!empty($state)) {
+            $builder->where('crm_deals.state', $state);
+        }
+        $this->access($builder, $criteria->userId);
+        $this->filter($builder, $criteria->filter);
         $result = $builder->selectRaw('COUNT(*) as count')->get();
         return $result[0]->count ?? 0;
     }
 
     /**
-     * @param Builder     $builder
-     * @param CriteriaDto $criteria
+     * @param Builder $builder
+     * @param string  $userId
      *
      * @return void
      */
-    private function access(Builder $builder, CriteriaDto $criteria): void
+    private function access(Builder $builder, string $userId): void
     {
         /** @var User $user */
-        $user = User::find($criteria->userId);
+        $user = User::find($userId);
         if ($user->hasPermissionTo('deal.limit.my')) {
             $builder->where('responsible_user_id', $user->id);
         }
@@ -81,153 +108,151 @@ class DealListRepository extends BaseAbstract
         }
     }
 
-    private function filter(Builder $builder, CriteriaDto $criteria): void
+    private function filter(Builder $builder, Filter $filter): void
     {
         // Строка поиска
-        if ($criteria->filter->search ?? null) {
-            $builder->where(function (Builder $query) use ($criteria) {
-                $query->whereHas('company.entity', function (Builder $query) use ($criteria) {
-                    $query->where('full_name', 'ilike', "%{$criteria->filter->search}%");
-                    $query->orWhere('short_name', 'ilike', "%{$criteria->filter->search}%");
-                    $query->orWhere('inn', 'ilike', "%{$criteria->filter->search}%");
-                    $query->orWhere('kpp', 'ilike', "%{$criteria->filter->search}%");
-                    $query->orWhere('ogrn', 'ilike', "%{$criteria->filter->search}%");
+        if ($filter->search ?? null) {
+            $builder->where(function (Builder $query) use ($filter) {
+                $query->whereHas('company.entity', function (Builder $query) use ($filter) {
+                    $query->where('full_name', 'ilike', "%{$filter->search}%");
+                    $query->orWhere('short_name', 'ilike', "%{$filter->search}%");
+                    $query->orWhere('inn', 'ilike', "%{$filter->search}%");
+                    $query->orWhere('kpp', 'ilike', "%{$filter->search}%");
+                    $query->orWhere('ogrn', 'ilike', "%{$filter->search}%");
                 });
-                $query->orWhere('crm_deals.title', 'ilike', "%{$criteria->filter->search}%");
-                $query->orWhereRaw('crm_deals.id::text = ?', $criteria->filter->search);
-                $query->orWhereRaw('crm_deals.company_id::text = ?', $criteria->filter->search);
+                $query->orWhere('crm_deals.title', 'ilike', "%{$filter->search}%");
+                $query->orWhereRaw('crm_deals.id::text = ?', $filter->search);
+                $query->orWhereRaw('crm_deals.company_id::text = ?', $filter->search);
             });
         }
         // Менеджер по сделке
-        if ($criteria->filter->managers && $criteria->filter->managers->type === UserCriteriaTypeEnum::MY) {
-            $builder->where('crm_deals.manager_user_id', $criteria->userId);
-        } elseif ($criteria->filter->managers && $criteria->filter->managers->type === UserCriteriaTypeEnum::LIST) {
-            $builder->whereIn('crm_deals.manager_user_id', $criteria->filter->managers->selected);
+        if ($filter->managers && $filter->managers->type !== UserCriteriaTypeEnum::ALL) {
+            $builder->whereIn('crm_deals.manager_user_id', $filter->managers->selected);
         }
         // Дата создания
-        if ($criteria->filter->createdAt && $criteria->filter->createdAt->hasFrom()) {
-            $builder->whereDate('crm_deals.created_at', '>=', $criteria->filter->createdAt->from);
+        if ($filter->createdAt && $filter->createdAt->hasFrom()) {
+            $builder->whereDate('crm_deals.created_at', '>=', $filter->createdAt->from);
         }
-        if ($criteria->filter->createdAt && $criteria->filter->createdAt->hasTo()) {
-            $builder->whereDate('crm_deals.created_at', '<=', $criteria->filter->createdAt->to);
+        if ($filter->createdAt && $filter->createdAt->hasTo()) {
+            $builder->whereDate('crm_deals.created_at', '<=', $filter->createdAt->to);
         }
         // Наименование сделки
-        if (!empty($criteria->filter->title)) {
-            $builder->where('crm_deals.title', 'ilike', "%{$criteria->filter->title}%");
+        if (!empty($filter->title)) {
+            $builder->where('crm_deals.title', 'ilike', "%{$filter->title}%");
         }
         // Доска
-        if (!empty($criteria->filter->board)) {
-            $builder->where('crm_deals.board_id', $criteria->filter->board);
+        if (!empty($filter->board)) {
+            $builder->where('crm_deals.board_id', $filter->board);
         }
         // Статус
-        if (!empty($criteria->filter->states)) {
-            $builder->whereIn('crm_deals.state', $criteria->filter->states);
+        if (!empty($filter->states)) {
+            $builder->whereIn('crm_deals.state', $filter->states);
         }
-        if (!empty($criteria->filter->statesNot)) {
-            $builder->whereNotIn('crm_deals.state', $criteria->filter->statesNot);
+        if (!empty($filter->statesNot)) {
+            $builder->whereNotIn('crm_deals.state', $filter->statesNot);
         }
         // Отдел
-        if (!empty($criteria->filter->departments)) {
-            $builder->whereIn('crm_deals.department_id', $criteria->filter->departments);
+        if (!empty($filter->departments)) {
+            $builder->whereIn('crm_deals.department_id', $filter->departments);
         }
         // Тип клиента
-        if (!empty($criteria->filter->clientTypes)) {
-            $builder->whereIn('crm_deals.client_type', $criteria->filter->clientTypes);
+        if (!empty($filter->clientTypes)) {
+            $builder->whereIn('crm_deals.client_type', $filter->clientTypes);
         }
         // Продукт
-        if (!empty($criteria->filter->productTypes)) {
-            $builder->whereIn('crm_deals.product_type', $criteria->filter->productTypes);
+        if (!empty($filter->productTypes)) {
+            $builder->whereIn('crm_deals.product_type', $filter->productTypes);
         }
         // Источник
-        if (!empty($criteria->filter->sourceTypes)) {
-            $builder->whereIn('crm_deals.source_type', $criteria->filter->sourceTypes);
+        if (!empty($filter->sourceTypes)) {
+            $builder->whereIn('crm_deals.source_type', $filter->sourceTypes);
         }
         // Канал источника
-        if (!empty($criteria->filter->sourceChannels)) {
-            $builder->whereIn('crm_deals.source_channel', $criteria->filter->sourceChannels);
+        if (!empty($filter->sourceChannels)) {
+            $builder->whereIn('crm_deals.source_channel', $filter->sourceChannels);
         }
         // Сумма (сумма БГ + сумма кредита)
-        if ($criteria->filter->sum && $criteria->filter->sum->hasFrom()) {
-            $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) > ?', [$criteria->filter->sum->from]);
+        if ($filter->sum && $filter->sum->hasFrom()) {
+            $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) > ?', [$filter->sum->from]);
         }
-        if ($criteria->filter->sum && $criteria->filter->sum->hasTo()) {
-            $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) <= ?', [$criteria->filter->sum->to]);
+        if ($filter->sum && $filter->sum->hasTo()) {
+            $builder->whereRaw('(crm_deals.exec_sum::float + crm_deals.credit_sum::float) <= ?', [$filter->sum->to]);
         }
         // Дата оплаты
-        if ($criteria->filter->paidFor && $criteria->filter->paidFor->hasFrom()) {
-            $builder->whereDate('crm_deals.paid_for', '>=', $criteria->filter->paidFor->from);
+        if ($filter->paidFor && $filter->paidFor->hasFrom()) {
+            $builder->whereDate('crm_deals.paid_for', '>=', $filter->paidFor->from);
         }
-        if ($criteria->filter->paidFor && $criteria->filter->paidFor->hasTo()) {
-            $builder->whereDate('crm_deals.paid_for', '<=', $criteria->filter->paidFor->to);
+        if ($filter->paidFor && $filter->paidFor->hasTo()) {
+            $builder->whereDate('crm_deals.paid_for', '<=', $filter->paidFor->to);
         }
         // Фильтр по компании
-        if ($criteria->filter->hasCompanyCriteria()) {
-            $builder->whereHas('company.entity', function (Builder $query) use ($criteria) {
-                if (!empty($criteria->filter->companyInn)) {
-                    $query->where('inn', $criteria->filter->companyInn);
+        if ($filter->hasCompanyCriteria()) {
+            $builder->whereHas('company.entity', function (Builder $query) use ($filter) {
+                if (!empty($filter->companyInn)) {
+                    $query->where('inn', $filter->companyInn);
                 }
-                if (!empty($criteria->filter->companyOgrn)) {
-                    $query->where('ogrn', $criteria->filter->companyOgrn);
+                if (!empty($filter->companyOgrn)) {
+                    $query->where('ogrn', $filter->companyOgrn);
                 }
-                if (!empty($criteria->filter->companyName)) {
-                    $query->where('full_name', 'ilike', "%{$criteria->filter->companyName}%");
-                    $query->orWhere('short_name', 'ilike', "%{$criteria->filter->companyName}%");
+                if (!empty($filter->companyName)) {
+                    $query->where('full_name', 'ilike', "%{$filter->companyName}%");
+                    $query->orWhere('short_name', 'ilike', "%{$filter->companyName}%");
                 }
             });
         }
         // Фильтр по комиссии
-        if ($criteria->filter->hasCommissionCriteria()) {
-            $builder->whereHas('commission', function (Builder $query) use ($criteria) {
+        if ($filter->hasCommissionCriteria()) {
+            $builder->whereHas('commission', function (Builder $query) use ($filter) {
                 // Оплачен ли ананас
-                if (count($criteria->filter->isBudgetPaidFor ?? []) === 1) {
-                    if (in_array(true, $criteria->filter->isBudgetPaidFor ?? [])) {
+                if (count($filter->isBudgetPaidFor ?? []) === 1) {
+                    if (in_array(true, $filter->isBudgetPaidFor ?? [])) {
                         $query->whereNotNull('budget_paid_for');
-                    } elseif (in_array(false, $criteria->filter->isBudgetPaidFor ?? [])) {
+                    } elseif (in_array(false, $filter->isBudgetPaidFor ?? [])) {
                         $query->whereNull('budget_paid_for');
                     }
                 }
                 // Дата оплаты ананаса
-                if ($criteria->filter->budgetPaidFor && $criteria->filter->budgetPaidFor->hasFrom()) {
-                    $query->whereDate('budget_paid_for', '>=', $criteria->filter->budgetPaidFor->from);
+                if ($filter->budgetPaidFor && $filter->budgetPaidFor->hasFrom()) {
+                    $query->whereDate('budget_paid_for', '>=', $filter->budgetPaidFor->from);
                 }
-                if ($criteria->filter->budgetPaidFor && $criteria->filter->budgetPaidFor->hasTo()) {
-                    $query->whereDate('budget_paid_for', '<=', $criteria->filter->budgetPaidFor->to);
+                if ($filter->budgetPaidFor && $filter->budgetPaidFor->hasTo()) {
+                    $query->whereDate('budget_paid_for', '<=', $filter->budgetPaidFor->to);
                 }
                 // Бюджет компании
-                if ($criteria->filter->budgetCompany && $criteria->filter->budgetCompany->hasFrom()) {
-                    $query->where('budget_company', '>=', $criteria->filter->budgetCompany->from);
+                if ($filter->budgetCompany && $filter->budgetCompany->hasFrom()) {
+                    $query->where('budget_company', '>=', $filter->budgetCompany->from);
                 }
-                if ($criteria->filter->budgetCompany && $criteria->filter->budgetCompany->hasTo()) {
-                    $query->where('budget_company', '<=', $criteria->filter->budgetCompany->to);
+                if ($filter->budgetCompany && $filter->budgetCompany->hasTo()) {
+                    $query->where('budget_company', '<=', $filter->budgetCompany->to);
                 }
             });
         }
         // Фильтр по задачам
-        if ($criteria->filter->hasTasksCriteria()) {
-            $builder->whereHas('tasks', function (Builder $query) use ($criteria) {
-                if ($criteria->filter->tasksClosedAt && $criteria->filter->tasksClosedAt->hasFrom()) {
-                    $query->whereDate('finish_date', '>=', $criteria->filter->tasksClosedAt->from);
+        if ($filter->hasTasksCriteria()) {
+            $builder->whereHas('tasks', function (Builder $query) use ($filter) {
+                if ($filter->tasksClosedAt && $filter->tasksClosedAt->hasFrom()) {
+                    $query->whereDate('finish_date', '>=', $filter->tasksClosedAt->from);
                 }
-                if ($criteria->filter->tasksClosedAt && $criteria->filter->tasksClosedAt->hasTo()) {
-                    $query->whereDate('finish_date', '<=', $criteria->filter->tasksClosedAt->to);
+                if ($filter->tasksClosedAt && $filter->tasksClosedAt->hasTo()) {
+                    $query->whereDate('finish_date', '<=', $filter->tasksClosedAt->to);
                 }
-                if ($criteria->filter->tasksCreatedAt && $criteria->filter->tasksCreatedAt->hasFrom()) {
-                    $query->whereDate('created_at', '>=', $criteria->filter->tasksCreatedAt->from);
+                if ($filter->tasksCreatedAt && $filter->tasksCreatedAt->hasFrom()) {
+                    $query->whereDate('created_at', '>=', $filter->tasksCreatedAt->from);
                 }
-                if ($criteria->filter->tasksCreatedAt && $criteria->filter->tasksCreatedAt->hasTo()) {
-                    $query->whereDate('created_at', '<=', $criteria->filter->tasksCreatedAt->to);
+                if ($filter->tasksCreatedAt && $filter->tasksCreatedAt->hasTo()) {
+                    $query->whereDate('created_at', '<=', $filter->tasksCreatedAt->to);
                 }
-                if (!empty($criteria->filter->tasksAuthor)) {
-                    $query->whereIn('author_id', $criteria->filter->tasksAuthor);
+                if (!empty($filter->tasksAuthor)) {
+                    $query->whereIn('author_id', $filter->tasksAuthor);
                 }
-                if (!empty($criteria->filter->tasksResponsible)) {
-                    $query->whereIn('responsible_id', $criteria->filter->tasksResponsible);
+                if (!empty($filter->tasksResponsible)) {
+                    $query->whereIn('responsible_id', $filter->tasksResponsible);
                 }
-                if (!empty($criteria->filter->tasksCurator)) {
-                    $query->whereIn('responsible_curator_id', $criteria->filter->tasksCurator);
+                if (!empty($filter->tasksCurator)) {
+                    $query->whereIn('responsible_curator_id', $filter->tasksCurator);
                 }
-                if (!empty($criteria->filter->tasksStatuses)) {
-                    $query->whereIn('status', $criteria->filter->tasksStatuses);
+                if (!empty($filter->tasksStatuses)) {
+                    $query->whereIn('status', $filter->tasksStatuses);
                 }
             });
         }

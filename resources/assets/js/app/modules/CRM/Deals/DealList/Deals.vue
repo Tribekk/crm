@@ -17,6 +17,15 @@
     <deals-filter ref="dealsFilter" @change="filterOnChange"/>
     <!-- Список -->
     <deals-table-view
+      v-if="viewType === 'table'"
+      :columns="columns"
+      :filter="filter"
+      @add="$emit('add')"
+      @clear="$refs.dealsFilter.clear()"
+    />
+    <!-- Канбан -->
+    <deals-kanban-view
+      v-if="viewType === 'kanban'"
       :columns="columns"
       :filter="filter"
       @add="$emit('add')"
@@ -29,10 +38,12 @@
 import DealsFilter from "@app/modules/CRM/Deals/DealList/DealsFilter.vue";
 import DealListSettings from "@app/modules/CRM/Deals/DealList/DealsListSettings.vue";
 import DealsTableView from "@app/modules/CRM/Deals/DealList/DealsTableView.vue";
+import DealsKanbanView from "@app/modules/CRM/Deals/DealList/DealsKanbanView.vue";
 
 export default {
   name: "Deals",
   components: {
+    DealsKanbanView,
     DealsTableView,
     DealListSettings,
     DealsFilter,
@@ -41,6 +52,7 @@ export default {
     return {
       filter: {},
       columns: [],
+      viewType: null,
     }
   },
   methods: {
@@ -55,6 +67,7 @@ export default {
     },
     viewOnChange(value) {
       this.columns = value.columns
+      this.viewType = value.viewType
     },
   },
 }

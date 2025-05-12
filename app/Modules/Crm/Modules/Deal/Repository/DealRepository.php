@@ -43,27 +43,6 @@ class DealRepository extends BaseAbstract
     }
 
     /**
-     * @param string   $status
-     * @param array    $filter
-     * @param int|null $limit
-     *
-     * @return CursorPaginator
-     */
-    public function getAllWithRelationsByStatus(
-        string $status,
-        array $filter = [],
-        int|null $limit = 10
-    ): CursorPaginator
-    {
-        $builder = $this->getAllWithRelationsBuilder()
-            ->select('crm_deals.*')
-            ->where('crm_deals.state', $status);
-        $this->access($builder, $filter);
-        $this->filter($builder, $filter);
-        return $builder->cursorPaginate($limit);
-    }
-
-    /**
      * @param string $boardId
      * @param array  $filter
      *

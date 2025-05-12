@@ -6,16 +6,12 @@ namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal;
 
 use App\Core\Http\Requests\TransformableRequest;
 use App\Models\User;
-use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaDto;
+use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaPaginatorDto;
 
 /**
- * Class DealsRequest
  *
- * @property-read int        $page
- * @property-read int        $limit
- * @property-read array|null $filter
  */
-class DealsRequest extends TransformableRequest
+abstract class AbstractDealsRequest extends TransformableRequest
 {
     /**
      * @return bool
@@ -33,6 +29,8 @@ class DealsRequest extends TransformableRequest
         return [
             'page' => 'sometimes|numeric',
             'limit' => 'sometimes|numeric',
+            'cursor' => 'nullable|string',
+            'state' => 'nullable|string',
             'filter' => 'sometimes|array',
             'filter.board' => 'nullable|string',
             'filter.search' => 'nullable|string',
@@ -73,11 +71,6 @@ class DealsRequest extends TransformableRequest
         ];
     }
 
-    public function getTransformerClass(): string
-    {
-        return CriteriaDto::class;
-    }
-
     /**
      * Prepare inputs for validation.
      *
@@ -91,4 +84,6 @@ class DealsRequest extends TransformableRequest
             'userId' => $user->id,
         ]);
     }
+
+    abstract public function getTransformerClass(): string;
 }

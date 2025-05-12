@@ -16,6 +16,7 @@ use App\Modules\Crm\Modules\Company\Service\CustomerService;
 use App\Modules\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
 use App\Modules\Crm\Modules\Deal\Dto\AddAttachmentsFromCloud\AddAttachmentsDto as AddAttachmentsFromCloudDto;
 use App\Modules\Crm\Modules\Deal\Dto\ChangeStateDto;
+use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaPaginatorDto;
 use App\Modules\Crm\Modules\Deal\Dto\DeleteAttachmentsDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Modules\Crm\Modules\Deal\Events\DealCommissionUpdated;
@@ -41,37 +42,6 @@ readonly class DealService
         private DealStorage        $storage,
     )
     {
-    }
-
-    /**
-     * @param CrmBoard   $board
-     * @param array|null $filter
-     *
-     * @return Collection
-     */
-    public function getDealsGroupByStatuses(
-        CrmBoard $board,
-        array|null $filter,
-        string|null $state
-    ): Collection
-    {
-        /** @var ActiveClientState|InactiveClientState $enum */
-        $enum = $board->getStatusesEnum();
-        $statuses = collect($enum::cases());
-        if (!empty($state)) {
-            $statuses = $statuses->filter(fn($status) => $status->value === $state);
-        }
-        return collect($statuses)->map(function (ActiveClientState|InactiveClientState $status) use ($filter) {
-            $deals = $this->dealRepository->getAllWithRelationsByStatus($status->value, $filter);
-            return [
-                'state' => [
-                    'id' => $status->value,
-                    'title' => $status->getTitle(),
-                    'color' => $status->getColor()
-                ],
-                'deals' => $deals,
-            ];
-        })->keyBy('state.id');
     }
 
     public function getDealsStat(CrmBoard $board, array|null $filter): CrmDeal

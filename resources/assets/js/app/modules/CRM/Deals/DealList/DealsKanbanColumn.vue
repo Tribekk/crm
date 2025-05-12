@@ -12,11 +12,11 @@
       class="box deal-box p-3 mb-2 text-sm"
       @click="openDeal(deal)"
     >
-      <div class="mt-2 flex items-center" v-for="column in columns">
+      <div class="mt-2 flex items-center gap-1" v-for="column in columns">
         <small v-if="column.style?.showLabel ?? true" class="text-gray-400">
           {{ column.label }}
         </small>
-        <small class="ml-1" :class="column.style?.class ?? ''">
+        <small :class="column.style?.class ?? ''">
           <span v-if="!!column.map" v-html="column.map(deal)"/>
           <span v-else></span>
         </small>

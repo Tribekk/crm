@@ -12,46 +12,14 @@
       class="box deal-box p-3 mb-2 text-sm"
       @click="openDeal(deal)"
     >
-      <div class="flex text-gray-600 justify-space-between">
-        <div class="font-light flex items-center">
-          {{ deal.title }}
-        </div>
-        <div v-if="taskCount(deal)">
-          <div v-tooltip="taskTooltip(deal)" :class="taskStyle(deal)" class="badge badge-circle cursor-pointer">
-            {{ taskCount(deal) }}
-          </div>
-        </div>
-      </div>
-      <div class="mt-2 flex gap-1">
-        <div v-for="(tag, i) in deal.tags" :key="i" class="badge badge-info">
-          {{ tag }}
-        </div>
-      </div>
-      <div class="mt-2">
-        <i class="pi pi-building mr-1 inline-block vertical-align-middle"/>
-        <span>{{ (deal.company?.entity?.fullName ?? '') }}</span>
-      </div>
-      <div class="mt-2">
-        <small class="text-gray-400">ИНН</small>
-        <small class="ml-1">{{ (deal.company?.entity?.inn ?? '') }}</small>
-      </div>
-      <div class="mt-2">
-        <small class="text-gray-400">ОГРН</small>
-        <small class="ml-1">{{ (deal.company?.entity?.ogrn ?? '') }}</small>
-      </div>
-      <div class="mt-4">
-        <i class="pi pi-user mr-1 inline-block vertical-align-middle"/>
-        <span>{{ deal.responsibleUser.fio }}</span>
-      </div>
-      <div class="mt-2">
-        <small class="text-gray-400">EMAIL</small>
-        <a :href="`mailto:${deal.responsibleUser.email}`" class="text-black text-underline">
-          <small class="ml-1">{{ deal.responsibleUser.email }}</small>
-        </a>
-      </div>
-      <div class="mt-4">
-        <i class="pi pi-money-bill mr-1 inline-block vertical-align-middle"/>
-        {{ priceFilter(deal.execSum) }}
+      <div class="mt-2 flex items-center" v-for="column in columns">
+        <small v-if="column.style?.showLabel ?? true" class="text-gray-400">
+          {{ column.label }}
+        </small>
+        <small class="ml-1" :class="column.style?.class ?? ''">
+          <span v-if="!!column.map" v-html="column.map(deal)"/>
+          <span v-else></span>
+        </small>
       </div>
     </div>
   </div>
@@ -67,7 +35,11 @@ export default {
     value: {
       required: true,
       type: Object,
-    }
+    },
+    columns: {
+      type: Array,
+      default: () => []
+    },
   },
   computed: {
     ...mapGetters({
@@ -186,10 +158,8 @@ export default {
 .deal-box {
   transition: all .1s ease-in-out;
   cursor: pointer;
-
   &:hover {
-    transform: translate(0, 1px);
-    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.1);
   }
 }
 

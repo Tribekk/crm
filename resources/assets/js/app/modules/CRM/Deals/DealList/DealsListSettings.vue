@@ -28,7 +28,8 @@
           <div class="py-3 w-full">
             <draggable v-model="columns" @end="columnsOnChange">
               <transition-group class="flex gap-2 items-center flex-wrap">
-                <div v-for="(element, i) in columns" :key="element.value" class="draggable-item draggable-item-primary flex items-center gap-2">
+                <div v-for="(element, i) in columns" :key="element.value"
+                     class="draggable-item draggable-item-primary flex items-center gap-2">
                   <div>{{ element.label }}</div>
                   <i class="pi pi-times text-sm" v-tooltip="'Скрыть данные'" @click="remove(i)"></i>
                 </div>
@@ -78,7 +79,12 @@ export default {
         {label: 'Ответственный по сделке', value: 'responsibleFio'},
       ],
       availableColumns: {
-        title: {label: 'Наименование сделки', value: 'title', map: deal => deal.title},
+        title: {
+          label: 'Наименование сделки', value: 'title', map: deal => deal.title, style: {
+            showLabel: false,
+            class: 'text-gray-600 text-base',
+          }
+        },
         createdAt: {
           label: 'Дата и время',
           value: 'createdAt',
@@ -105,8 +111,8 @@ export default {
         productType: {label: 'Вид БГ', value: 'productType', map: deal => deal.productTypeTitle},
         sourceType: {label: 'Источник', value: 'sourceType', map: deal => deal.sourceTypeTitle},
         sourceChannel: {label: 'Канал источника', value: 'sourceChannel', map: deal => deal.sourceChannelTitle},
-        managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager?.fio ?? '' },
-        managerDepartment: {label: 'Отдел', value: 'managerDepartment', map: deal => deal.managerDepartment ?? '' },
+        managerFio: {label: 'Менеджер', value: 'managerFio', map: deal => deal.manager?.fio ?? ''},
+        managerDepartment: {label: 'Отдел', value: 'managerDepartment', map: deal => deal.managerDepartment ?? ''},
         hasBeenInAnalytics: {
           label: 'Была в отделе аналитики',
           value: 'hasBeenInAnalytics',
@@ -118,15 +124,23 @@ export default {
           value: 'entityFullName',
           map: deal => deal.company?.entity?.fullName ?? null
         },
-        entityInn: {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company?.entity?.inn ?? null },
-        entityOgrn: {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company?.entity?.ogrn ?? null },
-        entityEmail: {label: 'Email организации', value: 'entityEmail', map: deal => deal.company?.entity?.contactEmail ?? null },
+        entityInn: {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company?.entity?.inn ?? null},
+        entityOgrn: {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company?.entity?.ogrn ?? null},
+        entityEmail: {
+          label: 'Email организации',
+          value: 'entityEmail',
+          map: deal => deal.company?.entity?.contactEmail ?? null
+        },
         entityPhone: {
           label: 'Телефон организации',
           value: 'entityPhone',
           map: deal => deal.company?.entity?.contactPhone ?? null
         },
-        entitySite: {label: 'Сайт организации', value: 'entitySite', map: deal => deal.company?.entity?.contactSite ?? null },
+        entitySite: {
+          label: 'Сайт организации',
+          value: 'entitySite',
+          map: deal => deal.company?.entity?.contactSite ?? null
+        },
         entityContactFio: {
           label: 'ФИО контактного лица',
           value: 'entityContactFio',

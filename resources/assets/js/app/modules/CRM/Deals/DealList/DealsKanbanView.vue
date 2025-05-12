@@ -28,6 +28,7 @@
               v-for="dealsByState in deals"
               :key="dealsByState.state.id"
               :value="dealsByState"
+              :columns="columns"
               @openDeal="openDeal"
               @scroll="scroll"
             />

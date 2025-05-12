@@ -14,8 +14,11 @@
         <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
           <yo-input v-model="contact.fio" :disabled="!isEditable || !!contact.removable"/>
         </div>
-        <div class="col-span-1 text-gray-400" :class="{'opacity-25':!!contact.removable}">
+        <div class="col-span-1 text-gray-400 flex items-center gap-2" :class="{'opacity-25':!!contact.removable}">
           Телефон
+          <a v-if="!!contact.phone" :href="whatsapp(contact.phone)" target="_blank">
+            <i class="pi pi-whatsapp cursor-pointer"/>
+          </a>
         </div>
         <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
           <phone-input v-model="contact.phone" :disabled="!isEditable || !!contact.removable"/>
@@ -27,7 +30,8 @@
           <yo-input v-model="contact.email" type="email" :disabled="!isEditable|| !!contact.removable"/>
         </div>
         <div v-if="isEditable" class="col-span-3 text-right text-sm">
-          <button v-if="!!contact.removable" class="btn-light text-warning cursor-pointer" @click="restoreContact(index)">
+          <button v-if="!!contact.removable" class="btn-light text-warning cursor-pointer"
+                  @click="restoreContact(index)">
             восстановить контакт
           </button>
           <button v-else class="btn-light text-danger cursor-pointer" @click="deleteContact(index)">
@@ -40,6 +44,7 @@
 </template>
 <script>
 import {mapGetters, mapMutations} from "vuex";
+import {numberFilter, whatsapp} from "@/js/api/filters/filters";
 
 export default {
   name: "CompanyContactsSection",
@@ -52,6 +57,8 @@ export default {
     },
   },
   methods: {
+    whatsapp,
+    numberFilter,
     ...mapMutations({
       addContactFromBlueprint: 'deal/addContactFromBlueprint',
       deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',

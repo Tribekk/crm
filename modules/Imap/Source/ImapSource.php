@@ -77,7 +77,10 @@ class ImapSource
             $this->client = $this->client->connect();
         } catch (AuthFailedException|ConnectionFailedException|ImapBadRequestException|ImapServerErrorException|ResponseException|RuntimeException $e) {
             Log::error('IMAP OPEN ERROR: ' . $e->getMessage() . PHP_EOL, [
-                'trace' => $e
+                'host' => $host,
+                'port' => $port,
+                'username' => $username,
+                'password' => $password,
             ]);
             return false;
         }

@@ -17,4 +17,15 @@ use Illuminate\Database\Eloquent\Model;
 class Position extends Model
 {
     use HasUuids;
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'title',
+        'is_manager',
+        'is_analyst',
+        'is_curator',
+        'is_analyst_bo',
+        'is_curator_bo',
+    ];
 }

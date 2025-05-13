@@ -181,6 +181,10 @@ readonly class StateManager
             TaskStatusLogService::start($task, $userId, $status);
         } elseif ($task->status === TaskStatus::VERIFIED) {
             TaskStatusLogService::finish($task, $task->status);
+            if ($status === TaskStatus::PAUSED) {
+                TaskStatusLogService::finish($task, TaskStatus::EXECUTING);
+                TaskStatusLogService::start($task, $userId, TaskStatus::PAUSED);
+            }
         } else {
             if (!TaskStatusLogService::toggle($task, $userId, $status, $task->status)) {
                 Log::channel('task-actions')

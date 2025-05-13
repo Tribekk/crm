@@ -120,6 +120,7 @@ class DealProfileType extends AbstractEnum {
   static FKC = new DealProfileType('FKC', 'ФКЦ')
   static GB = new DealProfileType('GB', 'ГБ')
   static RALNIKOVA = new DealProfileType('RALNIKOVA', 'ИП Ральникова')
+  static BBR = new DealProfileType('BBR', 'ББР')
 }
 
 class DealAgentPaymentStatus extends AbstractEnum {

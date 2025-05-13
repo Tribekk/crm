@@ -11,6 +11,7 @@ return new class extends Migration {
      */
     public function up(): void
     {
+        ini_set('memory_limit', '1024M');
         Schema::table('crm_companies', function (Blueprint $table) {
             $table->string('source_type')->nullable()->comment('Источник');
             $table->string('source_channel')->nullable()->comment('Канал источника');

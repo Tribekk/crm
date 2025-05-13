@@ -4,7 +4,6 @@ use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Service\TimeSpent\TaskTimeSpentService;
 use Illuminate\Contracts\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Migrations\Migration;
 
 return new class extends Migration {

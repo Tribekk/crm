@@ -43,10 +43,10 @@ class AuthUserResources extends JsonResource
             'isBlocked' => $this->is_blocked,
             'departmentId' => $this->department_id,
             'departmentName' => $this->department->title ?? '',
-            'position' => [
+            'position' => $this->position ? [
                 'title' => $this->position,
                 'isCurator' => ($this->position->is_curator || $this->position->is_curator_bo)
-            ],
+            ] : null,
             'widgets' => $this->widgets->filter(fn (User\UserWidget $widget) => WidgetEnum::tryFrom($widget->widget))
                 ->map(fn(User\UserWidget $widget) => [
                     'name' => $widget->widget,

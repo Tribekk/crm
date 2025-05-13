@@ -46,12 +46,11 @@ import _ from "lodash";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
 import ApiUserService from "@/js/api/UserService";
 import TaskService from "@/js/api/Tasks/TaskService";
-import DealsColumn from "@app/modules/CRM/Board/DealsColumn.vue";
 import TasksColumn from "@app/modules/CRM/Tasks/Pages/Dashboard/TasksColumn.vue";
 
 export default {
   name: "Dashboard",
-  components: {TasksColumn, DealsColumn, TableManagement, TaskFilter, TaskStatusBadge},
+  components: {TasksColumn, TableManagement, TaskFilter, TaskStatusBadge},
   filters: {
     priceFilter,
     dateTimeFilter,

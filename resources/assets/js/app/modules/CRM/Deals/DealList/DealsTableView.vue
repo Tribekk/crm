@@ -19,7 +19,7 @@
       <template v-else>
         <!-- Статистика -->
         <div class="text-right text-gray-400">
-          {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.preliminaryBudget) }}
+          {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.budgetCompany) }}
         </div>
         <!-- Таблица -->
         <div class="overflow-x-auto px-2">
@@ -99,6 +99,7 @@ export default {
     return {
       deals: [],
       stat: {
+        budgetCompany: 0,
         preliminaryBudget: 0,
         count: 0,
       },

@@ -50,6 +50,8 @@ class DealListRepository extends BaseAbstract
     }
 
     /**
+     * Сумма по полю "планируемый бюджет"
+     *
      * @param CriteriaPaginatorDto|CriteriaCursorDto $criteria
      * @param string|null                            $state
      *
@@ -65,6 +67,27 @@ class DealListRepository extends BaseAbstract
         $this->filter($builder, $criteria->filter);
         $result = $builder->selectRaw('SUM(preliminary_budget) as preliminary_budget')->get();
         return $result[0]->preliminary_budget ?? 0;
+    }
+
+    /**
+     * Сумма по полю "Бюджет на компанию"
+     *
+     * @param CriteriaPaginatorDto|CriteriaCursorDto $criteria
+     * @param string|null                            $state
+     *
+     * @return float
+     */
+    public function budgetCompanySum(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $state = null): float
+    {
+        $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
+        if (!empty($state)) {
+            $builder->where('crm_deals.state', $state);
+        }
+        $builder->join('crm_deal_commissions','crm_deal_commissions.deal_id', '=', 'crm_deals.id');
+        $this->access($builder, $criteria->userId);
+        $this->filter($builder, $criteria->filter);
+        $result = $builder->selectRaw('SUM(crm_deal_commissions.budget_company) as budget_company')->get();
+        return $result[0]->budget_company ?? 0;
     }
 
     /**

@@ -85,6 +85,7 @@ readonly class DealListService
     {
         return [
             'preliminaryBudget' => $this->repository->preliminaryBudgetSum($criteria, $state),
+            'budgetCompany' => $this->repository->budgetCompanySum($criteria, $state),
             'count' => $this->repository->count($criteria, $state),
         ];
     }

@@ -3,7 +3,7 @@
     <div :class="`leads-column-head__${value.state.color}`" class="leads-column-head">
       {{ value.state.title }}
       <div class="text-gray-500 font-light text-sm">
-        {{ priceFilter(value.stat.count) }} сделок на {{ priceFilter(value.stat.preliminaryBudget) }}
+        {{ priceFilter(value.stat.count) }} сделок на {{ priceFilter(value.stat.budgetCompany) }}
       </div>
     </div>
     <div

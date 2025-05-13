@@ -20,7 +20,7 @@
         <div class="overflow-x-auto px-2">
           <!-- Статистика -->
           <div class="text-right text-gray-400">
-            {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.preliminaryBudget) }}
+            {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.budgetCompany) }}
           </div>
           <!-- Канбан -->
           <div class="flex gap-8 scroll-top">
@@ -46,12 +46,10 @@ import _ from "lodash";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {priceFilter} from "@/js/api/filters/filters";
 import DealsKanbanColumn from "@app/modules/CRM/Deals/DealList/DealsKanbanColumn.vue";
-import DealsColumn from "@app/modules/CRM/Board/DealsColumn.vue";
 
 export default {
   name: "DealsKanbanView",
   components: {
-    DealsColumn,
     DealsKanbanColumn,
     LineLoader,
   },
@@ -70,6 +68,7 @@ export default {
     return {
       deals: {},
       stat: {
+        budgetCompany: 0,
         preliminaryBudget: 0,
         count: 0,
       },

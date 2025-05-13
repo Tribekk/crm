@@ -189,7 +189,7 @@ readonly class StateManager
             if (!TaskStatusLogService::toggle($task, $userId, $status, $task->status)) {
                 Log::channel('task-actions')
                     ->error('Не удалось найти время установки статуса "' . $task->status->getTitle() . '": ' . $task->id);
-                throw new UnacceptableStatusException('Не удалось найти время установки статуса "' . $task->status->getTitle() . '"');
+                // throw new UnacceptableStatusException('Не удалось найти время установки статуса "' . $task->status->getTitle() . '"');
             }
         }
     }

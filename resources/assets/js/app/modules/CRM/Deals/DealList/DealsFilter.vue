@@ -294,7 +294,7 @@ export default {
         createdAt: {
           value: {
             from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
-            to: moment(new Date()).endOf('month').add(1, 'd').format('YYYY-MM-DD'),
+            to: moment(new Date()).endOf('month').format('YYYY-MM-DD'),
           },
           type: 'DateRange'
         },
@@ -345,7 +345,6 @@ export default {
       forget('crm.deals.filter')
       if (this.hasQuery) {
         this.$router.push({name: 'crm-deals'})
-        return
       }
       this.setFilterByStorage()
       this.filterOnChange()

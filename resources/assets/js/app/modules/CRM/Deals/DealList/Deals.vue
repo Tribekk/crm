@@ -17,6 +17,7 @@
     <deals-filter ref="dealsFilter" @change="filterOnChange"/>
     <!-- Список -->
     <deals-table-view
+      ref="dealsTableView"
       v-if="viewType === 'table'"
       :columns="columns"
       :filter="filter"
@@ -25,6 +26,7 @@
     />
     <!-- Канбан -->
     <deals-kanban-view
+      ref="dealsKanbanView"
       v-if="viewType === 'kanban'"
       :columns="columns"
       :filter="filter"

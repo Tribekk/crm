@@ -34,6 +34,7 @@ class PermissionsSeeder extends Seeder
             // Сделки
             ['data' => ['name' => 'deal.read', 'section' => 'Сделки'], 'hasAdmin' => true],
             ['data' => ['name' => 'deal.write', 'section' => 'Сделки'], 'hasAdmin' => true],
+            ['data' => ['name' => 'deal.delete', 'section' => 'Сделки'], 'hasAdmin' => true],
             ['data' => ['name' => 'deal.write.commission.budget', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.write.paid_for', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.limit.my', 'section' => 'Сделки']],

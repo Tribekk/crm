@@ -87,7 +87,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 Route::put('document/{document}', [DealAccountingDocumentController::class, 'generateByDocument'])->name('generate')->middleware(['permissions:deal.write']);
                 Route::delete('{document}', [DealAccountingDocumentController::class, 'delete'])->name('delete')->middleware(['permissions:deal.write']);
             });
-            Route::delete('/', [DealController::class, 'deleteDeal'])->name('destroy');
+            Route::delete('/', [DealController::class, 'deleteDeal'])->name('destroy')->middleware(['permissions:deal.delete']);
             Route::patch('/', [DealController::class, 'updateDeal'])->name('update')->middleware(['permissions:deal.write']);
             Route::get('bids', [DealBidController::class, 'get'])->name('bids.get');
             Route::post('bids', [DealBidController::class, 'create'])->name('bids.create')->middleware(['permissions:deal.write']);

@@ -17,7 +17,7 @@
             <div class="text-xl flex items-center gap-2">
               {{ deal.title ?? 'Новая сделка' }}
               <i
-                v-if="deal.id && isEditable"
+                v-if="deal.id && isRemoveable"
                 @click="deleteDealConfirm"
                 v-tooltip="'Удалить сделку'"
                 class="pi pi-trash cursor-pointer ml-2"
@@ -149,6 +149,9 @@ export default {
     },
     isEditable() {
       return this.$store.getters['user/hasPermission']('deal.write');
+    },
+    isRemoveable() {
+      return this.$store.getters['user/hasPermission']('deal.delete');
     },
     isNewDeal() {
       return this.$route.name === 'crm-new-deal'

@@ -86,6 +86,9 @@ export default {
       return !this.loading && Object.values(this.deals).filter(state => state.deals.length !== 0).length === 0
     },
   },
+  mounted() {
+    this.loadDeals()
+  },
   methods: {
     async loadDeals() {
       this.loading = true

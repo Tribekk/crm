@@ -1,6 +1,6 @@
 <template>
   <div>
-    <line-loader v-if="loading" />
+    <line-loader v-if="loading"/>
     <template v-else>
       <div v-if="isEmpty" class="alert alert-secondary">
         Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
@@ -91,7 +91,8 @@ export default {
     },
     filter: {
       type: Object,
-      default: () => {}
+      default: () => {
+      }
     },
   },
   data() {
@@ -114,6 +115,7 @@ export default {
   },
   async mounted() {
     this.itemsPerPage = integerStorage('crm.deals.itemsPerPage', this.itemsPerPage)
+    this.loadDeals()
   },
   computed: {
     ...mapGetters({

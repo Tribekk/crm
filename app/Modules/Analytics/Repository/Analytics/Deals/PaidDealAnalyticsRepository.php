@@ -105,7 +105,10 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                 crm_deal_commissions.commission, -- Сумма комиссионного вознаграждения
                 crm_deals.source_type,
                 crm_deals.client_type,
-                agent_entity.short_name as agent_name, -- Наименование Агента
+                (CASE
+                    WHEN agents.type = 'FL' THEN CONCAT(agents.last_name, ' ', agents.first_name)
+                    ELSE agent_entity.short_name END
+                ) as agent_name, -- Наименование Агента
                 crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
                 crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
                 crm_deal_commissions.income_by_commission as income, -- Доход ФКЦ (комиссия минус комиссия агентов)

@@ -112,9 +112,9 @@ class InternshipEffectivenessRepository
         $workingPeriods = $this->getManagerPeriods($effectiveness[0], $to);
         $month = (int)$effectiveness[0]->months;
         $unitePeriods = $this->unitePeriods($periods, $workingPeriods, $items->toArray());
-        $stage2 = collect($unitePeriods)->slice(0, 2);
+        $stage2 = collect($unitePeriods)->slice(1, 2);
         $stage3 = collect($unitePeriods)->slice(2, 6);
-        $stage4 = collect($unitePeriods)->slice(8, 4);
+        $stage4 = collect($unitePeriods)->slice(9, 3);
         return [
             'id' => $effectiveness[0]->id,
             'fio' => $effectiveness[0]->fio,

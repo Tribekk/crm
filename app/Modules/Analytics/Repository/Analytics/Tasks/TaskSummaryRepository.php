@@ -14,8 +14,8 @@ class TaskSummaryRepository
 {
     protected string $select = "WITH stat as (
             SELECT tasks.responsible_id as responsible_id,
-                   ROUND(SUM(tasks.estimate_in_minutes) / 60, 2) AS estimate,
-                   ROUND(SUM(task_times.counted) / (60 * 60), 2) AS actual_time,
+                   ROUND(SUM(tasks.estimate_in_minutes::numeric) / 60, 2) AS estimate,
+                   ROUND(SUM(task_times.counted::numeric) / (60 * 60), 2) AS actual_time,
                    COUNT(tasks.*) as count
             FROM tasks
                 JOIN users ON users.id = tasks.responsible_id
@@ -43,11 +43,15 @@ class TaskSummaryRepository
         tasks_24 as (
             SELECT responsible_id, COUNT(tasks.*) as count
             FROM tasks
+            JOIN users ON users.id = tasks.responsible_id
+            JOIN positions ON positions.id = users.position_id
             WHERE tasks.status = 'FINISHED'
             AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
             AND tasks.finish_date >= :from
             AND tasks.finish_date <= :to
             AND EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) > 86400
+            AND users.is_blocked = FALSE
+            AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
             GROUP BY tasks.responsible_id
         )
 
@@ -123,7 +127,7 @@ class TaskSummaryRepository
 
         $result = $result->groupBy('curator_id')->map(function ($persons) {
             $estimate = $persons->sum('estimate');
-            $actualTime = $persons->sum('actual_time');
+            $actualTime = round($persons->sum('actual_time'), 2);
             $count = $persons->sum('count');
             $countWithErrors = $persons->sum('count_with_errors');
             return [
@@ -151,7 +155,7 @@ class TaskSummaryRepository
         $result = $this->sort($result, $sort);
 
         $estimate = $result->sum('estimate');
-        $actualTime = $result->sum('actual_time');
+        $actualTime = round($result->sum('actual_time'), 2);
         $count = $result->sum('count');
         $countWithErrors = $result->sum('count_with_errors');
         return [

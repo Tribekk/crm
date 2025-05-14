@@ -8,41 +8,56 @@ use Illuminate\Support\Facades\DB;
 
 class MonitoringClosedTaskRepository
 {
-    protected string $select = "WITH curators_closed_tasks as (
-        SELECT tasks.responsible_curator_id as curator_id, COUNT(*)
+    protected string $select = "WITH closed_tasks as (
+        SELECT tasks.responsible_id as responsible_id,
+            COUNT(tasks.*) as count
         FROM tasks
+        JOIN users ON users.id = tasks.responsible_id
+        JOIN positions ON positions.id = users.position_id
         WHERE tasks.status = 'FINISHED'
             AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
             AND tasks.finish_date >= :from
             AND tasks.finish_date <= :to
-        GROUP BY tasks.responsible_curator_id
+            AND users.is_blocked = FALSE
+            AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+        GROUP BY tasks.responsible_id
     ),
 
-    curators_closed_tasks_24 as (
-        SELECT tasks.responsible_curator_id as curator_id, COUNT(*)
+    closed_tasks_24 as (
+        SELECT tasks.responsible_id as responsible_id,
+            COUNT(tasks.*) as count
         FROM tasks
+        JOIN users ON users.id = tasks.responsible_id
+        JOIN positions ON positions.id = users.position_id
         WHERE tasks.status = 'FINISHED'
             AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
             AND tasks.finish_date >= :from
             AND tasks.finish_date <= :to
-            AND ((EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) / (60 * 60))) < 24
-        GROUP BY tasks.responsible_curator_id
+            AND (
+              CASE WHEN tasks.responsible_date IS NULL THEN 0
+              ELSE EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) END
+            ) <= 86400
+            AND users.is_blocked = FALSE
+            AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+        GROUP BY tasks.responsible_id
     )
 
     SELECT
         curators.id as curator_id,
         curators.fio as curator_fio,
-        curators_closed_tasks.count as closed_tasks_count,
-        curators_closed_tasks_24.count as closed_tasks_24_count,
-        CASE
-            WHEN curators_closed_tasks.count = 0 THEN 0
-            ELSE ((curators_closed_tasks_24.count * 100) / curators_closed_tasks.count)
-        END closed_tasks_percent
-    FROM users as curators
-    JOIN positions as curator_positions ON curator_positions.id = curators.position_id
-    LEFT JOIN curators_closed_tasks ON curators_closed_tasks.curator_id = curators.id
-    LEFT JOIN curators_closed_tasks_24 ON curators_closed_tasks_24.curator_id = curators.id
-    WHERE curator_positions.is_curator = TRUE AND curators.is_blocked = FALSE
+        SUM(closed_tasks.count) as closed_tasks_count,
+        SUM(closed_tasks_24.count) as closed_tasks_24_count,
+        SUM(CASE
+            WHEN closed_tasks.count = 0 THEN 0
+            ELSE ((closed_tasks_24.count * 100) / closed_tasks.count)
+        END) AS closed_tasks_percent
+    FROM users
+    JOIN positions ON positions.id = users.position_id
+    JOIN users as curators ON curators.id = users.curator_id
+    LEFT JOIN closed_tasks ON closed_tasks.responsible_id = users.id
+    LEFT JOIN closed_tasks_24 ON closed_tasks_24.responsible_id = users.id
+    WHERE (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+    GROUP BY curators.id, curators.fio
 ";
 
     /**

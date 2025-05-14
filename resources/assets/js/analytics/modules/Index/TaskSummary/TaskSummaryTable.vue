@@ -85,9 +85,9 @@
       <tbody>
       <tr class="total-0 cursor-pointer">
         <td>ИТОГО:</td>
-        <td>{{ data.rate_time }}</td>
-        <td :class="{'text-danger': data.deviation > 0}">{{ data.deviation }}</td>
-        <td>{{ data.rate_time_today }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
         <td>{{ data.estimate }}</td>
         <td>{{ data.actual_time }}</td>
         <td :class="{'text-danger': data.actual_estimate_percent > 10}">{{ data.actual_estimate_percent }}%</td>
@@ -141,7 +141,7 @@
 </template>
 
 <script>
-import {numberFilter, priceFilter, timeDeviation} from "@/js/api/filters/filters";
+import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import qs from "qs";
 import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 import ThSort from "@/js/analytics/components/Table/ThSort.vue";

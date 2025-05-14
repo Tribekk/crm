@@ -11,8 +11,8 @@ class PlanFactRepository
     protected string $select = "WITH stat as (
             SELECT tasks.responsible_id as responsible_id,
                 COUNT(*) as count,
-                (SUM(tasks.estimate_in_minutes) * 60) AS estimate,
-                SUM(task_times.counted) AS lead_time,
+                ROUND(SUM(tasks.estimate_in_minutes::numeric) / 60, 2) AS estimate,
+                ROUND(SUM(task_times.counted::numeric) / (60 * 60), 2) AS lead_time,
                 ((SUM(tasks.estimate_in_minutes) * 60) - SUM(task_times.counted)) as deviation
             FROM tasks
             JOIN users ON users.id = tasks.responsible_id
@@ -32,11 +32,11 @@ class PlanFactRepository
             users.id as user_id,
             users.fio as user_fio,
             stat.count as count,
-            ROUND(stat.estimate::numeric / (60 * 60), 2) as estimate,
-            ROUND(stat.lead_time::numeric / (60 * 60), 2) as lead_time,
+            stat.estimate as estimate,
+            stat.lead_time as lead_time,
             stat.deviation as deviation,
             (stat.deviation / (60 * 60)) as deviation_in_hours,
-            CASE WHEN stat.estimate != 0 THEN ((stat.lead_time * 100 / stat.estimate) - 100) ELSE 0 END as deviation_percent,
+            CASE WHEN stat.estimate != 0 THEN ROUND(((stat.lead_time * 100 / stat.estimate) - 100), 2) ELSE 0 END as deviation_percent,
             CASE WHEN stat.deviation > 0 THEN true ELSE false END as is_positive
         FROM users
         JOIN positions ON positions.id = users.position_id

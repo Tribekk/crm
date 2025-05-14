@@ -75,9 +75,9 @@ class TaskSummaryReportService extends AbstractAnalyticsReportService
                     ->setFontColor(Color::rgb(165, 56, 57));
                 $row = [
                     ['value' => $user['fio']],
-                    ['value' => ''],
-                    ['value' => ''],
-                    ['value' => ''],
+                    ['value' => (float)$user['rate_time']],
+                    ['value' => (float)$user['deviation']],
+                    ['value' => (float)$user['rate_time_today']],
                     ['value' => (float)$user['estimate']],
                     ['value' => (float)$user['actual_time']],
                     ['value' => $actualEstimatePercent, 'style' => $actualEstimatePercent > 10 ? $dangerStyle : $this->bodyStyle],

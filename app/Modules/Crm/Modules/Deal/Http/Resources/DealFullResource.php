@@ -63,6 +63,7 @@ class DealFullResource extends JsonResource
             'taskCount' => $this->deal->tasks->count(),
             'mailCount' => $this->deal->mails->count(),
             'callCount' => $this->deal->calls->count(),
+            'accountingComment' => $this->deal->accounting_comment,
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

@@ -169,9 +169,20 @@
         <div class="alert alert-secondary">
           <b class="mr-1">{{ deal.customer.fullName }}</b>
           <small class="mr-1">ИНН</small> <b class="mr-1">{{ deal.customer.inn }}</b>
-          <small class="mr-1">{{ isIp(deal.customer.inn) ? 'ОГРНИП' : 'ОГРН' }}</small> <b class="mr-1">{{ deal.customer.ogrn }}</b>
-          <small v-if="!deal.customer.isIp" class="mr-1">КПП</small> <b v-if="!isIp(deal.customer.inn)" class="mr-1">{{ deal.customer.kpp }}</b>
+          <small class="mr-1">{{ isIp(deal.customer.inn) ? 'ОГРНИП' : 'ОГРН' }}</small> <b
+          class="mr-1">{{ deal.customer.ogrn }}</b>
+          <small v-if="!deal.customer.isIp" class="mr-1">КПП</small> <b v-if="!isIp(deal.customer.inn)"
+                                                                        class="mr-1">{{ deal.customer.kpp }}</b>
         </div>
+      </div>
+      <div class="col-span-3">
+        <textarea
+          v-model="deal.accountingComment"
+          class="form-control w-full"
+          rows="2"
+          placeholder="Комментарий"
+        >
+        </textarea>
       </div>
     </div>
     <template v-if="!!originalDeal.organizationId">
@@ -185,12 +196,13 @@
           {{ document.title }}
         </div>
         <div class="col-span-2 text-right mb-4 flex justify-end">
-<!--          <yo-file-->
-<!--            classList="btn btn-sm mr-1"-->
-<!--            label="загрузить"-->
-<!--            @input="(file) => upload(document.document_id, file)"-->
-<!--          />-->
-          <button v-if="isEditable" v-tooltip="'Генерировать все'" class="btn btn-sm mr-1" @click="generateByDocument(document)">
+          <!--          <yo-file-->
+          <!--            classList="btn btn-sm mr-1"-->
+          <!--            label="загрузить"-->
+          <!--            @input="(file) => upload(document.document_id, file)"-->
+          <!--          />-->
+          <button v-if="isEditable" v-tooltip="'Генерировать все'" class="btn btn-sm mr-1"
+                  @click="generateByDocument(document)">
             <i class="pi pi-refresh"/>
           </button>
         </div>
@@ -213,7 +225,8 @@
                       @click="remove(item)">
                 <i class="pi pi-trash"/>
               </button>
-              <button v-if="!!item.generator && isEditable" v-tooltip="'Заново генерировать по шаблону'" class="btn btn-sm mr-1"
+              <button v-if="!!item.generator && isEditable" v-tooltip="'Заново генерировать по шаблону'"
+                      class="btn btn-sm mr-1"
                       @click="generate(item)">
                 <i class="pi pi-refresh"/>
               </button>
@@ -312,19 +325,19 @@ export default {
           this.agentId = agent?.id ?? null;
         }
         if (this.agentId) this.selectAgent();
-        else this.deal.customer = { id: null };
+        else this.deal.customer = {id: null};
       } else {
         this.deal.customer = {
           id: null,
           inn: null,
-          director: { },
+          director: {},
           ...this.deal.customer
         };
       }
     },
     selectAgent() {
       const agent = this.agents.find(a => a.id === this.agentId);
-      this.deal.customer = { ...agent.entity };
+      this.deal.customer = {...agent.entity};
     },
     async searchCompany(inn) {
       this.companies = [];
@@ -350,7 +363,7 @@ export default {
         fullName: company.full_name ?? company.short_name,
         shortName: company.short_name ?? company.full_name,
         address: company.address?.str ?? null,
-        director: { }
+        director: {}
       }
       this.searchDirector();
     },
@@ -390,7 +403,7 @@ export default {
       this.deal.customer = {
         id: null,
         inn: this.deal.customer.inn,
-        director: { }
+        director: {}
       };
     },
     selectCompanyChange() {

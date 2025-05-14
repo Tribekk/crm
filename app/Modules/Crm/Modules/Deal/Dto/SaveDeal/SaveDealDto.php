@@ -46,6 +46,7 @@ class SaveDealDto implements Arrayable
     public Entity $customer;
     public Entity $beneficiary;
     public CompanyDto|null $company;
+    public string|null $accountingComment;
 
     public function toSaveCustomerDto(): SaveCustomerDto|null
     {

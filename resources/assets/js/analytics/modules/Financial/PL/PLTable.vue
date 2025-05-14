@@ -149,6 +149,7 @@
           label="Доходы компании, руб."
         />
         <th rowspan="2" class="bg-second-0">Сделка</th>
+        <th rowspan="2" class="bg-second-0">Комментарий</th>
       </tr>
       <tr class="bg-second-0">
         <template v-for="i in maxAgentsCount">
@@ -188,6 +189,7 @@
             {{ item.deal_title }}
           </a>
         </td>
+        <td>{{ item.accounting_comment }}</td>
       </tr-interactive>
       <tr class="interactive total-1" >
         <td colspan="7">ИТОГО</td>
@@ -201,6 +203,7 @@
         <td></td>
         <td>{{ total.income_leader | priceFilter }}</td>
         <td>{{ total.company_income | priceFilter }}</td>
+        <td></td>
         <td></td>
       </tr>
       </tbody>

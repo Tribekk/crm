@@ -70,6 +70,7 @@ class CreateDealRequest extends FormRequest
             'purchaseNumber' => ['nullable', 'string'],
             'purchaseLink' => ['nullable', 'string'],
             'purchaseContractNumber' => ['nullable', 'string'],
+            'accountingComment' => ['nullable', 'string'],
             'beneficiary' => ['required', 'array'],
             'beneficiary.fullName' => ['nullable', 'string'],
             'beneficiary.inn' => ['nullable', 'string'],

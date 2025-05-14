@@ -74,7 +74,7 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
             ]);
         }
         $this->width = array_merge($this->width, [
-            20, 20, 20, 20, 20, 20
+            20, 20, 20, 20, 20, 20, 50
         ]);
     }
 
@@ -96,7 +96,9 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
             ]);
         }
         $header = array_merge($header, [
-            "Доход ФКЦ, руб.", "ФИО Менеджера", "ЗП Менеджера, руб.", "ФИО Руководителя", "ЗП РОП, руб.", "Доходы компании, руб."
+            "Доход ФКЦ, руб.", "ФИО Менеджера", "ЗП Менеджера, руб.",
+            "ФИО Руководителя", "ЗП РОП, руб.", "Доходы компании, руб.",
+            "Комментарий"
         ]);
         $this->headers = [$header];
     }
@@ -139,6 +141,7 @@ class PLAnalyticsReportService extends AbstractAnalyticsReportService
             $item['leader_fio'],
             (float)($item['income_leader'] ?? 0),
             (float)($item['company_income'] ?? 0),
+            $item['accounting_comment']
         ]);
     }
 

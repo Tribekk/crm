@@ -59,6 +59,7 @@ class PLAnalyticsResource extends JsonResource
             'company_income' => $this['company_income'],
             'agents' => $agents,
             'agents_count' => count($agents),
+            'accounting_comment' => $this['accounting_comment'],
         ];
     }
 }

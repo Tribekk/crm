@@ -71,6 +71,7 @@ use Illuminate\Support\Collection;
  * @property ?string                                    $procurement_object       Объект закупки
  * @property string                                     $customer_type            Тип заказчика
  * @property string                                     $customer_id              ИД заказчика
+ * @property string|null                                $accounting_comment       Комментарий бухгалетрии
  *
  * @property-read CrmCompany                            $company
  * @property-read CrmBoard                              $board

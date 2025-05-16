@@ -7,7 +7,6 @@ use App\Modules\Crm\Enums\InactiveClientState;
 use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaCursorDto;
 use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaPaginatorDto;
-use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealResource;
 use App\Modules\Crm\Modules\Deal\Repository\DealListRepository;
 
@@ -53,12 +52,17 @@ readonly class DealListService
                 return in_array($state->value, $criteria->filter->states);
             })->toArray();
         }
+        if (!empty($criteria->filter->statesNot)) {
+            $states = collect($states)->filter(function (ActiveClientState|InactiveClientState $state) use ($criteria) {
+                return !in_array($state->value, $criteria->filter->statesNot);
+            })->toArray();
+        }
 
         // Если запрашиваем конкретный статус
         if (!empty($criteria->state)) {
-            $states = collect($states)->filter(function (ActiveClientState|InactiveClientState $state) use ($criteria) {
-                return $state->value === $criteria->state;
-            })->toArray();
+            $state = ActiveClientState::tryFrom($criteria->state)
+                ?? InactiveClientState::tryFrom($criteria->state);
+            $states = collect([$state]);
         }
 
         $response = collect($states)->map(function (ActiveClientState|InactiveClientState $status) use ($criteria) {

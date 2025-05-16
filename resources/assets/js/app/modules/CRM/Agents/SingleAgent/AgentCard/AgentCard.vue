@@ -13,6 +13,12 @@
           <div>
             <div class="text-xl flex items-center gap-2">
               {{ isNewAgent ? 'Создание нового агента' : agent.name }}
+              <i
+                v-if="!isNewAgent"
+                @click="deleteAgent"
+                v-tooltip="'Удалить агента'"
+                class="pi pi-trash cursor-pointer ml-2"
+              />
             </div>
           </div>
         </div>
@@ -65,7 +71,8 @@
     </div>
 
     <!-- Подвал -->
-    <div v-if="isModified && !readonly" class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
+    <div v-if="isModified && !readonly"
+         class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
       <yo-button
         class-list="btn-sm bg-white text-black"
         label="Сохранить"
@@ -90,6 +97,8 @@ import StatisticsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/Sta
 import DocumentsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/DocumentsSection.vue";
 import _ from "lodash";
 import {PartnerType} from "@/js/api/Enums/EnumList";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import ApiAgentService from "@/js/api/AgentService";
 
 export default {
   name: "AgentCard",
@@ -175,6 +184,18 @@ export default {
     },
     cancel() {
       this.$emit('cancel')
+    },
+    deleteAgent() {
+      return ConfirmModal.show({
+        title: 'Удаление агента',
+        message: `Вы уверены, что хотите удалить агента "${this.agent.name}"?`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          await ApiAgentService.delete(this.agentId)
+          this.$router.push({name: 'agents'});
+          ConfirmModal.hide()
+        },
+      })
     },
   },
   watch: {

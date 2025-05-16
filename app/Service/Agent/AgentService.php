@@ -101,6 +101,7 @@ readonly class AgentService
     /**
      * @param Agent              $agent
      * @param UpdateAgentRequest $request
+     * @param User               $user
      *
      * @return Agent
      */
@@ -124,5 +125,15 @@ readonly class AgentService
             $user
         );
         return $agent;
+    }
+
+    /**
+     * @param Agent $agent
+     *
+     * @return void
+     */
+    public function delete(Agent $agent): void
+    {
+        $this->repository->delete($agent);
     }
 }

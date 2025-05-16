@@ -81,6 +81,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                     Route::get('/deals', [AgentController::class, 'getDeals']);
                     Route::get('/deal-statistics', [AgentController::class, 'getDealStatistics']);
                     Route::patch('/', [AgentController::class, 'update'])->middleware(['permissions:agent.write']);
+                    Route::delete('/', [AgentController::class, 'delete'])->middleware(['permissions:agent.write']);
                 });
         });
 

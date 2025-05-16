@@ -16,10 +16,6 @@ return new class extends Migration {
             $table->float('income')->nullable()->comment('Доход');
             $table->float('net_income')->nullable()->comment('Чистый доход');
         });
-        $deals = CrmDeal::all();
-        foreach ($deals as $deal) {
-            (new DealCommissionService($deal))->recalculate();
-        }
     }
 
     /**

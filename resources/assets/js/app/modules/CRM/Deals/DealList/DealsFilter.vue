@@ -287,17 +287,16 @@ export default {
       let filter = _.cloneDeep(this.filter)
       filter = {
         ...filter,
-        managers: {
-          value: {type: 'my', selected: []},
-          type: 'UserMultiSelect',
-          options: [],
-        },
+        managers: { ...filter.managers, value: {type: 'my', selected: []}},
         createdAt: {
+          ...filter.createdAt,
           value: {
             from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
             to: moment(new Date()).endOf('month').format('YYYY-MM-DD'),
-          },
-          type: 'DateRange'
+          }},
+        statesNot: {
+          ...filter.statesNot,
+          value: [{label: "Оплачено", value: "PAID"}]
         },
       }
       const values = objectStorage('crm.deals.filter');

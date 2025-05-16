@@ -108,12 +108,9 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                 crm_deal_commissions.commission, -- Сумма комиссионного вознаграждения
                 crm_deals.source_type,
                 crm_deals.client_type,
-                (CASE
-                    WHEN agents.type = 'FL' THEN CONCAT(agents.last_name, ' ', agents.first_name)
-                    ELSE agent_entity.short_name END
-                ) as agent_name, -- Наименование Агента
-                crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
-                crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
+                NULL as agent_name, -- Наименование Агента
+                NULL as agent_commission, -- Комиссионное вознаграждение агента/клиента
+                NULL as payment_status, -- Статус оплаты агенту/клиенту
                 crm_deal_commissions.income_by_commission as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
                 managers.fio as manager_fio,
                 crm_deal_commissions.income_manager_by_commission as income_manager, -- ЗП Менеджера
@@ -169,9 +166,12 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                crm_deal_commissions.budget, -- Сумма комиссионного вознаграждения = ананас
                crm_deals.source_type,
                crm_deals.client_type,
-               NULL as agent_name, -- Наименование Агента
-               NULL as agent_commission, -- Комиссионное вознаграждение агента/клиента
-               NULL as payment_status, -- Статус оплаты агенту/клиенту
+               (CASE
+                    WHEN agents.type = 'FL' THEN CONCAT(agents.last_name, ' ', agents.first_name)
+                    ELSE agent_entity.short_name END
+               ) as agent_name, -- Наименование Агента
+               crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
+               crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
                crm_deal_commissions.income_by_budget as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
                managers.fio as manager_fio,
                crm_deal_commissions.income_manager_by_budget as income_manager, -- ЗП Менеджера

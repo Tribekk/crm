@@ -15,18 +15,6 @@ return new class extends Migration {
         Schema::table('crm_deal_commissions', function (Blueprint $table) {
             $table->float('agents_commission')->nullable()->comment('Суммарная комиссия агентов');
         });
-        $deals = CrmDeal::all();
-        foreach ($deals as $deal) {
-            if (!$deal->commission) {
-                $commission = CrmDealCommission::create(['deal_id' => $deal->id]);
-            } else {
-                $commission = $deal->commission;
-            }
-            if ($deal->dealAgents->isNotEmpty()) {
-                $commission->agents_commission = $deal->dealAgents->sum('commission');
-                $commission->save();
-            }
-        }
     }
 
     /**

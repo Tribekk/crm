@@ -82,12 +82,12 @@ class DealCommissionService
     }
 
     /**
-     * Доход: комиссия - комиссии агентов
+     * Доход: комиссия
      * @return float
      */
     private function getIncomeByCommission(): float
     {
-        return $this->commission->commission - $this->commission->agents_commission;
+        return $this->commission->commission;
     }
 
     /**
@@ -292,12 +292,12 @@ class DealCommissionService
     }
 
     /**
-     * Доход: комиссия - комиссии агентов
+     * Доход: бюджет - комиссии агентов
      * @return float
      */
     private function getIncomeByBudget(): float
     {
-        return $this->commission->budget ?? 0.0;
+        return ($this->commission->budget ?? 0.0) - $this->commission->agents_commission;
     }
 
     /**

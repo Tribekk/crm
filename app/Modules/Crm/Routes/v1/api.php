@@ -7,8 +7,13 @@ use App\Modules\Crm\Modules\Boards\Http\Controllers\BoardController;
 use App\Modules\Crm\Modules\Company\Http\Controllers\CompanyController;
 use App\Modules\Crm\Modules\Deal\Http\Controllers\DealAccountingDocumentController;
 use App\Modules\Crm\Modules\Deal\Http\Controllers\DealController;
+use App\Modules\Crm\Modules\Deal\Http\Controllers\ExternalDealController;
 use App\Modules\Crm\Modules\Document\Http\Controllers\AccountingDocumentController;
 use Illuminate\Support\Facades\Route;
+
+Route::prefix('external/deals')->group(static function () {
+    Route::post('/', [ExternalDealController::class, 'create'])->name('crm.deals.index');
+});
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
 

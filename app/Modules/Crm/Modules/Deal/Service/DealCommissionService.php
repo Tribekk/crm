@@ -87,7 +87,7 @@ class DealCommissionService
      */
     private function getIncomeByCommission(): float
     {
-        return $this->commission->commission;
+        return $this->commission->commission ?? 0.0;
     }
 
     /**

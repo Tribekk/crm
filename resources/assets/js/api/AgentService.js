@@ -42,6 +42,14 @@ export default class ApiAgentService {
     });
   }
 
+  static async delete(agentId) {
+    return await Server.delete(`/agents/${agentId}`).then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    });
+  }
+
   static async getDeals(agentId) {
     return await Server.get(`/agents/${agentId}/deals`).then((response) => {
       return Promise.resolve(response.data.data);

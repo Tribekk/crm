@@ -91,6 +91,19 @@ final readonly class AgentController
     }
 
     /**
+     * Удалить агента
+     *
+     * @param Agent $agent
+     *
+     * @return JsonResponse
+     */
+    public function delete(Agent $agent): JsonResponse
+    {
+        $this->service->delete($agent);
+        return ApiResponse::success();
+    }
+
+    /**
      * Получить сделки Агента
      *
      * @param Agent $agent

@@ -84,6 +84,7 @@ abstract class BaseAbstract
         try {
             return $model->delete();
         } catch (\Exception $exception) {
+            dd($exception->getMessage());
             return false;
         }
     }

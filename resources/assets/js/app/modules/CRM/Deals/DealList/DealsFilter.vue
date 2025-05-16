@@ -91,6 +91,7 @@ export default {
       this.loadDepartments(),
       this.loadStates(),
       this.loadBoards(),
+      this.loadCurators(),
     ]).then(async () => {
       this.init()
     })
@@ -283,7 +284,7 @@ export default {
       this.filterOnChange()
     },
     setFilterByStorage() {
-      let filter = _.cloneDeep(this.defaultFilter)
+      let filter = _.cloneDeep(this.filter)
       filter = {
         ...filter,
         managers: {

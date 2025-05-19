@@ -40,7 +40,7 @@ class DealResource extends JsonResource
             'board' => new BoardResource($this->deal->board),
             'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
             'hasTasks' => $this->deal->activeTasks->isNotEmpty(),
-            'rate' => round($this->deal->commission->rate, 2),
+            'rate' => round($this->deal->commission->rate ?? 0, 2),
             'commission' => round($this->deal->commission->commission, 2),
             'budgetCompany' => round($this->deal->commission->budget_company, 2),
             'company' => new CompanyFullResource($this->deal->company ?? new CrmCompany()),

@@ -4,7 +4,7 @@
       <div class="full-width__inner">
         <div class="create-bid-dashboard">
           <div class="create-bid-dashboard-content">
-            <return-route route="directories" title="Список справочников"/>
+            <return-route route="directories" title="Список справочников" />
           </div>
         </div>
       </div>
@@ -13,54 +13,46 @@
     <div v-if="!loading" class="content-wrapper">
       <table v-if="hasPositions" class="table table-report table-bid-logs max-md:table-adaptive">
         <thead>
-        <tr>
-          <th>Наименование</th>
-          <th>Флаги</th>
-          <th></th>
-        </tr>
+          <tr>
+            <th>Наименование</th>
+            <th>Флаги</th>
+            <th></th>
+          </tr>
         </thead>
         <tbody>
-        <tr v-for="position in positions" :key="position.id">
-          <td>{{ position.title }}</td>
-          <td>
-            <span v-if="position.is_manager">Руководитель </span>
-            <span v-if="position.is_analyst">Аналитик </span>
-            <span v-if="position.is_curator">Куратор </span>
-            <span v-if="position.is_analyst_bo">Аналитик BO </span>
-            <span v-if="position.is_curator_bo">Куратор BO </span>
-          </td>
-          <td>
-            <div v-if="$store.getters['user/hasPermission']('directory.write')" class="flex items-center">
-              <yo-button class="mr-2" label="Изменить" @click="showEditPositionModal(position)"/>
-              <yo-button label="Удалить" @click="showConfirmRemoval(position)"/>
-            </div>
-          </td>
-        </tr>
+          <tr v-for="position in positions" :key="position.id">
+            <td>{{ position.title }}</td>
+            <td>
+              <span v-if="position.is_manager">Руководитель </span>
+              <span v-if="position.is_analyst">Аналитик </span>
+              <span v-if="position.is_curator">Куратор </span>
+              <span v-if="position.is_analyst_bo">Аналитик BO </span>
+              <span v-if="position.is_curator_bo">Куратор BO </span>
+            </td>
+            <td class="text-right">
+              <div v-if="$store.getters['user/hasPermission']('directory.write')" class="inline-flex gap-2 justify-end">
+                <yo-button label="Изменить" @click="showEditPositionModal(position)" />
+                <yo-button label="Удалить" @click="showConfirmRemoval(position)" />
+              </div>
+            </td>
+          </tr>
         </tbody>
       </table>
 
       <div v-else class="alert alert-secondary mt-4">
         Справочник должностей пуст.
         <span v-if="$store.getters['user/hasPermission']('directory.write')" class="text-underline cursor-pointer"
-              @click="showAddPositionModal">
+          @click="showAddPositionModal">
           Добавить должность
         </span>
       </div>
 
       <div v-if="$store.getters['user/hasPermission']('directory.write')" class="text-right">
-        <yo-button
-          class-list="btn-primary"
-          label="Добавить должность"
-          @click="showAddPositionModal"
-        />
+        <yo-button class-list="btn-primary" label="Добавить должность" @click="showAddPositionModal" />
       </div>
     </div>
 
-    <single-position
-      ref="singlePosition"
-      :position="singlePosition"
-      @update="loadPositions"
-    />
+    <single-position ref="singlePosition" :position="singlePosition" @update="loadPositions" />
   </div>
 </template>
 
@@ -72,7 +64,7 @@ import SinglePosition from "@app/Page/Directories/Positions/SinglePosition.vue";
 
 export default {
   name: "Positions",
-  components: {SinglePosition, ReturnRoute},
+  components: { SinglePosition, ReturnRoute },
   data() {
     return {
       loading: false,
@@ -100,7 +92,14 @@ export default {
     async loadPositions() {
       this.loading = true;
       await ApiPositionService.getPositions().then(list => {
-        this.positions = list;
+        this.positions = list.map(pos => ({
+          ...pos,
+          is_manager: pos.isManager,
+          is_analyst: pos.isAnalyst,
+          is_curator: pos.isCurator,
+          is_analyst_bo: pos.isAnalystBo,
+          is_curator_bo: pos.isCuratorBo,
+        }));
       });
       this.loading = false;
     },

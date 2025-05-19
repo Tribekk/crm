@@ -11,10 +11,6 @@ use App\Modules\Crm\Modules\Deal\Http\Controllers\ExternalDealController;
 use App\Modules\Crm\Modules\Document\Http\Controllers\AccountingDocumentController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('external/deals')->group(static function () {
-    Route::post('/', [ExternalDealController::class, 'createByWPForm'])->name('crm.deals.index');
-});
-
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
 
     Route::prefix('amo-events')->group(function () {
@@ -105,5 +101,10 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::prefix('accounting-documents')->group(function () {
         Route::get('/', [AccountingDocumentController::class, 'list'])->name('crm.accounting-documents');
+    });
+
+    Route::prefix('external/deals')->group(static function () {
+        Route::post('/bg', [ExternalDealController::class, 'createBgByWPForm'])->name('crm.deals.create-bg-by-w-p-form');
+        Route::post('/credit', [ExternalDealController::class, 'createCreditByWPForm'])->name('crm.deals.create-credit-by-w-p-form');
     });
 });

@@ -29,9 +29,9 @@
               <span v-if="position.is_analyst_bo">Аналитик BO </span>
               <span v-if="position.is_curator_bo">Куратор BO </span>
             </td>
-            <td>
-              <div v-if="$store.getters['user/hasPermission']('directory.write')" class="flex items-center">
-                <yo-button class="mr-2" label="Изменить" @click="showEditPositionModal(position)" />
+            <td class="text-right">
+              <div v-if="$store.getters['user/hasPermission']('directory.write')" class="inline-flex gap-2 justify-end">
+                <yo-button label="Изменить" @click="showEditPositionModal(position)" />
                 <yo-button label="Удалить" @click="showConfirmRemoval(position)" />
               </div>
             </td>

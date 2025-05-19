@@ -131,8 +131,8 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
             AND crm_deal_commissions.commission_payment_status = 'PAID'
             AND crm_deals.paid_for >= :from
             AND crm_deals.paid_for <= :to
-            AND (managers.date_employment IS NULL OR managers.date_employment <= :to)
             AND (managers.date_dismissal IS NULL OR managers.date_dismissal > :from)
+            AND (managers.date_employment IS NULL OR managers.date_employment <= :to)
             AND positions.is_manager = TRUE
             ";
         return $query
@@ -193,8 +193,8 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
             AND crm_deal_commissions.budget_paid_for IS NOT NULL
             AND crm_deal_commissions.budget_paid_for >= :from
             AND crm_deal_commissions.budget_paid_for <= :to
-            AND (managers.date_employment IS NULL OR managers.date_employment <= :to)
             AND (managers.date_dismissal IS NULL OR managers.date_dismissal > :from)
+            AND (managers.date_employment IS NULL OR managers.date_employment <= :to)
             AND positions.is_manager = TRUE
             ";
         return $query

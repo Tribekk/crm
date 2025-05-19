@@ -20,11 +20,12 @@ class ProductionStandardHoursRepository
             JOIN users ON users.id = tasks.responsible_id
             JOIN positions ON positions.id = users.position_id
             WHERE tasks.status = 'FINISHED'
-              AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-              AND tasks.finish_date >= :from
-              AND tasks.finish_date <= :to
-              AND users.is_blocked = FALSE
-              AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+                AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+                AND tasks.finish_date >= :from
+                AND tasks.finish_date <= :to
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
+                AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
             GROUP BY tasks.responsible_id)
 
         SELECT
@@ -37,7 +38,8 @@ class ProductionStandardHoursRepository
         LEFT JOIN stat ON stat.responsible_id = users.id
         LEFT JOIN users as curators ON curators.id = users.curator_id
         WHERE (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
-            AND users.is_blocked = FALSE
+            AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)
         ORDER BY curators.fio, users.fio";
 
     /**

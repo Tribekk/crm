@@ -18,7 +18,8 @@ class MonitoringClosedTaskRepository
             AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
             AND tasks.finish_date >= :from
             AND tasks.finish_date <= :to
-            AND users.is_blocked = FALSE
+            AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)
             AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
         GROUP BY tasks.responsible_id
     ),
@@ -37,7 +38,8 @@ class MonitoringClosedTaskRepository
               CASE WHEN tasks.responsible_date IS NULL THEN 0
               ELSE EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) END
             ) <= 86400
-            AND users.is_blocked = FALSE
+            AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)
             AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
         GROUP BY tasks.responsible_id
     )

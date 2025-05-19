@@ -44,16 +44,6 @@ readonly class DealService
     {
     }
 
-    public function getDealsStat(CrmBoard $board, array|null $filter): CrmDeal
-    {
-        return $this->dealRepository->getStat($board->id, $filter);
-    }
-
-    public function getDealsStatGroupByStatuses(CrmBoard $board, array|null $filter): Collection
-    {
-        return collect($this->dealRepository->getStatByStatus($board->id, $filter))->keyBy('state');
-    }
-
     /**
      * @throws \Exception
      */
@@ -258,6 +248,9 @@ readonly class DealService
     private function beneficiaryUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         if (empty($deal->beneficiary_id)) {
+            if (!$dto->toSaveBeneficiaryDto()) {
+                return $deal;
+            }
             $beneficiary = $this->beneficiaryService->create($dto->toSaveBeneficiaryDto());
             $deal->beneficiary_id = $beneficiary->id;
         } else {

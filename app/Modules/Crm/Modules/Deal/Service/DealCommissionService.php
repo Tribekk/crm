@@ -40,17 +40,19 @@ class DealCommissionService
     }
 
     /**
-     * @param CommissionDto $dto
+     * @param CommissionDto|null $dto
      *
      * @return void
      */
-    public function calculate(CommissionDto $dto): void
+    public function calculate(CommissionDto|null $dto = null): void
     {
-        $this->commission->rate = $dto->rate;
-        $this->commission->commission = $dto->commission;
-        $this->commission->commission_payment_status = $dto->commissionPaymentStatus ?? null;
-        $this->commission->budget = $dto->budget;
-        $this->commission->budget_paid_for = $dto->budgetPaidFor ?? null;
+        if ($dto) {
+            $this->commission->rate = $dto->rate;
+            $this->commission->commission = $dto->commission;
+            $this->commission->commission_payment_status = $dto->commissionPaymentStatus ?? null;
+            $this->commission->budget = $dto->budget;
+            $this->commission->budget_paid_for = $dto->budgetPaidFor ?? null;
+        }
         $this->recalculate();
     }
 

@@ -23,6 +23,8 @@ enum DealProductPurpose: string implements HasTitleInterface, PlainValuesInterfa
     case EXECUTION_ADVANCE = 'EXECUTION_ADVANCE';
     case ADVANCE = 'ADVANCE';
     case WARRANTY = 'WARRANTY';
+    case ENSURING = 'ENSURING';
+    case POSTPONEMENT = 'POSTPONEMENT';
 
     public function getTitle(): string
     {
@@ -31,6 +33,8 @@ enum DealProductPurpose: string implements HasTitleInterface, PlainValuesInterfa
             DealProductPurpose::EXECUTION_ADVANCE => 'Исполнение и аванс',
             DealProductPurpose::ADVANCE => 'Возврат аванса',
             DealProductPurpose::WARRANTY => 'ГО',
+            DealProductPurpose::ENSURING => 'Обеспечение участия',
+            DealProductPurpose::POSTPONEMENT => 'Отсрочка платежа',
         };
     }
 }

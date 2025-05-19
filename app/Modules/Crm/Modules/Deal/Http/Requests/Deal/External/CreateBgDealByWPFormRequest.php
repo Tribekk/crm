@@ -92,7 +92,7 @@ class CreateBgDealByWPFormRequest extends FormRequest
             return DealProductPurpose::EXECUTION->value;
         }
         if ($this->productPurpose === 'Обеспечение участия') {
-            return null;
+            return DealProductPurpose::ENSURING->value;
         }
         if ($this->productPurpose === 'Гарантийные обязательства') {
             return DealProductPurpose::WARRANTY->value;
@@ -101,7 +101,7 @@ class CreateBgDealByWPFormRequest extends FormRequest
             return DealProductPurpose::ADVANCE->value;
         }
         if ($this->productPurpose === 'Отсрочка платежа') {
-            return null;
+            return DealProductPurpose::POSTPONEMENT->value;
         }
         return null;
     }

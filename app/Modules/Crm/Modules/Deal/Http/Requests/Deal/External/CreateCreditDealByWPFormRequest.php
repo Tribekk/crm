@@ -12,6 +12,7 @@ use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\Board;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
+use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\DealUser;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -62,6 +63,8 @@ class CreateCreditDealByWPFormRequest extends FormRequest
         $dto->company->entity->inn = $this->inn;
         $dto->currentUser = new CurrentUser();
         $dto->currentUser->id = Auth::user()->id;
+        $dto->responsibleUser = new DealUser();
+        $dto->responsibleUser->id = Auth::user()->id;
         return $dto;
     }
 

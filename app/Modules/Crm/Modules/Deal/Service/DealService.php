@@ -217,7 +217,9 @@ readonly class DealService
         $deal->save();
 
         (new DealAgentService($deal))->sync($dto->agents, $user);
-        (new DealCommissionService($deal))->calculate($dto->commission);
+        if ($dto->commission) {
+            (new DealCommissionService($deal))->calculate($dto->commission);
+        }
 
         $deal->refresh();
 
@@ -248,6 +250,9 @@ readonly class DealService
     private function beneficiaryUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         if (empty($deal->beneficiary_id)) {
+            if (!$dto->toSaveBeneficiaryDto()) {
+                return $deal;
+            }
             $beneficiary = $this->beneficiaryService->create($dto->toSaveBeneficiaryDto());
             $deal->beneficiary_id = $beneficiary->id;
         } else {

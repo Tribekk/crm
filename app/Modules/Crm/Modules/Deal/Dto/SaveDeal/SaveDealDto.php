@@ -29,7 +29,7 @@ class SaveDealDto implements Arrayable
     public ?string $refusalReason = null;
     public string $state;
     public bool $hasBeenInAnalytics = false;
-    public array $agents;
+    public array $agents = [];
     public string|null $organizationId = null;
     public ?string $warrantyEndDate = null;
     public ?string $purchaseNumber = null;
@@ -42,11 +42,11 @@ class SaveDealDto implements Arrayable
     public CurrentUser $currentUser;
     public ?DealUser $manager = null;
     public ?Department $department = null;
-    public CommissionDto $commission;
+    public CommissionDto|null $commission = null;
     public Entity $customer;
     public Entity $beneficiary;
     public CompanyDto|null $company = null;
-    public string|null $accountingComment;
+    public string|null $accountingComment = null;
 
     public function toSaveCustomerDto(): SaveCustomerDto|null
     {

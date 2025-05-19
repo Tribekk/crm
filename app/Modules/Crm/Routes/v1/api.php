@@ -12,7 +12,7 @@ use App\Modules\Crm\Modules\Document\Http\Controllers\AccountingDocumentControll
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('external/deals')->group(static function () {
-    Route::post('/', [ExternalDealController::class, 'create'])->name('crm.deals.index');
+    Route::post('/', [ExternalDealController::class, 'createByWPForm'])->name('crm.deals.index');
 });
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {

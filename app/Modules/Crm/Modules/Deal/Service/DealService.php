@@ -217,9 +217,7 @@ readonly class DealService
         $deal->save();
 
         (new DealAgentService($deal))->sync($dto->agents, $user);
-        if ($dto->commission) {
-            (new DealCommissionService($deal))->calculate($dto->commission);
-        }
+        (new DealCommissionService($deal))->calculate($dto->commission);
 
         $deal->refresh();
 

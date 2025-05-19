@@ -270,7 +270,7 @@ class DealCommissionService
      */
     private function getIncomeLeader(float $income): float
     {
-        if (!$this->deal->manager->department->leader_user_id) {
+        if (empty($this->deal->manager->department->leader_user_id ?? null)) {
             return 0;
         }
         // Если источник: любой из РОП

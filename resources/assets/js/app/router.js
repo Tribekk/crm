@@ -5,24 +5,25 @@ Vue.use(Router);
 
 const Error403 = () => import("@/js/api/Pages/Errors/Error403.vue");
 const Error404 = () => import("@/js/api/Pages/Errors/Error404.vue");
-let Notification = () => import ('@app/modules/Base/Notification/Index.vue');
-let SettingsIndex = () => import ('@app/Page/Settings/Index.vue');
-let SettingsProfile = () => import ('@app/Page/Settings/SubPage/Profile.vue');
-let SecurityPage = () => import ('@app/Page/Settings/SubPage/SecurityPage.vue');
-let UsersCreate = () => import ('@app/Page/Users/Create/Index.vue');
-let UsersList = () => import ('@app/Page/Users/List/Index.vue');
-let UsersShow = () => import ('@app/Page/Users/Show/Index.vue');
-let Roles = () => import ('@app/Page/Roles/Roles.vue');
-let SingleRole = () => import ('@app/Page/Roles/SingleRole.vue');
-let UserProfile = () => import ('@app/Page/Users/Show/Pages/Profile/Profile.vue');
-let UserEntity = () => import ('@app/Page/Users/Show/Pages/Entity/Entity.vue');
-let UserPermission = () => import ('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
-let UserEmployee = () => import ('@app/Page/Users/Show/Pages/Employee/Employee.vue');
-let UserIntegration = () => import ('@app/Page/Users/Show/Pages/Integration/Integration.vue');
+let Notification = () => import('@app/modules/Base/Notification/Index.vue');
+let SettingsIndex = () => import('@app/Page/Settings/Index.vue');
+let SettingsProfile = () => import('@app/Page/Settings/SubPage/Profile.vue');
+let SecurityPage = () => import('@app/Page/Settings/SubPage/SecurityPage.vue');
+let UsersCreate = () => import('@app/Page/Users/Create/Index.vue');
+let UsersList = () => import('@app/Page/Users/List/Index.vue');
+let UsersShow = () => import('@app/Page/Users/Show/Index.vue');
+let Roles = () => import('@app/Page/Roles/Roles.vue');
+let SingleRole = () => import('@app/Page/Roles/SingleRole.vue');
+let UserProfile = () => import('@app/Page/Users/Show/Pages/Profile/Profile.vue');
+let UserEntity = () => import('@app/Page/Users/Show/Pages/Entity/Entity.vue');
+let UserPermission = () => import('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
+let UserEmployee = () => import('@app/Page/Users/Show/Pages/Employee/Employee.vue');
+let UserIntegration = () => import('@app/Page/Users/Show/Pages/Integration/Integration.vue');
 const Properties = () => import('@app/Page/ProjectSettings/Properties/Index.vue')
 const Directories = () => import('@app/Page/Directories/Directories')
 const DirectoryOrganizations = () => import('@app/Page/Directories/Organizations')
 const DirectoryDepartments = () => import('@app/Page/Directories/Departments')
+const DirectoryPositions = () => import('@app/Page/Directories/Positions')
 const DirectoryTaskTypes = () => import('@app/Page/Directories/TaskTypes')
 const DirectoryDocuments = () => import('@app/Page/Directories/Documents/Documents.vue')
 const DirectorySingleDocument = () => import('@app/Page/Directories/Documents/SingleDocument.vue')
@@ -67,614 +68,624 @@ const Vacation = () => import("@app/modules/Personnel/Vacation/Vacation.vue");
 const TimeSheet = () => import("@app/modules/Personnel/TimeSheet/TimeSheet.vue");
 
 const router = new Router({
-    mode: "history",
-    base: 'app',
-    routes: [
-      {
-        path: "/",
-        redirect: {name: "desktop"}
+  mode: "history",
+  base: 'app',
+  routes: [
+    {
+      path: "/",
+      redirect: { name: "desktop" }
+    },
+    {
+      name: "desktop",
+      path: "/desktop",
+      component: CrmDesktop,
+      meta: {
+        title: "Рабочий стол",
+        permissions: ["desktop.read"],
+      }
+    },
+    {
+      name: "deals",
+      path: "/deals",
+      component: CrmDeals,
+      meta: {
+        title: "Все сделки"
+      }
+    },
+    {
+      name: "notification-index",
+      path: "/notification",
+      component: Notification,
+      meta: {
+        title: "Уведомления"
+      }
+    },
+    {
+      path: "/sign-bid/:hash",
+      name: "sign-bid-by-hash",
+    },
+    {
+      name: "setting-index",
+      path: "/settings",
+      component: SettingsIndex,
+      redirect: { name: "settings-view-profile" },
+      meta: {
+        title: "Настройки",
+        permissions: ["setting"]
       },
-      {
-        name: "desktop",
-        path: "/desktop",
-        component: CrmDesktop,
-        meta: {
-          title: "Рабочий стол",
-          permissions: ["desktop.read"],
-        }
-      },
-      {
-        name: "deals",
-        path: "/deals",
-        component: CrmDeals,
-        meta: {
-          title: "Все сделки"
-        }
-      },
-      {
-        name: "notification-index",
-        path: "/notification",
-        component: Notification,
-        meta: {
-          title: "Уведомления"
-        }
-      },
-      {
-        path: "/sign-bid/:hash",
-        name: "sign-bid-by-hash",
-      },
-      {
-        name: "setting-index",
-        path: "/settings",
-        component: SettingsIndex,
-        redirect: {name: "settings-view-profile"},
-        meta: {
-          title: "Настройки",
-          permissions: ["setting"]
+      children: [
+        {
+          path: "/",
+          redirect: { name: "settings-view-profile" }
         },
-        children: [
-          {
-            path: "/",
-            redirect: {name: "settings-view-profile"}
-          },
-          {
-            path: "profile",
-            title: "Профиль",
-            name: "settings-view-profile",
-            component: SettingsProfile
-          },
-          {
-            path: "security",
-            name: "settings-view-security",
-            title: "Безопасность",
-            component: SecurityPage
-          },
-        ]
-      },
-      {
-        name: "users-index",
-        path: "/users",
-        component: UsersList,
-        meta: {
-          title: "Пользователи"
-        }
-      },
-      {
-        name: "user-create",
-        path: "/user/create",
-        component: UsersCreate,
-        meta: {
-          auth: true,
-          title: "Создание пользователя",
-          permissions: ["user.write"]
-        }
-      },
-      {
-        name: "users-view",
-        path: "/users/:id",
-        component: UsersShow,
-        meta: {
-          auth: true,
-          title: "Пользователь",
-          permissions: ["user.read"]
+        {
+          path: "profile",
+          title: "Профиль",
+          name: "settings-view-profile",
+          component: SettingsProfile
         },
-        children: [
-          {
-            path: "/",
-            redirect: {name: "users-profile"}
-          },
-          {
-            path: "profile",
-            name: "users-profile",
-            component: UserProfile
-          },
-          {
-            path: "entity",
-            name: "users-entity",
-            component: UserEntity
-          },
-          {
-            path: "permissions",
-            name: "users-permissions",
-            component: UserPermission
-          },
-          {
-            path: "employee",
-            name: "users-employee",
-            component: UserEmployee
-          },
-          {
-            path: "mail",
-            name: "user-integration",
-            component: UserIntegration,
-          },
-        ]
-      },
-      {
-        name: "roles",
-        path: "/roles",
-        component: Roles,
-        meta: {
-          title: "Роли",
-          permissions: ["role.read"]
-        }
-      },
-      {
-        name: "role-create",
-        path: "/roles/create",
-        component: SingleRole,
-        meta: {
-          title: "Создание новой роли",
-          permissions: ["role.write"]
-        }
-      },
-      {
-        name: "single-role",
-        path: "/roles/:id",
-        component: SingleRole,
-        meta: {
-          title: "Редактирование роли",
-          permissions: ["role.write"]
-        }
-      },
-      {
-        name: "project-properties",
-        path: "/project/settings/properties",
-        component: Properties,
-        meta: {
-          title: "Настройки",
-          permissions: ["setting"]
+        {
+          path: "security",
+          name: "settings-view-security",
+          title: "Безопасность",
+          component: SecurityPage
         },
+      ]
+    },
+    {
+      name: "users-index",
+      path: "/users",
+      component: UsersList,
+      meta: {
+        title: "Пользователи"
+      }
+    },
+    {
+      name: "user-create",
+      path: "/user/create",
+      component: UsersCreate,
+      meta: {
+        auth: true,
+        title: "Создание пользователя",
+        permissions: ["user.write"]
+      }
+    },
+    {
+      name: "users-view",
+      path: "/users/:id",
+      component: UsersShow,
+      meta: {
+        auth: true,
+        title: "Пользователь",
+        permissions: ["user.read"]
       },
-      {
-        name: "directories",
-        path: "/directories",
-        component: Directories,
-        meta: {
-          title: "Справочники",
-          permissions: ["directory.read"]
+      children: [
+        {
+          path: "/",
+          redirect: { name: "users-profile" }
         },
-      },
-      {
-        name: "directory-organizations",
-        path: "/directories/organizations",
-        component: DirectoryOrganizations,
-        meta: {
-          title: "Организации",
-          parents: ['directories'],
-          permissions: ["directory.read"]
+        {
+          path: "profile",
+          name: "users-profile",
+          component: UserProfile
         },
-      },
-      {
-        name: "directory-departments",
-        path: "/directories/departments",
-        component: DirectoryDepartments,
-        meta: {
-          title: "Отделы",
-          parents: ['directories'],
-          permissions: ["directory.read"]
+        {
+          path: "entity",
+          name: "users-entity",
+          component: UserEntity
         },
-      },
-      {
-        name: "directory-task-types",
-        path: "/directories/task-types",
-        component: DirectoryTaskTypes,
-        meta: {
-          title: "Типы задач",
-          parents: ['directories'],
-          permissions: ["directory.read"]
+        {
+          path: "permissions",
+          name: "users-permissions",
+          component: UserPermission
         },
-      },
-      {
-        name: "directory-documents",
-        path: "/directories/documents",
-        component: DirectoryDocuments,
-        meta: {
-          title: "Документы",
-          parents: ['directories'],
-          permissions: ["directory.read"]
+        {
+          path: "employee",
+          name: "users-employee",
+          component: UserEmployee
         },
-      },
-      {
-        name: "directory-single-document",
-        path: "/directories/documents/:id",
-        component: DirectorySingleDocument,
-        meta: {
-          title: "Документ",
-          parents: ['directory-documents'],
-          permissions: ["directory.read"]
+        {
+          path: "mail",
+          name: "user-integration",
+          component: UserIntegration,
         },
+      ]
+    },
+    {
+      name: "roles",
+      path: "/roles",
+      component: Roles,
+      meta: {
+        title: "Роли",
+        permissions: ["role.read"]
+      }
+    },
+    {
+      name: "role-create",
+      path: "/roles/create",
+      component: SingleRole,
+      meta: {
+        title: "Создание новой роли",
+        permissions: ["role.write"]
+      }
+    },
+    {
+      name: "single-role",
+      path: "/roles/:id",
+      component: SingleRole,
+      meta: {
+        title: "Редактирование роли",
+        permissions: ["role.write"]
+      }
+    },
+    {
+      name: "project-properties",
+      path: "/project/settings/properties",
+      component: Properties,
+      meta: {
+        title: "Настройки",
+        permissions: ["setting"]
       },
-      {
-        name: "directory-new-document",
-        path: "/directories/documents/new",
-        component: DirectorySingleDocument,
-        meta: {
-          title: "Документ",
-          parents: ['directory-documents'],
-          permissions: ["directory.read"]
+    },
+    {
+      name: "directories",
+      path: "/directories",
+      component: Directories,
+      meta: {
+        title: "Справочники",
+        permissions: ["directory.read"]
+      },
+    },
+    {
+      name: "directory-organizations",
+      path: "/directories/organizations",
+      component: DirectoryOrganizations,
+      meta: {
+        title: "Организации",
+        parents: ['directories'],
+        permissions: ["directory.read"]
+      },
+    },
+    {
+      name: "directory-departments",
+      path: "/directories/departments",
+      component: DirectoryDepartments,
+      meta: {
+        title: "Отделы",
+        parents: ['directories'],
+        permissions: ["directory.read"]
+      },
+    },
+    {
+      name: "directory-positions",
+      path: "/directories/positions",
+      component: DirectoryPositions,
+      meta: {
+        title: "Должности",
+        parents: ['directories'],
+        permissions: ["directory.read"]
+      },
+    },
+    {
+      name: "directory-task-types",
+      path: "/directories/task-types",
+      component: DirectoryTaskTypes,
+      meta: {
+        title: "Типы задач",
+        parents: ['directories'],
+        permissions: ["directory.read"]
+      },
+    },
+    {
+      name: "directory-documents",
+      path: "/directories/documents",
+      component: DirectoryDocuments,
+      meta: {
+        title: "Документы",
+        parents: ['directories'],
+        permissions: ["directory.read"]
+      },
+    },
+    {
+      name: "directory-single-document",
+      path: "/directories/documents/:id",
+      component: DirectorySingleDocument,
+      meta: {
+        title: "Документ",
+        parents: ['directory-documents'],
+        permissions: ["directory.read"]
+      },
+    },
+    {
+      name: "directory-new-document",
+      path: "/directories/documents/new",
+      component: DirectorySingleDocument,
+      meta: {
+        title: "Документ",
+        parents: ['directory-documents'],
+        permissions: ["directory.read"]
+      },
+    },
+    {
+      name: "activity-user-index",
+      path: "/history/activity/user",
+      component: ActivityUserIndex,
+      meta: {
+        title: "Активность пользователей",
+        permissions: ["history"]
+      }
+    },
+    {
+      name: 'tasks',
+      path: '/tasks',
+      component: Tasks,
+      meta: {
+        auth: true,
+        title: 'Список задач',
+      },
+    },
+    {
+      name: 'task',
+      path: '/tasks/:id',
+      components: {
+        task: Task,
+      },
+      meta: {
+        auth: true,
+        title: 'Задача',
+      },
+    },
+    // File Cloud
+    {
+      name: 'disk',
+      path: '/disk',
+      component: FileCloud,
+      meta: {
+        auth: true,
+        title: 'Файловое хранилище',
+      },
+    },
+    // Кадры и бухгалтерия
+    {
+      name: 'documents',
+      path: '/documents',
+      component: Documents,
+      meta: {
+        auth: true,
+        title: 'Документы',
+      },
+    },
+    {
+      name: 'production-calendar',
+      path: '/personnel/production-calendar',
+      component: ProductionCalendar,
+      meta: {
+        auth: true,
+        title: 'Производственный календарь',
+      },
+    },
+    {
+      name: 'vacation',
+      path: '/personnel/vacation',
+      component: Vacation,
+      meta: {
+        auth: true,
+        title: 'График отпусков',
+      },
+    },
+    {
+      name: 'timesheet',
+      path: '/personnel/timesheet',
+      component: TimeSheet,
+      meta: {
+        auth: true,
+        title: 'Табель учёта рабочего времени',
+      },
+    },
+    // CRM
+    {
+      name: 'crm-deals',
+      path: '/crm-deals',
+      component: CrmDeals,
+      meta: {
+        auth: true,
+        title: 'Все сделки',
+      },
+    },
+    {
+      name: 'crm-new-deal',
+      path: '/crm-deals/new',
+      components: {
+        'crm-new-deal': CrmDeal,
+      },
+      meta: {
+        auth: true,
+        title: 'Сделка',
+      },
+    },
+    {
+      name: 'crm-deal',
+      path: '/crm-deals/:id',
+      components: {
+        'crm-deal': CrmDeal,
+      },
+      meta: {
+        auth: true,
+        title: 'Сделка',
+      },
+    },
+    // Мои компании
+    {
+      name: 'crm-companies',
+      path: '/crm-companies',
+      component: CrmCompanies,
+      meta: {
+        auth: true,
+        title: 'Мои компании',
+      },
+    },
+    {
+      name: 'crm-new-company',
+      path: '/crm-companies/new',
+      component: CrmCompany,
+      meta: {
+        auth: true,
+        title: 'Моя компания',
+      },
+    },
+    {
+      name: 'crm-company',
+      path: '/crm-companies/:id',
+      component: CrmCompany,
+      meta: {
+        auth: true,
+        title: 'Компания',
+      },
+    },
+    // Мои агенты
+    {
+      name: 'agents',
+      path: '/agents',
+      component: Agents,
+      meta: {
+        auth: true,
+        title: 'Мои агенты',
+      },
+    },
+    {
+      name: 'create-agent',
+      path: '/agent/create',
+      component: AgentModal,
+      meta: {
+        auth: true,
+        title: 'Создание агента',
+      },
+    },
+    {
+      name: 'agent',
+      path: '/agent/:id',
+      component: AgentModal,
+      meta: {
+        auth: true,
+        title: 'Карточка агента',
+      },
+    },
+    // Мои контакты
+    {
+      name: 'contacts',
+      path: '/contacts',
+      component: Contacts,
+      meta: {
+        auth: true,
+        title: 'Мои контакты',
+      },
+    },
+    {
+      name: 'create-contact',
+      path: '/contact/create',
+      component: ContactModal,
+      meta: {
+        auth: true,
+        title: 'Создание контакта',
+      },
+    },
+    {
+      name: 'contact',
+      path: '/contact/:id',
+      component: ContactModal,
+      meta: {
+        auth: true,
+        title: 'Карточка контакта',
+      },
+    },
+    // Брокер
+    {
+      name: 'broker-companies',
+      path: '/broker/companies',
+      component: BrokerCompanies,
+      meta: {
+        auth: true,
+        title: 'Организации',
+        permissions: ["broker.read"]
+      },
+    },
+    {
+      name: 'broker-company',
+      redirect: { name: 'broker-company-data' },
+      path: '/broker/company/:id',
+      component: BrokerCompany,
+      meta: {
+        auth: true,
+        title: 'Данные организации',
+        permissions: ["broker.read"]
+      },
+      children: [
+        {
+          path: "/",
+          redirect: { name: 'broker-company-data' }
         },
-      },
-      {
-        name: "activity-user-index",
-        path: "/history/activity/user",
-        component: ActivityUserIndex,
-        meta: {
-          title: "Активность пользователей",
-          permissions: ["history"]
-        }
-      },
-      {
-        name: 'tasks',
-        path: '/tasks',
-        component: Tasks,
-        meta: {
-          auth: true,
-          title: 'Список задач',
+        {
+          path: "data",
+          title: "Основные данные",
+          name: 'broker-company-data',
+          component: BrokerCompanyData
         },
-      },
-      {
-        name: 'task',
-        path: '/tasks/:id',
-        components: {
-          task: Task,
+        {
+          path: "balance",
+          title: "Финансы",
+          name: "broker-company-balance",
+          component: BrokerCompanyBalance
         },
-        meta: {
-          auth: true,
-          title: 'Задача',
+        {
+          path: "tax",
+          title: "Налоги",
+          name: "broker-company-tax",
+          component: BrokerCompanyTax
         },
-      },
-      // File Cloud
-      {
-        name: 'disk',
-        path: '/disk',
-        component: FileCloud,
-        meta: {
-          auth: true,
-          title: 'Файловое хранилище',
+        {
+          path: "founders",
+          title: "Представители компании",
+          name: "broker-company-founders",
+          component: BrokerCompanyFounders
         },
-      },
-      // Кадры и бухгалтерия
-      {
-        name: 'documents',
-        path: '/documents',
-        component: Documents,
-        meta: {
-          auth: true,
-          title: 'Документы',
+        {
+          path: "licenses",
+          title: "Лицензии",
+          name: "broker-company-licenses",
+          component: BrokerCompanyLicenses
         },
-      },
-      {
-        name: 'production-calendar',
-        path: '/personnel/production-calendar',
-        component: ProductionCalendar,
-        meta: {
-          auth: true,
-          title: 'Производственный календарь',
+        {
+          path: "okved",
+          title: "Лицензии",
+          name: "broker-company-okved",
+          component: BrokerCompanyOkved
         },
-      },
-      {
-        name: 'vacation',
-        path: '/personnel/vacation',
-        component: Vacation,
-        meta: {
-          auth: true,
-          title: 'График отпусков',
+        {
+          path: "contacts",
+          title: "Контакты",
+          name: "broker-company-contacts",
+          component: BrokerCompanyContacts
         },
-      },
-      {
-        name: 'timesheet',
-        path: '/personnel/timesheet',
-        component: TimeSheet,
-        meta: {
-          auth: true,
-          title: 'Табель учёта рабочего времени',
+        {
+          path: "directors",
+          title: "Исполнительный орган",
+          name: "broker-company-directors",
+          component: BrokerCompanyDirectors
         },
-      },
-      // CRM
-      {
-        name: 'crm-deals',
-        path: '/crm-deals',
-        component: CrmDeals,
-        meta: {
-          auth: true,
-          title: 'Все сделки',
+        {
+          path: "contracts",
+          title: "Закупки",
+          name: "broker-company-contracts",
+          component: BrokerCompanyContracts
         },
-      },
-      {
-        name: 'crm-new-deal',
-        path: '/crm-deals/new',
-        components: {
-          'crm-new-deal': CrmDeal,
+        {
+          path: "bank-registry",
+          title: "БГ и кредиты",
+          name: "broker-company-bank-registry",
+          component: BrokerCompanyBankRegistry
         },
-        meta: {
-          auth: true,
-          title: 'Сделка',
+        {
+          path: "msp-supports",
+          title: "Сведения из реестра субъектов малого и среднего предпринимательства - получателей поддержки",
+          name: "broker-company-msp-supports",
+          component: BrokerCompanyMspSupports
         },
-      },
-      {
-        name: 'crm-deal',
-        path: '/crm-deals/:id',
-        components: {
-          'crm-deal': CrmDeal,
+        {
+          path: "rnp",
+          title: "Реестр недобросовестных поставщиков",
+          name: "broker-company-rnp",
+          component: BrokerCompanyRnp
         },
-        meta: {
-          auth: true,
-          title: 'Сделка',
+        {
+          path: "legal-cases",
+          title: "Арбитражные дела",
+          name: "broker-company-legal-cases",
+          component: BrokerCompanyLegalCases
         },
-      },
-      // Мои компании
-      {
-        name: 'crm-companies',
-        path: '/crm-companies',
-        component: CrmCompanies,
-        meta: {
-          auth: true,
-          title: 'Мои компании',
+        {
+          path: "account-suspensions",
+          title: "Приостановки по счетам",
+          name: "broker-company-account-suspensions",
+          component: BrokerCompanyAccountSuspensions
         },
-      },
-      {
-        name: 'crm-new-company',
-        path: '/crm-companies/new',
-        component: CrmCompany,
-        meta: {
-          auth: true,
-          title: 'Моя компания',
+        {
+          path: "federal-messages",
+          title: "Сообщения Федресурса",
+          name: "broker-company-federal-messages",
+          component: BrokerCompanyFederalMessages
         },
-      },
-      {
-        name: 'crm-company',
-        path: '/crm-companies/:id',
-        component: CrmCompany,
-        meta: {
-          auth: true,
-          title: 'Компания',
+        {
+          path: "events",
+          title: "История изменений",
+          name: "broker-company-events",
+          component: BrokerCompanyEvents
         },
-      },
-      // Мои агенты
-      {
-        name: 'agents',
-        path: '/agents',
-        component: Agents,
-        meta: {
-          auth: true,
-          title: 'Мои агенты',
+        {
+          path: "seller",
+          title: "Селлер",
+          name: "broker-company-seller",
+          component: BrokerCompanySeller
         },
-      },
-      {
-        name: 'create-agent',
-        path: '/agent/create',
-        component: AgentModal,
-        meta: {
-          auth: true,
-          title: 'Создание агента',
+        {
+          path: "scoring",
+          title: "Скоринг",
+          name: "broker-company-scoring",
+          component: BrokerCompanyScoring
         },
+      ]
+    },
+    {
+      name: "broker-winners",
+      path: "/broker/winners",
+      component: BrokerWinners,
+      meta: {
+        auth: true,
+        title: "Победители",
+        permissions: ["broker.read"]
+      }
+    },
+    {
+      name: 'broker-winner',
+      redirect: { name: 'broker-winner-data' },
+      path: '/broker/winner/:id',
+      component: BrokerWinner,
+      meta: {
+        auth: true,
+        title: 'Данные по победе',
+        permissions: ["broker.read"]
       },
-      {
-        name: 'agent',
-        path: '/agent/:id',
-        component: AgentModal,
-        meta: {
-          auth: true,
-          title: 'Карточка агента',
+      children: [
+        {
+          path: "/",
+          redirect: { name: 'broker-winner-data' }
         },
-      },
-      // Мои контакты
-      {
-        name: 'contacts',
-        path: '/contacts',
-        component: Contacts,
-        meta: {
-          auth: true,
-          title: 'Мои контакты',
+        {
+          path: "data",
+          title: "Основные данные",
+          name: 'broker-winner-data',
+          component: BrokerWinner
         },
-      },
-      {
-        name: 'create-contact',
-        path: '/contact/create',
-        component: ContactModal,
-        meta: {
-          auth: true,
-          title: 'Создание контакта',
-        },
-      },
-      {
-        name: 'contact',
-        path: '/contact/:id',
-        component: ContactModal,
-        meta: {
-          auth: true,
-          title: 'Карточка контакта',
-        },
-      },
-      // Брокер
-      {
-        name: 'broker-companies',
-        path: '/broker/companies',
-        component: BrokerCompanies,
-        meta: {
-          auth: true,
-          title: 'Организации',
-          permissions: ["broker.read"]
-        },
-      },
-      {
-        name: 'broker-company',
-        redirect: {name: 'broker-company-data'},
-        path: '/broker/company/:id',
-        component: BrokerCompany,
-        meta: {
-          auth: true,
-          title: 'Данные организации',
-          permissions: ["broker.read"]
-        },
-        children: [
-          {
-            path: "/",
-            redirect: {name: 'broker-company-data'}
-          },
-          {
-            path: "data",
-            title: "Основные данные",
-            name: 'broker-company-data',
-            component: BrokerCompanyData
-          },
-          {
-            path: "balance",
-            title: "Финансы",
-            name: "broker-company-balance",
-            component: BrokerCompanyBalance
-          },
-          {
-            path: "tax",
-            title: "Налоги",
-            name: "broker-company-tax",
-            component: BrokerCompanyTax
-          },
-          {
-            path: "founders",
-            title: "Представители компании",
-            name: "broker-company-founders",
-            component: BrokerCompanyFounders
-          },
-          {
-            path: "licenses",
-            title: "Лицензии",
-            name: "broker-company-licenses",
-            component: BrokerCompanyLicenses
-          },
-          {
-            path: "okved",
-            title: "Лицензии",
-            name: "broker-company-okved",
-            component: BrokerCompanyOkved
-          },
-          {
-            path: "contacts",
-            title: "Контакты",
-            name: "broker-company-contacts",
-            component: BrokerCompanyContacts
-          },
-          {
-            path: "directors",
-            title: "Исполнительный орган",
-            name: "broker-company-directors",
-            component: BrokerCompanyDirectors
-          },
-          {
-            path: "contracts",
-            title: "Закупки",
-            name: "broker-company-contracts",
-            component: BrokerCompanyContracts
-          },
-          {
-            path: "bank-registry",
-            title: "БГ и кредиты",
-            name: "broker-company-bank-registry",
-            component: BrokerCompanyBankRegistry
-          },
-          {
-            path: "msp-supports",
-            title: "Сведения из реестра субъектов малого и среднего предпринимательства - получателей поддержки",
-            name: "broker-company-msp-supports",
-            component: BrokerCompanyMspSupports
-          },
-          {
-            path: "rnp",
-            title: "Реестр недобросовестных поставщиков",
-            name: "broker-company-rnp",
-            component: BrokerCompanyRnp
-          },
-          {
-            path: "legal-cases",
-            title: "Арбитражные дела",
-            name: "broker-company-legal-cases",
-            component: BrokerCompanyLegalCases
-          },
-          {
-            path: "account-suspensions",
-            title: "Приостановки по счетам",
-            name: "broker-company-account-suspensions",
-            component: BrokerCompanyAccountSuspensions
-          },
-          {
-            path: "federal-messages",
-            title: "Сообщения Федресурса",
-            name: "broker-company-federal-messages",
-            component: BrokerCompanyFederalMessages
-          },
-          {
-            path: "events",
-            title: "История изменений",
-            name: "broker-company-events",
-            component: BrokerCompanyEvents
-          },
-          {
-            path: "seller",
-            title: "Селлер",
-            name: "broker-company-seller",
-            component: BrokerCompanySeller
-          },
-          {
-            path: "scoring",
-            title: "Скоринг",
-            name: "broker-company-scoring",
-            component: BrokerCompanyScoring
-          },
-        ]
-      },
-      {
-        name: "broker-winners",
-        path: "/broker/winners",
-        component: BrokerWinners,
-        meta: {
-          auth: true,
-          title: "Победители",
-          permissions: ["broker.read"]
-        }
-      },
-      {
-        name: 'broker-winner',
-        redirect: {name: 'broker-winner-data'},
-        path: '/broker/winner/:id',
-        component: BrokerWinner,
-        meta: {
-          auth: true,
-          title: 'Данные по победе',
-          permissions: ["broker.read"]
-        },
-        children: [
-          {
-            path: "/",
-            redirect: {name: 'broker-winner-data'}
-          },
-          {
-            path: "data",
-            title: "Основные данные",
-            name: 'broker-winner-data',
-            component: BrokerWinner
-          },
-        ]
-      },
-      {
-        path: "/error/403",
-        component: Error403,
-        name: "error403",
-        meta: {
-          title: "Доступ запрещен"
-        }
-      },
-      {
-        path: "*",
-        component: Error404,
-        name: "error404",
-        meta: {
-          title: "Страница не найдена"
-        }
-      },
-    ]
-  })
-;
+      ]
+    },
+    {
+      path: "/error/403",
+      component: Error403,
+      name: "error403",
+      meta: {
+        title: "Доступ запрещен"
+      }
+    },
+    {
+      path: "*",
+      component: Error404,
+      name: "error404",
+      meta: {
+        title: "Страница не найдена"
+      }
+    },
+  ]
+})
+  ;
 
 const alerative = [
   'desktop', 'tasks', 'error403'
@@ -688,9 +699,9 @@ const checkPermission = (to, from, next) => {
   if (!!to.meta.permissions && !hasAllPermissions(to.meta.permissions)) {
     const i = alerative.indexOf(to.name);
     if (i === alerative.length) {
-      next({name: 'error403'})
+      next({ name: 'error403' })
     } else {
-      next({name: alerative[i + 1]})
+      next({ name: alerative[i + 1] })
     }
     return;
   }

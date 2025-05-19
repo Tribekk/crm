@@ -29,6 +29,13 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     });
 
     Route::get('positions', [PositionController::class, 'index'])->name('positions.index');
+    Route::prefix('position')->name('position.')->group(function () {
+        Route::post('/', [PositionController::class, 'create'])->name('create')->middleware(['permissions:directory.write']);
+        Route::prefix('{position}')->group(function () {
+            Route::patch('/', [PositionController::class, 'update'])->name('update')->middleware(['permissions:directory.write']);
+            Route::delete('/', [PositionController::class, 'delete'])->name('delete')->middleware(['permissions:directory.write']);
+        });
+    });
 
     Route::get('task-types', [TaskTypesController::class, 'index'])->name('task-types.index');
     Route::prefix('task-type')->name('task-type.')->group(function () {

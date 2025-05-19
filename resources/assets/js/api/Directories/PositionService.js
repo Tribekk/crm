@@ -8,4 +8,23 @@ export default class ApiPositionService {
       return Promise.resolve(response.data.data);
     })
   }
+
+  static async createPosition(data) {
+    return await Server.post('/position', data).then(response => {
+      return Promise.resolve(response.data.data);
+    });
+  }
+
+  static async updatePosition(id, data) {
+    return await Server.patch(`/position/${id}`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    });
+  }
+
+  static async deletePosition(id) {
+    return await Server.delete(`/position/${id}`).then(response => {
+      return Promise.resolve(response.data.data);
+    });
+  }
+
 }

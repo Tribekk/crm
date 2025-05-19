@@ -45,7 +45,7 @@ class SaveDealDto implements Arrayable
     public CommissionDto $commission;
     public Entity $customer;
     public Entity $beneficiary;
-    public CompanyDto|null $company;
+    public CompanyDto|null $company = null;
     public string|null $accountingComment;
 
     public function toSaveCustomerDto(): SaveCustomerDto|null

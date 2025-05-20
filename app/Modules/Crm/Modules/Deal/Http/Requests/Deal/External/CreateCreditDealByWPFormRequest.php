@@ -22,7 +22,6 @@ use Illuminate\Support\Facades\Auth;
  *
  * @property-read string $legalForm
  * @property-read string $inn
- * @property-read float  $sum
  * @property-read string $phone
  * @property-read string $period
  * @property-read string $revenue
@@ -50,7 +49,6 @@ class CreateCreditDealByWPFormRequest extends FormRequest
     {
         $dto = new SaveDealDto();
         $dto->title = 'Заполнена форма на сайте fkcbg.ru. Кредит для бизнеса';
-        $dto->creditSum = $this->sum;
         $dto->clientType = DealClientType::NEW_CLIENT->value;
         $dto->productType = DealProductType::CREDIT->value;
         $dto->sourceType = DealSourceType::ENTRY->value;

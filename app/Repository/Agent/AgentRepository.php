@@ -62,6 +62,7 @@ class AgentRepository extends BaseAbstract
         $agent->type = $dto->type;
         $agent->platform = $dto->platform;
         $agent->position = $dto->position ?? $agent->position;
+        $agent->name = $dto->name ?? $agent->name;
         $agent->last_name = $dto->last_name ?? $agent->last_name;
         $agent->first_name = $dto->first_name ?? $agent->first_name;
         $agent->middle_name = $dto->middle_name ?? $agent->middle_name;

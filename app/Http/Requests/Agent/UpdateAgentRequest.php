@@ -6,6 +6,7 @@ namespace App\Http\Requests\Agent;
  * Class UpdateAgentRequest
  *
  * @property-read   string|null $position
+ * @property-read   string|null $name
  * @property-read   string|null $last_name
  * @property-read   string|null $first_name
  * @property-read   string|null $middle_name

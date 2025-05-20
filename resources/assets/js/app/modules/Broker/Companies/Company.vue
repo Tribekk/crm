@@ -128,21 +128,21 @@
                   </span>
                 </div>
               </router-link>
-              <router-link
-                :activeClass="'box-active-menu-item'"
-                :class="{'text-gray-300': loading.contracts, 'cursor-default': loading.contracts}"
-                :to="{name:'broker-company-contracts'}"
-                class="px-3 py-2 text-black nowrap"
-              >
-                <i class="pi pi-file mr-2 inline-block vertical-align-middle"/>
-                <div class="mt-1 inline-block vertical-align-middle">Контракты</div>
-                <div class="ml-2  inline-block vertical-align-middle">
-                  <i v-if="loading.contracts" class="pi pi-refresh"/>
-                  <span v-else class="badge badge-secondary  item-count">
-                    {{ contractsCount }}
-                  </span>
-                </div>
-              </router-link>
+<!--              <router-link-->
+<!--                :activeClass="'box-active-menu-item'"-->
+<!--                :class="{'text-gray-300': loading.contracts, 'cursor-default': loading.contracts}"-->
+<!--                :to="{name:'broker-company-contracts'}"-->
+<!--                class="px-3 py-2 text-black nowrap"-->
+<!--              >-->
+<!--                <i class="pi pi-file mr-2 inline-block vertical-align-middle"/>-->
+<!--                <div class="mt-1 inline-block vertical-align-middle">Контракты</div>-->
+<!--                <div class="ml-2  inline-block vertical-align-middle">-->
+<!--                  <i v-if="loading.contracts" class="pi pi-refresh"/>-->
+<!--                  <span v-else class="badge badge-secondary  item-count">-->
+<!--                    {{ contractsCount }}-->
+<!--                  </span>-->
+<!--                </div>-->
+<!--              </router-link>-->
               <router-link
                 :activeClass="'box-active-menu-item'"
                 :class="{'text-gray-300': loading.bankRegistry, 'cursor-default': loading.bankRegistry}"

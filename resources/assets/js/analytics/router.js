@@ -10,6 +10,7 @@ const ProductionStandardHours = () => import('@analytics/modules/Index/Productio
 const ErrorReport = () => import('@analytics/modules/Index/ErrorReport')
 const TaskEfficiency = () => import('@analytics/modules/Index/TaskEfficiency')
 const TaskSummary = () => import('@analytics/modules/Index/TaskSummary')
+const BoSummary = () => import('@analytics/modules/Index/BoSummary');
 const Financial = () => import('@analytics/modules/Financial')
 const PL = () => import('@analytics/modules/Financial/PL')
 const Revenue = () => import('@analytics/modules/Financial/Revenue')
@@ -36,7 +37,7 @@ const router = new Router({
       children: [
         {
           path: "/",
-          redirect: {name: "monitoring-task-execution-time"}
+          redirect: { name: "monitoring-task-execution-time" }
         },
         {
           name: "monitoring-task-execution-time",
@@ -101,6 +102,15 @@ const router = new Router({
             permissions: ["analytic.read"]
           },
         },
+        {
+          name: "bo-summary",
+          path: "/analytics/bo-summary",
+          component: BoSummary,
+          meta: {
+            title: "Сводка БО",
+            permissions: ["analytic.read"]
+          },
+        },
       ],
     },
 
@@ -115,7 +125,7 @@ const router = new Router({
       children: [
         {
           path: "/",
-          redirect: {name: "pl"}
+          redirect: { name: "pl" }
         },
         {
           name: "pl",
@@ -176,7 +186,7 @@ const router = new Router({
       children: [
         {
           path: "/",
-          redirect: {name: "created-bids"}
+          redirect: { name: "created-bids" }
         },
         {
           name: "created-bids",
@@ -225,7 +235,7 @@ const hasAllPermissions = (permissions) => {
 
 const checkPermission = (to, from, next) => {
   if (!!to.meta.permissions && !hasAllPermissions(to.meta.permissions)) {
-    next({name: 'error403'})
+    next({ name: 'error403' })
     return;
   }
   next()

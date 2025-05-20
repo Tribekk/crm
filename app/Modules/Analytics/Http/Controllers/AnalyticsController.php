@@ -15,6 +15,7 @@ use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealAnalyticsRepository
 use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\RevenueAnalyticsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\SalaryRepository;
+use App\Modules\Analytics\Repository\Analytics\Tasks\BoSummaryRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\ErrorReportRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringClosedTaskRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringTaskExecutionTimeRepository;
@@ -23,6 +24,7 @@ use App\Modules\Analytics\Repository\Analytics\Tasks\ProductionStandardHoursRepo
 use App\Modules\Analytics\Repository\Analytics\Tasks\TaskEfficiencyRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\TaskSummaryRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\BoSummaryReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ErrorReportService;
@@ -74,8 +76,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest                  $request,
         CreatedDealsRepository            $repository,
         CreatedBidsAnalyticsReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             collect($repository->analytics($request->filter()))->toArray(),
             'Созданные заявки'
@@ -111,8 +112,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest               $request,
         PaidDealsRepository            $repository,
         IssuedBgAnalyticsReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             collect($repository->analytics($request->filter()))->toArray(),
             'Выданные гарантии'
@@ -148,8 +148,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest                         $request,
         EntrySourceTypeDealsRepository           $repository,
         AdvertisingTrafficAnalyticsReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             collect($repository->analytics($request->filter()))->toArray(),
             'Рекламный трафик'
@@ -188,8 +187,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest         $request,
         PLRepository             $repository,
         PLAnalyticsReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'P&L'
@@ -224,8 +222,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest              $request,
         RevenueAnalyticsRepository    $repository,
         RevenueAnalyticsReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'Еженедельный отчет по выручке'
@@ -265,8 +262,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest               $request,
         ConsolidatedBanksRepository    $repository,
         ConsolidatedBanksReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'Сводный отчет по банкам'
@@ -301,8 +297,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest                     $request,
         InternshipEffectivenessRepository    $repository,
         InternshipEffectivenessReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'Год работы'
@@ -322,8 +317,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest $request,
         SalaryCalculateService $service,
         SalaryRepository $repository
-    ): JsonResponse
-    {
+    ): JsonResponse {
         $filter = $request->filter();
         $service->calculateByPeriod(Carbon::parse($filter->getFrom()));
         return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
@@ -344,8 +338,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest                     $request,
         SalaryRepository    $repository,
         SalaryReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'Зарплата МОП'
@@ -363,9 +356,9 @@ class AnalyticsController extends Controller
     public function getMonitoringTaskExecutionTime(
         AnalyticsRequest $request,
         MonitoringTaskExecutionTimeRepository $repository
-    ): JsonResponse
-    {
-        return ApiResponse::success($repository->setFilter($request->filter())
+    ): JsonResponse {
+        return ApiResponse::success(
+            $repository->setFilter($request->filter())
                 ->setSort($request->sort())
                 ->analytics()
         );
@@ -386,8 +379,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest $request,
         MonitoringTaskExecutionTimeReportService $reportService,
         MonitoringTaskExecutionTimeRepository    $repository
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->setFilter($request->filter())
                 ->setSort($request->sort())
@@ -407,8 +399,7 @@ class AnalyticsController extends Controller
     public function getMonitoringClosedTask(
         AnalyticsRequest $request,
         MonitoringClosedTaskRepository $repository
-    ): JsonResponse
-    {
+    ): JsonResponse {
         return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
@@ -427,8 +418,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest $request,
         MonitoringClosedTaskRepository    $repository,
         MonitoringClosedTaskReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'Задачи, закрытые за 24ч'
@@ -446,8 +436,7 @@ class AnalyticsController extends Controller
     public function getPlanFact(
         AnalyticsRequest $request,
         PlanFactRepository      $repository
-    ): JsonResponse
-    {
+    ): JsonResponse {
         return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
@@ -466,8 +455,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest $request,
         PlanFactRepository      $repository,
         PlanFactReportService   $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'План, факт'
@@ -485,8 +473,7 @@ class AnalyticsController extends Controller
     public function getProductionStandardHours(
         AnalyticsRequest $request,
         ProductionStandardHoursRepository $repository
-    ): JsonResponse
-    {
+    ): JsonResponse {
         return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
@@ -505,8 +492,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest $request,
         ProductionStandardHoursRepository    $repository,
         ProductionStandardHoursReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'Выработка нормы часов за месяц'
@@ -524,8 +510,7 @@ class AnalyticsController extends Controller
     public function getErrorReport(
         AnalyticsRequest $request,
         ErrorReportRepository $repository
-    ): JsonResponse
-    {
+    ): JsonResponse {
         return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
@@ -544,8 +529,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest $request,
         ErrorReportRepository    $repository,
         ErrorReportService $reportService
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'Отчет по ошибкам'
@@ -563,11 +547,11 @@ class AnalyticsController extends Controller
     public function getTaskEfficiency(
         AnalyticsRequest $request,
         TaskEfficiencyRepository $repository
-    ): JsonResponse
-    {
-        return ApiResponse::success($repository->setFilter($request->filter())
-            ->setSort($request->sort())
-            ->analytics()
+    ): JsonResponse {
+        return ApiResponse::success(
+            $repository->setFilter($request->filter())
+                ->setSort($request->sort())
+                ->analytics()
         );
     }
 
@@ -586,8 +570,7 @@ class AnalyticsController extends Controller
         AnalyticsRequest $request,
         TaskEfficiencyReportService $reportService,
         TaskEfficiencyRepository $repository
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->setFilter($request->filter())
                 ->setSort($request->sort())
@@ -607,8 +590,7 @@ class AnalyticsController extends Controller
     public function getTaskSummary(
         AnalyticsRequest      $request,
         TaskSummaryRepository $repository
-    ): JsonResponse
-    {
+    ): JsonResponse {
         return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
@@ -627,11 +609,33 @@ class AnalyticsController extends Controller
         AnalyticsRequest         $request,
         TaskSummaryReportService $reportService,
         TaskSummaryRepository    $repository
-    ): void
-    {
+    ): void {
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'Сводка'
+        );
+    }
+
+    /**
+     * Аналитики БО
+     */
+
+
+    public function getBoSummary(
+        AnalyticsRequest $request,
+        BoSummaryRepository $repository
+    ): JsonResponse {
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
+    }
+
+    public function getBoSummaryReport(
+        AnalyticsRequest $request,
+        BoSummaryRepository $repository,
+        BoSummaryReportService $reportService
+    ): void {
+        $reportService->download(
+            $repository->analytics($request->filter(), $request->sort()),
+            'Сводка БО'
         );
     }
 }

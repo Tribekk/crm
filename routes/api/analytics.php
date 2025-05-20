@@ -20,6 +20,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/task-efficiency/report', [AnalyticsController::class, 'getTaskEfficiencyReport'])->name('task-efficiency.report');
         Route::get('/task-summary', [AnalyticsController::class, 'getTaskSummary'])->name('task-summary');
         Route::get('/task-summary/report', [AnalyticsController::class, 'getTaskSummaryReport'])->name('task-summary.report');
+        Route::get('/bo-summary', [AnalyticsController::class, 'getBoSummary'])->name('bo-summary');
+        Route::get('/bo-summary/report', [AnalyticsController::class, 'getBoSummaryReport'])->name('bo-summary.report');
     });
     Route::prefix('analytics')->middleware(['permissions:analytic.sales.read'])->name('analytics.')->group(function () {
         Route::get('/created-bids', [AnalyticsController::class, 'getCreatedBids'])->name('created-bids');
@@ -28,7 +30,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/issued-bg/report', [AnalyticsController::class, 'getIssuedBgReport'])->name('issued-bg.report');
         Route::get('/advertising-traffic', [AnalyticsController::class, 'getAdvertisingTraffic'])->name('advertising-traffic');
         Route::get('/advertising-traffic/report', [AnalyticsController::class, 'getAdvertisingTrafficReport'])->name('advertising-traffic.report');
-        });
+    });
     Route::prefix('analytics')->middleware(['permissions:analytic.financial.read'])->name('analytics.')->group(function () {
         Route::get('/pl', [AnalyticsController::class, 'getPL'])->name('pl');
         Route::get('/pl/report', [AnalyticsController::class, 'getPLReport'])->name('pl.report');

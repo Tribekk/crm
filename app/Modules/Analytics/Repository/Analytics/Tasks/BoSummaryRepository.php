@@ -28,7 +28,7 @@ class BoSummaryRepository
         // Аналитики БО
         $users = DB::table('users')
             ->join('positions', 'positions.id', '=', 'users.position_id')
-            ->where('positions.is_analyst', true)
+            ->where('positions.is_analyst_bo', true)
             ->where('users.is_blocked', false)
             ->select('users.id as user_id', 'users.fio as user_fio')
             ->get();

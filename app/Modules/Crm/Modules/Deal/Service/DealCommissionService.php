@@ -270,6 +270,9 @@ class DealCommissionService
      */
     private function getIncomeLeader(float $income): float
     {
+        if (empty($this->deal->manager->department->leader_user_id ?? null)) {
+            return 0;
+        }
         // Если источник: любой из РОП
         if (in_array($this->deal->source_type, [
             DealSourceType::AGENTS_ROP,

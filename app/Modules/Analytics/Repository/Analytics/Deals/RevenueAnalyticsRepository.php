@@ -22,7 +22,8 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND crm_deals.paid_for >= :from
                 AND crm_deals.paid_for <= :to
-                AND users.is_blocked = FALSE
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
                 AND positions.is_manager = TRUE
             GROUP BY users.id),
 
@@ -35,7 +36,8 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND crm_deals.paid_for >= :threeMonthsFrom
                 AND crm_deals.paid_for <= :threeMonthsTo
-                AND users.is_blocked = FALSE
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
                 AND positions.is_manager = TRUE
             GROUP BY users.id),
 
@@ -48,7 +50,8 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND crm_deals.paid_for >= :halfYearFrom
                 AND crm_deals.paid_for <= :halfYearTo
-                AND users.is_blocked = FALSE
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
                 AND positions.is_manager = TRUE
             GROUP BY users.id),
 
@@ -59,7 +62,8 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
             JOIN positions ON positions.id = users.position_id
             WHERE crm_deals.state = 'PAID'
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
-                AND users.is_blocked = FALSE
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
                 AND positions.is_manager = TRUE
                 AND crm_deals.paid_for <= :to
             GROUP BY users.id)
@@ -90,7 +94,8 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN three_months_stat ON three_months_stat.id = users.id
         LEFT JOIN half_year_stat ON half_year_stat.id = users.id
         LEFT JOIN growing_stat ON growing_stat.id = users.id
-        WHERE users.is_blocked = FALSE
+        WHERE (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)
             AND users.is_leader = false
             AND positions.is_manager = TRUE
     ";

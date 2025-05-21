@@ -104,7 +104,8 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
         JOIN stat ON stat.author_id = users.id
         LEFT JOIN stat_paid ON stat_paid.author_id = users.id
         LEFT JOIN stat_work ON stat_work.author_id = users.id
-        WHERE users.is_blocked = false
+        WHERE (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)
         ";
 
         $query = "SELECT * FROM ($query) as tasks " . $this->sort();

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External;
 
+use App\Helper\Helper;
 use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealClientType;
 use App\Modules\Crm\Enums\DealProductPurpose;
@@ -46,7 +47,7 @@ class CreateBgDealByWPFormRequest extends FormRequest
     {
         $dto = new SaveDealDto();
         $dto->title = 'Заполнена форма на сайте fkcbg.ru. Банковская гарантия';
-        $dto->execSum = $this->sum;
+        $dto->execSum = Helper::toFloat($this->sum ?? 0);
         $dto->clientType = DealClientType::NEW_CLIENT->value;
         $dto->productType = $this->getProductType();
         $dto->productPurpose = $this->getProductPurpose();

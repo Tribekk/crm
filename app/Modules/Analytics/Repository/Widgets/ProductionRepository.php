@@ -44,7 +44,9 @@ class ProductionRepository extends AbstractTasksRepository
             JOIN positions ON positions.id = users.position_id
             LEFT JOIN stat ON stat.responsible_id = users.id
             LEFT JOIN users as curators ON curators.id = stat.responsible_curator_id
-            WHERE users.is_blocked = FALSE AND positions.is_analyst = TRUE
+            WHERE (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
+                AND positions.is_analyst = TRUE
             ORDER BY curators.fio, users.fio";
 
         $result = DB::select($select, [

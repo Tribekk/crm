@@ -222,6 +222,7 @@ class CompaniesController extends Controller
      */
     public function contracts(string $id): JsonResponse
     {
+        return ApiResponse::noContent();
         try {
             $response = $this->source->getCompanyContracts($id);
             if (empty($response) || empty($response->data ?? null)) {

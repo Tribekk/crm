@@ -22,11 +22,12 @@ class TaskSummaryRepository
                 JOIN positions ON positions.id = users.position_id
                 LEFT JOIN task_times ON task_times.task_id = tasks.id
             WHERE tasks.status = 'FINISHED'
-              AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-              AND tasks.finish_date >= :from
-              AND tasks.finish_date <= :to
-              AND users.is_blocked = FALSE
-              AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+                AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+                AND tasks.finish_date >= :from
+                AND tasks.finish_date <= :to
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
+                AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
             GROUP BY tasks.responsible_id),
 
         stat_with_errors as (
@@ -46,12 +47,13 @@ class TaskSummaryRepository
             JOIN users ON users.id = tasks.responsible_id
             JOIN positions ON positions.id = users.position_id
             WHERE tasks.status = 'FINISHED'
-            AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-            AND tasks.finish_date >= :from
-            AND tasks.finish_date <= :to
-            AND EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) > 86400
-            AND users.is_blocked = FALSE
-            AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+                AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+                AND tasks.finish_date >= :from
+                AND tasks.finish_date <= :to
+                AND EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) > 86400
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
+                AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
             GROUP BY tasks.responsible_id
         )
 
@@ -84,7 +86,8 @@ class TaskSummaryRepository
             LEFT JOIN stat_with_errors ON stat_with_errors.responsible_id = users.id
             LEFT JOIN tasks_24 ON tasks_24.responsible_id = users.id
         WHERE (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
-          AND users.is_blocked = FALSE";
+            AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)";
 
     /**
      * @param FilterDTO $filter

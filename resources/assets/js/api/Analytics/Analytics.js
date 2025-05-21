@@ -9,7 +9,7 @@ export default class ApiAnalytics {
    * @param filter
    */
   static async getCreatedBids(filter) {
-    return await Server.getSerializer('v1/analytics/created-bids', {filter}).then(response => {
+    return await Server.getSerializer('v1/analytics/created-bids', { filter }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -20,7 +20,7 @@ export default class ApiAnalytics {
    * @param filter
    */
   static getCreatedBidsReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/created-bids/report', {filter})
+    return Server.downloadUrl('api/v1/analytics/created-bids/report', { filter })
   }
 
   /**
@@ -29,7 +29,7 @@ export default class ApiAnalytics {
    * @param filter
    */
   static async getIssuedBg(filter) {
-    return await Server.getSerializer('v1/analytics/issued-bg', {filter}).then(response => {
+    return await Server.getSerializer('v1/analytics/issued-bg', { filter }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -40,7 +40,7 @@ export default class ApiAnalytics {
    * @param filter
    */
   static getIssuedBgReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/issued-bg/report', {filter})
+    return Server.downloadUrl('api/v1/analytics/issued-bg/report', { filter })
   }
 
   /**
@@ -49,7 +49,7 @@ export default class ApiAnalytics {
    * @param filter
    */
   static async getAdvertisingTraffic(filter) {
-    return await Server.getSerializer('v1/analytics/advertising-traffic', {filter}).then(response => {
+    return await Server.getSerializer('v1/analytics/advertising-traffic', { filter }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -60,7 +60,7 @@ export default class ApiAnalytics {
    * @param filter
    */
   static getAdvertisingTrafficReport(filter) {
-    return Server.downloadUrl('api/v1/analytics/advertising-traffic/report', {filter})
+    return Server.downloadUrl('api/v1/analytics/advertising-traffic/report', { filter })
   }
 
   /**
@@ -70,7 +70,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getPL(filter, sort) {
-    return await Server.getSerializer('v1/analytics/pl', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/pl', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -82,7 +82,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getPLReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/pl/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/pl/report', { filter, sort })
   }
 
   /**
@@ -92,7 +92,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getRevenue(filter, sort) {
-    return await Server.getSerializer('v1/analytics/revenue', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/revenue', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -104,7 +104,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getRevenueReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/revenue/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/revenue/report', { filter, sort })
   }
 
   /**
@@ -114,7 +114,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getConsolidatedBanks(filter, sort) {
-    return await Server.getSerializer('v1/analytics/consolidated-banks', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/consolidated-banks', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -126,7 +126,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getConsolidatedBanksReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/consolidated-banks/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/consolidated-banks/report', { filter, sort })
   }
 
   /**
@@ -136,7 +136,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getInternshipEffectiveness(filter, sort) {
-    return await Server.getSerializer('v1/analytics/internship-effectiveness', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/internship-effectiveness', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -148,7 +148,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getInternshipEffectivenessReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/internship-effectiveness/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/internship-effectiveness/report', { filter, sort })
   }
 
   /**
@@ -158,7 +158,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getSalary(filter, sort) {
-    return await Server.getSerializer('v1/analytics/salary', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/salary', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -170,7 +170,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getSalaryReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/salary/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/salary/report', { filter, sort })
   }
 
   /**
@@ -180,7 +180,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getMonitoringTaskExecutionTime(filter, sort) {
-    return await Server.getSerializer('v1/analytics/monitoring-task-execution-time', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/monitoring-task-execution-time', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -192,7 +192,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getMonitoringTaskExecutionTimeReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/monitoring-task-execution-time/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/monitoring-task-execution-time/report', { filter, sort })
   }
 
   /**
@@ -202,7 +202,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getMonitoringClosedTask(filter, sort) {
-    return await Server.getSerializer('v1/analytics/monitoring-closed-task', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/monitoring-closed-task', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -214,7 +214,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getMonitoringClosedTaskReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/monitoring-closed-task/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/monitoring-closed-task/report', { filter, sort })
   }
 
   /**
@@ -224,7 +224,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getPlanFact(filter, sort) {
-    return await Server.getSerializer('v1/analytics/plan-fact', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/plan-fact', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -236,7 +236,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getPlanFactReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/plan-fact/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/plan-fact/report', { filter, sort })
   }
 
   /**
@@ -246,7 +246,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getProductionStandardHours(filter, sort) {
-    return await Server.getSerializer('v1/analytics/production-standard-hours', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/production-standard-hours', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -258,7 +258,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getProductionStandardHoursReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/production-standard-hours/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/production-standard-hours/report', { filter, sort })
   }
 
   /**
@@ -268,7 +268,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getErrorReport(filter, sort) {
-    return await Server.getSerializer('v1/analytics/error-report', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/error-report', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -280,7 +280,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getErrorReportReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/error-report/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/error-report/report', { filter, sort })
   }
 
   /**
@@ -290,7 +290,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getTaskEfficiency(filter, sort) {
-    return await Server.getSerializer('v1/analytics/task-efficiency', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/task-efficiency', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -302,7 +302,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getTaskEfficiencyReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/task-efficiency/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/task-efficiency/report', { filter, sort })
   }
 
   /**
@@ -312,7 +312,7 @@ export default class ApiAnalytics {
    * @param sort
    */
   static async getTaskSummary(filter, sort) {
-    return await Server.getSerializer('v1/analytics/task-summary', {filter, sort}).then(response => {
+    return await Server.getSerializer('v1/analytics/task-summary', { filter, sort }).then(response => {
       return Promise.resolve(response.data.data);
     })
   }
@@ -324,6 +324,29 @@ export default class ApiAnalytics {
    * @param sort
    */
   static getTaskSummaryReport(filter, sort) {
-    return Server.downloadUrl('api/v1/analytics/task-summary/report', {filter, sort})
+    return Server.downloadUrl('api/v1/analytics/task-summary/report', { filter, sort })
   }
+
+  /**
+     * Аналитика "Сводка БО"
+     * @returns {Promise<*>}
+     * @param filter
+     * @param sort
+     */
+  static async getBoSummary(filter, sort) {
+    return await Server.getSerializer('v1/analytics/bo-summary', { filter, sort }).then(response => {
+      return Promise.resolve(response.data.data);
+    });
+  }
+
+  /**
+   * Excel "Сводка БО"
+   * @returns {string}
+   * @param filter
+   * @param sort
+   */
+  static getBoSummaryReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/bo-summary/report', { filter, sort });
+  }
+
 }

@@ -19,11 +19,12 @@ class PlanFactRepository
             JOIN positions ON positions.id = users.position_id
             LEFT JOIN task_times ON task_times.task_id = tasks.id
             WHERE tasks.status = 'FINISHED'
-              AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-              AND tasks.finish_date >= :from
-              AND tasks.finish_date <= :to
-              AND users.is_blocked = FALSE
-              AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+                AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+                AND tasks.finish_date >= :from
+                AND tasks.finish_date <= :to
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
+                AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
             GROUP BY tasks.responsible_id)
 
         SELECT
@@ -43,7 +44,8 @@ class PlanFactRepository
         JOIN stat ON users.id = stat.responsible_id
         LEFT JOIN users as curators ON curators.id = users.curator_id
         WHERE (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
-            AND users.is_blocked = FALSE
+            AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)
         ORDER BY curators.fio, users.fio
 ";
 

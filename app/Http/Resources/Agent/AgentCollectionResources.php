@@ -34,7 +34,7 @@ class AgentCollectionResources extends JsonResource
     {
         return [
             'id' => $this->agent->id,
-            'name' => $this->agent->getAgentName(),
+            'name' => $this->agent->name,
             'contact_phone' => $this->agent->contact_phone,
             'last_name' => $this->agent->last_name,
             'middle_name' => $this->agent->middle_name,

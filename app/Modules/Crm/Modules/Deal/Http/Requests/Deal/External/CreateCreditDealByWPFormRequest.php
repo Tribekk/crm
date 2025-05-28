@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External;
+
+use App\Http\Dto\Entity\EntityDto;
+use App\Modules\Crm\Enums\ActiveClientState;
+use App\Modules\Crm\Enums\DealClientType;
+use App\Modules\Crm\Enums\DealProductType;
+use App\Modules\Crm\Enums\DealSourceType;
+use App\Modules\Crm\Models\CrmBoard;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
+use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\Board;
+use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
+use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\DealUser;
+use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
+
+/**
+ * Class CreateDealRequest
+ *
+ * @property-read string $legalForm
+ * @property-read string $inn
+ * @property-read string $phone
+ * @property-read string $period
+ * @property-read string $revenue
+ * @property-read string $email
+ *
+ * @package App\Modules\Crm\Modules\Deal\Http\Requests\Deal
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
+class CreateCreditDealByWPFormRequest extends FormRequest
+{
+    public function rules(): array
+    {
+        return [
+            'phone' => ['required', 'string'],
+            'legalForm' => ['required', 'string'],
+            'inn' => ['required', 'string', 'regex:/^([\d]{10})$|^([\d]{12})$/i'],
+            'period' => ['required', 'string'],
+            'revenue' => ['required', 'string'],
+            'email' => ['nullable', 'string'],
+        ];
+    }
+
+    public function toDto(): SaveDealDto
+    {
+        $dto = new SaveDealDto();
+        $dto->title = 'Заполнена форма на сайте fkcbg.ru. Кредит для бизнеса';
+        $dto->clientType = DealClientType::NEW_CLIENT->value;
+        $dto->productType = DealProductType::CREDIT->value;
+        $dto->sourceType = DealSourceType::ENTRY->value;
+        $dto->state = ActiveClientState::NEW_BID->value;
+        $dto->board = new Board();
+        $dto->board->id = CrmBoard::getDefault()->id;
+        $dto->company = new CompanyDto();
+        $dto->company->inn = $this->inn;
+        $dto->company->entity = new EntityDto();
+        $dto->company->entity->inn = $this->inn;
+        $dto->currentUser = new CurrentUser();
+        $dto->currentUser->id = Auth::user()->id;
+        $dto->responsibleUser = new DealUser();
+        $dto->responsibleUser->id = Auth::user()->id;
+        return $dto;
+    }
+
+    public function toComment(): string
+    {
+        return "Организационно-правовая форма: {$this->legalForm}\n
+            ИНН организации: {$this->inn}\n
+            Период деятельности компании: {$this->period}\n
+            Выручка организации за 6 мес.:  {$this->revenue}\n
+            Тeлефoн:  {$this->phone}\n
+            Email:  {$this->email}";
+    }
+}

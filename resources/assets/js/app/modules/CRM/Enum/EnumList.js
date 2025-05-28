@@ -107,6 +107,7 @@ class DealIssuedChannel extends AbstractEnum {
   static FINUP = new DealIssuedChannel('FINUP', 'FinUp')
   static FINLEO = new DealIssuedChannel('FINLEO', 'FinLeo')
   static LIKEBG = new DealIssuedChannel('LIKEBG', 'LikeBG')
+  static BBR = new DealIssuedChannel('BBR', 'ББР')
 }
 
 class DealSourceChannel extends AbstractEnum {
@@ -118,9 +119,7 @@ class DealProfileType extends AbstractEnum {
   static SAMORUKOVA = new DealProfileType('SAMORUKOVA', 'ИП Саморукова')
   static BR = new DealProfileType('BR', 'БР')
   static FKC = new DealProfileType('FKC', 'ФКЦ')
-  static GB = new DealProfileType('GB', 'ГБ')
   static RALNIKOVA = new DealProfileType('RALNIKOVA', 'ИП Ральникова')
-  static BBR = new DealProfileType('BBR', 'ББР')
 }
 
 class DealAgentPaymentStatus extends AbstractEnum {

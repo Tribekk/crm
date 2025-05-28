@@ -59,12 +59,13 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
     JOIN positions as responsible_positions ON responsible_positions.id = responsibles.position_id
     LEFT JOIN users as responsible_curators ON responsible_curators.id = tasks.responsible_curator_id
     WHERE crm_deals.deleted_at IS NULL
-      AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-      AND tasks.status = 'FINISHED'
-      AND tasks.finish_date >= :from
-      AND tasks.finish_date <= :to
-      AND responsibles.is_blocked = FALSE
-      AND responsible_positions.is_analyst = TRUE
+        AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+        AND tasks.status = 'FINISHED'
+        AND tasks.finish_date >= :from
+        AND tasks.finish_date <= :to
+        AND (responsibles.date_dismissal IS NULL OR responsibles.date_dismissal > :from)
+        AND (responsibles.date_employment IS NULL OR responsibles.date_employment <= :to)
+        AND responsible_positions.is_analyst = TRUE
     ";
 
     /**

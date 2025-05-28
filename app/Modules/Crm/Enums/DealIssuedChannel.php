@@ -83,6 +83,7 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
     case FINUP = 'FINUP';
     case FINLEO = 'FINLEO';
     case LIKEBG = 'LIKEBG';
+    case BBR = 'BBR';
 
     public function getTitle(): string
     {
@@ -160,6 +161,7 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
             DealIssuedChannel::FINUP => 'FinUp',
             DealIssuedChannel::FINLEO => 'FinLeo',
             DealIssuedChannel::LIKEBG => 'LikeBG',
+            DealIssuedChannel::BBR => 'BBR',
         };
     }
 }

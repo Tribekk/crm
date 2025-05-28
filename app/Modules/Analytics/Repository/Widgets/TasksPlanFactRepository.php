@@ -30,11 +30,12 @@ class TasksPlanFactRepository extends AbstractTasksRepository
                 JOIN positions ON positions.id = users.position_id
                 LEFT JOIN task_times ON task_times.task_id = tasks.id
                 WHERE tasks.finish_date >= :from
-                  AND tasks.finish_date <= :to
-                  AND tasks.status = 'FINISHED'
-                  AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-                  AND users.is_blocked = FALSE
-                  AND positions.is_analyst = TRUE
+                    AND tasks.finish_date <= :to
+                    AND tasks.status = 'FINISHED'
+                    AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+                    AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                    AND (users.date_employment IS NULL OR users.date_employment <= :to)
+                    AND positions.is_analyst = TRUE
                 GROUP BY responsible_id, responsible_curator_id
             )
             SELECT

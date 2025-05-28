@@ -44,6 +44,10 @@ export default {
           name: "task-summary",
           title: "Сводка",
         },
+        {
+          name: "bo-summary",
+          title: "Сводка БО",
+        },
       ],
     };
   },

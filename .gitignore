@@ -27,3 +27,6 @@ docker-compose.override.yml
 /_docker/volumes/
 .DS_Store
 /.env.testing
+
+# Permission denied
+/database/pg/

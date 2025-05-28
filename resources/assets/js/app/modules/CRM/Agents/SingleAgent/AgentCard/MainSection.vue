@@ -21,6 +21,16 @@
           :disabled="readonly"
         />
       </div>
+      <div class="col-span-1 text-gray-400">Наименование</div>
+      <div class="col-span-2">
+        <input
+          v-model="agent.name"
+          autocomplete="off"
+          class="form-control"
+          type="text"
+          :disabled="readonly"
+        >
+      </div>
       <div class="col-span-3 text-gray-400 my-2 font-bold">Основной контакт</div>
       <div class="col-span-1 text-gray-400">Фамилия *</div>
       <div class="col-span-2">

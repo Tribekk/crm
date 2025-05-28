@@ -249,6 +249,12 @@ export default {
           value: 'closed24',
           type: 'checkbox',
         },
+        author: {
+          label: 'Автор',
+          value: 'author',
+          type: 'multiselect',
+          options: this.assignableUsers,
+        },
         responsible: {
           label: 'Исполнитель',
           value: 'responsible',

@@ -73,6 +73,10 @@ export default {
         if (!this.autoLoad) return
         this.reload()
       }, 500, {trailing: true}),
+      silentDebounced: _.debounce(() => {
+        if (!this.autoLoad) return
+        this.silentReload()
+      }, 500, {trailing: true}),
       statusLoading: {},
       TaskStatus,
       autoLoad: true,
@@ -163,7 +167,7 @@ export default {
     this.filterSetByQuery();
     this.autoLoad = true;
     await this.debounced();
-    setInterval(this.debounced, 10000)
+    setInterval(this.silentDebounced, 60000)
   },
   destroyed() {
     this.autoLoad = false;
@@ -173,6 +177,10 @@ export default {
       this.loading = false;
       this.tasks = await TaskService.getTasksGroupByStatuses(this.filter);
       this.loading = true;
+      this.stats = await TaskService.getTasksStatsGroupByStatuses(this.filter);
+    },
+    async silentReload() {
+      this.tasks = await TaskService.getTasksGroupByStatuses(this.filter);
       this.stats = await TaskService.getTasksStatsGroupByStatuses(this.filter);
     },
     openTask(taskId) {

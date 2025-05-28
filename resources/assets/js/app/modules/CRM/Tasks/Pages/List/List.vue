@@ -193,6 +193,10 @@ export default {
         if (!this.autoLoad) return
         this.loadTasks()
       }, 500, {trailing: true}),
+      silentDebounced: _.debounce(() => {
+        if (!this.autoLoad) return
+        this.loadTasks(true)
+      }, 500, {trailing: true}),
       TaskStatus,
       autoLoad: true,
     }
@@ -297,7 +301,7 @@ export default {
     this.fillPage(integerStorage('crm.tasks.page', this.pagination.page))
     this.autoLoad = true;
     await this.loadTasks();
-    setInterval(() => this.loadTasks(true), 10000)
+    setInterval(() => this.silentDebounced(), 60000)
   },
   destroyed() {
     this.autoLoad = false;

@@ -1,122 +1,3 @@
-// .app-menu {
-//   overflow: visible;
-//   box-shadow: none;
-//   position: relative;
-//   flex: 0 1 260px;
-//   min-width: 260px;
-//   margin-right: 1rem;
-
-//   &__navigation-block {
-//     background: rgb(var(--color-white));
-//     border-radius: 8px;
-//     box-shadow: rgba(38, 38, 38, 0.04) 0 1px 2px, rgba(38, 38, 38, 0.16) 0 8px 16px;
-//   }
-
-//   &__navigation-list {
-//     list-style: none;
-
-//     &-item {
-//       border-bottom: 1px solid rgb(var(--color-gray-100));
-
-//       &-button {
-//         background: none;
-//         flex: 1 1 auto;
-//         cursor: pointer;
-//         text-decoration: none;
-//         width: 100%;
-
-//         &:hover {
-//           background: rgb(var(--color-gray-50));
-//         }
-
-//         &__title {
-//           font-size: 14px;
-//           line-height: 1;
-//           text-align: left;
-//           font-weight: 600;
-//           text-decoration: none;
-//           color: rgb(var(--color-gray-900));
-//         }
-
-//         &-action {
-//           margin: 0;
-//           padding: 8px 0 8px 8px;
-//         }
-//       }
-//     }
-//   }
-
-//   .sub-menu {
-//     &__item {
-//       border-bottom: 1px solid rgb(var(--color-gray-100));
-
-//       &:last-child {
-//         border: none;
-//       }
-
-//       &__button {
-//         background: none;
-//         flex: 1 1 auto;
-//         cursor: pointer;
-//         text-decoration: none;
-
-//         &:hover {
-//           background: rgb(var(--color-gray-50));
-//         }
-
-//         &__title {
-//           font-size: 14px;
-//           line-height: 1;
-//           text-align: left;
-//           text-decoration: none;
-//           color: rgb(38, 38, 38);
-//         }
-//       }
-//     }
-//   }
-
-//   .badge {
-//     &.badge-circle {
-//       width: 16px;
-//       height: 16px;
-//       font-size: 10px;
-//       padding: 0;
-//       line-height: 1.5;
-//     }
-//   }
-// }
-
-// @media (min-width: 1024px) and (max-width: 1359.98px), (min-width: 1360px) {
-//   .app-menu {
-//     z-index: 5;
-//   }
-// }
-
-// @media (max-width: 1023.98px) {
-//   .app-menu {
-//     display: none;
-//   }
-//   .open-menu .app-menu {
-//     display: block;
-//     position: absolute;
-//     background-color: white;
-//     top: 50px;
-//     left: 0;
-//     right: 0;
-//     bottom: 0;
-//     z-index: 999;
-//     margin: 0;
-//     padding: 1rem;
-//     overflow: auto;
-
-//     .app-menu__navigation-block {
-//       border-top-left-radius: 0;
-//       border-top-right-radius: 0;
-//     }
-//   }
-// }
-
-/* Цвета */
 $green-soft: #dff3e3;
 $text-muted: #bbb;
 
@@ -134,7 +15,6 @@ $text-muted: #bbb;
   border-bottom-right-radius: 14px;
 }
 
-/* Поиск */
 .search-global {
   width: 100%;
   padding: 10px 14px;
@@ -146,7 +26,6 @@ $text-muted: #bbb;
   font-size: 0.9rem;
 }
 
-/* Секции и элементы */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
@@ -186,23 +65,15 @@ $text-muted: #bbb;
   }
 }
 
-/* Подпункты (дочерние элементы) */
 .nav-subitem {
   margin-left: 12px;
-  font-size: 0.95rem;
   gap: 8px;
 
   i {
     color: #ccc;
   }
-
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-  }
 }
 
-/* Группа подменю (например, доски CRM) */
 .nav-subitem-group {
   display: flex;
   flex-direction: column;
@@ -210,7 +81,6 @@ $text-muted: #bbb;
   margin-top: 0.2rem;
 }
 
-/* Активная ссылка — можно потом доработать через router-link-exact-active */
 .router-link-exact-active.nav-item {
   background-color: $green-soft;
   color: #000;
@@ -222,7 +92,6 @@ $text-muted: #bbb;
   }
 }
 
-/* Бейдж для задач */
 .badge {
   margin-left: auto;
   background-color: #4caf50;
@@ -235,4 +104,22 @@ $text-muted: #bbb;
   align-items: center;
   padding: 0 6px;
   border-radius: 999px;
+}
+
+@media (max-width: 1023.98px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100%;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    border-radius: 0; // убираем скругления
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
 }

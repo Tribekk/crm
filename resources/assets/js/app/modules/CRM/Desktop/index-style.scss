@@ -1,0 +1,100 @@
+@import "@/scss/redesign/theme";
+
+.desktop-page {
+  padding: 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: $font-main;
+  color: $text-main;
+  background-color: transparent;
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.desktop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: $glass;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: $shadow-soft;
+  backdrop-filter: blur(12px);
+}
+
+.desktop-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  color: $text-main;
+
+  .settings-icon {
+    margin-left: 1rem;
+    cursor: pointer;
+  }
+}
+
+.desktop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-end;
+  background-color: transparent;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: $shadow-soft;
+  backdrop-filter: blur(10px);
+}
+
+.filter-item {
+  min-width: 200px;
+
+  ::v-deep input,
+  ::v-deep select {
+    background-color: transparent;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    box-shadow: $shadow-inner;
+    color: $text-main;
+  }
+}
+
+.widgets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.widget-card {
+  background-color: $glass;
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: $shadow-soft;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-item {
+    width: 100%;
+  }
+}

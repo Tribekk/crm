@@ -1,0 +1,19 @@
+.widget-card-content {
+  font-weight: 500;
+  color: #1a1a1a;
+
+  .text-muted {
+    color: #6b7280 !important;
+    font-weight: 500;
+  }
+
+  // Пример усиления заголовков и цифр
+  h1, h2, h3, .stat-value {
+    font-weight: 600;
+  }
+
+  // Доп. адаптация для небольших экранов
+  @media (max-width: 640px) {
+    font-size: 0.95rem;
+  }
+}

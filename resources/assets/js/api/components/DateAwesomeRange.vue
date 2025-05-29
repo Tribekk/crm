@@ -8,8 +8,8 @@
       :disabled="disabled"
       @click="selectPeriod(period)"
       :class="[
-        baseBtnClass,
-        period.id === type ? activeBtnClass : inactiveBtnClass
+        'btn-nude',
+        period.id === type ? 'btn-nude-active' : ''
       ]"
     >
       {{ period.title }}
@@ -22,7 +22,7 @@
         v-model="date"
         :dateFormat="format"
         class="p-calendar-w-btn w-full sm:w-auto"
-        inputClass="px-3 py-1 h-8 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring focus:border-primary"
+        inputClass="calendar-input"
         selectionMode="range"
         :disabled="disabled"
         @date-select="changeDates"
@@ -56,12 +56,6 @@ export default {
       periodsEnum: PeriodsEnum,
       periodsOptions: Object.values(PeriodsEnum),
       date: null,
-      baseBtnClass:
-        'px-3 py-1 rounded-lg text-sm font-medium transition cursor-pointer border backdrop-blur h-[36px]',
-      activeBtnClass:
-        'bg-green-100 text-black border-green-300 hover:bg-green-200',
-      inactiveBtnClass:
-        'bg-white/30 text-gray-700 border-gray-300 hover:bg-white/50',
     };
   },
   computed: {
@@ -84,7 +78,7 @@ export default {
 
       if (this.type === PeriodsEnum.CUSTOM.id) {
         this.$nextTick(() => {
-          this.$refs.calendar.overlayVisible = true; // вручную открываем календарь
+          this.$refs.calendar.overlayVisible = true;
         });
         return;
       }
@@ -118,3 +112,46 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+/* Кастомная кнопка нюдового стиля */
+.btn-nude {
+  padding: 0.25rem 0.75rem;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4a4a4a;
+  background-color: #fdfdfd;
+  border: 1px solid #d4d4d4;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-nude:hover {
+  background-color: #f3f3f3;
+}
+
+.btn-nude-active {
+  background-color: #dff3e3;
+  color: #1a1a1a;
+  border-color: #bfe3cd;
+}
+
+/* Инпут календаря */
+.calendar-input {
+  padding: 0.25rem 0.75rem;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid #ccc;
+  outline: none;
+  width: 100%;
+}
+
+.calendar-input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+</style>

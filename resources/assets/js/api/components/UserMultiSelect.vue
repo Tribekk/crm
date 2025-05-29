@@ -1,10 +1,11 @@
 <template>
-  <div class="flex items-end items-start gap-1">
+  <div class="flex items-end items-start gap-1 flex-wrap sm:flex-nowrap">
+    <!-- Кнопки "Все" и "Мои" -->
     <button
       v-if="showAllButton"
       :disabled="disabled"
       @click="selectType('all')"
-      :class="[baseBtnClass, type === 'all' ? activeBtnClass : inactiveBtnClass]"
+      :class="['btn-nude', type === 'all' ? 'btn-nude-active' : '']"
     >
       Все
     </button>
@@ -13,20 +14,22 @@
       v-if="showAllButton"
       :disabled="disabled"
       @click="selectType('my')"
-      :class="[baseBtnClass, type === 'my' ? activeBtnClass : inactiveBtnClass]"
+      :class="['btn-nude', type === 'my' ? 'btn-nude-active' : '']"
     >
       Мои
     </button>
 
+    <!-- Кнопка выпадающего списка -->
     <v-dropdown>
       <button
         :disabled="disabled"
-        :class="[baseBtnClass, type === 'list' ? activeBtnClass : inactiveBtnClass]"
+        :class="['btn-nude', type === 'list' ? 'btn-nude-active' : '']"
       >
         <span v-if="!selected.length">Выбрать</span>
         <span v-else>Выбрано: {{ selected.length }}</span>
       </button>
 
+      <!-- Выпадающий список -->
       <template #popper>
         <div class="dropdown-panel">
           <div class="mb-2">
@@ -34,7 +37,7 @@
               v-model="optionsQuery"
               type="text"
               placeholder="поиск"
-              class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring focus:border-primary"
+              class="dropdown-search"
             />
           </div>
 
@@ -65,7 +68,6 @@
   </div>
 </template>
 
-
 <script>
 import { mapGetters } from "vuex";
 
@@ -95,9 +97,6 @@ export default {
       optionsQuery: "",
       selected: [],
       type: "my",
-      baseBtnClass: "px-3 py-1 rounded-lg text-sm font-medium transition cursor-pointer border backdrop-blur",
-      activeBtnClass: "bg-green-100 text-black border-green-300 hover:bg-green-200",
-      inactiveBtnClass: "bg-white/30 text-gray-700 border-gray-300 hover:bg-white/50",
     };
   },
   created() {
@@ -154,4 +153,43 @@ export default {
 };
 </script>
 
+<style scoped>
+.btn-nude {
+  padding: 0.25rem 0.75rem;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4a4a4a;
+  background-color: #fdfdfd;
+  border: 1px solid #d4d4d4;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
 
+.btn-nude:hover {
+  background-color: #f3f3f3;
+}
+
+.btn-nude-active {
+  background-color: #dff3e3;
+  color: #1a1a1a;
+  border-color: #bfe3cd;
+}
+
+/* Поиск в выпадашке */
+.dropdown-search {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.875rem;
+  font-weight: 500;
+  outline: none;
+}
+
+.dropdown-search:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+</style>

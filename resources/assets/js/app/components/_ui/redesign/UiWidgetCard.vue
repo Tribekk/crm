@@ -38,8 +38,10 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
 @import "@/scss/redesign/theme";
+@import "../../../scss/redesign/theme";
+@import "../../../../../scss/redesign/theme";
 
 .bg-green-soft  { background-color: $green-soft; }
 .bg-blue-soft   { background-color: $blue-soft; }

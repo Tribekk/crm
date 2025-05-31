@@ -1,18 +1,18 @@
 .widget-card-content {
+  font-family: $font-main;
   font-weight: 500;
-  color: #1a1a1a;
+  color: $text-main;
 
   .text-muted {
-    color: #6b7280 !important;
+    color: $text-muted !important;
     font-weight: 500;
   }
 
-  // Пример усиления заголовков и цифр
   h1, h2, h3, .stat-value {
     font-weight: 600;
+    color: $text-main;
   }
 
-  // Доп. адаптация для небольших экранов
   @media (max-width: 640px) {
     font-size: 0.95rem;
   }

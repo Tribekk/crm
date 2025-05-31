@@ -1,29 +1,3 @@
+@import "variables";
 @import "components/dropdown";
-
-// Цвета
-$page-bg: #f7f5f2;
-$text-main: #1a1a1a;
-$text-muted: #999;
-
-// Glass/soft
-$glass: rgba(255, 255, 255, 0.5);
-$shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.04);
-$shadow-inner: inset 1px 1px 3px rgba(0, 0, 0, 0.03),
-                inset -1px -1px 2px rgba(255, 255, 255, 0.6);
-
-// Цветовые темы (для карточек, фонов и т.д.)
-$green-soft: #dff3e3;
-$blue-soft: #e0f0ff;
-$purple-soft: #ece6f9;
-$yellow-soft: #fdf5d9;
-$pink-soft: #fde8ef;
-
-// Акцентные цвета (пригодятся позже)
-$primary: #4caf50;
-$secondary: #ccc;
-$danger: #e53935;
-$info: #2196f3;
-$warning: #ffc107;
-
-// Шрифт
-$font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+@import "components/widget-card-content";

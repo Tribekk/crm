@@ -80,8 +80,8 @@
               </th>
             </tr>
             </thead>
-            <tbody class="bg-red-100">
-            <tr v-for="(company) in companies" class="cursor-pointer background-red">
+            <tbody>
+            <tr v-for="(company) in companies" class="cursor-pointer">
               <td>
                 <router-link
                   :to="{name: 'crm-company', params: {id: company.id}}"

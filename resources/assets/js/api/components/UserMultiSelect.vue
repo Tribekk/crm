@@ -5,7 +5,7 @@
       v-if="showAllButton"
       :disabled="disabled"
       @click="selectType('all')"
-      :class="['btn-nude', type === 'all' ? 'btn-nude-active' : '']"
+      :class="['btn-nude', { 'btn-nude-active': type === 'all' }]"
     >
       Все
     </button>
@@ -14,7 +14,7 @@
       v-if="showAllButton"
       :disabled="disabled"
       @click="selectType('my')"
-      :class="['btn-nude', type === 'my' ? 'btn-nude-active' : '']"
+      :class="['btn-nude', { 'btn-nude-active': type === 'my' }]"
     >
       Мои
     </button>
@@ -23,7 +23,7 @@
     <v-dropdown>
       <button
         :disabled="disabled"
-        :class="['btn-nude', type === 'list' ? 'btn-nude-active' : '']"
+        :class="['btn-nude', { 'btn-nude-active': type === 'list' }]"
       >
         <span v-if="!selected.length">Выбрать</span>
         <span v-else>Выбрано: {{ selected.length }}</span>
@@ -67,6 +67,7 @@
     </v-dropdown>
   </div>
 </template>
+
 
 <script>
 import { mapGetters } from "vuex";
@@ -160,36 +161,35 @@ export default {
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #4a4a4a;
+  color: #999; /* $text-muted */
   background-color: #fdfdfd;
-  border: 1px solid #d4d4d4;
+  border: 1px solid #ccc; /* $secondary */
   transition: all 0.2s ease;
   cursor: pointer;
 }
 
 .btn-nude:hover {
-  background-color: #f3f3f3;
+  background-color: rgba(0, 0, 0, 0.03); /* $hover */
 }
 
 .btn-nude-active {
-  background-color: #dff3e3;
-  color: #1a1a1a;
+  background-color: #dff3e3; /* $active */
+  color: #1a1a1a;           /* $text-main */
   border-color: #bfe3cd;
 }
 
-/* Поиск в выпадашке */
 .dropdown-search {
   width: 100%;
   padding: 0.5rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid #ccc; /* $secondary */
   font-size: 0.875rem;
   font-weight: 500;
   outline: none;
 }
 
 .dropdown-search:focus {
-  border-color: #4caf50;
+  border-color: #4caf50; /* $primary */
   box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
 }
 </style>

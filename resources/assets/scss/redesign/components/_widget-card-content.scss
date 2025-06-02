@@ -3,17 +3,57 @@
   font-weight: 500;
   color: $text-main;
 
-  .text-muted {
-    color: $text-muted !important;
-    font-weight: 500;
+  .stat-item {
+    background-color: $green-soft;
+    border-radius: 1rem;
+    padding: 1rem;
+    box-shadow: $shadow-inner;
+    transition: transform 0.2s ease;
+
+    // Поочерёдная раскраска карточек
+    &:nth-child(2n) {
+      background-color: $blue-soft;
+    }
+
+    &:nth-child(3n) {
+      background-color: $lavender-soft; // вместо yellow
+    }
+
+    &:nth-child(4n) {
+      background-color: $purple-soft;
+    }
+
+    &:nth-child(5n) {
+      background-color: $pink-soft;
+    }
+
+    &:nth-child(6n) {
+      background-color: $gray-soft;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+    }
   }
 
-  h1, h2, h3, .stat-value {
-    font-weight: 600;
+  // Значения
+  .stat-value {
+    font-weight: 700;
+    font-size: 1.25rem;
     color: $text-main;
+  }
+
+  .text-muted,
+  .stat-label {
+    color: $text-main !important;
+    font-weight: 600;
   }
 
   @media (max-width: 640px) {
     font-size: 0.95rem;
+
+    .stat-item {
+      padding: 0.75rem;
+    }
   }
 }

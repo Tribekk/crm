@@ -1,6 +1,8 @@
 <template>
   <div :class="['ui-widget-card', bgClass, customClass]">
-    <slot />
+    <div class="widget-card-content">
+      <slot />
+    </div>
   </div>
 </template>
 
@@ -9,8 +11,9 @@ const bgVariants = [
   'bg-green-soft',
   'bg-blue-soft',
   'bg-purple-soft',
-  'bg-yellow-soft',
-  'bg-pink-soft'
+  'bg-pink-soft',
+  'bg-lavender-soft',
+  'bg-gray-soft'
 ];
 
 export default {
@@ -40,14 +43,13 @@ export default {
 
 <style lang="scss">
 @import "@/scss/redesign/theme";
-@import "../../../scss/redesign/theme";
-@import "../../../../../scss/redesign/theme";
 
-.bg-green-soft  { background-color: $green-soft; }
-.bg-blue-soft   { background-color: $blue-soft; }
-.bg-purple-soft { background-color: $purple-soft; }
-.bg-yellow-soft { background-color: $yellow-soft; }
-.bg-pink-soft   { background-color: $pink-soft; }
+.bg-green-soft     { background-color: $green-soft; }
+.bg-blue-soft      { background-color: $blue-soft; }
+.bg-purple-soft    { background-color: $purple-soft; }
+.bg-pink-soft      { background-color: $pink-soft; }
+.bg-lavender-soft  { background-color: $lavender-soft; }
+.bg-gray-soft      { background-color: $gray-soft; }
 
 .ui-widget-card {
   backdrop-filter: blur(12px);

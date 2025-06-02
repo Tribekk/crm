@@ -1,20 +1,24 @@
 <template>
   <div class="content">
-    <div class="flex justify-space-between mb-4">
+    <div class="flex justify-between items-center flex-wrap mb-4 gap-4 sm:flex-nowrap">
       <div>
-        <h1 class="inline-block vertical-align-middle">Сделки</h1>
+        <h1 class="text-xl font-semibold text-main">Сделки</h1>
       </div>
-      <div class="text-right flex item-center gap-2">
-        <div>
-          <button @click="showAddDealModal" class="yo-control yo-button btn btn-sm" v-tooltip="'Добавить сделку'">
-            Добавить сделку
-          </button>
-        </div>
-        <deal-list-settings @change="viewOnChange"/>
+      <div class="flex items-center gap-2">
+        <button
+          @click="showAddDealModal"
+          class="yo-control yo-button btn btn-sm"
+          v-tooltip="'Добавить сделку'"
+        >
+          Добавить сделку
+        </button>
+        <deal-list-settings @change="viewOnChange" />
       </div>
     </div>
+
     <!-- Фильтр -->
-    <deals-filter ref="dealsFilter" @change="filterOnChange"/>
+    <deals-filter ref="dealsFilter" @change="filterOnChange" />
+
     <!-- Список -->
     <deals-table-view
       ref="dealsTableView"
@@ -24,6 +28,7 @@
       @add="$emit('add')"
       @clear="$refs.dealsFilter.clear()"
     />
+
     <!-- Канбан -->
     <deals-kanban-view
       ref="dealsKanbanView"
@@ -35,6 +40,8 @@
     />
   </div>
 </template>
+
+
 <script>
 
 import DealsFilter from "@app/modules/CRM/Deals/DealList/DealsFilter.vue";

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <line-loader v-if="loading"/>
+    <line-loader v-if="loading" />
     <template v-else>
       <div v-if="isEmpty" class="alert alert-secondary">
         Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
@@ -16,40 +16,52 @@
           @click="$emit('clear')"
         />
       </div>
+
       <template v-else>
         <!-- Статистика -->
-        <div class="text-right text-gray-400">
+        <div class="text-right text-muted mb-2">
           {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.budgetCompany) }}
         </div>
+
         <!-- Таблица -->
         <div class="overflow-x-auto px-2">
-          <table class="table table-report table-agents max-md:table-adaptive sm:mt-2">
+          <table class="table table-report table-agents sm:mt-2">
             <thead>
-            <tr>
-              <th v-for="column in columns">
-                {{ column.label }}
-              </th>
-              <th></th>
-            </tr>
+              <tr>
+                <th v-for="column in columns" :key="column.label">
+                  {{ column.label }}
+                </th>
+                <th></th>
+              </tr>
             </thead>
             <tbody>
-            <tr v-for="(deal) in deals" class="cursor-pointer" @click="openDeal(deal)">
-              <td v-for="column in columns">
-                <span v-if="!!column.map" v-html="column.map(deal)"/>
-                <span v-else></span>
-              </td>
-              <td>
-                <div v-if="taskCount(deal)">
-                  <div v-tooltip="taskTooltip(deal)" :class="taskStyle(deal)" class="badge badge-circle cursor-pointer">
-                    {{ taskCount(deal) }}
+              <tr
+                v-for="(deal, index) in deals"
+                :key="deal.id"
+                class="cursor-pointer hover:bg-hover"
+                @click="openDeal(deal)"
+              >
+                <td v-for="column in columns" :key="column.label">
+                  <span v-if="!!column.map" v-html="column.map(deal)" />
+                </td>
+                <td>
+                  <div v-if="taskCount(deal)">
+                    <div
+                      v-tooltip="taskTooltip(deal)"
+                      :class="['badge badge-circle', taskStyle(deal)]"
+                      class="cursor-pointer"
+                    >
+                      {{ taskCount(deal) }}
+                    </div>
                   </div>
-                </div>
-              </td>
-            </tr>
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <div class="flex flex-col sm:flex-row justify-space-between mb-2">
+
+        <!-- Пагинация -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-2 mt-4">
           <yo-pagination
             v-model="page"
             :pageCount="pagination.lastPage"
@@ -65,6 +77,7 @@
     </template>
   </div>
 </template>
+
 <script>
 
 import CrmService from "@/js/api/CRM/CrmService";
@@ -189,6 +202,15 @@ export default {
 </script>
 
 <style lang="scss">
+.text-muted {
+  color: #999; // $text-muted
+}
+
+.hover\:bg-hover:hover {
+  background-color: rgba(0, 0, 0, 0.03); // $hover
+}
+
+// Цвета для статусов сделок
 .deal-state {
   &__blue {
     color: #00b2ff;
@@ -231,3 +253,4 @@ export default {
   }
 }
 </style>
+

@@ -1,0 +1,38 @@
+@import "../variables";
+
+.desktop-page {
+  font-family: $font-main;
+  color: $text-main;
+  padding: 1rem;
+}
+
+.desktop-header {
+  h1.desktop-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $text-main;
+  }
+}
+
+.yo-button {
+  background-color: $primary;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: darken($primary, 10%);
+  }
+}
+
+.desktop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.deals-content {
+  margin-top: 1rem;
+}

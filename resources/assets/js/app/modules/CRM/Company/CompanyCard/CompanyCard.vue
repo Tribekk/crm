@@ -1,92 +1,83 @@
 <template>
-  <div
-    :class="leftBlockClasses"
-    class="left-block flex flex-col overflow-y-auto relative"
-  >
-    <div class="overflow-y-auto inputs-section h-full">
-      <div class="p-4 bg-primary">
-        <div class="flex items-center gap-10">
-          <div>
-            <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'">
-              <i class="pi pi-arrow-left text-white"/>
-            </a>
-          </div>
-          <div>
-            <div class="text-xl deal-title">
-              {{ isNewCompany ? 'Новая компания' : company.entity.fullName }}
-              <i
-                v-if="!isNewCompany"
-                @click="deleteCrmCompany"
-                v-tooltip="'Удалить компанию'"
-                class="pi pi-trash cursor-pointer ml-2"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="mt-2">
-          <span class="text-sm">ИНН</span> {{ company.entity.inn ?? '-' }}
+  <div :class="leftBlockClasses" class="company-card-wrapper flex flex-col overflow-y-auto relative">
+
+    <!-- Верхняя панель -->
+    <div class="company-card-header">
+      <div class="flex items-center gap-4">
+        <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'" class="back-button">
+          <i class="pi pi-arrow-left" />
+        </a>
+        <div class="text-xl font-semibold text-main">
+          {{ isNewCompany ? 'Новая компания' : company.entity.fullName }}
           <i
-            v-if="company.entity.inn"
-            v-clipboard="() => company.entity.inn"
-            v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
-            v-tooltip="{content:'Скопировать ИНН'}"
-            class="pi pi-copy cursor-pointer"
-            @click.prevent
-          />
-          <span class="text-sm ml-2">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</span> {{ company.entity.ogrn ?? '-' }}
-          <i
-            v-if="company.entity.ogrn"
-            v-clipboard="() => company.entity.ogrn"
-            v-clipboard:success="()=>{$toast.success(isIP?'ОГРНИП скопирован':'ОГРН скопирован')}"
-            v-tooltip="{content:isIP?'Скопировать ОГРНИП':'Скопировать ОГРН'}"
-            class="pi pi-copy cursor-pointer"
-            @click.prevent
+            v-if="!isNewCompany"
+            @click="deleteCrmCompany"
+            v-tooltip="'Удалить компанию'"
+            class="pi pi-trash cursor-pointer ml-2 text-gray-500 hover:text-red-500 transition"
           />
         </div>
-        <div v-if="!!company.entity.kpp">
-          <span class="text-sm">КПП</span> {{ company.entity.kpp }}
+      </div>
+      <div class="company-meta mt-2 text-sm text-main">
+        <span>ИНН</span> {{ company.entity.inn ?? '-' }}
+        <i
+          v-if="company.entity.inn"
+          v-clipboard="() => company.entity.inn"
+          v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+          v-tooltip="{content:'Скопировать ИНН'}"
+          class="pi pi-copy cursor-pointer ml-1"
+          @click.prevent
+        />
+        <span class="ml-3">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</span> {{ company.entity.ogrn ?? '-' }}
+        <i
+          v-if="company.entity.ogrn"
+          v-clipboard="() => company.entity.ogrn"
+          v-clipboard:success="()=>{$toast.success(isIP?'ОГРНИП скопирован':'ОГРН скопирован')}"
+          v-tooltip="{content:isIP?'Скопировать ОГРНИП':'Скопировать ОГРН'}"
+          class="pi pi-copy cursor-pointer ml-1"
+          @click.prevent
+        />
+        <template v-if="company.entity.kpp">
+          <span class="ml-3">КПП</span> {{ company.entity.kpp }}
           <i
             v-clipboard="() => company.entity.kpp"
             v-clipboard:success="()=>{$toast.success('КПП скопирован')}"
             v-tooltip="{content:'Скопировать КПП'}"
-            class="pi pi-copy cursor-pointer"
+            class="pi pi-copy cursor-pointer ml-1"
             @click.prevent
           />
-        </div>
+        </template>
       </div>
+    </div>
 
-      <!-- Меню -->
-      <div class="flex flex-wrap">
-        <div
-          v-for="s in sections"
-          v-if="(s.isShow ?? true)"
-          :key="s.name"
-          :class="{'bg-primary': section === s.name}"
-          class="p-2 px-4 cursor-pointer text-xs"
-          @click="section = s.name"
-          v-html="s.title"
-        />
-      </div>
-      <!-- Содержимое -->
+    <!-- Меню -->
+    <div class="company-tabs flex flex-wrap">
+      <div
+        v-for="s in sections"
+        v-if="(s.isShow ?? true)"
+        :key="s.name"
+        :class="['company-tab', { 'company-tab--active': section === s.name }]"
+        @click="section = s.name"
+        v-html="s.title"
+      />
+    </div>
+
+    <!-- Динамический компонент -->
+    <div class="flex-1 overflow-y-auto relative">
       <component :is="section" :ref="section" />
     </div>
 
-    <!-- Подвал -->
-    <div
-      v-if="duplicate"
-      class="p-4 bg-danger absolute bottom-0 w-full flex items-center justify-space-between gap-2 text-white"
-    >
+    <!-- Уведомление о дубликате -->
+    <div v-if="duplicate" class="company-duplicate-banner">
       <div>Данная компания уже существует</div>
-      <router-link
-        :to="{name: 'crm-company', params: {id: duplicate.id}}"
-        class="btn-sm bg-white text-black"
-      >
+      <router-link :to="{name: 'crm-company', params: {id: duplicate.id}}" class="btn-go">
         Перейти к компании
       </router-link>
     </div>
+
+    <!-- Кнопки действий -->
     <div
       v-else-if="isModified"
-      class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel justify-end"
+      class="company-actions-bar"
     >
       <yo-button
         class-list="btn-sm bg-white text-black"
@@ -99,9 +90,10 @@
         @click="cancel"
       />
     </div>
-
   </div>
 </template>
+
+
 <script>
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
@@ -250,21 +242,85 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.add-contact-button {
-  color: rgb(var(--color-gray-400));
+@import "@/scss/redesign/theme";
+
+.company-card-wrapper {
+  background-color: $gray-soft;
+  padding: 1.5rem;
+  height: 100%;
+  box-sizing: border-box;
 }
 
-.add-phone-button {
-  color: rgb(var(--color-gray-300));
-  position: absolute;
-  left: -1.2rem;
-  cursor: pointer;
+.company-card-header {
+  background-color: $gray-dark;
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
 }
 
-.remove-phone-button {
-  color: rgb(var(--color-red-300));
-  position: absolute;
-  left: -1.2rem;
-  cursor: pointer;
+.back-button {
+  color: #333;
+  font-size: 1.25rem;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #000;
+  }
+}
+
+.company-meta {
+  line-height: 1.6;
+}
+
+.company-tabs {
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+
+  .company-tab {
+    background: $gray-soft;
+    border-radius: 0.75rem;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &--active {
+      background-color: $blue-soft;
+    }
+
+    &:hover {
+      background-color: $lavender-soft;
+    }
+  }
+}
+
+.company-duplicate-banner {
+  background-color: $red-soft;
+  color: white;
+  padding: 1rem;
+  border-radius: 1rem;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .btn-go {
+    background-color: white;
+    color: black;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+  }
+}
+
+.company-actions-bar {
+  background-color: $purple-soft;
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
 }
 </style>
+

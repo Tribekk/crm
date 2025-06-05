@@ -8,11 +8,11 @@
         </span>
       </div>
       <template v-for="(contact, index) in deal.company.entity.contacts">
-        <div class="col-span-1 text-gray-400" :class="{'opacity-25':!!contact.removable}">
+        <div class="col-span-1 text-gray-400 mt-3" :class="{'opacity-25':!!contact.removable}">
           ФИО
         </div>
-        <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
-          <yo-input v-model="contact.fio" :disabled="!isEditable || !!contact.removable"/>
+        <div class="col-span-2 mt-3" :class="{'opacity-25':!!contact.removable}">
+          <yo-input v-model="contact.fio" :disabled="!isEditable || !!contact.removable || !contact.isOwner"/>
         </div>
         <div class="col-span-1 text-gray-400 flex items-center gap-2" :class="{'opacity-25':!!contact.removable}">
           Телефон
@@ -21,15 +21,15 @@
           </a>
         </div>
         <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
-          <phone-input v-model="contact.phone" :disabled="!isEditable || !!contact.removable"/>
+          <phone-input v-model="contact.phone" :disabled="!isEditable || !!contact.removable || !contact.isOwner"/>
         </div>
         <div class="col-span-1 text-gray-400" :class="{'opacity-25':!!contact.removable}">
           Email
         </div>
         <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
-          <yo-input v-model="contact.email" type="email" :disabled="!isEditable|| !!contact.removable"/>
+          <yo-input v-model="contact.email" type="email" :disabled="!isEditable|| !!contact.removable || !contact.isOwner"/>
         </div>
-        <div v-if="isEditable" class="col-span-3 text-right text-sm">
+        <div v-if="isEditable && contact.isOwner" class="col-span-3 text-right text-sm">
           <button v-if="!!contact.removable" class="btn-light text-warning cursor-pointer"
                   @click="restoreContact(index)">
             восстановить контакт
@@ -51,6 +51,7 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
+      userId: 'user/id',
     }),
     isEditable() {
       return this.$store.getters['user/hasPermission']('deal.write');

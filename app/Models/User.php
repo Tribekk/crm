@@ -51,6 +51,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Carbon|null                         $date_dismissal    Дата увольнения
  * @property string|null                         $curator_id        Куратор пользователя
  * @property array                               $sipuni_channels   Каналы в SIPUNI
+ * @property string|null                         $sipuni_name       Имя сотрудника в SIPUNI
+ * @property string|null                         $sipuni_short_number   Короткий номер сотрудника в SIPUNI
  * @property boolean                             $has_salary        Имеет ли сотрудник оклад
  *
  * @property-read Department                     $department        Отдел
@@ -88,6 +90,8 @@ class User extends Authenticatable
         'curator_id',
         'is_blocked',
         'sipuni_channels',
+        'sipuni_name',
+        'sipuni_short_number',
         'has_salary',
     ];
 

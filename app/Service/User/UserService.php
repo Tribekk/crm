@@ -88,6 +88,8 @@ class UserService
             'date_dismissal' => $data->dateDismissal,
             'curator_id' => $data->curatorId,
             'sipuni_channels' => $data->sipuniChannels,
+            'sipuni_name' => $data->sipuniName,
+            'sipuni_short_number' => $data->sipuniShortNumber,
         ];
         if (!empty($data->password)) {
             $newUserData['password'] = Hash::make($data->password);

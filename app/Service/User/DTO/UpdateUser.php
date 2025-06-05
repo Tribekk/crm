@@ -21,5 +21,7 @@ class UpdateUser
     public string|null $dateDismissal = null;
     public string|null $curatorId = null;
     public array $sipuniChannels = [];
+    public string|null $sipuniName = null;
+    public string|null $sipuniShortNumber = null;
     public UpdateUserMailSetting|null $mailSetting = null;
 }

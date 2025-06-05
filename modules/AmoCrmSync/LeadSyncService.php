@@ -105,6 +105,7 @@ class LeadSyncService
                     continue;
                 }
                 (new LeadCommentSyncService($dto->amo_crm_id))->start();
+                (new LeadContactSyncService($dto->amo_crm_id))->start();
                 continue;
             }
 
@@ -146,10 +147,8 @@ class LeadSyncService
 
             Log::channel('lead-sync')->info('Лид ' . $dto->amo_crm_id . ' сохранён');
 
-//            LeadCommentSyncJob::dispatch($dto);
-//            LeadTaskSyncJob::dispatch($dto);
             (new LeadCommentSyncService($dto->amo_crm_id))->start();
-            // (new LeadTaskSyncService($dto->amo_crm_id))->start();
+            (new LeadContactSyncService($dto->amo_crm_id))->start();
         }
     }
 
@@ -275,7 +274,7 @@ class LeadSyncService
     /**
      * @param $lead
      *
-     * @return string|null
+     * @return DealClientType
      */
     private function getClientType($lead): DealClientType
     {

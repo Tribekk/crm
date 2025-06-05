@@ -44,7 +44,10 @@ class LeadContactSyncService
 
     private function companyContacts(): void
     {
-        $amoCrmId = $this->deal->company->amo_crm_id;
+        $amoCrmId = $this->deal->company->amo_crm_id ?? null;
+        if (empty($amoCrmId)) {
+            return;
+        }
         $response = $this->source->getCompanyById($amoCrmId);
         if (!$response || !($response->name ?? null)) {
             return;

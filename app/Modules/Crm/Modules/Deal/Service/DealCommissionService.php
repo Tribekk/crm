@@ -64,7 +64,7 @@ class DealCommissionService
         if ($this->deal->dealAgents->isNotEmpty()) {
             $this->commission->agents_commission = $this->deal->dealAgents->sum('commission');
         }
-        $this->commission->budget_company = $this->commission->commission + $this->commission->budget;
+        $this->commission->budget_company = ($this->commission->commission + $this->commission->budget) - $this->commission->agents_commission;
         $this->commission->income_by_budget = $this->getIncomeByBudget();
         $this->commission->income_manager_by_budget = round($this->getIncomeManager($this->commission->income_by_budget), 2);
         $this->commission->income_leader_by_budget = round($this->getIncomeLeader($this->commission->income_by_budget), 2);

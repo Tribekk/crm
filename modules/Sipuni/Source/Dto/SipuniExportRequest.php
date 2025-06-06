@@ -6,6 +6,8 @@ use Carbon\Carbon;
 
 class SipuniExportRequest
 {
+    private Carbon $from;
+    private Carbon $to;
     private string $type = '0';
     private string $state = '0';
     private string $timeFrom = '';
@@ -24,18 +26,56 @@ class SipuniExportRequest
     private string $hangupinitor = '1';
     private string $ignoreSpecChar = '1';
     private string $toAnswer = '';
-    private string $hash;
+    private string $tree = '';
     public function __construct(
-        private string $user,
-        private string $secret,
-        private Carbon|null $from = null,
-        private Carbon|null $to = null,
-        private string $tree = ''
+        private readonly string $user,
+        private readonly string $secret
     )
     {
-        $this->from = empty($from) ? Carbon::now() : $this->from;
-        $this->to = empty($to) ? Carbon::now() : $this->to;
-        $this->hash = md5(join('+', array(
+
+    }
+
+    /**
+     * @param Carbon|null $from
+     * @param Carbon|null $to
+     *
+     * @return SipuniExportRequest
+     */
+    public function setDateRange(Carbon|null $from, Carbon|null $to): static
+    {
+        $this->from = empty($from) ? Carbon::now() : $from;
+        $this->to = empty($to) ? Carbon::now() : $to;
+        return $this;
+    }
+
+    /**
+     * @param string $tree
+     *
+     * @return SipuniExportRequest
+     */
+    public function setTree(string $tree = ''): static
+    {
+        $this->tree = $tree;
+        return $this;
+    }
+
+    /**
+     * @param string $toAnswer
+     *
+     * @return SipuniExportRequest
+     */
+    public function setToAnswer(string $toAnswer = ''): static
+    {
+        $this->toAnswer = $toAnswer;
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getHash(): string
+    {
+        return md5(join('+', array(
             $this->anonymous,
             $this->dtmfUserAnswer,
             $this->firstTime,
@@ -60,14 +100,6 @@ class SipuniExportRequest
             $this->user,
             $this->secret
         )));
-    }
-
-    /**
-     * @return string
-     */
-    public function getHash(): string
-    {
-        return $this->hash;
     }
 
     /**
@@ -98,7 +130,7 @@ class SipuniExportRequest
             'tree' => $this->tree,
             'type' => $this->type,
             'user' => $this->user,
-            'hash' => $this->hash,
+            'hash' => $this->getHash(),
         ];
     }
 }

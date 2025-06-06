@@ -110,7 +110,7 @@ class AmoCrmSource
     public function getLeadById($id): mixed
     {
         return $this->sendGetRequests(
-            "/api/v4/leads/{$id}"
+            "/api/v4/leads/{$id}?with=contacts"
         );
     }
 

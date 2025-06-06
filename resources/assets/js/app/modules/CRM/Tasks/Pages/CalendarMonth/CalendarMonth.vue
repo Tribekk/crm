@@ -93,6 +93,12 @@ export default {
           value: 'closed24',
           type: 'checkbox',
         },
+        author: {
+          label: 'Автор',
+          value: 'author',
+          type: 'multiselect',
+          options: this.assignableUsers,
+        },
         responsible: {
           label: 'Исполнитель',
           value: 'responsible',
@@ -151,7 +157,7 @@ export default {
     await this.loadUsers()
     this.autoLoad = true;
     await this.debounced();
-    setInterval(this.debounced, 10000)
+    setInterval(this.silentDebounced, 60000)
   },
   destroyed() {
     this.autoLoad = false;
@@ -168,6 +174,10 @@ export default {
       debounced: _.debounce(() => {
         if (!this.autoLoad) return
         this.loadTasks()
+      }, 500, {trailing: true}),
+      silentDebounced: _.debounce(() => {
+        if (!this.autoLoad) return
+        this.loadTasks(true)
       }, 500, {trailing: true}),
     };
   },

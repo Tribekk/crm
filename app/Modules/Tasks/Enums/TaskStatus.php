@@ -65,7 +65,7 @@ enum TaskStatus: string implements HasTitle, HasPlainValues, HasExtensions
             TaskStatus::NEW, TaskStatus::PAUSED, TaskStatus::LUNCH, TaskStatus::NOT_RELEVANT => 'gray',
             TaskStatus::READY, TaskStatus::VERIFIED => 'yellow',
             TaskStatus::EXECUTING => 'blue',
-            TaskStatus::RETURNED, TaskStatus::CHECK => 'orange',
+            TaskStatus::RETURNED, TaskStatus::CHECK => 'lavender',
             TaskStatus::FINISHED => 'green',
         };
     }

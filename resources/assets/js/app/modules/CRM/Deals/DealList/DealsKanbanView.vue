@@ -176,47 +176,5 @@ export default {
     background-color: transparent;
   }
 }
-
-.deal-state {
-  &__blue {
-    color: #00b2ff;
-  }
-
-  &__green {
-    color: green;
-  }
-
-  &__red {
-    color: #ff0c0c;
-  }
-
-  &__yellow {
-    color: #ffd400;
-  }
-
-  &__yellow-light {
-    color: rgba(161, 136, 11, 0.4);
-  }
-
-  &__pink {
-    color: #ff3ac7;
-  }
-
-  &__purple {
-    color: #d200ff;
-  }
-
-  &__purple-light {
-    color: #e982ff;
-  }
-
-  &__orange {
-    color: #fda600;
-  }
-
-  &__gray {
-    color: #939393;
-  }
-}
 </style>
 

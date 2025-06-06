@@ -28,10 +28,10 @@ enum InactiveClientState: string implements DealState
         return match ($this) {
             InactiveClientState::FOR_REMOVAL => 'yellow',
             InactiveClientState::WITHOUT_DOCUMENTS => 'blue',
-            InactiveClientState::WITH_DOCUMENTS => 'yellow-light',
+            InactiveClientState::WITH_DOCUMENTS => 'gray-dark',
             InactiveClientState::ANALYTICS => 'pink',
             InactiveClientState::WAS_APPROVED => 'purple',
-            InactiveClientState::FOR_CALLS => 'purple-light',
+            InactiveClientState::FOR_CALLS => 'lavender',
         };
     }
 }

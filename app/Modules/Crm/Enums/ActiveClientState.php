@@ -29,11 +29,11 @@ enum ActiveClientState: string implements DealState
     {
         return match ($this) {
             ActiveClientState::NEW_BID => 'blue',
-            ActiveClientState::DOCUMENTS_REQUESTED => 'yellow-light',
+            ActiveClientState::DOCUMENTS_REQUESTED => 'gray-dark',
             ActiveClientState::DOCUMENTS_RECEIVED => 'pink',
             ActiveClientState::ANALYZING_BID => 'purple',
-            ActiveClientState::SENT_TO_BANK => 'purple-light',
-            ActiveClientState::APPROVED => 'orange',
+            ActiveClientState::SENT_TO_BANK => 'gray',
+            ActiveClientState::APPROVED => 'lavender',
             ActiveClientState::PAID => 'green',
         };
     }

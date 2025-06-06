@@ -62,12 +62,12 @@ class Agent extends Model
 
     public function getAllowedContacts(User $user): Collection
     {
+        $contacts = collect($this->morphMany(Contact::class, 'contactable')->get());
         if ($user->hasPermissionTo('agent.read.contact')) {
-            return $this->morphMany(Contact::class, 'contactable')->get();
+            return $contacts;
         }
-        return $this->morphMany(Contact::class, 'contactable')
-            ->whereNull('owner_id')
-            ->orWhere('owner_id', $user->id)
-            ->get();
+        return $contacts->filter(function (Contact $contact) use ($user) {
+            return empty($contact->owner_id) || $contact->owner_id === $user->id;
+        });
     }
 }

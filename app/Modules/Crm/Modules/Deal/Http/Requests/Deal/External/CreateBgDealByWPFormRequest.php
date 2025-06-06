@@ -3,6 +3,7 @@
 namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External;
 
 use App\Helper\Helper;
+use App\Http\Dto\Contact\ContactDto;
 use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealClientType;
 use App\Modules\Crm\Enums\DealProductPurpose;
@@ -15,6 +16,7 @@ use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\DealUser;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -59,6 +61,12 @@ class CreateBgDealByWPFormRequest extends FormRequest
         $dto->currentUser->id = Auth::user()->id;
         $dto->responsibleUser = new DealUser();
         $dto->responsibleUser->id = Auth::user()->id;
+
+        $dto->contacts = new Collection();
+        $contact = new ContactDto();
+        $contact->phone = $this->phone ?? null;
+        $dto->contacts->push($contact);
+
         return $dto;
     }
 

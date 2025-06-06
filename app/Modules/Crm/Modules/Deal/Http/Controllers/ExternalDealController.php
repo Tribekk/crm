@@ -6,6 +6,7 @@ use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External\CreateBgDealByWPFormRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External\CreateCreditDealByWPFormRequest;
+use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External\SipuniEventRequest;
 use App\Modules\Crm\Modules\Deal\Service\ExternalDealService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -33,11 +34,12 @@ class ExternalDealController extends Controller
         return ApiResponse::success();
     }
 
-    public function sipuniEvent(Request $request): JsonResponse
+    /**
+     * @throws \Exception
+     */
+    public function sipuniEvent(SipuniEventRequest $request, ExternalDealService $service): JsonResponse
     {
-        Log::debug('SIPUNI HANG UP ' . PHP_EOL, [
-            'request' => $request->toArray(),
-        ]);
+        $service->sipuniEvent($request->toDto());
         return ApiResponse::success(['success' => true]);
     }
 }

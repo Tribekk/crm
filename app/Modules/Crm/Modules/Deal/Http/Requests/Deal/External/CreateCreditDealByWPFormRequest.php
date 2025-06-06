@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External;
 
+use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDto;
 use App\Modules\Crm\Enums\ActiveClientState;
@@ -68,7 +69,7 @@ class CreateCreditDealByWPFormRequest extends FormRequest
 
         $dto->contacts = new Collection();
         $contact = new ContactDto();
-        $contact->phone = $this->phone ?? null;
+        $contact->phone = Helper::preparePhone($this->phone ?? null);
         $contact->email = $this->email ?? null;
         $dto->contacts->push($contact);
 

@@ -64,7 +64,7 @@ class CreateBgDealByWPFormRequest extends FormRequest
 
         $dto->contacts = new Collection();
         $contact = new ContactDto();
-        $contact->phone = $this->phone ?? null;
+        $contact->phone = Helper::preparePhone($this->phone ?? null);
         $dto->contacts->push($contact);
 
         return $dto;

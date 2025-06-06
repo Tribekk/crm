@@ -33,7 +33,7 @@ class ExternalDealController extends Controller
         return ApiResponse::success();
     }
 
-    public function sipuniHangUp(Request $request): JsonResponse
+    public function sipuniEvent(Request $request): JsonResponse
     {
         Log::debug('SIPUNI HANG UP ' . PHP_EOL, [
             'request' => $request->toArray(),

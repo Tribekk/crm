@@ -70,7 +70,7 @@ class SipuniSource
         $request = $request->setDateRange($from, $to)->setToAnswer($toAnswer);
 
         if (Cache::get('SIPUNI_EXPORT:' . $request->getHash())) {
-            // return $this->parse(Cache::get('SIPUNI_EXPORT:' . $request->getHash()));
+            return $this->parse(Cache::get('SIPUNI_EXPORT:' . $request->getHash()));
         }
 
         $ch = curl_init();

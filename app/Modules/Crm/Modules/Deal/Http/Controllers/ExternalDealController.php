@@ -8,6 +8,7 @@ use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External\CreateBgDealByWPFor
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External\CreateCreditDealByWPFormRequest;
 use App\Modules\Crm\Modules\Deal\Service\ExternalDealService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class ExternalDealController extends Controller
@@ -30,5 +31,13 @@ class ExternalDealController extends Controller
         ]);
         $service->createByWPForm($request->toDto(), $request->toComment());
         return ApiResponse::success();
+    }
+
+    public function sipuniHangUp(Request $request): JsonResponse
+    {
+        Log::debug('SIPUNI HANG UP ' . PHP_EOL, [
+            'request' => $request->toArray(),
+        ]);
+        return ApiResponse::success(['success' => true]);
     }
 }

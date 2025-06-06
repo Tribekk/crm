@@ -1,6 +1,5 @@
 <?php
 
-use App\Modules\Crm\Modules\Base\Http\Controllers\AmoEventController;
 use App\Modules\Crm\Modules\Base\Http\Controllers\SearchEngineController;
 use App\Modules\Crm\Modules\Bid\Http\Controllers\DealBidController;
 use App\Modules\Crm\Modules\Boards\Http\Controllers\BoardController;
@@ -12,10 +11,6 @@ use App\Modules\Crm\Modules\Document\Http\Controllers\AccountingDocumentControll
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function () {
-
-    Route::prefix('amo-events')->group(function () {
-        Route::post('/deal', [AmoEventController::class, 'dealAdded'])->name('amo-events.deal-added');
-    });
 
     Route::prefix('search')->group(function () {
         Route::get('/', [SearchEngineController::class, 'index'])->name('crm.search');
@@ -106,5 +101,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::prefix('external/deals')->group(static function () {
         Route::post('/bg', [ExternalDealController::class, 'createBgByWPForm'])->name('crm.deals.create-bg-by-w-p-form');
         Route::post('/credit', [ExternalDealController::class, 'createCreditByWPForm'])->name('crm.deals.create-credit-by-w-p-form');
+        Route::post('/sipuni/hang-up', [ExternalDealController::class, 'sipuniHangUp'])->name('crm.deals.create-credit-by-w-p-form');
     });
 });

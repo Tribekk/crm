@@ -123,7 +123,9 @@
     <!-- Контакты агента -->
     <agent-contacts-section v-if="dealAgentId"/>
     <!-- Контакты клиента -->
-    <contacts-company-section />
+    <company-contacts-section />
+    <!-- Контакты сделки -->
+    <deal-contacts-section />
   </div>
 </template>
 <script>
@@ -138,14 +140,16 @@ import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import InnSearch from "@app/components/InnSearch.vue";
 import moment from "moment/moment";
 import ApiAgentService from "@/js/api/AgentService";
-import ContactsCompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanyContactsSection.vue";
 import AgentContactsSection from "@app/modules/CRM/Deals/InfoBlock/AgentContactsSection.vue";
+import CompanyContactsSection from "@app/modules/CRM/Deals/InfoBlock/CompanyContactsSection.vue";
+import DealContactsSection from "@app/modules/CRM/Deals/InfoBlock/DealContactsSection.vue";
 
 export default {
   name: "MainSection",
   components: {
+    CompanyContactsSection,
+    DealContactsSection,
     AgentContactsSection,
-    ContactsCompanySection,
     InnSearch,
     YoDatePicker,
     YoInputDropDownV2,

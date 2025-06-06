@@ -6,17 +6,15 @@ use App\Models\File;
 use App\Models\User;
 use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealCustomerType;
-use App\Modules\Crm\Enums\InactiveClientState;
-use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmEntity as Entity;
 use App\Modules\Crm\Modules\Company\Service\BeneficiaryService;
 use App\Modules\Crm\Modules\Company\Service\CompanyService;
 use App\Modules\Crm\Modules\Company\Service\CustomerService;
 use App\Modules\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
 use App\Modules\Crm\Modules\Deal\Dto\AddAttachmentsFromCloud\AddAttachmentsDto as AddAttachmentsFromCloudDto;
 use App\Modules\Crm\Modules\Deal\Dto\ChangeStateDto;
-use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaPaginatorDto;
 use App\Modules\Crm\Modules\Deal\Dto\DeleteAttachmentsDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Modules\Crm\Modules\Deal\Events\DealCommissionUpdated;
@@ -27,8 +25,8 @@ use App\Modules\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateRuleService;
 use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
+use App\Repository\Contact\ContactRepository;
 use App\Service\Comment\CommentFileService;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File as SupportFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -36,6 +34,7 @@ readonly class DealService
 {
     public function __construct(
         private DealRepository     $dealRepository,
+        private ContactRepository  $contactRepository,
         private CompanyService     $companyService,
         private BeneficiaryService $beneficiaryService,
         private CustomerService    $customerService,
@@ -218,6 +217,8 @@ readonly class DealService
 
         (new DealAgentService($deal))->sync($dto->agents, $user);
         (new DealCommissionService($deal))->calculate($dto->commission);
+
+        $this->contactRepository->sync(CrmDeal::class, $deal->id, $dto->contacts, $user);
 
         $deal->refresh();
 

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Models;
 
+use App\Models\Contact;
 use App\Models\Department;
 use App\Models\File;
 use App\Models\Organization;
@@ -247,5 +248,16 @@ class CrmDeal extends Model implements EventableInterface
             return InactiveClientState::from($this->state)->getColor();
         }
         return null;
+    }
+
+    public function getAllowedContacts(User $user): Collection
+    {
+        $contacts = collect($this->morphMany(Contact::class, 'contactable')->get());
+        if ($user->hasPermissionTo('company.read.contact')) {
+            return $contacts;
+        }
+        return $contacts->filter(function (Contact $contact) use ($user) {
+            return empty($contact->owner_id) || $contact->owner_id === $user->id;
+        });
     }
 }

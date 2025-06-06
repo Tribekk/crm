@@ -2,12 +2,14 @@
 
 namespace App\Modules\Crm\Modules\Deal\Dto\SaveDeal;
 
+use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use App\Modules\Crm\Modules\Company\Dto\SaveBeneficiaryDto;
 use App\Modules\Crm\Modules\Company\Dto\SaveCustomerDto;
 use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 class SaveDealDto implements Arrayable
 {
@@ -47,6 +49,8 @@ class SaveDealDto implements Arrayable
     public Entity $beneficiary;
     public CompanyDto|null $company = null;
     public string|null $accountingComment = null;
+    /** @var Collection<ContactDto> */
+    public Collection $contacts;
 
     public function toSaveCustomerDto(): SaveCustomerDto|null
     {

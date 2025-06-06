@@ -133,26 +133,44 @@ export default {
     resetDealToOriginal: state => {
       state.deal = _.cloneDeep(state.originalDeal)
     },
-    addContactFromBlueprint: state => {
-      const contact = _.cloneDeep(state.contactBlueprint)
-      state.deal.company.entity.contacts.push(contact)
-    },
     addAgentFromBlueprint: state => {
       const agent = _.cloneDeep(state.agentBlueprint)
       state.deal.agents.push(agent)
     },
-    deleteEntityContactByIndex: (state, index) => {
+    addCompanyContactFromBlueprint: state => {
+      const contact = _.cloneDeep(state.contactBlueprint)
+      state.deal.company.entity.contacts.push(contact)
+    },
+    deleteCompanyContactByIndex: (state, index) => {
       state.deal.company.entity.contacts.splice(
         index,
         1,
         {...state.deal.company.entity.contacts[index], removable: true}
       )
     },
-    restoreEntityContactByIndex: (state, index) => {
+    restoreCompanyContactByIndex: (state, index) => {
       state.deal.company.entity.contacts.splice(
         index,
         1,
         {...state.deal.company.entity.contacts[index], removable: false}
+      )
+    },
+    addDealContactFromBlueprint: state => {
+      const contact = _.cloneDeep(state.contactBlueprint)
+      state.deal.contacts.push(contact)
+    },
+    deleteDealContactByIndex: (state, index) => {
+      state.deal.contacts.splice(
+        index,
+        1,
+        {...state.deal.contacts[index], removable: true}
+      )
+    },
+    restoreDealContactByIndex: (state, index) => {
+      state.deal.contacts.splice(
+        index,
+        1,
+        {...state.deal.contacts[index], removable: false}
       )
     },
     reset: state => Object.assign(state, _.cloneDeep(getDefaultState())),

@@ -60,10 +60,10 @@ readonly class DealCallService
 
     private function getPhones($deal, User $user): Collection
     {
-        if (!$deal->company) {
-            return new Collection();
-        }
-        $phones = $deal->company->entity->getAllowedContacts($user)->pluck('phone');
+        $phones = $deal->company
+            ? $deal->company->entity->getAllowedContacts($user)->pluck('phone')
+            : new Collection();
+        $phones = $phones->merge($deal->getAllowedContacts($user)->pluck('phone'));
         return $phones->map(function ($phone) {
             return preg_replace('/[^0-9]/', '', $phone);
         })->filter(fn($item) => !empty($item) && strlen($item) === 11);

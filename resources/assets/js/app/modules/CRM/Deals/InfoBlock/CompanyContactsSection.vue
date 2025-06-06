@@ -16,7 +16,7 @@
         </div>
         <div class="col-span-1 text-gray-400 flex items-center gap-2" :class="{'opacity-25':!!contact.removable}">
           Телефон
-          <a v-if="!!contact.phone" :href="whatsapp(contact.phone)" target="_blank">
+          <a v-if="isValidPhone(contact.phone)" :href="whatsapp(contact.phone)" target="_blank">
             <i class="pi pi-whatsapp cursor-pointer"/>
           </a>
         </div>
@@ -61,18 +61,21 @@ export default {
     whatsapp,
     numberFilter,
     ...mapMutations({
-      addContactFromBlueprint: 'deal/addContactFromBlueprint',
-      deleteEntityContactByIndex: 'deal/deleteEntityContactByIndex',
-      restoreEntityContactByIndex: 'deal/restoreEntityContactByIndex',
+      addCompanyContactFromBlueprint: 'deal/addCompanyContactFromBlueprint',
+      deleteCompanyContactByIndex: 'deal/deleteCompanyContactByIndex',
+      restoreCompanyContactByIndex: 'deal/restoreCompanyContactByIndex',
     }),
     addContact() {
-      this.addContactFromBlueprint()
+      this.addCompanyContactFromBlueprint()
     },
     deleteContact(index) {
-      this.deleteEntityContactByIndex(index)
+      this.deleteCompanyContactByIndex(index)
     },
     restoreContact(index) {
-      this.restoreEntityContactByIndex(index)
+      this.restoreCompanyContactByIndex(index)
+    },
+    isValidPhone(phone) {
+      return !!phone && phone.replace(/[\(\)\s\+']+/g,'').length >= 11;
     },
   },
 }

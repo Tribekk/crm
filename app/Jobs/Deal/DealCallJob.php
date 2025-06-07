@@ -44,9 +44,6 @@ class DealCallJob implements ShouldQueue
      */
     public function handle(): void
     {
-        if (empty($this->deal->manager->sipuni_channels ?? [])) {
-            return;
-        }
         $source = new SipuniSource($this->sipuniConfig['user'], $this->sipuniConfig['secret']);
         Log::debug('[DealCallJob] start' . PHP_EOL, [
             'dealId' => $this->deal->id,

@@ -158,6 +158,9 @@ class DealRepository extends BaseAbstract
      * @param Carbon $from
      * @param string $phone
      *
+     * Найти все сделки, созданные после $from, которые имеют источник "Вход",
+     * где менеджер - Анастасия Саморукова, и для которых есть телефон $phone
+     *
      * @return array
      */
     public function getDealsByWPRequest(Carbon $from, string $phone): array

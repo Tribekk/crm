@@ -41,7 +41,7 @@ class SipuniSource
         $request = $request->setDateRange($from, $to)->setTree($tree);
 
         if (Cache::get('SIPUNI_EXPORT:' . $request->getHash())) {
-            return $this->parse(Cache::get('SIPUNI_EXPORT:' . $request->getHash()));
+            // return $this->parse(Cache::get('SIPUNI_EXPORT:' . $request->getHash()));
         }
 
         $ch = curl_init();
@@ -60,7 +60,7 @@ class SipuniSource
     /**
      * @param Carbon|null $from
      * @param Carbon|null $to
-     * @param string      $tree
+     * @param string      $toAnswer
      *
      * @return Collection
      */

@@ -11,7 +11,7 @@ class CrmRouteServiceProvider extends RouteServiceProvider
     {
         $this->routes(function () {
             Route::prefix('api/crm/v1')
-                ->middleware(['api', 'auth.check'])
+                ->middleware(['api'])
                 ->group(base_path('app/Modules/Crm/Routes/v1/api.php'));
         });
     }

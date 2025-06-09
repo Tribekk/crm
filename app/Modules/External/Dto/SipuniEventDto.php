@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Dto;
+namespace App\Modules\External\Dto;
 
 use App\Enums\Sipuni\SipuniEventEnum;
 use App\Enums\Sipuni\SipuniHangUpStatusEnum;

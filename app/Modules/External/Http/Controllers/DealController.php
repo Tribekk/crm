@@ -1,18 +1,17 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Http\Controllers;
+namespace App\Modules\External\Http\Controllers;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External\CreateBgDealByWPFormRequest;
-use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External\CreateCreditDealByWPFormRequest;
-use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External\SipuniEventRequest;
-use App\Modules\Crm\Modules\Deal\Service\ExternalDealService;
+use App\Modules\External\Http\Requests\Deal\CreateBgDealByWPFormRequest;
+use App\Modules\External\Http\Requests\Deal\CreateCreditDealByWPFormRequest;
+use App\Modules\External\Http\Requests\Deal\SipuniEventRequest;
+use App\Modules\External\Service\ExternalDealService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
-class ExternalDealController extends Controller
+class DealController extends Controller
 {
     public function createBgByWPForm(CreateBgDealByWPFormRequest $request, ExternalDealService $service): JsonResponse
     {

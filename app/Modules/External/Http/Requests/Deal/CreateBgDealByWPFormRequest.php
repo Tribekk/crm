@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External;
+namespace App\Modules\External\Http\Requests\Deal;
 
 use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;

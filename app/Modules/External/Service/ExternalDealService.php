@@ -1,15 +1,14 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Service;
+namespace App\Modules\External\Service;
 
 use App\Enums\Sipuni\SipuniEventEnum;
 use App\Enums\Sipuni\SipuniHangUpStatusEnum;
-use App\Models\User;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
-use App\Modules\Crm\Modules\Deal\Dto\SipuniEventDto;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
-use Carbon\Carbon;
+use App\Modules\Crm\Modules\Deal\Service\DealService;
+use App\Modules\External\Dto\SipuniEventDto;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

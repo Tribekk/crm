@@ -1,25 +1,12 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal\External;
+namespace App\Modules\External\Http\Requests\Deal;
 
 use App\Enums\Sipuni\SipuniEventEnum;
 use App\Enums\Sipuni\SipuniHangUpStatusEnum;
-use App\Helper\Helper;
-use App\Http\Dto\Contact\ContactDto;
-use App\Modules\Crm\Enums\ActiveClientState;
-use App\Modules\Crm\Enums\DealClientType;
-use App\Modules\Crm\Enums\DealProductPurpose;
-use App\Modules\Crm\Enums\DealProductType;
-use App\Modules\Crm\Enums\DealSourceType;
-use App\Modules\Crm\Models\CrmBoard;
-use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\Board;
-use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
-use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\DealUser;
-use App\Modules\Crm\Modules\Deal\Dto\SipuniEventDto;
+use App\Modules\External\Dto\SipuniEventDto;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Auth;
 
 /**
  * Class CreateDealRequest

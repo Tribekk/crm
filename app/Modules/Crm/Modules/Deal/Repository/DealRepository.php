@@ -165,7 +165,7 @@ class DealRepository extends BaseAbstract
      */
     public function getDealsByWPRequest(Carbon $from, string $phone): array
     {
-        $query = "SELECT * FROM crm_deals
+        $query = "SELECT crm_deals.id as id FROM crm_deals
             JOIN contacts ON contacts.contactable_type = 'App\Modules\Crm\Models\CrmDeal' AND contacts.contactable_id = crm_deals.id
             WHERE crm_deals.created_at >= ?
                 AND responsible_user_id = '019482c0-bcb4-7395-b94d-f18ae5270212'

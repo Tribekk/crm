@@ -93,8 +93,9 @@ readonly class ExternalDealService
             return;
         }
 
-        /** @var CrmDeal $deal */
-        foreach ($deals as $deal) {
+        foreach ($deals as $item) {
+            /** @var CrmDeal $deal */
+            $deal = CrmDeal::find($item->id);
             $deal->responsible_user_id = $users[0]->id;
             $deal->manager_user_id = $users[0]->id;
             $deal->save();

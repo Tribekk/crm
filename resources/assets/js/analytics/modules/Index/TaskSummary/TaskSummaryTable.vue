@@ -14,8 +14,8 @@
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="rate_time"
-          label="Норма часов за период"
+          name="rate_time_month"
+          label="Норма часов за месяц(ы)"
         />
         <th-sort
           :sort="sort"
@@ -28,7 +28,7 @@
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="rate_time_today"
+          name="rate_time_period"
           :label="`Норма часов на ${current}`"
         />
         <th-sort
@@ -88,8 +88,8 @@
         <td></td>
         <td></td>
         <td></td>
-        <td>{{ data.estimate }}</td>
-        <td>{{ data.actual_time }}</td>
+        <td>{{ data.estimate | stopwatchInMinutes }}</td>
+        <td>{{ data.actual_time | stopwatchInMinutes }}</td>
         <td :class="{'text-danger': data.actual_estimate_percent > 10}">{{ data.actual_estimate_percent }}%</td>
         <td>{{ data.count }}</td>
         <td>{{ data.count_with_errors }}</td>
@@ -109,8 +109,8 @@
           <td>-</td>
           <td>-</td>
           <td>-</td>
-          <td>{{ curator.estimate }}</td>
-          <td>{{ curator.actual_time }}</td>
+          <td>{{ curator.estimate | stopwatchInMinutes }}</td>
+          <td>{{ curator.actual_time | stopwatchInMinutes }}</td>
           <td :class="{'text-danger': curator.actual_estimate_percent > 10}">{{ curator.actual_estimate_percent }}%</td>
           <td>{{ curator.count }}</td>
           <td>{{ curator.count_with_errors }}</td>
@@ -123,11 +123,11 @@
           :trCustomClass="{'even': (j % 2 === 0)}"
         >
           <td>{{ user.fio }}</td>
-          <td>{{ user.rate_time }}</td>
+          <td>{{ user.rate_time_month }}</td>
           <td :class="{'text-danger': user.deviation < 0}">{{ user.deviation }}</td>
-          <td>{{ user.rate_time_today }}</td>
-          <td>{{ user.estimate }}</td>
-          <td>{{ user.actual_time }}</td>
+          <td>{{ user.rate_time_period }}</td>
+          <td>{{ user.estimate | stopwatchInMinutes }}</td>
+          <td>{{ user.actual_time | stopwatchInMinutes }}</td>
           <td :class="{'text-danger': user.actual_estimate_percent > 10}">{{ user.actual_estimate_percent }}%</td>
           <td>{{ user.count }}</td>
           <td>{{ user.count_with_errors }}</td>
@@ -141,7 +141,7 @@
 </template>
 
 <script>
-import {numberFilter, priceFilter} from "@/js/api/filters/filters";
+import {numberFilter, priceFilter, stopwatchInMinutes} from "@/js/api/filters/filters";
 import qs from "qs";
 import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 import ThSort from "@/js/analytics/components/Table/ThSort.vue";
@@ -153,7 +153,6 @@ export default {
   data() {
     return {
       hidden: [],
-      current: moment(new Date()).format('DD.MM')
     }
   },
   props: {
@@ -181,10 +180,15 @@ export default {
     total() {
       return this.data.total ?? {};
     },
+    current() {
+      if (!this.data.to) return '-'
+      return moment(this.data.to).format('DD.MM')
+    },
   },
   filters: {
     numberFilter,
-    priceFilter
+    priceFilter,
+    stopwatchInMinutes
   },
   methods: {
     isShow(curator) {

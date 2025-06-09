@@ -12,7 +12,6 @@ use Carbon\Carbon;
 
 class BoSummaryRepository
 {
-
     /**
      * Аналитика "Сводка БО"
      *
@@ -56,22 +55,25 @@ class BoSummaryRepository
         // Собираемся с мыслями
         $result = $users->map(function ($user) use ($from, $to, $tasks) {
             $taskData = $tasks[$user->user_id] ?? null;
-            $workedHours = $taskData ? round($taskData->total_counted_seconds / 3600, 2) : 0;
+            $workedMinutes = $taskData ? round($taskData->total_counted_seconds / 60, 2) : 0;
             $taskCount = $taskData ? $taskData->task_count : 0;
 
             $rateHours = ProductionCalendarService::getCountWorkingDaysByUser($from, $to, $user->user_id)
                 * Config::get('work-process.daily-rate-of-hours');
 
-            $deviation = round($rateHours - $workedHours, 2);
-            $deviationPercent = $rateHours > 0 ? round(($deviation / $rateHours) * 100, 2) : 0;
+            $deviation = round(($rateHours * 60) - $workedMinutes);
+            $deviationPercent = ($rateHours * 60) > 0
+                ? round(($deviation / ($rateHours * 60)) * 100, 2)
+                : 0;
 
             return [
                 'user_id' => $user->user_id,
                 'user_fio' => $user->user_fio,
                 'task_count' => $taskCount,
-                'worked_hours' => $workedHours,
+                'worked_minutes' => $workedMinutes,
                 'rate_hours' => $rateHours,
-                'deviation' => $deviation,
+                'deviation' => $deviation * 60,
+                'deviation_minutes' => $deviation,
                 'deviation_percent' => $deviationPercent,
             ];
         });

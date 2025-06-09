@@ -14,8 +14,8 @@ class TaskSummaryRepository
 {
     protected string $select = "WITH stat as (
             SELECT tasks.responsible_id as responsible_id,
-                   ROUND(SUM(tasks.estimate_in_minutes::numeric) / 60, 2) AS estimate,
-                   ROUND(SUM(task_times.counted::numeric) / (60 * 60), 2) AS actual_time,
+                   SUM(tasks.estimate_in_minutes) AS estimate,
+                   ROUND(SUM(task_times.counted::numeric) / 60, 2) AS actual_time,
                    COUNT(tasks.*) as count
             FROM tasks
                 JOIN users ON users.id = tasks.responsible_id
@@ -65,10 +65,8 @@ class TaskSummaryRepository
             stat.estimate as estimate,
             stat.actual_time as actual_time,
             CASE
-                WHEN stat.estimate != 0
-                    THEN ROUND(((stat.actual_time / stat.estimate) * 100) - 100, 2)
-                ELSE
-                    0
+                WHEN stat.estimate != 0 THEN ROUND(((stat.actual_time / stat.estimate) * 100) - 100, 2)
+                ELSE 0
             END                                 as actual_estimate_percent,
             stat.count                          as count,
             COALESCE(stat_with_errors.count, 0) as count_with_errors,
@@ -104,23 +102,26 @@ class TaskSummaryRepository
 
         $from = Carbon::parse($filter->getFrom());
         $to = Carbon::parse($filter->getTo());
+        $startMonth = $from->clone()->startOfMonth();
+        $endMonth = $to->clone()->endOfMonth();
 
-        $result = collect($result)->map(function ($item) use ($from, $to) {
+        $result = collect($result)->map(function ($item) use ($from, $to, $startMonth, $endMonth) {
+            // Норма часов за все месяцы за выбранный период
+            $rateTimeByMonth = ProductionCalendarService::getCountWorkingDaysByUser($startMonth, $endMonth, $item->id) * Config::get('work-process.daily-rate-of-hours');
             // Норма часов за период с учетом табеля и производственного календаря
-            $rateTime = ProductionCalendarService::getCountWorkingDaysByUser($from, $to, $item->id) * Config::get('work-process.daily-rate-of-hours');
-            $rateTimeToday = ProductionCalendarService::getCountWorkingDaysByUser($from, Carbon::now(), $item->id) * Config::get('work-process.daily-rate-of-hours');
+            $rateTimeByPeriod = ProductionCalendarService::getCountWorkingDaysByUser($from, $to, $item->id) * Config::get('work-process.daily-rate-of-hours');
             // Время, план
             $estimate = $item->estimate ?? 0;
             // Не хватает до нормы
-            $deviation = $estimate - $rateTimeToday;
+            $deviation = $estimate - ($rateTimeByPeriod * 60);
             return array_merge((array)$item, [
                 'id' => $item->id,
                 'fio' => $item->fio,
                 'curator_id' => $item->curator_id,
                 'curator_fio' => $item->curator_fio,
-                'rate_time' => $rateTime,
+                'rate_time_month' => $rateTimeByMonth,
                 'deviation' => $deviation,
-                'rate_time_today' => $rateTimeToday,
+                'rate_time_period' => $rateTimeByPeriod,
                 'estimate' => $estimate,
             ]);
         });
@@ -136,9 +137,9 @@ class TaskSummaryRepository
             return [
                 'id' => $persons->first()['curator_id'],
                 'fio' => $persons->first()['curator_fio'],
-                'rate_time' => $persons->sum('rate_time'),
+                'rate_time_month' => $persons->sum('rate_time_month'),
                 'deviation' => $persons->sum('deviation'),
-                'rate_time_today' => $persons->sum('rate_time_today'),
+                'rate_time_period' => $persons->sum('rate_time_period'),
                 'estimate' => $estimate,
                 'actual_time' => $actualTime,
                 'actual_estimate_percent' => !empty($estimate)
@@ -162,9 +163,9 @@ class TaskSummaryRepository
         $count = $result->sum('count');
         $countWithErrors = $result->sum('count_with_errors');
         return [
-            'rate_time' => $result->sum('rate_time'),
+            'rate_time_month' => $result->sum('rate_time_month'),
             'deviation' => $result->sum('deviation'),
-            'rate_time_today' => $result->sum('rate_time_today'),
+            'rate_time_period' => $result->sum('rate_time_period'),
             'estimate' => $estimate,
             'actual_time' => $actualTime,
             'actual_estimate_percent' => !empty($estimate)

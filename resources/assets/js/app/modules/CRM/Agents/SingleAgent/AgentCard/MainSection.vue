@@ -1,7 +1,8 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400">Тип</div>
+      <!-- Тип и Источник -->
+      <div class="col-span-1 text-gray-400 flex items-center">Тип</div>
       <div class="col-span-2">
         <yo-select
           v-model="agent.type"
@@ -11,7 +12,8 @@
           :disabled="readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Источник</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Источник</div>
       <div class="col-span-2">
         <yo-select
           v-model="agent.platform"
@@ -21,39 +23,45 @@
           :disabled="readonly"
         />
       </div>
+
+      <!-- Контакт -->
       <div class="col-span-3 text-gray-400 my-2 font-bold">Основной контакт</div>
-      <div class="col-span-1 text-gray-400">Фамилия *</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Фамилия *</div>
       <div class="col-span-2">
         <input
           v-model="agent.last_name"
-          autocomplete="off"
           class="form-control"
           type="text"
+          autocomplete="off"
           :disabled="readonly"
           @input="fioChange(agent.last_name)"
-        >
+        />
       </div>
-      <div class="col-span-1 text-gray-400">Имя *</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Имя *</div>
       <div class="col-span-2">
         <input
           v-model="agent.first_name"
-          autocomplete="off"
           class="form-control"
           type="text"
+          autocomplete="off"
           :disabled="readonly"
-        >
+        />
       </div>
-      <div class="col-span-1 text-gray-400">Отчество</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Отчество</div>
       <div class="col-span-2">
         <input
           v-model="agent.middle_name"
-          autocomplete="off"
           class="form-control"
           type="text"
+          autocomplete="off"
           :disabled="readonly"
-        >
+        />
       </div>
-      <div class="col-span-1 text-gray-400">Дата рождения</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Дата рождения</div>
       <div class="col-span-2">
         <yo-date-picker
           v-model="agent.birth_date"
@@ -63,45 +71,51 @@
           :disabled="readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Должность</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Должность</div>
       <div class="col-span-2">
         <input
           v-model="agent.position"
-          autocomplete="off"
           class="form-control"
           type="text"
+          autocomplete="off"
           :disabled="readonly"
-        >
+        />
       </div>
-      <div class="col-span-1 text-gray-400">Email</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Email</div>
       <div class="col-span-2">
         <input
           v-model="agent.contact_email"
-          autocomplete="off"
           class="form-control"
-          type="text"
+          type="email"
+          autocomplete="off"
           :disabled="readonly"
-        >
+        />
       </div>
-      <div class="col-span-1 text-gray-400">Телефон</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Телефон</div>
       <div class="col-span-2">
         <phone-input
           v-model="agent.contact_phone"
           :disabled="readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Сайт</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Сайт</div>
       <div class="col-span-2">
         <input
           v-model="agent.contact_site"
-          autocomplete="off"
           class="form-control"
           type="text"
+          autocomplete="off"
           :disabled="readonly"
-        >
+        />
       </div>
+
+      <!-- Список МОП -->
       <template v-if="editableUsers && !isNewAgent">
-        <div class="col-span-1 text-gray-400 mt-1">Список МОП</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Список МОП</div>
         <div class="col-span-2">
           <user-multi-select
             v-model="managerSelectedValue"
@@ -110,19 +124,23 @@
             @input="managersChange"
           />
         </div>
-        <div v-if="agent.managers.length > 0" class="col-span-1 text-gray-400"></div>
-        <div v-if="agent.managers.length > 0" class="col-span-2 text-sm text-gray-400">
+
+        <div v-if="agent.managers.length > 0" class="col-span-3 text-sm text-gray-400">
           {{ managersList }}
         </div>
+
         <div v-else class="col-span-3 text-sm text-gray-400 mt-2">
           <div class="alert alert-warning">
             Агент не прикреплен ни к одному из менеджеров
           </div>
         </div>
       </template>
+
+      <!-- Организация -->
       <template v-if="isOrg">
         <div class="col-span-3 text-gray-400 my-2 font-bold">Организация агента</div>
-        <div class="col-span-1 text-gray-400">ИНН</div>
+
+        <div class="col-span-1 text-gray-400 flex items-center">ИНН</div>
         <div class="col-span-2">
           <inn-search
             ref="innSearch"
@@ -131,88 +149,97 @@
             :disabled="readonly"
           />
         </div>
-        <div class="col-span-1 text-gray-400">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
+
+        <div class="col-span-1 text-gray-400 flex items-center">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
         <div class="col-span-2">
           <input
             v-model="agent.entity.ogrn"
-            autocomplete="off"
             class="form-control"
             type="text"
+            autocomplete="off"
             :disabled="readonly"
-          >
+          />
         </div>
-        <div v-if="!isIP" class="col-span-1 text-gray-400">КПП</div>
+
+        <div v-if="!isIP" class="col-span-1 text-gray-400 flex items-center">КПП</div>
         <div v-if="!isIP" class="col-span-2">
           <input
             v-model="agent.entity.kpp"
-            autocomplete="off"
             class="form-control"
             type="text"
+            autocomplete="off"
             :disabled="readonly"
-          >
+          />
         </div>
-        <div class="col-span-1 text-gray-400">Наименование (сокращенное)</div>
+
+        <div class="col-span-1 text-gray-400 flex items-center">Наименование (сокращенное)</div>
         <div class="col-span-2">
           <input
             v-model="agent.entity.short_name"
-            autocomplete="off"
             class="form-control"
             type="text"
+            autocomplete="off"
             :disabled="readonly"
-          >
+          />
         </div>
-        <div class="col-span-1 text-gray-400">Адрес</div>
+
+        <div class="col-span-1 text-gray-400 flex items-center">Адрес</div>
         <div class="col-span-2">
           <input
             v-model="agent.entity.address"
-            autocomplete="off"
             class="form-control"
             type="text"
+            autocomplete="off"
             :disabled="readonly"
-          >
+          />
         </div>
-        <div class="col-span-1 text-gray-400">БИК банка</div>
+
+        <div class="col-span-1 text-gray-400 flex items-center">БИК банка</div>
         <div class="col-span-2">
           <input
             v-model="agent.entity.bank_bik"
             @change="loadBankByBik"
-            autocomplete="off"
             class="form-control"
             type="text"
+            autocomplete="off"
             :disabled="readonly"
-          >
+          />
         </div>
-        <div class="col-span-1 text-gray-400">Банк</div>
+
+        <div class="col-span-1 text-gray-400 flex items-center">Банк</div>
         <div class="col-span-2">
           <input
             v-model="agent.entity.bank_name"
             class="form-control"
             type="text"
             disabled
-          >
+          />
         </div>
-        <div class="col-span-1 text-gray-400">Корреспондентский счет</div>
+
+        <div class="col-span-1 text-gray-400 flex items-center">Корр. счет</div>
         <div class="col-span-2">
           <input
             v-model="agent.entity.bank_correspondent_account"
             class="form-control"
             type="text"
             disabled
-          >
+          />
         </div>
-        <div class="col-span-1 text-gray-400">Расчетный счет</div>
+
+        <div class="col-span-1 text-gray-400 flex items-center">Расчетный счет</div>
         <div class="col-span-2">
           <input
             v-model="agent.entity.bank_account_number"
             class="form-control"
             type="text"
             :disabled="readonly"
-          >
+          />
         </div>
       </template>
     </div>
   </div>
 </template>
+
 <script>
 
 import InnSearch from "@app/components/InnSearch.vue";
@@ -357,3 +384,36 @@ export default {
   watch: {},
 }
 </script>
+
+<style scoped>
+/* Общие поля */
+input.form-control,
+.phone-input input,
+yo-input ::v-deep input,
+inn-search ::v-deep input,
+::v-deep(.datepicker__input),
+::v-deep(.yo-input input),
+::v-deep(.yo-date-picker input),
+::v-deep(.inn-search input),
+::v-deep(.phone-input input),
+::v-deep(.form-select.form-control) {
+  height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+/* Стили предупреждений */
+.alert-warning {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+</style>
+

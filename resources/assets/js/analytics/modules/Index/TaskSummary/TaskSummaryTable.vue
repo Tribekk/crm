@@ -15,7 +15,7 @@
           @sort="onSort"
           class="bg-second-0"
           name="rate_time"
-          label="Норма часов на месяц"
+          label="Норма часов за период"
         />
         <th-sort
           :sort="sort"
@@ -124,7 +124,7 @@
         >
           <td>{{ user.fio }}</td>
           <td>{{ user.rate_time }}</td>
-          <td :class="{'text-danger': user.deviation > 0}">{{ user.deviation }}</td>
+          <td :class="{'text-danger': user.deviation < 0}">{{ user.deviation }}</td>
           <td>{{ user.rate_time_today }}</td>
           <td>{{ user.estimate }}</td>
           <td>{{ user.actual_time }}</td>
@@ -152,7 +152,7 @@ export default {
   components: {ThSort, TrInteractive},
   data() {
     return {
-      show: [],
+      hidden: [],
       current: moment(new Date()).format('DD.MM')
     }
   },
@@ -188,20 +188,20 @@ export default {
   },
   methods: {
     isShow(curator) {
-      return this.show.includes(curator.id);
-    },
-    showCurator(curator) {
-      if (this.isShow(curator)) {
-        return;
-      }
-      this.show.push(curator.id);
+      return !this.hidden.includes(curator.id);
     },
     hideCurator(curator) {
       if (!this.isShow(curator)) {
         return;
       }
-      const i = this.show.indexOf(curator.id);
-      this.show.splice(i, 1);
+      this.hidden.push(curator.id);
+    },
+    showCurator(curator) {
+      if (this.isShow(curator)) {
+        return;
+      }
+      const i = this.hidden.indexOf(curator.id);
+      this.hidden.splice(i, 1);
     },
     onSort(column, direction) {
       this.$emit('sort', column, direction);

@@ -177,6 +177,8 @@ class TaskSummaryRepository
                 : 0,
             'tasks_24_count' => $result->sum('tasks_24_count'),
             'items' => $result->values()->toArray(),
+            'from' => $filter->getFrom(),
+            'to' => $filter->getTo(),
         ];
     }
 

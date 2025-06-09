@@ -2,6 +2,7 @@
 
 namespace App\Modules\Analytics\Service\Report;
 
+use Carbon\Carbon;
 use OpenSpout\Common\Entity\Style\Color;
 use OpenSpout\Common\Entity\Style\Style;
 use OpenSpout\Common\Exception\IOException;
@@ -13,19 +14,7 @@ class TaskSummaryReportService extends AbstractAnalyticsReportService
         30, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20
     ];
 
-    protected array $headers = [[
-        'Куратор/Аналитик',
-        'Норма часов на месяц',
-        'Не хватает до нормы',
-        'Норма часов на 20 апреля',
-        'Время, план',
-        'Время, факт',
-        'План/факт',
-        'Задачи, шт',
-        'Задач с ошибками, шт',
-        'Доля задач без ошибок',
-        'Не за 24ч, шт'
-    ]];
+    protected array $headers = [[]];
 
     /**
      * Скачать отчет
@@ -115,5 +104,27 @@ class TaskSummaryReportService extends AbstractAnalyticsReportService
         $this->addRows([$row], $this->totalStyle);
 
         $this->writer->close();
+    }
+
+    /**
+     * Генерируем заголовки
+     *
+     * @return void
+     */
+    protected function setHead(): void
+    {
+        $this->headers = [[
+            'Куратор/Аналитик',
+            'Норма часов за период',
+            'Не хватает до нормы',
+            'Норма часов на ' . Carbon::now()->format('d.m'),
+            'Время, план',
+            'Время, факт',
+            'План/факт',
+            'Задачи, шт',
+            'Задач с ошибками, шт',
+            'Доля задач без ошибок',
+            'Не за 24ч, шт'
+        ]];
     }
 }

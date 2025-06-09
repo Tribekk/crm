@@ -4,24 +4,27 @@
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Расчетный счет
       </div>
-      <div class="col-span-1 text-gray-400">БИК *</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">БИК *</div>
       <div class="col-span-2">
         <yo-input
           v-model="contact.entity.bank_bik"
           placeholder="БИК банка"
           @change="loadBankByBik"
-          readonle
+          :disabled="readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Расчетный счет *</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Расчетный счет *</div>
       <div class="col-span-2">
         <yo-input
           v-model="contact.entity.bank_account_number"
           placeholder="Расчетный счет"
-          readonle
+          :disabled="readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Банк *</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Банк *</div>
       <div class="col-span-2">
         <yo-input
           v-model="contact.entity.bank_name"
@@ -29,7 +32,8 @@
           placeholder="Банк"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Корреспондентский счет *</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Корреспондентский счет *</div>
       <div class="col-span-2">
         <yo-input
           v-model="contact.entity.bank_correspondent_account"
@@ -40,6 +44,7 @@
     </div>
   </div>
 </template>
+
 <script>
 
 import InnSearch from "@app/components/InnSearch.vue";
@@ -85,3 +90,13 @@ export default {
   watch: {},
 }
 </script>
+
+<style scoped>
+::v-deep(.yo-input input) {
+  height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+}
+</style>

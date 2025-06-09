@@ -617,10 +617,12 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитики БО
+     * Аналитика: Сводка БО
+     * @param AnalyticsRequest    $request
+     * @param BoSummaryRepository $repository
+     *
+     * @return JsonResponse
      */
-
-
     public function getBoSummary(
         AnalyticsRequest $request,
         BoSummaryRepository $repository
@@ -628,6 +630,17 @@ class AnalyticsController extends Controller
         return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
+    /**
+     * Отчет: Сводка БО
+     *
+     * @param AnalyticsRequest       $request
+     * @param BoSummaryRepository    $repository
+     * @param BoSummaryReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
     public function getBoSummaryReport(
         AnalyticsRequest $request,
         BoSummaryRepository $repository,

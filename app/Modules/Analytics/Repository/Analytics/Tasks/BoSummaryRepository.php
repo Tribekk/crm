@@ -5,6 +5,7 @@ namespace App\Modules\Analytics\Repository\Analytics\Tasks;
 use App\Modules\Analytics\Dto\FilterDTO;
 use App\Modules\Analytics\Dto\SortDTO;
 use App\Modules\Personnel\Services\ProductionCalendarService;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
@@ -19,7 +20,6 @@ class BoSummaryRepository
      * @param SortDTO   $sort
      * @return array
      */
-
     public function analytics(FilterDTO $filter, SortDTO $sort): array
     {
         $from = Carbon::parse($filter->getFrom());
@@ -28,7 +28,10 @@ class BoSummaryRepository
         // Аналитики БО
         $users = DB::table('users')
             ->join('positions', 'positions.id', '=', 'users.position_id')
-            ->where('positions.is_analyst_bo', true)
+            ->where(function (Builder $query) {
+                $query->where('positions.is_analyst_bo', true)
+                    ->orWhere('positions.is_curator_bo', true);
+            })
             ->where('users.is_blocked', false)
             ->select('users.id as user_id', 'users.fio as user_fio')
             ->get();
@@ -43,7 +46,7 @@ class BoSummaryRepository
             ->whereBetween('tasks.finish_date', [$from, $to])
             ->select(
                 'tasks.responsible_id as user_id',
-                DB::raw('count(tasks.id) as tasks_count'),
+                DB::raw('count(tasks.id) as task_count'),
                 DB::raw('SUM(task_times.counted) as total_counted_seconds')
             )
             ->groupBy('tasks.responsible_id')
@@ -54,20 +57,20 @@ class BoSummaryRepository
         $result = $users->map(function ($user) use ($from, $to, $tasks) {
             $taskData = $tasks[$user->user_id] ?? null;
             $workedHours = $taskData ? round($taskData->total_counted_seconds / 3600, 2) : 0;
-            $taskCount = $taskData ? $taskData->tasks_count : 0;
+            $taskCount = $taskData ? $taskData->task_count : 0;
 
-            $normHours = ProductionCalendarService::getCountWorkingDaysByUser($from, $to, $user->user_id)
+            $rateHours = ProductionCalendarService::getCountWorkingDaysByUser($from, $to, $user->user_id)
                 * Config::get('work-process.daily-rate-of-hours');
 
-            $deviation = round($normHours - $workedHours, 2);
-            $deviationPercent = $normHours > 0 ? round(($deviation / $normHours) * 100, 2) : 0;
+            $deviation = round($rateHours - $workedHours, 2);
+            $deviationPercent = $rateHours > 0 ? round(($deviation / $rateHours) * 100, 2) : 0;
 
             return [
                 'user_id' => $user->user_id,
                 'user_fio' => $user->user_fio,
-                'tasks_count' => $taskCount,
+                'task_count' => $taskCount,
                 'worked_hours' => $workedHours,
-                'norm_hours' => $normHours,
+                'rate_hours' => $rateHours,
                 'deviation' => $deviation,
                 'deviation_percent' => $deviationPercent,
             ];

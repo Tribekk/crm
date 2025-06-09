@@ -20,8 +20,7 @@ class ExternalDealController extends Controller
             'dto' => $request->toDto(),
             'comment' => $request->toComment()
         ]);
-        $service->createByWPForm($request->toDto(), $request->toComment());
-        return ApiResponse::success();
+        return ApiResponse::success($service->createByWPForm($request->toDto(), $request->toComment()));
     }
 
     public function createCreditByWPForm(CreateCreditDealByWPFormRequest $request, ExternalDealService $service): JsonResponse
@@ -30,8 +29,7 @@ class ExternalDealController extends Controller
             'dto' => $request->toDto(),
             'comment' => $request->toComment()
         ]);
-        $service->createByWPForm($request->toDto(), $request->toComment());
-        return ApiResponse::success();
+        return ApiResponse::success($service->createByWPForm($request->toDto(), $request->toComment()));
     }
 
     /**

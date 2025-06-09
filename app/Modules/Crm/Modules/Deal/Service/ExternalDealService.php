@@ -27,13 +27,14 @@ readonly class ExternalDealService
      * @param SaveDealDto $dto
      * @param string|null $comment
      *
-     * @return void
+     * @return string
      * @throws \Exception
      */
-    public function createByWPForm(SaveDealDto $dto, string|null $comment): void
+    public function createByWPForm(SaveDealDto $dto, string|null $comment): string
     {
         $deal = $this->service->create($dto);
         $deal->comments()->create(['message' => $comment, 'user_id' => $dto->currentUser->id]);
+        return $deal->id;
     }
 
     /**

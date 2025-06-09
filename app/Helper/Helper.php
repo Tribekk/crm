@@ -89,7 +89,14 @@ class Helper
      */
     public static function preparePhone(null|string $value): string|null
     {
-        return empty($value) ? null : preg_replace('/[^0-9]/', '', $value);
+        if (empty($value)) {
+            return null;
+        }
+        $value = preg_replace('/[^0-9]/', '', $value);
+        if (strlen($value) === 11 && $value[0] === '8') {
+            return substr_replace($value, '7', 0, 1);
+        }
+        return $value;
     }
 
     /**

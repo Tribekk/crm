@@ -80,7 +80,7 @@ class AmoCrmMapper
         return match ($name) {
             'Агенты' => DealSourceType::AGENTS,
             'Прямой' => DealSourceType::DIRECT,
-            'Вход' => DealSourceType::ENTRY,
+            'Вход', 'Вход 2' => DealSourceType::ENTRY,
             'Холодный обзвон' => DealSourceType::COLD_DIAL,
             'Рекомендация' => DealSourceType::RECOMMENDATIONS,
             'ТС' => DealSourceType::AGENTS,

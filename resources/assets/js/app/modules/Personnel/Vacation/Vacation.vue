@@ -274,6 +274,8 @@ export default {
 </script>
 
 <style scoped lang="scss">
+@import "@/scss/redesign/variables";
+
 .table-container {
   overflow: auto;
   max-width: 100%;
@@ -333,10 +335,10 @@ export default {
         }
       }
       &.weekend {
-        background: rgb(var(--color-warning));
+        background: $yellow-soft;
       }
       &.vacation {
-        background: rgb(var(--color-success));
+        background: $green-soft;
       }
       &.fixed {
         position: sticky;

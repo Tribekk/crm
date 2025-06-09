@@ -42,7 +42,7 @@
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="deviation_in_hours"
+          name="deviation_in_minutes"
           label="Отклонение, ч."
         />
         <th-sort
@@ -67,11 +67,11 @@
             {{ item.count | priceFilter }}
           </a>
         </td>
-        <td>{{ item.estimate | priceFilter }}</td>
-        <td>{{ item.lead_time | priceFilter }}</td>
+        <td>{{ item.estimate | stopwatchInMinutes }}</td>
+        <td>{{ item.lead_time | stopwatchInMinutes }}</td>
         <td>
           <span v-tooltip="getDeviationTooltip(item)" :class="getDeviationStyle(item)">
-            {{ item.deviation_in_hours }}
+            {{ item.deviation_in_minutes | stopwatchInMinutes }}
           </span>
         </td>
         <td>
@@ -86,7 +86,7 @@
 </template>
 
 <script>
-import {priceFilter, timeDeviation} from "@/js/api/filters/filters";
+import {priceFilter, stopwatchInMinutes, timeDeviation} from "@/js/api/filters/filters";
 import qs from "qs";
 import ThSort from "@/js/analytics/components/Table/ThSort.vue";
 import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
@@ -115,12 +115,14 @@ export default {
   filters: {
     priceFilter,
     timeDeviation,
+    stopwatchInMinutes,
     deviationFilter(v) {
       v = Math.abs(v);
       return priceFilter(v);
     }
   },
   methods: {
+    stopwatchInMinutes,
     onSort(column, direction) {
       this.$emit('sort', column, direction);
     },

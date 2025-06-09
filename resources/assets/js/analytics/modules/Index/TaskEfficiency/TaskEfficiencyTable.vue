@@ -28,7 +28,7 @@
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="lead_time_in_hours"
+          name="lead_time_in_minutes"
           label="Кол-во часов"
         />
         <th-sort
@@ -42,7 +42,7 @@
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="lead_time_paid_in_hours"
+          name="lead_time_paid_in_minutes"
           label="Кол-во часов для выданных сделок"
         />
         <th-sort
@@ -56,7 +56,7 @@
           :sort="sort"
           @sort="onSort"
           class="bg-second-0"
-          name="lead_time_work_in_hours"
+          name="lead_time_work_in_minutes"
           label="Кол-во часов для не выданных сделок"
         />
       </tr>
@@ -76,7 +76,7 @@
         </td>
         <td>
           <span v-tooltip="getDeviationTooltip(item.lead_time)">
-            {{ item.lead_time_in_hours | priceFilter }}
+            {{ item.lead_time_in_minutes | stopwatchInMinutes }}
           </span>
         </td>
         <td>
@@ -90,7 +90,7 @@
         </td>
         <td>
           <span v-tooltip="getDeviationTooltip(item.lead_time_paid)">
-            {{ item.lead_time_paid_in_hours | priceFilter }}
+            {{ item.lead_time_paid_in_minutes | stopwatchInMinutes }}
           </span>
         </td>
         <td>
@@ -104,7 +104,7 @@
         </td>
         <td>
           <span v-tooltip="getDeviationTooltip(item.lead_time_work)">
-            {{ item.lead_time_work_in_hours | priceFilter }}
+            {{ item.lead_time_work_in_minutes | stopwatchInMinutes }}
           </span>
         </td>
       </tr-interactive>
@@ -121,7 +121,7 @@
         </td>
         <td>
           <span v-tooltip="getDeviationTooltip(total.lead_time)">
-            {{ total.lead_time_in_hours | priceFilter }}
+            {{ total.lead_time_in_minutes | stopwatchInMinutes }}
           </span>
         </td>
         <td>
@@ -135,7 +135,7 @@
         </td>
         <td>
           <span v-tooltip="getDeviationTooltip(total.lead_time_paid)">
-            {{ total.lead_time_paid_in_hours | priceFilter }}
+            {{ total.lead_time_paid_in_minutes | stopwatchInMinutes }}
           </span>
         </td>
         <td>
@@ -149,7 +149,7 @@
         </td>
         <td>
           <span v-tooltip="getDeviationTooltip(total.lead_time_work)">
-            {{ total.lead_time_work_in_hours | priceFilter }}
+            {{ total.lead_time_work_in_minutes | stopwatchInMinutes }}
           </span>
         </td>
       </tr>
@@ -159,7 +159,7 @@
 </template>
 
 <script>
-import {numberFilter, priceFilter, timeDeviation} from "@/js/api/filters/filters";
+import {numberFilter, priceFilter, timeDeviation, stopwatchInMinutes} from "@/js/api/filters/filters";
 import qs from "qs";
 import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 import ThSort from "@/js/analytics/components/Table/ThSort.vue";
@@ -195,7 +195,8 @@ export default {
   },
   filters: {
     numberFilter,
-    priceFilter
+    priceFilter,
+    stopwatchInMinutes,
   },
   methods: {
     onSort(column, direction) {

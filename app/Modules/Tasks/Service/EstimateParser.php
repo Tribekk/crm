@@ -59,4 +59,20 @@ class EstimateParser
 
         return implode('', $partials);
     }
+
+    public function stopwatchByMinutes(?int $minutes): string
+    {
+        if (empty($minutes)) {
+            return '0:00';
+        }
+        $hours = intdiv($minutes, 60);
+        $minutes = abs($minutes - ($hours * 60));
+
+        $partials = [
+            $hours,
+            sprintf('%02d', $minutes),
+        ];
+
+        return implode(':', $partials);
+    }
 }

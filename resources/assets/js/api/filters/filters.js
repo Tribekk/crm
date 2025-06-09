@@ -139,7 +139,7 @@ export function stopwatchInMinutes(minutes) {
   minutes = minutes - (hours * 60);
 
   const partials = [
-    `0${hours}`.slice(-2) + ':',
+    `${hours}` + ':',
     `0${minutes}`.slice(-2),
   ].filter(item => !!item);
 

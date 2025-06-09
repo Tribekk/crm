@@ -8,8 +8,8 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
 {
     protected array $totalFields = [
         'deals_count', 'deals_paid_count', 'deals_work_count',
-        'lead_time', 'lead_time_in_hours', 'lead_time_paid', 'lead_time_paid_in_hours',
-        'lead_time_work', 'lead_time_work_in_hours',
+        'lead_time', 'lead_time_in_minutes', 'lead_time_paid', 'lead_time_paid_in_minutes',
+        'lead_time_work', 'lead_time_work_in_minutes',
         'tasks_count'
     ];
 
@@ -90,14 +90,14 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
                stat.tasks_count as tasks_count,
                stat.deals_count as deals_count,
                stat.lead_time as lead_time,
-               (stat.lead_time / (60 * 60)) as lead_time_in_hours,
+               ROUND(stat.lead_time::numeric / 60) as lead_time_in_minutes,
                stat_paid.count as deals_paid_count,
                stat.lead_time_paid as lead_time_paid,
                CASE WHEN stat.lead_time_paid IS NULL THEN 0
-               ELSE (stat.lead_time_paid / (60 * 60)) END as lead_time_paid_in_hours,
+               ELSE ROUND(stat.lead_time_paid::numeric / 60) END as lead_time_paid_in_minutes,
                stat_work.count as deals_work_count,
                stat.lead_time_work as lead_time_work,
-               (stat.lead_time_work / (60 * 60)) as lead_time_work_in_hours
+               ROUND(stat.lead_time_work::numeric / 60) as lead_time_work_in_minutes
         FROM users
         LEFT JOIN departments ON departments.id = users.department_id
         LEFT JOIN users as leaders ON leaders.id = departments.leader_user_id

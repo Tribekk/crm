@@ -43,9 +43,9 @@ class PlanFactReportService extends AbstractAnalyticsReportService
                 $item->curator_fio,
                 $item->user_fio,
                 $item->count ?? 0,
-                $item->estimate ? (new EstimateParser())->toString($item->estimate) : '',
-                $item->lead_time ? (new EstimateParser())->toString($item->lead_time) : '',
-                round($item->deviation_in_hours ?? 0, 2),
+                (new EstimateParser())->stopwatchByMinutes($item->estimate ?? 0),
+                (new EstimateParser())->stopwatchByMinutes($item->lead_time ?? 0),
+                (new EstimateParser())->stopwatchByMinutes($item->deviation_in_minutes ?? 0),
                 round($item->deviation_percent ?? 0, 2),
             ], $this->bodyStyle);
         }

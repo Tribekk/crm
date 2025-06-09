@@ -2,6 +2,7 @@
 
 namespace App\Modules\Analytics\Service\Report;
 
+use App\Modules\Tasks\Service\EstimateParser;
 use OpenSpout\Common\Exception\IOException;
 use OpenSpout\Writer\Exception\WriterNotOpenedException;
 
@@ -38,16 +39,16 @@ class TaskEfficiencyReportService extends AbstractAnalyticsReportService
         $this->setColumnsWidth();
         $this->addHead();
 
-        foreach ($data as $item) {
+        foreach ($data['items'] as $item) {
             $this->addRow([
                 $item->leader_fio,
                 $item->user_fio,
                 $item->deals_count ?? 0,
-                round($item->lead_time_in_hours ?? 0, 2),
+                (new EstimateParser())->stopwatchByMinutes($item->lead_time_in_minutes ?? 0),
                 $item->deals_paid_count ?? 0,
-                round($item->lead_time_paid_in_hours ?? 0, 2),
+                (new EstimateParser())->stopwatchByMinutes($item->lead_time_paid_in_minutes ?? 0),
                 $item->deals_work_count ?? 0,
-                round($item->lead_time_work_in_hours ?? 0, 2),
+                (new EstimateParser())->stopwatchByMinutes($item->lead_time_work_in_minutes ?? 0),
             ], $this->bodyStyle);
         }
 

@@ -40,6 +40,7 @@ use App\Modules\Analytics\Service\Report\SalaryReportService;
 use App\Modules\Analytics\Service\Report\TaskEfficiencyReportService;
 use App\Modules\Analytics\Service\Report\TaskSummaryReportService;
 use App\Modules\Personnel\Services\SalaryCalculateService;
+use App\Modules\Tasks\Service\EstimateParser;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use OpenSpout\Common\Exception\InvalidArgumentException;
@@ -571,6 +572,9 @@ class AnalyticsController extends Controller
         TaskEfficiencyReportService $reportService,
         TaskEfficiencyRepository $repository
     ): void {
+//        dd($repository->setFilter($request->filter())
+//            ->setSort($request->sort())
+//            ->analytics());
         $reportService->download(
             $repository->setFilter($request->filter())
                 ->setSort($request->sort())

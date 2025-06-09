@@ -49,10 +49,10 @@ class MonitoringClosedTaskRepository
         curators.fio as curator_fio,
         SUM(closed_tasks.count) as closed_tasks_count,
         SUM(closed_tasks_24.count) as closed_tasks_24_count,
-        SUM(CASE
-            WHEN closed_tasks.count = 0 THEN 0
-            ELSE ((closed_tasks_24.count * 100) / closed_tasks.count)
-        END) AS closed_tasks_percent
+        CASE
+            WHEN SUM(closed_tasks.count) = 0 THEN 0
+            ELSE ROUND((SUM(closed_tasks_24.count)::numeric * 100) / SUM(closed_tasks.count)::numeric, 2)
+        END AS closed_tasks_percent
     FROM users
     JOIN positions ON positions.id = users.position_id
     JOIN users as curators ON curators.id = users.curator_id

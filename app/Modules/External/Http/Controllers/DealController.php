@@ -36,9 +36,6 @@ class DealController extends Controller
      */
     public function sipuniEvent(SipuniEventRequest $request, ExternalDealService $service): JsonResponse
     {
-        Log::debug('[SIPUNI]' . PHP_EOL, [
-            'request' => $request->toArray()
-        ]);
         $service->sipuniEvent($request->toDto());
         return ApiResponse::success(['success' => true]);
     }

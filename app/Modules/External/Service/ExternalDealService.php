@@ -66,9 +66,7 @@ readonly class ExternalDealService
         $calls = $source->importByChannel($dto->timestamp, $dto->timestamp, $dto->treeNumber);
         $call = $calls->first(fn (SipuniExportDto $sipuniExportDto) => $sipuniExportDto->sipuniId === $dto->callId);
         if (!$call) {
-            Log::warning('[SIPUNI] вызов не найден' . PHP_EOL, [
-                'calls' => $calls
-            ]);
+            Log::warning('[SIPUNI] вызов не найден');
             return;
         }
 

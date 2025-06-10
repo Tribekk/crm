@@ -44,6 +44,7 @@ readonly class ExternalDealService
      */
     public function sipuniEvent(SipuniEventDto $dto): void
     {
+        return;
         if (empty($dto->shortSrcNum)) {
             return;
         }

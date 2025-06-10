@@ -89,12 +89,12 @@ class LeadSyncService
             if (is_null($dto)) {
                 continue;
             }
-            if ($dto->source_type === DealSourceType::ENTRY) {
-                Log::channel('lead-sync')->info('Лид ' . $dto->amo_crm_id
-                    . ' источник - ВХОД - пропускаем'
-                );
-                continue;
-            }
+//            if ($dto->source_type === DealSourceType::ENTRY) {
+//                Log::channel('lead-sync')->info('Лид ' . $dto->amo_crm_id
+//                    . ' источник - ВХОД - пропускаем'
+//                );
+//                continue;
+//            }
 
             /** @var CrmDeal $deal */
             $deal = CrmDeal::where('amo_crm_id', $dto->amo_crm_id)->first();

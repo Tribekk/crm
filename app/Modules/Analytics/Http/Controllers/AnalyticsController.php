@@ -16,6 +16,7 @@ use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\RevenueAnalyticsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\SalaryRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\BoSummaryRepository;
+use App\Modules\Analytics\Repository\Analytics\Tasks\CompaniesAnalyticsRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\ErrorReportRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringClosedTaskRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringTaskExecutionTimeRepository;
@@ -25,6 +26,7 @@ use App\Modules\Analytics\Repository\Analytics\Tasks\TaskEfficiencyRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\TaskSummaryRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\BoSummaryReportService;
+use App\Modules\Analytics\Service\Report\CompaniesAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ErrorReportService;
@@ -40,7 +42,6 @@ use App\Modules\Analytics\Service\Report\SalaryReportService;
 use App\Modules\Analytics\Service\Report\TaskEfficiencyReportService;
 use App\Modules\Analytics\Service\Report\TaskSummaryReportService;
 use App\Modules\Personnel\Services\SalaryCalculateService;
-use App\Modules\Tasks\Service\EstimateParser;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use OpenSpout\Common\Exception\InvalidArgumentException;
@@ -572,14 +573,54 @@ class AnalyticsController extends Controller
         TaskEfficiencyReportService $reportService,
         TaskEfficiencyRepository $repository
     ): void {
-//        dd($repository->setFilter($request->filter())
-//            ->setSort($request->sort())
-//            ->analytics());
         $reportService->download(
             $repository->setFilter($request->filter())
                 ->setSort($request->sort())
                 ->analytics(),
             'Эффективность задач, поставленных ОП в ОА'
+        );
+    }
+
+    /**
+     * Аналитика: Компании в аналитике
+     *
+     * @param AnalyticsRequest             $request
+     * @param CompaniesAnalyticsRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getCompaniesAnalytics(
+        AnalyticsRequest $request,
+        CompaniesAnalyticsRepository $repository
+    ): JsonResponse {
+        return ApiResponse::success(
+            $repository->setFilter($request->filter())
+                ->setSort($request->sort())
+                ->analytics()
+        );
+    }
+
+    /**
+     * Отчет: Компании в аналитике
+     *
+     * @param AnalyticsRequest                $request
+     * @param CompaniesAnalyticsRepository    $repository
+     * @param CompaniesAnalyticsReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getCompaniesAnalyticsReport(
+        AnalyticsRequest $request,
+        CompaniesAnalyticsRepository $repository,
+        CompaniesAnalyticsReportService $reportService
+    ): void {
+        $reportService->download(
+            $repository->setFilter($request->filter())
+                ->setSort($request->sort())
+                ->analytics(),
+            'Компании в аналитике'
         );
     }
 

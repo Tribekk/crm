@@ -41,6 +41,10 @@ export default {
           title: "Эффективность задач, поставленных ОП в ОА",
         },
         {
+          name: "companies-analytics",
+          title: "Компании в аналитике",
+        },
+        {
           name: "task-summary",
           title: "Сводка",
         },

@@ -306,6 +306,28 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "Компании в аналитике"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static async getCompaniesAnalytics(filter, sort) {
+    return await Server.getSerializer('v1/analytics/companies-analytics', { filter, sort }).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Компании в аналитике"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static getCompaniesAnalyticsReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/companies-analytics/report', { filter, sort })
+  }
+
+  /**
    * Аналитика "Сводка"
    * @returns {Promise<*>}
    * @param filter

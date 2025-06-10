@@ -106,9 +106,9 @@
               {{ curator.fio }}
             </div>
           </td>
-          <td>-</td>
-          <td>-</td>
-          <td>-</td>
+          <td></td>
+          <td></td>
+          <td></td>
           <td>{{ curator.estimate | stopwatchInMinutes }}</td>
           <td>{{ curator.actual_time | stopwatchInMinutes }}</td>
           <td :class="{'text-danger': curator.actual_estimate_percent > 10}">{{ curator.actual_estimate_percent }}%</td>
@@ -124,7 +124,7 @@
         >
           <td>{{ user.fio }}</td>
           <td>{{ user.rate_time_month }}</td>
-          <td :class="{'text-danger': user.deviation < 0}">{{ user.deviation }}</td>
+          <td :class="{'text-danger': user.deviation < 0}">{{ user.deviation | stopwatchInMinutes }}</td>
           <td>{{ user.rate_time_period }}</td>
           <td>{{ user.estimate | stopwatchInMinutes }}</td>
           <td>{{ user.actual_time | stopwatchInMinutes }}</td>

@@ -5,6 +5,7 @@ namespace App\Modules\External\Service;
 use App\Enums\Sipuni\SipuniEventEnum;
 use App\Enums\Sipuni\SipuniHangUpStatusEnum;
 use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmDealSipuni;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Modules\Crm\Modules\Deal\Service\DealService;
@@ -53,10 +54,6 @@ readonly class ExternalDealService
         if ($dto->treeNumber !== "000106414") {
             return;
         }
-        // Статус: "Вызов отвечен"
-        if ($dto->status !== SipuniHangUpStatusEnum::ANSWER) {
-            return;
-        }
 
         Log::debug('[SIPUNI] схема ВХОДЯЩАЯ' . PHP_EOL, [
             'dto' => $dto
@@ -73,16 +70,7 @@ readonly class ExternalDealService
             return;
         }
 
-        $users = DB::select("SELECT id FROM users WHERE CONCAT(sipuni_short_number, ' (', sipuni_name, ')') = ?", [
-            $call->toAnswer
-        ]);
-        if (empty($users)) {
-            Log::warning('[SIPUNI] менеджер не найден' . PHP_EOL, [
-                'toAnswer' => $call->toAnswer
-            ]);
-            return;
-        }
-
+        // Ищем сделки, куда добавить звонок
         $deals = $this->dealRepository->getDealsByWPRequest($dto->timestamp, $dto->srcNum);
         if (empty($deals)) {
             Log::warning('[SIPUNI] подходящие сделки не найдены' . PHP_EOL, [
@@ -92,15 +80,45 @@ readonly class ExternalDealService
             return;
         }
 
+        $userId = null;
+        if (!empty($call->toAnswer)) {
+            $users = DB::select("SELECT id FROM users WHERE CONCAT(sipuni_short_number, ' (', sipuni_name, ')') = ?", [
+                $call->toAnswer
+            ]);
+            $userId = empty($users) ? null : $users[0]->id;
+        }
+
         foreach ($deals as $item) {
             /** @var CrmDeal $deal */
             $deal = CrmDeal::find($item->id);
-            $deal->responsible_user_id = $users[0]->id;
-            $deal->manager_user_id = $users[0]->id;
-            $deal->save();
-            Log::debug('[SIPUNI] менеджер установлен' . PHP_EOL, [
-                'deal' => $deal->id,
-                'manager' => $deal->manager_user_id,
+            if ($userId) {
+                $deal->responsible_user_id = $userId;
+                $deal->manager_user_id = $userId;
+                $deal->save();
+                Log::debug('[SIPUNI] менеджер установлен' . PHP_EOL, [
+                    'deal' => $deal->id,
+                    'manager' => $deal->manager_user_id,
+                ]);
+            }
+
+            $path = $source->record($call->sipuniId, "deals/{$deal->id}/call");
+            CrmDealSipuni::create([
+                'sipuni_id' => $call->sipuniId,
+                'crm_deal_id' => $deal->id,
+                'type' => $call->type,
+                'status' => $call->status,
+                'date' => $call->date,
+                'scheme' => $call->scheme,
+                'from' => $call->from,
+                'to' => $call->to,
+                'to_answer' => $call->toAnswer,
+                'call_duration' => $call->callDuration,
+                'conversation_duration' => $call->conversationDuration,
+                'response_time' => $call->responseTime,
+                'label' => $call->label,
+                'initiator' => $call->initiator,
+                'path' => $path,
+                'is_new_client' => $call->isNewClient,
             ]);
         }
     }

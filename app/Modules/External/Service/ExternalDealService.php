@@ -44,16 +44,10 @@ readonly class ExternalDealService
      */
     public function sipuniEvent(SipuniEventDto $dto): void
     {
-        Log::debug('[SIPUNI] информация о звонке' . PHP_EOL, [
-            'dto' => $dto
-        ]);
-
-        if ($dto->event !== SipuniEventEnum::HANG_UP) {
-            return;
-        }
         if (empty($dto->shortSrcNum)) {
             return;
         }
+
         // Схема: Входящая
         if ($dto->treeNumber !== "000106414") {
             return;
@@ -62,6 +56,10 @@ readonly class ExternalDealService
         Log::debug('[SIPUNI] схема ВХОДЯЩАЯ' . PHP_EOL, [
             'dto' => $dto
         ]);
+
+//        if ($dto->event !== SipuniEventEnum::HANG_UP) {
+//            return;
+//        }
 
         // Ищем звонок
         $source = new SipuniSource(Config::get('sipuni.user'), Config::get('sipuni.secret'));

@@ -66,6 +66,8 @@ class CreateCreditDealByWPFormRequest extends FormRequest
         $dto->currentUser->id = Auth::user()->id;
         $dto->responsibleUser = new DealUser();
         $dto->responsibleUser->id = Auth::user()->id;
+        $dto->manager = new DealUser();
+        $dto->manager->id = Auth::user()->id;
 
         $dto->contacts = new Collection();
         $contact = new ContactDto();

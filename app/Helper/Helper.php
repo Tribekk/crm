@@ -96,6 +96,9 @@ class Helper
         if (strlen($value) === 11 && $value[0] === '8') {
             return substr_replace($value, '7', 0, 1);
         }
+        if (strlen($value) === 10) {
+            return "7{$value}";
+        }
         return $value;
     }
 

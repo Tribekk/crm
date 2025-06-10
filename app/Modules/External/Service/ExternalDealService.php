@@ -44,13 +44,7 @@ readonly class ExternalDealService
      */
     public function sipuniEvent(SipuniEventDto $dto): void
     {
-        return;
         if (empty($dto->shortSrcNum)) {
-            return;
-        }
-
-        // Схема: Входящая
-        if ($dto->treeNumber !== "000106414") {
             return;
         }
 
@@ -67,7 +61,9 @@ readonly class ExternalDealService
         $calls = $source->importByChannel($dto->timestamp, $dto->timestamp, $dto->treeNumber);
         $call = $calls->first(fn (SipuniExportDto $sipuniExportDto) => $sipuniExportDto->sipuniId === $dto->callId);
         if (!$call) {
-            Log::warning('[SIPUNI] вызов не найден');
+            Log::warning('[SIPUNI] вызов не найден' .PHP_EOL, [
+                'calls' => $calls
+            ]);
             return;
         }
 

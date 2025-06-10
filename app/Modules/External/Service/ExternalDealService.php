@@ -44,6 +44,10 @@ readonly class ExternalDealService
      */
     public function sipuniEvent(SipuniEventDto $dto): void
     {
+        Log::debug('[SIPUNI] информация о звонке' . PHP_EOL, [
+            'dto' => $dto
+        ]);
+
         if ($dto->event !== SipuniEventEnum::HANG_UP) {
             return;
         }

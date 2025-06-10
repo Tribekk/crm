@@ -96,13 +96,4 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::prefix('accounting-documents')->group(function () {
         Route::get('/', [AccountingDocumentController::class, 'list'])->name('crm.accounting-documents');
     });
-
-//    Route::prefix('external/deals')->group(static function () {
-
-//    });
 });
-
-//Route::prefix('external/deals')->group(static function () {
-//    Route::post('/sipuni/event', [ExternalDealController::class, 'sipuniEvent']);
-//    Route::get('/sipuni/event', [ExternalDealController::class, 'sipuniEvent']);
-//});

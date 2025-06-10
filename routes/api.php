@@ -11,3 +11,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::get('external/deal/bg', [DealController::class, 'createBgByWPForm'])->name('crm.deals.create-bg-by-w-p-form');
     Route::get('external/deal/credit', [DealController::class, 'createCreditByWPForm'])->name('crm.deals.create-credit-by-w-p-form');
 });
+
+Route::prefix('external/deals')->group(static function () {
+    Route::post('/sipuni/event', [DealController::class, 'sipuniEvent']);
+    Route::get('/sipuni/event', [DealController::class, 'sipuniEvent']);
+});

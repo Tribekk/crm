@@ -27,7 +27,9 @@ class SearchEngineRepository extends AbstractRepository
                 (SELECT
                 crm_deals.id,
                 crm_deals.title,
-                crm_deals.state,
+                crm_states.name as state,
+                crm_states.title as state_title,
+                crm_states.color as color,
                 entities.short_name as description,
                 (
                     SELECT message
@@ -42,6 +44,7 @@ class SearchEngineRepository extends AbstractRepository
                 crm_deals.created_at
             FROM crm_deals
             JOIN users ON users.id = crm_deals.manager_user_id
+            JOIN crm_states ON crm_states.id = crm_deals.state_id
             LEFT JOIN crm_companies ON crm_companies.id = crm_deals.company_id
             LEFT JOIN entities ON entities.id = crm_companies.entity_id
             LEFT JOIN contacts as deal_contacts
@@ -71,6 +74,8 @@ class SearchEngineRepository extends AbstractRepository
                 crm_companies.id,
                 entities.short_name as title,
                 NULL as state,
+                NULL as state_title,
+                NULL as color,
                 CASE
                     WHEN entities.kpp IS NOT NULL THEN CONCAT('ИНН/КПП ', entities.inn, '/', entities.kpp)
                     ELSE CONCAT('ИНН ', entities.inn)
@@ -103,6 +108,8 @@ class SearchEngineRepository extends AbstractRepository
                 tasks.id,
                 tasks.title,
                 tasks.status as state,
+                NULL as state_title,
+                NULL as color,
                 tasks.message as description,
                 NULL as comment,
                 users.fio as user_fio,

@@ -118,6 +118,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                 crm_deal_commissions.income_leader_by_commission as income_leader, -- ЗП РОП
                 crm_deal_commissions.net_income_by_commission as company_income -- Доходы компании (income - income_manager - income_leader)
         FROM crm_deals
+        JOIN crm_states ON crm_states.id = crm_deals.state_id
         JOIN crm_companies ON crm_companies.id = crm_deals.company_id
         JOIN entities ON entities.id = crm_companies.entity_id
         JOIN users as managers ON managers.id = crm_deals.manager_user_id
@@ -127,7 +128,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
         LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
         WHERE crm_deals.deleted_at IS NULL
-            AND crm_deals.state = 'PAID'
+            AND crm_states.name = 'PAID'
             AND crm_deal_commissions.commission_payment_status = 'PAID'
             AND crm_deals.paid_for >= :from
             AND crm_deals.paid_for <= :to
@@ -178,6 +179,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                crm_deal_commissions.income_leader_by_budget as income_leader, -- ЗП РОП
                crm_deal_commissions.net_income_by_budget as company_income -- Доходы компании (income - income_manager - income_leader)
         FROM crm_deals
+        JOIN crm_states ON crm_states.id = crm_deals.state_id
         JOIN crm_companies ON crm_companies.id = crm_deals.company_id
         JOIN entities ON entities.id = crm_companies.entity_id
         JOIN users as managers ON managers.id = crm_deals.manager_user_id
@@ -189,7 +191,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN agents ON agents.id = crm_deal_agents.agent_id
         LEFT JOIN entities as agent_entity ON agent_entity.id = agents.entity_id
         WHERE crm_deals.deleted_at IS NULL
-            AND crm_deals.state = 'PAID'
+            AND crm_states.name = 'PAID'
             AND crm_deal_commissions.budget_paid_for IS NOT NULL
             AND crm_deal_commissions.budget_paid_for >= :from
             AND crm_deal_commissions.budget_paid_for <= :to

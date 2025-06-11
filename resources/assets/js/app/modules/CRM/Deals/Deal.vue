@@ -57,11 +57,7 @@ export default {
   },
   async mounted() {
     this.$refs.dealModal.show()
-    if (this.isNewDeal) {
-      this.fillDealFromBlueprint()
-    } else {
-      await this.loadBoard(this.deal.board.id)
-    }
+    this.fillDealFromBlueprint()
   },
   methods: {
     ...mapActions({

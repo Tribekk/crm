@@ -20,11 +20,12 @@ class CompaniesAnalyticsRepository extends AbstractTaskRepository
                    tasks.author_id,
                    tasks.author_leader_id,
                    SUM(task_times.counted) as counted,
-                   CASE WHEN crm_deals.state = 'PAID' THEN true
+                   CASE WHEN crm_states.name = 'PAID' THEN true
                    ELSE false END as is_paid
             FROM tasks
             JOIN task_times ON task_times.task_id = tasks.id
             JOIN crm_deals ON crm_deals.id = tasks.taskable_id
+            JOIN crm_states ON crm_states.id = crm_deals.state_id
             JOIN crm_companies ON crm_companies.id = crm_deals.company_id
             WHERE tasks.status = 'FINISHED'
                 AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
@@ -32,7 +33,7 @@ class CompaniesAnalyticsRepository extends AbstractTaskRepository
                 AND tasks.finish_date <= :to
                 $leaderFilterRaw
                 $managerFilterRaw
-            GROUP BY crm_companies.id, crm_deals.state, tasks.author_id, tasks.author_leader_id)
+            GROUP BY crm_companies.id, crm_states.name, tasks.author_id, tasks.author_leader_id)
 
             SELECT crm_companies.id as company_id,
                    entities.inn,

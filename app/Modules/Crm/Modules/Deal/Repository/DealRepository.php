@@ -2,7 +2,6 @@
 
 namespace App\Modules\Crm\Modules\Deal\Repository;
 
-use App\Models\User;
 use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealAccountingDocument;
@@ -13,8 +12,6 @@ use App\Modules\Tasks\Service\EstimateParser;
 use App\Repository\BaseAbstract;
 use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\Builder;
-use Illuminate\Contracts\Pagination\CursorPaginator;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -91,10 +88,12 @@ class DealRepository extends BaseAbstract
     public function getPaidByAgent(string $agentId): Collection
     {
         $builder = $this->getQuery()->with(['company', 'responsibleUser', 'commission', 'tasks']);
-        $builder = $builder->whereHas('dealAgents', function (Builder $query) use ($agentId) {
+        $builder->whereHas('dealAgents', function (Builder $query) use ($agentId) {
             $query->where('agent_id', $agentId);
         });
-        $builder->where('state', ActiveClientState::PAID->value);
+        $builder->whereHas('state', function (Builder $query) use ($agentId) {
+            $query->where('name', 'PAID');
+        });
         return $builder->get();
     }
 

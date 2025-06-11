@@ -30,7 +30,11 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
                 SUM(tasks_lead_times_work.lead_time) AS lead_time_work
             FROM tasks
             LEFT JOIN crm_deals ON crm_deals.id = tasks.taskable_id
-            LEFT JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
+            LEFT JOIN (
+                SELECT * FROM crm_deals
+                JOIN crm_states ON crm_states.id = crm_deals.state_id
+                WHERE crm_states.name = 'PAID'
+            ) as crm_deals ON crm_deals_paid.id = tasks.taskable_id
             LEFT JOIN (
                 SELECT tasks.id, SUM(task_times.counted) AS lead_time
                 FROM tasks
@@ -48,7 +52,8 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
                 SELECT tasks.id, SUM(task_times.counted) AS lead_time
                 FROM tasks
                 JOIN task_times ON task_times.task_id = tasks.id
-                JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state != 'PAID'
+                JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id
+                JOIN crm_states ON crm_states.id = crm_deals.state_id AND crm_states.name != 'PAID'
                 GROUP BY tasks.id
             ) as tasks_lead_times_work ON tasks_lead_times_work.id = tasks.id
             WHERE crm_deals.deleted_at IS NULL
@@ -62,7 +67,8 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
         stat_paid as (
             SELECT author_id, COUNT(DISTINCT crm_deals.id) as count
             FROM tasks
-            JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND crm_deals.state = 'PAID'
+            JOIN crm_deals ON crm_deals.id = tasks.taskable_id
+            JOIN crm_states ON crm_states.id = crm_deals.state_id AND crm_states.name = 'PAID'
             WHERE crm_deals.deleted_at IS NULL
                 AND tasks.status = 'FINISHED'
                 AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
@@ -75,7 +81,8 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
         stat_work as (
             SELECT author_id, COUNT(DISTINCT crm_deals.id) as count
             FROM tasks
-            JOIN crm_deals ON crm_deals.id = tasks.taskable_id AND crm_deals.state != 'PAID'
+            JOIN crm_deals ON crm_deals.id = tasks.taskable_id
+            JOIN crm_states ON crm_states.id = crm_deals.state_id AND crm_states.name = 'PAID'
             WHERE tasks.status = 'FINISHED'
                 AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
                 AND tasks.finish_date >= :from

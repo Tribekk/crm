@@ -23,8 +23,13 @@ class SingleBoardByStatePaidGroupByManagerRepository extends AbstractSingleBoard
                 SUM(crm_deal_commissions.budget_company) budget_company,
                 manager_user_id as manager_id
             FROM crm_deals
+            JOIN crm_states ON crm_states.id = crm_deals.state_id
             LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
-            WHERE crm_deals.deleted_at IS NULL AND crm_deals.state = 'PAID' AND crm_deals.paid_for >= :from AND crm_deals.paid_for <= :to AND crm_deals.board_id = :boardId ";
+            WHERE crm_deals.deleted_at IS NULL
+                AND crm_states.name = 'PAID'
+                AND crm_deals.paid_for >= :from
+                AND crm_deals.paid_for <= :to
+                AND crm_deals.board_id = :boardId ";
         if (!empty($filter->getManagers())) {
             $managers = $filter->getImplodeManagers();
             $select .= " AND crm_deals.manager_user_id IN ($managers) ";

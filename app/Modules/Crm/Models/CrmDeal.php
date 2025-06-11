@@ -38,11 +38,11 @@ use Illuminate\Support\Collection;
  * @property string                                     $id
  * @property string                                     $company_id               Идентификатор компании
  * @property string                                     $board_id                 Воронка
+ * @property string                                     $state_id                 Статус
  * @property string                                     $responsible_user_id      Ответственный
  * @property string                                     $creator_user_id          Пользователь, создавший сделку
  * @property ?string                                    $manager_user_id          Менеджер
  * @property string                                     $title                    Наименование сделки
- * @property string                                     $state                    Статус в воронке
  * @property ?float                                     $preliminary_budget       Предварительный бюджет
  * @property ?string                                    $purchase_number          Номер закупки
  * @property ?string                                    $purchase_link            Ссылка на закупку
@@ -74,6 +74,7 @@ use Illuminate\Support\Collection;
  * @property string                                     $customer_id              ИД заказчика
  * @property string|null                                $accounting_comment       Комментарий бухгалетрии
  *
+ * @property-read CrmState                              $state
  * @property-read CrmCompany                            $company
  * @property-read CrmBoard                              $board
  * @property-read User                                  $responsibleUser
@@ -133,6 +134,16 @@ class CrmDeal extends Model implements EventableInterface
     public function creatorUser(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_user_id');
+    }
+
+    /**
+     * Статус
+     *
+     * @return BelongsTo
+     */
+    public function state(): BelongsTo
+    {
+        return $this->belongsTo(CrmState::class, 'state_id');
     }
 
     /**

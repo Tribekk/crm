@@ -32,11 +32,7 @@ class DealResource extends JsonResource
             'productPurpose' => $this->deal->product_purpose,
             'sourceTypeTitle' => $this->deal->source_type ? $this->deal->source_type->getTitle() : '',
             'sourceChannelTitle' => $this->deal->source_channel ? $this->deal->source_channel->getTitle() : '',
-            'state' => [
-                'name' => $this->deal->state,
-                'title' => $this->deal->getStateTitle(),
-                'color' => $this->deal->getStateColor(),
-            ],
+            'state' => $this->deal->state,
             'board' => new BoardResource($this->deal->board),
             'responsibleUser' => new DealUserResource($this->deal->responsibleUser),
             'hasTasks' => $this->deal->activeTasks->isNotEmpty(),

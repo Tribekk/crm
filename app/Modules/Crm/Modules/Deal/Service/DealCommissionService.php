@@ -189,7 +189,9 @@ class DealCommissionService
             /** @var CrmDeal $firstDeal */
             $firstDeal = $dealAgent->agent->deals()
                 ->with(['company'])
-                ->where('crm_deals.state', ActiveClientState::PAID->value)
+                ->whereHas('state', function (Builder $query) {
+                    $query->where('name', 'PAID');
+                })
                 ->whereHas('company', function (Builder $query) {
                     $query->where('inn', $this->deal->company->inn);
                     $query->where('ogrn', $this->deal->company->ogrn);
@@ -214,7 +216,9 @@ class DealCommissionService
         return CrmDeal::where('company_id', $this->deal->company_id)
             ->where('created_at', '>=', '2024-07-01 00:00:00')
             ->where('source_type', DealSourceType::ENTRY)
-            ->where('state', ActiveClientState::PAID)
+            ->whereHas('state', function (Builder $query) {
+                $query->where('name', 'PAID');
+            })
             ->where('manager_user_id', $this->deal->manager_user_id)
             ->whereNot('id', $this->deal->id)
             ->exists();
@@ -230,7 +234,9 @@ class DealCommissionService
     {
         return CrmDeal::where('company_id', $this->deal->company_id)
                 ->where('paid_for', '<', '2022-07-01 00:00:00')
-                ->where('state', ActiveClientState::PAID)
+                ->whereHas('state', function (Builder $query) {
+                    $query->where('name', 'PAID');
+                })
                 ->whereNot('id', $this->deal->id)
                 ->count() > 1;
     }
@@ -246,7 +252,9 @@ class DealCommissionService
     {
         return CrmDeal::where('company_id', $this->deal->company_id)
             ->where('created_at', '>=', '2022-07-01 00:00:00')
-            ->where('state', ActiveClientState::PAID)
+            ->whereHas('state', function (Builder $query) {
+                $query->where('name', 'PAID');
+            })
             ->where('manager_user_id', $this->deal->manager_user_id)
             ->whereIn('source_type', [
                 DealSourceType::DIRECT->value,

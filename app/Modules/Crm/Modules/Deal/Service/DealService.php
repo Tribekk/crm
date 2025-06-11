@@ -8,7 +8,6 @@ use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealCustomerType;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
-use App\Modules\Crm\Models\CrmEntity as Entity;
 use App\Modules\Crm\Modules\Company\Service\BeneficiaryService;
 use App\Modules\Crm\Modules\Company\Service\CompanyService;
 use App\Modules\Crm\Modules\Company\Service\CustomerService;
@@ -73,19 +72,14 @@ readonly class DealService
      */
     public function generateAllDocuments(CrmDeal $deal): void
     {
-        if (
-            $deal->state === ActiveClientState::APPROVED->value
-            || $deal->state === ActiveClientState::PAID->value
-        ) {
-            $generateService = new DealAccountingDocumentGenerateService(
-                new DealAccountingDocumentRepository(),
-                new DealAccountingDocumentGenerateRuleService(new DealAccountingDocumentRepository())
-            );
-            $generateService->generateAllByDealForcibly($deal);
-        }
+        $generateService = new DealAccountingDocumentGenerateService(
+            new DealAccountingDocumentRepository(),
+            new DealAccountingDocumentGenerateRuleService(new DealAccountingDocumentRepository())
+        );
+        $generateService->generateAllByDealForcibly($deal);
     }
 
-    public function changeState(CrmDeal $deal, ChangeStateDto $dto): void
+    public function changeState(ChangeStateDto $dto): void
     {
         # TODO: логирование
         $this->dealRepository->changeState($dto);

@@ -8,7 +8,5 @@ use App\Modules\Crm\Modules\Base\Dto\AbstractUpdateDto;
 class ChangeStateDto extends AbstractUpdateDto
 {
     use ArrayableDTO;
-
-    public string $board_id;
-    public string $state;
+    public string $state_id;
 }

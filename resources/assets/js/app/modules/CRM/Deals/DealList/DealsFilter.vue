@@ -135,6 +135,9 @@ export default {
       })
       return filter
     },
+    statePaid() {
+      return this.states.find(state => state.name === 'PAID');
+    },
   },
   data() {
     const defaultFilter = {
@@ -279,6 +282,7 @@ export default {
       defaultFilter,
       filter: _.cloneDeep(defaultFilter),
       isShow: false,
+      states: [],
     }
   },
   methods: {
@@ -307,10 +311,10 @@ export default {
           }},
         statesNot: {
           ...filter.statesNot,
-          value: [{label: "Оплачено", value: "PAID"}]
+          value: [{label: this.statePaid.title, value: this.statePaid.id}]
         },
       }
-      const values = objectStorage('crm.deals.filter');
+      const values = objectStorage('crm.deals.filter2');
       Object.keys(values).forEach(key => {
         if (filter[key].type === 'MultiSelect') {
           filter[key].value = filter[key].options.filter(option => values[key].includes(option.value))
@@ -349,11 +353,11 @@ export default {
       this.filter = {...filter}
     },
     filterOnChange() {
-      remember('crm.deals.filter', this.prepareFilter)
+      remember('crm.deals.filter2', this.prepareFilter)
       this.$emit('change', this.prepareFilter)
     },
     clear() {
-      forget('crm.deals.filter')
+      forget('crm.deals.filter2')
       if (this.hasQuery) {
         this.$router.push({name: 'crm-deals'})
       }
@@ -369,8 +373,8 @@ export default {
       this.filter.board = { ...this.filter.board, options }
     },
     async loadStates() {
-      const response = await CrmService.getAllStates();
-      const options = response.map(item => {
+      this.states = await CrmService.getAllStates();
+      const options = this.states.map(item => {
         return {label: item.title, value: item.id};
       });
       this.filter.states = { ...this.filter.states, options }

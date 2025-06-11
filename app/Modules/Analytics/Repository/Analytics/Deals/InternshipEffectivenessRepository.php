@@ -14,10 +14,11 @@ class InternshipEffectivenessRepository
                TO_CHAR(crm_deals.paid_for, 'YYYY-MM') as period,
                SUM(crm_deal_commissions.net_income) as net_income
             FROM crm_deals
+            JOIN crm_states ON crm_states.id = crm_deals.state_id
             JOIN users as manager ON manager.id = crm_deals.manager_user_id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             WHERE crm_deals.deleted_at IS NULL
-                AND crm_deals.state = 'PAID'
+                AND crm_states.name = 'PAID'
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND crm_deals.paid_for >= :from
                 AND crm_deals.paid_for <= :to

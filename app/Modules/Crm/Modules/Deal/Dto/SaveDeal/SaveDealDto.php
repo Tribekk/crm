@@ -29,7 +29,6 @@ class SaveDealDto implements Arrayable
     public ?string $issuedChannel = null;
     public ?string $profileType = null;
     public ?string $refusalReason = null;
-    public string $state;
     public bool $hasBeenInAnalytics = false;
     public array $agents = [];
     public string|null $organizationId = null;
@@ -40,6 +39,7 @@ class SaveDealDto implements Arrayable
     public ?string $procurementObject = null;
     public ?string $customerType = null;
     public Board $board;
+    public State $state;
     public DealUser $responsibleUser;
     public CurrentUser $currentUser;
     public ?DealUser $manager = null;

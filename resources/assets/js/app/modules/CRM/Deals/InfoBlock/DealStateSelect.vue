@@ -51,7 +51,8 @@ export default {
   components: {YoDatePicker},
   props: {
     value: {
-      type: String,
+      type: Object,
+      required: true,
     },
     boards: {
       type: Array,
@@ -75,7 +76,7 @@ export default {
     setState() {
       this.state = null;
       Object.values(this.boards).forEach((board) => {
-        const state = board.states.find(s => s.id === this.value);
+        const state = board.states.find(s => s.id === this.value.id);
         if (state) {
           this.state = {...state};
         }
@@ -94,8 +95,11 @@ export default {
     },
   },
   watch: {
-    value() {
-      this.setState();
+    value: {
+      deep: true,
+      handler() {
+        this.setState();
+      }
     },
     boards() {
       this.setState();

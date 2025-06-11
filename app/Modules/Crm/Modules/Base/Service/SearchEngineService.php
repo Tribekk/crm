@@ -32,16 +32,8 @@ readonly class SearchEngineService
             return $this->brokerSearch($search);
         }
         return collect($result)->map(function ($item) {
-            if ($item->type === 'deal') {
-                $state = ActiveClientState::tryFrom($item->state)
-                    ?? InactiveClientState::tryFrom($item->state)
-                    ?? null;
-                $item->color = $state?->getColor();
-                $item->state_title = $state?->getTitle();
-            }
             if ($item->type === 'task') {
-                $state = TaskStatus::tryFrom($item->state)
-                    ?? null;
+                $state = TaskStatus::tryFrom($item->state) ?? null;
                 $item->color = $state?->getColor();
                 $item->state_title = $state?->getTitle();
             }

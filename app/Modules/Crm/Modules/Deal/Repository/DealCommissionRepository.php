@@ -25,7 +25,8 @@ class DealCommissionRepository
             JOIN positions ON positions.id = managers.position_id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             JOIN departments ON departments.id = managers.department_id
-            WHERE crm_deals.state = 'PAID'
+            JOIN crm_states ON crm_states.id = crm_deals.state_id
+            WHERE crm_states.name = 'PAID'
               AND crm_deal_commissions.commission_payment_status = 'PAID'
               AND crm_deals.paid_for >= :from
               AND crm_deals.paid_for <= :to
@@ -39,8 +40,9 @@ class DealCommissionRepository
             JOIN users as managers ON managers.id = crm_deals.manager_user_id
             JOIN positions ON positions.id = managers.position_id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+            JOIN crm_states ON crm_states.id = crm_deals.state_id
             LEFT JOIN departments ON departments.id = managers.department_id
-            WHERE crm_deals.state = 'PAID'
+            WHERE crm_states.name = 'PAID'
                AND crm_deal_commissions.budget_paid_for IS NOT NULL
                AND crm_deal_commissions.budget_paid_for >= :from
                AND crm_deal_commissions.budget_paid_for <= :to
@@ -85,7 +87,8 @@ class DealCommissionRepository
                     JOIN positions ON positions.id = managers.position_id
                     JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
                     JOIN departments ON departments.id = managers.department_id
-                    WHERE crm_deals.state = 'PAID'
+                    JOIN crm_states ON crm_states.id = crm_deals.state_id
+                    WHERE crm_states.name = 'PAID'
                         AND crm_deal_commissions.commission_payment_status = 'PAID'
                         AND managers.is_blocked = FALSE
                         AND positions.is_manager = TRUE
@@ -97,8 +100,9 @@ class DealCommissionRepository
                         JOIN users as managers ON managers.id = crm_deals.manager_user_id
                         JOIN positions ON positions.id = managers.position_id
                         JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+                        JOIN crm_states ON crm_states.id = crm_deals.state_id
                         LEFT JOIN departments ON departments.id = managers.department_id
-                    WHERE crm_deals.state = 'PAID'
+                    WHERE crm_states.name = 'PAID'
                         AND crm_deal_commissions.budget_paid_for IS NOT NULL
                         AND managers.is_blocked = FALSE
                         AND positions.is_manager = TRUE)) as comission
@@ -113,7 +117,8 @@ class DealCommissionRepository
             JOIN positions ON positions.id = managers.position_id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
             JOIN departments ON departments.id = managers.department_id
-            WHERE crm_deals.state = 'PAID'
+            JOIN crm_states ON crm_states.id = crm_deals.state_id
+            WHERE crm_states.name = 'PAID'
                 AND crm_deal_commissions.commission_payment_status = 'PAID'
                 AND crm_deals.paid_for >= :from
                 AND crm_deals.paid_for <= :to
@@ -124,8 +129,9 @@ class DealCommissionRepository
             JOIN users as managers ON managers.id = crm_deals.manager_user_id
             JOIN positions ON positions.id = managers.position_id
             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+            JOIN crm_states ON crm_states.id = crm_deals.state_id
             LEFT JOIN departments ON departments.id = managers.department_id
-            WHERE crm_deals.state = 'PAID'
+            WHERE crm_states.name = 'PAID'
                 AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND crm_deal_commissions.budget_paid_for >= :from
                 AND crm_deal_commissions.budget_paid_for <= :to

@@ -36,14 +36,14 @@ class DealListRepository extends BaseAbstract
 
     /**
      * @param CriteriaCursorDto $criteria
-     * @param string            $state
+     * @param string            $stateId
      *
      * @return CursorPaginator
      */
-    public function allByCriteriaAndStateCursor(CriteriaCursorDto $criteria, string $state): CursorPaginator
+    public function allByCriteriaAndStateCursor(CriteriaCursorDto $criteria, string $stateId): CursorPaginator
     {
         $builder = $this->getQuery()->select('*')
-            ->where('crm_deals.state', $state)
+            ->where('crm_deals.state_id', $stateId)
             ->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
         $this->access($builder, $criteria->userId);
         $this->filter($builder, $criteria->filter);
@@ -54,15 +54,15 @@ class DealListRepository extends BaseAbstract
      * Сумма по полю "планируемый бюджет"
      *
      * @param CriteriaPaginatorDto|CriteriaCursorDto $criteria
-     * @param string|null                            $state
+     * @param string|null                            $stateId
      *
      * @return float
      */
-    public function preliminaryBudgetSum(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $state = null): float
+    public function preliminaryBudgetSum(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $stateId = null): float
     {
         $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
         if (!empty($state)) {
-            $builder->where('crm_deals.state', $state);
+            $builder->where('crm_deals.state_id', $stateId);
         }
         $this->access($builder, $criteria->userId);
         $this->filter($builder, $criteria->filter);
@@ -74,15 +74,15 @@ class DealListRepository extends BaseAbstract
      * Сумма по полю "Бюджет на компанию"
      *
      * @param CriteriaPaginatorDto|CriteriaCursorDto $criteria
-     * @param string|null                            $state
+     * @param string|null                            $stateId
      *
      * @return float
      */
-    public function budgetCompanySum(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $state = null): float
+    public function budgetCompanySum(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $stateId = null): float
     {
         $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
         if (!empty($state)) {
-            $builder->where('crm_deals.state', $state);
+            $builder->where('crm_deals.state_id', $stateId);
         }
         $builder->join('crm_deal_commissions','crm_deal_commissions.deal_id', '=', 'crm_deals.id');
         $this->access($builder, $criteria->userId);
@@ -93,15 +93,15 @@ class DealListRepository extends BaseAbstract
 
     /**
      * @param CriteriaPaginatorDto|CriteriaCursorDto $criteria
-     * @param string|null                            $state
+     * @param string|null                            $stateId
      *
      * @return float
      */
-    public function count(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $state = null): float
+    public function count(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $stateId = null): float
     {
         $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
         if (!empty($state)) {
-            $builder->where('crm_deals.state', $state);
+            $builder->where('crm_deals.state_id', $stateId);
         }
         $this->access($builder, $criteria->userId);
         $this->filter($builder, $criteria->filter);
@@ -170,10 +170,10 @@ class DealListRepository extends BaseAbstract
         }
         // Статус
         if (!empty($filter->states)) {
-            $builder->whereIn('crm_deals.state', $filter->states);
+            $builder->whereIn('crm_deals.state_id', $filter->states);
         }
         if (!empty($filter->statesNot)) {
-            $builder->whereNotIn('crm_deals.state', $filter->statesNot);
+            $builder->whereNotIn('crm_deals.state_id', $filter->statesNot);
         }
         // Отдел
         if (!empty($filter->departments)) {

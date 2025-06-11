@@ -74,7 +74,7 @@ export default {
       return this.$store.getters['user/hasPermission']('deal.write');
     },
     isNewDeal() {
-      return this.$route.name === 'crm-new-deal'
+      return this.$route.name === 'crm-deal-create'
     },
     dealCount() {
       return this.dealRelated.length
@@ -111,7 +111,7 @@ export default {
     },
     showAddDealModal() {
       this.$router.push({
-        name: 'crm-new-deal',
+        name: 'crm-deal-create',
         params: { company: this.deal.company }
       })
     },

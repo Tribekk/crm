@@ -172,7 +172,7 @@ export default {
       return moment(new Date()).format('YYYY-MM-DD')
     },
     isNewDeal() {
-      return this.$route.name === 'crm-new-deal'
+      return this.$route.name === 'crm-deal-create'
     },
     companyInn() {
       return this.$route.query.companyInn

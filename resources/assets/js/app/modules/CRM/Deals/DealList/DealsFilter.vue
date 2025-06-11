@@ -85,6 +85,7 @@ export default {
   name: "DealsFilter",
   components: {DealsFilterSection, CurrencyRange, YoSelect, UserMultiSelect, DateRange, MultiSelect},
   mounted() {
+    this.$loader.show()
     Promise.all([
       this.loadEmployees(),
       this.loadManagers(),
@@ -93,12 +94,16 @@ export default {
       this.loadBoards(),
       this.loadCurators(),
     ]).then(async () => {
+      this.$loader.hide()
       this.init()
     })
   },
   computed: {
     query() {
       return this.$route.query
+    },
+    params() {
+      return this.$route.params
     },
     hasQuery() {
       return Object.values(this.query).length !== 0
@@ -278,10 +283,16 @@ export default {
   },
   methods: {
     init() {
+      this.setFilterByParams();
       this.hasQuery
         ? this.setFilterByQuery()
         : this.setFilterByStorage()
       this.filterOnChange()
+    },
+    setFilterByParams() {
+      const filter = { ...this.filter }
+      filter.board.value = this.params.board ?? null;
+      this.filter = {...filter}
     },
     setFilterByStorage() {
       let filter = _.cloneDeep(this.filter)
@@ -310,7 +321,7 @@ export default {
       this.filter = { ...filter }
     },
     setFilterByQuery() {
-      const filter = {...this.filter}
+      const filter = { ...this.filter }
       Object.keys(this.query).filter(key => !!this.filter[key]).forEach(key => {
         filter[key].value = this.query[key];
         if (this.filter[key].type === 'DateRange') {
@@ -395,6 +406,13 @@ export default {
       deep: true,
       handler() {
         this.setFilterByQuery()
+        this.filterOnChange()
+      }
+    },
+    params: {
+      deep: true,
+      handler() {
+        this.setFilterByParams()
         this.filterOnChange()
       }
     }

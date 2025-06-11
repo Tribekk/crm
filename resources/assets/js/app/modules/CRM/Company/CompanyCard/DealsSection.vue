@@ -114,7 +114,7 @@ export default {
     },
     addDeal() {
       this.$router.push({
-        name: 'crm-new-deal',
+        name: 'crm-deal-create',
         params: {
           company: this.company,
         }

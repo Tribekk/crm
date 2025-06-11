@@ -169,7 +169,7 @@ export default {
       const company = await CrmCompanyService.getCompany(item.id);
       this.$loader.hide()
       await this.$router.push({
-        name: 'crm-new-deal',
+        name: 'crm-deal-create',
         params: {company}
       })
       this.clear()
@@ -179,7 +179,7 @@ export default {
       this.$server.get('/company/broker/' + item.id).then(response => {
         const entity = response.data.data;
         this.$router.push({
-          name: 'crm-new-deal',
+          name: 'crm-deal-create',
           params: {company: {entity}}
         })
       }).finally(() => this.$loader.hide());

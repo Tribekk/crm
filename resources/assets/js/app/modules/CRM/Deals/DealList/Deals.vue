@@ -59,7 +59,7 @@ export default {
   },
   methods: {
     showAddDealModal() {
-      this.$router.push({name: 'crm-new-deal',})
+      this.$router.push({name: 'crm-deal-create',})
     },
     filterOnChange(value) {
       if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {

@@ -170,7 +170,7 @@ export default {
       deal: 'deal/deal',
     }),
     isNewDeal() {
-      return this.$route.name === 'crm-new-deal'
+      return this.$route.name === 'crm-deal-create'
     },
     isEditable() {
       return this.$store.getters['user/hasPermission']('deal.write');

@@ -663,7 +663,7 @@ export default {
       this.$server.get('/company/broker/' + this.companyId).then(response => {
         const entity = response.data.data;
         this.$router.push({
-          name: 'crm-new-deal',
+          name: 'crm-deal-create',
           params: {company: {entity}}
         })
       }).finally(() => this.$loader.hide());

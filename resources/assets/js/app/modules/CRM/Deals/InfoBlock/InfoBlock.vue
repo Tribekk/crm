@@ -154,7 +154,7 @@ export default {
       return this.$store.getters['user/hasPermission']('deal.delete');
     },
     isNewDeal() {
-      return this.$route.name === 'crm-new-deal'
+      return this.$route.name === 'crm-deal-create'
     },
     shouldDisplayActions() {
       return this.isDealModified

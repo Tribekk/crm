@@ -19,7 +19,7 @@ class BoardsRepository
     {
         $select = "WITH stat as (SELECT COUNT(*) as count,
                 SUM(exec_sum + credit_sum) as sum,
-                board_id,
+                crm_deals.board_id,
                 crm_states.id as state_id
             FROM crm_deals
             JOIN crm_states ON crm_states.id = crm_deals.state_id
@@ -30,7 +30,7 @@ class BoardsRepository
             $managers = $filter->getImplodeManagers();
             $select .= " AND crm_deals.manager_user_id IN ($managers) ";
         }
-        $select .= "GROUP BY board_id, crm_states.id)";
+        $select .= "GROUP BY crm_deals.board_id, crm_states.id)";
         $select .= "SELECT crm_boards.id as board_id,
             crm_boards.title as board_title,
             stat.state_id as state_id,

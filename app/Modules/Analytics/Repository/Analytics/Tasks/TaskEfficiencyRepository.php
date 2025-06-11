@@ -31,10 +31,10 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
             FROM tasks
             LEFT JOIN crm_deals ON crm_deals.id = tasks.taskable_id
             LEFT JOIN (
-                SELECT * FROM crm_deals
+                SELECT crm_deals.* FROM crm_deals
                 JOIN crm_states ON crm_states.id = crm_deals.state_id
                 WHERE crm_states.name = 'PAID'
-            ) as crm_deals ON crm_deals_paid.id = tasks.taskable_id
+            ) as crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id
             LEFT JOIN (
                 SELECT tasks.id, SUM(task_times.counted) AS lead_time
                 FROM tasks
@@ -45,7 +45,8 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
                 SELECT tasks.id, SUM(task_times.counted) AS lead_time
                 FROM tasks
                 JOIN task_times ON task_times.task_id = tasks.id
-                JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id AND crm_deals_paid.state = 'PAID'
+                JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id
+                JOIN crm_states ON crm_states.id = crm_deals_paid.state_id AND crm_states.name = 'PAID'
                 GROUP BY tasks.id
             ) as tasks_lead_times_paid ON tasks_lead_times_paid.id = tasks.id
             LEFT JOIN (
@@ -53,7 +54,7 @@ class TaskEfficiencyRepository extends AbstractTaskRepository
                 FROM tasks
                 JOIN task_times ON task_times.task_id = tasks.id
                 JOIN crm_deals AS crm_deals_paid ON crm_deals_paid.id = tasks.taskable_id
-                JOIN crm_states ON crm_states.id = crm_deals.state_id AND crm_states.name != 'PAID'
+                JOIN crm_states ON crm_states.id = crm_deals_paid.state_id AND crm_states.name != 'PAID'
                 GROUP BY tasks.id
             ) as tasks_lead_times_work ON tasks_lead_times_work.id = tasks.id
             WHERE crm_deals.deleted_at IS NULL

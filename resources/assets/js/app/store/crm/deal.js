@@ -21,6 +21,7 @@ const getDefaultState = () => {
       state: null,
       sum: null,
       board: {id: null},
+      contacts: [],
       company: {
         entity: {
           fullName: null,

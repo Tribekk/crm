@@ -1,25 +1,36 @@
 <template>
-  <div>
-    <div class="flex items-center">
-      <h1>Год работы</h1>
-      <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
-      <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
-    </div>
-    <div class="mt-4">
-      <month-and-year-filter @change="filterChange"/>
-      <empty-result v-if="isEmpty"/>
-      <internship-effectiveness-table
-        v-else
-        :from="from"
-        :managers="managers"
-        :periods="periods"
-        :to="to"
-        :sort="sort"
-        @sort="sortChange"
-      />
+  <div class="page-box">
+    <div class="content-box">
+      <div class="flex items-center justify-between mb-4">
+        <h1 class="text-xl font-semibold">Год работы</h1>
+        <div class="flex items-center gap-2 ml-6">
+          <a :href="excel" class="yo-button yo-button-ghost text-sm">
+            <i class="pi pi-download mr-1" /> Excel
+          </a>
+          <button @click="print" class="yo-button yo-button-ghost text-sm">
+            <i class="pi pi-print mr-1" /> Печать
+          </button>
+        </div>
+      </div>
+
+      <month-and-year-filter @change="filterChange" />
+
+      <div class="mt-6">
+        <empty-result v-if="isEmpty" />
+        <internship-effectiveness-table
+          v-else
+          :from="from"
+          :to="to"
+          :sort="sort"
+          :managers="managers"
+          :periods="periods"
+          @sort="sortChange"
+        />
+      </div>
     </div>
   </div>
 </template>
+
 
 <script>
 

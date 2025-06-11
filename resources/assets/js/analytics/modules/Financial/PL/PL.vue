@@ -1,30 +1,42 @@
 <template>
-  <div>
-    <div class="flex items-center">
-      <h1>P&L</h1>
-      <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
-      <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
-    </div>
-    <div class="mt-4">
-      <month-and-year-filter @change="filterChange"/>
-      <div class="flex items-center mt-4">
-        <manager-filter @change="filterChange" class="mr-1"/>
-        <leader-filter @change="filterChange" class="mr-1"/>
-        <profile-type-filter @change="filterChange" class="mr-1"/>
-        <issued-channel-filter @change="filterChange" class="mr-1"/>
+  <div class="page-box">
+    <div class="content-box">
+      <div class="flex items-center justify-between mb-4">
+        <h1 class="text-xl font-semibold">P&amp;L</h1>
+        <div class="flex items-center gap-2 ml-6">
+          <a :href="excel" class="yo-button yo-button-ghost text-sm">
+            <i class="pi pi-download mr-1" /> Excel
+          </a>
+          <button @click="print" class="yo-button yo-button-ghost text-sm">
+            <i class="pi pi-print mr-1" /> Печать
+          </button>
+        </div>
       </div>
-      <empty-result v-if="isEmpty"/>
-      <p-l-table
-        v-else
-        :from="from"
-        :data="data"
-        :to="to"
-        :sort="sort"
-        @sort="sortChange"
-      />
+
+      <month-and-year-filter @change="filterChange" />
+
+      <div class="flex flex-wrap gap-2 mt-4">
+        <manager-filter @change="filterChange" />
+        <leader-filter @change="filterChange" />
+        <profile-type-filter @change="filterChange" />
+        <issued-channel-filter @change="filterChange" />
+      </div>
+
+      <div class="mt-6">
+        <empty-result v-if="isEmpty" />
+        <p-l-table
+          v-else
+          :from="from"
+          :data="data"
+          :to="to"
+          :sort="sort"
+          @sort="sortChange"
+        />
+      </div>
     </div>
   </div>
 </template>
+
 
 <script>
 

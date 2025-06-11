@@ -1,27 +1,36 @@
 <template>
-  <div>
-    <div class="flex items-center">
-      <h1 v-tooltip="{content:'Эффективность'}">Эффективность задач, поставленных ОП в ОА</h1>
-      <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
-      <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
-    </div>
-    <div class="mt-4">
-      <period-filter @change="filterChange"/>
-      <div class="flex items-center mt-4 justify-space-between">
-        <leader-filter @change="filterChange" class="mr-1"/>
+  <div class="page-box">
+    <div class="content-box">
+      <div class="flex items-center justify-between mb-4">
+        <h1 class="text-xl font-semibold" v-tooltip="{content:'Эффективность'}">
+          Эффективность задач, поставленных ОП в ОА
+        </h1>
+        <div class="flex items-center gap-2 ml-6">
+          <a :href="excel" class="yo-button yo-button-ghost text-sm">
+            <i class="pi pi-download mr-1" /> Excel
+          </a>
+          <button @click="print" class="yo-button yo-button-ghost text-sm">
+            <i class="pi pi-print mr-1" /> Печать
+          </button>
+        </div>
       </div>
-      <empty-result v-if="isEmpty"/>
+
+      <period-filter @change="filterChange" class="mb-4" />
+      <leader-filter @change="filterChange" class="mb-6" />
+
+      <empty-result v-if="isEmpty" />
       <task-efficiency-table
         v-else
         :from="from"
-        :data="data"
         :to="to"
+        :data="data"
         :sort="sort"
         @sort="sortChange"
       />
     </div>
   </div>
 </template>
+
 
 <script>
 

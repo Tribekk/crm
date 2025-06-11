@@ -66,7 +66,7 @@ readonly class DealListService
         }
 
         $response = collect($states)->map(function (ActiveClientState|InactiveClientState $status) use ($criteria) {
-            $deals = $this->repository->allByCriteriaAnsStateCursor($criteria, $status->value);
+            $deals = $this->repository->allByCriteriaAndStateCursor($criteria, $status->value);
             return [
                 'state' => [
                     'id' => $status->value,

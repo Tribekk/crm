@@ -30,6 +30,7 @@ class DealListRepository extends BaseAbstract
         $builder = $this->getQuery()->select('*')->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
         $this->access($builder, $criteria->userId);
         $this->filter($builder, $criteria->filter);
+        $this->sort($builder);
         return $builder->paginate($criteria->limit ?: PHP_INT_MAX, $criteria->page);
     }
 
@@ -39,7 +40,7 @@ class DealListRepository extends BaseAbstract
      *
      * @return CursorPaginator
      */
-    public function allByCriteriaAnsStateCursor(CriteriaCursorDto $criteria, string $state): CursorPaginator
+    public function allByCriteriaAndStateCursor(CriteriaCursorDto $criteria, string $state): CursorPaginator
     {
         $builder = $this->getQuery()->select('*')
             ->where('crm_deals.state', $state)
@@ -279,5 +280,10 @@ class DealListRepository extends BaseAbstract
                 }
             });
         }
+    }
+
+    private function sort(Builder $builder): void
+    {
+
     }
 }

@@ -37,4 +37,17 @@ enum ActiveClientState: string implements DealState
             ActiveClientState::PAID => 'green',
         };
     }
+
+    public function getPriority(): string
+    {
+        return match ($this) {
+            ActiveClientState::NEW_BID => 0,
+            ActiveClientState::DOCUMENTS_REQUESTED => 1,
+            ActiveClientState::DOCUMENTS_RECEIVED => 2,
+            ActiveClientState::ANALYZING_BID => 3,
+            ActiveClientState::SENT_TO_BANK => 4,
+            ActiveClientState::APPROVED => 5,
+            ActiveClientState::PAID => 6,
+        };
+    }
 }

@@ -34,4 +34,16 @@ enum InactiveClientState: string implements DealState
             InactiveClientState::FOR_CALLS => 'purple-light',
         };
     }
+
+    public function getPriority(): int
+    {
+        return match ($this) {
+            InactiveClientState::FOR_REMOVAL => 0,
+            InactiveClientState::WITHOUT_DOCUMENTS => 1,
+            InactiveClientState::WITH_DOCUMENTS => 2,
+            InactiveClientState::ANALYTICS => 3,
+            InactiveClientState::WAS_APPROVED => 4,
+            InactiveClientState::FOR_CALLS => 5,
+        };
+    }
 }

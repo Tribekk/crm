@@ -2,7 +2,6 @@
 
 namespace App\Modules\Crm\Modules\Deal\Service;
 
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealCommission;

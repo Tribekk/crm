@@ -4,7 +4,6 @@ namespace App\Modules\Crm\Modules\Deal\Service;
 
 use App\Models\File;
 use App\Models\User;
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealCustomerType;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;

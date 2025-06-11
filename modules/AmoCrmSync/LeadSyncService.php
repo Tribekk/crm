@@ -5,9 +5,7 @@ namespace Modules\AmoCrmSync;
 use App\Helper\FormatterHelper;
 use App\Models\Department;
 use App\Models\User;
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\AmoCrmMapper;
-use App\Modules\Crm\Enums\BoardType;
 use App\Modules\Crm\Enums\DealClientType;
 use App\Modules\Crm\Enums\DealCustomerType;
 use App\Modules\Crm\Enums\DealProductType;
@@ -131,7 +129,7 @@ class LeadSyncService
             $deal->product_type = $dto->product_type;
             $deal->source_type = $dto->source_type;
             $deal->source_channel = $dto->source_channel;
-            $deal->state = $dto->state;
+            $deal->state_id = $dto->state_id;
             $deal->paid_for = $dto->paid_for;
             $deal->refusal_reason = $dto->refusal_reason;
             $deal->created_at = $dto->created_at;
@@ -179,8 +177,7 @@ class LeadSyncService
         if (is_null($status)) {
             return null;
         }
-        $boardType = ($status instanceof ActiveClientState) ? BoardType::ACTIVE_CLIENTS : BoardType::INACTIVE_CLIENTS;
-        $board = CrmBoard::where('type', $boardType->value)->first();
+        $board = $status->board;
 
         $company = (new CompanySyncService($lead->_embedded->companies[0]->id ?? null))->getCompany();
 
@@ -202,8 +199,8 @@ class LeadSyncService
                 ? DealSourceChannel::ROBOT
                 : DealSourceChannel::MANAGER;
         }
-        $dto->state = $status->value;
-        if ($dto->state === ActiveClientState::PAID->value) {
+        $dto->state_id = $status->id;
+        if ($status->name === 'PAID') {
             $dto->paid_for = $lead->closed_at ? Carbon::parse($lead->closed_at) : null;
         }
         $dto->refusal_reason = AmoCrmSyncHelper::getFieldValue($lead, 'Причина отказа');
@@ -232,7 +229,7 @@ class LeadSyncService
      */
     private function isEqual(CrmDeal $deal, LeadDto $dto): bool
     {
-        return $deal->state === $dto->state
+        return $deal->state_id === $dto->state_id
             && $deal->title === $dto->title
             && $deal->responsible_user_id === $dto->responsible_user_id
             && $deal->client_type === $dto->client_type

@@ -4,7 +4,6 @@ namespace App\Modules\External\Http\Requests\Deal;
 
 use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealClientType;
 use App\Modules\Crm\Enums\DealProductPurpose;
 use App\Modules\Crm\Enums\DealProductType;
@@ -57,7 +56,7 @@ class CreateBgDealByWPFormRequest extends FormRequest
         $dto->productPurpose = $this->getProductPurpose();
         $dto->sourceType = DealSourceType::ENTRY->value;
         $dto->state = new State();
-        $dto->state->id = (CrmState::where('name', 'NEW')->first())->id;
+        $dto->state->id = (CrmState::where('name', 'NEW_BID')->first())->id;
         $dto->board = new Board();
         $dto->board->id = CrmBoard::getDefault()->id;
         $dto->currentUser = new CurrentUser();

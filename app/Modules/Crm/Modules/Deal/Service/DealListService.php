@@ -2,9 +2,6 @@
 
 namespace App\Modules\Crm\Modules\Deal\Service;
 
-use App\Modules\Crm\Enums\ActiveClientState;
-use App\Modules\Crm\Enums\InactiveClientState;
-use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmState;
 use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaCursorDto;
 use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaPaginatorDto;

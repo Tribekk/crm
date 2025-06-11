@@ -20,7 +20,7 @@ class LeadDto implements Arrayable
     public string $title;
     public string $responsible_user_id;
     public string $creator_user_id;
-    public string $state;
+    public string $state_id;
     public Carbon $created_at;
     public Carbon $updated_at;
     public Carbon $amo_crm_updated_at;

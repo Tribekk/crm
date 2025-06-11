@@ -2,8 +2,6 @@
 
 namespace App\Modules\Crm\Modules\Base\Service;
 
-use App\Modules\Crm\Enums\ActiveClientState;
-use App\Modules\Crm\Enums\InactiveClientState;
 use App\Modules\Crm\Modules\Base\Repository\SearchEngineRepository;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Source\Broker\BrokerSource;

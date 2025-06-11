@@ -3,9 +3,7 @@
 namespace App\Modules\Crm\Models;
 
 use App\Modules\Crm\Database\Factories\BoardFactory;
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\BoardType;
-use App\Modules\Crm\Enums\InactiveClientState;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;

@@ -1,11 +1,8 @@
 <?php
 
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Models\CrmBoard;
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Ramsey\Uuid\Uuid;
 
 return new class extends Migration

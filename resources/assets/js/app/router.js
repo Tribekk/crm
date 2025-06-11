@@ -396,7 +396,7 @@ const router = new Router({
       name: 'crm-deal-create',
       path: '/crm-deals/create',
       components: {
-        'crm-new-deal': CrmDeal,
+        'crm-deal-create': CrmDeal,
       },
       meta: {
         auth: true,

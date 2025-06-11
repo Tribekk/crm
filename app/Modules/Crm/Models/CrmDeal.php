@@ -18,6 +18,7 @@ use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Modules\Crm\Modules\Base\Traits\Commentable;
 use App\Modules\Crm\Modules\Base\Traits\Eventable;
+use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -221,6 +222,13 @@ class CrmDeal extends Model implements EventableInterface
     public function customer(): HasOne
     {
         return $this->hasOne(CrmEntity::class, 'id', 'customer_id');
+    }
+
+    public function activeTasks(): HasMany
+    {
+        return $this->hasMany(Task::class, 'taskable_id')
+            ->whereNot('status', TaskStatus::FINISHED)
+            ->orderBy('created_at');
     }
 
     public function getAllowedContacts(User $user): Collection

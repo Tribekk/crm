@@ -303,12 +303,6 @@ export default {
       filter = {
         ...filter,
         managers: { ...filter.managers, value: {type: 'my', selected: []}},
-        createdAt: {
-          ...filter.createdAt,
-          value: {
-            from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
-            to: moment(new Date()).endOf('month').format('YYYY-MM-DD'),
-          }},
         statesNot: {
           ...filter.statesNot,
           value: [{label: this.statePaid.title, value: this.statePaid.id}]

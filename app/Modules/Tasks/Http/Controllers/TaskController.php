@@ -63,6 +63,12 @@ class TaskController extends Controller
         return ApiResponse::success(new TaskResource($repository->get($task)));
     }
 
+    public function delete(Task $task, TasksService $service): JsonResponse
+    {
+        $service->delete($task);
+        return ApiResponse::success();
+    }
+
     public function getNonViewedTasks(TaskListRepository $repository): JsonResponse
     {
         return ApiResponse::success($repository->nonViewedTaskIdsForUser(Auth::user()->id));

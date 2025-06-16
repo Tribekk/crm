@@ -73,7 +73,7 @@ readonly class ExternalDealService
         ]);
 
         // Ищем сделки, куда добавить звонок
-        $deals = $this->dealRepository->getDealsByWPRequest($dto->timestamp, $dto->srcNum);
+        $deals = $this->dealRepository->getDealsByWPRequest($dto->timestamp->clone()->addHours(-5), $dto->srcNum);
         if (empty($deals)) {
             Log::warning("[SIPUNI] подходящие сделки не найдены [{$dto->callId}]: {$dto->srcNum}" . PHP_EOL, [
                 'timestamp' => $dto->timestamp,

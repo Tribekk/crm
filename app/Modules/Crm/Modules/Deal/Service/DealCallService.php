@@ -24,8 +24,11 @@ readonly class DealCallService
      */
     public function checkCalls(CrmDeal $deal): ?string
     {
-        if (empty($deal->manager->sipuni_channels)) {
-            return 'Необходимо указать каналы менеджера в SIPUNI';
+        if (
+            empty($deal->manager->sipuni_channels)
+            && (empty($deal->manager->sipuni_name) || empty($deal->manager->sipuni_short_number))
+        ) {
+            return 'Необходимо настроить SIPUNI менеджера';
         }
         return null;
     }
@@ -57,10 +60,10 @@ readonly class DealCallService
 
     private function getPhones($deal, User $user): Collection
     {
-        if (!$deal->company) {
-            return new Collection();
-        }
-        $phones = $deal->company->entity->getAllowedContacts($user)->pluck('phone');
+        $phones = $deal->company
+            ? $deal->company->entity->getAllowedContacts($user)->pluck('phone')
+            : new Collection();
+        $phones = $phones->merge($deal->getAllowedContacts($user)->pluck('phone'));
         return $phones->map(function ($phone) {
             return preg_replace('/[^0-9]/', '', $phone);
         })->filter(fn($item) => !empty($item) && strlen($item) === 11);

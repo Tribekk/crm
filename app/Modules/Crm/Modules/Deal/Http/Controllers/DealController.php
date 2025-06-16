@@ -143,8 +143,7 @@ class DealController extends Controller
         DealService        $dealService,
     ): JsonResponse
     {
-        $dealService->changeState($deal, $request->toChangeStateDto());
-
+        $dealService->changeState($request->toChangeStateDto());
         return ApiResponse::success();
     }
 

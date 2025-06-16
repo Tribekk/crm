@@ -30,7 +30,7 @@
               :to="{name: 'broker-company', params: { id: company.entity.brokerId }}"
               target='_blank'
             >
-              в базе
+              подсказка
             </router-link>
           </div>
         </div>
@@ -58,7 +58,7 @@
                 :to="{name: 'broker-company', params: { id: company.entity.brokerId }}"
                 target='_blank'
               >
-                в базе
+                подсказка
               </router-link>
             </div>
           </template>

@@ -7,5 +7,5 @@ return [
     // Продолжительно обеда, сек.
     'lunch-duration' => 60 * 60,
     // Дневная норма часов
-    'daily-rate-of-hours' => 7,
+    'daily-rate-of-hours' => 8,
 ];

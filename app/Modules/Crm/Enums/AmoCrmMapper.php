@@ -3,6 +3,7 @@
 namespace App\Modules\Crm\Enums;
 
 use App\Models\User;
+use App\Modules\Crm\Models\CrmState;
 
 class AmoCrmMapper
 {
@@ -10,32 +11,36 @@ class AmoCrmMapper
      * @param BoardType $type
      * @param int       $amoCrmId
      *
-     * @return ActiveClientState|InactiveClientState|null
+     * @return CrmState|null
      */
-    public static function getStatus(BoardType $type, int $amoCrmId): ActiveClientState|InactiveClientState|null
+    public static function getStatus(BoardType $type, int $amoCrmId): CrmState|null
     {
-        return match ($type) {
+        $name = (match ($type) {
             BoardType::ACTIVE_CLIENTS => match ($amoCrmId) {
-                37812307 => ActiveClientState::NEW_BID,
-                37812310 => ActiveClientState::DOCUMENTS_REQUESTED,
-                37812316 => ActiveClientState::DOCUMENTS_RECEIVED,
-                43802179 => ActiveClientState::ANALYZING_BID,
-                37818604 => ActiveClientState::SENT_TO_BANK,
-                37818607 => ActiveClientState::APPROVED,
-                142 => ActiveClientState::PAID,
+                37812307 => 'NEW_BID',
+                37812310 => 'DOCUMENTS_REQUESTED',
+                37812316 => 'DOCUMENTS_RECEIVED',
+                43802179 => 'ANALYZING_BID',
+                37818604 => 'SENT_TO_BANK',
+                37818607 => 'APPROVED',
+                142 => 'PAID',
                 default => null
             },
             BoardType::INACTIVE_CLIENTS => match ($amoCrmId) {
-                37818670 => InactiveClientState::FOR_REMOVAL,
-                38347099 => InactiveClientState::WITHOUT_DOCUMENTS,
-                37818526 => InactiveClientState::WITH_DOCUMENTS,
-                39863659 => InactiveClientState::ANALYTICS,
-                37818529 => InactiveClientState::WAS_APPROVED,
-                37818667 => ActiveClientState::PAID,
-                67343618, 142, 143 => InactiveClientState::FOR_CALLS,
+                37818670 => 'FOR_REMOVAL',
+                38347099 => 'WITHOUT_DOCUMENTS',
+                37818526 => 'WITH_DOCUMENTS',
+                39863659 => 'ANALYTICS',
+                37818529 => 'WAS_APPROVED',
+                37818667 => 'PAID',
+                67343618, 142, 143 => 'FOR_CALLS',
                 default => null
             },
-        };
+        });
+        if (empty($name)) {
+            return null;
+        }
+        return CrmState::where('name', $name)->first();
     }
 
     /**
@@ -80,7 +85,7 @@ class AmoCrmMapper
         return match ($name) {
             'Агенты' => DealSourceType::AGENTS,
             'Прямой' => DealSourceType::DIRECT,
-            'Вход' => DealSourceType::ENTRY,
+            'Вход', 'Вход 2' => DealSourceType::ENTRY,
             'Холодный обзвон' => DealSourceType::COLD_DIAL,
             'Рекомендация' => DealSourceType::RECOMMENDATIONS,
             'ТС' => DealSourceType::AGENTS,

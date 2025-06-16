@@ -64,7 +64,7 @@ readonly class DealAgentService
      */
     private function contactsSync(array $data, User $user): void
     {
-        $contacts = collect($data['contacts'])->map(function ($contact) use ($user) {
+        $contacts = collect($data['contacts'] ?? [])->map(function ($contact) use ($user) {
             $dto = new ContactDto();
             $dto->id = $contact['id'] ?? null;
             $dto->fio = $contact['fio'] ?? null;

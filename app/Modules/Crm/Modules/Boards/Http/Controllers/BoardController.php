@@ -4,17 +4,12 @@ namespace App\Modules\Crm\Modules\Boards\Http\Controllers;
 
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Modules\Crm\Enums\BoardType;
 use App\Modules\Crm\Models\CrmBoard;
-use App\Modules\Crm\Modules\Boards\Http\Requests\DealListRequest;
+use App\Modules\Crm\Models\CrmState;
 use App\Modules\Crm\Modules\Boards\Http\Resources\BoardResource;
-use App\Modules\Crm\Modules\Boards\Http\Resources\DealByBoardResource;
 use App\Modules\Crm\Modules\Boards\Http\Resources\ShortBoardResource;
-use App\Modules\Crm\Modules\Boards\Http\Resources\StateResource;
 use App\Modules\Crm\Modules\Boards\Repository\BoardRepository;
-use App\Modules\Crm\Modules\Deal\Service\DealService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Collection;
 
 class BoardController extends Controller
 {
@@ -30,11 +25,7 @@ class BoardController extends Controller
 
     public function listStates(): JsonResponse
     {
-        $states = new Collection();
-        foreach (BoardType::plain() as $board) {
-            $states = $states->merge(BoardType::from($board)->getStates());
-        }
-        return ApiResponse::success(StateResource::collection($states));
+        return ApiResponse::success(CrmState::all());
     }
 
     public function listVerbose(BoardRepository $repository): JsonResponse

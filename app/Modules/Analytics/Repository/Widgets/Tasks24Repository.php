@@ -59,7 +59,9 @@ class Tasks24Repository extends AbstractTasksRepository
             LEFT JOIN closed_tasks ON closed_tasks.responsible_id = users.id
             LEFT JOIN closed_tasks_24 ON closed_tasks_24.responsible_id = users.id
             LEFT JOIN users as curators ON curators.id = closed_tasks.responsible_curator_id
-            WHERE positions.is_analyst = TRUE AND users.is_blocked = FALSE";
+            WHERE positions.is_analyst = TRUE
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)";
 
         return $this->prepare(
             DB::select($select, [

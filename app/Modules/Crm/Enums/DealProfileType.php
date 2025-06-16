@@ -13,9 +13,7 @@ enum DealProfileType: string implements HasTitleInterface, PlainValuesInterface
     case SAMORUKOVA = 'SAMORUKOVA';
     case BR = 'BR';
     case FKC = 'FKC';
-    case GB = 'GB';
     case RALNIKOVA = 'RALNIKOVA';
-    case BBR = 'BBR';
 
     public function getTitle(): string
     {
@@ -23,9 +21,7 @@ enum DealProfileType: string implements HasTitleInterface, PlainValuesInterface
             DealProfileType::SAMORUKOVA => 'ИП Саморукова',
             DealProfileType::BR => 'БР',
             DealProfileType::FKC => 'ФКЦ',
-            DealProfileType::GB => 'ГБ',
             DealProfileType::RALNIKOVA => 'ИП Ральникова',
-            DealProfileType::BBR => 'ББР',
         };
     }
 }

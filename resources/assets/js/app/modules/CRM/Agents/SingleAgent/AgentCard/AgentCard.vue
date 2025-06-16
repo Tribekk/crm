@@ -11,6 +11,12 @@
       </button>
       <div class="text-xl font-medium">
         {{ isNewAgent ? 'Создание нового агента' : agent.name }}
+        <i
+          v-if="!isNewAgent"
+          @click="deleteAgent"
+          v-tooltip="'Удалить агента'"
+          class="pi pi-trash cursor-pointer ml-2"
+        />
       </div>
     </div>
 
@@ -96,6 +102,8 @@ import StatisticsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/Sta
 import DocumentsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/DocumentsSection.vue";
 import _ from "lodash";
 import {PartnerType} from "@/js/api/Enums/EnumList";
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
+import ApiAgentService from "@/js/api/AgentService";
 
 export default {
   name: "AgentCard",
@@ -181,6 +189,18 @@ export default {
     },
     cancel() {
       this.$emit('cancel')
+    },
+    deleteAgent() {
+      return ConfirmModal.show({
+        title: 'Удаление агента',
+        message: `Вы уверены, что хотите удалить агента "${this.agent.name}"?`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          await ApiAgentService.delete(this.agentId)
+          this.$router.push({name: 'agents'});
+          ConfirmModal.hide()
+        },
+      })
     },
   },
   watch: {

@@ -15,6 +15,7 @@ use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmState;
 use App\Modules\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
 use App\Modules\Crm\Modules\Deal\Dto\AddAttachments\Attachment;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\Department;
@@ -62,7 +63,9 @@ class DealControllerTest extends TestCase
             'product_type' => DealProductType::FZ_44->value,
             'source_type' => DealSourceType::RECOMMENDATIONS->value,
             'source_channel' => DealSourceChannel::MANAGER->value,
-            'state' => $board->type->getStates()[0]->value,
+            'state' => [
+                'id' => $board->states->first()->id,
+            ],
             'board' => [
                 'id' => $board->id,
             ],
@@ -131,11 +134,10 @@ class DealControllerTest extends TestCase
             ->recycle($board)
             ->create();
 
-        $newState = $board->type->getPlainStates($deal->state)[0];
+        $newState = CrmState::where('name', 'NEW_BID')->first();
 
         $data = [
-            'boardId' => $deal->board->id,
-            'state' => $newState,
+            'stateId' => $newState->id,
         ];
 
         $response = $this->post(route('crm.deal.change-state', ['deal' => $deal->id]), $data);
@@ -190,7 +192,9 @@ class DealControllerTest extends TestCase
             'product_type' => DealProductType::FZ_44->value,
             'source_type' => DealSourceType::RECOMMENDATIONS->value,
             'source_channel' => DealSourceChannel::MANAGER->value,
-            'state' => $deal->board->type->getStates()[0]->value,
+            'state' => [
+                'id' => $deal->board->states->first()->id,
+            ],
             'board' => [
                 'id' => $deal->board->id,
             ],
@@ -262,7 +266,9 @@ class DealControllerTest extends TestCase
         $data = [
             'title' => $newTitle,
             'sum' => $this->faker->randomFloat(200_000, 1_000_000),
-            'state' => $deal->board->type->getStates()[0]->value,
+            'state' => [
+                'id' => $deal->board->states->first()->id,
+            ],
             'board' => [
                 'id' => $deal->board->id,
             ],

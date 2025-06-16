@@ -81,6 +81,28 @@ class Helper
     }
 
     /**
+     * Чистый номер телефона, без доп. символов
+     *
+     * @param string|null $value
+     *
+     * @return string|null
+     */
+    public static function preparePhone(null|string $value): string|null
+    {
+        if (empty($value)) {
+            return null;
+        }
+        $value = preg_replace('/[^0-9]/', '', $value);
+        if (strlen($value) === 11 && $value[0] === '8') {
+            return substr_replace($value, '7', 0, 1);
+        }
+        if (strlen($value) === 10) {
+            return "7{$value}";
+        }
+        return $value;
+    }
+
+    /**
      * Определить, принадлежит ли ИНН Юр. лицу
      *
      * @param string $inn
@@ -115,32 +137,6 @@ class Helper
     public static function compressString(string $str): string
     {
         return str_replace("\r", '', mb_strtolower($str));
-    }
-
-    /**
-     * Рекурсивный array_merge, без дублирования элементов, которые не являются массивом
-     *
-     * @param array $array1
-     * @param array $array2
-     *
-     * @return array
-     */
-    public static function arrayMergeRecursiveDistinct(array &$array1, array &$array2): array
-    {
-        $merged = $array1;
-
-        foreach ($array2 as $key => &$value) {
-
-            if (is_array($value) && isset ($merged [$key]) && is_array($merged[$key]) && array_keys($merged[$key]) === array_keys(array_keys($merged[$key]))) {
-                $merged[$key] = array_unique(array_merge($merged[$key], array_values($value)));
-            } else if (is_array($value) && isset ($merged [$key]) && is_array($merged [$key])) {
-                $merged [$key] = self::arrayMergeRecursiveDistinct($merged [$key], $value);
-            } else {
-                $merged [$key] = $value;
-            }
-        }
-
-        return $merged;
     }
 
     public static function diffResult(array $array1, array $array2): array

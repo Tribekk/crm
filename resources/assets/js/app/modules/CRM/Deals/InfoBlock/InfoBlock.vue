@@ -30,13 +30,13 @@
         </div>
         <div v-if="!isNewDeal">
           <deal-state-select
-            v-if="isEditable"
+            v-if="isEditable && !!state.id"
             v-model="state"
             :boards="boards"
             @change="onStateChange"
             :disable="isNewDeal"
           />
-          <span v-else>{{ stateTitle }}</span>
+          <span v-else-if="!!deal.state">{{ deal.state.title }}</span>
         </div>
       </div>
 
@@ -144,9 +144,6 @@ export default {
       isDealModified: 'deal/isDealModified',
       departments: 'departments',
     }),
-    stateTitle() {
-      return this.states.find(s => s.id === this.deal.state)?.title ?? '-';
-    },
     isEditable() {
       return this.$store.getters['user/hasPermission']('deal.write');
     },
@@ -154,7 +151,7 @@ export default {
       return this.$store.getters['user/hasPermission']('deal.delete');
     },
     isNewDeal() {
-      return this.$route.name === 'crm-new-deal'
+      return this.$route.name === 'crm-deal-create'
     },
     shouldDisplayActions() {
       return this.isDealModified
@@ -207,7 +204,7 @@ export default {
     },
   },
   async created() {
-    this.state = this.deal.state;
+    this.state = { ...this.deal.state };
     if (!this.isNewDeal) {
       const sectionName = storage('crm.deals.info-block', 'main')
       this.section = (this.sections[sectionName].isShow ?? true) ? sectionName : 'main';
@@ -224,7 +221,7 @@ export default {
       DealProductType,
       DealSourceChannel,
       section: 'main',
-      state: null,
+      state: {},
       boards: [],
       states: [],
     }
@@ -252,8 +249,8 @@ export default {
       this.states = await CrmService.getAllStates();
     },
     onStateChange(data) {
-      this.state = data.state.id;
-      this.deal.state = data.state.id;
+      this.state = { ...data.state }
+      this.deal.state = { ...data.state }
       this.deal.board = {
         id: data.board.id,
         title: data.board.title,
@@ -325,6 +322,12 @@ export default {
       async handler() {
         this.section = 'main';
         await this.loadDealHistory()
+      }
+    },
+    'deal.state': {
+      deep: true,
+      async handler() {
+        this.state = { ...this.deal.state }
       }
     },
   },

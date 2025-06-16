@@ -43,7 +43,7 @@ export default {
       return this.$route.params.id
     },
     isNewDeal() {
-      return this.$route.name === 'crm-new-deal'
+      return this.$route.name === 'crm-deal-create'
     },
     shouldDisplayDeal() {
       return this.isDealLoaded
@@ -57,11 +57,7 @@ export default {
   },
   async mounted() {
     this.$refs.dealModal.show()
-    if (this.isNewDeal) {
-      this.fillDealFromBlueprint()
-    } else {
-      await this.loadBoard(this.deal.board.id)
-    }
+    this.fillDealFromBlueprint()
   },
   methods: {
     ...mapActions({

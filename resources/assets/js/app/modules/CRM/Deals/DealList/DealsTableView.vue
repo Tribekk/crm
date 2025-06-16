@@ -129,7 +129,7 @@ export default {
   },
   async mounted() {
     this.itemsPerPage = integerStorage('crm.deals.itemsPerPage', this.itemsPerPage)
-    this.loadDeals()
+    await this.debounce()
   },
   computed: {
     ...mapGetters({

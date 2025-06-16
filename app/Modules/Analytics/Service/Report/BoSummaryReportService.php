@@ -2,6 +2,7 @@
 
 namespace App\Modules\Analytics\Service\Report;
 
+use App\Modules\Tasks\Service\EstimateParser;
 use OpenSpout\Common\Exception\IOException;
 use OpenSpout\Writer\Exception\WriterNotOpenedException;
 
@@ -44,10 +45,10 @@ class BoSummaryReportService extends AbstractAnalyticsReportService
         foreach ($data as $item) {
             $this->addRow([
                 $item['user_fio'],
-                $item['tasks_count'],
-                $item['worked_hours'],
-                $item['norm_hours'],
-                $item['deviation'],
+                $item['task_count'],
+                (new EstimateParser())->stopwatchByMinutes((float)($item['worked_minutes'] ?? 0)),
+                $item['rate_hours'],
+                (new EstimateParser())->stopwatchByMinutes((float)($item['deviation_minutes'] ?? 0)),
                 $item['deviation_percent']
             ], $this->bodyStyle);
         }

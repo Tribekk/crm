@@ -3,9 +3,7 @@
 namespace App\Modules\Crm\Models;
 
 use App\Modules\Crm\Database\Factories\BoardFactory;
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\BoardType;
-use App\Modules\Crm\Enums\InactiveClientState;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -20,7 +18,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property integer   $priority   Приоритет
  * @property integer   $amo_crm_id ИД воронки в АМО СРМ
  *
- * @property-read Collection<CrmDeal>
+ * @property-read Collection<CrmDeal>   $deals
+ * @property-read Collection<CrmState>  $states
  */
 class CrmBoard extends Model
 {
@@ -40,11 +39,9 @@ class CrmBoard extends Model
         return $this->hasMany(CrmDeal::class, 'board_id');
     }
 
-    public function getStatusesEnum(): string
+    public function states(): HasMany
     {
-        return $this->type === BoardType::ACTIVE_CLIENTS
-            ? ActiveClientState::class
-            : InactiveClientState::class;
+        return $this->hasMany(CrmState::class, 'board_id');
     }
 
     public static function getDefault(): CrmBoard

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Analytics\Service\Report;
 
+use App\Modules\Tasks\Service\EstimateParser;
 use OpenSpout\Common\Exception\IOException;
 use OpenSpout\Writer\Exception\WriterNotOpenedException;
 
@@ -40,9 +41,9 @@ class ProductionStandardHoursReportService extends AbstractAnalyticsReportServic
             $this->addRow([
                 $item['curator_fio'],
                 $item['user_fio'],
-                $item['rate_time_in_hours'],
-                $item['lead_time_in_hours'],
-                $item['deviation_in_hours'],
+                $item['rate_time_in_hours'] ?? 0,
+                (new EstimateParser())->stopwatchByMinutes($item['lead_time'] ?? 0),
+                (new EstimateParser())->stopwatchByMinutes($item['deviation_in_minutes'] ?? 0),
                 $item['deviation_in_percent']
             ], $this->bodyStyle);
         }

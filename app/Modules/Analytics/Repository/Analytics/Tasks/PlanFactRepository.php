@@ -11,19 +11,20 @@ class PlanFactRepository
     protected string $select = "WITH stat as (
             SELECT tasks.responsible_id as responsible_id,
                 COUNT(*) as count,
-                ROUND(SUM(tasks.estimate_in_minutes::numeric) / 60, 2) AS estimate,
-                ROUND(SUM(task_times.counted::numeric) / (60 * 60), 2) AS lead_time,
+                SUM(tasks.estimate_in_minutes::numeric) AS estimate,
+                ROUND(SUM(task_times.counted::numeric) / 60) AS lead_time,
                 ((SUM(tasks.estimate_in_minutes) * 60) - SUM(task_times.counted)) as deviation
             FROM tasks
             JOIN users ON users.id = tasks.responsible_id
             JOIN positions ON positions.id = users.position_id
             LEFT JOIN task_times ON task_times.task_id = tasks.id
             WHERE tasks.status = 'FINISHED'
-              AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-              AND tasks.finish_date >= :from
-              AND tasks.finish_date <= :to
-              AND users.is_blocked = FALSE
-              AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+                AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+                AND tasks.finish_date >= :from
+                AND tasks.finish_date <= :to
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
+                AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
             GROUP BY tasks.responsible_id)
 
         SELECT
@@ -35,7 +36,7 @@ class PlanFactRepository
             stat.estimate as estimate,
             stat.lead_time as lead_time,
             stat.deviation as deviation,
-            (stat.deviation / (60 * 60)) as deviation_in_hours,
+            ROUND(stat.deviation::numeric / 60) as deviation_in_minutes,
             CASE WHEN stat.estimate != 0 THEN ROUND(((stat.lead_time * 100 / stat.estimate) - 100), 2) ELSE 0 END as deviation_percent,
             CASE WHEN stat.deviation > 0 THEN true ELSE false END as is_positive
         FROM users
@@ -43,7 +44,8 @@ class PlanFactRepository
         JOIN stat ON users.id = stat.responsible_id
         LEFT JOIN users as curators ON curators.id = users.curator_id
         WHERE (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
-            AND users.is_blocked = FALSE
+            AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)
         ORDER BY curators.fio, users.fio
 ";
 

@@ -84,6 +84,8 @@ class CompanySyncService
             return $company;
         }
 
+        $company = CrmCompany::where('inn', $brokerCompany->inn)->where('ogrn', $brokerCompany->ogrn)->first();
+
         $entity = $company ? $company->entity : new Entity();
         $entity->broker_id = $brokerCompany->id;
         $entity->full_name = $response->name;

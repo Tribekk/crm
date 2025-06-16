@@ -19,6 +19,7 @@ use Illuminate\Support\Collection;
 
 /**
  * @property string          $id                                    ИД
+ * @property ?string         $name                                  Наименование
  * @property ?string         $position                              Должность
  * @property ?string         $last_name                             Фамилия
  * @property ?string         $first_name                            Имя
@@ -59,22 +60,14 @@ class Agent extends Model
         return $this->belongsToMany(User::class, 'agent_employees');
     }
 
-    public function getAgentName(): string|null
-    {
-        if ($this->type === PartnerTypeEnum::FL) {
-            return Helper::uniteFio($this->first_name, $this->last_name, $this->middle_name);
-        }
-        return $this->entity->short_name ?? $this->entity->full_name ?? Helper::uniteFio($this->first_name, $this->last_name, $this->middle_name);
-    }
-
     public function getAllowedContacts(User $user): Collection
     {
+        $contacts = collect($this->morphMany(Contact::class, 'contactable')->get());
         if ($user->hasPermissionTo('agent.read.contact')) {
-            return $this->morphMany(Contact::class, 'contactable')->get();
+            return $contacts;
         }
-        return $this->morphMany(Contact::class, 'contactable')
-            ->whereNull('owner_id')
-            ->orWhere('owner_id', $user->id)
-            ->get();
+        return $contacts->filter(function (Contact $contact) use ($user) {
+            return empty($contact->owner_id) || $contact->owner_id === $user->id;
+        });
     }
 }

@@ -20,6 +20,8 @@ use Illuminate\Validation\Rule;
  *
  * @property-read   string      $type
  * @property-read   string|null $position
+ * @property-read   string|null $platform
+ * @property-read   string|null $name
  * @property-read   string|null $last_name
  * @property-read   string|null $first_name
  * @property-read   string|null $middle_name
@@ -41,6 +43,7 @@ class CreateAgentRequest extends FormRequest
     {
         return [
             'position' => ['nullable', 'string'],
+            'name' => ['nullable', 'string'],
             'last_name' => ['nullable', 'string'],
             'first_name' => ['nullable', 'string'],
             'middle_name' => ['nullable', 'string'],
@@ -77,6 +80,7 @@ class CreateAgentRequest extends FormRequest
         $dto->type = PartnerTypeEnum::from($this->type);
         $dto->platform = PlatformEnum::tryFrom($this->platform);
         $dto->position = $this->position;
+        $dto->name = $this->name;
         $dto->last_name = $this->last_name;
         $dto->first_name = $this->first_name;
         $dto->middle_name = $this->middle_name;

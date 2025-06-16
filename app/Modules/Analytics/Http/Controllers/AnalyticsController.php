@@ -16,6 +16,7 @@ use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\RevenueAnalyticsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\SalaryRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\BoSummaryRepository;
+use App\Modules\Analytics\Repository\Analytics\Tasks\CompaniesAnalyticsRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\ErrorReportRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringClosedTaskRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\MonitoringTaskExecutionTimeRepository;
@@ -25,6 +26,7 @@ use App\Modules\Analytics\Repository\Analytics\Tasks\TaskEfficiencyRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\TaskSummaryRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\BoSummaryReportService;
+use App\Modules\Analytics\Service\Report\CompaniesAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ErrorReportService;
@@ -580,6 +582,49 @@ class AnalyticsController extends Controller
     }
 
     /**
+     * Аналитика: Компании в аналитике
+     *
+     * @param AnalyticsRequest             $request
+     * @param CompaniesAnalyticsRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getCompaniesAnalytics(
+        AnalyticsRequest $request,
+        CompaniesAnalyticsRepository $repository
+    ): JsonResponse {
+        return ApiResponse::success(
+            $repository->setFilter($request->filter())
+                ->setSort($request->sort())
+                ->analytics()
+        );
+    }
+
+    /**
+     * Отчет: Компании в аналитике
+     *
+     * @param AnalyticsRequest                $request
+     * @param CompaniesAnalyticsRepository    $repository
+     * @param CompaniesAnalyticsReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getCompaniesAnalyticsReport(
+        AnalyticsRequest $request,
+        CompaniesAnalyticsRepository $repository,
+        CompaniesAnalyticsReportService $reportService
+    ): void {
+        $reportService->download(
+            $repository->setFilter($request->filter())
+                ->setSort($request->sort())
+                ->analytics(),
+            'Компании в аналитике'
+        );
+    }
+
+    /**
      * Аналитика: сводка
      *
      * @param AnalyticsRequest      $request
@@ -617,10 +662,12 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитики БО
+     * Аналитика: Сводка БО
+     * @param AnalyticsRequest    $request
+     * @param BoSummaryRepository $repository
+     *
+     * @return JsonResponse
      */
-
-
     public function getBoSummary(
         AnalyticsRequest $request,
         BoSummaryRepository $repository
@@ -628,6 +675,17 @@ class AnalyticsController extends Controller
         return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
     }
 
+    /**
+     * Отчет: Сводка БО
+     *
+     * @param AnalyticsRequest       $request
+     * @param BoSummaryRepository    $repository
+     * @param BoSummaryReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
     public function getBoSummaryReport(
         AnalyticsRequest $request,
         BoSummaryRepository $repository,

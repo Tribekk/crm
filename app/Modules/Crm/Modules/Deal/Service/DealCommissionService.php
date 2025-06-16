@@ -2,7 +2,6 @@
 
 namespace App\Modules\Crm\Modules\Deal\Service;
 
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealCommission;
@@ -40,17 +39,19 @@ class DealCommissionService
     }
 
     /**
-     * @param CommissionDto $dto
+     * @param CommissionDto|null $dto
      *
      * @return void
      */
-    public function calculate(CommissionDto $dto): void
+    public function calculate(CommissionDto|null $dto = null): void
     {
-        $this->commission->rate = $dto->rate;
-        $this->commission->commission = $dto->commission;
-        $this->commission->commission_payment_status = $dto->commissionPaymentStatus ?? null;
-        $this->commission->budget = $dto->budget;
-        $this->commission->budget_paid_for = $dto->budgetPaidFor ?? null;
+        if ($dto) {
+            $this->commission->rate = $dto->rate;
+            $this->commission->commission = $dto->commission;
+            $this->commission->commission_payment_status = $dto->commissionPaymentStatus ?? null;
+            $this->commission->budget = $dto->budget;
+            $this->commission->budget_paid_for = $dto->budgetPaidFor ?? null;
+        }
         $this->recalculate();
     }
 
@@ -62,7 +63,7 @@ class DealCommissionService
         if ($this->deal->dealAgents->isNotEmpty()) {
             $this->commission->agents_commission = $this->deal->dealAgents->sum('commission');
         }
-        $this->commission->budget_company = $this->commission->commission + $this->commission->budget;
+        $this->commission->budget_company = ($this->commission->commission + $this->commission->budget) - $this->commission->agents_commission;
         $this->commission->income_by_budget = $this->getIncomeByBudget();
         $this->commission->income_manager_by_budget = round($this->getIncomeManager($this->commission->income_by_budget), 2);
         $this->commission->income_leader_by_budget = round($this->getIncomeLeader($this->commission->income_by_budget), 2);
@@ -187,7 +188,9 @@ class DealCommissionService
             /** @var CrmDeal $firstDeal */
             $firstDeal = $dealAgent->agent->deals()
                 ->with(['company'])
-                ->where('crm_deals.state', ActiveClientState::PAID->value)
+                ->whereHas('state', function (Builder $query) {
+                    $query->where('name', 'PAID');
+                })
                 ->whereHas('company', function (Builder $query) {
                     $query->where('inn', $this->deal->company->inn);
                     $query->where('ogrn', $this->deal->company->ogrn);
@@ -212,7 +215,9 @@ class DealCommissionService
         return CrmDeal::where('company_id', $this->deal->company_id)
             ->where('created_at', '>=', '2024-07-01 00:00:00')
             ->where('source_type', DealSourceType::ENTRY)
-            ->where('state', ActiveClientState::PAID)
+            ->whereHas('state', function (Builder $query) {
+                $query->where('name', 'PAID');
+            })
             ->where('manager_user_id', $this->deal->manager_user_id)
             ->whereNot('id', $this->deal->id)
             ->exists();
@@ -228,7 +233,9 @@ class DealCommissionService
     {
         return CrmDeal::where('company_id', $this->deal->company_id)
                 ->where('paid_for', '<', '2022-07-01 00:00:00')
-                ->where('state', ActiveClientState::PAID)
+                ->whereHas('state', function (Builder $query) {
+                    $query->where('name', 'PAID');
+                })
                 ->whereNot('id', $this->deal->id)
                 ->count() > 1;
     }
@@ -244,7 +251,9 @@ class DealCommissionService
     {
         return CrmDeal::where('company_id', $this->deal->company_id)
             ->where('created_at', '>=', '2022-07-01 00:00:00')
-            ->where('state', ActiveClientState::PAID)
+            ->whereHas('state', function (Builder $query) {
+                $query->where('name', 'PAID');
+            })
             ->where('manager_user_id', $this->deal->manager_user_id)
             ->whereIn('source_type', [
                 DealSourceType::DIRECT->value,
@@ -268,6 +277,9 @@ class DealCommissionService
      */
     private function getIncomeLeader(float $income): float
     {
+        if (empty($this->deal->manager->department->leader_user_id ?? null)) {
+            return 0;
+        }
         // Если источник: любой из РОП
         if (in_array($this->deal->source_type, [
             DealSourceType::AGENTS_ROP,

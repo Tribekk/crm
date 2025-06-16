@@ -209,7 +209,7 @@ export default {
       return this.$route.params.id
     },
     isNewDeal() {
-      return this.$route.name === 'crm-new-deal'
+      return this.$route.name === 'crm-deal-create'
     },
     typeList() {
       if (this.bid.product === undefined) {

@@ -35,7 +35,6 @@ class CrmCompanyFullData implements ShouldQueue
      */
     public function handle(): void
     {
-        Log::debug("Насыщение ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}");
         try {
             $source = new BrokerSource();
             if (!$this->entity->broker_id) {
@@ -43,7 +42,6 @@ class CrmCompanyFullData implements ShouldQueue
                     ? $source->findCompany($this->entity->inn, $this->entity->ogrn)
                     : $source->findCompany($this->entity->inn);
                 if (empty($response) || empty($response->data ?? null)) {
-                    Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: не удалось получить данные");
                     return;
                 }
                 $data = $response->data[0];
@@ -70,7 +68,6 @@ class CrmCompanyFullData implements ShouldQueue
 
         $response = $source->getCompany($this->entity->broker_id);
         if (empty($response) || empty($response->data ?? null)) {
-            Log::debug("Загрузка данных по компании ID {$this->entity->broker_id}: не удалось получить данные");
             return;
         }
 
@@ -96,8 +93,6 @@ class CrmCompanyFullData implements ShouldQueue
         $this->entity->okved_description = $data->okved->description ?? null;
         $this->entity->region_code = $data->region_code ?? null;
         $this->entity->save();
-
-        Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: данные получены");
     }
 
     /**
@@ -110,7 +105,6 @@ class CrmCompanyFullData implements ShouldQueue
 
         $response = $source->getCompanyDirectors($this->entity->broker_id);
         if (empty($response) || empty($response->data ?? null)) {
-            Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: не удалось получить данные о директоре");
             return;
         }
 
@@ -141,11 +135,9 @@ class CrmCompanyFullData implements ShouldQueue
         try {
             $response = $source->getCompanyFounders($this->entity->broker_id);
         } catch (Exception $exception) {
-            Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: не удалось получить данные об учредителях");
             return;
         }
         if (empty($response) || empty($response->data ?? null)) {
-            Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: не удалось получить данные об учредителях");
             return;
         }
         foreach ($response->data as $data) {

@@ -4,7 +4,6 @@ namespace App\Service\CompanySearch;
 
 use App\Enums\CompanySourceEnum;
 use App\Models\Entity\EntityFounder;
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Service\CompanySearch\Dto\CompanyDto;
@@ -12,6 +11,7 @@ use App\Service\CompanySearch\Dto\DirectorDto;
 use App\Service\CompanySearch\Dto\FounderDto;
 use App\Source\Broker\BrokerSource;
 use Exception;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 /**
@@ -106,7 +106,9 @@ class CompanySearchService
             }
             // Имеются оплаченные сделки
             $dto->hasPaidDeal = (bool)CrmDeal::where('company_id', $company->id)
-                ->where('state', ActiveClientState::PAID->value)
+                ->whereHas('state', function (Builder $query) {
+                    $query->where('name', 'PAID');
+                })
                 ->first();
             return $dto;
         });

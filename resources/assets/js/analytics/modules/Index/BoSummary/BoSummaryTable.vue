@@ -21,7 +21,7 @@
             :sort="sort"
             @sort="onSort"
             class="bg-second-0"
-            name="worked_hours"
+            name="worked_minutes"
             label="Отработано, ч"
           />
           <th-sort
@@ -35,7 +35,7 @@
             :sort="sort"
             @sort="onSort"
             class="bg-second-0"
-            name="deviation"
+            name="deviation_minutes"
             label="Отклонение, ч"
           />
           <th-sort
@@ -51,11 +51,11 @@
         <tr-interactive v-for="(item, i) in items" :key="i" :trCustomClass="{ even: i % 2 === 0 }">
           <td>{{ item.user_fio }}</td>
           <td>{{ item.task_count }}</td>
-          <td>{{ item.worked_hours | priceFilter }}</td>
+          <td>{{ item.worked_minutes | stopwatchInMinutes }}</td>
           <td>{{ item.rate_hours | priceFilter }}</td>
           <td>
             <span v-tooltip="getDeviationTooltip(item)" :class="getDeviationStyle(item)">
-              {{ item.deviation | priceFilter }}
+              {{ item.deviation_minutes | stopwatchInMinutes }}
             </span>
           </td>
           <td>
@@ -72,7 +72,7 @@
 <script>
 import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 import ThSort from "@/js/analytics/components/Table/ThSort.vue";
-import { priceFilter } from "@/js/api/filters/filters";
+import { priceFilter, stopwatchInMinutes, timeDeviation } from "@/js/api/filters/filters";
 
 export default {
   name: "BoSummaryTable",
@@ -82,6 +82,7 @@ export default {
     sort: { type: Object, required: true },
   },
   filters: {
+    stopwatchInMinutes,
     priceFilter,
     deviationFilter(v) {
       return priceFilter(Math.abs(v));
@@ -96,8 +97,8 @@ export default {
     },
     getDeviationTooltip(item) {
       return item.deviation < 0
-        ? `Превышено на ${Math.abs(item.deviation)} ч`
-        : `Недоработано на ${Math.abs(item.deviation)} ч`;
+        ? 'Превышено на ' + timeDeviation(Math.abs(item.deviation))
+        : 'Недоработано на ' + timeDeviation(Math.abs(item.deviation));
     },
   },
 };

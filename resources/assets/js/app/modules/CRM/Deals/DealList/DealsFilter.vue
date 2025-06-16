@@ -85,6 +85,7 @@ export default {
   name: "DealsFilter",
   components: {DealsFilterSection, CurrencyRange, YoSelect, UserMultiSelect, DateRange, MultiSelect},
   mounted() {
+    this.$loader.show()
     Promise.all([
       this.loadEmployees(),
       this.loadManagers(),
@@ -93,12 +94,16 @@ export default {
       this.loadBoards(),
       this.loadCurators(),
     ]).then(async () => {
+      this.$loader.hide()
       this.init()
     })
   },
   computed: {
     query() {
       return this.$route.query
+    },
+    params() {
+      return this.$route.params
     },
     hasQuery() {
       return Object.values(this.query).length !== 0
@@ -129,6 +134,9 @@ export default {
         }
       })
       return filter
+    },
+    statePaid() {
+      return this.states.find(state => state.name === 'PAID');
     },
   },
   data() {
@@ -274,32 +282,33 @@ export default {
       defaultFilter,
       filter: _.cloneDeep(defaultFilter),
       isShow: false,
+      states: [],
     }
   },
   methods: {
     init() {
+      this.setFilterByParams();
       this.hasQuery
         ? this.setFilterByQuery()
         : this.setFilterByStorage()
       this.filterOnChange()
+    },
+    setFilterByParams() {
+      const filter = { ...this.filter }
+      filter.board.value = this.params.board ?? null;
+      this.filter = {...filter}
     },
     setFilterByStorage() {
       let filter = _.cloneDeep(this.filter)
       filter = {
         ...filter,
         managers: { ...filter.managers, value: {type: 'my', selected: []}},
-        createdAt: {
-          ...filter.createdAt,
-          value: {
-            from: moment(new Date()).startOf('month').format('YYYY-MM-DD'),
-            to: moment(new Date()).endOf('month').format('YYYY-MM-DD'),
-          }},
         statesNot: {
           ...filter.statesNot,
-          value: [{label: "Оплачено", value: "PAID"}]
+          value: [{label: this.statePaid.title, value: this.statePaid.id}]
         },
       }
-      const values = objectStorage('crm.deals.filter');
+      const values = objectStorage('crm.deals.filter2');
       Object.keys(values).forEach(key => {
         if (filter[key].type === 'MultiSelect') {
           filter[key].value = filter[key].options.filter(option => values[key].includes(option.value))
@@ -310,7 +319,7 @@ export default {
       this.filter = { ...filter }
     },
     setFilterByQuery() {
-      const filter = {...this.filter}
+      const filter = { ...this.filter }
       Object.keys(this.query).filter(key => !!this.filter[key]).forEach(key => {
         filter[key].value = this.query[key];
         if (this.filter[key].type === 'DateRange') {
@@ -338,11 +347,11 @@ export default {
       this.filter = {...filter}
     },
     filterOnChange() {
-      remember('crm.deals.filter', this.prepareFilter)
+      remember('crm.deals.filter2', this.prepareFilter)
       this.$emit('change', this.prepareFilter)
     },
     clear() {
-      forget('crm.deals.filter')
+      forget('crm.deals.filter2')
       if (this.hasQuery) {
         this.$router.push({name: 'crm-deals'})
       }
@@ -358,8 +367,8 @@ export default {
       this.filter.board = { ...this.filter.board, options }
     },
     async loadStates() {
-      const response = await CrmService.getAllStates();
-      const options = response.map(item => {
+      this.states = await CrmService.getAllStates();
+      const options = this.states.map(item => {
         return {label: item.title, value: item.id};
       });
       this.filter.states = { ...this.filter.states, options }
@@ -395,6 +404,13 @@ export default {
       deep: true,
       handler() {
         this.setFilterByQuery()
+        this.filterOnChange()
+      }
+    },
+    params: {
+      deep: true,
+      handler() {
+        this.setFilterByParams()
         this.filterOnChange()
       }
     }

@@ -23,7 +23,7 @@
           <router-link
             v-for="board in crmBoards"
             :key="board.id"
-            :to="{ name: 'crm-deals', query: { board: board.id } }"
+            :to="{ name: 'crm-deals', params: { board: board.id } }"
             class="nav-subitem"
             @click.native="$emit('close-menu')"
           >

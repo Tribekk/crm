@@ -2,8 +2,6 @@
 
 namespace App\Modules\Crm\Modules\Base\Service;
 
-use App\Modules\Crm\Enums\ActiveClientState;
-use App\Modules\Crm\Enums\InactiveClientState;
 use App\Modules\Crm\Modules\Base\Repository\SearchEngineRepository;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Source\Broker\BrokerSource;
@@ -32,16 +30,8 @@ readonly class SearchEngineService
             return $this->brokerSearch($search);
         }
         return collect($result)->map(function ($item) {
-            if ($item->type === 'deal') {
-                $state = ActiveClientState::tryFrom($item->state)
-                    ?? InactiveClientState::tryFrom($item->state)
-                    ?? null;
-                $item->color = $state?->getColor();
-                $item->state_title = $state?->getTitle();
-            }
             if ($item->type === 'task') {
-                $state = TaskStatus::tryFrom($item->state)
-                    ?? null;
+                $state = TaskStatus::tryFrom($item->state) ?? null;
                 $item->color = $state?->getColor();
                 $item->state_title = $state?->getTitle();
             }

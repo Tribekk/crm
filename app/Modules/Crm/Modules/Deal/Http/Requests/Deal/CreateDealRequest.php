@@ -18,16 +18,13 @@ use App\Modules\Crm\Enums\DealProductType;
 use App\Modules\Crm\Enums\DealProfileType;
 use App\Modules\Crm\Enums\DealSourceChannel;
 use App\Modules\Crm\Enums\DealSourceType;
-use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
-use BackedEnum;
 use Carbon\Carbon;
 use ClassTransformer\Hydrator;
-use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -71,6 +68,7 @@ class CreateDealRequest extends FormRequest
             'purchaseLink' => ['nullable', 'string'],
             'purchaseContractNumber' => ['nullable', 'string'],
             'accountingComment' => ['nullable', 'string'],
+            'contacts' => ['nullable', 'array'],
             'beneficiary' => ['required', 'array'],
             'beneficiary.fullName' => ['nullable', 'string'],
             'beneficiary.inn' => ['nullable', 'string'],
@@ -142,9 +140,12 @@ class CreateDealRequest extends FormRequest
         $data = $this->all();
         unset($data['company']);
         unset($data['commission']);
+        unset($data['contacts']);
+
         $dto = (new Hydrator())->create(SaveDealDto::class, $data);
         $dto->commission = $this->toCommissionDto();
         $dto->company = $this->toCompanyDto();
+        $dto->contacts = $this->toDealContactDtoCollection();
         $currentUser = new CurrentUser();
         $currentUser->id = $this->user()->id;
         $dto->currentUser = $currentUser;
@@ -152,6 +153,24 @@ class CreateDealRequest extends FormRequest
             $dto->paidFor = $this->deal->paid_for ?? null;
         }
         return $dto;
+    }
+
+    private function toDealContactDtoCollection(): Collection
+    {
+        /** @var User $user */
+        $owner = Auth::user();
+        $contacts = new Collection();
+        foreach (($this->contacts ?? []) as $contact) {
+            $dto = new ContactDto();
+            $dto->id = $contact['id'] ?? null;
+            $dto->fio = $contact['fio'] ?? null;
+            $dto->phone = $contact['phone'] ?? null;
+            $dto->email = $contact['email'] ?? null;
+            $dto->removable = $contact['removable'] ?? false;
+            $dto->ownerId = $owner->id;
+            $contacts->push($dto);
+        }
+        return $contacts;
     }
 
     private function toCompanyDto(): CompanyDto|null
@@ -190,7 +209,7 @@ class CreateDealRequest extends FormRequest
         $dto->bankAccountNumber = $this->company['entity']['bank_account_number'] ?? null;
         $dto->director = $this->toEntityDirectorDto();
         $dto->founders = $this->toFounderDtoCollection();
-        $dto->contacts = $this->toContactDtoCollection();
+        $dto->contacts = $this->toEntityContactDtoCollection();
         return $dto;
     }
 
@@ -226,7 +245,7 @@ class CreateDealRequest extends FormRequest
         return $founders;
     }
 
-    private function toContactDtoCollection(): Collection
+    private function toEntityContactDtoCollection(): Collection
     {
         /** @var User $user */
         $owner = Auth::user();

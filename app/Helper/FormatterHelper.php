@@ -68,10 +68,9 @@ class FormatterHelper
     /**
      * Разбиение ФИО клиента
      *
-     * @param string $fio ФИО Клиента
+     * @param string|null $fio ФИО Клиента
      *
      * @return array{firstName: ?string, lastName: ?string, middleName: ?string}
-     *
      */
     public static function getFioClient(string|null $fio): array
     {

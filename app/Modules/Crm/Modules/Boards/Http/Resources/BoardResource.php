@@ -21,7 +21,7 @@ class BoardResource extends JsonResource
             'id' => $this->board->id,
             'title' => $this->board->title,
             'type' => $this->board->type,
-            'states' => StateResource::collection($this->board->type->getStates()),
+            'states' => $this->board->states,
         ];
     }
 }

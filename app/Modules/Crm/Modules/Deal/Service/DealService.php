@@ -4,10 +4,7 @@ namespace App\Modules\Crm\Modules\Deal\Service;
 
 use App\Models\File;
 use App\Models\User;
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealCustomerType;
-use App\Modules\Crm\Enums\InactiveClientState;
-use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Company\Service\BeneficiaryService;
@@ -16,7 +13,6 @@ use App\Modules\Crm\Modules\Company\Service\CustomerService;
 use App\Modules\Crm\Modules\Deal\Dto\AddAttachments\AddAttachmentsDto;
 use App\Modules\Crm\Modules\Deal\Dto\AddAttachmentsFromCloud\AddAttachmentsDto as AddAttachmentsFromCloudDto;
 use App\Modules\Crm\Modules\Deal\Dto\ChangeStateDto;
-use App\Modules\Crm\Modules\Deal\Dto\Criteria\CriteriaPaginatorDto;
 use App\Modules\Crm\Modules\Deal\Dto\DeleteAttachmentsDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Modules\Crm\Modules\Deal\Events\DealCommissionUpdated;
@@ -27,8 +23,8 @@ use App\Modules\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateRuleService;
 use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
+use App\Repository\Contact\ContactRepository;
 use App\Service\Comment\CommentFileService;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File as SupportFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -36,22 +32,13 @@ readonly class DealService
 {
     public function __construct(
         private DealRepository     $dealRepository,
+        private ContactRepository  $contactRepository,
         private CompanyService     $companyService,
         private BeneficiaryService $beneficiaryService,
         private CustomerService    $customerService,
         private DealStorage        $storage,
     )
     {
-    }
-
-    public function getDealsStat(CrmBoard $board, array|null $filter): CrmDeal
-    {
-        return $this->dealRepository->getStat($board->id, $filter);
-    }
-
-    public function getDealsStatGroupByStatuses(CrmBoard $board, array|null $filter): Collection
-    {
-        return collect($this->dealRepository->getStatByStatus($board->id, $filter))->keyBy('state');
     }
 
     /**
@@ -84,19 +71,14 @@ readonly class DealService
      */
     public function generateAllDocuments(CrmDeal $deal): void
     {
-        if (
-            $deal->state === ActiveClientState::APPROVED->value
-            || $deal->state === ActiveClientState::PAID->value
-        ) {
-            $generateService = new DealAccountingDocumentGenerateService(
-                new DealAccountingDocumentRepository(),
-                new DealAccountingDocumentGenerateRuleService(new DealAccountingDocumentRepository())
-            );
-            $generateService->generateAllByDealForcibly($deal);
-        }
+        $generateService = new DealAccountingDocumentGenerateService(
+            new DealAccountingDocumentRepository(),
+            new DealAccountingDocumentGenerateRuleService(new DealAccountingDocumentRepository())
+        );
+        $generateService->generateAllByDealForcibly($deal);
     }
 
-    public function changeState(CrmDeal $deal, ChangeStateDto $dto): void
+    public function changeState(ChangeStateDto $dto): void
     {
         # TODO: логирование
         $this->dealRepository->changeState($dto);
@@ -229,6 +211,8 @@ readonly class DealService
         (new DealAgentService($deal))->sync($dto->agents, $user);
         (new DealCommissionService($deal))->calculate($dto->commission);
 
+        $this->contactRepository->sync(CrmDeal::class, $deal->id, $dto->contacts, $user);
+
         $deal->refresh();
 
         return $deal;
@@ -258,6 +242,9 @@ readonly class DealService
     private function beneficiaryUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         if (empty($deal->beneficiary_id)) {
+            if (!$dto->toSaveBeneficiaryDto()) {
+                return $deal;
+            }
             $beneficiary = $this->beneficiaryService->create($dto->toSaveBeneficiaryDto());
             $deal->beneficiary_id = $beneficiary->id;
         } else {

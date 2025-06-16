@@ -89,7 +89,7 @@ export default {
     },
   },
   mounted() {
-    this.loadDeals()
+    this.debounce()
   },
   methods: {
     async loadDeals() {

@@ -385,7 +385,7 @@ const router = new Router({
     // CRM
     {
       name: 'crm-deals',
-      path: '/crm-deals',
+      path: '/crm-deals/:board?',
       component: CrmDeals,
       meta: {
         auth: true,
@@ -393,10 +393,10 @@ const router = new Router({
       },
     },
     {
-      name: 'crm-new-deal',
-      path: '/crm-deals/new',
+      name: 'crm-deal-create',
+      path: '/crm-deals/create',
       components: {
-        'crm-new-deal': CrmDeal,
+        'crm-deal-create': CrmDeal,
       },
       meta: {
         auth: true,
@@ -405,7 +405,7 @@ const router = new Router({
     },
     {
       name: 'crm-deal',
-      path: '/crm-deals/:id',
+      path: '/crm-deals/show/:id',
       components: {
         'crm-deal': CrmDeal,
       },

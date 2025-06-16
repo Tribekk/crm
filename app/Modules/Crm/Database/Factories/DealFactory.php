@@ -10,6 +10,7 @@ use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmBoard;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmState;
 use Carbon\Carbon;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -32,10 +33,13 @@ class DealFactory extends Factory
             sprintf('Кредит на %s', number_format($creditSum, 2, ',', ' ')),
             sprintf('ТЗ на %s', number_format($execSum, 2, ',', ' ')),
         ];
+        $boardId = CrmBoard::factory();
+        $stateId = CrmState::factory();
 
         return [
             'company_id' => CrmCompany::factory(),
-            'board_id' => CrmBoard::factory(),
+            'board_id' => $boardId,
+            'state_id' => $stateId,
             'responsible_user_id' => (new UserFactory())->employee(),
             'creator_user_id' => (new UserFactory())->employee(),
             'manager_user_id' => (new UserFactory())->employee(),
@@ -49,12 +53,6 @@ class DealFactory extends Factory
             'product_purpose' => $this->faker->randomElement(DealProductPurpose::plain()),
             'source_type' => $this->faker->randomElement(DealSourceType::plain()),
             'source_channel' => $this->faker->randomElement(DealSourceChannel::plain()),
-            'state' => function (array $attributes) {
-                /** @var CrmBoard $board */
-                $board = CrmBoard::query()->find($attributes['board_id']);
-                $states = $board->type->getStates();
-                return $states[array_rand($states)]->value;
-            },
         ];
     }
 }

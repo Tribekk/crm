@@ -193,6 +193,10 @@ export default {
         if (!this.autoLoad) return
         this.loadTasks()
       }, 500, {trailing: true}),
+      silentDebounced: _.debounce(() => {
+        if (!this.autoLoad) return
+        this.loadTasks(true)
+      }, 500, {trailing: true}),
       TaskStatus,
       autoLoad: true,
     }
@@ -244,6 +248,12 @@ export default {
           label: 'Закрытые за 24 часа',
           value: 'closed24',
           type: 'checkbox',
+        },
+        author: {
+          label: 'Автор',
+          value: 'author',
+          type: 'multiselect',
+          options: this.assignableUsers,
         },
         responsible: {
           label: 'Исполнитель',
@@ -297,7 +307,7 @@ export default {
     this.fillPage(integerStorage('crm.tasks.page', this.pagination.page))
     this.autoLoad = true;
     await this.loadTasks();
-    setInterval(() => this.loadTasks(true), 10000)
+    setInterval(() => this.silentDebounced(), 60000)
   },
   destroyed() {
     this.autoLoad = false;

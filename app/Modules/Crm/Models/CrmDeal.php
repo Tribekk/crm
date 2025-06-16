@@ -2,20 +2,19 @@
 
 namespace App\Modules\Crm\Models;
 
+use App\Models\Contact;
 use App\Models\Department;
 use App\Models\File;
 use App\Models\Organization;
 use App\Models\Traits\Taskable;
 use App\Models\User;
 use App\Modules\Crm\Database\Factories\DealFactory;
-use App\Modules\Crm\Enums\ActiveClientState;
 use App\Modules\Crm\Enums\DealClientType;
 use App\Modules\Crm\Enums\DealIssuedChannel;
 use App\Modules\Crm\Enums\DealProductPurpose;
 use App\Modules\Crm\Enums\DealProductType;
 use App\Modules\Crm\Enums\DealSourceChannel;
 use App\Modules\Crm\Enums\DealSourceType;
-use App\Modules\Crm\Enums\InactiveClientState;
 use App\Modules\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Modules\Crm\Modules\Base\Traits\Commentable;
 use App\Modules\Crm\Modules\Base\Traits\Eventable;
@@ -37,11 +36,11 @@ use Illuminate\Support\Collection;
  * @property string                                     $id
  * @property string                                     $company_id               Идентификатор компании
  * @property string                                     $board_id                 Воронка
+ * @property string                                     $state_id                 Статус
  * @property string                                     $responsible_user_id      Ответственный
  * @property string                                     $creator_user_id          Пользователь, создавший сделку
  * @property ?string                                    $manager_user_id          Менеджер
  * @property string                                     $title                    Наименование сделки
- * @property string                                     $state                    Статус в воронке
  * @property ?float                                     $preliminary_budget       Предварительный бюджет
  * @property ?string                                    $purchase_number          Номер закупки
  * @property ?string                                    $purchase_link            Ссылка на закупку
@@ -73,6 +72,7 @@ use Illuminate\Support\Collection;
  * @property string                                     $customer_id              ИД заказчика
  * @property string|null                                $accounting_comment       Комментарий бухгалетрии
  *
+ * @property-read CrmState                              $state
  * @property-read CrmCompany                            $company
  * @property-read CrmBoard                              $board
  * @property-read User                                  $responsibleUser
@@ -132,6 +132,16 @@ class CrmDeal extends Model implements EventableInterface
     public function creatorUser(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_user_id');
+    }
+
+    /**
+     * Статус
+     *
+     * @return BelongsTo
+     */
+    public function state(): BelongsTo
+    {
+        return $this->belongsTo(CrmState::class, 'state_id');
     }
 
     /**
@@ -221,31 +231,14 @@ class CrmDeal extends Model implements EventableInterface
             ->orderBy('created_at');
     }
 
-    /**
-     * @return string|null
-     */
-    public function getStateTitle(): ?string
+    public function getAllowedContacts(User $user): Collection
     {
-        if (ActiveClientState::tryFrom($this->state)) {
-            return ActiveClientState::from($this->state)->getTitle();
+        $contacts = collect($this->morphMany(Contact::class, 'contactable')->get());
+        if ($user->hasPermissionTo('company.read.contact')) {
+            return $contacts;
         }
-        if (InactiveClientState::tryFrom($this->state)) {
-            return InactiveClientState::from($this->state)->getTitle();
-        }
-        return null;
-    }
-
-    /**
-     * @return string|null
-     */
-    public function getStateColor(): ?string
-    {
-        if (ActiveClientState::tryFrom($this->state)) {
-            return ActiveClientState::from($this->state)->getColor();
-        }
-        if (InactiveClientState::tryFrom($this->state)) {
-            return InactiveClientState::from($this->state)->getColor();
-        }
-        return null;
+        return $contacts->filter(function (Contact $contact) use ($user) {
+            return empty($contact->owner_id) || $contact->owner_id === $user->id;
+        });
     }
 }

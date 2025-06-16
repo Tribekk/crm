@@ -44,15 +44,13 @@ class DealCallJob implements ShouldQueue
      */
     public function handle(): void
     {
-        if (empty($this->deal->manager->sipuni_channels ?? [])) {
-            return;
-        }
         $source = new SipuniSource($this->sipuniConfig['user'], $this->sipuniConfig['secret']);
         Log::debug('[DealCallJob] start' . PHP_EOL, [
             'dealId' => $this->deal->id,
         ]);
         try {
-            $this->import($source);
+            $this->importByChannel($source);
+            $this->importByAnswer($source);
         } catch (Throwable $e) {
             Log::error("Ошибка экспорта звонков: " . $e->getMessage(), [
                 'dealId' => $this->deal->id,
@@ -69,10 +67,13 @@ class DealCallJob implements ShouldQueue
      *
      * @return void
      */
-    public function import(SipuniSource $source): void
+    public function importByChannel(SipuniSource $source): void
     {
+        if (empty($this->deal->manager->sipuni_channels)) {
+            return;
+        }
         foreach ($this->deal->manager->sipuni_channels as $channel) {
-            $calls = $source->import(
+            $calls = $source->importByChannel(
                 $this->deal->created_at->clone()->startOfDay(),
                 !empty($this->deal->paid_for) ? $this->deal->paid_for->clone()->endOfDay() : null,
                 $channel
@@ -80,6 +81,25 @@ class DealCallJob implements ShouldQueue
             // Log::debug('[DealCallJob] calls' . PHP_EOL, $calls->toArray());
             $this->save($source, $calls);
         }
+    }
+
+    /**
+     * @param SipuniSource $source
+     *
+     * @return void
+     */
+    public function importByAnswer(SipuniSource $source): void
+    {
+        if (empty($this->deal->manager->sipuni_name) || empty(empty($this->deal->manager->sipuni_short_number))) {
+            return;
+        }
+        $calls = $source->importByAnswer(
+            $this->deal->created_at->clone()->startOfDay(),
+            $this->deal->created_at->clone()->endOfDay(),
+            "{$this->deal->manager->sipuni_short_number} ({$this->deal->manager->sipuni_name})"
+        );
+        // Log::debug('[DealCallJob] calls' . PHP_EOL, $calls->toArray());
+        $this->save($source, $calls);
     }
 
     /**

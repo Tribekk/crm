@@ -18,6 +18,8 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read string $password
  * @property-read string $passwordConfirmation
  * @property-read string $sipuniChannels
+ * @property-read string $sipuniName
+ * @property-read string $sipuniShortNumber
  * @property-read Carbon|null $dateEmployment
  * @property-read Carbon|null $dateDismissal
  * @package App\Http\Requests\User
@@ -58,6 +60,8 @@ class UpdateUserRequest extends FormRequest
             'dateDismissal' => 'nullable|date',
             'curatorId' => 'nullable|string',
             'sipuniChannels' => 'nullable|array',
+            'sipuniName' => 'nullable|string',
+            'sipuniShortNumber' => 'nullable|string',
             'mailSetting' => 'nullable|array',
             'mailSetting.host' => 'nullable|string',
             'mailSetting.port' => 'nullable|numeric',

@@ -224,7 +224,7 @@ export default {
       this.$server.get('/company/broker/' + this.winner.company_id).then(response => {
         const entity = response.data.data;
         this.$router.push({
-          name: 'crm-new-deal',
+          name: 'crm-deal-create',
           params: {
             company: {entity},
             title: `БГ на ${this.winner.guarantee}`,

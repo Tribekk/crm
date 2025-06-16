@@ -18,7 +18,8 @@ class MonitoringClosedTaskRepository
             AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
             AND tasks.finish_date >= :from
             AND tasks.finish_date <= :to
-            AND users.is_blocked = FALSE
+            AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)
             AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
         GROUP BY tasks.responsible_id
     ),
@@ -37,7 +38,8 @@ class MonitoringClosedTaskRepository
               CASE WHEN tasks.responsible_date IS NULL THEN 0
               ELSE EXTRACT(EPOCH FROM (tasks.finish_date - tasks.responsible_date)) END
             ) <= 86400
-            AND users.is_blocked = FALSE
+            AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)
             AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
         GROUP BY tasks.responsible_id
     )
@@ -47,10 +49,10 @@ class MonitoringClosedTaskRepository
         curators.fio as curator_fio,
         SUM(closed_tasks.count) as closed_tasks_count,
         SUM(closed_tasks_24.count) as closed_tasks_24_count,
-        SUM(CASE
-            WHEN closed_tasks.count = 0 THEN 0
-            ELSE ((closed_tasks_24.count * 100) / closed_tasks.count)
-        END) AS closed_tasks_percent
+        CASE
+            WHEN SUM(closed_tasks.count) = 0 THEN 0
+            ELSE ROUND((SUM(closed_tasks_24.count)::numeric * 100) / SUM(closed_tasks.count)::numeric, 2)
+        END AS closed_tasks_percent
     FROM users
     JOIN positions ON positions.id = users.position_id
     JOIN users as curators ON curators.id = users.curator_id

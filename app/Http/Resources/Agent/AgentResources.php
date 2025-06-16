@@ -39,7 +39,7 @@ class AgentResources extends JsonResource
         $user = Auth::user();
         return [
             'id' => $this->agent->id,
-            'name' => $this->agent->getAgentName(),
+            'name' => $this->agent->name,
             'contact_email' => $this->agent->contact_email,
             'contact_phone' => $this->agent->contact_phone,
             'contact_site' => $this->agent->contact_site,

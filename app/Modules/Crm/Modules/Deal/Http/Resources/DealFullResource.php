@@ -10,6 +10,7 @@ use App\Modules\Crm\Models\CrmEntity;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Auth;
 use Opekunov\Centrifugo\Centrifugo;
 
 class DealFullResource extends JsonResource
@@ -23,6 +24,8 @@ class DealFullResource extends JsonResource
 
     public function toArray(Request $request): array
     {
+        /** @var User $user */
+        $user = Auth::user();
         $token = $this->token($this->deal->id);
         return [
             'id' => $this->deal->id,
@@ -64,6 +67,7 @@ class DealFullResource extends JsonResource
             'mailCount' => $this->deal->mails->count(),
             'callCount' => $this->deal->calls->count(),
             'accountingComment' => $this->deal->accounting_comment,
+            'contacts' => ContactResource::collection($this->deal->getAllowedContacts($user)),
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

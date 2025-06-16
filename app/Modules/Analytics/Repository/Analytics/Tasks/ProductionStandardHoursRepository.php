@@ -15,16 +15,17 @@ class ProductionStandardHoursRepository
 {
     protected string $select = "WITH stat as (
             SELECT tasks.responsible_id as responsible_id,
-               SUM(tasks.estimate_in_minutes) * 60 AS lead_time
+               SUM(tasks.estimate_in_minutes) AS lead_time
             FROM tasks
             JOIN users ON users.id = tasks.responsible_id
             JOIN positions ON positions.id = users.position_id
             WHERE tasks.status = 'FINISHED'
-              AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-              AND tasks.finish_date >= :from
-              AND tasks.finish_date <= :to
-              AND users.is_blocked = FALSE
-              AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
+                AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+                AND tasks.finish_date >= :from
+                AND tasks.finish_date <= :to
+                AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+                AND (users.date_employment IS NULL OR users.date_employment <= :to)
+                AND (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
             GROUP BY tasks.responsible_id)
 
         SELECT
@@ -37,7 +38,8 @@ class ProductionStandardHoursRepository
         LEFT JOIN stat ON stat.responsible_id = users.id
         LEFT JOIN users as curators ON curators.id = users.curator_id
         WHERE (positions.is_analyst = TRUE OR positions.is_curator = TRUE)
-            AND users.is_blocked = FALSE
+            AND (users.date_dismissal IS NULL OR users.date_dismissal > :from)
+            AND (users.date_employment IS NULL OR users.date_employment <= :to)
         ORDER BY curators.fio, users.fio";
 
     /**
@@ -58,8 +60,7 @@ class ProductionStandardHoursRepository
 
         $result = collect($result)->map(function ($item) use ($from, $to) {
             $rateTime = ProductionCalendarService::getCountWorkingDaysByUser($from, $to, $item->user_id) * Config::get('work-process.daily-rate-of-hours');
-            $leadTime = round(($item->lead_time ?? 0) / (60 * 60), 2);
-            $deviation = $rateTime - $leadTime;
+            $deviation = ($rateTime * 60) - ($item->lead_time ?? 0);
             return [
                 'user_id' => $item->user_id,
                 'user_fio' => $item->user_fio,
@@ -67,10 +68,11 @@ class ProductionStandardHoursRepository
                 // Норма часов
                 'rate_time_in_hours' => $rateTime,
                 // Отработанное время
-                'lead_time' => $leadTime,
+                'lead_time' => $item->lead_time,
                 // Отклонение
-                'deviation' => $deviation,
-                'deviation_in_percent' => round(empty($rateTime) ? 0 : (($deviation / $rateTime) * 100), 2),
+                'deviation' => $deviation * 60,
+                'deviation_in_minutes' => $deviation,
+                'deviation_in_percent' => round(empty($rateTime) ? 0 : (($deviation / ($rateTime * 60)) * 100), 2),
             ];
         });
 

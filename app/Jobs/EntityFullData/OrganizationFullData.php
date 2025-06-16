@@ -36,7 +36,6 @@ class OrganizationFullData implements ShouldQueue
 
             $response = $source->findCompany($this->entity->inn, $this->entity->ogrn);
             if (empty($response) || empty($response->data ?? null)) {
-                Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: не удалось получить данные");
                 return;
             }
             $data = $response->data[0];
@@ -60,11 +59,9 @@ class OrganizationFullData implements ShouldQueue
             $this->entity->okved_description = $data->okved->description ?? null;
             $this->entity->region_code = $data->region_code ?? null;
             $this->entity->save();
-            Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: данные получены");
 
             $response = $source->getCompanyDirectors($data->id);
             if (empty($response) || empty($response->data ?? null)) {
-                Log::debug("Загрузка данных по компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: не удалось получить данные о директоре");
                 return;
             }
 

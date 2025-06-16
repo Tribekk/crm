@@ -493,7 +493,7 @@ export default {
       this.$server.get('/company/broker/' + winner.company_id).then(response => {
         const entity = response.data.data;
         this.$router.push({
-          name: 'crm-new-deal',
+          name: 'crm-deal-create',
           query: {boardId: this.crmBoards[0].id},
           params: {
             company: {entity},

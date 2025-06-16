@@ -35,9 +35,39 @@ class SipuniSource
      *
      * @return Collection
      */
-    public function import(?Carbon $from = null, ?Carbon $to = null, string $tree = ''): Collection
+    public function importByChannel(?Carbon $from = null, ?Carbon $to = null, string $tree = ''): Collection
     {
-        $request = new SipuniExportRequest($this->user, $this->secret, $from, $to, $tree);
+        $request = new SipuniExportRequest($this->user, $this->secret);
+        $request = $request->setDateRange($from, $to)->setTree($tree);
+
+        if (Cache::get('SIPUNI_EXPORT:' . $request->getHash())) {
+            // return $this->parse(Cache::get('SIPUNI_EXPORT:' . $request->getHash()));
+        }
+
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, self::URL_EXPORT);
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($request->toArray()));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        $output = curl_exec($ch);
+        curl_close($ch);
+
+        Cache::set('SIPUNI_EXPORT:' . $request->getHash(), $output, 5 * 60);
+
+        return $this->parse($output);
+    }
+
+    /**
+     * @param Carbon|null $from
+     * @param Carbon|null $to
+     * @param string      $toAnswer
+     *
+     * @return Collection
+     */
+    public function importByAnswer(?Carbon $from = null, ?Carbon $to = null, string $toAnswer = ''): Collection
+    {
+        $request = new SipuniExportRequest($this->user, $this->secret, $from, $to);
+        $request = $request->setDateRange($from, $to)->setToAnswer($toAnswer);
 
         if (Cache::get('SIPUNI_EXPORT:' . $request->getHash())) {
             return $this->parse(Cache::get('SIPUNI_EXPORT:' . $request->getHash()));

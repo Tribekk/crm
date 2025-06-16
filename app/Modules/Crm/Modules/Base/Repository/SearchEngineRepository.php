@@ -27,7 +27,9 @@ class SearchEngineRepository extends AbstractRepository
                 (SELECT
                 crm_deals.id,
                 crm_deals.title,
-                crm_deals.state,
+                crm_states.name as state,
+                crm_states.title as state_title,
+                crm_states.color as color,
                 entities.short_name as description,
                 (
                     SELECT message
@@ -42,8 +44,15 @@ class SearchEngineRepository extends AbstractRepository
                 crm_deals.created_at
             FROM crm_deals
             JOIN users ON users.id = crm_deals.manager_user_id
+            JOIN crm_states ON crm_states.id = crm_deals.state_id
             LEFT JOIN crm_companies ON crm_companies.id = crm_deals.company_id
             LEFT JOIN entities ON entities.id = crm_companies.entity_id
+            LEFT JOIN contacts as deal_contacts
+                ON deal_contacts.contactable_id = crm_deals.id
+                       AND deal_contacts.contactable_type = 'App\Modules\Crm\Models\CrmDeal'
+            LEFT JOIN contacts as entity_contacts
+                ON entity_contacts.contactable_id = entities.id
+                       AND entity_contacts.contactable_type = 'App\Modules\Crm\Models\CrmEntity'
             WHERE crm_deals.title ILIKE :isearch
                 OR entities.full_name ILIKE :isearch
                 OR entities.short_name ILIKE :isearch
@@ -52,6 +61,10 @@ class SearchEngineRepository extends AbstractRepository
                 OR entities.ogrn ILIKE :isearch
                 OR crm_deals.id::text = :search
                 OR crm_companies.id::text = :search
+                OR deal_contacts.phone ILIKE :isearch
+                OR deal_contacts.email ILIKE :isearch
+                OR entity_contacts.phone ILIKE :isearch
+                OR entity_contacts.email ILIKE :isearch
             ORDER BY crm_deals.created_at DESC
             LIMIT :limit OFFSET :offset)
 
@@ -61,6 +74,8 @@ class SearchEngineRepository extends AbstractRepository
                 crm_companies.id,
                 entities.short_name as title,
                 NULL as state,
+                NULL as state_title,
+                NULL as color,
                 CASE
                     WHEN entities.kpp IS NOT NULL THEN CONCAT('ИНН/КПП ', entities.inn, '/', entities.kpp)
                     ELSE CONCAT('ИНН ', entities.inn)
@@ -73,12 +88,17 @@ class SearchEngineRepository extends AbstractRepository
             FROM crm_companies
             JOIN users ON users.id = crm_companies.responsible_user_id
             LEFT JOIN entities ON entities.id = crm_companies.entity_id
+            LEFT JOIN contacts as entity_contacts
+                ON entity_contacts.contactable_id = entities.id
+                       AND entity_contacts.contactable_type = 'App\Modules\Crm\Models\CrmEntity'
             WHERE entities.full_name ILIKE :isearch
                OR entities.short_name ILIKE :isearch
                OR entities.inn ILIKE :isearch
                OR entities.kpp ILIKE :isearch
                OR entities.ogrn ILIKE :isearch
                OR crm_companies.id::text = :search
+               OR entity_contacts.phone ILIKE :isearch
+               OR entity_contacts.email ILIKE :isearch
             ORDER BY crm_companies.created_at DESC
             LIMIT :limit OFFSET :offset)
 
@@ -88,6 +108,8 @@ class SearchEngineRepository extends AbstractRepository
                 tasks.id,
                 tasks.title,
                 tasks.status as state,
+                NULL as state_title,
+                NULL as color,
                 tasks.message as description,
                 NULL as comment,
                 users.fio as user_fio,

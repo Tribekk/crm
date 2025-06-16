@@ -36,7 +36,7 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
                 THEN true
             ELSE false
         END as is_closed_24,
-        CASE WHEN crm_deals.state = 'PAID' THEN true ELSE false END as is_paid,
+        CASE WHEN crm_states.name = 'PAID' THEN true ELSE false END as is_paid,
         CASE WHEN task_times.counted IS NULL THEN 0 ELSE ROUND(task_times.counted / 60) END as lead_time_fact,
         (SELECT ROUND(SUM(EXTRACT(EPOCH FROM(task_status_logs.finished_at - task_status_logs.started_at))) / 60)
             FROM task_status_logs
@@ -45,6 +45,7 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
         crm_deal_commissions.budget_company
     FROM tasks
     JOIN crm_deals ON crm_deals.id = tasks.taskable_id
+    JOIN crm_states ON crm_states.id = crm_deals.state_id
     JOIN crm_companies ON crm_companies.id = crm_deals.company_id
     LEFT JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
     JOIN entities ON entities.id = crm_companies.entity_id
@@ -59,12 +60,13 @@ class MonitoringTaskExecutionTimeRepository extends AbstractTaskRepository
     JOIN positions as responsible_positions ON responsible_positions.id = responsibles.position_id
     LEFT JOIN users as responsible_curators ON responsible_curators.id = tasks.responsible_curator_id
     WHERE crm_deals.deleted_at IS NULL
-      AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
-      AND tasks.status = 'FINISHED'
-      AND tasks.finish_date >= :from
-      AND tasks.finish_date <= :to
-      AND responsibles.is_blocked = FALSE
-      AND responsible_positions.is_analyst = TRUE
+        AND tasks.taskable_type = 'App\Modules\Crm\Models\CrmDeal'
+        AND tasks.status = 'FINISHED'
+        AND tasks.finish_date >= :from
+        AND tasks.finish_date <= :to
+        AND (responsibles.date_dismissal IS NULL OR responsibles.date_dismissal > :from)
+        AND (responsibles.date_employment IS NULL OR responsibles.date_employment <= :to)
+        AND responsible_positions.is_analyst = TRUE
     ";
 
     /**

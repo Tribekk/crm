@@ -2,12 +2,14 @@
 
 namespace App\Modules\Crm\Modules\Deal\Dto\SaveDeal;
 
+use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use App\Modules\Crm\Modules\Company\Dto\SaveBeneficiaryDto;
 use App\Modules\Crm\Modules\Company\Dto\SaveCustomerDto;
 use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 class SaveDealDto implements Arrayable
 {
@@ -27,9 +29,8 @@ class SaveDealDto implements Arrayable
     public ?string $issuedChannel = null;
     public ?string $profileType = null;
     public ?string $refusalReason = null;
-    public string $state;
     public bool $hasBeenInAnalytics = false;
-    public array $agents;
+    public array $agents = [];
     public string|null $organizationId = null;
     public ?string $warrantyEndDate = null;
     public ?string $purchaseNumber = null;
@@ -38,15 +39,18 @@ class SaveDealDto implements Arrayable
     public ?string $procurementObject = null;
     public ?string $customerType = null;
     public Board $board;
+    public State $state;
     public DealUser $responsibleUser;
     public CurrentUser $currentUser;
     public ?DealUser $manager = null;
     public ?Department $department = null;
-    public CommissionDto $commission;
+    public CommissionDto|null $commission = null;
     public Entity $customer;
     public Entity $beneficiary;
-    public CompanyDto|null $company;
-    public string|null $accountingComment;
+    public CompanyDto|null $company = null;
+    public string|null $accountingComment = null;
+    /** @var Collection<ContactDto> */
+    public Collection $contacts;
 
     public function toSaveCustomerDto(): SaveCustomerDto|null
     {

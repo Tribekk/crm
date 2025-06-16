@@ -89,7 +89,7 @@ readonly class ExternalDealService
             ]);
             $userId = empty($users) ? null : $users[0]->id;
             Log::debug("[SIPUNI] менеджер [{$dto->callId}]: {$dto->srcNum}" . PHP_EOL, [
-                'manager' => empty($users) ? '-' : $users[0]->fio
+                'manager' => empty($userId) ? '-' : $userId
             ]);
         }
 

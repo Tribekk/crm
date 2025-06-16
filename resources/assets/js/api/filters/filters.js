@@ -134,6 +134,7 @@ export function stopwatchInMinutes(minutes) {
 
   const isNegative = minutes < 0;
   minutes = minutes < 0 ? minutes * -1 : minutes;
+  minutes = Math.round(minutes);
 
   const hours = Math.floor(minutes / 60);
   minutes = minutes - (hours * 60);

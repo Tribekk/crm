@@ -252,8 +252,10 @@ export default {
 }
 
 .setting-content {
-  position: absolute;
-  right: 0;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   max-width: calc(70vw);
   min-width: 300px;
   width: max-content;

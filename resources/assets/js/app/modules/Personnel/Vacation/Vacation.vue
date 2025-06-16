@@ -335,7 +335,7 @@ export default {
         }
       }
       &.weekend {
-        background: $yellow-soft;
+        background: rgb(var(--color-blue-300));
       }
       &.vacation {
         background: $green-soft;

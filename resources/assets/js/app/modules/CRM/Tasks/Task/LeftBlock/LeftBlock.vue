@@ -101,7 +101,7 @@
         </div>
         <div class="col-span-1 text-gray-400">Исполнитель</div>
         <div class="col-span-2">
-          <div v-if="task.estimateString" class="w-full">
+          <div v-if="!task.responsibleUser.useTimer || task.estimateString" class="w-full">
             <user-select
               v-model="responsibleUserId"
               :options="assignableUserOptions"

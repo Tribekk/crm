@@ -67,7 +67,7 @@ class SipuniEventRequest extends FormRequest
         $dto->srcType = $this->src_type;
         $dto->dstNum = $this->dst_num ?? null;
         $dto->dstType = $this->dst_type ?? null;
-        $dto->timestamp = Carbon::createFromTimestamp($this->timestamp);
+        $dto->timestamp = Carbon::parse($this->timestamp)->setTimezone('Europe/Moscow');
         $dto->shortSrcNum = $this->short_src_num;
         $dto->shortDstNum = $this->short_dst_num;
         $dto->userId = $this->user_id;

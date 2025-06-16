@@ -46,11 +46,11 @@ class DealController extends Controller
             if (Cache::get("SIPUNI.EVENT.CALL:{$dto->callId}")) {
                 return ApiResponse::success(['success' => true]);
             }
-            Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}", true, 1 * 60);
+            Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}", true, 60);
         }
 
         if (!empty(env('ADMIN_TG_ID', null))) {
-            TelegramSource::send(env('ADMIN_TG_ID', null), "SIPUNI REQUEST");
+            TelegramSource::send(env('ADMIN_TG_ID', null), "SIPUNI REQUEST [{$dto->callId}]: {$dto->srcNum}");
         }
 
         $service->sipuniEvent($dto);

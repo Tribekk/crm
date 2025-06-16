@@ -8,6 +8,7 @@ use App\Modules\External\Http\Requests\Deal\CreateBgDealByWPFormRequest;
 use App\Modules\External\Http\Requests\Deal\CreateCreditDealByWPFormRequest;
 use App\Modules\External\Http\Requests\Deal\SipuniEventRequest;
 use App\Modules\External\Service\ExternalDealService;
+use App\Source\Telegram\TelegramSource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 
@@ -39,6 +40,9 @@ class DealController extends Controller
         Log::debug('SIPUNI REQUEST', [
             'request' => $request->toArray()
         ]);
+        if (!empty(env('ADMIN_TG_ID', null))) {
+            TelegramSource::send(env('ADMIN_TG_ID', null), "SIPUNI REQUEST");
+        }
         // $service->sipuniEvent($request->toDto());
         return ApiResponse::success(['success' => true]);
     }

@@ -27,7 +27,7 @@ class DealListRepository extends BaseAbstract
      */
     public function allByCriteria(CriteriaPaginatorDto $criteria): LengthAwarePaginator
     {
-        $builder = $this->getQuery()->select('*')
+        $builder = $this->getQuery()->select('crm_deals.*')
             ->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks', 'state']);
         $this->access($builder, $criteria->userId);
         $this->filter($builder, $criteria->filter);
@@ -43,7 +43,7 @@ class DealListRepository extends BaseAbstract
      */
     public function allByCriteriaAndStateCursor(CriteriaCursorDto $criteria, string $stateId): CursorPaginator
     {
-        $builder = $this->getQuery()->select('*')
+        $builder = $this->getQuery()->select('crm_deals.*')
             ->where('crm_deals.state_id', $stateId)
             ->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
         $this->access($builder, $criteria->userId);

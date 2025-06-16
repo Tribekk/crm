@@ -38,6 +38,10 @@ class DealMailResource extends JsonResource
         $body = str_replace("\r\n", " ", $body);
         $body = preg_replace('/[\s]{2,}/', ' ', $body);
         $body = preg_replace('/<style\b[^>]*>.*?<\/style>/si', '', $body);
+        $body = preg_replace('/<body[^>]*>|<\/body>/i', '', $body);
+        $body = preg_replace('/<html[^>]*>|<\/html>/i', '', $body);
+        $body = preg_replace('/<base[^>]*>|<\/base>/i', '', $body);
+        $body = preg_replace('/<img[^>]*>|<\/base>/i', '', $body);
         return preg_replace('/\s+(style|class)="[^"]*"/i', '', $body);
     }
 }

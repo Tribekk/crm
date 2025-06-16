@@ -166,7 +166,7 @@ class DealRepository extends BaseAbstract
         $query = "SELECT crm_deals.id as id FROM crm_deals
             JOIN contacts ON contacts.contactable_type = 'App\Modules\Crm\Models\CrmDeal' AND contacts.contactable_id = crm_deals.id
             WHERE crm_deals.created_at >= ?
-                AND responsible_user_id = '019482c0-bcb4-7395-b94d-f18ae5270212'
+                -- AND responsible_user_id = '019482c0-bcb4-7395-b94d-f18ae5270212'
                 AND contacts.phone = ?
                 AND crm_deals.source_type = 'ENTRY'";
         return DB::select($query, [

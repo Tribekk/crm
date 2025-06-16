@@ -37,13 +37,10 @@ class DealController extends Controller
      */
     public function sipuniEvent(SipuniEventRequest $request, ExternalDealService $service): JsonResponse
     {
-        Log::debug('SIPUNI REQUEST', [
-            'request' => $request->toArray()
-        ]);
         if (!empty(env('ADMIN_TG_ID', null))) {
             TelegramSource::send(env('ADMIN_TG_ID', null), "SIPUNI REQUEST");
         }
-        // $service->sipuniEvent($request->toDto());
+        $service->sipuniEvent($request->toDto());
         return ApiResponse::success(['success' => true]);
     }
 }

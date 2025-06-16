@@ -49,7 +49,8 @@ readonly class ExternalDealService
         }
 
         Log::debug("[SIPUNI] схема ВХОДЯЩАЯ [{$dto->callId}]: {$dto->srcNum}" . PHP_EOL, [
-            'dto' => $dto
+            'timestamp' => $dto->timestamp->format('d.m.Y H:i:s'),
+            'dto' => $dto,
         ]);
 
 //        if ($dto->event !== SipuniEventEnum::HANG_UP) {
@@ -58,11 +59,11 @@ readonly class ExternalDealService
 
         // Ищем звонок
         $source = new SipuniSource(Config::get('sipuni.user'), Config::get('sipuni.secret'));
-        $calls = $source->importByChannel($dto->timestamp, $dto->timestamp, $dto->treeNumber);
+        $calls = $source->importByChannel($dto->timestamp, null, $dto->treeNumber);
         $call = $calls->first(fn (SipuniExportDto $sipuniExportDto) => $sipuniExportDto->sipuniId === $dto->callId);
         if (!$call) {
             Log::warning("[SIPUNI] вызов не найден [{$dto->callId}]: {$dto->srcNum}" .PHP_EOL, [
-                'timestamp' => $dto->timestamp,
+                'timestamp' => $dto->timestamp->format('d.m.Y H:i:s'),
                 'calls' => $calls,
             ]);
             return;

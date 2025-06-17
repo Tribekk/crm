@@ -35,15 +35,17 @@
               </tr>
             </thead>
             <tbody>
+                <!-- class="cursor-pointer hover:bg-hover" -->
               <tr
                 v-for="(deal, index) in deals"
                 :key="deal.id"
-                class="cursor-pointer hover:bg-hover"
+                :class="['cursor-pointer hover:bg-hover', getRowClass(deal)]"
                 @click="openDeal(deal)"
               >
                 <td v-for="column in columns" :key="column.label">
                   <span v-if="!!column.map" v-html="column.map(deal)" />
                 </td>
+                <td>{{ deal.state?.title }}</td>
                 <td>
                   <div v-if="taskCount(deal)">
                     <div
@@ -189,6 +191,41 @@ export default {
       remember('crm.deals.itemsPerPage', value);
       remember('crm.deals.page', this.page);
     },
+getRowClass(deal) {
+  const status = deal.state?.title?.toLowerCase() || '';
+  let result = '';
+
+  switch (status) {
+    case 'новая заявка':
+      result = 'bg-sky';
+      break;
+    case 'документы у клиента запросили':
+    case 'уже есть документы':
+      result = 'bg-yellow';
+      break;
+    case 'документы от клиента получили':
+    case 'был в отделе аналитики':
+      result = 'bg-pink';
+      break;
+    case 'заявка в отделе аналитики':
+      result = 'bg-violet';
+      break;
+    case 'заявка в банк отправлена':
+      result = 'bg-indigo';
+      break;
+    case 'одобрено':
+      result = 'bg-red';
+      break;
+    case 'оплачено':
+      result = 'bg-green';
+      break;
+    default:
+      result = '';
+  }
+
+  console.log(`STATUS: "${status}" -> CLASS: "${result}"`);
+  return result;
+}
   },
   watch: {
     filter: {
@@ -209,6 +246,15 @@ export default {
 .hover\:bg-hover:hover {
   background-color: rgba(0, 0, 0, 0.03); // $hover
 }
+
+.bg-sky    { background-color: #e0f7fa !important; } // голубой
+.bg-yellow { background-color: #fff9c4 !important; } // жёлтый
+.bg-pink   { background-color: #f8bbd0 !important; } // розовый
+.bg-violet { background-color: #e1bee7 !important; } // сиреневый
+.bg-indigo { background-color: #c5cae9 !important; } // фиолетово-синий
+.bg-red    { background-color: #ffcdd2 !important; } // красный
+.bg-green  { background-color: #c8e6c9 !important; } // зелёный
+
 
 </style>
 

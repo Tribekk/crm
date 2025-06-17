@@ -16,6 +16,12 @@ class DealStateService
     public static function stateUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         if ($deal->state_id === $dto->state->id) {
+            if (is_null($dto->state->id)) {
+                $state = CrmState::getDefault();
+                $deal->state_id = $state->id;
+                $deal->board_id = $state->board_id;
+                return $deal;
+            }
             return $deal;
         }
         /** @var CrmState|null $state */

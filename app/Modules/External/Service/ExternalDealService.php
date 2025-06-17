@@ -44,12 +44,13 @@ readonly class ExternalDealService
      */
     public function sipuniEvent(SipuniEventDto $dto): void
     {
-        if (empty($dto->shortSrcNum)) {
+        if (empty($dto->srcNum)) {
             return;
         }
 
-        Log::debug('[SIPUNI] схема ВХОДЯЩАЯ' . PHP_EOL, [
-            'dto' => $dto
+        Log::debug("[SIPUNI] схема ВХОДЯЩАЯ [{$dto->callId}]: {$dto->srcNum}" . PHP_EOL, [
+            'timestamp' => $dto->timestamp->format('d.m.Y H:i:s'),
+            'dto' => $dto,
         ]);
 
 //        if ($dto->event !== SipuniEventEnum::HANG_UP) {
@@ -58,19 +59,23 @@ readonly class ExternalDealService
 
         // Ищем звонок
         $source = new SipuniSource(Config::get('sipuni.user'), Config::get('sipuni.secret'));
-        $calls = $source->importByChannel($dto->timestamp, $dto->timestamp, $dto->treeNumber);
+        $calls = $source->importByChannel($dto->timestamp, null, $dto->treeNumber);
         $call = $calls->first(fn (SipuniExportDto $sipuniExportDto) => $sipuniExportDto->sipuniId === $dto->callId);
         if (!$call) {
-            Log::warning('[SIPUNI] вызов не найден' .PHP_EOL, [
-                'calls' => $calls
+            Log::warning("[SIPUNI] вызов не найден [{$dto->callId}]: {$dto->srcNum}" .PHP_EOL, [
+                'timestamp' => $dto->timestamp->format('d.m.Y H:i:s'),
+                'calls' => $calls,
             ]);
             return;
         }
+        Log::debug("[SIPUNI] вызов найден [{$dto->callId}]: {$dto->srcNum}" .PHP_EOL, [
+            'call' => $call
+        ]);
 
         // Ищем сделки, куда добавить звонок
-        $deals = $this->dealRepository->getDealsByWPRequest($dto->timestamp, $dto->srcNum);
+        $deals = $this->dealRepository->getDealsByWPRequest($dto->timestamp->clone()->addHours(-5), $dto->srcNum);
         if (empty($deals)) {
-            Log::warning('[SIPUNI] подходящие сделки не найдены' . PHP_EOL, [
+            Log::warning("[SIPUNI] подходящие сделки не найдены [{$dto->callId}]: {$dto->srcNum}" . PHP_EOL, [
                 'timestamp' => $dto->timestamp,
                 'srcNum' => $dto->srcNum,
             ]);
@@ -83,6 +88,9 @@ readonly class ExternalDealService
                 $call->toAnswer
             ]);
             $userId = empty($users) ? null : $users[0]->id;
+            Log::debug("[SIPUNI] менеджер [{$dto->callId}]: {$dto->srcNum}" . PHP_EOL, [
+                'manager' => empty($userId) ? '-' : $userId
+            ]);
         }
 
         foreach ($deals as $item) {
@@ -92,14 +100,14 @@ readonly class ExternalDealService
                 $deal->responsible_user_id = $userId;
                 $deal->manager_user_id = $userId;
                 $deal->save();
-                Log::debug('[SIPUNI] менеджер установлен' . PHP_EOL, [
+                Log::debug("[SIPUNI] менеджер установлен [{$dto->callId}]: {$dto->srcNum}" . PHP_EOL, [
                     'deal' => $deal->id,
                     'manager' => $deal->manager_user_id,
                 ]);
             }
 
             $path = $source->record($call->sipuniId, "deals/{$deal->id}/call");
-            CrmDealSipuni::create([
+            $data = [
                 'sipuni_id' => $call->sipuniId,
                 'crm_deal_id' => $deal->id,
                 'type' => $call->type,
@@ -116,6 +124,11 @@ readonly class ExternalDealService
                 'initiator' => $call->initiator,
                 'path' => $path,
                 'is_new_client' => $call->isNewClient,
+            ];
+            CrmDealSipuni::create($data);
+            Log::debug("[SIPUNI] звонок в сделке зафиксирован [{$dto->callId}]: {$dto->srcNum}" . PHP_EOL, [
+                'deal' => $deal->id,
+                'data' => $data,
             ]);
         }
     }

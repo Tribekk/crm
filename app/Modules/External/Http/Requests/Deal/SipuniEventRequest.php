@@ -6,6 +6,7 @@ use App\Enums\Sipuni\SipuniEventEnum;
 use App\Enums\Sipuni\SipuniHangUpStatusEnum;
 use App\Modules\External\Dto\SipuniEventDto;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -67,7 +68,7 @@ class SipuniEventRequest extends FormRequest
         $dto->srcType = $this->src_type;
         $dto->dstNum = $this->dst_num ?? null;
         $dto->dstType = $this->dst_type ?? null;
-        $dto->timestamp = Carbon::createFromTimestamp($this->timestamp);
+        $dto->timestamp = $this->timestampParse($this->timestamp);
         $dto->shortSrcNum = $this->short_src_num;
         $dto->shortDstNum = $this->short_dst_num;
         $dto->userId = $this->user_id;
@@ -84,5 +85,20 @@ class SipuniEventRequest extends FormRequest
         }
 
         return $dto;
+    }
+
+    function timestampParse(string $timestamp) {
+        if (ctype_digit($timestamp) && strlen($timestamp) >= 10) {
+            $timestamp = (int)$timestamp;
+            if ($timestamp <= PHP_INT_MAX && $timestamp >= 0) {
+                return Carbon::createFromTimestamp($this->timestamp);
+            }
+        }
+        try {
+            return Carbon::parse($timestamp)->setTimezone('Europe/Moscow');
+        } catch (Exception $e) {
+
+        }
+        return Carbon::now();
     }
 }

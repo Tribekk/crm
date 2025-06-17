@@ -203,10 +203,10 @@ class CreateDealRequest extends FormRequest
         $dto->contactEmail = $this->company['entity']['contactEmail'] ?? null;
         $dto->contactPhone = $this->company['entity']['contactPhone'] ?? null;
         $dto->contactSite = $this->company['entity']['contactSite'] ?? null;
-        $dto->bankBik = $this->company['entity']['bank_bik'] ?? null;
-        $dto->bankName = $this->company['entity']['bank_name'] ?? null;
-        $dto->bankCorrespondentAccount = $this->company['entity']['bank_correspondent_account'] ?? null;
-        $dto->bankAccountNumber = $this->company['entity']['bank_account_number'] ?? null;
+        $dto->bankBik = $this->company['entity']['bankBik'] ?? null;
+        $dto->bankName = $this->company['entity']['bankName'] ?? null;
+        $dto->bankCorrespondentAccount = $this->company['entity']['bankCorrespondentAccount'] ?? null;
+        $dto->bankAccountNumber = $this->company['entity']['bankAccountNumber'] ?? null;
         $dto->director = $this->toEntityDirectorDto();
         $dto->founders = $this->toFounderDtoCollection();
         $dto->contacts = $this->toEntityContactDtoCollection();

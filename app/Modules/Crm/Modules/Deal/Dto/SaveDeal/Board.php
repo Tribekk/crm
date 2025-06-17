@@ -9,5 +9,5 @@ class Board implements Arrayable
 {
     use ArrayableDTO;
 
-    public string $id;
+    public ?string $id = null;
 }

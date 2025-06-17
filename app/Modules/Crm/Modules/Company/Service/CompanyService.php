@@ -26,6 +26,7 @@ readonly class CompanyService
 
     /**
      * @param CompanyDto $companyDto
+     * @param User       $user
      *
      * @return CrmCompany
      */

@@ -3,6 +3,8 @@
 namespace App\Modules\Tasks\Repository;
 
 use App\Models\User;
+use App\Modules\Crm\Models\CrmDealAccountingDocument;
+use App\Modules\Crm\Models\CrmDealCommission;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
@@ -11,6 +13,9 @@ use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleD
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskLog;
+use App\Modules\Tasks\Models\TaskStatusLog;
+use App\Modules\Tasks\Models\TaskTime;
 use App\Repository\BaseAbstract;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -162,5 +167,13 @@ class TaskRepository extends BaseAbstract
         return Task::where('responsible_id', $responsibleId)
             ->where('status', TaskStatus::VERIFIED->value)
             ->first();
+    }
+
+    public function deleteById(string $id): bool
+    {
+        TaskLog::where('task_id', $id)->delete();
+        TaskStatusLog::where('task_id', $id)->delete();
+        TaskTime::where('task_id', $id)->delete();
+        return parent::deleteById($id);
     }
 }

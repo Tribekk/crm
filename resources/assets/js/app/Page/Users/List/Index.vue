@@ -1,17 +1,17 @@
 <template>
   <div class="content">
-    <div class="flex justify-space-between">
+    <div class="flex justify-between items-center flex-wrap mb-4 gap-4 sm:flex-nowrap">
       <div>
-        <h1 class="inline-block vertical-align-middle">Пользователи</h1>
+        <h1 class="text-xl font-semibold text-main">Пользователи</h1>
       </div>
       <div class="text-right">
         <router-link
           v-if="$store.getters['user/hasPermission'](['user.write'])"
           :to="{name:'user-create'}"
-          class="btn _outline-secondary _md_padding _hide_md_text"
+          class="text-white yo-button btn _md_padding _hide_md_text"
         >
-          <i class="pi pi-user-plus mr-2"/>
-          Пользователь
+          <i class="pi pi-user-plus mr-2 text-white"/>
+           <span style="color: white !important;">Пользователь</span>
         </router-link>
       </div>
     </div>
@@ -30,7 +30,7 @@
         <template v-if="loading">
           <line-loader/>
         </template>
-        <table v-else-if="items.length !== 0" class="table table-report max-md:table-adaptive table-users text-sm">
+        <table v-else-if="items.length !== 0" class="table table-report max-md:table-adaptive table-users sm:mt-2">
           <thead>
           <tr>
             <th>ФИО</th>

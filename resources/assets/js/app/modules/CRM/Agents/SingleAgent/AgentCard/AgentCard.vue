@@ -1,91 +1,96 @@
 <template>
-  <div class="left-block flex flex-col relative left-block__is-modified">
-    <div class="inputs-section overflow-y-auto h-full">
-
-      <!-- Шапка -->
-      <div class="p-4 bg-primary">
-        <div class="flex items-center gap-10">
-          <div>
-            <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'">
-              <i class="pi pi-arrow-left text-white"/>
-            </a>
-          </div>
-          <div>
-            <div class="text-xl flex items-center gap-2">
-              {{ isNewAgent ? 'Создание нового агента' : agent.name }}
-              <i
-                v-if="!isNewAgent"
-                @click="deleteAgent"
-                v-tooltip="'Удалить агента'"
-                class="pi pi-trash cursor-pointer ml-2"
-              />
-            </div>
-          </div>
-        </div>
-        <div v-if="isOrg" class="mt-2">
-          <span class="text-sm">ИНН</span> {{ agent.entity.inn ?? '-' }}
-          <i
-            v-if="agent.entity.inn"
-            v-clipboard="() => agent.entity.inn"
-            v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
-            v-tooltip="{content:'Скопировать ИНН'}"
-            class="pi pi-copy cursor-pointer"
-            @click.prevent
-          />
-          <span class="text-sm ml-2">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</span> {{ agent.entity.ogrn ?? '-' }}
-          <i
-            v-if="agent.entity.ogrn"
-            v-clipboard="() => agent.entity.ogrn"
-            v-clipboard:success="()=>{$toast.success(isIP?'ОГРНИП скопирован':'ОГРН скопирован')}"
-            v-tooltip="{content:isIP?'Скопировать ОГРНИП':'Скопировать ОГРН'}"
-            class="pi pi-copy cursor-pointer"
-            @click.prevent
-          />
-        </div>
-        <div v-if="isOrg && !!agent.entity.kpp">
-          <span class="text-sm">КПП</span> {{ agent.entity.kpp }}
-          <i
-            v-clipboard="() => agent.entity.kpp"
-            v-clipboard:success="()=>{$toast.success('КПП скопирован')}"
-            v-tooltip="{content:'Скопировать КПП'}"
-            class="pi pi-copy cursor-pointer"
-            @click.prevent
-          />
-        </div>
-      </div>
-
-      <!-- Меню -->
-      <div class="flex flex-wrap">
-        <div
-          v-for="s in sections"
-          v-if="(s.isShow ?? true)"
-          :key="s.name"
-          :class="{'bg-primary': section === s.name}"
-          class="p-2 px-4 cursor-pointer text-xs"
-          @click="section = s.name"
-          v-html="s.title"
+  <div class="h-full w-full flex flex-col relative bg-gray-soft rounded-2xl">
+    <!-- Верхняя панель -->
+    <div class="flex items-center gap-3 p-4 border-b border-gray-300">
+      <button
+        @click.prevent="$router.go(-1)"
+        v-tooltip="'Назад'"
+        class="text-gray-500 hover:text-black"
+      >
+        <i class="pi pi-arrow-left text-lg" />
+      </button>
+      <div class="text-xl font-medium">
+        {{ isNewAgent ? 'Создание нового агента' : agent.name }}
+        <i
+          v-if="!isNewAgent"
+          @click="deleteAgent"
+          v-tooltip="'Удалить агента'"
+          class="pi pi-trash cursor-pointer ml-2"
         />
       </div>
-      <!-- Содержимое -->
-      <component :is="section" :ref="section" :agent="agent" @change="onChange"/>
+    </div>
+
+    <!-- Доп. ИНН / ОГРН -->
+    <div v-if="isOrg" class="px-4 pt-2 text-sm text-gray-500">
+      <div>
+        <span>ИНН:</span> {{ agent.entity.inn ?? '-' }}
+        <i
+          v-if="agent.entity.inn"
+          v-clipboard="() => agent.entity.inn"
+          v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+          v-tooltip="{content:'Скопировать ИНН'}"
+          class="pi pi-copy cursor-pointer ml-1"
+          @click.prevent
+        />
+      </div>
+      <div class="mt-1">
+        <span>{{ isIP ? 'ОГРНИП:' : 'ОГРН:' }}</span> {{ agent.entity.ogrn ?? '-' }}
+        <i
+          v-if="agent.entity.ogrn"
+          v-clipboard="() => agent.entity.ogrn"
+          v-clipboard:success="()=>{$toast.success(isIP?'ОГРНИП скопирован':'ОГРН скопирован')}"
+          v-tooltip="{content:isIP?'Скопировать ОГРНИП':'Скопировать ОГРН'}"
+          class="pi pi-copy cursor-pointer ml-1"
+          @click.prevent
+        />
+      </div>
+      <div v-if="agent.entity.kpp" class="mt-1">
+        <span>КПП:</span> {{ agent.entity.kpp }}
+        <i
+          v-clipboard="() => agent.entity.kpp"
+          v-clipboard:success="()=>{$toast.success('КПП скопирован')}"
+          v-tooltip="{content:'Скопировать КПП'}"
+          class="pi pi-copy cursor-pointer ml-1"
+          @click.prevent
+        />
+      </div>
+    </div>
+
+    <!-- Вкладки -->
+    <div class="flex px-4 gap-4 border-b border-gray-200 bg-white mt-2">
+      <div
+        v-for="s in sections"
+        v-if="(s.isShow ?? true)"
+        :key="s.name"
+        :class="[
+          'cursor-pointer text-sm py-3',
+          section === s.name
+            ? 'border-b-2 border-blue-500 text-black font-medium'
+            : 'text-gray-400 hover:text-black'
+        ]"
+        @click="section = s.name"
+        v-html="s.title"
+      />
+    </div>
+
+    <!-- Контент -->
+    <div class="flex-1 overflow-y-auto p-4">
+      <ui-widget-card bg="bg-white" class="p-4">
+        <component :is="section" :ref="section" :agent="agent" @change="onChange" />
+      </ui-widget-card>
     </div>
 
     <!-- Подвал -->
-    <div v-if="isModified && !readonly"
-         class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
-      <yo-button
-        class-list="btn-sm bg-white text-black"
-        label="Сохранить"
-        @click="update"
-      />
-      <yo-button
-        class-list="btn-sm"
-        label="Отменить"
-        @click="cancel"
-      />
+    <div
+      v-if="isModified && !readonly"
+      class="bg-white border-t border-gray-200 px-4 py-3 flex justify-end gap-2"
+    >
+      <yo-button class-list="btn-sm bg-blue-600 text-white" label="Сохранить" @click="update" />
+      <yo-button class-list="btn-sm" label="Отменить" @click="cancel" />
     </div>
   </div>
 </template>
+
 <script>
 
 import {isIp} from "@app/util/helper";

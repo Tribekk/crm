@@ -365,7 +365,7 @@ export default {
       }
 
       &.free {
-        background: rgb(var(--color-warning));
+        background: rgb(var(--color-blue-300));
         &.editable {
           background: rgba(255, 168, 58, .1);
         }

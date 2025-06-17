@@ -419,14 +419,31 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.form-control {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  color: #1a1a1a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+
+  &:focus {
+    border-color: #4caf50;
+    outline: none;
+  }
+}
+
 .pi-times {
   top: 50%;
   right: 16px;
   margin-top: -9px;
   cursor: pointer;
+  color: #999;
 
   &.disabled {
-    opacity: .5;
+    opacity: 0.5;
     cursor: default;
   }
 }
@@ -437,16 +454,18 @@ export default {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgb(var(--color-black));
-  opacity: .1;
+  background: rgba(0, 0, 0, 0.1);
   z-index: 1111;
 }
 
 .filter-content {
   position: absolute;
+  background-color: #f8f9fb;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
   max-width: calc(90vw);
   min-width: 300px;
-  width: max-content;
   z-index: 1112;
 }
 
@@ -459,11 +478,12 @@ export default {
   height: 32px;
   z-index: 10;
   border-radius: 50%;
-  transition: opacity .1s ease-out;
-  color: rgb(var(--color-white));
+  transition: opacity 0.1s ease-out;
+  color: #fff;
 
   &:hover {
-    opacity: .5;
+    opacity: 0.5;
   }
 }
+
 </style>

@@ -1,33 +1,43 @@
 <template>
-  <div>
-    <div class="flex items-center">
-      <h1>Мониторинг времени выполнения задач</h1>
-      <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
-      <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
-    </div>
-    <div class="mt-4">
-      <period-filter @change="filterChange"/>
-      <div class="flex items-center mt-4 justify-space-between">
-        <div class="flex items-center">
-          <leader-filter @change="filterChange" class="mr-1"/>
-          <manager-filter @change="filterChange" class="mr-1"/>
-          <analytic-filter @change="filterChange" class="mr-1"/>
-          <curator-filter @change="filterChange" class="mr-1"/>
-        </div>
-        <div class="w-full">
-          <search-filter @change="filterChange" class="mr-1" placeholder="фильтр по ИНН, ОГРН, наименованию компании"/>
+  <div class="page-box">
+    <div class="content-box">
+      <div class="flex items-center justify-between mb-4">
+        <h1 class="text-xl font-semibold">Мониторинг времени выполнения задач </h1>
+        <div class="flex items-center gap-2 ml-6">
+          <a :href="excel" class="yo-button yo-button-ghost text-sm"><i class="pi pi-download mr-1"></i>Excel</a>
+          <button class="yo-button yo-button-ghost text-sm" @click="print">
+            <i class="pi pi-print mr-1"></i>Печать
+          </button>
         </div>
       </div>
-      <empty-result v-if="isEmpty"/>
-      <monitoring-task-execution-time-table
-        v-else
-        :items="items"
-        :sort="sort"
-        @sort="sortChange"
-      />
+
+      <period-filter @change="filterChange" />
+
+      <div class="flex flex-wrap gap-2 mt-4">
+        <leader-filter @change="filterChange" />
+        <manager-filter @change="filterChange" />
+        <analytic-filter @change="filterChange" />
+        <curator-filter @change="filterChange" />
+        <search-filter
+          @change="filterChange"
+          placeholder="Фильтр по ИНН, ОГРН, наименованию компании"
+          class="flex-1 min-w-[300px]"
+        />
+      </div>
+
+      <div class="mt-6">
+        <empty-result v-if="isEmpty" />
+        <monitoring-task-execution-time-table
+          v-else
+          :items="items"
+          :sort="sort"
+          @sort="sortChange"
+        />
+      </div>
     </div>
   </div>
 </template>
+
 
 <script>
 

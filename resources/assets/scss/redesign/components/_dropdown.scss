@@ -1,0 +1,49 @@
+$bg-panel: #f8f9fb;
+$hover: rgba(0, 0, 0, 0.03);
+$active: #dff3e3;
+$text: #1a1a1a;
+$icon-green: #4caf50;
+
+.dropdown-panel {
+  background-color: $bg-panel;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem;
+  min-width: 240px;
+  color: $text;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  i {
+    font-size: 16px;
+    margin-right: 8px;
+    color: transparent;
+    transition: color 0.2s ease;
+  }
+
+  span {
+    flex: 1;
+    font-size: 0.95rem;
+  }
+
+  &:hover {
+    background-color: $hover;
+  }
+
+  &.active {
+    background-color: $active;
+
+    i {
+      color: $icon-green;
+    }
+  }
+}

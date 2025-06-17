@@ -4,7 +4,8 @@
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Директор
       </div>
-      <div class="col-span-1 text-gray-400">Фамилия *</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Фамилия *</div>
       <div class="col-span-2">
         <yo-input
           v-model="contact.entity.director.last_name"
@@ -13,7 +14,8 @@
           :disabled="readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Имя *</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Имя *</div>
       <div class="col-span-2">
         <yo-input
           v-model="contact.entity.director.first_name"
@@ -21,7 +23,8 @@
           :disabled="readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Отчество *</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Отчество *</div>
       <div class="col-span-2">
         <yo-input
           v-model="contact.entity.director.middle_name"
@@ -29,7 +32,8 @@
           :disabled="readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Должность *</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Должность *</div>
       <div class="col-span-2">
         <yo-input
           v-model="contact.entity.director.position"
@@ -37,7 +41,8 @@
           :disabled="readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Документ, подтверждающий полномочия</div>
+
+      <div class="col-span-1 text-gray-400 flex items-center">Документ, подтверждающий полномочия</div>
       <div class="col-span-2">
         <yo-input
           v-model="contact.entity.director.power_document"
@@ -48,6 +53,7 @@
     </div>
   </div>
 </template>
+
 <script>
 
 import {fioSplit} from "@app/util/helper";
@@ -84,3 +90,13 @@ export default {
   watch: {},
 }
 </script>
+
+<style scoped>
+::v-deep(.yo-input input) {
+  height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+}
+</style>

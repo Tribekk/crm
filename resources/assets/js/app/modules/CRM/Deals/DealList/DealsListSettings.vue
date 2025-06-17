@@ -1,61 +1,73 @@
 <template>
   <div class="relative">
     <button
-      class="btn btn-sm"
+      class="yo-button btn btn-sm"
       v-tooltip="'Настройка внешнего вида'"
       @click="isShow = !isShow"
     >
-      <i class="pi pi-ellipsis-v"/>
+      <i class="pi pi-ellipsis-v" />
     </button>
+
     <template v-if="isShow">
-      <div class="setting-content box mt-2 p-6 text-left">
-        <button class="pi pi-times pi-times-close setting-closed" v-tooltip="'Закрыть'" @click="isShow = false"/>
-        <div>
-          <div class="text-sm text-gray-400">
-            Формат списка
-          </div>
-          <div class="py-3 flex gap-2 items-center">
-            <button class="btn btn-sm" :class="{'btn-primary': viewType === 'table'}" @click="viewOnChange('table')">
-              Таблица
-            </button>
-            <button class="btn btn-sm" :class="{'btn-primary': viewType === 'kanban'}" @click="viewOnChange('kanban')">
-              Канбан
-            </button>
-          </div>
-          <div class="text-sm text-gray-400 mt-2">
-            Отображаемые данные
-          </div>
-          <div class="py-3 w-full">
-            <draggable v-model="columns" @end="columnsOnChange">
-              <transition-group class="flex gap-2 items-center flex-wrap">
-                <div v-for="(element, i) in columns" :key="element.value"
-                     class="draggable-item draggable-item-primary flex items-center gap-2">
-                  <div>{{ element.label }}</div>
-                  <i class="pi pi-times text-sm" v-tooltip="'Скрыть данные'" @click="remove(i)"></i>
-                </div>
-              </transition-group>
-            </draggable>
-          </div>
-          <div class="text-sm text-gray-400 mt-2">
-            Доступные для отображения данные
-          </div>
-          <div class="py-3 w-full flex flex-wrap items-center gap-2">
-            <div
-              v-for="(element, i) in availableColumnList"
-              :key="element.value"
-              class="draggable-item flex items-center gap-2"
-              @click="add(i)"
-            >
-              {{ element.label }}
-              <i class="pi pi-plus text-sm" v-tooltip="'Отобразить данные'"></i>
-            </div>
+      <div class="setting-content bg-white rounded-xl shadow-lg p-4 text-left">
+        <button
+          class="pi pi-times pi-times-close setting-closed"
+          v-tooltip="'Закрыть'"
+          @click="isShow = false"
+        />
+        <div class="text-sm text-muted font-medium mb-2">Формат списка</div>
+        <div class="py-3 flex gap-2 items-center">
+          <button
+            class="yo-button btn btn-sm"
+            :class="{ 'btn-primary': viewType === 'table' }"
+            @click="viewOnChange('table')"
+          >
+            Таблица
+          </button>
+          <button
+            class="yo-button btn btn-sm"
+            :class="{ 'btn-primary': viewType === 'kanban' }"
+            @click="viewOnChange('kanban')"
+          >
+            Канбан
+          </button>
+        </div>
+
+        <div class="text-sm text-muted font-medium mt-4">Отображаемые данные</div>
+        <div class="py-3 w-full">
+          <draggable v-model="columns" @end="columnsOnChange">
+            <transition-group class="flex flex-wrap gap-2 items-center">
+              <div
+                v-for="(element, i) in columns"
+                :key="element.value"
+                class="draggable-item draggable-item-primary flex items-center gap-2 px-3 py-1 rounded bg-blue-soft text-main text-sm"
+              >
+                <span>{{ element.label }}</span>
+                <i class="pi pi-times cursor-pointer text-xs" @click="remove(i)" v-tooltip="'Скрыть данные'"></i>
+              </div>
+            </transition-group>
+          </draggable>
+        </div>
+
+        <div class="text-sm text-muted font-medium mt-4">Доступные для отображения данные</div>
+        <div class="py-3 w-full flex flex-wrap items-center gap-2">
+          <div
+            v-for="(element, i) in availableColumnList"
+            :key="element.value"
+            class="draggable-item cursor-pointer px-3 py-1 rounded bg-green-soft text-main text-sm flex items-center gap-2"
+            @click="add(i)"
+          >
+            {{ element.label }}
+            <i class="pi pi-plus text-xs" v-tooltip="'Отобразить данные'"></i>
           </div>
         </div>
       </div>
+
       <div class="setting-wrapper" @click="isShow = false"></div>
     </template>
   </div>
 </template>
+
 <script>
 
 import DealsFilterSection from "@app/modules/CRM/Deals/DealList/DealsFilterSection.vue";
@@ -213,6 +225,9 @@ export default {
 </script>
 
 <style scoped lang="scss">
+@import "@/scss/redesign/variables";
+@import "@/scss/redesign/components/dropdown";
+
 .pi-times-close {
   top: 50%;
   right: 16px;
@@ -237,8 +252,10 @@ export default {
 }
 
 .setting-content {
-  position: absolute;
-  right: 0;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   max-width: calc(70vw);
   min-width: 300px;
   width: max-content;
@@ -261,4 +278,24 @@ export default {
     opacity: .5;
   }
 }
+
+.text-muted {
+  color: $text-muted !important;
+}
+
+.draggable-item {
+  font-family: $font-main;
+  font-weight: 500;
+  transition: background 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+
+  i {
+    color: #999;
+  }
+}
+
 </style>

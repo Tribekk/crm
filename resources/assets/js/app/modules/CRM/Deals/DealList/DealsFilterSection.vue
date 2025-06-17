@@ -1,7 +1,11 @@
 <template>
-  <div>
-    <div class="text-sm text-gray-400">{{ title }}</div>
-    <div class="mt-2" v-for="(item) in filter">
+  <div class="deals-filter-section">
+    <div class="section-title">{{ title }}</div>
+    <div
+      class="section-field"
+      v-for="(item) in filter"
+      :key="item.label"
+    >
       <template v-if="item.type === 'MultiSelect'">
         <multi-select
           v-if="item.options.length > 0"
@@ -37,7 +41,7 @@
         v-model="item.value"
         :disabled="loading"
         autocomplete="off"
-        class="form-control form-control-sm w-full"
+        class="form-control w-full"
         :placeholder="item.label"
         type="text"
         @input="filterOnChange"
@@ -52,6 +56,7 @@
     </div>
   </div>
 </template>
+
 <script>
 
 import DateRange from "@app/components/_ui/DateRange.vue";
@@ -82,3 +87,43 @@ export default {
   },
 }
 </script>
+
+<style scoped lang="scss">
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-gray-400 {
+  color: #999;
+}
+
+.deals-filter-section {
+  margin-bottom: 1.5rem;
+
+  .section-title {
+    font-size: 0.875rem;
+    color: #999;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-field + .section-field {
+    margin-top: 1rem;
+  }
+
+  .form-control {
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    padding: 0.5rem 1rem;
+    color: #1a1a1a;
+    font-family: 'Inter', sans-serif;
+
+    &:focus {
+      border-color: #4caf50;
+      outline: none;
+    }
+  }
+}
+
+</style>

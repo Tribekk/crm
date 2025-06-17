@@ -1,11 +1,9 @@
 <template>
-  <div class="flex items-end">
-    <slot>
-      <label v-if="labelFrom" class="mr-2" v-html="labelFrom"></label>
-    </slot>
+  <div class="date-range-wrapper">
+    <label v-if="labelFrom" class="label" v-html="labelFrom" />
     <yo-date-picker
       v-model="from"
-      :customClass="{'_error' : this.hasErrors, '_md_small': true}"
+      :customClass="{'_error': hasErrors, '_md_small': true}"
       :disabled="disabled"
       :format="format"
       :placeholder="finalPlaceholder"
@@ -14,12 +12,10 @@
       @blur="() => $emit('blur')"
       @focus="() => $emit('focus')"
     />
-    <slot>
-      <label v-if="labelTo" class="mx-2" v-html="labelTo"></label>
-    </slot>
+    <label v-if="labelTo" class="label" v-html="labelTo" />
     <yo-date-picker
       v-model="to"
-      :customClass="{'_error' : this.hasErrors, '_md_small': true}"
+      :customClass="{'_error': hasErrors, '_md_small': true}"
       :disabled="disabled"
       :format="format"
       :placeholder="finalPlaceholder"
@@ -30,6 +26,7 @@
     />
   </div>
 </template>
+
 
 <script>
 import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
@@ -106,3 +103,24 @@ export default {
   }
 }
 </script>
+
+<style scoped lang="scss">
+.date-range-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.label {
+  font-size: 0.875rem;
+  color: #666;
+  margin-bottom: 2px;
+}
+
+::v-deep(.yo-date-picker._md_small) {
+  min-height: 32px;
+  font-size: 0.875rem;
+  border-radius: 8px;
+}
+</style>

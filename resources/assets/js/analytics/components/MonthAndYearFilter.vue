@@ -1,21 +1,24 @@
 <template>
   <div>
     <div class="flex items-center justify-end no-print">
-      <yo-select v-model="filter.year" :list="years" @change="changeYear"/>
+      <yo-select v-model="filter.year" :list="years" @change="changeYear" />
     </div>
-    <div class="flex items-center justify-end gap-1 mt-2 no-print">
+    <div class="flex items-center justify-end flex-wrap gap-1 mt-2 no-print">
       <button
         v-for="month in months"
         :key="month.id"
-        :class="{'btn-primary': month.id === filter.month }"
-        class="btn btn-sm"
         @click="changeMonth(month.id)"
+        :class="[
+          'btn-nude',
+          { 'btn-nude-active': month.id === filter.month }
+        ]"
       >
         {{ month.title }}
       </button>
     </div>
   </div>
 </template>
+
 
 <script>
 
@@ -76,3 +79,26 @@ export default {
   },
 }
 </script>
+
+<style lang="scss" scoped>
+.btn-nude {
+  padding: 0.25rem 0.75rem;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #999;
+  background-color: #fdfdfd;
+  border: 1px solid #ccc;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-nude:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+.btn-nude-active {
+  background-color: #dff3e3;
+  color: #1a1a1a;
+  border-color: #bfe3cd;
+}
+</style>

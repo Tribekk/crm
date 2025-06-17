@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400">ИНН</div>
+      <div class="col-span-1 text-gray-400 flex items-center">ИНН</div>
       <div class="col-span-2">
         <inn-search
           ref="innSearch"
@@ -10,19 +10,19 @@
           :disabled="!isNewContact || readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
+      <div class="col-span-1 text-gray-400 flex items-center">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
       <div class="col-span-2">
         <yo-input v-model="contact.entity.ogrn" />
       </div>
-      <div v-if="!isIP" class="col-span-1 text-gray-400">КПП</div>
+      <div v-if="!isIP" class="col-span-1 text-gray-400 flex items-center">КПП</div>
       <div v-if="!isIP" class="col-span-2">
         <yo-input v-model="contact.entity.kpp" />
       </div>
-      <div class="col-span-1 text-gray-400">Наименование компании</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Наименование компании</div>
       <div class="col-span-2">
         <yo-input v-model="contact.entity.short_name" />
       </div>
-      <div class="col-span-1 text-gray-400">ФИО</div>
+      <div class="col-span-1 text-gray-400 flex items-center">ФИО</div>
       <div class="col-span-2">
         <input
           v-model="contact.fio"
@@ -32,7 +32,7 @@
           :disabled="readonly"
         >
       </div>
-      <div class="col-span-1 text-gray-400">Телефон</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Телефон</div>
       <div class="col-span-2">
         <phone-input
           v-model="contact.phone"
@@ -41,7 +41,7 @@
           :disabled="readonly"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Email</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Email</div>
       <div class="col-span-2">
         <input
           v-model="contact.email"
@@ -51,7 +51,7 @@
           :disabled="readonly"
         >
       </div>
-      <div class="col-span-1 text-gray-400">Должность</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Должность</div>
       <div class="col-span-2">
         <input
           v-model="contact.position"
@@ -61,7 +61,7 @@
           :disabled="readonly"
         >
       </div>
-      <div class="col-span-1 text-gray-400">Адрес</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Адрес</div>
       <div class="col-span-2">
         <input
           v-model="contact.person.address"
@@ -71,7 +71,7 @@
           :disabled="readonly"
         >
       </div>
-      <div class="col-span-1 text-gray-400">Дата рождения</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Дата рождения</div>
       <div class="col-span-2">
         <yo-date-picker
           v-model="contact.person.birth_date"
@@ -174,3 +174,51 @@ export default {
   watch: {},
 }
 </script>
+
+<style scoped>
+/* Общие стили для инпутов внутри компонента */
+input.form-control,
+.phone-input input,
+yo-input ::v-deep input,
+inn-search ::v-deep input {
+  height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  /* margin-left: 0.5rem; */
+  box-sizing: border-box;
+}
+
+::v-deep(.datepicker__input) {
+  height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  /* margin-left: 0.5rem; */
+  box-sizing: border-box;
+}
+
+.inn-search ::v-deep input {
+  height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  /* margin-left: 0.5rem; */
+  box-sizing: border-box;
+}
+
+/* Стили для всех полей */
+
+input.form-control,
+::v-deep(.yo-input input),
+::v-deep(.yo-date-picker input),
+::v-deep(.inn-search input),
+::v-deep(.phone-input input) {
+  height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+}
+
+</style>

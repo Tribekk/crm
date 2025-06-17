@@ -1,26 +1,35 @@
 <template>
-  <div>
-    <div class="flex items-center">
-      <h1>Еженедельный отчет по выручке</h1>
-      <a :href="excel" class="btn btn-sm ml-4"><i class="pi pi-download mr-2"></i>Excel</a>
-      <button class="btn btn-sm ml-2" @click="print"><i class="pi pi-print mr-2"></i>Печать</button>
-    </div>
-    <div class="mt-4">
-      <div>
-        <month-and-year-filter @change="filterChange"/>
+  <div class="page-box">
+    <div class="content-box">
+      <div class="flex items-center justify-between mb-4">
+        <h1 class="text-xl font-semibold">Еженедельный отчет по выручке</h1>
+        <div class="flex items-center gap-2 ml-6">
+          <a :href="excel" class="yo-button yo-button-ghost text-sm">
+            <i class="pi pi-download mr-1" /> Excel
+          </a>
+          <button @click="print" class="yo-button yo-button-ghost text-sm">
+            <i class="pi pi-print mr-1" /> Печать
+          </button>
+        </div>
       </div>
-      <empty-result v-if="isEmpty" />
-      <revenue-table
-        v-else
-        :items="items"
-        :from="from"
-        :to="to"
-        :sort="sort"
-        @sort="sortChange"
-      />
+
+      <month-and-year-filter @change="filterChange" />
+
+      <div class="mt-6">
+        <empty-result v-if="isEmpty" />
+        <revenue-table
+          v-else
+          :items="items"
+          :from="from"
+          :to="to"
+          :sort="sort"
+          @sort="sortChange"
+        />
+      </div>
     </div>
   </div>
 </template>
+
 
 <script>
 

@@ -1,117 +1,125 @@
-.app-menu {
-  overflow: visible;
-  box-shadow: none;
-  position: relative;
-  flex: 0 1 260px;
-  min-width: 260px;
-  margin-right: 1rem;
+$green-soft: #dff3e3;
+$text-muted: #bbb;
 
-  &__navigation-block {
-    background: rgb(var(--color-white));
-    border-radius: 8px;
-    box-shadow: rgba(38, 38, 38, 0.04) 0 1px 2px, rgba(38, 38, 38, 0.16) 0 8px 16px;
+.sidebar {
+  width: 260px;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background-color: #2d2f36;
+  color: white;
+  box-shadow: 4px 0 8px rgba(0, 0, 0, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+.search-global {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: white;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.menu-group-title {
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+  padding: 6px 12px;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: $text-muted;
+  letter-spacing: 0.5px;
+}
+
+.nav-item,
+.nav-subitem {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+  color: white;
+
+  i {
+    font-size: 18px;
+    margin-right: 10px;
+    color: #ccc;
   }
 
-  &__navigation-list {
-    list-style: none;
-
-    &-item {
-      border-bottom: 1px solid rgb(var(--color-gray-100));
-
-      &-button {
-        background: none;
-        flex: 1 1 auto;
-        cursor: pointer;
-        text-decoration: none;
-        width: 100%;
-
-        &:hover {
-          background: rgb(var(--color-gray-50));
-        }
-
-        &__title {
-          font-size: 14px;
-          line-height: 1;
-          text-align: left;
-          font-weight: 600;
-          text-decoration: none;
-          color: rgb(var(--color-gray-900));
-        }
-
-        &-action {
-          margin: 0;
-          padding: 8px 0 8px 8px;
-        }
-      }
-    }
-  }
-
-  .sub-menu {
-    &__item {
-      border-bottom: 1px solid rgb(var(--color-gray-100));
-
-      &:last-child {
-        border: none;
-      }
-
-      &__button {
-        background: none;
-        flex: 1 1 auto;
-        cursor: pointer;
-        text-decoration: none;
-
-        &:hover {
-          background: rgb(var(--color-gray-50));
-        }
-
-        &__title {
-          font-size: 14px;
-          line-height: 1;
-          text-align: left;
-          text-decoration: none;
-          color: rgb(38, 38, 38);
-        }
-      }
-    }
-  }
-
-  .badge {
-    &.badge-circle {
-      width: 16px;
-      height: 16px;
-      font-size: 10px;
-      padding: 0;
-      line-height: 1.5;
-    }
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1359.98px), (min-width: 1360px) {
-  .app-menu {
-    z-index: 5;
+.nav-subitem {
+  margin-left: 12px;
+  gap: 8px;
+
+  i {
+    color: #ccc;
   }
+}
+
+.nav-subitem-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.2rem;
+}
+
+.router-link-exact-active.nav-item {
+  background-color: $green-soft;
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+
+  i {
+    color: #000;
+  }
+}
+
+.badge {
+  margin-left: auto;
+  background-color: #4caf50;
+  color: white;
+  font-size: 0.7rem;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 999px;
 }
 
 @media (max-width: 1023.98px) {
-  .app-menu {
-    display: none;
-  }
-  .open-menu .app-menu {
-    display: block;
-    position: absolute;
-    background-color: white;
-    top: 50px;
+  .sidebar {
+    position: fixed;
+    top: 0;
     left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 999;
-    margin: 0;
-    padding: 1rem;
-    overflow: auto;
+    height: 100vh;
+    width: 100%;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    border-radius: 0; // убираем скругления
+  }
 
-    .app-menu__navigation-block {
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-    }
+  .sidebar.mobile-open {
+    transform: translateX(0);
   }
 }

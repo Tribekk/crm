@@ -1,29 +1,28 @@
 <template>
-  <div class="flex leads-column mt-4">
-    <div :class="`leads-column-head__${value.state.color}`" class="leads-column-head">
-      {{ value.state.title }}
-      <div class="text-gray-500 font-light text-sm">
+  <div class="flex flex-col gap-2 w-72 min-w-72 mt-4">
+    <div :class="['kanban-head', `kanban-head--${value.state.color}`]">
+      <div class="font-medium">{{ value.state.title }}</div>
+      <div class="text-muted text-sm font-light">
         {{ priceFilter(value.stat.count) }} сделок на {{ priceFilter(value.stat.budgetCompany) }}
       </div>
     </div>
+
     <div
       v-for="(deal, key) in value.deals"
       :key="key"
-      class="box deal-box p-3 mb-2 text-sm"
+      class="kanban-card p-3 mb-2 text-sm"
       @click="openDeal(deal)"
     >
-      <div class="mt-2 flex items-center gap-1" v-for="column in columns">
-        <small v-if="column.style?.showLabel ?? true" class="text-gray-400">
-          {{ column.label }}
-        </small>
+      <div class="flex flex-col gap-1 mt-1" v-for="column in columns">
+        <small v-if="column.style?.showLabel ?? true" class="text-muted">{{ column.label }}</small>
         <small :class="column.style?.class ?? ''">
-          <span v-if="!!column.map" v-html="column.map(deal)"/>
-          <span v-else></span>
+          <span v-if="!!column.map" v-html="column.map(deal)" />
         </small>
       </div>
     </div>
   </div>
 </template>
+
 <script>
 
 import {mapGetters} from "vuex";
@@ -92,82 +91,69 @@ export default {
 </script>
 
 <style lang="scss">
-.leads-column {
+.text-muted {
+  color: #999;
+}
+
+.kanban-head {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 18rem;
-  min-width: 18rem;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #ccc;
+  font-size: 1rem;
 
-  .leads-column-head {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 50px;
-
-    &__blue {
-      border-bottom: 2px solid #00b2ff;
-    }
-
-    &__green {
-      border-bottom: 2px solid green;
-    }
-
-    &__red {
-      border-bottom: 2px solid #ff0c0c;
-    }
-
-    &__yellow {
-      border-bottom: 2px solid #ffd91b;
-    }
-
-    &__yellow-light {
-      border-bottom: 2px solid rgba(255, 217, 27, 0.4);
-    }
-
-    &__pink {
-      border-bottom: 2px solid #f5dcd8;
-    }
-
-    &__purple {
-      border-bottom: 2px solid #e3b9ec;
-    }
-
-    &__purple-light {
-      border-bottom: 2px solid #d6d4f0;
-    }
-
-    &__orange {
-      border-bottom: 2px solid #f0b0b0;
-    }
-
-    &__gray {
-      border-bottom: 2px solid #bfbfbf;
-    }
+  &--blue {
+    border-color: #00b2ff;
   }
-
-  .leads-column-head-description {
-    text-align: center;
-    font-weight: 300;
-    color: rgb(var(--color-gray-500));
-    min-height: 60px;
+  &--green {
+    border-color: green;
+  }
+  &--red {
+    border-color: #ff0c0c;
+  }
+  &--yellow {
+    border-color: #ffd91b;
+  }
+  &--yellow-light {
+    border-color: rgba(255, 217, 27, 0.4);
+  }
+  &--pink {
+    border-color: #f5dcd8;
+  }
+  &--purple {
+    border-color: #e3b9ec;
+  }
+  &--purple-light {
+    border-color: #d6d4f0;
+  }
+  &--orange {
+    border-color: #f0b0b0;
+  }
+  &--gray {
+    border-color: #bfbfbf;
   }
 }
 
-.deal-box {
-  transition: all .1s ease-in-out;
+.kanban-card {
+  background-color: #fff;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  transition: all 0.1s ease-in-out;
   cursor: pointer;
+
   &:hover {
-    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   }
 }
 
 @media (max-width: 480px) {
-  .leads-column {
-    width: 100%;
-    min-width: 100%;
+  .w-72,
+  .min-w-72 {
+    width: 100% !important;
+    min-width: 100% !important;
   }
 }
-
 </style>
+

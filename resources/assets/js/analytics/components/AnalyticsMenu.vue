@@ -8,8 +8,7 @@
         v-for="item in items"
         v-if="(item.isShow ?? true) === true"
         @click.prevent="go(item.name)"
-        :class="{'btn-primary': isCurrent(item.name), 'btn-outline-secondary': !isCurrent(item.name)}"
-        class="btn btn-sm m-1 "
+        :class="['yo-button-tab', { 'is-active': isCurrent(item.name) }]"
       >
         {{ item.title }}
       </button>
@@ -40,3 +39,27 @@ export default {
   },
 }
 </script>
+
+<style scoped lang="scss">
+@import "@/scss/redesign/theme";
+.yo-button-tab {
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  background-color: $gray-soft;
+  color: $text-main;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: darken($gray-soft, 5%);
+  }
+
+  &.is-active {
+    background-color: $blue-soft;
+    font-weight: 600;
+  }
+}
+
+
+</style>

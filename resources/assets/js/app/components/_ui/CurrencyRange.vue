@@ -1,11 +1,11 @@
 <template>
-  <div class="flex items-end" :class="customClass">
+  <div class="currency-range">
     <slot>
-      <label v-if="labelFrom" class="mr-2" v-html="labelFrom"></label>
+      <label v-if="labelFrom" v-html="labelFrom"></label>
     </slot>
     <yo-currency-input
       v-model="from"
-      :customClass="{'_error' : this.hasErrors, '_md_small': true}"
+      :customClass="{'_error' : hasErrors, '_md_small': true}"
       :disabled="disabled"
       :placeholder="finalPlaceholder"
       v-bind="$attrs"
@@ -13,11 +13,11 @@
       @focus="() => $emit('focus')"
     />
     <slot>
-      <label v-if="labelTo" class="mx-2" v-html="labelTo"></label>
+      <label v-if="labelTo" v-html="labelTo"></label>
     </slot>
     <yo-currency-input
       v-model="to"
-      :customClass="{'_error' : this.hasErrors, '_md_small': true}"
+      :customClass="{'_error' : hasErrors, '_md_small': true}"
       :disabled="disabled"
       :placeholder="finalPlaceholder"
       v-bind="$attrs"
@@ -26,6 +26,7 @@
     />
   </div>
 </template>
+
 
 <script>
 import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
@@ -92,3 +93,21 @@ export default {
   }
 }
 </script>
+
+<style scoped lang="scss">
+.currency-range {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+
+  label {
+    font-size: 0.875rem;
+    color: #999;
+    margin-bottom: 0.25rem;
+  }
+
+  .yo-currency-input {
+    flex: 1;
+  }
+}
+</style>

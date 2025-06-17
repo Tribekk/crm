@@ -1,6 +1,6 @@
 <template>
   <div>
-    <line-loader v-if="loading"/>
+    <line-loader v-if="loading" />
     <template v-else>
       <div v-if="isEmpty" class="alert alert-secondary">
         Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
@@ -16,14 +16,16 @@
           @click="$emit('clear')"
         />
       </div>
+
       <template v-else>
         <div class="overflow-x-auto px-2">
           <!-- Статистика -->
-          <div class="text-right text-gray-400">
+          <div class="text-right text-muted mb-2">
             {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.budgetCompany) }}
           </div>
+
           <!-- Канбан -->
-          <div class="flex gap-8 scroll-top">
+          <div class="flex gap-4 md:gap-6 xl:gap-8 scroll-top overflow-x-auto pb-2">
             <deals-kanban-column
               v-for="dealsByState in deals"
               :key="dealsByState.state.id"
@@ -38,6 +40,7 @@
     </template>
   </div>
 </template>
+
 <script>
 
 import CrmService from "@/js/api/CRM/CrmService";
@@ -151,45 +154,27 @@ export default {
 </script>
 
 <style lang="scss">
-.deal-state {
-  &__blue {
-    color: #00b2ff;
+.text-muted {
+  color: #999;
+}
+
+.scroll-top {
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+  overflow-x: auto;
+
+  &::-webkit-scrollbar {
+    height: 6px;
   }
 
-  &__green {
-    color: green;
+  &::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 8px;
   }
 
-  &__red {
-    color: #ff0c0c;
-  }
-
-  &__yellow {
-    color: #ffd400;
-  }
-
-  &__yellow-light {
-    color: rgba(161, 136, 11, 0.4);
-  }
-
-  &__pink {
-    color: #ff3ac7;
-  }
-
-  &__purple {
-    color: #d200ff;
-  }
-
-  &__purple-light {
-    color: #e982ff;
-  }
-
-  &__orange {
-    color: #fda600;
-  }
-
-  &__gray {
-    color: #939393;
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
   }
 }
 </style>
+

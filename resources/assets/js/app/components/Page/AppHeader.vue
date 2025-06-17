@@ -4,17 +4,22 @@
       <div class="app-header-block">
         <div class="app-header-content">
           <div class="top-navbar-burger p-5 mr-4">
-            <div id="burger-menu" @click="toggleMenu" v-tooltip="'Открыть меню'">
+            <div
+              id="burger-menu"
+              :class="{ open: isMenuOpen }"
+              @click="$emit('toggle-menu')"
+              v-tooltip="'Открыть меню'"
+            >
               <i class="pi pi-ellipsis-v" />
             </div>
           </div>
           <a id="link-main" class="app-header__logo" href="/app" title="Главная страница">
-            <img alt="" src="@/images/logo/logo.png"/>
+            <img alt="" src="@/images/logo/logo.png" />
           </a>
-          <div class="ml-auto user-logo mr-2 ml-4 pointer" style="margin-left: auto">
+          <div class="ml-auto user-logo mr-2 ml-4 pointer">
             <router-link :to="{ name: 'setting-index' }">
-              <img v-if="logo" :src="logo" alt=""/>
-              <img v-else alt="" src="@/images/agent/default.png"/>
+              <img v-if="logo" :src="logo" alt="" />
+              <img v-else alt="" src="@/images/agent/default.png" />
             </router-link>
           </div>
           <div class="pointer">
@@ -23,16 +28,15 @@
             </router-link>
           </div>
           <div class="ml-2">
-            <user-notification/>
+            <user-notification />
           </div>
           <button
             v-tooltip="'Выйти из системы'"
             class="ml-6 cursor-pointer mr-4"
             @click="logout()"
           >
-            <i class="pi pi-sign-out"/>
+            <i class="pi pi-sign-out" />
           </button>
-
         </div>
       </div>
     </div>
@@ -40,18 +44,23 @@
 </template>
 
 <script>
-
 import AuthorizationService from "@/js/api/Base/AuthorizationService";
 import UserNotification from "@app/components/Business/Notification/UserNotification.vue";
 
 export default {
   name: "Header",
-  components: {UserNotification},
+  components: { UserNotification },
+  props: {
+    isMenuOpen: {
+      type: Boolean,
+      default: false
+    }
+  },
   data() {
     return {
       searchQuery: null,
       logo: null,
-    }
+    };
   },
   created() {
     this.logo = this.$store.getters["user/logo"] ?? null;
@@ -62,26 +71,13 @@ export default {
     },
   },
   methods: {
-    openMenu() {
-      document.body.classList.add('open-menu');
-    },
-    closeMenu() {
-      document.body.classList.remove('open-menu');
-    },
-    toggleMenu() {
-      if (document.body.classList.contains('open-menu')) {
-        this.closeMenu();
-        return;
-      }
-      this.openMenu();
-    },
     logout() {
       AuthorizationService.logout().then(() => {
-        window.location.href = '/'
+        window.location.href = '/';
       });
     },
   }
-}
+};
 </script>
 
 <style lang="scss" scoped>
@@ -93,7 +89,7 @@ export default {
   &-block {
     min-height: 50px;
     background-color: #fff;
-    border-bottom: 1px solid rgba(38, 38, 38, .08);
+    border-bottom: 1px solid rgba(38, 38, 38, 0.08);
     margin-bottom: -50px;
   }
 
@@ -107,21 +103,6 @@ export default {
     display: flex;
     align-items: center;
     margin-left: 20px;
-
-    .brand-name {
-      font-size: 30px;
-      margin-left: 10px;
-
-      &__first {
-        font-weight: 900;
-        color: rgb(var(--color-primary))
-      }
-
-      &__second {
-        font-weight: 200;
-        color: rgb(var(--color-black))
-      }
-    }
 
     img {
       width: auto;
@@ -142,104 +123,35 @@ export default {
   }
 }
 
-@media (min-width: 736px) {
-  .app-header {
-
-    &__logo {
-      display: flex;
-      align-items: center;
-      margin-left: 0;
-    }
-  }
-}
-
-@media (min-width: 736px) and (max-width: 1359.98px) {
-}
-
-@media (min-width: 1360px) {
-  .app-header-content {
-    max-width: 95%;
-    width: 95%;
-    margin: 0 auto;
-  }
-}
-
-@media (min-width: 1024px) and (max-width: 1359.98px) {
-  .app-header-content {
-    max-width: 90%;
-    width: 90%;
-    /*max-width: 960px;
-    width: 960px;*/
-    margin: 0 auto;
-  }
-}
-
 .top-navbar-burger {
-  color: var(--color-white);
   width: 50px;
   height: 50px;
   display: none;
 }
 
 @media (max-width: 1023.98px) {
-
   .top-navbar-burger {
     display: block;
   }
 
   #burger-menu {
     display: flex;
+    align-items: center;
+    justify-content: center;
     width: 30px;
     height: 20px;
     position: relative;
-    transform: rotate(0deg);
-    transition: .5s ease-in-out;
     cursor: pointer;
+    transition: transform 0.3s ease;
 
-    span {
-      display: block;
-      position: absolute;
-      height: 3px;
-      width: 100%;
-      background: rgb(var(--color-black));
-      border-radius: 4px;
-      opacity: 1;
-      left: 0;
-      transform: rotate(0deg);
-      transition: .25s ease-in-out;
-
-      &:nth-child(1) {
-        top: 0;
-      }
-
-      &:nth-child(2) {
-        top: 10px;
-      }
-
-      &:nth-child(3) {
-        top: 20px;
-      }
-    }
-  }
-}
-
-.open-menu {
-  #burger-menu {
-    span:nth-child(1) {
-      top: 10px;
-      transform: rotate(135deg);
+    i {
+      font-size: 18px;
+      color: rgb(var(--color-black));
     }
 
-    span:nth-child(2) {
-      opacity: 0;
-      left: -60px;
-    }
-
-    span:nth-child(3) {
-      top: 10px;
-      transform: rotate(-135deg);
+    &.open i {
+      transform: rotate(90deg);
     }
   }
 }
 </style>
-

@@ -7,7 +7,7 @@ return [
     'deal.delete' => 'Удаление сделок',
     'deal.write.commission.budget' => 'Редактирование поля "Ананас"',
     'deal.write.commission.budgetPaidFor' => 'Редактирование поля "Дата оплаты ананаса"',
-    'deal.write.paid_for' => 'Редактирование поля: дата оплаты',
+    'deal.write.paid_for' => 'Редактирование поля "Дата оплаты"',
     'deal.limit.my' => 'Доступ только к своим сделкам',
     'deal.limit.department' => 'Доступ к сделкам своего подразделения',
     'deal.limit.task' => 'Доступ к сделкам, для которых мне назначена задача',

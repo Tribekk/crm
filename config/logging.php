@@ -159,6 +159,14 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'sipuni' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/sipuni.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => 7,
+            'replace_placeholders' => true,
+        ],
+
         'amo-webhook' => [
             'driver' => 'daily',
             'path' => storage_path('logs/amo-webhook.log'),

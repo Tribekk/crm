@@ -52,6 +52,7 @@ export default {
           }
         }
         // const notification = (new Notification("Привет от Vue.js!", {
+        //   icon: "/images/logo/logo.png",
         //   body: "Это тестовое уведомление без сервера",
         //   requireInteraction: true
         // }));

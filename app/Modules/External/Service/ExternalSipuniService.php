@@ -1,0 +1,296 @@
+<?php
+
+namespace App\Modules\External\Service;
+
+use App\Enums\Sipuni\SipuniEventEnum;
+use App\Models\User;
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmDealSipuni;
+use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
+use App\Modules\External\Dto\SipuniEventDto;
+use App\Source\Telegram\TelegramSource;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Log;
+use Modules\Sipuni\Source\Dto\SipuniExportDto;
+use Modules\Sipuni\Source\SipuniSource;
+use Opekunov\Centrifugo\Centrifugo;
+use Opekunov\Centrifugo\Exceptions\CentrifugoConnectionException;
+use Opekunov\Centrifugo\Exceptions\CentrifugoException;
+
+readonly class ExternalSipuniService
+{
+    public function __construct(private DealRepository $dealRepository)
+    {
+    }
+
+    /**
+     * @param SipuniEventDto $dto
+     *
+     * @return void
+     */
+    public function event(SipuniEventDto $dto): void
+    {
+        if (empty($dto->srcNum)) {
+            return;
+        }
+
+        if ($dto->event === SipuniEventEnum::CALL) {
+            $this->call($dto);
+        }
+
+        if ($dto->event === SipuniEventEnum::ANSWER) {
+            $this->answer($dto);
+        }
+
+        if ($dto->event === SipuniEventEnum::HANG_UP) {
+            $this->hangUp($dto);
+        }
+    }
+
+    /**
+     * Обработка входящего звонка
+     *
+     * @param SipuniEventDto $dto
+     *
+     * @return void
+     */
+    private function call(SipuniEventDto $dto): void
+    {
+        $debug = "[SIPUNI] ID = {$dto->callId}: {$dto->srcNum}" . PHP_EOL;
+        $debug .= "- входящий звонок" . PHP_EOL;
+
+        if (empty($dto->shortDstNum) || $dto->shortDstNum === 'Envybox__id103727') {
+            $debug .= "- не определен shortDstNum" . PHP_EOL;
+            $this->log($debug);
+            return;
+        }
+
+        /** @var User $user */
+        $user = User::where('sipuni_short_number', $dto->shortDstNum)->first();
+        if (!$user) {
+            $debug .= "- пользователь с shortDstNum = {$dto->shortDstNum} не найден" . PHP_EOL;
+            $this->log($debug);
+            return;
+        }
+
+        $deals = $this->getDeals($dto);
+        if (empty($deals)) {
+            $debug .= "- не нашли сделки созданные с " . $dto->timestamp->clone()->format('d.m.Y H:i:s') . " с номером телефона клиента {$dto->srcNum}" . PHP_EOL;
+            $this->log($debug);
+            return;
+        }
+
+        try {
+            $centrifugo = new Centrifugo();
+            $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'notificationSipuniCall']);
+            $debug .= "- пользователю \"{$user->fio}\" отправлено уведомление" . PHP_EOL;
+        } catch (CentrifugoConnectionException|CentrifugoException $e) {
+            Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
+                'error' => $e->getMessage()
+            ]);
+            $debug .= "- пользователю \"{$user->fio}\" уведомление не отправлено" . PHP_EOL;
+        }
+
+        $users = Cache::get("SIPUNI.EVENT.CALL:{$dto->callId}.USERS", []);
+        $users[] = $user->id;
+        Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}.USERS", $users);
+        $debug .= "- уведомление отображено пользователям: " . implode(';', $users) . PHP_EOL;
+
+        $this->log($debug);
+    }
+
+    /**
+     * Обработка на взятие трубки
+     *
+     * @param SipuniEventDto $dto
+     *
+     * @return void
+     */
+    private function answer(SipuniEventDto $dto): void
+    {
+        $debug = "[SIPUNI] ID = {$dto->callId}: {$dto->srcNum}" . PHP_EOL;
+        $debug .= "- ответ на вызов" . PHP_EOL;
+
+        if (empty($dto->shortDstNum) || $dto->shortDstNum === 'Envybox__id103727') {
+            $debug .= "- не определен shortDstNum" . PHP_EOL;
+            $this->log($debug);
+            return;
+        }
+
+        $users = Cache::get("SIPUNI.EVENT.CALL:{$dto->callId}.USERS", []);
+        $debug .= "- удаляем уведомление для пользователей: " . implode(";", $users) . PHP_EOL;
+        $centrifugo = new Centrifugo();
+        foreach ($users as $user) {
+            try {
+                $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'notificationSipuniCallCancel']);
+                $debug .= "    - \"{$user->fio}\" удалили" . PHP_EOL;
+            } catch (CentrifugoConnectionException|CentrifugoException $e) {
+                Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
+                    'error' => $e->getMessage()
+                ]);
+                $debug .= "    - \"{$user->id}\" не удалили" . PHP_EOL;
+            }
+        }
+        Cache::forget("SIPUNI.EVENT.CALL:{$dto->callId}.USERS");
+
+        /** @var User $user */
+        $user = User::where('sipuni_short_number', $dto->shortDstNum)->first();
+        if (!$user) {
+            $debug .= "- пользователь с shortDstNum = {$dto->shortDstNum} не найден" . PHP_EOL;
+            $this->log($debug);
+            return;
+        }
+        $debug .= "- пользователь с shortDstNum = {$dto->shortDstNum} найден: {$user->fio}" . PHP_EOL;
+
+        // Ищем сделки, куда добавить звонок
+        $deals = $this->getDeals($dto);
+        if (empty($deals)) {
+            $debug .= "- не нашли сделки созданные с " . $dto->timestamp->clone()->format('d.m.Y H:i:s') . " с номером телефона клиента {$dto->srcNum}" . PHP_EOL;
+            $this->log($debug);
+            return;
+        }
+
+        foreach ($deals as $item) {
+            /** @var CrmDeal $deal */
+            $deal = CrmDeal::find($item->id);
+            $deal->responsible_user_id = $user->id;
+            $deal->manager_user_id = $user->id;
+            $deal->save();
+            $debug .= "    - изменили менеджера для сделки {$deal->id}" . PHP_EOL;
+
+            try {
+                $centrifugo->publish("fkc:user-{$user->id}", [
+                    'action' => 'notificationSipuniAnswer',
+                    'id' => $deal->id
+                ]);
+                $debug .= "    - ссылка на сделку {$deal->id} отправлена" . PHP_EOL;
+            } catch (CentrifugoConnectionException|CentrifugoException $e) {
+                Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
+                    'error' => $e->getMessage()
+                ]);
+                $debug .= "    - ссылка на сделку {$deal->id} не отправлена" . PHP_EOL;
+            }
+        }
+
+        $this->log($debug);
+    }
+
+    /**
+     * Положили трубку
+     *
+     * @param SipuniEventDto $dto
+     *
+     * @return void
+     */
+    private function hangUp(SipuniEventDto $dto): void
+    {
+        $debug = "[SIPUNI] ID = {$dto->callId}: {$dto->srcNum}" . PHP_EOL;
+        $debug .= "- положили трубку" . PHP_EOL;
+
+        $deals = Cache::get("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS", []);
+        if (empty($deals)) {
+            $debug .= "- не нашли сделки в кеше " . PHP_EOL;
+            $this->log($debug);
+            return;
+        }
+        $debug .= "- получили сделки из кеша" . PHP_EOL;
+
+        $call = $this->getCall($dto);
+        if (!$call) {
+            $debug .= "- звонок в статистике не найден" . PHP_EOL;
+            $this->log($debug);
+            return;
+        }
+
+        foreach ($deals as $item) {
+            /** @var CrmDeal $deal */
+            $deal = CrmDeal::find($item->id);
+            $data = [
+                'sipuni_id' => $call->sipuniId,
+                'crm_deal_id' => $deal->id,
+                'type' => $call->type,
+                'status' => $call->status,
+                'date' => $call->date,
+                'scheme' => $call->scheme,
+                'from' => $call->from,
+                'to' => $call->to,
+                'to_answer' => $call->toAnswer,
+                'call_duration' => $call->callDuration,
+                'conversation_duration' => $call->conversationDuration,
+                'response_time' => $call->responseTime,
+                'label' => $call->label,
+                'initiator' => $call->initiator,
+                'path' => $this->getCallPath($call->sipuniId, $deal->id),
+                'is_new_client' => $call->isNewClient,
+            ];
+            $dbCall = CrmDealSipuni::create($data);
+            $debug .= "    - зафиксировали звонок в сделке {$deal->id}: {$dbCall->id}" . PHP_EOL;
+        }
+
+        Cache::forget("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS");
+
+        $this->log($debug);
+    }
+
+    /**
+     * @param SipuniEventDto $dto
+     *
+     * @return SipuniExportDto|null
+     */
+    private function getCall(SipuniEventDto $dto): SipuniExportDto|null
+    {
+        // Ищем звонок
+        $source = new SipuniSource(Config::get('sipuni.user'), Config::get('sipuni.secret'));
+        $calls = $source->importByChannel($dto->timestamp, null, $dto->treeNumber);
+        return $calls->first(fn(SipuniExportDto $sipuniExportDto) => $sipuniExportDto->sipuniId === $dto->callId);
+    }
+
+    /**
+     * @param string $sipuniId
+     * @param string $dealId
+     *
+     * @return string
+     */
+    private function getCallPath(string $sipuniId, string $dealId): string
+    {
+        // Ищем запись звонка
+        $source = new SipuniSource(Config::get('sipuni.user'), Config::get('sipuni.secret'));
+        return $source->record($sipuniId, "deals/{$dealId}/call");
+    }
+
+    /**
+     * @param SipuniEventDto $dto
+     *
+     * @return array
+     */
+    private function getDeals(SipuniEventDto $dto): array
+    {
+        $deals = Cache::get("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS", []);
+        if (!empty($deals)) {
+            return $deals;
+        }
+        // Ищем сделки, куда добавить звонок
+        $deals = $this->dealRepository->getDealsByWPRequest(
+            $dto->timestamp->clone()->addHours(-5),
+            $dto->srcNum
+        );
+        if (!empty($deals)) {
+            Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS", $deals, 24 * 60 * 60);
+        }
+        return $deals;
+    }
+
+    /**
+     * @param string $debug
+     *
+     * @return void
+     */
+    private function log(string $debug): void
+    {
+        Log::channel('sipuni')->debug($debug);
+        if (!empty(env('ADMIN_TG_ID', null))) {
+            TelegramSource::send(env('ADMIN_TG_ID', null), $debug);
+        }
+    }
+}

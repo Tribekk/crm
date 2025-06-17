@@ -79,6 +79,11 @@ readonly class TasksService
         return $task;
     }
 
+    public function delete(Task $task): void
+    {
+        $this->taskRepository->deleteById($task->id);
+    }
+
     public function addComment(Task $task, AddCommentRequest $request): void
     {
         event(new TaskCommentAdded($task, $request->user_id));

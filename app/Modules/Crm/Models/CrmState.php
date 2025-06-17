@@ -3,6 +3,7 @@
 namespace App\Modules\Crm\Models;
 
 use App\Modules\Crm\Database\Factories\StateFactory;
+use App\Modules\Crm\Enums\BoardType;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class CrmState extends Model
 {
     use HasFactory, HasUuids;
+    const NEW_STATE = 'NEW_BID';
 
     protected static function newFactory(): Factory
     {
@@ -34,5 +36,10 @@ class CrmState extends Model
     public function board(): HasOne
     {
         return $this->hasOne(CrmBoard::class, 'id', 'board_id');
+    }
+
+    public static function getDefault(): CrmState
+    {
+        return CrmState::where('name', self::NEW_STATE)->first();
     }
 }

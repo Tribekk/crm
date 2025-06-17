@@ -27,23 +27,31 @@
       <div
         v-for="mail in mails"
         class="flex mt-4"
-        :class="{'justify-end': mail.to === value}"
+        :class="{'justify-end': mail.to === current}"
       >
-        <div class="mail-item" :class="{'mail-item-to': mail.to === value}">
+        <div class="mail-item" :class="{'mail-item-to': mail.to === current}">
           <div class="mail-item-body p-4">
             <b>{{ mail.subject }}</b>
             <hr class="my-2"/>
             <div v-html="mail.body"/>
             <template v-if="mail.attachments.length > 0">
               <hr class="my-2"/>
-              <div class="flex items-center">
-                <button
+              <div class="flex items-center flex-wrap">
+                <a
                   v-for="attachment in mail.attachments"
-                  @click="download(attachment)"
-                  class="btn btn-sm btn-link p-0 text-decoration-underline mr-2"
+                  :href="href(attachment)"
+                  target="_blank"
+                  class="btn btn-sm btn-link p-0 text-decoration-underline mr-4 mb-2"
                 >
                   {{ attachment.title }}
-                </button>
+                </a>
+<!--                <button-->
+<!--                  v-for="attachment in mail.attachments"-->
+<!--                  @click="download(attachment)"-->
+<!--                  class="btn btn-sm btn-link p-0 text-decoration-underline mr-2"-->
+<!--                >-->
+<!--                  {{ attachment.title }}-->
+<!--                </button>-->
               </div>
             </template>
           </div>
@@ -88,6 +96,10 @@ export default {
   methods: {
     download(attachment) {
       CrmService.downloadDealMailAttachment(this.deal.id, attachment);
+    },
+    href(attachment) {
+      console.log(`crm/v1/deal/${this.deal.id}/mails/attachment/${attachment.id}?t=${Date.now()}`)
+      return `crm/v1/deal/${this.deal.id}/mails/attachment/${attachment.id}?t=${Date.now()}`;
     },
   },
 }

@@ -10,6 +10,12 @@
         <div>
           <div class="text-xl">
             Задача: {{ task.title }}
+            <i
+              v-if="$store.getters['user/hasPermission']('task.remove')"
+              @click="deleteTask"
+              v-tooltip="'Удалить задачу'"
+              class="pi pi-trash cursor-pointer ml-2"
+            />
           </div>
         </div>
       </div>
@@ -95,7 +101,7 @@
         </div>
         <div class="col-span-1 text-gray-400">Исполнитель</div>
         <div class="col-span-2">
-          <div v-if="task.estimateString" class="w-full">
+          <div v-if="!task.responsibleUser.useTimer || task.estimateString" class="w-full">
             <user-select
               v-model="responsibleUserId"
               :options="assignableUserOptions"
@@ -211,6 +217,7 @@ import {handleRequestException} from "@app/util/helper";
 import UserSelect from "@/js/api/components/UserSelect.vue";
 import ApiUserService from "@/js/api/UserService";
 import {mask} from 'vue-the-mask';
+import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 
 export default {
   name: "LeftBlock",
@@ -280,6 +287,18 @@ export default {
       loadTaskTypes: 'tasks/loadTypes',
       recalculateTimes: 'task/recalculateTimes',
     }),
+    deleteTask() {
+      return ConfirmModal.show({
+        title: 'Удаление задачи',
+        message: `Вы уверены, что хотите удалить задачу "${this.task.title}"?`,
+        confirmText: 'Да',
+        confirmHandler: async () => {
+          await TaskService.delete(this.task.id)
+          this.$router.push({name: 'tasks'})
+          ConfirmModal.hide()
+        },
+      })
+    },
     recalculate() {
       this.recalculateTimes(this.task.id);
     },

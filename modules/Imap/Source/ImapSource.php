@@ -149,10 +149,6 @@ class ImapSource
                 $result->push($dto);
             }
         }
-        Log::debug("ImapSource" . PHP_EOL, [
-            'filter' => $filter,
-            'result' => $result
-        ]);
         Cache::set('EMAIL_EXPORT:' . $filter->getHash(), $result, 5 * 60);
 
         return $result;

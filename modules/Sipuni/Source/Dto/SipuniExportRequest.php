@@ -43,8 +43,8 @@ class SipuniExportRequest
      */
     public function setDateRange(Carbon|null $from, Carbon|null $to): static
     {
-        $this->from = empty($from) ? Carbon::now() : $from;
-        $this->to = empty($to) ? Carbon::now() : $to;
+        $this->from = empty($from) ? Carbon::now() : $from->clone();
+        $this->to = empty($to) ? Carbon::now() : $to->clone();
         return $this;
     }
 

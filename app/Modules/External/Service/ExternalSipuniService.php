@@ -123,13 +123,13 @@ readonly class ExternalSipuniService
         $centrifugo = new Centrifugo();
         foreach ($users as $user) {
             try {
-                $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'notificationSipuniCallCancel', 'data' => $dto->callId]);
-                $debug .= "    - \"{$user->fio}\" удалили" . PHP_EOL;
+                $centrifugo->publish("fkc:user-{$user}", ['action' => 'notificationSipuniCallCancel', 'data' => $dto->callId]);
+                $debug .= "    - \"{$user}\" удалили" . PHP_EOL;
             } catch (CentrifugoConnectionException|CentrifugoException $e) {
-                Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
+                Log::error("Ошибка отправки ws: fkc:user-{$user}" . PHP_EOL, [
                     'error' => $e->getMessage()
                 ]);
-                $debug .= "    - \"{$user->id}\" не удалили" . PHP_EOL;
+                $debug .= "    - \"{$user}\" не удалили" . PHP_EOL;
             }
         }
         Cache::forget("SIPUNI.EVENT.CALL:{$dto->callId}.USERS");

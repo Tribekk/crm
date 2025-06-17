@@ -9,6 +9,7 @@ use App\Modules\External\Http\Requests\Deal\CreateCreditDealByWPFormRequest;
 use App\Modules\External\Http\Requests\Deal\SipuniEventRequest;
 use App\Modules\External\Service\ExternalDealService;
 use App\Modules\External\Service\ExternalSipuniService;
+use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 
@@ -33,7 +34,7 @@ class DealController extends Controller
     }
 
     /**
-     * @throws \Exception
+     * @throws Exception
      */
     public function sipuniEvent(SipuniEventRequest $request, ExternalSipuniService $service): JsonResponse
     {

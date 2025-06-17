@@ -25,4 +25,50 @@ export default {
   centrifugoTest({commit}) {
     console.log('connect')
   },
+  notificationSipuniCall({commit}, callId) {
+    console.log('Sipuni Call')
+    console.log(callId)
+    navigator.serviceWorker.getRegistration().then(function (registration) {
+      registration.showNotification('Входящий звонок', {
+        icon: '/images/logo/logo.png',
+        body: 'Входящий звонок с сайта',
+        tag: 'sipuni-call',
+        data: {id: callId},
+        requireInteraction: true,
+      }).then(request => {
+        console.log('Входящий звонок: открыли уведомление')
+      });
+    });
+  },
+  notificationSipuniCallCancel({commit}, callId) {
+    console.log('Sipuni Call Cancel')
+    console.log(callId)
+    navigator.serviceWorker.getRegistration().then(function (registration) {
+      registration.getNotifications().then(notifications => {
+        notifications.forEach(notification => {
+          if ((notification.data?.id ?? null) === callId) {
+            notification.close()
+            console.log('Входящий звонок: закрыли уведомление')
+          }
+        });
+      })
+    });
+  },
+  notificationSipuniAnswer({commit}, dealId) {
+    console.log('Sipuni Answer')
+    console.log(dealId)
+    // navigator.serviceWorker.getRegistration().then(function (registration) {
+    //   registration.showNotification('Заявка создана', {
+    //     icon: '/images/logo/logo.png',
+    //     body: 'Создана новая заявка со входа',
+    //     actions: [
+    //       {action: 'open', title: 'Открыть заявку'},
+    //       {action: 'close', title: 'Закрыть'}
+    //     ],
+    //     data: {dealId},
+    //   }).then(r => {
+    //     console.log('Уведомление отправлено')
+    //   });
+    // });
+  },
 };

@@ -83,7 +83,7 @@ readonly class ExternalSipuniService
 
         try {
             $centrifugo = new Centrifugo();
-            $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'notificationSipuniCall']);
+            $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'notificationSipuniCall', 'data' => $dto->callId]);
             $debug .= "- пользователю \"{$user->fio}\" отправлено уведомление" . PHP_EOL;
         } catch (CentrifugoConnectionException|CentrifugoException $e) {
             Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
@@ -123,7 +123,7 @@ readonly class ExternalSipuniService
         $centrifugo = new Centrifugo();
         foreach ($users as $user) {
             try {
-                $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'notificationSipuniCallCancel']);
+                $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'notificationSipuniCallCancel', 'data' => $dto->callId]);
                 $debug .= "    - \"{$user->fio}\" удалили" . PHP_EOL;
             } catch (CentrifugoConnectionException|CentrifugoException $e) {
                 Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
@@ -162,7 +162,7 @@ readonly class ExternalSipuniService
             try {
                 $centrifugo->publish("fkc:user-{$user->id}", [
                     'action' => 'notificationSipuniAnswer',
-                    'id' => $deal->id
+                    'data' => $deal->id
                 ]);
                 $debug .= "    - ссылка на сделку {$deal->id} отправлена" . PHP_EOL;
             } catch (CentrifugoConnectionException|CentrifugoException $e) {

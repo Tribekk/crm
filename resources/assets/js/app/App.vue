@@ -41,6 +41,14 @@ export default {
     },
     async notification() {
       try {
+        // Проверяем поддержку Service Worker и Notifications API
+        if ('serviceWorker' in navigator && 'Notification' in window) {
+          navigator.serviceWorker.register('/sw.js?v=1.5').then(function(registration) {
+            console.log('ServiceWorker зарегистрирован');
+          }).catch(function(err) {
+            console.log('Ошибка регистрации ServiceWorker: ', err);
+          });
+        }
         if (!("Notification" in window)) {
           console.error('[Notifications] Браузер не поддерживает Notifications API');
           return;
@@ -51,11 +59,10 @@ export default {
             console.error('[Notifications] Разрешение не получено');
           }
         }
-        // const notification = (new Notification("Привет от Vue.js!", {
-        //   icon: "/images/logo/logo.png",
-        //   body: "Это тестовое уведомление без сервера",
-        //   requireInteraction: true
-        // }));
+        console.info('[Notifications] Включено');
+        // this.$store.dispatch('notificationSipuniCall', '1750069448.709602');
+        // setTimeout(() => this.$store.dispatch('notificationSipuniCallCancel', '1750069448.709602'), 10000);
+        // this.$store.dispatch('notificationSipuniAnswer', '9f13056d-87be-496b-b84f-49d31e7a38bc');
       } catch (error) {
         console.error('[Notifications] error:', error);
       }

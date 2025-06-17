@@ -1,5 +1,4 @@
 export default {
-  mobileMode: state => state.mobileMode,
   showMenu: state => state.showMenu,
   banksConfigs: state => state.banksConfigs,
   crmBoards: state => state.crmBoards,

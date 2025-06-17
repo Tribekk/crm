@@ -84,9 +84,7 @@ export default {
       };
       if (this.href) {
         result.href = this.href;
-        if (!this.$store.getters.mobileMode) {
-          result.target = '_blank';
-        }
+        result.target = '_blank';
       }
       return result;
     }

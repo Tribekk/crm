@@ -48,5 +48,8 @@
         "vuedraggable": "^2.24.3",
         "vuejs-paginate": "2.1.0",
         "vuex": "3.6.2"
+    },
+    "devDependencies": {
+        "@vue/cli-plugin-pwa": "^5.0.8"
     }
 }

@@ -219,7 +219,7 @@
           format="DD.MM.YYYY"
           placeholder="дд.мм.гггг"
           position="right"
-          :disabled="!isEditable || !$store.getters['user/hasPermission']('deal.write.commission.budget')"
+          :disabled="!isEditable || !$store.getters['user/hasPermission']('deal.write.commission.budgetPaidFor')"
         />
       </div>
     </div>

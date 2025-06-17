@@ -12,15 +12,6 @@ use Spatie\Permission\PermissionRegistrar;
 
 class PermissionsSeeder extends Seeder
 {
-    private function rename(): void
-    {
-        DB::update("UPDATE permissions SET name = 'deal.limit.task' WHERE name = 'deal.accessOnlyMyTask'");
-        DB::update("UPDATE permissions SET name = 'deal.write.commission.budget' WHERE name = 'deal.commission.budget.write'");
-        DB::update("UPDATE permissions SET name = 'company.read.contact' WHERE name = 'company.contact.read'");
-        DB::update("UPDATE permissions SET name = 'agent.limit.my' WHERE name = 'agent.accessOnlyMy'");
-        DB::update("UPDATE permissions SET name = 'agent.limit.department' WHERE name = 'agent.accessOnlyDepartment'");
-    }
-
     /**
      * @return void
      */
@@ -28,14 +19,13 @@ class PermissionsSeeder extends Seeder
     {
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-        $this->rename();
-
         $permissions = [
             // Сделки
             ['data' => ['name' => 'deal.read', 'section' => 'Сделки'], 'hasAdmin' => true],
             ['data' => ['name' => 'deal.write', 'section' => 'Сделки'], 'hasAdmin' => true],
             ['data' => ['name' => 'deal.delete', 'section' => 'Сделки'], 'hasAdmin' => true],
             ['data' => ['name' => 'deal.write.commission.budget', 'section' => 'Сделки']],
+            ['data' => ['name' => 'deal.write.commission.budgetPaidFor', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.write.paid_for', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.limit.my', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.limit.department', 'section' => 'Сделки']],

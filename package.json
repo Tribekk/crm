@@ -6,10 +6,10 @@
     },
     "dependencies": {
         "@mdi/font": "7.2.96",
-        "@tiptap/extension-bubble-menu": "2.0.0-beta.212",
-        "@tiptap/pm": "2.0.0-beta.212",
-        "@tiptap/starter-kit": "2.0.0-beta.212",
-        "@tiptap/vue-2": "2.0.0-beta.212",
+        "@tiptap/extension-bubble-menu": "^2.14.0",
+        "@tiptap/pm": "^2.14.0",
+        "@tiptap/starter-kit": "^2.14.0",
+        "@tiptap/vue-2": "^2.14.0",
         "@vitejs/plugin-vue2": "2.2.0",
         "axios": "1.6.0",
         "centrifuge": "^5.0.1",
@@ -48,5 +48,8 @@
         "vuedraggable": "^2.24.3",
         "vuejs-paginate": "2.1.0",
         "vuex": "3.6.2"
+    },
+    "devDependencies": {
+        "@vue/cli-plugin-pwa": "^5.0.8"
     }
 }

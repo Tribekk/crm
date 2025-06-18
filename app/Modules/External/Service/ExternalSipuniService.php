@@ -17,6 +17,7 @@ use Modules\Sipuni\Source\SipuniSource;
 use Opekunov\Centrifugo\Centrifugo;
 use Opekunov\Centrifugo\Exceptions\CentrifugoConnectionException;
 use Opekunov\Centrifugo\Exceptions\CentrifugoException;
+use Throwable;
 
 readonly class ExternalSipuniService
 {
@@ -170,6 +171,17 @@ readonly class ExternalSipuniService
             $deal->manager_user_id = $manager->id;
             $deal->save();
             $debug .= "    - изменили менеджера для сделки {$deal->id}" . PHP_EOL;
+
+            try {
+                $centrifugo->publish("fkc:deal-{$deal->id}", [
+                    'action' => 'deal/loadDealCalls',
+                    'data' => $deal->id,
+                ]);
+            } catch (Throwable $exception) {
+                Log::error("Ошибка отправки ws: fkc:deal-{$deal->id}" . PHP_EOL . $exception->getMessage(), [
+                    'exception' => $exception
+                ]);
+            }
         }
 
         $this->log($debug);

@@ -1,5 +1,5 @@
 <template>
-  <div id="agentProfileSetting" class="box">
+  <div id="agentProfileSetting" class="box mt-4">
     <div class="flex items-center px-5 py-5 sm:py-3 border-b">
       <h2 class="font-medium text-base mr-auto">
         Профиль
@@ -78,6 +78,7 @@
         </div>
         <div class="grid grid-cols-12 mt-3">
           <div class="col-span-12 text-right">
+            <button class="btn btn-secondary mr-2" @click="notificationTest">Проверить работу уведомлений</button>
             <button class="btn btn-primary mr-2" @click="saveField">Сохранить</button>
             <button class="btn _light" @click="$emit('cancel')">Отмена</button>
           </div>
@@ -165,6 +166,18 @@ export default {
     },
     timezoneOnChange(timezone) {
       this.user.timezone = timezone.timezone;
+    },
+    notificationTest() {
+      console.log('Notification Test')
+      navigator.serviceWorker.getRegistration().then((registration) => {
+        registration.showNotification('Проверка уведомлений', {
+          icon: '/images/logo/logo.png',
+          body: `Всё работает, ${this.user.firstName} ${this.user.middleName} 🤗`,
+          tag: 'notification-test',
+        }).then(() => {
+          console.log('Проверка уведомлений: открыли уведомление')
+        });
+      });
     },
   },
 }

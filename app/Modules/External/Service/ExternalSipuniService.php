@@ -174,9 +174,10 @@ readonly class ExternalSipuniService
 
             try {
                 $centrifugo->publish("fkc:deal-{$deal->id}", [
-                    'action' => 'deal/loadDealCalls',
+                    'action' => 'deal/loadDeal',
                     'data' => $deal->id,
                 ]);
+                Log::debug("Отправлен ws: fkc:deal-{$deal->id}" . PHP_EOL);
             } catch (Throwable $exception) {
                 Log::error("Ошибка отправки ws: fkc:deal-{$deal->id}" . PHP_EOL . $exception->getMessage(), [
                     'exception' => $exception

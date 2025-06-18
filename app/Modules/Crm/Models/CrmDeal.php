@@ -255,6 +255,6 @@ class CrmDeal extends Model implements EventableInterface
         if ($user->hasPermissionTo('deal.write.statisticsByMonth')) {
             return false;
         }
-        return $this->created_at->clone()->startOfMonth() !== Carbon::now()->startOfMonth();
+        return !$this->created_at->clone()->startOfMonth()->equalTo(Carbon::now()->startOfMonth());
     }
 }

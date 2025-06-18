@@ -73,6 +73,9 @@ readonly class TasksService
     public function createTask(CreateTaskDto $dto, ?Model $model = null): Task
     {
         $task = $this->taskRepository->create($dto, $model);
+        if (!$task->responsibleUser->hasPermissionTo('task.useEstimate')) {
+            $this->taskStatusService->ready($task, $dto->authorId);
+        }
         event(new TaskCreated($task, $dto->authorId, $dto->message));
         NotificationManager::send($task);
         $this->centrifugoService->sendPrivateToFront($task->responsible_id, ['action' => 'common/loadNonViewedTasks']);

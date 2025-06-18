@@ -38,7 +38,7 @@
         <template v-if="isNoteAction">
           <div class="grid grid-cols-12 gap-2">
             <div class="col-span-12">
-              <yo-text v-model="comment" placeholder="Введите комментарий"/>
+              <yo-text v-model="comment" placeholder="Введите комментарий" :rows="10"/>
             </div>
             <div class="col-span-8 flex flex-wrap items-center gap-1">
               <span v-for="name in commentFileNames" class="badge badge-info text-sm text-gray-400 items-center flex gap-2">
@@ -75,6 +75,7 @@
                 :disabled="isCommentingDisabled"
                 class="flex-grow-2"
                 placeholder="Введите комментарий"
+                :rows="10"
               />
             </div>
             <div class="col-span-12 flex items-center justify-end gap-2">

@@ -75,6 +75,7 @@ class TaskResource extends JsonResource
                 ? Config::get('work-process.lunch-duration') - $lunch->inSeconds()
                 : null,
             'useTimer' => $user->hasPermissionTo('task.useTimer'),
+            'useEstimate' => $user->hasPermissionTo('task.useEstimate'),
         ]);
     }
 }

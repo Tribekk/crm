@@ -64,13 +64,13 @@
         </div>
         <div class="col-span-3"></div>
         <div
-          v-if="task.responsibleUser.useTimer"
+          v-if="task.responsibleUser.useEstimate"
           :class="{'text-danger': !task.estimateString, 'text-gray-400': task.estimateString}"
           class="col-span-1"
         >
           Оценка
         </div>
-        <div v-if="task.responsibleUser.useTimer" class="col-span-2">
+        <div v-if="task.responsibleUser.useEstimate" class="col-span-2">
           <div class="w-full border-b-0">
             <template v-if="isEditableEstimate">
               <div class="flex gap-2 items-center">
@@ -101,7 +101,7 @@
         </div>
         <div class="col-span-1 text-gray-400">Исполнитель</div>
         <div class="col-span-2">
-          <div v-if="!task.responsibleUser.useTimer || task.estimateString" class="w-full">
+          <div v-if="!task.responsibleUser.useEstimate || task.estimateString" class="w-full">
             <user-select
               v-model="responsibleUserId"
               :options="assignableUserOptions"

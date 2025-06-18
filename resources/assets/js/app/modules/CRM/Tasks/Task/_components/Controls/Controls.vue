@@ -81,9 +81,9 @@
           v-if="isExecuting || isCheck || isVerified"
           :class="{
             'text-gray-300': isCheck || isVerified,
-            'text-success': isExecuting && !isOverdue && !isLittle,
-            'text-warning': isExecuting && isLittle,
-            'text-danger': isExecuting && isOverdue,
+            'text-success': !isUseEstimate || (isExecuting && !isOverdue && !isLittle),
+            'text-warning': isUseEstimate && isExecuting && isLittle,
+            'text-danger': isUseEstimate && isExecuting && isOverdue,
             'font-bold': isExecuting,
           }"
           class="flex items-center gap-2"
@@ -103,7 +103,7 @@
     <div class="input-block">
       <div class="grid grid-cols-12 gap-2">
         <div class="col-span-12">
-          <yo-text v-model="comment" placeholder="Введите комментарий"/>
+          <yo-text v-model="comment" placeholder="Введите комментарий"  :rows="10"/>
         </div>
         <div class="col-span-8 flex flex-wrap items-center gap-1">
           <span v-for="name in commentFileNames" class="badge badge-info text-sm text-gray-400 items-center flex gap-2">
@@ -215,6 +215,9 @@ export default {
       return [TaskStatus.EXECUTING.id, TaskStatus.PAUSED.id, TaskStatus.READY.id].includes(this.task.status)
         && (!this.task.responsibleUser.lunch || (this.task.responsibleUser.lunch?.finished_at ?? false))
         && this.isResponsible
+    },
+    isUseEstimate() {
+      return this.task.responsibleUser.useEstimate
     },
     isExecuting() {
       return this.task.status === TaskStatus.EXECUTING.id

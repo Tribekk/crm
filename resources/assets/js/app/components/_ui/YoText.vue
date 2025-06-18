@@ -12,6 +12,7 @@
         :name="name"
         :placeholder="finalPlaceholder"
         :value="value"
+        :rows="rows"
         class="form-control resize-none"
         v-bind="$attrs"
         @blur="() => $emit('blur')"
@@ -42,7 +43,11 @@ export default {
     type: {
       required: false,
       default: 'text',
-    }
+    },
+    rows: {
+      required: false,
+      default: 3,
+    },
   },
   computed: {
     wrapperClasses() {

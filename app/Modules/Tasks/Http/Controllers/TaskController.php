@@ -55,6 +55,12 @@ class TaskController extends Controller
         );
     }
 
+    public function create(CreateTaskRequest $request, TasksService $service): JsonResponse
+    {
+        $task = $service->createTask($request->transform());
+        return ApiResponse::success(new TaskResource($task));
+    }
+
     public function show(Task $task, TasksService $service, TaskRepository $repository): JsonResponse
     {
         /** @var User $user */
@@ -84,12 +90,6 @@ class TaskController extends Controller
         $service->addComment($task, $request);
 
         return ApiResponse::success();
-    }
-
-    public function create(CreateTaskRequest $request, TasksService $service): JsonResponse
-    {
-        $task = $service->createTask($request->transform());
-        return ApiResponse::success(new TaskResource($task));
     }
 
     public function changeResponsible(

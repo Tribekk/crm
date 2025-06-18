@@ -80,6 +80,8 @@ readonly class ExternalSipuniService
             $this->log($debug);
             return;
         }
+        $debug .= "- нашли сделки созданные с " . $dto->timestamp->clone()->format('d.m.Y H:i:s') . " с номером телефона клиента {$dto->srcNum}:" . PHP_EOL;
+        $debug .= implode(';', collect($deals)->pluck('id')->toArray());
 
         try {
             $centrifugo = new Centrifugo();

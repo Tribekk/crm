@@ -85,24 +85,11 @@
       </ValidationObserver>
     </div>
 
-    <div class="p-5 border-t flex items-center">
-      <div class="mr-auto">
-        Тёмная тема
-      </div>
-      <input
-        v-model="theme"
-        checked
-        class="switch warning_background"
-        type="checkbox"
-        @change="changeTheme">
-    </div>
-
   </div>
 </template>
 
 <script>
 
-import {retrieveTheme, THEME_DARK, turnTheme} from "@app/util/ThemeProvider";
 import {extend, localize, ValidationObserver, ValidationProvider} from "vee-validate";
 import AuthUserService from "@/js/api/Base/AuthUserService";
 import {required} from 'vee-validate/dist/rules';
@@ -132,7 +119,6 @@ export default {
         timezone: null,
       },
       changePassword: false,
-      theme: null,
     }
   },
   computed: {
@@ -148,7 +134,6 @@ export default {
     },
   },
   created() {
-    this.theme = retrieveTheme() === THEME_DARK;
     this.user.lastName = this.$store.getters["user/lastName"];
     this.user.firstName = this.$store.getters["user/firstName"];
     this.user.middleName = this.$store.getters["user/middleName"];
@@ -163,9 +148,6 @@ export default {
         timeZoneName: "short",
         timeZone: timezone,
       }).formatToParts().find((i) => i.type === "timeZoneName").value;
-    },
-    changeTheme() {
-      turnTheme();
     },
     async saveField() {
       const success = await this.$refs.changeInfoForm.validate();

@@ -5,7 +5,6 @@ import Vue from 'vue';
 import router from '@app/router';
 import App from '@app/App.vue';
 import Server from '@app/util/Server';
-import {applyTheme} from '@app/util/ThemeProvider';
 import store from '@app/store/store';
 import {VTooltip} from 'floating-vue'
 import GlobalBrandLoaderCircle from '@/js/api/components/GlobalBrandLoaderCircle/index'
@@ -132,7 +131,6 @@ new Vue({
     }
   },
   async created() {
-    applyTheme();
     this.$store.commit('user/fillUser', window.user);
     this.$store.dispatch('user/loadNotifications');
     this.$store.dispatch('common/loadNonViewedTasks')

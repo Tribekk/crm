@@ -152,7 +152,7 @@ class CreateDealRequest extends FormRequest
         if (!$this->user()->hasPermissionTo('deal.write.paid_for')) {
             $dto->paidFor = $this->deal->paid_for ?? null;
         }
-        if ($this->deal->isClosedByMonth($this->user())) {
+        if ($this->deal && $this->deal->isClosedByMonth($this->user())) {
             $dto->responsibleUser->id = $this->deal->responsible_user_id;
             $dto->manager->id = $this->deal->manager_user_id;
             $dto->department->id = $this->deal->department_id;
@@ -289,7 +289,7 @@ class CreateDealRequest extends FormRequest
             $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus ?? null;
             $dto->budgetPaidFor = $this->deal->commission->budget_paid_for ?? null;
         }
-        if ($this->deal->isClosedByMonth($this->user())) {
+        if ($this->deal && $this->deal->isClosedByMonth($this->user())) {
             $dto->rate = $this->deal->commission->rate ?? null;
             $dto->commission = $this->deal->commission->commission ?? null;
             $dto->budget = $this->deal->commission->budget ?? null;

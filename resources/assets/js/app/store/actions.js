@@ -27,18 +27,25 @@ export default {
   },
   notificationSipuniCall({commit}, data) {
     console.log('Sipuni Call: ' + data.callId)
-    console.log(data)
-    navigator.serviceWorker.getRegistration().then(function (registration) {
-      registration.showNotification('Входящий звонок', {
-        icon: '/images/logo/logo.png',
-        body: 'Входящий звонок с сайта',
-        tag: 'sipuni-call',
-        data: data,
-        requireInteraction: true,
-      }).then(request => {
-        console.log('Входящий звонок: открыли уведомление')
+    const deals = data.dealIds ?? []
+    if (deals.length === 0) return
+    deals.forEach(dealId => {
+      navigator.serviceWorker.getRegistration().then(function (registration) {
+        registration.showNotification('Входящий звонок', {
+          icon: '/images/logo/logo.png',
+          body: 'Входящий звонок с сайта',
+          tag: 'sipuni-call',
+          data: {callId: data.callId, dealId},
+          requireInteraction: true,
+          actions: [
+            {action: 'open', title: 'Открыть заявку'},
+            {action: 'close', title: 'Закрыть'}
+          ],
+        }).then(request => {
+          console.log('Входящий звонок: открыли уведомление')
+        });
       });
-    });
+    })
   },
   notificationSipuniCallCancel({commit}, data) {
     console.log('Sipuni Call Cancel: ' + data.callId)
@@ -53,21 +60,4 @@ export default {
       })
     });
   },
-  // notificationSipuniAnswer({commit}, dealId) {
-    // console.log('Sipuni Answer')
-    // console.log(dealId)
-    // navigator.serviceWorker.getRegistration().then(function (registration) {
-    //   registration.showNotification('Заявка создана', {
-    //     icon: '/images/logo/logo.png',
-    //     body: 'Создана новая заявка со входа',
-    //     actions: [
-    //       {action: 'open', title: 'Открыть заявку'},
-    //       {action: 'close', title: 'Закрыть'}
-    //     ],
-    //     data: {dealId},
-    //   }).then(r => {
-    //     console.log('Уведомление отправлено')
-    //   });
-    // });
-  // },
 };

@@ -43,7 +43,7 @@ export default {
       try {
         // Проверяем поддержку Service Worker и Notifications API
         if ('serviceWorker' in navigator && 'Notification' in window) {
-          navigator.serviceWorker.register('/sw.js?v=1.5').then(function(registration) {
+          navigator.serviceWorker.register('/sw.js?v=2.0').then(function(registration) {
             console.log('ServiceWorker зарегистрирован');
           }).catch(function(err) {
             console.log('Ошибка регистрации ServiceWorker: ', err);
@@ -60,9 +60,6 @@ export default {
           }
         }
         console.info('[Notifications] Включено');
-        // this.$store.dispatch('notificationSipuniCall', '1750069448.709602');
-        // setTimeout(() => this.$store.dispatch('notificationSipuniCallCancel', '1750069448.709602'), 10000);
-        // this.$store.dispatch('notificationSipuniAnswer', '9f13056d-87be-496b-b84f-49d31e7a38bc');
       } catch (error) {
         console.error('[Notifications] error:', error);
       }

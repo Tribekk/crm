@@ -1,14 +1,16 @@
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  if (event.action === 'openDeal') {
+  if (event.action === 'open') {
     const dealId = event.notification.data?.dealId ?? null;
+    if (!dealId) return
     console.log('Открываем ' + `/app/crm-deals/show/${dealId}`);
-    // if (dealId) event.waitUntil(clients.openWindow(`/app/crm-deals/show/${dealId}`));
+    event.waitUntil(clients.openWindow(`/app/crm-deals/show/${dealId}`));
   } else if (event.action === 'close') {
     console.log('Уведомление закрыто');
   } else {
-    console.log('КУДА ТЫЧЕШЬ');
-    // const dealId = event.notification.data?.dealId ?? null;
-    // if (dealId) event.waitUntil(clients.openWindow(`/app/crm-deals/show/${dealId}`));
+    const dealId = event.notification.data?.dealId ?? null;
+    if (!dealId) return
+    console.log('Открываем ' + `/app/crm-deals/show/${dealId}`);
+    event.waitUntil(clients.openWindow(`/app/crm-deals/show/${dealId}`));
   }
 });

@@ -172,6 +172,7 @@ readonly class ExternalSipuniService
             }
             $deal->responsible_user_id = $manager->id;
             $deal->manager_user_id = $manager->id;
+            $deal->department_id = $manager->department_id;
             $deal->save();
             $debug .= "    - изменили менеджера для сделки {$deal->id}" . PHP_EOL;
 

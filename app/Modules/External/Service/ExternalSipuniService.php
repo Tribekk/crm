@@ -292,6 +292,7 @@ readonly class ExternalSipuniService
         );
         if (!empty($deals)) {
             Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS", $deals, 24 * 60 * 60);
+            Log::debug("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS" . PHP_EOL, $deals);
         }
         return $deals;
     }

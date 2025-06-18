@@ -76,11 +76,11 @@ readonly class ExternalSipuniService
 
         $deals = $this->getDeals($dto);
         if (empty($deals)) {
-            $debug .= "- не нашли сделки созданные с " . $dto->timestamp->clone()->format('d.m.Y H:i:s') . " с номером телефона клиента {$dto->srcNum}" . PHP_EOL;
+            $debug .= "- не нашли сделки созданные с " . $dto->timestamp->clone()->addHours(-5)->format('d.m.Y H:i:s') . " с номером телефона клиента {$dto->srcNum}" . PHP_EOL;
             $this->log($debug);
             return;
         }
-        $debug .= "- нашли сделки созданные с " . $dto->timestamp->clone()->format('d.m.Y H:i:s') . " с номером телефона клиента {$dto->srcNum}:" . PHP_EOL;
+        $debug .= "- нашли сделки созданные с " . $dto->timestamp->clone()->addHours(-5)->format('d.m.Y H:i:s') . " с номером телефона клиента {$dto->srcNum}:" . PHP_EOL;
         $debug .= implode(';', collect($deals)->pluck('id')->toArray());
 
         try {

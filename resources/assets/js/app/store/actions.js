@@ -27,6 +27,7 @@ export default {
   },
   notificationSipuniCall({commit}, data) {
     console.log('Sipuni Call: ' + data.callId)
+    console.log(data)
     const deals = data.dealIds ?? []
     if (deals.length === 0) return
     deals.forEach(dealId => {

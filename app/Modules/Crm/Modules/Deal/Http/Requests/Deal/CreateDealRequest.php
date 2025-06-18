@@ -152,6 +152,17 @@ class CreateDealRequest extends FormRequest
         if (!$this->user()->hasPermissionTo('deal.write.paid_for')) {
             $dto->paidFor = $this->deal->paid_for ?? null;
         }
+        if ($this->deal->isClosedByMonth($this->user())) {
+            $dto->responsibleUser->id = $this->deal->responsible_user_id;
+            $dto->manager->id = $this->deal->manager_user_id;
+            $dto->department->id = $this->deal->department_id;
+            $dto->clientType = $this->deal->client_type ? $this->deal->client_type->value : null;
+            $dto->issuedChannel = $this->deal->issued_channel ? $this->deal->issued_channel->value : null;
+            $dto->profileType = $this->deal->profile_type;
+            $dto->hasBeenInAnalytics = $this->deal->has_been_in_analytics;
+            $dto->refusalReason = $this->deal->refusal_reason;
+            $dto->agents = $this->deal->dealAgents->toArray();
+        }
         return $dto;
     }
 
@@ -274,6 +285,13 @@ class CreateDealRequest extends FormRequest
             $dto->commissionPaymentStatus = $this->commission['commissionPaymentStatus'];
             $dto->budgetPaidFor = $this->commission['budgetPaidFor'] ? Carbon::parse($this->commission['budgetPaidFor']) : null;
         } else {
+            $dto->budget = $this->deal->commission->budget ?? null;
+            $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus ?? null;
+            $dto->budgetPaidFor = $this->deal->commission->budget_paid_for ?? null;
+        }
+        if ($this->deal->isClosedByMonth($this->user())) {
+            $dto->rate = $this->deal->commission->rate ?? null;
+            $dto->commission = $this->deal->commission->commission ?? null;
             $dto->budget = $this->deal->commission->budget ?? null;
             $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus ?? null;
             $dto->budgetPaidFor = $this->deal->commission->budget_paid_for ?? null;

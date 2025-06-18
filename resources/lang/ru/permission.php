@@ -8,6 +8,7 @@ return [
     'deal.write.commission.budget' => 'Редактирование поля "Ананас"',
     'deal.write.commission.budgetPaidFor' => 'Редактирование поля "Дата оплаты ананаса"',
     'deal.write.paid_for' => 'Редактирование поля "Дата оплаты"',
+    'deal.write.statisticsByMonth' => 'Редактирование полей раздела "Статистика" в любой период',
     'deal.limit.my' => 'Доступ только к своим сделкам',
     'deal.limit.department' => 'Доступ к сделкам своего подразделения',
     'deal.limit.task' => 'Доступ к сделкам, для которых мне назначена задача',

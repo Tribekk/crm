@@ -27,6 +27,7 @@ class PermissionsSeeder extends Seeder
             ['data' => ['name' => 'deal.write.commission.budget', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.write.commission.budgetPaidFor', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.write.paid_for', 'section' => 'Сделки']],
+            ['data' => ['name' => 'deal.write.statisticsByMonth', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.limit.my', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.limit.department', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.limit.task', 'section' => 'Сделки']],

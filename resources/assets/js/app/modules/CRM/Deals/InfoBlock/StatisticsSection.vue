@@ -261,6 +261,7 @@ import {
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import ApiAgentService from "@/js/api/AgentService";
 import CrmService from "@/js/api/CRM/CrmService";
+import moment from "moment/moment";
 
 export default {
   name: "StatisticsSection",
@@ -280,7 +281,14 @@ export default {
       dealStatistics: 'deal/dealStatistics',
     }),
     isEditable() {
-      return this.$store.getters['user/hasPermission']('deal.write');
+      if (!this.$store.getters['user/hasPermission']('deal.write')) {
+        return false;
+      }
+      if (this.$store.getters['user/hasPermission']('deal.write.statisticsByMonth')) {
+        return true;
+      }
+      return moment(new Date()).month() === moment(this.deal.createdAt).month()
+        && moment(new Date()).year() === moment(this.deal.createdAt).year()
     },
     isNewDeal() {
       return this.$route.name === 'crm-deal-create'

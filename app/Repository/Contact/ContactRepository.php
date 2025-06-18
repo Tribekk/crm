@@ -2,6 +2,7 @@
 
 namespace App\Repository\Contact;
 
+use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Contact\CriteriaDto;
 use App\Models\Contact;
@@ -65,7 +66,7 @@ class ContactRepository extends BaseAbstract
     public function update(Contact $contact, ContactDto $dto): Contact
     {
         $contact->fio = $dto->fio ?? $contact->fio;
-        $contact->phone = $dto->phone ?? $contact->phone;
+        $contact->phone = Helper::preparePhone($dto->phone ?? $contact->phone);
         $contact->email = $dto->email ?? $contact->email;
         $contact->owner_id = $contact->owner_id ?? $dto->ownerId;
         $contact->person_id = $contact->person_id ?? $dto->personId;

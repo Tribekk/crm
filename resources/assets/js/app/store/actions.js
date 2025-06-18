@@ -25,28 +25,27 @@ export default {
   centrifugoTest({commit}) {
     console.log('connect')
   },
-  notificationSipuniCall({commit}, callId) {
-    console.log('Sipuni Call')
-    console.log(callId)
+  notificationSipuniCall({commit}, data) {
+    console.log('Sipuni Call: ' + data.callId)
+    console.log(data)
     navigator.serviceWorker.getRegistration().then(function (registration) {
       registration.showNotification('Входящий звонок', {
         icon: '/images/logo/logo.png',
         body: 'Входящий звонок с сайта',
         tag: 'sipuni-call',
-        data: {id: callId},
+        data: data,
         requireInteraction: true,
       }).then(request => {
         console.log('Входящий звонок: открыли уведомление')
       });
     });
   },
-  notificationSipuniCallCancel({commit}, callId) {
-    console.log('Sipuni Call Cancel')
-    console.log(callId)
+  notificationSipuniCallCancel({commit}, data) {
+    console.log('Sipuni Call Cancel: ' + data.callId)
     navigator.serviceWorker.getRegistration().then(function (registration) {
       registration.getNotifications().then(notifications => {
         notifications.forEach(notification => {
-          if ((notification.data?.id ?? null) === callId) {
+          if ((notification.data?.callId ?? null) === data.callId) {
             notification.close()
             console.log('Входящий звонок: закрыли уведомление')
           }
@@ -54,9 +53,9 @@ export default {
       })
     });
   },
-  notificationSipuniAnswer({commit}, dealId) {
-    console.log('Sipuni Answer')
-    console.log(dealId)
+  // notificationSipuniAnswer({commit}, dealId) {
+    // console.log('Sipuni Answer')
+    // console.log(dealId)
     // navigator.serviceWorker.getRegistration().then(function (registration) {
     //   registration.showNotification('Заявка создана', {
     //     icon: '/images/logo/logo.png',
@@ -70,5 +69,5 @@ export default {
     //     console.log('Уведомление отправлено')
     //   });
     // });
-  },
+  // },
 };

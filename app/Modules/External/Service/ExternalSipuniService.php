@@ -83,7 +83,10 @@ readonly class ExternalSipuniService
 
         try {
             $centrifugo = new Centrifugo();
-            $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'notificationSipuniCall', 'data' => $dto->callId]);
+            $centrifugo->publish("fkc:user-{$user->id}", [
+                'action' => 'notificationSipuniCall',
+                'data' => ['callId' => $dto->callId, 'dealIds' => collect($deals)->pluck('id')->toArray()]
+            ]);
             $debug .= "- пользователю \"{$user->fio}\" отправлено уведомление" . PHP_EOL;
         } catch (CentrifugoConnectionException|CentrifugoException $e) {
             Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
@@ -118,30 +121,37 @@ readonly class ExternalSipuniService
             return;
         }
 
+        /** @var User $manager */
+        $manager = User::where('sipuni_short_number', $dto->shortDstNum)->first();
+
         $users = Cache::get("SIPUNI.EVENT.CALL:{$dto->callId}.USERS", []);
         $debug .= "- удаляем уведомление для пользователей: " . implode(";", $users) . PHP_EOL;
         $centrifugo = new Centrifugo();
-        foreach ($users as $user) {
+        foreach ($users as $userId) {
+            if ($manager && $manager->id === $userId) {
+                continue;
+            }
             try {
-                $centrifugo->publish("fkc:user-{$user}", ['action' => 'notificationSipuniCallCancel', 'data' => $dto->callId]);
-                $debug .= "    - \"{$user}\" удалили" . PHP_EOL;
+                $centrifugo->publish("fkc:user-{$userId}", [
+                    'action' => 'notificationSipuniCallCancel',
+                    'data' => ['callId' => $dto->callId]
+                ]);
+                $debug .= "    - \"{$userId}\" удалили" . PHP_EOL;
             } catch (CentrifugoConnectionException|CentrifugoException $e) {
-                Log::error("Ошибка отправки ws: fkc:user-{$user}" . PHP_EOL, [
+                Log::error("Ошибка отправки ws: fkc:user-{$userId}" . PHP_EOL, [
                     'error' => $e->getMessage()
                 ]);
-                $debug .= "    - \"{$user}\" не удалили" . PHP_EOL;
+                $debug .= "    - \"{$userId}\" не удалили" . PHP_EOL;
             }
         }
         Cache::forget("SIPUNI.EVENT.CALL:{$dto->callId}.USERS");
 
-        /** @var User $user */
-        $user = User::where('sipuni_short_number', $dto->shortDstNum)->first();
-        if (!$user) {
+        if (!$manager) {
             $debug .= "- пользователь с shortDstNum = {$dto->shortDstNum} не найден" . PHP_EOL;
             $this->log($debug);
             return;
         }
-        $debug .= "- пользователь с shortDstNum = {$dto->shortDstNum} найден: {$user->fio}" . PHP_EOL;
+        $debug .= "- пользователь с shortDstNum = {$dto->shortDstNum} найден: {$manager->fio}" . PHP_EOL;
 
         // Ищем сделки, куда добавить звонок
         $deals = $this->getDeals($dto);
@@ -154,23 +164,10 @@ readonly class ExternalSipuniService
         foreach ($deals as $item) {
             /** @var CrmDeal $deal */
             $deal = CrmDeal::find($item->id);
-            $deal->responsible_user_id = $user->id;
-            $deal->manager_user_id = $user->id;
+            $deal->responsible_user_id = $manager->id;
+            $deal->manager_user_id = $manager->id;
             $deal->save();
             $debug .= "    - изменили менеджера для сделки {$deal->id}" . PHP_EOL;
-
-            try {
-                $centrifugo->publish("fkc:user-{$user->id}", [
-                    'action' => 'notificationSipuniAnswer',
-                    'data' => $deal->id
-                ]);
-                $debug .= "    - ссылка на сделку {$deal->id} отправлена" . PHP_EOL;
-            } catch (CentrifugoConnectionException|CentrifugoException $e) {
-                Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
-                    'error' => $e->getMessage()
-                ]);
-                $debug .= "    - ссылка на сделку {$deal->id} не отправлена" . PHP_EOL;
-            }
         }
 
         $this->log($debug);

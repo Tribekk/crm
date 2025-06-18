@@ -167,6 +167,9 @@ readonly class ExternalSipuniService
         foreach ($deals as $item) {
             /** @var CrmDeal $deal */
             $deal = CrmDeal::find($item->id);
+            if (!$deal) {
+                continue;
+            }
             $deal->responsible_user_id = $manager->id;
             $deal->manager_user_id = $manager->id;
             $deal->save();

@@ -32,7 +32,7 @@
               карточка
             </router-link>
             <router-link
-              v-if="deal.company.entity.brokerId && $store.getters['user/hasPermission']('broker.read')"
+              v-if="deal.company.entity.brokerId"
               :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}"
               target='_blank'
             >

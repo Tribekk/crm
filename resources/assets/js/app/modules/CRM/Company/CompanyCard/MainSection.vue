@@ -26,7 +26,7 @@
           />
           <div class="text-right">
             <router-link
-              v-if="company.entity.brokerId && $store.getters['user/hasPermission']('broker.read')"
+              v-if="company.entity.brokerId"
               :to="{name: 'broker-company', params: { id: company.entity.brokerId }}"
               target='_blank'
             >

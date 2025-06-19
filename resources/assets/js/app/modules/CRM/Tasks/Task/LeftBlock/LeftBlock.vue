@@ -302,7 +302,7 @@ export default {
     recalculate() {
       this.recalculateTimes(this.task.id);
     },
-    changeTaskType() {
+    taskTypeOnChange() {
       return TaskService.changeType(this.task.id, {
         typeId: this.task.type.id,
       }).then(() => {
@@ -357,7 +357,7 @@ export default {
   },
   watch: {
     'task.type.id': function () {
-      this.changeTaskType();
+      this.taskTypeOnChange();
     },
     'task.responsibleUser.id': function () {
       this.responsibleUserId = this.task.responsibleUser.id

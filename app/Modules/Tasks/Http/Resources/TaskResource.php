@@ -24,6 +24,7 @@ class TaskResource extends JsonResource
         return [
             'id' => $this->task->id,
             'createdAt' => $this->task->created_at,
+            'messageUpdatedAt' => $this->task->message_updated_at,
             'responsibleDate' => $this->task->responsible_date,
             'startDate' => $this->task->start_date,
             'plannedStartDate' => $this->task->planned_start_date,

@@ -21,6 +21,12 @@ export default class TaskService {
     })
   }
 
+  static async changeMessage(taskId, data) {
+    return await Server.patch(`task/${taskId}/message`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
   static async changeResponsible(taskId, data) {
     return await Server.patch(`task/${taskId}/responsible`, data).then(response => {
       return Promise.resolve(response.data.data);

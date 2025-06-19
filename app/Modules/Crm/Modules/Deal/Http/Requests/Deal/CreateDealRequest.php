@@ -243,13 +243,13 @@ class CreateDealRequest extends FormRequest
             $founderDto->lastName = $founder['lastName'];
             $founderDto->firstName = $founder['firstName'];
             $founderDto->middleName = $founder['middleName'];
-            $founderDto->inn = $founder['inn'];
-            $founderDto->documentSeries = $founder['documentSeries'];
-            $founderDto->documentNumber = $founder['documentNumber'];
-            $founderDto->documentCode = $founder['documentCode'];
-            $founderDto->documentIssued = $founder['documentIssued'];
-            $founderDto->documentDate = $founder['documentDate'];
-            $founderDto->share = $founder['share'];
+            $founderDto->inn = $founder['inn'] ?? null;
+            $founderDto->documentSeries = $founder['documentSeries'] ?? null;
+            $founderDto->documentNumber = $founder['documentNumber'] ?? null;
+            $founderDto->documentCode = $founder['documentCode'] ?? null;
+            $founderDto->documentIssued = $founder['documentIssued'] ?? null;
+            $founderDto->documentDate = $founder['documentDate'] ?? null;
+            $founderDto->share = $founder['share'] ?? 0;
             $founderDto->removable = $founder['removable'] ?? false;
             $founders->push($founderDto);
         }

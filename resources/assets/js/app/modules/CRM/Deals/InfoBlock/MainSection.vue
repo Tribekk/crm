@@ -48,7 +48,7 @@
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.execSum"
-          :disabled="!!deal.creditSum || !isEditable"
+          :disabled="(!!deal.creditSum && !deal.execSum) || !isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -58,7 +58,7 @@
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.creditSum"
-          :disabled="!!deal.execSum || !isEditable"
+          :disabled="(!!deal.execSum && !deal.creditSum) || !isEditable"
         />
       </div>
       <div class="col-span-1 text-gray-400">Планируемая дата *</div>

@@ -21,7 +21,10 @@ use Throwable;
 
 readonly class ExternalSipuniService
 {
-    public function __construct(private DealRepository $dealRepository)
+    public function __construct(
+        private ExternalDealService $externalDealService,
+        private DealRepository $dealRepository
+    )
     {
     }
 
@@ -64,6 +67,11 @@ readonly class ExternalSipuniService
         if (empty($dto->shortDstNum) || $dto->shortDstNum === 'Envybox__id103727') {
             $debug .= "- не определен shortDstNum" . PHP_EOL;
             $this->log($debug);
+            return;
+        }
+
+        if ($dto->shortDstNum === '8007778801_id103727') {
+            $this->createDeal($dto);
             return;
         }
 
@@ -245,6 +253,44 @@ readonly class ExternalSipuniService
         }
 
         Cache::forget("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS");
+
+        $this->log($debug);
+    }
+
+    private function createDeal(SipuniEventDto $dto): void
+    {
+        $debug = "[SIPUNI] ID = {$dto->callId}: {$dto->srcNum}" . PHP_EOL;
+        $debug .= "- входящий звонок" . PHP_EOL;
+        $debug .= "- клиент звонит сам - создаем сделку" . PHP_EOL;
+
+        $dealId = $this->externalDealService->createByIncomingCall($dto->srcNum);
+        $deal = CrmDeal::find($dealId);
+        Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS", [$deal], 24 * 60 * 60);
+        Log::debug("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS" . PHP_EOL, [$deal]);
+
+        $debug .= "- создали сделку {$dealId}" . PHP_EOL;
+
+        $users = User::whereNotNull('sipuni_short_number')
+            ->where('is_blocked', false)
+            ->get();
+        foreach ($users as $user) {
+            try {
+                $centrifugo = new Centrifugo();
+                $centrifugo->publish("fkc:user-{$user->id}", [
+                    'action' => 'notificationSipuniCall',
+                    'data' => ['callId' => $dto->callId, 'dealIds' => [$dealId]]
+                ]);
+            } catch (CentrifugoConnectionException|CentrifugoException $e) {
+                Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
+                    'error' => $e->getMessage()
+                ]);
+                $debug .= "- пользователю \"{$user->fio}\" уведомление не отправлено" . PHP_EOL;
+            }
+        }
+
+        $users = collect($users)->pluck('id')->toArray();
+        Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}.USERS", $users);
+        $debug .= "- уведомление отображено пользователям: " . implode(';', $users) . PHP_EOL;
 
         $this->log($debug);
     }

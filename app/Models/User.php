@@ -65,6 +65,8 @@ use Spatie\Permission\Traits\HasRoles;
  */
 class User extends Authenticatable
 {
+    private const DEFAULT_USER_EMAIL = 'bg2901599@gmail.com';
+
     use HasUuids, HasApiTokens, HasRoles, HasPermissions, HasFactory, Notifiable, SoftDeletes;
 
     /**
@@ -224,5 +226,11 @@ class User extends Authenticatable
             ->whereDate('started_at', Carbon::now())
             ->first();
         return $logRecord;
+    }
+
+    public static function getDefaultUser(): User
+    {
+        return User::where('email', self::DEFAULT_USER_EMAIL)->first()
+            ?? User::first();
     }
 }

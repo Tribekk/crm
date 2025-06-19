@@ -60,11 +60,6 @@ export default {
           }
         }
         console.info('[Notifications] Включено');
-        this.$store.dispatch('notificationSipuniCall', {
-          callId: '1750167813.726528',
-          dealIds: ['9f2d454f-d804-4aa1-a2f9-da007b3042f9'],
-          number: '79991524512',
-        });
       } catch (error) {
         console.error('[Notifications] error:', error);
       }

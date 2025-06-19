@@ -31,6 +31,7 @@ export default {
     const deals = data.dealIds ?? []
     if (deals.length === 0) return
     deals.forEach(dealId => {
+      commit('addSipuniCall', {number: data.number, callId: data.callId, dealId})
       navigator.serviceWorker.getRegistration().then(function (registration) {
         registration.showNotification('Входящий звонок', {
           icon: '/images/logo/logo.png',
@@ -50,6 +51,7 @@ export default {
   },
   notificationSipuniCallCancel({commit}, data) {
     console.log('Sipuni Call Cancel: ' + data.callId)
+    commit('deleteSipuniCall', data)
     navigator.serviceWorker.getRegistration().then(function (registration) {
       registration.getNotifications().then(notifications => {
         notifications.forEach(notification => {

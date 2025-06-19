@@ -5,4 +5,5 @@ export default {
   departments: state => state.departments,
   previousPage: state => state.previousPage,
   hasPreviousPage: state => !!state.previousPage?.name,
+  sipuni: state => state.sipuni,
 };

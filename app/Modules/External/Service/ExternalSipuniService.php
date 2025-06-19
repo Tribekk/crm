@@ -96,7 +96,11 @@ readonly class ExternalSipuniService
             $centrifugo = new Centrifugo();
             $centrifugo->publish("fkc:user-{$user->id}", [
                 'action' => 'notificationSipuniCall',
-                'data' => ['callId' => $dto->callId, 'dealIds' => collect($deals)->pluck('id')->toArray()]
+                'data' => [
+                    'number' => $dto->shortSrcNum,
+                    'callId' => $dto->callId,
+                    'dealIds' => collect($deals)->pluck('id')->toArray()
+                ]
             ]);
             $debug .= "- пользователю \"{$user->fio}\" отправлено уведомление" . PHP_EOL;
         } catch (CentrifugoConnectionException|CentrifugoException $e) {

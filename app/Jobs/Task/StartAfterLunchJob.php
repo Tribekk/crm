@@ -53,6 +53,6 @@ class StartAfterLunchJob implements ShouldQueue
 
         $service->start($this->task, $this->task->responsible_id);
         Log::channel('task-actions')
-            ->debug('Автоматическое возвращение с обеда успешно завершено: ' . $this->task);
+            ->debug('Автоматическое возвращение с обеда успешно завершено: ' . $this->task->id);
     }
 }

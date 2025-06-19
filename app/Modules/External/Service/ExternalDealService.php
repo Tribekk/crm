@@ -4,11 +4,18 @@ namespace App\Modules\External\Service;
 
 use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;
+use App\Http\Dto\Entity\EntityDto;
+use App\Models\Contact;
+use App\Models\Entity\Entity;
 use App\Models\User;
 use App\Modules\Crm\Enums\DealClientType;
+use App\Modules\Crm\Enums\DealSourceChannel;
 use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Models\CrmBoard;
+use App\Modules\Crm\Models\CrmCompany;
+use App\Modules\Crm\Models\CrmEntity;
 use App\Modules\Crm\Models\CrmState;
+use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\Board;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\DealUser;
@@ -34,6 +41,10 @@ readonly class ExternalDealService
      */
     public function createByWPForm(SaveDealDto $dto, string|null $comment): string
     {
+        if (!empty($dto->contacts) && $company = $this->getCompany($dto->contacts[0]->phone, $dto->contacts[0]->email ?? null)) {
+            $dto->contacts = new Collection();
+            $dto->company = $company;
+        }
         $deal = $this->service->create($dto);
         $deal->comments()->create(['message' => $comment, 'user_id' => $dto->currentUser->id]);
         return $deal->id;
@@ -63,13 +74,57 @@ readonly class ExternalDealService
         $dto->manager = new DealUser();
         $dto->manager->id = $user->id;
 
-        $dto->contacts = new Collection();
-        $contact = new ContactDto();
-        $contact->phone = Helper::preparePhone($phone);
-        $dto->contacts->push($contact);
+
+        if ($company = $this->getCompany($phone)) {
+            $dto->company = $company;
+        } else {
+            $dto->contacts = new Collection();
+            $contact = new ContactDto();
+            $contact->phone = Helper::preparePhone($phone);
+            $dto->contacts->push($contact);
+        }
 
         $deal = $this->service->create($dto);
         $deal->comments()->create(['message' => "Клиент позвонил сам: {$phone}", 'user_id' => $dto->currentUser->id]);
         return $deal->id;
+    }
+
+    /**
+     * @param string      $phone
+     * @param string|null $email
+     *
+     * @return CompanyDto|null
+     */
+    private function getCompany(string $phone, ?string $email = null): CompanyDto|null
+    {
+        /** @var Contact|null $contact */
+        $contact = Contact::where('phone', Helper::preparePhone($phone))->where('contactable_type', CrmEntity::class)->first();
+        if ($contact && $company = CrmCompany::where('entity_id', $contact->contactable_id)->first()) {
+            return $this->companyToCompanyDto($company);
+        }
+        if ($email) {
+            /** @var Contact|null $contact */
+            $contact = Contact::where('email', $email)->where('contactable_type', CrmEntity::class)->first();
+            if ($contact && $company = CrmCompany::where('entity_id', $contact->contactable_id)->first()) {
+                return $this->companyToCompanyDto($company);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @param CrmCompany $company
+     *
+     * @return CompanyDto
+     */
+    private function companyToCompanyDto(CrmCompany $company): CompanyDto
+    {
+        $dto = new CompanyDto();
+        $dto->inn = $company->inn;
+        $dto->ogrn = $company->ogrn;
+        $dto->responsible_user_id = $company->responsible_user_id;
+        $dto->user_id = Auth::user()->id;
+        $dto->entity = new EntityDto();
+        return $dto;
     }
 }

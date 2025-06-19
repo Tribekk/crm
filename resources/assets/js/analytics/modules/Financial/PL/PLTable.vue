@@ -185,7 +185,7 @@
         <td>{{ item.income_leader | priceFilter }}</td>
         <td>{{ item.company_income | priceFilter }}</td>
         <td>
-          <a target="_blank" :href="`/app/crm-deals/${item.deal_id}`" class="text-underline text-black">
+          <a target="_blank" :href="`/app/crm-deals/show/${item.deal_id}`" class="text-underline text-black">
             {{ item.deal_title }}
           </a>
         </td>

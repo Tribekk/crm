@@ -95,11 +95,11 @@ export default {
   overflow-y: auto;
   position: relative;
 
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
-    url('../../images/main-background.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  //background-image:
+  //  linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+  //  url('../../images/main-background.jpg');
+  //background-size: cover;
+  //background-position: center;
+  //background-repeat: no-repeat;
 }
 </style>

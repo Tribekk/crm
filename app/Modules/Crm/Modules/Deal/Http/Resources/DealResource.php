@@ -39,6 +39,7 @@ class DealResource extends JsonResource
             'rate' => round($this->deal->commission->rate ?? 0, 2),
             'commission' => round($this->deal->commission->commission ?? 0, 2),
             'budgetCompany' => round($this->deal->commission->budget_company ?? 0, 2),
+            'preliminaryBudget' => round($this->deal->preliminary_budget ?? 0, 2),
             'company' => new CompanyFullResource($this->deal->company ?? new CrmCompany()),
             'manager' => new DealUserResource($this->deal->manager ?? new User()),
             'managerDepartment' => $this->deal->manager->department->title ?? '',

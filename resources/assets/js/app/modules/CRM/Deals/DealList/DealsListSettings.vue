@@ -105,7 +105,16 @@ export default {
           value: 'budgetCompany',
           map: deal => priceFilter(deal.budgetCompany)
         },
-        clientType: {label: 'Тип клиента', value: 'clientType', map: deal => DealClientType[deal.clientType].title},
+        preliminaryBudget: {
+          label: 'Предварительный бюджет',
+          value: 'preliminaryBudget',
+          map: deal => priceFilter(deal.preliminaryBudget)
+        },
+        clientType: {
+          label: 'Тип клиента',
+          value: 'clientType',
+          map: deal => !!deal.clientType ? DealClientType[deal.clientType].title : null
+        },
         execSum: {label: 'Сумма БГ', value: 'execSum', map: deal => priceFilter(deal.execSum)},
         creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum)},
         productType: {label: 'Вид БГ', value: 'productType', map: deal => deal.productTypeTitle},

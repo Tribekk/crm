@@ -13,6 +13,7 @@ use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class DealRepository extends BaseAbstract
 {
@@ -50,7 +51,7 @@ class DealRepository extends BaseAbstract
             $query->where('id', $deal->company_id);
         });
         $builder->whereNot('id', $deal->id);
-        return $builder->get();
+        return $builder->orderBy('created_at')->get();
     }
 
     /**
@@ -169,6 +170,11 @@ class DealRepository extends BaseAbstract
                 -- AND responsible_user_id = '019482c0-bcb4-7395-b94d-f18ae5270212'
                 AND contacts.phone = ?
                 AND crm_deals.source_type = 'ENTRY'";
+        Log::debug("[getDealsByWPRequest]\r\nSELECT crm_deals.id as id FROM crm_deals
+            JOIN contacts ON contacts.contactable_type = 'App\Modules\Crm\Models\CrmDeal' AND contacts.contactable_id = crm_deals.id
+            WHERE crm_deals.created_at >= " . $from->format('Y-m-d H:i:s') . "
+                AND contacts.phone = '{$phone}'
+                AND crm_deals.source_type = 'ENTRY'" . PHP_EOL);
         return DB::select($query, [
             $from->format('Y-m-d H:i:s'),
             $phone

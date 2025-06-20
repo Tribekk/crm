@@ -22,6 +22,9 @@ const store = new Vuex.Store({
     crmBoards: [],
     departments: [],
     previousPage: null,
+    sipuni: {
+      calls: [],
+    },
   },
   actions,
   getters,

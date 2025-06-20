@@ -227,6 +227,10 @@ readonly class StateManager
      */
     private function checkSingleExecuting(Task $task): static
     {
+        // Может брать в работу несколько задач одновременно
+        if ($task->responsibleUser->hasPermissionTo('task.lotOfTasksAtWork')) {
+            return $this;
+        }
         if ($this->repository->getExecutingTaskByResponsible($task->responsible_id)) {
             throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. в работе находится другая задача');
         }
@@ -241,6 +245,10 @@ readonly class StateManager
      */
     private function checkLunchTask(Task $task): static
     {
+        // Может брать в работу несколько задач одновременно
+        if ($task->responsibleUser->hasPermissionTo('task.lotOfTasksAtWork')) {
+            return $this;
+        }
         $launchTask = $this->repository->getLunchTaskByResponsible($task->responsible_id);
         if ($launchTask && $launchTask->id !== $task->id) {
             throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. необходимо завершить задачу в статусе "Обед"');
@@ -256,6 +264,10 @@ readonly class StateManager
      */
     private function checkCheckTask(Task $task): static
     {
+        // Может брать в работу несколько задач одновременно
+        if ($task->responsibleUser->hasPermissionTo('task.lotOfTasksAtWork')) {
+            return $this;
+        }
         $checkTask = $this->repository->getCheckTaskByResponsible($task->responsible_id);
         if ($checkTask && $checkTask->id !== $task->id) {
             throw new UnacceptableStatusException('Невозможно взять задачу в работу, т.к. другая задача находится на проверке');

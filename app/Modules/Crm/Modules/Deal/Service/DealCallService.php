@@ -66,6 +66,6 @@ readonly class DealCallService
         $phones = $phones->merge($deal->getAllowedContacts($user)->pluck('phone'));
         return $phones->map(function ($phone) {
             return preg_replace('/[^0-9]/', '', $phone);
-        })->filter(fn($item) => !empty($item) && strlen($item) === 11);
+        })->filter(fn($item) => !empty($item) && strlen($item) === 11)->unique();
     }
 }

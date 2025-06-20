@@ -22,8 +22,8 @@ enum DealProductType: string implements HasTitleInterface, PlainValuesInterface
     {
         return match ($this) {
             DealProductType::FZ_44 => '44-ФЗ',
-            DealProductType::FZ_615 => '223-ФЗ',
-            DealProductType::FZ_223 => '615-ФЗ',
+            DealProductType::FZ_615 => '615-ФЗ',
+            DealProductType::FZ_223 => '223-ФЗ',
             DealProductType::KBG => 'КБГ',
             DealProductType::CREDIT => 'Кредит',
             DealProductType::TZ => 'ТЗ',

@@ -12,15 +12,6 @@ use Spatie\Permission\PermissionRegistrar;
 
 class PermissionsSeeder extends Seeder
 {
-    private function rename(): void
-    {
-        DB::update("UPDATE permissions SET name = 'deal.limit.task' WHERE name = 'deal.accessOnlyMyTask'");
-        DB::update("UPDATE permissions SET name = 'deal.write.commission.budget' WHERE name = 'deal.commission.budget.write'");
-        DB::update("UPDATE permissions SET name = 'company.read.contact' WHERE name = 'company.contact.read'");
-        DB::update("UPDATE permissions SET name = 'agent.limit.my' WHERE name = 'agent.accessOnlyMy'");
-        DB::update("UPDATE permissions SET name = 'agent.limit.department' WHERE name = 'agent.accessOnlyDepartment'");
-    }
-
     /**
      * @return void
      */
@@ -28,15 +19,15 @@ class PermissionsSeeder extends Seeder
     {
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-        $this->rename();
-
         $permissions = [
             // Сделки
             ['data' => ['name' => 'deal.read', 'section' => 'Сделки'], 'hasAdmin' => true],
             ['data' => ['name' => 'deal.write', 'section' => 'Сделки'], 'hasAdmin' => true],
             ['data' => ['name' => 'deal.delete', 'section' => 'Сделки'], 'hasAdmin' => true],
             ['data' => ['name' => 'deal.write.commission.budget', 'section' => 'Сделки']],
+            ['data' => ['name' => 'deal.write.commission.budgetPaidFor', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.write.paid_for', 'section' => 'Сделки']],
+            ['data' => ['name' => 'deal.write.statisticsByMonth', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.limit.my', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.limit.department', 'section' => 'Сделки']],
             ['data' => ['name' => 'deal.limit.task', 'section' => 'Сделки']],
@@ -60,10 +51,13 @@ class PermissionsSeeder extends Seeder
             ['data' => ['name' => 'task.remove', 'section' => 'Задачи'], 'hasAdmin' => true],
             ['data' => ['name' => 'task.hasError', 'section' => 'Задачи'], 'hasAdmin' => true],
             ['data' => ['name' => 'task.isUrgency', 'section' => 'Задачи'], 'hasAdmin' => true],
+            ['data' => ['name' => 'task.useEstimate', 'section' => 'Задачи']],
             ['data' => ['name' => 'task.useTimer', 'section' => 'Задачи']],
             ['data' => ['name' => 'task.useLimitPause', 'section' => 'Задачи']],
             ['data' => ['name' => 'task.useAutoPause', 'section' => 'Задачи']],
             ['data' => ['name' => 'task.accessOnlyMy', 'section' => 'Задачи']],
+            ['data' => ['name' => 'task.lotOfTasksAtWork', 'section' => 'Задачи']],
+            ['data' => ['name' => 'task.onlyWorkingTime', 'section' => 'Задачи']],
             ['data' => ['name' => 'task.estimate.write', 'section' => 'Задачи'], 'hasAdmin' => true],
             ['data' => ['name' => 'task.estimate.writeEver', 'section' => 'Задачи']],
             ['data' => ['name' => 'task.responsible.write', 'section' => 'Задачи'], 'hasAdmin' => true],

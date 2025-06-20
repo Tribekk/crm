@@ -30,12 +30,15 @@
               <i class="pi pi-user mr-2" v-tooltip="'Ответственный по сделке'"/>
               <span v-tooltip="'Ответственный по сделке'">{{ deal.responsibleUser.fio }}</span>
             </div>
-            <div class="flex mt-4">
+            <div class="flex items-center mt-4 gap-2">
               <router-link :to="{name:'crm-deals', query: {board: deal.board.id}}" class="badge badge-secondary text-white">
                 {{ deal.board.title }}
               </router-link>
               <div :class="getStateStyle(deal)" class="badge badge-secondary ml-1">
-                {{ getStateTitle(deal) }}
+                {{ deal.state.title }}
+              </div>
+              <div v-if="deal.paidFor" v-tooltip="'Дата выдачи'" class="text-sm text-gray-400">
+                {{ deal.paidFor | dateFormat }}
               </div>
             </div>
             <div class="mt-4 text-sm text-gray-400 flex items-center">
@@ -45,7 +48,7 @@
         </div>
       </template>
     </div>
-    <div v-if="this.boards.length !== 0" class="p-4 bg-primary absolute bottom-0 w-full flex gap-2 items-center justify-space-between">
+    <div class="p-4 bg-primary absolute bottom-0 w-full flex gap-2 items-center justify-space-between">
       <yo-button
         class-list="btn-sm bg-white text-black"
         label="Создать сделку"
@@ -104,13 +107,8 @@ export default {
         });
       });
     },
-    getStateTitle(deal) {
-      const state = this.states.find(s => s.id === deal.state);
-      return !!state ? state.title : deal.state;
-    },
     getStateStyle(deal) {
-      const state = this.states.find(s => s.id === deal.state);
-      return 'deal-badge__' + (!!state ? state.color : 'blue');
+      return 'deal-badge__' + deal.state.color;
     },
     addDeal() {
       this.$router.push({

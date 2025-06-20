@@ -24,7 +24,7 @@ class BankSearchController extends Controller
     public function search(string $bik): JsonResponse
     {
         $data = RobotSource::getBankInfoByBIK($bik);
-        return ApiResponse::response($data->status, $data->data ?? null);
+        return ApiResponse::response($data->status ?? null, $data->data ?? null);
     }
 
 }

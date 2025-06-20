@@ -6,6 +6,7 @@ use App\Modules\Analytics\Dto\FilterDTO;
 use App\Modules\Analytics\Dto\SortDTO;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
 {
@@ -74,6 +75,7 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
 
         SELECT users.id,
                users.fio, -- МОП
+               users.balance, -- Доход на 01.01.2025
                CASE WHEN month_stat.count IS NULL THEN 0 ELSE month_stat.count END as month_count, -- Общее кол-во сделок
                CASE WHEN month_stat.income IS NULL THEN 0 ELSE month_stat.income END as month_income, -- Выручка на компанию, руб.
                CASE WHEN three_months_stat.income IS NULL THEN 0 ELSE (three_months_stat.income / 3) END as avg_three_months_income, -- Средняя выручка за 3 мес., руб.
@@ -113,14 +115,15 @@ class RevenueAnalyticsRepository extends AbstractDealAnalyticsRepository
     public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array
     {
         $from = Carbon::parse($filter->getFrom());
-        return DB::select($this->select . $this->sort($sort), [
+        $queryParameters = [
             'from' => $filter->getFrom(),
             'to' => $filter->getTo(),
             'threeMonthsFrom' => $from->clone()->addMonths(-2)->format('Y-m-d H:i:s'),
             'threeMonthsTo' => $filter->getTo(),
             'halfYearFrom' => $from->month >= 7 ? "{$from->year}-07-01 00:00:00" : "{$from->year}-01-01 00:00:00",
             'halfYearTo' => $from->month >= 7 ? "{$from->year}-12-31 23:59:59" : "{$from->year}-06-30 23:59:59",
-        ]);
+        ];
+        return DB::select($this->select . $this->sort($sort), $queryParameters);
     }
 
     /**

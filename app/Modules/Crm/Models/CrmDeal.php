@@ -241,4 +241,20 @@ class CrmDeal extends Model implements EventableInterface
             return empty($contact->owner_id) || $contact->owner_id === $user->id;
         });
     }
+
+    /**
+     * Сделка закрыта по месяцу, если месяц создания сделки не совпадает с текущим месяцем
+     * Исключение для тех, у кого есть привилегия
+     *
+     * @param User $user
+     *
+     * @return bool
+     */
+    public function isClosedByMonth(User $user): bool
+    {
+        if ($user->hasPermissionTo('deal.write.statisticsByMonth')) {
+            return false;
+        }
+        return !$this->created_at->clone()->startOfMonth()->equalTo(Carbon::now()->startOfMonth());
+    }
 }

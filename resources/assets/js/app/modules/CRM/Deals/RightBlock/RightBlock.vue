@@ -18,8 +18,11 @@
         />
         <template v-if="isTaskAction">
           <span>на</span>
-          <date-time
+          <yo-date-picker
             v-model="task.plannedDate"
+            format="DD.MM.YYYY"
+            placeholder="дд.мм.гггг"
+            position="right"
           />
           <span>для</span>
           <user-select
@@ -38,7 +41,7 @@
         <template v-if="isNoteAction">
           <div class="grid grid-cols-12 gap-2">
             <div class="col-span-12">
-              <yo-text v-model="comment" placeholder="Введите комментарий"/>
+              <yo-text v-model="comment" placeholder="Введите комментарий" :rows="10"/>
             </div>
             <div class="col-span-8 flex flex-wrap items-center gap-1">
               <span v-for="name in commentFileNames" class="badge badge-info text-sm text-gray-400 items-center flex gap-2">
@@ -75,6 +78,7 @@
                 :disabled="isCommentingDisabled"
                 class="flex-grow-2"
                 placeholder="Введите комментарий"
+                :rows="10"
               />
             </div>
             <div class="col-span-12 flex items-center justify-end gap-2">
@@ -101,7 +105,6 @@ import {mapActions, mapGetters} from "vuex";
 import {endOfDay, format} from "date-fns";
 import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@/js/api/components/YoSelect.vue";
-import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import TaskLog from "@app/modules/CRM/Deals/RightBlock/Task/TaskLog.vue";
 import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/BidCreatedEvent.vue";
@@ -114,17 +117,19 @@ import UserSelect from "@/js/api/components/UserSelect.vue";
 import ApiUserService from "@/js/api/UserService";
 import RightBlockCall from "@app/modules/CRM/Deals/RightBlock/Call/RightBlockCall.vue";
 import RightBlockTask from "@app/modules/CRM/Deals/RightBlock/Task/RightBlockTask.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "RightBlock",
   components: {
+    YoDatePicker,
     RightBlockTask,
     RightBlockCall,
     UserSelect,
     RightBlockMail,
     RightBlockMenu,
     BidStatusChangeEvent,
-    Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, DateTime, YoSelect, YoText
+    Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, YoSelect, YoText
   },
   filters: {
     dateTimeSeconds(value) {

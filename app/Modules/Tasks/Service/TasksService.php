@@ -9,6 +9,7 @@ use App\Modules\Tasks\Dto\Request\List\CriteriaDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeIsUrgency\ChangeIsUrgencyDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeMessage\ChangeMessageDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Enums\TaskStatus;
@@ -17,6 +18,7 @@ use App\Modules\Tasks\Events\TaskCreated;
 use App\Modules\Tasks\Events\TaskEstimateChanged;
 use App\Modules\Tasks\Events\TaskHasErrorChanged;
 use App\Modules\Tasks\Events\TaskIsUrgencyChanged;
+use App\Modules\Tasks\Events\TaskMessageChanged;
 use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskTypeChanged;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
@@ -73,6 +75,9 @@ readonly class TasksService
     public function createTask(CreateTaskDto $dto, ?Model $model = null): Task
     {
         $task = $this->taskRepository->create($dto, $model);
+        if (!$task->responsibleUser->hasPermissionTo('task.useEstimate')) {
+            $this->taskStatusService->ready($task, $dto->authorId);
+        }
         event(new TaskCreated($task, $dto->authorId, $dto->message));
         NotificationManager::send($task);
         $this->centrifugoService->sendPrivateToFront($task->responsible_id, ['action' => 'common/loadNonViewedTasks']);
@@ -93,6 +98,17 @@ readonly class TasksService
             'user_id' => $request->user_id
         ]);
         (new CommentFileService())->upload($comment, $request->prepareAttachments);
+        NotificationManager::send($task);
+    }
+
+    /**
+     * @param Task             $task
+     * @param ChangeMessageDto $dto
+     */
+    public function changeMessage(Task $task, ChangeMessageDto $dto): void
+    {
+        $task->stackEvent(new TaskMessageChanged($task, $dto));
+        $this->taskRepository->changeMessage($task, $dto);
         NotificationManager::send($task);
     }
 

@@ -1,5 +1,5 @@
 <template>
-  <div id="agentProfileSetting" class="box">
+  <div id="agentProfileSetting" class="box mt-4">
     <div class="flex items-center px-5 py-5 sm:py-3 border-b">
       <h2 class="font-medium text-base mr-auto">
         Профиль
@@ -78,6 +78,7 @@
         </div>
         <div class="grid grid-cols-12 mt-3">
           <div class="col-span-12 text-right">
+            <button class="btn btn-secondary mr-2" @click="notificationTest">Проверить работу уведомлений</button>
             <button class="btn btn-primary mr-2" @click="saveField">Сохранить</button>
             <button class="btn _light" @click="$emit('cancel')">Отмена</button>
           </div>
@@ -85,24 +86,11 @@
       </ValidationObserver>
     </div>
 
-    <div class="p-5 border-t flex items-center">
-      <div class="mr-auto">
-        Тёмная тема
-      </div>
-      <input
-        v-model="theme"
-        checked
-        class="switch warning_background"
-        type="checkbox"
-        @change="changeTheme">
-    </div>
-
   </div>
 </template>
 
 <script>
 
-import {retrieveTheme, THEME_DARK, turnTheme} from "@app/util/ThemeProvider";
 import {extend, localize, ValidationObserver, ValidationProvider} from "vee-validate";
 import AuthUserService from "@/js/api/Base/AuthUserService";
 import {required} from 'vee-validate/dist/rules';
@@ -132,7 +120,6 @@ export default {
         timezone: null,
       },
       changePassword: false,
-      theme: null,
     }
   },
   computed: {
@@ -148,7 +135,6 @@ export default {
     },
   },
   created() {
-    this.theme = retrieveTheme() === THEME_DARK;
     this.user.lastName = this.$store.getters["user/lastName"];
     this.user.firstName = this.$store.getters["user/firstName"];
     this.user.middleName = this.$store.getters["user/middleName"];
@@ -163,9 +149,6 @@ export default {
         timeZoneName: "short",
         timeZone: timezone,
       }).formatToParts().find((i) => i.type === "timeZoneName").value;
-    },
-    changeTheme() {
-      turnTheme();
     },
     async saveField() {
       const success = await this.$refs.changeInfoForm.validate();
@@ -183,6 +166,18 @@ export default {
     },
     timezoneOnChange(timezone) {
       this.user.timezone = timezone.timezone;
+    },
+    notificationTest() {
+      console.log('Notification Test')
+      navigator.serviceWorker.getRegistration().then((registration) => {
+        registration.showNotification('Проверка уведомлений', {
+          icon: '/images/logo/logo.png',
+          body: `Всё работает, ${this.user.firstName} ${this.user.middleName} 🤗`,
+          tag: 'notification-test',
+        }).then(() => {
+          console.log('Проверка уведомлений: открыли уведомление')
+        });
+      });
     },
   },
 }

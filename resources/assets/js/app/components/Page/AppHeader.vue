@@ -40,16 +40,18 @@
         </div>
       </div>
     </div>
+    <sipuni-notifications />
   </header>
 </template>
 
 <script>
 import AuthorizationService from "@/js/api/Base/AuthorizationService";
 import UserNotification from "@app/components/Business/Notification/UserNotification.vue";
+import SipuniNotifications from "@app/components/Business/Notification/SipuniNotifications.vue";
 
 export default {
   name: "Header",
-  components: { UserNotification },
+  components: { UserNotification, SipuniNotifications },
   props: {
     isMenuOpen: {
       type: Boolean,

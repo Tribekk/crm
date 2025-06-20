@@ -7,6 +7,15 @@ use App\Modules\Analytics\Dto\SortDTO;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Class PaidDealAnalyticsRepository
+ *
+ * Аналитика: P&L
+ *
+ * @package App\Modules\Analytics\Repository\Analytics\Deals
+ *
+ * @author  leliaoff <leliaoff@ya.ru>
+ */
 class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
 {
     protected array $totalFields = ['sum', 'rate', 'commission', 'income', 'income_manager', 'income_leader', 'company_income'];

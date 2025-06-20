@@ -17,10 +17,14 @@ use Modules\Sipuni\Source\SipuniSource;
 use Opekunov\Centrifugo\Centrifugo;
 use Opekunov\Centrifugo\Exceptions\CentrifugoConnectionException;
 use Opekunov\Centrifugo\Exceptions\CentrifugoException;
+use Throwable;
 
 readonly class ExternalSipuniService
 {
-    public function __construct(private DealRepository $dealRepository)
+    public function __construct(
+        private ExternalDealService $externalDealService,
+        private DealRepository $dealRepository
+    )
     {
     }
 
@@ -66,6 +70,11 @@ readonly class ExternalSipuniService
             return;
         }
 
+        if ($dto->shortDstNum === '8007778801_id103727') {
+            $this->createDeal($dto);
+            return;
+        }
+
         /** @var User $user */
         $user = User::where('sipuni_short_number', $dto->shortDstNum)->first();
         if (!$user) {
@@ -76,14 +85,23 @@ readonly class ExternalSipuniService
 
         $deals = $this->getDeals($dto);
         if (empty($deals)) {
-            $debug .= "- не нашли сделки созданные с " . $dto->timestamp->clone()->format('d.m.Y H:i:s') . " с номером телефона клиента {$dto->srcNum}" . PHP_EOL;
+            $debug .= "- не нашли сделки созданные с " . $dto->timestamp->clone()->addHours(-5)->format('d.m.Y H:i:s') . " с номером телефона клиента {$dto->srcNum}" . PHP_EOL;
             $this->log($debug);
             return;
         }
+        $debug .= "- нашли сделки созданные с " . $dto->timestamp->clone()->addHours(-5)->format('d.m.Y H:i:s') . " с номером телефона клиента {$dto->srcNum}:" . PHP_EOL;
+        $debug .= implode(';', collect($deals)->pluck('id')->toArray()) . PHP_EOL;
 
         try {
             $centrifugo = new Centrifugo();
-            $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'notificationSipuniCall', 'data' => $dto->callId]);
+            $centrifugo->publish("fkc:user-{$user->id}", [
+                'action' => 'notificationSipuniCall',
+                'data' => [
+                    'number' => $dto->shortSrcNum,
+                    'callId' => $dto->callId,
+                    'dealIds' => collect($deals)->pluck('id')->toArray()
+                ]
+            ]);
             $debug .= "- пользователю \"{$user->fio}\" отправлено уведомление" . PHP_EOL;
         } catch (CentrifugoConnectionException|CentrifugoException $e) {
             Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
@@ -118,30 +136,37 @@ readonly class ExternalSipuniService
             return;
         }
 
+        /** @var User $manager */
+        $manager = User::where('sipuni_short_number', $dto->shortDstNum)->first();
+
         $users = Cache::get("SIPUNI.EVENT.CALL:{$dto->callId}.USERS", []);
         $debug .= "- удаляем уведомление для пользователей: " . implode(";", $users) . PHP_EOL;
         $centrifugo = new Centrifugo();
-        foreach ($users as $user) {
+        foreach ($users as $userId) {
+            if ($manager && $manager->id === $userId) {
+                continue;
+            }
             try {
-                $centrifugo->publish("fkc:user-{$user->id}", ['action' => 'notificationSipuniCallCancel', 'data' => $dto->callId]);
-                $debug .= "    - \"{$user->fio}\" удалили" . PHP_EOL;
+                $centrifugo->publish("fkc:user-{$userId}", [
+                    'action' => 'notificationSipuniCallCancel',
+                    'data' => ['callId' => $dto->callId]
+                ]);
+                $debug .= "    - \"{$userId}\" удалили" . PHP_EOL;
             } catch (CentrifugoConnectionException|CentrifugoException $e) {
-                Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
+                Log::error("Ошибка отправки ws: fkc:user-{$userId}" . PHP_EOL, [
                     'error' => $e->getMessage()
                 ]);
-                $debug .= "    - \"{$user->id}\" не удалили" . PHP_EOL;
+                $debug .= "    - \"{$userId}\" не удалили" . PHP_EOL;
             }
         }
         Cache::forget("SIPUNI.EVENT.CALL:{$dto->callId}.USERS");
 
-        /** @var User $user */
-        $user = User::where('sipuni_short_number', $dto->shortDstNum)->first();
-        if (!$user) {
+        if (!$manager) {
             $debug .= "- пользователь с shortDstNum = {$dto->shortDstNum} не найден" . PHP_EOL;
             $this->log($debug);
             return;
         }
-        $debug .= "- пользователь с shortDstNum = {$dto->shortDstNum} найден: {$user->fio}" . PHP_EOL;
+        $debug .= "- пользователь с shortDstNum = {$dto->shortDstNum} найден: {$manager->fio}" . PHP_EOL;
 
         // Ищем сделки, куда добавить звонок
         $deals = $this->getDeals($dto);
@@ -154,22 +179,25 @@ readonly class ExternalSipuniService
         foreach ($deals as $item) {
             /** @var CrmDeal $deal */
             $deal = CrmDeal::find($item->id);
-            $deal->responsible_user_id = $user->id;
-            $deal->manager_user_id = $user->id;
+            if (!$deal) {
+                continue;
+            }
+            $deal->responsible_user_id = $manager->id;
+            $deal->manager_user_id = $manager->id;
+            $deal->department_id = $manager->department_id;
             $deal->save();
             $debug .= "    - изменили менеджера для сделки {$deal->id}" . PHP_EOL;
 
             try {
-                $centrifugo->publish("fkc:user-{$user->id}", [
-                    'action' => 'notificationSipuniAnswer',
-                    'data' => $deal->id
+                $centrifugo->publish("fkc:deal-{$deal->id}", [
+                    'action' => 'deal/loadDeal',
+                    'data' => $deal->id,
                 ]);
-                $debug .= "    - ссылка на сделку {$deal->id} отправлена" . PHP_EOL;
-            } catch (CentrifugoConnectionException|CentrifugoException $e) {
-                Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
-                    'error' => $e->getMessage()
+                Log::debug("Отправлен ws: fkc:deal-{$deal->id}" . PHP_EOL);
+            } catch (Throwable $exception) {
+                Log::error("Ошибка отправки ws: fkc:deal-{$deal->id}" . PHP_EOL . $exception->getMessage(), [
+                    'exception' => $exception
                 ]);
-                $debug .= "    - ссылка на сделку {$deal->id} не отправлена" . PHP_EOL;
             }
         }
 
@@ -233,6 +261,44 @@ readonly class ExternalSipuniService
         $this->log($debug);
     }
 
+    private function createDeal(SipuniEventDto $dto): void
+    {
+        $debug = "[SIPUNI] ID = {$dto->callId}: {$dto->srcNum}" . PHP_EOL;
+        $debug .= "- входящий звонок" . PHP_EOL;
+        $debug .= "- клиент звонит сам - создаем сделку" . PHP_EOL;
+
+        $dealId = $this->externalDealService->createByIncomingCall($dto->srcNum);
+        $deal = CrmDeal::find($dealId);
+        Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS", [$deal], 24 * 60 * 60);
+        Log::debug("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS" . PHP_EOL, [$deal]);
+
+        $debug .= "- создали сделку {$dealId}" . PHP_EOL;
+
+        $users = User::whereNotNull('sipuni_short_number')
+            ->where('is_blocked', false)
+            ->get();
+        foreach ($users as $user) {
+            try {
+                $centrifugo = new Centrifugo();
+                $centrifugo->publish("fkc:user-{$user->id}", [
+                    'action' => 'notificationSipuniCall',
+                    'data' => ['callId' => $dto->callId, 'dealIds' => [$dealId]]
+                ]);
+            } catch (CentrifugoConnectionException|CentrifugoException $e) {
+                Log::error("Ошибка отправки ws: fkc:user-{$user->id}" . PHP_EOL, [
+                    'error' => $e->getMessage()
+                ]);
+                $debug .= "- пользователю \"{$user->fio}\" уведомление не отправлено" . PHP_EOL;
+            }
+        }
+
+        $users = collect($users)->pluck('id')->toArray();
+        Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}.USERS", $users);
+        $debug .= "- уведомление отображено пользователям: " . implode(';', $users) . PHP_EOL;
+
+        $this->log($debug);
+    }
+
     /**
      * @param SipuniEventDto $dto
      *
@@ -275,9 +341,8 @@ readonly class ExternalSipuniService
             $dto->timestamp->clone()->addHours(-5),
             $dto->srcNum
         );
-        if (!empty($deals)) {
-            Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS", $deals, 24 * 60 * 60);
-        }
+        Cache::set("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS", $deals, 24 * 60 * 60);
+        Log::debug("SIPUNI.EVENT.CALL:{$dto->callId}.DEALS" . PHP_EOL, $deals);
         return $deals;
     }
 

@@ -9,6 +9,7 @@ use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeIsUrgency\ChangeIsUrgencyDto;
+use App\Modules\Tasks\Dto\Request\Patch\ChangeMessage\ChangeMessageDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Enums\TaskStatus;
@@ -17,6 +18,7 @@ use App\Modules\Tasks\Models\TaskLog;
 use App\Modules\Tasks\Models\TaskStatusLog;
 use App\Modules\Tasks\Models\TaskTime;
 use App\Repository\BaseAbstract;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
@@ -54,6 +56,13 @@ class TaskRepository extends BaseAbstract
         $task->save();
 
         return $task;
+    }
+
+    public function changeMessage(Task $task, ChangeMessageDto $dto): void
+    {
+        $task->message_updated_at = Carbon::now();
+        $task->message = $dto->message;
+        $task->save();
     }
 
     /**

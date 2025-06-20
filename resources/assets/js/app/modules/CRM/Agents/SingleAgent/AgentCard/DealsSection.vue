@@ -34,7 +34,7 @@
             {{ deal.responsibleUser.fio }}
           </div>
 
-          <div class="mt-3 flex flex-wrap gap-2">
+          <div class="mt-3 flex flex-wrap items-center gap-2">
             <router-link
               :to="{name:'crm-deals', query: {board: deal.board.id}}"
               class="badge badge-secondary text-white"
@@ -42,7 +42,10 @@
               {{ deal.board.title }}
             </router-link>
             <div :class="getStateStyle(deal)" class="badge badge-secondary">
-              {{ getStateTitle(deal) }}
+              {{ deal.state.title }}
+            </div>
+            <div v-if="deal.paidFor" v-tooltip="'Дата выдачи'" class="text-sm text-gray-400">
+              {{ deal.paidFor | dateFormat }}
             </div>
           </div>
 
@@ -112,13 +115,8 @@ export default {
     moreTextFilter(v) {
       return moreTextFilter(v, 100);
     },
-    getStateTitle(deal) {
-      const state = this.states.find(s => s.id === deal.state);
-      return !!state ? state.title : deal.state;
-    },
     getStateStyle(deal) {
-      const state = this.states.find(s => s.id === deal.state);
-      return 'deal-badge__' + (!!state ? state.color : 'blue');
+      return 'deal-badge__' + deal.state.color;
     },
     getPriceFilter(v) {
       return priceFilter(v)

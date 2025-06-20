@@ -36,12 +36,15 @@
       {{ deal.responsibleUser.fio }}
     </div>
 
-    <div class="mt-3 flex flex-wrap gap-2">
+    <div class="mt-3 flex flex-wrap items-center gap-2">
       <router-link :to="{name:'crm-deals', query: {board: deal.board.id}}" class="badge badge-secondary text-white">
         {{ deal.board.title }}
       </router-link>
-      <div :class="!!deal.stateColor ? `deal-badge__${deal.stateColor}` : 'deal-badge__blue'" class="badge badge-secondary">
-        {{ deal.stateTitle }}
+      <div :class="`deal-badge__${deal.state.color}`" class="badge badge-secondary ml-1">
+        {{ deal.state.title }}
+      </div>
+      <div v-if="deal.paidFor" v-tooltip="'Дата выдачи'" class="text-sm text-gray-400">
+        {{ deal.paidFor | dateFormat }}
       </div>
     </div>
 

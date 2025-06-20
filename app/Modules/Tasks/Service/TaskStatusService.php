@@ -155,11 +155,13 @@ readonly class TaskStatusService
         (new TaskTimeSpentService($task))->calculate();
         DB::commit();
         Log::channel('task-actions')
-            ->debug('Успешная статуса на "Обед": ' . $task->id);
+            ->debug('Успешная смена статуса на "Обед": ' . $task->id);
         // Автоматическое возвращение с обеда
         $job = (new StartAfterLunchJob($task))
             ->delay(Carbon::now()->addSeconds(Config::get('work-process.lunch-duration')));
         dispatch($job);
+        Log::channel('task-actions')
+            ->debug("Должно вернуться с обеда ({$task->id}) в " . Carbon::now()->addSeconds(Config::get('work-process.lunch-duration'))->format('d.m.Y H:i:s'));
         NotificationManager::send($task);
     }
 

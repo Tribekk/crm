@@ -139,6 +139,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::delete('/', [TaskController::class, 'delete'])->name('delete')->middleware(['permissions:task.remove']);
             Route::get('recalculate', [TaskController::class, 'recalculateTimes'])->name('recalculate');
             Route::get('history', [TaskController::class, 'getHistory'])->name('history');
+            Route::patch('message', [TaskController::class, 'changeMessage'])->name('patch.message');
             Route::patch('responsible', [TaskController::class, 'changeResponsible'])->name('patch.responsible');
             Route::patch('estimate', [TaskController::class, 'changeEstimate'])->middleware(['permissions:task.estimate.write'])->name('patch.estimate');
             Route::patch('has-error', [TaskController::class, 'changeHasError'])->name('patch.has-error');

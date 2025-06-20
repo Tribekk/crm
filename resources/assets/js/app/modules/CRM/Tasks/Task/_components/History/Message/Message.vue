@@ -4,15 +4,31 @@
       <div>{{ task.createdAt | dateTimeSeconds }}</div>
       <div>{{ task.author.fio }}</div>
     </div>
-    <div class="word-break-all text-black" v-html="task.message" />
+    <div v-if="isEditable" class="word-break-all text-black">
+      <textarea v-model="task.message" rows="10" @input="debounce" />
+    </div>
+    <div v-else class="word-break-all text-black" v-html="task.message" />
+    <div v-if="!!task.messageUpdatedAt" class="text-gray-400 text-right text-sm">
+      <div>Изменено: {{ task.messageUpdatedAt | dateTimeSeconds }}</div>
+    </div>
   </div>
 </template>
 <script>
 import {format} from "date-fns";
 import {mapGetters} from "vuex";
+import {TaskStatus} from "@/js/api/Enums/EnumList";
+import TaskService from "@/js/api/Tasks/TaskService";
+import {handleRequestException} from "@app/util/helper";
+import {objectStorage} from "@/js/api/utils/storage";
+import _ from "lodash";
 
 export default {
   name: "Message",
+  data() {
+    return {
+      debounce: _.debounce(this.save, 1000, {trailing: true}),
+    };
+  },
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')
@@ -20,8 +36,27 @@ export default {
   },
   computed: {
     ...mapGetters({
+      userId: 'user/id',
       task: "task/task",
     }),
+    isEditable() {
+      return this.userId === this.task.author.id
+        && this.task.status === TaskStatus.RETURNED.id
+    },
+  },
+  methods: {
+    save() {
+      return TaskService.changeMessage(this.task.id, {
+        message: this.task.message,
+      }).then((response) => {
+        this.$store.commit('task/fillTask', {
+          ...this.task,
+          messageUpdatedAt: response
+        })
+      }).catch(e => {
+        handleRequestException(e, this.$toast, true)
+      })
+    }
   },
 }
 </script>

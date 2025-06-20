@@ -56,6 +56,6 @@ readonly class DealMailService
             ? $deal->company->entity->getAllowedContacts($user)->pluck('email')
             : new Collection();
         $emails = $emails->merge($deal->getAllowedContacts($user)->pluck('email'));
-        return $emails->filter(fn($item) => !empty($item) && preg_match('/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/', $item));
+        return $emails->filter(fn($item) => !empty($item) && preg_match('/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/', $item))->unique();
     }
 }

@@ -53,10 +53,11 @@
             name="half_year_income"
             label="Выручка на комп. за полугодие, руб."
           />
+          <th>Доход на 1 января 2025</th>
         </tr>
         </thead>
         <tbody>
-        <tr v-for="(item, i) in items" :class="{'even': (i % 2 === 0)}" class="interactive">
+        <tr-interactive v-for="(item, i) in items" :trCustomClass="{'even': (i % 2 === 0)}">
           <td>{{ item.fio }}</td>
           <td>
             <a
@@ -69,8 +70,8 @@
           </td>
           <td>{{ item.month_income | priceFilter }}</td>
           <td :class="{
-            'text-danger': item.avg_three_months_income >= 680000 && item.avg_three_months_income < 700000,
-            'font-bold': item.avg_three_months_income >= 680000 && item.avg_three_months_income < 700000,
+            'text-danger': item.left_income <= 0 && item.avg_three_months_income < 700000,
+            'font-bold': item.left_income <= 0 && item.avg_three_months_income < 700000,
           }">
             {{ item.avg_three_months_income | priceFilter }}
           </td>
@@ -80,7 +81,8 @@
           </td>
           <td>{{ item.percent | priceFilter }}%</td>
           <td>{{ item.half_year_income | priceFilter }}</td>
-        </tr>
+          <td>{{ item.balance | priceFilter }}</td>
+        </tr-interactive>
         </tbody>
       </table>
     </div>
@@ -94,10 +96,11 @@ import moment from "moment";
 import {MonthsEnum} from "@/js/api/Enums/EnumList";
 import qs from "qs";
 import ThSort from "@/js/analytics/components/Table/ThSort.vue";
+import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 
 export default {
   name: "RevenueTable",
-  components: {ThSort},
+  components: {TrInteractive, ThSort},
   computed: {
     DealClientType() {
       return DealClientType

@@ -53,6 +53,7 @@ use Illuminate\Support\Collection;
  *
  * @property ?integer                       $amo_crm_id                    ИД задачи в АМО СРМ
  * @property ?Carbon                        $amo_crm_updated_at            Дата обновления из АМО СРМ
+ * @property ?Carbon                        $message_updated_at            Дата обновления текста задачи
  *
  * @property-read User                      $author
  * @property-read User                      $responsibleUser
@@ -84,6 +85,7 @@ class Task extends Model implements HistoryRecordInterface
         'user_chain' => 'array',
         'has_error' => 'bool',
         'is_urgency' => 'bool',
+        'message_updated_at' => 'datetime',
     ];
 
     protected static function newFactory(): Factory

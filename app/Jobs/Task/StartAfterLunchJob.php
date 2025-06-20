@@ -2,14 +2,13 @@
 
 namespace App\Jobs\Task;
 
-use App\Modules\Personnel\Enums\ProductionCalendarType;
 use App\Modules\Personnel\Services\ProductionCalendarService;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskRepository;
+use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Modules\Tasks\Service\StateManager;
 use App\Modules\Tasks\Service\TaskStatusService;
-use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -35,24 +34,48 @@ class StartAfterLunchJob implements ShouldQueue
      */
     public function handle(): void
     {
+        $debug = "Автоматическое возвращение с обеда: {$this->task->id}" . PHP_EOL;
+
         if ($this->task->status !== TaskStatus::LUNCH) {
+            $debug .= '- задача не в статусе ОБЕД: ' . $this->task->status->value . PHP_EOL;
+            $debug .= '- выход' . PHP_EOL;
+            Log::channel('task-actions')->debug($debug);
             return;
         }
 
-        Log::channel('task-actions')
-            ->debug('Автоматическое возвращение с обеда: ' . $this->task->id);
         $repository = new TaskRepository($this->task);
         $service = new TaskStatusService($repository, new StateManager($repository));
 
+        $debug .= '- инициализация репозитория и сервиса ОК' . PHP_EOL;
+
         if (ProductionCalendarService::isDayOf()) {
-            $service->pause($this->task, $this->task->responsible_id);
-            Log::channel('task-actions')
-                ->debug('Задача с обеда поставлена на паузу: ' . $this->task->id);
+            $debug .= '- конец рабочего дня' . PHP_EOL;
+            try {
+                $service->pause($this->task, $this->task->responsible_id);
+            } catch (UnacceptableStatusException $e) {
+                $debug .= '- не удалось поставить на ПАУЗУ:' . PHP_EOL;
+                $debug .= $e->getMessage() . PHP_EOL;
+                $debug .= '- выход' . PHP_EOL;
+                Log::channel('task-actions')->debug($debug);
+                return;
+            }
+            $debug .= '- поставлено на ПАУЗУ' . PHP_EOL;
+            $debug .= '- выход' . PHP_EOL;
+            Log::channel('task-actions')->debug($debug);
             return;
         }
 
-        $service->start($this->task, $this->task->responsible_id);
-        Log::channel('task-actions')
-            ->debug('Автоматическое возвращение с обеда успешно завершено: ' . $this->task->id);
+        try {
+            $service->start($this->task, $this->task->responsible_id);
+        } catch (UnacceptableStatusException $e) {
+            $debug .= '- не удалось отправить В РАБОТУ:' . PHP_EOL;
+            $debug .= $e->getMessage() . PHP_EOL;
+            $debug .= '- выход' . PHP_EOL;
+            Log::channel('task-actions')->debug($debug);
+            return;
+        }
+        $debug .= '- отправлена В РАБОТЕ' . PHP_EOL;
+        $debug .= '- выход' . PHP_EOL;
+        Log::channel('task-actions')->debug($debug);
     }
 }

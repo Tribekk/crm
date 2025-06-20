@@ -158,6 +158,7 @@ readonly class TaskStatusService
             ->debug('Успешная смена статуса на "Обед": ' . $task->id);
         // Автоматическое возвращение с обеда
         $job = (new StartAfterLunchJob($task))
+            ->onQueue('high')
             ->delay(Carbon::now()->addSeconds(Config::get('work-process.lunch-duration')));
         dispatch($job);
         Log::channel('task-actions')

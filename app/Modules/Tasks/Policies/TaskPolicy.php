@@ -36,8 +36,16 @@ class TaskPolicy
 
     public function changeMessage(User $user, Task $task): bool
     {
-        return $task->author_id === $user->id
-            && $task->status === TaskStatus::RETURNED;
+        if ($task->author_id === $user->id && $task->status === TaskStatus::RETURNED) {
+            return true;
+        }
+        if (!$user->hasPermissionTo('task.write') || !$user->hasPermissionTo('task.write.message')) {
+            return false;
+        }
+        return $user->id === $task->author_id
+            || $user->id === $task->author_leader_id
+            || $user->id === $task->responsible_id
+            || $user->id === $task->responsible_curator_id;
     }
 
     public function changeResponsible(User $user, Task $task): bool

@@ -56,6 +56,7 @@ use Illuminate\Support\Collection;
  * @property ?Carbon                        $message_updated_at            Дата обновления текста задачи
  *
  * @property-read User                      $author
+ * @property-read User                      $authorLeader
  * @property-read User                      $responsibleUser
  * @property-read User                      $responsibleCuratorUser
  * @property-read TaskType                  $type
@@ -96,6 +97,11 @@ class Task extends Model implements HistoryRecordInterface
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');
+    }
+
+    public function authorLeader(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'author_leader_id');
     }
 
     public function responsibleUser(): BelongsTo

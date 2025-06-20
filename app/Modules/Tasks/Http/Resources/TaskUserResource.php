@@ -19,7 +19,7 @@ class TaskUserResource extends JsonResource
     {
         return [
             'fio' => $this->user->fio ?? null,
-            'id' => $this->user->id ?? null
+            'id' => $this->user->id ?? null,
         ];
     }
 }

@@ -21,7 +21,7 @@ class TaskSync extends Command
      *
      * @var string
      */
-    protected $signature = 'amo-crm-task-sync {--from=} {--to=} {--clean}';
+    protected $signature = 'amo-crm-task-sync {--from=} {--to=} {--new} {--clean}';
     /**
      * The console command description.
      *
@@ -39,7 +39,7 @@ class TaskSync extends Command
         }
         $from = $this->from();
         $to = $this->to();
-        (new TaskSyncService($from, $to))->start();
+        (new TaskSyncService($from, $to, ($this->option('new') ?? false)))->start();
     }
 
     private function from(): Carbon

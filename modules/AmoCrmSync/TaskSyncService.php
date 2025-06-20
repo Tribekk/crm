@@ -40,7 +40,11 @@ class TaskSyncService
 {
     private AmoCrmSource $source;
 
-    public function __construct(private readonly Carbon $from, private readonly Carbon|null $to)
+    public function __construct(
+        private readonly Carbon $from,
+        private readonly Carbon|null $to,
+        private readonly bool $isOnlyNew = false
+    )
     {
         $this->source = new AmoCrmSource();
     }
@@ -89,6 +93,10 @@ class TaskSyncService
                 continue;
             }
             $task = Task::where('amo_crm_id', $dto->amo_crm_id)->first();
+            if ($task && $this->isOnlyNew) {
+                Log::channel('task-sync')->info("TASK EXISTS: $dto->amo_crm_id");
+                continue;
+            }
             if (!$task) {
                 $this->create($dto);
                 continue;
@@ -330,10 +338,6 @@ class TaskSyncService
         $updatedAt = $task->updated_at ? Carbon::createFromTimestamp($task->updated_at, 'Europe/Moscow') : $createdAt;
         $completeTill = $task->complete_till ? Carbon::createFromTimestamp($task->complete_till, 'Europe/Moscow') : $createdAt;
 
-        if (empty($task->text ?? null)) {
-            return null;
-        }
-
         $taskType = $this->getTaskType($task->task_type_id);
         if (!$taskType) {
             return null;
@@ -356,7 +360,7 @@ class TaskSyncService
         $dto->updated_at = $updatedAt;
         $dto->type_id = $taskType->id;
         $dto->title = $taskType->title;
-        $dto->message = $task->text;
+        $dto->message = $task->text ?? $taskType->title ?? 'нет описания задачи';
         $dto->planned_date = $completeTill;
         $dto->estimate_in_minutes = AmoCrmMapper::getTaskEstimateInMinutes($task->task_type_id);
         $dto->status = $task->is_completed ? TaskStatus::FINISHED->value : TaskStatus::NEW->value;

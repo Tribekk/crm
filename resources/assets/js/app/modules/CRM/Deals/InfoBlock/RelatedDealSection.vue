@@ -18,22 +18,25 @@
                 <b>{{ deal.title }}</b>
                 <div class="text-gray-400" v-tooltip="'Бюджет по сделке'">₽ {{ deal.budgetCompany | priceFilter }}</div>
               </router-link>
-              <div class="text-gray-400">{{ deal.createdAt | dateFormat }}</div>
+              <div class="text-gray-400" v-tooltip="'Дата создания'">{{ deal.createdAt | dateFormat }}</div>
             </div>
             <div class="mt-2 text-sm text-gray-400 flex items-center">
               <i class="pi pi-user mr-2" v-tooltip="'Ответственный по сделке'"/>
               <span v-tooltip="'Ответственный по сделке'">{{ deal.responsibleUser.fio }}</span>
             </div>
-            <div class="flex mt-4">
+            <div class="flex items-center mt-4 gap-2">
               <router-link :to="{name:'crm-deals', query: {board: deal.board.id}}" class="badge badge-secondary text-white">
                 {{ deal.board.title }}
               </router-link>
-              <div :class="getStateStyle(deal)" class="badge badge-secondary ml-1">
-                {{ getStateTitle(deal) }}
+              <div :class="getStateStyle(deal)" class="badge badge-secondary">
+                {{ deal.state.title }}
+              </div>
+              <div v-if="deal.paidFor" v-tooltip="'Дата выдачи'" class="text-sm text-gray-400">
+                {{ deal.paidFor | dateFormat }}
               </div>
             </div>
-            <div class="mt-4 text-sm text-gray-400 flex items-center">
-              {{ deal.hasTasks ? 'Есть задачи по сделке' : 'Задач по сделке нет' }}
+            <div class="mt-4 text-sm text-gray-400 flex items-center justify-space-between">
+              <div>{{ deal.hasTasks ? 'Есть задачи по сделке' : 'Задач по сделке нет' }}</div>
             </div>
           </div>
         </div>
@@ -101,13 +104,8 @@ export default {
     moreTextFilter(v) {
       return moreTextFilter(v, 100);
     },
-    getStateTitle(deal) {
-      const state = this.states.find(s => s.id === deal.state);
-      return !!state ? state.title : deal.state;
-    },
     getStateStyle(deal) {
-      const state = this.states.find(s => s.id === deal.state);
-      return 'deal-badge__' + (!!state ? state.color : 'blue');
+      return 'deal-badge__' + deal.state.color;
     },
     showAddDealModal() {
       this.$router.push({

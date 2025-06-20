@@ -51,7 +51,7 @@ class DealRepository extends BaseAbstract
             $query->where('id', $deal->company_id);
         });
         $builder->whereNot('id', $deal->id);
-        return $builder->get();
+        return $builder->orderBy('created_at')->get();
     }
 
     /**

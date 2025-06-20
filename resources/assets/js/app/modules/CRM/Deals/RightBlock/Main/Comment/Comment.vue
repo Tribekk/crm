@@ -1,5 +1,5 @@
 <template>
-  <div class="mt-4">
+  <div class="mb-4">
     <div class="flex flex-col border p-2 comment-block">
       <div class="text-gray-400 flex gap-3">
         <div>{{ record.createdAt | dateTimeSeconds }}</div>

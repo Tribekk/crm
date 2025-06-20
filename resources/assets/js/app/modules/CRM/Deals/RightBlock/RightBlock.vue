@@ -3,10 +3,10 @@
     <right-block-menu @change="selectSection"/>
     <template v-if="currentSection === 'main'">
       <div class="flex-grow-1 gap-3 flex flex-col">
-        <div v-for="record in history" class="flex gap-3 flex-col">
-          <bid-created-event v-if="record.event === 'bid-created'" :record="record"/>
-          <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record"/>
-        </div>
+<!--        <div v-for="record in history" class="flex gap-3 flex-col">-->
+<!--          <bid-created-event v-if="record.event === 'bid-created'" :record="record"/>-->
+<!--          <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record"/>-->
+<!--        </div>-->
         <div v-for="comment in comments" class="flex gap-3 flex-col">
           <comment :record="comment"/>
         </div>
@@ -220,8 +220,8 @@ export default {
       })
     },
     createComment() {
-      return CrmService.createDealComment(this.deal.id, this.comment, this.commentFiles).then(() => {
-        this.loadDealHistory()
+      return CrmService.createDealComment(this.deal.id, this.comment, this.commentFiles).then((response) => {
+        this.comments.push(response)
         this.comment = null
         this.commentFiles = []
         this.commentFileNames = []

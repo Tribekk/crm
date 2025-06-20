@@ -23,7 +23,7 @@ class DealCommentController extends Controller
      */
     public function index(CrmDeal $deal): JsonResponse
     {
-        return ApiResponse::success(DealCommentResource::collection($deal->comments()->with(['user', 'files'])->get()));
+        return ApiResponse::success(DealCommentResource::collection($this->service->get($deal)));
     }
 
     /**

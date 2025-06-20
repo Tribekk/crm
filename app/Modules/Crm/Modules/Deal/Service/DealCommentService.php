@@ -6,9 +6,20 @@ use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealComment\CreateCommentRequest;
 use App\Service\Comment\CommentFileService;
+use Illuminate\Support\Collection;
 
 readonly class DealCommentService
 {
+    /**
+     * @param CrmDeal $deal
+     *
+     * @return Collection
+     */
+    public function get(CrmDeal $deal): Collection
+    {
+        return $deal->comments()->with(['user', 'files'])->orderBy('created_at')->get();
+    }
+
     /**
      * @param CrmDeal              $deal
      * @param CreateCommentRequest $request

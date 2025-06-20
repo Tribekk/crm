@@ -12,7 +12,6 @@ use App\Modules\Crm\Models\CrmDealSipuni;
 use App\Modules\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsFromCloudRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsRequest;
-use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddCommentRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\ChangeStateRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\CreateDealRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealsCursorRequest;
@@ -157,13 +156,6 @@ class DealController extends Controller
     {
         $history = $repository->getHistory($deal);
         return ApiResponse::success(HistoryRecordResource::collection($history));
-    }
-
-    public function addComment(CrmDeal $deal, AddCommentRequest $request, DealService $service): JsonResponse
-    {
-        $service->addComment($deal, $request);
-
-        return ApiResponse::success();
     }
 
     public function createTask(

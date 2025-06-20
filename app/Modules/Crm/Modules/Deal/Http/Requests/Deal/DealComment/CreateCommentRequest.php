@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal;
+namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealComment;
 
-use App\Modules\Crm\Modules\Deal\Dto\CommentDto;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
 
@@ -17,7 +16,7 @@ use Illuminate\Http\UploadedFile;
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */
-class AddCommentRequest extends FormRequest
+class CreateCommentRequest extends FormRequest
 {
     public function rules(): array
     {

@@ -4,11 +4,11 @@
     <template v-if="currentSection === 'main'">
       <div class="flex-grow-1 gap-3 flex flex-col">
         <div v-for="record in history" class="flex gap-3 flex-col">
-          <comment-event v-if="record.event === 'comment'" :record="record"/>
-          <!--task-log v-else-if="record.event === 'task-log-record'" :record="record"/-->
-          <bid-created-event v-else-if="record.event === 'bid-created'" :record="record"/>
+          <bid-created-event v-if="record.event === 'bid-created'" :record="record"/>
           <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record"/>
-          <event v-else :record="record"/>
+        </div>
+        <div v-for="comment in comments" class="flex gap-3 flex-col">
+          <comment :record="comment"/>
         </div>
       </div>
       <div class="flex gap-2 flex-wrap items-center">
@@ -63,7 +63,7 @@
               <button
                 :disabled="isActionButtonDisabled"
                 class="btn btn-sm btn-primary"
-                @click="addComment"
+                @click="createComment"
               >
                 Отправить
               </button>
@@ -108,8 +108,7 @@ import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import TaskLog from "@app/modules/CRM/Deals/RightBlock/Task/TaskLog.vue";
 import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/BidCreatedEvent.vue";
-import CommentEvent from "@app/modules/CRM/Deals/RightBlock/Main/Comment/CommentEvent.vue";
-import Event from "@app/modules/CRM/Deals/RightBlock/Main/Event.vue";
+import Comment from "@app/modules/CRM/Deals/RightBlock/Main/Comment/Comment.vue";
 import BidStatusChangeEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/BidStatusChangeEvent.vue";
 import RightBlockMenu from "@app/modules/CRM/Deals/RightBlock/RightBlockMenu.vue";
 import RightBlockMail from "@app/modules/CRM/Deals/RightBlock/Mail/RightBlockMail.vue";
@@ -129,7 +128,7 @@ export default {
     RightBlockMail,
     RightBlockMenu,
     BidStatusChangeEvent,
-    Event, CommentEvent, BidCreatedEvent, TaskLog, YoGroupedSelect, YoSelect, YoText
+    Comment, BidCreatedEvent, TaskLog, YoGroupedSelect, YoSelect, YoText
   },
   filters: {
     dateTimeSeconds(value) {
@@ -192,6 +191,7 @@ export default {
         typeId: null,
       },
       assignableUserOptions: [],
+      comments: [],
       commentFiles: [],
       commentFileNames: [],
     }
@@ -199,7 +199,8 @@ export default {
   async created() {
     this.assignableUserOptions = await ApiUserService.getGroupByDepartment();
     if (this.deal.id) {
-      this.loadDealHistory();
+      await this.loadDealHistory();
+      await this.getComments();
     }
     this.task.typeId = this.taskTypes[0].id
     if (!this.task.plannedDate) {
@@ -213,8 +214,13 @@ export default {
     selectSection(section) {
       this.currentSection = section;
     },
-    addComment() {
-      return CrmService.addDealComment(this.deal.id, this.comment, this.commentFiles).then(() => {
+    getComments() {
+      return CrmService.getDealComments(this.deal.id).then((response) => {
+        this.comments = response
+      })
+    },
+    createComment() {
+      return CrmService.createDealComment(this.deal.id, this.comment, this.commentFiles).then(() => {
         this.loadDealHistory()
         this.comment = null
         this.commentFiles = []

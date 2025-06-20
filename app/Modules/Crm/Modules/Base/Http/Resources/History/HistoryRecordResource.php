@@ -23,14 +23,11 @@ class HistoryRecordResource extends JsonResource
     {
         if ($this->historyRecord instanceof CrmEvent) {
             return (new EventResource($this->historyRecord))->toArray($request);
-        } else if ($this->historyRecord instanceof CrmComment) {
-            return (new CommentResource($this->historyRecord))->toArray($request);
         } else if ($this->historyRecord instanceof Task) {
             return (new TaskResource($this->historyRecord))->toArray($request);
         } else if ($this->historyRecord instanceof TaskLog) {
             return (new TaskLogResource($this->historyRecord))->toArray($request);
         }
-
         return [];
     }
 }

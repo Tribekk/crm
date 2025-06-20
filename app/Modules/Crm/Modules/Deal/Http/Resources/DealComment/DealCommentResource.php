@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Base\Http\Resources\History;
+namespace App\Modules\Crm\Modules\Deal\Http\Resources\DealComment;
 
 use App\Helper\FormatterHelper;
 use App\Modules\Crm\Models\CrmComment;
@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\File;
 
-class CommentResource extends JsonResource
+class DealCommentResource extends JsonResource
 {
     public function __construct(
         private readonly CrmComment $crmComment,
@@ -21,7 +21,6 @@ class CommentResource extends JsonResource
     {
         return [
             'id' => $this->crmComment->id,
-            'event' => 'comment',
             'message' => FormatterHelper::prepareHtmlText($this->crmComment->message),
             'createdAt' => $this->crmComment->created_at,
             'user' => [

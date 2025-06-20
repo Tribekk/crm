@@ -5,7 +5,6 @@ namespace App\Modules\Crm\Modules\Deal\Service;
 use App\Models\File;
 use App\Models\User;
 use App\Modules\Crm\Enums\DealCustomerType;
-use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Company\Service\BeneficiaryService;
 use App\Modules\Crm\Modules\Company\Service\CompanyService;
@@ -18,13 +17,11 @@ use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Modules\Crm\Modules\Deal\Events\DealCommissionUpdated;
 use App\Modules\Crm\Modules\Deal\Events\DealCreated;
 use App\Modules\Crm\Modules\Deal\Events\DealUpdated;
-use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddCommentRequest;
 use App\Modules\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
 use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateRuleService;
 use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
 use App\Repository\Contact\ContactRepository;
-use App\Service\Comment\CommentFileService;
 use Illuminate\Support\Facades\File as SupportFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -82,16 +79,6 @@ readonly class DealService
     {
         # TODO: логирование
         $this->dealRepository->changeState($dto);
-    }
-
-    public function addComment(CrmDeal $deal, AddCommentRequest $request): void
-    {
-        /** @var CrmComment $comment */
-        $comment = $deal->comments()->create([
-            'message' => $request->message,
-            'user_id' => $request->user_id
-        ]);
-        (new CommentFileService())->upload($comment, $request->prepareAttachments);
     }
 
     /**

@@ -53,6 +53,7 @@
             name="half_year_income"
             label="Выручка на комп. за полугодие, руб."
           />
+          <th>Доход на 1 января 2025</th>
         </tr>
         </thead>
         <tbody>
@@ -80,6 +81,7 @@
           </td>
           <td>{{ item.percent | priceFilter }}%</td>
           <td>{{ item.half_year_income | priceFilter }}</td>
+          <td>{{ item.balance | priceFilter }}</td>
         </tr-interactive>
         </tbody>
       </table>

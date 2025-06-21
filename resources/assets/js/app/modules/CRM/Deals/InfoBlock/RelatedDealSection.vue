@@ -28,7 +28,7 @@
               <router-link :to="{name:'crm-deals', query: {board: deal.board.id}}" class="badge badge-secondary text-white">
                 {{ deal.board.title }}
               </router-link>
-              <div :class="getStateStyle(deal)" class="badge badge-secondary">
+              <div :style="{'background-color':deal.state.color}" class="badge">
                 {{ deal.state.title }}
               </div>
               <div v-if="deal.paidFor" v-tooltip="'Дата выдачи'" class="text-sm text-gray-400">
@@ -103,9 +103,6 @@ export default {
     },
     moreTextFilter(v) {
       return moreTextFilter(v, 100);
-    },
-    getStateStyle(deal) {
-      return 'deal-badge__' + deal.state.color;
     },
     showAddDealModal() {
       this.$router.push({

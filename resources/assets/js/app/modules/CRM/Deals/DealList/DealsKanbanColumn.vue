@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-2 w-72 min-w-72 mt-4">
-    <div :class="['kanban-head', `kanban-head--${value.state.color}`]">
+    <div :style="{'border-color':value.state.color}" class="kanban-head">
       <div class="font-medium">{{ value.state.title }}</div>
       <div class="text-muted text-sm font-light">
         {{ priceFilter(value.stat.count) }} сделок на {{ priceFilter(value.stat.budgetCompany) }}
@@ -10,6 +10,7 @@
     <div
       v-for="(deal, key) in value.deals"
       :key="key"
+      :style="{'background-color':deal.state.color}"
       class="kanban-card p-3 mb-2 text-sm"
       @click="openDeal(deal)"
     >
@@ -103,37 +104,6 @@ export default {
   padding-bottom: 0.5rem;
   border-bottom: 2px solid #ccc;
   font-size: 1rem;
-
-  &--blue {
-    border-color: #00b2ff;
-  }
-  &--green {
-    border-color: green;
-  }
-  &--red {
-    border-color: #ff0c0c;
-  }
-  &--yellow {
-    border-color: #ffd91b;
-  }
-  &--yellow-light {
-    border-color: rgba(255, 217, 27, 0.4);
-  }
-  &--pink {
-    border-color: #f5dcd8;
-  }
-  &--purple {
-    border-color: #e3b9ec;
-  }
-  &--purple-light {
-    border-color: #d6d4f0;
-  }
-  &--orange {
-    border-color: #f0b0b0;
-  }
-  &--gray {
-    border-color: #bfbfbf;
-  }
 }
 
 .kanban-card {

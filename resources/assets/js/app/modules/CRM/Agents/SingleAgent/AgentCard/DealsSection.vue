@@ -41,7 +41,7 @@
             >
               {{ deal.board.title }}
             </router-link>
-            <div :class="getStateStyle(deal)" class="badge badge-secondary">
+            <div :style="{'background-color':deal.state.color}" class="badge">
               {{ deal.state.title }}
             </div>
             <div v-if="deal.paidFor" v-tooltip="'Дата выдачи'" class="text-sm text-gray-400">
@@ -114,9 +114,6 @@ export default {
     },
     moreTextFilter(v) {
       return moreTextFilter(v, 100);
-    },
-    getStateStyle(deal) {
-      return 'deal-badge__' + deal.state.color;
     },
     getPriceFilter(v) {
       return priceFilter(v)

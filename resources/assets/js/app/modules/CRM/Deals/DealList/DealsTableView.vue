@@ -40,7 +40,6 @@
                 v-for="(deal, index) in deals"
                 :key="deal.id"
                 :class="['cursor-pointer hover:bg-hover']"
-                :style="{'background-color':deal.state.color}"
                 @click="openDeal(deal)"
               >
                 <td v-for="column in columns" :key="column.label">

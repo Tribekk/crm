@@ -178,7 +178,9 @@ export default {
           }
         },
         state: {
-          label: 'Статус', value: 'state', map: deal => deal.state.title
+          label: 'Статус', value: 'state', map: deal => {
+            return `<div class="deal-state" style="background-color:${deal.state.color}">${deal.state.title}</div>`;
+          }
         },
       },
     }

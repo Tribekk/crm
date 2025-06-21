@@ -19,7 +19,7 @@
             <template v-else>
               <div v-for="item in selectedBoard.states">
                 <button
-                    :class="`btn-${item.color}`"
+                    :style="{'background-color':item.color}"
                     class="btn btn-sm mb-2"
                     @click="selectState(item)"
                 >

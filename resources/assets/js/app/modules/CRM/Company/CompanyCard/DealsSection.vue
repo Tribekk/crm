@@ -31,7 +31,7 @@
               <span v-tooltip="'Ответственный по сделке'">{{ deal.responsibleUser.fio }}</span>
             </div>
             <div class="flex items-center mt-4 gap-2">
-              <router-link :to="{name:'crm-deals', query: {board: deal.board.id}}" class="badge badge-secondary text-white">
+              <router-link :to="{name:'crm-deals', query: {board: deal.board.id}}" class="badge text-white">
                 {{ deal.board.title }}
               </router-link>
               <div :style="{'background-color':deal.state.color}" class="badge ml-1">
@@ -122,46 +122,3 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped>
-.deal-badge {
-  &__blue {
-    background: #00b2ff;
-  }
-
-  &__green {
-    background: green;
-  }
-
-  &__red {
-    background: #ff0c0c;
-  }
-
-  &__yellow {
-    background: #ffd91b;
-  }
-
-  &__yellow-light {
-    background: rgba(255, 217, 27, 0.4);
-  }
-
-  &__pink {
-    background: #f5dcd8;
-  }
-
-  &__purple {
-    background: #e3b9ec;
-  }
-
-  &__purple-light {
-    background: #d6d4f0;
-  }
-
-  &__orange {
-    background: #f0b0b0;
-  }
-
-  &__gray {
-    background: #bfbfbf;
-  }
-}
-</style>

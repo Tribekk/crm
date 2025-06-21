@@ -240,9 +240,6 @@ export default {
   }
 };
 </script>
-<style>
-@import "@/js/app/styles/tasks.scss";
-</style>
 
 <style lang="scss" scoped>
 ::-webkit-scrollbar {

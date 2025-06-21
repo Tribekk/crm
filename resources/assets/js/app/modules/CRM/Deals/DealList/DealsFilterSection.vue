@@ -62,10 +62,11 @@
 import DateRange from "@app/components/_ui/DateRange.vue";
 import MultiSelect from "@/js/api/components/MultiSelect.vue";
 import CurrencyRange from "@app/components/_ui/CurrencyRange.vue";
+import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
 
 export default {
   name: "DealsFilterSection",
-  components: {CurrencyRange, DateRange, MultiSelect},
+  components: {YoCheckbox, CurrencyRange, DateRange, MultiSelect},
   props: {
     title: {
       type: String,

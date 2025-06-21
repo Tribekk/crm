@@ -52,12 +52,12 @@ class FieldMapper extends BaseFieldMapper
                     $this->deal->organization->entity->director->person->getFullNameAttribute()
                     : ''
             ),
-            FieldEnum::ORGANIZATION_ACCOUNTANT_FIO->value => $this->deal->organization->entity->accountant->getFullNameAttribute() ?? '',
+            FieldEnum::ORGANIZATION_ACCOUNTANT_FIO->value => $this->deal->organization->entity->accountant->person->getFullNameAttribute() ?? '',
             FieldEnum::ORGANIZATION_DIRECTOR_ROD_TEXT->value => $this->getOrganizationDirectorRodText(),
             FieldEnum::ORGANIZATION_SIGNER->value => $this->getOrganizationSigner(),
             FieldEnum::ORGANIZATION_ACCOUNTANT_SHORT_FIO->value => FormatterHelper::shortenFullName(
                 ($this->deal->organization->entity->accountant ?? null) ?
-                    $this->deal->organization->entity->accountant->getFullNameAttribute()
+                    $this->deal->organization->entity->accountant->person->getFullNameAttribute()
                     : ''
             ),
             FieldEnum::ORGANIZATION_EMAIL->value => $this->deal->organization->entity->contact_email ?? '',

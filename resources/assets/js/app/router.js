@@ -55,6 +55,7 @@ const Task = () => import("@app/modules/CRM/Tasks/Task/Task.vue");
 const CrmDesktop = () => import("@app/modules/CRM/Desktop/Index.vue");
 const CrmDeals = () => import("@app/modules/CRM/Deals/DealList/Deals.vue");
 const CrmDeal = () => import("@app/modules/CRM/Deals/Deal.vue");
+const TestDeal = () => import("@app/modules/CRM/Deals/TestDeal.vue");
 const CrmCompanies = () => import("@app/modules/CRM/Company/List/Companies.vue");
 const CrmCompany = () => import("@app/modules/CRM/Company/Company.vue");
 const Agents = () => import("@app/modules/CRM/Agents/Agents.vue");
@@ -395,9 +396,7 @@ const router = new Router({
     {
       name: 'crm-deal-create',
       path: '/crm-deals/create',
-      components: {
-        'crm-deal-create': CrmDeal,
-      },
+      component: CrmDeal,
       meta: {
         auth: true,
         title: 'Сделка',
@@ -406,9 +405,7 @@ const router = new Router({
     {
       name: 'crm-deal',
       path: '/crm-deals/show/:id',
-      components: {
-        'crm-deal': CrmDeal,
-      },
+      component: CrmDeal,
       meta: {
         auth: true,
         title: 'Сделка',

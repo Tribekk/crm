@@ -5,6 +5,7 @@ use App\Modules\Crm\Modules\Bid\Http\Controllers\DealBidController;
 use App\Modules\Crm\Modules\Boards\Http\Controllers\BoardController;
 use App\Modules\Crm\Modules\Company\Http\Controllers\CompanyController;
 use App\Modules\Crm\Modules\Deal\Http\Controllers\DealAccountingDocumentController;
+use App\Modules\Crm\Modules\Deal\Http\Controllers\DealCommentController;
 use App\Modules\Crm\Modules\Deal\Http\Controllers\DealController;
 use App\Modules\Crm\Modules\Document\Http\Controllers\AccountingDocumentController;
 use Illuminate\Support\Facades\Route;
@@ -65,8 +66,16 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('calls', [DealController::class, 'calls'])->name('calls');
             Route::get('calls/audio/{call}', [DealController::class, 'getAudio'])->name('calls-audio');
             Route::post('state', [DealController::class, 'changeState'])->name('change-state')->middleware(['permissions:deal.write']);
-            Route::post('comment', [DealController::class, 'addComment'])->name('add-comment')->middleware(['permissions:deal.write']);
             Route::post('task', [DealController::class, 'createTask'])->name('create-task')->middleware(['permissions:task.write']);
+
+            Route::prefix('comments')->name('crm.deal.comments.')->group(static function () {
+                Route::get('/', [DealCommentController::class, 'index'])->name('deal-comments');
+                Route::post('/', [DealCommentController::class, 'store'])->name('deal-comment-create')->middleware(['permissions:deal.write']);
+                Route::prefix('/{comment}')->middleware(['access-to-deal'])->group(static function () {
+
+                });
+            });
+
             Route::prefix('attachments')->name('attachments.')->group(static function () {
                 Route::get('/', [DealController::class, 'getAttachments'])->name('get');
                 Route::post('/', [DealController::class, 'addAttachments'])->name('add')->middleware(['permissions:deal.write']);

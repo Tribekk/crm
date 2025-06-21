@@ -47,11 +47,11 @@ class RobotSource
         if (!empty($redisResult)) {
             return $redisResult;
         }
-        $client = new Client();
+        $client = new Client(['verify' => false]);
         $body = ['http_errors' => false, 'allow_redirects' => true];
         try {
-            $res = $client->request('GET', $uri, $body);
-            $result = json_decode($res->getBody()->getContents(), false);
+            $response = $client->request('GET', $uri, $body);
+            $result = json_decode($response->getBody()->getContents(), false);
             if ($result) {
                 Cache::put("robot:{$uri}", json_encode($result, JSON_UNESCAPED_UNICODE));
             }

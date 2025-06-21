@@ -165,17 +165,6 @@ export default class CrmService {
     })
   }
 
-  static async addDealComment(dealId, message, files) {
-    const formData = new FormData();
-    formData.append('message', message);
-    for (const file of files) {
-      formData.append('attachments[]', file);
-    }
-    return await Server.post(`crm/v1/deal/${dealId}/comment`, formData).then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
   static async createTaskFromDeal(dealId, data) {
     return await Server.post(`crm/v1/deal/${dealId}/task`, data).then((response) => {
       return Promise.resolve(response.data.data);
@@ -196,6 +185,23 @@ export default class CrmService {
 
   static async getDealAgents(dealId) {
     return await Server.get(`crm/v1/deal/${dealId}/agents`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async getDealComments(dealId) {
+    return await Server.get(`crm/v1/deal/${dealId}/comments`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  static async createDealComment(dealId, message, files) {
+    const formData = new FormData();
+    formData.append('message', message);
+    for (const file of files) {
+      formData.append('attachments[]', file);
+    }
+    return await Server.post(`crm/v1/deal/${dealId}/comments`, formData).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

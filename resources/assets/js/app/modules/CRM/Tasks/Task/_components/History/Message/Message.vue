@@ -4,10 +4,15 @@
       <div>{{ task.createdAt | dateTimeSeconds }}</div>
       <div>{{ task.author.fio }}</div>
     </div>
-    <div v-if="isEditable" class="word-break-all text-black">
+    <div v-if="isEditable && editing" class="word-break-all text-black">
       <textarea v-model="task.message" rows="10" @input="debounce" />
     </div>
     <div v-else class="word-break-all text-black" v-html="task.message" />
+    <div v-if="isEditable && !editing" class="text-right">
+      <button class="btn btn-sm" @click="editing = true">
+        Изменить
+      </button>
+    </div>
     <div v-if="!!task.messageUpdatedAt" class="text-gray-400 text-right text-sm">
       <div>Изменено: {{ task.messageUpdatedAt | dateTimeSeconds }}</div>
     </div>
@@ -26,6 +31,7 @@ export default {
   name: "Message",
   data() {
     return {
+      editing: false,
       debounce: _.debounce(this.save, 1000, {trailing: true}),
     };
   },
@@ -40,8 +46,19 @@ export default {
       task: "task/task",
     }),
     isEditable() {
+      if (this.userId === this.task.author.id && this.task.status === TaskStatus.RETURNED.id) {
+        return true;
+      }
+      if (
+        !this.$store.getters['user/hasPermission']('task.write')
+        || !this.$store.getters['user/hasPermission']('task.write.message')
+      ) {
+        return false;
+      }
       return this.userId === this.task.author.id
-        && this.task.status === TaskStatus.RETURNED.id
+        || this.userId === this.task.responsibleUser.id
+        || this.userId === this.task.curatorUser.id
+        || this.userId === this.task.leader.id
     },
   },
   methods: {
@@ -58,5 +75,10 @@ export default {
       })
     }
   },
+  watch: {
+    'task.status': function () {
+      this.editing = true
+    }
+  }
 }
 </script>

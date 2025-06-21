@@ -28,9 +28,9 @@ class DealAccountingDocumentRepository extends AbstractRepository
         return DocumentGenerator::select([
             'document_generators.*'
         ])
-            ->join('documents', 'documents.id', '=', 'document_generators.document_id')
-            ->where('documents.object', CrmDealAccountingDocument::class)
-            ->get();
+        ->join('documents', 'documents.id', '=', 'document_generators.document_id')
+        ->where('documents.object', CrmDealAccountingDocument::class)
+        ->get();
     }
 
     /**

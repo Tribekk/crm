@@ -150,7 +150,6 @@ class TaskController extends Controller
     public function addComment(Task $task, AddCommentRequest $request, TasksService $service): JsonResponse
     {
         $service->addComment($task, $request);
-
         return ApiResponse::success();
     }
 

@@ -89,21 +89,6 @@ class AccountingDocumentRepository extends AbstractRepository
                 $query->whereIn('id', $filter['organizations']);
             });
         }
-        // dd($filter);
-//        if (!empty($filter['search'] ?? null)) {
-//            $builder->where(function (Builder $query) use ($filter) {
-//                $query->whereHas('company.entity', function (Builder $query) use ($filter) {
-//                    $query->where('full_name', 'ilike', "%{$filter['search']}%");
-//                    $query->orWhere('short_name', 'ilike', "%{$filter['search']}%");
-//                    $query->orWhere('inn', 'ilike', "%{$filter['search']}%");
-//                    $query->orWhere('kpp', 'ilike', "%{$filter['search']}%");
-//                    $query->orWhere('ogrn', 'ilike', "%{$filter['search']}%");
-//                });
-//                $query->orWhere('crm_deals.title', 'ilike', "%{$filter['search']}%");
-//                $query->orWhereRaw('crm_deals.id::text = ?', $filter['search']);
-//                $query->orWhereRaw('crm_deals.company_id::text = ?', $filter['search']);
-//            });
-//        }
         return $builder;
     }
 }

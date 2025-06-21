@@ -32,6 +32,7 @@ class TaskResource extends JsonResource
             'plannedFinishDate' => $this->task->planned_finish_date,
             'plannedDate' => $this->task->planned_date,
             'author' => new TaskUserResource($this->task->author),
+            'leader' => new TaskUserResource($this->task->authorLeader),
             'curatorUser' => new TaskUserResource($this->task->responsibleCuratorUser),
             'responsibleUser' => $this->getResponsibleUser($this->task->responsibleUser),
             'countedTimeSpentInSeconds' => $this->task->times->counted ?? 0,

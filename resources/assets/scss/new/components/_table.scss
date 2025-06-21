@@ -1,17 +1,9 @@
-//enlarge-table-1025
-//enlarge-table-768
+$text-main: #2d2f36;
 
 .table {
   width: 100%;
   text-align: left;
   border-collapse: collapse;
-}
-
-.table thead.table-dark {
-  --yo-bg-opacity: 1;
-  background-color: rgb(var(--color-slate-700) / var(--yo-bg-opacity));
-  --yo-text-opacity: 1;
-  color: rgb(255 255 255 / var(--yo-text-opacity));
 }
 
 .table tr {
@@ -30,26 +22,14 @@
   }
 }
 
-.table thead.table-dark tr th {
-  border-bottom-width: 0;
-}
-
-.table thead.table-light {
-  background-color: rgb(var(--color-slate-200) / 0.6);
-}
-
-.table thead.table-light tr th {
-  border-bottom-width: 0;
-  --yo-text-opacity: 1;
-  color: rgb(var(--color-slate-700) / var(--yo-text-opacity));
-}
-
 .table th {
-  border-bottom-width: 2px;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   vertical-align: bottom;
+  text-transform: uppercase;
+  color: $text-main;
+  font-size: 0.95rem;
 }
 
 .table td {
@@ -60,54 +40,6 @@
   padding-bottom: 0.75rem;
   font-size: .95rem;
 }
-
-.table.table-dark {
-  --yo-bg-opacity: 1;
-  background-color: rgb(var(--color-slate-700) / var(--yo-bg-opacity));
-  --yo-text-opacity: 1;
-  color: rgb(255 255 255 / var(--yo-text-opacity));
-}
-
-.table.table-dark th {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-slate-600) / var(--yo-border-opacity));
-}
-
-.table.table-dark td {
-  --yo-border-opacity: 1;
-  border-color: rgb(var(--color-slate-600) / var(--yo-border-opacity));
-}
-
-.table.table-bordered th, .table.table-bordered td {
-  border-left-width: 1px;
-  border-right-width: 1px;
-  border-top-width: 1px;
-}
-
-.table.table-hover tr:hover td {
-  --yo-bg-opacity: 1;
-  background-color: rgb(var(--color-slate-100) / var(--yo-bg-opacity));
-}
-
-.table.table-striped tr:nth-of-type(odd) td {
-  --yo-bg-opacity: 1;
-  background-color: rgb(var(--color-slate-100) / var(--yo-bg-opacity));
-}
-
-.table.table-sm th {
-  padding-left: 1rem;
-  padding-right: 1rem;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-}
-
-.table.table-sm td {
-  padding-left: 1rem;
-  padding-right: 1rem;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-}
-
 
 .table-report:not(.table-report--bordered):not(.table-report--tabulator) {
   border-spacing: 0 10px;
@@ -121,7 +53,6 @@
 .table-report:not(.table-report--bordered):not(.table-report--tabulator) td {
   border-bottom-width: 0;
   --yo-bg-opacity: 1;
-  //background-color: rgb(255 255 255 / var(--yo-bg-opacity));
 }
 
 .table-report:not(.table-report--bordered):not(.table-report--tabulator) tbody tr {

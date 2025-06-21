@@ -31,7 +31,6 @@
                 <th v-for="column in columns" :key="column.label">
                   {{ column.label }}
                 </th>
-                <th></th>
               </tr>
             </thead>
             <tbody>
@@ -45,7 +44,6 @@
                 <td v-for="column in columns" :key="column.label">
                   <span v-if="!!column.map" v-html="column.map(deal)" />
                 </td>
-                <td>{{ deal.state?.title }}</td>
                 <td>
                   <div v-if="taskCount(deal)">
                     <div

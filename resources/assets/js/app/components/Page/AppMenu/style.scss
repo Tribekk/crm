@@ -1,5 +1,6 @@
 $green-soft: #dff3e3;
 $text-muted: #bbb;
+$text-main: #2d2f36;
 
 .sidebar {
   width: 260px;
@@ -7,7 +8,7 @@ $text-muted: #bbb;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  background-color: #2d2f36;
+  background-color: $text-main;
   color: white;
   box-shadow: 4px 0 8px rgba(0, 0, 0, 0.08);
   border-right: 1px solid rgba(255, 255, 255, 0.1);

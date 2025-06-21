@@ -1,28 +1,20 @@
 <template>
-  <div
-    :class="leftBlockClasses"
-    class="left-block flex flex-col relative"
-  >
-    <div class="inputs-section overflow-y-auto h-full">
+  <div :class="leftBlockClasses" class="section-wrapper flex flex-col overflow-y-auto relative">
 
-      <!-- Шапка -->
-      <div class="p-4 bg-primary">
-        <div class="flex items-center gap-10">
-          <div>
-            <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'">
-              <i class="pi pi-arrow-left text-white"/>
-            </a>
-          </div>
-          <div>
-            <div class="text-xl flex items-center gap-2">
-              {{ deal.title ?? 'Новая сделка' }}
-              <i
-                v-if="deal.id && isRemoveable"
-                @click="deleteDealConfirm"
-                v-tooltip="'Удалить сделку'"
-                class="pi pi-trash cursor-pointer ml-2"
-              />
-            </div>
+      <!-- Верхняя панель -->
+      <div class="section-header">
+        <div class="flex items-center gap-4">
+          <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'" class="back-button">
+            <i class="pi pi-arrow-left" />
+          </a>
+          <div class="text-xl font-semibold text-main">
+            {{ deal.title ?? 'Новая сделка' }}
+            <i
+              v-if="deal.id && isRemoveable"
+              @click="deleteDealConfirm"
+              v-tooltip="'Удалить сделку'"
+              class="pi pi-trash cursor-pointer ml-2"
+            />
           </div>
         </div>
         <div v-if="!isNewDeal" class="mt-2">
@@ -41,44 +33,27 @@
       </div>
 
       <!-- Меню -->
-      <div class="flex flex-wrap">
+      <div class="section-tabs flex flex-wrap">
         <div
           v-for="s in sections"
           v-if="(s.isShow ?? true)"
           :key="s.name"
-          :class="{'bg-primary': section === s.name}"
-          class="p-2 px-4 cursor-pointer text-xs"
+          :class="['section-tab', { 'section-tab--active': section === s.name }]"
           @click="section = s.name"
           v-html="s.title"
         />
       </div>
 
-      <!-- Основная информация -->
-      <main-section v-if="section === 'main'"/>
-
-      <!-- Компания -->
-      <company-section v-if="section === 'company'"/>
-
-      <!-- Информация по сделке -->
-      <deal-section v-if="section === 'deal'"/>
-
-      <!-- Другие сделки -->
-      <related-deal-section v-if="section === 'related'"/>
-
-      <!-- Статистика / доп. информация -->
-      <statistics-section v-if="section === 'statistics'"/>
-
-      <!-- Бухгалтерские документы -->
-      <accounting-documents-section v-if="section === 'accounting-documents'" ref="accountingDocumentsSection"/>
-
-      <!-- Список файлов -->
-      <files-section v-if="section === 'files'"/>
-
-      <!-- Интеграция с YoFin -->
-      <yo-fin-section v-if="section === 'yofin'"/>
-
+    <!-- Динамический компонент -->
+    <div class="flex-1 overflow-y-auto relative">
+      <component :is="section" :ref="section" />
     </div>
-    <div v-if="shouldDisplayActions && isEditable" class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel">
+
+    <!-- Кнопки действий -->
+    <div
+      v-if="shouldDisplayActions && isEditable"
+      class="section-actions-bar"
+    >
       <yo-button
         class-list="btn-sm bg-white text-black"
         label="Сохранить"
@@ -90,7 +65,8 @@
         @click="performReset"
       />
     </div>
-  </div>
+
+   </div>
 </template>
 <script>
 import {mapActions, mapGetters, mapMutations} from "vuex";
@@ -164,35 +140,35 @@ export default {
     sections() {
       return {
         main: {
-          name: 'main',
+          name: 'MainSection',
           title: 'Общая информация',
         },
         company: {
-          name: 'company',
+          name: 'CompanySection',
           title: 'Клиент'
         },
         deal: {
-          name: 'deal',
+          name: 'DealSection',
           title: 'Сделка'
         },
         files: {
-          name: 'files',
+          name: 'FilesSection',
           title: this.dealAttachments.length
             ? 'Документы по компании: ' + this.dealAttachments.length
             : 'Документы по компании',
           isShow: !this.isNewDeal,
         },
         related: {
-          name: 'related',
+          name: 'RelatedDealSection',
           title: 'Другие сделки',
           isShow: !this.isNewDeal,
         },
         statistics: {
-          name: 'statistics',
+          name: 'StatisticsSection',
           title: 'Статистика / доп. информация',
         },
         'accounting-documents': {
-          name: 'accounting-documents',
+          name: 'AccountingDocumentsSection',
           title: 'Бух. документы',
           isShow: !this.isNewDeal,
         },

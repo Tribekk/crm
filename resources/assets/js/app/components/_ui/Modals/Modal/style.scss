@@ -113,9 +113,7 @@
       .modal-body {
         position: relative;
         flex: 1 1 auto;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        padding-bottom: 1rem;
+        padding: 1rem;
 
         &__scroll {
           overflow-y: auto;
@@ -129,7 +127,6 @@
         padding: 1rem;
       }
     }
-
   }
 }
 

@@ -4,18 +4,33 @@
       ref="dealModal"
       :clickOutside="false"
       :scrollable="false"
-      class="no-padding"
       position="right"
       size="full"
       @hide="onHideDeal"
     >
       <template v-slot:body>
-        <div v-if="shouldDisplayDeal" class="flex h-full">
-          <button @click.prevent="hide" v-tooltip="'Закрыть окно'" class="close-modal">
+        <div v-if="shouldDisplayDeal" class="layout">
+          <button
+            @click.prevent="hide"
+            v-tooltip="'Закрыть окно'"
+            class="hide-button"
+          >
             <i class="pi pi-times"/>
           </button>
-          <info-block/>
-          <right-block/>
+
+          <!-- Левая часть -->
+          <div class="left-modal-section">
+            <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
+              <info-block/>
+            </ui-widget-card>
+          </div>
+
+          <!-- Правая часть -->
+          <div class="right-modal-section">
+            <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
+              <right-block/>
+            </ui-widget-card>
+          </div>
         </div>
       </template>
     </modal>
@@ -27,7 +42,6 @@ import RightBlock from "./RightBlock/RightBlock.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import {Centrifuge} from "centrifuge";
-import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "Deal",
@@ -113,6 +127,10 @@ export default {
   }
 }
 </script>
-<style lang="scss" scoped>
-@import "@app/styles/overlay-modal";
+<style lang="scss">
+@import "@app/components/_ui/Modals/Modal/modal-card-style";
 </style>
+
+<script setup>
+import UiWidgetCard from "@app/components/_ui/redesign/UiWidgetCard.vue";
+</script>

@@ -1,8 +1,8 @@
 <template>
-  <div :class="leftBlockClasses" class="company-card-wrapper flex flex-col overflow-y-auto relative">
+  <div :class="leftBlockClasses" class="section-wrapper flex flex-col overflow-y-auto relative">
 
     <!-- Верхняя панель -->
-    <div class="company-card-header">
+    <div class="section-header">
       <div class="flex items-center gap-4">
         <a @click.prevent="$router.go(-1)" v-tooltip="'Назад'" class="back-button">
           <i class="pi pi-arrow-left" />
@@ -17,7 +17,7 @@
           />
         </div>
       </div>
-      <div class="company-meta mt-2 text-sm text-main">
+      <div class="section-meta mt-2 text-sm text-main">
         <span>ИНН</span> {{ company.entity.inn ?? '-' }}
         <i
           v-if="company.entity.inn"
@@ -50,12 +50,12 @@
     </div>
 
     <!-- Меню -->
-    <div class="company-tabs flex flex-wrap">
+    <div class="section-tabs flex flex-wrap">
       <div
         v-for="s in sections"
         v-if="(s.isShow ?? true)"
         :key="s.name"
-        :class="['company-tab', { 'company-tab--active': section === s.name }]"
+        :class="['section-tab', { 'section-tab--active': section === s.name }]"
         @click="section = s.name"
         v-html="s.title"
       />
@@ -67,7 +67,7 @@
     </div>
 
     <!-- Уведомление о дубликате -->
-    <div v-if="duplicate" class="company-duplicate-banner">
+    <div v-if="duplicate" class="section-banner">
       <div>Данная компания уже существует</div>
       <router-link :to="{name: 'crm-company', params: {id: duplicate.id}}" class="btn-go">
         Перейти к компании
@@ -77,7 +77,7 @@
     <!-- Кнопки действий -->
     <div
       v-else-if="isModified"
-      class="company-actions-bar"
+      class="section-actions-bar"
     >
       <yo-button
         class-list="btn-sm bg-white text-black"
@@ -243,84 +243,5 @@ export default {
 </script>
 <style lang="scss" scoped>
 @import "@/scss/redesign/theme";
-
-.company-card-wrapper {
-  background-color: $gray-soft;
-  padding: 1.5rem;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-.company-card-header {
-  background-color: $gray-dark;
-  border-radius: 1rem;
-  padding: 1rem;
-  margin-bottom: 1rem;
-}
-
-.back-button {
-  color: #333;
-  font-size: 1.25rem;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: #000;
-  }
-}
-
-.company-meta {
-  line-height: 1.6;
-}
-
-.company-tabs {
-  margin-bottom: 1rem;
-  gap: 0.5rem;
-
-  .company-tab {
-    background: $gray-soft;
-    border-radius: 0.75rem;
-    padding: 0.5rem 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &--active {
-      background-color: $blue-soft;
-    }
-
-    &:hover {
-      background-color: $lavender-soft;
-    }
-  }
-}
-
-.company-duplicate-banner {
-  background-color: $red-soft;
-  color: white;
-  padding: 1rem;
-  border-radius: 1rem;
-  margin-top: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  .btn-go {
-    background-color: white;
-    color: black;
-    padding: 0.25rem 0.75rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-  }
-}
-
-.company-actions-bar {
-  background-color: $purple-soft;
-  border-radius: 1rem;
-  padding: 1rem;
-  margin-top: 1rem;
-  display: flex;
-  justify-content: flex-end;
-  gap: 1rem;
-}
 </style>
 

@@ -4,30 +4,29 @@
       ref="companyModal"
       :clickOutside="false"
       :scrollable="false"
-      class="company-modal"
       position="right"
       size="full"
       @hide="onHideCompany"
     >
       <template v-slot:body>
-        <div v-if="shouldDisplayCompany" class="company-layout">
+        <div v-if="shouldDisplayCompany" class="layout">
           <button
             @click.prevent="hide"
             v-tooltip="'Закрыть окно'"
-            class="close-button"
+            class="hide-button"
           >
             <i class="pi pi-times" />
           </button>
 
           <!-- Левая часть -->
-          <div class="company-left">
+          <div class="left-modal-section">
             <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
               <company-card />
             </ui-widget-card>
           </div>
 
           <!-- Правая часть -->
-          <div class="company-right">
+          <div class="right-modal-section">
             <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
               <right-block />
             </ui-widget-card>
@@ -113,78 +112,7 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
-@import "@app/styles/overlay-modal";
-
-.company-modal {
-  background-color: #fdfdfc;
-}
-
-.close-button {
-  position: absolute;
-  top: 0rem;
-  right: 0rem;
-  z-index: 10;
-  background: transparent;
-  border: none;
-  font-size: 1.25rem;
-  color: #888;
-  cursor: pointer;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: #000;
-  }
-}
-
-.company-layout {
-  display: flex;
-  height: 100%;
-  width: 100%;
-}
-
-.company-left {
-  width: 26rem;        // ~416px
-  min-width: 22.5rem;  // ~360px
-  max-width: 30rem;    // ~480px
-  padding: 0;
-  margin: 0;
-  display: flex;
-  align-items: stretch;
-  justify-content: stretch;
-  box-sizing: border-box;
-}
-
-.company-right {
-  flex: 1;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  align-items: stretch;
-  justify-content: stretch;
-  box-sizing: border-box;
-}
-
-@media (max-width: 64rem) {
-  .company-layout {
-    flex-direction: column;
-  }
-
-  .company-left,
-  .company-right {
-    width: 100%;
-    max-width: 100%;
-    padding: 0;
-  }
-
-  .company-right {
-    margin-top: 0;
-  }
-
-  .close-button {
-    top: 1rem;
-    right: 1rem;
-  }
-}
+<style lang="scss">
+@import "@app/components/_ui/Modals/Modal/modal-card-style";
 </style>
 

@@ -104,20 +104,8 @@ class BrokerSource
             if ($exception->getCode() === 401) {
                 throw new Exception('Недействительный ключ интеграции с сервисом');
             }
-            Log::error("Запрос в BROKER произошел с ошибкой: " . $exception->getMessage(), [
-                'url' => "{$this->url}/{$point}",
-                'query' => $query,
-                'exception' => $exception,
-                'content' => $exception->getResponse()->getBody()->getContents(),
-                'code' => $exception->getCode(),
-            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         } catch (Throwable $exception) {
-            Log::error("Запрос в BROKER произошел с ошибкой: " . $exception->getMessage(), [
-                'url' => "{$this->url}/{$point}",
-                'query' => $query,
-                'exception' => $exception,
-            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         }
     }
@@ -249,19 +237,8 @@ class BrokerSource
             if ($exception->getCode() === 401) {
                 throw new Exception('Недействительный ключ интеграции с сервисом');
             }
-            Log::error("Запрос в BROKER произошел с ошибкой: " . $exception->getMessage(), [
-                'url' => "{$this->url}/{$point}",
-                'query' => $query,
-                'exception' => $exception,
-                'content' => $exception->getResponse()->getBody()->getContents(),
-            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         } catch (Throwable $exception) {
-            Log::error("Запрос в BROKER произошел с ошибкой: " . $exception->getMessage(), [
-                'url' => "{$this->url}/{$point}",
-                'query' => $query,
-                'exception' => $exception,
-            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         }
     }
@@ -351,19 +328,8 @@ class BrokerSource
             if ($exception->getCode() === 401) {
                 throw new Exception('Недействительный ключ интеграции с сервисом');
             }
-            Log::error("Запрос в BROKER произошел с ошибкой: " . $exception->getMessage(), [
-                'url' => "{$this->url}/{$point}",
-                'query' => $query,
-                'exception' => $exception,
-                'content' => $exception->getResponse()->getBody()->getContents(),
-            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         } catch (Throwable $exception) {
-            Log::error("Запрос в BROKER произошел с ошибкой: " . $exception->getMessage(), [
-                'url' => "{$this->url}/{$point}",
-                'query' => $query,
-                'exception' => $exception,
-            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         }
     }
@@ -761,20 +727,8 @@ class BrokerSource
             if ($exception->getCode() === 401) {
                 throw new Exception('Недействительный ключ интеграции с сервисом');
             }
-            Log::error("Запрос в BROKER произошел с ошибкой: " . $exception->getMessage(), [
-                'url' => "{$this->url}/{$point}",
-                'query' => $query,
-                'exception' => $exception,
-                'content' => $exception->getResponse()->getBody()->getContents(),
-                'code' => $exception->getCode(),
-            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         } catch (Throwable $exception) {
-            Log::error("Запрос в BROKER произошел с ошибкой: " . $exception->getMessage(), [
-                'url' => "{$this->url}/{$point}",
-                'query' => $query,
-                'exception' => $exception,
-            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         }
     }
@@ -856,18 +810,8 @@ class BrokerSource
             if ($exception->getCode() === 401) {
                 throw new Exception('Недействительный ключ интеграции с сервисом');
             }
-            Log::error("Запрос в BROKER произошел с ошибкой: " . $exception->getMessage(), [
-                'url' => "{$this->url}/{$point}",
-                'exception' => $exception,
-                'content' => $exception->getResponse()->getBody()->getContents(),
-                'code' => $exception->getCode(),
-            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         } catch (Throwable $exception) {
-            Log::error("Запрос в BROKER произошел с ошибкой: " . $exception->getMessage(), [
-                'url' => "{$this->url}/{$point}",
-                'exception' => $exception,
-            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         }
     }

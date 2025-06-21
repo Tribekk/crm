@@ -86,7 +86,7 @@ class DealAccountingDocumentRepository extends AbstractRepository
     public function update(CrmDealAccountingDocument $document, string $path): CrmDealAccountingDocument
     {
         $document->path = $path;
-        $document->date = Carbon::now();
+        // $document->date = Carbon::now();
         $document->creator_user_id = Auth::user()->id ?? null;
         $document->title = $this->getTitle($document);
         $document->save();

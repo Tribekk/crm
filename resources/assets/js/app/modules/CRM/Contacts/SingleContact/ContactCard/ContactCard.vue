@@ -59,6 +59,7 @@ import MainSection from "@app/modules/CRM/Contacts/SingleContact/ContactCard/Mai
 import CompanySection from "@app/modules/CRM/Contacts/SingleContact/ContactCard/CompanySection/CompanySection.vue";
 import CompanyDocumentsSection from "@app/modules/CRM/Contacts/SingleContact/ContactCard/CompanyDocumentsSection.vue";
 import DealsSection from "@app/modules/CRM/Contacts/SingleContact/ContactCard/DealsSection.vue";
+import UiWidgetCard from "@app/components/_ui/redesign/UiWidgetCard.vue";
 
 export default {
   name: "ContactCard",
@@ -67,6 +68,7 @@ export default {
     CompanySection,
     CompanyDocumentsSection,
     DealsSection,
+    UiWidgetCard,
   },
   props: {
     contact: {

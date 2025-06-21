@@ -1,24 +1,6 @@
 <template>
-  <div class="h-full">
-    <modal
-      ref="dealModal"
-      :clickOutside="false"
-      :scrollable="false"
-      class="no-padding"
-      position="right"
-      size="full"
-      @hide="onHideDeal"
-    >
-      <template v-slot:body>
-        <div v-if="shouldDisplayDeal" class="flex h-full">
-          <button @click.prevent="hide" v-tooltip="'Закрыть окно'" class="close-modal">
-            <i class="pi pi-times"/>
-          </button>
-          <info-block/>
-          <right-block/>
-        </div>
-      </template>
-    </modal>
+  <div>
+    333333333333
   </div>
 </template>
 <script>
@@ -27,7 +9,6 @@ import RightBlock from "./RightBlock/RightBlock.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import {Centrifuge} from "centrifuge";
-import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "Deal",

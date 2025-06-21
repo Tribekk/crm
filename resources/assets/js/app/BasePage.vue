@@ -14,9 +14,7 @@
         :class="classes"
         class="page-content"
       >
-        <transition name="fade">
-          <router-view />
-        </transition>
+        <router-view />
       </div>
     </main>
 

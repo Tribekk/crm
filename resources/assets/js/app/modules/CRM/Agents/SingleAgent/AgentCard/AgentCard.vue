@@ -104,6 +104,7 @@ import _ from "lodash";
 import {PartnerType} from "@/js/api/Enums/EnumList";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ApiAgentService from "@/js/api/AgentService";
+import UiWidgetCard from "@app/components/_ui/redesign/UiWidgetCard.vue";
 
 export default {
   name: "AgentCard",
@@ -112,7 +113,8 @@ export default {
     ContactsSection,
     DealsSection,
     StatisticsSection,
-    DocumentsSection
+    DocumentsSection,
+    UiWidgetCard
   },
   props: {
     agent: {

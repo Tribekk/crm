@@ -4,6 +4,7 @@ namespace App\Modules\Crm\Modules\Deal\Repository;
 
 use App\Models\Document;
 use App\Models\DocumentGenerator;
+use App\Models\Setting;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use App\Modules\Crm\Modules\Base\Repository\AbstractRepository;
@@ -71,6 +72,22 @@ class DealAccountingDocumentRepository extends AbstractRepository
         $document->creator_user_id = Auth::user()->id ?? null;
         $document->number = $dto->number ?? $this->getNumber($document);
         $document->date = Carbon::now();
+        $document->title = $this->getTitle($document);
+        $document->save();
+        return $document;
+    }
+
+    /**
+     * @param CrmDealAccountingDocument $document
+     * @param string                    $path
+     *
+     * @return CrmDealAccountingDocument
+     */
+    public function update(CrmDealAccountingDocument $document, string $path): CrmDealAccountingDocument
+    {
+        $document->path = $path;
+        $document->date = Carbon::now();
+        $document->creator_user_id = Auth::user()->id ?? null;
         $document->title = $this->getTitle($document);
         $document->save();
         return $document;

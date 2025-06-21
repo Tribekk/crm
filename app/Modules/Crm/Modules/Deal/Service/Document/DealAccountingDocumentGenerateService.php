@@ -83,7 +83,7 @@ readonly class DealAccountingDocumentGenerateService
      */
     public function generateAllByDocumentAndDeal(CrmDeal $deal, Document $document): void
     {
-        $this->repository->deleteByDealAndDocument($deal, $document);
+        // $this->repository->deleteByDealAndDocument($deal, $document);
         /** @var DocumentGenerator $documentGenerator */
         foreach ($document->generators as $documentGenerator) {
             if (!$this->ruleService->checkRule($deal, $documentGenerator)) {
@@ -101,6 +101,7 @@ readonly class DealAccountingDocumentGenerateService
      */
     public function generate(CrmDeal $deal, DocumentGenerator|null $documentGenerator = null): void
     {
+        // dd($documentGenerator);
         if (empty($documentGenerator)) {
             return;
         }
@@ -122,10 +123,8 @@ readonly class DealAccountingDocumentGenerateService
             $directory = DealAccountingDocumentHelper::getDocumentLocation($deal);
             $generator->generate()->save($directory);
 
-            // Сохраняем путь к файлу
-            $document->path = $generator->getPath();
-            $document->date = Carbon::now();
-            $document->save();
+            // Сохраняем
+            $this->repository->update($document, $generator->getPath());
         } catch (Throwable $throwable) {
             Log::error("При генерации документа произошла ошибка: " . $throwable->getMessage() . PHP_EOL, [
                 'deal' => $deal->id,

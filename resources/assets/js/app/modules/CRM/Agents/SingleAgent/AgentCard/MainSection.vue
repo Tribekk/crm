@@ -322,7 +322,7 @@ export default {
         inn: company.inn,
         kpp: company.kpp,
         ogrn: company.ogrn,
-        address: company.address,
+        address: company.address?.str ?? null,
         short_name: company.shortName,
       }
       this.$emit('change', {

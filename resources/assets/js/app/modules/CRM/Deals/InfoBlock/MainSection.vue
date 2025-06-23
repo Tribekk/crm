@@ -2,13 +2,16 @@
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400">ИНН *</div>
-      <div class="col-span-2">
+      <div class="col-span-2 text-right">
         <inn-search
           ref="innSearch"
           v-model="deal.company.entity.inn"
           @update="innUpdate"
           :disabled="!isEditable"
         />
+        <button @click="refresh" class="btn btn-sm btn-link">
+          обновить из базы
+        </button>
       </div>
       <div class="col-span-1 text-gray-400">Наименование компании *</div>
       <div class="col-span-2">
@@ -26,13 +29,14 @@
           <div class="text-right">
             <router-link
               v-if="deal.company.id && $store.getters['user/hasPermission']('company.read')"
-              class="mr-2"
+              class="mr-2 btn btn-sm btn-link"
               :to="{name:'crm-company', params: {id: deal.company.id}}"
             >
               карточка
             </router-link>
             <router-link
               v-if="deal.company.entity.brokerId"
+              class="btn btn-sm btn-link"
               :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}"
               target='_blank'
             >
@@ -216,6 +220,45 @@ export default {
       fillDeal: 'deal/fillDeal',
       setCompanyInn: 'deal/setCompanyInn',
     }),
+    async refresh() {
+      this.$loader.show()
+      await this.$server.get('/company/broker/' + this.deal.company.entity.id).then(response => {
+        const company = response.data.data
+        console.log(company)
+        const dealCompany = {
+          ...this.deal.company,
+          inn: company.inn,
+          ogrn: company.ogrn,
+          entity: {
+            ...this.deal.company.entity,
+            inn: company.inn,
+            ogrn: company.ogrn,
+            kpp: company.kpp,
+            shortName: company.shortName,
+            fullName: company.fullName,
+            address: company.address?.str ?? null,
+            registrationDate: company.registrationDate,
+            director: {
+              ...this.deal.company.entity.director,
+              firstName: company.director.firstName ?? null,
+              lastName: company.director.lastName ?? null,
+              middleName: company.director.middleName ?? null,
+              position: company.director.position ?? null,
+              powerDocument: company.director.powerDocument ?? 'Устав',
+            },
+            founders: company.founders
+          },
+        }
+        this.fillDeal({
+          ...this.deal,
+          company: dealCompany,
+          clientType: company.source === CompanySourceType.BROKER.id
+            ? DealClientType.NEW_CLIENT.id
+            : (company.hasPaidDeal ? DealClientType.PAYMENT_PERFORMED.id : DealClientType.RETURNED_CLIENT.id)
+        })
+      }).finally(() => this.$loader.hide());
+      this.$loader.hide()
+    },
     async loadAgents() {
       this.agents = await ApiAgentService.get()
     },
@@ -242,7 +285,7 @@ export default {
           kpp: company.kpp,
           shortName: company.shortName,
           fullName: company.fullName,
-          address: company.address,
+          address: company.address?.str ?? null,
           registrationDate: company.registrationDate,
           director: {
             ...this.deal.company.entity.director,

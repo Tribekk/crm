@@ -94,19 +94,6 @@ class DealAccountingDocumentRepository extends AbstractRepository
     }
 
     /**
-     * @param CrmDeal  $deal
-     * @param Document $document
-     *
-     * @return void
-     */
-    public function deleteByDealAndDocument(CrmDeal $deal, Document $document): void
-    {
-        CrmDealAccountingDocument::where('crm_deal_id', $deal->id)
-            ->where('document_id', $document->id)
-            ->delete();
-    }
-
-    /**
      * @param CrmDealAccountingDocument $accountingDocument
      *
      * @return int

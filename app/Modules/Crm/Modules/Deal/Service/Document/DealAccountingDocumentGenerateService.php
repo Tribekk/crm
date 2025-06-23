@@ -83,7 +83,6 @@ readonly class DealAccountingDocumentGenerateService
      */
     public function generateAllByDocumentAndDeal(CrmDeal $deal, Document $document): void
     {
-        // $this->repository->deleteByDealAndDocument($deal, $document);
         /** @var DocumentGenerator $documentGenerator */
         foreach ($document->generators as $documentGenerator) {
             if (!$this->ruleService->checkRule($deal, $documentGenerator)) {

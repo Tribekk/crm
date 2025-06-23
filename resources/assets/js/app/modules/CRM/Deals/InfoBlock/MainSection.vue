@@ -224,7 +224,6 @@ export default {
       this.$loader.show()
       await this.$server.get('/company/broker/' + this.deal.company.entity.id).then(response => {
         const company = response.data.data
-        console.log(company)
         const dealCompany = {
           ...this.deal.company,
           inn: company.inn,

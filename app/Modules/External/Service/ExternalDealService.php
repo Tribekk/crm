@@ -119,11 +119,12 @@ readonly class ExternalDealService
      */
     private function companyToCompanyDto(CrmCompany $company): CompanyDto
     {
+        $user = Auth::user();
         $dto = new CompanyDto();
         $dto->inn = $company->inn;
         $dto->ogrn = $company->ogrn;
         $dto->responsible_user_id = $company->responsible_user_id;
-        $dto->user_id = Auth::user()->id;
+        $dto->user_id = $user ? $user->id : (User::getDefaultUser())->id;
         $dto->entity = new EntityDto();
         return $dto;
     }

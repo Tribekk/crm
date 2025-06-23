@@ -72,7 +72,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 Route::get('/', [DealCommentController::class, 'index'])->name('deal-comments');
                 Route::post('/', [DealCommentController::class, 'store'])->name('deal-comment-create')->middleware(['permissions:deal.write']);
                 Route::prefix('/{comment}')->middleware(['access-to-deal'])->group(static function () {
-
+                    Route::put('/', [DealCommentController::class, 'update'])->name('deal-comment-update')->middleware(['permissions:deal.write']);
+                    Route::post('/upload', [DealCommentController::class, 'upload'])->name('deal-comment-upload')->middleware(['permissions:deal.write']);
                 });
             });
 

@@ -5,6 +5,8 @@ namespace App\Modules\Crm\Modules\Deal\Service;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealComment\CreateCommentRequest;
+use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealComment\UpdateCommentRequest;
+use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealComment\UploadCommentRequest;
 use App\Service\Comment\CommentFileService;
 use Illuminate\Support\Collection;
 
@@ -33,6 +35,31 @@ readonly class DealCommentService
             'message' => $request->message,
             'user_id' => $request->user_id
         ]);
+        (new CommentFileService())->upload($comment, $request->prepareAttachments);
+        return $comment;
+    }
+
+    /**
+     * @param CrmComment           $comment
+     * @param UpdateCommentRequest $request
+     *
+     * @return CrmComment
+     */
+    public function update(CrmComment $comment, UpdateCommentRequest $request): CrmComment
+    {
+        $comment->message = $request->message;
+        $comment->save();
+        return $comment;
+    }
+
+    /**
+     * @param CrmComment           $comment
+     * @param UploadCommentRequest $request
+     *
+     * @return CrmComment
+     */
+    public function upload(CrmComment $comment, UploadCommentRequest $request): CrmComment
+    {
         (new CommentFileService())->upload($comment, $request->prepareAttachments);
         return $comment;
     }

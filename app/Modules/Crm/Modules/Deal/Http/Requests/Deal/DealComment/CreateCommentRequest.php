@@ -18,6 +18,14 @@ use Illuminate\Http\UploadedFile;
  */
 class CreateCommentRequest extends FormRequest
 {
+    /**
+     * @return bool
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
     public function rules(): array
     {
         return [
@@ -35,7 +43,6 @@ class CreateCommentRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $files = [];
-
         /** @var UploadedFile $file */
         foreach ($this->attachments ?? [] as $attachment) {
             $file = [

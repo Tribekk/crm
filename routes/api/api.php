@@ -158,7 +158,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         });
     });
 
-    Route::prefix('comments')->name('task.')->group(function () {
+    Route::prefix('comments')->name('comments.')->group(function () {
         Route::get('files/{file}', [CommentFileController::class, 'download'])->name('comments.files.download');
+        Route::delete('files/{file}', [CommentFileController::class, 'remove'])->name('comments.files.remove');
     });
 });

@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 pt-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
+  <div id="dealRightSection" class="p-4 pt-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
     <right-block-menu @change="selectSection"/>
     <template v-if="currentSection === 'main'">
       <div class="flex-grow-1 gap-3 flex flex-col">
@@ -8,7 +8,7 @@
 <!--          <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record"/>-->
 <!--        </div>-->
         <div v-for="comment in comments" class="flex gap-3 flex-col">
-          <comment :record="comment"/>
+          <comment :dealId="deal.id" :record="comment" />
         </div>
       </div>
       <div class="flex gap-2 flex-wrap items-center">
@@ -201,6 +201,7 @@ export default {
     if (this.deal.id) {
       await this.loadDealHistory();
       await this.getComments();
+      this.scrollToBottom()
     }
     this.task.typeId = this.taskTypes[0].id
     if (!this.task.plannedDate) {
@@ -229,7 +230,6 @@ export default {
       })
     },
     createTask() {
-      debugger
       const data = {
         title: this.taskTitleById(this.task.typeId),
         message: this.comment,
@@ -253,6 +253,10 @@ export default {
       for (let file of this.commentFiles) {
         this.commentFileNames.push(file.name)
       }
+    },
+    scrollToBottom() {
+      const section = document.getElementById("dealRightSection")
+      section.scrollTop = section.scrollHeight
     },
   }
 }

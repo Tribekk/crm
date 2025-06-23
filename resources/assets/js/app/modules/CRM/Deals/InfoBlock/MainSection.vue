@@ -9,7 +9,7 @@
           @update="innUpdate"
           :disabled="!isEditable"
         />
-        <button @click="refresh" class="btn btn-sm btn-link">
+        <button v-if="!!deal.company.entity.id" @click="refresh" class="btn btn-sm btn-link">
           обновить из базы
         </button>
       </div>
@@ -222,7 +222,7 @@ export default {
     }),
     async refresh() {
       this.$loader.show()
-      await this.$server.get('/company/broker/' + this.deal.company.entity.id).then(response => {
+      await this.$server.get(`/company/${this.deal.company.entity.id}/broker/`).then(response => {
         const company = response.data.data
         const dealCompany = {
           ...this.deal.company,

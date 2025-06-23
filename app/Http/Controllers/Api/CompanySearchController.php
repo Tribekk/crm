@@ -33,13 +33,34 @@ class CompanySearchController extends Controller
     /**
      *  Метод получения компании из брокера
      *
+     * @param string       $id
+     * @param BrokerSource $source
+     *
+     * @return JsonResponse
+     * @throws Exception
+     */
+    public function broker(string $id, BrokerSource $source): JsonResponse
+    {
+        $company = $source->getCompany($id);
+        $director = $source->getCompanyDirectors($id);
+        $founders = $source->getCompanyFounders($id);
+        return ApiResponse::success(new CrmCompanyResource([
+            'company' => $company->data ?? null,
+            'director' => $director->data[0] ?? null,
+            'founders' => $founders->data ?? null,
+        ]));
+    }
+
+    /**
+     *  Метод получения компании из брокера
+     *
      * @param Entity       $entity
      * @param BrokerSource $source
      *
      * @return JsonResponse
      * @throws Exception
      */
-    public function broker(Entity $entity, BrokerSource $source): JsonResponse
+    public function brokerByEntity(Entity $entity, BrokerSource $source): JsonResponse
     {
         $brokerId = $entity->broker_id;
         if (empty($brokerId)) {

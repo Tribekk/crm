@@ -129,6 +129,18 @@
           </div>
           <div class="col-12 col-md-4">
             <div class="form-group">
+              <label>Организация (исполнитель)</label>
+              <yo-select
+                v-model="generator.rule_organization"
+                :list="organizations"
+                :disabled="!isEditable || generator.removable"
+                option-key="title"
+                value-key="id"
+              />
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="form-group">
               <label>Метод генерации</label>
               <yo-select
                 v-model="generator.method"
@@ -151,18 +163,6 @@
               />
             </div>
           </div>
-          <div class="col-12 col-md-4">
-            <div class="form-group">
-              <label>ОПФ исполнителя</label>
-              <yo-select
-                v-model="generator.rule_organization_legal_form"
-                :list="opfList"
-                :disabled="!isEditable || generator.removable"
-                option-key="title"
-                value-key="value"
-              />
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -175,6 +175,7 @@ import ApiDocumentGeneratorService from "@/js/api/Directories/DocumentGeneratorS
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoFile from "@app/components/_ui/YoFile.vue";
+import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
 
 export default {
   name: "DocumentGenerators",
@@ -196,17 +197,27 @@ export default {
       documentGenerators: [],
       opfList: [],
       documentGeneratorMethods: [],
+      organizations: [],
     }
   },
   async created() {
-    await this.loadLists()
-    await this.load()
+    this.$loader.show()
+    Promise.all([
+      this.loadLists(),
+      this.loadOrganizations(),
+    ]).then(async () => {
+      await this.load()
+      this.$loader.hide()
+    })
   },
   methods: {
-    loadLists() {
+    async loadLists() {
       ApiListService.documentGenerators().then(list => this.documentGenerators = list)
       ApiListService.opfList().then(list => this.opfList = list)
       ApiListService.documentGeneratorMethods().then(list => this.documentGeneratorMethods = list)
+    },
+    async loadOrganizations() {
+      ApiOrganizationService.all().then(list => this.organizations = list)
     },
     load() {
       return ApiDocumentGeneratorService.getAll(this.id).then(response => this.generators = response)

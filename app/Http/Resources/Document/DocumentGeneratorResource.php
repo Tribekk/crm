@@ -29,7 +29,7 @@ class DocumentGeneratorResource extends JsonResource
             'filename' => $this->generator->template ? File::basename($this->generator->template) : null,
             'priority' => $this->generator->priority,
             'rule_legal_form' => $this->generator->rule_legal_form,
-            'rule_organization_legal_form' => $this->generator->rule_organization_legal_form,
+            'rule_organization' => $this->generator->rule_organization,
             'object_count' => $this->generator->objects->count(),
             'extension' => call_user_func($this->generator->generator . '::getExtension'),
         ];

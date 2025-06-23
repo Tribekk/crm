@@ -26,7 +26,7 @@ use Illuminate\Support\Collection;
  * @property Carbon                      $updated_at
  *
  * @property OPFEnum|null                $rule_legal_form                  Правило: организационно правовая форма заказчика
- * @property OPFEnum|null                $rule_organization_legal_form     Правило: организационно правовая форма нашей организации
+ * @property string|null                 $rule_organization                Правило: наша организация
  *
  * @property-read Document               $document                         Документ
  * @property-read Collection             $objects                          Документы, сгенерированные по этому правилу
@@ -47,7 +47,6 @@ class DocumentGenerator extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'rule_legal_form' => OPFEnum::class,
-        'rule_organization_legal_form' => OPFEnum::class,
         'method' => DocumentGeneratorMethodEnum::class,
     ];
 

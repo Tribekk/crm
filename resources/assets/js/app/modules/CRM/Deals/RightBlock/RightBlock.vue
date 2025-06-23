@@ -204,7 +204,7 @@ export default {
     }
     this.task.typeId = this.taskTypes[0].id
     if (!this.task.plannedDate) {
-      this.task.plannedDate = endOfDay(new Date())
+      this.task.plannedDate = new Date()
     }
   },
   methods: {
@@ -229,18 +229,19 @@ export default {
       })
     },
     createTask() {
+      debugger
       const data = {
         title: this.taskTitleById(this.task.typeId),
         message: this.comment,
         responsibleId: this.task.responsibleId,
-        plannedDate: format(this.task.plannedDate, 'yyyy-MM-dd HH:mm:ss'),
+        plannedDate: this.task.plannedDate,
         typeId: this.task.typeId,
       }
       return CrmService.createTaskFromDeal(this.deal.id, data).then(() => {
         this.loadDealHistory()
         this.comment = null
         this.task = {
-          plannedDate: endOfDay(new Date()),
+          plannedDate: new Date(),
           responsibleId: null,
           typeId: null,
         };

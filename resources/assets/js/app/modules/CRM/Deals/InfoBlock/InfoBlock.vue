@@ -169,11 +169,11 @@ export default {
         },
         company: {
           name: 'company',
-          title: 'Клиент'
+          title: 'Клиент',
         },
         deal: {
           name: 'deal',
-          title: 'Сделка'
+          title: 'Сделка',
         },
         files: {
           name: 'files',
@@ -207,7 +207,7 @@ export default {
     this.state = { ...this.deal.state };
     if (!this.isNewDeal) {
       const sectionName = storage('crm.deals.info-block', 'main')
-      this.section = (this.sections[sectionName].isShow ?? true) ? sectionName : 'main';
+      this.section = (this.sections[sectionName]?.isShow ?? true) ? sectionName : 'main';
     }
     await this.loadAssignableUsers();
     await this.loadBoards();

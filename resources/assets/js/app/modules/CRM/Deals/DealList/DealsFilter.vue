@@ -15,7 +15,7 @@
           <i
             v-show="!!filter.search.value"
             class="pi pi-times absolute"
-            @click="filter.search.value = null"
+            @click="filterSearchClear"
           />
           <template v-if="isShow">
             <div class="filter-content box mt-2 p-6 text-left">
@@ -350,11 +350,16 @@ export default {
       remember('crm.deals.filter2', this.prepareFilter)
       this.$emit('change', this.prepareFilter)
     },
+    filterSearchClear() {
+      this.filter = { ...this.filter, search: {...this.filter.search, value: null }}
+      this.filterOnChange()
+    },
     clear() {
       forget('crm.deals.filter2')
       if (this.hasQuery) {
         this.$router.push({name: 'crm-deals'})
       }
+      this.filter = _.cloneDeep(this.defaultFilter)
       this.setFilterByStorage()
       this.filterOnChange()
     },

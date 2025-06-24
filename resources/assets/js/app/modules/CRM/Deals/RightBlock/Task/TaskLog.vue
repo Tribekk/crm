@@ -1,5 +1,13 @@
 <template>
-  <div class="flex flex-col p-2" :class="{'event-block': !isCreated, 'comment-block': isCreated, 'border': isCreated }">
+  <div
+    class="flex flex-col p-2"
+    :class="{
+      'event-block': !isCreated,
+      'comment-block': isCreated,
+      'border': isCreated,
+      'through': record.task.task.status === TaskStatus.FINISHED.id
+    }"
+  >
     <div class="flex gap-3">
       <div>{{ record.createdAt | dateTimeSeconds }}</div>
       <div>
@@ -45,6 +53,9 @@ export default {
     }
   },
   computed: {
+    TaskStatus() {
+      return TaskStatus
+    },
     title() {
       if (this.record.type === TaskLogEventType.IMPORT.id) {
         return TitleBuilder.buildImportTitle(this.record)

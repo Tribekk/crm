@@ -110,7 +110,7 @@ export default {
     this.filter = objectStorage('crm.desktop.filter', this.filter)
     this.autoLoad = true
     await this.refresh()
-    setInterval(this.refresh, 10000)
+    setInterval(this.refresh, 60000)
   },
   destroyed() {
     this.autoLoad = false;

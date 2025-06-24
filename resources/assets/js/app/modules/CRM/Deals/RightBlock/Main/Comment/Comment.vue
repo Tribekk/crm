@@ -60,7 +60,6 @@
 </template>
 <script>
 import {format} from "date-fns";
-import CommentService from "@/js/api/Comment/CommentService";
 import {mapGetters} from "vuex";
 import ApiDealCommentService from "@/js/api/CRM/DealCommentService";
 

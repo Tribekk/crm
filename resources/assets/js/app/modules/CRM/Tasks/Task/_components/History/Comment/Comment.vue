@@ -22,7 +22,8 @@
 </template>
 <script>
 import {format} from "date-fns";
-import CommentService from "@/js/api/Comment/CommentService";
+import ApiTaskCommentService from "@/js/api/Tasks/TaskCommentService";
+import {mapGetters} from "vuex";
 
 export default {
   name: "Comment",
@@ -30,6 +31,11 @@ export default {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')
     },
+  },
+  computed: {
+    ...mapGetters({
+      task: "task/task",
+    }),
   },
   props: {
     record: {
@@ -39,7 +45,7 @@ export default {
   },
   methods: {
     download(file) {
-      CommentService.download(file);
+      ApiTaskCommentService.download(this.task.id, this.record.id, file);
     }
   },
 }

@@ -57,8 +57,8 @@ export default {
       }
       return this.userId === this.task.author.id
         || this.userId === this.task.responsibleUser.id
-        || this.userId === this.task.curatorUser.id
-        || this.userId === this.task.leader.id
+        || this.userId === (this.task.curatorUser?.id ?? null)
+        || this.userId === (this.task.leader?.id ?? null)
     },
   },
   methods: {

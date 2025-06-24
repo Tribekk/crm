@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\PurchaseSearchController;
 use App\Http\Controllers\Api\User\PermissionController;
 use App\Http\Controllers\Api\User\RoleController;
+use App\Modules\Tasks\Http\Controllers\TaskCommentController;
 use App\Modules\Tasks\Http\Controllers\TaskController;
 use App\Modules\Tasks\Http\Controllers\TaskStatusController;
 use Illuminate\Support\Facades\Route;
@@ -156,6 +157,17 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::post('not-relevant', [TaskStatusController::class, 'notRelevant'])->name('not-relevant');
             Route::post('check', [TaskStatusController::class, 'check'])->name('check');
             Route::post('verified', [TaskStatusController::class, 'verified'])->name('verified');
+
+            Route::prefix('comments')->name('crm.task.comments.')->group(static function () {
+                Route::get('/', [TaskCommentController::class, 'index'])->name('task-comments');
+                Route::post('/', [TaskCommentController::class, 'store'])->name('task-comment-create')->middleware(['permissions:task.write']);
+                Route::prefix('/{comment}')->group(static function () {
+                    Route::put('/', [TaskCommentController::class, 'update'])->name('task-comment-update')->middleware(['permissions:task.write']);
+                    Route::post('/upload', [TaskCommentController::class, 'upload'])->name('task-comment-upload')->middleware(['permissions:task.write']);
+                    Route::get('/files/{file}', [TaskCommentController::class, 'download'])->name('task-comment-file');
+                    Route::delete('/files/{file}', [TaskCommentController::class, 'deleteFile'])->name('task-comment-file-delete')->middleware(['permissions:task.write']);
+                });
+            });
         });
     });
 

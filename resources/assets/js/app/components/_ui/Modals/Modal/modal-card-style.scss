@@ -75,16 +75,23 @@ $gray-light: #f3f4f6;
     }
 
     .section-tabs {
-      margin-bottom: 1rem;
-      gap: 0.5rem;
+       display: flex;
+       flex-wrap: wrap;
+       gap: 0.25rem;
+       margin-bottom: 1rem;
 
       .section-tab {
-        background: $gray-soft;
-        border-radius: 0.75rem;
-        padding: 0.5rem 1rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.2s ease;
+         background: $gray-soft;
+         border-radius: 0.5rem;
+         padding: 0.25rem 0.5rem;
+         font-weight: 600;
+         font-size: 0.8rem;
+         cursor: pointer;
+         transition: all 0.2s ease;
+         white-space: nowrap; 
+         flex: 1; 
+         min-width: fit-content; 
+         text-align: center; 
 
         &--active {
           background-color: $blue-soft;
@@ -159,4 +166,39 @@ $gray-light: #f3f4f6;
       margin-top: 0;
     }
   }
+}
+
+.deal-page {
+  @extend .modal;
+  background-color: $gray-soft;
+
+.section-header {
+  margin-top: -1.5rem;     
+}
+
+.left-modal-section {
+    width: 38.5rem;        
+    min-width: 22.5rem;  
+    max-width: 39rem; 
+ .section-tabs {
+    margin-bottom: 0;       
+  }
+}
+
+.mt-2 {
+    margin-top: 0rem;
+}
+
+ .yo-input input,
+ .inn-search input,
+ .yo-select select,
+ .yo-currency-input input,
+ .yo-input-dropdown-v2 input,
+ .yo-date-picker input,
+ input[type=text] {
+   height: 32px !important;
+   padding: 4px 8px !important;
+ }
+  
+  line-height: 1.2;
 }

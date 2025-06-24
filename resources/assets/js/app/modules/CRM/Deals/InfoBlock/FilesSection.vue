@@ -182,4 +182,7 @@ export default {
     }
   }
 }
+.yo-button {
+  background: transparent !important; 
+}
 </style>

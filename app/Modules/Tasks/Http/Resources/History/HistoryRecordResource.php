@@ -20,7 +20,7 @@ class HistoryRecordResource extends JsonResource
     public function toArray(Request $request): array
     {
         if ($this->model instanceof CrmComment) {
-            return (new CommentResource($this->model))->toArray($request);
+            return (new HistoryTaskCommentResource($this->model))->toArray($request);
         }
 
         if ($this->model instanceof TaskLog) {

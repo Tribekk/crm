@@ -139,6 +139,7 @@ import TaskService from "@/js/api/Tasks/TaskService";
 import {stopwatch} from "@/js/api/filters/filters";
 import YoFile from "@app/components/_ui/YoFile.vue";
 import ApiPersonnelService from "@/js/api/Personnel/PersonnelService";
+import ApiTaskCommentService from "@/js/api/Tasks/TaskCommentService";
 
 export default {
   name: "Controls",
@@ -297,7 +298,7 @@ export default {
       }
     },
     addComment() {
-      return TaskService.addComment(this.task.id, this.comment, this.commentFiles).then(() => {
+      return ApiTaskCommentService.create(this.task.id, this.comment, this.commentFiles).then(() => {
         this.comment = null
         this.commentFiles = []
         this.commentFileNames = []

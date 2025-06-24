@@ -147,7 +147,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::patch('has-error', [TaskController::class, 'changeHasError'])->name('patch.has-error');
             Route::patch('is-urgency', [TaskController::class, 'changeIsUrgency'])->name('patch.is-urgency');
             Route::patch('type', [TaskController::class, 'changeType'])->name('patch.type');
-            Route::post('comment', [TaskController::class, 'addComment'])->name('add-comment');
             Route::post('ready', [TaskStatusController::class, 'ready'])->name('ready');
             Route::post('start', [TaskStatusController::class, 'start'])->name('start');
             Route::post('pause', [TaskStatusController::class, 'pause'])->name('pause');

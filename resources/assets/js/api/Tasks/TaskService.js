@@ -75,17 +75,6 @@ export default class TaskService {
     })
   }
 
-  static async addComment(id, message, files) {
-    const formData = new FormData();
-    formData.append('message', message);
-    for (const file of files) {
-      formData.append('attachments[]', file);
-    }
-    return await Server.post(`task/${id}/comment`, formData).then(response => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
   static async readyTask(taskId, data) {
     return await Server.post(`/task/${taskId}/ready`, data).then(response => {
       return Promise.resolve(response.data.data);

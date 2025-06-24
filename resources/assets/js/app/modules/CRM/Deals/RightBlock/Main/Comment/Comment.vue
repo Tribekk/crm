@@ -23,7 +23,7 @@
       <div v-if="isEditable && editing">
         <textarea v-model="message" rows="10" />
       </div>
-      <div v-else class="word-break-all" v-html="record.message" />
+      <div v-else class="word-break-all" v-html="record.prepareHtmlMessage" />
       <div v-if="record.updatedAt !== record.createdAt && !editing" class="text-gray-400 text-right text-sm">
         <div>Изменено: {{ record.updatedAt | dateTimeSeconds }}</div>
       </div>
@@ -114,8 +114,10 @@ export default {
       this.editing = true
     },
     update() {
-      this.record.message = this.message
-      ApiDealCommentService.update(this.dealId, this.record.id, this.record.message)
+      ApiDealCommentService.update(this.dealId, this.record.id, this.message).then((response) => {
+        this.record.message = response.message
+        this.record.prepareHtmlMessage = response.prepareHtmlMessage
+      })
       this.cancel()
     },
     cancel() {

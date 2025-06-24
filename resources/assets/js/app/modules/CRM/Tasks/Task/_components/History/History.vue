@@ -3,8 +3,8 @@
     <div class="flex gap-3 flex-col">
       <message />
     </div>
-    <div v-for="record in history" class="flex gap-3 flex-col">
-      <comment v-if="record.event === 'comment'" :record="record"/>
+    <div v-for="(record, i) in history" class="flex gap-3 flex-col">
+      <comment v-if="record.event === 'comment'" :record="record" />
       <log-record v-if="record.event === 'log-record'" :record="record"/>
     </div>
   </div>

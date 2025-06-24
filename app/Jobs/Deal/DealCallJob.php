@@ -52,9 +52,9 @@ class DealCallJob implements ShouldQueue
         }
 
         $source = new SipuniSource($this->sipuniConfig['user'], $this->sipuniConfig['secret']);
-        Log::debug('[DealCallJob] start' . PHP_EOL, [
-            'dealId' => $this->deal->id,
-        ]);
+//        Log::debug('[DealCallJob] start' . PHP_EOL, [
+//            'dealId' => $this->deal->id,
+//        ]);
         try {
             $this->importByChannel($source);
             $this->importByAnswer($source);
@@ -146,9 +146,9 @@ class DealCallJob implements ShouldQueue
                 'is_new_client' => $dto->isNewClient,
             ]);
 
-            Log::debug('[DealCallJob] saved' . PHP_EOL, [
-                'call' => $call
-            ]);
+//            Log::debug('[DealCallJob] saved' . PHP_EOL, [
+//                'call' => $call
+//            ]);
 
             $this->isCreate = true;
         }

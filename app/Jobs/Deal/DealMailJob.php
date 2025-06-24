@@ -73,10 +73,10 @@ class DealMailJob implements ShouldQueue
             $manager->email,
             $manager->mailSetting->password
         );
-        Log::debug('[DealMailJob] start' . PHP_EOL, [
-            'dealId' => $this->deal->id,
-            'emails' => $this->emails,
-        ]);
+//        Log::debug('[DealMailJob] start' . PHP_EOL, [
+//            'dealId' => $this->deal->id,
+//            'emails' => $this->emails,
+//        ]);
         try {
             $this->import($source);
             Cache::set("DEAL-MAILS:{$this->deal->id}", self::REDIS_TIMEOUT);
@@ -140,12 +140,12 @@ class DealMailJob implements ShouldQueue
                 'subject' => $item->subject,
                 'body' => $item->body,
             ]);
-            Log::debug('[DealMailJob] save mail' . PHP_EOL, [
-                'date' => $item->date,
-                'from' => $item->from,
-                'to' => $item->to,
-                'subject' => $item->subject,
-            ]);
+//            Log::debug('[DealMailJob] save mail' . PHP_EOL, [
+//                'date' => $item->date,
+//                'from' => $item->from,
+//                'to' => $item->to,
+//                'subject' => $item->subject,
+//            ]);
             if ($item->attachments->isNotEmpty()) {
                 /** @var ImapAttachmentDto $attachment */
                 foreach ($item->attachments as $attachment) {
@@ -154,9 +154,9 @@ class DealMailJob implements ShouldQueue
                         'title' => $attachment->title,
                         'path' => $attachment->path,
                     ]);
-                    Log::debug('[DealMailJob] save attachment' . PHP_EOL, [
-                        'title' => $attachment->title,
-                    ]);
+//                    Log::debug('[DealMailJob] save attachment' . PHP_EOL, [
+//                        'title' => $attachment->title,
+//                    ]);
                 }
             }
             $this->isCreate = true;
@@ -176,7 +176,7 @@ class DealMailJob implements ShouldQueue
                 'action' => 'deal/loadDealMails',
                 'data' => $this->deal->id,
             ]);
-            Log::debug("Отправлен ws: fkc:deal-{$this->deal->id}" . PHP_EOL);
+//            Log::debug("Отправлен ws: fkc:deal-{$this->deal->id}" . PHP_EOL);
         } catch (Throwable $exception) {
             Log::error("Ошибка отправки ws: fkc:deal-{$this->deal->id}" . PHP_EOL . $exception->getMessage(), [
                 'exception' => $exception

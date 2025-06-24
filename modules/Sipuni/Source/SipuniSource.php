@@ -23,6 +23,9 @@ class SipuniSource
     private const URL_EXPORT = 'https://sipuni.com/api/statistic/export';
     private const URL_RECORD = 'https://sipuni.com/api/statistic/record';
 
+    /** Запрашивать для одной сделки не чаще раза в 5 минут */
+    private const REDIS_TIMEOUT = 5 * 60;
+
     public function __construct(private readonly string $user, private readonly string $secret)
     {
 
@@ -41,7 +44,7 @@ class SipuniSource
         $request = $request->setDateRange($from, $to)->setTree($tree);
 
         if (Cache::get('SIPUNI_EXPORT:' . $request->getHash())) {
-            // return $this->parse(Cache::get('SIPUNI_EXPORT:' . $request->getHash()));
+            return $this->parse(Cache::get('SIPUNI_EXPORT:' . $request->getHash()));
         }
 
         $ch = curl_init();
@@ -52,7 +55,7 @@ class SipuniSource
         $output = curl_exec($ch);
         curl_close($ch);
 
-        Cache::set('SIPUNI_EXPORT:' . $request->getHash(), $output, 5 * 60);
+        Cache::set('SIPUNI_EXPORT:' . $request->getHash(), $output, self::REDIS_TIMEOUT);
 
         return $this->parse($output);
     }

@@ -113,6 +113,7 @@ readonly class DealAccountingDocumentGenerateRuleService
     private function checkRulePackages(CrmDeal $deal, DocumentGenerator $generator): bool
     {
         return empty($generator->rule_package)
+            || empty($deal->accounting_package)
             || $generator->rule_package === $deal->accounting_package;
     }
 }

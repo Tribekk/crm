@@ -4,7 +4,6 @@ namespace App\Modules\Crm\Modules\Deal\Repository;
 
 use App\Models\Document;
 use App\Models\DocumentGenerator;
-use App\Models\Setting;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use App\Modules\Crm\Modules\Base\Repository\AbstractRepository;
@@ -129,5 +128,18 @@ class DealAccountingDocumentRepository extends AbstractRepository
     {
         return "{$accountingDocument->document->title} №{$accountingDocument->number} от "
             . $accountingDocument->date->format('d.m.Y');
+    }
+
+    /**
+     * @param CrmDeal           $deal
+     * @param DocumentGenerator $documentGenerator
+     *
+     * @return void
+     */
+    public function deleteByDealAndGenerator(CrmDeal $deal, DocumentGenerator $documentGenerator): void
+    {
+        CrmDealAccountingDocument::where('crm_deal_id', $deal->id)
+            ->where('document_generator_id', $documentGenerator->id)
+            ->delete();
     }
 }

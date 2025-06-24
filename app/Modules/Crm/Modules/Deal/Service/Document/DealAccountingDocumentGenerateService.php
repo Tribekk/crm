@@ -38,17 +38,37 @@ readonly class DealAccountingDocumentGenerateService
         /** @var CrmDealAccountingDocument $accountingDocument */
         foreach ($accountingDocuments as $accountingDocument) {
             $documentGenerator = $accountingDocument->documentGenerator;
-            if (empty($documentGenerator)) {
-                continue;
+            if (
+                !empty($documentGenerator)
+                && !$this->ruleService->checkRule($deal, $documentGenerator)
+            ) {
+                $this->generate($deal, $documentGenerator);
             }
-            if (!$this->ruleService->checkRule($deal, $documentGenerator)) {
-                Storage::disk('local')->delete($accountingDocument->path);
-                $accountingDocument->delete();
-                continue;
-            }
-            $this->generate($deal, $documentGenerator);
         }
         $this->generateAllByDeal($deal);
+    }
+
+    /**
+     * Принудительная генерация всех документов для сделки
+     *
+     * @param CrmDeal $deal
+     *
+     * @return void
+     */
+    public function deleteIrrelevantByDeal(CrmDeal $deal): void
+    {
+        $accountingDocuments = $deal->accountingDocuments;
+        /** @var CrmDealAccountingDocument $accountingDocument */
+        foreach ($accountingDocuments as $accountingDocument) {
+            $documentGenerator = $accountingDocument->documentGenerator;
+            if (
+                !empty($documentGenerator)
+                && !$this->ruleService->checkRule($deal, $documentGenerator)
+            ) {
+                Storage::disk('local')->delete($accountingDocument->path);
+                $accountingDocument->delete();
+            }
+        }
     }
 
     /**
@@ -71,6 +91,7 @@ readonly class DealAccountingDocumentGenerateService
             }
             $this->generate($deal, $documentGenerator);
         }
+        $this->deleteIrrelevantByDeal($deal);
     }
 
     /**
@@ -86,10 +107,12 @@ readonly class DealAccountingDocumentGenerateService
         /** @var DocumentGenerator $documentGenerator */
         foreach ($document->generators as $documentGenerator) {
             if (!$this->ruleService->checkRule($deal, $documentGenerator)) {
+                $this->repository->deleteByDealAndGenerator($deal, $documentGenerator);
                 continue;
             }
             $this->generate($deal, $documentGenerator);
         }
+        $this->deleteIrrelevantByDeal($deal);
     }
 
     /**

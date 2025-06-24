@@ -191,6 +191,7 @@ readonly class DealService
         $deal->purchase_link = $dto->purchaseLink;
         $deal->purchase_contract_number = $dto->purchaseContractNumber;
         $deal->accounting_comment = $dto->accountingComment;
+        $deal->accounting_package = $dto->accountingPackage;
         $deal = $this->customerUpdate($deal, $dto);
         $deal = $this->beneficiaryUpdate($deal, $dto);
         $deal->save();

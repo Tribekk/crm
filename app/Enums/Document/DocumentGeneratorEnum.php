@@ -10,7 +10,7 @@ use Modules\DocumentGenerator\CrmDeal\CrmDealDocxGenerator;
 use Modules\DocumentGenerator\CrmDeal\InvoiceXmlGenerator;
 
 /**
- * Class DocumentTypeEnum
+ * Class DocumentGeneratorEnum
  *
  * @package App\Enums
  *

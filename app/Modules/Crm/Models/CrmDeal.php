@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Models;
 
+use App\Enums\Document\DocumentPackageEnum;
 use App\Models\Contact;
 use App\Models\Department;
 use App\Models\File;
@@ -70,7 +71,8 @@ use Illuminate\Support\Collection;
  * @property ?string                                    $procurement_object       Объект закупки
  * @property string                                     $customer_type            Тип заказчика
  * @property string                                     $customer_id              ИД заказчика
- * @property string|null                                $accounting_comment       Комментарий бухгалетрии
+ * @property string|null                                $accounting_comment       Комментарий бухгалтерии
+ * @property DocumentPackageEnum|null                   $accounting_package       Какой пакет формировать для бухгалтерских документов
  *
  * @property-read CrmState                              $state
  * @property-read CrmCompany                            $company
@@ -117,6 +119,7 @@ class CrmDeal extends Model implements EventableInterface
         'warranty_end_date' => 'datetime:Y-m-d',
         'planned_date' => 'datetime:Y-m-d',
         'paid_for' => 'datetime:Y-m-d',
+        'accounting_package' => DocumentPackageEnum::class,
     ];
 
     protected static function newFactory(): Factory

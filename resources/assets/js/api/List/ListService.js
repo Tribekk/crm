@@ -47,6 +47,16 @@ export default class ApiListService {
   }
 
   /**
+   * Объекты документов
+   * @returns {Promise<*>}
+   */
+  static async documentPackages() {
+    return await Server.get('/list/document-packages').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
    * Организационно-правовые формы
    * @returns {Promise<*>}
    */

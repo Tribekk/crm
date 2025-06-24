@@ -49,6 +49,8 @@ class SaveDealDto implements Arrayable
     public Entity $beneficiary;
     public CompanyDto|null $company = null;
     public string|null $accountingComment = null;
+    public string|null $accountingPackage = null;
+
     /** @var Collection<ContactDto> */
     public Collection $contacts;
 

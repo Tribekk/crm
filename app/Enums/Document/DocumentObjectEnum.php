@@ -9,7 +9,7 @@ use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use App\Modules\Crm\Traits\EnumPlainValues;
 
 /**
- * Class DocumentTypeEnum
+ * Class DocumentObjectEnum
  *
  * @package App\Enums
  *

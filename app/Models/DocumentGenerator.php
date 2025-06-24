@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Document\DocumentGeneratorMethodEnum;
+use App\Enums\Document\DocumentPackageEnum;
 use App\Enums\OPFEnum;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -27,6 +28,7 @@ use Illuminate\Support\Collection;
  *
  * @property OPFEnum|null                $rule_legal_form                  Правило: организационно правовая форма заказчика
  * @property string|null                 $rule_organization                Правило: наша организация
+ * @property DocumentPackageEnum|null    $rule_package                     Правило: пакет документов
  *
  * @property-read Document               $document                         Документ
  * @property-read Collection             $objects                          Документы, сгенерированные по этому правилу
@@ -48,6 +50,7 @@ class DocumentGenerator extends Model
         'updated_at' => 'datetime',
         'rule_legal_form' => OPFEnum::class,
         'method' => DocumentGeneratorMethodEnum::class,
+        'rule_package' => DocumentPackageEnum::class,
     ];
 
     public function document(): BelongsTo

@@ -8,7 +8,7 @@ use App\Modules\Crm\Enums\Contracts\PlainValuesInterface;
 use App\Modules\Crm\Traits\EnumPlainValues;
 
 /**
- * Class DocumentTypeEnum
+ * Class ExtensionEnum
  *
  * @package App\Enums
  *

@@ -27,7 +27,7 @@
             class="nav-subitem"
             @click.native="$emit('close-menu')"
           >
-            <i class="material-icons">subdirectory_arrow_right</i>
+            <!--<i class="material-icons">subdirectory_arrow_right</i> -->
             {{ board.title }}
           </router-link>
         </div>

@@ -8,7 +8,7 @@
         </span>
       </div>
       <template v-for="(contact, index) in deal.company.entity.contacts">
-        <div class="col-span-1 text-gray-400 mt-3" :class="{'opacity-25':!!contact.removable}">
+        <div class="col-span-1 text-gray-400 flex items-center" :class="{'opacity-25':!!contact.removable}">
           ФИО
         </div>
         <div class="col-span-2 mt-3" :class="{'opacity-25':!!contact.removable}">
@@ -23,7 +23,7 @@
         <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
           <phone-input v-model="contact.phone" :disabled="!isEditable || !!contact.removable || !contact.isOwner"/>
         </div>
-        <div class="col-span-1 text-gray-400" :class="{'opacity-25':!!contact.removable}">
+        <div class="col-span-1 text-gray-400 flex items-center" :class="{'opacity-25':!!contact.removable}">
           Email
         </div>
         <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">

@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400">Наша организация</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Наша организация</div>
       <div class="col-span-2">
         <yo-select
           v-model="deal.organizationId"
@@ -11,7 +11,7 @@
           :disabled="!deal.profileType || !isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400 mt-2">Заказчик</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Заказчик</div>
       <div class="col-span-2 mt-2">
         <yo-select
           v-model="deal.customerType"
@@ -23,7 +23,7 @@
         />
       </div>
       <template v-if="deal.customerType === crmDealCustomerTypeEnum.AGENT.id">
-        <div class="col-span-1 text-gray-400 mt-2">Агент</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Агент</div>
         <div class="col-span-2 mt-2">
           <yo-select
             v-model="agentId"
@@ -36,12 +36,12 @@
         </div>
       </template>
       <template v-if="deal.customerType === crmDealCustomerTypeEnum.ENTITY.id">
-        <div class="col-span-1 text-gray-400 mt-2">ИНН</div>
+        <div class="col-span-1 text-gray-400 flex items-center">ИНН</div>
         <div class="col-span-2 mt-2">
           <inn-input v-model="deal.customer.inn" @change="searchCompany(deal.customer.inn)" :disabled="!isEditable"/>
         </div>
         <template v-if="!!deal.customer.inn">
-          <div class="col-span-1 text-gray-400">Наименование</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
           <div class="col-span-2 relative">
             <yo-select
               v-if="companies.length > 1"
@@ -59,15 +59,15 @@
               :disabled="!isEditable"
             />
           </div>
-          <div class="col-span-1 text-gray-400">КПП</div>
+          <div class="col-span-1 text-gray-400 flex items-center">КПП</div>
           <div class="col-span-2">
             <kpp-input v-model="deal.customer.kpp" :disabled="!isEditable"/>
           </div>
-          <div class="col-span-1 text-gray-400">ОГРН</div>
+          <div class="col-span-1 text-gray-400 flex items-center">ОГРН</div>
           <div class="col-span-2">
             <ogrn-input v-model="deal.customer.ogrn" :disabled="!isEditable"/>
           </div>
-          <div class="col-span-1 text-gray-400">Раб. тел</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Раб. тел</div>
           <div class="col-span-2">
             <phone-input
               v-model="deal.customer.contactPhone"
@@ -75,7 +75,7 @@
               :disabled="!isEditable"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Email</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Email</div>
           <div class="col-span-2">
             <yo-input
               v-model="deal.customer.contactEmail"
@@ -87,7 +87,7 @@
           <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
             Расчетный счет
           </div>
-          <div class="col-span-1 text-gray-400">БИК</div>
+          <div class="col-span-1 text-gray-400 flex items-center">БИК</div>
           <div class="col-span-2">
             <yo-input
               v-model="deal.customer.bankBik"
@@ -96,7 +96,7 @@
               :disabled="!isEditable"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Расчетный счет</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Расчетный счет</div>
           <div class="col-span-2">
             <yo-input
               v-model="deal.customer.bankAccountNumber"
@@ -104,7 +104,7 @@
               :disabled="!isEditable"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Банк</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Банк</div>
           <div class="col-span-2">
             <yo-input
               v-model="deal.customer.bankName"
@@ -112,7 +112,7 @@
               placeholder="Банк"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Корреспондентский счет</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Корреспондентский счет</div>
           <div class="col-span-2">
             <yo-input
               v-model="deal.customer.bankCorrespondentAccount"
@@ -123,7 +123,7 @@
           <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
             Данные подписанта
           </div>
-          <div class="col-span-1 text-gray-400">Фамилия</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Фамилия</div>
           <div class="col-span-2">
             <yo-input
               v-model="deal.customer.director.lastName"
@@ -131,7 +131,7 @@
               :disabled="!isEditable"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Имя</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Имя</div>
           <div class="col-span-2">
             <yo-input
               v-model="deal.customer.director.firstName"
@@ -139,7 +139,7 @@
               :disabled="!isEditable"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Отчество</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Отчество</div>
           <div class="col-span-2">
             <yo-input
               v-model="deal.customer.director.middleName"
@@ -147,7 +147,7 @@
               :disabled="!isEditable"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Должность</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Должность</div>
           <div class="col-span-2">
             <yo-input
               v-model="deal.customer.director.position"
@@ -155,7 +155,7 @@
               :disabled="!isEditable"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Документ, подтверждающий полномочия</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Документ, подтверждающий полномочия</div>
           <div class="col-span-2">
             <yo-input
               v-model="deal.customer.director.powerDocument"

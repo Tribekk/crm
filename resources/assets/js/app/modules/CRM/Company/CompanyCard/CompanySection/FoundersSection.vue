@@ -93,7 +93,7 @@
       <template v-if="isEditable">
         <div v-show="showFounderIndex === i" class="col-span-4" :class="{ 'opacity-25': founder.removable }">
           <div class="mt-2 grid grid-cols-3 gap-2">
-            <div class="col-span-1 text-gray-400">Фамилия *</div>
+            <div class="col-span-1 text-gray-400 flex items-center">Фамилия *</div>
             <div class="col-span-2">
               <yo-input
                 v-model="founder.lastName"
@@ -102,39 +102,39 @@
                 :disabled="founder.removable"
               />
             </div>
-            <div class="col-span-1 text-gray-400">Имя *</div>
+            <div class="col-span-1 text-gray-400 flex items-center">Имя *</div>
             <div class="col-span-2">
               <yo-input v-model="founder.firstName" placeholder="Имя" :disabled="founder.removable"/>
             </div>
-            <div class="col-span-1 text-gray-400">Отчество *</div>
+            <div class="col-span-1 text-gray-400 flex items-center">Отчество *</div>
             <div class="col-span-2">
               <yo-input v-model="founder.middleName" placeholder="Отчество" :disabled="founder.removable"/>
             </div>
-            <div class="col-span-1 text-gray-400">ИНН *</div>
+            <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
             <div class="col-span-2">
               <inn-input v-model="founder.inn" :disabled="founder.removable"/>
             </div>
-            <div class="col-span-1 text-gray-400">Доля *</div>
+            <div class="col-span-1 text-gray-400 flex items-center">Доля *</div>
             <div class="col-span-2">
               <yo-currency-input v-model="founder.share" :valueRange="{min: 0, max: 100}" :disabled="founder.removable"/>
             </div>
-            <div class="col-span-1 text-gray-400">Паспорт серия *</div>
+            <div class="col-span-1 text-gray-400 flex items-center">Паспорт серия *</div>
             <div class="col-span-2">
               <passport-series-input v-model="founder.documentSeries" :disabled="founder.removable"/>
             </div>
-            <div class="col-span-1 text-gray-400">Номер *</div>
+            <div class="col-span-1 text-gray-400 flex items-center">Номер *</div>
             <div class="col-span-2">
               <passport-number-input v-model="founder.documentNumber" :disabled="founder.removable"/>
             </div>
-            <div class="col-span-1 text-gray-400">Код подразделения *</div>
+            <div class="col-span-1 text-gray-400 flex items-center">Код подразделения *</div>
             <div class="col-span-2">
               <passport-code-input v-model="founder.documentCode" :disabled="founder.removable"/>
             </div>
-            <div class="col-span-1 text-gray-400">Кем выдан *</div>
+            <div class="col-span-1 text-gray-400 flex items-center">Кем выдан *</div>
             <div class="col-span-2">
               <yo-input v-model="founder.documentIssued" placeholder="Кем выдан" :disabled="founder.removable"/>
             </div>
-            <div class="col-span-1 text-gray-400">Дата выдачи *</div>
+            <div class="col-span-1 text-gray-400 flex items-center">Дата выдачи *</div>
             <div class="col-span-2">
               <yo-date-picker
                 v-model="founder.documentDate"

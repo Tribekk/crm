@@ -8,19 +8,19 @@
           </span>
       </div>
       <template v-for="(contact, index) in company.entity.contacts">
-        <div :class="{'opacity-25':!!contact.removable}" class="col-span-1 text-gray-400">
+        <div :class="{'opacity-25':!!contact.removable}" class="col-span-1 text-gray-400 flex items-center">
           ФИО
         </div>
         <div :class="{'opacity-25':!!contact.removable}" class="col-span-2">
           <yo-input v-model="contact.fio" :disabled="!!contact.removable"/>
         </div>
-        <div :class="{'opacity-25':!!contact.removable}" class="col-span-1 text-gray-400">
+        <div :class="{'opacity-25':!!contact.removable}" class="col-span-1 text-gray-400 flex items-center">
           Телефон
         </div>
         <div :class="{'opacity-25':!!contact.removable}" class="col-span-2">
           <phone-input v-model="contact.phone" :disabled="!!contact.removable"/>
         </div>
-        <div :class="{'opacity-25':!!contact.removable}" class="col-span-1 text-gray-400">
+        <div :class="{'opacity-25':!!contact.removable}" class="col-span-1 text-gray-400 flex items-center">
           Email
         </div>
         <div :class="{'opacity-25':!!contact.removable}" class="col-span-2">

@@ -24,25 +24,25 @@
         <div class="text-xl text-gray-400 col-span-3">
           Описание
         </div>
-        <div class="col-span-1 text-gray-400">Автор</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Автор</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.author.fio }}
           </div>
         </div>
-        <div v-if="!!task.curatorUser" class="col-span-1 text-gray-400">Куратор</div>
+        <div v-if="!!task.curatorUser" class="col-span-1 text-gray-400 flex items-center">Куратор</div>
         <div v-if="!!task.curatorUser" class="col-span-2">
           <div class="inline-text w-full">
             {{ task.curatorUser.fio }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Создана</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Создана</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.createdAt | dateTimeSeconds }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Срочная</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Срочная</div>
         <div class="col-span-2">
           <yo-checkbox
               v-model="task.isUrgency"
@@ -50,7 +50,7 @@
               :disabled="!$store.getters['user/hasPermission']('task.isUrgency') || !isEditable"
           />
         </div>
-        <div class="col-span-1 text-gray-400">Тип задачи</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Тип задачи</div>
         <div class="col-span-2">
           <div class="w-full">
             <yo-select
@@ -99,7 +99,7 @@
             </template>
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Исполнитель</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Исполнитель</div>
         <div class="col-span-2">
           <div v-if="!task.responsibleUser.useEstimate || task.estimateString" class="w-full">
             <user-select
@@ -113,38 +113,38 @@
             {{ task.responsibleUser.fio }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Задача поставлена</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Задача поставлена</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.responsibleDate | dateTimeSeconds }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Необходимо взять в работу</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Необходимо взять в работу</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.plannedStartDate | dateTimeSeconds }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Взята в работу</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Взята в работу</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.startDate | dateTimeSeconds }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Необходимо завершить</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Необходимо завершить</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.plannedFinishDate | dateTimeSeconds }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Завершена</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Завершена</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.finishDate | dateTimeSeconds }}
           </div>
         </div>
         <template v-if="task.target.type === 'deal'">
-          <div class="col-span-1 text-gray-400">Сделка</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Сделка</div>
           <div class="col-span-2">
             <div class="inline-text w-full relative">
               {{ task.target.title }}
@@ -153,7 +153,7 @@
               </router-link>
             </div>
           </div>
-          <div v-if="!!task.target.company" class="col-span-1 text-gray-400">Компания</div>
+          <div v-if="!!task.target.company" class="col-span-1 text-gray-400 flex items-center">Компания</div>
           <div v-if="!!task.target.company" class="col-span-2">
             <div class="inline-text w-full relative">
               {{ task.target.company.title }}
@@ -164,7 +164,7 @@
           </div>
         </template>
         <template v-else-if="task.target.type === 'company'">
-          <div class="col-span-1 text-gray-400">Компания</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Компания</div>
           <div class="col-span-2">
             <div class="inline-text w-full relative">
               {{ task.target.title }}
@@ -174,19 +174,19 @@
             </div>
           </div>
         </template>
-        <div class="col-span-1 text-gray-400">Статус</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Статус</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ TaskStatus.from(task.status).getTitle() }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Затраченное время</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Затраченное время</div>
         <div class="col-span-2">
           <div class="inline-text w-full">
             {{ task.timeSpentString || '-' }}
           </div>
         </div>
-        <div class="col-span-1 text-gray-400">Учтённое время</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Учтённое время</div>
         <div class="col-span-2">
           <div class="inline-text w-full relative">
             {{ task.countedTimeSpentString || '-' }}
@@ -194,7 +194,7 @@
           </div>
         </div>
         <template v-if="$store.getters['user/hasPermission']('task.hasError')">
-          <div class="col-span-1 text-gray-400">Отметка об ошибке</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Отметка об ошибке</div>
           <div class="col-span-2">
             <yo-checkbox
               v-model="task.hasError"

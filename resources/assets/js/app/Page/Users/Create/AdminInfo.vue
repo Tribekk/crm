@@ -7,7 +7,7 @@
           <input
             :id="'role-' + role.name"
             v-model="user.roles"
-            :value="role.name"
+            :value="role.id"
             class="switch"
             type="checkbox"
           >

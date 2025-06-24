@@ -5,8 +5,6 @@ namespace App\Jobs\Deal;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealMail;
 use App\Modules\Crm\Models\CrmDealMailAttachment;
-use App\Service\Notification\NotificationService;
-use Carbon\Carbon;
 use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -40,6 +38,10 @@ class DealMailJob implements ShouldQueue
 
     private bool $isCreate = false;
 
+    /** Запрашивать для одной сделки не чаще раза в 15 минут */
+    private const REDIS_TIMEOUT = 15 * 60;
+
+
     /**
      * Create a new job instance.
      */
@@ -56,6 +58,10 @@ class DealMailJob implements ShouldQueue
      */
     public function handle(): void
     {
+        if (Cache::get("DEAL-MAILS:{$this->deal->id}")) {
+            return;
+        }
+
         ini_set('max_execution_time', 1800);
         $manager = $this->deal->manager;
         if (empty($manager->mailSetting ?? null) || $manager->mailSetting->isEmpty()) {
@@ -73,6 +79,7 @@ class DealMailJob implements ShouldQueue
         ]);
         try {
             $this->import($source);
+            Cache::set("DEAL-MAILS:{$this->deal->id}", self::REDIS_TIMEOUT);
         } catch (AuthFailedException|ConnectionFailedException|FolderFetchingException|GetMessagesFailedException|ImapBadRequestException|ImapServerErrorException|ResponseException|RuntimeException $e) {
             Log::error("Ошибка экспорта email: " . $e->getMessage(), [
                 'dealId' => $this->deal->id,

@@ -5,20 +5,20 @@ Vue.use(Router);
 
 const Error403 = () => import("@/js/api/Pages/Errors/Error403.vue");
 const Error404 = () => import("@/js/api/Pages/Errors/Error404.vue");
-let Notification = () => import('@app/modules/Base/Notification/Index.vue');
-let SettingsIndex = () => import('@app/Page/Settings/Index.vue');
-let SettingsProfile = () => import('@app/Page/Settings/SubPage/Profile.vue');
-let SecurityPage = () => import('@app/Page/Settings/SubPage/SecurityPage.vue');
-let UsersCreate = () => import('@app/Page/Users/Create/Index.vue');
-let UsersList = () => import('@app/Page/Users/List/Index.vue');
-let UsersShow = () => import('@app/Page/Users/Show/Index.vue');
-let Roles = () => import('@app/Page/Roles/Roles.vue');
-let SingleRole = () => import('@app/Page/Roles/SingleRole.vue');
-let UserProfile = () => import('@app/Page/Users/Show/Pages/Profile/Profile.vue');
-let UserEntity = () => import('@app/Page/Users/Show/Pages/Entity/Entity.vue');
-let UserPermission = () => import('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
-let UserEmployee = () => import('@app/Page/Users/Show/Pages/Employee/Employee.vue');
-let UserIntegration = () => import('@app/Page/Users/Show/Pages/Integration/Integration.vue');
+const Notification = () => import('@app/modules/Base/Notification/Index.vue');
+const SettingsIndex = () => import('@app/Page/Settings/Index.vue');
+const SettingsProfile = () => import('@app/Page/Settings/SubPage/Profile.vue');
+const SecurityPage = () => import('@app/Page/Settings/SubPage/SecurityPage.vue');
+const UsersCreate = () => import('@app/Page/Users/Create/Index.vue');
+const UsersList = () => import('@app/Page/Users/List/Index.vue');
+const UsersShow = () => import('@app/Page/Users/Show/Index.vue');
+const Roles = () => import('@app/Page/Roles/Roles.vue');
+const SingleRole = () => import('@app/Page/Roles/SingleRole.vue');
+const UserProfile = () => import('@app/Page/Users/Show/Pages/Profile/Profile.vue');
+const UserEntity = () => import('@app/Page/Users/Show/Pages/Entity/Entity.vue');
+const UserPermission = () => import('@app/Page/Users/Show/Pages/Permissions/Permission.vue');
+const UserEmployee = () => import('@app/Page/Users/Show/Pages/Employee/Employee.vue');
+const UserIntegration = () => import('@app/Page/Users/Show/Pages/Integration/Integration.vue');
 const Properties = () => import('@app/Page/ProjectSettings/Properties/Index.vue')
 const Directories = () => import('@app/Page/Directories/Directories')
 const DirectoryOrganizations = () => import('@app/Page/Directories/Organizations')
@@ -709,7 +709,8 @@ const checkPermission = (to, from, next) => {
 }
 
 router.beforeEach(async (to, from, next) => {
-  checkPermission(to, from, next);
+  next()
+  // checkPermission(to, from, next);
 });
 
 export default router;

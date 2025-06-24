@@ -3,10 +3,10 @@ import Router from "vue-router";
 
 Vue.use(Router);
 
-let LoginIndex = () => import ('@auth/pages/Login/LoginPage.vue');
-let RegistrationIndex = () => import ('@auth/pages/Registration/RegistrationPage.vue');
-let ResetPasswordIndex = () => import ('@auth/pages/ResetPassword/Index.vue');
-let ResetPasswordRecovery = () => import ('@auth/pages/ResetPassword/Recovery.vue');
+const LoginIndex = () => import ('@auth/pages/Login/LoginPage.vue');
+const RegistrationIndex = () => import ('@auth/pages/Registration/RegistrationPage.vue');
+const ResetPasswordIndex = () => import ('@auth/pages/ResetPassword/Index.vue');
+const ResetPasswordRecovery = () => import ('@auth/pages/ResetPassword/Recovery.vue');
 
 
 const router = new Router({

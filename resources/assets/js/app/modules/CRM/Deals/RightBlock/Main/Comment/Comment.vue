@@ -62,7 +62,7 @@
 import {format} from "date-fns";
 import CommentService from "@/js/api/Comment/CommentService";
 import {mapGetters} from "vuex";
-import CrmService from "@/js/api/CRM/CrmService";
+import ApiDealCommentService from "@/js/api/CRM/DealCommentService";
 
 export default {
   name: "Comment",
@@ -97,18 +97,18 @@ export default {
   },
   methods: {
     download(file) {
-      CommentService.download(file);
+      ApiDealCommentService.download(this.dealId, this.record.id, file);
     },
     remove(i, file) {
-      CommentService.remove(file);
+      ApiDealCommentService.removeAttachment(this.dealId, this.record.id, file);
       this.record.files.splice(i, 1)
     },
     upload(e) {
       const files = e.target.files
-      return CrmService.uploadDealComment(this.dealId, this.record.id, files).then((response) => {
+      return ApiDealCommentService.uploadAttachments(this.dealId, this.record.id, files).then((response) => {
         this.record = { ...response }
+        this.$refs[`commentFiles-${this.record.id}`].value = ''
       })
-      this.$refs[`commentFiles-${this.record.id}`].value = ''
     },
     edit() {
       this.message = this.record.message
@@ -116,7 +116,7 @@ export default {
     },
     update() {
       this.record.message = this.message
-      CrmService.updateDealComment(this.dealId, this.record.id, this.record.message)
+      ApiDealCommentService.update(this.dealId, this.record.id, this.record.message)
       this.cancel()
     },
     cancel() {

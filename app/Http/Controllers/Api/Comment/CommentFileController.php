@@ -26,22 +26,4 @@ class CommentFileController extends Controller
     {
         return ApiResponse::download(Storage::disk('local')->path($file->path));
     }
-
-    /**
-     *  Удалить файл приложения
-     *
-     * @param CrmCommentFile $file
-     *
-     * @return JsonResponse
-     */
-    public function remove(CrmCommentFile $file): JsonResponse
-    {
-        if (Auth::user()->id !== $file->comment->user_id) {
-            return ApiResponse::forbidden('Доступ запрещен');
-        }
-        Storage::disk('local')->delete($file->path);
-        $file->delete();
-        return ApiResponse::success();
-    }
-
 }

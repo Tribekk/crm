@@ -7,9 +7,4 @@ export default class CommentService {
     const url = `comments/files/${file.id}?t=${Date.now()}`;
     return Server.download(url, file.name);
   }
-  static async remove(file) {
-    return await Server.delete(`comments/files/${file.id}`).then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
 }

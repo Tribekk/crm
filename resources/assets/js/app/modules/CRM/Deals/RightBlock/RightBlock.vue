@@ -102,7 +102,7 @@
 <script>
 import YoText from "@app/components/_ui/YoText.vue";
 import {mapActions, mapGetters} from "vuex";
-import {endOfDay, format} from "date-fns";
+import {format} from "date-fns";
 import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
@@ -117,6 +117,7 @@ import ApiUserService from "@/js/api/UserService";
 import RightBlockCall from "@app/modules/CRM/Deals/RightBlock/Call/RightBlockCall.vue";
 import RightBlockTask from "@app/modules/CRM/Deals/RightBlock/Task/RightBlockTask.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import ApiDealCommentService from "@/js/api/CRM/DealCommentService";
 
 export default {
   name: "RightBlock",
@@ -216,12 +217,12 @@ export default {
       this.currentSection = section;
     },
     getComments() {
-      return CrmService.getDealComments(this.deal.id).then((response) => {
+      return ApiDealCommentService.get(this.deal.id).then((response) => {
         this.comments = response
       })
     },
     createComment() {
-      return CrmService.createDealComment(this.deal.id, this.comment, this.commentFiles).then((response) => {
+      return ApiDealCommentService.create(this.deal.id, this.comment, this.commentFiles).then((response) => {
         this.comments.push(response)
         this.comment = null
         this.commentFiles = []

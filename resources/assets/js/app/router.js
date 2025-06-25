@@ -696,16 +696,15 @@ const hasAllPermissions = (permissions) => {
 }
 
 const checkPermission = (to, from, next) => {
-  if (!!to.meta.permissions && !hasAllPermissions(to.meta.permissions)) {
-    const i = alerative.indexOf(to.name);
-    if (i === alerative.length) {
-      next({ name: 'error403' })
-    } else {
-      next({ name: alerative[i + 1] })
-    }
-    return;
+  if (!to.meta.permissions || hasAllPermissions(to.meta.permissions)) {
+    next()
   }
-  next()
+  const i = alerative.indexOf(to.name);
+  if (i === alerative.length) {
+    next({ name: 'error403' })
+  } else {
+    next({ name: alerative[i + 1] })
+  }
 }
 
 router.beforeEach(async (to, from, next) => {

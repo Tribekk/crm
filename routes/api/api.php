@@ -159,12 +159,12 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
             Route::prefix('comments')->name('crm.task.comments.')->group(static function () {
                 Route::get('/', [TaskCommentController::class, 'index'])->name('task-comments');
-                Route::post('/', [TaskCommentController::class, 'store'])->name('task-comment-create')->middleware(['permissions:task.write']);
+                Route::post('/', [TaskCommentController::class, 'store'])->name('task-comment-create');
                 Route::prefix('/{comment}')->group(static function () {
-                    Route::put('/', [TaskCommentController::class, 'update'])->name('task-comment-update')->middleware(['permissions:task.write']);
-                    Route::post('/upload', [TaskCommentController::class, 'upload'])->name('task-comment-upload')->middleware(['permissions:task.write']);
+                    Route::put('/', [TaskCommentController::class, 'update'])->name('task-comment-update');
+                    Route::post('/upload', [TaskCommentController::class, 'upload'])->name('task-comment-upload');
                     Route::get('/files/{file}', [TaskCommentController::class, 'download'])->name('task-comment-file');
-                    Route::delete('/files/{file}', [TaskCommentController::class, 'deleteFile'])->name('task-comment-file-delete')->middleware(['permissions:task.write']);
+                    Route::delete('/files/{file}', [TaskCommentController::class, 'deleteFile'])->name('task-comment-file-delete');
                 });
             });
         });

@@ -17,7 +17,6 @@ class DepartmentController extends Controller
     public function index(DepartmentRepository $repository): JsonResponse
     {
         $list = $repository->all();
-
         return ApiResponse::success(DepartmentResource::collection($list));
     }
 

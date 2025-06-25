@@ -1,9 +1,9 @@
 <template>
-  <div>
+  <div v-if="!hasCompany || deal.contacts.length > 0">
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Контакты сделки
-        <span v-if="isEditable" v-tooltip="{content:'Создать новый контакт'}" class="pointer" @click="addContact">
+        <span v-if="isEditable && !hasCompany" v-tooltip="{content:'Создать новый контакт'}" class="pointer" @click="addContact">
           <i class="pi pi-plus-circle text-lg mr-2"/>
         </span>
       </div>
@@ -55,6 +55,9 @@ export default {
     }),
     isEditable() {
       return this.$store.getters['user/hasPermission']('deal.write');
+    },
+    hasCompany() {
+      return !!(this.deal.company?.entity?.id ?? null)
     },
   },
   methods: {

@@ -52,6 +52,15 @@ class Filter implements Arrayable
     /**
      * @return bool
      */
+    public function hasStateCriteria(): bool
+    {
+        return !empty($this->states)
+            || !empty($this->statesNot);
+    }
+
+    /**
+     * @return bool
+     */
     public function hasCommissionCriteria(): bool
     {
         return !empty($this->isBudgetPaidFor)

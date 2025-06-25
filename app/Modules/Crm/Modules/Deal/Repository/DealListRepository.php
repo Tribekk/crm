@@ -45,7 +45,7 @@ class DealListRepository extends BaseAbstract
     {
         $builder = $this->getQuery()->select('crm_deals.*')
             ->where('crm_deals.state_id', $stateId)
-            ->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
+            ->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks', 'state']);
         $this->access($builder, $criteria->userId);
         $this->filter($builder, $criteria->filter);
         return $builder->cursorPaginate($criteria->limit ?: PHP_INT_MAX);
@@ -61,7 +61,7 @@ class DealListRepository extends BaseAbstract
      */
     public function preliminaryBudgetSum(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $stateId = null): float
     {
-        $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
+        $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks', 'state']);
         if (!empty($state)) {
             $builder->where('crm_deals.state_id', $stateId);
         }
@@ -81,7 +81,7 @@ class DealListRepository extends BaseAbstract
      */
     public function budgetCompanySum(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $stateId = null): float
     {
-        $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
+        $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks', 'state']);
         if (!empty($state)) {
             $builder->where('crm_deals.state_id', $stateId);
         }
@@ -100,7 +100,7 @@ class DealListRepository extends BaseAbstract
      */
     public function count(CriteriaPaginatorDto|CriteriaCursorDto $criteria, ?string $stateId = null): float
     {
-        $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks']);
+        $builder = $this->getQuery()->with(['company.entity', 'board', 'responsibleUser', 'commission', 'tasks', 'state']);
         if (!empty($state)) {
             $builder->where('crm_deals.state_id', $stateId);
         }
@@ -169,13 +169,6 @@ class DealListRepository extends BaseAbstract
         if (!empty($filter->board)) {
             $builder->where('crm_deals.board_id', $filter->board);
         }
-        // Статус
-        if (!empty($filter->states)) {
-            $builder->whereIn('crm_deals.state_id', $filter->states);
-        }
-        if (!empty($filter->statesNot)) {
-            $builder->whereNotIn('crm_deals.state_id', $filter->statesNot);
-        }
         // Отдел
         if (!empty($filter->departments)) {
             $builder->whereIn('crm_deals.department_id', $filter->departments);
@@ -209,6 +202,17 @@ class DealListRepository extends BaseAbstract
         }
         if ($filter->paidFor && $filter->paidFor->hasTo()) {
             $builder->whereDate('crm_deals.paid_for', '<=', $filter->paidFor->to);
+        }
+        // Фильтр по статусам
+        if ($filter->hasStateCriteria()) {
+            $builder->whereHas('state', function (Builder $query) use ($filter) {
+                if (!empty($filter->states)) {
+                    $query->whereIn('name', $filter->states);
+                }
+                if (!empty($filter->statesNot)) {
+                    $query->whereNotIn('name', $filter->statesNot);
+                }
+            });
         }
         // Фильтр по компании
         if ($filter->hasCompanyCriteria()) {

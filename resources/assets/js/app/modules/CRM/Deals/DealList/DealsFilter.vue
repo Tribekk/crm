@@ -374,7 +374,7 @@ export default {
     async loadStates() {
       this.states = await CrmService.getAllStates();
       const options = this.states.map(item => {
-        return {label: item.title, value: item.id};
+        return {label: item.title, value: item.name};
       });
       this.filter.states = { ...this.filter.states, options }
       this.filter.statesNot = { ...this.filter.statesNot, options }

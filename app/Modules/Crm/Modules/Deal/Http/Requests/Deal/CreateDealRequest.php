@@ -146,7 +146,7 @@ class CreateDealRequest extends FormRequest
         $dto = (new Hydrator())->create(SaveDealDto::class, $data);
         $dto->commission = $this->toCommissionDto();
         $dto->company = $this->toCompanyDto();
-        $dto->contacts = $this->toDealContactDtoCollection();
+        $dto->contacts = $this->toDealContactDtoCollection(!empty($dto->company));
         $currentUser = new CurrentUser();
         $currentUser->id = $this->user()->id;
         $dto->currentUser = $currentUser;
@@ -167,7 +167,7 @@ class CreateDealRequest extends FormRequest
         return $dto;
     }
 
-    private function toDealContactDtoCollection(): Collection
+    private function toDealContactDtoCollection(bool $isRemovable = false): Collection
     {
         /** @var User $user */
         $owner = Auth::user();
@@ -178,7 +178,7 @@ class CreateDealRequest extends FormRequest
             $dto->fio = $contact['fio'] ?? null;
             $dto->phone = $contact['phone'] ?? null;
             $dto->email = $contact['email'] ?? null;
-            $dto->removable = $contact['removable'] ?? false;
+            $dto->removable = $isRemovable ?: ($contact['removable'] ?? false);
             $dto->ownerId = $owner->id;
             $contacts->push($dto);
         }
@@ -262,9 +262,18 @@ class CreateDealRequest extends FormRequest
         /** @var User $user */
         $owner = Auth::user();
         $contacts = new Collection();
-        foreach (($this->company['entity']['contacts'] ?? []) as $contact) {
+        foreach ($this->company['entity']['contacts'] ?? [] as $contact) {
             $dto = new ContactDto();
             $dto->id = $contact['id'] ?? null;
+            $dto->fio = $contact['fio'] ?? null;
+            $dto->phone = $contact['phone'] ?? null;
+            $dto->email = $contact['email'] ?? null;
+            $dto->removable = $contact['removable'] ?? false;
+            $dto->ownerId = $owner->id;
+            $contacts->push($dto);
+        }
+        foreach ($this->contacts ?? [] as $contact) {
+            $dto = new ContactDto();
             $dto->fio = $contact['fio'] ?? null;
             $dto->phone = $contact['phone'] ?? null;
             $dto->email = $contact['email'] ?? null;

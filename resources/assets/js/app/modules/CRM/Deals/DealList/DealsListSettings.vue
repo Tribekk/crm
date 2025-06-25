@@ -74,6 +74,8 @@ export default {
       viewType: 'table',
       columns: [
         {label: 'Наименование сделки', value: 'title'},
+        {label: 'Дата и время', value: 'createdAt'},
+        {label: 'Статус', value: 'state'},
         {label: 'ИНН организации', value: 'entityInn'},
         {label: 'ОГРН организации', value: 'entityOgrn'},
         {label: 'Ответственный по сделке', value: 'responsibleFio'},
@@ -89,6 +91,11 @@ export default {
           label: 'Дата и время',
           value: 'createdAt',
           map: deal => moment(deal.createdAt).format('DD.MM.YYYY HH:mm:ss')
+        },
+        state: {
+          label: 'Статус', value: 'state', map: deal => {
+            return `<div class="deal-state deal-state__${deal.state.color}">${deal.state.title}</div>`;
+          }
         },
         responsibleFio: {
           label: 'Ответственный по сделке',
@@ -163,11 +170,6 @@ export default {
         entityContactEmail: {
           label: 'Email контактного лица', value: 'entityContactEmail', map: deal => {
             return deal.company?.entity?.contacts[0]?.email ?? '';
-          }
-        },
-        state: {
-          label: 'Статус', value: 'state', map: deal => {
-            return `<div class="deal-state deal-state__${deal.state.color}">${deal.state.title}</div>`;
           }
         },
       },

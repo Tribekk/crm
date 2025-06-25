@@ -130,7 +130,6 @@ export default {
   },
   methods: {
     async loadDeals() {
-      console.log('load deals')
       this.loading = true
       this.$loader.show()
       await CrmService.getDeals(this.filter, this.page, this.itemsPerPage).then((response) => {

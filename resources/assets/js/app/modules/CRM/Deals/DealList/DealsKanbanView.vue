@@ -93,7 +93,6 @@ export default {
   },
   methods: {
     async loadDeals() {
-      console.log('load deals')
       this.loading = true
       this.$loader.show()
       await CrmService.getDealsWithCursor(this.filter).then((response) => {

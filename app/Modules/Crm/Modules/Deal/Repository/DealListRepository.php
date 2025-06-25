@@ -290,6 +290,6 @@ class DealListRepository extends BaseAbstract
     private function sort(Builder $builder): void
     {
         $builder->join('crm_states', 'crm_deals.state_id', '=', 'crm_states.id')
-            ->orderBy('crm_states.priority');
+            ->orderBy('crm_states.priority')->orderBy('crm_deals.created_at');
     }
 }

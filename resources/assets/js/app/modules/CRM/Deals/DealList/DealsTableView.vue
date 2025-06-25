@@ -35,7 +35,7 @@
             <tbody>
             <tr v-for="(deal) in deals" class="cursor-pointer" @click="openDeal(deal)">
               <td v-for="column in columns">
-                <span v-if="!!column.map" v-html="column.map(deal)"/>
+                <span v-if="!!column.map" v-html="column.map(deal)" :class="column.class ?? ''"/>
                 <span v-else></span>
               </td>
               <td>

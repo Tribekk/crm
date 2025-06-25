@@ -17,7 +17,7 @@
           {{ column.label }}
         </small>
         <small :class="column.style?.class ?? ''">
-          <span v-if="!!column.map" v-html="column.map(deal)"/>
+          <span v-if="!!column.map" v-html="column.map(deal)" :class="column.class ?? ''"/>
           <span v-else></span>
         </small>
       </div>

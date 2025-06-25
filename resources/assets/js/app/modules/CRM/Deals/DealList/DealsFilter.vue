@@ -348,6 +348,7 @@ export default {
     },
     filterOnChange() {
       remember('crm.deals.filter2', this.prepareFilter)
+      remember('crm.deals.filter', this.prepareFilter)
       this.$emit('change', this.prepareFilter)
     },
     filterSearchClear() {
@@ -356,6 +357,7 @@ export default {
     },
     clear() {
       forget('crm.deals.filter2')
+      forget('crm.deals.filter')
       if (this.hasQuery) {
         this.$router.push({name: 'crm-deals'})
       }

@@ -76,7 +76,6 @@ import {integerStorage, remember} from "@/js/api/utils/storage";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {priceFilter} from "@/js/api/filters/filters";
 
-
 export default {
   name: "DealsTableView",
   components: {
@@ -116,7 +115,8 @@ export default {
   },
   async mounted() {
     this.itemsPerPage = integerStorage('crm.deals.itemsPerPage', this.itemsPerPage)
-    await this.debounce()
+    console.log(this.filter)
+    // await this.debounce()
   },
   computed: {
     ...mapGetters({

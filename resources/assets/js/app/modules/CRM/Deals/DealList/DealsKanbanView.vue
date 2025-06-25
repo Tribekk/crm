@@ -86,7 +86,8 @@ export default {
     },
   },
   mounted() {
-    this.debounce()
+    console.log(this.filter)
+    // this.debounce()
   },
   methods: {
     async loadDeals() {

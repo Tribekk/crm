@@ -113,10 +113,12 @@ export default {
       debounce: _.debounce(this.loadDeals, 500, {trailing: true}),
     }
   },
-  async mounted() {
+  mounted() {
     this.itemsPerPage = integerStorage('crm.deals.itemsPerPage', this.itemsPerPage)
-    console.log(this.filter)
-    // await this.debounce()
+    if (Object.values(this.filter).length === 0) {
+      return
+    }
+    this.debounce()
   },
   computed: {
     ...mapGetters({
@@ -128,6 +130,7 @@ export default {
   },
   methods: {
     async loadDeals() {
+      console.log('load deals')
       this.loading = true
       this.$loader.show()
       await CrmService.getDeals(this.filter, this.page, this.itemsPerPage).then((response) => {

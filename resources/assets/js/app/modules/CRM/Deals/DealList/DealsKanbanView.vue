@@ -86,11 +86,14 @@ export default {
     },
   },
   mounted() {
-    console.log(this.filter)
-    // this.debounce()
+    if (Object.values(this.filter).length === 0) {
+      return
+    }
+    this.debounce()
   },
   methods: {
     async loadDeals() {
+      console.log('load deals')
       this.loading = true
       this.$loader.show()
       await CrmService.getDealsWithCursor(this.filter).then((response) => {

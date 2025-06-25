@@ -50,6 +50,7 @@ class DealFullResource extends JsonResource
             'manager' => new DealUserResource($this->deal->manager ?? new User()),
             'department' => new DepartmentResource($this->deal->department ?? new Department()),
             'issuedChannel' => $this->deal->issued_channel,
+            'issuedBank' => $this->deal->issued_bank,
             'profileType' => $this->deal->profile_type,
             'commission' => new CommissionResource($this->deal->commission),
             'agents' => DealAgentResource::collection($this->deal->dealAgents),

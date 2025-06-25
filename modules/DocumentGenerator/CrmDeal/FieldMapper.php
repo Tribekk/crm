@@ -133,7 +133,7 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::PURCHASE_NUMBER->value => $this->deal->purchase_number ?? '',
             FieldEnum::BENEFICIARY_FULL_NAME->value => $this->deal->beneficiary->full_name ?? '',
             FieldEnum::BENEFICIARY_SHORT_NAME->value => $this->deal->beneficiary->short_name ?? '',
-            FieldEnum::ISSUED_CHANNEL->value => $this->deal->issued_channel ? $this->deal->issued_channel->getTitle() : '',
+            FieldEnum::ISSUED_CHANNEL->value => $this->deal->issued_bank ?? '',
             FieldEnum::PRODUCT_TYPE->value => $this->deal->product_type ? $this->deal->product_type->getTitle() : '',
 
             /** Данные других документов */

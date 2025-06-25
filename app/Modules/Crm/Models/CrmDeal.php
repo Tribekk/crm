@@ -63,6 +63,7 @@ use Illuminate\Support\Collection;
  * @property ?integer                                   $amo_crm_id               ИД сделки в АМО СРМ
  * @property ?Carbon                                    $amo_crm_updated_at       Дата обновления из АМО СРМ
  * @property ?DealIssuedChannel                         $issued_channel           Канал выдачи выдачи
+ * @property ?string                                    $issued_bank              Банк выдачи продукта (для документов)
  * @property ?string                                    $profile_type             ЛК выдачи
  * @property ?string                                    $note                     Примечание клиента
  * @property ?string                                    $organization_id          Организация, через которую осуществляется деятельность

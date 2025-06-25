@@ -60,7 +60,7 @@
         />
       </div>
       <div class="col-span-1 text-gray-400">
-        Банк/портал выдачи
+        Портал выдачи
       </div>
       <div class="col-span-2">
         <yo-select
@@ -69,6 +69,18 @@
           class="col-span-2"
           placeholder="Выберите канал"
           :disabled="!isEditable"
+          @change="issuedChannelOnChange"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        Банк выдачи
+      </div>
+      <div class="col-span-2">
+        <textarea
+          v-model="deal.issuedBank"
+          :disabled="!isEditable"
+          class="form-control mt-2 w-full"
+          row="2"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -311,6 +323,7 @@ export default {
   methods: {
     ...mapMutations({
       addAgentFromBlueprint: 'deal/addAgentFromBlueprint',
+      fillDeal: 'deal/fillDeal',
     }),
     ...mapActions({
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
@@ -325,6 +338,10 @@ export default {
         ...this.deal.commission,
         budgetCompany: this.deal.commission.commission + this.deal.commission.budget
       };
+    },
+    issuedChannelOnChange() {
+      if (!!this.deal.issuedBank) return
+      this.fillDeal({ ...this.deal, issuedBank: (DealIssuedChannel.from(this.deal.issuedChannel)).title})
     },
     availableAgents(agentId) {
       const selectedAgents = this.deal.agents.filter(a => !!a.agent_id && a.agent_id !== agentId).map(a => a.agent_id);

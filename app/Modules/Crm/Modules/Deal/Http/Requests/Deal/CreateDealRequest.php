@@ -62,6 +62,7 @@ class CreateDealRequest extends FormRequest
             'department.id' => ['nullable', 'string', 'exists:departments,id'],
             'hasBeenInAnalytics' => ['boolean'],
             'issuedChannel' => ['nullable', 'string', Rule::in(DealIssuedChannel::plain())],
+            'issuedBank' => ['nullable', 'string'],
             'profileType' => ['nullable', 'string', Rule::in(DealProfileType::plain())],
             'warrantyEndDate' => ['nullable', 'string'],
             'purchaseNumber' => ['nullable', 'string'],
@@ -159,6 +160,7 @@ class CreateDealRequest extends FormRequest
             $dto->department->id = $this->deal->department_id;
             $dto->clientType = $this->deal->client_type ? $this->deal->client_type->value : null;
             $dto->issuedChannel = $this->deal->issued_channel ? $this->deal->issued_channel->value : null;
+            $dto->issuedBank = $this->deal->issued_bank ?? null;
             $dto->profileType = $this->deal->profile_type;
             $dto->hasBeenInAnalytics = $this->deal->has_been_in_analytics;
             $dto->refusalReason = $this->deal->refusal_reason;

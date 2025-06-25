@@ -41,6 +41,7 @@ readonly class TaskStatusService
             ->debug('Смена статуса на "Готова к работе": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId));
         $this->stateManager->ready($task, $userId);
+        TasksDateService::ready($task);
         if ($previousStatus === TaskStatus::RETURNED) {
             $this->taskRepository->setResponsible($task, collect($task->user_chain)->last());
         }
@@ -75,6 +76,7 @@ readonly class TaskStatusService
         }
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->start($task, $userId);
+        TasksDateService::start($task);
         DB::commit();
         Log::channel('task-actions')
             ->debug('Успешная смена статуса на "В работе": ' . $task->id);
@@ -98,6 +100,7 @@ readonly class TaskStatusService
             ->debug('Смена статуса на "Завершена": ' . $task->id);
         $task->stackEvent(new TaskStatusChanged($task, $userId, $message));
         $this->stateManager->finish($task, $userId);
+        TasksDateService::finish($task);
         PlannedDateManager::recalculate($task->responsible_id);
         (new TaskTimeSpentService($task))->calculate();
         DB::commit();

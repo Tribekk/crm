@@ -158,11 +158,6 @@ readonly class StateManager
     {
         $this->log($task, $status, $userId);
         $task->status = $status;
-        if ($status === TaskStatus::EXECUTING) {
-            $task->start_date = $task->start_date ?? now();
-        } else if ($status === TaskStatus::FINISHED) {
-            $task->finish_date = now();
-        }
         $task->save();
         return $task;
     }

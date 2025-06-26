@@ -195,6 +195,17 @@
           :disabled="!isEditable"
         />
       </div>
+      <div class="col-span-1 text-gray-400">
+        Банки выдачи
+      </div>
+      <div class="col-span-2">
+        <textarea
+          v-model="deal.issuedBank"
+          :disabled="!isEditable"
+          class="form-control mt-2 w-full"
+          row="2"
+        />
+      </div>
     </div>
     <template v-if="!!originalDeal.organizationId">
       <hr/>

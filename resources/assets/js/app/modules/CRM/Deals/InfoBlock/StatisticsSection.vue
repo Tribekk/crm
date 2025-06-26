@@ -74,17 +74,6 @@
         />
       </div>
       <div class="col-span-1 text-gray-400">
-        Банк выдачи
-      </div>
-      <div class="col-span-2">
-        <textarea
-          v-model="deal.issuedBank"
-          :disabled="!isEditable"
-          class="form-control mt-2 w-full"
-          row="2"
-        />
-      </div>
-      <div class="col-span-1 text-gray-400">
         ЛК выдачи
       </div>
       <div class="col-span-2">

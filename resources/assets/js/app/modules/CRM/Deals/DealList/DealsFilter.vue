@@ -305,7 +305,7 @@ export default {
         managers: { ...filter.managers, value: {type: 'my', selected: []}},
         statesNot: {
           ...filter.statesNot,
-          value: [{label: this.statePaid.title, value: this.statePaid.id}]
+          value: [{label: this.statePaid.title, value: this.statePaid.name}]
         },
       }
       const values = objectStorage('crm.deals.filter2');
@@ -362,7 +362,6 @@ export default {
         this.$router.push({name: 'crm-deals'})
       }
       this.filter = _.cloneDeep(this.defaultFilter)
-      console.log(this.filter)
       this.setFilterByStorage()
       this.filterOnChange()
     },
@@ -373,6 +372,7 @@ export default {
       })
       options.push({label: 'Все доски', value: null})
       this.filter.board = { ...this.filter.board, options }
+      this.defaultFilter.board = { ...this.filter.board, options }
     },
     async loadStates() {
       this.states = await CrmService.getAllStates();
@@ -380,11 +380,9 @@ export default {
         return {label: item.title, value: item.name};
       });
       this.filter.states = { ...this.filter.states, options }
-      this.defaultFilter.statesNot = {
-        ...this.filter.statesNot,
-        options,
-        value: [{label: this.statePaid.title, value: this.statePaid.id}]
-      }
+      this.filter.statesNot = { ...this.filter.statesNot, options, value: [{label: this.statePaid.title, value: this.statePaid.id}] }
+      this.defaultFilter.states = { ...this.filter.states, options }
+      this.defaultFilter.statesNot = { ...this.filter.statesNot, options, value: [{label: this.statePaid.title, value: this.statePaid.id}] }
     },
     async loadEmployees() {
       const response = await ApiUserService.getEmployees()
@@ -394,19 +392,32 @@ export default {
       this.filter.tasksResponsible.options = response.map(item => {
         return {label: item.fio, value: item.id};
       })
+      this.defaultFilter.tasksAuthor.options = response.map(item => {
+        return {label: item.fio, value: item.id};
+      })
+      this.defaultFilter.tasksResponsible.options = response.map(item => {
+        return {label: item.fio, value: item.id};
+      })
     },
     async loadManagers() {
       this.filter.managers.options = await ApiUserService.getGroupByDepartment({managers: true})
+      this.defaultFilter.managers.options = await ApiUserService.getGroupByDepartment({managers: true})
     },
     async loadCurators() {
       const response = await ApiUserService.getCuratorUsers()
       this.filter.tasksCurator.options = response.map(item => {
         return {label: item.fio, value: item.id};
       })
+      this.defaultFilter.tasksCurator.options = response.map(item => {
+        return {label: item.fio, value: item.id};
+      })
     },
     async loadDepartments() {
       const response = await ApiDepartmentService.getDepartments()
       this.filter.departments.options = response.map(item => {
+        return {label: item.title, value: item.id};
+      })
+      this.defaultFilter.departments.options = response.map(item => {
         return {label: item.title, value: item.id};
       })
     },

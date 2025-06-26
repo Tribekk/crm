@@ -316,7 +316,7 @@ export default {
           filter[key].value = values[key]
         }
       })
-      this.filter = { ...filter }
+      this.filter = { ...filter, search: {value: null, type: 'String', section: 'main',} }
     },
     setFilterByQuery() {
       const filter = { ...this.filter }

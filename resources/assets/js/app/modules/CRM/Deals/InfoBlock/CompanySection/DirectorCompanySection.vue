@@ -37,7 +37,7 @@
             :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400 flex items-center">Документ, подтверждающий полномочия</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Док-т, подтв. полномочия</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.director.powerDocument"

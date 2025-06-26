@@ -72,7 +72,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400 flex items-center">Предварительный бюджет *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Предвар бюджет *</div>
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.preliminaryBudget"

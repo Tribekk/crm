@@ -43,7 +43,7 @@
 
           <div v-for="(department, i) in filterOptions" :key="i">
             <div
-              class="dropdown-item font-medium"
+              class="dropdown-item font-medium dropdown-rop"
               :class="{ active: isSelectedDepartments(department) }"
               @click="selectDepartment(department)"
             >
@@ -191,5 +191,8 @@ export default {
 .dropdown-search:focus {
   border-color: #4caf50; /* $primary */
   box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+.dropdown-rop {
+ background-color: #bfe3cd;
 }
 </style>

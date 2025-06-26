@@ -46,9 +46,9 @@ $gray-light: #f3f4f6;
   }
 
   .left-modal-section {
-    width: 35rem;        // ~560px
+    width: 29rem;        // ~416px
     min-width: 22.5rem;  // ~360px
-    max-width: 35rem;    // ~560px
+    max-width: 30rem;    // ~480px
     padding: 0 1rem 0 0;
     margin: 0;
     display: flex;
@@ -165,31 +165,31 @@ $gray-light: #f3f4f6;
   @extend .modal;
   background-color: $gray-soft;
 
-.section-header {
-  margin-top: -1.5rem;     
-}
 
 .left-modal-section {
-    width: 38.5rem;        
-    min-width: 22.5rem;  
-    max-width: 39rem; 
-
-    .section-tabs {
-       display: flex;
-       flex-wrap: wrap;
-       gap: 0.25rem;
-       margin-bottom: 0;
-
-      .section-tab {
-         border-radius: 0.5rem;
-         padding: 0.25rem 0.5rem;
-         font-size: 0.8rem;
-         white-space: nowrap; 
-         flex: 1; 
-         min-width: fit-content; 
-         text-align: center;
-      }
+  .section-header {
+  margin-top: -1.5rem;     
+}
+  .section-wrapper {
+      padding: 1.5rem 0;
     }
+.section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;  
+  margin-bottom: 0;
+
+  .section-tab {
+    border-radius: 0.3rem;  
+    padding: 0.15rem 0.3rem;  
+    font-size: 0.7rem; 
+    white-space: nowrap;
+    flex: 1 0 auto;  
+    min-width: 0;  
+    text-align: center;
+    line-height: 1.2; 
+  }
+}
 }
 .mt-2 {
     margin-top: 0rem;

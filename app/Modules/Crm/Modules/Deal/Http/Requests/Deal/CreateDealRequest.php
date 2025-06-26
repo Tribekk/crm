@@ -166,6 +166,9 @@ class CreateDealRequest extends FormRequest
             $dto->refusalReason = $this->deal->refusal_reason;
             $dto->agents = $this->deal->dealAgents->toArray();
         }
+        /** @var User $responsibleUser */
+        $responsibleUser = User::find($dto->responsibleUser->id);
+        $dto->department->id = $responsibleUser ? $responsibleUser->department_id : $dto->department->id;
         return $dto;
     }
 

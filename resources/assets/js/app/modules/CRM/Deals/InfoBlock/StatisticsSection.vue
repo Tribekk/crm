@@ -15,6 +15,7 @@
           placeholder="Выберите ответственного"
           value-key="id"
           :disabled="!isEditable"
+          @input="responsibleUserOnchange"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -28,7 +29,7 @@
           option-key="title"
           placeholder="Выберите отдел"
           value-key="id"
-          :disabled="!isEditable"
+          disabled="true"
         />
       </div>
       <div class="col-span-1 text-gray-400">
@@ -352,6 +353,14 @@ export default {
     },
     addAgent() {
       this.addAgentFromBlueprint()
+    },
+    responsibleUserOnchange(userId) {
+      const user = this.assignableUsers.find(item => item.id === userId)
+      if (!user) return
+      this.fillDeal({
+        ...this.deal,
+        department: { ...user.department }
+      })
     },
     async recalculate() {
       await CrmService.recalculateDeal(this.deal.id)

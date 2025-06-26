@@ -132,13 +132,10 @@
           <hr v-if="i !== 0" class="col-span-3 my-3">
           <div class="col-span-1 text-gray-400">Агент</div>
           <div class="col-span-2">
-            <yo-select
+            <agent-select
               v-model="agent.agent_id"
-              :list="availableAgents(agent.agent_id)"
-              class="col-span-2"
-              option-key="name"
-              placeholder="Выберите агента"
-              value-key="id"
+              :options="availableAgents(agent.agent_id)"
+              @change="id => changeAgent(i ,id)"
               :disabled="!isEditable"
             />
           </div>
@@ -278,10 +275,12 @@ import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import ApiAgentService from "@/js/api/AgentService";
 import CrmService from "@/js/api/CRM/CrmService";
 import moment from "moment/moment";
+import AgentSelect from "@/js/api/components/AgentSelect.vue";
 
 export default {
   name: "StatisticsSection",
   components: {
+    AgentSelect,
     YoDatePicker,
     YoSelect,
     YoGroupedSelect,
@@ -353,6 +352,14 @@ export default {
     },
     addAgent() {
       this.addAgentFromBlueprint()
+    },
+    changeAgent(i, agentId) {
+      this.deal.agents.splice(i, 1, {
+        agent_id: agentId,
+        commission: 0,
+        payment_status: DealAgentPaymentStatus.NOT.id,
+        contacts: [],
+      })
     },
     responsibleUserOnchange(userId) {
       const user = this.assignableUsers.find(item => item.id === userId)

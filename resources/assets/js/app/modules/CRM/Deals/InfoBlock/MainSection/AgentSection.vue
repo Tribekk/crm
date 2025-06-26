@@ -5,20 +5,16 @@
         Агент
       </div>
       <div class="col-span-2">
-        <yo-select
+        <agent-select
           v-model="dealAgentId"
-          :list="agents"
-          class="col-span-2"
-          option-key="name"
-          placeholder="Выберите агента"
-          value-key="id"
+          :options="agents"
           @change="change"
           :disabled="!isEditable"
         />
       </div>
       <div v-if="$store.getters['user/hasPermission']('agent.write')" class="col-span-3 text-right">
-        <button @click="showCreateAgentModal" class="btn btn-sm">
-          Создать агента
+        <button @click="showCreateAgentModal" class="btn btn-sm btn-link">
+          создать агента
         </button>
       </div>
     </div>
@@ -35,10 +31,12 @@ import AgentContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/A
 import ApiAgentService from "@/js/api/AgentService";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import CreateAgentModal from "@app/modules/CRM/Deals/InfoBlock/MainSection/CreateAgentModal.vue";
+import AgentSelect from "@/js/api/components/AgentSelect.vue";
 
 export default {
   name: "AgentSection",
   components: {
+    AgentSelect,
     CreateAgentModal,
     YoSelect,
     AgentContactsSection,
@@ -90,7 +88,8 @@ export default {
     showCreateAgentModal() {
       this.$refs.createAgent.show()
     },
-    change() {
+    change(agentId) {
+      this.dealAgentId = agentId
       const selectedAgent = {...this.agentBlueprint, agent_id: this.dealAgentId}
       this.fillDeal({...this.deal, agents: [selectedAgent]})
     },

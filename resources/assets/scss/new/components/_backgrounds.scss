@@ -74,6 +74,12 @@
   background-color: var(--color-third-4);
 }
 
+.bg-warning {
+  --yo-bg-opacity: 1;
+  background-color: rgb(var(--color-warning) / var(--yo-bg-opacity));
+  color: rgb(255 255 255);
+}
+
 .bg-danger {
   --yo-bg-opacity: 1;
   background-color: rgb(var(--color-danger) / var(--yo-bg-opacity));

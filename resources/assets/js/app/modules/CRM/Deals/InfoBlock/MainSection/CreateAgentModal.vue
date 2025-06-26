@@ -190,10 +190,13 @@
             </div>
           </template>
         </div>
+        <div v-if="isDuplicate" class="alert alert-warning">
+          Такой агент уже существует
+        </div>
       </template>
       <template v-slot:footer>
         <button class="btn _sm _primary" @click="hide">Отменить</button>
-        <button class="btn _sm btn-primary ml-2" @click="save">
+        <button :disabled="isDuplicate" class="btn _sm btn-primary ml-2" @click="save">
           Создать
         </button>
       </template>
@@ -226,9 +229,15 @@ export default {
     isOrg() {
       return this.agent.type === PartnerType.ORG.id
     },
+    isDuplicate() {
+      if (this.isOrg) {
+        return !!this.agents.find(a => (a.entity?.inn) === (this.agent.entity?.inn ?? null))
+      }
+      return !!this.agents.find(a => a.last_name === this.agent.last_name && a.first_name === this.agent.first_name)
+    },
   },
   async created() {
-
+    this.loadAgents()
   },
   data() {
     let platformType = Object.values(PlatformType).map(item => {
@@ -240,6 +249,7 @@ export default {
     return {
       companies: [],
       sourceCompanyId: null,
+      agents: [],
       agent: {
         type: PartnerType.FL.id,
         entity: {
@@ -252,6 +262,9 @@ export default {
     }
   },
   methods: {
+    async loadAgents() {
+      this.agents = await ApiAgentService.get()
+    },
     lastNameChange() {
       let fio = fioSplit(this.agent.last_name);
       if (!fio) return

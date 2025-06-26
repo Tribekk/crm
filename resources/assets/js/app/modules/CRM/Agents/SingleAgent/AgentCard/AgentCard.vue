@@ -71,8 +71,10 @@
     </div>
 
     <!-- Подвал -->
-    <div v-if="isModified && !readonly"
-         class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
+    <div
+      v-if="isModified && !readonly && !isDuplicate"
+      class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel justify-end"
+    >
       <yo-button
         class-list="btn-sm bg-white text-black"
         label="Сохранить"
@@ -83,6 +85,9 @@
         label="Отменить"
         @click="cancel"
       />
+    </div>
+    <div v-else-if="isDuplicate" class="text-left p-4 bg-warning fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
+      <div>Такой агент уже существует</div>
     </div>
   </div>
 </template>
@@ -119,9 +124,11 @@ export default {
     return {
       originalAgent: {},
       section: 'MainSection',
+      agents: [],
     };
   },
   async mounted() {
+    this.loadAgents();
     if (!this.isNewAgent) {
       this.section = storage('crm.agents.modal', 'MainSection')
     }
@@ -173,8 +180,17 @@ export default {
     readonly() {
       return !this.$store.getters['user/hasPermission']('agent.write')
     },
+    isDuplicate() {
+      if (this.isOrg) {
+        return !!this.agents.find(a => (a.entity?.inn) === (this.agent.entity?.inn ?? null))
+      }
+      return !!this.agents.find(a => a.last_name === this.agent.last_name && a.first_name === this.agent.first_name)
+    },
   },
   methods: {
+    async loadAgents() {
+      this.agents = await ApiAgentService.get()
+    },
     onChange(agent) {
       this.$emit('change', agent)
     },

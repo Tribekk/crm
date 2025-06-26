@@ -64,7 +64,8 @@ const getDefaultState = () => {
     agentBlueprint: {
       agent_id: null,
       commission: 0,
-      payment_status: DealAgentPaymentStatus.NOT.id
+      payment_status: DealAgentPaymentStatus.NOT.id,
+      contacts: [],
     },
     dealAttachments: [],
     dealBids: [],

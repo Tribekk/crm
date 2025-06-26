@@ -12,23 +12,26 @@
           ФИО
         </div>
         <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
-          <yo-input v-model="contact.fio" :disabled="!isEditable || !!contact.removable || userId !== contact.ownerId"/>
+          <yo-input v-model="contact.fio" :disabled="!isEditable || !!contact.removable || (!!contact.ownerId && userId !== contact.ownerId)"/>
         </div>
         <div class="col-span-1 text-gray-400" :class="{'opacity-25':!!contact.removable}">
           Телефон
         </div>
         <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
-          <phone-input v-model="contact.phone" :disabled="!isEditable || !!contact.removable || userId !== contact.ownerId"/>
+          <phone-input v-model="contact.phone" :disabled="!isEditable || !!contact.removable || (!!contact.ownerId && userId !== contact.ownerId)"/>
         </div>
         <div class="col-span-1 text-gray-400" :class="{'opacity-25':!!contact.removable}">
           Email
         </div>
         <div class="col-span-2" :class="{'opacity-25':!!contact.removable}">
-          <yo-input v-model="contact.email" type="email" :disabled="!isEditable|| !!contact.removable || userId !== contact.ownerId"/>
+          <yo-input v-model="contact.email" type="email" :disabled="!isEditable|| !!contact.removable || (!!contact.ownerId && userId !== contact.ownerId)"/>
         </div>
         <div v-if="isEditable && userId === contact.ownerId" class="col-span-3 text-right text-sm">
-          <button v-if="!!contact.removable" class="btn-light text-warning cursor-pointer"
-                  @click="restoreContact(index)">
+          <button
+            v-if="!!contact.removable"
+            class="btn-light text-warning cursor-pointer"
+            @click="restoreContact(index)"
+          >
             восстановить контакт
           </button>
           <button v-else class="btn-light text-danger cursor-pointer" @click="deleteContact(index)">

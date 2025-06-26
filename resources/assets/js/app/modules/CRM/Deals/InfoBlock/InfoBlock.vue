@@ -101,7 +101,7 @@ import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import {handleRequestException} from "@app/util/helper";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
-import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection.vue";
+import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/MainSection.vue";
 import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
 import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vue";
 import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";

@@ -8,7 +8,7 @@
 <!--          <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record"/>-->
 <!--        </div>-->
         <div v-for="comment in comments" class="flex gap-3 flex-col">
-          <comment :dealId="deal.id" :record="comment" />
+          <comment :dealId="dealId" :record="comment" />
         </div>
       </div>
       <div class="flex gap-2 flex-wrap items-center">
@@ -149,8 +149,11 @@ export default {
       dealMails: 'deal/dealMails',
       dealCalls: 'deal/dealCalls',
     }),
+    dealId() {
+      return this.$route.params.id
+    },
     isCommentingDisabled() {
-      return !this.deal.id;
+      return !this.dealId
     },
     isActionButtonDisabled() {
       let allowed = !this.isCommentingDisabled
@@ -198,12 +201,10 @@ export default {
     }
   },
   async created() {
-    this.assignableUserOptions = await ApiUserService.getGroupByDepartment();
-    if (this.deal.id) {
-      await this.loadDealHistory();
-      await this.getComments();
-      this.scrollToBottom()
+    if (this.dealId) {
+      this.getComments().then(() => this.scrollToBottom())
     }
+    this.assignableUserOptions = await ApiUserService.getGroupByDepartment()
     this.task.typeId = this.taskTypes[0].id
     if (!this.task.plannedDate) {
       this.task.plannedDate = new Date()
@@ -217,12 +218,12 @@ export default {
       this.currentSection = section;
     },
     getComments() {
-      return ApiDealCommentService.get(this.deal.id).then((response) => {
+      return ApiDealCommentService.get(this.dealId).then((response) => {
         this.comments = response
       })
     },
     createComment() {
-      return ApiDealCommentService.create(this.deal.id, this.comment, this.commentFiles).then((response) => {
+      return ApiDealCommentService.create(this.dealId, this.comment, this.commentFiles).then((response) => {
         this.comments.push(response)
         this.comment = null
         this.commentFiles = []
@@ -238,7 +239,7 @@ export default {
         plannedDate: this.task.plannedDate,
         typeId: this.task.typeId,
       }
-      return CrmService.createTaskFromDeal(this.deal.id, data).then(() => {
+      return CrmService.createTaskFromDeal(this.dealId, data).then(() => {
         this.loadDealHistory()
         this.comment = null
         this.task = {

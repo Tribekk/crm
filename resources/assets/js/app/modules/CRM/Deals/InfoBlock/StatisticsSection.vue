@@ -104,7 +104,10 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Причина отказа</div>
+      <div class="col-span-1 text-gray-400">
+        Причина отказа
+        <span v-if="deal.board.type === 'INACTIVE_CLIENTS'">  *</span>
+      </div>
       <div class="col-span-2">
         <yo-input
           v-model="deal.refusalReason"

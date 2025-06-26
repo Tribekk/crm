@@ -111,7 +111,8 @@ import DealSection from "@app/modules/CRM/Deals/InfoBlock/DealSection.vue";
 import StatisticsSection from "@app/modules/CRM/Deals/InfoBlock/StatisticsSection.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import RelatedDealSection from "@app/modules/CRM/Deals/InfoBlock/RelatedDealSection.vue";
-import {hasStorage, remember, storage} from "@/js/api/utils/storage";
+import {remember, storage} from "@/js/api/utils/storage";
+import PromptModal from "@app/components/_ui/Modals/PromptModal";
 
 export default {
   name: "InfoBlock",
@@ -249,13 +250,34 @@ export default {
       this.states = await CrmService.getAllStates();
     },
     onStateChange(data) {
+      if (data.board.type === 'INACTIVE_CLIENTS' && !this.deal.refusalReason) {
+        return PromptModal.show({
+          title: 'Причина отказа',
+          message: 'Введите причину отказа',
+          allowSendOnEmpty: false,
+          declineText: 'Отмена',
+          type: 'text',
+          confirmHandler: async reason => {
+            this.setState(data, reason)
+            PromptModal.hide()
+          },
+          clickOutside: false,
+        });
+      }
+      this.setState(data, this.deal.refusalReason)
+    },
+    setState(data, reason) {
       this.state = { ...data.state }
-      this.deal.state = { ...data.state }
-      this.deal.board = {
-        id: data.board.id,
-        title: data.board.title,
-        type: data.board.type,
-      };
+      this.fillDeal({
+        ...this.deal,
+        state: { ...data.state },
+        board: {
+          id: data.board.id,
+          title: data.board.title,
+          type: data.board.type,
+        },
+        refusalReason: reason
+      })
     },
     deleteDealConfirm() {
       return ConfirmModal.show({

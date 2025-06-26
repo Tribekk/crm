@@ -12,21 +12,18 @@
         </label>
         <yo-input
           v-if="type === 'string'"
-          id="prompt-modal-text"
           v-model="model"
           :placeholder="placeholder"
-          class="form-control mt-2"
+          class="mt-2"
         />
         <yo-currency-input
-          v-if="type === 'numeric'"
-          id="prompt-modal-text"
+          v-else-if="type === 'numeric'"
           v-model="model"
           :placeholder="placeholder"
           class="form-control mt-2"
         />
         <textarea
           v-else
-          id="prompt-modal-text"
           v-model="model"
           :placeholder="placeholder"
           class="form-control mt-2"

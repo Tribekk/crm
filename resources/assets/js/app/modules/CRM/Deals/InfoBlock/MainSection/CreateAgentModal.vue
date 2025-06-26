@@ -231,9 +231,16 @@ export default {
     },
     isDuplicate() {
       if (this.isOrg) {
-        return !!this.agents.find(a => (a.entity?.inn) === (this.agent.entity?.inn ?? null))
+        return !!this.agents.find(a =>
+          (a.entity?.inn) === (this.agent.entity?.inn ?? null)
+          && a.id !== this.agent.id
+        )
       }
-      return !!this.agents.find(a => a.last_name === this.agent.last_name && a.first_name === this.agent.first_name)
+      return !!this.agents.find(a =>
+        a.last_name === this.agent.last_name
+        && a.first_name === this.agent.first_name
+        && a.id !== this.agent.id
+      )
     },
   },
   async created() {

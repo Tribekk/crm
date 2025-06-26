@@ -362,6 +362,7 @@ export default {
         this.$router.push({name: 'crm-deals'})
       }
       this.filter = _.cloneDeep(this.defaultFilter)
+      console.log(this.filter)
       this.setFilterByStorage()
       this.filterOnChange()
     },
@@ -379,7 +380,11 @@ export default {
         return {label: item.title, value: item.name};
       });
       this.filter.states = { ...this.filter.states, options }
-      this.filter.statesNot = { ...this.filter.statesNot, options }
+      this.defaultFilter.statesNot = {
+        ...this.filter.statesNot,
+        options,
+        value: [{label: this.statePaid.title, value: this.statePaid.id}]
+      }
     },
     async loadEmployees() {
       const response = await ApiUserService.getEmployees()

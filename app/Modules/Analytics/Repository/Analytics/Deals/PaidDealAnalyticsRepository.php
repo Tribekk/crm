@@ -150,7 +150,6 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN departments ON departments.id = managers.department_id
         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
         LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
-        LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
         LEFT JOIN agents ON agents.id = crm_deal_agents.agent_id
         LEFT JOIN entities as agent_entity ON agent_entity.id = agents.entity_id
         WHERE crm_deals.deleted_at IS NULL

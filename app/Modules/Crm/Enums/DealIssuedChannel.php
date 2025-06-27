@@ -84,6 +84,11 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
     case FINLEO = 'FINLEO';
     case LIKEBG = 'LIKEBG';
     case BBR = 'BBR';
+    case AK_BARS_LIZING = 'AK_BARS_LIZING';
+    case GOOD_FIN = 'GOOD_FIN';
+    case DOC_PLAT = 'DOC_PLAT';
+    case JET_LEND = 'JET_LEND';
+    case BIZBOOT = 'BIZBOOT';
 
     public function getTitle(): string
     {
@@ -91,10 +96,10 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
             DealIssuedChannel::AGENT => 'Платеж на агента',
             DealIssuedChannel::A_PLAN => 'А-план',
             DealIssuedChannel::AK_BARS => 'Ак Барс',
-            DealIssuedChannel::AL_FA_BANK_PRYAMOJ => '"Альфа-Банк" прямой',
+            DealIssuedChannel::AL_FA_BANK_PRYAMOJ => 'Альфа-банк (Прямой)',
             DealIssuedChannel::BANKOR => 'БАНКОР',
-            DealIssuedChannel::AL_FA_BANK_LIZING => 'Альфа-Банк "ЛИЗИНГ"',
-            DealIssuedChannel::AL_FA_BANK_KORP => 'Альфа-банк корп.',
+            DealIssuedChannel::AL_FA_BANK_LIZING => 'Альфа-банк (Лизинг)',
+            DealIssuedChannel::AL_FA_BANK_KORP => 'Альфа-банк (Корп)',
             DealIssuedChannel::EKSPO => 'Экспо',
             DealIssuedChannel::BANK_KAZANI => 'Банк Казани',
             DealIssuedChannel::BANGARA_TKB_BANK => 'БАНГАРА (ТКБ банк)',
@@ -104,7 +109,7 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
             DealIssuedChannel::VELES_TENDER => 'Велес Тендер',
             DealIssuedChannel::VLADBIZNESBANK => 'ВЛАДБИЗНЕСБАНК',
             DealIssuedChannel::VNESHFINBANK => 'ВНЕШФИНБАНК',
-            DealIssuedChannel::GPB => 'ГПБ (ТЛ-ФИН)',
+            DealIssuedChannel::GPB => 'Тендерлэнд (ТЛ-ФИН)',
             DealIssuedChannel::GOSOBLAKO => 'ГОСОБЛАКО',
             DealIssuedChannel::GUDFIN => 'Гудфин',
             DealIssuedChannel::DERZHAVA => 'ДЕРЖАВА',
@@ -121,7 +126,7 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
             DealIssuedChannel::MULTI_BANK => 'Мульти банк',
             DealIssuedChannel::ELFIN => 'Elfin',
             DealIssuedChannel::MKK_MIKRO_KAPITAL => 'МКК МИКРО КАПИТАЛ',
-            DealIssuedChannel::MKK_PAPA_FINANS => 'МКК ПАПА ФИНАНС',
+            DealIssuedChannel::MKK_PAPA_FINANS => 'Папа Финанс',
             DealIssuedChannel::MINBANK => 'МинБАНК',
             DealIssuedChannel::MODUL_BANK => 'МОДУЛЬ БАНК',
             DealIssuedChannel::MOSKOMBANK => 'Москомбанк',
@@ -142,7 +147,7 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
             DealIssuedChannel::ROSSIYA => 'Россия',
             DealIssuedChannel::RUSNARBANK => 'Руснарбанк',
             DealIssuedChannel::SBERBANK => 'СБЕРБАНК',
-            DealIssuedChannel::SGB => 'СГБ',
+            DealIssuedChannel::SGB => 'СГБ (Прямой)',
             DealIssuedChannel::SRAVNI_RU => 'СРАВНИ РУ',
             DealIssuedChannel::SOLIDARNOST_ => 'СОЛИДАРНОСТЬ',
             DealIssuedChannel::STRAHOVOJ_GARANT => 'Страховой гарант',
@@ -162,6 +167,11 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
             DealIssuedChannel::FINLEO => 'FinLeo',
             DealIssuedChannel::LIKEBG => 'LikeBG',
             DealIssuedChannel::BBR => 'BBR',
+            DealIssuedChannel::AK_BARS_LIZING => 'АкБарс (Лизинг)',
+            DealIssuedChannel::GOOD_FIN => 'ГудФин',
+            DealIssuedChannel::DOC_PLAT => 'DocPlat',
+            DealIssuedChannel::JET_LEND => 'JetLеnd',
+            DealIssuedChannel::BIZBOOT => 'Bizboot (ТПП Финанс)',
         };
     }
 }

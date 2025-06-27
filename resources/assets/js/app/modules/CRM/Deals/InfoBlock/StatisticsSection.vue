@@ -66,7 +66,7 @@
       <div class="col-span-2">
         <yo-select
           v-model="deal.issuedChannel"
-          :list="DealIssuedChannel.forSelect()"
+          :list="dealIssuedChannelOptions"
           class="col-span-2"
           placeholder="Выберите канал"
           :disabled="!isEditable"
@@ -285,6 +285,14 @@ export default {
     },
     isNewDeal() {
       return this.$route.name === 'crm-deal-create'
+    },
+    dealIssuedChannelOptions() {
+      let options = DealIssuedChannel.forSelect()
+      if (this.deal.issuedChannel) {
+        const option = DealIssuedChannel.search(this.deal.issuedChannel)
+        if (option.isHidden()) options.push({value: option.id, label: option.title})
+      }
+      return options
     },
   },
   async created() {

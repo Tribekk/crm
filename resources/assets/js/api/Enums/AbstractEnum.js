@@ -6,16 +6,19 @@ class Enum {
   id;
   title;
   shortTitle;
+  hidden;
 
   /**
    * @param {number|string|null} id
    * @param {string} title
    * @param {string} shortTitle
+   * @param hidden
    */
-  constructor(id, title = null, shortTitle = null) {
+  constructor(id, title = null, shortTitle = null, hidden = false) {
     this.id = id;
     this.title = title;
     this.shortTitle = shortTitle;
+    this.hidden = hidden;
   }
 
   /**
@@ -91,6 +94,7 @@ class Enum {
   static forSelect() {
     const result = [];
     for (const key in this) {
+      if (this[key].hidden === true) continue
       result.push({value: this[key].id, label: this[key].title})
     }
     return result;
@@ -106,6 +110,10 @@ class Enum {
 
   getShortTitle() {
     return this.shortTitle
+  }
+
+  isHidden() {
+    return this.hidden
   }
 
   /**

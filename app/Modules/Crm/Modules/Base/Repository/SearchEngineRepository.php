@@ -56,7 +56,7 @@ class SearchEngineRepository extends AbstractRepository
             LEFT JOIN contacts as entity_contacts
                 ON entity_contacts.contactable_id = entities.id
                        AND entity_contacts.contactable_type = 'App\Modules\Crm\Models\CrmEntity'
-            WHERE crm_deals.title ILIKE :isearch
+            WHERE (crm_deals.title ILIKE :isearch
                 OR entities.full_name ILIKE :isearch
                 OR entities.short_name ILIKE :isearch
                 OR entities.inn ILIKE :isearch
@@ -67,7 +67,8 @@ class SearchEngineRepository extends AbstractRepository
                 OR deal_contacts.phone ILIKE :phone
                 OR deal_contacts.email ILIKE :isearch
                 OR entity_contacts.phone ILIKE :phone
-                OR entity_contacts.email ILIKE :isearch
+                OR entity_contacts.email ILIKE :isearch)
+                AND crm_deals.deleted_at IS NULL
             ORDER BY crm_deals.created_at DESC
             LIMIT :limit OFFSET :offset)
 

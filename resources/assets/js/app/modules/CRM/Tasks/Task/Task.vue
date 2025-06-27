@@ -45,7 +45,7 @@ export default {
     await this.loadTask(this.taskId)
     await (() => {
       this.loadTaskHistory(this.taskId)
-      this.loadAssignableUsers()
+      this.$store.dispatch('list/loadUserEmployees')
     })()
   },
   mounted() {
@@ -58,7 +58,6 @@ export default {
     ...mapActions({
       loadTask: "task/loadTask",
       loadTaskHistory: "task/loadTaskHistory",
-      loadAssignableUsers: 'tasks/loadAssignableUsers',
     }),
     show() {
       this.$refs.taskModal.show()

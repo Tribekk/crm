@@ -32,7 +32,6 @@
           <deal-state-select
             v-if="isEditable && !!state.id"
             v-model="state"
-            :boards="boards"
             @change="onStateChange"
             :disable="isNewDeal"
           />
@@ -141,9 +140,8 @@ export default {
       dealBids: 'deal/dealBids',
       deal: 'deal/deal',
       originalDeal: 'deal/originalDeal',
-      assignableUsers: 'deal/assignableUsers',
       isDealModified: 'deal/isDealModified',
-      departments: 'departments',
+      departments: 'list/departments',
     }),
     isEditable() {
       return this.$store.getters['user/hasPermission']('deal.write');
@@ -210,9 +208,8 @@ export default {
       const sectionName = storage('crm.deals.info-block', 'main')
       this.section = (this.sections[sectionName]?.isShow ?? true) ? sectionName : 'main';
     }
-    await this.loadAssignableUsers();
-    await this.loadBoards();
-    await this.loadStates();
+    this.$store.dispatch('list/loadUserEmployees')
+    await this.$store.dispatch('list/loadBoardVerbose')
     this.autofill();
   },
   data() {
@@ -223,8 +220,6 @@ export default {
       DealSourceChannel,
       section: 'main',
       state: {},
-      boards: [],
-      states: [],
     }
   },
   methods: {
@@ -234,21 +229,12 @@ export default {
       fillDeal: 'deal/fillDeal',
     }),
     ...mapActions({
-      loadAssignableUsers: 'deal/loadAssignableUsers',
       loadDealHistory: 'deal/loadDealHistory',
       loadDealMails: 'deal/loadDealMails',
       loadDealCalls: 'deal/loadDealCalls',
       saveDeal: 'deal/saveDeal',
       deleteDeal: 'deal/deleteDeal',
     }),
-    async loadBoards() {
-      await CrmService.getBoardsVerbose().then((response) => {
-        this.boards = response;
-      });
-    },
-    async loadStates() {
-      this.states = await CrmService.getAllStates();
-    },
     onStateChange(data) {
       if (data.board.type === 'INACTIVE_CLIENTS' && !this.deal.refusalReason) {
         return PromptModal.show({

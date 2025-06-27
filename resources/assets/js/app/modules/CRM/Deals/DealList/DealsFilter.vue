@@ -48,7 +48,6 @@
         <div class="flex justify-end items-center gap-2">
           <user-multi-select
             v-model="filter.managers.value"
-            :options="filter.managers.options"
             @input="filterOnChange"
           />
           <date-range
@@ -80,18 +79,19 @@ import DealsFilterSection from "@app/modules/CRM/Deals/DealList/DealsFilterSecti
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import _ from "lodash";
+import {mapActions, mapGetters} from "vuex";
 
 export default {
   name: "DealsFilter",
   components: {DealsFilterSection, CurrencyRange, YoSelect, UserMultiSelect, DateRange, MultiSelect},
-  mounted() {
+  async mounted() {
     this.$loader.show()
     Promise.all([
-      this.loadEmployees(),
-      this.loadManagers(),
-      this.loadDepartments(),
-      this.loadStates(),
       this.loadBoards(),
+      this.loadStates(),
+      this.loadEmployees(),
+      this.loadDepartments(),
+      this.loadManagers(),
       this.loadCurators(),
     ]).then(async () => {
       this.$loader.hide()
@@ -99,6 +99,14 @@ export default {
     })
   },
   computed: {
+    ...mapGetters({
+      boards: 'list/boards',
+      boardStates: 'list/boardStates',
+      userEmployees: 'list/userEmployees',
+      userCurators: 'list/userCurators',
+      departments: 'list/departments',
+      userGroupByDepartment: 'list/userGroupByDepartment',
+    }),
     query() {
       return this.$route.query
     },
@@ -136,7 +144,7 @@ export default {
       return filter
     },
     statePaid() {
-      return this.states.find(state => state.name === 'PAID');
+      return this.boardStates.find(state => state.name === 'PAID');
     },
   },
   data() {
@@ -282,7 +290,6 @@ export default {
       defaultFilter,
       filter: _.cloneDeep(defaultFilter),
       isShow: false,
-      states: [],
     }
   },
   methods: {
@@ -366,60 +373,53 @@ export default {
       this.filterOnChange()
     },
     async loadBoards() {
-      const response = await CrmService.getBoards();
-      let options = response.map(board => {
+      await this.$store.dispatch('list/loadBoards')
+      let options = this.boards.map(board => {
         return {label: board.title, value: board.id};
       })
       options.push({label: 'Все доски', value: null})
       this.filter.board = { ...this.filter.board, options }
-      this.defaultFilter.board = { ...this.filter.board, options }
+      this.defaultFilter.board = { ...this.defaultFilter.board, options }
     },
     async loadStates() {
-      this.states = await CrmService.getAllStates();
-      const options = this.states.map(item => {
+      await this.$store.dispatch('list/loadBoardStates')
+      const options = this.boardStates.map(item => {
         return {label: item.title, value: item.name};
       });
       this.filter.states = { ...this.filter.states, options }
       this.filter.statesNot = { ...this.filter.statesNot, options }
-      this.defaultFilter.states = { ...this.filter.states, options }
-      this.defaultFilter.statesNot = { ...this.filter.statesNot, options }
+      this.defaultFilter.states = { ...this.defaultFilter.states, options }
+      this.defaultFilter.statesNot = { ...this.defaultFilter.statesNot, options }
     },
     async loadEmployees() {
-      const response = await ApiUserService.getEmployees()
-      this.filter.tasksAuthor.options = response.map(item => {
+      await this.$store.dispatch('list/loadUserEmployees')
+      const options = this.userEmployees.map(item => {
         return {label: item.fio, value: item.id};
       })
-      this.filter.tasksResponsible.options = response.map(item => {
-        return {label: item.fio, value: item.id};
-      })
-      this.defaultFilter.tasksAuthor.options = response.map(item => {
-        return {label: item.fio, value: item.id};
-      })
-      this.defaultFilter.tasksResponsible.options = response.map(item => {
-        return {label: item.fio, value: item.id};
-      })
-    },
-    async loadManagers() {
-      this.filter.managers.options = await ApiUserService.getGroupByDepartment({managers: true})
-      this.defaultFilter.managers.options = await ApiUserService.getGroupByDepartment({managers: true})
-    },
-    async loadCurators() {
-      const response = await ApiUserService.getCuratorUsers()
-      this.filter.tasksCurator.options = response.map(item => {
-        return {label: item.fio, value: item.id};
-      })
-      this.defaultFilter.tasksCurator.options = response.map(item => {
-        return {label: item.fio, value: item.id};
-      })
+      this.filter.tasksAuthor = { ...this.filter.tasksAuthor, options }
+      this.filter.tasksResponsible = { ...this.filter.tasksResponsible, options }
+      this.defaultFilter.tasksAuthor = { ...this.defaultFilter.tasksAuthor, options }
+      this.defaultFilter.tasksResponsible = { ...this.defaultFilter.tasksResponsible, options }
     },
     async loadDepartments() {
-      const response = await ApiDepartmentService.getDepartments()
-      this.filter.departments.options = response.map(item => {
+      await this.$store.dispatch('list/loadDepartments')
+      const options = this.departments.map(item => {
         return {label: item.title, value: item.id};
       })
-      this.defaultFilter.departments.options = response.map(item => {
-        return {label: item.title, value: item.id};
+      this.filter.departments = { ...this.filter.departments, options }
+      this.defaultFilter.departments = { ...this.defaultFilter.departments, options }
+    },
+    async loadManagers() {
+      this.filter.managers = { ...this.filter.managers, options: this.userGroupByDepartment }
+      this.defaultFilter.managers = { ...this.defaultFilter.managers, options: this.userGroupByDepartment }
+    },
+    async loadCurators() {
+      await this.$store.dispatch('list/loadUserCurators')
+      const options = this.userCurators.map(item => {
+        return {label: item.fio, value: item.id};
       })
+      this.filter.tasksCurator = { ...this.filter.tasksCurator, options }
+      this.defaultFilter.tasksCurator = { ...this.defaultFilter.tasksCurator, options }
     },
   },
   watch: {

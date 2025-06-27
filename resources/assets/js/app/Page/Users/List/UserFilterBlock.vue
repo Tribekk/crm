@@ -77,6 +77,8 @@
 </template>
 
 <script>
+import {mapGetters} from "vuex";
+
 export default {
   name: "UserFilterBlock",
   props: {
@@ -88,15 +90,14 @@ export default {
       type: Array,
       default: () => []
     },
-    departments: {
-      type: Array,
-      default: () => []
-    },
   },
   data() {
     return {}
   },
   computed: {
+    ...mapGetters({
+      departments: 'list/departments',
+    }),
     issetFilter() {
       return this.filter.search
         || this.filter.roles.length > 0
@@ -110,6 +111,9 @@ export default {
     selectedAllDepartments() {
       return this.filter.departments.length === this.departments.length
     },
+  },
+  created() {
+    this.$store.dispatch('list/loadDepartments')
   },
   methods: {
     clearFilter() {

@@ -12,7 +12,7 @@
         <div class="dropdown-menu">
           <div class="dropdown-content">
             <template v-if="!selectedBoard">
-              <div v-for="item in boards">
+              <div v-for="item in boardVerbose">
                 <button class="btn btn-sm mb-2" @click="selectBoard(item)">{{ item.title }}</button>
               </div>
             </template>
@@ -45,6 +45,7 @@
 <script>
 
 import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: "DealStateSelect",
@@ -53,10 +54,6 @@ export default {
     value: {
       type: Object,
       required: true,
-    },
-    boards: {
-      type: Array,
-      default: () => [],
     },
     disable: {
       type: Boolean,
@@ -69,13 +66,19 @@ export default {
       selectedBoard: null,
     }
   },
-  mounted() {
+  computed: {
+    ...mapGetters({
+      boardVerbose: 'list/boardVerbose',
+    }),
+  },
+  async mounted() {
+    await this.$store.dispatch('list/loadBoardVerbose')
     this.setState();
   },
   methods: {
     setState() {
       this.state = null;
-      Object.values(this.boards).forEach((board) => {
+      Object.values(this.boardVerbose).forEach((board) => {
         const state = board.states.find(s => s.id === this.value.id);
         if (state) {
           this.state = {...state};
@@ -100,9 +103,6 @@ export default {
       handler() {
         this.setState();
       }
-    },
-    boards() {
-      this.setState();
     },
   },
 }

@@ -10,14 +10,14 @@
       </div>
     </div>
     <div class="content-wrapper">
-      <table v-if="hasTypes" class="table table-report table-bid-logs max-md:table-adaptive">
+      <table v-if="hasTaskTypes" class="table table-report table-bid-logs max-md:table-adaptive">
         <thead>
         <tr>
           <th>Наименование</th>
         </tr>
         </thead>
         <tbody>
-        <tr v-for="type in types">
+        <tr v-for="type in taskTypes">
           <td class="w-full">{{ type.title }}</td>
           <td>
             <yo-button v-if="$store.getters['user/hasPermission']('directory.write')" label="Удалить"
@@ -50,27 +50,25 @@ import ApiTaskTypeService from "@/js/api/Directories/TaskTypeService";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ReturnRoute from "@app/components/ReturnRoute.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: "TaskTypes",
   components: {ReturnRoute},
   computed: {
-    hasTypes() {
-      return this.types.length > 0
+    ...mapGetters({
+      taskTypes: 'list/taskTypes',
+    }),
+    hasTaskTypes() {
+      return this.taskTypes.length > 0
     },
   },
-  data() {
-    return {
-      types: [],
-    }
-  },
-  created() {
-    this.loadTaskTypes()
+  async created() {
+    this.$loader.show()
+    await this.$store.dispatch('list/loadTaskTypes')
+    this.$loader.hide()
   },
   methods: {
-    loadTaskTypes() {
-      return ApiTaskTypeService.getTaskTypes().then(list => this.types = list)
-    },
     showAddTaskTypeModal() {
       return PromptModal.show({
         title: 'Добавление нового типа задачи',
@@ -87,7 +85,7 @@ export default {
       });
     },
     createTaskType(title) {
-      return ApiTaskTypeService.createTaskType({title}).then(() => this.loadTaskTypes())
+      return ApiTaskTypeService.createTaskType({title}).then(() => this.$store.dispatch('list/loadTaskTypes', true))
     },
     showConfirmRemoval(type) {
       return ConfirmModal.show({
@@ -101,7 +99,7 @@ export default {
       })
     },
     deleteTaskType(type) {
-      return ApiTaskTypeService.deleteTaskType(type.id).then(() => this.loadTaskTypes())
+      return ApiTaskTypeService.deleteTaskType(type.id).then(() => this.$store.dispatch('list/loadTaskTypes', true))
     },
   }
 }

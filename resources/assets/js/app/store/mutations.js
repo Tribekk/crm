@@ -1,6 +1,4 @@
 export default {
-  setCrmBoards: (state, value) => state.crmBoards = value,
-  setDepartments: (state, value) => state.departments = value,
   addSipuniCall: (state, value) => {
     const calls = state.sipuni.calls
     if (calls.find(call => call.callId === value.callId)) return

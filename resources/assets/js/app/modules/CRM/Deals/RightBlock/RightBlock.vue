@@ -27,7 +27,6 @@
           <span>для</span>
           <user-select
             v-model="task.responsibleId"
-            :options="assignableUserOptions"
           />
           <yo-select
             v-model="task.typeId"
@@ -143,7 +142,6 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
       history: 'deal/dealHistory',
-      assignableUsers: 'deal/assignableUsers',
       taskTypes: 'tasks/types',
       taskTitleById: 'tasks/titleById',
       dealMails: 'deal/dealMails',
@@ -194,7 +192,6 @@ export default {
         responsibleId: null,
         typeId: null,
       },
-      assignableUserOptions: [],
       comments: [],
       commentFiles: [],
       commentFileNames: [],
@@ -204,7 +201,6 @@ export default {
     if (this.dealId) {
       this.getComments().then(() => this.scrollToBottom())
     }
-    this.assignableUserOptions = await ApiUserService.getGroupByDepartment()
     this.task.typeId = this.taskTypes[0].id
     if (!this.task.plannedDate) {
       this.task.plannedDate = new Date()

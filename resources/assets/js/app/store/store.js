@@ -2,6 +2,7 @@ import Vue from 'vue';
 import Vuex from 'vuex';
 import {user} from './user'
 import {common} from './common'
+import {list} from './list'
 import actions from './actions';
 import getters from './getters';
 import mutations from './mutations';
@@ -20,7 +21,6 @@ const store = new Vuex.Store({
     purchaseData: {},
     banksConfigs: {},
     crmBoards: [],
-    departments: [],
     previousPage: null,
     sipuni: {
       calls: [],
@@ -32,6 +32,7 @@ const store = new Vuex.Store({
   modules: {
     user,
     common,
+    list,
     tasks,
     task,
     deals,

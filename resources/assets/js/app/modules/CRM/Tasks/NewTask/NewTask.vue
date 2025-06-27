@@ -16,7 +16,7 @@
             />
             <yo-grouped-select
               v-model="task.responsibleId"
-              :list="assignableUsers"
+              :list="userEmployees"
               group-by-path="department.id"
               group-by-title-path="department.title"
               label="Ответственный"
@@ -73,8 +73,8 @@ export default {
   computed: {
     ...mapGetters({
       taskTypes: 'tasks/types',
-      assignableUsers: 'tasks/assignableUsers',
       taskTitleById: 'tasks/titleById',
+      userEmployees: 'list/userEmployees',
     }),
     isAddButtonDisabled() {
       return !(this.task.message
@@ -97,13 +97,12 @@ export default {
   },
   methods: {
     ...mapActions({
-      loadAssignableUsers: 'tasks/loadAssignableUsers',
       loadTaskTypes: 'tasks/loadTypes',
       loadTasks: 'tasks/loadTasks',
     }),
     show() {
       this.loadTaskTypes()
-      this.loadAssignableUsers()
+      this.$store.dispatch('list/loadUserEmployees')
       this.$refs.createTaskModal.show()
     },
     hide() {

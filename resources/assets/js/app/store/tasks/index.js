@@ -19,7 +19,6 @@ const getDefaultState = () => {
     isTaskListLoading: false,
     types: [],
     typesById: {},
-    assignableUsers: [],
     viewType: 'table',
   }
 }
@@ -38,7 +37,6 @@ export default {
     typesForSelect: state => state.types.map(item => ({label: item.title, value: item.id})),
     isTypesLoaded: state => state.types.length > 0,
     titleById: state => id => state.typesById[id].title,
-    assignableUsers: state => state.assignableUsers,
     viewType: state => state.viewType,
   },
   mutations: {
@@ -49,7 +47,6 @@ export default {
       state.types = payload
       state.typesById = _.keyBy(payload, 'id')
     },
-    fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
     fillPagination: (state, {total, lastPage}) => {
       state.pagination.total = total
       state.pagination.lastPage = lastPage
@@ -70,9 +67,6 @@ export default {
   actions: {
     loadTypes({commit}) {
       return TaskService.getTypes().then(list => commit('fillTypes', list))
-    },
-    loadAssignableUsers({commit}) {
-      return ApiUserService.getEmployees().then(users => commit('fillAssignableUsers', users))
     },
     loadTasks({commit, getters}, silent = false) {
       if (getters.viewType === 'calendar') {

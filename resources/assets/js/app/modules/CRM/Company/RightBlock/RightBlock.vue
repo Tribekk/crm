@@ -83,7 +83,7 @@
         <span>для</span>
         <yo-grouped-select
           v-model="task.responsibleId"
-          :list="assignableUsers"
+          :list="userEmployees"
           class="col-span-2"
           group-by-path="department.id"
           group-by-title-path="department.title"
@@ -148,7 +148,7 @@ export default {
     ...mapGetters({
       company: 'company/company',
       history: 'company/companyHistory',
-      assignableUsers: 'company/assignableUsers',
+      userEmployees: 'list/userEmployees',
       taskTypes: 'tasks/types',
       taskTitleById: 'tasks/titleById',
     }),

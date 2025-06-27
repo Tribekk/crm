@@ -171,7 +171,7 @@
             </td>
             <td data-col-name="winner-date">
               <button
-                v-if="!!winner.inn && !!winner.purchase_number && hasCrmBoards"
+                v-if="!!winner.inn && !!winner.purchase_number && hasBoards"
                 v-tooltip="'Создать сделку'"
                 class="btn btn-success btn-sm"
                 @click.prevent="createDeal(winner)"
@@ -415,10 +415,10 @@ export default {
   },
   computed: {
     ...mapGetters({
-      crmBoards: 'crmBoards',
+      boards: 'list/boards',
     }),
-    hasCrmBoards() {
-      return this.crmBoards.length > 0;
+    hasBoards() {
+      return this.boards.length > 0;
     },
     stringifyFilter() {
       return qs.stringify({
@@ -495,7 +495,7 @@ export default {
         const entity = response.data.data;
         this.$router.push({
           name: 'crm-deal-create',
-          query: {boardId: this.crmBoards[0].id},
+          query: {boardId: this.boards[0].id},
           params: {
             company: {entity},
             title: `БГ на ${winner.guarantee}`,

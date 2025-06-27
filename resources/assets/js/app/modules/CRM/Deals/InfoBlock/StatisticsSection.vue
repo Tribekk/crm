@@ -7,7 +7,7 @@
       <div class="col-span-2">
         <yo-grouped-select
           v-model="deal.responsibleUser.id"
-          :list="assignableUsers"
+          :list="userEmployees"
           class="col-span-2"
           group-by-path="department.id"
           group-by-title-path="department.title"
@@ -38,7 +38,7 @@
       <div class="col-span-2">
         <yo-grouped-select
           v-model="deal.manager.id"
-          :list="assignableUsers"
+          :list="userEmployees"
           class="col-span-2"
           group-by-path="department.id"
           group-by-title-path="department.title"
@@ -269,9 +269,9 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
-      assignableUsers: 'deal/assignableUsers',
-      departments: 'departments',
+      departments: 'list/departments',
       dealStatistics: 'deal/dealStatistics',
+      userEmployees: 'list/userEmployees',
     }),
     isEditable() {
       if (!this.$store.getters['user/hasPermission']('deal.write')) {
@@ -347,7 +347,7 @@ export default {
       })
     },
     responsibleUserOnchange(userId) {
-      const user = this.assignableUsers.find(item => item.id === userId)
+      const user = this.userEmployees.find(item => item.id === userId)
       if (!user) return
       this.fillDeal({
         ...this.deal,

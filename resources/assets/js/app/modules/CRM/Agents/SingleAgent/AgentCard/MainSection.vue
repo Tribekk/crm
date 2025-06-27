@@ -115,7 +115,7 @@
         <div class="col-span-2">
           <user-multi-select
             v-model="managerSelectedValue"
-            :options="userMultiSelectOptions"
+            :options="userGroupByDepartment"
             :showAllButton="false"
             @input="managersChange"
           />
@@ -232,6 +232,7 @@ import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import ApiUserService from "@/js/api/UserService";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: "MainSection",
@@ -255,13 +256,19 @@ export default {
       partnerType: Object.values(PartnerType),
       platformType,
       managerSelectedValue: {selected: [], type: 'list'},
-      userMultiSelectOptions: [],
     };
   },
   async mounted() {
-    await this.loadManagersOptions();
+    if (this.isNewAgent) return
+    this.managerSelectedValue = {
+      ...this.managerSelectedValue,
+      selected: this.agent.managers.map(item => item.id),
+    }
   },
   computed: {
+    ...mapGetters({
+      userGroupByDepartment: 'list/userGroupByDepartment',
+    }),
     agentId() {
       return this.$route.params.id
     },
@@ -295,7 +302,7 @@ export default {
     },
     managersChange(selectedManagers) {
       let managers = [];
-      this.userMultiSelectOptions.forEach((department => {
+      this.userGroupByDepartment.forEach((department => {
           const users = department.users
             .filter(user => selectedManagers.selected.includes(user.id))
             .map(user => {
@@ -354,14 +361,6 @@ export default {
           }
         })
       }).finally(() => this.$loader.hide());
-    },
-    async loadManagersOptions() {
-      if (this.isNewAgent) return
-      this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment({managers: true})
-      this.managerSelectedValue = {
-        ...this.managerSelectedValue,
-        selected: this.agent.managers.map(item => item.id),
-      }
     },
   },
   watch: {},

@@ -20,7 +20,6 @@
         <div class="col-12">
           <user-filter-block
             ref="userFilterBlock"
-            :departments="departments"
             :filter="filter"
             :roles="roles"
           />
@@ -144,7 +143,6 @@ import YoPagination from "@app/components/_ui/YoPagination/YoPagination.vue";
 import tableFilterMixin from "@app/mixins/table-filter";
 import ApiPermissionService from "@/js/api/PermissionService";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
-import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import {forget, hasStorage, objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
@@ -163,10 +161,8 @@ export default {
         hideBlock: false,
         roles: [],
         types: [],
-        departments: [],
       },
       roles: [],
-      departments: [],
     }
   },
   filters: {
@@ -187,7 +183,6 @@ export default {
     }
     this.blockWatcher = true;
     this.loadRoleList();
-    this.loadDepartments();
     await this.loadItems()
     this.blockWatcher = false;
   },
@@ -228,9 +223,6 @@ export default {
     async loadRoleList() {
       const response = await ApiPermissionService.getRoleList() ?? [];
       this.roles = response.items ?? [];
-    },
-    async loadDepartments() {
-      this.departments = await ApiDepartmentService.getDepartments() ?? [];
     },
     getRoleTitle(role) {
       return Object.values(this.roles).find(item => item.id === role)?.name || 'Не определена';

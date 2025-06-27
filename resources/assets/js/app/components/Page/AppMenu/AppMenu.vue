@@ -21,7 +21,7 @@
       </ul>
 
       <!-- CRM -->
-      <ul v-if="hasCrmBoards && $store.getters['user/hasPermission']('deal.read')"
+      <ul v-if="hasBoards && $store.getters['user/hasPermission']('deal.read')"
         class="app-menu__navigation-list app-menu__navigation-block mt-4">
         <!-- Сделки -->
         <li class="app-menu__navigation-list-item">
@@ -36,7 +36,7 @@
           <!-- Борды -->
           <div class="navigation-list-item__menu">
             <ul class="app-menu__navigation-list sub-menu">
-              <li v-for="board in crmBoards" :key="board.id" class="sub-menu__item">
+              <li v-for="board in boards" :key="board.id" class="sub-menu__item">
                 <router-link :to="{ name: 'crm-deals', params: { board: board.id } }"
                   class="app-menu__navigation-list-item-button flex p-4">
                   <h5 class="sub-menu__item__button__title">
@@ -365,11 +365,11 @@ export default {
   computed: {
     ...mapGetters('user', ['hasPermission']),
     ...mapGetters({
-      crmBoards: 'crmBoards',
+      boards: 'list/boards',
       nonViewedTasksCount: 'common/nonViewedTasksCount',
     }),
-    hasCrmBoards() {
-      return this.crmBoards.length > 0;
+    hasBoards() {
+      return this.boards.length > 0;
     },
   },
   methods: {

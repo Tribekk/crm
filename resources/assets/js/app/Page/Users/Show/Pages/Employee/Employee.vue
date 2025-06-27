@@ -66,12 +66,12 @@
               />
             </div>
           </div>
-          <div v-if="isAnalyst && curators.length !== 0" class="col-12 col-md-4">
+          <div v-if="isAnalyst && userCurators.length !== 0" class="col-12 col-md-4">
             <div class="form-group">
               <label for="position">Куратор</label>
               <yo-select
                 v-model="user.curatorId"
-                :list="curators"
+                :list="userCurators"
                 option-key="fio"
                 value-key="id"
               />
@@ -135,7 +135,7 @@
 <script>
 
 import YoSelect from "@/js/api/components/YoSelect.vue";
-import {mapMutations} from "vuex";
+import {mapGetters, mapMutations} from "vuex";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import ApiPositionService from "@/js/api/Directories/PositionService";
 import ApiUserService from "@/js/api/UserService";
@@ -154,14 +154,18 @@ export default {
     mask,
   },
   computed: {
-    isEditable() {
-      return this.$store.getters['user/hasPermission'](['user.write'])
-    },
+    ...mapGetters({
+      rawDepartments: 'list/departments',
+      userCurators: 'list/userCurators',
+    }),
     departments() {
       return this.rawDepartments.map(item => ({label: item.title, value: item.id}))
     },
     selectedDepartment() {
       return this.rawDepartments.find(item => item.id === this.user.departmentId)
+    },
+    isEditable() {
+      return this.$store.getters['user/hasPermission'](['user.write'])
     },
     positions() {
       return this.rawPositions.map(item => ({label: item.title, value: item.id}))
@@ -183,9 +187,7 @@ export default {
   data() {
     return {
       originUser: {},
-      rawDepartments: [],
       rawPositions: [],
-      curators: [],
       productionRates: [],
       productionRatesYears: [],
       currentYear: moment(new Date()).year(),
@@ -194,24 +196,17 @@ export default {
   },
   created() {
     this.originUser = {...this.user};
-    this.loadDepartments()
+    this.$store.dispatch('list/loadDepartments')
+    this.$store.dispatch('list/loadUserCurators')
     this.loadPositions()
-    this.loadCurators()
     this.loadProductionRates()
   },
   methods: {
     ...mapMutations({
       setDepartmentId: 'user/setDepartmentId'
     }),
-    loadDepartments() {
-      return ApiDepartmentService.getDepartments().then(list => this.rawDepartments = list)
-    },
     loadPositions() {
       return ApiPositionService.getPositions().then(list => this.rawPositions = list)
-    },
-    loadCurators() {
-      if (!this.user.departmentId) return
-      return ApiUserService.getCuratorUsers().then(list => this.curators = (list ?? []))
     },
     async loadProductionRates() {
       this.productionRates = await ApiUserService.getUserProductionRates(this.user.id) ?? []
@@ -230,7 +225,7 @@ export default {
     async setLeader() {
       this.$loader.show()
       await ApiDepartmentService.setDepartmentLeader(this.user.departmentId, this.user.id)
-      await this.loadDepartments();
+      await this.$store.dispatch('list/loadDepartments', true)
       this.$loader.hide()
     },
     async addYear() {

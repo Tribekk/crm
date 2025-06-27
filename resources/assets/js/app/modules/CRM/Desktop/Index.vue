@@ -14,7 +14,6 @@
           <span class="border-r pr-3 mr-2">
             <user-multi-select
               v-model="filter.managers"
-              :options="userMultiSelectOptions"
               :disabled="loading"
               @input="filterChange"
             />
@@ -102,11 +101,9 @@ export default {
       },
       loading: false,
       autoLoad: true,
-      userMultiSelectOptions: [],
     }
   },
   async mounted() {
-    this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment();
     this.filter = objectStorage('crm.desktop.filter', this.filter)
     this.autoLoad = true
     await this.refresh()

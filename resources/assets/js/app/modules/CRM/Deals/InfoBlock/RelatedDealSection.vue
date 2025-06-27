@@ -63,11 +63,6 @@ export default {
     humanPriceStringFilter,
     dateFormat,
   },
-  data() {
-    return {
-      states: [],
-    }
-  },
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
@@ -94,13 +89,6 @@ export default {
     ...mapActions({
       loadDealRelated: 'deal/loadDealRelated',
     }),
-    async loadBoards() {
-      await CrmService.getBoardsVerbose().then((response) => {
-        response.forEach(board => {
-          this.states = this.states.concat(board.states);
-        });
-      });
-    },
     moreTextFilter(v) {
       return moreTextFilter(v, 100);
     },

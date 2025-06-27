@@ -94,8 +94,6 @@ export default {
     return {
       smartFilter: {},
       taskFilter: {},
-      assignableUsers: [],
-      curatorsUsers: [],
       columns: [
         {label: 'Текст задачи', value: 'message', map: task => this.moreTextFilter(task.message)},
         {label: 'Автор', value: 'author', map: task => task.author.fio},
@@ -208,7 +206,14 @@ export default {
       isTaskNonViewed: 'common/isTaskNonViewed',
       typesForSelect: 'tasks/typesForSelect',
       isTaskListLoading: 'tasks/isTaskListLoading',
+      userEmployees: 'list/userEmployees',
+      userCurators: 'list/userCurators',
     }),
+    assignableUsers() {
+      return this.userEmployees.map(state => {
+        return {label: state.fio, value: state.id};
+      })
+    },
     isEmpty() {
       return this.tasks.length === 0;
     },
@@ -275,7 +280,9 @@ export default {
           label: 'Куратор',
           value: 'curator',
           type: 'multiselect',
-          options: this.curatorsUsers,
+          options: this.userCurators.map(state => {
+            return {label: state.fio, value: state.id};
+          }),
         },
         createdAt: {
           label: 'Дата создания',
@@ -301,7 +308,8 @@ export default {
     },
   },
   async mounted() {
-    await this.loadUsers()
+    this.$store.dispatch('list/loadUserEmployees')
+    this.$store.dispatch('list/loadUserCurators')
     this.filterSetByQuery();
     this.fillItemsPerPage(integerStorage('crm.tasks.perPage', this.pagination.itemsPerPage))
     this.fillPage(integerStorage('crm.tasks.page', this.pagination.page))
@@ -326,14 +334,6 @@ export default {
     },
     moreTextFilter(v) {
       return moreTextFilter(v, 50);
-    },
-    async loadUsers() {
-      this.assignableUsers = (await ApiUserService.getEmployees()).map(state => {
-        return {label: state.fio, value: state.id};
-      });
-      this.curatorsUsers = (await ApiUserService.getCuratorUsers()).map(state => {
-        return {label: state.fio, value: state.id};
-      });
     },
     columnsChange(value) {
       this.columns = Object.values(value).filter(item => !!this.availableColumns[item.value].map).map(item => {

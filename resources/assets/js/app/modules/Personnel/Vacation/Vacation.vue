@@ -97,6 +97,7 @@ import Vue from "vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {integerStorage, remember} from "@/js/api/utils/storage";
 import ApiPositionService from "@/js/api/Directories/PositionService";
+import {mapGetters} from "vuex";
 
 export default {
   name: "Vacation",
@@ -110,7 +111,6 @@ export default {
       departments: [],
       position: null,
       positions: [],
-      employees: [],
       months: Object.values(MonthsEnum),
       years: [2025, 2026, 2027],
       productionCalendar: [],
@@ -119,6 +119,9 @@ export default {
     };
   },
   computed: {
+    ...mapGetters({
+      userGroupByDepartment: 'list/userGroupByDepartment',
+    }),
     title() {
       return `${this.months[this.month - 1]} ${this.year}`;
     },
@@ -142,15 +145,13 @@ export default {
         .map(day => day.date);
     },
     filteredEmployees() {
-      if (!this.department && !this.position) return this.employees
-      return this.employees
-        .map(department => {
-          return {
-            department: department.department,
-            users: department.users.filter(user => !this.position || user.position_id === this.position)
-          }
-        })
-        .filter(item => item.users.length !== 0 && (!this.department || item.department === this.department))
+      if (!this.department && !this.position) return this.userGroupByDepartment
+      return this.userGroupByDepartment.map(department => {
+        return {
+          department: department.department,
+          users: department.users.filter(user => !this.position || user.position_id === this.position)
+        }
+      }).filter(item => item.users.length !== 0 && (!this.department || item.department === this.department))
     },
   },
   created() {
@@ -160,16 +161,15 @@ export default {
     window.onresize = null
   },
   async mounted() {
-    await this.loadEmployees();
+    this.loadEmployees();
     await this.loadPositions();
     await this.loadProductionCalendar();
     await this.loadVacations();
     Vue.nextTick(() => this.setTableHeight())
   },
   methods: {
-    async loadEmployees() {
-      await ApiUserService.getGroupByDepartment().then(list => this.employees = list);
-      this.departments = this.employees.map(item => {
+    loadEmployees() {
+      this.departments = this.userGroupByDepartment.map(item => {
           return { title: item.department, id: item.department }
       });
       this.departments.push({ title: 'Все отделы', id: null })

@@ -102,6 +102,7 @@ import ContextMenu from "@app/components/_ui/ContextMenu";
 import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import ApiListService from "@/js/api/List/ListService";
 import ApiPositionService from "@/js/api/Directories/PositionService";
+import {mapGetters} from "vuex";
 
 export default {
   name: "TimeSheet",
@@ -115,7 +116,6 @@ export default {
       departments: [],
       position: null,
       positions: [],
-      employees: [],
       months: Object.values(MonthsEnum),
       years: [2025, 2026, 2027],
       productionCalendar: [],
@@ -125,6 +125,9 @@ export default {
     };
   },
   computed: {
+    ...mapGetters({
+      userGroupByDepartment: 'list/userGroupByDepartment',
+    }),
     title() {
       return `${this.months[this.month - 1]} ${this.year}`;
     },
@@ -147,15 +150,13 @@ export default {
       return this.productionCalendar.filter(day => (day.type === 'SHORT' && day.type === 'WORKING')).map(day => day.date);
     },
     filteredEmployees() {
-      if (!this.department && !this.position) return this.employees
-      return this.employees
-      .map(department => {
+      if (!this.department && !this.position) return this.userGroupByDepartment
+      return this.userGroupByDepartment.map(department => {
         return {
           department: department.department,
           users: department.users.filter(user => !this.position || user.position_id === this.position)
         }
-      })
-      .filter(item => item.users.length !== 0 && (!this.department || item.department === this.department))
+      }).filter(item => item.users.length !== 0 && (!this.department || item.department === this.department))
     },
   },
   created() {
@@ -166,7 +167,7 @@ export default {
   },
   async mounted() {
     this.loadLists();
-    await this.loadEmployees();
+    this.loadEmployees();
     await this.loadPositions();
     await this.loadProductionCalendar();
     await this.loadTimeSheet();
@@ -176,9 +177,8 @@ export default {
     loadLists() {
       ApiListService.timeSheetType().then(list => this.types = list)
     },
-    async loadEmployees() {
-      await ApiUserService.getGroupByDepartment().then(list => this.employees = list);
-      this.departments = this.employees.map(item => {
+    loadEmployees() {
+      this.departments = this.userGroupByDepartment.map(item => {
         return {title: item.department, id: item.department}
       });
       this.departments.push({title: 'Все', id: null})

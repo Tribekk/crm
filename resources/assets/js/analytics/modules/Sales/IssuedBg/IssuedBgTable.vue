@@ -2,84 +2,87 @@
   <div id="tableAnalytics" class="table-analytics mt-4">
     <table class="table">
       <thead>
-      <tr>
-        <th rowspan="3"></th>
-        <th class="bg-second-0" colspan="4">Все заявки</th>
-        <th class="bg-third-2" colspan="4">Была оплата</th>
-        <th class="bg-second-0" colspan="4">Вернувшийся</th>
-        <th class="bg-third-2" colspan="4">Новые клиенты</th>
-        <th class="bg-second-0" colspan="10">Продукты</th>
-        <th class="bg-third-2" colspan="10">Источник</th>
-        <th class="bg-second-0" colspan="10">Диапазон продукта</th>
-      </tr>
-      <tr>
-        <th class="bg-second-1" rowspan="2">Кол-во</th>
-        <th class="bg-second-1" rowspan="2">Сумма БГ</th>
-        <th class="bg-second-1" rowspan="2">Сумма кредита</th>
-        <th class="bg-second-1" rowspan="2">Бюджет</th>
-        <th class="bg-third-1" rowspan="2">Кол-во</th>
-        <th class="bg-third-1" rowspan="2">Сумма БГ</th>
-        <th class="bg-third-1" rowspan="2">Сумма кредита</th>
-        <th class="bg-third-1" rowspan="2">Бюджет</th>
-        <th class="bg-second-1" rowspan="2">Кол-во</th>
-        <th class="bg-second-1" rowspan="2">Сумма БГ</th>
-        <th class="bg-second-1" rowspan="2">Сумма кредита</th>
-        <th class="bg-second-1" rowspan="2">Бюджет</th>
-        <th class="bg-third-1" rowspan="2">Кол-во</th>
-        <th class="bg-third-1" rowspan="2">Сумма БГ</th>
-        <th class="bg-third-1" rowspan="2">Сумма кредита</th>
-        <th class="bg-third-1" rowspan="2">Бюджет</th>
-        <th class="bg-second-1" colspan="2">44 ФЗ / 615 ФЗ</th>
-        <th class="bg-second-1" colspan="2">223 ФЗ</th>
-        <th class="bg-second-1" colspan="2">КБГ</th>
-        <th class="bg-second-1" colspan="2">Кредит</th>
-        <th class="bg-second-1" colspan="2">ТЗ</th>
-        <th class="bg-third-1" colspan="2">Агенты</th>
-        <th class="bg-third-1" colspan="2">Рекомендация</th>
-        <th class="bg-third-1" colspan="2">Холодный обзвон</th>
-        <th class="bg-third-1" colspan="2">Прямой</th>
-        <th class="bg-third-1" colspan="2">Вход</th>
-        <th class="bg-second-1" colspan="2">до 1 млн. руб</th>
-        <th class="bg-second-1" colspan="2">от 1 до 10 млн. руб</th>
-        <th class="bg-second-1" colspan="2">от 10 до 30 млн. руб</th>
-        <th class="bg-second-1" colspan="2">от 30 до 50 млн. руб</th>
-        <th class="bg-second-1" colspan="2">более 50 млн. руб</th>
-      </tr>
-      <tr>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Бюджет</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Бюджет</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Бюджет</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Бюджет</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Бюджет</th>
-        <th class="bg-third-1">Кол-во</th>
-        <th class="bg-third-1">Бюджет</th>
-        <th class="bg-third-1">Кол-во</th>
-        <th class="bg-third-1">Бюджет</th>
-        <th class="bg-third-1">Кол-во</th>
-        <th class="bg-third-1">Бюджет</th>
-        <th class="bg-third-1">Кол-во</th>
-        <th class="bg-third-1">Бюджет</th>
-        <th class="bg-third-1">Кол-во</th>
-        <th class="bg-third-1">Бюджет</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Бюджет</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Бюджет</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Бюджет</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Бюджет</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Бюджет</th>
-      </tr>
+<tr>
+  <th rowspan="3"></th>
+  <th class="color-orange-50" colspan="4">Все заявки</th>
+  <th class="color-green-50" colspan="4">Была оплата</th>
+  <th class="color-orange-50" colspan="4">Вернувшийся</th>
+  <th class="color-green-50" colspan="4">Новые клиенты</th>
+  <th class="color-orange-50" colspan="10">Продукты</th>
+  <th class="color-green-50" colspan="12">Источник</th>
+  <th class="color-orange-50" colspan="10">Диапазон продукта</th>
+</tr>
+<tr>
+  <th class="color-orange-20" rowspan="2">Кол-во</th>
+  <th class="color-orange-20" rowspan="2">Сумма БГ</th>
+  <th class="color-orange-20" rowspan="2">Сумма кредита</th>
+  <th class="color-orange-20" rowspan="2">Бюджет</th>
+  <th class="color-green-20" rowspan="2">Кол-во</th>
+  <th class="color-green-20" rowspan="2">Сумма БГ</th>
+  <th class="color-green-20" rowspan="2">Сумма кредита</th>
+  <th class="color-green-20" rowspan="2">Бюджет</th>
+  <th class="color-orange-20" rowspan="2">Кол-во</th>
+  <th class="color-orange-20" rowspan="2">Сумма БГ</th>
+  <th class="color-orange-20" rowspan="2">Сумма кредита</th>
+  <th class="color-orange-20" rowspan="2">Бюджет</th>
+  <th class="color-green-20" rowspan="2">Кол-во</th>
+  <th class="color-green-20" rowspan="2">Сумма БГ</th>
+  <th class="color-green-20" rowspan="2">Сумма кредита</th>
+  <th class="color-green-20" rowspan="2">Бюджет</th>
+  <th class="color-orange-20" colspan="2">44 ФЗ / 615 ФЗ</th>
+  <th class="color-orange-20" colspan="2">223 ФЗ</th>
+  <th class="color-orange-20" colspan="2">КБГ</th>
+  <th class="color-orange-20" colspan="2">Кредит</th>
+  <th class="color-orange-20" colspan="2">ТЗ</th>
+  <th class="color-green-20" colspan="2">Агенты</th>
+  <th class="color-green-20" colspan="2">Рекомендация</th>
+  <th class="color-green-20" colspan="2">Холодный обзвон</th>
+  <th class="color-green-20" colspan="2">Прямой</th>
+  <th class="color-green-20" colspan="2">Вход</th>
+  <th class="color-green-20" colspan="2">ТС</th>
+  <th class="color-orange-20" colspan="2">до 1 млн. руб</th>
+  <th class="color-orange-20" colspan="2">от 1 до 10 млн. руб</th>
+  <th class="color-orange-20" colspan="2">от 10 до 30 млн. руб</th>
+  <th class="color-orange-20" colspan="2">от 30 до 50 млн. руб</th>
+  <th class="color-orange-20" colspan="2">более 50 млн. руб</th>
+</tr>
+<tr>
+  <th class="color-orange-20">Кол-во</th>
+  <th class="color-orange-20">Бюджет</th>
+  <th class="color-orange-20">Кол-во</th>
+  <th class="color-orange-20">Бюджет</th>
+  <th class="color-orange-20">Кол-во</th>
+  <th class="color-orange-20">Бюджет</th>
+  <th class="color-orange-20">Кол-во</th>
+  <th class="color-orange-20">Бюджет</th>
+  <th class="color-orange-20">Кол-во</th>
+  <th class="color-orange-20">Бюджет</th>
+  <th class="color-green-20">Кол-во</th>
+  <th class="color-green-20">Бюджет</th>
+  <th class="color-green-20">Кол-во</th>
+  <th class="color-green-20">Бюджет</th>
+  <th class="color-green-20">Кол-во</th>
+  <th class="color-green-20">Бюджет</th>
+  <th class="color-green-20">Кол-во</th>
+  <th class="color-green-20">Бюджет</th>
+  <th class="color-green-20">Кол-во</th>
+  <th class="color-green-20">Бюджет</th>
+  <th class="color-green-20">Кол-во</th>
+  <th class="color-green-20">Бюджет</th>
+  <th class="color-orange-20">Кол-во</th>
+  <th class="color-orange-20">Бюджет</th>
+  <th class="color-orange-20">Кол-во</th>
+  <th class="color-orange-20">Бюджет</th>
+  <th class="color-orange-20">Кол-во</th>
+  <th class="color-orange-20">Бюджет</th>
+  <th class="color-orange-20">Кол-во</th>
+  <th class="color-orange-20">Бюджет</th>
+  <th class="color-orange-20">Кол-во</th>
+  <th class="color-orange-20">Бюджет</th>
+</tr>
       </thead>
       <tbody>
-      <tr class="total-0 cursor-pointer">
+      <tr class="bg-green-row cursor-pointer">
         <td>ВСЕГО ПО КОМПАНИИ:</td>
         <!-- Все заявки -->
         <td>
@@ -230,7 +233,7 @@
         <td>{{ data.deals_more_than_50_m_budget_company | priceFilter }}</td>
       </tr>
       <template v-for="(department, i) in data.items">
-        <tr :key="i" class="total-1 cursor-pointer">
+         <tr :key="i" :class="['cursor-pointer', i % 2 === 0 ? 'bg-orange-row' : 'bg-blue-row']">
           <td>
             <div class="flex items-center gap-2">
               <i v-if="isShow(department)" class="pi pi-minus-circle cursor-pointer no-print"
@@ -596,6 +599,7 @@
           </td>
           <td>{{ manager.deals_cold_deal_budget_company | priceFilter }}</td>
           <!-- Прямой -->
+
           <td>
             <a
               target="_blank"
@@ -678,7 +682,6 @@
     </table>
   </div>
 </template>
-
 <script>
 import {numberFilter, priceFilter} from "@/js/api/filters/filters";
 import {DealClientType, DealProductType, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
@@ -752,6 +755,40 @@ export default {
 @media print {
   @page {
     size: landscape
+  }
+}
+.table-analytics td {
+  font-weight: 600;
+  text-align: center;     
+  padding: 8px; 
+}
+
+.table-analytics th {
+  font-weight: normal;    
+  text-align: center;     
+  padding: 8px; 
+  text-transform: none;
+}
+.table-analytics {
+  .table {
+    tr {
+      &.interactive {
+        cursor: pointer;
+        background-color: rgb(var(--color-blue-row) / 0.5);
+
+        &:hover {
+          background-color: rgb(var(--color-primary) / .5);
+        }
+
+        &.even {
+          background-color: rgb(var(--color-orange-row) / 0.5);
+
+          &:hover {
+            background-color: rgb(var(--color-primary) / .5);
+          }
+        }
+      }
+    }
   }
 }
 </style>

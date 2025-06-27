@@ -109,7 +109,7 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
             DealIssuedChannel::VELES_TENDER => 'Велес Тендер',
             DealIssuedChannel::VLADBIZNESBANK => 'ВЛАДБИЗНЕСБАНК',
             DealIssuedChannel::VNESHFINBANK => 'ВНЕШФИНБАНК',
-            DealIssuedChannel::GPB => 'Тендерлэнд (ТЛ-ФИН)',
+            DealIssuedChannel::GPB => 'ГПБ (ТЛ_ФИН)',
             DealIssuedChannel::GOSOBLAKO => 'ГОСОБЛАКО',
             DealIssuedChannel::GUDFIN => 'Гудфин',
             DealIssuedChannel::DERZHAVA => 'ДЕРЖАВА',

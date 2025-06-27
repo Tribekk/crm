@@ -380,9 +380,9 @@ export default {
         return {label: item.title, value: item.name};
       });
       this.filter.states = { ...this.filter.states, options }
-      this.filter.statesNot = { ...this.filter.statesNot, options, value: [{label: this.statePaid.title, value: this.statePaid.id}] }
+      this.filter.statesNot = { ...this.filter.statesNot, options }
       this.defaultFilter.states = { ...this.filter.states, options }
-      this.defaultFilter.statesNot = { ...this.filter.statesNot, options, value: [{label: this.statePaid.title, value: this.statePaid.id}] }
+      this.defaultFilter.statesNot = { ...this.filter.statesNot, options }
     },
     async loadEmployees() {
       const response = await ApiUserService.getEmployees()

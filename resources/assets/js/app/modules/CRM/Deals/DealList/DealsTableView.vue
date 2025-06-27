@@ -19,7 +19,7 @@
       <template v-else>
         <!-- Статистика -->
         <div class="text-right text-gray-400">
-          {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.budgetCompany) }}
+          {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.preliminaryBudget) }}
         </div>
         <!-- Таблица -->
         <div class="overflow-x-auto px-2">

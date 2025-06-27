@@ -230,7 +230,7 @@ export default {
       return this.agent.type === PartnerType.ORG.id
     },
     isDuplicate() {
-      if (this.isOrg) {
+      if (this.isOrg && !!(this.agent.entity?.inn ?? null)) {
         return !!this.agents.find(a =>
           (a.entity?.inn) === (this.agent.entity?.inn ?? null)
           && a.id !== this.agent.id

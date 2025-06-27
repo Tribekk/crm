@@ -72,7 +72,7 @@
 
     <!-- Подвал -->
     <div
-      v-if="isModified && !readonly && !isDuplicate"
+      v-if="isModified && !readonly && !duplicate"
       class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel justify-end"
     >
       <yo-button
@@ -86,8 +86,14 @@
         @click="cancel"
       />
     </div>
-    <div v-else-if="isDuplicate" class="text-left p-4 bg-warning fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
+    <div v-else-if="duplicate" class="text-left p-4 bg-warning fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
       <div>Такой агент уже существует</div>
+      <router-link
+        :to="{name: 'agent', params: {id: duplicate.id}}"
+        class="btn-sm bg-white text-black"
+      >
+        Перейти к агенту
+      </router-link>
     </div>
   </div>
 </template>
@@ -180,14 +186,14 @@ export default {
     readonly() {
       return !this.$store.getters['user/hasPermission']('agent.write')
     },
-    isDuplicate() {
-      if (this.isOrg) {
-        return !!this.agents.find(a =>
+    duplicate() {
+      if (this.isOrg && !!(this.agent.entity?.inn ?? null)) {
+        return this.agents.find(a =>
           (a.entity?.inn) === (this.agent.entity?.inn ?? null)
           && a.id !== this.agent.id
         )
       }
-      return !!this.agents.find(a =>
+      return this.agents.find(a =>
         a.last_name === this.agent.last_name
         && a.first_name === this.agent.first_name
         && a.id !== this.agent.id

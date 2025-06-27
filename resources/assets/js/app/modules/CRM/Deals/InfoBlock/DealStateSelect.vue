@@ -1,37 +1,43 @@
 <template>
   <div>
-    <div v-if="disable" class="filter-button filter-tag btn btn-sm mt-2">
-      {{ state ? state.title : '-' }}
+    <div
+      v-if="disable"
+      class="filter-button filter-tag btn btn-sm mt-2"
+      :style="{ backgroundColor: state?.color || '#e0e0e0' }"
+    >
+      {{ state?.title || '—' }}
     </div>
     <v-dropdown v-else ref="dropdown">
-      <div class="filter-button filter-tag btn btn-sm mt-2">
-        {{ state ? state.title : '-' }}
-        <i class="pi pi-angle-down ml-2"/>
+      <div
+        class="filter-button filter-tag btn btn-sm mt-2"
+        :style="{ backgroundColor: state?.color || '#e0e0e0' }"
+      >
+        {{ state?.title || '—' }}
+        <i class="pi pi-angle-down ml-2" />
       </div>
       <template #popper>
         <div class="dropdown-menu">
           <div class="dropdown-content">
             <template v-if="!selectedBoard">
-              <div v-for="item in boards">
-                <button class="btn btn-sm mb-2" @click="selectBoard(item)">{{ item.title }}</button>
+              <div v-for="item in boards" :key="item.id">
+                <button class="btn btn-sm mb-2" @click="selectBoard(item)">
+                  {{ item.title }}
+                </button>
               </div>
             </template>
             <template v-else>
-              <div v-for="item in selectedBoard.states">
+              <div v-for="item in selectedBoard.states" :key="item.id">
                 <button
-                    :style="{'background-color':item.color}"
-                    class="btn btn-sm mb-2"
-                    @click="selectState(item)"
+                  :style="{ backgroundColor: item.color, color: '#fff' }"
+                  class="btn btn-sm mb-2"
+                  @click="selectState(item)"
                 >
                   {{ item.title }}
                 </button>
               </div>
               <div class="text-right">
-                <button
-                    class="btn btn-sm mb-2"
-                    @click="selectedBoard = null"
-                >
-                  <i class="pi pi-arrow-left mr-2"/>
+                <button class="btn btn-sm mb-2" @click="selectedBoard = null">
+                  <i class="pi pi-arrow-left mr-2" />
                   Назад
                 </button>
               </div>
@@ -43,12 +49,8 @@
   </div>
 </template>
 <script>
-
-import YoDatePicker from "@app/components/_ui/YoDatePicker/DatePickerFacade.vue";
-
 export default {
   name: "DealStateSelect",
-  components: {YoDatePicker},
   props: {
     value: {
       type: Object,
@@ -67,46 +69,61 @@ export default {
     return {
       state: null,
       selectedBoard: null,
-    }
+    };
   },
   mounted() {
     this.setState();
   },
   methods: {
     setState() {
-      this.state = null;
-      Object.values(this.boards).forEach((board) => {
-        const state = board.states.find(s => s.id === this.value.id);
-        if (state) {
-          this.state = {...state};
+      // Если value сразу содержит title и color — используем их
+      if (this.value?.title && this.value?.color) {
+        this.state = { ...this.value };
+        return;
+      }
+
+      // Иначе ищем в boards по id
+      for (const board of this.boards) {
+        const found = board.states.find((s) => s.id === this.value?.id);
+        if (found) {
+          this.state = { ...found };
+          return;
         }
-      });
+      }
+
+      // Если ничего не найдено
+      this.state = null;
     },
     selectBoard(board) {
-      this.selectedBoard = {...board};
+      this.selectedBoard = { ...board };
     },
     selectState(state) {
-      this.$emit('change', {
+      this.$emit("change", {
         board: this.selectedBoard,
-        state
+        state,
       });
       this.selectedBoard = null;
-      this.$refs.dropdown.hide()
+      this.$refs.dropdown.hide();
     },
   },
   watch: {
     value: {
       deep: true,
+      immediate: true,
       handler() {
         this.setState();
-      }
+      },
     },
-    boards() {
-      this.setState();
+    boards: {
+      deep: true,
+      handler() {
+        this.setState();
+      },
     },
   },
-}
+};
 </script>
+
 <style lang="scss" scoped>
 
 .btn-blue {

@@ -88,3 +88,68 @@
 .bg-gray {
   background-color: rgb(var(--color-gray-100));
 }
+
+.color-orange {
+  background-color: rgb(var(--color-orange));
+}
+
+.color-orange-50 {
+  --yo-bg-opacity: 0.50;
+  background-color: rgb(var(--color-orange) / var(--yo-bg-opacity));
+}
+
+.color-orange-20 {
+  --yo-bg-opacity: 0.20;
+  background-color: rgb(var(--color-orange) / var(--yo-bg-opacity));
+}
+
+.color-green {
+  background-color: rgb(var(--color-success));
+}
+
+.color-green-50 {
+  --yo-bg-opacity: 0.50;
+  background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
+}
+
+.color-green-20 {
+  --yo-bg-opacity: 0.20;
+  background-color: rgb(var(--color-success) / var(--yo-bg-opacity));
+}
+.bg-primary-80 {
+  --yo-bg-opacity: 0.8;
+  background-color: rgb(var(--color-primary) / var(--yo-bg-opacity));
+  color: rgb(var(--text-primary));
+  border: none;
+
+  &:hover {
+    background-color: rgb(var(--color-primary) / .64);
+  }
+}
+
+.bg-primary-50 {
+  --yo-bg-opacity: 0.5;
+  background-color: rgb(var(--color-primary) / var(--yo-bg-opacity));
+  color: rgb(var(--text-primary));
+  border: none;
+
+  &:hover {
+    background-color: rgb(var(--color-primary) / .4);
+  }
+}
+
+.bg-orange-row {
+  background-color: rgb(var(--color-orange-row));
+} 
+.bg-blue-row{
+background-color: rgb(var(--color-blue-row));
+}
+.bg-orange-row-1 {
+  background-color: rgb(var(--color-orange-row));
+} 
+.bg-blue-row-1{
+background-color: rgb(var(--color-blue-row));
+}
+.bg-green-row {
+  background-color: rgb(var(--color-green-row));
+}

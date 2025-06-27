@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400">ИНН</div>
+      <div class="col-span-1 text-gray-400 flex items-center">ИНН</div>
       <div class="col-span-2">
         <inn-input
           v-model="company.entity.inn"
@@ -9,7 +9,7 @@
           @input="searchCompany(company.entity.inn)"
         />
       </div>
-      <div class="col-span-1 text-gray-400">ОГРН</div>
+      <div class="col-span-1 text-gray-400 flex items-center">ОГРН</div>
       <div class="col-span-2">
         <ogrn-input
           v-model="company.entity.ogrn"
@@ -17,7 +17,7 @@
         />
       </div>
       <template v-if="!isNewCompany">
-        <div class="col-span-1 text-gray-400">Наименование</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
         <div class="col-span-2 relative">
           <yo-input
             v-model="company.entity.shortName"
@@ -36,7 +36,7 @@
         </div>
       </template>
       <template v-else>
-        <div class="col-span-1 text-gray-400">Наименование</div>
+        <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
         <div class="col-span-2 relative">
           <yo-select
             v-if="companies.length > 1"
@@ -64,7 +64,7 @@
           </template>
         </div>
       </template>
-      <div class="col-span-1 text-gray-400">Ответственный</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Ответственный</div>
       <div class="col-span-2">
         <user-select
           v-model="company.responsibleUserId"
@@ -72,7 +72,7 @@
           :disabled="!hasCompany"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Отдел</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Отдел</div>
       <div class="col-span-2">
         <yo-input
           :value="responsibleUserDepartment"
@@ -80,7 +80,7 @@
         />
       </div>
 
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Источник
       </div>
       <div class="col-span-2">
@@ -93,7 +93,7 @@
         />
       </div>
       <template v-if="company.sourceType === DealSourceType.ENTRY.id">
-        <div class="col-span-1 text-gray-400">
+        <div class="col-span-1 text-gray-400 flex items-center">
           Канал источника
         </div>
         <div class="col-span-2">
@@ -107,7 +107,7 @@
         </div>
       </template>
       <template v-if="company.sourceType === DealSourceType.AGENTS.id">
-        <div class="col-span-1 text-gray-400">
+        <div class="col-span-1 text-gray-400 flex items-center">
           Агент
         </div>
         <div class="col-span-2">
@@ -174,7 +174,7 @@
           </div>
         </div>
         <template v-if="agentContactOptions.length > 0">
-          <div class="col-span-1 text-gray-400">
+          <div class="col-span-1 text-gray-400 flex items-center">
             Менеджер агента
           </div>
           <div class="col-span-2">

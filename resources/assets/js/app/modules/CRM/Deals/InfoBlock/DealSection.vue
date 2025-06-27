@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400">Наименование сделки *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Наименование сделки *</div>
       <div class="col-span-2">
         <yo-input
           v-model="deal.title"
@@ -9,11 +9,11 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Дата создания *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Дата создания *</div>
       <div class="col-span-2">
         <span class="text-sm text-gray-400">{{ deal.createdAt | dateTimeFilter }}</span>
       </div>
-      <div class="col-span-1 text-gray-400">Дата оплаты *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Дата оплаты *</div>
       <div class="col-span-2">
         <yo-date-picker
           v-model="deal.paidFor"
@@ -23,11 +23,11 @@
           :disabled="!isEditable || !$store.getters['user/hasPermission']('deal.write.paid_for')"
         />
       </div>
-      <div v-if="!!deal.note" class="col-span-1 text-gray-400">Примечание</div>
+      <div v-if="!!deal.note" class="col-span-1 text-gray-400 flex items-center">Примечание</div>
       <div v-if="!!deal.note" class="col-span-2">
         <span class="text-sm text-gray-400">{{ deal.note }}</span>
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Вид БГ *
       </div>
       <div class="col-span-2">
@@ -39,7 +39,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Тип БГ *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Тип БГ *</div>
       <div class="col-span-2">
         <yo-select
           v-model="deal.productPurpose"
@@ -49,7 +49,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Сумма БГ
         <span v-if="!deal.creditSum"> *</span>
       </div>
@@ -59,7 +59,7 @@
             :disabled="(!!deal.creditSum && !deal.execSum) || !isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Сумма кредита
         <span v-if="!deal.execSum"> *</span>
       </div>
@@ -69,7 +69,7 @@
             :disabled="(!!deal.execSum && !deal.creditSum) || !isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Ссылка на закупку
         <span v-if="!deal.purchaseContractNumber && deal.productType !== DealProductType.KBG.id">*</span>
       </div>
@@ -80,7 +80,7 @@
           :disabled="!!deal.purchaseContractNumber || !isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Номер договора
         <span v-if="!deal.purchaseLink">*</span>
       </div>
@@ -90,21 +90,21 @@
           :disabled="!!deal.purchaseLink || !isEditable"
         />
       </div>
-      <div v-if="!!deal.purchaseNumber" class="col-span-1 text-gray-400">Номер закупки *</div>
+      <div v-if="!!deal.purchaseNumber" class="col-span-1 text-gray-400 flex items-center">Номер закупки *</div>
       <div v-if="!!deal.purchaseNumber" class="col-span-2">
         <yo-input
           v-model="deal.purchaseNumber"
           :disabled="true"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Предмет *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Предмет *</div>
       <div class="col-span-2">
         <yo-input
           v-model="deal.procurementObject"
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Срок продукта *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Срок продукта *</div>
       <div class="col-span-2">
         <yo-date-picker
           v-model="deal.warrantyEndDate"
@@ -117,7 +117,7 @@
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Заказчик
       </div>
-      <div class="col-span-1 text-gray-400">ИНН *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
       <div class="col-span-2">
         <inn-search
           ref="innSearch"
@@ -126,15 +126,15 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">ОГРН *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">ОГРН *</div>
       <div class="col-span-2">
         <ogrn-input v-model="deal.beneficiary.ogrn" :disabled="!isEditable"/>
       </div>
-      <div class="col-span-1 text-gray-400">КПП *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">КПП *</div>
       <div class="col-span-2">
         <kpp-input v-model="deal.beneficiary.kpp" :disabled="!isEditable"/>
       </div>
-      <div class="col-span-1 text-gray-400">Наименование *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Наименование *</div>
       <div class="col-span-2">
         <yo-input v-model="deal.beneficiary.fullName" :disabled="!isEditable"/>
       </div>

@@ -45,6 +45,11 @@
                   <span v-if="!!column.map" v-html="column.map(deal)" />
                 </td>
                 <td>
+                 <div class="deal-state" :style="{ 'background-color': deal.state?.color }">
+                     {{ deal.state?.title }}
+                 </div>
+                </td>
+                <td>
                   <div v-if="taskCount(deal)">
                     <div
                       v-tooltip="taskTooltip(deal)"

@@ -1,41 +1,41 @@
 <template>
   <div id="tableAnalytics" class="table-analytics mt-4">
     <table class="table">
-      <thead>
-      <tr>
-        <th rowspan="3"></th>
-        <th class="bg-second-0" colspan="6">Новые заявки</th>
-        <th class="bg-third-2" colspan="10">Выданные</th>
-      </tr>
-      <tr>
-        <th class="bg-second-1" colspan="2">Всего</th>
-        <th class="bg-second-1" colspan="2">Создано роботом</th>
-        <th class="bg-second-1" colspan="2">Создано менеджером</th>
-        <th class="bg-third-1" colspan="3">Всего</th>
-        <th class="bg-third-1" colspan="4">Первичная выдача</th>
-        <th class="bg-third-1" colspan="3">Повторная выдача</th>
-      </tr>
-      <tr>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Сумма БГ + Сумма Кредита</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Сумма БГ + Сумма Кредита</th>
-        <th class="bg-second-1">Кол-во</th>
-        <th class="bg-second-1">Сумма БГ + Сумма Кредита</th>
-        <th class="bg-third-1">Кол-во</th>
-        <th class="bg-third-1">Сумма БГ + Сумма Кредита</th>
-        <th class="bg-third-1">Сумма бюджета</th>
-        <th class="bg-third-1">Кол-во</th>
-        <th class="bg-third-1">Конверсия</th>
-        <th class="bg-third-1">Сумма БГ + Сумма Кредита</th>
-        <th class="bg-third-1">Сумма бюджета</th>
-        <th class="bg-third-1">Кол-во</th>
-        <th class="bg-third-1">Сумма БГ + Сумма Кредита</th>
-        <th class="bg-third-1">Сумма бюджета</th>
-      </tr>
-      </thead>
+<thead>
+  <tr>
+    <th rowspan="3"></th>
+    <th class="color-orange-50" colspan="6">Новые заявки</th>
+    <th class="color-green-50" colspan="10">Выданные</th>
+  </tr>
+  <tr>
+    <th class="color-orange-20" colspan="2">Всего</th>
+    <th class="color-orange-20" colspan="2">Создано роботом</th>
+    <th class="color-orange-20" colspan="2">Создано менеджером</th>
+    <th class="color-green-20" colspan="3">Всего</th>
+    <th class="color-green-20" colspan="4">Первичная выдача</th>
+    <th class="color-green-20" colspan="3">Повторная выдача</th>
+  </tr>
+  <tr>
+    <th class="color-orange-20">Кол-во</th>
+    <th class="color-orange-20">Сумма БГ + Сумма Кредита</th>
+    <th class="color-orange-20">Кол-во</th>
+    <th class="color-orange-20">Сумма БГ + Сумма Кредита</th>
+    <th class="color-orange-20">Кол-во</th>
+    <th class="color-orange-20">Сумма БГ + Сумма Кредита</th>
+    <th class="color-green-20">Кол-во</th>
+    <th class="color-green-20">Сумма БГ + Сумма Кредита</th>
+    <th class="color-green-20">Сумма бюджета</th>
+    <th class="color-green-20">Кол-во</th>
+    <th class="color-green-20">Конверсия</th>
+    <th class="color-green-20">Сумма БГ + Сумма Кредита</th>
+    <th class="color-green-20">Сумма бюджета</th>
+    <th class="color-green-20">Кол-во</th>
+    <th class="color-green-20">Сумма БГ + Сумма Кредита</th>
+    <th class="color-green-20">Сумма бюджета</th>
+  </tr>
+</thead>
       <tbody>
-      <tr class="total-0 cursor-pointer">
+      <tr class="bg-green-row cursor-pointer">
         <td>ВСЕГО ПО КОМПАНИИ:</td>
         <!-- Всего -->
         <td>
@@ -91,7 +91,7 @@
         <td>{{ data.deals_paid_payment_performed_budget_company | priceFilter }}</td>
       </tr>
       <template v-for="(department, i) in data.items">
-        <tr :key="i" class="total-1 cursor-pointer">
+         <tr :key="i" :class="['cursor-pointer', i % 2 === 0 ? 'bg-orange-row' : 'bg-blue-row']">
           <td>
             <div class="flex items-center gap-2">
               <i v-if="isShow(department)" class="pi pi-minus-circle cursor-pointer no-print"
@@ -159,7 +159,11 @@
         <tr
           v-for="(manager, j) in department.items"
           v-show="isShow(department)"
-          :class="{'even': (j % 2 === 0)}"
+          
+            :class="{
+    'bg-orange-row-1': j % 2 === 0,  
+    'bg-blue-row-1': j % 2 !== 0      
+  }"
           class="interactive"
         >
           <td>{{ manager.title ?? 'Не указан' }}</td>
@@ -301,6 +305,40 @@ export default {
 @media print {
   @page {
     size: landscape
+  }
+}
+.table-analytics td {
+  font-weight: 600;
+  text-align: center;     
+  padding: 8px; 
+}
+
+.table-analytics th {
+  font-weight: normal;    
+  text-align: center;     
+  padding: 8px; 
+  text-transform: none;
+}
+.table-analytics {
+  .table {
+    tr {
+      &.interactive {
+        cursor: pointer;
+        background-color: rgb(var(--color-blue-row) / 0.5);
+
+        &:hover {
+          background-color: rgb(var(--color-primary) / .5);
+        }
+
+        &.even {
+          background-color: rgb(var(--color-orange-row) / 0.5);
+
+          &:hover {
+            background-color: rgb(var(--color-primary) / .5);
+          }
+        }
+      }
+    }
   }
 }
 </style>

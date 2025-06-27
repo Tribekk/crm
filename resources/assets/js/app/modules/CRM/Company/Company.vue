@@ -1,39 +1,28 @@
 <template>
-  <div class="h-full">
-    <modal
-      ref="companyModal"
-      :clickOutside="false"
-      :scrollable="false"
-      position="right"
-      size="full"
-      @hide="onHideCompany"
-    >
-      <template v-slot:body>
-        <div v-if="shouldDisplayCompany" class="layout">
-          <button
-            @click.prevent="hide"
-            v-tooltip="'Закрыть окно'"
-            class="hide-button"
-          >
-            <i class="pi pi-times" />
-          </button>
+  <div class="deal-page">
+    <div class="layout">
+      <button
+        @click.prevent="$router.back()"
+        v-tooltip="'Закрыть окно'"
+        class="hide-button"
+      >
+        <i class="pi pi-times"/>
+      </button>
 
-          <!-- Левая часть -->
-          <div class="left-modal-section">
-            <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
-              <company-card />
+        <!-- Левая часть -->
+        <div class="left-modal-section">
+          <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
+            <company-card />
             </ui-widget-card>
-          </div>
+         </div>
 
-          <!-- Правая часть -->
-          <div class="right-modal-section">
-            <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
-              <right-block />
-            </ui-widget-card>
-          </div>
-        </div>
-      </template>
-    </modal>
+         <!-- Правая часть -->
+         <div class="right-modal-section">
+           <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
+             <right-block />
+           </ui-widget-card>
+         </div>
+    </div>
   </div>
 </template>
 

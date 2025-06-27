@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400">ИНН *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
       <div class="col-span-2">
         <inn-input
             v-model="deal.company.entity.inn"
@@ -9,28 +9,28 @@
             :disabled="true"
         />
       </div>
-      <div class="col-span-1 text-gray-400">ОГРН *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">ОГРН *</div>
       <div class="col-span-2">
         <ogrn-input
             v-model="deal.company.entity.ogrn"
             disabled
         />
       </div>
-      <div class="col-span-1 text-gray-400">Полное наименование *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Полное наименование *</div>
       <div class="col-span-2 relative">
         <yo-input
             v-model="deal.company.entity.fullName"
             :disabled="true"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Адрес регистрации *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Адрес регистрации *</div>
       <div class="col-span-2 relative">
         <yo-input
             v-model="deal.company.entity.address"
             :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Дата регистрации *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Дата регистрации *</div>
       <div class="col-span-2">
         <yo-date-picker
             v-model="deal.company.entity.registrationDate"
@@ -40,7 +40,7 @@
             :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Раб. тел *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Раб. тел *</div>
       <div class="col-span-2">
         <phone-input
             v-model="deal.company.entity.contactPhone"
@@ -48,7 +48,7 @@
             :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Email *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Email *</div>
       <div class="col-span-2">
         <yo-input
             v-model="deal.company.entity.contactEmail"

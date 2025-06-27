@@ -33,7 +33,7 @@
         />
       </div>
 
-      <div class="col-span-1 text-gray-400 flex items-center">Корреспондентский счет *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Корр счет *</div>
       <div class="col-span-2">
         <yo-input
           v-model="contact.entity.bank_correspondent_account"

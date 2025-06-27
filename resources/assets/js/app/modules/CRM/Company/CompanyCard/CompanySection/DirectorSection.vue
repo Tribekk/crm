@@ -4,7 +4,7 @@
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Директор
       </div>
-      <div class="col-span-1 text-gray-400">Фамилия *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Фамилия *</div>
       <div class="col-span-2">
         <yo-input
           v-model="company.entity.director.lastName"
@@ -12,28 +12,28 @@
           @input="fioChange(company.entity.director.lastName)"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Имя *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Имя *</div>
       <div class="col-span-2">
         <yo-input
           v-model="company.entity.director.firstName"
           placeholder="Имя"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Отчество *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Отчество *</div>
       <div class="col-span-2">
         <yo-input
           v-model="company.entity.director.middleName"
           placeholder="Отчество"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Должность *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Должность *</div>
       <div class="col-span-2">
         <yo-input
           v-model="company.entity.director.position"
           placeholder="Должность"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Документ, подтверждающий полномочия</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Документ, подтверждающий полномочия</div>
       <div class="col-span-2">
         <yo-input
           v-model="company.entity.director.powerDocument"

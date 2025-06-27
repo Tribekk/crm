@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400">ИНН *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
       <div class="col-span-2">
         <inn-search
           ref="innSearch"
@@ -10,7 +10,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Наименование компании *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Наименование компании *</div>
       <div class="col-span-2">
         <yo-select
           v-if="companies.length > 1"
@@ -41,7 +41,7 @@
           </div>
         </template>
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Сумма БГ
         <span v-if="!deal.creditSum"> *</span>
       </div>
@@ -51,7 +51,7 @@
           :disabled="(!!deal.creditSum && !deal.execSum) || !isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Сумма кредита
         <span v-if="!deal.execSum"> *</span>
       </div>
@@ -61,7 +61,7 @@
           :disabled="(!!deal.execSum && !deal.creditSum) || !isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Планируемая дата *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Планируемая дата *</div>
       <div class="col-span-2">
         <yo-date-picker
           v-model="deal.plannedDate"
@@ -72,14 +72,14 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Предварительный бюджет *</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Предвар бюджет *</div>
       <div class="col-span-2">
         <yo-currency-input
           v-model="deal.preliminaryBudget"
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Источник *
       </div>
       <div class="col-span-2">
@@ -92,7 +92,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400">
+      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400 flex items-center">
         Канал источника
       </div>
       <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-2">
@@ -104,7 +104,7 @@
           placeholder="Канал источника"
         />
       </div>
-      <div v-if="deal.sourceType === DealSourceType.AGENTS.id" class="col-span-1 text-gray-400">
+      <div v-if="deal.sourceType === DealSourceType.AGENTS.id" class="col-span-1 text-gray-400 flex items-center">
         Агент
       </div>
       <div v-if="deal.sourceType === DealSourceType.AGENTS.id" class="col-span-2">

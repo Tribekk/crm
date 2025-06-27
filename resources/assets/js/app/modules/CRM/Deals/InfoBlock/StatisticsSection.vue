@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400">
+      <div class=" flex items-center">
         Ответственный *
       </div>
       <div class="col-span-2">
@@ -17,7 +17,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Отдел *
       </div>
       <div class="col-span-2">
@@ -31,7 +31,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Менеджер
       </div>
       <div class="col-span-2">
@@ -47,7 +47,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Тип клиента *
       </div>
       <div class="col-span-2">
@@ -59,7 +59,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Банк/портал выдачи
       </div>
       <div class="col-span-2">
@@ -71,7 +71,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         ЛК выдачи
       </div>
       <div class="col-span-2">
@@ -83,7 +83,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
+      <div class="col-span-1 text-gray-400 flex items-center">
         Была в отделе аналитики
       </div>
       <div class="col-span-2">
@@ -92,7 +92,7 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">Причина отказа</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Причина отказа</div>
       <div class="col-span-2">
         <yo-input
           v-model="deal.refusalReason"
@@ -114,7 +114,7 @@
           class="col-span-3 grid grid-cols-3 gap-2"
         >
           <hr v-if="i !== 0" class="col-span-3 my-3">
-          <div class="col-span-1 text-gray-400">Агент</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Агент</div>
           <div class="col-span-2">
             <yo-select
               v-model="agent.agent_id"
@@ -126,14 +126,14 @@
               :disabled="!isEditable"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Комиссия</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Комиссия</div>
           <div class="col-span-2">
             <yo-currency-input
               v-model="agent.commission"
               :disabled="!isEditable"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Статус оплаты</div>
+          <div class="col-span-1 text-gray-400 flex items-center">Статус оплаты</div>
           <div class="col-span-2">
             <yo-select
               v-model="agent.payment_status"
@@ -144,7 +144,7 @@
             />
           </div>
         </div>
-        <div class="col-span-1 text-gray-400"></div>
+        <div class="col-span-1 text-gray-400 flex items-center"></div>
         <div class="col-span-2 text-right">
           <template v-if="isEditable">
             <span v-if="!agent.removable" v-tooltip="{content:'Удалить агента из сделки'}">
@@ -212,7 +212,7 @@
           :disabled="true"
         />
       </div>
-      <div class="col-span-2 text-gray-400">Дата оплаты ананаса</div>
+      <div class="col-span-2 text-gray-400 flex items-center">Дата оплаты ананаса</div>
       <div class="col-span-2">
         <yo-date-picker
           v-model="deal.commission.budgetPaidFor"
@@ -227,19 +227,19 @@
       <div class="text-xl text-gray-400 col-span-3">
         Статистика
       </div>
-      <div class="col-span-2 text-gray-400">В работе, дн.</div>
+      <div class="col-span-2 text-gray-400 flex items-center">В работе, дн.</div>
       <div class="col-span-2">
         {{ dealStatistics.dayInWork }}
       </div>
-      <div class="col-span-2 text-gray-400">Кол-во примечаний</div>
+      <div class="col-span-2 text-gray-400 flex items-center">Кол-во примечаний</div>
       <div class="col-span-2">
         {{ dealStatistics.numberOfNotes }}
       </div>
-      <div class="col-span-2 text-gray-400">Время работы аналитика</div>
+      <div class="col-span-2 text-gray-400 flex items-center">Время работы аналитика</div>
       <div class="col-span-2">
         {{ dealStatistics.timeSpent }}
       </div>
-      <div class="col-span-2 text-gray-400">Учтённое время работы</div>
+      <div class="col-span-2 text-gray-400 flex items-center">Учтённое время работы</div>
       <div class="col-span-2">
         {{ dealStatistics.countedTimeSpent }}
       </div>

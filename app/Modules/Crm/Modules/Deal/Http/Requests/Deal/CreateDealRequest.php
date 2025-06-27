@@ -11,7 +11,6 @@ use App\Http\Rules\OgrnRule;
 use App\Models\User;
 use App\Modules\Crm\Enums\DealAgentPaymentStatus;
 use App\Modules\Crm\Enums\DealClientType;
-use App\Modules\Crm\Enums\DealCommissionPaymentStatus;
 use App\Modules\Crm\Enums\DealIssuedChannel;
 use App\Modules\Crm\Enums\DealProductPurpose;
 use App\Modules\Crm\Enums\DealProductType;
@@ -80,7 +79,6 @@ class CreateDealRequest extends FormRequest
             'commission' => ['required', 'array'],
             'commission.rate' => ['nullable', 'numeric'],
             'commission.commission' => ['nullable', 'numeric'],
-            'commission.commissionPaymentStatus' => ['nullable', 'string', Rule::in(DealCommissionPaymentStatus::plain())],
             'commission.budgetCompany' => ['nullable', 'numeric'],
             'commission.budget' => ['nullable', 'numeric'],
             'commission.budgetPaidFor' => ['nullable', 'string'],
@@ -294,21 +292,17 @@ class CreateDealRequest extends FormRequest
         $dto = new CommissionDto();
         $dto->rate = $this->commission['rate'];
         $dto->commission = $this->commission['commission'];
-        $dto->commissionPaymentStatus = $this->commission['commissionPaymentStatus'];
         if ($this->user()->hasPermissionTo('deal.write.commission.budget')) {
             $dto->budget = $this->commission['budget'];
-            $dto->commissionPaymentStatus = $this->commission['commissionPaymentStatus'];
             $dto->budgetPaidFor = $this->commission['budgetPaidFor'] ? Carbon::parse($this->commission['budgetPaidFor']) : null;
         } else {
             $dto->budget = $this->deal->commission->budget ?? null;
-            $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus ?? null;
             $dto->budgetPaidFor = $this->deal->commission->budget_paid_for ?? null;
         }
         if ($this->deal && $this->deal->isClosedByMonth($this->user())) {
             $dto->rate = $this->deal->commission->rate ?? null;
             $dto->commission = $this->deal->commission->commission ?? null;
             $dto->budget = $this->deal->commission->budget ?? null;
-            $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus ?? null;
             $dto->budgetPaidFor = $this->deal->commission->budget_paid_for ?? null;
         }
         return $dto;

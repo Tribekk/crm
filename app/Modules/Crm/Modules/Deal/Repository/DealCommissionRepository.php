@@ -27,7 +27,7 @@ class DealCommissionRepository
             JOIN departments ON departments.id = managers.department_id
             JOIN crm_states ON crm_states.id = crm_deals.state_id
             WHERE crm_states.name = 'PAID'
-              AND crm_deal_commissions.commission_payment_status = 'PAID'
+              AND crm_deal_commissions.budget_paid_for IS NOT NULL
               AND crm_deals.paid_for >= :from
               AND crm_deals.paid_for <= :to
               AND managers.is_blocked = FALSE
@@ -89,7 +89,7 @@ class DealCommissionRepository
                     JOIN departments ON departments.id = managers.department_id
                     JOIN crm_states ON crm_states.id = crm_deals.state_id
                     WHERE crm_states.name = 'PAID'
-                        AND crm_deal_commissions.commission_payment_status = 'PAID'
+                        AND crm_deal_commissions.budget_paid_for IS NOT NULL
                         AND managers.is_blocked = FALSE
                         AND positions.is_manager = TRUE
                 ) UNION (SELECT crm_deals.id as id,
@@ -119,7 +119,7 @@ class DealCommissionRepository
             JOIN departments ON departments.id = managers.department_id
             JOIN crm_states ON crm_states.id = crm_deals.state_id
             WHERE crm_states.name = 'PAID'
-                AND crm_deal_commissions.commission_payment_status = 'PAID'
+                AND crm_deal_commissions.budget_paid_for IS NOT NULL
                 AND crm_deals.paid_for >= :from
                 AND crm_deals.paid_for <= :to
                 AND managers.is_blocked = FALSE

@@ -138,7 +138,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
         WHERE crm_deals.deleted_at IS NULL
             AND crm_states.name = 'PAID'
-            AND crm_deal_commissions.commission_payment_status = 'PAID'
+            AND crm_deal_commissions.budget_paid_for IS NOT NULL
             AND crm_deals.paid_for >= :from
             AND crm_deals.paid_for <= :to
             AND (managers.date_employment IS NULL OR managers.date_employment <= :to)

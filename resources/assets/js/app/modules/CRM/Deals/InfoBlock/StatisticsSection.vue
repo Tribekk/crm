@@ -189,16 +189,6 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-2 text-gray-400">Статус оплаты кв</div>
-      <div class="col-span-2">
-        <yo-select
-          v-model="deal.commission.commissionPaymentStatus"
-          :list="DealCommissionPaymentStatus.forSelect()"
-          class="col-span-2"
-          placeholder="Выберите статус"
-          :disabled="!isEditable"
-        />
-      </div>
       <div class="col-span-2 text-gray-400">Ананас</div>
       <div class="col-span-2">
         <yo-currency-input
@@ -257,7 +247,6 @@ import {
   DealClientType,
   DealIssuedChannel,
   DealProfileType,
-  DealCommissionPaymentStatus,
   DealAgentPaymentStatus,
 } from "@app/modules/CRM/Enum/EnumList";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
@@ -308,7 +297,6 @@ export default {
       DealClientType,
       DealIssuedChannel,
       DealProfileType,
-      DealCommissionPaymentStatus,
       DealAgentPaymentStatus,
     }
   },

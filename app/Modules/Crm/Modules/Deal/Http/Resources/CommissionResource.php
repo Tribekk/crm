@@ -20,7 +20,6 @@ class CommissionResource extends JsonResource
         return [
             'rate' => round($this->commission->rate, 2),
             'commission' => round($this->commission->commission, 2),
-            'commissionPaymentStatus' => $this->commission->commission_payment_status,
             'budgetCompany' => round($this->commission->budget_company, 2),
             'budget' => round($this->commission->budget, 2),
             'budgetPaidFor' => $this->commission->budget_paid_for,

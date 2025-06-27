@@ -129,11 +129,6 @@ class DealAgentPaymentStatus extends AbstractEnum {
   static NOT = new DealAgentPaymentStatus('NOT', 'Не оплачен')
 }
 
-class DealCommissionPaymentStatus extends AbstractEnum {
-  static PAID = new DealCommissionPaymentStatus('PAID', 'Оплачен')
-  static NOT = new DealCommissionPaymentStatus('NOT', 'Не оплачен')
-}
-
 export {
   CompanySourceType,
   DealClientType,
@@ -143,5 +138,4 @@ export {
   DealSourceChannel,
   DealProfileType,
   DealAgentPaymentStatus,
-  DealCommissionPaymentStatus,
 }

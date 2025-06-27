@@ -96,18 +96,30 @@
           :disabled="!isEditable"
         />
       </div>
-      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400">
-        Канал источника
-      </div>
-      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-2">
-        <yo-select
-          v-model="deal.sourceChannel"
-          :disabled="true"
-          :list="DealSourceChannel.forSelect()"
-          class="col-span-2"
-          placeholder="Канал источника"
-        />
-      </div>
+      <template v-if="deal.sourceType === DealSourceType.ENTRY.id">
+        <div class="col-span-1 text-gray-400">
+          Не целевой
+        </div>
+        <div class="col-span-2">
+          <yo-checkbox
+            v-model="deal.notTargeted"
+            class="col-span-2"
+            :disabled="!isEditable"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400">
+          Канал источника
+        </div>
+        <div class="col-span-2">
+          <yo-select
+            v-model="deal.sourceChannel"
+            :disabled="true"
+            :list="DealSourceChannel.forSelect()"
+            class="col-span-2"
+            placeholder="Канал источника"
+          />
+        </div>
+      </template>
     </div>
     <!-- Агент по сделке -->
     <agent-section v-if="deal.sourceType === DealSourceType.AGENTS.id" />

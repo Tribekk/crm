@@ -115,6 +115,7 @@ import YoCursorPagination from "@app/components/_ui/YoPagination/YoCursorPaginat
 import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItemsPerPage.vue";
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import {integerStorage, remember, storage} from "@/js/api/utils/storage";
+import _ from "lodash";
 
 export default {
   name: 'Companies',
@@ -237,7 +238,7 @@ export default {
       this.cursor = result.cursor;
     },
     filterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
+      if (_.isEqual(value, this.filter)) {
         return;
       }
       this.filter = {...value};

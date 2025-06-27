@@ -18,8 +18,12 @@
           Телефон
         </div>
         <div :class="{'opacity-25':!!contact.removable}" class="col-span-2">
-          <phone-input v-model="contact.phone" :disabled="!!contact.removable"/>
+          <phone-input
+            v-model="contact.phone"
+            :disabled="!!contact.removable"
+          />
         </div>
+        {{ contact.phone }}
         <div :class="{'opacity-25':!!contact.removable}" class="col-span-1 text-gray-400">
           Email
         </div>

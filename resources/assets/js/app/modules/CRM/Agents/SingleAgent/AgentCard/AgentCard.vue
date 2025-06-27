@@ -175,7 +175,7 @@ export default {
       return isIp(this.agent.entity.inn)
     },
     isModified() {
-      return JSON.stringify(this.agent) !== JSON.stringify(this.originalAgent)
+      return !_.isEqual(this.agent, this.originalAgent)
     },
     readonly() {
       return !this.$store.getters['user/hasPermission']('agent.write')

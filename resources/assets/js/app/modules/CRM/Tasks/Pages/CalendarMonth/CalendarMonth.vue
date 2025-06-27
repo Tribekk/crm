@@ -197,7 +197,7 @@ export default {
       });
     },
     filterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.smartFilter)) {
+      if (_.isEqual(value, this.smartFilter)) {
         return;
       }
       this.smartFilter = { ...value };
@@ -205,7 +205,7 @@ export default {
       this.debounced();
     },
     taskFilterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.taskFilter)) {
+      if (_.isEqual(value, this.taskFilter)) {
         return;
       }
       this.taskFilter = { ...value };

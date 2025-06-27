@@ -99,7 +99,6 @@
         @click="cancel"
       />
     </div>
-
   </div>
 </template>
 <script>

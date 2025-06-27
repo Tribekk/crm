@@ -104,7 +104,7 @@ export default {
     isDealLoaded: state => Object.values(state.deal).length > 0,
     assignableUsers: state => state.assignableUsers,
     isNewDeal: state => state.deal.id === undefined,
-    isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal),
+    isDealModified: state => !_.isEqual(state.deal, state.originalDeal),
     dealAttachments: state => state.dealAttachments,
     dealBids: state => state.dealBids,
     agentBlueprint: state => state.agentBlueprint,

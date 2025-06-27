@@ -78,7 +78,7 @@
       <yo-fin-section v-if="section === 'yofin'"/>
 
     </div>
-    <div v-if="shouldDisplayActions && isEditable" class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel">
+    <div v-if="isModified && isEditable" class="p-4 bg-primary fixed bottom-0 w-max flex gap-2 actions-panel">
       <yo-button
         class-list="btn-sm bg-white text-black"
         label="Сохранить"
@@ -154,7 +154,7 @@ export default {
     isNewDeal() {
       return this.$route.name === 'crm-deal-create'
     },
-    shouldDisplayActions() {
+    isModified() {
       return this.isDealModified
     },
     leftBlockClasses() {

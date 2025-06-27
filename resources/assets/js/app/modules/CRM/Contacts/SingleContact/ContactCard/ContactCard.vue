@@ -154,7 +154,7 @@ export default {
       return isIp(this.contact.entity.inn)
     },
     isModified() {
-      return JSON.stringify(this.contact) !== JSON.stringify(this.originalContact)
+      return !_.isEqual(this.contact, this.originalContact)
     },
     readonly() {
       return !this.$store.getters['user/hasPermission']('company.write')

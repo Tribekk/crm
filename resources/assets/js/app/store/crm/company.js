@@ -56,7 +56,7 @@ export default {
     companyDeals: state => state.companyDeals,
     isCompanyLoaded: state => Object.values(state.company).length > 0,
     assignableUsers: state => state.assignableUsers,
-    isCompanyModified: state => JSON.stringify(state.company) !== JSON.stringify(state.originalCompany)
+    isCompanyModified: state => !_.isEqual(state.company, state.originalCompany)
   },
   mutations: {
     fillCompany: (state, payload) => state.company = payload,

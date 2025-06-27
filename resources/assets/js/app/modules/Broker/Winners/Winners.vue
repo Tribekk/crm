@@ -217,6 +217,7 @@ import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItems
 import {mapGetters} from "vuex";
 import {DealProductType} from "@app/modules/CRM/Enum/EnumList";
 import {integerStorage, objectStorage, remember, storage} from "@/js/api/utils/storage";
+import _ from "lodash";
 
 export default {
   name: 'Winners',
@@ -444,7 +445,7 @@ export default {
       this.cursor = result.cursor;
     },
     filterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
+      if (_.isEqual(value, this.filter)) {
         return;
       }
       this.filter = {...value};

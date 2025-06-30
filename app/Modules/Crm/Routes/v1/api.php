@@ -57,7 +57,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::post('/', [DealController::class, 'createDeal'])->name('store')->middleware(['permissions:deal.write']);
         Route::prefix('{deal}')->middleware(['access-to-deal'])->group(static function () {
             Route::get('/', [DealController::class, 'show'])->name('show');
-            Route::get('recalculate', [DealController::class, 'recalculate'])->name('show')->middleware(['permissions:deal.write']);
+            Route::get('recalculate', [DealController::class, 'recalculate'])->name('recalculate')->middleware(['permissions:deal.write']);
             Route::get('related', [DealController::class, 'related'])->name('related');
             Route::get('history', [DealController::class, 'getHistory'])->name('history');
             Route::get('statistics', [DealController::class, 'statistics'])->name('statistics');

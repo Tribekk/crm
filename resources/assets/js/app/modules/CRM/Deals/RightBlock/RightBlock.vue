@@ -112,7 +112,6 @@ import BidStatusChangeEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/Bid
 import RightBlockMenu from "@app/modules/CRM/Deals/RightBlock/RightBlockMenu.vue";
 import RightBlockMail from "@app/modules/CRM/Deals/RightBlock/Mail/RightBlockMail.vue";
 import UserSelect from "@/js/api/components/UserSelect.vue";
-import ApiUserService from "@/js/api/UserService";
 import RightBlockCall from "@app/modules/CRM/Deals/RightBlock/Call/RightBlockCall.vue";
 import RightBlockTask from "@app/modules/CRM/Deals/RightBlock/Task/RightBlockTask.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";

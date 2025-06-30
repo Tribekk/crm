@@ -96,6 +96,7 @@
     <right-block-task v-else-if="currentSection === 'tasks'" />
     <right-block-mail v-else-if="currentSection === 'mails'" />
     <right-block-call v-else-if="currentSection === 'calls'" />
+    <right-block-calculator v-else-if="currentSection === 'calculator'" />
   </div>
 </template>
 <script>
@@ -117,6 +118,7 @@ import RightBlockCall from "@app/modules/CRM/Deals/RightBlock/Call/RightBlockCal
 import RightBlockTask from "@app/modules/CRM/Deals/RightBlock/Task/RightBlockTask.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import ApiDealCommentService from "@/js/api/CRM/DealCommentService";
+import RightBlockCalculator from "@app/modules/CRM/Deals/RightBlock/Calculator/RightBlockCalculator.vue";
 
 export default {
   name: "RightBlock",
@@ -128,7 +130,8 @@ export default {
     RightBlockMail,
     RightBlockMenu,
     BidStatusChangeEvent,
-    Comment, BidCreatedEvent, TaskLog, YoGroupedSelect, YoSelect, YoText
+    Comment, BidCreatedEvent, TaskLog, YoGroupedSelect, YoSelect, YoText,
+    RightBlockCalculator,
   },
   filters: {
     dateTimeSeconds(value) {

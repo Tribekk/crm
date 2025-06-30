@@ -42,6 +42,17 @@
         {{ callCount > 99 ? '99+' : callCount }}
       </div>
     </button>
+
+    <button
+      class="btn btn-sm block-menu-item"
+      :class="{
+        'btn-primary': section === 'calculator'
+      }"
+      @click="select('calculator')"
+    >
+      Калькулятор
+    </button>
+
   </div>
 </template>
 <script>

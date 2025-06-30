@@ -41,6 +41,7 @@ export default {
   created() {
     document.documentElement.classList.add('design-v2');
     document.body.classList.add('bg_gray');
+    this.load();
   },
   methods: {
     ...mapActions({

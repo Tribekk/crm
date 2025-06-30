@@ -48,8 +48,8 @@
         <div class="flex justify-end items-center gap-2">
           <user-multi-select
             v-model="filter.managers.value"
+            :options="filter.managers.options"
             @input="filterOnChange"
-            :options="userGroupByDepartment"
           />
           <date-range
             v-model="filter.createdAt.value"
@@ -302,12 +302,12 @@ export default {
       this.filterOnChange()
     },
     setFilterByParams() {
-      const filter = { ...this.filter }
+      const filter = _.cloneDeep(this.defaultFilter);
       filter.board.value = this.params.board ?? null;
-      this.filter = {...filter}
+      this.filter = {...filter};
     },
     setFilterByStorage() {
-      let filter = _.cloneDeep(this.filter)
+      let filter = _.cloneDeep(this.defaultFilter);
       filter = {
         ...filter,
         managers: { ...filter.managers, value: {type: 'my', selected: []}},
@@ -316,7 +316,7 @@ export default {
           value: [{label: this.statePaid.title, value: this.statePaid.name}]
         },
       }
-      const values = objectStorage('crm.deals.filter2');
+      const values = objectStorage('crm.deals.filter');
       Object.keys(values).forEach(key => {
         if (filter[key].type === 'MultiSelect') {
           filter[key].value = filter[key].options.filter(option => values[key].includes(option.value))
@@ -327,7 +327,7 @@ export default {
       this.filter = { ...filter, search: {value: null, type: 'String', section: 'main',} }
     },
     setFilterByQuery() {
-      const filter = { ...this.filter }
+      const filter =_.cloneDeep(this.defaultFilter);
       Object.keys(this.query).filter(key => !!this.filter[key]).forEach(key => {
         filter[key].value = this.query[key];
         if (this.filter[key].type === 'DateRange') {
@@ -355,7 +355,6 @@ export default {
       this.filter = {...filter}
     },
     filterOnChange() {
-      remember('crm.deals.filter2', this.prepareFilter)
       remember('crm.deals.filter', this.prepareFilter)
       this.$emit('change', this.prepareFilter)
     },
@@ -364,7 +363,6 @@ export default {
       this.filterOnChange()
     },
     clear() {
-      forget('crm.deals.filter2')
       forget('crm.deals.filter')
       if (this.hasQuery) {
         this.$router.push({name: 'crm-deals'})
@@ -374,11 +372,11 @@ export default {
       this.filterOnChange()
     },
     async loadBoards() {
+      await this.$store.dispatch('list/loadBoards')
       let options = this.boards.map(board => {
         return {label: board.title, value: board.id};
       })
       options.push({label: 'Все доски', value: null})
-      this.filter.board = { ...this.filter.board, options }
       this.defaultFilter.board = { ...this.defaultFilter.board, options }
     },
     async loadStates() {
@@ -386,8 +384,6 @@ export default {
       const options = this.boardStates.map(item => {
         return {label: item.title, value: item.name};
       });
-      this.filter.states = { ...this.filter.states, options }
-      this.filter.statesNot = { ...this.filter.statesNot, options }
       this.defaultFilter.states = { ...this.defaultFilter.states, options }
       this.defaultFilter.statesNot = { ...this.defaultFilter.statesNot, options }
     },
@@ -396,8 +392,6 @@ export default {
       const options = this.userEmployees.map(item => {
         return {label: item.fio, value: item.id};
       })
-      this.filter.tasksAuthor = { ...this.filter.tasksAuthor, options }
-      this.filter.tasksResponsible = { ...this.filter.tasksResponsible, options }
       this.defaultFilter.tasksAuthor = { ...this.defaultFilter.tasksAuthor, options }
       this.defaultFilter.tasksResponsible = { ...this.defaultFilter.tasksResponsible, options }
     },
@@ -406,11 +400,10 @@ export default {
       const options = this.departments.map(item => {
         return {label: item.title, value: item.id};
       })
-      this.filter.departments = { ...this.filter.departments, options }
       this.defaultFilter.departments = { ...this.defaultFilter.departments, options }
     },
     async loadManagers() {
-      this.filter.managers = { ...this.filter.managers, options: this.userGroupByDepartment }
+      await this.$store.dispatch('list/loadUserGroupByDepartment')
       this.defaultFilter.managers = { ...this.defaultFilter.managers, options: this.userGroupByDepartment }
     },
     async loadCurators() {
@@ -418,7 +411,6 @@ export default {
       const options = this.userCurators.map(item => {
         return {label: item.fio, value: item.id};
       })
-      this.filter.tasksCurator = { ...this.filter.tasksCurator, options }
       this.defaultFilter.tasksCurator = { ...this.defaultFilter.tasksCurator, options }
     },
   },

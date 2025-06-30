@@ -200,7 +200,8 @@ export default {
     if (this.dealId) {
       this.getComments().then(() => this.scrollToBottom())
     }
-    this.task.typeId = this.taskTypes[0].id
+    await this.$store.dispatch('list/loadTaskTypes');
+    this.task.typeId = this.taskTypes[0].id;
     if (!this.task.plannedDate) {
       this.task.plannedDate = new Date()
     }

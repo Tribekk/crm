@@ -195,8 +195,9 @@ export default {
       },
     }
   },
-  created() {
-    this.task.typeId = this.taskTypes[0].id
+  async created() {
+    await this.$store.dispatch('list/loadTaskTypes');
+    this.task.typeId = this.taskTypes[0].id;
   },
   methods: {
     ...mapActions({

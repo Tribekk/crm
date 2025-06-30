@@ -59,6 +59,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::get('document-generators/{document}', [DocumentGeneratorController::class, 'index'])->name('document-generators.index');
     Route::patch('document-generators', [DocumentGeneratorController::class, 'update'])->name('document-generators.update');
-    Route::post('document-generators/upload', [DocumentGeneratorController::class, 'upload'])->name('document-generators.download');
+    Route::post('document-generators/upload', [DocumentGeneratorController::class, 'upload'])->name('document-generators.upload');
     Route::get('document-generators/{generator}/download', [DocumentGeneratorController::class, 'download'])->name('document-generators.download');
 });

@@ -68,11 +68,6 @@ import YoSelect from "@/js/api/components/YoSelect.vue";
 export default {
   name: "DealsSection",
   components: {YoSelect},
-  data() {
-    return {
-      states: [],
-    };
-  },
   filters: {
     priceFilter,
     humanPriceStringFilter,
@@ -96,17 +91,7 @@ export default {
       return this.deals.filter(d => d.state === 'PAID').reduce((partialSum, a) => partialSum + a.budgetCompany, 0);
     },
   },
-  mounted() {
-    this.loadBoards();
-  },
   methods: {
-    async loadBoards() {
-      await CrmService.getBoardsVerbose().then((response) => {
-        response.forEach(board => {
-          this.states = this.states.concat(board.states);
-        });
-      });
-    },
     addDeal() {
       this.$router.push({
         name: 'crm-deal-create',

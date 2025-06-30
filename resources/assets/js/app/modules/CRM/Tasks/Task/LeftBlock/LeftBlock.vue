@@ -104,7 +104,6 @@
           <div v-if="!task.responsibleUser.useEstimate || task.estimateString" class="w-full">
             <user-select
               v-model="responsibleUserId"
-              :options="assignableUserOptions"
               :disabled="!isEditableResponsible"
               @input="responsibleUserOnChange"
             />
@@ -238,7 +237,6 @@ export default {
     },
   },
   async mounted() {
-    this.assignableUserOptions = await ApiUserService.getGroupByDepartment();
     this.responsibleUserId = this.task.responsibleUser.id
     if (this.task.estimateInMinutes) {
       this.taskEstimateHours = Math.floor(this.task.estimateInMinutes / 60)
@@ -352,7 +350,6 @@ export default {
       taskEstimateHours: 0,
       taskEstimateMinutes: 0,
       responsibleUserId: null,
-      assignableUserOptions: [],
     }
   },
   watch: {

@@ -82,11 +82,20 @@
 
     <!-- Подвал -->
     <div
-      v-if="isModified && !readonly"
+      v-if="isModified && !readonly && !duplicate"
       class="bg-white border-t border-gray-200 px-4 py-3 flex justify-end gap-2"
     >
       <yo-button class-list="btn-sm bg-blue-600 text-white" label="Сохранить" @click="update" />
       <yo-button class-list="btn-sm" label="Отменить" @click="cancel" />
+    </div>
+    <div v-else-if="duplicate" class="text-left p-4 bg-warning fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
+      <div>Такой агент уже существует</div>
+      <router-link
+        :to="{name: 'agent', params: {id: duplicate.id}}"
+        class="btn-sm bg-white text-black"
+      >
+        Перейти к агенту
+      </router-link>
     </div>
   </div>
 </template>
@@ -126,9 +135,11 @@ export default {
     return {
       originalAgent: {},
       section: 'MainSection',
+      agents: [],
     };
   },
   async mounted() {
+    this.loadAgents();
     if (!this.isNewAgent) {
       this.section = storage('crm.agents.modal', 'MainSection')
     }
@@ -175,13 +186,29 @@ export default {
       return isIp(this.agent.entity.inn)
     },
     isModified() {
-      return JSON.stringify(this.agent) !== JSON.stringify(this.originalAgent)
+      return !_.isEqual(this.agent, this.originalAgent)
     },
     readonly() {
       return !this.$store.getters['user/hasPermission']('agent.write')
     },
+    duplicate() {
+      if (this.isOrg && !!(this.agent.entity?.inn ?? null)) {
+        return this.agents.find(a =>
+          (a.entity?.inn) === (this.agent.entity?.inn ?? null)
+          && a.id !== this.agent.id
+        )
+      }
+      return this.agents.find(a =>
+        a.last_name === this.agent.last_name
+        && a.first_name === this.agent.first_name
+        && a.id !== this.agent.id
+      )
+    },
   },
   methods: {
+    async loadAgents() {
+      this.agents = await ApiAgentService.get()
+    },
     onChange(agent) {
       this.$emit('change', agent)
     },

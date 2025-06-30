@@ -44,16 +44,16 @@ readonly class DealListService
         // Какие статусы запрашиваем, в зависимости от фильтров
         $builder = CrmState::query();
         if (!empty($criteria->state)) {
-            $builder->where('id', $criteria->state);
+            $builder->where('name', $criteria->state);
         } else {
             if (!empty($criteria->filter->board)) {
                 $builder->where('board_id', $criteria->filter->board);
             }
             if (!empty($criteria->filter->states)) {
-                $builder->whereIn('id', $criteria->filter->states);
+                $builder->whereIn('name', $criteria->filter->states);
             }
             if (!empty($criteria->filter->statesNot)) {
-                $builder->whereNotIn('id', $criteria->filter->statesNot);
+                $builder->whereNotIn('name', $criteria->filter->statesNot);
             }
         }
         $states = collect($builder->get());

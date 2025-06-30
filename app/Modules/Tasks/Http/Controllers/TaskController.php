@@ -141,19 +141,6 @@ class TaskController extends Controller
     }
 
     /**
-     * @param Task              $task
-     * @param AddCommentRequest $request
-     * @param TasksService      $service
-     *
-     * @return JsonResponse
-     */
-    public function addComment(Task $task, AddCommentRequest $request, TasksService $service): JsonResponse
-    {
-        $service->addComment($task, $request);
-        return ApiResponse::success();
-    }
-
-    /**
      * @param Task                 $task
      * @param TasksService         $service
      * @param ChangeMessageRequest $request

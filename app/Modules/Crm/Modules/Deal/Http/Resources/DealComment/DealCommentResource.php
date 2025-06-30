@@ -21,8 +21,10 @@ class DealCommentResource extends JsonResource
     {
         return [
             'id' => $this->crmComment->id,
-            'message' => FormatterHelper::prepareHtmlText($this->crmComment->message),
+            'prepareHtmlMessage' => FormatterHelper::prepareHtmlText($this->crmComment->message),
+            'message' => $this->crmComment->message,
             'createdAt' => $this->crmComment->created_at,
+            'updatedAt' => $this->crmComment->updated_at,
             'user' => [
                 'id' => $this->crmComment->user->id,
                 'fio' => $this->crmComment->user->fio,

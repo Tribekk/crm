@@ -15,6 +15,7 @@ use App\Service\User\DTO\CreateUser;
 use App\Service\User\DTO\UpdateUser;
 use Exception;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 /**
  * Class UserService
@@ -127,7 +128,9 @@ class UserService
         $user->email = strtolower($data->email);
         $user->password = Hash::make($data->password);
         $user->save();
-        $user->syncRoles($data->roles);
+
+        $user->roles()->sync($data->roles);
+
         return $user;
     }
 

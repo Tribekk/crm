@@ -24,7 +24,8 @@ class UpdateDocumentGeneratorRequest extends FormRequest
             'generators.*.template' => ['nullable', 'string'],
             'generators.*.previous_template' => ['nullable', 'string'],
             'generators.*.rule_legal_form' => ['nullable', 'string'],
-            'generators.*.rule_organization_legal_form' => ['nullable', 'string'],
+            'generators.*.rule_organization' => ['nullable', 'string'],
+            'generators.*.rule_package' => ['nullable', 'string'],
         ];
     }
 }

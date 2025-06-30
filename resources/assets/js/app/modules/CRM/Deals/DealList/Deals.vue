@@ -48,6 +48,7 @@ import DealsFilter from "@app/modules/CRM/Deals/DealList/DealsFilter.vue";
 import DealListSettings from "@app/modules/CRM/Deals/DealList/DealsListSettings.vue";
 import DealsTableView from "@app/modules/CRM/Deals/DealList/DealsTableView.vue";
 import DealsKanbanView from "@app/modules/CRM/Deals/DealList/DealsKanbanView.vue";
+import _ from "lodash";
 
 export default {
   name: "Deals",
@@ -69,7 +70,7 @@ export default {
       this.$router.push({name: 'crm-deal-create',})
     },
     filterOnChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
+      if (_.isEqual(value, this.filter)) {
         return
       }
       this.filter = {...value}

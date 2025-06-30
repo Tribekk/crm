@@ -54,6 +54,7 @@ abstract class AbstractDealsRequest extends TransformableRequest
             'filter.product_types' => 'sometimes|array',
             'filter.source_types' => 'sometimes|array',
             'filter.source_channels' => 'sometimes|array',
+            'filter.not_targeted' => 'sometimes|boolean',
             'filter.budget_company_from' => 'sometimes|numeric',
             'filter.budget_company_to' => 'sometimes|numeric',
             'filter.responsible' => 'sometimes|string',

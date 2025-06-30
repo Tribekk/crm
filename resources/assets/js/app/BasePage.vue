@@ -54,7 +54,9 @@ export default {
   created() {
     document.documentElement.classList.add('design-v2');
     document.body.classList.add('bg_gray');
-    this.$store.dispatch('loadCrmBoards');
+    this.$store.dispatch('list/loadBoards');
+    this.$store.dispatch('list/loadUserGroupByDepartment')
+
   },
   methods: {
     toggleMenu() {

@@ -120,7 +120,6 @@ readonly class TasksService
         DB::beginTransaction();
         $previousResponsibleId = $task->responsible_id;
         $task->stackEvent(new TaskResponsibleChanged($task, $dto));
-        TasksService::cleanTaskTimes($task);
         $task->status = TaskStatus::NEW;
         $this->taskRepository->changeResponsible($task, $dto);
         DB::commit();
@@ -193,18 +192,5 @@ readonly class TasksService
             $this->centrifugoService->sendPrivateToFront($user->id, ['action' => 'common/loadNonViewedTasks']);
         }
         NotificationManager::send($task);
-    }
-
-    /**
-     * @param Task $task
-     *
-     * @return void
-     */
-    public static function cleanTaskTimes(Task $task): void
-    {
-        TaskStatusLogService::clear($task);
-        $task->start_date = null;
-        $task->finish_date = null;
-        $task->save();
     }
 }

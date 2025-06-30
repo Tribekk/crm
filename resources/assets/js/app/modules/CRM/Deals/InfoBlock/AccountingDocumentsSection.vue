@@ -184,6 +184,28 @@
         >
         </textarea>
       </div>
+      <div class="col-span-1 text-gray-400 mt-2">Пакет документов</div>
+      <div class="col-span-2 mt-2">
+        <yo-select
+          v-model="deal.accountingPackage"
+          :list="documentPackages"
+          option-key="title"
+          value-key="value"
+          @change="selectDocumentPackage"
+          :disabled="!isEditable"
+        />
+      </div>
+      <div class="col-span-1 text-gray-400">
+        Банки выдачи
+      </div>
+      <div class="col-span-2">
+        <textarea
+          v-model="deal.issuedBank"
+          :disabled="!isEditable"
+          class="form-control mt-2 w-full"
+          row="2"
+        />
+      </div>
     </div>
     <template v-if="!!originalDeal.organizationId">
       <hr/>
@@ -258,6 +280,7 @@ import {CrmDealCustomerTypeEnum} from "@/js/api/Enums/EnumList";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import KppInput from "@app/components/KppInput.vue";
 import ApiAgentService from "@/js/api/AgentService";
+import ApiListService from "@/js/api/List/ListService";
 
 export default {
   name: "AccountingDocumentsSection",
@@ -288,6 +311,7 @@ export default {
     await this.loadOrganizations();
     await this.loadDocuments();
     await this.loadAgent();
+    await ApiListService.documentPackages().then(list => this.documentPackages = list)
     this.selectCustomerType();
   },
   data() {
@@ -299,6 +323,7 @@ export default {
       agents: [],
       agentId: null,
       companies: [],
+      documentPackages: [],
     }
   },
   methods: {
@@ -338,6 +363,9 @@ export default {
     selectAgent() {
       const agent = this.agents.find(a => a.id === this.agentId);
       this.deal.customer = {...agent.entity};
+    },
+    selectDocumentPackage() {
+
     },
     async searchCompany(inn) {
       this.companies = [];

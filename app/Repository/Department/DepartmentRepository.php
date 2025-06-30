@@ -4,6 +4,7 @@ namespace App\Repository\Department;
 
 use App\Http\Dto\Department\CreateDepartmentDto;
 use App\Models\Department;
+use App\Models\User;
 use App\Repository\BaseAbstract;
 use Illuminate\Support\Collection;
 
@@ -17,7 +18,8 @@ class DepartmentRepository extends BaseAbstract
     public function all(): Collection
     {
         return $this->model
-            ->load(['leader'])
+            ->whereIn('id', User::where('is_blocked', false)->select('department_id'))
+            ->with(['leader'])
             ->orderBy('created_at')
             ->get();
     }

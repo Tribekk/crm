@@ -47,8 +47,11 @@ class DocumentGeneratorRepository extends BaseAbstract
         if (array_key_exists('rule_legal_form', $data)) {
             $generator->rule_legal_form = $data['rule_legal_form'];
         }
-        if (array_key_exists('rule_organization_legal_form', $data)) {
-            $generator->rule_organization_legal_form = $data['rule_organization_legal_form'];
+        if (array_key_exists('rule_organization', $data)) {
+            $generator->rule_organization = $data['rule_organization'];
+        }
+        if (array_key_exists('rule_package', $data)) {
+            $generator->rule_package = $data['rule_package'];
         }
         if (array_key_exists('priority', $data)) {
             $generator->priority = $data['priority'];

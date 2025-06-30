@@ -7,7 +7,7 @@
       <div class="col-span-2">
         <yo-grouped-select
           v-model="deal.responsibleUser.id"
-          :list="assignableUsers"
+          :list="userEmployees"
           class="col-span-2"
           group-by-path="department.id"
           group-by-title-path="department.title"
@@ -15,6 +15,7 @@
           placeholder="Выберите ответственного"
           value-key="id"
           :disabled="!isEditable"
+          @input="responsibleUserOnchange"
         />
       </div>
       <div class="col-span-1 text-gray-400 flex items-center">
@@ -28,7 +29,7 @@
           option-key="title"
           placeholder="Выберите отдел"
           value-key="id"
-          :disabled="!isEditable"
+          disabled="true"
         />
       </div>
       <div class="col-span-1 text-gray-400 flex items-center">
@@ -37,7 +38,7 @@
       <div class="col-span-2">
         <yo-grouped-select
           v-model="deal.manager.id"
-          :list="assignableUsers"
+          :list="userEmployees"
           class="col-span-2"
           group-by-path="department.id"
           group-by-title-path="department.title"
@@ -60,15 +61,16 @@
         />
       </div>
       <div class="col-span-1 text-gray-400 flex items-center">
-        Банк/портал выдачи
+        Портал выдачи
       </div>
       <div class="col-span-2">
         <yo-select
           v-model="deal.issuedChannel"
-          :list="DealIssuedChannel.forSelect()"
+          :list="dealIssuedChannelOptions"
           class="col-span-2"
           placeholder="Выберите канал"
           :disabled="!isEditable"
+          @change="issuedChannelOnChange"
         />
       </div>
       <div class="col-span-1 text-gray-400 flex items-center">
@@ -92,7 +94,10 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400 flex items-center">Причина отказа</div>
+      <div class="col-span-1 text-gray-400 flex items-center">
+        Причина отказа
+        <span v-if="deal.board.type === 'INACTIVE_CLIENTS'">  *</span>
+      </div>
       <div class="col-span-2">
         <yo-input
           v-model="deal.refusalReason"
@@ -116,13 +121,10 @@
           <hr v-if="i !== 0" class="col-span-3 my-3">
           <div class="col-span-1 text-gray-400 flex items-center">Агент</div>
           <div class="col-span-2">
-            <yo-select
+            <agent-select
               v-model="agent.agent_id"
-              :list="availableAgents(agent.agent_id)"
-              class="col-span-2"
-              option-key="name"
-              placeholder="Выберите агента"
-              value-key="id"
+              :options="availableAgents(agent.agent_id)"
+              @change="id => changeAgent(i ,id)"
               :disabled="!isEditable"
             />
           </div>
@@ -187,16 +189,6 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-2 text-gray-400">Статус оплаты кв</div>
-      <div class="col-span-2">
-        <yo-select
-          v-model="deal.commission.commissionPaymentStatus"
-          :list="DealCommissionPaymentStatus.forSelect()"
-          class="col-span-2"
-          placeholder="Выберите статус"
-          :disabled="!isEditable"
-        />
-      </div>
       <div class="col-span-2 text-gray-400">Ананас</div>
       <div class="col-span-2">
         <yo-currency-input
@@ -255,17 +247,18 @@ import {
   DealClientType,
   DealIssuedChannel,
   DealProfileType,
-  DealCommissionPaymentStatus,
   DealAgentPaymentStatus,
 } from "@app/modules/CRM/Enum/EnumList";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import ApiAgentService from "@/js/api/AgentService";
 import CrmService from "@/js/api/CRM/CrmService";
 import moment from "moment/moment";
+import AgentSelect from "@/js/api/components/AgentSelect.vue";
 
 export default {
   name: "StatisticsSection",
   components: {
+    AgentSelect,
     YoDatePicker,
     YoSelect,
     YoGroupedSelect,
@@ -276,9 +269,9 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
-      assignableUsers: 'deal/assignableUsers',
-      departments: 'departments',
+      departments: 'list/departments',
       dealStatistics: 'deal/dealStatistics',
+      userEmployees: 'list/userEmployees',
     }),
     isEditable() {
       if (!this.$store.getters['user/hasPermission']('deal.write')) {
@@ -293,6 +286,14 @@ export default {
     isNewDeal() {
       return this.$route.name === 'crm-deal-create'
     },
+    dealIssuedChannelOptions() {
+      let options = DealIssuedChannel.forSelect()
+      if (this.deal.issuedChannel) {
+        const option = DealIssuedChannel.search(this.deal.issuedChannel)
+        if (option.isHidden()) options.push({value: option.id, label: option.title})
+      }
+      return options
+    },
   },
   async created() {
     await this.loadAgents();
@@ -304,13 +305,13 @@ export default {
       DealClientType,
       DealIssuedChannel,
       DealProfileType,
-      DealCommissionPaymentStatus,
       DealAgentPaymentStatus,
     }
   },
   methods: {
     ...mapMutations({
       addAgentFromBlueprint: 'deal/addAgentFromBlueprint',
+      fillDeal: 'deal/fillDeal',
     }),
     ...mapActions({
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
@@ -326,12 +327,32 @@ export default {
         budgetCompany: this.deal.commission.commission + this.deal.commission.budget
       };
     },
+    issuedChannelOnChange() {
+      if (!!this.deal.issuedBank) return
+      this.fillDeal({ ...this.deal, issuedBank: (DealIssuedChannel.from(this.deal.issuedChannel)).title})
+    },
     availableAgents(agentId) {
       const selectedAgents = this.deal.agents.filter(a => !!a.agent_id && a.agent_id !== agentId).map(a => a.agent_id);
       return this.agents.filter(a => !selectedAgents.includes(a.id));
     },
     addAgent() {
       this.addAgentFromBlueprint()
+    },
+    changeAgent(i, agentId) {
+      this.deal.agents.splice(i, 1, {
+        agent_id: agentId,
+        commission: 0,
+        payment_status: DealAgentPaymentStatus.NOT.id,
+        contacts: [],
+      })
+    },
+    responsibleUserOnchange(userId) {
+      const user = this.userEmployees.find(item => item.id === userId)
+      if (!user) return
+      this.fillDeal({
+        ...this.deal,
+        department: { ...user.department }
+      })
     },
     async recalculate() {
       await CrmService.recalculateDeal(this.deal.id)

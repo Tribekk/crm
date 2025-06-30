@@ -85,7 +85,7 @@
               <td>
                 <router-link
                   :to="{name: 'crm-company', params: {id: company.id}}"
-                  class="bid-number text-lg text-inherit text-underline"
+                  class="text-underline"
                 >
                   {{ company.entity.fullName }}
                 </router-link>
@@ -226,7 +226,7 @@ export default {
       remember('crm.companies.page', this.page);
     },
     filterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
+      if (_.isEqual(value, this.filter)) {
         return;
       }
       this.page = 1;

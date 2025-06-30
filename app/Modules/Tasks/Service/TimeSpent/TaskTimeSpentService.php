@@ -22,7 +22,7 @@ readonly class TaskTimeSpentService
      */
     public function calculate(): static
     {
-        $intervals = $this->breakInto(collect($this->task->executingLogs));
+        $intervals = $this->breakInto($this->task->executingLogs);
         $taskTime = $this->get();
         $taskTime->working = $intervals->filter(fn(IntervalDto $dto) => $dto->type === TimeSpentType::WORKING)->sum('timeSpent');
         $taskTime->out = $intervals->filter(fn(IntervalDto $dto) => $dto->type === TimeSpentType::OUT)->sum('timeSpent');

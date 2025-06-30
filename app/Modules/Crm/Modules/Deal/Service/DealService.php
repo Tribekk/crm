@@ -176,7 +176,9 @@ readonly class DealService
         $deal->product_purpose = $dto->productPurpose;
         $deal->source_type = $dto->sourceType;
         $deal->source_channel = $dto->sourceChannel;
+        $deal->not_targeted = $dto->notTargeted;
         $deal->issued_channel = $dto->issuedChannel;
+        $deal->issued_bank = $dto->issuedBank;
         $deal->profile_type = $dto->profileType;
         $deal->refusal_reason = $dto->refusalReason;
         $deal->company_id = $company->id ?? null;
@@ -191,6 +193,7 @@ readonly class DealService
         $deal->purchase_link = $dto->purchaseLink;
         $deal->purchase_contract_number = $dto->purchaseContractNumber;
         $deal->accounting_comment = $dto->accountingComment;
+        $deal->accounting_package = $dto->accountingPackage;
         $deal = $this->customerUpdate($deal, $dto);
         $deal = $this->beneficiaryUpdate($deal, $dto);
         $deal->save();

@@ -57,7 +57,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::post('/', [DealController::class, 'createDeal'])->name('store')->middleware(['permissions:deal.write']);
         Route::prefix('{deal}')->middleware(['access-to-deal'])->group(static function () {
             Route::get('/', [DealController::class, 'show'])->name('show');
-            Route::get('recalculate', [DealController::class, 'recalculate'])->name('show')->middleware(['permissions:deal.write']);
+            Route::get('recalculate', [DealController::class, 'recalculate'])->name('recalculate')->middleware(['permissions:deal.write']);
             Route::get('related', [DealController::class, 'related'])->name('related');
             Route::get('history', [DealController::class, 'getHistory'])->name('history');
             Route::get('statistics', [DealController::class, 'statistics'])->name('statistics');
@@ -72,7 +72,10 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 Route::get('/', [DealCommentController::class, 'index'])->name('deal-comments');
                 Route::post('/', [DealCommentController::class, 'store'])->name('deal-comment-create')->middleware(['permissions:deal.write']);
                 Route::prefix('/{comment}')->middleware(['access-to-deal'])->group(static function () {
-
+                    Route::put('/', [DealCommentController::class, 'update'])->name('deal-comment-update')->middleware(['permissions:deal.write']);
+                    Route::post('/upload', [DealCommentController::class, 'upload'])->name('deal-comment-upload')->middleware(['permissions:deal.write']);
+                    Route::get('/files/{file}', [DealCommentController::class, 'download'])->name('deal-comment-file');
+                    Route::delete('/files/{file}', [DealCommentController::class, 'deleteFile'])->name('deal-comment-file-delete')->middleware(['permissions:deal.write']);
                 });
             });
 
@@ -88,7 +91,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
                 Route::post('/', [DealAccountingDocumentController::class, 'upload'])->name('upload')->middleware(['permissions:deal.write']);
                 Route::get('{document}', [DealAccountingDocumentController::class, 'download'])->name('download');
                 Route::put('{document}', [DealAccountingDocumentController::class, 'generate'])->name('generate')->middleware(['permissions:deal.write']);
-                Route::put('document/{document}', [DealAccountingDocumentController::class, 'generateByDocument'])->name('generate')->middleware(['permissions:deal.write']);
+                Route::put('document/{document}', [DealAccountingDocumentController::class, 'generateByDocument'])->name('generate-by-document')->middleware(['permissions:deal.write']);
                 Route::delete('{document}', [DealAccountingDocumentController::class, 'delete'])->name('delete')->middleware(['permissions:deal.write']);
             });
             Route::delete('/', [DealController::class, 'deleteDeal'])->name('destroy')->middleware(['permissions:deal.delete']);

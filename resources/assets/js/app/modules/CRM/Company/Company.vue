@@ -58,8 +58,8 @@ export default {
     },
   },
   created() {
-    this.loadTaskTypes();
-    this.loadAssignableUsers();
+    this.loadTaskTypes()
+    this.$store.dispatch('list/loadUserEmployees')
   },
   mounted() {
     this.$refs.companyModal.show();
@@ -71,7 +71,6 @@ export default {
       loadCompanyHistory: "company/loadCompanyHistory",
       loadCompanyDeals: "company/loadCompanyDeals",
       loadTaskTypes: "tasks/loadTypes",
-      loadAssignableUsers: "company/loadAssignableUsers",
     }),
     onHideCompany() {
       if (this.hasPreviousPage) {

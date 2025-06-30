@@ -1,7 +1,7 @@
 import CrmService from "../../../api/CRM/CrmService";
 import ApiUserService from "@/js/api/UserService";
 import _ from 'lodash';
-import {DealAgentPaymentStatus, DealCommissionPaymentStatus} from "@app/modules/CRM/Enum/EnumList";
+import {DealAgentPaymentStatus} from "@app/modules/CRM/Enum/EnumList";
 
 const getDefaultState = () => {
   return {
@@ -15,7 +15,6 @@ const getDefaultState = () => {
     dealCalls: [],
     dealCallsMessage: null,
     board: {},
-    assignableUsers: [],
     dealBlueprint: {
       title: null,
       state: null,
@@ -40,7 +39,6 @@ const getDefaultState = () => {
       commission: {
         rate: null,
         commission: null,
-        commissionPaymentStatus: DealCommissionPaymentStatus.NOT.id,
         budgetCompany: null,
         budget: null,
         budgetPaidFor: null,
@@ -64,7 +62,8 @@ const getDefaultState = () => {
     agentBlueprint: {
       agent_id: null,
       commission: 0,
-      payment_status: DealAgentPaymentStatus.NOT.id
+      payment_status: DealAgentPaymentStatus.NOT.id,
+      contacts: [],
     },
     dealAttachments: [],
     dealBids: [],
@@ -101,9 +100,8 @@ export default {
     dealCallsMessage: state => state.dealCallsMessage,
     board: state => state.board,
     isDealLoaded: state => Object.values(state.deal).length > 0,
-    assignableUsers: state => state.assignableUsers,
     isNewDeal: state => state.deal.id === undefined,
-    isDealModified: state => JSON.stringify(state.deal) !== JSON.stringify(state.originalDeal),
+    isDealModified: state => !_.isEqual(state.deal, state.originalDeal),
     dealAttachments: state => state.dealAttachments,
     dealBids: state => state.dealBids,
     agentBlueprint: state => state.agentBlueprint,
@@ -119,7 +117,6 @@ export default {
     fillDealCalls: (state, payload) => state.dealCalls = payload,
     fillDealCallsMessage: (state, payload) => state.dealCallsMessage = payload,
     fillBoard: (state, payload) => state.board = payload,
-    fillAssignableUsers: (state, payload) => state.assignableUsers = payload,
     fillDealFromBlueprint: state => {
       state.deal = _.cloneDeep(state.dealBlueprint)
     },
@@ -196,9 +193,6 @@ export default {
         commit('fillDeal', deal)
         commit('fillOriginalDeal', _.cloneDeep(deal))
       })
-    },
-    loadAssignableUsers({commit}) {
-      return ApiUserService.getEmployees().then(users => commit('fillAssignableUsers', users));
     },
     loadBoard({commit}, boardId) {
       return CrmService.getBoard(boardId).then(boards => commit('fillBoard', boards))

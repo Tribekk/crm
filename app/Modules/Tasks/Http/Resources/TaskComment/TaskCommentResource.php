@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Tasks\Http\Resources\History;
+namespace App\Modules\Tasks\Http\Resources\TaskComment;
 
 use App\Helper\FormatterHelper;
 use App\Modules\Crm\Models\CrmComment;
@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\File;
 
-class CommentResource extends JsonResource
+class TaskCommentResource extends JsonResource
 {
     public function __construct(
         private readonly CrmComment $crmComment,
@@ -21,9 +21,10 @@ class CommentResource extends JsonResource
     {
         return [
             'id' => $this->crmComment->id,
-            'event' => 'comment',
-            'message' => FormatterHelper::prepareHtmlText($this->crmComment->message),
+            'prepareHtmlMessage' => FormatterHelper::prepareHtmlText($this->crmComment->message),
+            'message' => $this->crmComment->message,
             'createdAt' => $this->crmComment->created_at,
+            'updatedAt' => $this->crmComment->updated_at,
             'user' => [
                 'id' => $this->crmComment->user->id,
                 'fio' => $this->crmComment->user->fio,

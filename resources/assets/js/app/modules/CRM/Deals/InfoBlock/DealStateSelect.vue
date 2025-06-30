@@ -19,7 +19,7 @@
         <div class="dropdown-menu">
           <div class="dropdown-content">
             <template v-if="!selectedBoard">
-              <div v-for="item in boards" :key="item.id">
+              <div v-for="item in boardVerbose" :key="item.id">
                 <button class="btn btn-sm mb-2" @click="selectBoard(item)">
                   {{ item.title }}
                 </button>
@@ -49,16 +49,15 @@
   </div>
 </template>
 <script>
+
+import {mapGetters} from "vuex";
+
 export default {
   name: "DealStateSelect",
   props: {
     value: {
       type: Object,
       required: true,
-    },
-    boards: {
-      type: Array,
-      default: () => [],
     },
     disable: {
       type: Boolean,
@@ -71,7 +70,13 @@ export default {
       selectedBoard: null,
     };
   },
-  mounted() {
+  computed: {
+    ...mapGetters({
+      boardVerbose: 'list/boardVerbose',
+    }),
+  },
+  async mounted() {
+    await this.$store.dispatch('list/loadBoardVerbose')
     this.setState();
   },
   methods: {
@@ -83,7 +88,7 @@ export default {
       }
 
       // Иначе ищем в boards по id
-      for (const board of this.boards) {
+      for (const board of this.boardVerbose) {
         const found = board.states.find((s) => s.id === this.value?.id);
         if (found) {
           this.state = { ...found };
@@ -110,12 +115,6 @@ export default {
     value: {
       deep: true,
       immediate: true,
-      handler() {
-        this.setState();
-      },
-    },
-    boards: {
-      deep: true,
       handler() {
         this.setState();
       },

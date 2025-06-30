@@ -41,6 +41,7 @@ export default {
       isDealLoaded: 'deal/isDealLoaded',
       hasPreviousPage: 'hasPreviousPage',
       isTaskTypesLoaded: 'tasks/isTypesLoaded',
+      userGroupByDepartment: 'list/userGroupByDepartment',
     }),
     dealId() {
       return this.$route.params.id
@@ -54,9 +55,8 @@ export default {
     },
   },
   created() {
-    this.loadDepartments()
+    this.$store.dispatch('list/loadDepartments')
     this.loadTaskTypes()
-    this.loadTaskAssignableUsers()
   },
   async mounted() {
     this.$refs.dealModal.show()
@@ -66,11 +66,9 @@ export default {
     ...mapActions({
       loadBoard: 'deal/loadBoard',
       loadDeal: 'deal/loadDeal',
-      loadDepartments: 'loadDepartments',
       loadDealMails: 'deal/loadDealMails',
       loadDealCalls: 'deal/loadDealCalls',
       loadTaskTypes: 'tasks/loadTypes',
-      loadTaskAssignableUsers: 'tasks/loadAssignableUsers',
     }),
     ...mapMutations({
       fillDealFromBlueprint: 'deal/fillDealFromBlueprint',

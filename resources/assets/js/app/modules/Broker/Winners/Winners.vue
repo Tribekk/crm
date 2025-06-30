@@ -171,7 +171,7 @@
             </td>
             <td data-col-name="winner-date">
               <button
-                v-if="!!winner.inn && !!winner.purchase_number && hasCrmBoards"
+                v-if="!!winner.inn && !!winner.purchase_number && hasBoards"
                 v-tooltip="'Создать сделку'"
                 class="btn btn-success btn-sm"
                 @click.prevent="createDeal(winner)"
@@ -217,6 +217,7 @@ import YoNumberItemsPerPage from "@app/components/_ui/YoPagination/YoNumberItems
 import {mapGetters} from "vuex";
 import {DealProductType} from "@app/modules/CRM/Enum/EnumList";
 import {integerStorage, objectStorage, remember, storage} from "@/js/api/utils/storage";
+import _ from "lodash";
 
 export default {
   name: 'Winners',
@@ -414,10 +415,10 @@ export default {
   },
   computed: {
     ...mapGetters({
-      crmBoards: 'crmBoards',
+      boards: 'list/boards',
     }),
-    hasCrmBoards() {
-      return this.crmBoards.length > 0;
+    hasBoards() {
+      return this.boards.length > 0;
     },
     stringifyFilter() {
       return qs.stringify({
@@ -444,7 +445,7 @@ export default {
       this.cursor = result.cursor;
     },
     filterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
+      if (_.isEqual(value, this.filter)) {
         return;
       }
       this.filter = {...value};
@@ -494,7 +495,7 @@ export default {
         const entity = response.data.data;
         this.$router.push({
           name: 'crm-deal-create',
-          query: {boardId: this.crmBoards[0].id},
+          query: {boardId: this.boards[0].id},
           params: {
             company: {entity},
             title: `БГ на ${winner.guarantee}`,

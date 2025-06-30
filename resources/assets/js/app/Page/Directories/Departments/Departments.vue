@@ -46,7 +46,7 @@
     <single-department
       ref="singleDepartment"
       :department="singleDepartment"
-      @update="loadDepartments"
+      @update="$store.dispatch('list/loadDepartments', true)"
     />
   </div>
 </template>
@@ -56,11 +56,15 @@ import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import ReturnRoute from "@app/components/ReturnRoute.vue";
 import SingleDepartment from "@app/Page/Directories/Departments/SingleDepartment.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: "Departments",
   components: {SingleDepartment, ReturnRoute},
   computed: {
+    ...mapGetters({
+      departments: 'list/departments',
+    }),
     hasDepartments() {
       return this.departments.length > 0
     },
@@ -68,7 +72,6 @@ export default {
   data() {
     return {
       loading: false,
-      departments: [],
       singleDepartment: {
         id: null,
         title: null,
@@ -76,15 +79,12 @@ export default {
       },
     }
   },
-  created() {
-    this.loadDepartments()
+  async created() {
+    this.$loader.show()
+    await this.$store.dispatch('list/loadDepartments')
+    this.$loader.hide()
   },
   methods: {
-    async loadDepartments() {
-      this.loading = true;
-      await ApiDepartmentService.getDepartments().then(list => this.departments = list)
-      this.loading = false;
-    },
     showEditDepartmentModal(department) {
       this.singleDepartment = {
         ...department
@@ -111,7 +111,7 @@ export default {
       })
     },
     deleteDepartment(department) {
-      return ApiDepartmentService.deleteDepartment(department.id).then(() => this.loadDepartments())
+      return ApiDepartmentService.deleteDepartment(department.id).then(() => this.$store.dispatch('list/loadDepartments', true))
     },
   }
 }

@@ -47,6 +47,7 @@ import TableManagement from "@app/components/_ui/TableManagement/TableManagement
 import ApiUserService from "@/js/api/UserService";
 import TaskService from "@/js/api/Tasks/TaskService";
 import TasksColumn from "@app/modules/CRM/Tasks/Pages/Dashboard/TasksColumn.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: "Dashboard",
@@ -63,8 +64,6 @@ export default {
       filter: {},
       smartFilter: {},
       taskFilter: {},
-      assignableUsers: [],
-      curatorsUsers: [],
       columns: Object.values(TaskStatus).map(status => {
         return { label: status.title, value: status.id}
       }),
@@ -83,6 +82,15 @@ export default {
     }
   },
   computed: {
+    ...mapGetters({
+      userEmployees: 'list/userEmployees',
+      userCurators: 'list/userCurators',
+    }),
+    assignableUsers() {
+      return this.userEmployees.map(state => {
+        return {label: state.fio, value: state.id};
+      })
+    },
     query() {
       return this.$route.query
     },
@@ -143,7 +151,9 @@ export default {
           label: 'Куратор',
           value: 'curator',
           type: 'multiselect',
-          options: this.curatorsUsers,
+          options: this.userCurators.map(state => {
+            return {label: state.fio, value: state.id};
+          }),
         },
         createdAt: {
           label: 'Дата создания',
@@ -169,7 +179,8 @@ export default {
     },
   },
   async mounted() {
-    await this.loadUsers()
+    this.$store.dispatch('list/loadUserEmployees')
+    this.$store.dispatch('list/loadUserCurators')
     this.filterSetByQuery();
     this.autoLoad = true;
     await this.debounced();
@@ -205,19 +216,11 @@ export default {
     moreTextFilter(v) {
       return moreTextFilter(v, 50);
     },
-    async loadUsers() {
-      this.assignableUsers = (await ApiUserService.getEmployees()).map(state => {
-        return {label: state.fio, value: state.id};
-      });
-      this.curatorsUsers = (await ApiUserService.getCuratorUsers()).map(state => {
-        return {label: state.fio, value: state.id};
-      });
-    },
     columnsChange(value) {
       this.columns = Object.values(value).filter(item => !!this.availableColumns[item.value]);
     },
     filterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.smartFilter)) {
+      if (_.isEqual(value, this.smartFilter)) {
         return;
       }
       this.smartFilter = {...value};
@@ -225,7 +228,7 @@ export default {
       this.debounced();
     },
     taskFilterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.taskFilter)) {
+      if (_.isEqual(value, this.taskFilter)) {
         return;
       }
       this.taskFilter = {...value};

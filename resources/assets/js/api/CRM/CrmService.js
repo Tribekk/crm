@@ -188,22 +188,4 @@ export default class CrmService {
       return Promise.resolve(response.data.data);
     })
   }
-
-  static async getDealComments(dealId) {
-    return await Server.get(`crm/v1/deal/${dealId}/comments`).then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
-  static async createDealComment(dealId, message, files) {
-    const formData = new FormData();
-    formData.append('message', message);
-    for (const file of files) {
-      formData.append('attachments[]', file);
-    }
-    return await Server.post(`crm/v1/deal/${dealId}/comments`, formData).then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
 }

@@ -40,6 +40,7 @@ class DealFullResource extends JsonResource
             'productPurpose' => $this->deal->product_purpose,
             'sourceType' => $this->deal->source_type,
             'sourceChannel' => $this->deal->source_channel,
+            'notTargeted' => $this->deal->not_targeted,
             'refusalReason' => $this->deal->refusal_reason,
             'state' => $this->deal->state,
             'hasBeenInAnalytics' => $this->deal->has_been_in_analytics,
@@ -50,6 +51,7 @@ class DealFullResource extends JsonResource
             'manager' => new DealUserResource($this->deal->manager ?? new User()),
             'department' => new DepartmentResource($this->deal->department ?? new Department()),
             'issuedChannel' => $this->deal->issued_channel,
+            'issuedBank' => $this->deal->issued_bank,
             'profileType' => $this->deal->profile_type,
             'commission' => new CommissionResource($this->deal->commission),
             'agents' => DealAgentResource::collection($this->deal->dealAgents),
@@ -67,6 +69,7 @@ class DealFullResource extends JsonResource
             'mailCount' => $this->deal->mails->count(),
             'callCount' => $this->deal->calls->count(),
             'accountingComment' => $this->deal->accounting_comment,
+            'accountingPackage' => $this->deal->accounting_package,
             'contacts' => ContactResource::collection($this->deal->getAllowedContacts($user)),
             // Для сокетов
             'tokenPublic' => $token['public'],

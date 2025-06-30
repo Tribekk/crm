@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Models;
 
+use App\Enums\Document\DocumentPackageEnum;
 use App\Models\Contact;
 use App\Models\Department;
 use App\Models\File;
@@ -52,6 +53,7 @@ use Illuminate\Support\Collection;
  * @property ?DealProductPurpose                        $product_purpose          Тип продукта
  * @property ?DealSourceType                            $source_type              Источник
  * @property ?DealSourceChannel                         $source_channel           Канал источника
+ * @property boolean                                    $not_targeted             Признак: не целевой (для Источника - "Вход")
  * @property ?string                                    $refusal_reason           Причина отказа
  * @property ?string                                    $department_id            Отдел
  * @property boolean                                    $has_been_in_analytics    Была в отделе аналитики
@@ -62,6 +64,7 @@ use Illuminate\Support\Collection;
  * @property ?integer                                   $amo_crm_id               ИД сделки в АМО СРМ
  * @property ?Carbon                                    $amo_crm_updated_at       Дата обновления из АМО СРМ
  * @property ?DealIssuedChannel                         $issued_channel           Канал выдачи выдачи
+ * @property ?string                                    $issued_bank              Банк выдачи продукта (для документов)
  * @property ?string                                    $profile_type             ЛК выдачи
  * @property ?string                                    $note                     Примечание клиента
  * @property ?string                                    $organization_id          Организация, через которую осуществляется деятельность
@@ -70,7 +73,8 @@ use Illuminate\Support\Collection;
  * @property ?string                                    $procurement_object       Объект закупки
  * @property string                                     $customer_type            Тип заказчика
  * @property string                                     $customer_id              ИД заказчика
- * @property string|null                                $accounting_comment       Комментарий бухгалетрии
+ * @property string|null                                $accounting_comment       Комментарий бухгалтерии
+ * @property DocumentPackageEnum|null                   $accounting_package       Какой пакет формировать для бухгалтерских документов
  *
  * @property-read CrmState                              $state
  * @property-read CrmCompany                            $company
@@ -113,10 +117,12 @@ class CrmDeal extends Model implements EventableInterface
         'product_purpose' => DealProductPurpose::class,
         'source_type' => DealSourceType::class,
         'source_channel' => DealSourceChannel::class,
+        'not_targeted' => 'boolean',
         'issued_channel' => DealIssuedChannel::class,
         'warranty_end_date' => 'datetime:Y-m-d',
         'planned_date' => 'datetime:Y-m-d',
         'paid_for' => 'datetime:Y-m-d',
+        'accounting_package' => DocumentPackageEnum::class,
     ];
 
     protected static function newFactory(): Factory

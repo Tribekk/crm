@@ -89,6 +89,9 @@ export default {
     },
   },
   mounted() {
+    if (Object.values(this.filter).length === 0) {
+      return
+    }
     this.debounce()
   },
   methods: {

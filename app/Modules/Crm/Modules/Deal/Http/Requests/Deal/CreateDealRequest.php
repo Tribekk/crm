@@ -11,7 +11,6 @@ use App\Http\Rules\OgrnRule;
 use App\Models\User;
 use App\Modules\Crm\Enums\DealAgentPaymentStatus;
 use App\Modules\Crm\Enums\DealClientType;
-use App\Modules\Crm\Enums\DealCommissionPaymentStatus;
 use App\Modules\Crm\Enums\DealIssuedChannel;
 use App\Modules\Crm\Enums\DealProductPurpose;
 use App\Modules\Crm\Enums\DealProductType;
@@ -62,12 +61,14 @@ class CreateDealRequest extends FormRequest
             'department.id' => ['nullable', 'string', 'exists:departments,id'],
             'hasBeenInAnalytics' => ['boolean'],
             'issuedChannel' => ['nullable', 'string', Rule::in(DealIssuedChannel::plain())],
+            'issuedBank' => ['nullable', 'string'],
             'profileType' => ['nullable', 'string', Rule::in(DealProfileType::plain())],
             'warrantyEndDate' => ['nullable', 'string'],
             'purchaseNumber' => ['nullable', 'string'],
             'purchaseLink' => ['nullable', 'string'],
             'purchaseContractNumber' => ['nullable', 'string'],
             'accountingComment' => ['nullable', 'string'],
+            'accountingPackage' => ['nullable', 'string'],
             'contacts' => ['nullable', 'array'],
             'beneficiary' => ['required', 'array'],
             'beneficiary.fullName' => ['nullable', 'string'],
@@ -78,7 +79,6 @@ class CreateDealRequest extends FormRequest
             'commission' => ['required', 'array'],
             'commission.rate' => ['nullable', 'numeric'],
             'commission.commission' => ['nullable', 'numeric'],
-            'commission.commissionPaymentStatus' => ['nullable', 'string', Rule::in(DealCommissionPaymentStatus::plain())],
             'commission.budgetCompany' => ['nullable', 'numeric'],
             'commission.budget' => ['nullable', 'numeric'],
             'commission.budgetPaidFor' => ['nullable', 'string'],
@@ -145,7 +145,7 @@ class CreateDealRequest extends FormRequest
         $dto = (new Hydrator())->create(SaveDealDto::class, $data);
         $dto->commission = $this->toCommissionDto();
         $dto->company = $this->toCompanyDto();
-        $dto->contacts = $this->toDealContactDtoCollection();
+        $dto->contacts = $this->toDealContactDtoCollection(!empty($dto->company));
         $currentUser = new CurrentUser();
         $currentUser->id = $this->user()->id;
         $dto->currentUser = $currentUser;
@@ -158,15 +158,19 @@ class CreateDealRequest extends FormRequest
             $dto->department->id = $this->deal->department_id;
             $dto->clientType = $this->deal->client_type ? $this->deal->client_type->value : null;
             $dto->issuedChannel = $this->deal->issued_channel ? $this->deal->issued_channel->value : null;
+            $dto->issuedBank = $this->deal->issued_bank ?? null;
             $dto->profileType = $this->deal->profile_type;
             $dto->hasBeenInAnalytics = $this->deal->has_been_in_analytics;
             $dto->refusalReason = $this->deal->refusal_reason;
             $dto->agents = $this->deal->dealAgents->toArray();
         }
+        /** @var User $responsibleUser */
+        $responsibleUser = User::find($dto->responsibleUser->id);
+        $dto->department->id = $responsibleUser ? $responsibleUser->department_id : $dto->department->id;
         return $dto;
     }
 
-    private function toDealContactDtoCollection(): Collection
+    private function toDealContactDtoCollection(bool $isRemovable = false): Collection
     {
         /** @var User $user */
         $owner = Auth::user();
@@ -177,7 +181,7 @@ class CreateDealRequest extends FormRequest
             $dto->fio = $contact['fio'] ?? null;
             $dto->phone = $contact['phone'] ?? null;
             $dto->email = $contact['email'] ?? null;
-            $dto->removable = $contact['removable'] ?? false;
+            $dto->removable = $isRemovable ?: ($contact['removable'] ?? false);
             $dto->ownerId = $owner->id;
             $contacts->push($dto);
         }
@@ -261,9 +265,18 @@ class CreateDealRequest extends FormRequest
         /** @var User $user */
         $owner = Auth::user();
         $contacts = new Collection();
-        foreach (($this->company['entity']['contacts'] ?? []) as $contact) {
+        foreach ($this->company['entity']['contacts'] ?? [] as $contact) {
             $dto = new ContactDto();
             $dto->id = $contact['id'] ?? null;
+            $dto->fio = $contact['fio'] ?? null;
+            $dto->phone = $contact['phone'] ?? null;
+            $dto->email = $contact['email'] ?? null;
+            $dto->removable = $contact['removable'] ?? false;
+            $dto->ownerId = $owner->id;
+            $contacts->push($dto);
+        }
+        foreach ($this->contacts ?? [] as $contact) {
+            $dto = new ContactDto();
             $dto->fio = $contact['fio'] ?? null;
             $dto->phone = $contact['phone'] ?? null;
             $dto->email = $contact['email'] ?? null;
@@ -279,21 +292,17 @@ class CreateDealRequest extends FormRequest
         $dto = new CommissionDto();
         $dto->rate = $this->commission['rate'];
         $dto->commission = $this->commission['commission'];
-        $dto->commissionPaymentStatus = $this->commission['commissionPaymentStatus'];
         if ($this->user()->hasPermissionTo('deal.write.commission.budget')) {
             $dto->budget = $this->commission['budget'];
-            $dto->commissionPaymentStatus = $this->commission['commissionPaymentStatus'];
             $dto->budgetPaidFor = $this->commission['budgetPaidFor'] ? Carbon::parse($this->commission['budgetPaidFor']) : null;
         } else {
             $dto->budget = $this->deal->commission->budget ?? null;
-            $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus ?? null;
             $dto->budgetPaidFor = $this->deal->commission->budget_paid_for ?? null;
         }
         if ($this->deal && $this->deal->isClosedByMonth($this->user())) {
             $dto->rate = $this->deal->commission->rate ?? null;
             $dto->commission = $this->deal->commission->commission ?? null;
             $dto->budget = $this->deal->commission->budget ?? null;
-            $dto->commissionPaymentStatus = $this->deal->commission->commissionPaymentStatus ?? null;
             $dto->budgetPaidFor = $this->deal->commission->budget_paid_for ?? null;
         }
         return $dto;

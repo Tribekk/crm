@@ -17,7 +17,7 @@
       <div class="flex flex-col gap-1 mt-1" v-for="column in columns">
         <small v-if="column.style?.showLabel ?? true" class="text-muted">{{ column.label }}</small>
         <small :class="column.style?.class ?? ''">
-          <span v-if="!!column.map" v-html="column.map(deal)" />
+          <span v-if="!!column.map" v-html="column.map(deal)"  :class="column.class ?? ''" />
         </small>
       </div>
     </div>

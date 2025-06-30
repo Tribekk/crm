@@ -81,15 +81,13 @@ class TaskStatusLogService
         return true;
     }
 
-    /**
-     * @param Task $task
-     *
-     * @return void
-     */
-    public static function clear(Task $task): void
+    public static function getRecordByUser(Task $task, TaskStatus $status): ?TaskStatusLog
     {
-        TaskStatusLog::where('task_id', $task->id)->delete();
-        TaskTime::where('task_id', $task->id)->delete();
+        return TaskStatusLog::where('task_id', $task->id)
+            ->where('status', $status->value)
+            ->where('user_id', $task->responsible_id)
+            ->orderBy('started_at')
+            ->first();
     }
 
     private static function getActiveRecord(Task $task, TaskStatus $status): ?TaskStatusLog

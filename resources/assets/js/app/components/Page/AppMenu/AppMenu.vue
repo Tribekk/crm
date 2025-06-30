@@ -13,7 +13,7 @@
       </div>
 
       <!-- CRM -->
-      <div v-if="hasCrmBoards && $store.getters['user/hasPermission']('deal.read')">
+      <div v-if="hasBoards && $store.getters['user/hasPermission']('deal.read')">
         <div class="menu-group-title">CRM</div>
         <router-link :to="{ name: 'crm-deals' }" class="nav-item" @click.native="$emit('close-menu')">
           <i class="material-icons">assignment</i>
@@ -263,11 +263,11 @@ export default {
   computed: {
     ...mapGetters('user', ['hasPermission']),
     ...mapGetters({
-      crmBoards: 'crmBoards',
+      boards: 'list/boards',
       nonViewedTasksCount: 'common/nonViewedTasksCount',
     }),
-    hasCrmBoards() {
-      return this.crmBoards.length > 0;
+    hasBoards() {
+      return this.boards.length > 0;
     },
   },
   methods: {

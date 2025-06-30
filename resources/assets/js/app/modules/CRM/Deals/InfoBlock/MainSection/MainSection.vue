@@ -2,13 +2,16 @@
   <div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
-      <div class="col-span-2">
+      <div class="col-span-2 text-right">
         <inn-search
           ref="innSearch"
           v-model="deal.company.entity.inn"
           @update="innUpdate"
           :disabled="!isEditable"
         />
+        <button v-if="!!deal.company.entity.id" @click="refresh" class="btn btn-sm btn-link">
+          обновить из базы
+        </button>
       </div>
       <div class="col-span-1 text-gray-400 flex items-center">Наименование компании *</div>
       <div class="col-span-2">
@@ -26,13 +29,14 @@
           <div class="text-right">
             <router-link
               v-if="deal.company.id && $store.getters['user/hasPermission']('company.read')"
-              class="mr-2"
+              class="mr-2 btn btn-sm btn-link"
               :to="{name:'crm-company', params: {id: deal.company.id}}"
             >
               карточка
             </router-link>
             <router-link
               v-if="deal.company.entity.brokerId"
+              class="btn btn-sm btn-link"
               :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}"
               target='_blank'
             >
@@ -92,36 +96,33 @@
           :disabled="!isEditable"
         />
       </div>
-      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-1 text-gray-400 flex items-center">
-        Канал источника
-      </div>
-      <div v-if="deal.sourceType === DealSourceType.ENTRY.id" class="col-span-2">
-        <yo-select
-          v-model="deal.sourceChannel"
-          :disabled="true"
-          :list="DealSourceChannel.forSelect()"
-          class="col-span-2"
-          placeholder="Канал источника"
-        />
-      </div>
-      <div v-if="deal.sourceType === DealSourceType.AGENTS.id" class="col-span-1 text-gray-400 flex items-center">
-        Агент
-      </div>
-      <div v-if="deal.sourceType === DealSourceType.AGENTS.id" class="col-span-2">
-        <yo-select
-            v-model="dealAgentId"
-            :list="agents"
+      <template v-if="deal.sourceType === DealSourceType.ENTRY.id">
+        <div class="col-span-1 text-gray-400 flex items-center">
+          Не целевой
+        </div>
+        <div class="col-span-2">
+          <yo-checkbox
+            v-model="deal.notTargeted"
             class="col-span-2"
-            option-key="name"
-            placeholder="Выберите агента"
-            value-key="id"
-            @change="dealAgentChange"
             :disabled="!isEditable"
-        />
-      </div>
+          />
+        </div>
+        <div class="col-span-1 text-gray-400 flex items-center">
+          Канал источника
+        </div>
+        <div class="col-span-2">
+          <yo-select
+            v-model="deal.sourceChannel"
+            :disabled="true"
+            :list="DealSourceChannel.forSelect()"
+            class="col-span-2"
+            placeholder="Канал источника"
+          />
+        </div>
+      </template>
     </div>
-    <!-- Контакты агента -->
-    <agent-contacts-section v-if="dealAgentId"/>
+    <!-- Агент по сделке -->
+    <agent-section v-if="deal.sourceType === DealSourceType.AGENTS.id" />
     <!-- Контакты клиента -->
     <company-contacts-section />
     <!-- Контакты сделки -->
@@ -140,13 +141,16 @@ import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import InnSearch from "@app/components/InnSearch.vue";
 import moment from "moment/moment";
 import ApiAgentService from "@/js/api/AgentService";
-import AgentContactsSection from "@app/modules/CRM/Deals/InfoBlock/AgentContactsSection.vue";
-import CompanyContactsSection from "@app/modules/CRM/Deals/InfoBlock/CompanyContactsSection.vue";
-import DealContactsSection from "@app/modules/CRM/Deals/InfoBlock/DealContactsSection.vue";
+import AgentContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/AgentContactsSection.vue";
+import CompanyContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/CompanyContactsSection.vue";
+import DealContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/DealContactsSection.vue";
+import PromptModal from "@app/components/_ui/Modals/PromptModal";
+import AgentSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/AgentSection.vue";
 
 export default {
   name: "MainSection",
   components: {
+    AgentSection,
     CompanyContactsSection,
     DealContactsSection,
     AgentContactsSection,
@@ -162,7 +166,6 @@ export default {
   computed: {
     ...mapGetters({
       deal: 'deal/deal',
-      agentBlueprint: 'deal/agentBlueprint',
       userId: 'user/id',
     }),
     isEditable() {
@@ -179,7 +182,6 @@ export default {
     },
   },
   async created() {
-    await this.loadAgents();
     if (this.isNewDeal) {
       if (this.$route.params.company) {
         this.deal.company = {...this.$route.params.company};
@@ -192,13 +194,6 @@ export default {
       this.deal.procurementObject = this.$route.params.procurementObject ?? this.deal.procurementObject;
       this.deal.responsibleUser.id = this.userId;
     }
-    if (
-        this.deal.sourceType === DealSourceType.AGENTS.id
-        && !!this.deal.agents
-        && this.deal.agents.length > 0
-    ) {
-      this.dealAgentId = this.deal.agents[0].agent_id;
-    }
   },
   data() {
     return {
@@ -206,7 +201,6 @@ export default {
       DealSourceChannel,
       IssuedPortal,
       companies: [],
-      agents: [],
       sourceCompanyId: null,
       dealAgentId: null,
     }
@@ -216,8 +210,43 @@ export default {
       fillDeal: 'deal/fillDeal',
       setCompanyInn: 'deal/setCompanyInn',
     }),
-    async loadAgents() {
-      this.agents = await ApiAgentService.get()
+    async refresh() {
+      this.$loader.show()
+      await this.$server.get(`/company/${this.deal.company.entity.id}/broker/`).then(response => {
+        const company = response.data.data
+        const dealCompany = {
+          ...this.deal.company,
+          inn: company.inn,
+          ogrn: company.ogrn,
+          entity: {
+            ...this.deal.company.entity,
+            inn: company.inn,
+            ogrn: company.ogrn,
+            kpp: company.kpp,
+            shortName: company.shortName,
+            fullName: company.fullName,
+            address: company.address?.str ?? null,
+            registrationDate: company.registrationDate,
+            director: {
+              ...this.deal.company.entity.director,
+              firstName: company.director.firstName ?? null,
+              lastName: company.director.lastName ?? null,
+              middleName: company.director.middleName ?? null,
+              position: company.director.position ?? null,
+              powerDocument: company.director.powerDocument ?? 'Устав',
+            },
+            founders: company.founders
+          },
+        }
+        this.fillDeal({
+          ...this.deal,
+          company: dealCompany,
+          clientType: company.source === CompanySourceType.BROKER.id
+            ? DealClientType.NEW_CLIENT.id
+            : (company.hasPaidDeal ? DealClientType.PAYMENT_PERFORMED.id : DealClientType.RETURNED_CLIENT.id)
+        })
+      }).finally(() => this.$loader.hide());
+      this.$loader.hide()
     },
     innUpdate(companies) {
       if (companies.length === 0) return;
@@ -242,7 +271,7 @@ export default {
           kpp: company.kpp,
           shortName: company.shortName,
           fullName: company.fullName,
-          address: company.address,
+          address: company.address?.str ?? null,
           registrationDate: company.registrationDate,
           director: {
             ...this.deal.company.entity.director,
@@ -270,10 +299,6 @@ export default {
       this.dealAgentId = this.deal.sourceType === DealSourceType.AGENTS.id
           ? (this.agents[0]?.id ?? null)
           : null;
-    },
-    dealAgentChange() {
-      const selectedAgent = {...this.agentBlueprint, agent_id: this.dealAgentId};
-      this.deal.agents = [selectedAgent];
     },
   },
 }

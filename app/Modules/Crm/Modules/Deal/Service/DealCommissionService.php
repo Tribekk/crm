@@ -48,7 +48,6 @@ class DealCommissionService
         if ($dto) {
             $this->commission->rate = $dto->rate;
             $this->commission->commission = $dto->commission;
-            $this->commission->commission_payment_status = $dto->commissionPaymentStatus ?? null;
             $this->commission->budget = $dto->budget;
             $this->commission->budget_paid_for = $dto->budgetPaidFor ?? null;
         }
@@ -64,6 +63,8 @@ class DealCommissionService
             $this->commission->agents_commission = $this->deal->dealAgents->sum('commission');
         }
         $this->commission->budget_company = ($this->commission->commission + $this->commission->budget) - $this->commission->agents_commission;
+        // Признак: нет ананаса. Комиссия агента будет вычитаться из КВ, а не из ананаса
+        $this->commission->is_budget_empty = empty($this->commission->budget) && empty($this->commission->budget_paid_for);
         $this->commission->income_by_budget = $this->getIncomeByBudget();
         $this->commission->income_manager_by_budget = round($this->getIncomeManager($this->commission->income_by_budget), 2);
         $this->commission->income_leader_by_budget = round($this->getIncomeLeader($this->commission->income_by_budget), 2);
@@ -88,7 +89,9 @@ class DealCommissionService
      */
     private function getIncomeByCommission(): float
     {
-        return $this->commission->commission ?? 0.0;
+        return $this->commission->is_budget_empty
+            ? ($this->commission->commission ?? 0.0)  - $this->commission->agents_commission
+            : ($this->commission->commission ?? 0.0);
     }
 
     /**
@@ -309,7 +312,9 @@ class DealCommissionService
      */
     private function getIncomeByBudget(): float
     {
-        return ($this->commission->budget ?? 0.0) - $this->commission->agents_commission;
+        return $this->commission->is_budget_empty
+            ? ($this->commission->budget ?? 0.0)
+            : ($this->commission->budget ?? 0.0) - $this->commission->agents_commission;
     }
 
     /**

@@ -63,6 +63,7 @@
 import ApiAgentService from "@/js/api/AgentService";
 import {dateFormat, humanPriceStringFilter, moreTextFilter, priceFilter} from "@/js/api/filters/filters";
 import CrmService from "@/js/api/CRM/CrmService";
+import {mapGetters} from "vuex";
 
 export default {
   name: "DealsSection",
@@ -80,11 +81,9 @@ export default {
   data() {
     return {
       deals: [],
-      states: [],
     };
   },
   async mounted() {
-    await this.loadBoards();
     await this.getDeals();
   },
   computed: {
@@ -102,13 +101,6 @@ export default {
     },
   },
   methods: {
-    async loadBoards() {
-      await CrmService.getBoardsVerbose().then((response) => {
-        response.forEach(board => {
-          this.states = this.states.concat(board.states);
-        });
-      });
-    },
     async getDeals() {
       this.deals = await ApiAgentService.getDeals(this.agentId)
     },

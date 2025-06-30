@@ -101,11 +101,9 @@ export default {
         managers: [],
       },
       loading: false,
-      userMultiSelectOptions: [],
     };
   },
   async mounted() {
-    this.userMultiSelectOptions = await ApiUserService.getGroupByDepartment();
     this.filter = objectStorage("crm.desktop.filter", this.filter);
     await this.refresh();
     setInterval(this.refresh, 10000);

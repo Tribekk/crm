@@ -5,8 +5,6 @@ namespace App\Jobs\Deal;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealMail;
 use App\Modules\Crm\Models\CrmDealMailAttachment;
-use App\Service\Notification\NotificationService;
-use Carbon\Carbon;
 use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -40,6 +38,10 @@ class DealMailJob implements ShouldQueue
 
     private bool $isCreate = false;
 
+    /** Запрашивать для одной сделки не чаще раза в 15 минут */
+    private const REDIS_TIMEOUT = 15 * 60;
+
+
     /**
      * Create a new job instance.
      */
@@ -56,6 +58,10 @@ class DealMailJob implements ShouldQueue
      */
     public function handle(): void
     {
+        if (Cache::get("DEAL-MAILS:{$this->deal->id}")) {
+            return;
+        }
+
         ini_set('max_execution_time', 1800);
         $manager = $this->deal->manager;
         if (empty($manager->mailSetting ?? null) || $manager->mailSetting->isEmpty()) {
@@ -67,12 +73,13 @@ class DealMailJob implements ShouldQueue
             $manager->email,
             $manager->mailSetting->password
         );
-        Log::debug('[DealMailJob] start' . PHP_EOL, [
-            'dealId' => $this->deal->id,
-            'emails' => $this->emails,
-        ]);
+//        Log::debug('[DealMailJob] start' . PHP_EOL, [
+//            'dealId' => $this->deal->id,
+//            'emails' => $this->emails,
+//        ]);
         try {
             $this->import($source);
+            Cache::set("DEAL-MAILS:{$this->deal->id}", self::REDIS_TIMEOUT);
         } catch (AuthFailedException|ConnectionFailedException|FolderFetchingException|GetMessagesFailedException|ImapBadRequestException|ImapServerErrorException|ResponseException|RuntimeException $e) {
             Log::error("Ошибка экспорта email: " . $e->getMessage(), [
                 'dealId' => $this->deal->id,
@@ -133,12 +140,12 @@ class DealMailJob implements ShouldQueue
                 'subject' => $item->subject,
                 'body' => $item->body,
             ]);
-            Log::debug('[DealMailJob] save mail' . PHP_EOL, [
-                'date' => $item->date,
-                'from' => $item->from,
-                'to' => $item->to,
-                'subject' => $item->subject,
-            ]);
+//            Log::debug('[DealMailJob] save mail' . PHP_EOL, [
+//                'date' => $item->date,
+//                'from' => $item->from,
+//                'to' => $item->to,
+//                'subject' => $item->subject,
+//            ]);
             if ($item->attachments->isNotEmpty()) {
                 /** @var ImapAttachmentDto $attachment */
                 foreach ($item->attachments as $attachment) {
@@ -147,9 +154,9 @@ class DealMailJob implements ShouldQueue
                         'title' => $attachment->title,
                         'path' => $attachment->path,
                     ]);
-                    Log::debug('[DealMailJob] save attachment' . PHP_EOL, [
-                        'title' => $attachment->title,
-                    ]);
+//                    Log::debug('[DealMailJob] save attachment' . PHP_EOL, [
+//                        'title' => $attachment->title,
+//                    ]);
                 }
             }
             $this->isCreate = true;
@@ -169,7 +176,7 @@ class DealMailJob implements ShouldQueue
                 'action' => 'deal/loadDealMails',
                 'data' => $this->deal->id,
             ]);
-            Log::debug("Отправлен ws: fkc:deal-{$this->deal->id}" . PHP_EOL);
+//            Log::debug("Отправлен ws: fkc:deal-{$this->deal->id}" . PHP_EOL);
         } catch (Throwable $exception) {
             Log::error("Ошибка отправки ws: fkc:deal-{$this->deal->id}" . PHP_EOL . $exception->getMessage(), [
                 'exception' => $exception

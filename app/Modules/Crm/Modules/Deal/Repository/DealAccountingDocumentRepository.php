@@ -77,16 +77,19 @@ class DealAccountingDocumentRepository extends AbstractRepository
     }
 
     /**
-     * @param CrmDeal  $deal
-     * @param Document $document
+     * @param CrmDealAccountingDocument $document
+     * @param string                    $path
      *
-     * @return void
+     * @return CrmDealAccountingDocument
      */
-    public function deleteByDealAndDocument(CrmDeal $deal, Document $document): void
+    public function update(CrmDealAccountingDocument $document, string $path): CrmDealAccountingDocument
     {
-        CrmDealAccountingDocument::where('crm_deal_id', $deal->id)
-            ->where('document_id', $document->id)
-            ->delete();
+        $document->path = $path;
+        // $document->date = Carbon::now();
+        $document->creator_user_id = Auth::user()->id ?? null;
+        $document->title = $this->getTitle($document);
+        $document->save();
+        return $document;
     }
 
     /**
@@ -125,5 +128,18 @@ class DealAccountingDocumentRepository extends AbstractRepository
     {
         return "{$accountingDocument->document->title} №{$accountingDocument->number} от "
             . $accountingDocument->date->format('d.m.Y');
+    }
+
+    /**
+     * @param CrmDeal           $deal
+     * @param DocumentGenerator $documentGenerator
+     *
+     * @return void
+     */
+    public function deleteByDealAndGenerator(CrmDeal $deal, DocumentGenerator $documentGenerator): void
+    {
+        CrmDealAccountingDocument::where('crm_deal_id', $deal->id)
+            ->where('document_generator_id', $documentGenerator->id)
+            ->delete();
     }
 }

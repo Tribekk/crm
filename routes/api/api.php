@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\PurchaseSearchController;
 use App\Http\Controllers\Api\User\PermissionController;
 use App\Http\Controllers\Api\User\RoleController;
+use App\Modules\Tasks\Http\Controllers\TaskCommentController;
 use App\Modules\Tasks\Http\Controllers\TaskController;
 use App\Modules\Tasks\Http\Controllers\TaskStatusController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::get('bank/search/{bik}', [BankSearchController::class, 'search']);
     Route::get('company/search/{inn}', [CompanySearchController::class, 'search']);
+    Route::get('company/{entity}/broker', [CompanySearchController::class, 'brokerByEntity']);
     Route::get('company/broker/{id}', [CompanySearchController::class, 'broker']);
     Route::post('purchase/search', [PurchaseSearchController::class, 'search']);
 
@@ -75,7 +77,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('/', [AgentController::class, 'index']);
             Route::post('/', [AgentController::class, 'store'])->middleware(['permissions:agent.write']);
             Route::prefix('{agent}')
-                ->middleware(['permissions:agent.read'])
                 ->group(function () {
                     Route::get('/', [AgentController::class, 'get']);
                     Route::get('/deals', [AgentController::class, 'getDeals']);
@@ -145,7 +146,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::patch('has-error', [TaskController::class, 'changeHasError'])->name('patch.has-error');
             Route::patch('is-urgency', [TaskController::class, 'changeIsUrgency'])->name('patch.is-urgency');
             Route::patch('type', [TaskController::class, 'changeType'])->name('patch.type');
-            Route::post('comment', [TaskController::class, 'addComment'])->name('add-comment');
             Route::post('ready', [TaskStatusController::class, 'ready'])->name('ready');
             Route::post('start', [TaskStatusController::class, 'start'])->name('start');
             Route::post('pause', [TaskStatusController::class, 'pause'])->name('pause');
@@ -155,10 +155,21 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::post('not-relevant', [TaskStatusController::class, 'notRelevant'])->name('not-relevant');
             Route::post('check', [TaskStatusController::class, 'check'])->name('check');
             Route::post('verified', [TaskStatusController::class, 'verified'])->name('verified');
+
+            Route::prefix('comments')->name('crm.task.comments.')->group(static function () {
+                Route::get('/', [TaskCommentController::class, 'index'])->name('task-comments');
+                Route::post('/', [TaskCommentController::class, 'store'])->name('task-comment-create');
+                Route::prefix('/{comment}')->group(static function () {
+                    Route::put('/', [TaskCommentController::class, 'update'])->name('task-comment-update');
+                    Route::post('/upload', [TaskCommentController::class, 'upload'])->name('task-comment-upload');
+                    Route::get('/files/{file}', [TaskCommentController::class, 'download'])->name('task-comment-file');
+                    Route::delete('/files/{file}', [TaskCommentController::class, 'deleteFile'])->name('task-comment-file-delete');
+                });
+            });
         });
     });
 
-    Route::prefix('comments')->name('task.')->group(function () {
+    Route::prefix('comments')->name('comments.')->group(function () {
         Route::get('files/{file}', [CommentFileController::class, 'download'])->name('comments.files.download');
     });
 });

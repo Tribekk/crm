@@ -76,6 +76,8 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => 'prefer',
+            'slow_query_log' => true,
+            'slow_query_time' => 1000, // в миллисекундах
         ],
 
         'sqlsrv' => [

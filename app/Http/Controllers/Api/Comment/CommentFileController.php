@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api\Comment;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Crm\Models\CrmCommentFile;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
@@ -24,5 +26,4 @@ class CommentFileController extends Controller
     {
         return ApiResponse::download(Storage::disk('local')->path($file->path));
     }
-
 }

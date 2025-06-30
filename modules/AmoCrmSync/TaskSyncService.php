@@ -209,7 +209,6 @@ class TaskSyncService
             DB::beginTransaction();
             $previousResponsibleId = $task->responsible_id;
             $task->stackEvent(new TaskResponsibleChanged($task, $changeResponsibleDto));
-            TasksService::cleanTaskTimes($task);
             $repository = new TaskRepository($task);
             if ($task->status === TaskStatus::EXECUTING) {
                 $service = new TaskStatusService($repository, new StateManager($repository));

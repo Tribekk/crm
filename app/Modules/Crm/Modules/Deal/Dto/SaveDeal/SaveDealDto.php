@@ -26,7 +26,9 @@ class SaveDealDto implements Arrayable
     public ?string $productPurpose = null;
     public ?string $sourceType = null;
     public ?string $sourceChannel = null;
+    public ?bool $notTargeted = null;
     public ?string $issuedChannel = null;
+    public ?string $issuedBank = null;
     public ?string $profileType = null;
     public ?string $refusalReason = null;
     public bool $hasBeenInAnalytics = false;
@@ -49,6 +51,8 @@ class SaveDealDto implements Arrayable
     public Entity $beneficiary;
     public CompanyDto|null $company = null;
     public string|null $accountingComment = null;
+    public string|null $accountingPackage = null;
+
     /** @var Collection<ContactDto> */
     public Collection $contacts;
 

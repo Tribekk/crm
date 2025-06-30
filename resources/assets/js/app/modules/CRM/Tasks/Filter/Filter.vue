@@ -13,6 +13,7 @@
 import SmartFilter from "@app/components/_ui/SmartFilter/SmartFilter.vue";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import {mapActions, mapGetters, mapMutations} from "vuex";
+import _ from "lodash";
 
 export default {
   name: "Filter",
@@ -67,7 +68,7 @@ export default {
       loadTasks: 'tasks/loadTasks',
     }),
     filterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.filter)) {
+      if (_.isEqual(value, this.filter)) {
         return;
       }
       this.fillFilter({...value})

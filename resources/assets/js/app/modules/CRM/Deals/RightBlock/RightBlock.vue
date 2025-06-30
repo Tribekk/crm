@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 pt-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
+  <div id="dealRightSection" class="p-4 pt-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
     <right-block-menu @change="selectSection"/>
     <template v-if="currentSection === 'main'">
       <div class="flex-grow-1 gap-3 flex flex-col">
@@ -8,7 +8,7 @@
 <!--          <bid-status-change-event v-else-if="record.event === 'bid-status-change'" :record="record"/>-->
 <!--        </div>-->
         <div v-for="comment in comments" class="flex gap-3 flex-col">
-          <comment :record="comment"/>
+          <comment :dealId="dealId" :record="comment" />
         </div>
       </div>
       <div class="flex gap-2 flex-wrap items-center">
@@ -27,7 +27,6 @@
           <span>для</span>
           <user-select
             v-model="task.responsibleId"
-            :options="assignableUserOptions"
           />
           <yo-select
             v-model="task.typeId"
@@ -102,7 +101,7 @@
 <script>
 import YoText from "@app/components/_ui/YoText.vue";
 import {mapActions, mapGetters} from "vuex";
-import {endOfDay, format} from "date-fns";
+import {format} from "date-fns";
 import CrmService from "@/js/api/CRM/CrmService";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
@@ -117,6 +116,7 @@ import ApiUserService from "@/js/api/UserService";
 import RightBlockCall from "@app/modules/CRM/Deals/RightBlock/Call/RightBlockCall.vue";
 import RightBlockTask from "@app/modules/CRM/Deals/RightBlock/Task/RightBlockTask.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import ApiDealCommentService from "@/js/api/CRM/DealCommentService";
 
 export default {
   name: "RightBlock",
@@ -142,14 +142,16 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
       history: 'deal/dealHistory',
-      assignableUsers: 'deal/assignableUsers',
       taskTypes: 'tasks/types',
       taskTitleById: 'tasks/titleById',
       dealMails: 'deal/dealMails',
       dealCalls: 'deal/dealCalls',
     }),
+    dealId() {
+      return this.$route.params.id
+    },
     isCommentingDisabled() {
-      return !this.deal.id;
+      return !this.dealId
     },
     isActionButtonDisabled() {
       let allowed = !this.isCommentingDisabled
@@ -190,21 +192,18 @@ export default {
         responsibleId: null,
         typeId: null,
       },
-      assignableUserOptions: [],
       comments: [],
       commentFiles: [],
       commentFileNames: [],
     }
   },
   async created() {
-    this.assignableUserOptions = await ApiUserService.getGroupByDepartment();
-    if (this.deal.id) {
-      await this.loadDealHistory();
-      await this.getComments();
+    if (this.dealId) {
+      this.getComments().then(() => this.scrollToBottom())
     }
     this.task.typeId = this.taskTypes[0].id
     if (!this.task.plannedDate) {
-      this.task.plannedDate = endOfDay(new Date())
+      this.task.plannedDate = new Date()
     }
   },
   methods: {
@@ -215,12 +214,12 @@ export default {
       this.currentSection = section;
     },
     getComments() {
-      return CrmService.getDealComments(this.deal.id).then((response) => {
+      return ApiDealCommentService.get(this.dealId).then((response) => {
         this.comments = response
       })
     },
     createComment() {
-      return CrmService.createDealComment(this.deal.id, this.comment, this.commentFiles).then((response) => {
+      return ApiDealCommentService.create(this.dealId, this.comment, this.commentFiles).then((response) => {
         this.comments.push(response)
         this.comment = null
         this.commentFiles = []
@@ -233,14 +232,14 @@ export default {
         title: this.taskTitleById(this.task.typeId),
         message: this.comment,
         responsibleId: this.task.responsibleId,
-        plannedDate: format(this.task.plannedDate, 'yyyy-MM-dd HH:mm:ss'),
+        plannedDate: this.task.plannedDate,
         typeId: this.task.typeId,
       }
-      return CrmService.createTaskFromDeal(this.deal.id, data).then(() => {
+      return CrmService.createTaskFromDeal(this.dealId, data).then(() => {
         this.loadDealHistory()
         this.comment = null
         this.task = {
-          plannedDate: endOfDay(new Date()),
+          plannedDate: new Date(),
           responsibleId: null,
           typeId: null,
         };
@@ -252,6 +251,10 @@ export default {
       for (let file of this.commentFiles) {
         this.commentFileNames.push(file.name)
       }
+    },
+    scrollToBottom() {
+      const section = document.getElementById("dealRightSection")
+      section.scrollTop = section.scrollHeight
     },
   }
 }

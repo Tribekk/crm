@@ -35,14 +35,12 @@
 
 <script>
 
+import {mapGetters} from "vuex";
+
 export default {
   name: "UserSelect",
   props: {
     value: {
-      required: true
-    },
-    options: {
-      type: Array,
       required: true
     },
     disabled: {
@@ -51,8 +49,11 @@ export default {
     },
   },
   computed: {
+    ...mapGetters({
+      userGroupByDepartment: 'list/userGroupByDepartment',
+    }),
     filterOptions() {
-      return this.options.map((department) => {
+      return this.userGroupByDepartment.map((department) => {
         return {
           ...department,
           users: department.users.filter(user => user.fio.toLowerCase().includes(this.optionsQuery.toLowerCase()))
@@ -62,7 +63,7 @@ export default {
       });
     },
     fio() {
-      const users = this.options.reduce((b, a) => b.concat(a.users), [])
+      const users = this.userGroupByDepartment.reduce((b, a) => b.concat(a.users), [])
       const user = users.find(u => u.id === this.selected)
       return user ? (user.fio ?? '-') : '-'
     },

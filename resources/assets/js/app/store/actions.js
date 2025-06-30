@@ -12,16 +12,6 @@ export default {
       store.dispatch(payload.action, payload.data);
     }
   },
-  loadCrmBoards({commit}) {
-    return CrmService.getBoards().then(boards => {
-      commit('setCrmBoards', boards)
-    })
-  },
-  loadDepartments({commit}) {
-    return ApiDepartmentService.getDepartments().then(list => {
-      commit('setDepartments', list)
-    })
-  },
   centrifugoTest({commit}) {
     console.log('connect')
   },

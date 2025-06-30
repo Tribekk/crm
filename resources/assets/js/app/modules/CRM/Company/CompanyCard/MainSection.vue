@@ -68,7 +68,6 @@
       <div class="col-span-2">
         <user-select
           v-model="company.responsibleUserId"
-          :options="assignableUserOptions"
           :disabled="!hasCompany"
         />
       </div>
@@ -240,7 +239,6 @@ export default {
         id: null,
         title: null,
       },
-      assignableUserOptions: [],
       agentOptions: [],
       selectedAgent: {},
       DealSourceType,
@@ -248,7 +246,6 @@ export default {
     };
   },
   async created() {
-    await this.loadAssignableUsers()
     await this.loadAgents()
     await this.loadAgent()
     if (this.isNewCompany) {
@@ -261,6 +258,7 @@ export default {
       company: 'company/company',
       duplicate: 'company/duplicate',
       isCompanyModified: 'company/isCompanyModified',
+      userGroupByDepartment: 'list/userGroupByDepartment',
     }),
     isNewCompany() {
       return this.$route.name === 'crm-new-company'
@@ -286,7 +284,7 @@ export default {
       if (!this.company.responsibleUserId) {
         return '-'
       }
-      const department = this.assignableUserOptions.find(value => {
+      const department = this.userGroupByDepartment.find(value => {
         return !!value.users.find(user => user.id === this.company.responsibleUserId)
       })
       return department ? department.department : '-';
@@ -296,9 +294,6 @@ export default {
     ...mapMutations({
       setDuplicate: 'company/setDuplicate',
     }),
-    async loadAssignableUsers() {
-      this.assignableUserOptions = await ApiUserService.getGroupByDepartment()
-    },
     async loadAgents() {
       this.agentOptions = await ApiAgentService.get()
     },

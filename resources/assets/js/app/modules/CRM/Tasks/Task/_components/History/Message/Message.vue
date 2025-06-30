@@ -24,7 +24,6 @@ import {mapGetters} from "vuex";
 import {TaskStatus} from "@/js/api/Enums/EnumList";
 import TaskService from "@/js/api/Tasks/TaskService";
 import {handleRequestException} from "@app/util/helper";
-import {objectStorage} from "@/js/api/utils/storage";
 import _ from "lodash";
 
 export default {
@@ -57,8 +56,8 @@ export default {
       }
       return this.userId === this.task.author.id
         || this.userId === this.task.responsibleUser.id
-        || this.userId === this.task.curatorUser.id
-        || this.userId === this.task.leader.id
+        || this.userId === (this.task.curatorUser?.id ?? null)
+        || this.userId === (this.task.leader?.id ?? null)
     },
   },
   methods: {

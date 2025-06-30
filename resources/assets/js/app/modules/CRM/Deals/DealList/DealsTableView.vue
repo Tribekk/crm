@@ -20,7 +20,7 @@
       <template v-else>
         <!-- Статистика -->
         <div class="text-right text-muted mb-2">
-          {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.budgetCompany) }}
+          {{ priceFilter(stat.count) }} сделок на {{ priceFilter(stat.preliminaryBudget) }}
         </div>
 
         <!-- Таблица -->
@@ -34,7 +34,6 @@
               </tr>
             </thead>
             <tbody>
-                <!-- class="cursor-pointer hover:bg-hover" -->
               <tr
                 v-for="(deal, index) in deals"
                 :key="deal.id"
@@ -42,7 +41,7 @@
                 @click="openDeal(deal)"
               >
                 <td v-for="column in columns" :key="column.label">
-                  <span v-if="!!column.map" v-html="column.map(deal)" />
+                  <span v-if="!!column.map" v-html="column.map(deal)" :class="column.class ?? ''" />
                 </td>
                 <td>
                  <div class="deal-state" :style="{ 'background-color': deal.state?.color }">
@@ -94,7 +93,6 @@ import {integerStorage, remember} from "@/js/api/utils/storage";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {priceFilter} from "@/js/api/filters/filters";
 
-
 export default {
   name: "DealsTableView",
   components: {
@@ -132,9 +130,12 @@ export default {
       debounce: _.debounce(this.loadDeals, 500, {trailing: true}),
     }
   },
-  async mounted() {
+  mounted() {
     this.itemsPerPage = integerStorage('crm.deals.itemsPerPage', this.itemsPerPage)
-    await this.debounce()
+    if (Object.values(this.filter).length === 0) {
+      return
+    }
+    this.debounce()
   },
   computed: {
     ...mapGetters({

@@ -117,9 +117,23 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                 crm_deal_commissions.commission, -- Сумма комиссионного вознаграждения
                 crm_deals.source_type,
                 crm_deals.client_type,
-                NULL as agent_name, -- Наименование Агента
-                NULL as agent_commission, -- Комиссионное вознаграждение агента/клиента
-                NULL as payment_status, -- Статус оплаты агенту/клиенту
+                (CASE
+                    WHEN (crm_deal_commissions.is_budget_empty = TRUE AND agents.type = 'FL')
+                        THEN CONCAT(agents.last_name, ' ', agents.first_name)
+                    WHEN crm_deal_commissions.is_budget_empty = TRUE
+                        THEN agent_entity.short_name
+                    END
+                ) as agent_name, -- Наименование Агента
+                (CASE
+                    WHEN crm_deal_commissions.is_budget_empty = TRUE
+                        THEN crm_deal_agents.commission
+                    END
+                ) as agent_commission, -- Комиссионное вознаграждение агента/клиента
+                (CASE
+                    WHEN crm_deal_commissions.is_budget_empty = TRUE
+                        THEN crm_deal_agents.payment_status
+                    END
+                ) as payment_status, -- Статус оплаты агенту/клиенту
                 crm_deal_commissions.income_by_commission as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
                 managers.fio as manager_fio,
                 crm_deal_commissions.income_manager_by_commission as income_manager, -- ЗП Менеджера
@@ -136,9 +150,10 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN departments ON departments.id = managers.department_id
         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
         LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
+        LEFT JOIN agents ON agents.id = crm_deal_agents.agent_id
+        LEFT JOIN entities as agent_entity ON agent_entity.id = agents.entity_id
         WHERE crm_deals.deleted_at IS NULL
             AND crm_states.name = 'PAID'
-            AND crm_deal_commissions.commission_payment_status = 'PAID'
             AND crm_deals.paid_for >= :from
             AND crm_deals.paid_for <= :to
             AND (managers.date_employment IS NULL OR managers.date_employment <= :to)

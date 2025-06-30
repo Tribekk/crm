@@ -69,7 +69,14 @@ export default {
       pagination: 'tasks/pagination',
       typesForSelect: 'tasks/typesForSelect',
       isTaskListLoading: 'tasks/isTaskListLoading',
+      userEmployees: 'list/userEmployees',
+      userCurators: 'list/userCurators',
     }),
+    assignableUsers() {
+      return this.userEmployees.map(state => {
+        return {label: state.fio, value: state.id};
+      })
+    },
     filterList() {
       return  {
         statuses: {
@@ -119,7 +126,9 @@ export default {
           label: 'Куратор',
           value: 'curator',
           type: 'multiselect',
-          options: this.curatorsUsers,
+          options: this.userCurators.map(state => {
+            return {label: state.fio, value: state.id};
+          }),
         },
         createdAt: {
           label: 'Дата создания',
@@ -154,7 +163,8 @@ export default {
     },
   },
   async mounted() {
-    await this.loadUsers()
+    this.$store.dispatch('list/loadUserEmployees')
+    this.$store.dispatch('list/loadUserCurators')
     this.autoLoad = true;
     await this.debounced();
     setInterval(this.silentDebounced, 60000)
@@ -167,8 +177,6 @@ export default {
       masks: {
         smartFilter: {},
         taskFilter: {},
-        assignableUsers: [],
-        curatorsUsers: [],
         weekdays: 'WWW',
       },
       debounced: _.debounce(() => {
@@ -188,16 +196,8 @@ export default {
     ...mapActions({
       loadTasks: 'tasks/loadTasks',
     }),
-    async loadUsers() {
-      this.assignableUsers = (await ApiUserService.getEmployees()).map(state => {
-        return {label: state.fio, value: state.id};
-      });
-      this.curatorsUsers = (await ApiUserService.getCuratorUsers()).map(state => {
-        return {label: state.fio, value: state.id};
-      });
-    },
     filterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.smartFilter)) {
+      if (_.isEqual(value, this.smartFilter)) {
         return;
       }
       this.smartFilter = { ...value };
@@ -205,7 +205,7 @@ export default {
       this.debounced();
     },
     taskFilterChange(value) {
-      if (JSON.stringify({...value}) === JSON.stringify(this.taskFilter)) {
+      if (_.isEqual(value, this.taskFilter)) {
         return;
       }
       this.taskFilter = { ...value };

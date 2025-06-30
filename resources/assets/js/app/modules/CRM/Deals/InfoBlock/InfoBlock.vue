@@ -24,7 +24,6 @@
           <deal-state-select
             v-if="isEditable && !!state.id"
             v-model="state"
-            :boards="boards"
             @change="onStateChange"
             :disable="isNewDeal"
           />
@@ -51,7 +50,7 @@
 
     <!-- Кнопки действий -->
     <div
-      v-if="shouldDisplayActions && isEditable"
+      v-if="isModified && isEditable"
       class="section-actions-bar"
     >
       <yo-button
@@ -77,7 +76,7 @@ import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import {handleRequestException} from "@app/util/helper";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
-import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection.vue";
+import MainSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/MainSection.vue";
 import FilesSection from "@app/modules/CRM/Deals/InfoBlock/FilesSection.vue";
 import DealStateSelect from "@app/modules/CRM/Deals/InfoBlock/DealStateSelect.vue";
 import YoFinSection from "@app/modules/CRM/Deals/InfoBlock/YoFinSection.vue";
@@ -87,7 +86,8 @@ import DealSection from "@app/modules/CRM/Deals/InfoBlock/DealSection.vue";
 import StatisticsSection from "@app/modules/CRM/Deals/InfoBlock/StatisticsSection.vue";
 import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import RelatedDealSection from "@app/modules/CRM/Deals/InfoBlock/RelatedDealSection.vue";
-import {hasStorage, remember, storage} from "@/js/api/utils/storage";
+import {remember, storage} from "@/js/api/utils/storage";
+import PromptModal from "@app/components/_ui/Modals/PromptModal";
 
 export default {
   name: "InfoBlock",
@@ -116,9 +116,8 @@ export default {
       dealBids: 'deal/dealBids',
       deal: 'deal/deal',
       originalDeal: 'deal/originalDeal',
-      assignableUsers: 'deal/assignableUsers',
       isDealModified: 'deal/isDealModified',
-      departments: 'departments',
+      departments: 'list/departments',
     }),
     isEditable() {
       return this.$store.getters['user/hasPermission']('deal.write');
@@ -129,7 +128,7 @@ export default {
     isNewDeal() {
       return this.$route.name === 'crm-deal-create'
     },
-    shouldDisplayActions() {
+    isModified() {
       return this.isDealModified
     },
     leftBlockClasses() {
@@ -183,11 +182,10 @@ export default {
     this.state = { ...this.deal.state };
     if (!this.isNewDeal) {
       const sectionName = storage('crm.deals.info-block', 'main')
-      this.section = (this.sections[sectionName].isShow ?? true) ? sectionName : 'main';
+      this.section = (this.sections[sectionName]?.isShow ?? true) ? sectionName : 'main';
     }
-    await this.loadAssignableUsers();
-    await this.loadBoards();
-    await this.loadStates();
+    this.$store.dispatch('list/loadUserEmployees')
+    await this.$store.dispatch('list/loadBoardVerbose')
     this.autofill();
   },
   data() {
@@ -198,8 +196,6 @@ export default {
       DealSourceChannel,
       section: 'main',
       state: {},
-      boards: [],
-      states: [],
     }
   },
   methods: {
@@ -209,29 +205,41 @@ export default {
       fillDeal: 'deal/fillDeal',
     }),
     ...mapActions({
-      loadAssignableUsers: 'deal/loadAssignableUsers',
       loadDealHistory: 'deal/loadDealHistory',
       loadDealMails: 'deal/loadDealMails',
       loadDealCalls: 'deal/loadDealCalls',
       saveDeal: 'deal/saveDeal',
       deleteDeal: 'deal/deleteDeal',
     }),
-    async loadBoards() {
-      await CrmService.getBoardsVerbose().then((response) => {
-        this.boards = response;
-      });
-    },
-    async loadStates() {
-      this.states = await CrmService.getAllStates();
-    },
     onStateChange(data) {
+      if (data.board.type === 'INACTIVE_CLIENTS' && !this.deal.refusalReason) {
+        return PromptModal.show({
+          title: 'Причина отказа',
+          message: 'Введите причину отказа',
+          allowSendOnEmpty: false,
+          declineText: 'Отмена',
+          type: 'text',
+          confirmHandler: async reason => {
+            this.setState(data, reason)
+            PromptModal.hide()
+          },
+          clickOutside: false,
+        });
+      }
+      this.setState(data, this.deal.refusalReason)
+    },
+    setState(data, reason) {
       this.state = { ...data.state }
-      this.deal.state = { ...data.state }
-      this.deal.board = {
-        id: data.board.id,
-        title: data.board.title,
-        type: data.board.type,
-      };
+      this.fillDeal({
+        ...this.deal,
+        state: { ...data.state },
+        board: {
+          id: data.board.id,
+          title: data.board.title,
+          type: data.board.type,
+        },
+        refusalReason: reason
+      })
     },
     deleteDealConfirm() {
       return ConfirmModal.show({

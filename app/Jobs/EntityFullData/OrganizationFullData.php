@@ -85,11 +85,12 @@ class OrganizationFullData implements ShouldQueue
     private function directorPersonUpdate(Entity $entity, mixed $data): void
     {
         $dto = new EntityDirectorDto();
-        $dto->firstName = $director->first_name ?? $data->person->first_name ?? null;
-        $dto->lastName = $director->last_name ?? $data->person->last_name ?? null;
-        $dto->middleName = $director->middle_name ?? $data->person->middle_name ?? null;
+        $dto->firstName = $entity->director->person->first_name ?? $data->person->first_name ?? null;
+        $dto->lastName = $entity->director->person->last_name ?? $data->person->last_name ?? null;
+        $dto->middleName = $entity->director->person->middle_name ?? $data->person->middle_name ?? null;
         $dto->inn = $data->person->inn ?? null;
-        $dto->position = $director->position ?? $data->position ?? null;
+        $dto->position = $entity->director->position ?? $data->position ?? null;
+        $dto->powerDocument = $entity->director->power_document ?? null;
         (new EntityDirectorRepository())->updateOrCreate($entity, $dto);
     }
 

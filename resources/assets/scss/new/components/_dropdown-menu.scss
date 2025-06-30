@@ -98,7 +98,7 @@
 
 .property-list {
   overflow-y: auto;
-  max-height: 48vh;
+  max-height: calc(50vh - 62px);
 }
 
 body.no-scroll {

@@ -52,12 +52,12 @@ class FieldMapper extends BaseFieldMapper
                     $this->deal->organization->entity->director->person->getFullNameAttribute()
                     : ''
             ),
-            FieldEnum::ORGANIZATION_ACCOUNTANT_FIO->value => $this->deal->organization->entity->accountant->getFullNameAttribute() ?? '',
+            FieldEnum::ORGANIZATION_ACCOUNTANT_FIO->value => $this->deal->organization->entity->accountant->person->getFullNameAttribute() ?? '',
             FieldEnum::ORGANIZATION_DIRECTOR_ROD_TEXT->value => $this->getOrganizationDirectorRodText(),
             FieldEnum::ORGANIZATION_SIGNER->value => $this->getOrganizationSigner(),
             FieldEnum::ORGANIZATION_ACCOUNTANT_SHORT_FIO->value => FormatterHelper::shortenFullName(
                 ($this->deal->organization->entity->accountant ?? null) ?
-                    $this->deal->organization->entity->accountant->getFullNameAttribute()
+                    $this->deal->organization->entity->accountant->person->getFullNameAttribute()
                     : ''
             ),
             FieldEnum::ORGANIZATION_EMAIL->value => $this->deal->organization->entity->contact_email ?? '',
@@ -133,7 +133,7 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::PURCHASE_NUMBER->value => $this->deal->purchase_number ?? '',
             FieldEnum::BENEFICIARY_FULL_NAME->value => $this->deal->beneficiary->full_name ?? '',
             FieldEnum::BENEFICIARY_SHORT_NAME->value => $this->deal->beneficiary->short_name ?? '',
-            FieldEnum::ISSUED_CHANNEL->value => $this->deal->issued_channel ? $this->deal->issued_channel->getTitle() : '',
+            FieldEnum::ISSUED_CHANNEL->value => $this->deal->issued_bank ?? '',
             FieldEnum::PRODUCT_TYPE->value => $this->deal->product_type ? $this->deal->product_type->getTitle() : '',
 
             /** Данные других документов */

@@ -48,7 +48,8 @@ readonly class DealAccountingDocumentGenerateRuleService
     {
         return $this->checkRuleHasClientAndCustomerAndExecutor($deal)
             && $this->checkRuleLegalForm($deal, $generator)
-            && $this->checkRuleOrganizationLegalForm($deal, $generator);
+            && $this->checkRuleOrganization($deal, $generator)
+            && $this->checkRulePackages($deal, $generator);
     }
 
     /**
@@ -88,24 +89,31 @@ readonly class DealAccountingDocumentGenerateRuleService
     }
 
     /**
-     * Проверка правила: ОПФ исполнителя
+     * Проверка правила: организация
      *
      * @param CrmDeal           $deal
      * @param DocumentGenerator $generator
      *
      * @return bool
      */
-    private function checkRuleOrganizationLegalForm(CrmDeal $deal, DocumentGenerator $generator): bool
+    private function checkRuleOrganization(CrmDeal $deal, DocumentGenerator $generator): bool
     {
-        if ($generator->rule_organization_legal_form === OPFEnum::ALL) {
-            return true;
-        }
-        if ($generator->rule_organization_legal_form === OPFEnum::IP && $deal->organization->entity->isIp()) {
-            return true;
-        }
-        if ($generator->rule_organization_legal_form === OPFEnum::UL && $deal->organization->entity->isUL()) {
-            return true;
-        }
-        return false;
+        return empty($generator->rule_organization)
+            || $generator->rule_organization === $deal->organization->id;
+    }
+
+    /**
+     * Проверка правила: пакеты
+     *
+     * @param CrmDeal           $deal
+     * @param DocumentGenerator $generator
+     *
+     * @return bool
+     */
+    private function checkRulePackages(CrmDeal $deal, DocumentGenerator $generator): bool
+    {
+        return empty($generator->rule_package)
+            || empty($deal->accounting_package)
+            || $generator->rule_package === $deal->accounting_package;
     }
 }

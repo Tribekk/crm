@@ -27,6 +27,9 @@ class DealCallJob implements ShouldQueue
 
     private bool $isCreate = false;
 
+    /** Запрашивать для одной сделки не чаще раза в 5 минут */
+    private const REDIS_TIMEOUT = 5 * 60;
+
     /**
      * Create a new job instance.
      */
@@ -44,13 +47,18 @@ class DealCallJob implements ShouldQueue
      */
     public function handle(): void
     {
+        if (Cache::get("DEAL-CALLS:{$this->deal->id}")) {
+            return;
+        }
+
         $source = new SipuniSource($this->sipuniConfig['user'], $this->sipuniConfig['secret']);
-        Log::debug('[DealCallJob] start' . PHP_EOL, [
-            'dealId' => $this->deal->id,
-        ]);
+//        Log::debug('[DealCallJob] start' . PHP_EOL, [
+//            'dealId' => $this->deal->id,
+//        ]);
         try {
             $this->importByChannel($source);
             $this->importByAnswer($source);
+            Cache::set("DEAL-CALLS:{$this->deal->id}", self::REDIS_TIMEOUT);
         } catch (Throwable $e) {
             Log::error("Ошибка экспорта звонков: " . $e->getMessage(), [
                 'dealId' => $this->deal->id,
@@ -138,9 +146,9 @@ class DealCallJob implements ShouldQueue
                 'is_new_client' => $dto->isNewClient,
             ]);
 
-            Log::debug('[DealCallJob] saved' . PHP_EOL, [
-                'call' => $call
-            ]);
+//            Log::debug('[DealCallJob] saved' . PHP_EOL, [
+//                'call' => $call
+//            ]);
 
             $this->isCreate = true;
         }

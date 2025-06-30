@@ -86,6 +86,8 @@ export default {
       viewType: 'table',
       columns: [
         {label: 'Наименование сделки', value: 'title'},
+        {label: 'Дата и время', value: 'createdAt'},
+        {label: 'Статус', value: 'state'},
         {label: 'ИНН организации', value: 'entityInn'},
         {label: 'ОГРН организации', value: 'entityOgrn'},
         {label: 'Ответственный по сделке', value: 'responsibleFio'},
@@ -102,6 +104,11 @@ export default {
           value: 'createdAt',
           map: deal => moment(deal.createdAt).format('DD.MM.YYYY HH:mm:ss')
         },
+        state: {
+          label: 'Статус', value: 'state', map: deal => {
+            return `<div class="deal-state" style="background-color:${deal.state.color}">${deal.state.title}</div>`;
+          }
+        },
         responsibleFio: {
           label: 'Ответственный по сделке',
           value: 'responsibleFio',
@@ -115,20 +122,22 @@ export default {
         budgetCompany: {
           label: 'Бюджет на компанию',
           value: 'budgetCompany',
-          map: deal => priceFilter(deal.budgetCompany)
+          map: deal => priceFilter(deal.budgetCompany),
+          class: 'nowrap',
         },
         preliminaryBudget: {
           label: 'Предварительный бюджет',
           value: 'preliminaryBudget',
-          map: deal => priceFilter(deal.preliminaryBudget)
+          map: deal => priceFilter(deal.preliminaryBudget),
+          class: 'nowrap',
         },
         clientType: {
           label: 'Тип клиента',
           value: 'clientType',
           map: deal => !!deal.clientType ? DealClientType[deal.clientType].title : null
         },
-        execSum: {label: 'Сумма БГ', value: 'execSum', map: deal => priceFilter(deal.execSum)},
-        creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum)},
+        execSum: {label: 'Сумма БГ', value: 'execSum', map: deal => priceFilter(deal.execSum), class: 'nowrap'},
+        creditSum: {label: 'Сумма кредита', value: 'creditSum', map: deal => priceFilter(deal.creditSum), class: 'nowrap'},
         productType: {label: 'Вид БГ', value: 'productType', map: deal => deal.productTypeTitle},
         sourceType: {label: 'Источник', value: 'sourceType', map: deal => deal.sourceTypeTitle},
         sourceChannel: {label: 'Канал источника', value: 'sourceChannel', map: deal => deal.sourceChannelTitle},
@@ -175,11 +184,6 @@ export default {
         entityContactEmail: {
           label: 'Email контактного лица', value: 'entityContactEmail', map: deal => {
             return deal.company?.entity?.contacts[0]?.email ?? '';
-          }
-        },
-        state: {
-          label: 'Статус', value: 'state', map: deal => {
-            return `<div class="deal-state" style="background-color:${deal.state.color}">${deal.state.title}</div>`;
           }
         },
       },

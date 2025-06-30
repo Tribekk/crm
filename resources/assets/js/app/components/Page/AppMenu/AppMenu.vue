@@ -21,7 +21,7 @@
         </router-link>
         <div class="nav-subitem-group">
           <router-link
-            v-for="board in crmBoards"
+            v-for="board in boards"
             :key="board.id"
             :to="{ name: 'crm-deals', params: { board: board.id } }"
             class="nav-subitem"

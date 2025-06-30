@@ -12,7 +12,7 @@
     <div class="desktop-filters my-4">
       <user-multi-select
         v-model="filter.managers"
-        :options="userMultiSelectOptions"
+        :options="userGroupByDepartment"
         :disabled="loading"
         @input="filterChange"
       />
@@ -88,6 +88,7 @@ export default {
   computed: {
     ...mapGetters({
       widgets: "user/widgets",
+      userGroupByDepartment: 'list/userGroupByDepartment',
     }),
   },
   data() {

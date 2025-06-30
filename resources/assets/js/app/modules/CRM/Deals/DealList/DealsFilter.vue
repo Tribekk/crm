@@ -48,6 +48,7 @@
         <div class="flex justify-end items-center gap-2">
           <user-multi-select
             v-model="filter.managers.value"
+            :options="userGroupByDepartment"
             @input="filterOnChange"
           />
           <date-range

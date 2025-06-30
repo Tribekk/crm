@@ -20,8 +20,8 @@
 </template>
 
 <script>
-import ApiPermissionService from "@/js/api/PermissionService";
 import YoSelect from "@/js/api/components/YoSelect.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: 'AdminInfo',
@@ -31,21 +31,17 @@ export default {
       required: true
     },
   },
-  data() {
-    return {
-      roles: [],
-    }
-  },
   created() {
-    this.loadRoleList();
+    this.$store.dispatch('list/loadRoles')
+  },
+  computed: {
+    ...mapGetters({
+      roles: 'list/roles',
+    }),
   },
   methods: {
     getRoleTitle(role) {
       return Object.values(this.roles).find(item => item.name === role).title || 'Не определена';
-    },
-    async loadRoleList() {
-      const data = await ApiPermissionService.getRoleList();
-      this.roles = data.items ?? [];
     },
   },
 };

@@ -5,15 +5,16 @@ import actions from './actions'
 export let list = {
   namespaced: true,
   state: {
-    boards: [], // http://localhost:89/api/crm/v1/boards
-    boardStates: [], // http://localhost:89/api/crm/v1/boards/states
-    boardVerbose: [], // http://localhost:89/api/crm/v1/boards/verbose
-    departments: [], // http://localhost:89/api/departments
-    taskTypes: [], // http://localhost:89/api/task-types
-    userEmployees: [], // http://localhost:89/api/users/employees
-    userCurators: [], // http://localhost:89/api/users/curators
-    userGroupByDepartment: [], // http://localhost:89/api/users/get-group-by-department
-    // 'tasks/loadTypes',
+    boards: [], // api/crm/v1/boards
+    boardStates: [], // api/crm/v1/boards/states
+    boardVerbose: [], // api/crm/v1/boards/verbose
+    departments: [], // api/departments
+    taskTypes: [], // api/task-types
+    userEmployees: [], // api/users/employees
+    userCurators: [], // api/users/curators
+    userGroupByDepartment: [], // api/users/get-group-by-department
+    roles: [], // api/roles
+    positions: [], // api/positions
   },
   getters,
   mutations,

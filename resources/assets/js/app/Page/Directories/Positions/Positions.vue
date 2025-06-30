@@ -91,16 +91,15 @@ export default {
   methods: {
     async loadPositions() {
       this.loading = true;
-      await ApiPositionService.getPositions().then(list => {
-        this.positions = list.map(pos => ({
-          ...pos,
-          is_manager: pos.isManager,
-          is_analyst: pos.isAnalyst,
-          is_curator: pos.isCurator,
-          is_analyst_bo: pos.isAnalystBo,
-          is_curator_bo: pos.isCuratorBo,
-        }));
-      });
+      await this.$store.dispatch('list/loadPositions')
+      this.positions = this.$store.getters['list/positions'].map(position => ({
+        ...position,
+        is_manager: position.isManager,
+        is_analyst: position.isAnalyst,
+        is_curator: position.isCurator,
+        is_analyst_bo: position.isAnalystBo,
+        is_curator_bo: position.isCuratorBo,
+      }));
       this.loading = false;
     },
     showEditPositionModal(position) {

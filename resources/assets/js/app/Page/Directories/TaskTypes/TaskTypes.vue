@@ -63,11 +63,6 @@ export default {
       return this.taskTypes.length > 0
     },
   },
-  async created() {
-    this.$loader.show()
-    await this.$store.dispatch('list/loadTaskTypes')
-    this.$loader.hide()
-  },
   methods: {
     showAddTaskTypeModal() {
       return PromptModal.show({

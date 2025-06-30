@@ -374,7 +374,6 @@ export default {
       this.filterOnChange()
     },
     async loadBoards() {
-      await this.$store.dispatch('list/loadBoards')
       let options = this.boards.map(board => {
         return {label: board.title, value: board.id};
       })

@@ -34,7 +34,6 @@ export default {
     ...mapGetters({
       hasPreviousPage: 'hasPreviousPage',
       isCompanyLoaded: 'company/isCompanyLoaded',
-      isTaskTypesLoaded: 'tasks/isTypesLoaded',
     }),
     companyId() {
       return this.$route.params.id
@@ -44,11 +43,9 @@ export default {
     },
     shouldDisplayCompany() {
       return this.isCompanyLoaded
-        && this.isTaskTypesLoaded
     },
   },
   created() {
-    this.loadTaskTypes()
     this.$store.dispatch('list/loadUserEmployees')
   },
   mounted() {
@@ -60,7 +57,6 @@ export default {
       resetCompany: 'company/resetCompany',
       loadCompanyHistory: 'company/loadCompanyHistory',
       loadCompanyDeals: 'company/loadCompanyDeals',
-      loadTaskTypes: 'tasks/loadTypes',
     }),
     onHideCompany() {
       if (this.hasPreviousPage) {

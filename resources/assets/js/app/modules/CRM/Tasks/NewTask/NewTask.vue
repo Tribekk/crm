@@ -72,8 +72,7 @@ export default {
   components: {YoSelect, YoGroupedSelect, DateTime, Modal, YoText, YoButton},
   computed: {
     ...mapGetters({
-      taskTypes: 'tasks/types',
-      taskTitleById: 'tasks/titleById',
+      taskTypes: 'list/taskTypes',
       userEmployees: 'list/userEmployees',
     }),
     isAddButtonDisabled() {
@@ -97,11 +96,9 @@ export default {
   },
   methods: {
     ...mapActions({
-      loadTaskTypes: 'tasks/loadTypes',
       loadTasks: 'tasks/loadTasks',
     }),
     show() {
-      this.loadTaskTypes()
       this.$store.dispatch('list/loadUserEmployees')
       this.$refs.createTaskModal.show()
     },

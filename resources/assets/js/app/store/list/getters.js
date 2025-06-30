@@ -7,4 +7,6 @@ export default {
   userEmployees: state => state.userEmployees,
   userCurators: state => state.userCurators,
   userGroupByDepartment: state => state.userGroupByDepartment,
+  roles: state => state.roles,
+  positions: state => state.positions,
 }

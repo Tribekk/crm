@@ -22,6 +22,7 @@
 import AppHeader from "@app/components/Page/AppHeader.vue";
 import AppMenu from "@app/components/Page/AppMenu";
 import Overlay from "@app/Overlay.vue";
+import {mapActions, mapMutations} from "vuex";
 
 export default {
   name: 'BasePage',
@@ -40,9 +41,24 @@ export default {
   created() {
     document.documentElement.classList.add('design-v2');
     document.body.classList.add('bg_gray');
-    this.$store.dispatch('list/loadBoards');
-    this.$store.dispatch('list/loadUserGroupByDepartment')
-  }
+  },
+  methods: {
+    ...mapActions({
+      loadBoards: 'list/loadBoards',
+      loadUserGroupByDepartment: 'list/loadUserGroupByDepartment',
+      loadTaskTypes: 'list/loadTaskTypes',
+    }),
+    async load() {
+      this.$loader.show()
+      Promise.all([
+        this.loadBoards(),
+        this.loadUserGroupByDepartment(),
+        this.loadTaskTypes(),
+      ]).then(async () => {
+        this.$loader.hide()
+      })
+    },
+  },
 };
 </script>
 

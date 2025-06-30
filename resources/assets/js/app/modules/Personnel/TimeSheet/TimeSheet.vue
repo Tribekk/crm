@@ -184,8 +184,8 @@ export default {
       this.departments.push({title: 'Все', id: null})
     },
     async loadPositions() {
-      const response = await ApiPositionService.getPositions();
-      this.positions = response.map(item => {
+      await this.$store.dispatch('list/loadPositions')
+      this.positions = this.$store.getters['list/positions'].map(item => {
         return { title: item.title, id: item.id }
       })
       this.positions.push({ title: 'Все должности', id: null })

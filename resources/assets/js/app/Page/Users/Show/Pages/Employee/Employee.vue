@@ -62,7 +62,7 @@
               <label for="position">Должность</label>
               <yo-select
                 v-model="user.positionId"
-                :list="positions"
+                :list="positionsList"
               />
             </div>
           </div>
@@ -137,7 +137,6 @@
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {mapGetters, mapMutations} from "vuex";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
-import ApiPositionService from "@/js/api/Directories/PositionService";
 import ApiUserService from "@/js/api/UserService";
 import {priceFilter} from "@/js/api/filters/filters";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
@@ -157,7 +156,11 @@ export default {
     ...mapGetters({
       rawDepartments: 'list/departments',
       userCurators: 'list/userCurators',
+      positions: 'list/positions',
     }),
+    positionsList() {
+      return this.positions.map(item => ({label: item.title, value: item.id}))
+    },
     departments() {
       return this.rawDepartments.map(item => ({label: item.title, value: item.id}))
     },
@@ -167,11 +170,8 @@ export default {
     isEditable() {
       return this.$store.getters['user/hasPermission'](['user.write'])
     },
-    positions() {
-      return this.rawPositions.map(item => ({label: item.title, value: item.id}))
-    },
     isAnalyst() {
-      const position = this.rawPositions.find(item => item.id === this.user.positionId)
+      const position = this.positions.find(item => item.id === this.user.positionId)
       return position && (position.isAnalyst || position.isAnalystBo)
     },
     productionRatesByYear() {
@@ -187,7 +187,6 @@ export default {
   data() {
     return {
       originUser: {},
-      rawPositions: [],
       productionRates: [],
       productionRatesYears: [],
       currentYear: moment(new Date()).year(),
@@ -198,16 +197,13 @@ export default {
     this.originUser = {...this.user};
     this.$store.dispatch('list/loadDepartments')
     this.$store.dispatch('list/loadUserCurators')
-    this.loadPositions()
+    this.$store.dispatch('list/loadPositions')
     this.loadProductionRates()
   },
   methods: {
     ...mapMutations({
       setDepartmentId: 'user/setDepartmentId'
     }),
-    loadPositions() {
-      return ApiPositionService.getPositions().then(list => this.rawPositions = list)
-    },
     async loadProductionRates() {
       this.productionRates = await ApiUserService.getUserProductionRates(this.user.id) ?? []
       this.productionRatesYears = [...new Set(this.productionRates.map(i => i.year))]

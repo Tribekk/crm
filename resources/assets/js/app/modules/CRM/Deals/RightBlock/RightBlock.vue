@@ -142,8 +142,7 @@ export default {
     ...mapGetters({
       deal: 'deal/deal',
       history: 'deal/dealHistory',
-      taskTypes: 'tasks/types',
-      taskTitleById: 'tasks/titleById',
+      taskTypes: 'list/taskTypes',
       dealMails: 'deal/dealMails',
       dealCalls: 'deal/dealCalls',
     }),
@@ -229,7 +228,7 @@ export default {
     },
     createTask() {
       const data = {
-        title: this.taskTitleById(this.task.typeId),
+        title: this.taskTypes.find(type => type.id === this.task.typeId).title,
         message: this.comment,
         responsibleId: this.task.responsibleId,
         plannedDate: this.task.plannedDate,

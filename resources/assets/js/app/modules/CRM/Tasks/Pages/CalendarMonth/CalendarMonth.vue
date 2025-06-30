@@ -67,10 +67,10 @@ export default {
       tasks: 'tasks/tasks',
       filter: 'tasks/filter',
       pagination: 'tasks/pagination',
-      typesForSelect: 'tasks/typesForSelect',
       isTaskListLoading: 'tasks/isTaskListLoading',
       userEmployees: 'list/userEmployees',
       userCurators: 'list/userCurators',
+      taskTypes: 'list/taskTypes',
     }),
     assignableUsers() {
       return this.userEmployees.map(state => {
@@ -89,7 +89,7 @@ export default {
           label: 'Тип задачи',
           value: 'type',
           type: 'select',
-          options: this.typesForSelect,
+          options: this.taskTypes.map(item => ({label: item.title, value: item.id})),
         },
         text: {
           label: 'Текст задачи',

@@ -107,7 +107,7 @@ export default {
     },
     add() {
       const data = {
-        title: this.taskTitleById(this.task.typeId),
+        title: this.taskTypes.find(type => type.id === this.task.typeId).title,
         message: this.task.message,
         responsibleId: this.task.responsibleId,
         plannedDate: format(this.task.plannedDate, 'dd.MM.yyyy HH:mm:ss'),

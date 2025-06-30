@@ -149,8 +149,7 @@ export default {
       company: 'company/company',
       history: 'company/companyHistory',
       userEmployees: 'list/userEmployees',
-      taskTypes: 'tasks/types',
-      taskTitleById: 'tasks/titleById',
+      taskTypes: 'list/taskTypes',
     }),
     isCommentingDisabled() {
       return !this.company.id;
@@ -228,7 +227,7 @@ export default {
     },
     createTask() {
       const data = {
-        title: this.taskTitleById(this.task.typeId),
+        title: this.taskTypes.find(type => type.id === this.task.typeId).title,
         message: this.comment,
         responsibleId: this.task.responsibleId,
         plannedDate: format(this.task.plannedDate, 'yyyy-MM-dd HH:mm:ss'),

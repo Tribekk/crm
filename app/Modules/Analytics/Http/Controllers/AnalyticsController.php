@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
 use App\Modules\Analytics\Http\Resources\ConsolidatedBanksAnalyticsResource;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
+use App\Modules\Analytics\Repository\Analytics\Deals\AgentsIncomeRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\ConsolidatedBanksRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\CreatedDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\EntrySourceTypeDealsRepository;
@@ -25,6 +26,7 @@ use App\Modules\Analytics\Repository\Analytics\Tasks\ProductionStandardHoursRepo
 use App\Modules\Analytics\Repository\Analytics\Tasks\TaskEfficiencyRepository;
 use App\Modules\Analytics\Repository\Analytics\Tasks\TaskSummaryRepository;
 use App\Modules\Analytics\Service\Report\AdvertisingTrafficAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\AgentsIncomeReportService;
 use App\Modules\Analytics\Service\Report\BoSummaryReportService;
 use App\Modules\Analytics\Service\Report\CompaniesAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
@@ -51,7 +53,7 @@ use OpenSpout\Writer\Exception\WriterNotOpenedException;
 class AnalyticsController extends Controller
 {
     /**
-     * Аналитика: Созданные заявки
+     * Отчет: Созданные заявки
      *
      * @param AnalyticsRequest       $request
      * @param CreatedDealsRepository $repository
@@ -64,7 +66,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Созданные заявки
+     * Excel: Созданные заявки
      *
      * @param AnalyticsRequest                  $request
      * @param CreatedDealsRepository            $repository
@@ -86,7 +88,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Выданные заявки
+     * Отчет: Выданные заявки
      *
      * @param AnalyticsRequest    $request
      * @param PaidDealsRepository $repository
@@ -99,7 +101,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Выданные заявки
+     * Excel: Выданные заявки
      *
      * @param AnalyticsRequest               $request
      * @param PaidDealsRepository            $repository
@@ -122,7 +124,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Рекламный трафик
+     * Отчет: Рекламный трафик
      *
      * @param AnalyticsRequest               $request
      * @param EntrySourceTypeDealsRepository $repository
@@ -135,7 +137,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Рекламный трафик
+     * Excel: Рекламный трафик
      *
      * @param AnalyticsRequest                         $request
      * @param EntrySourceTypeDealsRepository           $repository
@@ -158,7 +160,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: P&L
+     * Отчет: P&L
      *
      * @param AnalyticsRequest $request
      * @param PLRepository     $repository
@@ -175,7 +177,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: P&L
+     * Excel: P&L
      *
      * @param AnalyticsRequest         $request
      * @param PLRepository             $repository
@@ -197,7 +199,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Еженедельный отчет по выручке
+     * Отчет: Еженедельный отчет по выручке
      *
      * @param AnalyticsRequest           $request
      * @param RevenueAnalyticsRepository $repository
@@ -210,7 +212,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Еженедельный отчет по выручке
+     * Excel: Еженедельный отчет по выручке
      *
      * @param AnalyticsRequest              $request
      * @param RevenueAnalyticsRepository    $repository
@@ -232,7 +234,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Сводный отчет по банкам
+     * Отчет: Сводный отчет по банкам
      *
      * @param AnalyticsRequest            $request
      * @param ConsolidatedBanksRepository $repository
@@ -250,7 +252,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Сводный отчет по банкам
+     * Excel: Сводный отчет по банкам
      *
      * @param AnalyticsRequest               $request
      * @param ConsolidatedBanksRepository    $repository
@@ -272,7 +274,43 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Год работы
+     * Отчет: Доход агентов
+     *
+     * @param AnalyticsRequest       $request
+     * @param AgentsIncomeRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getAgentsIncome(AnalyticsRequest $request, AgentsIncomeRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
+    }
+
+    /**
+     * Excel: Доход агентов
+     *
+     * @param AnalyticsRequest          $request
+     * @param AgentsIncomeRepository    $repository
+     * @param AgentsIncomeReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getAgentsIncomeReport(
+        AnalyticsRequest          $request,
+        AgentsIncomeRepository    $repository,
+        AgentsIncomeReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->filter(), $request->sort()),
+            'Доход агентов'
+        );
+    }
+
+    /**
+     * Отчет: Год работы
      *
      * @param AnalyticsRequest                  $request
      * @param InternshipEffectivenessRepository $repository
@@ -285,7 +323,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Год работы
+     * Excel: Год работы
      *
      * @param AnalyticsRequest                     $request
      * @param InternshipEffectivenessRepository    $repository
@@ -348,7 +386,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Мониторинг времени выполнения задач
+     * Отчет: Мониторинг времени выполнения задач
      *
      * @param AnalyticsRequest $request
      * @param MonitoringTaskExecutionTimeRepository $repository
@@ -367,7 +405,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Мониторинг времени выполнения задач
+     * Excel: Мониторинг времени выполнения задач
      *
      * @param AnalyticsRequest                         $request
      * @param MonitoringTaskExecutionTimeReportService $reportService
@@ -391,7 +429,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Задачи, закрытые за 24ч
+     * Отчет: Задачи, закрытые за 24ч
      *
      * @param AnalyticsRequest $request
      * @param MonitoringClosedTaskRepository $repository
@@ -406,7 +444,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Задачи, закрытые за 24ч
+     * Excel: Задачи, закрытые за 24ч
      *
      * @param AnalyticsRequest $request
      * @param MonitoringClosedTaskRepository    $repository
@@ -428,7 +466,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: План/факт
+     * Отчет: План/факт
      *
      * @param AnalyticsRequest $request
      * @param PlanFactRepository      $repository
@@ -443,7 +481,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: План/факт
+     * Excel: План/факт
      *
      * @param AnalyticsRequest $request
      * @param PlanFactRepository      $repository
@@ -465,7 +503,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Выработка нормы часов за месяц
+     * Отчет: Выработка нормы часов за месяц
      *
      * @param AnalyticsRequest $request
      * @param ProductionStandardHoursRepository $repository
@@ -480,7 +518,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Выработка нормы часов за месяц
+     * Excel: Выработка нормы часов за месяц
      *
      * @param AnalyticsRequest $request
      * @param ProductionStandardHoursRepository    $repository
@@ -502,7 +540,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Отчёт по ошибкам
+     * Отчет: Отчёт по ошибкам
      *
      * @param AnalyticsRequest $request
      * @param ErrorReportRepository $repository
@@ -517,7 +555,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Отчёт по ошибкам
+     * Excel: Отчёт по ошибкам
      *
      * @param AnalyticsRequest $request
      * @param ErrorReportRepository    $repository
@@ -539,7 +577,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Эффективность задач, поставленных ОП в ОА
+     * Отчет: Эффективность задач, поставленных ОП в ОА
      *
      * @param AnalyticsRequest $request
      * @param TaskEfficiencyRepository $repository
@@ -558,7 +596,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Эффективность задач, поставленных ОП в ОА
+     * Excel: Эффективность задач, поставленных ОП в ОА
      *
      * @param AnalyticsRequest $request
      * @param TaskEfficiencyReportService $reportService
@@ -582,7 +620,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Компании в аналитике
+     * Отчет: Компании в аналитике
      *
      * @param AnalyticsRequest             $request
      * @param CompaniesAnalyticsRepository $repository
@@ -601,7 +639,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Компании в аналитике
+     * Excel: Компании в аналитике
      *
      * @param AnalyticsRequest                $request
      * @param CompaniesAnalyticsRepository    $repository
@@ -625,7 +663,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: сводка
+     * Отчет: сводка
      *
      * @param AnalyticsRequest      $request
      * @param TaskSummaryRepository $repository
@@ -640,7 +678,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Эффективность задач, поставленных ОП в ОА
+     * Excel: Эффективность задач, поставленных ОП в ОА
      *
      * @param AnalyticsRequest         $request
      * @param TaskSummaryReportService $reportService
@@ -662,7 +700,8 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Аналитика: Сводка БО
+     * Отчет: Сводка БО
+     *
      * @param AnalyticsRequest    $request
      * @param BoSummaryRepository $repository
      *
@@ -676,7 +715,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Отчет: Сводка БО
+     * Excel: Сводка БО
      *
      * @param AnalyticsRequest       $request
      * @param BoSummaryRepository    $repository

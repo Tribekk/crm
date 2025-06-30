@@ -27,12 +27,11 @@ import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import InternshipEffectivenessTable from "@/js/analytics/modules/Financial/InternshipEffectiveness/InternshipEffectivenessTable.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
-import ConsolidatedBanksTable from "@/js/analytics/modules/Financial/ConsolidatedBanks/ConsolidatedBanksTable.vue";
 import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "InternshipEffectiveness",
-  components: {ConsolidatedBanksTable, MonthAndYearFilter, EmptyResult, InternshipEffectivenessTable},
+  components: {MonthAndYearFilter, EmptyResult, InternshipEffectivenessTable},
   data() {
     const sort = objectStorage('analytics.internshipEffectiveness.sort', { column: null, direction: null })
     return {

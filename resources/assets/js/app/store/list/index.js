@@ -15,6 +15,7 @@ export let list = {
     userGroupByDepartment: [], // api/users/get-group-by-department
     roles: [], // api/roles
     positions: [], // api/positions
+    agents: [], // api/agents
   },
   getters,
   mutations,

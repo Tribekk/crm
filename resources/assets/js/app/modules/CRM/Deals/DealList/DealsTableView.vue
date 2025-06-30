@@ -43,22 +43,6 @@
                 <td v-for="column in columns" :key="column.label">
                   <span v-if="!!column.map" v-html="column.map(deal)" :class="column.class ?? ''" />
                 </td>
-                <td>
-                 <div class="deal-state" :style="{ 'background-color': deal.state?.color }">
-                     {{ deal.state?.title }}
-                 </div>
-                </td>
-                <td>
-                  <div v-if="taskCount(deal)">
-                    <div
-                      v-tooltip="taskTooltip(deal)"
-                      :class="['badge badge-circle', taskStyle(deal)]"
-                      class="cursor-pointer"
-                    >
-                      {{ taskCount(deal) }}
-                    </div>
-                  </div>
-                </td>
               </tr>
             </tbody>
           </table>

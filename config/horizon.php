@@ -185,7 +185,7 @@ return [
             'queue' => ['default'],
             'balance' => 'auto',
             'autoScalingStrategy' => 'time',
-            'maxProcesses' => 30,
+            'maxProcesses' => 15,
             'maxTime' => 0,
             'maxJobs' => 20,
             'memory' => 256,

@@ -49,6 +49,7 @@
           <user-multi-select
             v-model="filter.managers.value"
             @input="filterOnChange"
+            :options="userGroupByDepartment"
           />
           <date-range
             v-model="filter.createdAt.value"

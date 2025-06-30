@@ -16,6 +16,7 @@
               v-model="filter.managers"
               :disabled="loading"
               @input="filterChange"
+              :options="userGroupByDepartment"
             />
           </span>
           <date-awesome-range
@@ -83,6 +84,7 @@ export default {
   computed: {
     ...mapGetters({
       widgets: 'user/widgets',
+      userGroupByDepartment: 'list/userGroupByDepartment',
     }),
   },
   filters: {

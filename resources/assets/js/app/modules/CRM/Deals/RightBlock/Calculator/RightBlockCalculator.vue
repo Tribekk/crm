@@ -2,10 +2,7 @@
   <div class="p-4 mt-2 grid grid-cols-3 gap-2 calculator-scroll">
     <div class="col-span-1 text-gray-400 flex items-center">№ Закупки</div>
     <div class="col-span-2">
-      <input
-        v-model="form.procurementNumber"
-        placeholder="Введите номер закупки"
-      />
+      <input v-model="form.procurementNumber" placeholder="Введите номер закупки" />
     </div>
 
     <div class="col-span-1 text-gray-400 flex items-center">Сумма гарантии</div>
@@ -18,8 +15,8 @@
       <label class="flex items-center gap-1">
         <input
           type="radio"
-          value="1.5"
-          v-model="form.antidemping"
+          :checked="form.antidemping === '1.5'"
+          @click="toggleAntidemping('1.5')"
           name="antidemping"
         />
         1.5×
@@ -27,8 +24,8 @@
       <label class="flex items-center gap-1">
         <input
           type="radio"
-          value="2"
-          v-model="form.antidemping"
+          :checked="form.antidemping === '2'"
+          @click="toggleAntidemping('2')"
           name="antidemping"
         />
         2×
@@ -37,17 +34,9 @@
 
     <div class="col-span-1 text-gray-400 flex items-center">Срок действия гарантии</div>
     <div class="col-span-2 flex items-center gap-4">
-      <yo-date-picker
-        v-model="form.dateFrom"
-        format="DD.MM.YYYY"
-        placeholder="с"
-      />
+      <yo-date-picker v-model="form.dateFrom" format="DD.MM.YYYY" placeholder="с" />
       <span>по</span>
-      <yo-date-picker
-        v-model="form.dateTo"
-        format="DD.MM.YYYY"
-        placeholder="по"
-      />
+      <yo-date-picker v-model="form.dateTo" format="DD.MM.YYYY" placeholder="по" />
       <span v-if="days > 0">Дней: {{ days }}</span>
     </div>
 
@@ -61,6 +50,16 @@
       <yo-select v-model="form.guaranteeType" :list="guaranteeTypes" />
     </div>
 
+    <div class="col-span-1 text-gray-400 flex items-center">Заказчик</div>
+    <div class="col-span-2">
+      <yo-select v-model="form.customer" :list="customers" />
+    </div>
+
+    <div class="col-span-1 text-gray-400 flex items-center">Требования к рейтингу</div>
+    <div class="col-span-2">
+      <yo-select v-model="form.ratingRequirement" :list="ratingOptions" />
+    </div>
+
     <div class="col-span-1 text-gray-400 flex items-start pt-1">Параметры</div>
     <div class="col-span-2 flex flex-col gap-2 text-gray-600">
       <label><input type="checkbox" v-model="form.forCustomer" /> Гарантия по форме заказчика</label>
@@ -70,31 +69,19 @@
 
     <div class="col-span-1 text-gray-400 flex items-center">Доп. параметры</div>
     <div class="col-span-2">
-      <yo-select
-        v-model="form.extraParam"
-        :list="extraParams"
-        placeholder="Выберите значение"
-      />
+      <yo-select v-model="form.extraParam" :list="extraParams" placeholder="Выберите значение" />
     </div>
 
-    <div class="col-span-1 text-gray-400 flex items-start pt-1">Проблемы клиента</div>
+    <div class="col-span-1 text-gray-400 flex items-center">Проблемы клиента</div>
     <div class="col-span-2">
-      <div class="flex flex-col gap-1 mb-2 text-gray-600">
-        <label v-for="problem in clientProblems" :key="problem">
-          <input type="checkbox" v-model="selectedProblems" :value="problem" />
-          {{ problem }}
-        </label>
-      </div>
-      <div class="flex items-center gap-2">
-        <yo-input
-          class="w-full"
-          v-model="customProblemInput"
-          placeholder="Добавить кастомную проблему"
-        />
-        <span v-tooltip="{content: 'Добавить проблему'}" class="cursor-pointer" @click="addCustomProblem">
-          <i class="pi pi-plus-circle text-lg" />
-        </span>
-      </div>
+      <yo-multi-select
+        v-model="form.clientProblems"
+        :options="problemOptions"
+        option-key="label"
+        value-key="value"
+        placeholder="Выберите значение"
+        :multiple="true"
+      />
     </div>
 
     <div class="col-span-3 flex justify-end gap-3 mt-4">
@@ -104,24 +91,25 @@
   </div>
 </template>
 
-
-
 <script>
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
+import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
+
 
 export default {
   name: "RightBlockCalculator",
   components: {
     YoDatePicker,
     YoSelect,
+    YoMultiSelect,
   },
   data() {
     return {
       form: {
         procurementNumber: '',
         guaranteeAmount: '',
-        antidemping: '1.5',
+        antidemping: null,
         dateFrom: null,
         dateTo: null,
         procurementType: null,
@@ -130,6 +118,9 @@ export default {
         onPaper: false,
         hasAdvance: false,
         extraParam: null,
+        customer: null,
+        ratingRequirement: null,
+        clientProblems: [],
       },
       procurementTypes: [
         { value: '44-ФЗ', label: '44-ФЗ' },
@@ -141,20 +132,28 @@ export default {
         { value: 'bid', label: 'Гарантия обеспечения заявки' },
         { value: 'advance', label: 'Гарантия возврата аванса' },
       ],
+      customers: [
+        { value: 'rosatom', label: 'Госкорпорация "Росатом"' },
+        { value: 'gazprom', label: 'ПАО "Газпром"' },
+        { value: 'rosneft', label: 'НК "Роснефть"' },
+      ],
+      ratingOptions: [
+        { value: 'none', label: 'Без требований' },
+        { value: 'A', label: 'Не ниже A' },
+        { value: 'BBB', label: 'Минимум BBB' },
+      ],
       extraParams: [
         { value: 'forCustomer', label: 'Гарантия в пользу заказчика' },
         { value: 'withCollateral', label: 'Гарантия с залогом' },
         { value: 'withoutFinancials', label: 'Без предоставления отчетности' },
       ],
-      clientProblems: [
-        'Нет выручки',
-        'Нет поручителя',
-        'Неаккредитованный заказчик',
-        'Малый оборот',
-        'Слабая отчетность',
+      problemOptions: [
+        { value: 'no_revenue', label: 'Нет выручки' },
+        { value: 'no_guarantor', label: 'Нет поручителя' },
+        { value: 'unaccredited', label: 'Неаккредитованный заказчик' },
+        { value: 'low_turnover', label: 'Малый оборот' },
+        { value: 'weak_reporting', label: 'Слабая отчетность' },
       ],
-      selectedProblems: [],
-      customProblemInput: '',
     };
   },
   computed: {
@@ -171,7 +170,7 @@ export default {
       this.form = {
         procurementNumber: '',
         guaranteeAmount: '',
-        antidemping: '1.5',
+        antidemping: null,
         dateFrom: null,
         dateTo: null,
         procurementType: null,
@@ -180,30 +179,23 @@ export default {
         onPaper: false,
         hasAdvance: false,
         extraParam: null,
+        customer: null,
+        ratingRequirement: null,
+        clientProblems: [],
       };
-      this.selectedProblems = [];
-      this.customProblemInput = '';
     },
     calculate() {
-      console.log('🔍 Рассчитываем...', {
-        form: this.form,
-        problems: this.selectedProblems,
-      });
-      // TODO: вставить реальную бизнес-логику расчета
+      console.log('🔍 Рассчитываем...', this.form);
+      // TODO: реализация логики расчета
     },
-    addCustomProblem() {
-      const trimmed = this.customProblemInput.trim();
-      if (trimmed && !this.selectedProblems.includes(trimmed)) {
-        this.selectedProblems.push(trimmed);
-        this.customProblemInput = '';
-      }
-    },
+    toggleAntidemping(value) {
+      this.form.antidemping = this.form.antidemping === value ? null : value;
+    }
   },
 };
 </script>
 
 <style scoped lang="scss">
-
 .calculator-scroll {
   max-height: 70vh;
   overflow-y: auto;
@@ -215,11 +207,8 @@ export default {
   border: 1px solid #ccc !important;
 }
 
-.btn-gray:hover
-// .btn-gray:focus
-{
-  background: #e5e7eb !important; // чуть темнее для эффекта наведения
+.btn-gray:hover {
+  background: #e5e7eb !important;
   color: #222 !important;
 }
-
 </style>

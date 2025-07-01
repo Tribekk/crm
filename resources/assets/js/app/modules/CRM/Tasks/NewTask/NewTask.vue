@@ -146,10 +146,6 @@ select {
     padding: 0.5rem .1rem 0.5rem 2.2rem;
   }
 
-  .calendar-icon {
-    left: .2rem;
-  }
-
   .date-clear {
     top: inherit;
   }

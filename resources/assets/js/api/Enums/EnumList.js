@@ -1,6 +1,7 @@
 import AbstractEnum from './AbstractEnum';
 import moment from "moment";
 
+
 class PartnerType extends AbstractEnum {
   static FL = new PartnerType('FL', 'Физическое лицо');
   static ORG = new PartnerType('ORG', 'ЮЛ/ИП');

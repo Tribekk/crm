@@ -27,6 +27,8 @@ class HistoryRecordResource extends JsonResource
             return (new TaskResource($this->historyRecord))->toArray($request);
         } else if ($this->historyRecord instanceof TaskLog) {
             return (new TaskLogResource($this->historyRecord))->toArray($request);
+        } else if ($this->historyRecord instanceof CrmComment) {
+            return (new DealCommentResource($this->historyRecord))->toArray($request);
         }
         return [];
     }

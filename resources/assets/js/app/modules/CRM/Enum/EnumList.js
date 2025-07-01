@@ -1,5 +1,13 @@
 import AbstractEnum from "../../../../api/Enums/AbstractEnum";
 
+class CrmEventEnum extends AbstractEnum {
+  static DEAL_COMMENT = new CrmEventEnum('deal-comment', 'Комментарий к сделке')
+  static LOG_RECORD = new CrmEventEnum('log-record', 'Событие')
+  static TASK = new CrmEventEnum('task', 'Задача')
+  static TASK_LOG_RECORD = new CrmEventEnum('task-log-record', 'Событие в задаче')
+  static TASK_COMMENT = new CrmEventEnum('task-comment', 'Комментарий к задаче')
+}
+
 class CompanySourceType extends AbstractEnum {
   static BROKER = new CompanySourceType('BROKER', 'Брокер')
   static CRM_COMPANY = new CompanySourceType('CRM_COMPANY', 'Компании CRM')
@@ -135,6 +143,7 @@ class DealAgentPaymentStatus extends AbstractEnum {
 }
 
 export {
+  CrmEventEnum,
   CompanySourceType,
   DealClientType,
   DealProductType,
